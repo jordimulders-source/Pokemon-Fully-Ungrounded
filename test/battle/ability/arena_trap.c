@@ -4,7 +4,7 @@
 SINGLE_BATTLE_TEST("Arena Trap prevents grounded adjacent opponents from switching out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -18,14 +18,14 @@ SINGLE_BATTLE_TEST("Arena Trap prevents grounded adjacent opponents from switchi
 SINGLE_BATTLE_TEST("Arena Trap doesn't prevent switch outs if the Pokémon is switched in the same turn the opponent decided to switch out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); Speed(5); }
     } WHEN {
         TURN { SWITCH(player, 1); SWITCH(opponent, 1); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Wynaut");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_WYNAUT);
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Arena Trap doesn't prevent switch outs via moves that switch
         ASSUME(GetMoveEffect(move) == effect);
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
         WITH_CONFIG(B_TELEPORT_BEHAVIOR, GEN_8);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); }
     } WHEN {
@@ -68,13 +68,13 @@ SINGLE_BATTLE_TEST("Arena Trap doesn't prevent switch outs via Shed Shell")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_SHED_SHELL].holdEffect == HOLD_EFFECT_SHED_SHELL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHED_SHELL); } // Grounded
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHED_SHELL); } // Grounded
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Wynaut");
     }
 }
@@ -98,7 +98,7 @@ WILD_BATTLE_TEST("Arena Trap prevents switching but Smoke Ball allows fleeing")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_SMOKE_BALL].holdEffect == HOLD_EFFECT_CAN_ALWAYS_RUN);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SMOKE_BALL); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SMOKE_BALL); }
         OPPONENT(SPECIES_DIGLETT) { Ability(ABILITY_ARENA_TRAP); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }

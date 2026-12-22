@@ -12,8 +12,8 @@ SINGLE_BATTLE_TEST("Water Sport reduces the damage of Fire Type moves by 50% (Ge
     PARAMETRIZE { config = GEN_5; }
     GIVEN {
         WITH_CONFIG(B_SPORT_DMG_REDUCTION, config);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FIRE_PLEDGE); MOVE(opponent, MOVE_FIRE_PLEDGE); }
         TURN { MOVE(player, MOVE_WATER_SPORT); }

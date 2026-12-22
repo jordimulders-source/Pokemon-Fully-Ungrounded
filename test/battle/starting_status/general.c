@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_DEFOG) == EFFECT_DEFOG);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
         TURN {}
@@ -80,23 +80,23 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
             break;
         case STARTING_STATUS_SPIKES_OPPONENT_L3:
             MESSAGE("Spikes were scattered on the ground all around the opposing side!");
-            MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+            MESSAGE("The opposing Moonkey was hurt by the spikes!");
             break;
         case STARTING_STATUS_TOXIC_SPIKES_OPPONENT_L2:
             MESSAGE("Toxic spikes were scattered on the ground all around the opposing side!");
-            MESSAGE("The opposing Wobbuffet was badly poisoned!");
+            MESSAGE("The opposing Moonkey was badly poisoned!");
             break;
         case STARTING_STATUS_STICKY_WEB_OPPONENT:
             MESSAGE("A sticky web has been laid out on the ground on the opposing side!");
-            MESSAGE("The opposing Wobbuffet was caught in a sticky web!");
+            MESSAGE("The opposing Moonkey was caught in a sticky web!");
             break;
         case STARTING_STATUS_STEALTH_ROCK_OPPONENT:
             MESSAGE("Pointed stones float in the air on the opposing side!");
-            MESSAGE("Pointed stones dug into the opposing Wobbuffet!");
+            MESSAGE("Pointed stones dug into the opposing Moonkey!");
             break;
         case STARTING_STATUS_SHARP_STEEL_OPPONENT:
             MESSAGE("Sharp-pointed pieces of steel started floating around the opposing Pokémon!");
-            MESSAGE("The sharp steel bit into the opposing Wobbuffet!");
+            MESSAGE("The sharp steel bit into the opposing Moonkey!");
             break;
         case STARTING_STATUS_WEATHER_SUN_TEMPORARY:
             MESSAGE("The sunlight turned harsh!");
@@ -122,7 +122,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_SEA_OF_FIRE_OPPONENT_TEMPORARY:
-            MESSAGE("The opposing Wobbuffet was hurt by the sea of fire!");
+            MESSAGE("The opposing Moonkey was hurt by the sea of fire!");
             break;
         case STARTING_STATUS_WEATHER_SUN_TEMPORARY:
             MESSAGE("The sunlight is strong.");

@@ -7,7 +7,7 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item to an ally after it consumes an
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         ASSUME(gItemsInfo[ITEM_ROOM_SERVICE].holdEffect == HOLD_EFFECT_ROOM_SERVICE);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_ROOM_SERVICE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_ROOM_SERVICE); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
         OPPONENT(SPECIES_KIRLIA);
         OPPONENT(SPECIES_SHUCKLE);
@@ -19,9 +19,9 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item to an ally after it consumes an
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        MESSAGE("Oranguru shared its Toxic Orb with Moonkey!");
         // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
+        MESSAGE("Moonkey was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
@@ -35,7 +35,7 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite"
         ASSUME(MoveHasAdditionalEffect(MOVE_BUG_BITE, MOVE_EFFECT_BUG_BITE));
         ASSUME(gItemsInfo[ITEM_LIECHI_BERRY].holdEffect == HOLD_EFFECT_ATTACK_UP);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIECHI_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIECHI_BERRY); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
         OPPONENT(SPECIES_STARAVIA);
         OPPONENT(SPECIES_SHUCKLE);
@@ -47,9 +47,9 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite"
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        MESSAGE("Oranguru shared its Toxic Orb with Moonkey!");
         // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
+        MESSAGE("Moonkey was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
@@ -63,7 +63,7 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner bestows its item")
         ASSUME(GetMoveEffect(MOVE_BESTOW) == EFFECT_BESTOW);
         ASSUME(gItemsInfo[ITEM_FLAME_ORB].holdEffect == HOLD_EFFECT_FLAME_ORB);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(ITEM_FLAME_ORB); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(ITEM_FLAME_ORB); }
         PLAYER(SPECIES_ORANGURU) { Speed(75); Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
         OPPONENT(SPECIES_STARAVIA) { Speed(50); }
         OPPONENT(SPECIES_SHUCKLE) { Speed(25); }
@@ -71,12 +71,12 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner bestows its item")
         TURN { MOVE(playerLeft, MOVE_BESTOW, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BESTOW, playerLeft);
-        MESSAGE("The opposing Staravia received Flame Orb from Wobbuffet!");
+        MESSAGE("The opposing Staravia received Flame Orb from Moonkey!");
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        MESSAGE("Oranguru shared its Toxic Orb with Moonkey!");
         // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
+        MESSAGE("Moonkey was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
         // staravia gets burned
         MESSAGE("The opposing Staravia was burned!");
@@ -94,7 +94,7 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         ASSUME(gItemsInfo[ITEM_FLAME_ORB].holdEffect == HOLD_EFFECT_FLAME_ORB);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(ITEM_FLAME_ORB); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(ITEM_FLAME_ORB); }
         PLAYER(SPECIES_ORANGURU) { Speed(75); Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
         OPPONENT(SPECIES_STARAVIA) { Speed(50); }
         OPPONENT(SPECIES_SHUCKLE) { Speed(25); }
@@ -106,9 +106,9 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
         STATUS_ICON(opponentLeft, STATUS1_BURN);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        MESSAGE("Oranguru shared its Toxic Orb with Moonkey!");
         // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
+        MESSAGE("Moonkey was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
@@ -121,10 +121,10 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item to an ally after it consumes a 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHILAN_BERRY].holdEffect == HOLD_EFFECT_RESIST_BERRY);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHILAN_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_CHILAN_BERRY); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
     } SCENE {
@@ -173,15 +173,15 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption and move 
         WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_7);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMAL_GEM); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("The Normal Gem strengthened Moonkey's power!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
@@ -197,15 +197,15 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but befo
         WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_6);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMAL_GEM); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_TOXIC_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("The Normal Gem strengthened Moonkey's power!");
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
@@ -219,17 +219,17 @@ DOUBLE_BATTLE_TEST("Symbiosis does not transfer its item after an ally's Eject B
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_EJECT_BUTTON].holdEffect == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_POTION); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); SEND_OUT(playerLeft, 2); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("Moonkey is switched out with the Eject Button!");
         NOT ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
     } THEN {
         EXPECT_EQ(playerRight->item, ITEM_POTION);
@@ -241,18 +241,18 @@ DOUBLE_BATTLE_TEST("Symbiosis does not transfer its item after an ally's Eject P
     GIVEN {
         ASSUME(gItemsInfo[ITEM_EJECT_PACK].holdEffect == HOLD_EFFECT_EJECT_PACK);
         ASSUME_STAT_CHANGE(MOVE_CHARM, attack: -2);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_POTION); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_CHARM, target: playerLeft); SEND_OUT(playerLeft, 2); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHARM, opponentLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+        MESSAGE("Moonkey is switched out with the Eject Pack!");
         NOT ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
     } THEN {
         EXPECT_EQ(playerRight->item, ITEM_POTION);
@@ -267,8 +267,8 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after an ally's Cheek Pouch activates")
         ASSUME(gItemsInfo[ITEM_ORAN_BERRY].holdEffectParam == 10);
         PLAYER(SPECIES_DEDENNE) { Ability(ABILITY_CHEEK_POUCH); MaxHP(60); HP(31); Item(ITEM_ORAN_BERRY); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_POTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SUPER_FANG, target: playerLeft); }
     } SCENE {
@@ -291,9 +291,9 @@ DOUBLE_BATTLE_TEST("Opposing Symbiosis ignores the player's stolen-item record")
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         ASSUME(GetItemHoldEffect(ITEM_ROOM_SERVICE) == HOLD_EFFECT_ROOM_SERVICE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROOM_SERVICE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROOM_SERVICE); }
         OPPONENT(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_POTION); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_KNOCK_OFF, target: playerLeft); }

@@ -11,8 +11,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Population Bomb can hit ten times")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POPULATION_BOMB); }
     } SCENE {
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Accuracy for Population Bomb is only checked for the first h
     PASSES_RANDOMLY(9, 10, RNG_ACCURACY);
     GIVEN {
         PLAYER(SPECIES_PIKIPEK) { Ability(ABILITY_SKILL_LINK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POPULATION_BOMB); }
     } SCENE {
@@ -79,8 +79,8 @@ SINGLE_BATTLE_TEST("Accuracy for Population Bomb is only checked for the first h
     PASSES_RANDOMLY(9, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_LOADED_DICE) == HOLD_EFFECT_LOADED_DICE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LOADED_DICE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LOADED_DICE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POPULATION_BOMB, WITH_RNG(RNG_LOADED_DICE, 4)); }
     } SCENE {
@@ -97,7 +97,7 @@ SINGLE_BATTLE_TEST("Population Bomb with Skill Link ignores Loaded Dice roll and
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_LOADED_DICE) == HOLD_EFFECT_LOADED_DICE);
         PLAYER(SPECIES_PIKIPEK) { Ability(ABILITY_SKILL_LINK); Item(ITEM_LOADED_DICE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POPULATION_BOMB, WITH_RNG(RNG_LOADED_DICE, 4)); }
     } SCENE {

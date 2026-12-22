@@ -50,9 +50,9 @@ DOUBLE_BATTLE_TEST("Gear Up used by both battlers raises Attack and Sp. Attack o
 {
     GIVEN {
         PLAYER(SPECIES_PLUSLE) { Ability(ABILITY_PLUS); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PLUSLE) { Ability(ABILITY_PLUS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_GEAR_UP); MOVE(opponentRight, MOVE_GEAR_UP); }
     } SCENE {

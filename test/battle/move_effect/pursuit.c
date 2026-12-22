@@ -9,13 +9,13 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Pursuit attacks a switching foe")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         HP_BAR(player);
         SEND_IN_MESSAGE("Zigzagoon");
@@ -32,14 +32,14 @@ SINGLE_BATTLE_TEST("Pursuit attacks a foe using Volt Switch / U-Turn / Parting S
         ASSUME(GetMoveEffect(MOVE_VOLT_SWITCH) == EFFECT_HIT_ESCAPE);
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
         ASSUME(GetMoveEffect(MOVE_PARTING_SHOT) == EFFECT_PARTING_SHOT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_PURSUIT); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("Wobbuffet went back to 1!");
+        MESSAGE("Moonkey went back to 1!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         SEND_IN_MESSAGE("Zigzagoon");
     }
@@ -55,7 +55,7 @@ DOUBLE_BATTLE_TEST("Pursuit doesn't attack a foe using Teleport / Baton Pass to 
         ASSUME(GetMoveEffect(MOVE_QUASH) == EFFECT_QUASH);
         ASSUME(GetMoveEffect(MOVE_TELEPORT) == EFFECT_TELEPORT);
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_NIDOKING);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
@@ -74,7 +74,7 @@ DOUBLE_BATTLE_TEST("Pursuit doesn't attack a foe using Teleport / Baton Pass to 
 SINGLE_BATTLE_TEST("Pursuit doesn't attack switching foe if user already acted that turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Pursuit doesn't attack switching foe if user already acted t
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VOLT_SWITCH, player);
-        MESSAGE("Wobbuffet went back to 1!");
+        MESSAGE("Moonkey went back to 1!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         SEND_IN_MESSAGE("Zigzagoon");
     }
@@ -94,7 +94,7 @@ SINGLE_BATTLE_TEST("Pursuit doubles in power if attacking while target switches 
     PARAMETRIZE { speed = 5; }
     PARAMETRIZE { speed = 3; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
         PLAYER(SPECIES_ZIGZAGOON) { Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { Speed(speed); }
     } WHEN {
@@ -121,7 +121,7 @@ SINGLE_BATTLE_TEST("Pursuit ignores accuracy checks when attacking a switching t
         ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
         PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
         PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SAND_ATTACK); MOVE(opponent, MOVE_HAIL); }
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
@@ -138,7 +138,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks switching foes even if not targetting them (
 {
     GIVEN {
         ASSUME(B_PURSUIT_TARGET >= GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         OPPONENT(SPECIES_WYNAUT);
@@ -146,7 +146,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks switching foes even if not targetting them (
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(opponentLeft, MOVE_PURSUIT, target: playerRight); MOVE(opponentRight, MOVE_PURSUIT, target: playerRight); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
@@ -162,7 +162,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe from fastest to slowest")
     PARAMETRIZE { speedLeft = 5; speedRight = 3; }
     PARAMETRIZE { speedLeft = 3; speedRight = 5; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PLAYER(SPECIES_ZIGZAGOON) { Speed(4); }
         PLAYER(SPECIES_GRIMER) { Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { Speed(speedLeft); }
@@ -170,7 +170,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe from fastest to slowest")
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerLeft); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         if (speedLeft > speedRight) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
             HP_BAR(playerLeft);
@@ -190,7 +190,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe from fastest to slowest")
 DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but not switching allies")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         OPPONENT(SPECIES_WYNAUT);
@@ -199,7 +199,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but not switching allies")
     } WHEN {
         TURN { SWITCH(playerLeft, 2); SWITCH(opponentRight, 2); MOVE(playerRight, MOVE_PURSUIT, target: opponentRight); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         SEND_IN_MESSAGE("Grimer");
@@ -213,7 +213,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks the first switching foe")
 {
     // This test does not make sense for B_PURSUIT_TARGET < GEN_4
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         PLAYER(SPECIES_SUNKERN);
@@ -222,7 +222,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks the first switching foe")
     } WHEN {
         TURN { SWITCH(playerLeft, 2); SWITCH(playerRight, 3); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerLeft); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
@@ -242,7 +242,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks the first switching foe")
 DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if foe is alive")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         PLAYER(SPECIES_SUNKERN);
@@ -251,11 +251,11 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if foe is alive")
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerLeft); SEND_OUT(playerLeft, 2); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         HP_BAR(playerLeft);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         SEND_IN_MESSAGE("Grimer");
     }
@@ -265,7 +265,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks the second switching foe if the first faints
 {
     // This test does not make sense for B_PURSUIT_TARGET < GEN_4
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         PLAYER(SPECIES_SUNKERN);
@@ -274,10 +274,10 @@ DOUBLE_BATTLE_TEST("Pursuit attacks the second switching foe if the first faints
     } WHEN {
         TURN { SWITCH(playerLeft, 2); SWITCH(playerRight, 3); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerRight); SEND_OUT(playerLeft, 2); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         HP_BAR(playerLeft);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         SWITCH_OUT_MESSAGE("Zigzagoon");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
@@ -290,7 +290,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks the second switching foe if the first faints
 DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if user is alive")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
@@ -309,13 +309,13 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if user is alive")
 SINGLE_BATTLE_TEST("Pursuit attacks a switching foe but fails if user is asleep")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT) { Status1(STATUS1_SLEEP_TURN(2)); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         MESSAGE("The opposing Wynaut is fast asleep.");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         SEND_IN_MESSAGE("Zigzagoon");
@@ -326,13 +326,13 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe and takes Life Orb damage")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_LIFE_ORB); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         HP_BAR(opponent);
         SEND_IN_MESSAGE("Zigzagoon");
@@ -343,7 +343,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but isn't affected by Follow
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FOLLOW_ME) == EFFECT_FOLLOW_ME);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CLEFABLE);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
@@ -361,13 +361,13 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but isn't affected by Follow
 SINGLE_BATTLE_TEST("Pursuit user mega evolves before attacking a switching foe and hits twice if user has Parental Bond")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT, gimmick: GIMMICK_MEGA); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         HP_BAR(player);
@@ -380,14 +380,14 @@ DOUBLE_BATTLE_TEST("Pursuit user mega evolves before attacking a switching foe a
 {
     GIVEN {
         PLAYER(SPECIES_CHARIZARD) { Item(ITEM_CHARIZARDITE_X); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }
     } WHEN {
         TURN { SWITCH(playerRight, 2); MOVE(opponentRight, MOVE_PURSUIT, gimmick: GIMMICK_MEGA, target: playerRight); MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         HP_BAR(playerRight);
@@ -404,13 +404,13 @@ SINGLE_BATTLE_TEST("Pursuit user terastalizes before attacking a switching foe a
     PARAMETRIZE { tera = GIMMICK_NONE; }
     PARAMETRIZE { tera = GIMMICK_TERA; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_KANGASKHAN) { TeraType(TYPE_DARK); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT, gimmick: tera); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         if (tera == GIMMICK_TERA)
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TERA_ACTIVATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
@@ -464,9 +464,9 @@ SINGLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
 {
     GIVEN {
         PLAYER(SPECIES_DUGTRIO_ALOLA) { Ability(ABILITY_TANGLING_HAIR); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
@@ -475,7 +475,7 @@ SINGLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
         ABILITY_POPUP(player, ABILITY_TANGLING_HAIR);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         MESSAGE("The opposing Wynaut's Speed fell!");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }
 
@@ -483,10 +483,10 @@ DOUBLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
 {
     GIVEN {
         PLAYER(SPECIES_DUGTRIO_ALOLA) { Ability(ABILITY_TANGLING_HAIR); }
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerLeft); }
     } SCENE {
@@ -498,8 +498,8 @@ DOUBLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_TANGLING_HAIR);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
-        SEND_IN_MESSAGE("Wobbuffet");
+        MESSAGE("The opposing Moonkey's Speed fell!");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }
 
@@ -507,9 +507,9 @@ SINGLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
 {
     GIVEN {
         PLAYER(SPECIES_DUGTRIO_ALOLA) { Ability(ABILITY_TANGLING_HAIR); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CORVIKNIGHT) { Ability(ABILITY_MIRROR_ARMOR); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
@@ -517,7 +517,7 @@ SINGLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         ABILITY_POPUP(player, ABILITY_TANGLING_HAIR);
         ABILITY_POPUP(opponent, ABILITY_MIRROR_ARMOR);
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }
 
@@ -525,10 +525,10 @@ DOUBLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
 {
     GIVEN {
         PLAYER(SPECIES_ELDEGOSS) { Ability(ABILITY_COTTON_DOWN); }
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(opponentLeft, MOVE_PURSUIT, target: playerLeft); MOVE(opponentRight, MOVE_PURSUIT, target: playerLeft); }
     } SCENE {
@@ -536,20 +536,20 @@ DOUBLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         ABILITY_POPUP(playerLeft, ABILITY_COTTON_DOWN);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wobbuffet's Speed fell!");
+        MESSAGE("Moonkey's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         MESSAGE("The opposing Wynaut's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("The opposing Moonkey's Speed fell!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_COTTON_DOWN);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wobbuffet's Speed fell!");
+        MESSAGE("Moonkey's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         MESSAGE("The opposing Wynaut's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
-        SEND_IN_MESSAGE("Wobbuffet");
+        MESSAGE("The opposing Moonkey's Speed fell!");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }
 
@@ -558,18 +558,18 @@ SINGLE_BATTLE_TEST("Pursuit becomes a locked move after being used on switch-out
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHOICE_BAND].holdEffect == HOLD_EFFECT_CHOICE_BAND);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_BAND); MovesWithPP({MOVE_PURSUIT, 1}, {MOVE_CELEBRATE, 10}, {MOVE_WATER_GUN, 10}, {MOVE_SCRATCH, 10}); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_CHOICE_BAND); MovesWithPP({MOVE_PURSUIT, 1}, {MOVE_CELEBRATE, 10}, {MOVE_WATER_GUN, 10}, {MOVE_SCRATCH, 10}); }
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_PURSUIT); }
         TURN { FORCED_MOVE(player); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, player);
         HP_BAR(opponent);
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
 
-        MESSAGE("Wobbuffet used Struggle!");
+        MESSAGE("Moonkey used Struggle!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
     }
 }
@@ -583,7 +583,7 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe and switchin is correctly st
     PARAMETRIZE { switchin = 4; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_AIPOM);
         PLAYER(SPECIES_ABRA);
@@ -592,7 +592,7 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe and switchin is correctly st
     } WHEN {
         TURN { SWITCH(player, switchin); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         switch (switchin)
         {
@@ -616,14 +616,14 @@ SINGLE_BATTLE_TEST("Pursuit user gets forced out by Red Card and target still sw
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
         PLAYER(SPECIES_VOLTORB);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VOLTORB);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         MESSAGE("The opposing Voltorb was dragged out!");
@@ -638,17 +638,17 @@ SINGLE_BATTLE_TEST("Pursuit user faints to Life Orb and target still switches ou
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_VOLTORB);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); HP(1); }
         OPPONENT(SPECIES_VOLTORB);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); SEND_OUT(opponent, 1); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         SEND_IN_MESSAGE("Voltorb");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_VOLTORB);
@@ -660,11 +660,11 @@ DOUBLE_BATTLE_TEST("Pursuit user switches out due to Red Card and partner's swit
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_RED_CARD) == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_ARCEUS);
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_RED_CARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARCEUS);
     } WHEN {
         TURN { SWITCH(opponentLeft, 2); SWITCH(playerRight, 2); MOVE(playerLeft, MOVE_PURSUIT, target: opponentLeft); }
@@ -680,7 +680,7 @@ SINGLE_BATTLE_TEST("Pursuit doesn't trigger a switching mon's Eject Button")
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); }
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -734,9 +734,9 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't cause Pursuit to increase its power or pr
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Defense(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Defense(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Attack(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Defense(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Defense(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Attack(100); }
     } WHEN {
         if (batonPass)
             TURN { MOVE(player, MOVE_BATON_PASS); MOVE(opponent, MOVE_PURSUIT); SEND_OUT(player, 1); }
@@ -745,7 +745,7 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't cause Pursuit to increase its power or pr
     } SCENE {
         if (batonPass) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-            SEND_IN_MESSAGE("Wobbuffet");
+            SEND_IN_MESSAGE("Moonkey");
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         }

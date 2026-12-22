@@ -4,8 +4,8 @@
 SINGLE_BATTLE_TEST("Rage sets the Rage volatile status on the user")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); }
     } SCENE {
@@ -16,55 +16,55 @@ SINGLE_BATTLE_TEST("Rage sets the Rage volatile status on the user")
 SINGLE_BATTLE_TEST("Rage's volatile causes Attack to rise by 1 when hit by a damaging move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rage volatile is cleared when using a different move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_TACKLE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        NOT MESSAGE("Wobbuffet's rage is building!");
+        NOT MESSAGE("Moonkey's rage is building!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rage does not build Attack from status moves")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_GROWL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GROWL, opponent);
-        NOT MESSAGE("Wobbuffet's rage is building!");
+        NOT MESSAGE("Moonkey's rage is building!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rage builds Attack multiple times when hit multiple times")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
@@ -72,39 +72,39 @@ SINGLE_BATTLE_TEST("Rage builds Attack multiple times when hit multiple times")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rage volatile persists when using Rage again")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
+        MESSAGE("Moonkey's rage is building!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rage does not build Attack when user's Attack is at max stage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_BELLY_DRUM); }
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
@@ -112,7 +112,7 @@ SINGLE_BATTLE_TEST("Rage does not build Attack when user's Attack is at max stag
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BELLY_DRUM, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        NOT MESSAGE("Wobbuffet's rage is building!");
+        NOT MESSAGE("Moonkey's rage is building!");
     }
 }
 
@@ -123,19 +123,19 @@ SINGLE_BATTLE_TEST("Rage volatile behavior on Protect depends on generation")
     PARAMETRIZE { config = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_RAGE_BUILDS, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_RAGE); }
         TURN { MOVE(opponent, MOVE_TACKLE); MOVE(player, MOVE_RAGE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         if (config == GEN_3) {
-            MESSAGE("Wobbuffet's rage is building!");
+            MESSAGE("Moonkey's rage is building!");
         } else {
-            NOT MESSAGE("Wobbuffet's rage is building!");
+            NOT MESSAGE("Moonkey's rage is building!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
     }
@@ -148,21 +148,21 @@ SINGLE_BATTLE_TEST("Rage volatile behavior on miss depends on generation")
     PARAMETRIZE { config = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_RAGE_BUILDS, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); Item(ITEM_BRIGHTPOWDER); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Item(ITEM_BRIGHTPOWDER); }
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_RAGE, hit: FALSE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
-        MESSAGE("Wobbuffet's rage is building!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("Moonkey's rage is building!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         if (config == GEN_3) {
-            MESSAGE("Wobbuffet's rage is building!");
+            MESSAGE("Moonkey's rage is building!");
         } else {
-            NOT MESSAGE("Wobbuffet's rage is building!");
+            NOT MESSAGE("Moonkey's rage is building!");
         }
     }
 }

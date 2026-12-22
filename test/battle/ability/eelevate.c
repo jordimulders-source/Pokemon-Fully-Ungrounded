@@ -6,7 +6,7 @@ SINGLE_BATTLE_TEST("Eelevate activates when targeted by ground type moves")
     GIVEN {
         ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
         PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
     } SCENE {
@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Eelevate does not activate if protected")
     GIVEN {
         ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
         PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
     } SCENE {
@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Eelevate does not activate on status moves")
         ASSUME(GetMoveType(MOVE_SAND_ATTACK) == TYPE_GROUND);
         ASSUME(GetMoveCategory(MOVE_SAND_ATTACK) == DAMAGE_CATEGORY_STATUS);
         PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SAND_ATTACK); }
     } SCENE {
@@ -66,9 +66,9 @@ DOUBLE_BATTLE_TEST("Eelevate does not cause single remaining target to take high
     s16 damage[3];
     GIVEN {
         PLAYER(SPECIES_REGIROCK)  { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
         OPPONENT(SPECIES_EELEKTROSS_MEGA) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN { MOVE(playerRight, MOVE_CELEBRATE); MOVE(playerLeft, MOVE_EARTHQUAKE); }
         TURN { MOVE(playerRight, MOVE_MEMENTO, target:opponentLeft); MOVE(playerLeft, MOVE_EARTHQUAKE); }
@@ -121,8 +121,8 @@ SINGLE_BATTLE_TEST("Eelevate boosts the most proficient stat when knocking out a
     PARAMETRIZE { stats[4] = 255; }
     GIVEN {
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(stats[0]); Defense(stats[1]); SpAttack(stats[2]); SpDefense(stats[3]); Speed(stats[4]); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -158,7 +158,7 @@ SINGLE_BATTLE_TEST("Eelevate doesn't trigger if user is fainted")
         PLAYER(SPECIES_WHIMSICOTT) { HP(1); Ability(ABILITY_PRANKSTER); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DESTINY_BOND); MOVE(opponent, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -166,7 +166,7 @@ SINGLE_BATTLE_TEST("Eelevate doesn't trigger if user is fainted")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         NOT ABILITY_POPUP(opponent, ABILITY_EELEVATE);
         SEND_IN_MESSAGE("Wynaut");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
     }
 }
 
@@ -180,8 +180,8 @@ SINGLE_BATTLE_TEST("Eelevate prioritizes stats in the case of a tie in the follo
     PARAMETRIZE { stats[4] = 255; stats[3] = 255; }
     GIVEN {
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(stats[0]); Defense(stats[1]); SpAttack(stats[2]); SpDefense(stats[3]); Speed(stats[4]); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -211,8 +211,8 @@ SINGLE_BATTLE_TEST("Eelevate considers Power Split")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_POWER_SPLIT) == EFFECT_POWER_SPLIT);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(200); Defense(30); SpAttack(50); SpDefense(30); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Attack(10); SpAttack(250); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Attack(10); SpAttack(250); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POWER_SPLIT); }
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -231,8 +231,8 @@ SINGLE_BATTLE_TEST("Eelevate considers Guard Split")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_GUARD_SPLIT) == EFFECT_GUARD_SPLIT);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(80); Defense(20); SpAttack(70); SpDefense(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Defense(200); SpDefense(30); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Defense(200); SpDefense(30); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GUARD_SPLIT); }
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -251,8 +251,8 @@ SINGLE_BATTLE_TEST("Eelevate considers Power Trick")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_POWER_TRICK) == EFFECT_POWER_TRICK);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(40); Defense(200); SpAttack(60); SpDefense(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POWER_TRICK); }
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -272,8 +272,8 @@ SINGLE_BATTLE_TEST("Eelevate considers Wonder Room")
         ASSUME(GetMoveEffect(MOVE_WONDER_ROOM) == EFFECT_WONDER_ROOM);
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(100); Defense(50); SpAttack(70); SpDefense(200); Speed(120); Moves(MOVE_SPLASH, MOVE_EXTREME_SPEED); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(200); Moves(MOVE_WONDER_ROOM, MOVE_SPLASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(30); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(200); Moves(MOVE_WONDER_ROOM, MOVE_SPLASH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(30); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_WONDER_ROOM); MOVE(player, MOVE_SPLASH); }
         TURN { MOVE(player, MOVE_EXTREME_SPEED); MOVE(opponent, MOVE_SPLASH); SEND_OUT(opponent, 1); }
@@ -293,8 +293,8 @@ SINGLE_BATTLE_TEST("Eelevate considers Speed Swap")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPEED_SWAP) == EFFECT_SPEED_SWAP);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(60); Defense(60); SpAttack(70); SpDefense(60); Speed(30); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(200); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_SPEED_SWAP); }
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -314,8 +314,8 @@ SINGLE_BATTLE_TEST("Eelevate doesn't consider stat stages")
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Attack(100); Defense(60); SpAttack(150); SpDefense(60); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); }
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -334,8 +334,8 @@ SINGLE_BATTLE_TEST("Eelevate doesn't consider held items")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHOICE_BAND].holdEffect == HOLD_EFFECT_CHOICE_BAND);
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Item(ITEM_CHOICE_BAND); Attack(120); Defense(60); SpAttack(150); SpDefense(60); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -351,8 +351,8 @@ SINGLE_BATTLE_TEST("Eelevate doesn't consider status condition reductions")
 {
     GIVEN {
         PLAYER(SPECIES_EELEKTROSS_MEGA) { Ability(ABILITY_EELEVATE); Status1(STATUS1_BURN); Attack(150); Defense(60); SpAttack(100); SpDefense(60); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {

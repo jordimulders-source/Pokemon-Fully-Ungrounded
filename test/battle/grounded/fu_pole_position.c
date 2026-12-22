@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Pole Position goes before other priority attacks and trigger
     PARAMETRIZE { move = MOVE_EXTREME_SPEED; }
     GIVEN {
         PLAYER(SPECIES_CAPYKART) { Ability(ABILITY_FULL_THROTTLE); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLE_POSITION); MOVE(opponent, move); }
     } SCENE {

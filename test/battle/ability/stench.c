@@ -7,11 +7,11 @@ SINGLE_BATTLE_TEST("Stench has a 10% chance to flinch")
     GIVEN {
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }
 
@@ -23,11 +23,11 @@ SINGLE_BATTLE_TEST("Stench does not stack with King's Rock")
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
 
         PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); Item(ITEM_KINGS_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }
 
@@ -36,10 +36,10 @@ DOUBLE_BATTLE_TEST("Stench only triggers if target takes damage")
     GIVEN {
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_FAKE_OUT, target: opponentLeft);
@@ -60,10 +60,10 @@ DOUBLE_BATTLE_TEST("Stench doesn't trigger if partner uses a move")
     GIVEN {
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); }
         OPPONENT(SPECIES_GRIMER) { Speed(100); Ability(ABILITY_STENCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_FAKE_OUT, target: opponentLeft);
@@ -100,14 +100,14 @@ SINGLE_BATTLE_TEST("Stench is blocked by Covert Cloak")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_COVERT_CLOAK].holdEffect == HOLD_EFFECT_COVERT_CLOAK);
         PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_STENCH, TRUE)); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         NONE_OF {
-            MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+            MESSAGE("The opposing Moonkey flinched and couldn't move!");
         }
     }
 }

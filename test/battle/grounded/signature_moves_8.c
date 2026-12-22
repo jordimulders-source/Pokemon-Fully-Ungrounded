@@ -3,7 +3,7 @@
 #include "text.h"
 
 // Project Grounded: achtste ronde signature moves (Accelgor, Pyukumuku, Hitmonchan, Beheeyem/Orbeetle).
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves round 8 have the agreed data")
 {
@@ -42,8 +42,8 @@ SINGLE_BATTLE_TEST("Kusarigama doubles in power against a switch, not against a 
     PARAMETRIZE { type = 2; }
     GIVEN {
         PLAYER(SPECIES_ACCELGOR) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         if (type == 0)
             TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_KUSARIGAMA, criticalHit: FALSE); }
@@ -69,7 +69,7 @@ SINGLE_BATTLE_TEST("Innard Punch deals twice the damage the user took this turn"
     PARAMETRIZE { move = MOVE_WATER_GUN; }
     GIVEN {
         PLAYER(SPECIES_PYUKUMUKU) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); HP(400); MaxHP(400); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_INNARD_PUNCH); }
     } SCENE {
@@ -88,7 +88,7 @@ SINGLE_BATTLE_TEST("Innard Punch adds up multiple hits taken this turn")
     GIVEN {
         ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_KICK) == 2);
         PLAYER(SPECIES_PYUKUMUKU) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); HP(400); MaxHP(400); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_DOUBLE_KICK); MOVE(player, MOVE_INNARD_PUNCH); }
     } SCENE {
@@ -111,7 +111,7 @@ SINGLE_BATTLE_TEST("Innard Punch is a normal 50 power hit when the user was not 
     GIVEN {
         ASSUME(GetMovePower(MOVE_MACH_PUNCH) == 40);
         PLAYER(SPECIES_PYUKUMUKU);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, move, criticalHit: FALSE); }
     } SCENE {
@@ -128,7 +128,7 @@ SINGLE_BATTLE_TEST("Combination hits 20, 20 and a critical 60")
     s16 firstHit, secondHit, thirdHit;
     GIVEN {
         PLAYER(SPECIES_HITMONTOP);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_COMBINATION); }
     } SCENE {
@@ -155,7 +155,7 @@ SINGLE_BATTLE_TEST("Spinning Backfist ignores the target's Defense boosts", s16 
     PARAMETRIZE { move = MOVE_IRON_DEFENSE; }
     GIVEN {
         PLAYER(SPECIES_HITMONTOP) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_SPINNING_BACKFIST, criticalHit: FALSE); }
     } SCENE {
@@ -170,13 +170,13 @@ SINGLE_BATTLE_TEST("Spinning Backfist hits through a Substitute")
 {
     GIVEN {
         PLAYER(SPECIES_HITMONTOP) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SPINNING_BACKFIST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPINNING_BACKFIST, player);
-        NOT MESSAGE("The substitute took damage for the opposing Wobbuffet!");
+        NOT MESSAGE("The substitute took damage for the opposing Moonkey!");
         HP_BAR(opponent);
     }
 }
@@ -186,7 +186,7 @@ SINGLE_BATTLE_TEST("Abduction moves last normally and drags out a replacement")
 {
     GIVEN {
         PLAYER(SPECIES_BEHEEYEM) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_BULBASAUR) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_ABDUCTION); MOVE(opponent, MOVE_CELEBRATE); }
@@ -201,7 +201,7 @@ SINGLE_BATTLE_TEST("Abduction has priority 0 in Trick Room, so a slow user moves
 {
     GIVEN {
         PLAYER(SPECIES_BEHEEYEM) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
         OPPONENT(SPECIES_BULBASAUR) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK_ROOM); MOVE(opponent, MOVE_CELEBRATE); }

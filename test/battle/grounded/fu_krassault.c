@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Artillery boosts ballistic moves by 30% only", s16 damage)
     PARAMETRIZE { move = MOVE_DOUBLE_BARREL; ability = ABILITY_BALL_FETCH; }
     GIVEN {
         PLAYER(SPECIES_KRASSAULT) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Double Barrel strikes twice")
 {
     GIVEN {
         PLAYER(SPECIES_KRASSAULT);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(player, MOVE_DOUBLE_BARREL); }
     } SCENE {

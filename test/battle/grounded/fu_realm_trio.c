@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Upper Realm stops foes from raising their stats, but not fro
 {
     GIVEN {
         PLAYER(SPECIES_KUNTURAY) { Ability(ABILITY_UPPER_REALM); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SWORDS_DANCE); }
         TURN { MOVE(opponent, MOVE_SHELL_SMASH); }
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Upper Realm does not stop the user, and Belly Drum costs its
 {
     GIVEN {
         PLAYER(SPECIES_KUNTURAY) { Ability(ABILITY_UPPER_REALM); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); MOVE(opponent, MOVE_BELLY_DRUM); }
     } THEN {
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Living Realm turns super effective hits into neutral ones an
 
     GIVEN {
         PLAYER(SPECIES_PUMAKAY) { Ability(ABILITY_LIVING_REALM); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_X_SCISSOR, criticalHit: FALSE); }
         TURN { MOVE(opponent, MOVE_SURF, criticalHit: FALSE); }
@@ -82,7 +82,7 @@ DOUBLE_BATTLE_TEST("Living Realm also covers its partner, Mold Breaker ignores i
         PLAYER(SPECIES_PUMAKAY) { Ability(ABILITY_LIVING_REALM); }
         PLAYER(SPECIES_CHARIZARD) { HP(400); MaxHP(400); }
         OPPONENT(SPECIES_PINSIR) { Ability(moldBreaker ? ABILITY_MOLD_BREAKER : ABILITY_HYPER_CUTTER); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ROCK_THROW, target: playerRight); }
     } SCENE {
@@ -102,7 +102,7 @@ SINGLE_BATTLE_TEST("Lower Realm stops healing moves of its foes, not its own")
 {
     GIVEN {
         PLAYER(SPECIES_YAKURAY) { Ability(ABILITY_LOWER_REALM); HP(50); MaxHP(400); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(50); MaxHP(400); }
+        OPPONENT(SPECIES_MOONKEY) { HP(50); MaxHP(400); }
     } WHEN {
         TURN { MOVE(player, MOVE_RECOVER); MOVE(opponent, MOVE_RECOVER); }
         TURN { MOVE(opponent, MOVE_REST); }
@@ -121,7 +121,7 @@ SINGLE_BATTLE_TEST("Lower Realm: draining moves deal damage without healing, ite
 {
     GIVEN {
         PLAYER(SPECIES_YAKURAY) { Ability(ABILITY_LOWER_REALM); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(150); MaxHP(400); Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { HP(150); MaxHP(400); Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_GIGA_DRAIN); }
     } SCENE {

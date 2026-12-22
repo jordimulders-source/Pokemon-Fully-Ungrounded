@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Weakness berries decrease the base power of moves by half", 
             ASSUME(GetItemHoldEffect(item) == HOLD_EFFECT_RESIST_BERRY);
             ASSUME(GetItemHoldEffectParam(item) == type);
         }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(defender) { Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Weakness berries do not activate unless a move is super effe
         }
         else if (TYPE_FAIRY == type)
         {
-            PARAMETRIZE { type = sMoveItemTable[j][0]; move = sMoveItemTable[j][1]; item = sMoveItemTable[j][2]; defender = SPECIES_WOBBUFFET; }
+            PARAMETRIZE { type = sMoveItemTable[j][0]; move = sMoveItemTable[j][1]; item = sMoveItemTable[j][2]; defender = SPECIES_MOONKEY; }
         }
         else
         {
@@ -93,7 +93,7 @@ SINGLE_BATTLE_TEST("Weakness berries do not activate unless a move is super effe
                 gTypeEffectivenessTable[type][GetSpeciesType(defender, 1)]) <= UQ_4_12(1.0));
         ASSUME(GetItemHoldEffect(item) == HOLD_EFFECT_RESIST_BERRY);
         ASSUME(GetItemHoldEffectParam(item) == type);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(defender) { Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -114,14 +114,14 @@ SINGLE_BATTLE_TEST("Weakness berries do not decrease the power of Struggle", s16
             ASSUME(GetItemHoldEffect(item) == HOLD_EFFECT_RESIST_BERRY);
             ASSUME(GetItemHoldEffectParam(item) == TYPE_NORMAL);
         }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-            MESSAGE("The Chilan Berry weakened the damage to the opposing Wobbuffet!");
+            MESSAGE("The Chilan Berry weakened the damage to the opposing Moonkey!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
@@ -136,7 +136,7 @@ SINGLE_BATTLE_TEST("Weakness berries do not activate if Disguise blocks the dama
         ASSUME(GetItemHoldEffect(ITEM_BABIRI_BERRY) == HOLD_EFFECT_RESIST_BERRY);
         ASSUME(GetItemHoldEffectParam(ITEM_BABIRI_BERRY) == TYPE_STEEL);
         ASSUME(GetMoveType(MOVE_METAL_CLAW) == TYPE_STEEL);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MIMIKYU) { Item(ITEM_BABIRI_BERRY); Ability(ABILITY_DISGUISE); }
     } WHEN {
         TURN { MOVE(player, MOVE_METAL_CLAW); }

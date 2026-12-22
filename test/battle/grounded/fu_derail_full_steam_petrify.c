@@ -8,8 +8,8 @@ SINGLE_BATTLE_TEST("Derail deals 33% recoil damage to the user")
     s16 damage, recoil;
     GIVEN {
         ASSUME(GetMoveType(MOVE_DERAIL) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DERAIL); }
     } SCENE {
@@ -30,8 +30,8 @@ SINGLE_BATTLE_TEST("Full Steam's power depends on how much faster the user is", 
     PARAMETRIZE { speed = 300; } // 120
     PARAMETRIZE { speed = 400; } // 150
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(speed); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(speed); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_FULL_STEAM); }
     } SCENE {
@@ -49,8 +49,8 @@ SINGLE_BATTLE_TEST("Petrify has a 30% chance to paralyze")
 {
     PASSES_RANDOMLY(30, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PETRIFY); }
     } SCENE {

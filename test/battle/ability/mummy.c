@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Mummy/Lingering Aroma replace the attacker's ability on cont
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_AQUA_JET));
         ASSUME(!MoveMakesContact(MOVE_WATER_GUN));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -22,16 +22,16 @@ SINGLE_BATTLE_TEST("Mummy/Lingering Aroma replace the attacker's ability on cont
         if (MoveMakesContact(move)) {
             ABILITY_POPUP(opponent, ability);
             if (ability == ABILITY_MUMMY)
-                MESSAGE("Wobbuffet acquired Mummy!");
+                MESSAGE("Moonkey acquired Mummy!");
             else
-                MESSAGE("Wobbuffet acquired Lingering Aroma!");
+                MESSAGE("Moonkey acquired Lingering Aroma!");
         } else {
             NONE_OF {
                 ABILITY_POPUP(opponent, ability);
                 if (ability == ABILITY_MUMMY)
-                    MESSAGE("Wobbuffet acquired Mummy!");
+                    MESSAGE("Moonkey acquired Mummy!");
                 else
-                    MESSAGE("Wobbuffet acquired Lingering Aroma!");
+                    MESSAGE("Moonkey acquired Lingering Aroma!");
             }
         }
     }

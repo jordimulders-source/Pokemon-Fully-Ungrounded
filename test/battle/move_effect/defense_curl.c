@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Defense Curl raises Defense by 1 stage", s16 damage)
     PARAMETRIZE { raiseDefense = TRUE; }
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (raiseDefense) TURN { MOVE(player, MOVE_DEFENSE_CURL); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }
@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Defense Curl raises Defense by 1 stage", s16 damage)
         if (raiseDefense) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFENSE_CURL, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Wobbuffet's Defense rose!");
+            MESSAGE("Moonkey's Defense rose!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
@@ -41,9 +41,9 @@ SINGLE_BATTLE_TEST("Defense Curl doubles the power of Rollout even if stat could
     PARAMETRIZE { acidArmor = FALSE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (acidArmor) {
             TURN { MOVE(player, MOVE_ACID_ARMOR); }
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Defense Curl doubles the power of Rollout", s16 damage)
     PARAMETRIZE { defenseCurl = TRUE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (defenseCurl)
             TURN { MOVE(player, MOVE_DEFENSE_CURL); }
@@ -104,8 +104,8 @@ SINGLE_BATTLE_TEST("Defense Curl doubles the power of Ice Ball", s16 damage)
     PARAMETRIZE { defenseCurl = TRUE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (defenseCurl)
             TURN { MOVE(player, MOVE_DEFENSE_CURL); }
@@ -128,8 +128,8 @@ SINGLE_BATTLE_TEST("Defense Curl's effect cannot be stacked", s16 damage)
     PARAMETRIZE { uses = 2; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DEFENSE_CURL); }
         if (uses == 2)
@@ -154,9 +154,9 @@ SINGLE_BATTLE_TEST("Defense Curl's effect is removed when switching out", s16 da
     PARAMETRIZE { switchOut = TRUE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DEFENSE_CURL); }
         if (switchOut) {
@@ -182,9 +182,9 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't pass Defense Curl's effect", s16 damage)
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (defenseCurl)
             TURN { MOVE(player, MOVE_DEFENSE_CURL); }

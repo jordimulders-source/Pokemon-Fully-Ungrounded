@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased by 50 if the user takes da
     s16 timesGotHit[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         for (turns = 0; turns < 2; turns++) {
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased by each multi hit")
 
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_BULLET_SEED));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         for (turns = 0; turns < 2; turns++) {
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not increased by a confusion hit")
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE_FIST); MOVE(opponent, MOVE_CONFUSE_RAY); }
@@ -73,7 +73,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not increased by a confusion hit")
         HP_BAR(opponent, captureDamage: &timesGotHit[0]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, player);
-        MESSAGE("Wobbuffet became confused!");
+        MESSAGE("Moonkey became confused!");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, player);
         MESSAGE("It hurt itself in its confusion!");
         HP_BAR(player);
@@ -90,10 +90,10 @@ DOUBLE_BATTLE_TEST("Rage Fist maximum base power is 350")
     s16 timesGotHit[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_REGIROCK);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         for (turns = 1; turns <= 3; turns++) {
             TURN {
@@ -134,8 +134,8 @@ SINGLE_BATTLE_TEST("Rage Fist hit counter does not wrap after 32 hits")
         ASSUME(GetMoveEffect(MOVE_POPULATION_BOMB) == EFFECT_POPULATION_BOMB);
         ASSUME(GetMoveStrikeCount(MOVE_POPULATION_BOMB) == 10);
         ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_HIT) == 2);
-        PLAYER(SPECIES_WOBBUFFET) { HP(9999); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(9999); }
+        PLAYER(SPECIES_MOONKEY) { HP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(9999); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_POPULATION_BOMB); }
         TURN { MOVE(player, MOVE_RAGE_FIST); }
@@ -164,7 +164,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not increased if a substitute was hi
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
         ASSUME(GetMoveCategory(MOVE_CRUNCH) == DAMAGE_CATEGORY_PHYSICAL); // Substitute doesn't fade otherwise
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE_FIST); }
@@ -175,8 +175,8 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not increased if a substitute was hi
         HP_BAR(opponent, captureDamage: &timesGotHit[0]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUNCH, opponent);
-        MESSAGE("The substitute took damage for Wobbuffet!");
-        MESSAGE("Wobbuffet's substitute faded!");
+        MESSAGE("The substitute took damage for Moonkey!");
+        MESSAGE("Moonkey's substitute faded!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE_FIST, player);
         HP_BAR(opponent, captureDamage: &timesGotHit[1]);
     } THEN {
@@ -190,7 +190,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not lost if user switches out (Gen9)
 
     GIVEN {
         WITH_CONFIG(B_RAGE_FIST, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
@@ -201,7 +201,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is not lost if user switches out (Gen9)
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE_FIST, player);
         HP_BAR(opponent, captureDamage: &timesGotHit[0]);
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         SWITCH_OUT_MESSAGE("Wynaut");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE_FIST, player);
@@ -217,7 +217,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is lost if user switches out (Champions
 
     GIVEN {
         WITH_CONFIG(B_RAGE_FIST, GEN_CHAMPIONS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
@@ -228,7 +228,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is lost if user switches out (Champions
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE_FIST, player);
         HP_BAR(opponent, captureDamage: &timesGotHit[0]);
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         SWITCH_OUT_MESSAGE("Wynaut");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAGE_FIST, player);
@@ -245,7 +245,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased by 50 even if a damaging m
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         for (turns = 0; turns < 2; turns++) {
@@ -270,7 +270,7 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased by 50 even if a damaging m
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
         ASSUME(GetMoveEffect(MOVE_ENDURE) == EFFECT_ENDURE);
-        PLAYER(SPECIES_WOBBUFFET) { HP(2); }
+        PLAYER(SPECIES_MOONKEY) { HP(2); }
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE_FIST); MOVE(opponent, MOVE_FALSE_SWIPE); }
@@ -421,8 +421,8 @@ SINGLE_BATTLE_TEST("Rage Fist doesn't get increased power if Substitute is hit")
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_RAGE_FIST); }
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SCRATCH); }
@@ -445,8 +445,8 @@ SINGLE_BATTLE_TEST("Rage Fist counter will be updated correctly after absorb mov
 
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_GIGA_DRAIN, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RAGE_FIST); MOVE(opponent, MOVE_GIGA_DRAIN); }
         TURN { MOVE(player, MOVE_RAGE_FIST); }

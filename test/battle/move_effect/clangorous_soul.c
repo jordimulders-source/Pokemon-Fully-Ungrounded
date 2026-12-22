@@ -5,8 +5,8 @@ SINGLE_BATTLE_TEST("Clangorous Soul cuts the user's HP by 1/3")
 {
     s16 dmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CLANGOROUS_SOUL); }
     } SCENE {
@@ -21,8 +21,8 @@ SINGLE_BATTLE_TEST("Clangorous Soul cuts the user's HP by 1/3")
 SINGLE_BATTLE_TEST("Clangorous Soul raises the user's Atk, Def, Sp. Atk. Sp. Def and Speed by 1 stage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CLANGOROUS_SOUL); }
     } SCENE {
@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("Clangorous Soul raises the user's Atk, Def, Sp. Atk. Sp. Def
 SINGLE_BATTLE_TEST("Clangorous Soul fails if the user's HP is less or equal than 1/3")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CLANGOROUS_SOUL); }
     } SCENE {
@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Clangorous Soul fails if Attack, Defense, Sp. Attack, Sp. De
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CLANGOROUS_SOUL) == EFFECT_CLANGOROUS_SOUL);
         PLAYER(SPECIES_BIBAREL) { Ability(ABILITY_SIMPLE); HP(300); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         for (u32 j = 0; j < 3; j++)
         {

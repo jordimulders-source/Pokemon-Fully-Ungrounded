@@ -19,8 +19,8 @@ SINGLE_BATTLE_TEST("Storm Front deals damage and then starts rain, also after a 
     PARAMETRIZE { hp = 1; }
     GIVEN {
         PLAYER(SPECIES_ALTARIA_REGIONAL) { Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(hp); MaxHP(400); Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { HP(hp); MaxHP(400); Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         if (hp == 1)
             TURN { MOVE(player, MOVE_STORM_FRONT); SEND_OUT(opponent, 1); }

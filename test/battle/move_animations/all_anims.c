@@ -48,12 +48,12 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
     else if (effect == EFFECT_PLACEHOLDER) // Ignore placeholder *pMoves
     {
         *pMove = MOVE_POUND;
-        *pSpecies = SPECIES_WOBBUFFET;
+        *pSpecies = SPECIES_MOONKEY;
     }
     else // Everything else
     {
         *pMove = j;
-        *pSpecies = SPECIES_WOBBUFFET;
+        *pSpecies = SPECIES_MOONKEY;
     }
 }
 
@@ -677,22 +677,22 @@ SINGLE_BATTLE_TEST("Move Animations don't leak when used - Singles (player to op
         PLAYER(species) {
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
-            if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+            if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
             if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
             if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             if (friendship) Friendship(friendship);
             if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
         }
-        PLAYER(SPECIES_WOBBUFFET)   {
+        PLAYER(SPECIES_MOONKEY)   {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         WhenSingles(move, player, opponent, variation);
     } SCENE {
@@ -728,22 +728,22 @@ SINGLE_BATTLE_TEST("Move Animations don't leak when used - Singles (opponent to 
         OPPONENT(species) {
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
-            if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+            if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
             if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
             if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             if (friendship) Friendship(friendship);
             if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
         }
-        OPPONENT(SPECIES_WOBBUFFET)   {
+        OPPONENT(SPECIES_MOONKEY)   {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         WhenSingles(move, opponent, player, variation);
     } SCENE {
@@ -784,7 +784,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -796,28 +796,28 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight)
             {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -858,7 +858,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentLeft
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -869,30 +869,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentLeft
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -933,7 +933,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -944,30 +944,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1008,7 +1008,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -1019,30 +1019,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1083,7 +1083,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -1094,30 +1094,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1158,7 +1158,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentLeft
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -1169,30 +1169,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentLeft
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1233,7 +1233,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -1244,30 +1244,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1308,7 +1308,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -1319,30 +1319,30 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -1377,7 +1377,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
@@ -1385,28 +1385,28 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerLeft t
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2);
     } SCENE {
@@ -1439,7 +1439,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
@@ -1447,28 +1447,28 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (playerRight 
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2);
     } SCENE {
@@ -1501,7 +1501,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentleft
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
@@ -1509,28 +1509,28 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentleft
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2);
     } SCENE {
@@ -1563,7 +1563,7 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
@@ -1571,28 +1571,28 @@ DOUBLE_BATTLE_TEST("Move Animations don't leak when used - Doubles (opponentRigh
         OPPONENT(species) {
             HP(9997); MaxHP(9999); Item(ITEM_ORAN_BERRY);
             if (attacker == opponentRight) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             }
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW) {
                 Item(ITEM_ORAN_BERRY);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2);
     } SCENE {
@@ -1628,22 +1628,22 @@ SINGLE_BATTLE_TEST("Move Animations occur before their stat change animations - 
         PLAYER(species) {
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
-            if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+            if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
             if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
             if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
             if (friendship) Friendship(friendship);
             if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
         }
-        PLAYER(SPECIES_WOBBUFFET)   {
+        PLAYER(SPECIES_MOONKEY)   {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         WhenSingles(move, player, opponent, variation);
     } SCENE {
@@ -1671,24 +1671,24 @@ SINGLE_BATTLE_TEST("Move Animations occur before their stat change animations - 
 #endif // T_SHOULD_RUN_MOVE_ANIM
 
 //  Z-Moves
-#define Z_MOVE_PARAMETERS PARAMETRIZE { zmove = MOVE_BREAKNECK_BLITZ; species = SPECIES_WOBBUFFET; move = MOVE_TACKLE; item = ITEM_NORMALIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_INFERNO_OVERDRIVE; species = SPECIES_WOBBUFFET; move = MOVE_EMBER; item = ITEM_FIRIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_HYDRO_VORTEX; species = SPECIES_WOBBUFFET; move = MOVE_BUBBLE; item = ITEM_WATERIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_GIGAVOLT_HAVOC; species = SPECIES_WOBBUFFET; move = MOVE_THUNDERBOLT; item = ITEM_ELECTRIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_BLOOM_DOOM; species = SPECIES_WOBBUFFET; move = MOVE_RAZOR_LEAF; item = ITEM_GRASSIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_SUBZERO_SLAMMER; species = SPECIES_WOBBUFFET; move = MOVE_ICE_BEAM; item = ITEM_ICIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_ALL_OUT_PUMMELING; species = SPECIES_WOBBUFFET; move = MOVE_KARATE_CHOP; item = ITEM_FIGHTINIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_ACID_DOWNPOUR; species = SPECIES_WOBBUFFET; move = MOVE_SLUDGE_BOMB; item = ITEM_POISONIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_TECTONIC_RAGE; species = SPECIES_WOBBUFFET; move = MOVE_MUD_SLAP; item = ITEM_GROUNDIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_SUPERSONIC_SKYSTRIKE; species = SPECIES_WOBBUFFET; move = MOVE_AERIAL_ACE; item = ITEM_FLYINIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_SHATTERED_PSYCHE; species = SPECIES_WOBBUFFET; move = MOVE_CONFUSION; item = ITEM_PSYCHIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_SAVAGE_SPIN_OUT; species = SPECIES_WOBBUFFET; move = MOVE_BUG_BUZZ; item = ITEM_BUGINIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_CONTINENTAL_CRUSH; species = SPECIES_WOBBUFFET; move = MOVE_ROCK_SLIDE; item = ITEM_ROCKIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_NEVER_ENDING_NIGHTMARE; species = SPECIES_WOBBUFFET; move = MOVE_SHADOW_BALL; item = ITEM_GHOSTIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_DEVASTATING_DRAKE; species = SPECIES_WOBBUFFET; move = MOVE_DRAGON_PULSE; item = ITEM_DRAGONIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_BLACK_HOLE_ECLIPSE; species = SPECIES_WOBBUFFET; move = MOVE_BITE; item = ITEM_DARKINIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_CORKSCREW_CRASH; species = SPECIES_WOBBUFFET; move = MOVE_METAL_CLAW; item = ITEM_STEELIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_TWINKLE_TACKLE; species = SPECIES_WOBBUFFET; move = MOVE_MOONBLAST; item = ITEM_FAIRIUM_Z; } \
+#define Z_MOVE_PARAMETERS PARAMETRIZE { zmove = MOVE_BREAKNECK_BLITZ; species = SPECIES_MOONKEY; move = MOVE_TACKLE; item = ITEM_NORMALIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_INFERNO_OVERDRIVE; species = SPECIES_MOONKEY; move = MOVE_EMBER; item = ITEM_FIRIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_HYDRO_VORTEX; species = SPECIES_MOONKEY; move = MOVE_BUBBLE; item = ITEM_WATERIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_GIGAVOLT_HAVOC; species = SPECIES_MOONKEY; move = MOVE_THUNDERBOLT; item = ITEM_ELECTRIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_BLOOM_DOOM; species = SPECIES_MOONKEY; move = MOVE_RAZOR_LEAF; item = ITEM_GRASSIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_SUBZERO_SLAMMER; species = SPECIES_MOONKEY; move = MOVE_ICE_BEAM; item = ITEM_ICIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_ALL_OUT_PUMMELING; species = SPECIES_MOONKEY; move = MOVE_KARATE_CHOP; item = ITEM_FIGHTINIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_ACID_DOWNPOUR; species = SPECIES_MOONKEY; move = MOVE_SLUDGE_BOMB; item = ITEM_POISONIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_TECTONIC_RAGE; species = SPECIES_MOONKEY; move = MOVE_MUD_SLAP; item = ITEM_GROUNDIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_SUPERSONIC_SKYSTRIKE; species = SPECIES_MOONKEY; move = MOVE_AERIAL_ACE; item = ITEM_FLYINIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_SHATTERED_PSYCHE; species = SPECIES_MOONKEY; move = MOVE_CONFUSION; item = ITEM_PSYCHIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_SAVAGE_SPIN_OUT; species = SPECIES_MOONKEY; move = MOVE_BUG_BUZZ; item = ITEM_BUGINIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_CONTINENTAL_CRUSH; species = SPECIES_MOONKEY; move = MOVE_ROCK_SLIDE; item = ITEM_ROCKIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_NEVER_ENDING_NIGHTMARE; species = SPECIES_MOONKEY; move = MOVE_SHADOW_BALL; item = ITEM_GHOSTIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_DEVASTATING_DRAKE; species = SPECIES_MOONKEY; move = MOVE_DRAGON_PULSE; item = ITEM_DRAGONIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_BLACK_HOLE_ECLIPSE; species = SPECIES_MOONKEY; move = MOVE_BITE; item = ITEM_DARKINIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_CORKSCREW_CRASH; species = SPECIES_MOONKEY; move = MOVE_METAL_CLAW; item = ITEM_STEELIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_TWINKLE_TACKLE; species = SPECIES_MOONKEY; move = MOVE_MOONBLAST; item = ITEM_FAIRIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_CATASTROPIKA; species = SPECIES_PIKACHU; move = MOVE_VOLT_TACKLE; item = ITEM_PIKANIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_EXTREME_EVOBOOST; species = SPECIES_EEVEE; move = MOVE_LAST_RESORT; item = ITEM_EEVIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_PULVERIZING_PANCAKE; species = SPECIES_SNORLAX; move = MOVE_GIGA_IMPACT; item = ITEM_SNORLIUM_Z; } \
@@ -1720,7 +1720,7 @@ SINGLE_BATTLE_TEST("Z-Moves don't leak when used - Singles (player to opponent)"
     Z_MOVE_PARAMETERS;
     GIVEN {
         PLAYER(species) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
         {
@@ -1751,7 +1751,7 @@ SINGLE_BATTLE_TEST("Z-Moves don't leak when used - Singles (opponent to player)"
     enum Item item;
     Z_MOVE_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(species) { Item(item); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
@@ -1785,7 +1785,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (playerLeft to oppone
     GIVEN {
         PLAYER(species) { Item(item); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
@@ -1819,7 +1819,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (playerLeft to oppone
     GIVEN {
         PLAYER(species) { Item(item); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
@@ -1853,7 +1853,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (playerRight to oppon
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(species) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
@@ -1887,7 +1887,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (playerRight to oppon
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(species) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
@@ -1919,7 +1919,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (opponentLeft to play
     enum Item item;
     Z_MOVE_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(species) { Item(item); }
         OPPONENT(SPECIES_WYNAUT);
@@ -1953,7 +1953,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (opponentLeft to play
     enum Item item;
     Z_MOVE_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(species) { Item(item); }
         OPPONENT(SPECIES_WYNAUT);
@@ -1987,7 +1987,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (opponentRight to pla
     enum Item item;
     Z_MOVE_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(species) { Item(item); }
@@ -2021,7 +2021,7 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (opponentRight to pla
     enum Item item;
     Z_MOVE_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(species) { Item(item); }
@@ -2052,25 +2052,25 @@ DOUBLE_BATTLE_TEST("Z-Moves don't leak when used - Doubles (opponentRight to pla
 //  Max Moves
 
 // Tera Blast and all type variants
-#define TERA_BLAST_PARAMETERS PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_NORMAL; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_FIGHTING; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_FLYING; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_POISON; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_GROUND; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_ROCK; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_BUG; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_GHOST; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_STEEL; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_WATER; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_FIRE; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_GRASS; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_ELECTRIC; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_PSYCHIC; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_ICE; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_DRAGON; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_DARK; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_FAIRY; } \
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_TERA_BLAST; type = TYPE_STELLAR; }
+#define TERA_BLAST_PARAMETERS PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_NORMAL; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_FIGHTING; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_FLYING; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_POISON; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_GROUND; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_ROCK; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_BUG; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_GHOST; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_STEEL; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_WATER; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_FIRE; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_GRASS; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_ELECTRIC; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_PSYCHIC; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_ICE; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_DRAGON; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_DARK; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_FAIRY; } \
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_TERA_BLAST; type = TYPE_STELLAR; }
 
 #if T_SHOULD_RUN_MOVE_ANIM
 
@@ -2083,7 +2083,7 @@ SINGLE_BATTLE_TEST("Tera Blast doesn't leak when used - Singles (player to oppon
     TERA_BLAST_PARAMETERS;
     GIVEN {
         PLAYER(species) { TeraType(type); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -2107,7 +2107,7 @@ SINGLE_BATTLE_TEST("Tera Blast doesn't leak when used - Singles (opponent to pla
     enum Type type;
     TERA_BLAST_PARAMETERS;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(species) { TeraType(type); }
     } WHEN {
         TURN { MOVE(opponent, move, gimmick: GIMMICK_TERA); }
@@ -2134,7 +2134,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (playerLeft to o
     GIVEN {
         PLAYER(species) { TeraType(type); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(playerLeft, move, gimmick: GIMMICK_TERA, target: opponentLeft); }
@@ -2161,7 +2161,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (playerLeft to o
     GIVEN {
         PLAYER(species) { TeraType(type); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(playerLeft, move, gimmick: GIMMICK_TERA, target: opponentRight); }
@@ -2188,7 +2188,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (playerRight to 
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(species) { TeraType(type); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(playerRight, move, gimmick: GIMMICK_TERA, target: opponentLeft); }
@@ -2215,7 +2215,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (playerRight to 
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(species) { TeraType(type); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(playerRight, move, gimmick: GIMMICK_TERA, target: opponentRight); }
@@ -2242,7 +2242,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (opponentLeft to
     GIVEN {
         PLAYER(species) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { TeraType(type); }
+        OPPONENT(SPECIES_MOONKEY) { TeraType(type); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, move, gimmick: GIMMICK_TERA, target: playerLeft); }
@@ -2269,7 +2269,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (opponentLeft to
     GIVEN {
         PLAYER(species) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { TeraType(type); }
+        OPPONENT(SPECIES_MOONKEY) { TeraType(type); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, move, gimmick: GIMMICK_TERA, target: playerRight); }
@@ -2296,7 +2296,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (opponentRight t
     GIVEN {
         PLAYER(species) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { TeraType(type); }
     } WHEN {
         TURN { MOVE(opponentRight, move, gimmick: GIMMICK_TERA, target: playerLeft); }
@@ -2323,7 +2323,7 @@ DOUBLE_BATTLE_TEST("Tera Blast doesn't leak when used - Doubles (opponentRight t
     GIVEN {
         PLAYER(species) { Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_FOCUS_SASH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { TeraType(type); }
     } WHEN {
         TURN { MOVE(opponentRight, move, gimmick: GIMMICK_TERA, target: playerRight); }
@@ -2376,7 +2376,7 @@ DOUBLE_BATTLE_TEST("Move Animations work 1")
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -2388,28 +2388,28 @@ DOUBLE_BATTLE_TEST("Move Animations work 1")
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight)
             {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -2451,7 +2451,7 @@ DOUBLE_BATTLE_TEST("Move Animations work 2")
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -2463,28 +2463,28 @@ DOUBLE_BATTLE_TEST("Move Animations work 2")
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight)
             {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -2526,7 +2526,7 @@ DOUBLE_BATTLE_TEST("Move Animations work 3")
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -2538,28 +2538,28 @@ DOUBLE_BATTLE_TEST("Move Animations work 3")
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight)
             {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -2601,7 +2601,7 @@ DOUBLE_BATTLE_TEST("Move Animations work 4")
             Level(GetParametrizedLevel(move, variation));
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerLeft) {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
@@ -2613,28 +2613,28 @@ DOUBLE_BATTLE_TEST("Move Animations work 4")
             HP(GetParametrizedHP(move, variation)); MaxHP(9999); Item(GetParametrizedItem(move, variation));
             if (attacker == playerRight)
             {
-                if (species == SPECIES_WOBBUFFET) Gender(MON_FEMALE);
+                if (species == SPECIES_MOONKEY) Gender(MON_FEMALE);
                 if (GetMoveEffect(move) == EFFECT_LAST_RESORT) Moves(move, MOVE_POUND);
                 if (species == SPECIES_KLINKLANG) Ability(ABILITY_PLUS);
                 if (friendship) Friendship(friendship);
                 if (GetParametrizedShinyness(move, variation)) Shiny(TRUE);
             }
         }
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Gender(MON_MALE); MaxHP(9999); Moves(MOVE_POUND, MOVE_CELEBRATE);
             HP(GetMoveEffect(move) == EFFECT_REVIVAL_BLESSING ? 0 : 9998);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             Gender(MON_MALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); Ability(ABILITY_TELEPATHY);
             if (GetMoveEffect(move) != EFFECT_BESTOW)
                 Item(ITEM_ORAN_BERRY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); HP(9998); MaxHP(9999); SpDefense(9999); Defense(9999); }
     } WHEN {
         DoublesWhen(move, attacker, target, ignore1, ignore2, variation);
     } SCENE {
@@ -2658,7 +2658,7 @@ SINGLE_BATTLE_TEST("Z-Moves animations work")
     GIVEN {
         DISABLE_SELECTABLE_PARAMETERS;
         PLAYER(species) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         if (species == SPECIES_NECROZMA_DAWN_WINGS)
         {
@@ -2690,7 +2690,7 @@ SINGLE_BATTLE_TEST("Tera Blast animations work")
     TERA_BLAST_PARAMETERS;
     GIVEN {
         PLAYER(species) { TeraType(type); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_TERA); }
     } SCENE {

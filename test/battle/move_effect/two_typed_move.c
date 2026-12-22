@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Sky Plate doesn't boost Flying Press' power", s16 damage)
         ASSUME(GetMoveArgType(MOVE_FLYING_PRESS) == TYPE_FLYING);
         ASSUME(gItemsInfo[ITEM_SKY_PLATE].holdEffect == HOLD_EFFECT_PLATE);
         ASSUME(gItemsInfo[ITEM_SKY_PLATE].secondaryId == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLYING_PRESS); }
     } SCENE {

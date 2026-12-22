@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Burn deals 1/8th damage (Gen2-6) or 1/16th (Gen1 and Gen7+) 
     PARAMETRIZE { config = GEN_6; value = 8; }
     GIVEN {
         WITH_CONFIG(B_BURN_DAMAGE, config);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         for (j = 0; j < 4; j++)
             TURN {}
@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("Burn reduces Attack by 50%", s16 damage)
     PARAMETRIZE { burned = TRUE; }
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET) { if (burned) Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { if (burned) Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -47,13 +47,13 @@ SINGLE_BATTLE_TEST("Burn reduces Attack by 50%", s16 damage)
 SINGLE_BATTLE_TEST("Will-O-Wisp burns target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WILL_O_WISP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WILL_O_WISP, player);
-        MESSAGE("The opposing Wobbuffet was burned!");
+        MESSAGE("The opposing Moonkey was burned!");
         STATUS_ICON(opponent, burn: TRUE);
     }
 }
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Will-O-Wisp burns target")
 SINGLE_BATTLE_TEST("Will-O-Wisp can't burn a fire type")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CHARMANDER);
     } WHEN {
         TURN { MOVE(player, MOVE_WILL_O_WISP); }

@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Rhythmic raises Speed by one stage after any sound move")
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         ASSUME(IsSoundMove(MOVE_GROWL));
         PLAYER(SPECIES_HITMONGROOVE) { Ability(ABILITY_RHYTHMIC); HP(999); MaxHP(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, move1); MOVE(opponent, move2); }
     } SCENE {
@@ -35,9 +35,9 @@ DOUBLE_BATTLE_TEST("Rhythmic activates once per spread sound move, for every bat
 {
     GIVEN {
         PLAYER(SPECIES_HITMONGROOVE) { Ability(ABILITY_RHYTHMIC); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_HITMONGROOVE) { Ability(ABILITY_RHYTHMIC); HP(999); MaxHP(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(playerRight, MOVE_HYPER_VOICE); }
     } THEN {
@@ -51,7 +51,7 @@ SINGLE_BATTLE_TEST("Rhythmic doesn't activate if the sound move can't be used")
 {
     GIVEN {
         PLAYER(SPECIES_HITMONGROOVE) { Ability(ABILITY_RHYTHMIC); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP_TURN(3)); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_HYPER_VOICE); }
     } THEN {

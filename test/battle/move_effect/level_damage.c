@@ -11,8 +11,8 @@ SINGLE_BATTLE_TEST("Level Damage: Seismic Toss deals damage based on user's leve
 {
     s16 dmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Level(50); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }
     } SCENE {
@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Level Damage: Night Shade is unaffected by type immunities (
 
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
-        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        PLAYER(SPECIES_MOONKEY) { Level(50); }
         OPPONENT(SPECIES_RATTATA);
     } WHEN {
         TURN { MOVE(player, MOVE_NIGHT_SHADE); }
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Level Damage: Seismic Toss is unaffected by type immunities 
 
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
-        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        PLAYER(SPECIES_MOONKEY) { Level(50); }
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }

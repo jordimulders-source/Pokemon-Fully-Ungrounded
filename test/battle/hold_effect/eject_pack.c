@@ -10,16 +10,16 @@ SINGLE_BATTLE_TEST("Eject Pack does not cause the new Pokémon to lose HP due to
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OVERHEAT); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OVERHEAT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+        MESSAGE("Moonkey is switched out with the Eject Pack!");
         SEND_IN_MESSAGE("Wynaut");
         NOT HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
@@ -29,8 +29,8 @@ SINGLE_BATTLE_TEST("Eject Pack does not cause the new Pokémon to lose HP due to
 SINGLE_BATTLE_TEST("Eject Pack does not activate if there are no Pokémon left to battle")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(0); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { HP(0); }
         OPPONENT(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
     } WHEN {
         TURN {}
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Eject Pack does not activate if there are no Pokémon left t
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+            MESSAGE("Moonkey is switched out with the Eject Pack!");
         }
     }
 }
@@ -47,9 +47,9 @@ SINGLE_BATTLE_TEST("Eject Pack is triggered by self-inflicting stat decreases")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET)  { Item(ITEM_EJECT_PACK); }
+        OPPONENT(SPECIES_MOONKEY)  { Item(ITEM_EJECT_PACK); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_OVERHEAT); SEND_OUT(player, 1); }
@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Eject Pack is triggered by self-inflicting stat decreases")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+        MESSAGE("Moonkey is switched out with the Eject Pack!");
         SEND_IN_MESSAGE("Wynaut");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }
@@ -68,9 +68,9 @@ SINGLE_BATTLE_TEST("Eject Pack switches the user out even if rooted by Ingrain")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_INGRAIN) == EFFECT_INGRAIN);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
         TURN { MOVE(player, MOVE_OVERHEAT); SEND_OUT(player, 1); }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Eject Pack switches the user out even if rooted by Ingrain")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OVERHEAT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+        MESSAGE("Moonkey is switched out with the Eject Pack!");
         SEND_IN_MESSAGE("Wynaut");
     }
 }
@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Eject Pack switches the user out even if rooted by Ingrain")
 SINGLE_BATTLE_TEST("Eject Pack will miss timing to switch out user if Emergency Exit was activated on target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_GOLISOPOD) { Ability(ABILITY_EMERGENCY_EXIT); MaxHP(263); HP(133); }
         OPPONENT(SPECIES_WYNAUT);
@@ -98,11 +98,11 @@ SINGLE_BATTLE_TEST("Eject Pack will miss timing to switch out user if Emergency 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+            MESSAGE("Moonkey is switched out with the Eject Pack!");
         }
         ABILITY_POPUP(opponent, ABILITY_EMERGENCY_EXIT);
     } THEN {
-        EXPECT(player->species == SPECIES_WOBBUFFET);
+        EXPECT(player->species == SPECIES_MOONKEY);
         EXPECT(opponent->species == SPECIES_WYNAUT);
     }
 }
@@ -110,33 +110,33 @@ SINGLE_BATTLE_TEST("Eject Pack will miss timing to switch out user if Emergency 
 SINGLE_BATTLE_TEST("Eject Pack activates once intimidate mon switches in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
     } WHEN {
         TURN { SWITCH(opponent, 1); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+        MESSAGE("Moonkey is switched out with the Eject Pack!");
     }
 }
 
 SINGLE_BATTLE_TEST("Eject Pack will not activate if Parting Shot user can switch out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PARTING_SHOT); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PARTING_SHOT, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+            MESSAGE("Moonkey is switched out with the Eject Pack!");
         }
     }
 }
@@ -144,12 +144,12 @@ SINGLE_BATTLE_TEST("Eject Pack will not activate if Parting Shot user can switch
 DOUBLE_BATTLE_TEST("Eject Pack will not trigger if the conditions are not met")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_BELDUM) { Ability(ABILITY_CLEAR_BODY); }
         PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
     } WHEN {
         TURN { SWITCH(opponentLeft, 2); SEND_OUT(playerLeft, 2); }
@@ -161,9 +161,9 @@ DOUBLE_BATTLE_TEST("Eject Pack will not trigger if the conditions are not met")
 SINGLE_BATTLE_TEST("Eject Pack will miss timing to switch out user if Eject Button was activated on target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); Item(ITEM_EJECT_BUTTON); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_OVERHEAT); SEND_OUT(opponent, 1); }
@@ -172,11 +172,11 @@ SINGLE_BATTLE_TEST("Eject Pack will miss timing to switch out user if Eject Butt
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet is switched out with the Eject Pack!");
+            MESSAGE("Moonkey is switched out with the Eject Pack!");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
     } THEN {
-        EXPECT(player->species == SPECIES_WOBBUFFET);
+        EXPECT(player->species == SPECIES_MOONKEY);
         EXPECT(opponent->species == SPECIES_WYNAUT);
     }
 }
@@ -194,11 +194,11 @@ DOUBLE_BATTLE_TEST("Eject Pack: Only the fastest Eject Pack will activate after 
     PARAMETRIZE { species = SPECIES_DIPPLIN; ability = ABILITY_SUPERSWEET_SYRUP; speed = 11; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(speed); Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_WYNAUT)  { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET)  { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY)  { Speed(5); }
         OPPONENT(species) { Speed(6); Ability(ability); }
     } WHEN {
         TURN {
@@ -234,11 +234,11 @@ DOUBLE_BATTLE_TEST("Eject Pack: Only the fastest Eject Pack will activate after 
     PARAMETRIZE { speed = 11; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(speed); Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_WYNAUT)  { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET)  { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY)  { Speed(5); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_BUBBLE);
@@ -269,11 +269,11 @@ DOUBLE_BATTLE_TEST("Eject Pack: Only the fastest Eject Pack will activate after 
     PARAMETRIZE { speed = 11; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(speed); Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_WYNAUT)  { HP(1); Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET)  { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY)  { Speed(5); }
         OPPONENT(SPECIES_EKANS) { Speed(6); Ability(ABILITY_INTIMIDATE); }
     } WHEN {
         TURN {
@@ -307,11 +307,11 @@ DOUBLE_BATTLE_TEST("Eject Pack: Only the fastest Eject Pack will activate after 
     PARAMETRIZE { speed = 11; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(speed); Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_WYNAUT)  { HP(1); Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET)  { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY)  { Speed(5); }
         OPPONENT(SPECIES_WYNAUT)  { Speed(4); }
         OPPONENT(SPECIES_EKANS) { Speed(6); Ability(ABILITY_INTIMIDATE); }
     } WHEN {
@@ -343,9 +343,9 @@ SINGLE_BATTLE_TEST("Eject Pack does not activate if mon is switched in due to Ej
 {
     GIVEN {
         PLAYER(SPECIES_DUGTRIO) { Ability(ABILITY_ARENA_TRAP); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(player, MOVE_BULLDOZE);
@@ -354,8 +354,8 @@ SINGLE_BATTLE_TEST("Eject Pack does not activate if mon is switched in due to Ej
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BULLDOZE, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("The opposing Moonkey is switched out with the Eject Button!");
+        MESSAGE("2 sent out Moonkey!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
     }
 }
@@ -364,11 +364,11 @@ DOUBLE_BATTLE_TEST("Eject Pack will trigger on the fastest mon at the end of the
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_SYRUP_BOMB, MOVE_EFFECT_SYRUP_BOMB) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_SYRUP_BOMB, target: playerLeft);
@@ -386,8 +386,8 @@ DOUBLE_BATTLE_TEST("Eject Pack will trigger on the fastest mon at the end of the
 SINGLE_BATTLE_TEST("Eject Pack will trigger after a Mega Evolution")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_PACK); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MANECTRIC) { Item(ITEM_MANECTITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); SEND_OUT(player, 1); }

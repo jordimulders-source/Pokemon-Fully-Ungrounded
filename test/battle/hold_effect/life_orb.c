@@ -9,30 +9,30 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Life Orb activates when users attack is succesful")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
         HP_BAR(opponent);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Moonkey lost some of its HP!");
     }
 }
 
 SINGLE_BATTLE_TEST("Life Orb activates if it hits a Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Moonkey lost some of its HP!");
     }
 }
 
@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using status move on a Substit
 {
     GIVEN {
         ASSUME(MoveIgnoresSubstitute(MOVE_GROWL));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_GROWL); }
     } SCENE {
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using status move on a Substit
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GROWL, player);
         NONE_OF {
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
     }
 }
@@ -57,15 +57,15 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using status move on a Substit
 SINGLE_BATTLE_TEST("Life Orb does not activate if using a status move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GROWL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GROWL, player);
         NONE_OF {
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
     }
 }
@@ -73,8 +73,8 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using a status move")
 SINGLE_BATTLE_TEST("Life Orb doesn't cause any HP loss if user is unable to attack")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); Status1(STATUS1_PARALYSIS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); Status1(STATUS1_PARALYSIS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POUND, WITH_RNG(RNG_PARALYSIS, TRUE)); }
     } SCENE {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Life Orb doesn't cause any HP loss if user is unable to atta
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
             HP_BAR(opponent);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
     }
 }
@@ -90,8 +90,8 @@ SINGLE_BATTLE_TEST("Life Orb doesn't cause any HP loss if user is unable to atta
 SINGLE_BATTLE_TEST("Life Orb does not activate if on a confusion hit")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); MOVE(player, MOVE_POUND, WITH_RNG(RNG_CONFUSION, TRUE)); }
     } SCENE {
@@ -101,7 +101,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if on a confusion hit")
             ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
             HP_BAR(opponent);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
     }
 }
@@ -110,7 +110,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if move was absorbed by target")
 {
     GIVEN {
         WITH_CONFIG(B_REDIRECT_ABILITY_IMMUNITY, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
         OPPONENT(SPECIES_RAICHU) { Ability(ABILITY_LIGHTNING_ROD); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHOCK_WAVE); }
@@ -119,7 +119,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if move was absorbed by target")
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SHOCK_WAVE, player);
             HP_BAR(opponent);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
     }
 }
@@ -127,22 +127,22 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if move was absorbed by target")
 SINGLE_BATTLE_TEST("Life Orb activates if move connected but no damage was dealt")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Moonkey lost some of its HP!");
     }
 }
 
 SINGLE_BATTLE_TEST("Life Orb does not activate on a charge turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLY); }
         TURN { SKIP_TURN(player); }
@@ -150,7 +150,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate on a charge turn")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLY, player);
         NONE_OF {
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Moonkey lost some of its HP!");
         }
         HP_BAR(opponent);
         HP_BAR(player); // Lief Orb
@@ -163,9 +163,9 @@ DOUBLE_BATTLE_TEST("Life Orb activates if damage was inflicted by a dancer move 
         ASSUME(IsDanceMove(MOVE_FIERY_DANCE));
         ASSUME(GetMoveEffect(MOVE_HEAL_BELL) == EFFECT_HEAL_BELL);
         PLAYER(SPECIES_ORICORIO) { Speed(200); Ability(ABILITY_DANCER); Item(ITEM_LIFE_ORB); Status1(STATUS1_SLEEP); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_WYNAUT) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_CELEBRATE);

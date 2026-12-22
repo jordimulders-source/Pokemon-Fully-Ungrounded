@@ -10,18 +10,18 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Baton Pass used after Memento works correctly")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_CATERPIE);
     } WHEN {
         TURN { MOVE(player, MOVE_MEMENTO); SEND_OUT(player, 1); MOVE(opponent, MOVE_BATON_PASS); SEND_OUT(opponent, 1); }
     } SCENE {
-        MESSAGE("Wobbuffet used Memento!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey used Memento!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("The opposing Wynaut used Baton Pass!");
         MESSAGE("2 sent out Caterpie!");
-        MESSAGE("Go! Wobbuffet!");
+        MESSAGE("Go! Moonkey!");
     }
 }
 

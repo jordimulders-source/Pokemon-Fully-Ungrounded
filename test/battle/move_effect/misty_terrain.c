@@ -4,7 +4,7 @@
 SINGLE_BATTLE_TEST("Misty Terrain protects grounded battlers from non-volatile status conditions")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CLAYDOL) { Ability(ABILITY_LEVITATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_MISTY_TERRAIN); MOVE(opponent, MOVE_TOXIC); }
@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Misty Terrain protects grounded battlers from non-volatile s
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_TERRAIN, player);
         MESSAGE("The opposing Claydol used Toxic!");
-        MESSAGE("Wobbuffet surrounds itself with a protective mist!");
+        MESSAGE("Moonkey surrounds itself with a protective mist!");
         NOT { STATUS_ICON(opponent, badPoison: TRUE); }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, player);
         STATUS_ICON(opponent, badPoison: TRUE);
@@ -27,8 +27,8 @@ SINGLE_BATTLE_TEST("Misty Terrain does not increase the power of Fairy-type move
 
     GIVEN {
         ASSUME(GetMoveType(MOVE_MOONBLAST) == TYPE_FAIRY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_MISTY_TERRAIN); }
@@ -51,8 +51,8 @@ SINGLE_BATTLE_TEST("Misty Terrain decreases power of Dragon-type moves by 50 per
 
     GIVEN {
         ASSUME(GetMoveType(MOVE_DRAGON_CLAW) == TYPE_DRAGON);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_MISTY_TERRAIN); }
@@ -76,7 +76,7 @@ SINGLE_BATTLE_TEST("Misty Terrain uses the defender's ability when checking if i
     GIVEN {
         ASSUME(GetMoveType(MOVE_DRAGON_CLAW) == TYPE_DRAGON);
         PLAYER(SPECIES_ROTOM) { Ability(ABILITY_LEVITATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_MISTY_TERRAIN); }
@@ -94,8 +94,8 @@ SINGLE_BATTLE_TEST("Misty Terrain uses the defender's ability when checking if i
 SINGLE_BATTLE_TEST("Misty Terrain lasts for 5 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_MISTY_TERRAIN); }
         TURN {}
@@ -103,18 +103,18 @@ SINGLE_BATTLE_TEST("Misty Terrain lasts for 5 turns")
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_TERRAIN, player);
         MESSAGE("Mist swirled around the battlefield!");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("The mist disappeared from the battlefield.");
     }
@@ -123,8 +123,8 @@ SINGLE_BATTLE_TEST("Misty Terrain lasts for 5 turns")
 SINGLE_BATTLE_TEST("Misty Terrain will fail if there is one already on the field")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MISTY_TERRAIN); MOVE(opponent, MOVE_MISTY_TERRAIN); }
     } SCENE {
@@ -140,12 +140,12 @@ SINGLE_BATTLE_TEST("Misty Terrain does not decrease the power of Dragon-type mov
     PARAMETRIZE { ability = ABILITY_LEVITATE; }
     GIVEN {
         PLAYER(SPECIES_BRONZONG) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MISTY_TERRAIN); }
         TURN { MOVE(opponent, MOVE_DRAGON_CLAW); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Dragon Claw!");
+        MESSAGE("The opposing Moonkey used Dragon Claw!");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);

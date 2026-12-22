@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Leftovers recovers 1/16th HP at end of turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(100); HP(1); Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -23,14 +23,14 @@ SINGLE_BATTLE_TEST("Leftovers recovers 1/16th HP at end of turn")
 SINGLE_BATTLE_TEST("Leftovers does nothing if max HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+            MESSAGE("Moonkey restored a little HP using its Leftovers!");
             HP_BAR(player);
         }
     }
@@ -39,14 +39,14 @@ SINGLE_BATTLE_TEST("Leftovers does nothing if max HP")
 SINGLE_BATTLE_TEST("Leftovers does nothing if Heal Block applies")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(1); Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(100); HP(1); Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); }
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+            MESSAGE("Moonkey restored a little HP using its Leftovers!");
             HP_BAR(player);
         }
     }

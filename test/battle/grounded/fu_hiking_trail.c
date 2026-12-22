@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Hiking Trail: verlammen 20%, bevriezen 10%")
     PASSES_RANDOMLY(kans, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
         PLAYER(vorm);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HIKING_TRAIL); }
     } SCENE {
@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Hiking Trail: de kracht verandert niet door het weer", s16 d
     PARAMETRIZE { weer = MOVE_RAIN_DANCE; }
     GIVEN {
         PLAYER(SPECIES_GNOMETROTTER_ROCK) { Speed(1); Ability(ABILITY_OWN_TEMPO); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, weer); MOVE(player, MOVE_HIKING_TRAIL, WITH_RNG(RNG_SECONDARY_EFFECT, 0)); }
     } SCENE {

@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Gorilla Tactics boosts physical damage by 50%", s16 damage)
 
     GIVEN {
         PLAYER(SPECIES_DARMANITAN_GALAR) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Gorilla Tactics stacks with Choice Band to reach 2.25x Attac
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
         PLAYER(SPECIES_DARMANITAN_GALAR) { Ability(ability); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -51,7 +51,7 @@ SINGLE_BATTLE_TEST("Gorilla Tactics does not boost damage while Dynamaxed", s16 
 
     GIVEN {
         PLAYER(SPECIES_DARMANITAN_GALAR) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Gorilla Tactics does not lock moves while Dynamaxed")
 {
     GIVEN {
         PLAYER(SPECIES_DARMANITAN_GALAR) { Ability(ABILITY_GORILLA_TACTICS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(player, MOVE_FLAME_CHARGE); }

@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Cinnabar badly poisons an attacker that hits with a Fire mov
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
         ASSUME(GetMoveType(MOVE_FIRE_PUNCH) == TYPE_FIRE);
         PLAYER(SPECIES_POLIWRATH_REGIONAL) { Ability(ABILITY_CINNABAR); HP(500); MaxHP(500); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move, secondaryEffect: FALSE); }
     } SCENE {
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Cinnabar does not trigger on other types, status moves or a 
     GIVEN {
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
         PLAYER(SPECIES_POLIWRATH_REGIONAL) { Ability(ABILITY_CINNABAR); HP(500); MaxHP(500); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Attack(1); SpAttack(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Attack(1); SpAttack(1); }
     } WHEN {
         TURN { MOVE(player, move == MOVE_EMBER ? MOVE_SUBSTITUTE : MOVE_CELEBRATE); MOVE(opponent, move, secondaryEffect: FALSE); }
     } SCENE {
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Quicksilver: Poison, physical, 40 power, 100 acc, 20 PP, pun
 {
     GIVEN {
         PLAYER(SPECIES_POLIWRATH_REGIONAL) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_QUICKSILVER); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {

@@ -4,8 +4,8 @@
 SINGLE_BATTLE_TEST("Sweet Scent lowers evasion according to the configured move data")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SWEET_SCENT); }
     } SCENE {

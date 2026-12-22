@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Reap and Sow (FU) costs the attacker 1/4 of the damage dealt
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_MAMALLPA) { Ability(ABILITY_REAP_AND_SOW); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Reap and Sow (FU) does nothing against status moves")
 {
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { Ability(ABILITY_REAP_AND_SOW); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_GROWL); }
     } SCENE {
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Return to Earth (FU) hits Flying types and Levitate")
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { Moves(MOVE_RETURN_TO_EARTH, MOVE_CELEBRATE); }
         OPPONENT(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN_TO_EARTH); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -61,15 +61,15 @@ SINGLE_BATTLE_TEST("Return to Earth (FU) revives a fainted teammate at half HP a
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { HP(100); MaxHP(400); }
         PLAYER(SPECIES_WYNAUT) { HP(0); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN_TO_EARTH); SEND_OUT(opponent, 1); }
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RETURN_TO_EARTH, player);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         NOT HP_BAR(player);
         MESSAGE("The earth gave Wynaut back its life!");
     } THEN {
@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Return to Earth (FU) does not revive without a KO")
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { HP(100); MaxHP(400); }
         PLAYER(SPECIES_WYNAUT) { HP(0); MaxHP(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN_TO_EARTH); }
     } THEN {
@@ -98,8 +98,8 @@ DOUBLE_BATTLE_TEST("Return to Earth (FU) brings a fainted partner back onto the 
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { Speed(10); }
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_WYNAUT) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerRight); }

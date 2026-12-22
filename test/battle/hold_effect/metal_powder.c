@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Metal Powder doubles an untransformed Ditto's Defense", s16 
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_PSYSHOCK) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMoveEffect(MOVE_PSYSHOCK) == EFFECT_PSYSHOCK);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(200); SpAttack(200); Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Attack(200); SpAttack(200); Moves(move); }
         OPPONENT(SPECIES_DITTO) { Defense(100); Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -41,14 +41,14 @@ SINGLE_BATTLE_TEST("Metal Powder does not boost Sp. Def or the Defense of non-Di
 
     PARAMETRIZE { item = ITEM_NONE;         move = MOVE_ROUND;   species = SPECIES_DITTO; }
     PARAMETRIZE { item = ITEM_METAL_POWDER; move = MOVE_ROUND;   species = SPECIES_DITTO; }
-    PARAMETRIZE { item = ITEM_NONE;         move = MOVE_SCRATCH; species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { item = ITEM_METAL_POWDER; move = MOVE_SCRATCH; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { item = ITEM_NONE;         move = MOVE_SCRATCH; species = SPECIES_MOONKEY; }
+    PARAMETRIZE { item = ITEM_METAL_POWDER; move = MOVE_SCRATCH; species = SPECIES_MOONKEY; }
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_ROUND) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMoveEffect(MOVE_ROUND) != EFFECT_PSYSHOCK);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(100); SpAttack(100); Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Attack(100); SpAttack(100); Moves(move); }
         OPPONENT(species) { Defense(200); SpDefense(200); Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }

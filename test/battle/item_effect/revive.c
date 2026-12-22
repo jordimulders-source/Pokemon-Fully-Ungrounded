@@ -8,8 +8,8 @@ SINGLE_BATTLE_TEST("Revive restores a fainted battler's HP to half")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_REVIVE, partyIndex: 0); }
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Max Revive restores a fainted battler's HP fully")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_MAX_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_MAX_REVIVE, partyIndex: 0); }
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Revival Herb restores a fainted battler's HP fully")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVAL_HERB].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_REVIVAL_HERB, partyIndex: 0); }
@@ -62,8 +62,8 @@ SINGLE_BATTLE_TEST("Max Honey restores a fainted battler's HP fully")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_MAX_HONEY].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_MAX_HONEY, partyIndex: 0); }
@@ -82,7 +82,7 @@ DOUBLE_BATTLE_TEST("Revive works for a partner in a double battle")
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         ASSUME(GetMoveTarget(MOVE_EXPLOSION) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(200); Speed(5); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(4); }
         OPPONENT(SPECIES_ABRA) { Speed(3); }
         OPPONENT(SPECIES_KADABRA) { Speed(2); }
     } WHEN {
@@ -96,7 +96,7 @@ DOUBLE_BATTLE_TEST("Revive works for a partner in a double battle")
         MESSAGE("Wynaut fainted!");
         MESSAGE("You used Revive!");
         // Switch-in animation
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         HP_BAR(playerLeft);
         HP_BAR(playerLeft);
     }
@@ -107,8 +107,8 @@ DOUBLE_BATTLE_TEST("Revive can trigger switch-in abilities")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_ARBOK) { Ability(ABILITY_INTIMIDATE); HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
@@ -134,8 +134,8 @@ DOUBLE_BATTLE_TEST("Revive does reset abilities")
         ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
         PLAYER(SPECIES_ARBOK) { Ability(ABILITY_INTIMIDATE); HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_WORRY_SEED, target: playerLeft); MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
@@ -157,9 +157,9 @@ DOUBLE_BATTLE_TEST("Revive does not grant a mon its pre-death status condition")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { Status1(STATUS1_SLEEP); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerRight); }
@@ -174,9 +174,9 @@ DOUBLE_BATTLE_TEST("Revive does not grant a mon its pre-death stat change")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_SWORDS_DANCE); MOVE(opponentLeft, MOVE_SCRATCH, target: playerRight); }
@@ -191,9 +191,9 @@ DOUBLE_BATTLE_TEST("Revive does not grant a mon its pre-death types")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_MAX_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         ASSUME(GetMoveEffect(MOVE_REFLECT_TYPE) == EFFECT_REFLECT_TYPE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_POOCHYENA);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_REFLECT_TYPE, target: opponentRight); MOVE(opponentLeft, MOVE_PSYSHOCK, target: playerRight); MOVE(opponentRight, MOVE_SCRATCH, target: playerRight); }
@@ -217,9 +217,9 @@ DOUBLE_BATTLE_TEST("Revive force revived pokemon to replace absent battler immed
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ARBOK) { Ability(ability); HP(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
@@ -250,8 +250,8 @@ SINGLE_BATTLE_TEST("Revive keeps Mimikyu Busted forms and Eiscue Noice in their 
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         ASSUME(GetMoveCategory(MOVE_CRUNCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(species) { HP(1); Ability(ability); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CRUNCH); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_REVIVE, partyIndex: 0); }
@@ -275,8 +275,8 @@ SINGLE_BATTLE_TEST("Revive can only be used if the selected Pokémon has fainted
     GIVEN {
         ASSUME(gItemsInfo[ITEM_REVIVE].battleUsage == EFFECT_ITEM_REVIVE);
         PLAYER(SPECIES_WYNAUT) { HP(100); MaxHP(200); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (fainted)
             TURN { MOVE(player, MOVE_MEMENTO); SEND_OUT(player, 1); }

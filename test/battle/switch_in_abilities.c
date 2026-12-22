@@ -67,15 +67,15 @@ SINGLE_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO swi
     PARAMETRIZE { spdOpponent = 5; spdPlayer = 1; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PLAYER(SPECIES_EKANS) { Speed(spdPlayer); Ability(ABILITY_INTIMIDATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT(SPECIES_PORYGON2) { Speed(spdOpponent); Ability(ABILITY_DOWNLOAD); }
     } WHEN {
         TURN { MOVE(player, MOVE_EXPLOSION); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
         TURN {}
     } SCENE {
-        MESSAGE("Wobbuffet used Explosion!");
+        MESSAGE("Moonkey used Explosion!");
         if (spdPlayer > spdOpponent) {
             ABILITY_POPUP(player, ABILITY_INTIMIDATE);
             ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
@@ -95,19 +95,19 @@ DOUBLE_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO swi
     PARAMETRIZE { spdPlayer1 = 4; spdPlayer2 = 3; spdOpponent1 = 5; spdOpponent2 = 2; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PLAYER(SPECIES_TYRANITAR) { Speed(spdPlayer1); Ability(ABILITY_SAND_STREAM); }
         PLAYER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 2); SEND_OUT(opponentLeft, 2); SEND_OUT(playerRight, 3); SEND_OUT(opponentRight, 3); }
         TURN {}
     } SCENE {
-        MESSAGE("Wobbuffet used Explosion!");
+        MESSAGE("Moonkey used Explosion!");
         if (spdPlayer1 == 5) {
             ABILITY_POPUP(playerLeft, ABILITY_SAND_STREAM);
             ABILITY_POPUP(playerRight, ABILITY_INTIMIDATE);
@@ -136,19 +136,19 @@ MULTI_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO swit
     PARAMETRIZE { spdPlayer1 = 4; spdPlayer2 = 3; spdOpponent1 = 5; spdOpponent2 = 2; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PLAYER(SPECIES_TYRANITAR) { Speed(spdPlayer1); Ability(ABILITY_SAND_STREAM); }
-        PARTNER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PARTNER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PARTNER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT_B(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_B(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 1); SEND_OUT(opponentLeft, 1); SEND_OUT(playerRight, 1); SEND_OUT(opponentRight, 1); }
         TURN {}
     } SCENE {
-        MESSAGE("Wobbuffet used Explosion!");
+        MESSAGE("Moonkey used Explosion!");
         if (spdPlayer1 == 5) {
             ABILITY_POPUP(playerLeft, ABILITY_SAND_STREAM);
             ABILITY_POPUP(playerRight, ABILITY_INTIMIDATE);
@@ -177,18 +177,18 @@ TWO_VS_ONE_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO
     PARAMETRIZE { spdPlayer1 = 4; spdPlayer2 = 3; spdOpponent1 = 5; spdOpponent2 = 2; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PLAYER(SPECIES_TYRANITAR) { Speed(spdPlayer1); Ability(ABILITY_SAND_STREAM); }
         PARTNER(SPECIES_WYNAUT) { HP(1); Speed(1); }
         PARTNER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_A(SPECIES_WYNAUT) { HP(1); Speed(1); }
         OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT_A(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 1); SEND_OUT(opponentLeft, 2); SEND_OUT(playerRight, 1); SEND_OUT(opponentRight, 3); }
     } SCENE {
-        MESSAGE("Wobbuffet used Explosion!");
+        MESSAGE("Moonkey used Explosion!");
         if (spdPlayer1 == 5) {
             ABILITY_POPUP(playerLeft, ABILITY_SAND_STREAM);
             ABILITY_POPUP(playerRight, ABILITY_INTIMIDATE);
@@ -217,18 +217,18 @@ ONE_VS_TWO_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO
     PARAMETRIZE { spdPlayer1 = 4; spdPlayer2 = 3; spdOpponent1 = 5; spdOpponent2 = 2; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PLAYER(SPECIES_WYNAUT) { HP(1); Speed(1); }
         PLAYER(SPECIES_TYRANITAR) { Speed(spdPlayer1); Ability(ABILITY_SAND_STREAM); }
         PLAYER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
+        OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT_B(SPECIES_WYNAUT) { HP(1); Speed(1); }
         OPPONENT_B(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 2); SEND_OUT(opponentLeft, 1); SEND_OUT(playerRight, 3); SEND_OUT(opponentRight, 1); }
     } SCENE {
-        MESSAGE("Wobbuffet used Explosion!");
+        MESSAGE("Moonkey used Explosion!");
         if (spdPlayer1 == 5) {
             ABILITY_POPUP(playerLeft, ABILITY_SAND_STREAM);
             ABILITY_POPUP(playerRight, ABILITY_INTIMIDATE);
@@ -251,11 +251,11 @@ ONE_VS_TWO_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO
 DOUBLE_BATTLE_TEST("Status setting abilities don't re-activate when a new mon switches in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { ABILITY_POPUP(opponentRight, ABILITY_ELECTRIC_SURGE); }
         TURN {}

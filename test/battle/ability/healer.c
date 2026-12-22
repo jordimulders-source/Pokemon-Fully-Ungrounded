@@ -13,9 +13,9 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 30% of the tim
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PASSES_RANDOMLY(30, 100, RNG_HEALER);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Status1(status); }
         OPPONENT(SPECIES_CHANSEY) { Ability(ABILITY_HEALER); }
     } WHEN {
         TURN {}
@@ -23,22 +23,22 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 30% of the tim
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("The opposing Moonkey's burn was cured!");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("The opposing Wobbuffet was cured of paralysis!");
+                MESSAGE("The opposing Moonkey was cured of paralysis!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("The opposing Moonkey's frostbite was cured!");
                 break;
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The opposing Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The opposing Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("The opposing Wobbuffet woke up!");
+                MESSAGE("The opposing Moonkey woke up!");
                 break;
         }
     }
@@ -53,27 +53,27 @@ DOUBLE_BATTLE_TEST("Healer cures status condition before burn or poison damage i
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PASSES_RANDOMLY(30, 100, RNG_HEALER);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Status1(status); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Status1(status); }
         OPPONENT(SPECIES_CHANSEY) { Ability(ABILITY_HEALER); }
     } WHEN {
         TURN {}
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet fainted!");
+        NOT MESSAGE("The opposing Moonkey fainted!");
         switch (status)
         {
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The opposing Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("The opposing Moonkey's burn was cured!");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The opposing Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("The opposing Moonkey's frostbite was cured!");
                 break;
         }
     }

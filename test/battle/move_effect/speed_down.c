@@ -11,8 +11,8 @@ DOUBLE_BATTLE_TEST("Speed Down: Cotton Spore does not fail if it is blocked by o
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_COTTON_SPORE, speed: -2);
         ASSUME(GetMoveTarget(MOVE_COTTON_SPORE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SHELLDER) { Ability(abilityOne); }
         OPPONENT(SPECIES_SHELLDER) { Ability(abilityTwo); }
     } WHEN {

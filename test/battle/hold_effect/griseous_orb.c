@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Griseous Orb boosts Giratina's Ghost- and Dragon-type move d
         ASSUME(GetMoveType(MOVE_SHADOW_CLAW) == TYPE_GHOST);
         ASSUME(GetMoveType(MOVE_DRAGON_BREATH) == TYPE_DRAGON);
         PLAYER(SPECIES_GIRATINA) { Attack(100); SpAttack(100); Item(item); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(200); SpDefense(200); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(200); SpDefense(200); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {

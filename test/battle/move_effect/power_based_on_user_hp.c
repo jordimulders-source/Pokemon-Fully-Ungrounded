@@ -16,12 +16,12 @@ SINGLE_BATTLE_TEST("Eruption's damage is affected by the user's current HP", s16
     PARAMETRIZE { hp = 1; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(hp); MaxHP(maxHp); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(hp); MaxHP(maxHp); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ERUPTION); }
     } SCENE {
-        MESSAGE("Wobbuffet used Eruption!");
+        MESSAGE("Moonkey used Eruption!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ERUPTION, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {

@@ -9,8 +9,8 @@ ASSUMPTIONS
 WILD_BATTLE_TEST("Knock Off does not remove item when used by Wild Pokemon (Gen 5+)")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EVIOLITE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EVIOLITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
@@ -36,18 +36,18 @@ WILD_BATTLE_TEST("Knock Off does not remove item when used by Wild Pokemon (Gen 
 SINGLE_BATTLE_TEST("Knock Off knocks a healing berry before it has the chance to activate")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); MaxHP(500); HP(255); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); MaxHP(500); HP(255); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-            MESSAGE("The opposing Wobbuffet restored its health using its Sitrus Berry!");
+            MESSAGE("The opposing Moonkey restored its health using its Sitrus Berry!");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Sitrus Berry!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Sitrus Berry!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -61,8 +61,8 @@ SINGLE_BATTLE_TEST("Knock Off activates after Rocky Helmet and Weakness Policy")
     PARAMETRIZE { item = ITEM_ROCKY_HELMET; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -70,13 +70,13 @@ SINGLE_BATTLE_TEST("Knock Off activates after Rocky Helmet and Weakness Policy")
         if (item == ITEM_WEAKNESS_POLICY) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE);
-            MESSAGE("The Weakness Policy sharply boosted the opposing Wobbuffet's Attack!");
-            MESSAGE("The Weakness Policy sharply boosted the opposing Wobbuffet's Sp. Atk!");
+            MESSAGE("The Weakness Policy sharply boosted the opposing Moonkey's Attack!");
+            MESSAGE("The Weakness Policy sharply boosted the opposing Moonkey's Sp. Atk!");
         } else if (item == ITEM_ROCKY_HELMET) {
             HP_BAR(player);
-            MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rocky Helmet!");
+            MESSAGE("Moonkey was hurt by the opposing Moonkey's Rocky Helmet!");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-            MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Rocky Helmet!");
+            MESSAGE("Moonkey knocked off the opposing Moonkey's Rocky Helmet!");
         }
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
@@ -91,8 +91,8 @@ SINGLE_BATTLE_TEST("Knock Off deals additional damage to opponents holding an it
     PARAMETRIZE { item = ITEM_LEFTOVERS; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -114,8 +114,8 @@ SINGLE_BATTLE_TEST("Knock Off deals additional damage to opponents holding an it
 SINGLE_BATTLE_TEST("Knock Off does not remove items through Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -130,12 +130,12 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items through Substitute even if i
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(4); HP(4); Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(4); HP(4); Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
-        MESSAGE("The opposing Wobbuffet's substitute faded!");
+        MESSAGE("The opposing Moonkey's substitute faded!");
         NOT { ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF); }
     } THEN {
         EXPECT(opponent->item == ITEM_LEFTOVERS);
@@ -145,8 +145,8 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items through Substitute even if i
 SINGLE_BATTLE_TEST("Knock Off does not remove items through Protect")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -164,7 +164,7 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items if target is immune")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
         ASSUME(GetSpeciesType(SPECIES_DONPHAN, 0) == TYPE_GROUND || GetSpeciesType(SPECIES_DONPHAN, 1) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DONPHAN) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ELECTRIFY); MOVE(player, MOVE_KNOCK_OFF); }
@@ -181,17 +181,17 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items if target is immune")
 SINGLE_BATTLE_TEST("Recycle cannot recover an item removed by Knock Off")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF);
                MOVE(opponent, MOVE_RECYCLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Leftovers!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Leftovers!");
 
-        MESSAGE("The opposing Wobbuffet used Recycle!");
+        MESSAGE("The opposing Moonkey used Recycle!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
@@ -201,8 +201,8 @@ SINGLE_BATTLE_TEST("Recycle cannot recover an item removed by Knock Off")
 SINGLE_BATTLE_TEST("Knock Off does not prevent targets from receiving another item in Gen 5+")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
         TURN { MOVE(player, MOVE_BESTOW); }
@@ -210,7 +210,7 @@ SINGLE_BATTLE_TEST("Knock Off does not prevent targets from receiving another it
         // turn 1
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Leftovers!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Leftovers!");
         // turn 2
         if (B_KNOCK_OFF_REMOVAL >= GEN_5) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BESTOW, player);
@@ -231,8 +231,8 @@ SINGLE_BATTLE_TEST("Knock Off does not prevent targets from receiving another it
 SINGLE_BATTLE_TEST("Knock Off triggers Unburden")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(60); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_UNBURDEN); Item(ITEM_LEFTOVERS); Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(60); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_UNBURDEN); Item(ITEM_LEFTOVERS); Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -240,10 +240,10 @@ SINGLE_BATTLE_TEST("Knock Off triggers Unburden")
         // turn 1
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Leftovers!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Leftovers!");
         // turn 2
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -252,19 +252,19 @@ SINGLE_BATTLE_TEST("Knock Off triggers Unburden")
 DOUBLE_BATTLE_TEST("Knock Off does not trigger the opposing ally's Symbiosis")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
         PLAYER(SPECIES_FLORGES) { Item(ITEM_LEFTOVERS); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_KNOCK_OFF, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, opponentLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("The opposing Wobbuffet knocked off Wobbuffet's Leftovers!");
+        MESSAGE("The opposing Moonkey knocked off Moonkey's Leftovers!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT);
-            MESSAGE("Wobbuffet restored its health using its Leftovers!");
+            MESSAGE("Moonkey restored its health using its Leftovers!");
         }
     } THEN {
         EXPECT(playerLeft->item == ITEM_NONE);
@@ -274,120 +274,120 @@ DOUBLE_BATTLE_TEST("Knock Off does not trigger the opposing ally's Symbiosis")
 SINGLE_BATTLE_TEST("Knock Off does knock off Mega Stones from Pokemon that don't actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ABSOLITE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ABSOLITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Absolite!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Absolite!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off Mega Stones from Pokemon that actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ABSOL) { Item(ITEM_ABSOLITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Absol's Absolite!");
+        NOT MESSAGE("Moonkey knocked off the opposing Absol's Absolite!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off does knock off Orbs for Primal Reversion from Pokemon that don't actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_ORB); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_ORB); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Red Orb!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Red Orb!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off Orbs for Primal Reversion from Pokemon that actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Groudon's Red Orb!");
+        NOT MESSAGE("Moonkey knocked off the opposing Groudon's Red Orb!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off Z-Crystals")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ELECTRIUM_Z); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ELECTRIUM_Z); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Electrium Z!");
+        NOT MESSAGE("Moonkey knocked off the opposing Moonkey's Electrium Z!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off Ultranecrozium Z from Pokemon that actually use it")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_NECROZMA_DUSK_MANE) { Item(ITEM_ULTRANECROZIUM_Z); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Necrozma's Ultranecrozium Z!");
+        NOT MESSAGE("Moonkey knocked off the opposing Necrozma's Ultranecrozium Z!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off does knock off other form-change hold items from Pokemon that don't actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SKY_PLATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_SKY_PLATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Sky Plate!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Sky Plate!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off other form-change hold items from Pokemon that actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARCEUS) { Item(ITEM_SKY_PLATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Arceus's Sky Plate!");
+        NOT MESSAGE("Moonkey knocked off the opposing Arceus's Sky Plate!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off does knock off begin-battle form-change hold items from Pokemon that don't actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RUSTED_SHIELD); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RUSTED_SHIELD); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Rusted Shield!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Rusted Shield!");
     }
 }
 
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off begin-battle form-change hold items from Pokemon that actually use them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ZAMAZENTA_HERO) { Item(ITEM_RUSTED_SHIELD); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Zamazenta's Rusted Shield!");
+        NOT MESSAGE("Moonkey knocked off the opposing Zamazenta's Rusted Shield!");
     }
 }
 
@@ -395,14 +395,14 @@ SINGLE_BATTLE_TEST("Knock Off does not activate if user faints (Gen9)")
 {
     GIVEN {
         WITH_CONFIG(B_FAINT_MOVE_EFFECT_TIMING, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
-        MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rocky Helmet!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey was hurt by the opposing Moonkey's Rocky Helmet!");
+        MESSAGE("Moonkey fainted!");
     } THEN {
         EXPECT(opponent->item == ITEM_ROCKY_HELMET);
     }
@@ -412,9 +412,9 @@ SINGLE_BATTLE_TEST("Knock Off does activate if user faints (Champions)")
 {
     GIVEN {
         WITH_CONFIG(B_FAINT_MOVE_EFFECT_TIMING, GEN_CHAMPIONS);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_KNOCK_OFF);
@@ -422,10 +422,10 @@ SINGLE_BATTLE_TEST("Knock Off does activate if user faints (Champions)")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
-        MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rocky Helmet!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey was hurt by the opposing Moonkey's Rocky Helmet!");
+        MESSAGE("Moonkey fainted!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Rocky Helmet!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Rocky Helmet!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -434,7 +434,7 @@ SINGLE_BATTLE_TEST("Knock Off does activate if user faints (Champions)")
 SINGLE_BATTLE_TEST("Knock Off doesn't remove item if it's prevented by Sticky Hold")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MUK) { MaxHP(100); HP(51); Item(ITEM_ORAN_BERRY); Ability(ABILITY_STICKY_HOLD); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
@@ -452,7 +452,7 @@ SINGLE_BATTLE_TEST("Knock Off is boosted against targets with Sticky Hold", s16 
     PARAMETRIZE { ability = ABILITY_STICKY_HOLD; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MUK) { MaxHP(100); Item(ITEM_MASTER_BALL); Ability(ability); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
@@ -464,14 +464,14 @@ SINGLE_BATTLE_TEST("Knock Off is boosted against targets with Sticky Hold", s16 
 SINGLE_BATTLE_TEST("Knock Off does not activate if the item was previously consumed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_AIR_BALLOON); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_AIR_BALLOON); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
-        MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-        NOT MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Air Balloon!");
+        MESSAGE("The opposing Moonkey's Air Balloon popped!");
+        NOT MESSAGE("Moonkey knocked off the opposing Moonkey's Air Balloon!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -480,12 +480,12 @@ SINGLE_BATTLE_TEST("Knock Off does not activate if the item was previously consu
 SINGLE_BATTLE_TEST("Knock Off does knock off Ogerpon masks from Pokemon that aren't Ogerpon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HEARTHFLAME_MASK); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_HEARTHFLAME_MASK); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Hearthflame Mask!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Hearthflame Mask!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -494,12 +494,12 @@ SINGLE_BATTLE_TEST("Knock Off does knock off Ogerpon masks from Pokemon that are
 SINGLE_BATTLE_TEST("Knock Off doesn't knock off Ogerpon masks from Ogerpon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_OGERPON) { Item(ITEM_HEARTHFLAME_MASK); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Ogerpon's Hearthflame Mask!");
+        NOT MESSAGE("Moonkey knocked off the opposing Ogerpon's Hearthflame Mask!");
     } THEN {
         EXPECT(opponent->item == ITEM_HEARTHFLAME_MASK);
     }
@@ -508,12 +508,12 @@ SINGLE_BATTLE_TEST("Knock Off doesn't knock off Ogerpon masks from Ogerpon")
 SINGLE_BATTLE_TEST("Knock Off does knock off a Booster Energy from a non Paradox Pokemon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BOOSTER_ENERGY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BOOSTER_ENERGY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Booster Energy!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Booster Energy!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
     }
@@ -527,7 +527,7 @@ SINGLE_BATTLE_TEST("Knock Off doesn't knock off a Paradox mon's Booster Energy")
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet knocked off the opposing Great Tusk's Booster Energy!");
+        NOT MESSAGE("Moonkey knocked off the opposing Great Tusk's Booster Energy!");
     } THEN {
         EXPECT(opponent->item == ITEM_BOOSTER_ENERGY);
     }
@@ -537,11 +537,11 @@ SINGLE_BATTLE_TEST("Knock Off used by a Paradox mon doesn't knock off a non-Para
 {
     GIVEN {
         PLAYER(SPECIES_GREAT_TUSK);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BOOSTER_ENERGY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BOOSTER_ENERGY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Great Tusk knocked off the opposing Wobbuffet's Booster Energy!");
+        NOT MESSAGE("Great Tusk knocked off the opposing Moonkey's Booster Energy!");
     } THEN {
         EXPECT(opponent->item == ITEM_BOOSTER_ENERGY);
     }
@@ -557,11 +557,11 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items that can change the form of 
     GIVEN {
         WITH_CONFIG(B_KNOCK_OFF_REMOVAL, GEN_9);
         PLAYER(SPECIES_MALAMAR);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
-        NOT MESSAGE("Malamar knocked off the opposing Wobbuffet's Malamarite!");
+        NOT MESSAGE("Malamar knocked off the opposing Moonkey's Malamarite!");
     } THEN {
         if (item == ITEM_MALAMARITE)
         {
@@ -582,15 +582,15 @@ SINGLE_BATTLE_TEST("Knock Off remove items that can change the form of the Knock
     GIVEN {
         WITH_CONFIG(B_KNOCK_OFF_REMOVAL, GEN_CHAMPIONS);
         PLAYER(SPECIES_MALAMAR);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
         if (item == ITEM_MASTER_BALL)
         {
-            MESSAGE("Malamar knocked off the opposing Wobbuffet's Master Ball!");
+            MESSAGE("Malamar knocked off the opposing Moonkey's Master Ball!");
         } else {
-            MESSAGE("Malamar knocked off the opposing Wobbuffet's Malamarite!");
+            MESSAGE("Malamar knocked off the opposing Moonkey's Malamarite!");
         }
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);

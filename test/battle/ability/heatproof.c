@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Heatproof halves damage from fire type moves")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER (SPECIES_WOBBUFFET);
+        PLAYER (SPECIES_MOONKEY);
         OPPONENT (SPECIES_BRONZONG) { Ability(ABILITY_HEATPROOF); }
     }
     WHEN {
@@ -39,7 +39,7 @@ SINGLE_BATTLE_TEST("Heatproof halves the damage done by burn from 1/8th to 1/16t
     GIVEN {
         WITH_CONFIG(B_BURN_DAMAGE, config);
         PLAYER (SPECIES_BRONZONG) { Ability(ABILITY_HEATPROOF); Status1(STATUS1_BURN); }
-        OPPONENT (SPECIES_WOBBUFFET);
+        OPPONENT (SPECIES_MOONKEY);
     }
     WHEN {
         TURN {}

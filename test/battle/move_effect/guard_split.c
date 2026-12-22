@@ -29,8 +29,8 @@ SINGLE_BATTLE_TEST("Defense stat stages apply to Guard Split's altered stat", s1
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_IRON_DEFENSE, defense: +2);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET) { Defense(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(100); Defense(200); }
+        PLAYER(SPECIES_MOONKEY) { Defense(20); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(100); Defense(200); }
     } WHEN {
         if (boostDefense)
             TURN { MOVE(player, MOVE_IRON_DEFENSE); }
@@ -58,8 +58,8 @@ SINGLE_BATTLE_TEST("Assault Vest boosts Guard Split's altered Sp. Def stat", s16
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_ASSAULT_VEST) == HOLD_EFFECT_ASSAULT_VEST);
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(1); SpDefense(20); Speed(1); Item(item); Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpAttack(100); SpDefense(200); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Attack(1); SpDefense(20); Speed(1); Item(item); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { SpAttack(100); SpDefense(200); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_GUARD_SPLIT); MOVE(player, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_WATER_GUN); MOVE(player, MOVE_SCRATCH); }
@@ -85,7 +85,7 @@ SINGLE_BATTLE_TEST("Eviolite boosts Guard Split's altered Defense and Sp. Def st
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_PORYGON) { Defense(20); SpDefense(20); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(100); Defense(200); SpAttack(100); SpDefense(200); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(100); Defense(200); SpAttack(100); SpDefense(200); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_GUARD_SPLIT); }
         TURN { MOVE(opponent, move); }

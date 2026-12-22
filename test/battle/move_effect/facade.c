@@ -16,8 +16,8 @@ SINGLE_BATTLE_TEST("Facade doubles in power when the user is paralyzed or poison
     PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Attack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); Attack(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_FACADE, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
@@ -39,8 +39,8 @@ SINGLE_BATTLE_TEST("Facade stacks its boost with Guts when the user is burned", 
 
     GIVEN {
         WITH_CONFIG(B_BURN_FACADE_DMG, GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_GUTS); Status1(status); Attack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_GUTS); Status1(status); Attack(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_FACADE); }
     } SCENE {
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Facade does not ignore burn's Attack reduction in Gen 3-5", 
 
     GIVEN {
         WITH_CONFIG(B_BURN_FACADE_DMG, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Attack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); Attack(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_FACADE); }
     } SCENE {
@@ -82,8 +82,8 @@ SINGLE_BATTLE_TEST("Facade ignores burn's Attack reduction in Gen 6+", s16 damag
 
     GIVEN {
         WITH_CONFIG(B_BURN_FACADE_DMG, GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Attack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); Attack(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_FACADE); }
     } SCENE {

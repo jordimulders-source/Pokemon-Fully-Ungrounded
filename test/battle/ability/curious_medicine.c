@@ -9,8 +9,8 @@ DOUBLE_BATTLE_TEST("Curious Medicine resets ally's stat stages upon entering bat
     PARAMETRIZE { ability = ABILITY_OWN_TEMPO; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCOLIPEDE);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_SLOWKING_GALAR) { Ability(ability); }

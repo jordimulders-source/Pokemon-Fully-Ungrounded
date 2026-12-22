@@ -8,9 +8,9 @@ DOUBLE_BATTLE_TEST("Sweet Scent lowers both foes' evasion according to the confi
             MOVE_SWEET_SCENT,
             evasion: -(GetConfig(B_UPDATED_MOVE_DATA) >= GEN_6 ? 2 : 1)
         );
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SWEET_SCENT); }

@@ -40,16 +40,16 @@ SINGLE_BATTLE_TEST("Protect: Protect, Detect, Spiky Shield, Baneful Bunker and B
     }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, protectMove); MOVE(player, usedMove); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, protectMove, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         if (usedMove == MOVE_LEER) {
             NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         } else {
@@ -83,35 +83,35 @@ SINGLE_BATTLE_TEST("Protect: King's Shield, Silk Trap and Obstruct protect from 
     }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, protectMove); MOVE(player, usedMove); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, protectMove, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         if (usedMove == MOVE_LEER) {
             ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            NOT MESSAGE("The opposing Wobbuffet protected itself!");
+            NOT MESSAGE("The opposing Moonkey protected itself!");
         } else {
             NOT ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             if (usedMove == MOVE_SCRATCH) {
                 NOT HP_BAR(opponent);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
                 if (statId == STAT_ATK) {
                     #if B_KINGS_SHIELD_LOWER_ATK >= GEN_8
-                    MESSAGE("Wobbuffet's Attack fell!");
+                    MESSAGE("Moonkey's Attack fell!");
                     #else
-                    MESSAGE("Wobbuffet's Attack harshly fell!");
+                    MESSAGE("Moonkey's Attack harshly fell!");
                     #endif
                 } else if (statId == STAT_SPEED) {
-                    MESSAGE("Wobbuffet's Speed harshly fell!"); // Project Grounded
+                    MESSAGE("Moonkey's Speed harshly fell!"); // Project Grounded
                 } else if (statId == STAT_DEF) {
                     if (lowersBy == 2) {
-                        MESSAGE("Wobbuffet's Defense harshly fell!");
+                        MESSAGE("Moonkey's Defense harshly fell!");
                     }
                 }
             } else {
@@ -143,8 +143,8 @@ SINGLE_BATTLE_TEST("Protect: King's Shield, Silk Trap and Obstruct don't lower s
         ASSUME(MoveMakesContact(MOVE_DIG));
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_BOUNCE)].twoTurnEffect);
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, protectMove); MOVE(opponent, move); }
     } SCENE {
@@ -169,9 +169,9 @@ SINGLE_BATTLE_TEST("Protect: Spiky Shield does 1/8 dmg of max hp of attackers ma
     PARAMETRIZE { usedMove = MOVE_WATER_GUN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(hp); MaxHP(maxHp); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(hp); MaxHP(maxHp); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (hp == 1) {
             TURN { MOVE(opponent, MOVE_SPIKY_SHIELD); MOVE(player, usedMove); SEND_OUT(player, 1); }
@@ -181,15 +181,15 @@ SINGLE_BATTLE_TEST("Protect: Spiky Shield does 1/8 dmg of max hp of attackers ma
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKY_SHIELD, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT HP_BAR(opponent);
         if (usedMove == MOVE_SCRATCH) {
             HP_BAR(player, maxHp / 8);
             if (hp == 1) {
-                MESSAGE("Wobbuffet fainted!");
-                SEND_IN_MESSAGE("Wobbuffet");
+                MESSAGE("Moonkey fainted!");
+                SEND_IN_MESSAGE("Moonkey");
             }
         }
     }
@@ -206,8 +206,8 @@ SINGLE_BATTLE_TEST("Protect: Spiky Shield doesn't hurt attacker when charging a 
         ASSUME(MoveMakesContact(MOVE_DIG));
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_BOUNCE)].twoTurnEffect);
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKY_SHIELD); MOVE(opponent, move); }
     } SCENE {
@@ -230,17 +230,17 @@ SINGLE_BATTLE_TEST("Protect: Baneful Bunker poisons Pokémon for moves making co
     PARAMETRIZE { usedMove = MOVE_WATER_GUN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_BANEFUL_BUNKER); MOVE(player, usedMove); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BANEFUL_BUNKER, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         if (usedMove == MOVE_SCRATCH) {
             NOT HP_BAR(opponent);
             STATUS_ICON(player, STATUS1_POISON);
@@ -256,8 +256,8 @@ SINGLE_BATTLE_TEST("Protect: Baneful Bunker poisons Pokémon for moves making co
 SINGLE_BATTLE_TEST("Protect: Baneful Bunker can't poison Pokémon if they are already statused")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_WILL_O_WISP); }
         TURN { MOVE(opponent, MOVE_BANEFUL_BUNKER); MOVE(player, MOVE_SCRATCH); }
@@ -284,8 +284,8 @@ SINGLE_BATTLE_TEST("Protect: Baneful Bunker doesn't poison attacker when chargin
         ASSUME(MoveMakesContact(MOVE_DIG));
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_BOUNCE)].twoTurnEffect);
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BANEFUL_BUNKER); MOVE(opponent, move); }
     } SCENE {
@@ -307,17 +307,17 @@ SINGLE_BATTLE_TEST("Protect: Burning Bulwark burns Pokémon for moves making con
     PARAMETRIZE { usedMove = MOVE_WATER_GUN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_BURNING_BULWARK); MOVE(player, usedMove); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BURNING_BULWARK, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, usedMove, player);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         if (usedMove == MOVE_SCRATCH) {
             NOT HP_BAR(opponent);
             STATUS_ICON(player, STATUS1_BURN);
@@ -333,8 +333,8 @@ SINGLE_BATTLE_TEST("Protect: Burning Bulwark burns Pokémon for moves making con
 SINGLE_BATTLE_TEST("Protect: Burning Bulwark can't burn Pokémon if they are already statused")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC); }
         TURN { MOVE(opponent, MOVE_BURNING_BULWARK); MOVE(player, MOVE_SCRATCH); }
@@ -361,8 +361,8 @@ SINGLE_BATTLE_TEST("Protect: Burning Bulwark doesn't burn attacker when charging
         ASSUME(MoveMakesContact(MOVE_DIG));
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_BOUNCE)].twoTurnEffect);
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BURNING_BULWARK); MOVE(opponent, move); }
     } SCENE {
@@ -469,7 +469,7 @@ SINGLE_BATTLE_TEST("Protect: Multi-hit moves don't hit a protected target and fa
 SINGLE_BATTLE_TEST("Protect fails if user moves last")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PROTECT); }
@@ -482,9 +482,9 @@ SINGLE_BATTLE_TEST("Protect fails if user moves last")
 DOUBLE_BATTLE_TEST("Protect fails when the only slower battler is a fainted ally")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
         PLAYER(SPECIES_WYNAUT) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerRight); }
@@ -514,31 +514,31 @@ DOUBLE_BATTLE_TEST("Protect: Wide Guard protects self and ally from multi-target
         ASSUME(GetMoveTarget(MOVE_SCRATCH) == TARGET_SELECTED);
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         ASSUME(GetMoveTarget(MOVE_HYPER_VOICE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_WIDE_GUARD); MOVE(playerLeft, move, target: opponentLeft); }
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Wide Guard!");
+        MESSAGE("The opposing Moonkey used Wide Guard!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WIDE_GUARD, opponentLeft);
         if (move == MOVE_SCRATCH) {
-            MESSAGE("Wobbuffet used Scratch!");
+            MESSAGE("Moonkey used Scratch!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
             HP_BAR(opponentLeft);
         } else if (move == MOVE_HYPER_VOICE) {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NONE_OF {
                 HP_BAR(opponentLeft);
                 HP_BAR(opponentRight);
             }
         } else { // Surf
-            MESSAGE("The opposing Wobbuffet protected itself!");
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT HP_BAR(opponentLeft);
             HP_BAR(playerRight);
             NOT HP_BAR(opponentRight);
@@ -556,22 +556,22 @@ DOUBLE_BATTLE_TEST("Protect: Wide Guard can not fail on consecutive turns (Gen6+
     GIVEN {
         WITH_CONFIG(B_WIDE_GUARD, config);
         ASSUME(GetMoveTarget(MOVE_HYPER_VOICE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_WIDE_GUARD); MOVE(playerLeft, MOVE_HYPER_VOICE, target: opponentLeft); }
         TURN { MOVE(opponentLeft, MOVE_WIDE_GUARD); MOVE(playerLeft, MOVE_HYPER_VOICE, target: opponentLeft); }
         TURN {}
     } SCENE {
         for (turns = 0; turns < 2; turns++) {
-            MESSAGE("The opposing Wobbuffet used Wide Guard!");
+            MESSAGE("The opposing Moonkey used Wide Guard!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_WIDE_GUARD, opponentLeft);
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT HP_BAR(opponentLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT HP_BAR(opponentRight);
         }
     }
@@ -590,23 +590,23 @@ DOUBLE_BATTLE_TEST("Protect: Quick Guard protects self and ally from priority mo
     GIVEN {
         ASSUME(GetMovePriority(MOVE_SCRATCH) == 0);
         ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) == 1);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_QUICK_GUARD); MOVE(playerLeft, move, target:targetOpponent); }
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Quick Guard!");
+        MESSAGE("The opposing Moonkey used Quick Guard!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_GUARD, opponentLeft);
         if (move == MOVE_SCRATCH) {
-            MESSAGE("Wobbuffet used Scratch!");
+            MESSAGE("Moonkey used Scratch!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
             HP_BAR(targetOpponent);
         } else if (move == MOVE_QUICK_ATTACK) {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, playerLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT HP_BAR(targetOpponent);
         }
     }
@@ -622,19 +622,19 @@ DOUBLE_BATTLE_TEST("Protect: Quick Guard can not fail on consecutive turns (Gen6
     GIVEN {
         WITH_CONFIG(B_QUICK_GUARD, config);
         ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) == 1);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_QUICK_GUARD); MOVE(playerLeft, MOVE_QUICK_ATTACK, target: opponentRight); }
         TURN { MOVE(opponentLeft, MOVE_QUICK_GUARD); MOVE(playerLeft, MOVE_QUICK_ATTACK, target: opponentRight); }
     } SCENE {
         for (turns = 0; turns < 2; turns++) {
-            MESSAGE("The opposing Wobbuffet used Quick Guard!");
+            MESSAGE("The opposing Moonkey used Quick Guard!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_GUARD, opponentLeft);
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, playerLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT HP_BAR(opponentRight);
         }
     }
@@ -654,27 +654,27 @@ DOUBLE_BATTLE_TEST("Crafty Shield protects self and ally from opposing status mo
         ASSUME(GetMoveTarget(MOVE_LEER) == TARGET_BOTH);
         ASSUME(GetMoveTarget(MOVE_HYPER_VOICE) == TARGET_BOTH);
         ASSUME(GetMoveCategory(MOVE_HYPER_VOICE) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_CRAFTY_SHIELD); (move == MOVE_SCRATCH) ? MOVE(playerLeft, move, target:targetOpponent) : MOVE(playerLeft, move); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CRAFTY_SHIELD, opponentLeft);
         if (move == MOVE_LEER) {
-            MESSAGE("Wobbuffet used Leer!");
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("Moonkey used Leer!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Wobbuffet protected itself!");
+            MESSAGE("The opposing Moonkey protected itself!");
             NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
         } else {
             if (move == MOVE_HYPER_VOICE || targetOpponent == opponentLeft) {
-                NOT MESSAGE("The opposing Wobbuffet protected itself!");
+                NOT MESSAGE("The opposing Moonkey protected itself!");
                 HP_BAR(opponentLeft);
             } else if (move == MOVE_HYPER_VOICE || targetOpponent == opponentRight) {
-                NOT MESSAGE("The opposing Wobbuffet protected itself!");
+                NOT MESSAGE("The opposing Moonkey protected itself!");
                 HP_BAR(opponentRight);
             }
         }
@@ -691,9 +691,9 @@ DOUBLE_BATTLE_TEST("Crafty Shield does not protect against status moves used on 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_AROMATHERAPY) == EFFECT_HEAL_BELL);
         ASSUME(GetMoveEffect(MOVE_ACUPRESSURE) == EFFECT_ACUPRESSURE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
         OPPONENT(SPECIES_WYNAUT) { Speed(5); Status1(STATUS1_BURN); }
     } WHEN {
         TURN {
@@ -726,10 +726,10 @@ DOUBLE_BATTLE_TEST("Crafty Shield does not protect against entry hazard moves")
     PARAMETRIZE { move = MOVE_STICKY_WEB; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_CRAFTY_SHIELD); MOVE(playerLeft, move, target: opponentLeft); }
         TURN {}
@@ -758,14 +758,14 @@ SINGLE_BATTLE_TEST("Protect: Protect does not block Confide or Decorate")
         ASSUME(MoveIgnoresProtect(MOVE_CONFIDE));
         ASSUME_STAT_CHANGE(MOVE_DECORATE, attack: +2, spAtk: +2);
         ASSUME(MoveIgnoresProtect(MOVE_DECORATE));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        NOT MESSAGE("The opposing Wobbuffet protected itself!");
+        NOT MESSAGE("The opposing Moonkey protected itself!");
     }
 }
 
@@ -780,15 +780,15 @@ DOUBLE_BATTLE_TEST("Crafty Shield protects self and ally from Confide and Decora
         ASSUME(MoveIgnoresProtect(MOVE_CONFIDE));
         ASSUME_STAT_CHANGE(MOVE_DECORATE, attack: +2, spAtk: +2);
         ASSUME(MoveIgnoresProtect(MOVE_DECORATE));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_CRAFTY_SHIELD); MOVE(playerLeft, move, target: opponentLeft); MOVE(playerRight, move, target: opponentRight); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, move, playerRight);
         MESSAGE("The opposing Wynaut protected itself!");
     }
@@ -844,8 +844,8 @@ SINGLE_BATTLE_TEST("Protect: Quick Guard, Wide Guard and Crafty Shield don't red
     PARAMETRIZE { move = MOVE_CRAFTY_SHIELD; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, move); }
@@ -873,8 +873,8 @@ SINGLE_BATTLE_TEST("Protect: Quick Guard, Wide Guard and Crafty Shield don't red
 
     GIVEN {
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (protected)
             TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_Z_MOVE); MOVE(opponent, move); }
@@ -892,8 +892,8 @@ SINGLE_BATTLE_TEST("Protect: Quick Guard, Wide Guard and Crafty Shield don't red
 SINGLE_BATTLE_TEST("Protect: Protective Pads protects from secondary effects")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_PROTECTIVE_PADS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_PROTECTIVE_PADS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_BURNING_BULWARK); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -911,10 +911,10 @@ DOUBLE_BATTLE_TEST("Protect is not transferred to a mon that is switched in due 
     GIVEN {
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_SQUIRTLE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentRight, MOVE_PROTECT);
@@ -935,12 +935,12 @@ DOUBLE_BATTLE_TEST("Protect is not transferred to a mon that is switched in due 
 DOUBLE_BATTLE_TEST("Wide Guard is still activate even if user is switched out due to Eject Button")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_SQUIRTLE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentRight, MOVE_WIDE_GUARD);
@@ -964,10 +964,10 @@ DOUBLE_BATTLE_TEST("Wide Guard is still activate even if user is switched out du
 DOUBLE_BATTLE_TEST("Protect is not ignored after a new mon switched in because of U-Turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -995,8 +995,8 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 2nd time has 1/2 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 2 : 3);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -1011,8 +1011,8 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 3rd time has 1/4 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 4 : 9);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
         TURN { MOVE(player, MOVE_PROTECT, WITH_RNG(RNG_PROTECT_FAIL, 1)); }
@@ -1029,8 +1029,8 @@ SINGLE_BATTLE_TEST("Protect may fail if used consecutively - 4th time has 1/8 or
     u32 numRolls = (B_PROTECT_FAILURE_RATE < GEN_5 ? 8 : 27);
     PASSES_RANDOMLY(1, numRolls, RNG_PROTECT_FAIL);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
         TURN { MOVE(player, MOVE_PROTECT, WITH_RNG(RNG_PROTECT_FAIL, 1)); }
@@ -1049,8 +1049,8 @@ SINGLE_BATTLE_TEST("Protect doesn't fail if used consecutively if broken by Fein
     PASSES_RANDOMLY(1, 1, RNG_PROTECT_FAIL);
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_FEINT, MOVE_EFFECT_FEINT));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); MOVE(opponent, MOVE_FEINT); }
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -1073,8 +1073,8 @@ SINGLE_BATTLE_TEST("Protect: Contact effects from certain protect moves do not a
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_SUCKER_PUNCH); }
     } SCENE {
@@ -1098,8 +1098,8 @@ SINGLE_BATTLE_TEST("Protect: Contact effects from certain protect moves do not a
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP_TURN(3)); }
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
@@ -1124,13 +1124,13 @@ SINGLE_BATTLE_TEST("Protect: Contact effects from certain protect moves do not a
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_URSHIFU);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_SUCKER_PUNCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        NOT MESSAGE("Wobbuffet couldn't fully protect itself and got hurt!");
+        NOT MESSAGE("Moonkey couldn't fully protect itself and got hurt!");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
         EXPECT_EQ(player->hp, player->maxHP);
@@ -1151,14 +1151,14 @@ SINGLE_BATTLE_TEST("Protect: Mat Block, King's Shield, Obstruct, Burning Bulwark
     PARAMETRIZE { move = MOVE_MAT_BLOCK; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_LEER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEER, opponent);
-        NOT MESSAGE("Wobbuffet protected itself!");
+        NOT MESSAGE("Moonkey protected itself!");
     }
 }
 
@@ -1171,13 +1171,13 @@ SINGLE_BATTLE_TEST("Protect: Wide Guard protects user from spread moves even in 
     PARAMETRIZE { move = MOVE_EARTHQUAKE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WIDE_GUARD); MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WIDE_GUARD, player);
         NOT ANIMATION(ANIM_TYPE_MOVE, move, opponent);
-        MESSAGE("Wobbuffet protected itself!");
+        MESSAGE("Moonkey protected itself!");
     }
 }

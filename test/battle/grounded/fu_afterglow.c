@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Afterglow boosts moves by 30% on the first turn only", s16 f
     PARAMETRIZE { ability = ABILITY_LEVITATE; }
     GIVEN {
         PLAYER(SPECIES_GENGAS) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWIFT); }
         TURN { MOVE(player, MOVE_SWIFT); }
@@ -30,8 +30,8 @@ SINGLE_BATTLE_TEST("Afterglow works again after switching out and back in", s16 
     PARAMETRIZE { ability = ABILITY_LEVITATE; }
     GIVEN {
         PLAYER(SPECIES_GENGAS) { Ability(ability); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 0); }

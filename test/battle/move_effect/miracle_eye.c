@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Miracle Eye removes Dark-type immunity to Psychic-type moves
     GIVEN {
         ASSUME(GetMoveType(MOVE_PSYCHIC) == TYPE_PSYCHIC);
         ASSUME(GetSpeciesType(SPECIES_UMBREON, 0) == TYPE_DARK);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MIRACLE_EYE, MOVE_PSYCHIC); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_MIRACLE_EYE, MOVE_PSYCHIC); }
         OPPONENT(SPECIES_UMBREON) { Moves(MOVE_SPLASH); }
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHIC); MOVE(opponent, MOVE_SPLASH); }
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Miracle Eye always hits unless the target is semi-invulnerab
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MIRACLE_EYE, MOVE_SPLASH); Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_MIRACLE_EYE, MOVE_SPLASH); Speed(10); }
         OPPONENT(SPECIES_SQUAWKABILLY) { Moves(MOVE_DOUBLE_TEAM, MOVE_FLY); Speed(20); }
     } WHEN {
         if (semiInvulnerable)
@@ -59,8 +59,8 @@ SINGLE_BATTLE_TEST("Miracle Eye causes moves against the target to ignore positi
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MIRACLE_EYE, MOVE_SCRATCH); Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_DOUBLE_TEAM, MOVE_SPLASH); Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_MIRACLE_EYE, MOVE_SCRATCH); Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_DOUBLE_TEAM, MOVE_SPLASH); Speed(20); }
     } WHEN {
         TURN { MOVE(player, MOVE_MIRACLE_EYE); MOVE(opponent, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SPLASH); }
@@ -77,8 +77,8 @@ SINGLE_BATTLE_TEST("Miracle Eye fails if the target is already affected by Mirac
 {
     GIVEN {
         WITH_CONFIG(B_MIRACLE_EYE_FAIL, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MIRACLE_EYE); }
         TURN { MOVE(player, MOVE_MIRACLE_EYE); }
@@ -93,8 +93,8 @@ SINGLE_BATTLE_TEST("Miracle Eye does not fail if the target is already affected 
 {
     GIVEN {
         WITH_CONFIG(B_MIRACLE_EYE_FAIL, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MIRACLE_EYE); }
         TURN { MOVE(player, MOVE_MIRACLE_EYE); }

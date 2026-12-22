@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Wrap can damage the wrapped mon for 5 turns 25% (Gen3-4) or 
     PASSES_RANDOMLY(passes, trials, RNG_WRAP);
     GIVEN {
         WITH_CONFIG(B_BINDING_TURNS, config);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WRAP); }
         TURN {}
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Wrap can damage the wrapped mon for 4 turns 25% (Gen3-4) or 
     PASSES_RANDOMLY(passes, trials, RNG_WRAP);
     GIVEN {
         WITH_CONFIG(B_BINDING_TURNS, config);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WRAP); }
         TURN {}
@@ -71,8 +71,8 @@ SINGLE_BATTLE_TEST("Wrap can damage the wrapped mon 5 turns (Gen4) or 7 turns (G
     PARAMETRIZE { config = GEN_5; }
     GIVEN {
         WITH_CONFIG(B_BINDING_TURNS, config);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_GRIP_CLAW); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_GRIP_CLAW); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WRAP); }
         TURN {}

@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Echoed Voice's power is multiplied for every consecutive tur
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SOFT_BOILED) == EFFECT_SOFTBOILED);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BLISSEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
@@ -48,8 +48,8 @@ SINGLE_BATTLE_TEST("Echoed Voice's power increases even if used by another battl
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ECHOED_VOICE); }
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
@@ -68,8 +68,8 @@ SINGLE_BATTLE_TEST("Echoed Voice's power does not change until the end of the tu
     s16 damage[3];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ECHOED_VOICE); MOVE(opponent, MOVE_ECHOED_VOICE); }
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
@@ -92,8 +92,8 @@ SINGLE_BATTLE_TEST("Echoed Voice's power increase is reset when no battler uses 
 
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_BITE, MOVE_EFFECT_FLINCH));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ECHOED_VOICE); }
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Echoed Voice's power increase is reset when no battler uses 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ECHOED_VOICE, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BITE, opponent);
-        MESSAGE("Wobbuffet flinched and couldn't move!");
+        MESSAGE("Moonkey flinched and couldn't move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ECHOED_VOICE, player);
         HP_BAR(opponent, captureDamage: &damage[2]);
     } THEN {
@@ -120,8 +120,8 @@ SINGLE_BATTLE_TEST("Echoed Voice's power is increased even if it misses")
 
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SAND_ATTACK, accuracy: -1);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
         TURN { MOVE(player, MOVE_ECHOED_VOICE); MOVE(opponent, MOVE_SAND_ATTACK); }
@@ -132,7 +132,7 @@ SINGLE_BATTLE_TEST("Echoed Voice's power is increased even if it misses")
         HP_BAR(opponent, captureDamage: &damage[0]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ECHOED_VOICE, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ECHOED_VOICE, player);
         HP_BAR(opponent, captureDamage: &damage[2]);
     } THEN {
@@ -147,8 +147,8 @@ SINGLE_BATTLE_TEST("Echoed Voice's power is increased even if it's blocked by Pr
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }

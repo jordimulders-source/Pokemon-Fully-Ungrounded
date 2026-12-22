@@ -30,7 +30,7 @@ DOUBLE_BATTLE_TEST("Evolution Tracker: Bisharp KO-ing multiple Bisharps holding 
         PLAYER(SPECIES_BISHARP);
         PLAYER(SPECIES_BISHARP) { Item(ITEM_LEADERS_CREST); HP(1); }
         OPPONENT(SPECIES_BISHARP) { Item(ITEM_LEADERS_CREST); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LAVA_PLUME); }
     } SCENE {
@@ -59,7 +59,7 @@ WILD_BATTLE_TEST("Evolution Tracker: Bisharp KO-ing a non-Bisharp that holds Lea
 {
     enum Species species;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; }
     PARAMETRIZE { species = SPECIES_PAWNIARD; }
     GIVEN {
         PLAYER(SPECIES_BISHARP);
@@ -124,9 +124,9 @@ DOUBLE_BATTLE_TEST("Evolution Tracker: Bisharp KO-ing eligible battler with burs
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_FLAME_BURST, MOVE_EFFECT_FLAME_BURST));
         PLAYER(SPECIES_BISHARP);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BISHARP) { Item(ITEM_LEADERS_CREST); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FLAME_BURST, target: opponentRight); }
     } SCENE {

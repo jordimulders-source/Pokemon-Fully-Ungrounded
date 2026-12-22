@@ -9,16 +9,16 @@ ASSUMPTIONS
 DOUBLE_BATTLE_TEST("Acupressure fails on the user if it targeted its ally but switched positions via Ally Switch")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_KADABRA);
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, MOVE_ACUPRESSURE, target: playerLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
         MESSAGE("Wynaut used Acupressure!");
         MESSAGE("But it failed!");
         NONE_OF {
@@ -31,16 +31,16 @@ DOUBLE_BATTLE_TEST("Acupressure fails on the user if it targeted its ally but sw
 DOUBLE_BATTLE_TEST("Acupressure works on the ally if it targeted itself but switched positions via Ally Switch")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_KADABRA);
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, MOVE_ACUPRESSURE, target: playerRight); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
         MESSAGE("Wynaut used Acupressure!");
         NOT MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, playerLeft);
@@ -51,9 +51,9 @@ DOUBLE_BATTLE_TEST("Acupressure works on the ally if it targeted itself but swit
 DOUBLE_BATTLE_TEST("Acupressure will not try to raise partners stat if it already increased its own")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_ACUPRESSURE, target: opponentRight); }
@@ -72,9 +72,9 @@ DOUBLE_BATTLE_TEST("Acupressure works on the user if its side is protected by Cr
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
         ASSUME(GetMoveEffect(MOVE_CRAFTY_SHIELD) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -93,9 +93,9 @@ DOUBLE_BATTLE_TEST("Acupressure works on the ally if its side is protected by Cr
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
         ASSUME(GetMoveEffect(MOVE_CRAFTY_SHIELD) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -113,9 +113,9 @@ DOUBLE_BATTLE_TEST("Acupressure works on the user if it's behind a Substitute (G
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_SUBSTITUTE); }
@@ -131,9 +131,9 @@ DOUBLE_BATTLE_TEST("Acupressure fails on its ally if it's behind a Substitute")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -152,9 +152,9 @@ DOUBLE_BATTLE_TEST("Acupressure fails on its ally if it's behind a Substitute")
 DOUBLE_BATTLE_TEST("Acupressure will target self if both side allies fainted")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
     } WHEN {
         TURN {
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Acupressure fails on the user if all of its stats are maximi
         ASSUME_STAT_CHANGE(MOVE_HONE_CLAWS, attack: +1, accuracy: +1);
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         PLAYER(SPECIES_BIBAREL) { Ability(ABILITY_SIMPLE); HP(601); MaxHP(601); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CLANGOROUS_SOUL); }
         TURN { MOVE(player, MOVE_CLANGOROUS_SOUL); }
@@ -201,9 +201,9 @@ DOUBLE_BATTLE_TEST("Acupressure fails on the ally if all of its stats are maximi
         ASSUME(GetMoveEffect(MOVE_CLANGOROUS_SOUL) == EFFECT_CLANGOROUS_SOUL);
         ASSUME_STAT_CHANGE(MOVE_HONE_CLAWS, attack: +1, accuracy: +1);
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_BIBAREL) { Ability(ABILITY_SIMPLE); HP(601); MaxHP(601); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_CLANGOROUS_SOUL); }
@@ -215,7 +215,7 @@ DOUBLE_BATTLE_TEST("Acupressure fails on the ally if all of its stats are maximi
             TURN { MOVE(playerRight, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(playerLeft, MOVE_ACUPRESSURE, target: playerRight); }
     } SCENE {
-        MESSAGE("Wobbuffet used Acupressure!");
+        MESSAGE("Moonkey used Acupressure!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, playerLeft);
         MESSAGE("But it failed!");
     } THEN {
@@ -230,8 +230,8 @@ SINGLE_BATTLE_TEST("Acupressure doesn't try to increase a stat that has been max
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BELLY_DRUM) == EFFECT_BELLY_DRUM);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BELLY_DRUM); }
         TURN { MOVE(player, MOVE_ACUPRESSURE, target: player); }
@@ -256,8 +256,8 @@ SINGLE_BATTLE_TEST("Acupressure increases one of its stats by 2 stages at random
     u32 boostedStats = 0;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ACUPRESSURE, target: player); }
     } SCENE {

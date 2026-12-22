@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Venom Drench lowers stats of a poisoned target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
     } WHEN {
         TURN { MOVE(player, MOVE_VENOM_DRENCH); }
     } SCENE {
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Venom Drench is blocked by Substitute")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_VENOM_DRENCH); }
@@ -44,10 +44,10 @@ SINGLE_BATTLE_TEST("Venom Drench is blocked by Substitute")
 DOUBLE_BATTLE_TEST("Venom Drench lowers stats of a poisoned target - Doubles")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_TOXIC_POISON); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_TOXIC_POISON); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_VENOM_DRENCH); }
     } SCENE {

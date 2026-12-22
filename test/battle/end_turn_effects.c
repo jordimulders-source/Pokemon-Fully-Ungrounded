@@ -10,14 +10,14 @@ DOUBLE_BATTLE_TEST("End Turn Effects: First Event Block is executed correctly (d
         PLAYER(SPECIES_WYNAUT) { HP(100); Speed(1); }
         PLAYER(SPECIES_EKANS) { HP(100); Ability(ABILITY_SHED_SKIN); Status1(STATUS1_BURN); Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { HP(100); Item(ITEM_LEFTOVERS); Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("The opposing Moonkey is healed by the grassy terrain!");
         HP_BAR(opponentRight, captureDamage: &healed);
         HP_BAR(opponentRight, captureDamage: &damage);
-        MESSAGE("The opposing Wobbuffet was hurt by the Black Sludge!");
+        MESSAGE("The opposing Moonkey was hurt by the Black Sludge!");
         MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
         MESSAGE("Ekans is healed by the grassy terrain!");
@@ -35,7 +35,7 @@ DOUBLE_BATTLE_TEST("End Turn Effects: Effects are applied by Speed Order")
         PLAYER(SPECIES_WYNAUT)      { MaxHP(200); HP(100); Speed(3); }
         PLAYER(SPECIES_RILLABOOM)   { MaxHP(200); HP(100); Speed(1); Ability(ABILITY_GRASSY_SURGE); }
         OPPONENT(SPECIES_MEWTWO)    { MaxHP(200); HP(100); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(200); HP(100); Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(200); HP(100); Speed(4); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_FAKE_OUT, target: playerLeft);
@@ -63,14 +63,14 @@ MULTI_BATTLE_TEST("End Turn Effects: First Event Block is executed correctly (mu
         PLAYER(SPECIES_WYNAUT) { HP(100); Speed(1); }
         PARTNER(SPECIES_EKANS) { HP(100); Ability(ABILITY_SHED_SKIN); Status1(STATUS1_BURN); Speed(2); }
         OPPONENT_A(SPECIES_WYNAUT) { HP(100); Item(ITEM_LEFTOVERS); Speed(3); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
+        OPPONENT_B(SPECIES_MOONKEY) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("The opposing Moonkey is healed by the grassy terrain!");
         HP_BAR(opponentRight, captureDamage: &healed);
         HP_BAR(opponentRight, captureDamage: &damage);
-        MESSAGE("The opposing Wobbuffet was hurt by the Black Sludge!");
+        MESSAGE("The opposing Moonkey was hurt by the Black Sludge!");
         MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
         MESSAGE("Ekans is healed by the grassy terrain!");
@@ -92,14 +92,14 @@ TWO_VS_ONE_BATTLE_TEST("End Turn Effects: First Event Block is executed correctl
         PLAYER(SPECIES_WYNAUT) { HP(100); Speed(1); }
         PARTNER(SPECIES_EKANS) { HP(100); Ability(ABILITY_SHED_SKIN); Status1(STATUS1_BURN); Speed(2); }
         OPPONENT_A(SPECIES_WYNAUT) { HP(100); Item(ITEM_LEFTOVERS); Speed(3); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
+        OPPONENT_A(SPECIES_MOONKEY) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("The opposing Moonkey is healed by the grassy terrain!");
         HP_BAR(opponentRight, captureDamage: &healed);
         HP_BAR(opponentRight, captureDamage: &damage);
-        MESSAGE("The opposing Wobbuffet was hurt by the Black Sludge!");
+        MESSAGE("The opposing Moonkey was hurt by the Black Sludge!");
         MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
         MESSAGE("Ekans is healed by the grassy terrain!");
@@ -121,14 +121,14 @@ ONE_VS_TWO_BATTLE_TEST("End Turn Effects: First Event Block is executed correctl
         PLAYER(SPECIES_WYNAUT) { HP(100); Speed(1); }
         PLAYER(SPECIES_EKANS) { HP(100); Ability(ABILITY_SHED_SKIN); Status1(STATUS1_BURN); Speed(2); }
         OPPONENT_A(SPECIES_WYNAUT) { HP(100); Item(ITEM_LEFTOVERS); Speed(3); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
+        OPPONENT_B(SPECIES_MOONKEY) { HP(100); Item(ITEM_BLACK_SLUDGE); Speed(4); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("The opposing Moonkey is healed by the grassy terrain!");
         HP_BAR(opponentRight, captureDamage: &healed);
         HP_BAR(opponentRight, captureDamage: &damage);
-        MESSAGE("The opposing Wobbuffet was hurt by the Black Sludge!");
+        MESSAGE("The opposing Moonkey was hurt by the Black Sludge!");
         MESSAGE("The opposing Wynaut is healed by the grassy terrain!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
         MESSAGE("Ekans is healed by the grassy terrain!");
@@ -144,13 +144,13 @@ DOUBLE_BATTLE_TEST("End Turn Effects: New mons will switch in after if previous 
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { HP(1); };
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); };
+        OPPONENT(SPECIES_MOONKEY) { HP(1); };
         OPPONENT(SPECIES_WYNAUT) { HP(1); };
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); };
+        OPPONENT(SPECIES_MOONKEY) { HP(1); };
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_SPIKES);

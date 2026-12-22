@@ -10,8 +10,8 @@ SINGLE_BATTLE_TEST("Growth increases Attack and Sp. Atk by 1 stage or 2 stages u
     GIVEN {
         WITH_CONFIG(B_GROWTH_STAT_RAISE, GEN_5);
         ASSUME(GetMoveEffect(MOVE_GROWTH) == EFFECT_GROWTH);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
         TURN { MOVE(player, MOVE_GROWTH); }

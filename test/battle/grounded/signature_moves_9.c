@@ -3,7 +3,7 @@
 #include "text.h"
 
 // Project Grounded: negende ronde moves (920-926) en ability Trade Wind (319).
-// Let op: Wobbuffet is in deze rom Psychic/Normal (immuun voor Ghost).
+// Let op: Moonkey is in deze rom Psychic/Normal (immuun voor Ghost).
 
 TEST("Project Grounded moves round 9 have the agreed data")
 {
@@ -50,8 +50,8 @@ TEST("Project Grounded moves round 9 have the agreed data")
 SINGLE_BATTLE_TEST("Cold Shoulder stops the target from using its last move next turn only")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_SCRATCH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_SCRATCH, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_COLD_SHOULDER); }
         TURN { MOVE(opponent, MOVE_SCRATCH, allowed: FALSE); MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE); }
@@ -60,7 +60,7 @@ SINGLE_BATTLE_TEST("Cold Shoulder stops the target from using its last move next
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COLD_SHOULDER, player);
-        MESSAGE("Wobbuffet gave the opposing Wobbuffet the cold shoulder!");
+        MESSAGE("Moonkey gave the opposing Moonkey the cold shoulder!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
@@ -71,8 +71,8 @@ SINGLE_BATTLE_TEST("Cold Shoulder stops the target from using its last move next
 SINGLE_BATTLE_TEST("Cold Shoulder also blocks the move a slower target uses after being hit")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_SCRATCH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_SCRATCH, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_COLD_SHOULDER); MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_SCRATCH, allowed: FALSE); MOVE(opponent, MOVE_CELEBRATE); }
@@ -92,7 +92,7 @@ SINGLE_BATTLE_TEST("Jump Scare doubles in power on the user's first turn", s16 d
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_SQUIRTLE, 0) == TYPE_WATER);
         ASSUME(GetSpeciesType(SPECIES_SQUIRTLE, 1) == TYPE_WATER);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SQUIRTLE);
     } WHEN {
         if (!firstTurn)
@@ -113,7 +113,7 @@ SINGLE_BATTLE_TEST("Dim Mak ignores the target's Defense boosts", s16 damage)
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_IRON_DEFENSE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_SQUIRTLE) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_DIM_MAK, criticalHit: FALSE, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
@@ -129,7 +129,7 @@ SINGLE_BATTLE_TEST("Dim Mak ignores the target's Defense boosts", s16 damage)
 SINGLE_BATTLE_TEST("Dim Mak doesn't affect a target with Unaware")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_QUAGSIRE) { Ability(ABILITY_UNAWARE); }
     } WHEN {
         TURN { MOVE(player, MOVE_DIM_MAK); }
@@ -147,8 +147,8 @@ SINGLE_BATTLE_TEST("Updraft is 1.5x stronger with Tailwind on the user's side", 
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_TAILWIND; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
         TURN { MOVE(player, MOVE_UPDRAFT, criticalHit: FALSE); }
@@ -165,7 +165,7 @@ SINGLE_BATTLE_TEST("Counterfeit Ball's fake Master Ball always crits on the last
 {
     GIVEN {
         PLAYER(SPECIES_CINCCINO) { Ability(ABILITY_SKILL_LINK); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_COUNTERFEIT_BALL, WITH_RNG(RNG_COUNTERFEIT_BALL, TRUE)); }
     } SCENE {
@@ -184,7 +184,7 @@ SINGLE_BATTLE_TEST("Counterfeit Ball without the fake Master Ball has no message
 {
     GIVEN {
         PLAYER(SPECIES_CINCCINO) { Ability(ABILITY_SKILL_LINK); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_COUNTERFEIT_BALL, WITH_RNG(RNG_COUNTERFEIT_BALL, FALSE), criticalHit: FALSE); }
     } SCENE {
@@ -197,7 +197,7 @@ SINGLE_BATTLE_TEST("Counterfeit Ball without the fake Master Ball has no message
 SINGLE_BATTLE_TEST("Counterfeit Ball is blocked by Bulletproof")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CHESPIN) { Ability(ABILITY_BULLETPROOF); }
     } WHEN {
         TURN { MOVE(player, MOVE_COUNTERFEIT_BALL); }
@@ -212,13 +212,13 @@ SINGLE_BATTLE_TEST("Hot Take can confuse the target with its own message")
 {
     GIVEN {
         PLAYER(SPECIES_MAGMAR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HOT_TAKE, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HOT_TAKE, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet got ratioed and became confused!");
+        MESSAGE("The opposing Moonkey got ratioed and became confused!");
     }
 }
 
@@ -227,8 +227,8 @@ SINGLE_BATTLE_TEST("Bramble Lash lays brambles that hurt 1/16 on entry, even Fly
 {
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 0) == TYPE_FLYING || GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BRAMBLE_LASH); }
@@ -251,25 +251,25 @@ SINGLE_BATTLE_TEST("Bramble Lash lays brambles that hurt 1/16 on entry, even Fly
 SINGLE_BATTLE_TEST("Bramble Lash's brambles don't hurt a holder of Heavy-Duty Boots")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HEAVY_DUTY_BOOTS); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_HEAVY_DUTY_BOOTS); }
     } WHEN {
         TURN { MOVE(player, MOVE_BRAMBLE_LASH); }
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         MESSAGE("Thorny brambles sprang up around the opposing team!");
-        MESSAGE("2 sent out Wobbuffet!");
-        NOT MESSAGE("The opposing Wobbuffet got snagged on the brambles!");
+        MESSAGE("2 sent out Moonkey!");
+        NOT MESSAGE("The opposing Moonkey got snagged on the brambles!");
     }
 }
 
 SINGLE_BATTLE_TEST("Rapid Spin clears Bramble Lash's brambles")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_BRAMBLE_LASH); MOVE(opponent, MOVE_RAPID_SPIN); }
         TURN { SWITCH(opponent, 1); }
@@ -277,8 +277,8 @@ SINGLE_BATTLE_TEST("Rapid Spin clears Bramble Lash's brambles")
         MESSAGE("Thorny brambles sprang up around the opposing team!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, opponent);
         MESSAGE("The brambles around the opposing team withered away!");
-        MESSAGE("2 sent out Wobbuffet!");
-        NOT MESSAGE("The opposing Wobbuffet got snagged on the brambles!");
+        MESSAGE("2 sent out Moonkey!");
+        NOT MESSAGE("The opposing Moonkey got snagged on the brambles!");
     }
 }
 
@@ -287,7 +287,7 @@ SINGLE_BATTLE_TEST("Trade Wind sets up a 3-turn Tailwind on entry")
 {
     GIVEN {
         PLAYER(SPECIES_PIDOVE) { Ability(ABILITY_TRADE_WIND); Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(15); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(15); }
     } WHEN {
         TURN {}
         TURN {}
@@ -297,13 +297,13 @@ SINGLE_BATTLE_TEST("Trade Wind sets up a 3-turn Tailwind on entry")
         ABILITY_POPUP(player, ABILITY_TRADE_WIND);
         MESSAGE("A tailwind started blowing on your side!");
         MESSAGE("Pidove used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
         MESSAGE("Pidove used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
         MESSAGE("Pidove used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
         MESSAGE("Your side's tailwind petered out!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
         MESSAGE("Pidove used Celebrate!");
     }
 }
@@ -311,9 +311,9 @@ SINGLE_BATTLE_TEST("Trade Wind sets up a 3-turn Tailwind on entry")
 SINGLE_BATTLE_TEST("Trade Wind does nothing if Tailwind is already up")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_PIDOVE) { Ability(ABILITY_TRADE_WIND); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TAILWIND); }
         TURN { SWITCH(player, 1); }

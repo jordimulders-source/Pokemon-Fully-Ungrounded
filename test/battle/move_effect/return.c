@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Return's power increases the higher friendship of the user i
     PARAMETRIZE { friendship = 200; }
     PARAMETRIZE { friendship = 255; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(friendship); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(friendship); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN); }
     } SCENE {
@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("Return does 0 damage at min Friendship (Gen2)")
 
     GIVEN {
         WITH_CONFIG(B_RETURN_FRUSTRATION_DMG, GEN_2);
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(0); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN); }
     } SCENE {
@@ -49,8 +49,8 @@ SINGLE_BATTLE_TEST("Return does 1 damage at min Friendship (Gen3+)")
 {
     s16 damage;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(0); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RETURN); }
     } SCENE {

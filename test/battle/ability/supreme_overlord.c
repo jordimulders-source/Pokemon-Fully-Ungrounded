@@ -12,8 +12,8 @@ DOUBLE_BATTLE_TEST("Supreme Overlord boosts Attack by an additive 10% per fainte
         PLAYER(SPECIES_PAWNIARD);
         PLAYER(SPECIES_PAWNIARD);
         PLAYER(SPECIES_PAWNIARD);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (switchMon)
             TURN { SWITCH(playerLeft, 3); }
@@ -44,8 +44,8 @@ DOUBLE_BATTLE_TEST("Supreme Overlord's boost caps at a 1.5x multipler", s16 dama
         PLAYER(SPECIES_PAWNIARD);
         PLAYER(SPECIES_PAWNIARD);
         PLAYER(SPECIES_KINGAMBIT) { Ability(ABILITY_SUPREME_OVERLORD); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MEMENTO, target: opponentRight); SEND_OUT(playerLeft, 2); }
         TURN { MOVE(playerLeft, MOVE_MEMENTO, target: opponentRight); SEND_OUT(playerLeft, 0); USE_ITEM(playerRight, ITEM_REVIVE, 0); }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Supreme Overlord does not boost attack if party members are 
         PLAYER(SPECIES_PAWNIARD) { HP(fainted ? 0 : 1); }
         PLAYER(SPECIES_PAWNIARD) { HP(fainted ? 0 : 1); }
         PLAYER(SPECIES_PAWNIARD) { HP(fainted ? 0 : 1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, target: opponent); }
     } SCENE {
@@ -98,10 +98,10 @@ SINGLE_BATTLE_TEST("Supreme Overlord's message displays correctly after all batt
 {
     GIVEN {
         ASSUME(IsExplosionMove(MOVE_EXPLOSION));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_KINGAMBIT) { Ability(ABILITY_SUPREME_OVERLORD); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_EXPLOSION); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -109,7 +109,7 @@ SINGLE_BATTLE_TEST("Supreme Overlord's message displays correctly after all batt
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, opponent);
         // Everyone faints.
         SEND_IN_MESSAGE("Kingambit");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         ABILITY_POPUP(player, ABILITY_SUPREME_OVERLORD);
         MESSAGE("Kingambit gained strength from the fallen!");
     }
@@ -119,9 +119,9 @@ SINGLE_BATTLE_TEST("Supreme Overlord's message displays correctly after all batt
 {
     GIVEN {
         ASSUME(IsExplosionMove(MOVE_EXPLOSION));
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_KINGAMBIT) { Ability(ABILITY_SUPREME_OVERLORD); }
     } WHEN {
         TURN { MOVE(player, MOVE_EXPLOSION); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
@@ -129,7 +129,7 @@ SINGLE_BATTLE_TEST("Supreme Overlord's message displays correctly after all batt
         HP_BAR(player, hp: 0);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, player);
         // Everyone faints.
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
         MESSAGE("2 sent out Kingambit!");
         ABILITY_POPUP(opponent, ABILITY_SUPREME_OVERLORD);
         MESSAGE("The opposing Kingambit gained strength from the fallen!");
@@ -144,12 +144,12 @@ MULTI_BATTLE_TEST("Supreme Overlord does not count a partner Trainer's fainted P
     PARAMETRIZE { faintPartner = TRUE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MEMENTO) == EFFECT_MEMENTO);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_KINGAMBIT) { Ability(ABILITY_SUPREME_OVERLORD); }
-        PARTNER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PARTNER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
     } WHEN {
         if (faintPartner)
             TURN { MOVE(playerRight, MOVE_MEMENTO, target: opponentRight); SEND_OUT(playerRight, 1); }
@@ -175,11 +175,11 @@ MULTI_BATTLE_TEST("Supreme Overlord does not count an opposing partner Trainer's
     PARAMETRIZE { faintPartner = TRUE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MEMENTO) == EFFECT_MEMENTO);
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
         OPPONENT_B(SPECIES_KINGAMBIT) { Ability(ABILITY_SUPREME_OVERLORD); }
     } WHEN {
         if (faintPartner)

@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Psywave is unaffected by type immunities (Gen 1)")
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
         ASSUME(IsSpeciesOfType(SPECIES_UMBREON, TYPE_DARK));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_UMBREON);
     } WHEN {
         TURN { MOVE(player, MOVE_PSYWAVE); }

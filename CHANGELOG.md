@@ -8158,3 +8158,32 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De kaart van andere spelers (link) gebruikt nog het oude scherm.
 - Besluit Jordi: "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan" (`docs/concept/PRESENTATIE.md`, `TODO.md`).
 - Beeld: `docs/concept/interface/menus_r1/trainerkaart_in_de_game.png`.
+
+### [v.0.0.1788] - Realm Trio-thema: versie O, afgemaakte zinnen en een eigen climax (22 dec)
+- Jordi over N: "nee, hij is saai, nog steeds onsamenhangend, incompleet, vallen telkens noten weg en er ontstaan motieven die bijna meteen weer stoppen, aan de kale kant ook, vind hem echt nog lang niet goed"; "nja misschien dat ze niet wegvallen, maar ik heb het gevoel dat er ideeen worden gepitched en meteen abandoned"; "en de climax is geen echte climasx"; "het is gewoon dezelfde melodie, lijkt bijna langzamer in een iets andere toon"; "niet dat die nog 1 keer vol erin klapt en daarna overschakelt op een andere melodie die volledig als climax dient voor zo'n vette legendary fight met letterlijke goden".
+- Song 646 `MUS_FU_VS_TRIO_O` (`trio_theme.py o`): doorgeschreven thema, tweede thema, hoofdthema nog een keer vol, dan een eigen climaxmelodie (0:57), rust, lus. 0 afgekapte noten in de emulator, piek 117/127. Nieuw: `tools/grounded/maptools/stemcheck.py`. Preview `fu_vs_trio_nieuw_o.mp3`. Wacht op Jordi.
+
+### [v.0.0.1789] - Battle! Gang versie 2: sneller, met een clubriff
+- Jordi over versie 1: "ik ben geen fan, het is een melancholisch traag nummer, niet zoals van die oudere reggaeton die je nog in de club zou draaien, voelt ook niet als een battle theme"; "en een fluit toon die weer teveel wil doen".
+- Nieuw nummer 647 `MUS_FU_VS_GANG_CLUB` (`fu_sfeer.py gang3`, 104 bpm): dezelfde beat, verder helemaal nieuw: korte noten, synthriff, koper, stops en roffels; `fu_synthpluck` (de fluitachtige toon) eruit. Preview `fu_vs_gang_club_v2.mp3`.
+- Nieuwe tool `tools/grounded/energie_studie.py`: tempo, inzetten per seconde en nootlengte vergelijken met Gen 3.
+
+### [v.0.0.1790] - Moonkey is de vaste proefpop in de tests
+- Jordi: "zorg dat wobbuffet meer geen vaste proefpop is, maar dat een bulky pokemon zonder immunities dat wordt".
+- Alle gevechtstests (827 bestanden) gebruiken nu Moonkey: puur Psychic, geen immuniteiten. Alleen in de test-ROM heeft hij een vaste bulky statlijn en Shadow Tag/Telepathy; de echte Moonkey in de game en de battle sim is niet gewijzigd.
+- Vergeleken: Blobble (146 tests nieuw kapot) en Moonkey met zijn echte stats (100 nieuw kapot) vielen af. Met de vaste statlijn slagen er 98 tests meer; falers van 219 naar 146.
+- `tools/grounded/proefpop.py` zet na een upstream-merge nieuwe Wobbuffet-tests om.
+
+### [v.0.0.1791] - Proefkaart: discogrot
+- Jordi: "een disco cave, met disco lampen, ballen en wilde pokemon in dans themas". Grot met draaiende spiegelballen, schijnwerpers, lichtvlekken en een dansvloer waarop de wilde Pokémon zitten. Alle lichten zijn paletwissels (39 KB). In de emulator belopen; staat niet in de ROM.
+- Jordi over versie 1: "Vind het ook nog niet kleurrijk genoeg". Versie 2 geeft elke lichtvlek een eigen kleur en zet regenbooglicht op wanden, stalagmieten en kristallen. Wacht op Jordi.
+- Beeld, film en uitleg: `docs/concept/kaarten/disco/`. Scripts `disco.py` en `disco_rom.py`; `gba.py` kan paletten beter inpakken (`PROEF`).
+
+### [v.0.0.1792] - Battle! Gang versie 3: basriff met korte kreten, geen melodie
+- Jordi over versie 2: "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken".
+- Nieuw nummer 648 `MUS_FU_VS_GANG_KRETEN` (`fu_sfeer.py gang4`): dezelfde beat, geen melodie. De basriff is het nummer, elk ander instrument roept hooguit drie noten per twee maten. Preview `fu_vs_gang_kreten_v3.mp3`.
+- Nieuwe controle `tools/grounded/lijn_check.py`: hoeveel van een nummer een enkel instrument een doorlopende lijn speelt (eerdere nummers 87-100%, dit nummer 11%).
+
+### [v.0.0.1793] - Vier plekken van Sielo als testkaarten
+- Startstad, Hoogvlakte, Rode lagune en Sneeuwbergen in de eigen stijl, binnen het GBA-budget en in de emulator belopen; nog niet in de ROM (`docs/concept/kaarten/proto4/`).
+- In de rode lagune staan Flamigo's (eerst gewone flamingo's; Jordi: "je bent toch niet vergeten dat we een pokemon game aan het maken zijn toch?").

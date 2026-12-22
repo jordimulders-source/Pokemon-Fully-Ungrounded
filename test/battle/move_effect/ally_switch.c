@@ -9,12 +9,12 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Ally Switch fails in a single battle")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ALLY_SWITCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, player);
         MESSAGE("But it failed!");
     }
@@ -23,16 +23,16 @@ SINGLE_BATTLE_TEST("Ally Switch fails in a single battle")
 DOUBLE_BATTLE_TEST("Ally Switch fails if there is no partner")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target:playerRight); }
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey fainted!");
+        MESSAGE("Moonkey used Ally Switch!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
         MESSAGE("But it failed!");
     }
@@ -43,16 +43,16 @@ DOUBLE_BATTLE_TEST("Ally Switch changes the position of battlers")
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SCREECH, defense: -2);
         ASSUME(GetMoveTarget(MOVE_SCREECH) == TARGET_SELECTED);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); } // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
+        PLAYER(SPECIES_MOONKEY) { Speed(5); } // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
         PLAYER(SPECIES_WYNAUT) { Speed(4); }
         OPPONENT(SPECIES_KADABRA) { Speed(3); }
         OPPONENT(SPECIES_ABRA) { Speed(2); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(opponentLeft, MOVE_SCREECH, target:playerLeft); MOVE(opponentRight, MOVE_SCREECH, target:playerLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
 
         MESSAGE("The opposing Kadabra used Screech!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
@@ -65,7 +65,7 @@ DOUBLE_BATTLE_TEST("Ally Switch changes the position of battlers")
         EXPECT_EQ(playerLeft->speed, 4);
         EXPECT_EQ(playerLeft->species, SPECIES_WYNAUT);
         EXPECT_EQ(playerRight->speed, 5);
-        EXPECT_EQ(playerRight->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(playerRight->species, SPECIES_MOONKEY);
     }
 }
 
@@ -73,16 +73,16 @@ DOUBLE_BATTLE_TEST("Ally Switch does not redirect the target of Snipe Shot")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SNIPE_SHOT) == EFFECT_SNIPE_SHOT);
-        PLAYER(SPECIES_WOBBUFFET); // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
+        PLAYER(SPECIES_MOONKEY); // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_KADABRA);
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(opponentLeft, MOVE_SNIPE_SHOT, target:playerLeft); } // Kadabra targets Wobb and Snipe Shot ignores Ally Switch position change.
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
 
         MESSAGE("The opposing Kadabra used Snipe Shot!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SNIPE_SHOT, opponentLeft);
@@ -99,16 +99,16 @@ DOUBLE_BATTLE_TEST("Ally Switch does not redirect moves done by Pokémon with St
     PARAMETRIZE { species = SPECIES_RALTS;     ability = ABILITY_TELEPATHY; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET); // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
+        PLAYER(SPECIES_MOONKEY); // Wobb is playerLeft, but it'll be Wynaut after Ally Switch
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(species) { Ability(ability); }
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(opponentLeft, MOVE_SCRATCH, target:playerRight); } // Opponent targets playerRight Wynaut.
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR((ability == ABILITY_STALWART || ability == ABILITY_PROPELLER_TAIL) ? playerLeft : playerRight);
@@ -126,16 +126,16 @@ DOUBLE_BATTLE_TEST("Ally Switch has no effect on partner's chosen move")
     PARAMETRIZE { chosenMove = MOVE_POUND; chosenTarget = opponentRight; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { Moves(MOVE_SCRATCH, MOVE_POUND, MOVE_CELEBRATE, MOVE_SCRATCH); }
         OPPONENT(SPECIES_KADABRA);
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, chosenMove, target:chosenTarget); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
 
         ANIMATION(ANIM_TYPE_MOVE, chosenMove, playerLeft);
         HP_BAR(chosenTarget);
@@ -151,16 +151,16 @@ DOUBLE_BATTLE_TEST("Ally Switch - move fails if the target was ally which change
     PARAMETRIZE { move = MOVE_HOLD_HANDS; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_KADABRA);
         OPPONENT(SPECIES_ABRA);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, move, target:playerLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
 
         NOT ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         MESSAGE("But it failed!");
@@ -171,9 +171,9 @@ DOUBLE_BATTLE_TEST("Ally Switch doesn't make self-targeting status moves fail")
 {
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_HARDEN) == TARGET_USER);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, MOVE_HARDEN); }
@@ -189,10 +189,10 @@ DOUBLE_BATTLE_TEST("Ally Switch doesn't increase the Protect-like moves counter 
 {
     GIVEN {
         WITH_CONFIG(B_ALLY_SWITCH_FAIL_CHANCE, GEN_8);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); }
     } THEN {
@@ -204,10 +204,10 @@ DOUBLE_BATTLE_TEST("Ally Switch increases the Protect-like moves counter (Gen9+)
 {
     GIVEN {
         WITH_CONFIG(B_ALLY_SWITCH_FAIL_CHANCE, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); }
     } THEN {
@@ -219,18 +219,18 @@ DOUBLE_BATTLE_TEST("Ally Switch works if ally used two-turn move like Dig")
 {
     GIVEN {
         ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_DIG, target:opponentRight); }
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); SKIP_TURN(playerRight); }
     } SCENE {
         MESSAGE("Wynaut used Dig!");
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Moonkey used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
+        MESSAGE("Moonkey and Wynaut switched places!");
         NOT MESSAGE("Wynaut used -!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DIG);
         HP_BAR(opponentRight);
@@ -317,8 +317,8 @@ DOUBLE_BATTLE_TEST("Ally Switch swaps Illusion data")
         PLAYER(SPECIES_HOOPA);
         PLAYER(SPECIES_ZOROARK) {Ability(ABILITY_ILLUSION); }
         PLAYER(SPECIES_MAMOSWINE); // the third member here is required for zoroark
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); }
     } THEN {
@@ -385,7 +385,7 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Future Sight target position")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ABRA);
         OPPONENT(SPECIES_RALTS);
@@ -406,11 +406,11 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Future Sight target position whe
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ABRA);
         OPPONENT(SPECIES_RALTS);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_FUTURE_SIGHT, target: playerLeft); }
         TURN { SWITCH(opponentLeft, 2); MOVE(opponentRight, MOVE_ALLY_SWITCH); }
@@ -418,7 +418,7 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Future Sight target position whe
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, opponentRight);
-        MESSAGE("Wobbuffet took the Future Sight attack!");
+        MESSAGE("Moonkey took the Future Sight attack!");
         HP_BAR(playerLeft);
         NOT HP_BAR(playerRight);
     }
@@ -428,10 +428,10 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Wish recovery position")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_WISH) == EFFECT_WISH);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(100); }
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(100); }
         PLAYER(SPECIES_WYNAUT) { HP(20); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_WISH); }
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); }
@@ -462,10 +462,10 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Healing Wish/Lunar Dance recover
         ASSUME(GetMoveEffect(MOVE_LUNAR_DANCE) == EFFECT_LUNAR_DANCE);
         PLAYER(SPECIES_GARDEVOIR);
         PLAYER(SPECIES_ABRA);
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(100); }
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(100); }
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(80); Status1(STATUS1_PARALYSIS); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, move); SEND_OUT(playerLeft, 2); }
         TURN { MOVE(playerRight, MOVE_ALLY_SWITCH); }
@@ -492,7 +492,7 @@ DOUBLE_BATTLE_TEST("Ally Switch does not update Healing Wish/Lunar Dance recover
 DOUBLE_BATTLE_TEST("Ally Switch updates attract battler")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Gender(MON_MALE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Gender(MON_MALE); }
         PLAYER(SPECIES_SOLOSIS)   { Speed(50); }
         OPPONENT(SPECIES_CLEFAIRY) { Speed(20); Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); }
         OPPONENT(SPECIES_RALTS)    { Speed(30); }
@@ -502,17 +502,17 @@ DOUBLE_BATTLE_TEST("Ally Switch updates attract battler")
         TURN {}
     } SCENE {
         // turn 1
-        MESSAGE("Wobbuffet used Tackle!");
+        MESSAGE("Moonkey used Tackle!");
         HP_BAR(opponentLeft);
         ABILITY_POPUP(opponentLeft, ABILITY_CUTE_CHARM);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, playerLeft);
-        MESSAGE("Wobbuffet fell in love!");
+        MESSAGE("Moonkey fell in love!");
         // turn 2
         MESSAGE("The opposing Ralts used Ally Switch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, opponentRight);
         MESSAGE("The opposing Ralts and the opposing Clefairy switched places!");
         // turn 3
-        MESSAGE("Wobbuffet is in love with the opposing Clefairy!"); // tracks attract battler
+        MESSAGE("Moonkey is in love with the opposing Clefairy!"); // tracks attract battler
     }
 }
 

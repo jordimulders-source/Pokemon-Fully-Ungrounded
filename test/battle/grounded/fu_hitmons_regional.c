@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("FU Hitmons: Bicycle Kick: the user loses half its max HP if 
     s16 recoil;
     GIVEN {
         PLAYER(SPECIES_HITMONLEE_REGIONAL) { MaxHP(100); HP(100); Ability(ABILITY_UNBURDEN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BICYCLE_KICK, hit: FALSE); }
     } SCENE {
@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("FU Hitmons: Bicycle Kick is boosted by Reckless", s16 damage
     PARAMETRIZE { ability = ABILITY_RECKLESS; }
     GIVEN {
         PLAYER(SPECIES_HITMONLEE_REGIONAL) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_BICYCLE_KICK); }
     } SCENE {
@@ -43,7 +43,7 @@ SINGLE_BATTLE_TEST("FU Hitmons: Ice Breaker lowers the user's Defense and is boo
     PARAMETRIZE { ability = ABILITY_IRON_FIST; }
     GIVEN {
         PLAYER(SPECIES_HITMONCHAN_REGIONAL) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_ICE_BREAKER); }
     } SCENE {

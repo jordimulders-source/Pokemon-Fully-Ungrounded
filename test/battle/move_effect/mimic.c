@@ -4,9 +4,9 @@
 SINGLE_BATTLE_TEST("Mimic doesn't error when the last move used by the target resolves to MOVE_UNAVAILABLE")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {MOVE(opponent, MOVE_TRANSFORM); MOVE(player, MOVE_MIMIC); }
     } SCENE {
@@ -21,8 +21,8 @@ SINGLE_BATTLE_TEST("Mimic copies the last move used even while asleep")
 {
     GIVEN {
         WITH_CONFIG(B_PP_REDUCED_BY_SPITE, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE, MOVE_POUND); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_CELEBRATE, MOVE_SPORE, MOVE_MIMIC); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_CELEBRATE, MOVE_POUND); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_CELEBRATE, MOVE_SPORE, MOVE_MIMIC); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPORE); MOVE(player, MOVE_POUND); }
         TURN { MOVE(opponent, MOVE_MIMIC); MOVE(player, MOVE_CELEBRATE); }
@@ -30,15 +30,15 @@ SINGLE_BATTLE_TEST("Mimic copies the last move used even while asleep")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MIMIC, opponent);
-        MESSAGE("The opposing Wobbuffet learned Pound!");
+        MESSAGE("The opposing Moonkey learned Pound!");
     }
 }
 
 SINGLE_BATTLE_TEST("Mimic fails if target has not used any move yet")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP_TURN(3)); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_MIMIC); }
     } SCENE {

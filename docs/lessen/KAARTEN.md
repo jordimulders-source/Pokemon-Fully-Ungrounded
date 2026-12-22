@@ -94,6 +94,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **De stijl van proto3 is de basis (Jordi, 22 dec: "met deze stijl kunnen we vooruit").** Feedback per kaart staat in `proto3/README.md`.
 - **Niet té geometrisch (Jordi, 22 dec: "dingen té geometrisch maken wordt sws een aandachtspunt"):** geen perfecte driehoeken (zouthopen), achthoekige eilanden of rechthoekige meren; geef oevers per rij een eigen grens (`OEVER`/`EILAND` in `waterval.py`).
 - **Lantaarns en palen naast het pad**, niet erop. Smalle paden: `soort='keienvol'`, anders blijft alleen het midden met steen gevuld en lijkt het een ladder.
+- **Bewegend licht = paletwissels (22 dec, `disco.py`):** geef elk licht een unieke plaatshouderkleur, compileer met `gba.py`, zoek die kleuren terug in de paletten en schrijf per stap de echte kleur (`palanim.bin`). Werkt alleen als `afwijkend` 0 is: bij te veel paletten voegt `gba.py` kleuren samen en krijgen lichten een verkeerde kleur. `gba.PROEF=4000` pakt beter in; daarna helpt minder kleurzones of gedeelde donkere tinten.
+- **Discokleuren: niet alles op één grondkleur** (Jordi, 22 dec: "niet kleurrijk genoeg"): ook wanden, stenen en rots gekleurd licht geven, niet alleen de lampen.
 
 ### Plekken van Sielo (proto4, 22 dec)
 - **Dieren op een kaart zijn Pokémon:** nooit een gewoon dier tekenen (flamingo's in de rode lagune → Flamigo). Gebruik `graphics/pokemon/<naam>/overworld.png` via `k.mensen('pokemon/<naam>',x,y,richting)`; het worden objecten, geen tegels, max 16 tegelijk rond de speler (speler en NPC's tellen mee).

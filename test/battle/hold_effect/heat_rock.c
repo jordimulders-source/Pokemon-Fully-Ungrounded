@@ -11,8 +11,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Heat Rock extends sun created by Sunny Day to 8 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_HEAT_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_HEAT_ROCK); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUNNY_DAY); }
         TURN {}

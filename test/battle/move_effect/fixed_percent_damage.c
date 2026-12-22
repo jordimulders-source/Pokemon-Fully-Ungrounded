@@ -12,8 +12,8 @@ SINGLE_BATTLE_TEST("Super Fang does 50% damage to the target's current HP")
     s16 damage;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(200); HP(100); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(200); HP(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_FANG); }
     } SCENE {
@@ -27,14 +27,14 @@ SINGLE_BATTLE_TEST("Super Fang does 50% damage to the target's current HP")
 SINGLE_BATTLE_TEST("Super Fang always deals at least 1 HP of damage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(200); HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(200); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_FANG); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUPER_FANG, player);
         HP_BAR(opponent, damage: 1);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
     }
 }
 
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Super Fang is unaffected by type immunities (Gen 1)")
 
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY) { MaxHP(100); HP(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_FANG); }
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Super Fang doesn't hit Ghost-type Pokémon (Gen 2+)")
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, genConfig);
         ASSUME(GetMoveType(MOVE_SUPER_FANG) == TYPE_NORMAL);
         ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY) { MaxHP(100); HP(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_FANG); }
@@ -85,7 +85,7 @@ SINGLE_BATTLE_TEST("Guardian of Alola does 75% damage to the target's current HP
         ASSUME(GetMoveEffect(MOVE_GUARDIAN_OF_ALOLA) == EFFECT_FIXED_PERCENT_DAMAGE);
         ASSUME(GetMoveDamagePercentage(MOVE_GUARDIAN_OF_ALOLA) == 75);
         PLAYER(SPECIES_TAPU_KOKO) { Item(ITEM_TAPUNIUM_Z); Moves(MOVE_NATURES_MADNESS); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(200); HP(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(200); HP(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_NATURES_MADNESS, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {

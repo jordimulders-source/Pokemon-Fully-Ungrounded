@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Weather Ball doubles its power and turns to a Fire-type move
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_SUNNY_DAY; }
     GIVEN {
-        PLAYER(SPECIES_MISDREAVUS); // Project Grounded: Wobbuffet is Psychic/Normal (STAB op Normal Weather Ball)
+        PLAYER(SPECIES_MISDREAVUS); // Project Grounded: Moonkey is Psychic/Normal (STAB op Normal Weather Ball)
         OPPONENT(SPECIES_MEGANIUM);
     } WHEN {
         TURN { MOVE(player, move); }
@@ -101,8 +101,8 @@ DOUBLE_BATTLE_TEST("Weather Ball doesn't double its power and stays a Normal-typ
 {
     bool32 strongWinds;
     enum Species species;
-    PARAMETRIZE { strongWinds = FALSE; species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { strongWinds = TRUE;  species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { strongWinds = FALSE; species = SPECIES_MOONKEY; }
+    PARAMETRIZE { strongWinds = TRUE;  species = SPECIES_MOONKEY; }
     PARAMETRIZE { strongWinds = TRUE;  species = SPECIES_GASTLY; }
 
     GIVEN {
@@ -112,9 +112,9 @@ DOUBLE_BATTLE_TEST("Weather Ball doesn't double its power and stays a Normal-typ
             PLAYER(SPECIES_RAYQUAZA) { Moves(MOVE_DRAGON_ASCENT, MOVE_CELEBRATE); }
         else
             PLAYER(SPECIES_RAYQUAZA) { Ability(ABILITY_AIR_LOCK); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (strongWinds)
             TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
@@ -151,7 +151,7 @@ SINGLE_BATTLE_TEST("Weather Ball doesn't double its power in Sunlight or Rain if
 
     GIVEN {
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_WEATHER_BALL); }
@@ -205,8 +205,8 @@ SINGLE_BATTLE_TEST("Weather Ball does not double its power in Sunlight or Rain i
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_UTILITY_UMBRELLA].holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_UTILITY_UMBRELLA); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_UTILITY_UMBRELLA); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_WEATHER_BALL); }
@@ -231,7 +231,7 @@ SINGLE_BATTLE_TEST("Weather Ball doesn't change type in Sunlight or Rain if user
         ASSUME(gItemsInfo[ITEM_UTILITY_UMBRELLA].holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA);
         ASSUME(GetMoveType(MOVE_WEATHER_BALL) == TYPE_NORMAL);
         ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_UTILITY_UMBRELLA); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_UTILITY_UMBRELLA); }
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, setupMove); }

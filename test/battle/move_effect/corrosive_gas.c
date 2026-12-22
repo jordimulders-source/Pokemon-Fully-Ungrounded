@@ -14,18 +14,18 @@ SINGLE_BATTLE_TEST("Corrosive Gas destroys the target's item or fails if the tar
     PARAMETRIZE { item = ITEM_POTION; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_CORROSIVE_GAS); }
     } SCENE {
-        MESSAGE("Wobbuffet used Corrosive Gas!");
+        MESSAGE("Moonkey used Corrosive Gas!");
         if (item == ITEM_POTION) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CORROSIVE_GAS, player);
-            MESSAGE("Wobbuffet corroded the opposing Wobbuffet's Potion!");
+            MESSAGE("Moonkey corroded the opposing Moonkey's Potion!");
         }
         else {
-            MESSAGE("It won't have any effect on the opposing Wobbuffet!");
+            MESSAGE("It won't have any effect on the opposing Moonkey!");
         }
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -35,14 +35,14 @@ SINGLE_BATTLE_TEST("Corrosive Gas destroys the target's item or fails if the tar
 SINGLE_BATTLE_TEST("Corrosive Gas doesn't destroy the item of a Pokemon with the Sticky Hold ability")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MUK) { Item(ITEM_POISON_BARB); Ability(ABILITY_STICKY_HOLD); }
     } WHEN {
         TURN { MOVE(player, MOVE_CORROSIVE_GAS); }
     } SCENE {
-        MESSAGE("Wobbuffet used Corrosive Gas!");
+        MESSAGE("Moonkey used Corrosive Gas!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CORROSIVE_GAS, player);
-        NOT MESSAGE("Wobbuffet corroded the opposing Wobbuffet's Potion!");
+        NOT MESSAGE("Moonkey corroded the opposing Moonkey's Potion!");
         ABILITY_POPUP(opponent, ABILITY_STICKY_HOLD);
         MESSAGE("The opposing Muk's item cannot be removed!");
     } THEN {
@@ -54,15 +54,15 @@ SINGLE_BATTLE_TEST("Items lost to Corrosive Gas cannot be restored by Recycle")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_RECYCLE) == EFFECT_RECYCLE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(15); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ORAN_BERRY); Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(15); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ORAN_BERRY); Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_CORROSIVE_GAS); MOVE(opponent, MOVE_RECYCLE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Corrosive Gas!");
+        MESSAGE("Moonkey used Corrosive Gas!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CORROSIVE_GAS, player);
-        MESSAGE("Wobbuffet corroded the opposing Wobbuffet's Oran Berry!");
-        MESSAGE("The opposing Wobbuffet used Recycle!");
+        MESSAGE("Moonkey corroded the opposing Moonkey's Oran Berry!");
+        MESSAGE("The opposing Moonkey used Recycle!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -86,7 +86,7 @@ DOUBLE_BATTLE_TEST("Corrosive Gas destroys foes and ally's items if they have on
     }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(itemPlayerLeft); }
+        PLAYER(SPECIES_MOONKEY) { Item(itemPlayerLeft); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_SITRUS_BERRY); }
         OPPONENT(SPECIES_ABRA) { Item(itemOpponentLeft); }
         OPPONENT(SPECIES_KADABRA) { Item(itemOpponentRight); }
@@ -95,9 +95,9 @@ DOUBLE_BATTLE_TEST("Corrosive Gas destroys foes and ally's items if they have on
     } SCENE {
         MESSAGE("Wynaut used Corrosive Gas!");
         if (itemPlayerLeft == ITEM_CHERI_BERRY) {
-            MESSAGE("Wynaut corroded Wobbuffet's Cheri Berry!");
+            MESSAGE("Wynaut corroded Moonkey's Cheri Berry!");
         } else {
-            MESSAGE("It won't have any effect on Wobbuffet!");
+            MESSAGE("It won't have any effect on Moonkey!");
         }
         if (itemOpponentLeft == ITEM_ORAN_BERRY) {
             MESSAGE("Wynaut corroded the opposing Abra's Oran Berry!");
@@ -122,8 +122,8 @@ SINGLE_BATTLE_TEST("Corrosive Gas doesn't destroy the target's item behind a Sub
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_ORAN_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Item(ITEM_ORAN_BERRY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_CORROSIVE_GAS); }
     } SCENE {
@@ -151,7 +151,7 @@ SINGLE_BATTLE_TEST("Corrosive Gas doesn't destroy items required for the target'
     PARAMETRIZE { species = SPECIES_OGERPON;             item = ITEM_HEARTHFLAME_MASK; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_CORROSIVE_GAS); }

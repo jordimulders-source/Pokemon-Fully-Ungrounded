@@ -8,12 +8,12 @@ SINGLE_BATTLE_TEST("Tera Shell makes all moves against Terapagos not very effect
     PARAMETRIZE { hp = 99; }
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); HP(hp); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         if (hp == 100) {
-            MESSAGE("The opposing Wobbuffet used Scratch!");
+            MESSAGE("The opposing Moonkey used Scratch!");
             ABILITY_POPUP(player, ABILITY_TERA_SHELL);
             MESSAGE("Terapagos made its shell gleam! It's distorting type matchups!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
@@ -36,11 +36,11 @@ SINGLE_BATTLE_TEST("Tera Shell makes all hits of multi-hit moves against Terapag
     s16 secondHit;
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_DOUBLE_HIT); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Double Hit!");
+        MESSAGE("The opposing Moonkey used Double Hit!");
         ABILITY_POPUP(player, ABILITY_TERA_SHELL);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_HIT, opponent);
         HP_BAR(player, captureDamage: &firstHit);
@@ -59,9 +59,9 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit of a double battle turn 
     s16 secondHit;
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft); }
     } SCENE {
@@ -82,9 +82,9 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit against Terapagos from a
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_BLIZZARD); }
     } SCENE {
@@ -94,7 +94,7 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit against Terapagos from a
         HP_BAR(playerLeft);
         HP_BAR(playerRight);
         MESSAGE("It's not very effective on Terapagos.");
-        NOT MESSAGE("It's not very effective on Wobbuffet.");
+        NOT MESSAGE("It's not very effective on Moonkey.");
     }
 }
 
@@ -102,7 +102,7 @@ SINGLE_BATTLE_TEST("Tera Shell respects immunity")
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SHADOW_BALL); }
     } SCENE {

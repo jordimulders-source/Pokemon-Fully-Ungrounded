@@ -13,9 +13,9 @@ SINGLE_BATTLE_TEST("Last Respects power is multiplied by the amount of fainted m
     PARAMETRIZE { faintCount = 1; }
     PARAMETRIZE { faintCount = 2; }
     GIVEN {
-        PLAYER(SPECIES_HITMONLEE); // Not Wobbuffet to omit type effectiveness
+        PLAYER(SPECIES_HITMONLEE); // Not Moonkey to omit type effectiveness
         PLAYER(SPECIES_GEODUDE);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
     } WHEN {
         for (j = 0; j < faintCount; j++)
         {
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Last Respects power is multiplied by the amount of fainted m
     PARAMETRIZE { faintCount = 1; }
     PARAMETRIZE { faintCount = 2; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
-        OPPONENT(SPECIES_HITMONLEE); // Not Wobbuffet to omit type effectiveness
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
+        OPPONENT(SPECIES_HITMONLEE); // Not Moonkey to omit type effectiveness
         OPPONENT(SPECIES_GEODUDE);
     } WHEN {
         for (j = 0; j < faintCount; j++)
@@ -74,11 +74,11 @@ MULTI_BATTLE_TEST("Last Respects does not count a partner Trainer's fainted Poke
     PARAMETRIZE { faintPartner = TRUE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MEMENTO) == EFFECT_MEMENTO);
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
     } WHEN {
         if (faintPartner)
             TURN { MOVE(playerRight, MOVE_MEMENTO, target: opponentRight); SEND_OUT(playerRight, 1); }
@@ -99,11 +99,11 @@ MULTI_BATTLE_TEST("Last Respects does not count an opposing partner Trainer's fa
     PARAMETRIZE { faintPartner = TRUE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MEMENTO) == EFFECT_MEMENTO);
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
     } WHEN {
         if (faintPartner)
             TURN { MOVE(opponentLeft, MOVE_MEMENTO, target: playerLeft); SEND_OUT(opponentLeft, 1); }

@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Pollen Haze heals Grass types")
 {
     GIVEN {
         PLAYER(SPECIES_ODDISH) { HP(50); MaxHP(160); Moves(MOVE_POLLEN_HAZE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLLEN_HAZE); }
     } SCENE {
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Pollen Haze doubles the Speed of Bug types")
 {
     GIVEN {
         PLAYER(SPECIES_BEEDRILL) { Speed(60); Moves(MOVE_POLLEN_HAZE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLLEN_HAZE); }
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -50,8 +50,8 @@ SINGLE_BATTLE_TEST("Pollen Haze boosts Bug and Grass moves and weakens Fire move
     PARAMETRIZE { move = MOVE_EMBER; weatherMove = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_EMBER; weatherMove = MOVE_POLLEN_HAZE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_BUG_BITE, MOVE_VINE_WHIP, MOVE_EMBER, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_POLLEN_HAZE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_BUG_BITE, MOVE_VINE_WHIP, MOVE_EMBER, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_POLLEN_HAZE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, weatherMove); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(player, move); }
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Bug types ignore the target's Defense boosts in Pollen Haze"
     PARAMETRIZE { move = MOVE_IRON_DEFENSE; }
     GIVEN {
         PLAYER(SPECIES_BEEDRILL) { Speed(5); Moves(MOVE_POLLEN_HAZE, MOVE_TACKLE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_CELEBRATE, MOVE_IRON_DEFENSE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_CELEBRATE, MOVE_IRON_DEFENSE); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_POLLEN_HAZE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_TACKLE); }
@@ -88,8 +88,8 @@ SINGLE_BATTLE_TEST("Wind moves blow Pollen Haze away")
 {
     GIVEN {
         ASSUME(IsWindMove(MOVE_GUST));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_POLLEN_HAZE, MOVE_GUST); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_POLLEN_HAZE, MOVE_GUST); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLLEN_HAZE); }
         TURN { MOVE(player, MOVE_GUST); }
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Pollen Season summons Pollen Haze on switch-in")
 {
     GIVEN {
         PLAYER(SPECIES_RIBOMBEE) { Ability(ABILITY_POLLEN_SEASON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { }
     } SCENE {
@@ -115,8 +115,8 @@ SINGLE_BATTLE_TEST("Pollen Season summons Pollen Haze on switch-in")
 SINGLE_BATTLE_TEST("Silver Powder extends Pollen Haze to 8 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SILVER_POWDER); Moves(MOVE_POLLEN_HAZE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SILVER_POWDER); Moves(MOVE_POLLEN_HAZE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLLEN_HAZE); }
         TURN { MOVE(player, MOVE_CELEBRATE); }

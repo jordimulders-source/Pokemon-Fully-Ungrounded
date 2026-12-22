@@ -31,8 +31,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter is not affected by Protect effects i
     PARAMETRIZE { move = MOVE_OBSTRUCT; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_COUNTER); }
     } SCENE {
@@ -65,9 +65,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter is affected by Protect effects if it
     // PARAMETRIZE { move = MOVE_OBSTRUCT; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PLAYER(SPECIES_WYNAUT) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponentLeft, move); MOVE(playerLeft, MOVE_COUNTER); }
@@ -92,8 +92,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter will do twice as much damage receive
     s16 normalDmg;
     s16 counterDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POUND); MOVE(player, MOVE_COUNTER); }
     } SCENE {
@@ -113,9 +113,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter ignores ally Pokémon's attack from 
     PARAMETRIZE { config = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_COUNTER_MIRROR_COAT_ALLY, config);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -145,9 +145,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter hits the last opponent that hit the 
     s16 counterDmg;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -169,9 +169,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter hits the last opponent that hit the 
 DOUBLE_BATTLE_TEST("Reflect Damage: Counter respects Follow me")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -191,9 +191,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Counter fails if mon that damaged Counter us
 {
     GIVEN {
         WITH_CONFIG(B_COUNTER_TRY_HIT_PARTNER, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -214,7 +214,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter deals 1 damage when the attack recei
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SHADOW_SNEAK) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_MIMIKYU) { Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SHADOW_SNEAK); MOVE(player, MOVE_COUNTER); }
     } SCENE {
@@ -232,8 +232,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter works when surviving OHKO move")
     s16 counterDmg;
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_FISSURE) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        PLAYER(SPECIES_MOONKEY) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_FISSURE); MOVE(player, MOVE_COUNTER); }
     } SCENE {
@@ -253,7 +253,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter works when surviving OHKO move with 
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         ASSUME(GetMoveCategory(MOVE_FISSURE) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_FISSURE); MOVE(player, MOVE_COUNTER); }
     } SCENE {
@@ -280,7 +280,7 @@ SINGLE_BATTLE_TEST("Reflect Damage moves can hit Pokémon immune to their type (
 
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(1000); HP(1000); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(1000); HP(1000); }
         OPPONENT(targetSpecies) { MaxHP(1000); HP(1000); }
     } WHEN {
         TURN { MOVE(opponent, attackMove); MOVE(player, reflectMove); }
@@ -311,8 +311,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat will do twice as much damage rec
     s16 normalDmg;
     s16 mirrorCoatDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ROUND); MOVE(player, MOVE_MIRROR_COAT); }
     } SCENE {
@@ -332,9 +332,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Mirror Coat ignores ally Pokémon's attack f
     PARAMETRIZE { config = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_COUNTER_MIRROR_COAT_ALLY, config);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -364,9 +364,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Mirror Coat hits the last opponent that hit 
     s16 mirrorCoatDmg;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -388,9 +388,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Mirror Coat hits the last opponent that hit 
 DOUBLE_BATTLE_TEST("Reflect Damage: Mirror Coat respects Follow Me")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -410,9 +410,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Mirror Coat fails if mon that damaged Mirror
 {
     GIVEN {
         WITH_CONFIG(B_COUNTER_TRY_HIT_PARTNER, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -433,7 +433,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat deals 1 damage when the attack r
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_HEX) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_MIMIKYU) { Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEX); MOVE(player, MOVE_MIRROR_COAT); }
     } SCENE {
@@ -451,8 +451,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat works when surviving OHKO move")
     s16 mirrorCoatDmg;
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SHEER_COLD) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        PLAYER(SPECIES_MOONKEY) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_SHEER_COLD); MOVE(player, MOVE_MIRROR_COAT); }
     } SCENE {
@@ -472,7 +472,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat works when surviving OHKO move w
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         ASSUME(GetMoveCategory(MOVE_SHEER_COLD) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_SHEER_COLD); MOVE(player, MOVE_MIRROR_COAT); }
     } SCENE {
@@ -489,8 +489,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst will do 150% of the damage recei
     s16 normalDmg;
     s16 metalBurstDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ROUND); MOVE(player, MOVE_METAL_BURST); }
     } SCENE {
@@ -510,9 +510,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Metal Burst ignores ally Pokémon's attack f
     PARAMETRIZE { config = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_COUNTER_MIRROR_COAT_ALLY, config);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -542,9 +542,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Metal Burst hits the last opponent that hit 
     s16 metalBurstDmg;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -566,9 +566,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Metal Burst hits the last opponent that hit 
 DOUBLE_BATTLE_TEST("Reflect Damage: Metal Burst respects Follow Me")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -588,9 +588,9 @@ DOUBLE_BATTLE_TEST("Reflect Damage: Metal Burst fails if mon that damaged Metal 
 {
     GIVEN {
         WITH_CONFIG(B_COUNTER_TRY_HIT_PARTNER, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -610,7 +610,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst deals 1 damage when the attack r
     s16 metalBurstDmg;
     GIVEN {
         PLAYER(SPECIES_MIMIKYU) { Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEX); MOVE(player, MOVE_METAL_BURST); }
     } SCENE {
@@ -627,8 +627,8 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst works when surviving OHKO move")
     s16 normalDmg;
     s16 metalBurstDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        PLAYER(SPECIES_MOONKEY) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_FISSURE); MOVE(player, MOVE_METAL_BURST); }
     } SCENE {
@@ -647,7 +647,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst works when surviving OHKO move w
     GIVEN {
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
-        OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
+        OPPONENT(SPECIES_MOONKEY) {MaxHP(500); HP(500);};
     } WHEN {
         TURN { MOVE(opponent, MOVE_FISSURE); MOVE(player, MOVE_METAL_BURST); }
     } SCENE {

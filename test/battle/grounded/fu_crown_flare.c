@@ -17,8 +17,8 @@ TEST("Crown Flare: Fire, special, 80 power, 100 acc, 10 PP")
 SINGLE_BATTLE_TEST("Crown Flare verhoogt altijd de Sp. Atk van de gebruiker")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CROWN_FLARE); }
     } SCENE {

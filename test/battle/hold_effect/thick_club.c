@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Thick Club doubles the physical damage of Cubone and Marowak
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(species) { Attack(100); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(200); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(200); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -42,14 +42,14 @@ SINGLE_BATTLE_TEST("Thick Club does not boost special moves or unrelated species
 
     PARAMETRIZE { item = ITEM_NONE;       move = MOVE_ROUND;   species = SPECIES_CUBONE; }
     PARAMETRIZE { item = ITEM_THICK_CLUB; move = MOVE_ROUND;   species = SPECIES_CUBONE; }
-    PARAMETRIZE { item = ITEM_NONE;       move = MOVE_SCRATCH; species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { item = ITEM_THICK_CLUB; move = MOVE_SCRATCH; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { item = ITEM_NONE;       move = MOVE_SCRATCH; species = SPECIES_MOONKEY; }
+    PARAMETRIZE { item = ITEM_THICK_CLUB; move = MOVE_SCRATCH; species = SPECIES_MOONKEY; }
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_ROUND) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(species) { Attack(100); SpAttack(100); Item(item); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(200); SpDefense(200); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(200); SpDefense(200); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {

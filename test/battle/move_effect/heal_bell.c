@@ -11,12 +11,12 @@ ASSUMPTIONS
 DOUBLE_BATTLE_TEST("Sparkly Swirl cures the entire party")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -28,7 +28,7 @@ DOUBLE_BATTLE_TEST("Sparkly Swirl cures the entire party")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLY_SWIRL, playerLeft);
         STATUS_ICON(playerLeft, none: TRUE);
         STATUS_ICON(playerRight, none: TRUE);
-        NOT MESSAGE("Wobbuffet was hurt by its poisoning!");
+        NOT MESSAGE("Moonkey was hurt by its poisoning!");
         for (i = 0; i < PARTY_SIZE; i++)
             EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_STATUS), STATUS1_NONE);
     }
@@ -54,15 +54,15 @@ DOUBLE_BATTLE_TEST("Heal Bell/Aromatherapy cures the entire party of the user fr
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_AROMATHERAPY) == EFFECT_HEAL_BELL);
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             if (status != STATUS1_SLEEP && status != STATUS1_FREEZE)
                 Status1(status);
         }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -115,7 +115,7 @@ DOUBLE_BATTLE_TEST("Heal Bell does not cure Soundproof partners (Gen 4, Gen 6+)"
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HEAL_BELL));
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, config);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_EXPLOUD) { Ability(ability); Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
@@ -143,7 +143,7 @@ SINGLE_BATTLE_TEST("Heal Bell cures inactive Soundproof Pokemon (Gen5+)")
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HEAL_BELL));
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, config);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
         PLAYER(SPECIES_EXPLOUD) { Ability(ability); Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -198,7 +198,7 @@ DOUBLE_BATTLE_TEST("Aromatherapy cure Soundproof battlers regardless of config")
     GIVEN {
         ASSUME(!IsSoundMove(MOVE_AROMATHERAPY));
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, config);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ability); Status1(STATUS1_POISON); }
         PLAYER(SPECIES_EXPLOUD) { Ability(ability); Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
@@ -208,7 +208,7 @@ DOUBLE_BATTLE_TEST("Aromatherapy cure Soundproof battlers regardless of config")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AROMATHERAPY, playerLeft);
         NONE_OF {
             MESSAGE("Exploud was hurt by its poisoning!");
-            MESSAGE("Wobbuffet was hurt by its poisoning!");
+            MESSAGE("Moonkey was hurt by its poisoning!");
         }
     }
 }
@@ -224,7 +224,7 @@ SINGLE_BATTLE_TEST("Aromatherapy cures inactive Soundproof Pokemon regardless of
     GIVEN {
         ASSUME(!IsSoundMove(MOVE_AROMATHERAPY));
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, config);
-        PLAYER(SPECIES_WOBBUFFET) { }
+        PLAYER(SPECIES_MOONKEY) { }
         PLAYER(SPECIES_EXPLOUD) { Ability(ability); Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -243,8 +243,8 @@ DOUBLE_BATTLE_TEST("Aromatherapy will be blocked on ally by Sap Sipper but not u
         ASSUME(GetMoveType(MOVE_AROMATHERAPY) == TYPE_GRASS);
         PLAYER(SPECIES_MARILL) { Ability(ABILITY_SAP_SIPPER); }
         PLAYER(SPECIES_MARILL) { Ability(ABILITY_SAP_SIPPER); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_AROMATHERAPY); }
     } SCENE {

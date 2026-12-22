@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Binding Band increases the damage taken from binding effects
     PARAMETRIZE { item = ITEM_BINDING_BAND; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Item(item); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_WRAP); }
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Binding Band increases the damage taken from binding effects
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Item(item); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_WRAP); MOVE(player, MOVE_EMBARGO); }

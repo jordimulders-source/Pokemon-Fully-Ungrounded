@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Type Error makes every attack on the holder neutral")
     PARAMETRIZE { move = MOVE_ABSORB; }
     PARAMETRIZE { move = MOVE_ROCK_SMASH; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MALHYDRA) { Ability(ABILITY_TYPE_ERROR); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Type Error does not get around Levitate or Air Balloon")
     enum Species species;
     enum Ability ability;
     PARAMETRIZE { species = SPECIES_FLYGON; ability = ABILITY_LEVITATE; item = ITEM_NONE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; item = ITEM_AIR_BALLOON; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG; item = ITEM_AIR_BALLOON; }
     GIVEN {
         PLAYER(SPECIES_MALHYDRA) { Ability(ABILITY_TYPE_ERROR); }
         OPPONENT(species) { Ability(ability); Item(item); }
@@ -74,8 +74,8 @@ SINGLE_BATTLE_TEST("Type Error is ignored by Mold Breaker")
 SINGLE_BATTLE_TEST("Type Error takes neutral damage from Stealth Rock")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MALHYDRA) { Ability(ABILITY_TYPE_ERROR); }
     } WHEN {
         TURN { MOVE(player, MOVE_STEALTH_ROCK); }
@@ -96,7 +96,7 @@ SINGLE_BATTLE_TEST("Glitch City turns type matchups upside down, immunities incl
     PARAMETRIZE { species = SPECIES_TORNADUS; move = MOVE_EARTHQUAKE; super = TRUE; } // Flying
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_GOLDEEN, 0) == TYPE_WATER && GetSpeciesType(SPECIES_GOLDEEN, 1) == TYPE_WATER);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, MOVE_GLITCH_CITY); }
@@ -113,7 +113,7 @@ SINGLE_BATTLE_TEST("Glitch City turns type matchups upside down, immunities incl
 SINGLE_BATTLE_TEST("Glitch City lasts 5 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GOLDEEN);
     } WHEN {
         TURN { MOVE(player, MOVE_GLITCH_CITY); }
@@ -134,7 +134,7 @@ SINGLE_BATTLE_TEST("Glitch City lasts 5 turns")
 SINGLE_BATTLE_TEST("Glitch City ends when it is used again")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GOLDEEN);
     } WHEN {
         TURN { MOVE(player, MOVE_GLITCH_CITY); MOVE(opponent, MOVE_GLITCH_CITY); }
@@ -180,7 +180,7 @@ AI_SINGLE_BATTLE_TEST("Glitch City is not used by the AI when inverted types wou
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_GOLDEEN) { Moves(MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_GLITCH_CITY, MOVE_THUNDER_SHOCK); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_GLITCH_CITY, MOVE_THUNDER_SHOCK); }
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN); EXPECT_MOVE(opponent, MOVE_THUNDER_SHOCK); }
     }

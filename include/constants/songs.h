@@ -582,6 +582,9 @@
 #define MUS_FU_VS_TRIO_M             643 // Fully Ungrounded: Battle! Realm Trio M: een doorlopend ritme, motief in blok (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_N             644 // Fully Ungrounded: Battle! Realm Trio N: een doorlopende lijn met opbouw en top (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_GANG_DEMBOW       645 // Fully Ungrounded: Battle! Gang op het goedgekeurde dembow-ritme (tools/grounded/fu_sfeer.py)
+#define MUS_FU_VS_TRIO_O             646 // Fully Ungrounded: Battle! Realm Trio O: doorgeschreven thema, tweede thema, eigen climaxmelodie (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_GANG_CLUB         647 // Fully Ungrounded: Battle! Gang v2: sneller, clubriff (tools/grounded/fu_sfeer.py)
+#define MUS_FU_VS_GANG_KRETEN       648 // Fully Ungrounded: Battle! Gang v3: basriff met korte kreten, geen melodie (tools/grounded/fu_sfeer.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

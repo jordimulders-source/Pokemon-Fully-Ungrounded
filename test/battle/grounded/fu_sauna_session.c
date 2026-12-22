@@ -8,8 +8,8 @@ SINGLE_BATTLE_TEST("Sauna Session: laat beide kanten slapen en heelt ze allebei 
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SAUNA_SESSION) == EFFECT_SAUNA_SESSION);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(50); MaxHP(300); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_MOONKEY) { HP(50); MaxHP(300); }
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }
     } SCENE {
@@ -30,8 +30,8 @@ SINGLE_BATTLE_TEST("Sauna Session: laat beide kanten slapen en heelt ze allebei 
 SINGLE_BATTLE_TEST("Sauna Session: werkt ook bij volle HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }
     } THEN {
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Sauna Session: Protect en Insomnia houden de tegenstander wa
     PARAMETRIZE { ability = ABILITY_INSOMNIA; }
     PARAMETRIZE { ability = ABILITY_KEEN_EYE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
         OPPONENT(SPECIES_HOOTHOOT) { Ability(ability); HP(50); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, ability == ABILITY_INSOMNIA ? MOVE_CELEBRATE : MOVE_PROTECT); MOVE(player, MOVE_SAUNA_SESSION); }
@@ -66,8 +66,8 @@ SINGLE_BATTLE_TEST("Sauna Session: een andere status houdt niemand wakker; wie a
     PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
     PARAMETRIZE { status = STATUS1_SLEEP_TURN(3); }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); HP(50); MaxHP(300); Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); HP(50); MaxHP(300); Status1(status); }
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }
     } THEN {
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Sauna Session: een andere status houdt niemand wakker; wie a
 SINGLE_BATTLE_TEST("Sauna Session: Substitute houdt de tegenstander wakker, zonder heling")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); HP(200); MaxHP(300); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); HP(200); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SAUNA_SESSION); }
     } THEN {
@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
     PARAMETRIZE { species = SPECIES_GUARANEYE; ability = ABILITY_CAFFEINE_KICK; }
     GIVEN {
         PLAYER(species) { Ability(ability); HP(1); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }
     } SCENE {
@@ -113,9 +113,9 @@ SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
 DOUBLE_BATTLE_TEST("Sauna Session: in een dubbelgevecht slaapt en heelt iedereen")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
         PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(200); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(200); }
         OPPONENT(SPECIES_WYNAUT) { HP(1); MaxHP(300); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SAUNA_SESSION); }
@@ -139,8 +139,8 @@ SINGLE_BATTLE_TEST("Sauna Session: animatie laat niets achter (enkelgevecht)")
     PARAMETRIZE { foe = TRUE; }
     FORCE_MOVE_ANIM(TRUE);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(foe ? opponent : player, MOVE_SAUNA_SESSION); }
     } SCENE {
@@ -161,9 +161,9 @@ DOUBLE_BATTLE_TEST("Sauna Session: animatie laat niets achter (dubbelgevecht)")
     PARAMETRIZE { user = opponentRight; }
     FORCE_MOVE_ANIM(TRUE);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(user, MOVE_SAUNA_SESSION); }

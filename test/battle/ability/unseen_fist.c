@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Unseen Fist ignores Protect when user has Protective Pads, b
         ASSUME(GetItemHoldEffect(ITEM_PROTECTIVE_PADS) == HOLD_EFFECT_PROTECTIVE_PADS);
         ASSUME(GetItemHoldEffect(ITEM_PUNCHING_GLOVE) == HOLD_EFFECT_PUNCHING_GLOVE);
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_MACH_PUNCH); }
     } SCENE {
@@ -55,7 +55,7 @@ SINGLE_BATTLE_TEST("Unseen Fist bypasses protect effects without triggering thei
     GIVEN {
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, GEN_9);
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, protectMove); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Unseen Fist no longer bypasses the contact effects of protec
     GIVEN {
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, GEN_CHAMPIONS);
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, protectMove); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -160,7 +160,7 @@ SINGLE_BATTLE_TEST("Unseen Fist deals 25% of the damage dealt to protected targe
     GIVEN {
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, genConfig);
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -181,7 +181,7 @@ SINGLE_BATTLE_TEST("Unseen Fist still deals 100% of the damage dealt with Phanto
     GIVEN {
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, genConfig);
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PHANTOM_FORCE); }
         TURN { SKIP_TURN(player); MOVE(opponent, MOVE_PROTECT); }
@@ -199,14 +199,14 @@ SINGLE_BATTLE_TEST("Unseen Fist KOs protected targets with OHKO moves (Champions
     GIVEN {
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, GEN_CHAMPIONS);
         PLAYER(SPECIES_EXCADRILL) { Item(ITEM_EXCADRITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_HORN_DRILL, gimmick: GIMMICK_MEGA); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HORN_DRILL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
     }
 }
 
@@ -221,7 +221,7 @@ DOUBLE_BATTLE_TEST("Unseen Fist shows its ability pop-up on each affected target
         PLAYER(SPECIES_URSHIFU) { Ability(ABILITY_UNSEEN_FIST); }
         PLAYER(SPECIES_GARCHOMP) {Ability(ABILITY_ROUGH_SKIN); }
         OPPONENT(SPECIES_GLIMMORA);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_PROTECT);

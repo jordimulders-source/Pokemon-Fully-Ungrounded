@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Full Throttle raises Attack by one stage after every priorit
 
     GIVEN {
         PLAYER(SPECIES_CAPYKART) { Ability(ABILITY_FULL_THROTTLE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, move1); }
         TURN { MOVE(player, move2); }
@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Full Throttle activates on a miss, but not if the user can't
 
     GIVEN {
         PLAYER(SPECIES_CAPYKART) { Ability(ABILITY_FULL_THROTTLE); if (boosts == 0) Status1(STATUS1_SLEEP_TURN(3)); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (boosts == 1)
             TURN { MOVE(player, MOVE_QUICK_ATTACK, hit: FALSE); }

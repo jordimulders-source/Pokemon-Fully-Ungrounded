@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Nature power plays a move correctly in any background")
     }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         Environment(environment);
         if (gBattleEnvironmentInfo[environment].naturePower)
             move = gBattleEnvironmentInfo[environment].naturePower;
@@ -32,9 +32,9 @@ DOUBLE_BATTLE_TEST("Nature Power can target ally (Gen6+)")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_NATURE_POWER, target: playerRight); }
     } SCENE {

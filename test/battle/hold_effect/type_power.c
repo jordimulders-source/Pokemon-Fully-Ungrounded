@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("Type-enhancing items increase the base power of moves by 20%
             ASSUME(GetItemHoldEffect(item) == HOLD_EFFECT_TYPE_POWER);
             ASSUME(GetItemSecondaryId(item) == type);
         }
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -74,8 +74,8 @@ SINGLE_BATTLE_TEST("Type-enhancing items do not increase the power of Struggle",
             if (GetConfig(B_UPDATED_MOVE_FLAGS) == GEN_1)
                 ASSUME(GetItemSecondaryId(item) == TYPE_NORMAL);
         }
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
     } SCENE {

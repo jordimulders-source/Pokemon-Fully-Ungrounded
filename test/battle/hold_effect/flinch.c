@@ -10,13 +10,13 @@ SINGLE_BATTLE_TEST("Kings Rock holder will flinch the target 10% of the time")
 {
     PASSES_RANDOMLY(10, 100, RNG_HOLD_EFFECT_FLINCH);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_KINGS_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_KINGS_ROCK); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }
 
@@ -25,13 +25,13 @@ SINGLE_BATTLE_TEST("Kings Rock does not increase flinch chance of a move that ha
     PASSES_RANDOMLY(30, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_HEADBUTT, MOVE_EFFECT_FLINCH));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_KINGS_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_KINGS_ROCK); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HEADBUTT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HEADBUTT, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }
 
@@ -42,12 +42,12 @@ SINGLE_BATTLE_TEST("Kings Rock can flinch with a non-flinching move boosted by S
         ASSUME(MoveIsAffectedBySheerForce(MOVE_FLARE_BLITZ));
         ASSUME(MoveHasAdditionalEffect(MOVE_FLARE_BLITZ, MOVE_EFFECT_FLINCH) == FALSE);
         PLAYER(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); Item(ITEM_KINGS_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLARE_BLITZ); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLARE_BLITZ, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }
 
@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Kings Rock cannot flinch with a flinching move boosted by Sh
         ASSUME(MoveIsAffectedBySheerForce(MOVE_BITE));
         ASSUME(MoveHasAdditionalEffect(MOVE_BITE, MOVE_EFFECT_FLINCH));
         PLAYER(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); Item(ITEM_KINGS_ROCK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(player, MOVE_BITE, secondaryEffect: TRUE);
@@ -77,9 +77,9 @@ DOUBLE_BATTLE_TEST("Kings Rock flinch chance boosted by Serene Grace does not st
         ASSUME(GetMoveEffect(MOVE_WATER_PLEDGE) == EFFECT_PLEDGE);
         ASSUME(GetMoveEffect(MOVE_FIRE_PLEDGE) == EFFECT_PLEDGE);
         PLAYER(SPECIES_TOGEPI) { Speed(4); Ability(ABILITY_SERENE_GRACE); Item(ITEM_KINGS_ROCK); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN
         {
@@ -90,6 +90,6 @@ DOUBLE_BATTLE_TEST("Kings Rock flinch chance boosted by Serene Grace does not st
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_PLEDGE, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
     }
 }

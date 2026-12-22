@@ -4,12 +4,14 @@ battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel
   613 MUS_FU_BOSSA_VILLAGE  dorp, bossa nova, D-groot, 124 bpm
   614 MUS_FU_VS_GANG        gevecht tegen de gang, dembow, C-mineur (geschreven in D, 2 halve tonen omlaag), 104 bpm
   645 MUS_FU_VS_GANG_DEMBOW gevecht tegen de gang op het goedgekeurde dembow-ritme, D-mineur, 95 bpm
+  647 MUS_FU_VS_GANG_CLUB   v2 daarvan: sneller, korte noten, clubriff, 104 bpm
+  648 MUS_FU_VS_GANG_KRETEN v3: geen melodie; de basriff is het nummer, korte kreten eromheen
   616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
 Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
 riff voorop, daarna twee melodieën tegelijk; regenwoud = druppelpatronen van 7 en 5 tellen die nooit gelijk lopen, met
 losse frases erboven. De regen zelf is het weergeluid van de game: geen ruis in de muziek.
-Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 ritme regen]"""
+Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 ritme regen]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import (Arr, p, place, drums, S, BAR, KICK, SNARE, CLAP, ARO, CAJ_B, SHAKER, CRASH, HH_C, TUMBA, CONGA_O,
@@ -478,6 +480,254 @@ def gang2():
 
 
 # ======================================================================================================================
+# 647: gevecht tegen de gang, v2 (Jordi over v1: "ik ben geen fan, het is een melancholisch traag nummer, niet zoals van die
+# oudere reggaeton die je nog in de club zou draaien, voelt ook niet als een battle theme"). Zelfde beat, sneller (104 = de 200 bpm van
+# een Gen 3-gevecht op halve tel), korte noten, een synthriff met herhaalde tonen, akkoorden die klimmen (Dm F G, Bb C Dm) in
+# plaats van dalen. Jordi, v1: "en een fluit toon die weer teveel wil doen" = waarschijnlijk fu_synthpluck (98% een boventoon): eruit. Geen nylon, koor of lange strijkers. Meting: energie_studie.py.
+# ======================================================================================================================
+VRIJ = (0, 1, 2, 4, 5, 7, 8, 9, 10, 12, 13, 15)            # alles behalve de pa
+G3_AK = {'Dm': ('D4', 'A4', 'D5'), 'F': ('C4', 'F4', 'C5'), 'G': ('D4', 'G4', 'B4'), 'A': ('C#4', 'E4', 'A4'), 'Bb': ('D4', 'F4', 'Bb4'),
+         'C': ('C4', 'G4', 'C5'), 'Eb': ('Eb4', 'G4', 'Bb4')}
+G3_BAS = {'Dm': 'D2 D2 F2 D2', 'F': 'F2 F2 C2 F2', 'G': 'G1 G1 B1 D2', 'A': 'A1 A1 C#2 E2', 'Bb': 'Bb1 Bb1 D2 F2', 'C': 'C2 C2 E2 G1',
+          'Eb': 'Eb2 Eb2 G1 Bb1'}
+# de riff (ritme 0 1 2 4 7 8 10 12); maat 2 en 4 antwoorden
+G3_R = ['D5:1 D5:1 F5:1 r:1 G5:2 r:1 F5:1 D5:1 r:1 C5:1 r:1 D5:2 r:2', 'D5:1 D5:1 F5:1 r:1 G5:2 r:1 F5:1 Ab5:1 r:1 G5:1 r:1 F5:2 r:2',
+        'D5:1 D5:1 F5:1 r:1 G5:2 r:1 F5:1 D5:1 r:1 C5:1 r:1 D5:2 r:2', 'A5:1 A5:1 G5:1 r:1 F5:2 r:1 G5:1 F5:1 r:1 D5:1 r:1 C5:1 D5:1 r:2']
+# A: koper voorop, strijkers staccato antwoorden met een eigen ritme
+G3_A = [('Dm', 'D4:2 F4:2 A4:2 r:2 G4:1 r:1 F4:1 r:1 G4:1 A4:2 r:1', 'D5 D5 F5 E5 D5 A4'),
+        ('Dm', 'A4:1 r:1 A4:1 r:1 C5:2 r:2 A4:1 r:1 G4:1 r:1 F4:1 G4:2 r:1', 'F5 F5 A5 G5 F5 D5'),
+        ('F', 'A4:2 C5:2 A4:2 r:2 F4:1 r:1 G4:1 r:1 A4:1 C5:2 r:1', 'C5 C5 F5 G5 F5 C5'),
+        ('G', 'B4:2 G4:2 B4:2 r:2 C5:1 r:1 B4:1 r:1 G4:1 B4:2 r:1', 'D5 D5 G5 F5 D5 B4'),
+        ('Dm', 'D4:2 F4:2 A4:2 r:2 G4:1 r:1 F4:1 r:1 G4:1 A4:2 r:1', 'D5 D5 F5 E5 D5 A4'),
+        ('Dm', 'A4:1 r:1 A4:1 r:1 C5:2 r:2 A4:1 r:1 G4:1 r:1 F4:1 G4:2 r:1', 'F5 F5 A5 G5 F5 D5'),
+        ('F', 'A4:2 C5:2 A4:2 r:2 F4:1 r:1 G4:1 r:1 A4:1 C5:2 r:1', 'C5 C5 F5 G5 F5 C5'),
+        ('A', 'A4:2 C#5:2 A4:2 r:2 G4:1 r:1 A4:1 r:1 C#5:1 E5:2 r:1', 'E5 E5 G5 A5 G5 E5')]
+# B: alleen beat, bas, pauken en een lage riff met de halve toon erboven
+G3_B = ['D4:1 D4:1 Eb4:1 r:1 D4:2 r:1 D4:1 F4:1 r:1 Eb4:1 r:1 D4:1 r:3', 'D4:1 D4:1 Eb4:1 r:1 D4:2 r:1 D4:1 Ab4:1 r:1 G4:1 r:1 Eb4:1 r:3']
+# C: klimt elke maat; synth met het ritme van de riff, koperblok ertussendoor
+G3_C = [('Bb', 'Bb4 Bb4 D5 F5 D5 C5 Bb4 D5'), ('C', 'C5 C5 E5 G5 E5 D5 C5 E5'), ('Dm', 'D5 D5 F5 A5 F5 E5 D5 F5'), ('Dm', 'F5 F5 G5 A5 G5 F5 D5 A4'),
+        ('Bb', 'Bb4 Bb4 D5 F5 D5 C5 Bb4 D5'), ('C', 'C5 C5 E5 G5 E5 D5 C5 E5'), ('Eb', 'Eb5 Eb5 G5 F5 G5 F5 Eb5 G5'), ('A', 'E5 E5 G5 A5 G5 E5 C#5 A4')]
+
+
+def gang3():
+    a = Arr('vs_gang_club', 104, DE_SPOREN + [
+        ('saw', 81, 84, 80, 'ds'), ('str', 48, 40, 90, 'ds'), ('tpt', 56, 82, 48, 'ds'), ('trb', 57, 48, 40, 'ds'),
+        ('horn', 60, 46, 76, 'ds'), ('timp', 46, 100, 64, 'ds'), ('motor', 4, 28, 64, 'psg')])
+    I, R, A, B, C, END = 0, 4, 12, 20, 24, 32
+
+    def motor(b, ch, v=84):
+        t = [p(x) for x in G3_AK[ch]]
+        for k, x in enumerate(VRIJ):
+            a.n('motor', b, x, 0.8, t[(0, 1, 2, 1, 2, 0, 1, 2, 1, 2, 1, 2)[k]], v + (14 if x % 4 == 0 else 0))
+
+    def riff(b, noten, part='saw', v=104):
+        for x, nt, ln in zip((0, 1, 2, 4, 7, 8, 10, 12), noten.split(), (.8, .8, .9, 1.7, .8, .8, .9, 1.7)):
+            a.n(part, b, x, ln, p(nt), v + (8 if x % 4 == 0 else 0))
+
+    def blok(b, ch, plekken=((0, 1.6), (5, .9), (8, 1.6), (13, .9)), v=108):
+        laag, hoog = {'Dm': ('A3', 'D4'), 'Bb': ('F3', 'Bb3'), 'C': ('G3', 'C4'), 'Eb': ('Bb3', 'Eb4'), 'A': ('A3', 'E4')}[ch]
+        for x, ln in plekken:
+            a.n('trb', b, x, ln, p(laag), v)
+            a.n('horn', b, x, ln, p(hoog), v)
+
+    def stop(b, ch, van=8):
+        """Halve maat beat met koperslagen, dan alleen een roffel op de klap die de volgende maat in slaat."""
+        drums(a, 'kick', b, [(0, 127), (4, 118)], TUM, ln=2.9)
+        for x, v in ((3, 116), (6, 127)):
+            a.n('snare', b, x, 1.9, TAK, v); a.n('links', b, x, 2.4, OUD, v); a.n('rechts', b, x + 0.12, 2.3, PA2, v)
+        for k, x in enumerate((8, 10, 12, 13, 14, 15)):
+            a.n('snare', b, x, 0.9, TAK, 84 + 8 * k)
+        blok(b, ch, ((0, 1.6), (4, 1.4)))
+        a.n('sub', b, 0, 3, p(G3_BAS[ch].split()[0]), 118)
+        a.n('sub', b, 4, 3, p(G3_BAS[ch].split()[0]), 118)
+
+    # intro: loopje omhoog naar een klap, beat met motor, stop en roffel
+    for k, x in enumerate(VRIJ):
+        a.n('str', I, x, 0.8, p('D4') + k, 84 + 3 * k)
+        a.n('saw', I, x, 0.8, p('D4') + k, 76 + 3 * k)
+    for x in (0, 4, 8, 10, 12, 13, 15):
+        a.n('timp', I, x, 0.9, p('D2'), 100 + x)
+    de_maat(a, I, TAK, tum=False)
+    for i in (1, 2):
+        de_maat(a, I + i, TAK)
+        de_bas(a, I + i, 'D2 D2 D2 D2' if i == 1 else 'Eb2 Eb2 F2 G2')
+        motor(I + i, 'Dm' if i == 1 else 'Eb')
+        blok(I + i, 'Dm' if i == 1 else 'Eb')
+    stop(I + 3, 'A')
+    # R: de riff; de tweede keer met koper ertussen
+    for i in range(8):
+        de_maat(a, R + i, TAK if i < 4 else PA)
+        de_bas(a, R + i, ('D2 D2 F2 D2', 'D2 D2 F2 G2')[i % 2])
+        seg(a, 'saw', R + i, G3_R[i % 4], 1, 104, 0, 0.8)
+        motor(R + i, 'Dm')
+        if i >= 4:
+            blok(R + i, 'Dm', ((5, .9), (13, .9), (15, .9)) if i % 2 else ((0, 1.6), (5, .9)))
+    for i, (ch, m, s2) in enumerate(G3_A):
+        de_maat(a, A + i, TAK if i < 4 else PA)
+        de_bas(a, A + i, G3_BAS[ch])
+        motor(A + i, ch)
+        seg(a, 'tpt', A + i, m, 1, 108, 0, 0.85)
+        seg(a, 'horn', A + i, m, 1, 100, -12, 0.85)
+        for x, nt in zip((5, 7, 8, 10, 12, 13), s2.split()):
+            a.n('str', A + i, x, 0.85, p(nt), 108)
+    for i in range(4):
+        if i == 3:
+            stop(B + i, 'A')
+            continue
+        de_maat(a, B + i, TAK)
+        de_bas(a, B + i, 'D2 D2 Eb2 D2' if i % 2 == 0 else 'D2 D2 Ab1 Eb2')
+        seg(a, 'saw', B + i, G3_B[i % 2], 1, 112, -12, 0.8)
+        seg(a, 'horn', B + i, G3_B[i % 2], 1, 104, -12, 0.8)
+        for x, v in ((8, 108), (10, 96), (12, 108), (13, 100), (15, 112)):
+            a.n('timp', B + i, x, 0.9, p('D2') if x < 12 else p('A2'), v)
+    for i, (ch, m) in enumerate(G3_C):
+        if i == 7:
+            stop(C + i, ch)
+        else:
+            de_maat(a, C + i, TAK if i < 4 else PA)
+            de_bas(a, C + i, G3_BAS[ch])
+            blok(C + i, ch)
+            motor(C + i, ch)
+        riff(C + i, m)
+        if i >= 4 and i < 7:                               # tweede keer: strijkers staccato in dezelfde stoten, hoger
+            for x in (0, 5, 8, 13):
+                a.n('str', C + i, x, 0.9, p(G3_AK[ch][2]) + (12 if ch != 'C' else 0), 104)
+    # GBA: de reese (gruis over de bas) zwijgt waar koper en riff alle kanalen vullen; de sub speelt daar gewoon door
+    vol = [(I + 1, 0), (R + 6, 0)] + [(b, 12) for b in range(A, B)] + [(B, 8), (B + 1, 8), (B + 2, 8)] + [(C + 4, 8), (C + 5, 8), (C + 6, 8)]
+    a.parts['reese'] = [e for e in a.parts['reese'] if (e[0] // BAR, e[0] % BAR // S) not in vol]
+    for naam in ('sub', 'reese', 'saw', 'str', 'tpt', 'trb', 'horn', 'timp', 'motor'):
+        fout = [(e[0] // BAR, e[0] % BAR // S) for e in a.parts[naam] if e[0] % BAR // S in (3, 6, 11, 14)]
+        assert not fout, 'op de pa mag alleen de pa: %s %s' % (naam, fout[:5])
+    a.strict = STRICT
+    a.build(R, END, ['kick', 'snare', 'links', 'rechts', 'sub', 'saw', 'tpt', 'horn', 'trb', 'str', 'timp', 'reese', 'hat'])
+
+
+# ======================================================================================================================
+# 648: gevecht tegen de gang, v3 (Jordi over v2: "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie
+# laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken"). Zelfde beat en tempo, ander idee: GEEN melodie, geen
+# akkoordenschema, geen melodiedeel. De basriff van twee maten is het nummer. Koper, strijkers, synth, trompet en pauken roepen er
+# elk hooguit drie noten tussendoor, altijd op hun eigen plek; lagen gaan aan en uit zoals bij een dj. Alleen in T spelen allen
+# samen, en dan de basriff zelf. kreten() stopt het script als een instrument daarbuiten meer dan drie noten per twee maten heeft.
+# ======================================================================================================================
+G4_BAS = [((0, 'D2', 1.8), (2, 'D2', .9), (4, 'F2', .9), (5, 'D2', .9), (8, 'D2', 1.8), (10, 'C2', .9), (12, 'D2', 1.8)),
+          ((0, 'D2', 1.8), (2, 'D2', .9), (4, 'F2', .9), (5, 'G2', .9), (8, 'Ab2', 1.8), (10, 'G2', .9), (12, 'F2', .9), (13, 'D2', .9))]
+# kreet: (maat 0/1 van de riff, plek, noten); de plekken overlappen niet
+G4_KREET = {'str': (0, ((7, 'A4'), (8, 'C5'), (10, 'D5'))), 'saw': (0, ((13, 'F4'), (15, 'G4'))), 'tpt': (1, ((4, 'A4'), (5, 'C5'))),
+            'timp': (1, ((7, 'D2'), (9, 'D2'), (10, 'A2'))), 'koper': (1, ((12, 'D4'), (13, 'D4'), (15, 'F4')))}
+
+
+def kreten(a, partijen, stukken):
+    for van, tot in stukken:
+        for b in range(van, tot, 2):
+            for k in partijen:
+                n = len({e[0] for e in a.parts[k] if b * BAR <= e[0] < (b + 2) * BAR})
+                assert n <= 3, 'maat %d: %s heeft %d noten; dat wordt weer een melodie' % (b, k, n)
+
+
+def gang4():
+    a = Arr('vs_gang_kreten', 104, DE_SPOREN[:6] + [('reese', 39, 70, 64, 'ds'),
+        ('saw', 81, 127, 96, 'ds'), ('str', 48, 88, 84, 'ds'), ('tpt', 56, 127, 36, 'ds'), ('trb', 57, 84, 40, 'ds'), ('horn', 60, 88, 72, 'ds'),
+        ('timp', 46, 124, 64, 'ds'), ('tik', 121, 22, 84, 'psg')])
+    I, R, D, T, P, K, END = 0, 4, 16, 20, 28, 32, 36
+
+    def bas(b, m, tr=0, sub=True):
+        for x, nt, ln in G4_BAS[m % 2]:
+            if sub:
+                a.n('sub', b, x, ln, p(nt) + tr, 118 if x % 4 == 0 else 106)
+            a.n('reese', b, x, ln, p(nt) + tr, 118 if x % 4 == 0 else 106)
+
+    def kreet(b, wie, tr=0, v=112):
+        """Alle kreten van `wie` in de twee maten vanaf b."""
+        for k in wie.split():
+            m, noten = G4_KREET[k]
+            for x, nt in noten:
+                if k == 'koper':
+                    a.n('horn', b + m, x, .9, p(nt) + tr, v)
+                    if x != 13:                            # daar zijn alle kanalen bezet
+                        a.n('trb', b + m, x, .9, p(nt) + tr - 5, v)
+                else:
+                    a.n(k, b + m, x, .9, p(nt) + (0 if k == 'timp' else tr), v)
+
+    def halve_beat(b):
+        drums(a, 'kick', b, [(0, 127), (4, 118)], TUM, ln=2.9)
+        for x, v in ((3, 116), (6, 127)):
+            a.n('snare', b, x, 1.9, TAK, v); a.n('links', b, x, 2.4, OUD, v); a.n('rechts', b, x + 0.12, 2.3, PA2, v)
+        for k, x in enumerate((8, 10, 12, 13, 14, 15)):
+            a.n('snare', b, x, 0.9, TAK, 84 + 8 * k)
+
+    # intro: klap en basriff, koper roept meteen; stop en roffel
+    for i in range(3):
+        de_maat(a, I + i, TAK, tum=i > 0)
+        bas(I + i, i, sub=i > 0)
+    kreet(I, 'koper'); kreet(I + 1, 'timp')
+    halve_beat(I + 3)
+    for x in (0, 4):
+        for part, nt in (('trb', 'A3'), ('horn', 'Eb4'), ('tpt', 'A4')):
+            a.n(part, I + 3, x, 1.5, p(nt), 114)
+        a.n('sub', I + 3, x, 2.6, p('A1'), 118)
+    # R: elke vier maten een roeper erbij; in de laatste vier schuift de riff twee maten omhoog
+    for i in range(12):
+        tr = 3 if i in (8, 9) else 0
+        de_maat(a, R + i, TAK if i % 8 < 4 else PA)
+        bas(R + i, i, tr)
+        if i % 2 == 0:
+            kreet(R + i, 'koper str' if i < 4 else 'koper str tpt timp' if i < 8 else 'koper str saw tpt timp', tr)
+    # D: tum weg, bas alleen met de klap; daarna de beat zonder bas en iedereen roept door elkaar
+    for i in range(4):
+        de_maat(a, D + i, TAK, tum=i >= 2)
+        if i < 2:
+            bas(D + i, i, sub=False)
+    kreet(D + 2, 'str saw tpt timp koper')
+    # T: iedereen speelt samen de basriff, twee keer; daarna de riff weer onder de kreten
+    for i in range(8):
+        de_maat(a, T + i, TAK if i < 4 else PA)
+        bas(T + i, i, sub=i >= 4)
+        if i < 4:                                          # sub alleen op de tum; op 5 en 13 (vlak na de tum) alleen de hoorn
+            for x, nt, ln in G4_BAS[i % 2]:
+                if x % 4 == 0:
+                    a.n('sub', T + i, x, 1.4, p(nt), 118)
+                for part, o in (('horn', 24),) if x in (5, 13) else (('trb', 12), ('horn', 24), ('str', 36)):
+                    if (part, i, x) == ('str', 0, 0):      # het koper van de vorige maat klinkt daar nog uit
+                        continue
+                    a.n(part, T + i, x, min(ln, 1.2), p(nt) + o, 84 if x % 4 == 0 else 76)
+        elif i % 2 == 0:
+            kreet(T + i, 'str saw tpt timp koper')
+    # P: alleen beat en pauken, een keer koper
+    for i in range(4):
+        if i == 3:
+            halve_beat(P + i)
+            continue
+        de_maat(a, P + i, TAK)
+        if i == 0:
+            kreet(P, 'timp')
+        if i == 2:
+            for x, nt in ((0, 'D2'), (8, 'D2'), (12, 'A2')):
+                a.n('timp', P + i, x, .9, p(nt), 116)
+    # K: riff klimt elke maat een halve toon, blok op de eerste tel; stop en roffel
+    for i in range(4):
+        if i == 3:
+            halve_beat(K + i)
+            for x in (0, 4):
+                for part, nt in (('trb', 'A3'), ('horn', 'Eb4'), ('str', 'A5')):
+                    a.n(part, K + i, x, 1.5, p(nt), 114)
+                a.n('sub', K + i, x, 2.6, p('A1'), 118)
+            continue
+        de_maat(a, K + i, TAK)
+        bas(K + i, 0, i)
+        for part, nt in (('trb', 'A3'), ('horn', 'D4'), ('str', 'D5')):
+            a.n(part, K + i, 0, 1.4, p(nt) + i, 114)
+    for b in [*range(1, 3), *range(R, D), *range(D + 2, P + 3), *range(K, K + 3)]:     # zachte motor op PSG-ruis, nooit op de pa
+        for x in VRIJ:
+            a.n('tik', b, x, 0.4, 90, 96 if x % 4 == 2 else 66)
+    for naam in ('sub', 'reese', 'saw', 'str', 'tpt', 'trb', 'horn', 'timp'):
+        fout = [(e[0] // BAR, e[0] % BAR // S) for e in a.parts[naam] if e[0] % BAR // S in (3, 6, 11, 14)]
+        assert not fout, 'op de pa mag alleen de pa: %s %s' % (naam, fout[:5])
+    kreten(a, ('saw', 'str', 'tpt', 'trb', 'horn', 'timp'), ((R, T), (T + 4, K)))
+    a.strict = STRICT
+    a.build(R, END, ['kick', 'snare', 'links', 'rechts', 'sub', 'reese', 'horn', 'trb', 'str', 'tpt', 'saw', 'timp', 'hat'])
+
+
+# ======================================================================================================================
 # 615: regenachtig oerwoud. Eenheid = achtste.
 # ======================================================================================================================
 RE = {'Fmaj9': ('F2', 'A3 E4 G4'), 'Dm9': ('D2', 'F3 C4 E4'), 'Bbmaj9': ('Bb1', 'F3 A3 D4'), 'Csus': ('C2', 'G3 C4 D4'),
@@ -561,7 +811,7 @@ def regen():
 
 
 STRICT = True
-SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'ritme': ritme, 'regen': regen}
+SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'ritme': ritme, 'regen': regen}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

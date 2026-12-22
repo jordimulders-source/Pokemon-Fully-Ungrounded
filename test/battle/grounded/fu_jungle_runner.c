@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Jungle Runner doubles Speed on Grassy Terrain")
 {
     GIVEN {
         PLAYER(SPECIES_PITALEAP) { Ability(ABILITY_JUNGLE_RUNNER); Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(190); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(190); }
     } WHEN {
         TURN { MOVE(player, MOVE_GRASSY_TERRAIN); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }

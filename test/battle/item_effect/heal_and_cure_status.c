@@ -18,33 +18,33 @@ SINGLE_BATTLE_TEST("Full Restore restores a battler's HP and cures any primary s
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PARAMETRIZE { status = STATUS1_NONE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(300); Status1(status); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(300); Status1(status); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { USE_ITEM(player, ITEM_FULL_RESTORE, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet had its HP restored.");
+        MESSAGE("Moonkey had its HP restored.");
         if (status != STATUS1_NONE) {
             switch (status)
             {
                 case STATUS1_BURN:
-                    MESSAGE("Wobbuffet's burn was cured!");
+                    MESSAGE("Moonkey's burn was cured!");
                     break;
                 case STATUS1_FREEZE:
-                    MESSAGE("Wobbuffet thawed out!");
+                    MESSAGE("Moonkey thawed out!");
                     break;
                 case STATUS1_PARALYSIS:
-                    MESSAGE("Wobbuffet was cured of paralysis!");
+                    MESSAGE("Moonkey was cured of paralysis!");
                     break;
                 case STATUS1_POISON:
                 case STATUS1_TOXIC_POISON:
-                    MESSAGE("Wobbuffet was cured of its poisoning!");
+                    MESSAGE("Moonkey was cured of its poisoning!");
                     break;
                 case STATUS1_SLEEP:
-                    MESSAGE("Wobbuffet woke up!");
+                    MESSAGE("Moonkey woke up!");
                     break;
                 case STATUS1_FROSTBITE:
-                    MESSAGE("Wobbuffet's frostbite was cured!");
+                    MESSAGE("Moonkey's frostbite was cured!");
                     break;
             } // The message is not printed if status wasn't healed.
         }
@@ -66,9 +66,9 @@ SINGLE_BATTLE_TEST("Full Restore restores a party members HP and cures any prima
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PARAMETRIZE { status = STATUS1_NONE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(300); Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(300); Status1(status); }
         PLAYER(SPECIES_WYNAUT) { HP(100); MaxHP(300); Status1(status); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { USE_ITEM(player, ITEM_FULL_RESTORE, partyIndex: 1); }
         TURN { SWITCH(player, 1); }
@@ -116,32 +116,32 @@ SINGLE_BATTLE_TEST("Full Restore heals a battler from any primary status")
     PARAMETRIZE { status = STATUS1_SLEEP; }
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { USE_ITEM(player, ITEM_FULL_RESTORE, partyIndex: 0); }
     } SCENE {
-        NOT MESSAGE("Wobbuffet had its HP restored."); // The message is not printed if mon has max HP.
+        NOT MESSAGE("Moonkey had its HP restored."); // The message is not printed if mon has max HP.
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Moonkey's burn was cured!");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Moonkey thawed out!");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Moonkey was cured of paralysis!");
                 break;
             case STATUS1_POISON:
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Moonkey woke up!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Moonkey's frostbite was cured!");
                 break;
         }
     } THEN {
@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Full Restore heals a party member from any primary status")
     PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
     PARAMETRIZE { status = STATUS1_SLEEP; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { Status1(status); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -195,15 +195,15 @@ SINGLE_BATTLE_TEST("Full Restore heals a party member from any primary status")
 SINGLE_BATTLE_TEST("Full Restore restores a battler's HP and cures confusion")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
         TURN { USE_ITEM(player, ITEM_FULL_RESTORE, partyIndex: 0); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet had its HP restored.");
-        NONE_OF { MESSAGE("Wobbuffet is confused!"); }
+        MESSAGE("Moonkey had its HP restored.");
+        NONE_OF { MESSAGE("Moonkey is confused!"); }
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
     }
@@ -212,16 +212,16 @@ SINGLE_BATTLE_TEST("Full Restore restores a battler's HP and cures confusion")
 SINGLE_BATTLE_TEST("Full Restore resets Toxic Counter")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC); }
         TURN {}
         TURN { USE_ITEM(player, ITEM_FULL_RESTORE, partyIndex: 0); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Toxic!");
-        MESSAGE("Wobbuffet had its HP restored.");
-        MESSAGE("Wobbuffet was cured of its poisoning!");
+        MESSAGE("The opposing Moonkey used Toxic!");
+        MESSAGE("Moonkey had its HP restored.");
+        MESSAGE("Moonkey was cured of its poisoning!");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }

@@ -3,7 +3,7 @@
 
 // Project Grounded: vierde ronde signature moves (Masquerain, Absol, Kecleon, Lopunny, Skuntank,
 // Vanilluxe, Escavalier, Stonjourner, Revavroom).
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves round 4 have the agreed data")
 {
@@ -35,12 +35,12 @@ SINGLE_BATTLE_TEST("Eye Spots lowers Attack by 2 and Speed by 1")
 {
     GIVEN {
         PLAYER(SPECIES_MASQUERAIN) { Ability(ABILITY_UNNERVE); } // niet Intimidate: die verlaagt Attack al
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_EYE_SPOTS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EYE_SPOTS, player);
-        NOT MESSAGE("The opposing Wobbuffet became confused!");
+        NOT MESSAGE("The opposing Moonkey became confused!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 1);
@@ -51,13 +51,13 @@ SINGLE_BATTLE_TEST("Eye Spots also confuses in Pollen Haze")
 {
     GIVEN {
         PLAYER(SPECIES_MASQUERAIN) { Speed(1); Ability(ABILITY_UNNERVE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_POLLEN_HAZE); MOVE(player, MOVE_EYE_SPOTS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POLLEN_HAZE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EYE_SPOTS, player);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
     }
@@ -73,8 +73,8 @@ SINGLE_BATTLE_TEST("Omen Strike doubles in power against a status move or a swit
     GIVEN {
         PLAYER(SPECIES_ABSOL) { Speed(100); }
         // Veel HP: de verdubbelde klap is anders een KO en dan komt TURN 1 niet rond
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Defense(10); MaxHP(9999); HP(9999); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Defense(10); MaxHP(9999); HP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Defense(10); MaxHP(9999); HP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Defense(10); MaxHP(9999); HP(9999); }
     } WHEN {
         if (type == 0)
             TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_OMEN_STRIKE, criticalHit: FALSE); }
@@ -123,7 +123,7 @@ SINGLE_BATTLE_TEST("Bunny Hop raises Attack and Speed")
 {
     GIVEN {
         PLAYER(SPECIES_LOPUNNY);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BUNNY_HOP); }
     } SCENE {
@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Skunk Spray resets the target's stat changes")
 {
     GIVEN {
         PLAYER(SPECIES_SKUNTANK) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SWORDS_DANCE); MOVE(player, MOVE_SKUNK_SPRAY); }
     } SCENE {
@@ -156,7 +156,7 @@ SINGLE_BATTLE_TEST("Brain Freeze always crits in Snow")
 {
     GIVEN {
         PLAYER(SPECIES_VANILLUXE) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SNOWSCAPE); MOVE(player, MOVE_BRAIN_FREEZE, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
     } SCENE {
@@ -172,7 +172,7 @@ SINGLE_BATTLE_TEST("Joust strikes first against a faster target")
 {
     GIVEN {
         PLAYER(SPECIES_ESCAVALIER) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_JOUST); }
     } SCENE {
@@ -188,7 +188,7 @@ SINGLE_BATTLE_TEST("Joust hits harder against a faster target", s16 damage)
     PARAMETRIZE { speed = 200; }
     GIVEN {
         PLAYER(SPECIES_ESCAVALIER) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speed); }
     } WHEN {
         TURN { MOVE(player, MOVE_JOUST, criticalHit: FALSE); }
     } SCENE {
@@ -209,7 +209,7 @@ SINGLE_BATTLE_TEST("Solstice Gate is boosted in sun and snow", s16 damage)
     GIVEN {
         PLAYER(SPECIES_STONJOURNER) { Speed(1); }
         // Grote schade voor een nauwkeurige verhouding
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Defense(10); MaxHP(9999); HP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Defense(10); MaxHP(9999); HP(9999); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_SOLSTICE_GATE, hit: TRUE, criticalHit: FALSE); }
     } SCENE {
@@ -229,9 +229,9 @@ DOUBLE_BATTLE_TEST("Solstice Gate hits both foes")
 {
     GIVEN {
         PLAYER(SPECIES_STONJOURNER);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SOLSTICE_GATE, hit: TRUE); }
     } SCENE {
@@ -246,7 +246,7 @@ SINGLE_BATTLE_TEST("Rev Up moves first and raises Attack and Speed")
 {
     GIVEN {
         PLAYER(SPECIES_REVAVROOM) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_REV_UP); }
     } SCENE {

@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("Secret Power inflicts paralysis in Electric Terrain")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ELECTRIC_TERRAIN); MOVE(player, MOVE_SECRET_POWER); }
     } SCENE {
@@ -29,8 +29,8 @@ SINGLE_BATTLE_TEST("Secret Power inflicts sleep in Grassy Terrain")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_GRASSY_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_GRASSY_TERRAIN) == B_TERRAIN_GRASSY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_GRASSY_TERRAIN); MOVE(player, MOVE_SECRET_POWER); }
     } SCENE {
@@ -45,8 +45,8 @@ SINGLE_BATTLE_TEST("Secret Power lowers Speed in Psychic Terrain")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PSYCHIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_PSYCHIC_TERRAIN) == B_TERRAIN_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PSYCHIC_TERRAIN); MOVE(player, MOVE_SECRET_POWER); }
     } SCENE {
@@ -63,8 +63,8 @@ SINGLE_BATTLE_TEST("Secret Power lowers Sp. Atk in Misty Terrain")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MISTY_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_MISTY_TERRAIN) == B_TERRAIN_MISTY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MISTY_TERRAIN); MOVE(player, MOVE_SECRET_POWER); }
     } SCENE {
@@ -83,7 +83,7 @@ SINGLE_BATTLE_TEST("Serene Grace doubles Secret Power's secondary effect chance"
         ASSUME(GetMoveEffect(MOVE_ELECTRIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
         PLAYER(SPECIES_TOGEPI) { Ability(ABILITY_SERENE_GRACE); Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(8); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ELECTRIC_TERRAIN); MOVE(player, MOVE_SECRET_POWER); }
     } SCENE {
@@ -97,9 +97,9 @@ DOUBLE_BATTLE_TEST("Rainbow doubles Secret Power's secondary effect chance")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
         PLAYER(SPECIES_WYNAUT) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(8); }
         OPPONENT(SPECIES_WYNAUT) { Speed(3); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ELECTRIC_TERRAIN);
@@ -118,8 +118,8 @@ DOUBLE_BATTLE_TEST("Rainbow and Serene Grace stack for Secret Power's non-flinch
         ASSUME(GetMoveEffect(MOVE_ELECTRIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
         PLAYER(SPECIES_TOGEPI) { Ability(ABILITY_SERENE_GRACE); Speed(5); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(8); }
         OPPONENT(SPECIES_WYNAUT) { Speed(3); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ELECTRIC_TERRAIN);
@@ -137,8 +137,8 @@ DOUBLE_BATTLE_TEST("Rainbow and Serene Grace do not stack for Secret Power's fli
     GIVEN {
         ASSUME(gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_CAVE].secretPowerEffect == MOVE_EFFECT_FLINCH);
         PLAYER(SPECIES_TOGEPI) { Ability(ABILITY_SERENE_GRACE); Speed(8); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); }
         OPPONENT(SPECIES_WYNAUT) { Speed(3); }
         Environment(BATTLE_ENVIRONMENT_CAVE);
     } WHEN {
@@ -157,9 +157,9 @@ SINGLE_BATTLE_TEST("Secret Power does not inflict its secondary effect if the us
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
         ASSUME(GetMoveCategory(MOVE_SECRET_POWER) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(gItemsInfo[ITEM_JABOCA_BERRY].holdEffect == HOLD_EFFECT_JABOCA_BERRY);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_JABOCA_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_JABOCA_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_ELECTRIC_TERRAIN); }
         TURN { MOVE(player, MOVE_SECRET_POWER, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE)); SEND_OUT(player, 1); }
@@ -169,8 +169,8 @@ SINGLE_BATTLE_TEST("Secret Power does not inflict its secondary effect if the us
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         HP_BAR(player, hp: 0);
-        MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Jaboca Berry!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey was hurt by the opposing Moonkey's Jaboca Berry!");
+        MESSAGE("Moonkey fainted!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
             STATUS_ICON(opponent, paralysis: TRUE);

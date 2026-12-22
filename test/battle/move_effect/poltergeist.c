@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Poltergeist fails if the target isn't holding an item")
     PARAMETRIZE { item = ITEM_POTION; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLTERGEIST); }
     } SCENE {
@@ -33,12 +33,12 @@ SINGLE_BATTLE_TEST("Poltergeist fails if the target isn't holding an item")
 SINGLE_BATTLE_TEST("Poltergeist reveals the target's item before dealing damage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POTION); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLTERGEIST); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is about to be attacked by its Potion!");
+        MESSAGE("The opposing Moonkey is about to be attacked by its Potion!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POLTERGEIST, player);
         HP_BAR(opponent);
     }
@@ -47,13 +47,13 @@ SINGLE_BATTLE_TEST("Poltergeist reveals the target's item before dealing damage"
 SINGLE_BATTLE_TEST("Poltergeist doesn't reveal the target's item if user fails to use the move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POTION); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLTERGEIST); }
     } SCENE {
         NONE_OF {
-            MESSAGE("The opposing Wobbuffet is about to be attacked by its Potion!");
+            MESSAGE("The opposing Moonkey is about to be attacked by its Potion!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_POLTERGEIST, player);
             HP_BAR(opponent);
         };
@@ -65,7 +65,7 @@ SINGLE_BATTLE_TEST("Poltergeist doesn't reveal the target's item if target is im
     GIVEN {
         ASSUME(GetMoveType(MOVE_POLTERGEIST) == TYPE_GHOST);
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 0) == TYPE_NORMAL || GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_NORMAL);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY) { Item(ITEM_POTION); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLTERGEIST); }
@@ -81,13 +81,13 @@ SINGLE_BATTLE_TEST("Poltergeist doesn't reveal the target's item if target is im
 SINGLE_BATTLE_TEST("Poltergeist doesn't reveal the target's item if it missed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POTION); }
     } WHEN {
         TURN { MOVE(player, MOVE_POLTERGEIST, hit: FALSE); }
     } SCENE {
         NONE_OF {
-            MESSAGE("The opposing Wobbuffet is about to be attacked by its Potion!");
+            MESSAGE("The opposing Moonkey is about to be attacked by its Potion!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_POLTERGEIST, player);
             HP_BAR(opponent);
         };

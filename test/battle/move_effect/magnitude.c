@@ -11,7 +11,7 @@ TO_DO_BATTLE_TEST("TODO: Write Magnitude (Move Effect) test titles")
 SINGLE_BATTLE_TEST("Magnitude message is printed before failing because of Levitate")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_FLYGON) { Ability(ABILITY_LEVITATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_MAGNITUDE); }

@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Quick Powder doubles an untransformed Ditto's Speed")
 
     GIVEN {
         PLAYER(SPECIES_DITTO) { Speed(100); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(opponentSpeed); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(opponentSpeed); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Quick Powder does not boost the Speed of non-Ditto holders")
     PARAMETRIZE { item = ITEM_QUICK_POWDER; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(150); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(150); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {

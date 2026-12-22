@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Adamant Orb boosts Dialga's Dragon- and Steel-type move dama
         ASSUME(GetMoveType(MOVE_DRAGON_CLAW) == TYPE_DRAGON);
         ASSUME(GetMoveType(MOVE_FLASH_CANNON) == TYPE_STEEL);
         PLAYER(SPECIES_DIALGA) { Item(item); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {

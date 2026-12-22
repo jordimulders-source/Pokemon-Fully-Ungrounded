@@ -10,7 +10,7 @@ DOUBLE_BATTLE_TEST("Desolate Land ending reverts Castform before the replacement
 
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); Speed(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(90); }
+        PLAYER(SPECIES_MOONKEY) { Speed(90); }
         OPPONENT(SPECIES_PELIPPER) { Ability(ABILITY_DRIZZLE); Speed(80); }
         OPPONENT(SPECIES_CASTFORM_NORMAL) { Ability(ABILITY_FORECAST); Speed(70); }
     } WHEN {
@@ -50,7 +50,7 @@ DOUBLE_BATTLE_TEST("Desolate Land persists when another holder sustains it durin
 
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); Speed(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(90); }
+        PLAYER(SPECIES_MOONKEY) { Speed(90); }
         OPPONENT(SPECIES_PELIPPER) { Ability(ABILITY_DRIZZLE); Speed(80); }
         OPPONENT(SPECIES_GROUDON) { Item(ITEM_RED_ORB); Speed(70); }
     } WHEN {
@@ -89,16 +89,16 @@ SINGLE_BATTLE_TEST("Desolate Land blocks damaging Water-type moves")
 {
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Water Gun!");
+        MESSAGE("The opposing Moonkey used Water Gun!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponent);
         MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
         NOT HP_BAR(player);
-        MESSAGE("The opposing Wobbuffet used Water Gun!");
+        MESSAGE("The opposing Moonkey used Water Gun!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponent);
         MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
         NOT HP_BAR(player);
@@ -114,13 +114,13 @@ DOUBLE_BATTLE_TEST("Desolate Land blocks damaging Water-type moves and prints th
         ASSUME(GetMoveType(MOVE_SURF) == TYPE_WATER);
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SURF); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Surf!");
+        MESSAGE("The opposing Moonkey used Surf!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, opponentLeft);
         MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
         NOT MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
@@ -135,20 +135,20 @@ SINGLE_BATTLE_TEST("Desolate Land does not block a move if Pokémon is asleep an
 {
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
         NOT MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
-        MESSAGE("The opposing Wobbuffet is fast asleep.");
+        MESSAGE("The opposing Moonkey is fast asleep.");
     }
 }
 
 SINGLE_BATTLE_TEST("Desolate Land will not create a softlock when move in semi invulnerable position is blocked")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
     } WHEN {
         TURN { MOVE(player, MOVE_DIVE); }
@@ -166,8 +166,8 @@ SINGLE_BATTLE_TEST("Desolate Land is removed immediately if user faints")
 {
     GIVEN {
         PLAYER(SPECIES_GROUDON) { HP(1); Item(ITEM_RED_ORB); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POUND); SEND_OUT(player, 1); }
     } SCENE {
@@ -194,7 +194,7 @@ SINGLE_BATTLE_TEST("Desolate Land blocks weather-setting moves")
         ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
         ASSUME(GetMoveWeatherType(MOVE_SNOWSCAPE) == BATTLE_WEATHER_SNOW);
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
@@ -215,7 +215,7 @@ SINGLE_BATTLE_TEST("Desolate Land prevents other weather abilities")
 
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -245,7 +245,7 @@ SINGLE_BATTLE_TEST("Desolate Land can be replaced by Primordial Sea")
 {
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KYOGRE) { Item(ITEM_BLUE_ORB); }
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -263,7 +263,7 @@ SINGLE_BATTLE_TEST("Desolate Land fails if overworld weather is present (Gen9)")
 
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {

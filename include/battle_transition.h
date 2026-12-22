@@ -65,6 +65,7 @@ enum BattleTransition
     B_TRANSITION_ROUTE_BUBBLES, // Project Grounded: onder water, luchtbellen
     B_TRANSITION_KECCLES, // Project Grounded: Keccles, lab vol schoolborden, de camouflage golft weg
     B_TRANSITION_CLASS_INTRO, // Project Grounded (class_intros.h): lichte intro per trainerklasse
+    B_TRANSITION_MAMALLPA, // Fully Ungrounded: Mamallpa (src/data/mamallpa_intro.h)
     B_TRANSITION_COUNT
 };
 

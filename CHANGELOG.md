@@ -7639,7 +7639,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
 - TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1676] - DJ Rotom in de ROM, Boombox, en de Rotom-apparaten gerepareerd
+### [v.0.0.1676] - Staryu-lijn (regional) helemaal compleet
+- Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
+- Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
+- Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
+
+### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
+- Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
+- Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).
+
+### [v.0.0.1679] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+- Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
+- Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1680] - DJ Rotom in de ROM, Boombox, en de Rotom-apparaten gerepareerd
 - Jordi: "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". Stats 50/65/107/105/107/86 (HP/Atk/Def/SpA/SpD/Spe), Levitate, Plasma, 0,3 m / 0,3 kg, learnset en TM's van Rotom. Eigen cry (`CRY_ROTOM_DJ`) en hij zweeft nu. Pokédextekst nog `// VOORLOPIG`.
 - Nieuw Key Item Boombox (₽3000): Rotom wordt DJ Rotom en leert Flash Cannon; nog eens gebruiken maakt er weer gewone Rotom van. Icoon: `tools/grounded/rotom_appliance_icons.py`.
 - **Bug opgelost:** Microwave Oven, Washing Machine, Refrigerator, Electric Fan en Lawn Mower gaven sinds de expansion-update wel de move, maar niet de vorm. In de emulator getest met Boombox en Lawn Mower.

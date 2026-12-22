@@ -7594,3 +7594,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Realm Trio helemaal compleet
+- Jordi: "Akkoord" op de animaties (Sunfall, Reclaim, Undertow), learnsets en TM's van Kunturay, Pumakay en Yakuray. Geen `// VOORLOPIG` meer.

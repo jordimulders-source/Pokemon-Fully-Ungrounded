@@ -26263,7 +26263,7 @@ static const struct LevelUpMove sRegicosmoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(78, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sKunturayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sKunturayLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_GUST),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_WHIRLWIND),
@@ -26281,7 +26281,7 @@ static const struct LevelUpMove sKunturayLevelUpLearnset[] = { // VOORLOPIG (mov
     LEVEL_UP_MOVE(90, MOVE_SKY_ATTACK),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sPumakayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sPumakayLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
     LEVEL_UP_MOVE( 1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE( 1, MOVE_GROWTH),
@@ -26299,7 +26299,7 @@ static const struct LevelUpMove sPumakayLevelUpLearnset[] = { // VOORLOPIG (move
     LEVEL_UP_MOVE(90, MOVE_LEAF_STORM),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sYakurayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sYakurayLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_WRAP),

@@ -8261,3 +8261,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1808] - Realm Trio-thema: versie P ronde 3 (22 dec)
 - Song 650 `MUS_FU_VS_TRIO_P`: slot van regel 2 hoog, regel 3 gelijk aan regel 1, percussie opnieuw (galop met een eigen einde per regel), overgang zonder fluiten, tegenlijn na 0:46 bij de hoorns, climax met de melodie voorop. Losse delen `previews/fu_trio_p3_deel1-4`. Wacht op Jordi.
+
+### [v.0.0.1809] - Realm Trio-thema: alleen de akkoorden (22 dec)
+- `tools/grounded/akkoorden.py`: percussiestuk en climax van het Realm Trio-thema als kale akkoorden (climax in twee varianten) plus de kale melodie, previews `fu_trio_akkoorden_*`. Song 650: climaxmelodie opnieuw gemeten, akkoord per twee maten, percussie zachter met de band. Wacht op Jordi.

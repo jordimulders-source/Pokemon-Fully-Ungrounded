@@ -7209,3 +7209,35 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Clan Leader, Field, 1,5 m / 82,0 kg; Pokédex: "She leads the clan, and no Mightyena dares to defy her. Her sly laughter is often the last thing her prey hears."
 - Learnset: 0 en 1 Bone Crusher · 1 Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · 46 Play Rough · 50 Psychic Fangs · 54 Beat Up · 58 Close Combat.
 - TM's: alles van Mightyena plus Close Combat, Bulk Up, Knock Off, Jump Scare. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1584] - Calamity: animatie goedgekeurd
+- Jordi: "nee prima, houd maar zo". Calamity-animatie r3 goedgekeurd. Impyre-lijn: nog open zijn de naam Right of Might, learnsets, TM's en egg moves.
+
+### [v.0.0.1585] - Volugo en Batango: technische velden en voorstellen ronde 1
+- Jordi: "volugo". Technische velden van beide in de ROM en de battle sim: catch rate 45, Medium Fast, Field, 50% vrouwelijk (zoals Emolga), Pokédex-kleur geel (Volugo) en zwart (Batango) in plaats van bruin.
+- Voorstellen (naast elkaar of op een rij, categorie, abilities, stats, maten, signature moves) in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1586] - Capykart: Full Throttle, alleen aanvallen
+- Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
+- Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
+- Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).
+- `fu_soorten.py` laat ongewijzigde sprites en cries met rust: een herbouw na een datawijziging duurt nu enkele seconden in plaats van ±85.
+
+### [v.0.0.1587] - Naslag: hoe officiële regional forms werken
+- Gemeten over 57 officiële regional forms wat gelijk blijft en wat verandert, als voorbereiding op Silicobra (regional) en de andere vormen: `docs/lessen/TRAINERS.md` → Regional forms. Geen wijzigingen in de game.
+
+### [v.0.0.1588] - Dragon Rush-TM later uitdelen (documenten)
+- Jordi: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush". Dunsparce mag TM95 leren; de TM komt later in de game (`TODO.md`).
+- Test voor de evolutie van Dunsparce: `test/battle/grounded/fu_dundragoon.c`.
+
+### [v.0.0.1589] - Skinguin: technische velden, stats, ability en evolutie
+- Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
+- In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
+- Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.
+- Nieuwe signature move Ski Jump (Jordi: "akkoord met ski jump A", "en bouw animatie"): Ice, fysiek, 100%, 10 PP, power 40 tot 150 naar hoeveel sneller hij is dan het doelwit. Test in `test/battle/grounded/fu_ski_jump.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
+- Jordi: "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". Learnset (23 regels, negen statusmoves), 28 TM's/HM's, 1,3 m / 45,0 kg en de Pokédextekst in de ROM en de battle sim; Skinguin is compleet (geen `// VOORLOPIG`). Lore en besluiten in `POKEMON.md` → Skinguin.
+
+### [v.0.0.1590] - Sauna Session: een andere status houdt niemand meer wakker
+- Jordi: "dus idd alleen protect, substitute, insomnia niet, dan geberut er niks. en eens met dat Yetitowerl vast slaapt en de anderen niet".
+- Een burn, paralysis of gif wordt vervangen door slaap (zoals bij Rest) en wie al slaapt, heelt ook. Yetitowel slaapt een vast aantal beurten, de rest de gewone willekeurige duur.

@@ -7982,7 +7982,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "De pc wallpapers in de box hoeven niet weg, die waren leuk, kunnen we wel herontwerpen". De effen kleuren uit v0.0.1743 zijn weer weg.
 - **Zestien nieuwe wallpapers** op de oude thema's: Forest, City, Desert, Savanna, Crag, Volcano, Snow, Cave, Beach, Seafloor, River, Sky, Polka-Dot, Pokécenter, Machine en Simple. De hele box is nu één scène; de vakjes zijn een iets donkerder versie ervan. Boxen 1 t/m 14 beginnen elk met een andere.
 - Het boxmenu zegt weer "Wallpaper".
-- Beeld: `docs/concept/interface/menus_r1/pc_wallpapers.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
+- Beeld: `docs/concept/interface/menus_r1/pc_wallpapers_r1.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
 - Code: scènes in `tools/grounded/pc_wallpapers.py`, omgezet door `pc_scherm.py` (max 256 tegels per stuk; nu hoogstens 229).
 
 ### [v.0.0.1751] - Realm Trio-thema: versie J, thema 2x, andere fase, terug (22 dec)
@@ -8009,3 +8009,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1757] - Overworld Huacasa af
 - Jordi koos r9 A (mos zoals op de gevechtssprite): `docs/concept/sprites/tempel/overworld/af/`, slapend en wakker. Nog niet in de ROM.
+
+### [v.0.0.1758] - Pc-wallpapers ronde 2: lichter en ronder
+- Jordi over ronde 1: "Vind ze toch minder mooi, beetje te hoekig, te duister".
+- Alle zestien opnieuw getekend: overdag, zachte lichte kleuren en ronde vormen (loofbomen, heuvels, wolken, ronde rotsen). De vakjes zijn nu een lichtere versie van de tekening, met rondere hoeken.
+- Beeld in de game: `docs/concept/interface/menus_r1/pc_wallpapers_r2.png`; ronde 1 blijft bewaard (`pc_wallpapers_r1.png` en `.py`).

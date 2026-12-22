@@ -113,4 +113,5 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Pc-scherm (22 dec):** BG0 en BG1 delen tegelgeheugen: menutegels vanaf 0x100, precies 56 vrij vóór het paneelvenster (200 tegels). Lege plekken op BG1 vullen met 0x100, nooit met 0: tegel 0 kan nog van de tas zijn, en dan ligt er een patroon over de box.
 - **Testbouw mislukt stil:** `team.py bouw`-achtige scripts kopiëren de oude ROM als `make` faalt (ontbrekend plaatje). Verandert er niets in beeld, kijk dan eerst of de bouw wel slaagde.
 - **Leuke extra's niet stilletjes schrappen bij een ombouw** (Jordi, 22 dec, over de pc-wallpapers: "die waren leuk"): bij een nieuw scherm houden wat er te kiezen viel en het herontwerpen.
-- **Pc-wallpapers:** 7 kleuren per scène, omdat elk vakje een donkere kopie van dezelfde kleur nodig heeft (7+7 in één palet). Geen vakranden: die snijden de tekening in stukken. Rasterovergangen met een herhaling van 4 px houden het aantal tegels laag.
+- **Pc-wallpapers:** 7 kleuren per scène, omdat elk vakje een lichtere kopie van dezelfde kleur nodig heeft (7+7 in één palet). Geen vakranden: die snijden de tekening in stukken. Rasterovergangen met een herhaling van 4 px houden het aantal tegels laag.
+- **Pc-wallpapers, smaak (Jordi, 22 dec):** de avondversie was "te hoekig, te duister"; het menu eromheen is donker, de box zelf licht en rond.

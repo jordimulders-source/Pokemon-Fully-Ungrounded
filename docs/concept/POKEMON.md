@@ -956,7 +956,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Learnset ronde 2 (Jordi, 21 dec, letterlijk: "graag nog wat status moves voor skinguin"; voorstel Claude, open; [s] = statusmove):** 0 en 1 Ski Jump · 1 Present · 1 Bestow [s] (cadeaus uitdelen) · 1 Happy Hour [s] (feestdagen) · 1 Ice Shard · 1 Powder Snow · 15 Ice Punch · 18 Focus Energy [s] · 20 Aqua Jet · 22 Haze [s] · 25 Drill Peck · 30 Icicle Crash · 36 Hail [s] (Slush Rush) · 38 Agility [s] · 40 Flip Turn · 42 Detect [s] · 45 Aurora Veil [s] (alleen in hagel/sneeuw) · 48 Liquidation · 52 Ice Spinner · 54 Swords Dance [s] · 56 Brave Bird · 60 Wave Crash.
 - **Voorstel TM's (Claude, 21 dec; open):** Hail, Ice Beam, Blizzard, Icy Wind, Cold Shoulder, Rain Dance, Scald, Weather Ball, Toxic, Hidden Power, Hyper Beam, Protect, U-turn, Return, Brick Break, Double Team, Brave Bird, Facade, Secret Power, Rest, Substitute, Baton Pass, Fake Out, Swords Dance, Super Splash; HM Surf, Waterfall, Dive. Geen Fly, Roost, Tailwind of Updraft (geen Flying meer). Egg moves lopen via Delibird.
 - **Akkoord (Jordi, 21 dec, letterlijk):** "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". In de ROM en de battle sim: learnset ronde 2, TM's, 1,3 m / 45,0 kg (Pokédex-schaal als Toxicroak en Bronzong, Claude), Pokédex B; geen eigen egg moves (broedt als Delibird). **Skinguin is compleet** (geen `// VOORLOPIG`).
-- **Open:** animatie Ski Jump r1.
+- **Animatie Ski Jump r1 goedgekeurd (Jordi, 22 dec, letterlijk):** "akkoord, dit vind ik een van de weinige sprites die mag bewegen".
 
 ### Volugo en Batango (evoluties van Emolga; alle drie Electric/Flying)
 - **Al besloten (22–23 nov, `sprites/emolga_evo/SPEC.md` en `emolga_evo_fase3/SPEC.md`; Jordi, letterlijk):** Volugo "gebaseerd op die extreme sport dat mensen in zo'n pak met vleugels naar beneden duiken en vliegen", "echt in een duikvlucht, adrenaline junkie"; Batango "een normale fruitvampier", "die op zijn kop hangt met de vleugels gesloten". "Emolga krijgt dus 2 evoluties"; "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."
@@ -970,6 +970,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature Volugo: Terminal Velocity (Flying, fysiek, sterker naarmate hij sneller is dan het doelwit, zoals Electro Ball). Signature Batango: Blood Orange (Grass, special, 80/100, heelt de helft van de schade).
   - Maten: Volugo 1,2 m / 14,0 kg, Batango 1,5 m / 20,0 kg.
 - **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+- **Besloten (Jordi, 22 dec, letterlijk, in het Volugo-gesprek):** "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig." In het Batango-gesprek: "geen signature move".
+- **Lore Batango (Jordi, 22 dec, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven"
+- **Batango, voorstellen ronde 2 (Claude, 22 dec; keuze open, vervangt ronde 1 voor Batango):**
+  - Categorie A "Upside Down", B "Fruit Vampire".
+  - Pokédex: "It has glided so much that hanging / upside down became its favorite way to / live. It is upright for only a tenth of / the day and even flies on its head."
+  - Abilities A nieuwe ability Inversion (werknaam: de typetabel werkt andersom voor aanvallen op hem) / Contrary, B Contrary / Unaware (bestaan allebei). Inversion: halve schade van Rock, Ice en Cosmic; dubbele van Fighting, Flying, Bug, Grass en Steel; Ground neutraal in plaats van immuun.
+  - Stats 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe): trage, taaie special tank, tegenover de snelle fysieke Volugo.
+  - Maten 1,5 m / 20,0 kg.
+  - Learnset: Topsy-Turvy bij evolutie en op lv 1; Emolga-moves op hetzelfde level zonder Agility; nieuw 38 Parabolic Charge, 43 Slack Off, 47 Giga Drain, 53 Air Slash, 58 Hurricane.
+  - TM's: die van Emolga zonder U-turn en Wild Charge; erbij Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam, Updraft. Geen eigen egg moves (via Emolga).
+- **Open:** Batango ronde 2 hierboven; evolutie overdag/'s nachts (voorstel, niet apart bevestigd).
 
 ### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.

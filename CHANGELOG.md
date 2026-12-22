@@ -8135,3 +8135,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw bij Text speed: Instant (alle tekst in één keer). Fast blijft de standaard.
 - Namen korter en in gewone letters: "Battle scene" heet nu "Animations", "Button mode" heet "Buttons".
 - Beeld: `docs/concept/interface/menus_r1/opties_in_de_game.png`.
+
+### [v.0.0.1783] - Realm Trio-thema: versie N, een boog met climax (22 dec)
+- Jordi over M ronde 2: "tot 20 sec is het goed en daarna wordt het onsamenhangend, telkens een paar deuntjes gespeeld door andere instrumenten, het is geen samenhangend nummer, het bouwt nergens naar op, voelt niet als een legendary theme". Daarna: "de meeste legendary themes bouwen op naar iets rond de minuut waar er een flinke climax in komt"; "kijk vooral naar deoxys": "die heeft een hoofd melodie, deze ontwikkelt en rond de 50sec-1 minuut komt daar een climax, dan even tot rust, dan hoor je de melodie op een andere manier terugkomen en dan krijg je een soort reset"; "35 sec is idd nog de melodie 1 keer op de climax en dan rond 45 sec de ultieme climax"; "niet kopieren he, ons ritme aanhouden, we hebben al een basis, maar nu moet het een hele theme worden".
+- Song 644 `MUS_FU_VS_TRIO_N` (`trio_theme.py n`): tot 0:20 gelijk, daarna loopje, thema dat ontwikkelt, climax 0:45, rust, terugkeer, reset. 0 wegvallende noten, 0 overlopen, piek 118/127. Nieuw: `tools/grounded/boog_studie.py`. Preview `fu_vs_trio_nieuw_n.mp3`. Wacht op Jordi.

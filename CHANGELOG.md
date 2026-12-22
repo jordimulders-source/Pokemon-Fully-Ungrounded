@@ -7746,7 +7746,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1702] - Gevechtsinterface: dun font op de knoppen
 - Jordi: "Nee vet is juist minder netjes voor mijn gevoel". `FU_BUTTON_FONT_BOLD` staat nu op `FALSE`: overal het gewone font (a).
 
-### [v.0.0.1703] - Gevechtsinterface: L schakelt alle move-info
+### [v.0.0.1703] - Revelation Dance per type goedgekeurd
+- Jordi: "Akkoord". De Oricorio-dansen zijn helemaal af. Alleen documenten.
+
+### [v.0.0.1704] - Gevechtsinterface: L schakelt alle move-info
 - Jordi: "Het moet slim blijven en zeker niet dubbelop", "Ik zou die hele balk dan triggerable willen maken. Dat wanneer je die info niet nodig hebt dat je het clean kan maken", "zodra je dan op l hebt gedrukt verdwijnt ook de l move info op dat moment".
 - **Standaard dicht:** alleen de vier moveknoppen, nu hoger zodat ze de hele strook vullen.
 - **L:** inforegel (type, categorie, power, effectiviteit, PP) en het vak met accuracy en uitleg verschijnen samen, het L-knopje verdwijnt meteen. Nog eens L (of B) maakt alles weer schoon. Categorie en power staan niet meer dubbel; het vak is een rij lager.

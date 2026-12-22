@@ -1407,7 +1407,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Learnset (keuze Claude):** precies die van de andere Oricorio's, plus samba Petal Dance lv 52 en cumbia Aqua Step lv 28.
 - **TM's (keuze Claude):** die van de andere Oricorio's, plus samba Giga Drain, Solar Beam en Energy Ball; tango Snarl, Dark Pulse en Knock Off; cumbia Scald en Surf. Egg moves gelijk aan het origineel (Pluck, Tailwind, Safeguard, Captivate).
 - **Compleet** (geen `// VOORLOPIG`).
-- **Revelation Dance (Jordi, 22 dec: "Ja, kleur Revelation Dance per type"):** de animatie neemt de kleur van het type van de move aan (alle types; Normal houdt het oude geel). Voorbeeld van alle zeven vormen: `docs/concept/moves/revelation_dance/r1/`.
+- **Revelation Dance (Jordi, 22 dec: "Ja, kleur Revelation Dance per type"):** de animatie neemt de kleur van het type van de move aan (alle types; Normal houdt het oude geel). Voorbeeld van alle zeven vormen: `docs/concept/moves/revelation_dance/r1/`. Goedgekeurd (Jordi, 22 dec: "Akkoord").
 
 ### DJ Rotom (Rotom-vorm; Electric/Steel)
 - **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).

@@ -8215,3 +8215,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De NPC (`Common_EventScript_MoveRelearner`): Pokémon kiezen, alles op één scherm (ook Egg en Tutor), daarna meteen de volgende; het keuzemenu vooraf is weg.
 - Contestgegevens staan niet meer in dit scherm; oude vensters en teksten opgeruimd.
 - In de emulator getest: via het statusscherm, via de NPC uit de pc en uit het team, vrije plek, lege lijst, sorteren, waarschuwing, sluiten. Beeld: `docs/concept/interface/menus_r1/relearner_in_de_game.png`.
+
+### [v.0.0.1799] - Realm Trio-thema: feedback op O en omzetter voor geneurie (22 dec)
+- Feedback van Jordi op O vastgelegd (`docs/concept/MUZIEK.md`). Nieuw: `tools/grounded/neurie.py` zet een geneuriede opname om naar noten, voor de zinseinden van versie P.

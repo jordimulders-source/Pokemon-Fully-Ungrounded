@@ -7780,3 +7780,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1709] - Menu's: schetsen ronde 1
 - Jordi over de gevechtsinterface: "Ja ziet er netjes uit, goed gecentreerd, niks buiten het scherm. Ik ben tevreden." En: "We gaan pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen".
 - Schetsen op 240x160 met de echte fonts, sprites en iconen: startmenu, tas, team en Pokédex in twee layouts, Pokédexpagina (info en stats) en statusscherm. Elk scherm heeft de kleur van zijn knop. `docs/concept/interface/menus_r1/` (`vel_1.png`, `vel_2.png`). Nog niets in de code.
+
+### [v.0.0.1710] - Gevechtsintro's Realm Trio r3: schaduwen en een inzoom
+- Jordi over r2: "De achtergronden zijn top, het idee met de schaduw van Kunturay is top, alleen het mist iets. De ogen passen niet echt." Richting: "een stuk achtergrond (...) waar dingen gebeuren, bijv de vlammen bij Yakuray en dat er dan een schaduw of een extreme inzoom ofzo is naar een gevechtstransitie", zonder "assets die knullig getekend zijn en niet lijken".
+- Achtergronden gelijk, ogen eruit. Kunturay: zijn schaduw schiet over de wolken naar de zon. Pumakay: stap voor stap groeit het bos naar je toe, dan valt zijn schaduw erover. Yakuray: blauwe vlammen gaan een voor een aan en werpen zijn schaduw in de poort.
+- Slot bij alle drie: extreme inzoom, de schaduw in. Schaduwen = omtrek van de gekozen modellen.
+- Nog steeds 6 seconden op het thema. Video's in `docs/concept/intros/<naam>/r3/`.

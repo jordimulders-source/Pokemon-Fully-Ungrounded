@@ -1281,7 +1281,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Poliwrath: 0 Quicksilver · 1 Quicksilver, Mach Punch, Circle Throw, Ice Punch en verder gelijk aan Poliwhirl · 58 Gunk Shot · 64 Ice Hammer. Builds: Belly Drum of Bulk Up + Quicksilver (prioriteit); of recht aanvallen met Ice Punch, Poison Jab en Earthquake (Poison Touch telt mee bij contact).
   - TM's hele lijn: Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Protect, Rain Dance, Return, Dig, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Acid Rain, Weather Ball, Icy Wind, Substitute, Earth Power, Surf, Waterfall, Dive; vanaf Poliwhirl ook Drain Punch, Earthquake, Brick Break, Poison Jab, Strength, Rock Smash; alleen Poliwrath Taunt, Hyper Beam, Rock Tomb, Bulk Up, Knock Off, Focus Blast, Close Combat.
   - Egg moves: Mist, Encore, Endeavor, Refresh (van het origineel), Acid Spray.
-- **Open:** animatie Quicksilver, lore en ronde 2.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves van ronde 2 in de ROM en de battle sim; animatie r1 goedgekeurd. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
 - **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.

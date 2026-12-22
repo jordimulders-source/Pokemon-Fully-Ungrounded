@@ -7595,7 +7595,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
 
-### [v.0.0.1667] - Lotad-lijn (gaucho) helemaal compleet
+### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
+- Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
+
+### [v.0.0.1668] - Lotad-lijn (gaucho) helemaal compleet
 - Jordi: "Akkoord" op ronde 2 en de Malambo-animatie. In de ROM en de battle sim, geen `// VOORLOPIG` meer: Pokédex, learnsets, TM's en egg moves.
 - Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
 - Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.

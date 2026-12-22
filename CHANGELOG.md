@@ -7269,7 +7269,59 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1595] - Double Barrel is een balmove
 - Jordi: "artillery hoort dat wel te versterken toch?". Artillery versterkt Double Barrel nu (2x 60 wordt 2x 78); Bulletproof blokkeert hem. Test uitgebreid.
 
-### [v.0.0.1596] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
+### [v.0.0.1596] - Impyre-lijn helemaal compleet
+- Jordi: "akkoord, right of might prima". Learnsets, TM's en egg moves van Impyre en Blasphlamous in de ROM:
+  - Beide: 1 Scratch, 1 Ember, 4 Fake Tears, 8 Fire Spin, 12 Snarl, 15 Spite, 18 Incinerate, 22 Torment, 25 Will-O-Wisp, 28 Burning Jealousy, 31 Nasty Plot, 35 Flamethrower, 39 Dark Pulse, 44 Fire Blast. Blasphlamous: Calamity bij de evolutie, 48 Fiery Wrath, 54 Overheat.
+  - TM's beide: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.
+  - Egg moves: Parting Shot, Memento, Tickle, Copycat.
+- Ability-naam Right of Might blijft. Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1597] - Batango: lore en voorstellen ronde 2
+- Lore en besluiten van Jordi vastgelegd (lv 35, naast elkaar met Volugo, geen signature move); nieuwe voorstellen voor categorie, Pokédex, abilities, stats, learnset en TM's in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
+- Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.
+
+### [v.0.0.1599] - Zenith: signature move van Sunova met eigen animatie (r1)
+- Jordi: "nee alleen zenith". Starbloom vervalt.
+- Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Volugo: evolutie, stats, lore en Pokédex
+- Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Pokédex-tekst uit Jordi's lore.
+- Voorstellen voor Volugo's learnset en TM's in `POKEMON.md` → Volugo en Batango (open). Batango loopt in een eigen gesprek.
+
+### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
+- Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
+- Learnset: 0 en 1 Zenith · 1 Morning Sun, Cosmic Power, Stardust, Happy Hour, Pound, Tackle, Growth · 4 Ingrain · 7 Absorb · 10 Mega Drain · 13 Leech Seed · 16 Razor Leaf · 19 Worry Seed · 22 Giga Drain · 25 Bullet Seed · 28 Petal Dance · 30 Pollen Haze · 31 Solar Beam · 34 Double-Edge · 36 Solar Flare · 39 Sunny Day · 41 Weather Ball · 43 Leaf Storm · 47 Synthesis · 50 Petal Blizzard · 56 Gamma Burst.
+- TM's: alles van Sunflora plus Laser Beam, Trick Room en Flamethrower. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1602] - Ledinaut: technische velden en voorstellen ronde 1
+- Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
+- Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).
+
+### [v.0.0.1603] - Krassault helemaal compleet: Pokédex, learnset, TM's
+- Jordi: "alles akkoord, zet het erin". Double Barrel animatie r1 goedgekeurd.
+- Learnset: 0 Double Barrel · 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en de lv 1-moves van Octillery · 12 t/m 62 gelijk aan Octillery · 66 Focus Blast · 70 Hydro Cannon.
+- TM's: alles van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Geen eigen egg moves.
+- Geen `// VOORLOPIG` meer. In de game en de battle sim.
+
+### [v.0.0.1604] - Lunacrim compleet
+- Jordi: "berserk akkoord", "evolutie A idd", "geen extra signature move" (Crimson Moon blijft).
+- In de ROM en de battle sim: Lunatone → Lunacrim op lv 40 met Solrock (of Solclipse) in het team; Levitate / Berserk; catch rate 30 en EXP 250, gelijk aan Solclipse. Test: `test/battle/grounded/fu_lunacrim_evolutie.c`.
+- Jordi: "Alles overnemen". Blood Moon, 95/55/120/145/105/30 (550, HP/Atk/Def/SpA/SpD/Spe), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex, learnset (Crimson Moon bij de evolutie, Lava Plume, Heat Wave lv 52, Gamma Burst lv 60, verder alles van Lunatone) en TM's. Geen `// VOORLOPIG` meer.
+- Conflictmarkeringen uit `fu_data.json` gehaald (stonden op `main`); waarden van Sunova en Dundragoon gelijk aan de ROM gehouden.
+
+### [v.0.0.1605] - Moves die vaker raken spelen per treffer weer de juiste animatie
+- Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
+- Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- Moves met een oplaadbeurt nagemeten (Solar Beam, Solar Blade, Fly, Dig, Dive, Bounce, Sky Attack, Skull Bash, Razor Wind, Phantom Force, Shadow Force, Meteor Beam, Electro Shot, Geomancy, Freeze Shock, Ice Burn, Sky Drop): eerst opladen, dan de aanval, ongewijzigd.
+- De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
+- GIF's van beide kanten in `docs/concept/moves/combination/`.
+
+### [v.0.0.1606] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
 - Jordi: "ok noteer dit alvast voor de pokemon die er nog aan komen en daarna kan je met silicobra beginnen, ik weet niet de originele stats, maar ik wil een beetje defensief".
 - Silicobra (regional) houdt de originele stats 52/57/75/35/50/46 (HP/Atk/Def/SpA/SpD/Spe): die zijn al defensief.
 - Technische velden gelijk aan Silicobra en Sandaconda: catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de game en de battle sim.

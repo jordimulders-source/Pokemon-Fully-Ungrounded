@@ -8203,7 +8203,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw nummer 649 `MUS_FU_VS_GANG_AANVAL` (`fu_sfeer.py gang5`, 112 bpm): intro zonder beat met loopjes en klappen, daarna de goedgekeurde beat met een motor die nooit stopt, driestemmig koper tegen strijkers en een climax die elke maat klimt. Preview `fu_vs_gang_aanval_v4.mp3`.
 - Nieuwe tool `tools/grounded/steun_studie.py`: hoe sterk de andere instrumenten het instrument op de voorgrond steunen, gemeten naast Emerald.
 
-### [v.0.0.1797] - Move relearner op één scherm
+### [v.0.0.1797] - Discogrot versie 4: dansvloer in het perspectief van de grot
+- Jordi over versie 3: "ja de vloer die van kleur verandert is tof, alleen hij is een beetje out of place met de rest van de grot, qua perspectief denk ik, weet niet of dat te fixen valt hoor"; "en de cirkels moesten juist niet volledig op vaste afstand".
+- Vloertegels nu schuin van boven gezien, zonder opstaande randjes. Twee varianten: C podium met voorkant, D verzonken in de rots. Lichtvlekken los gestrooid, zonder kale plekken. D is in de emulator belopen (tot en met een wild gevecht), C alleen gerenderd. Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.1798] - Move relearner op één scherm
 - Jordi: "ja en maak lekker intuitief, handig". Links de moves die de Pokémon kan leren, rechts de vier die hij kent, onderin type, categorie, power, accuracy, PP en uitleg (`src/move_relearner.c`).
 - A kiest een move, nog een keer A vervangt er een; heeft hij een vrije plek, dan leert hij hem meteen. Onderin staat oud tegenover nieuw (groen/rood). Alle ja/nee-vragen en "1, 2, and... Poof!" zijn uit dit scherm.
 - Kun je de oude move hier niet terughalen, dan staat er in rood "Gone for good if replaced!".

@@ -6,7 +6,7 @@
 //                     vallen aan (Flash Cannon, Shadow Ball), dan Nocticue en Picapau (Psybeam, Charge Beam); alles botst
 //   3. battle shots   maat 7-14 (het hoofdthema): vier echte aanvalsanimaties (src/fu_opening_shots.c)
 //   4. de scherf      maat 15-17: het Realm Trio als schaduwen in een gebroken beeld; hun ogen lichten op, inzoomen tot zwart
-//   5. Mamallpa       maat 18-22, schermvullend; dan zwart en het titelscherm
+//   5. Mamallpa       maat 18-21, schermvullend; dan zwart en het titelscherm
 // A, B, Start en Select slaan over. Tijd = echte VBlanks sinds de start van het nummer. Art: tools/grounded/opening.py.
 // Een landschap is één beeld van het hele videogeheugen: het wordt tijdens het vorige uitgepakt in het werkgeheugen en springt er in
 // één keer in. Het bewegen gebeurt daarom in de VBlank (anders zou het beeld tijdens het uitpakken haperen).
@@ -40,9 +40,13 @@ static const u32 sOpening_BigGfx[] = INCGFX_U32("graphics/opening/mamallpa.png",
 #define OP_SHOTS      OP_B(24)                  // maat 7
 #define OP_SHARD      OP_B(56)                  // maat 15
 #define OP_BIG        OP_B(69)
-#define OP_END        OP_B(88)
+#define OP_END        OP_B(84)
 #define OP_LIFE       16                        // sprites in een landschap
 #define OP_STAGE_SIZE 0x10000
+#define OP_MONS       4                         // Pokémon in een landschap (frontsprites, twee houdingen)
+#define OP_MON_SIZE   (128 * TILE_SIZE_4BPP)
+#define OP_MON_TILE   512
+#define OP_MON_PAL    2                         // 2-5, hun spiegelingen 6-9
 
 enum { LAND_FIELD, LAND_SALT, LAND_LAGOON, LAND_SNOW, LAND_JUNGLE, LAND_FALLS, LAND_DUEL };
 enum { PART_LANDS, PART_DUEL, PART_SHOTS, PART_SHARD, PART_BIG };
@@ -67,6 +71,8 @@ static const struct Land sLands[] =
 struct Opening
 {
     u32 start;                 // vblankCounter1 bij de start van het nummer
+    u8 *mons;                  // de Pokémon van het volgende landschap, uitgepakt (heap)
+    u8 mon[OP_MONS * 2];       // even = Pokémon, oneven = spiegeling
     u8 *stage;                 // het volgende landschap, uitgepakt (heap)
     u8 part, step;
     u8 land;                   // in beeld
@@ -103,6 +109,116 @@ static void VBlankCB_OpeningDuel(void)
     VBlankCB_Realm();
 }
 
+// ---------------------------------------------------------------- de Pokémon in de landschappen
+// Echte frontsprites op ware grootte. x en y gelden halverwege het landschap, snelheden in 1/16 pixel per beeld. Wie op de grond staat
+// schuift met de grond onder zijn voeten mee. priority: 0 voor alles, 1 achter de voorgrond (BG0), 2 ook achter BG1.
+struct LandMon
+{
+    u16 species;
+    u8 land, priority;
+    s16 x, y;
+    s8 vx, vy;
+    u8 flip:1;
+    u8 floats:1;               // deint
+    u8 beat;                   // wisselt om de zoveel beelden van houding; 0 = eerste, 1 = tweede houding
+    u8 mirror;                 // spiegeling zoveel pixels lager (zout, water)
+};
+
+static const struct LandMon sLandMons[] =
+{
+    {SPECIES_KISKIDDO, LAND_FIELD, 1, 128, 40, -15, 2, FALSE, TRUE, 9, 0},
+    {SPECIES_PALPACA, LAND_FIELD, 0, 34, 118, -1, 0, TRUE, FALSE, 40, 0},
+    {SPECIES_ZAPACHA, LAND_FIELD, 0, 204, 119, -1, 0, FALSE, FALSE, 32, 0},
+    {SPECIES_CUYBY, LAND_FIELD, 0, 76, 138, -1, 0, TRUE, FALSE, 24, 0},
+
+    {SPECIES_SALTICONDA, LAND_SALT, 1, 172, 112, -25, 0, FALSE, FALSE, 28, 61},
+    {SPECIES_SILICOBRA_REGIONAL, LAND_SALT, 1, 60, 106, -20, 0, TRUE, FALSE, 24, 39},
+    {SPECIES_ALTARIA_REGIONAL, LAND_SALT, 2, 120, 34, -10, 0, FALSE, TRUE, 14, 0},
+
+    {SPECIES_FLAMIGO, LAND_LAGOON, 1, 196, 104, -26, 0, FALSE, FALSE, 0, 59},
+    {SPECIES_SOULIBRI, LAND_LAGOON, 1, 84, 44, 22, -3, TRUE, TRUE, 6, 0},
+
+    {SPECIES_SKINGUIN, LAND_SNOW, 0, 112, 120, 30, 0, TRUE, FALSE, 20, 0},
+    {SPECIES_YETITOWEL, LAND_SNOW, 1, 190, 116, -34, 0, FALSE, FALSE, 20, 0},
+    {SPECIES_CLIONICE, LAND_SNOW, 1, 60, 50, -12, 3, FALSE, TRUE, 16, 0},
+    {SPECIES_SLOSHIE, LAND_SNOW, 1, 44, 124, -34, 0, FALSE, FALSE, 28, 0},
+
+    {SPECIES_VOLUGO, LAND_JUNGLE, 1, 140, 40, -34, 12, FALSE, TRUE, 8, 0},
+    {SPECIES_MOSAGUAR, LAND_JUNGLE, 2, 112, 104, 12, 0, TRUE, FALSE, 12, 0},
+    {SPECIES_NOCTICUE, LAND_JUNGLE, 2, 224, 100, -11, 0, FALSE, FALSE, 28, 0},
+    {SPECIES_PITALEAP, LAND_JUNGLE, 1, 60, 122, -26, 0, FALSE, FALSE, 26, 0},
+
+    {SPECIES_PICARAIO, LAND_FALLS, 1, 64, 74, 18, -3, TRUE, TRUE, 8, 0},
+    {SPECIES_ROWMATE, LAND_FALLS, 1, 140, 112, 10, 0, FALSE, TRUE, 12, 0},
+    {SPECIES_HARPIARY, LAND_FALLS, 1, 202, 38, -9, 2, FALSE, TRUE, 1, 0},
+};
+
+static const struct LandMon *Opening_LandMons(u32 land, u32 *count)
+{
+    u32 first = 0, n = 0;
+    while (first < ARRAY_COUNT(sLandMons) && sLandMons[first].land != land)
+        first++;
+    while (first + n < ARRAY_COUNT(sLandMons) && n < OP_MONS && sLandMons[first + n].land == land)
+        n++;
+    *count = n;
+    return &sLandMons[first];
+}
+
+static void Opening_UnpackMons(u32 land)
+{
+    u32 i, count;
+    const struct LandMon *mon = Opening_LandMons(land, &count);
+    for (i = 0; i < count; i++)
+        HandleLoadSpecialPokePic(TRUE, sOpening.mons + i * OP_MON_SIZE, mon[i].species, 0);
+}
+
+static void Opening_ShowMons(u32 land)
+{
+    u32 i, count;
+    const struct LandMon *mon = Opening_LandMons(land, &count);
+    memset(sOpening.mon, MAX_SPRITES, sizeof(sOpening.mon));
+    if (count == 0)
+        return;
+    DmaCopy32(3, sOpening.mons, (void *)(OBJ_VRAM0 + OP_MON_TILE * TILE_SIZE_4BPP), OP_MONS * OP_MON_SIZE);
+    for (i = 0; i < count; i++)
+    {
+        sOpening.mon[i * 2] = Realm_Sprite(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), OP_MON_TILE + i * 128, OP_MON_PAL + i, mon[i].priority, 5 + i);
+        if (mon[i].mirror)
+            sOpening.mon[i * 2 + 1] = Realm_Sprite(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), OP_MON_TILE + i * 128, OP_MON_PAL + OP_MONS + i, mon[i].priority, 20 + i);
+    }
+}
+
+// t = beelden vanaf het midden van het landschap; kleur: eerst shade (nacht), dan to (wit)
+static void Opening_MonScene(s32 t, u16 shade, s32 dark, u16 to, s32 k)
+{
+    u32 i, j, c, count;
+    const struct LandMon *mon = Opening_LandMons(sOpening.land, &count);
+    for (i = 0; i < count; i++)
+    {
+        const u16 *pal = GetMonSpritePalFromSpecies(mon[i].species, FALSE, FALSE);
+        s32 x = mon[i].x + (mon[i].vx * t >> 4), y = mon[i].y + (mon[i].vy * t >> 4);
+        u32 frame = (mon[i].beat < 2) ? mon[i].beat : ((t + 256) / mon[i].beat) & 1;
+        if (mon[i].floats)
+            y += Sin((t * 5 + i * 80) & 0xFF, 3);
+        for (j = 0; j < 2; j++)
+        {
+            u8 id = sOpening.mon[i * 2 + j];
+            if (id >= MAX_SPRITES)
+                continue;
+            Realm_PartFrame(id, OP_MON_TILE + i * 128 + frame * 64);
+            gSprites[id].oam.matrixNum = (mon[i].flip ? ST_OAM_HFLIP : 0) | (j ? ST_OAM_VFLIP : 0);   // geen animatie, dus zelf spiegelen
+            Realm_PlaceSprite(id, x + (j ? Sin((t * 6) & 0xFF, 1) : 0), y + j * mon[i].mirror, x > -32 && x < DISPLAY_WIDTH + 32);
+        }
+        for (c = 1; c < 16; c++)
+        {
+            u16 color = Tapu_Blend(pal[c], shade, dark);
+            gPlttBufferFaded[OBJ_PLTT_ID(OP_MON_PAL + i) + c] = Tapu_Blend(color, to, k);
+            if (mon[i].mirror)
+                gPlttBufferFaded[OBJ_PLTT_ID(OP_MON_PAL + OP_MONS + i) + c] = Tapu_Blend(Tapu_Blend(color, (sOpening.land == LAND_SALT) ? RGB(27, 28, 30) : RGB(22, 6, 7), 10), to, k);
+        }
+    }
+}
+
 // ---------------------------------------------------------------- maat 1-2: de akkers
 static bool32 Opening_LoadField(void)
 {
@@ -120,6 +236,7 @@ static bool32 Opening_LoadField(void)
         for (i = 0; i < ARRAY_COUNT(sSheets_Mamallpa); i++)
             if (sSheets_Mamallpa[i].tag == MM_TAG_SUN || sSheets_Mamallpa[i].tag == MM_TAG_FLOWER)
                 LoadSpriteSheet(&sSheets_Mamallpa[i]);
+        Opening_UnpackMons(LAND_FIELD);
         break;
     default:
         SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_16COLOR | BGCNT_TXT256x256);
@@ -130,6 +247,7 @@ static bool32 Opening_LoadField(void)
         sRI->bg1 = FALSE;
         memset(sOpening.flowers, MAX_SPRITES, sizeof(sOpening.flowers));
         sOpening.sun = Mamallpa_CreateSprite(&sTemplate_MamallpaSun, 172, 140, 20);
+        Opening_ShowMons(LAND_FIELD);
         return TRUE;
     }
     return FALSE;
@@ -159,6 +277,7 @@ static void Opening_FieldScene(s32 t)
         gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL + 1) + i] = Tapu_Blend(Tapu_Blend(sMamallpaPal_Cantuta[i], RGB(2, 2, 8), dark), RGB_WHITE, white);
         gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL + 2) + i] = Tapu_Blend(Tapu_Blend(sMamallpaPal_Lila[i], RGB(2, 2, 8), dark), RGB_WHITE, white);
     }
+    Opening_MonScene(t - OP_BAR, RGB(2, 2, 8), dark, RGB_WHITE, white);
     gPlttBufferFaded[0] = gPlttBufferFaded[10];
     ri->lineMode = RI_LINES_NONE;
     ri->hofs[0] = t / 16;
@@ -204,6 +323,7 @@ static void Opening_ShowLand(u32 land)
     sRI->bldcnt = 0;
     ResetSpriteData();
     memset(sOpening.life, MAX_SPRITES, sizeof(sOpening.life));
+    Opening_ShowMons(land);
     if (land == LAND_LAGOON || land == LAND_SNOW)
     {
         CpuCopy32(sOpening_LifeGfx, (void *)OBJ_VRAM0, sizeof(sOpening_LifeGfx));
@@ -261,6 +381,7 @@ static void Opening_LandScene(s32 t)
     if (sOpening.land == LAND_FALLS)
         white = max(16 - (Realm_Ramp(t, 0, 10) >> 4), Realm_Ramp(t, OP_BAR - 24, OP_BAR - 1) >> 4);
     Opening_LandPalette(sLands[sOpening.land].pal, RGB_WHITE, white);
+    Opening_MonScene(t - OP_BAR / 2, RGB_WHITE, 0, RGB_WHITE, white);
     gPlttBufferFaded[0] = RGB_WHITE;
     switch (sOpening.land)
     {
@@ -338,9 +459,9 @@ static void VBlankCB_OpeningLands(void)
 }
 
 // ---------------------------------------------------------------- het dubbelgevecht
-enum { OBJ_WAGO, OBJ_GENGAS, OBJ_NOCTI, OBJ_PICA, OBJ_LIGHT, OBJ_SHADOW, OBJ_RINGS, OBJ_SPARKS = OBJ_RINGS + 4, OBJ_COUNT = OBJ_SPARKS + 8 };
-#define OP_TILE_PROJ 384      // per 64: light 0-1, shadow 0-1, ring, beam 0-1; daarna vonken
-#define OP_TILE_SPARK (OP_TILE_PROJ + 7 * 64)
+enum { OBJ_WAGO, OBJ_GENGAS, OBJ_NOCTI, OBJ_PICA, OBJ_LIGHT, OBJ_SHADOW, OBJ_TIP, OBJ_RINGS, OBJ_SPARKS = OBJ_RINGS + 4, OBJ_COUNT = OBJ_SPARKS + 8 };
+#define OP_TILE_PROJ 384      // per 64: light 0-1, shadow 0-1, ring; daarna vonken
+#define OP_TILE_SPARK (OP_TILE_PROJ + 5 * 64)
 #define sDuelObj (sRI->parts)  // 20 + 17 + 8 plekken achter elkaar (parts, blocks, flames)
 STATIC_ASSERT(OBJ_COUNT <= RI_PARTS + RI_BLOCKS + RI_FLAMES, sOpeningDuelSprites);
 
@@ -365,6 +486,8 @@ static void Opening_LoadDuel(void)
             tile = (i < 2) ? i * 128 : 256 + (i - 2) * 64, pal = i, sub = 20 + i;
         else if (i == OBJ_LIGHT)
             tile = OP_TILE_PROJ, pal = 4;
+        else if (i == OBJ_TIP)
+            tile = OP_TILE_PROJ, pal = 7;
         else if (i == OBJ_SHADOW)
             tile = OP_TILE_PROJ + 128, pal = 5;
         else if (i < OBJ_SPARKS)
@@ -421,17 +544,19 @@ static void Opening_Sparks(s32 t, s32 x, s32 y, s32 reach, bool32 show)
     }
 }
 
-// Charge Beam: een straal op BG1, alleen zichtbaar tussen x0 en x1
+// Charge Beam: getekende straal op BG1 (vier beelden onder elkaar), begint als punt op (x0, y); x1 = zijn kop, met een lichtbal erop
 static void Opening_Beam(s32 t, s32 x0, s32 x1, s32 y)
 {
     sRI->window = TRUE;
-    sRI->win0v = WIN_RANGE(0, DISPLAY_HEIGHT);
+    sRI->win0v = WIN_RANGE(max(y - 32, 0), y + 32);
     sRI->winin = WININ_WIN0_ALL | WININ_WIN1_ALL;
     sRI->winout = WINOUT_WIN01_ALL & ~WINOUT_WIN01_BG1;
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(x0, min(x1, DISPLAY_WIDTH)));
     sRI->bg1 = TRUE;
-    sRI->hofs[1] = -t * 11;
-    sRI->vofs[1] = 80 - y + Sin((t * 40) & 0xFF, 1);
+    sRI->hofs[1] = -x0;
+    sRI->vofs[1] = ((t >> 1) & 3) * 64 + 32 - y;
+    Opening_Tile(OBJ_TIP, OP_TILE_PROJ + ((t >> 1) & 1) * 64);
+    Opening_Place(OBJ_TIP, 12, x1, y, 190, t * 7, x1 < DISPLAY_WIDTH + 30);
 }
 
 static void Opening_DuelMon(u32 who, s32 x, s32 y, s32 zoom, u32 frame, bool32 show)
@@ -457,7 +582,7 @@ static void Opening_DuelScene(s32 t, s32 last)
         // twee aan twee: erin vliegen (tel 0 en 2), opladen, vuren (tel 4 en 5), wit op tel 8
         s32 a = ours ? OBJ_NOCTI : OBJ_WAGO, side = ours ? -1 : 1;
         s32 inA = Realm_Ease(t, base, base + 26), inB = Realm_Ease(t, base + OP_B(2), base + OP_B(2) + 26);
-        s32 ax = ours ? 62 : 84, ay = ours ? 112 : 96, bx = ours ? 150 : 178, by = ours ? 100 : 60;
+        s32 ax = ours ? 62 : 84, ay = ours ? 112 : 96, bx = ours ? 136 : 178, by = ours ? 100 : 60;
         s32 fireA = base + OP_B(4), fireB = base + OP_B(5) + 6;
 
         if (last < base + 1 || (last < base + OP_B(2) && t >= base + OP_B(2)))
@@ -505,9 +630,9 @@ static void Opening_DuelScene(s32 t, s32 last)
             k = t - fireB;
             Opening_Tile(OBJ_LIGHT, OP_TILE_PROJ + ((t >> 2) & 1) * 64);
             if (k >= 0)
-                Opening_Beam(t, bx + 38, bx + 38 + k * 16, by - 12);
-            Opening_Place(OBJ_LIGHT, 4, bx + 38, by - 12, (k < 0) ? charge * 3 / 4 : 226 + Sin((t * 16) & 0xFF, 30), t * 5, charge > 0);
-            Opening_Sparks(t, (t < fireB) ? ax + 34 : bx + 38, (t < fireB) ? ay - 16 : by - 12, 44, t >= base + OP_B(3));
+                Opening_Beam(t, bx + 34, bx + 34 + k * 16, by - 12);
+            Opening_Place(OBJ_LIGHT, 4, bx + 34, by - 12, (k < 0) ? charge * 3 / 4 : max(192 - k * 12, 84) + Sin((t * 16) & 0xFF, 12), t * 5, charge > 0);
+            Opening_Sparks(t, (t < fireB) ? ax + 34 : bx + 34, (t < fireB) ? ay - 16 : by - 12, 44, t >= base + OP_B(3));
         }
         if (t >= fireA)
             shake = ((t >> 1) & 1) ? 2 : -2;
@@ -538,7 +663,7 @@ static void Opening_DuelScene(s32 t, s32 last)
                     u = u * a >> 8;
                 Opening_Place(OBJ_RINGS + i, 8 + i, Realm_Lerp(58, k - 8, u), Realm_Lerp(118, 84, u), 90 + (u >> 1), 0xF4, TRUE);
             }
-            Opening_Beam(t, 56, Realm_Lerp(56, k, a), 72);
+            Opening_Beam(t, 54, Realm_Lerp(54, k, a), 70);
             Opening_Tile(OBJ_LIGHT, OP_TILE_PROJ + ((t >> 2) & 1) * 64);
             Opening_Tile(OBJ_SHADOW, OP_TILE_PROJ + 128 + ((t >> 2) & 1) * 64);
             if (t < OP_B(18))
@@ -586,7 +711,7 @@ static const struct FuShot sShots[] =
 {
     {SPECIES_PYROWYRM, SPECIES_COSMODOME, MOVE_GRAND_FINALE, BATTLE_ENVIRONMENT_GRASS, FALSE, 34},
     {SPECIES_KUDORO, SPECIES_GLYPTITAN, MOVE_TWIN_BLADES, BATTLE_ENVIRONMENT_CAVE, FALSE, 4},
-    {SPECIES_SUNPEROR, SPECIES_YETITOWEL, MOVE_CROWN_FLARE, BATTLE_ENVIRONMENT_GRASS, TRUE, 2},
+    {SPECIES_SUNPEROR, SPECIES_YETITOWEL, MOVE_V_CREATE, BATTLE_ENVIRONMENT_GRASS, TRUE, 104},
     {SPECIES_SINGULORD, SPECIES_MOSAGUAR, MOVE_EVENT_HORIZON, BATTLE_ENVIRONMENT_CAVE, TRUE, 16},
 };
 
@@ -767,6 +892,7 @@ static void Opening_Free(void)
     SetGpuReg(REG_OFFSET_BLDY, 0);
     SetGpuReg(REG_OFFSET_MOSAIC, 0);
     ResetSpriteData();
+    TRY_FREE_AND_SET_NULL(sOpening.mons);
     TRY_FREE_AND_SET_NULL(sOpening.stage);
     TRY_FREE_AND_SET_NULL(sRI);
 }
@@ -775,6 +901,8 @@ static bool32 Opening_Alloc(void)
 {
     sRI = AllocZeroed(sizeof(*sRI));
     sOpening.stage = Alloc(OP_STAGE_SIZE);
+    if (sOpening.part == PART_LANDS && (sOpening.mons = Alloc(OP_MONS * OP_MON_SIZE)) == NULL)
+        return FALSE;
     return sRI != NULL && sOpening.stage != NULL;
 }
 
@@ -827,6 +955,7 @@ static void Opening_Lands(s32 t)
         CpuFill16(RGB_WHITE, gPlttBufferFaded, PLTT_SIZE);
         CpuFill16(RGB_WHITE, (void *)PLTT, PLTT_SIZE);
         sOpening.part = PART_DUEL;
+        TRY_FREE_AND_SET_NULL(sOpening.mons);
         Opening_LoadDuel();
         m4aMPlayAllStop();
         m4aSongNumStart(MUS_FU_VS_TRAINER_A);
@@ -840,6 +969,7 @@ static void Opening_Lands(s32 t)
         u32 next = sOpening.land + 1;
         DecompressDataWithHeaderWram(sLands[next].gfx[0], sOpening.stage);
         DecompressDataWithHeaderWram(sLands[next].gfx[1], sOpening.stage + OP_STAGE_SIZE / 2);
+        Opening_UnpackMons(next);
         sOpening.staged = next;
     }
 }

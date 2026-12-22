@@ -464,19 +464,28 @@ def duel():
     edge = puffs(160, c, 4, 1, 13, rough=.6, dark=1.0, light_=(0, -.6, .5))
     foe = [grad([(14, 10, 40), (34, 20, 82), (66, 34, 130), (108, 56, 178), (164, 104, 220)], 8), grad([(176, 90, 226), (226, 150, 246), (255, 224, 255)], 4),
            BEAM, grad([(58, 20, 74), (40, 14, 56), (26, 8, 40), (14, 4, 26)], 4)]
-    beam = np.zeros((160, W), int)
-    r_ = np.random.default_rng(5)
-    c0 = 31.5 + 1.6 * np.sin(np.arange(W) * 2 * np.pi / 64)
-    for X in range(W):
+    # Charge Beam: vier getekende beelden onder elkaar (64 hoog), geen lus: hij begint als punt bij de snavel en zwelt aan
+    beam = np.zeros((256, W), int)
+    X = np.arange(W)
+    for f in range(4):
+        r_ = np.random.default_rng(40 + f)
+        rough = np.interp(X, np.arange(0, W + 8, 8), r_.uniform(-1, 1, W // 8 + 1))      # rafelige rand, elk beeld anders
+        grow = np.clip(X / 34, 0, 1) ** .7
+        w_ = .8 + grow * (12 + 1.6 * np.sin(X * np.pi / 32 - f * np.pi / 2) + 1.5 * rough)
+        c0 = 31.5 + grow * 1.2 * np.sin(X * np.pi / 40 + f * np.pi / 2)
         for Y in range(64):
-            q = abs(Y - c0[X])
-            beam[48 + Y, X] = 1 if q < 6 else 2 if q < 9 else 3 if q < 11.5 else 4 if q < 13 else 0
-    for s_ in (-1, 1, -1, 1):                          # bliksem eromheen, rondlopend
-        pts = r_.uniform(2, 17, 32)
-        for X in range(W):
-            k = X / 8; i = int(k)
-            Y = int(48 + 31.5 + s_ * (11 + pts[i] + (pts[(i + 1) % 32] - pts[i]) * (k - i)))
-            beam[Y - 1:Y + 1, X] = (1, 4)
+            q = np.abs(Y - c0) / w_
+            beam[f * 64 + Y] = np.select([q < .42, q < .64, q < .84, q < 1], [1, 2, 3, 4], 0)
+        for s_ in (-1, 1):                             # bliksem die uit de punt springt en om de straal slaat
+            pts = r_.uniform(1, 16, W // 7 + 2); pts[0] = 0
+            i = X // 7; k = X / 7 - i
+            y_ = c0 + s_ * np.clip(X / 26, 0, 1) * (10 + pts[i] + (pts[i + 1] - pts[i]) * k)
+            for x_ in range(1, W):
+                lo, hi = sorted((int(y_[x_ - 1]), int(y_[x_])))
+                for Y in range(max(lo, 1), min(hi, 62) + 1):
+                    beam[f * 64 + Y, x_] = 1
+                    if beam[f * 64 + Y + 1, x_] == 0:
+                        beam[f * 64 + Y + 1, x_] = 3
     return [back, fast, beam, edge], foe
 
 
@@ -502,21 +511,6 @@ def projectiles():
         out[f'shadow{f}'] = np.where((np.hypot(dx + 8, dy + 9) < 4.5), 1, np.where(np.hypot(dx + 8, dy + 9) < 7, 2, c)).astype(int)
     e = np.hypot(dx / .62, dy)                         # Psybeam: ring, schuin gezien
     out['ring'] = np.where((e > 24) & (e < 31), np.where(e < 26, 3, np.where(e < 29, 1, 2)), 0).astype(int)
-    r_ = np.random.default_rng(5)
-    for f in range(2):                                 # Charge Beam: straal van 64 lang met bliksem eromheen, sluit op elkaar aan
-        b = np.zeros((64, 64), int)
-        for X in range(64):
-            c0 = 31.5 + 1.2 * np.sin(X * np.pi / 16 + f * np.pi)
-            for Y in range(64):
-                q = abs(Y - c0)
-                b[Y, X] = 1 if q < 5 else 2 if q < 7.5 else 3 if q < 10 else 0
-        for s in (-1, 1):
-            pts = [0] + [r_.uniform(4, 19) for _ in range(7)] + [0]
-            for X in range(64):
-                k = X / 8; i = int(k)
-                Y = int(31.5 + s * (8 + pts[i] + (pts[i + 1] - pts[i]) * (k - i)))
-                b[max(Y - 1, 0):Y + 1, X] = (1, 4)
-        out[f'beam{f}'] = b
     sp = np.zeros((64, 64), int)                       # vonk 16x16 (2 standen) linksboven
     for f, s in ((0, 7), (1, 4)):
         for Y in range(16):
@@ -528,7 +522,7 @@ def projectiles():
     PAL = {'light': [(255, 255, 255), (232, 246, 255), (180, 220, 246), (128, 176, 226), (92, 128, 190)],
            'shadow': [(244, 214, 255), (196, 118, 232), (134, 62, 184), (78, 32, 122), (34, 12, 58)],
            'ring': [(255, 236, 255), (246, 130, 214), (150, 70, 200)],
-           'beam': [(255, 255, 238), (255, 240, 130), (255, 200, 40), (240, 140, 24)]}
+           'beam': BEAM}
     return out, PAL
 
 
@@ -742,7 +736,7 @@ def write_extra(f):
     f.write('static const u16 sBigPal[256] = {' + arr(pal) + '};\n')
     # projectielen
     pr, P = projectiles()
-    sheet = sum((tiles8(pr[k]) for k in ('light0', 'light1', 'shadow0', 'shadow1', 'ring', 'beam0', 'beam1')), [])
+    sheet = sum((tiles8(pr[k]) for k in ('light0', 'light1', 'shadow0', 'shadow1', 'ring')), [])
     sheet += tiles8(pr['spark'][:, :16]) + tiles8(pr['spark'][:, 16:])
     save_sheet(sheet, f'{OUT}/projectiles.png')
     f.write('static const u16 sProjPal[4][16] =\n{\n' + ''.join('    {0, ' + arr((list(P[k]) + [(0, 0, 0)] * 15)[:15]) + '},\n' for k in ('light', 'shadow', 'ring', 'beam')) + '};\n')

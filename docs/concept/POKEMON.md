@@ -1071,7 +1071,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Salticonda: 0 Body Press · 1 Body Press, Iron Defense, Block, Wrap, Sand Attack · 5 t/m 50 gelijk aan Silicobra · 55 Wild Charge.
   - TM's beide: Toxic, Hidden Power, Protect, Rain Dance, Thunderbolt, Thunder, Earthquake, Return, Dig, Double Team, Volt Switch, Sandstorm, Stealth Rock, Facade, Secret Power, Rest, Rock Tomb, Charge Beam, Thunder Wave, Wild Charge, Substitute, Earth Power, Stone Edge, Dragon Rush, Strength, Flash, Rock Smash; alleen Salticonda Hyper Beam, Iron Head, Heavy Slam, High Horsepower.
   - Egg moves: Mud-Slap, Belch, Poison Tail (van het origineel), Yawn.
-- **Open:** ronde 2; Salt Cure is het kenmerk van de Nacli-lijn (Jordi, 3 nov: niet te veel zoals Nacli), dus wel of niet.
+- **Lore Silicobra (Jordi, 22 dec, letterlijk):** "Silicobra heeft zich moeten aanpassen aan het droge zoutige gebied waar die in leeft door de omgeving onderdeel van hem te laten worden. Zo is die ook elektriciteit gaan geleiden (vul dit aan zodat het technisch correct is)"
+- **Lore Salticonda (Jordi, 22 dec, letterlijk):** "En Salticonda zitten zo lang in dezelfde positie dat ze 1 blok zijn geworden en zich zelfs zo voortbewegen, ze gebruiken elektrische krachten en zout om heel licht boven de grond te zweven"
+- **Technische aanvulling (Claude, 22 dec, op Jordi's vraag):** droog zout geleidt niet, opgelost zout wel: in pekel zijn de zoutionen los en die dragen de stroom. Silicobra slaat pekel op (geleidt, van binnen) onder een droge zoutkorst (isoleert, houdt de lading vast). Salticonda laadt zijn korst en de zoutvlakte onder hem gelijk op; gelijke ladingen stoten elkaar af, dus hij zweeft (elektrostatische levitatie, bestaat echt, bijvoorbeeld bij maanstof; bij 90 kg is het Pokémon-fysica).
+- **Voorstellen ronde 3 (Claude, 22 dec, na de lore; vervangt de Pokédex van ronde 2; keuze open):**
+  - Pokédex Silicobra: "It made the dry salt flats a part of its / own body. The brine it stores conducts / electricity, while its dry salt crust / keeps the charge inside."
+  - Pokédex Salticonda: "It stayed coiled for so long that its / body fused into one block. It charges / its salt with electricity to hover just / above the ground."
+  - Learnset Salticonda: ook Magnet Rise bij de evolutie en op lv 1 (zweeft, 5 beurten immuun voor Ground); verder ronde 2.
+  - Sprite Salticonda in het gevecht een paar pixels omhoog met een schaduw eronder (zwevers hebben die in Gen 3).
+- **Open:** ronde 3, learnsets/TM's/egg moves van ronde 2, en Salt Cure wel of niet (kenmerk van de Nacli-lijn; Jordi, 3 nov: niet te veel zoals Nacli).
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

@@ -7420,3 +7420,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1624] - Capykart: snelle stats en rug iets lager
 - Jordi: "De rug sprite mag ietsje lager, snelle versie akkoord". Stats 85/105/85/40/70/115 (HP/Atk/Def/SpA/SpD/Spe, 500); rug in het gevecht 4 px lager.
 - Voorstel learnset, TM's en egg moves staat in `POKEMON.md` → Capybarrel-lijn, wacht op Jordi.
+
+### [v.0.0.1625] - Silicobra-lijn: lore
+- Lore van Jordi voor Silicobra (regional) en Salticonda vastgelegd, met de technische aanvulling over pekel, zoutkorst en zweven; nieuwe Pokédex-voorstellen in `POKEMON.md` → Silicobra-lijn (open). Alleen documenten.

@@ -5049,9 +5049,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lazy Dragon"),
         .height = 26,
         .weight = 1600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It dreamed so much of flying with its\n"
+            "small wings that one day it actually\n"
+            "could. Proof that manifesting works."),
         .pokemonScale = 266,
         .pokemonOffset = 3,
         .trainerScale = 399,
@@ -5274,12 +5275,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_MAESTRO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Krickestro"),
         .cryId = CRY_KRICKESTRO,
         .natDexNum = NATIONAL_DEX_KRICKESTRO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Maestro"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(// VOORLOPIG

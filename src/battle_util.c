@@ -7283,6 +7283,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         atkStat = gBattleMons[battlerDef].speed;
         atkStage = gBattleMons[battlerDef].statStages[STAT_SPEED];
     }
+    else if (ctx->abilities[battlerAtk] == ABILITY_MAESTRO && IsSoundMove(move)) // FU: Krickestro, Attack met de Attack-stages
+    {
+        atkStat = gBattleMons[battlerAtk].attack;
+        atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
+    }
     else if (moveEffect == EFFECT_BODY_PRESS)
     {
         if (IsBattleMovePhysical(move))

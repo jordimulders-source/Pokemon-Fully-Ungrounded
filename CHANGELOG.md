@@ -7190,7 +7190,21 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
 - Geen `// VOORLOPIG` meer in de lijn.
 
-### [v.0.0.1580] - Capykart: Full Throttle, alleen aanvallen
+### [v.0.0.1580] - Sauna Session heelt nu iedereen die in slaap valt
+- Jordi: "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken".
+- Wie door Sauna Session in slaap valt, heelt ook helemaal; wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) niet. De AI gebruikt hem alleen graag als hij er zelf meer HP mee wint dan de tegenstander. Beschrijving en tests aangepast.
+
+### [v.0.0.1581] - Krickestro: ability Maestro en evolutie op lv 38
+- Jordi: "maestro vind ik leuk, level 38", "als signature move wil ik een echte orkest concert maestro achtige move"; lore in `POKEMON.md`.
+- Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
+- Kricketune evolueert op lv 38 in Krickestro.
+- Drie voorstellen voor de concertmove en een Pokédex-tekst in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1582] - Dundragoon compleet: learnset, TM's en Pokédex
+- Jordi: "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus".
+- Learnset (Yawn bij de evolutie; Snore en Sleep Talk werken altijd met Comatose; tot lv 64 Giga Impact), 35 TM's/HM's en Pokédex-tekst in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1583] - Capykart: Full Throttle, alleen aanvallen
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

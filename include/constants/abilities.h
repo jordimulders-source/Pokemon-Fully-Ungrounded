@@ -362,6 +362,7 @@ enum __attribute__((packed)) Ability
     ABILITY_CAFFEINE_KICK = 338, // FU: Guaraneye-lijn, slaapt nooit (Insomnia) en Speed +1 bij binnenkomst
     ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
     ABILITY_ARTILLERY = 340, // FU: Krassault, bal- en bommoves x1,3
+    ABILITY_MAESTRO = 341, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

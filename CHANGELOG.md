@@ -8091,3 +8091,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - **Rolling Thunder** raakte een doelwit achter Protect niet meer altijd (de code ontbrak) en kreeg schade van Spiky Shield. Dat bleef onopgemerkt omdat de tests Hitmonlee gebruikten, die uit de ROM is; ze gebruiken nu Hitmontop.
   - **Totality** kon in doubles niet al zijn beelden laden; de eclips wordt nu opgeruimd vóór het schild verschijnt.
 - **Nieuwe tests:** elke soort in de ROM met elk van zijn abilities in gevecht (`fu_all_species.c`), en Derail, Full Steam en Petrify, die nog geen test hadden. De animaties van alle moves laden nu volledig in doubles. Acid Rain, Combination en Spinning Backfist worden weer echt getest.
+
+### [v.0.0.1773] - Dembow v3: old-school reggaetonklank
+- `MUS_FU_DEMBOW` (616): drogere drums met om de vier maten een andere snare, timbalelijn, bas op het ritme van de klap, eigen riff in D-mineur. Preview `fu_dembow_ritme_v3.mp3`.

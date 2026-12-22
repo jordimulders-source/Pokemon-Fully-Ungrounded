@@ -7828,3 +7828,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Area, Cry, Size, Colors en de pagina na het vangen in dezelfde stijl. Het zoekscherm heeft alleen nieuwe kleuren, de indeling is nog de oude.
 - **Bug opgelost (bestond al):** bij soorten zonder kleurvarianten kon Colors "???" tonen voor een gewone, gevangen Pokémon.
 - Code: `src/fu_pokedex.c`, haakjes in `src/pokedex.c` (`FU_POKEDEX`). `FuPx` in `src/fu_ui.c` tekent nu per tegelrij en is veel sneller. Beeld: `docs/concept/interface/menus_r1/pokedex_in_de_game.png`.
+
+### [v.0.0.1720] - Swablu-lijn (regional): begonnen
+- Technische velden van het origineel overgenomen (catch rate 255 / 45, Erratic, Flying/Dragon, 50%, EXP, EV) en evolutie op lv 30, in de game en de battle sim.
+- Voorstellen ronde 1 (stats, abilities, signature Storm Front, categorie, maten) in `POKEMON.md` → Swablu-lijn; wacht op Jordi.
+
+### [v.0.0.1721] - Battle! Trainer, ronde 7: eerst de intro
+- Jordi: "dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen". Twee intro's van 14 maten: A (624) herhaalt de groove vier keer, B (625) trompetmotief + groove vier keer.
+- Nieuwe vaste regel (Jordi): "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba". `Arr.strict` stopt nu bij elke weggevallen noot; beide intro's hebben er 0.
+
+### [v.0.0.1722] - Kaartprototypes ronde 2: Watervalstad in twee stijlen
+- Jordi over ronde 1: "ik vind dit saai en vanilla". Nieuwe plattegrond met vier hoogtes, drie watervallen, bruggen en een lagune, twee keer gebouwd: met Emerald-tegels en in een volledig eigen tekenstijl (ook Center, Mart en gym). Plus dezelfde eigen tegels als hoogland, sneeuw en nacht.
+- Alleen beelden (`docs/concept/kaarten/proto2/`), niet in de ROM; wacht op Jordi. De eigen stijl is nog te groot voor een tileset (1478 tegels, 29 paletten; grens 1024 en 13).
+
+### [v.0.0.1723] - Realm Trio-thema: versie H, spannender akkoorden (22 dec)
+- Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
+- Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.

@@ -7286,3 +7286,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "nee alleen zenith". Starbloom vervalt.
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Krassault helemaal compleet: Pokédex, learnset, TM's
+- Jordi: "alles akkoord, zet het erin". Double Barrel animatie r1 goedgekeurd.
+- Learnset: 0 Double Barrel · 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en de lv 1-moves van Octillery · 12 t/m 62 gelijk aan Octillery · 66 Focus Blast · 70 Hydro Cannon.
+- TM's: alles van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Geen eigen egg moves.
+- Geen `// VOORLOPIG` meer. In de game en de battle sim.

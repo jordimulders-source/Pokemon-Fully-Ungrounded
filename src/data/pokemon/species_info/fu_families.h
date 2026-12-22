@@ -4875,9 +4875,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Artillery"),
         .height = 20,
         .weight = 1800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is the ultimate underwater weapon.\n"
+            "It goes to war with whole tribes of\n"
+            "Water Pokémon, dead serious about it."),
         .pokemonScale = 261,
         .pokemonOffset = 1,
         .trainerScale = 334,

@@ -190,3 +190,8 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   sowieso wel behouden, ook omdat je hier nu aan een melodieus concept blijft vasthouden ipv telkens wisselen of 1 instrument een hele melodie wil laten
   dragen, hier zit echt een goede samenwerking in qua instrumenten" → **behouden**, bestemd voor een dorp of stadje in de nacht; in de jukebox "Town at Night"
   (naam van Claude). De code heet nog `MUS_FU_RAINFOREST`. Een echt regenwoudthema is er dus nog niet.
+- **Jordi (22 dec) over bossa v2 en het dembow-ritme:** "ja dat is het ritme, maar het is steriel, kaal, dof, niet zoals een echt reggaeton nummer denk ik. bossa nova
+  village vind ik goed, sla maar op voor nu, die test is geslaagd" → **Bossa nova-dorp v2 goedgekeurd** (613, niet meer wijzigen).
+- **Dembow-ritme v2** (616, `previews/fu_dembow_ritme_v2.mp3`; v1 blijft als preview): zelfde ritme, drums uit lagen van echte opnames op 21 kHz (4-6 dB meer
+  hoog in de opname), korte kamergalm, wisselende klappen, timbale-roffels met een gat voor de 1. 0:00 drums en hihat · 0:20 + conga's · 0:40 + bas ·
+  1:01 + korte akkoordstoten (Am F C G). Nog geen melodie, nog geen gevechtsthema. Wacht op Jordi.

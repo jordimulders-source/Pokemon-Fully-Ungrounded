@@ -8047,3 +8047,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
 - Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
 - Nieuwe tool: `tools/grounded/dorp_studie.py`.
+
+### [v.0.0.1765] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
+- Bossa nova-dorp v2 goedgekeurd door Jordi.
+- Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.

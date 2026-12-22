@@ -333,35 +333,60 @@ def gang():
 # 616: alleen het dembow-ritme (Jordi, 22 dec: "maak voor de dembow eerst gewoon het dembow ritme ipv de battle theme").
 # Per 16e: tum op 0 4 8 12, pa op 3 6 11 14. Geen melodie, geen akkoorden. Vier proefjes van 8 maten.
 # ======================================================================================================================
-TUM, PA, TAK = 67, 68, 69
+TUM, PA, TAK, PA2, HAT, HAT_O, TIM_H, TIM_L = range(67, 75)
+RI_CH = [('A1', 'C4 E4 A4'), ('F1', 'C4 F4 A4'), ('C2', 'C4 E4 G4'), ('G1', 'B3 D4 G4')]
 
 
 def ritme():
-    a = Arr('dembow', 95, [('kick', 127, 120, 64, 'drum'), ('snare', 127, 112, 64, 'drum'), ('perc', 127, 84, 80, 'drum'),
-                           ('sub', 38, 92, 64, 'ds'), ('reese', 39, 60, 64, 'ds')])
+    """v2 (Jordi over v1: "ja dat is het ritme, maar het is steriel, kaal, dof, niet zoals een echt reggaeton nummer"): zelfde
+    ritme; heldere, gelaagde drums, geen twee slagen gelijk, percussie en breaks, bas die ademt, korte akkoordstoten."""
+    a = Arr('dembow', 95, [('kick', 127, 92, 64, 'drum'), ('snare', 127, 116, 64, 'drum'), ('hat', 127, 112, 80, 'drum'),
+                           ('perc', 127, 76, 46, 'drum'), ('sub', 38, 66, 64, 'ds'), ('reese', 39, 50, 64, 'ds'),
+                           ('pluck', 87, 44, 72, 'ds')])
+    LAAT = 0.09                                            # hihat en percussie iets achter de tel: minder machinaal
 
-    def maat(b, pa, fill=False):
-        drums(a, 'kick', b, [(0, 124), (4, 112), (8, 120), (12, 112)], TUM, ln=2)
-        plek = [(3, 112), (6, 122), (11, 112), (14, 124)]
-        if fill:                                           # laatste maat van de vier: de roffel loopt naar de 1
-            plek += [(12, 92), (13, 100), (15, 116)]
-        drums(a, 'snare', b, sorted(plek), pa, ln=1)
+    def maat(b, i, perc, breek):
+        """i = maat binnen het blok van 8."""
+        klap = (PA, PA2) if i < 4 else (TAK, PA)           # om de 4 maten een andere klap, zoals in reggaeton
+        kicks = [(0, 124), (4, 108), (8, 119), (12, 110)]
+        if breek:
+            kicks = kicks[:3]
+        drums(a, 'kick', b, kicks, TUM, ln=2.5)
+        for x, v, w in ((3, 108, 0), (6, 122, 1), (11, 104, 0), (14, 124, 1)):
+            if not (breek and x == 14):
+                a.n('snare', b, x, 2, klap[w], v)
+        if breek:                                          # roffel op timbales naar de volgende 1
+            for k, (x, nt) in enumerate(((12, TIM_H), (12.67, TIM_H), (13.33, TIM_H), (14, TIM_L), (15, TIM_L))):
+                a.n('snare', b, x, 0.9, nt, 96 + 6 * k)
+        for x in range(16):
+            v = {0: 74, 2: 104, 1: 46, 3: 58}[x % 4] + (-6, 0, 5)[(x * 7 + b) % 3]
+            if x == 10 and b % 2:
+                a.n('hat', b, x + LAAT, 1.8, HAT_O, 84)
+            elif not (x == 11 and b % 2):
+                a.n('hat', b, x + LAAT, 0.7, HAT, v)
+        if perc:
+            for x, nt, v in ((2, CONGA_S, 70), (5, CONGA_O, 84), (7, CONGA_O, 92), (10, CONGA_S, 74), (13, TUMBA, 92), (15, CONGA_O, 76)):
+                if not (breek and x > 11) and not (b % 2 == 0 and x == 5):
+                    a.n('perc', b, x + LAAT, 1.4, nt, v)
 
-    def hoog(b):
-        drums(a, 'perc', b, [(x, 96 if x % 4 == 2 else 60) for x in range(0, 16, 2)], HH_C)
-
-    for i in range(8):
-        maat(i, PA)                                        # 1: kaal, snare
-        maat(8 + i, TAK)                                   # 2: kaal, timbale
-        maat(16 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 3: wisselt om de 4 maten van klank, met hihat en roffel
-        hoog(16 + i)
-        maat(24 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 4: met een simpele bas
-        hoog(24 + i)
-        r = ('C2', 'C2', 'Ab1', 'Bb1')[i % 4]
-        for part, v in (('sub', 112), ('reese', 92)):
-            seg(a, part, 24 + i, '%s:3 %s:3 r:2 %s:3 %s:3 r:2' % (r, r, r, r), 1, v, 0, 0.85)
+    for deel in range(4):
+        for i in range(8):
+            b = deel * 8 + i
+            breek = i in (3, 7)
+            maat(b, i, deel >= 1, breek)
+            gr, ak = RI_CH[i % 4]
+            if deel >= 2:                                  # bas: lang op de 1, dan met de klappen mee; gat voor de roffel
+                bas = ((0, 5.4, 0), (6, 1.6, 0), (8, 2.6, 0), (11, 2.6, 12)) if not breek else ((0, 5.4, 0), (6, 1.6, 0), (8, 3.4, 0))
+                for x, ln, up in bas:
+                    a.n('sub', b, x, ln, p(gr) + up, 112 if x == 0 else 100)
+                    a.n('reese', b, x, ln * 0.9, p(gr) + up, 104 if x == 0 else 92)
+            if deel >= 3:                                  # korte stoten tussen de klappen door; begeleiding, geen melodie
+                for x, v in ((2, 88), (5, 100), (8, 82), (10, 92), (13, 102)):
+                    if not (breek and x > 11):
+                        for k, nm in enumerate(ak.split()):
+                            a.n('pluck', b, x, 1.0, p(nm), v - 5 * (2 - k))
     a.strict = STRICT
-    a.build(0, 32, ['kick', 'snare', 'sub', 'reese', 'perc'])
+    a.build(0, 32, ['kick', 'snare', 'sub', 'reese', 'pluck', 'perc', 'hat'])
 
 
 # ======================================================================================================================

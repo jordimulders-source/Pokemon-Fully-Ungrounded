@@ -5762,7 +5762,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STURDY, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Abra"),
         .cryId = CRY_ABRA,
@@ -6244,7 +6244,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Seaweed"),
         .height = 5,
         .weight = 54,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It lives in cold, shallow kelp forests.\n"
             "It grips the rocks with its feet so the\n"
             "current cannot carry it away."),
@@ -6304,7 +6304,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lava Lump"),
         .height = 8,
         .weight = 280,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It sank to the deep sea to settle by a\n"
             "hot vent. Minerals harden into a lump\n"
             "on its head, and it drools lava."),
@@ -6364,7 +6364,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Sea Vent"),
         .height = 12,
         .weight = 320,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "The lump on its head burst open into a\n"
             "hot vent. Anemones grow in its warmth,\n"
             "and deep-sea creatures gather around."),
@@ -6892,9 +6892,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Cookie"),
         .height = 8,
         .weight = 345,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, baked right through.\n"
+            "If one of its points breaks off, the\n"
+            "heat of its red core slowly bakes a\n"
+            "new one."),
         .pokemonScale = 326,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -6951,9 +6953,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Iced Cookie"),
         .height = 11,
         .weight = 800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, covered in icing\n"
+            "and sprinkles. It decorates others as\n"
+            "well, and those it has decorated fight\n"
+            "with renewed strength."),
         .pokemonScale = 301,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -7301,7 +7305,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_OBLIVIOUS, ABILITY_FOREWARN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Jynx"),
         .cryId = CRY_JYNX,

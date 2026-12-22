@@ -8258,3 +8258,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "doe een singles simulatie van alle nieuwe pokemon tegen elkaar [...] laat iedereen 10 keer tegen elkaar vechten". 93.160 gevechten in de echte gevechtsmotor, sets gezocht met ±148.000 proefgevechten. Gelijkspel na 100 beurten (nooit nodig; langste gevecht 67 beurten).
 - Top 5: Mamallpa (2045 Elo, 93,3%), Lunacrim, Pumakay, Shuppetto, Singulord. Hele lijst met sets, beste winst en beste verlies: `docs/battle_sim/TOERNOOI.md`; pagina: https://claude.ai/artifact/YWwrvbqt8nFmR9fndB8erj
 - Geen balanswijzigingen gedaan. Opnieuw draaien: `tools/grounded/toernooi/README.md`.
+
+### [v.0.0.1808] - Realm Trio-thema: versie P ronde 3 (22 dec)
+- Song 650 `MUS_FU_VS_TRIO_P`: slot van regel 2 hoog, regel 3 gelijk aan regel 1, percussie opnieuw (galop met een eigen einde per regel), overgang zonder fluiten, tegenlijn na 0:46 bij de hoorns, climax met de melodie voorop. Losse delen `previews/fu_trio_p3_deel1-4`. Wacht op Jordi.

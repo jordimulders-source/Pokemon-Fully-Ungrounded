@@ -7585,3 +7585,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
+
+### [v.0.0.1665] - DJ Rotom in de ROM, Boombox, en de Rotom-apparaten gerepareerd
+- Jordi: "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". Stats 50/65/107/105/107/86 (HP/Atk/Def/SpA/SpD/Spe), Levitate, Plasma, 0,3 m / 0,3 kg, learnset en TM's van Rotom. Eigen cry (`CRY_ROTOM_DJ`) en hij zweeft nu. Pokédextekst nog `// VOORLOPIG`.
+- Nieuw Key Item Boombox (₽3000): Rotom wordt DJ Rotom en leert Flash Cannon; nog eens gebruiken maakt er weer gewone Rotom van. Icoon: `tools/grounded/rotom_appliance_icons.py`.
+- **Bug opgelost:** Microwave Oven, Washing Machine, Refrigerator, Electric Fan en Lawn Mower gaven sinds de expansion-update wel de move, maar niet de vorm. In de emulator getest met Boombox en Lawn Mower.

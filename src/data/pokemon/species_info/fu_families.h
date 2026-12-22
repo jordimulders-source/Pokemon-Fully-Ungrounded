@@ -6809,34 +6809,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PINCURCHIN_REGIONAL] = // Pincurchin (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 110,
+        .baseDefense   = 120,
+        .baseSpeed     = 15,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_POISON, TYPE_ROCK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 75,
+        .expYield = 152,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_CONTACT_MINE, ABILITY_TOXIC_DEBRIS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pincurchin"),
         .cryId = CRY_PINCURCHIN,
         .natDexNum = NATIONAL_DEX_PINCURCHIN,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Sea Mine"),
+        .height = 5,
+        .weight = 150,
+        .description = COMPOUND_STRING(
+            "Volcanic rock has grown over its body.\n"
+            "If anything touches one of its horns, it\n"
+            "bursts, scattering its toxic spines over\n"
+            "the seafloor."),
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_PincurchinRegional,
@@ -7709,9 +7711,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Trench"),
         .height = 22,
         .weight = 3000,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "When the continents were pulled apart,\n"
+            "the sea rushed into the torn seafloor.\n"
+            "The whirlpool that formed there never\n"
+            "stopped turning, and one day it woke up."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,
@@ -7772,9 +7776,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Orrery"),
         .height = 24,
         .weight = 1200,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The dots on its body are a map of itself.\n"
+            "One theory holds that it is the oldest of\n"
+            "its kind, and that the others were made\n"
+            "by someone who copied its dots."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 369,

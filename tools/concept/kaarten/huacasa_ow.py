@@ -20,12 +20,17 @@ def verklein():
             out[y,x]=1+int(((pp-k)**2*[2,4,3]).sum(1).argmin())
     return out,m,bg,s
 
-def ogen(o,wakker,plek=((37,88),(58,91))):
+def ogen(o,wakker,plek=((37,88),(58,91)),recht=False):
     o=o.copy()
     for (x0,y0) in plek:
         for y in range(y0,y0+14):
             for x in range(x0,x0+11):
                 if y==y0+13 or x in(x0,x0+10) or o[y,x] in(1,2,12,13,14,15,7,6): o[y,x]=4 if (x+y)%7 else 5
+        if recht:                                  # recht van voren: diepte alleen boven in de nis
+            for k in range(12):
+                y=y0+1+k; l,r=(2,8) if k<3 else (1,9)
+                for x in range(l,r+1): o[y,x0+x]=7 if x in(l,r) or k==0 else 14 if k==1 else (12 if not wakker else 11 if x in(l+1,r-1) or k in(2,11) else 10)
+            continue
         for k in range(12):                       # trapezium, naar boven smaller; dagkant links
             l,r=(2,8) if k<4 else (1,8) if k<8 else (1,9); y=y0+1+k
             for x in range(l,r+1):

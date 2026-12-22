@@ -75,3 +75,6 @@ Rondes in `sprite/rN/`.
 - 14 kleuren, 248 tegels (±8 KB per stand; alleen de oogtegels verschillen). Nog niet in de ROM; daar wordt hij uit meerdere sprites van 64×64 opgebouwd of als kaarttegels gelegd (nog niet getest).
 - Oordeel Jordi: open.
 - Jordi over r1: "Huacasa moet dan frontaal he". → r2 (`overworld/r2/`, `tools/concept/kaarten/huacasa_front.py`): recht van voren, 148×145 px, opgebouwd uit rechtgetrokken muurvlakken van het model; indeling van de terrassen en de bovenvlakken door Claude. Oordeel Jordi: open.
+- Jordi over r2: "Huacasa staat nog teveel in schuin perspectief". → r3 (`overworld/r3/`, 148×144 px): deur, latei, ramen, puntgevels, bovenste laag en bergwand symmetrisch van voren, zonder zijkanten. `huacasa_front.py` maakt nu r3. Oordeel Jordi: open.
+- Jordi over r3: "En het perspectief klopt nog niet, had de paalwoning ook, te frontaal". → r4 (`overworld/r4/`, `huacasa_front.py`): diepe terrassen en ruïnes waar je in kijkt.
+- Daarna: "Het is nog teveel een tekening en nog niet genoeg een sprite/een gebouw". → r5 (`overworld/r5/`, `huacasa_bouw.py`, 152×146 px): op pixelmaat gebouwd, blok voor blok, zoals de Pokémon Centers; ontwerp uit het model, alleen kleuren uit `normal.pal` (13 gebruikt). Oordeel Jordi: open.

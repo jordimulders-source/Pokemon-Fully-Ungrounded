@@ -6918,13 +6918,18 @@ static const u16 sKadabraRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in ov
 static const u16 sAlakazamRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sDustlyEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sDustlyEggMoveLearnset[] = {
+    MOVE_ACID_SPRAY,
+    MOVE_PAIN_SPLIT,
+    MOVE_DESTINY_BOND,
+    MOVE_ASTONISH,
+    MOVE_VENOM_DRENCH,
     MOVE_UNAVAILABLE,
 };
-static const u16 sHauntflareEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHauntflareEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGengasEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGengasEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sRuffletRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

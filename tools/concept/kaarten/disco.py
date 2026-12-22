@@ -222,9 +222,17 @@ def bouw():
         for m_ in range(len(kan)):
             if not open_[m_]: continue
             x,y=kan[m_]; ligt.append((x,y)); open_&=((K-[x,y])**2*[1,2.2]).sum(1)>=alle_**2; open_[m_]=False
-        for x,y in ligt:
-            h,d=min(((math.atan2((y+4-b)*1.4,x+8-a),math.hypot(x+8-a,(y+4-b)*1.4)) for a,b in ballen),key=lambda q:q[1])
-            p=int((h/(2*math.pi)+.5)*12+(d//40)*2)%6; k.motief.insert(0,(VL[1],ST[p],[(x,y)]))
+        # kleur: buren nooit dezelfde fase (Jordi: "niet dat er 4 in dezelfde kleur naast of onder elkaar zitten")
+        L=np.array(ligt,float); af=np.sqrt(((L[:,None]-L[None])**2*[1,1.5]).sum(2)); np.fill_diagonal(af,1e9); G=1/af**3; G[af>110]=0
+        N=len(L); fase=np.array([r.randrange(6) for _ in range(N)])
+        for _ in range(60):
+            oud=fase.copy()
+            for a in r.sample(range(N),N):
+                kost=[G[a][fase==q].sum()+1e-7*(fase==q).sum() for q in range(6)]; fase[a]=int(np.argmin(kost))
+            if (oud==fase).all(): break
+        gelijk=np.where(fase[:,None]==fase[None],af,1e9).min(1); buur6=np.argsort(af,1)[:,:4]
+        print('  vlekken',N,'per fase',np.bincount(fase,minlength=6).tolist(),'| kleinste afstand zelfde kleur %.0f px'%gelijk.min(),'| dichtstbijzijnde buur zelfde kleur:',int((fase[buur6[:,0]]==fase).sum()),'| van de 4 naaste buren zelfde kleur, max:',int((fase[buur6]==fase[:,None]).sum(1).max()))
+        for (x,y),p in zip(ligt,fase): k.motief.insert(0,(VL[1],ST[int(p)],[(x,y)]))
         legvol()
     k.vulop=strooi
     # rots

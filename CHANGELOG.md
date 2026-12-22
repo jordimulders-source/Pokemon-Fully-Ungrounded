@@ -8280,3 +8280,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1814] - Battle! Gang versie 6: langere intro, doorlopende melodie, echte climax
 - Jordi over versie 5: "ik zou nog 1 loop erbij vet vinden"; de hoofdmelodie "zakt telkens een beetje in"; vanaf 26 s "weer een hoge toon die te lang een melodie wil spelen"; het hoogtepunt "wordt te vroeg afgekapt"; de call and response "gaat uiteindelijk ook te weinig echt een richting op".
 - Nieuw nummer 652 `MUS_FU_VS_GANG_CLIMAX` (`fu_sfeer.py gang7`): derde introloop, hoofdmelodie met doorlopend ritme, laag koperthema in plaats van de hoge lijn, langere opbouw naar een eigen climax van acht maten, call and response die steeds korter wordt. Preview `fu_vs_gang_climax_v6.mp3`.
+
+### [v.0.0.1815] - Titelscherm: de berg van Mamallpa (22 dec)
+- Nieuw titelscherm (`src/title_screen.c`, art `tools/grounded/titelscherm.py`). Jordi: "de berg en dan dat het langzaam verandert van tijd en dan soms mamallpa die langzaam verschijnt, haar ogen opent, een paar seconden starat en weer een berg wordt", "dat de lucht wel bweegt, zodat het geen still image is", "maar dat je echt naar een omgeving kijkt".
+- Nacht, ochtend, dag en avond lopen in ruim een minuut in elkaar over; sterren en wolken trekken voorbij, de camera deint licht mee, wind door de cantuta's en blaadjes overdag, vuurvliegjes 's nachts, de zon komt achter de top op en gaat er weer onder. Na 12 tot 27 seconden verschijnt Mamallpa voor het eerst (daarna na 25 tot 45 seconden), op elk uur van de dag.
+- Nieuwe letters FULLY UNGROUNDED en Press Start in het gewone lettertype; de copyrightregel onderin is weg (staat al op het copyrightscherm). Het rode "SEL New Game"-label staat uit (`QUICKSTART_HUD`); Select start nog steeds meteen een nieuw spel.
+- Beeld: `docs/concept/interface/titelscherm/`. Opnemen: `tools/grounded/maptools/titelvideo.py`. Hoofdmenu 1 of 2: nog te kiezen.

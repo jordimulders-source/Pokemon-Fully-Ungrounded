@@ -339,6 +339,7 @@ enum  BattleMoveEffects
     EFFECT_SAUNA_SESSION, // FU: Yetitowel, heelt zichzelf helemaal; iedereen op het veld valt in slaap
     EFFECT_GLITCH_CITY, // FU: Malhydra, 5 beurten staat de typetabel op zijn kop (werkt als een Room)
     EFFECT_DEMOLITION, // FU: Bibuilder, sloopt zijn eigen Beaver Dam: +30 power per laag, de lagen zijn daarna weg
+    EFFECT_BARTITSU, // FU: Mr. Prime, rekent met de hoogste Attack van gebruiker en doelwit (met hun stages)
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,

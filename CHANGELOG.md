@@ -7889,3 +7889,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1731] - Battle! Trainer, ronde 10: verder op intro 9a
 - Jordi: "9a is perfect!", "echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight".
 - Song 624: intro 9a + loop van 46 s (A, B, A', C, groove). Elk deel is twee lijnen, de tweede sluit net wat hoger af. 0 weggevallen noten.
+
+### [v.0.0.1732] - Pokémon Centers ronde 2: volume en Emerald-kijkhoek
+- Jordi over ronde 1: "Enige kritiek punt is dat ze tov de originele tiles net iets te plat zijn, verder wel mooi", "En soms net wat te smal/puntig", "Plus hoeken vaak onafgemaakt", "Die jij maakt zijn echt volledig front aanzicht en normaal ietsje meer van bovenaf".
+- Alle negen opnieuw: dak van boven (achtervlak, nok, voorvlak), lagere muren met schuine zijvlakken, uitstekende ingang, bredere vormen, gesloten randen en een schaduw in de vorm van het gebouw (`docs/concept/kaarten/proto2/pokemon_centers_r2.png`, `tools/concept/kaarten/centers2.py`). Alleen beelden.

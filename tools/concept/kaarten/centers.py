@@ -341,17 +341,26 @@ def speler(k):
         for x in range(16):
             if a[y,x]: c.p(x,y,tuple(int(v) for v in p[a[y,x]]))
     return c
+def voet(c,o,x,y,R,rij=26):
+    """slagschaduw die de vorm van het gebouw volgt (rechtsonder)"""
+    al=o.a[...,3]>0; onder=np.flatnonzero(al.any(1))[-1]; m=np.zeros((c.h+80,c.w+80),bool)
+    for d in range(1,7):
+        q=al.copy(); q[:max(0,onder-rij)]=False; yy,xx=np.nonzero(q); m[np.clip(yy+y+min(d,4),0,c.h+79),np.clip(xx+x+d,0,c.w+79)]=True
+    mp={t[i]:t[i+1] for t in R for i in range(3)}
+    for yy,xx in zip(*np.nonzero(m[:c.h,:c.w])):
+        v=tuple(int(a) for a in c.a[yy,xx,:3])
+        if v in mp: c.p(xx,yy,mp[v])
 def plaat(o,soort,k):
-    w,h=176,168; R={'gras':GRAS,'puna':PUNA,'sneeuw':SNEEUW,'zout':ZOUTR,'zee':GRAS}[soort]; c=grond(w,h,R,o.w); x=(w-o.w)//2; b=142
+    w,h=176,184; R={'gras':GRAS,'puna':PUNA,'sneeuw':SNEEUW,'zout':ZOUTR,'zee':GRAS}[soort]; c=grond(w,h,R,o.w); x=(w-o.w)//2; b=158
     B2=BLAD if soort!='sneeuw' else hx('ffffff','c8e8f0','78b0b8','387880','183c50'); tr=tree(1,MAG if soort=='gras' else None,R=B2)
-    dx={'dorp':24,'schip':45}.get(k,o.w//2)
+    dx={'dorp':36,'schip':47}.get(k,o.w//2)
     if soort=='zee':
-        zee(c,0); keien(c,0,158,w-1,h-1); c.r(0,155,w-1,157,PAD[4]); b=157; c.r(x+14,146,x+116,154,W1[4]); c.r(x+20,149,x+122,152,W1[3])
+        zee(c,0); keien(c,0,174,w-1,h-1); c.r(0,171,w-1,173,PAD[4]); b=173; voet(c,o,x,b+4-o.h,[W1],60)
     else: 
         P_={'puna':PAD,'sneeuw':hx('f0f0ff','d0d0e8','b0b0d0','8888b0','585880'),'zout':ZOUTR,'gras':PAD}[soort]
-        if soort!='zout': keien(c,x+dx-16,b+1,x+dx+15,h+8,P_); keien(c,-2,154,w+1,h+8,P_)
-        if soort!='zout': c.r(x+dx-15,154,x+dx+14,154,P_[1])
-        c.shade(x+o.w-2,b-24,x+o.w+4,b,[R]); c.shade(x+4,b+1,x+o.w+4,b+3,[R])
+        if soort!='zout': keien(c,x+dx-16,b+1,x+dx+15,h+8,P_); keien(c,-2,170,w+1,h+8,P_)
+        if soort!='zout': c.r(x+dx-15,170,x+dx+14,170,P_[1])
+        voet(c,o,x,b+1-o.h,[R,PAD,P_])
         if soort=='gras':
             for tx in ((2,140) if o.w<100 else ()): c.at(tr,tx,b-50)
             if k=='jungle':
@@ -359,12 +368,12 @@ def plaat(o,soort,k):
         if soort=='puna': c.at(tree(1,None,R=hx('d8e088','a8b058','788848','506040','303830')),6,b-46)
         if soort=='sneeuw': c.at(tr,0,b-46); c.at(tr,146,b-50)
         if soort=='gras':
-            for q,(fx,fy) in enumerate(((8,144),(160,142),(30,20),(150,14))): c.at(bush(q,[MAG,GEEL,WIT,None][q]),fx-4,fy-6) if q<2 else flowers(c,fx,fy)
+            for q,(fx,fy) in enumerate(((8,160),(160,158),(30,20),(150,14))): c.at(bush(q,[MAG,GEEL,WIT,None][q]),fx-4,fy-6) if q<2 else flowers(c,fx,fy)
     c.at(o,x,b+1-o.h) if soort!='zee' else c.at(o,x,b+4-o.h)
-    c.at(speler('brendan' if o.w%32 else 'may'),min(w-20,x+dx+22) if k!='zee' else x+dx+20,b-6 if soort!='zee' else 134); return c
+    c.at(speler('brendan' if o.w%32 else 'may'),min(w-20,x+dx+22) if k!='zee' else x+dx+20,b-6 if soort!='zee' else 150); return c
 LIJST=[('Dorpje','klein',dorp,'gras'),('Treinwagon','klein',wagon,'zout'),('Missiepost','middel',missie,'gras'),('Hoogland','middel',hoogland,'puna'),('Paalwoning','middel',jungle,'gras'),('Berghut','middel',sneeuw,'sneeuw'),('Schip','groot',schip,'zee'),('Grote stad','groot',stad,'gras'),('Bolgebouw','groot',koepel,'gras')]
 if __name__=='__main__':
-    UIT=REPO+'docs/concept/kaarten/proto2/'; S=3; PW,PH=176,168; G=8; T=22
+    UIT=REPO+'docs/concept/kaarten/proto2/'; S=3; PW,PH=176,184; G=8; T=22
     v=Image.new('RGB',((PW*3+G*4)*S,((PH+T)*3+G)*S),(32,30,48)); d=ImageDraw.Draw(v); f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',30); f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',24)
     for i,(n,m,fn,s) in enumerate(LIJST):
         o=fn(); c=plaat(o,s,fn.__name__); x=G+(i%3)*(PW+G); y=T+(i//3)*(PH+T)

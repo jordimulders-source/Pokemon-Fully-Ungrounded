@@ -8197,3 +8197,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1795] - Discogrot versie 3
 - Jordi over versie 2: "de vloer lijkt nu wel een beetje los te geven en de cirkels zijn ook niet echt lekker verdeeld, soms heel veel, soms geen, die stalagmieten, stalactieten zijn ook precieze driehoeken".
 - Lichtvlekken liggen nu op vaste afstand over de hele grond, ook in de gangen. Stalagmieten zijn grillige druipsteen (vijf vormen). Dansvloer in twee varianten: A met gloed en dikke rand, B zonder gloed en gelijk met de grond. Versie 3 is nog niet opnieuw in de emulator belopen. Wacht op Jordi.
+
+### [v.0.0.1796] - Battle! Gang versie 4: echte intro en doorlopende motor
+- Jordi over versie 3: "het is nog steeds erg vlak en kalm, plus het heeft geen intro"; "kijk ook vooral hoe andere muziek uit emerald het doet, want daar heb je dat eigenlijk nooit, dat gevoel".
+- Nieuw nummer 649 `MUS_FU_VS_GANG_AANVAL` (`fu_sfeer.py gang5`, 112 bpm): intro zonder beat met loopjes en klappen, daarna de goedgekeurde beat met een motor die nooit stopt, driestemmig koper tegen strijkers en een climax die elke maat klimt. Preview `fu_vs_gang_aanval_v4.mp3`.
+- Nieuwe tool `tools/grounded/steun_studie.py`: hoe sterk de andere instrumenten het instrument op de voorgrond steunen, gemeten naast Emerald.
+
+### [v.0.0.1797] - Discogrot versie 4: dansvloer in het perspectief van de grot
+- Jordi over versie 3: "ja de vloer die van kleur verandert is tof, alleen hij is een beetje out of place met de rest van de grot, qua perspectief denk ik, weet niet of dat te fixen valt hoor"; "en de cirkels moesten juist niet volledig op vaste afstand".
+- Vloertegels nu schuin van boven gezien, zonder opstaande randjes. Twee varianten: C podium met voorkant, D verzonken in de rots. Lichtvlekken los gestrooid, zonder kale plekken. D is in de emulator belopen (tot en met een wild gevecht), C alleen gerenderd. Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.1798] - Move relearner op één scherm
+- Jordi: "ja en maak lekker intuitief, handig". Links de moves die de Pokémon kan leren, rechts de vier die hij kent, onderin type, categorie, power, accuracy, PP en uitleg (`src/move_relearner.c`).
+- A kiest een move, nog een keer A vervangt er een; heeft hij een vrije plek, dan leert hij hem meteen. Onderin staat oud tegenover nieuw (groen/rood). Alle ja/nee-vragen en "1, 2, and... Poof!" zijn uit dit scherm.
+- Kun je de oude move hier niet terughalen, dan staat er in rood "Gone for good if replaced!".
+- L/R wisselt van bron: Level en de TM's die in je tas zitten (`P_TM_MOVES_RELEARNER` aan). Select sorteert: Newest, Power, Type, A-Z. Links/rechts bladert per zes.
+- De NPC (`Common_EventScript_MoveRelearner`): Pokémon kiezen, alles op één scherm (ook Egg en Tutor), daarna meteen de volgende; het keuzemenu vooraf is weg.
+- Contestgegevens staan niet meer in dit scherm; oude vensters en teksten opgeruimd.
+- In de emulator getest: via het statusscherm, via de NPC uit de pc en uit het team, vrije plek, lege lijst, sorteren, waarschuwing, sluiten. Beeld: `docs/concept/interface/menus_r1/relearner_in_de_game.png`.
+
+### [v.0.0.1799] - Realm Trio-thema: feedback op O en omzetter voor geneurie (22 dec)
+- Feedback van Jordi op O vastgelegd (`docs/concept/MUZIEK.md`). Nieuw: `tools/grounded/neurie.py` zet een geneuriede opname om naar noten, voor de zinseinden van versie P.
+
+### [v.0.0.1800] - Discogrot versie 5: lichtvlekken wisselen af
+- Jordi over versie 4: "ja nice! zorg dat de spotlichten op de grond elkaar voldoende afwisselen qua kleur, dus niet dat er 4 in dezelfde kleur naast of onder elkaar zitten".
+- Elke lichtvlek kiest een kleur die zijn buren niet hebben: de dichtstbijzijnde buur is nooit dezelfde kleur, en van de vier naaste buren hoogstens één. Zes kleuren, ongeveer even vaak. Alleen gerenderd, niet opnieuw in de emulator belopen. Niet in de ROM. Keuze dansvloer C of D nog open.

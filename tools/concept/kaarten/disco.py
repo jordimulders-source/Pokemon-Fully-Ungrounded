@@ -3,7 +3,7 @@ Alle lichten zijn paletwissels: elke lichtkleur is een vaste plek in een palet; 
 Tekenen: ph() geeft een unieke plaatshouderkleur met een functie stap -> echte kleur; na het compileren zoeken we op waar die plekken terechtkwamen."""
 from terras import *
 import colorsys, json, os
-U=os.environ.get('DISCO_UIT',REPO+'docs/concept/kaarten/disco/'); gba.PROEF=4000; STAPPEN,PER,BEAT=96,4,8        # 96 stappen van 4 frames = 6,4 s; tel = 32 frames (112 bpm)
+U=os.environ.get('DISCO_UIT',REPO+'docs/concept/kaarten/disco/'); gba.PROEF=9000; STAPPEN,PER,BEAT=96,4,8        # 96 stappen van 4 frames = 6,4 s; tel = 32 frames (112 bpm)
 RK=hx('b098d0','8068a8','5c4888','40306c','181030'); VL=hx('6860a0','484080','383070','2c2458','181030'); TP=hx('6c5898','281c48','302454','201638','181030'); MT=hx('f8f8f8','b8b8d8','8080a8','505078','181030')
 # ---- plaatshouders
 PH={}; _n=[0]
@@ -27,13 +27,21 @@ def _wand(z,t):
     def f(s): k=hsv(z/6-s/STAPPEN,.62,1); return mix(RK[t],k*(1.,.74,.5,.3)[t],.72)
     return ph(('wand',z,t),f)
 def kristal(p,t):
-    def f(s): w=.45+.55*max(0,np.cos(2*np.pi*(s/24-p/4))); return mix(TP[1],hsv(p/4+.08+s/STAPPEN,.55 if t==0 else .85,1 if t==0 else .7),w)
+    if t: return TP[0]                                # donkere kant van het kristal is vast (paletruimte)
+    def f(s): w=.45+.55*max(0,np.cos(2*np.pi*(s/24-p/4))); return mix(TP[1],hsv(p/4+.08+s/STAPPEN,.8,1),w)
     return ph(('kristal',p,t),f)
 def gloed(t):
     return ph(('gloed',t),lambda s:mix(VL[1],hsv(.85+s/STAPPEN,.7,1),((.62,.34)[t])*(.7+.3*np.cos(2*np.pi*s/BEAT))))
+RAND=os.environ.get('RAND','D')                         # dansvloer: A gloed, B gelijk met de grond (vierkant), C podium, D verzonken in de rots
 def vloer(g,t):
     def stand(b):
         q=(b//4)%3
+        if RAND in 'CD':                                # g = kolom%4 + 4*(rij%2): zo passen twee rijen in één palet
+            k,r=g%4,g//4
+            if q==0: aan=(k+r+b)%2==0; h=(b//2)*.17+.85
+            elif q==1: aan=True; h=(k*2+r-b)/8
+            else: aan=(k+2*r+b)%4<2; h=.55+(k%2)*.33+(b//2)*.1
+            return hsv(h,.72,1.) if aan else hsv(.7+(k-1.5)*.03,.62,.42)
         if q==0: aan=(g+b)%2==0; h=(b//2)*.17+.85
         elif q==1: aan=True; h=(g-b)/8
         else: aan=(g//2+b)%4<2; h=.55+(g//2%2)*.33+(b//2)*.1
@@ -108,6 +116,39 @@ def grotwand():
     """ruwe rots: hoge, smalle brokken met lichtkant links en diepe naden"""
     q,_=voronoi(64,48,17,11,.62); R=np.roll; r=random.Random(5); b=np.array([r.choice((1,1,2)) for _ in range(17)])[q]; l=(R(q,1,1)!=q)|(R(q,1,0)!=q); d=(R(q,-1,1)!=q)|(R(q,-1,0)!=q); t=b.copy(); t[R(l,1,1)&~l]=np.maximum(0,b-1)[R(l,1,1)&~l]; t[l]=np.maximum(0,b-1)[l]; t[R(d,-1,1)|R(d,-2,1)]=np.minimum(3,b+1)[R(d,-1,1)|R(d,-2,1)]; t[d]=4; return t
 WAND=grotwand()
+def dansvloer(k,D,ran):
+    """zelfde kijkhoek als de grot: tegels 16 breed en 12 diep, smalle voegen, geen opstaande randjes"""
+    r=random.Random(12); m=rond(D,9)
+    if RAND=='D':                                       # rots groeit grillig over de rand
+        n=np.array([r.random() for _ in range(64)]); gol=lambda a,f:np.interp(a/f%64,np.arange(65),np.append(n,n[0])); X,Y=k.xx,k.yy
+        b=np.pad(ran.astype(float),12,mode='edge')
+        for ax in (0,1):
+            cs=np.cumsum(np.insert(b,0,0,axis=ax),axis=ax); b=((cs[25:]-cs[:-25]) if ax==0 else (cs[:,25:]-cs[:,:-25]))/25
+        m=b>.36+.34*gol(X*1.+Y*.6,7.)*gol(Y*1.+300-X*.3,9.)+.06*gol(X+Y*2.,3.)
+    ruim=m.copy()                                       # stralen eindigen vlak voor de rand (anders te veel kleuren in één tegel)
+    for q in range(18 if RAND=='C' else 9): ruim|=sh(ruim,1,0) if q>8 else sh(ruim,1,0)|sh(ruim,-1,0)|sh(ruim,0,1)|sh(ruim,0,-1)
+    k.zet(ruim&~m,VL[1])
+    rij=(k.yy//12); g=(k.xx//16)%4+4*(rij%2); i,j=k.xx%16,k.yy%12
+    for q in range(8):
+        w=m&(g==q); k.zet(w,vloer(q,1)); k.zet(w&(j==10),vloer(q,2)); k.zet(w&(((j==2)&(i>2)&(i<8))|((j==3)&(i>1)&(i<5))),vloer(q,0))
+    k.zet(m&((i==15)|(j==11)),VL[4])
+    buur=lambda a:sh(a,1,0)|sh(a,-1,0)|sh(a,0,1)|sh(a,0,-1)
+    if RAND=='C':                                       # podium: 10 px hoge voorkant onder elke rand, licht in de voorkant
+        u=m.copy()
+        for d in range(1,11):
+            nw=sh(m,d,0)&~u; u|=nw
+            k.zet(nw,MT[3] if d<3 else VL[4] if d in (3,9,10) else MT[3])
+            if 4<=d<=7:
+                for q in range(4): k.zet(nw&(k.xx//16%4==q)&(i>2)&(i<13),vloer(q,1 if d<6 else 2))
+        k.zet(m&~sh(m,0,1)|m&~sh(m,0,-1)|m&~sh(m,1,0),MT[3]); k.zet(buur(u)&~u,VL[4])
+        for d in (1,2,3,4): k.zet(sh(u,d,3)&~u&~buur(u)&(k.a[...,:3]==np.array(VL[1])).all(2),VL[2])
+    else:                                               # verzonken: aan de achterkant zie je de rotswand van de kuil, daaronder schaduw
+        dep=np.zeros(m.shape,int); boven=np.zeros(m.shape,bool)
+        for d in range(1,10): dep[(dep==0)&m&~sh(m,d,0)]=d
+        for q in range(8): k.zet(m&(g==q)&(dep>6),vloer(q,2))
+        for a,b_,c_ in ((1,4,3),(5,6,4)): k.zet(m&(dep>=a)&(dep<=b_),VL[c_])
+        k.zet(m&(dep>1)&(dep<5)&((k.xx*5+k.xx//7)%11==0),VL[4]); k.zet(m&(~sh(m,0,1)|~sh(m,0,-1)),VL[4])
+        uit=buur(m)&~m; k.zet(uit,VL[0]); k.zet(sh(m,1,0)&~m,VL[0]); k.zet(sh(m,2,0)&~m&~sh(m,1,0),VL[0])
 def rijen(W,H,*blok):
     m=np.zeros((H,W),bool)
     for y0,rs in blok:
@@ -133,28 +174,33 @@ def bouw():
     L=((9,13,0,1,1),(31,13,1,-1,1),(9,22,2,1,0),(31,22,3,-1,0))
     for lx,ly,g,ri,oml in L:
         px,py=lx*16+(13 if ri>0 else 3),ly*16+(2 if oml else -4); tx,ty=cx-ri*46,cy+(-10 if oml else 10); n=math.hypot(tx-px,ty-py); ux,uy=(tx-px)/n,(ty-py)/n; a=(X-px)*ux+(Y-py)*uy; b=np.abs(-(X-px)*uy+(Y-py)*ux); br=4+a*.24
-        for d,z in ((1,2),(.72,1),(.4,0)): k.zet((a>0)&(b<br*d)&(a<n),straal(g,z))
+        for d,z in (((1,2),(.55,0)) if RAND in 'CD' else ((1,2),(.72,1),(.4,0))): k.zet((a>0)&(b<br*d)&(a<n),straal(g,z))
     # dansvloer: elke steen 16x16, 8 groepen
     D=rijen(W,H,(13,[(18,24),(15,26),(14,27),(13,27),(13,28),(13,28),(14,27),(14,27),(16,25),(17,22)]))
     for x,y in ((21,13),(27,16),(13,17),(23,21),(17,20),(25,15),(19,22),(16,16)): D[y,x]=False
-    for x,y in ((16,16),(25,15),(17,20)): k.zet((k.xx//16==x)&(k.yy//16==y),VL[2])     # kapotte tegels: kale grond
+    for x,y in () if RAND in 'CD' else ((16,16),(25,15),(17,20)): k.zet((k.xx//16==x)&(k.yy//16==y),VL[2])     # kapotte tegels: kale grond
+    if RAND=='C': D=rijen(W,H,(13,[(17,24),(15,26),(14,27),(13,28),(13,28),(13,28),(13,28),(14,27),(15,26),(17,24)]))
+    if RAND=='D':
+        for x,y in ((17,20),(25,15),(16,16)): D[y,x]=True
     ran=np.kron(D,np.ones((16,16),bool)); rr=ran.copy()
     for dy in (-2,-1,0,1,2,3,4):
         for dx in (-2,-1,0,1,2): rr|=sh(ran,dy,dx)
     g2=rr.copy(); g1=rr.copy()
     for q in range(12): g2|=sh(g2,1,0)|sh(g2,-1,0)|sh(g2,0,1)|sh(g2,0,-1); g1=g2.copy() if q==5 else g1
-    kaal=(k.a[...,:3]==np.array(VL[1])).all(2); A_=os.environ.get('RAND','A')=='A'
+    kaal=(k.a[...,:3]==np.array(VL[1])).all(2); A_=RAND=='A'
     if A_: k.zet(g2&kaal,gloed(1)); k.zet(g1&kaal,gloed(0))
-    if not A_:                                            # gelijk met de grond: smalle voeg, geen dikke onderrand
-        rr=ran.copy()
-        for q in ((1,0),(-1,0),(0,1),(0,-1)): rr|=sh(ran,*q)
-        k.zet((sh(rr,1,0)|sh(rr,-1,0)|sh(rr,0,1)|sh(rr,0,-1))&~rr,VL[0]); k.zet(rr&~ran,MT[4])
-    if A_: k.zet(rr&~ran,MT[4]); k.zet(sh(ran,1,0)&~ran,MT[2]); k.zet((sh(ran,-1,0)|sh(ran,0,1)|sh(ran,0,-1))&~ran,MT[3])
-    for y in range(H):
-        for x in range(W):
-            if D[y,x]:
-                g=(x+3*y)%8; a,b=x*16,y*16; q=lambda i,j,I,J,c_:k.g.r(a+i,b+j,a+I,b+J,c_)
-                q(0,0,15,15,MT[4]); q(1,1,14,14,vloer(g,1)); q(1,1,14,1,vloer(g,0)); q(1,1,1,14,vloer(g,0)); q(2,14,14,14,vloer(g,2)); q(14,2,14,14,vloer(g,2)); q(3,3,6,3,vloer(g,0)); q(3,4,3,5,vloer(g,0)); q(11,12,12,12,vloer(g,2)); q(12,11,12,11,vloer(g,2))
+    if RAND in 'CD': dansvloer(k,D,ran)
+    else:
+        if not A_:                                            # gelijk met de grond: smalle voeg, geen dikke onderrand
+            rr=ran.copy()
+            for q in ((1,0),(-1,0),(0,1),(0,-1)): rr|=sh(ran,*q)
+            k.zet((sh(rr,1,0)|sh(rr,-1,0)|sh(rr,0,1)|sh(rr,0,-1))&~rr,VL[0]); k.zet(rr&~ran,MT[4])
+        if A_: k.zet(rr&~ran,MT[4]); k.zet(sh(ran,1,0)&~ran,MT[2]); k.zet((sh(ran,-1,0)|sh(ran,0,1)|sh(ran,0,-1))&~ran,MT[3])
+        for y in range(H):
+            for x in range(W):
+                if D[y,x]:
+                    g=(x+3*y)%8; a,b=x*16,y*16; q=lambda i,j,I,J,c_:k.g.r(a+i,b+j,a+I,b+J,c_)
+                    q(0,0,15,15,MT[4]); q(1,1,14,14,vloer(g,1)); q(1,1,14,1,vloer(g,0)); q(1,1,1,14,vloer(g,0)); q(2,14,14,14,vloer(g,2)); q(14,2,14,14,vloer(g,2)); q(3,3,6,3,vloer(g,0)); q(3,4,3,5,vloer(g,0)); q(11,12,12,12,vloer(g,2)); q(12,11,12,11,vloer(g,2))
     # lichtvlekken in ringen om de dansvloer, op het 8px-raster
     def st(p,h=8):
         o=C(16,8)
@@ -165,17 +211,28 @@ def bouw():
         return o
     ST=[st(p) for p in range(6)]; ballen=((cx,cy),(4.5*16,18*16),(37*16,22*16),(17*16,37.5*16)); legvol=k.vulop
     def strooi():
-        """vaste onderlinge afstand over alle vrije grond (ook de gangen); de fase draait om de dichtstbijzijnde bal"""
+        """los gestrooid over alle vrije grond (ook de gangen): afstand wisselt van 16 tot 60 px, geen kale plekken; de fase draait om de dichtstbijzijnde bal"""
         vrij_=(k.a[...,:3]==np.array(VL[1])).all(2)
         for vb,x,y,o,sc in k.ob:
             a,b=max(0,-y),max(0,-x); q=o.a[a:,b:,3]>0; r_=vrij_[max(0,y):y+o.h,max(0,x):x+o.w]; r_&=~q[:r_.shape[0],:r_.shape[1]]
-        kan=[(x,y) for y in range(0,k.ph-8,8) for x in range(0,k.pw-16,8) if vrij_[y:y+8,x:x+16].all()]; K=np.array(kan,float); af=np.full(len(K),1e9); r=random.Random(4); i=r.randrange(len(K)); MIN=37
-        while af.max()>=MIN**2 or i is not None and af.max()==1e9:                 # steeds de plek die net ver genoeg van de rest ligt
-            x,y=kan[i]; h,d,(bx,by)=min(((math.atan2((y+4-b)*1.4,x+8-a),math.hypot(x+8-a,(y+4-b)*1.4),(a,b)) for a,b in ballen),key=lambda q:q[1])
-            p=int((h/(2*math.pi)+.5)*12+(d//40)*2)%6; k.motief.insert(0,(VL[1],ST[p],[(x,y)])); af=np.minimum(af,((K-[x,y])**2*[1,1.7]).sum(1)); af[i]=0
-            over_=np.flatnonzero(af>=MIN**2)
-            if not len(over_): break
-            w=af[over_]+np.array([r.random()*160 for _ in over_]); i=int(over_[w.argmin()])
+        kan=[(x,y) for y in range(0,k.ph-8,8) for x in range(0,k.pw-16,8) if vrij_[y:y+8,x:x+16].all()]; r=random.Random(23); r.shuffle(kan); K=np.array(kan,float)
+        n=np.array([[r.random() for _ in range(14)] for _ in range(14)])               # dichtheid golft: hier dicht op elkaar, daar ruimer
+        def ruimte(x,y): a,b=x/88,y/72; i,j=int(a)%13,int(b)%13; u,w=a%1,b%1; q=(n[j,i]*(1-u)+n[j,i+1]*u)*(1-w)+(n[j+1,i]*(1-u)+n[j+1,i+1]*u)*w; return 20+min(1,max(0,(q-.22)/.56))*34
+        ligt=[]; alle_=np.array([ruimte(*q) for q in kan])*np.array([r.uniform(.8,1.2) for _ in kan]); open_=np.ones(len(kan),bool)
+        for m_ in range(len(kan)):
+            if not open_[m_]: continue
+            x,y=kan[m_]; ligt.append((x,y)); open_&=((K-[x,y])**2*[1,2.2]).sum(1)>=alle_**2; open_[m_]=False
+        # kleur: buren nooit dezelfde fase (Jordi: "niet dat er 4 in dezelfde kleur naast of onder elkaar zitten")
+        L=np.array(ligt,float); af=np.sqrt(((L[:,None]-L[None])**2*[1,1.5]).sum(2)); np.fill_diagonal(af,1e9); G=1/af**3; G[af>110]=0
+        N=len(L); fase=np.array([r.randrange(6) for _ in range(N)])
+        for _ in range(60):
+            oud=fase.copy()
+            for a in r.sample(range(N),N):
+                kost=[G[a][fase==q].sum()+1e-7*(fase==q).sum() for q in range(6)]; fase[a]=int(np.argmin(kost))
+            if (oud==fase).all(): break
+        gelijk=np.where(fase[:,None]==fase[None],af,1e9).min(1); buur6=np.argsort(af,1)[:,:4]
+        print('  vlekken',N,'per fase',np.bincount(fase,minlength=6).tolist(),'| kleinste afstand zelfde kleur %.0f px'%gelijk.min(),'| dichtstbijzijnde buur zelfde kleur:',int((fase[buur6[:,0]]==fase).sum()),'| van de 4 naaste buren zelfde kleur, max:',int((fase[buur6]==fase[:,None]).sum(1).max()))
+        for (x,y),p in zip(ligt,fase): k.motief.insert(0,(VL[1],ST[int(p)],[(x,y)]))
         legvol()
     k.vulop=strooi
     # rots
@@ -190,7 +247,7 @@ def bouw():
         for z in range(6): k.zet(muur&(zone==z)&(kk==np.array(RK[t])).all(2),wand(z,t))
     KR=[]
     for p in range(4):
-        o=C(8,8); o.r(3,1,4,6,kristal(p,1)); o.r(2,3,5,5,kristal(p,1)); o.r(3,2,3,5,kristal(p,0)); o.p(2,4,kristal(p,0)); o.p(6,6,kristal(p,0)); KR.append(o)
+        o=C(8,8); o.r(3,1,4,6,kristal(p,0)); o.r(2,3,5,5,kristal(p,0)); o.r(4,2,4,6,kristal(p,1)); o.p(5,4,kristal(p,1)); KR.append(o)
     r=random.Random(21)
     for i in range(420): k.motief.append((TP[1],KR[i%4],[(r.randrange(k.pw//8)*8,r.randrange(k.ph//8)*8)]))
     # lampjesslinger langs de achterwanden: vast patroon van 32 px, volgt de rand van de rots

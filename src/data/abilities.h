@@ -129,6 +129,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_MAELSTROM] = // FU: Regiaqua
+    {
+        .name = _("Maelstrom"),
+        .description = COMPOUND_STRING("Contact traps in a vortex."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_CELESTIAL_BODY] = // FU: Regicosmo
+    {
+        .name = _("Celestial Body"),
+        .description = COMPOUND_STRING("Halves contact damage."),
+        .breakable = TRUE,
+        .aiRating = 8,
+    },
+
     [ABILITY_LAST_HOPE] = // FU: Ledinaut
     {
         .name = _("Last Hope"),

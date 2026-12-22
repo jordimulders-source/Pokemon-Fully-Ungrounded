@@ -300,6 +300,8 @@ static bool32 HandleEndTurnFutureSight(enum BattlerId battler)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_FUTURE_SIGHT;
         else if (gBattleStruct->futureSight[battler].move == MOVE_SUPER_SPLASH) // Project Grounded
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SUPER_SPLASH;
+        else if (gBattleStruct->futureSight[battler].move == MOVE_ALIGNMENT) // FU
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ALIGNMENT;
         else
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DOOM_DESIRE;
 

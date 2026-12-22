@@ -1113,6 +1113,24 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
 - **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
+### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
+- **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
+- **Start (Jordi, 22 dec, letterlijk):** "Dustly lijn, kijk naar hoe er eerder verschillen zijn tussen toedscool tentscool linnen en diglett en wiglett". Meting: `docs/lessen/TRAINERS.md` → Convergente soorten.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Gastly 30/35/30/100/35/80 (310), Haunter 45/50/45/115/55/95 (405), Gengar 60/65/60/130/75/110 (500); lv 25/37; Levitate, Gengar Cursed Body / Perish Body.
+- **Cosmic/Poison verdedigend (uit `types_info.h`):** Psychic x4; Ground, Rock en Cosmic x2; resisteert Fighting, Steel, Fire, Water, Grass en Bug; immuun voor Fairy (met Levitate ook voor Ground).
+- **Technische velden (Claude, 22 dec; nog niet in de ROM):** zoals de Gastly-lijn: catch rate 190/90/45, EXP 62/142/250, EV Sp. Atk 1/2/3, Medium Slow, 50% vrouwelijk, 20 cycli. Anders: egg group Mineral in plaats van Amorphous.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A exact die van Gastly, Haunter en Gengar (zoals Wugtrio); B zelfde totalen, trager en steviger: Gengas 80/65/75/130/80/70. Advies: A.
+  - Abilities: A Levitate voor de hele lijn, met als tweede Stench / Flame Body / **Afterglow** (nieuw, alleen Gengas: zijn moves doen x1,3 schade in de eerste beurt nadat hij binnenkomt; een bruine dwerg is heet bij zijn geboorte en koelt daarna alleen maar af; werkt samen met Wormhole, dat hem weer laat wisselen). B alleen een eigen ability voor de hele lijn, zoals Toedscool. Advies: A.
+  - Evolutie: lv 25 en 37, gelijk aan Gastly.
+  - Signature move: A geen (Afterglow is het eigen ding), B wel een. Advies: A.
+  - Categorie: Dust Cloud / Newborn Star / Failed Star.
+  - Maten: 1,3 m / 0,3 kg, 1,6 m / 12 kg, 1,5 m / 150 kg (lengte als het origineel; Gengas veel zwaarder, een bruine dwerg is extreem dicht).
+  - Pokedex Dustly: "Astronomers often mistake it for Gastly. It is a cold cloud of dust from space, and a star may be forming inside it."
+  - Pokedex Hauntflare: "The dust has collapsed into a newborn star. Its hands are hot gas thrown off by the jets that shoot from its body."
+  - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
+- **Daarna (ronde 2):** learnsets (ongeveer een kwart gedeeld met de Gastly-lijn, de rest Cosmic en Poison), TM's en egg moves.
+
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 25/20/20/105/55/90 (315), 40/35/35/120/70/105 (405), 55/50/50/135/95/120 (505); hele lijn Magic Guard / Synchronize; lv 16 en 37 (geen ruil); 0,9 m / 19,5 kg, 1,3 m / 56,5 kg, 1,5 m / 48,0 kg.
@@ -1165,6 +1183,143 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
 
+### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
+- **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 55/40/55/75/65/30 (320), 75/50/75/85/75/35 (395), 100/50/105/115/105/30 (505); Chlorophyll / Run Away → Chlorophyll / Stench → Effect Spore / Corrosion; lv 21 en Leaf Stone; 0,5 m / 5,4 kg, 0,8 m / 8,6 kg, 1,2 m / 18,6 kg; Weed / Weed / Flower.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 64 / 138 / 245, EV Sp. Atk 1 / 2 / 3, Medium Slow, Grass, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Oddish (Water/Grass) zwak voor Flying, Poison en Bug; Water ×¼, Ground en Steel ×½. Gloom en Vileplume (Water/Fire) zwak voor Electric, Ground en Rock; Fire, Ice en Steel ×¼, Bug en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A precies het origineel (trage, taaie special attacker); B sneller en brozer: Oddish 45/35/45/80/50/65 (320), Gloom 60/45/60/100/65/65 (395), Vileplume 80/45/75/130/85/90 (505).
+  - Abilities: A Oddish Swift Swim / Run Away → Gloom Stench / Flame Body → Vileplume Steam Engine / Flame Body; B zelfde, maar Vileplume krijgt in plaats van Steam Engine een nieuwe ability **Hydrothermal** (regen versterkt ook zijn Fire-moves in plaats van ze te verzwakken). Steam Engine: Speed +6 als hij door een Fire- of Water-move geraakt wordt.
+  - Evolutie: lv 21 zoals het origineel, daarna A Fire Stone, B Water Stone.
+  - Signature Vileplume: A **Deep Vent** (Fire, special, 80, 100%, 10 PP, bij de evolutie; regen versterkt hem ×1,5 in plaats van hem te verzwakken), tegenhanger van Hydro Steam; B geen. Niet samen met Hydrothermal (dubbelop).
+  - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
+  - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+
+### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
+- **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 40/50/40/40/40/90 (300), 65/65/65/50/50/90 (385), 90/95/95/70/90/70 (510); hele lijn Water Absorb / Swift Swim; lv 25 en Water Stone; Tadpole; 0,6 m / 12,4 kg, 1,0 m / 20,0 kg, 1,3 m / 54,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP en EV's (Speed 1 / Speed 2 / Defense 3) zoals het origineel, Medium Slow, Water 1, 20 cycli, 50% vrouwelijk. Kiest Jordi stats A, dan bij Poliwrath EV Attack 3.
+- **Verdedigend (uit `types_info.h`):** ×2 van Fire, Ground, Rock, Steel en Psychic; ×½ van Grass, Ice, Poison, Bug, Fairy en Cosmic; Fighting neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Poison Touch / Water Absorb (het gif zit op de huid; padden nemen water op door hun huid, en het origineel heeft hem ook); B nieuwe ability **Cinnabar** / Water Absorb (raakt een Fire-aanval hem, dan komt er kwikdamp vrij en is de aanvaller zwaar vergiftigd; de schade blijft gewoon). Toxic Debris bewust niet: dat is Glimmora's ability. Advies: A.
+  - Stats: Poliwag en Poliwhirl gelijk aan het origineel. Poliwrath: A 85/125/80/50/75/95 (510, snellere fysieke aanvaller, slanker dan het origineel), B precies het origineel. Advies: A.
+  - Evolutie: lv 25, daarna A Ice Stone (zoals het origineel met Water Stone), B lv 38. Advies: A.
+  - Categorie: A Tadpole / Harlequin / Harlequin, B hele lijn Tadpole. Advies: A.
+  - Maten: zelfde lengte als het origineel; 0,6 m / 13,0 kg, 1,0 m / 19,0 kg, 1,3 m / 50,0 kg.
+  - Signature Poliwrath: A **Quicksilver** (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove, bij de evolutie; quicksilver = kwik; er is nog geen aanvallende Poison-move met prioriteit), B geen. Advies: A.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
+  - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
+  - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
+- **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Rufflet 70/83/50/37/50/60 (350), Braviary 100/123/75/57/75/80 (510); Keen Eye / Sheer Force (derde slot Hustle, Defiant); lv 34; 0,5 m / 10,5 kg en 1,5 m / 41,0 kg; Eaglet / Valiant. De andere Steel/Flying in de dex is Skarmory (65/80/140/40/90/70), een muur.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 190 / 60, EXP 70 / 179, EV Attack 1 / 2, Slow, Flying, 20 cycli, alleen mannelijk.
+- **Verdedigend (uit `types_info.h`):** Rufflet (Flying) zwak voor Rock, Electric en Ice, immuun voor Ground. Harpiary (Steel/Flying) zwak voor Fire, Electric en Cosmic; immuun voor Poison en Ground; Bug en Grass ×¼; Normal, Flying, Steel, Psychic, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats Rufflet: precies het origineel, 70/83/50/37/50/60 (350).
+  - Stats Harpiary: A 90/130/85/45/75/85 (510, sterke en stevige fysieke aanvaller), B 80/120/70/45/70/125 (510, snelle aanvaller; die rol hebben Volugo en Terroraxe al). Advies: A.
+  - Abilities: A Rufflet Keen Eye / Sheer Force → Harpiary Tough Claws / Stakeout (contactmoves ×1,3 / dubbele schade op wie net wordt ingewisseld), B hele lijn Keen Eye / Sheer Force, zoals het origineel. Advies: A.
+  - Evolutie: lv 34, zoals het origineel.
+  - Categorie: A Eaglet / Iron Talon, B Eaglet / Harpy. Advies: A.
+  - Maten: Rufflet gelijk aan het origineel, Harpiary 1,6 m / 65,0 kg (zwaarder dan Braviary door het staal).
+  - Signature move Harpiary: A **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP, contact, bij de evolutie; dubbele kracht als het doel op de helft van zijn HP of lager zit, zoals Brine), B geen. Advies: A.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Hitmonlee en Hitmonchan (regional; gloeiend glas, Fire · ijssculptuur, Ice)
+- **Al besloten (27 nov–20 dec, `IDEEEN.md` → Regionale Hitmonlee en Hitmonchan, SPEC's in `sprites/hitmonlee_regional` en `sprites/hitmonchan_regional`):** Hitmonlee puur Fire, "we maken hem van glas gloeiend en geblazen", omhaalpose, "ook soort knipoog naar 'de man van glas' wat vaak met voetballers gezegd wordt"; Hitmonchan puur Ice, "soort ijssculptuur met handschoenen als kubussen". "Tyrogue blijft hetzelfde".
+- **Rol (Jordi, 22 dec, letterlijk):** "Hitmonchan en Hitmonlee, dit worden 2 glass cannons".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Hitmonlee 50/120/53/35/110/87 (455), Unburden / Reckless / Limber, 1,5 m / 49,8 kg; Hitmonchan 50/105/79/35/110/76 (455), Keen Eye / Iron Fist / Inner Focus, 1,4 m / 50,2 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, Medium Fast, Human-Like, 25 cycli, alleen mannelijk; EV's 2 Attack voor Hitmonlee; Hitmonchan heeft er in het origineel 2 op Sp. Def, voorstel: 2 Attack.
+- **Verdedigend (uit `types_info.h`):** Hitmonlee zwak voor Water, Ground en Rock. Hitmonchan zwak voor Fighting, Rock, Steel en Fire; resisteert alleen Ice en Cosmic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A totaal 455 zoals het origineel (en zoals alle officiële regional forms): Hitmonlee 45/140/40/35/60/135, Hitmonchan 50/145/45/35/65/115. B totaal 520 zoals Hitmongroove: Hitmonlee 50/155/50/45/70/150, Hitmonchan 55/160/55/45/75/130. Advies: A.
+  - Abilities: A nieuwe ability **Glass Cannon** voor allebei (zijn aanvallen doen ×1,3 schade, hij krijgt zelf ook ×1,3 schade), met als tweede ability Reckless (Hitmonlee) en Iron Fist (Hitmonchan). B alleen bestaande van het origineel: Reckless / Unburden en Iron Fist / Inner Focus. Advies: A.
+  - Signature moves: A Hitmonlee **Bicycle Kick** (Fire, fysiek, 130, 90%, 10 PP; mist hij, dan verliest hij de helft van zijn HP, zoals High Jump Kick) en Hitmonchan **Ice Breaker** (Ice, fysiek, stoot, 110, 100%, 10 PP; zijn eigen Defense daalt 1 stap). B geen; dan Blaze Kick en Ice Punch. Advies: A.
+  - Hoe te krijgen: Tyrogue staat nu uit de ROM (Jordi, 22 okt: Tyrogue-lijn niet). A Tyrogue terug: lv 20 naar Hitmonlee, Hitmonchan (beide regional) of Hitmontop, verdeeld naar Attack en Defense zoals in het origineel. B zonder Tyrogue, allebei in het wild. Advies: A.
+  - Categorie: A Kicking / Punching (zoals het origineel), B Glassblown / Sculpture.
+  - Maten: zelfde lengte als het origineel, 1,5 m / 45,0 kg en 1,4 m / 60,0 kg.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
+- **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 50/40/65/55/75/55 (340) en 75/70/105/85/120/75 (530); allebei Well-Baked Body / Magic Bounce; lv 32; categorie Clay Doll; 0,5 m / 21,5 kg en 1,5 m / 108,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 90, EXP zoals het origineel, EV Sp. Def 1 / 2, Medium Fast, Mineral, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Steel, Bug, Ghost en Dark (zeven, allemaal ×2); resisteert Normal, Flying, Poison, Fire, Psychic en Cosmic; geen immuniteiten.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Abilities (hele lijn): A Solid Rock / Magic Bounce (Solid Rock verzacht de zeven zwaktes; Magic Bounce blijft van het origineel), B Levitate / Magic Bounce (geen Ground-zwakte). Well-Baked Body vervalt in beide: hij is van steen, niet van gebakken klei.
+  - Stats: A Baltoy 50/35/75/65/80/35 (340), Claydol 75/60/120/110/120/45 (530): trage special muur die ook hard slaat; B precies de stats van het origineel.
+  - Evolutie: lv 32, zoals het origineel.
+  - Categorie: A Monolith / Gatekeeper, B Clay Doll (zoals het origineel).
+  - Maten: zelfde lengte als het origineel, zwaarder: 40,0 / 220,0 kg.
+  - Signature move Claydol: A **Petrify** (Rock, status, 100%, 10 PP, bij de evolutie; het doel wordt puur Rock en verliest 1 stap Speed), daarna slaat zijn Earth Power supereffectief in; naar de mythe dat Viracocha de eerste mensen in steen veranderde. B geen.
+  - Lore (voorstel, geen woorden van Jordi): Baltoy is door een verdwenen volk uit één blok steen gehouwen en tolt nog steeds rond door de ruïnes. Claydol bewaakt een poort waarvan niemand meer weet waar die heen leidde; zijn twee staven zweven naast hem.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets en TM's.
+
+### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
+- **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vier de bestaande vormen gelijk, op het eerste type na: 75/70/70/98/70/93 (476), alleen Dancer, categorie Dancing, 0,6 m / 3,4 kg, zelfde learnset (Revelation Dance lv 40, neemt het eerste type aan). Van vorm wisselen gaat met nectar (vier items).
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 167, Medium Fast, Flying, 20 cycli, 75% vrouwelijk; EV Sp. Atk 2 (bij stats A).
+- **Verdedigend (uit `types_info.h`):** alle drie immuun voor Ground. Samba: Ice ×4; Fire, Poison, Flying en Rock ×2; Fighting en Water ×½, Grass ×¼. Tango: Rock, Electric, Ice en Fairy ×2; Ghost, Dark en Grass ×½; ook immuun voor Psychic. Cumbia: Electric ×4, Rock ×2; Fighting, Bug, Steel, Fire en Water ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A precies die van de andere Oricorio's (75/70/70/98/70/93); B zelfde totaal, eigen verdeling: samba 70/65/60/98/65/118 (snel), tango 65/110/65/60/70/106 (fysiek), cumbia 95/60/85/98/85/53 (stevig). Advies: A.
+  - Abilities: A Dancer met een tweede keus: samba Chlorophyll, tango Intimidate, cumbia Swift Swim; B alleen Dancer, zoals de andere vier. Advies: A (Dancer doet in een 1-tegen-1 weinig als de tegenstander niet danst).
+  - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
+  - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
+  - Categorie en maten: gelijk aan het origineel.
+- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
+
+### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
+- **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, EV Sp. Atk 2, Medium Fast, Human-Like, 25 cycli, 100% vrouwelijk. Egg moves lopen via Smoochum.
+- **Smoochum staat nog uit in de ROM** (`P_FAMILY_JYNX FALSE`, samen met de gewone Jynx): bij het invoeren alleen Smoochum aanzetten, met een evolutie naar `SPECIES_JYNX_REGIONAL`.
+- **Verdedigend (uit `types_info.h`):** zwak voor Poison, Steel, Fairy en Cosmic; Ghost ×½, Dark ×¼; immuun voor Dragon en Psychic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A 75/55/60/125/90/100 (505, special sweeper; 50 boven het origineel, omdat onze andere eindvormen rond 500-530 zitten; wijkt af van het patroon "zelfde totaal"); B precies die van het origineel (455).
+  - Abilities: A Punk Rock / Forewarn (Punk Rock: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5; Forewarn houdt ze van het origineel: de sirenes in de Odyssee zeggen alles te weten wat er op aarde gebeurt); B Oblivious / Forewarn (zoals het origineel).
+  - Evolutie: lv 30, zoals het origineel.
+  - Signature move: A **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove, bij de evolutie; het doel kan niet meer vluchten of wisselen: wie haar hoort, vaart niet verder; samen met Perish Song, dat Jynx al leert, een echte val); B geen.
+  - Categorie: A Siren, B Songstress.
+  - Maten: 1,4 m / 32,0 kg (zelfde lengte, lichter: half vogel).
+  - Lore (voorstel, geen woorden van Jordi): ze zingt vanaf kliffen aan zee en belooft iedere luisteraar precies wat die het liefst wil weten (zo lokken ze Odysseus ook: met kennis, niet met schoonheid).
+  - Pokédex: "It sings from sea cliffs, promising each / listener whatever they most want to know. / Few who stop to hear the answer ever / sail on."
+- **Open:** ronde 1 en de lore (Jordi); daarna learnset en TM's.
+
+### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
+- **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 48/101/95/91/85/15 (435); Lightning Rod / Electric Surge; categorie Sea Urchin; 0,3 m / 1,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 75, EXP 152, EV Attack 2, Medium Fast, Water 1/Amorphous, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Ground ×4; Water, Steel en Psychic ×2; resisteert Normal, Flying, Fire, Bug, Fairy en Cosmic, Poison ×¼.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A 75/115/125/75/95/15 (500; bewust hoger dan het origineel, want hij evolueert niet en moet de hele game mee kunnen), B 60/100/115/55/90/15 (435, zelfde totaal als het origineel, zoals bij alle officiële vormen). Allebei een heel trage, fysieke muur die terugslaat.
+  - Abilities: A nieuwe ability **Contact Mine** / Solid Rock. Contact Mine: de eerste tegenstander die hem met een contactmove raakt verliest 1/3 van zijn max HP; één keer per keer dat hij het veld op komt, na wisselen staat de mijn weer scherp. Solid Rock dempt de Ground ×4. B Aftermath / Solid Rock (bestaande abilities; Aftermath ontploft pas als hij KO gaat). Toxic Debris is niet voorgesteld: die heeft de Glimmet-lijn al, die ook Rock/Poison is.
+  - Signature move: A geen (de ability is al eigen; Explosion en Self-Destruct in de learnset), B **Depth Charge** (Rock, fysiek, 100, 100%, 10 PP, priority −3): hij gaat op scherp staan en slaat laat in de beurt toe; wie hem voor die tijd met contact raakt wordt zwaar vergiftigd (werkt zoals Beak Blast).
+  - Categorie: A Sea Mine, B Sea Urchin (zoals het origineel).
+  - Maten: 0,5 m / 15,0 kg (origineel 0,3 m / 1,0 kg; steen is zwaarder).
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnset, TM's en egg moves.
+
+### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
+- **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Mr. Mime 40/45/65/100/120/90 (460), Galar-Mr. Mime 50/65/65/90/90/100 (460), Mr. Rime 80/85/75/110/100/70 (520). Mr. Mime Soundproof / Filter; Mr. Rime Tangled Feet / Screen Cleaner. Mime Jr. → Mr. Mime als hij Mimic kent (lv 32); Galar-Mr. Mime → Mr. Rime lv 42. 1,3 m / 54,5 kg en 1,5 m / 58,2 kg. Categorie Barrier / Comedian.
+- **Technische velden (gelijk aan Mr. Mime en Mr. Rime, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45 / 45, EXP 161 / 182, Medium Fast, Human-Like, 25 cycli, 50% vrouwelijk; EV's 2 / 3 op de hoogste stat. Egg moves lopen via Mime Jr.
+- **Verdedigend (uit `types_info.h`):** Fighting/Psychic zwak voor Flying, Ghost en Fairy; resisteert Fighting en Rock; de rest neutraal (ook Dark, Bug, Psychic en Cosmic).
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A Mr. Mime 60/95/75/60/80/90 (460), Mr. Prime 80/120/85/60/95/80 (520): fysieke, technische vechter. B Mr. Mime precies de stats van het origineel, Mr. Prime 80/60/85/120/95/80 (520): special.
+  - Abilities: A Technician / Filter voor allebei (Filter van het origineel; Technician staat bij het origineel op de derde plek). B Mr. Mime Technician / Filter, Mr. Prime **Fair Play** (nieuw) / Filter: zolang hij op het veld staat, tellen stat-veranderingen voor niemand, ook niet voor hemzelf.
+  - Evolutie: Mime Jr. die Mimic kent wordt A altijd deze Mr. Mime (de gewone Mr. Mime komt niet in de game: regel van 25 nov, `DEX_IN_ROM.md`), B alleen in Sielo. Mr. Mime → Mr. Prime lv 42, zoals Mr. Rime.
+  - Signature Mr. Prime (bij de evolutie): A **Bartitsu** (Fighting, fysiek, 80, 100%, 10 PP): rekent met de hoogste Attack van de twee, die van hemzelf of die van het doel. B Bartitsu plus een eigen move voor Mr. Mime: **Shadowbox** (Psychic, fysiek, 70, 10 PP, punch, mist nooit). C geen.
+  - Categorie: A Shadowboxer / Gentleman, B Boxer / Gentleman.
+  - Maten: zelfde lengte als het origineel; Mr. Mime 1,3 m / 62,0 kg, Mr. Prime 1,5 m / 60,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Mr. Mime bokst tegen tegenstanders die er niet zijn; wie lang genoeg kijkt, voelt de klappen. Mr. Prime is gestopt met boksen, begroet eerst zijn tegenstander en beslist het gevecht dan met één haal van zijn stok.
+- **Open:** ronde 1 en de lore (Jordi); of Mime Jr. nog met een Ice Stone Galar-Mr. Mime kan worden (staat nu nog in de code); daarna Pokédex, learnsets en TM's.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.
@@ -1179,6 +1334,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Alles overnemen" (alle adviezen). In de ROM en de battle sim: stats A 95/145/120/55/105/30 (550), Levitate / Drought, Solrock → Solclipse lv 40 met een Lunatone of Lunacrim in het team, categorie Eclipse, 2,0 m / 310,0 kg, learnset en TM's zoals voorgesteld. Claude: EV Attack 3, Pokédex-schaal voor 2,0 m.
 - **Lore (Jordi, 21 dec, letterlijk):** "Solclipse lore is dat die aan het einde van zijn levensduur zit en daarom uit elkaar is gebrokkeld en eclipsed, maar dat duurt nog duizenden jaren".
 - **Pokédex (Claude, naar de lore; in de ROM):** "It is at the end of its life span, so it has crumbled apart and become eclipsed. Even so, its end is still thousands of years away." **Helemaal compleet** (geen `// VOORLOPIG`).
+
+### Regiaqua (Water) en Regicosmo (Cosmic)
+- **Al besloten (27 nov; `sprites/regiaqua/SPEC.md`, `sprites/regicosmo/SPEC.md`):** Regiaqua = draaikolkgolem diep in een trog, armen zweven los; Regicosmo = losse hemellichamen in golemvorm, zijn zeven stippen zijn een kaart van zijn eigen lichaam. Beide monotype.
+- **Jordi (22 dec, letterlijk):** "Voor lore moet je even helpen mer de andere Regis" · op het voorstel: "Toffe ideeën.  Hebben regis signatures? Alleen eleki en drago toch? Dan kan het wel. En akkoord met de stats". (Regigigas heeft er ook een: Crush Grip; Regirock, Regice en Registeel niet.)
+- **Lore (Claude; "Toffe ideeën"):** elke Regi is één materiaal met één geheim. *Regiaqua, het litteken van de continenten:* toen Regigigas de continenten versleepte scheurde de zeebodem open en stortte de zee erin; van die draaikolk maakte hij Regiaqua. Niemand hoefde hem op te sluiten, de diepte is zijn slot; zijn stippen zijn het enige licht daar beneden. *Regicosmo, het origineel:* ouder dan Regigigas en niet door hem gemaakt; Regigigas maakte de anderen naar zijn voorbeeld en nam de zeven stippen over zonder te weten dat het een kaart was. Past bij Registeel ("metaal niet van deze aarde"). In de game een theorie, geen feit.
+- **In de ROM:** categorie Trench / Orrery; stats (HP/Atk/Def/SpA/SpD/Spe) Regiaqua **80/200/100/50/100/50**, Regicosmo **80/50/100/200/100/50** (580; Defense, Sp. Def, Speed en HP 200 waren al van Regirock, Regice, Regieleki en Regidrago); 2,2 m / 300 kg en 2,4 m / 120 kg; genderloos, geen eieren, catch rate 30, EXP 290, Slow, EV 3 in de hoogste stat (technisch: Claude, naar Regieleki).
+- **Abilities:** Clear Body + **Maelstrom** (Regiaqua, nieuw: wie hem raakt met contact komt vast te zitten zoals bij Whirlpool, altijd) / **Celestial Body** (Regicosmo, nieuw: contactmoves doen halve schade; zelfde effect als Lucario's Aura Guard).
+- **Signature moves:** **Crush Depth** (Water, fysiek, 80, 100%, 10 PP, geen contact, verlaagt altijd Defense) en **Alignment** (Cosmic, special, 130, 100%, 5 PP, raakt twee beurten later zoals Future Sight, gaat door Protect). Animaties r1, wachten op Jordi: `docs/concept/moves/crush_depth/r1/`, `docs/concept/moves/alignment/r1/`.
+- **Voorstel learnsets (Claude, 22 dec; open), opbouw als Regieleki/Regidrago:**
+  - Regiaqua: 1 Aqua Jet · 1 Whirlpool · 6 Curse · 12 Ancient Power · 18 Waterfall · 24 Aqua Ring · 30 Superpower · 36 Crush Depth · 42 Hammer Arm · 48 Aqua Tail · 54 Thrash · 60 Lock-On · 66 Wave Crash · 72 Giga Impact · 78 Explosion.
+  - Regicosmo: 1 Stardust · 1 Gravity · 6 Swift · 12 Ancient Power · 18 Pulsar · 24 Cosmic Power · 30 Power Gem · 36 Alignment · 42 Laser Beam · 48 Space Junk · 54 Meteor Beam · 60 Lock-On · 66 Zap Cannon · 72 Hyper Beam · 78 Explosion.
+- **Voorstel TM's (Claude, 22 dec; open):** samen: Calm Mind, Toxic, Hidden Power, Rain Dance, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Earthquake, Brick Break, Rock Tomb, Stone Edge, Heavy Slam, Thunder Wave; HM Strength, Rock Smash. Regiaqua ook Scald, Ice Beam, Blizzard, Hail, Icy Wind, Drain Punch, Bulk Up, Super Splash; HM Surf, Waterfall, Dive. Regicosmo ook Light Screen, Reflect, Sandstorm, Stealth Rock, Thunderbolt, Thunder, Charge Beam, Psychic, Flash Cannon, Power Gem, Earth Power, Focus Blast, Laser Beam, Trick Room; HM Flash.
+- **Voorstel Pokédex (Claude, 22 dec; open):** Regiaqua A "When the continents were pulled apart, / the sea rushed into the torn seafloor. / Regigigas is said to have shaped this / Pokémon from the whirlpool that formed."; B (zonder Regigigas) "When the continents were pulled apart, / the sea rushed into the torn seafloor. / The whirlpool that formed there never / stopped turning, and one day it woke up." Regicosmo "The dots on its body are a map of itself. / One theory holds that it is the oldest of / its kind, and that the others were made / by someone who copied its dots."
+- **Aandachtspunt:** van de bestaande legendaries komen voorlopig alleen Mew, Mewtwo en Zarude in de game (22 okt); de andere Regi's zijn er dus zelf niet.
+- **Nog open:** learnsets, TM's, Pokédex, oordeel over de animaties; plek in de wereld bij de kaarten.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground) — helemaal compleet
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

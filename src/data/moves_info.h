@@ -26859,6 +26859,53 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Zenith, // FU: data/battle_anim_scripts_fu_zenith.s
     },
 
+    [MOVE_CRUSH_DEPTH] = // FU: signature Regiaqua (Jordi, 22 dec: "Dan kan het wel")
+    {
+        .name = COMPOUND_STRING("Crush Depth"),
+        .description = COMPOUND_STRING(
+            "Deep-sea pressure crushes\n"
+            "the foe. Lowers Defense."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_CrushDepth, // FU: data/battle_anim_scripts_fu_crush_depth.s
+    },
+    [MOVE_ALIGNMENT] = // FU: signature Regicosmo (Jordi, 22 dec: "Dan kan het wel")
+    {
+        .name = COMPOUND_STRING("Alignment"),
+        .description = COMPOUND_STRING(
+            "The planets line up. Hits\n"
+            "two turns later."),
+        .effect = EFFECT_FUTURE_SIGHT,
+        .power = 130,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Alignment, // FU: data/battle_anim_scripts_fu_alignment.s
+    },
     [MOVE_TWIN_PUPPETS] = // FU: signature Shuppetto (Jordi, 21 dec: "twin puppets ook goed")
     {
         .name = COMPOUND_STRING("Twin Puppets"),

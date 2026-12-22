@@ -7478,7 +7478,46 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
 
-### [v.0.0.1640] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
+- Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.
+
+### [v.0.0.1641] - Poliwag-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen plus lore in `POKEMON.md` → Poliwag-lijn (open). Alleen documenten.
+
+### [v.0.0.1642] - Oddish-lijn (onderwater): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Deep Vent, categorie, maten en lore in `POKEMON.md` → Oddish-lijn (open). Alleen documenten.
+
+### [v.0.0.1643] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
+- Jordi: "dit worden 2 glass cannons". Eerdere besluiten gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Hitmonlee en Hitmonchan (open). Alleen documenten.
+
+### [v.0.0.1644] - Rufflet-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen voor Rufflet (regional) en Harpiary in `POKEMON.md` → Rufflet-lijn (open). Alleen documenten.
+
+### [v.0.0.1645] - Baltoy-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.
+
+### [v.0.0.1646] - Oricorio-dansen (samba, tango, cumbia): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, nectars en dansmoves in `POKEMON.md` → Oricorio-dansen (open). Alleen documenten.
+
+### [v.0.0.1647] - Jynx (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en voorstellen voor stats, abilities, signature Siren Song, categorie, maten, lore en Pokédex in `POKEMON.md` → Jynx (regional) (open). Alleen documenten.
+
+### [v.0.0.1648] - Pincurchin (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes en eerste voorstellen (stats, abilities, signature move, categorie, maten) in `POKEMON.md` → Pincurchin (regional) (open). Alleen documenten.
+
+
+### [v.0.0.1649] - Regiaqua en Regicosmo: stats, abilities en signature moves
+- Lore samen met de andere Regi's (Jordi: "Toffe ideeën"): Regiaqua komt uit de draaikolk die ontstond toen Regigigas de continenten versleepte; Regicosmo is het origineel waar de anderen naar gemaakt zijn. Jordi over de stats: "akkoord met de stats"; over signature moves: "Dan kan het wel".
+- In de ROM: stats (HP/Atk/Def/SpA/SpD/Spe) Regiaqua 80/200/100/50/100/50, Regicosmo 80/50/100/200/100/50; categorie Trench / Orrery; maten en technische velden.
+- Nieuwe abilities: Maelstrom (contact = vast in een draaikolk, zoals Whirlpool) en Celestial Body (contactmoves halve schade). Beide Regi's hebben ook Clear Body.
+- Nieuwe moves: Crush Depth (Water, fysiek, 80, verlaagt altijd Defense) en Alignment (Cosmic, special, 130, raakt twee beurten later), met eigen animaties r1 (`docs/concept/moves/crush_depth/r1/`, `docs/concept/moves/alignment/r1/`); de planeten van Alignment komen uit het model van Regicosmo.
+- Voorstellen voor learnsets, TM's en Pokédex in `POKEMON.md`. Vijf nieuwe tests (`fu_regis.c`) slagen; game en battle sim bouwen; ±14,8 MB vrij.
+- `movevideo.py` neemt nu meerdere moves tegelijk op uit één ROM.
+
+### [v.0.0.1650] - Mime-lijn (Mr. Mime regional → Mr. Prime): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, evolutie, signature Bartitsu, categorie, maten, lore) in `POKEMON.md` → Mime-lijn (open). Alleen documenten.
+
+### [v.0.0.1651] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
 - Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
 - Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
 - Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.

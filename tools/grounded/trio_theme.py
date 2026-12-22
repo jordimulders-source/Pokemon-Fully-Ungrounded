@@ -2396,8 +2396,8 @@ def song_p():
     for o, nw in {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'char', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
                   'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}.items():
         a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
-    # geneuried thema (16 maten), percussie (3 lijnen van 2 maten + terugweg van 3), thema klapt erin, climax, rust
-    A2, L3, P, K, T, Q = 8, 16, 24, 33, 49, 65
+    # geneuried thema (16 maten), percussie (3 lijnen van 2 maten + terugweg van 2), thema klapt erin, climax, rust
+    A2, L3, P, K, T, Q = 8, 16, 24, 32, 48, 64
     for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('ira', a.t(T, 0), 60), ('ira', a.t(Q, 0), 75), ('mute', a.t(T, 0), 49), ('mute', a.t(Q, 0), 32), ('rh', a.t(T, 0), 117), ('arca', a.t(P, 0), 60), ('arca', a.t(K, 0), 75), ('rh', a.t(Q, 0), 36), ('char', a.t(P, 0), 26), ('char', a.t(Q, 0), 25), ('ira', a.t(K, 0), 60),  ('ira', a.t(K + 8, 0), 75), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 49), ('arca', a.t(T, 0), 48), ('arca', a.t(Q, 0), 75), ('pauk', end, 46),
                        ('rl', end, 34)):
         a.cc(part, t, 'prog', v)
@@ -2617,7 +2617,7 @@ def song_p():
     # tweede lijn is goed, derde lijn kapt ook te snel af, dus 1 en 3 zijn iets te kort [...] en dan is het laatste stuk ook net iets te kort voordat
     # die terug gaat". Klank weer die van de intro (charango, bombo met rand, Emerald-kick en -snare; toms weg).
     # Ronde 11-12, nieuwe clips (neurie_kaal.py), "percussie klopt zo": elke lijn is precies 8 tellen, zes tellen galop en vier achtsten; drie lijnen
-    # ("alleen de 3e lijn moet dus helemaal af zijn voordat je terug gaat"). In tellen vanaf P: lijnen op 0, 8 en 16, terugweg 24-35.
+    # ("alleen de 3e lijn moet dus helemaal af zijn voordat je terug gaat"). In tellen vanaf P: lijnen op 0, 8 en 16, terugweg 24-31.
     TOM = 4                                                     # sc55_tom klinkt 4 halve tonen lager dan zijn toets (climax)
 
     def galop(van, tot):
@@ -2645,11 +2645,12 @@ def song_p():
             b.hits('bombo', P, 39, [(k, 120)], 1.8)
             b.hits('drum', P, SNARE, [(k, 104 + 4 * q)])
     crash(P)
-    # terugweg: B en C rollend, D, een adem, dan E die een hele maat blijft liggen terwijl snare en pauk versnellen, het thema in; geen fluiten, geen gitaar
-    for h, d, nm, terts in ((96, 8, 'B3', 'D4'), (104, 8, 'C4', 'E4'), (112, 6, 'D4', 'F#4'), (120, 24, 'E4', 'G4')):
+    # terugweg: B en C rollend, D, dan E, het thema in; geen fluiten, geen gitaar. Ronde 14 (Jordi: "bij 45 sec [...] daar blijft die net iets te lang
+    # halen, en die afsluitende drums mogen daarom overlappen en iets eerder inzetten"): E twee tellen in plaats van zes, versnelling al onder de D
+    for h, d, nm, terts in ((96, 8, 'B3', 'D4'), (104, 8, 'C4', 'E4'), (112, 6, 'D4', 'F#4'), (120, 8, 'E4', 'G4')):
         v = 108 + (h - 96) // 2
-        for part, nt, vv in (('str', p(nm), v), ('str2', p(nm) + 12, v - 6), ('arca', p(nm), v), ('koor', p(terts), v - 8), ('bass', p(nm) - 24, v)):
-            b.n(part, P, h, d * 0.95, nt, vv)
+        for part, nt, vv in (('str', p(nm), v), ('str2', p(nm) + 12, v - 6), ('arca', p(terts if h == 120 else nm), v), ('koor', p(terts), v - 8), ('bass', p(nm) - 24, v)):
+            b.n(part, P, h, d * (0.8 if h == 112 else 0.95), nt, vv)
         if h < 112:
             for k in range(8):
                 b.n('pauk', P, h + k, 0.7, p(nm) - 24, 88 + h - 96 + 2 * k)
@@ -2658,10 +2659,10 @@ def song_p():
             b.n('pauk', P, h, 3, p(nm) - 24, 118)
             b.hits('drum', P, CRASH, [(h, 90)], 3)
             b.hits('bombo', P, 39, [(h, 120)], 1.8)
-    for q, k in enumerate((128, 132, 134, 136, 137, 138, 139, 140, 140.5, 141, 141.5, 142, 142.5, 143, 143.5)):
-        b.hits('drum', P, SNARE, [(k, 76 + 3 * q)], 0.45 if k >= 140 else 0.8)
-        if k % 1 == 0:
-            b.n('pauk', P, k, 0.8, p('E2') if k % 4 == 0 else p('B1'), 88 + 2 * q)
+    for q, k in enumerate((112, 116, 118, 120, 121, 122, 123, 124, 124.5, 125, 125.5, 126, 126.5, 127, 127.5)):
+        b.hits('drum', P, SNARE, [(k, 76 + 3 * q)], 0.45 if k >= 124 else 0.8)
+        if k % 1 == 0 and k not in (112, 120):          # daar slaat de pauk al met het akkoord mee
+            b.n('pauk', P, k, 0.8, (p('D2') if k % 4 == 0 else p('A1')) if k < 120 else p('E2') if k % 4 == 0 else p('B1'), 88 + 2 * q)
     # K: het hele geneuriede thema, na een korte stilte, zo sterk mogelijk; strijkers samen op de melodie
     R2 = ['E4:4 G4:2 A4:2 B4:4 A4:2 G4:2', 'E5:16', 'E5:6 D5:6 A4:4', 'F#4:16']
     b.mel(K, R1 + R2 + R3 + R4, ('str', 0, 127, 0), ('str2', 0, 118, 0))

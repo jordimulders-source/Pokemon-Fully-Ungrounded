@@ -9,7 +9,7 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |
-| Eigen titelscherm en game-intro | "kunnen we ook vast aan werken, plus game intro" | schetsen ronde 1 (22 dec): titelscherm A-D en hoofdmenu 1-2, `interface/titel_r1/`; wacht op Jordi; daarna de game-intro |
+| Eigen titelscherm en game-intro | "kunnen we ook vast aan werken, plus game intro" | titelscherm in de ROM (22 dec): de berg door de dag heen, Mamallpa verschijnt soms (`src/title_screen.c`, `interface/titelscherm/`); hoofdmenu 1 of 2 nog te kiezen (`interface/titel_r1/`); opening: "verzin maar iets leuks, en laat daar ook een kleine rol voor de realm trio in" |
 
 Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloeien, mist/zonnestralen/wolkenschaduwen, bewegende wereld, één groot moment per gebied, cutscenes met grote beelden, portretten, eigen Pokédex/tas/teamscherm.
 

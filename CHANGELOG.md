@@ -8284,3 +8284,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1815] - Realm Trio-thema: versie P ronde 6 (22 dec)
 - Song 650: percussiestuk is nu de percussie uit de goedgekeurde intro (charango-galop, bombo), met een eigen einde per regel; climax met de melodie op strijkers en trompet voorop, op hetzelfde ritme. Previews `fu_trio_p6_*`. Wacht op Jordi.
 - `tools/grounded/stemmeting.py`: meet of een melodie boven de begeleiding uitkomt.
+
+### [v.0.0.1816] - Titelscherm: de berg van Mamallpa (22 dec)
+- Nieuw titelscherm (`src/title_screen.c`, art `tools/grounded/titelscherm.py`). Jordi: "de berg en dan dat het langzaam verandert van tijd en dan soms mamallpa die langzaam verschijnt, haar ogen opent, een paar seconden starat en weer een berg wordt", "dat de lucht wel bweegt, zodat het geen still image is", "maar dat je echt naar een omgeving kijkt".
+- Nacht, ochtend, dag en avond lopen in ruim een minuut in elkaar over; sterren en wolken trekken voorbij, de camera deint licht mee, wind door de cantuta's en blaadjes overdag, vuurvliegjes 's nachts, de zon komt achter de top op en gaat er weer onder. Na 12 tot 27 seconden verschijnt Mamallpa voor het eerst (daarna na 25 tot 45 seconden), op elk uur van de dag.
+- Nieuwe letters FULLY UNGROUNDED en Press Start in het gewone lettertype; de copyrightregel onderin is weg (staat al op het copyrightscherm). Het rode "SEL New Game"-label staat uit (`QUICKSTART_HUD`); Select start nog steeds meteen een nieuw spel.
+- Beeld: `docs/concept/interface/titelscherm/`. Opnemen: `tools/grounded/maptools/titelvideo.py`. Hoofdmenu 1 of 2: nog te kiezen.

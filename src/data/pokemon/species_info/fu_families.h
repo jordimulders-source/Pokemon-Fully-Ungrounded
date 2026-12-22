@@ -3426,35 +3426,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CAPYBARREL] = // "Capybarrel"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 55,
+        .baseDefense   = 75,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 55,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_STURDY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Capybarrel"),
         .cryId = CRY_CAPYBARREL,
         .natDexNum = NATIONAL_DEX_CAPYBARREL,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Barrel"),
+        .height = 7,
+        .weight = 450,
         .description = COMPOUND_STRING(
             "The barrel hinders more than it helps,\n"
             "so it stands still or rolls downhill.\n"
             "All it wants is a peaceful life."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Capybarrel,
@@ -3478,6 +3478,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Capybarrel)
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CAPYKART, CONDITIONS({IF_KNOWS_MOVE, MOVE_ROLLOUT})}),
         .levelUpLearnset = sCapybarrelLevelUpLearnset,
         .teachableLearnset = sCapybarrelTeachableLearnset,
         .eggMoveLearnset = sCapybarrelEggMoveLearnset,
@@ -3485,29 +3486,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CAPYKART] = // "Capykart"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 85,
+        .baseAttack    = 105,
+        .baseDefense   = 85,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 90,
         .expYield = 161,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_FULL_THROTTLE, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FULL_THROTTLE, ABILITY_OWN_TEMPO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Capykart"),
         .cryId = CRY_CAPYKART,
         .natDexNum = NATIONAL_DEX_CAPYKART,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Kart"),
+        .height = 15,
+        .weight = 950,
         .description = COMPOUND_STRING(
             "It gnawed its barrel into a kart. It\n"
             "races across the entire map, hoping for\n"
@@ -3528,7 +3529,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Capykart,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 0,
+        .backPicYOffset = 8,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Capykart,
         .shinyPalette = gMonShinyPalette_Capykart,
@@ -5640,21 +5641,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_BRINE_BATTERY, ABILITY_SHED_SKIN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Silicobra"),
         .cryId = CRY_SILICOBRA,
         .natDexNum = NATIONAL_DEX_SILICOBRA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Salt Snake"),
+        .height = 22,
+        .weight = 100,
+        .description = COMPOUND_STRING(
+            "It made the dry salt flats a part of its\n"
+            "own body. The brine it stores conducts\n"
+            "electricity, while its dry salt crust\n"
+            "keeps the charge inside."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
         .frontPic = gMonFrontPic_SilicobraRegional,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
         .frontPicYOffset = 12,
@@ -5676,6 +5679,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(SilicobraRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_SALTICONDA}),
         .levelUpLearnset = sSilicobraRegionalLevelUpLearnset,
         .teachableLearnset = sSilicobraRegionalTeachableLearnset,
         .eggMoveLearnset = sSilicobraRegionalEggMoveLearnset,
@@ -5683,12 +5687,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SALTICONDA] = // "Salticonda"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 110,
+        .baseAttack    = 75,
+        .baseDefense   = 135,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_GROUND, TYPE_ELECTRIC),
         .catchRate = 120,
         .expYield = 179,
@@ -5698,21 +5702,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_BRINE_BATTERY, ABILITY_SHED_SKIN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Salticonda"),
         .cryId = CRY_SALTICONDA,
         .natDexNum = NATIONAL_DEX_SALTICONDA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Salt Cone"),
+        .height = 38,
+        .weight = 900,
+        .description = COMPOUND_STRING(
+            "It stayed coiled for so long that its\n"
+            "body fused into one block. It charges\n"
+            "its salt with electricity to hover just\n"
+            "above the ground."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 610,
+        .trainerOffset = 17,
         .frontPic = gMonFrontPic_Salticonda,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,

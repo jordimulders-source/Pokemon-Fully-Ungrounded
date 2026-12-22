@@ -46,6 +46,7 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **Abilities:** 44 van 57 houden er minstens een; maar 9 houden precies dezelfde set.
 - **Level-up moves:** gemiddeld 72% van de set zit ook bij het origineel (38-100%).
 - **Meestal anders:** gewicht (47/57). Wisselend: lengte (22/57 anders), categorie (18/53 anders), EV (11/53 anders).
+- **Pokédex:** altijd een eigen tekst. Vaak vertelt die waardoor de vorm anders werd (leefgebied, klimaat, eten: Diglett-Alola, Wooper-Paldea, Weezing-Galar), maar minstens zo vaak alleen gedrag van de vorm zelf. Bijna nooit een letterlijke vergelijking met het origineel.
 - **Nieuwe evolutie naast een bestaande** (Perrserker, Runerigus, Clodsire, Sneasler): zelfde stattotaal als de gewone evolutie, met een eigen verdeling. Zonder tegenhanger (Obstagoon, Sirfetch'd, Mr. Rime, Cursola, Overqwil): 507-520.
 
 ## Trainer parties (`src/data/trainers.party`)
@@ -78,3 +79,4 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **`IF_SPECIES_IN_PARTY` met de eigen soort (21 dec):** de expansion telde de evoluerende Pokémon zelf mee; opgelost in `src/pokemon.c` (pointervergelijking), getest met Errorlog. Bij een nieuwe teamvoorwaarde altijd nagaan of hij zichzelf meetelt (`IF_TYPE_IN_PARTY` doet dat nog wel).
 - **TM's van eigen soorten (21 dec):** `make_teachables.py` gaf eigen TM's (Updraft, Disco Inferno, Pollen Haze, ...) automatisch op type of verwante moves, ook buiten de goedgekeurde lijst om. Sinds 21 dec krijgt een eigen soort met een `tm`-lijst in `fu_data.json` precies die lijst (plus Mimic/Return uit de algemene lijst); extra TM = daar toevoegen. Tutor-moves uit de eigen learnset komen er wel vanzelf bij.
 - **Learnset van een bestaande soort uit de juiste lijst (22 dec):** de game gebruikt GEN_LATEST = `gen_9.h`; `gen_1.h` t/m `gen_8.h` staan er ook maar tellen niet (Volugo's eerste learnset volgde een oudere Emolga-lijst).
+- **Lore is geen spriteopdracht (Jordi, 22 dec: "Nee sprite niet veranderen. Het is pokemon lore."):** Pokédex-lore verwerken in tekst, moves en abilities; stel geen aanpassing van sprite, hoogte of schaduw voor omdat de lore dat zegt.

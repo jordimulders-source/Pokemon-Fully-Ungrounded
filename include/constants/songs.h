@@ -566,6 +566,9 @@
 #define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)
 #define SE_FU_CONCERTO_2               628 // Fully Ungrounded: Concerto (Krickestro), deel 2 (tools/grounded/fu_concerto.py)
 #define SE_FU_CONCERTO_3               629 // Fully Ungrounded: Concerto (Krickestro), deel 3 (tools/grounded/fu_concerto.py)
+#define MUS_FU_VS_TRIO_A             630 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging A: goedgekeurde intro + riff/antwoord, E-mineur (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_B             631 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging B: tinku in 12/8, A-mineur (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_C             632 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging C: zwaar en breed, D-mineur (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

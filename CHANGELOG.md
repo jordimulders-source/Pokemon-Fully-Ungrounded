@@ -7410,3 +7410,41 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Ja" (op maten, learnset, TM's en Triple Kick).
 - 1,7 m / 62,0 kg. Learnset: bij de evolutie Batucada · 1 Batucada, Teeter Dance, Triple Kick, Tackle, Feint, Helping Hand, Focus Energy, Fake Out · 4 Quick Attack · 8 Gyro Ball · 12 Detect · 16 Rapid Spin · 20 Triple Kick · 21 Wide Guard, Quick Guard · 24 Sucker Punch · 28 Agility · 32 Dig · 36 Close Combat · 40 Counter · 44 Endeavor · 48 Encore · 52 Drill Run · 56 Swords Dance · 60 Uproar · 64 Victory Dance.
 - Hitmontop leert Triple Kick nu ook op lv 20. 33 TM's en tutormoves (`POKEMON.md` → Hitmongroove). Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1623] - Silicobra-lijn: Brine Battery, stats Salticonda, evolutie
+- Jordi: "Akkoord", "Ja brine spray niet nodig" (overal A).
+- Nieuwe ability **Brine Battery** (`ABILITY_BRINE_BATTERY`, "Ice and Water charge it."): Ice- en Water-moves doen niets, genezen 1/4 HP en laden hem op, zodat zijn volgende Electric-aanval dubbel doet (ook bij volle HP). De AI kent hem. Test: `test/battle/grounded/fu_brine_battery.c`.
+- Silicobra (regional) en Salticonda: Brine Battery / Shed Skin, evolutie lv 32, Salt Snake / Salt Cone, 2,2 m / 10,0 kg en 3,8 m / 90,0 kg; Salticonda 110/75/135/70/95/25 (HP/Atk/Def/SpA/SpD/Spe, 510). Geen signature move. In de game en de battle sim.
+- Voorstellen Pokédex, learnsets, TM's en egg moves in `POKEMON.md` → Silicobra-lijn (open).
+
+### [v.0.0.1624] - Capykart: snelle stats en rug iets lager
+- Jordi: "De rug sprite mag ietsje lager, snelle versie akkoord". Stats 85/105/85/40/70/115 (HP/Atk/Def/SpA/SpD/Spe, 500); rug in het gevecht 4 px lager.
+- Voorstel learnset, TM's en egg moves staat in `POKEMON.md` → Capybarrel-lijn, wacht op Jordi.
+
+### [v.0.0.1625] - Silicobra-lijn: lore
+- Lore van Jordi voor Silicobra (regional) en Salticonda vastgelegd, met de technische aanvulling over pekel, zoutkorst en zweven; nieuwe Pokédex-voorstellen in `POKEMON.md` → Silicobra-lijn (open). Alleen documenten.
+
+### [v.0.0.1626] - Silicobra-lijn helemaal compleet: Pokédex, learnsets, TM's en egg moves
+- Jordi: "Nee sprite niet veranderen. Het is pokemon lore. [...] Magnet Rise en Salt Cure uitstekend".
+- Silicobra (regional): 1 Wrap · 1 Sand Attack · 5 Minimize · 8 Thunder Shock · 10 Brutal Swing · 15 Bulldoze · 18 Spark · 20 Headbutt · 25 Glare · 28 Salt Cure · 30 Dig · 35 Zing Zap · 38 Recover · 41 Mirror Coat · 45 Coil · 50 Earthquake.
+- Salticonda (0 = bij de evolutie): 0 Body Press · 0 Magnet Rise · 1 Body Press · 1 Magnet Rise · 1 Iron Defense · 1 Block · 1 Wrap · 1 Sand Attack · 5 Minimize · 8 Thunder Shock · 10 Brutal Swing · 15 Bulldoze · 18 Spark · 20 Headbutt · 25 Glare · 28 Salt Cure · 30 Dig · 35 Zing Zap · 38 Recover · 41 Mirror Coat · 45 Coil · 50 Earthquake · 55 Wild Charge.
+- TM's volgens `POKEMON.md` → Silicobra-lijn; egg moves Mud-Slap, Belch, Poison Tail, Yawn. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1627] - Shuppetto: stats en evolutie
+- Jordi: "Doe toch maar de B stats, voor de rest prima".
+- In de ROM en de battle sim: 95/130/95/70/90/50 (HP/Atk/Def/SpA/SpD/Spe, 530), Puppeteer, Pokédex, 1,8 m / 40,0 kg; Banette evolueert op lv 42 met een Shuppet in het team (test `test/battle/grounded/fu_shuppetto_evolutie.c`).
+- Voorstel learnset en TM's in `POKEMON.md` → Shuppetto (open).
+
+### [v.0.0.1628] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
+- Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.
+
+### [v.0.0.1629] - Capybarrel-lijn helemaal compleet
+- Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
+- Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
+- Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1630] - Muziekstudie: lagen in de originele Gen 3-gevechtsnummers (22 dec)
+- Op verzoek van Jordi (geen nieuwe versies, eerst ontleden): `docs/concept/muziek/LAGEN_STUDIE.md`, tool `tools/grounded/lagen_studie.py`, aanvulling in `docs/lessen/MUZIEK_MELODIE.md`. Alleen documenten en tools.
+
+### [v.0.0.1631] - Abra-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Abra-lijn (open). Alleen documenten.

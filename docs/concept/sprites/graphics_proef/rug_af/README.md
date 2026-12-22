@@ -46,3 +46,4 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **21 dec (10):** Stellet nieuw met rechtgezette mond (HAND). Regicosmo: prompt met voeten in beeld. Vel `gevecht/22dec/vel5.png`. Open in de werkbank: Regicosmo.
 - **21 dec (11):** Regicosmo nieuw met voeten (zoom 1,17, uit HAND). Werkbank: alle 129 af. Alle ruggen af.
 - **21 dec (12):** Regiaqua: beeld van 21 dec 20:23 (af, vuisten binnen beeld) was gemist en is nu omgezet (zoom 0,96). Nieuw controlescript `gereedschap/rug_werkbank/controle.py`: werkbank → gemini → bouw → ROM, 0 fouten. Vel `gevecht/22dec/vel7.png`.
+- **22 dec:** Capykart 8 px lager in het gevecht (Jordi: "De rug sprite mag ietsje lager", na 4 en 8 px naast elkaar: "8px akkoord"): `"backPicYOffset": 8` in `fu_data.json`, het beeld zelf is niet geknipt.

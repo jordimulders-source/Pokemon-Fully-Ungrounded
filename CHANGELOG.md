@@ -8445,3 +8445,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1852] - Hoofdmenu met kaart, begin van de opening (22 dec)
 - **Hoofdmenu** (Jordi koos 2, "kaart is netter"): na A of Start op het titelscherm schuift een kaart met je avontuur in beeld: team, naam, tijd, badges, Pokédex en plaats. De kaart is Continue; eronder New Game en Options. De berg loopt gedimd door op hetzelfde uur van de dag. De team-iconen bewegen als de kaart gekozen is. Zonder save staat het logo op die plek. Omhoog/omlaag loopt rond, B gaat terug naar het titelscherm. Code: `src/fu_main_menu.c` en `TitleBackdrop_*` in `src/title_screen.c`; het oude menu is uit `src/main_menu.c`.
 - **Opening r5:** eerst het copyrightscherm, nu met jaartallen t/m 2027; dan laag in het gras een vallend blaadje met "Sick Blik productions presents", en vandaar gaat de camera langzaam omhoog naar de akkers met Palpaca, Cuyby en Zapacha (vier maten Altiplano erbij, 8,6 s). Art: `tools/grounded/opening_gras.py`; code: `Opening_GrassScene` in `src/data/fu_opening.h`.
+
+### [v.0.0.1853] - Toernooi met alle Pokémon in de game
+- 621 soorten en vormen, 1.925.100 gevechten. Top 5: Mamallpa (92,7%), Arceus, Dragapult, Singulord, Pumakay. Volledige ranglijst met sets: `docs/battle_sim/TOERNOOI_ALLES.md`; pagina: https://claude.ai/artifact/JgFPTKC1399b9nsYebQZHj
+- Nieuwe eindvormen winnen gemiddeld iets meer dan bestaande met dezelfde base stats (BST 480-519: 66% tegen 60%; 520-559: 69% tegen 64%). Geen balanswijzigingen gedaan.

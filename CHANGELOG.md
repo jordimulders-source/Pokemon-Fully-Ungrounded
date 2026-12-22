@@ -8047,3 +8047,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
 - Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
 - Nieuwe tool: `tools/grounded/dorp_studie.py`.
+
+### [v.0.0.1765] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
+- Jordi over ronde 14: "we komen steeds dichterbij"; de lage toon op 0:08 "speelt niet lekker samen met de ander", op 0:38 leken dingen weggevallen, en het slot mag "naar een climax toewerken net voor de restet".
+- Lage lijn op 0:08 van trompet naar hoorn; trombone, pauken, toms en bombo terug in de basriff, op vaste plekken; vier nieuwe maten climax op 0:59. Lus 56 s, 0 weggevallen noten.

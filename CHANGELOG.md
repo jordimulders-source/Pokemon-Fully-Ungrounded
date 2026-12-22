@@ -8435,3 +8435,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1849] - Battle! Gang versie 9: nieuwe climax
 - Jordi over versie 8: "de climax is geen climax, meer een dud, de laatste 2 lijnen zijn wederom herhaling, het bouwt op naar iets en dan een paar wimpy drums".
 - Nieuw nummer 655 `MUS_FU_VS_GANG_FINALE` (`fu_sfeer.py gang10`): climax met een eigen melodie van acht maten zonder herhaling, koor, pauken, de snelle golven uit de intro en een slotmaat waarin iedereen samen hamert. De rest is gelijk aan versie 7. Preview `fu_vs_gang_finale_v9.mp3`.
+
+### [v.0.0.1850] - Battle! Gang goedgekeurd en in de jukebox
+- Jordi over versie 9: "akkoord". Het nummer ligt vast (655 `MUS_FU_VS_GANG_FINALE`) en staat in de jukebox als "Battle! Gang", in plaats van de eerste versie (614).

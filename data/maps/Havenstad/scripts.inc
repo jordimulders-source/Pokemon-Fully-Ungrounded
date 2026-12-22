@@ -34,12 +34,29 @@ Havenstad_EventScript_Npc7::
 	msgbox Havenstad_Text_Npc7, MSGBOX_NPC
 	end
 
+Havenstad_EventScript_Geef::
+	lock
+	faceplayer
+	goto_if_set FLAG_SIELO_DUIKPAK, Havenstad_EventScript_GeefKlaar
+	msgbox Havenstad_Text_Geef, MSGBOX_DEFAULT
+	giveitem ITEM_HM_SURF
+	giveitem ITEM_HM_DIVE
+	setflag FLAG_SIELO_DUIKPAK
+Havenstad_EventScript_GeefKlaar:
+	msgbox Havenstad_Text_GeefKlaar, MSGBOX_DEFAULT
+	release
+	end
+
 Havenstad_EventScript_Sign1::
 	msgbox Havenstad_Text_Sign1, MSGBOX_SIGN
 	end
 
 Havenstad_EventScript_Sign2::
 	msgbox Havenstad_Text_Sign2, MSGBOX_SIGN
+	end
+
+Havenstad_EventScript_Sign3::
+	msgbox Havenstad_Text_Sign3, MSGBOX_SIGN
 	end
 
 Havenstad_Text_Locked:
@@ -80,6 +97,18 @@ Havenstad_Text_Npc6:
 Havenstad_Text_Npc7:
 	.string "WINGULL: Pyuuu!$"
 
+Havenstad_Text_Geef:
+	.string "The sea south of here goes all the\n"
+	.string "way to STRANDSTAD. No bridge, no\l"
+	.string "road.\p"
+	.string "I am too old for it. Take my gear.\n"
+	.string "It works, I think.$"
+
+Havenstad_Text_GeefKlaar:
+	.string "Step up to the water and go. Where\n"
+	.string "it is dark, you can go down.\p"
+	.string "Come back up where the light is.$"
+
 Havenstad_Text_Sign1:
 	.string "HAVENSTAD\n"
 	.string "West: KUSTPAD$"
@@ -87,4 +116,8 @@ Havenstad_Text_Sign1:
 Havenstad_Text_Sign2:
 	.string "HAVENSTAD\n"
 	.string "East: WATERVALROUTE$"
+
+Havenstad_Text_Sign3:
+	.string "HAVENSTAD\n"
+	.string "South: ZEEROUTE$"
 

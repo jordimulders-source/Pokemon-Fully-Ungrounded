@@ -100,6 +100,7 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_0[] =
     { COMPOUND_STRING("Gletsjergrot"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GLETSJERGROT },
     { COMPOUND_STRING("Kustpad"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KUSTPAD },
     { COMPOUND_STRING("Havenstad"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD },
+    { COMPOUND_STRING("Havenstad2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2 },
     { COMPOUND_STRING("Watervalroute"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WATERVALROUTE },
     { COMPOUND_STRING("Waterval"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WATERVAL },
     { COMPOUND_STRING("Krimpwereld"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KRIMPWERELD },
@@ -115,6 +116,8 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_0[] =
     { COMPOUND_STRING("Wolken"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOLKEN },
     { COMPOUND_STRING("Ruinestad"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUINESTAD },
     { COMPOUND_STRING("Inkapad"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_INKAPAD },
+    { COMPOUND_STRING("Inkapad2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_INKAPAD2 },
+    { COMPOUND_STRING("Inkapad3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_INKAPAD3 },
     { COMPOUND_STRING("VerlatenRuines"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_VERLATEN_RUINES },
     { COMPOUND_STRING("League"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_LEAGUE },
     { COMPOUND_STRING("Psychictempel"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_PSYCHICTEMPEL },
@@ -127,14 +130,21 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_0[] =
     { COMPOUND_STRING("Tafelberg"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_TAFELBERG },
     { COMPOUND_STRING("Rivierroute"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RIVIERROUTE },
     { COMPOUND_STRING("Verdronkenwoud"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_VERDRONKENWOUD },
-    { COMPOUND_STRING("Diepejungle"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DIEPEJUNGLE },
-    { COMPOUND_STRING("Jungleafdaling"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING },
-    { COMPOUND_STRING("Woestijndorp_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOESTIJNDORP_POKEMON_CENTER_1F },
     { NULL }
 };
 
 static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
 {
+    { COMPOUND_STRING("Diepejungle"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DIEPEJUNGLE },
+    { COMPOUND_STRING("Jungleafdaling"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING },
+    { COMPOUND_STRING("Jungleafdaling2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING2 },
+    { COMPOUND_STRING("Jungleafdaling3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING3 },
+    { COMPOUND_STRING("Jungleafdaling4"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING4 },
+    { COMPOUND_STRING("Zwammenrijk"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZWAMMENRIJK },
+    { COMPOUND_STRING("Zeeroute"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZEEROUTE },
+    { COMPOUND_STRING("Onderwater"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ONDERWATER },
+    { COMPOUND_STRING("Ruimte"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUIMTE },
+    { COMPOUND_STRING("Woestijndorp_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOESTIJNDORP_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Woestijndorp_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOESTIJNDORP_MART },
     { COMPOUND_STRING("Havenstad_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Havenstad_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_MART },
@@ -176,15 +186,21 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloHuizen_0[] =
     { COMPOUND_STRING("Havenstad_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE1 },
     { COMPOUND_STRING("Havenstad_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE2 },
     { COMPOUND_STRING("Havenstad_House3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE3 },
-    { COMPOUND_STRING("Havenstad_House4"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE4 },
-    { COMPOUND_STRING("Havenstad_House5"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE5 },
-    { COMPOUND_STRING("Havenstad_House6"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE6 },
-    { COMPOUND_STRING("Havenstad_House7"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE7 },
-    { COMPOUND_STRING("Havenstad_House8"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE8 },
-    { COMPOUND_STRING("Havenstad_House9"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE9 },
-    { COMPOUND_STRING("Havenstad_House10"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE10 },
-    { COMPOUND_STRING("Havenstad_House11"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE11 },
-    { COMPOUND_STRING("Havenstad_House12"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD_HOUSE12 },
+    { COMPOUND_STRING("Havenstad2_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE1 },
+    { COMPOUND_STRING("Havenstad2_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE2 },
+    { COMPOUND_STRING("Havenstad2_House3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE3 },
+    { COMPOUND_STRING("Havenstad2_House4"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE4 },
+    { COMPOUND_STRING("Havenstad2_House5"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE5 },
+    { COMPOUND_STRING("Havenstad2_House6"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE6 },
+    { COMPOUND_STRING("Havenstad2_House7"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE7 },
+    { COMPOUND_STRING("Havenstad2_House8"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE8 },
+    { COMPOUND_STRING("Havenstad2_House9"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE9 },
+    { COMPOUND_STRING("Havenstad2_House10"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE10 },
+    { COMPOUND_STRING("Havenstad2_House11"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE11 },
+    { COMPOUND_STRING("Havenstad2_House12"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE12 },
+    { COMPOUND_STRING("Havenstad2_House13"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE13 },
+    { COMPOUND_STRING("Havenstad2_House14"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE14 },
+    { COMPOUND_STRING("Havenstad2_House15"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HAVENSTAD2_HOUSE15 },
     { COMPOUND_STRING("Strandstad_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_STRANDSTAD_HOUSE1 },
     { COMPOUND_STRING("Strandstad_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_STRANDSTAD_HOUSE2 },
     { COMPOUND_STRING("Strandstad_House3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_STRANDSTAD_HOUSE3 },
@@ -196,17 +212,17 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloHuizen_0[] =
     { COMPOUND_STRING("Glitchcity_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GLITCHCITY_HOUSE1 },
     { COMPOUND_STRING("Glitchcity_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GLITCHCITY_HOUSE2 },
     { COMPOUND_STRING("Glitchcity_House3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GLITCHCITY_HOUSE3 },
+    { NULL }
+};
+
+static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloHuizen_1[] =
+{
     { COMPOUND_STRING("Glitchcity_House4"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GLITCHCITY_HOUSE4 },
     { COMPOUND_STRING("Schroothoop_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SCHROOTHOOP_HOUSE1 },
     { COMPOUND_STRING("Schroothoop_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SCHROOTHOOP_HOUSE2 },
     { COMPOUND_STRING("Hoogmeer_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HOOGMEER_HOUSE1 },
     { COMPOUND_STRING("Hoogmeer_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HOOGMEER_HOUSE2 },
     { COMPOUND_STRING("Hoogmeer_House3"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HOOGMEER_HOUSE3 },
-    { NULL }
-};
-
-static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloHuizen_1[] =
-{
     { COMPOUND_STRING("Hoogmeer_House4"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_HOOGMEER_HOUSE4 },
     { COMPOUND_STRING("Ruinestad_House1"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUINESTAD_HOUSE1 },
     { COMPOUND_STRING("Ruinestad_House2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUINESTAD_HOUSE2 },

@@ -25,6 +25,11 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }
 
+static bool32 HasHMForFieldMove(enum FieldMove fieldMove)
+{
+    return CheckBagHasItem(gFieldMoveInfo[fieldMove].arg + ITEM_HM01, 1);
+}
+
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
 {
     [CANT_UNLOCK] =
@@ -41,6 +46,11 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
     {
         .isUnlockedFunc = HasBadgeForFieldMove,
         .lockedMessage = gText_CantUseUntilNewBadge,
+    },
+    [HM_UNLOCK] =
+    {
+        .isUnlockedFunc = HasHMForFieldMove,
+        .lockedMessage = gText_EmptyString2,
     },
 };
 
@@ -87,10 +97,11 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_SURF] =
     {
         .fieldMoveFunc = SetUpFieldMove_Surf,
-        .unlockType = BADGE_UNLOCK,
+        .unlockType = HM_UNLOCK,
         .moveID = MOVE_SURF,
         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
-        .arg = FLAG_TO_BADGE(FLAG_BADGE05_GET),
+        .arg = ITEM_HM_SURF - ITEM_HM01,
+        .hideIfLocked = TRUE,
     },
 
     [FIELD_MOVE_FLY] =
@@ -105,10 +116,11 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_DIVE] =
     {
         .fieldMoveFunc = SetUpFieldMove_Dive,
-        .unlockType = BADGE_UNLOCK,
+        .unlockType = HM_UNLOCK,
         .moveID = MOVE_DIVE,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-        .arg = FLAG_TO_BADGE(FLAG_BADGE07_GET),
+        .arg = ITEM_HM_DIVE - ITEM_HM01,
+        .hideIfLocked = TRUE,
     },
 
     [FIELD_MOVE_WATERFALL] =

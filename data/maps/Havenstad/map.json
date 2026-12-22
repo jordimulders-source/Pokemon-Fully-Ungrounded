@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 27,
-      "y": 44,
+      "x": 13,
+      "y": 16,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
-      "x": 58,
-      "y": 15,
-      "elevation": 5,
+      "x": 87,
+      "y": 18,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -43,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
-      "x": 63,
-      "y": 46,
+      "x": 49,
+      "y": 24,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -56,9 +56,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 21,
+      "x": 65,
       "y": 15,
-      "elevation": 5,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -69,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 46,
-      "y": 33,
+      "x": 32,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -82,7 +82,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 15,
+      "x": 18,
       "y": 32,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -95,9 +95,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(WINGULL)",
-      "x": 40,
-      "y": 17,
-      "elevation": 5,
+      "x": 62,
+      "y": 33,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -107,10 +107,23 @@
       "flag": "0"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 60,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Havenstad_EventScript_Geef",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 61,
-      "y": 9,
-      "elevation": 5,
+      "x": 16,
+      "y": 35,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -118,133 +131,125 @@
       "trainer_sight_or_berry_tree_id": "ITEM_NUGGET",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_HAVENSTAD_NUGGET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 61,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_DIVE_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_HAVENSTAD_DIVE_BALL"
     }
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 34,
+      "x": 0,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "3"
     },
     {
-      "x": 8,
-      "y": 35,
+      "x": 0,
+      "y": 15,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "3"
     },
     {
-      "x": 69,
-      "y": 34,
+      "x": 91,
+      "y": 15,
       "elevation": 0,
       "dest_map": "MAP_WATERVALROUTE",
       "dest_warp_id": "1"
     },
     {
-      "x": 69,
-      "y": 35,
+      "x": 91,
+      "y": 16,
       "elevation": 0,
       "dest_map": "MAP_WATERVALROUTE",
       "dest_warp_id": "1"
-    },
-    {
-      "x": 17,
-      "y": 46,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE1",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 65,
-      "y": 44,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE2",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 12,
-      "y": 43,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE3",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 45,
-      "y": 43,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE4",
-      "dest_warp_id": "0"
     },
     {
       "x": 60,
-      "y": 43,
+      "y": 38,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE5",
+      "dest_map": "MAP_ZEEROUTE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 61,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_ZEEROUTE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_HAVENSTAD2",
       "dest_warp_id": "0"
     },
     {
-      "x": 12,
-      "y": 31,
+      "x": 31,
+      "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE6",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_HAVENSTAD2",
+      "dest_warp_id": "1"
     },
     {
-      "x": 17,
-      "y": 31,
+      "x": 60,
+      "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE7",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_HAVENSTAD2",
+      "dest_warp_id": "2"
     },
     {
-      "x": 32,
-      "y": 31,
+      "x": 61,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_HAVENSTAD2",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 38,
+      "y": 17,
       "elevation": 0,
       "dest_map": "MAP_HAVENSTAD_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
       "x": 48,
-      "y": 31,
+      "y": 17,
       "elevation": 0,
       "dest_map": "MAP_HAVENSTAD_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 61,
-      "y": 31,
+      "x": 22,
+      "y": 14,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE8",
+      "dest_map": "MAP_HAVENSTAD_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 28,
-      "y": 14,
+      "x": 8,
+      "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE9",
+      "dest_map": "MAP_HAVENSTAD_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 34,
-      "y": 14,
+      "x": 14,
+      "y": 12,
       "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE10",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 46,
-      "y": 14,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE11",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 52,
-      "y": 14,
-      "elevation": 0,
-      "dest_map": "MAP_HAVENSTAD_HOUSE12",
+      "dest_map": "MAP_HAVENSTAD_HOUSE3",
       "dest_warp_id": "0"
     }
   ],
@@ -252,27 +257,35 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 29,
-      "y": 43,
+      "x": 71,
+      "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Havenstad_EventScript_Locked"
     },
     {
       "type": "sign",
-      "x": 13,
-      "y": 33,
+      "x": 3,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Havenstad_EventScript_Sign1"
     },
     {
       "type": "sign",
-      "x": 65,
-      "y": 33,
+      "x": 89,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Havenstad_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 59,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Havenstad_EventScript_Sign3"
     }
   ]
 }

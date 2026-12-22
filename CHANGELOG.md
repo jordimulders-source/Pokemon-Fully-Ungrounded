@@ -7808,3 +7808,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1716] - Vier afgekeurde Sielo-nummers uit de ROM
 - Jordi: "Haal die vier ook helemaal uit de ROM". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn weg (MIDI's, constanten, songtabel en de code in `fu_themes.py`). Songnummers 613–616 zijn vrij; de andere nummers houden hun nummer. De gedeelde instrumenten blijven.
+
+### [v.0.0.1717] - Pokédex in de nieuwe stijl, met stats-tabblad
+- Jordi: "pokedex 1, uiteindelijk ook area, cry etc etc", "Base stats tabblad zeker in pokedex", "Knowledge is power".
+- **Lijst:** grote sprite met nummer en types links, zeven rijen met icoon en balletje rechts. Links/rechts = een pagina, Start = naar het einde of het begin, Select = zoeken. Omhoog/omlaag vasthouden scrolt steeds sneller; de grote sprite laadt pas als je stilstaat.
+- **Pagina per Pokémon** met tabbladen Info, Stats, Area, Cry, Size en Colors.
+- **Stats:** zes balken, totaal, abilities en de evoluties met icoon en methode (ook "Lv35 day" / "Lv35 night"). Ook zichtbaar als je de soort alleen gezien hebt; een evolutie die je nog niet zag is een "?".
+- Area, Cry, Size, Colors en de pagina na het vangen in dezelfde stijl. Het zoekscherm heeft alleen nieuwe kleuren, de indeling is nog de oude.
+- **Bug opgelost (bestond al):** bij soorten zonder kleurvarianten kon Colors "???" tonen voor een gewone, gevangen Pokémon.
+- Code: `src/fu_pokedex.c`, haakjes in `src/pokedex.c` (`FU_POKEDEX`). `FuPx` in `src/fu_ui.c` tekent nu per tegelrij en is veel sneller. Beeld: `docs/concept/interface/menus_r1/pokedex_in_de_game.png`.

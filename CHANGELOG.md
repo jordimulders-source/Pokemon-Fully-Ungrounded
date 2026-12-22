@@ -7964,3 +7964,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1746] - Realm Trio-thema: versie I, logische akkoorden (22 dec)
 - Jordi over H: "Nee ik vind het gek klinken. 1e lijn is telkens goed en dan gaat het een onlogische kant op. Instrumentatie is wel prima, dus het is nu de akkoorden. Het is te willekeurig".
 - Song 639 `MUS_FU_VS_TRIO_I` (`trio_theme.py i`): lijn 1 en instrumentatie gelijk; lijn 2-4 Am D, G C, Am Bm-D, alles in E-mineur. 0 overlopen, piek 115/127; nog 18 slagwerk-/begeleidingsnoten die wegvallen. Preview `fu_vs_trio_nieuw_i.mp3`. Wacht op Jordi.
+
+### [v.0.0.1747] - Huacasa overworld r7: naar Jordi's foto
+- Grasterrassen in een bocht, ruw stapelwerk en dakloze huisjes, recht van voren en van bovenaf gezien (`docs/concept/sprites/tempel/overworld/r7/`). Alleen beelden, niets in de ROM.

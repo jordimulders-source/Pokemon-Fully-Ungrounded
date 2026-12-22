@@ -142,6 +142,7 @@ static void Task_Keccles(u8); // Project Grounded
 
 static void Task_ClassIntro(u8); // Project Grounded (src/data/class_intros.h)
 static void Task_Mamallpa(u8); // Fully Ungrounded (src/data/mamallpa_intro.h)
+static void Task_RealmIntro(u8); // Realm Trio (src/data/realm_intro.h)
 static void Task_Groudon(u8);
 static void Task_Rayquaza(u8);
 static void Task_ShredSplit(u8);
@@ -424,6 +425,9 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_KECCLES] = Task_Keccles, // Project Grounded
     [B_TRANSITION_CLASS_INTRO] = Task_ClassIntro, // Project Grounded (src/data/class_intros.h)
     [B_TRANSITION_MAMALLPA] = Task_Mamallpa, // Fully Ungrounded (src/data/mamallpa_intro.h)
+    [B_TRANSITION_KUNTURAY] = Task_RealmIntro,
+    [B_TRANSITION_PUMAKAY] = Task_RealmIntro,
+    [B_TRANSITION_YAKURAY] = Task_RealmIntro,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -1053,7 +1057,7 @@ static bool8 Transition_StartIntro(struct Task *task)
     // freeing up sprite slots for the transition
     gWeatherPtr->noShadows = TRUE;
     CpuCopy32(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
-    if (sTasks_Intro[task->tTransitionId] != NULL && task->tTransitionId != B_TRANSITION_MAMALLPA) // Mamallpa: geen flitsen vooraf
+    if (sTasks_Intro[task->tTransitionId] != NULL && (task->tTransitionId < B_TRANSITION_MAMALLPA || task->tTransitionId > B_TRANSITION_YAKURAY)) // Mamallpa en het Realm Trio: geen flitsen vooraf
     {
         CreateTask(sTasks_Intro[task->tTransitionId], 4);
         task->tState++;
@@ -1094,7 +1098,6 @@ static bool8 Transition_WaitForMain(struct Task *task)
     return FALSE;
 }
 
-#undef tTransitionId
 #undef tTransitionDone
 
 static void Task_Intro(u8 taskId)
@@ -5315,4 +5318,5 @@ static void Task_Keccles(u8 taskId)
 
 // Fully Ungrounded: Mamallpa
 #include "data/mamallpa_intro.h"
+#include "data/realm_intro.h"
 #include "data/class_intros2_b.h"

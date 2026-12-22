@@ -7691,3 +7691,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1689] - Petrify: ontbrekende sectieregel, `make check` linkt weer
 - `data/battle_anim_scripts_fu_petrify.s` miste `.section script_data`; de testbuild brak daardoor bij het linken. Animatie ongewijzigd.
+
+### [v.0.0.1690] - Realm Trio helemaal compleet
+- Jordi: "Akkoord" op de animaties (Sunfall, Reclaim, Undertow), learnsets en TM's van Kunturay, Pumakay en Yakuray. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1691] - Gevechtsintro's voor Kunturay, Pumakay en Yakuray (r1)
+- Jordi: "Bouw nu een gevechtsintro voor alle 3". Drie eigen intro's van 6 seconden op hun thema (`MUS_FU_VS_TRIO_D`): `B_TRANSITION_KUNTURAY`, `B_TRANSITION_PUMAKAY`, `B_TRANSITION_YAKURAY`, automatisch bij `BattleSetup_StartLegendaryBattle`. In de game en de battle sim-build.
+- Kunturay komt boven de wolken uit de zon en duikt brandend; bij Pumakay groeit een kale mijn terug tot bos; bij Yakuray loopt de kaart onder water en gaat de poort van de onderwereld open.
+- Code `src/data/realm_intro.h`, art `tools/grounded/realm_intro.py`, video's in `docs/concept/intros/<naam>/r1/`. Wacht op Jordi.

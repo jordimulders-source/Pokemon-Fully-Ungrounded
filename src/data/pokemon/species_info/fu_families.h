@@ -3426,35 +3426,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CAPYBARREL] = // "Capybarrel"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 55,
+        .baseDefense   = 75,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 55,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_STURDY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Capybarrel"),
         .cryId = CRY_CAPYBARREL,
         .natDexNum = NATIONAL_DEX_CAPYBARREL,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Barrel"),
+        .height = 7,
+        .weight = 450,
         .description = COMPOUND_STRING(
             "The barrel hinders more than it helps,\n"
             "so it stands still or rolls downhill.\n"
             "All it wants is a peaceful life."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Capybarrel,
@@ -3478,6 +3478,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Capybarrel)
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_CAPYKART, CONDITIONS({IF_KNOWS_MOVE, MOVE_ROLLOUT})}),
         .levelUpLearnset = sCapybarrelLevelUpLearnset,
         .teachableLearnset = sCapybarrelTeachableLearnset,
         .eggMoveLearnset = sCapybarrelEggMoveLearnset,
@@ -3495,19 +3496,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 90,
         .expYield = 161,
         .evYield_Speed = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_FULL_THROTTLE, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FULL_THROTTLE, ABILITY_OWN_TEMPO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Capykart"),
         .cryId = CRY_CAPYKART,
         .natDexNum = NATIONAL_DEX_CAPYKART,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Kart"),
+        .height = 15,
+        .weight = 950,
         .description = COMPOUND_STRING(
             "It gnawed its barrel into a kart. It\n"
             "races across the entire map, hoping for\n"
@@ -3528,7 +3529,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Capykart,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 4,
+        .backPicYOffset = 8,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Capykart,
         .shinyPalette = gMonShinyPalette_Capykart,

@@ -7423,3 +7423,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1625] - Silicobra-lijn: lore
 - Lore van Jordi voor Silicobra (regional) en Salticonda vastgelegd, met de technische aanvulling over pekel, zoutkorst en zweven; nieuwe Pokédex-voorstellen in `POKEMON.md` → Silicobra-lijn (open). Alleen documenten.
+
+### [v.0.0.1626] - Capybarrel-lijn helemaal compleet
+- Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
+- Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
+- Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.

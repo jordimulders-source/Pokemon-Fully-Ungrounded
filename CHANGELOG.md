@@ -8360,5 +8360,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw nummer 654 `MUS_FU_VS_GANG_DRUMS` (`fu_sfeer.py gang9`): alleen de climax (0:49-1:06) is anders: timbales die de melodie beantwoorden, maten waarin alleen de beat overblijft, roffels naar de volgende klap. Preview `fu_vs_gang_drums_v8.mp3`.
 - `recpcm.py` meldt nu ook op welke seconde en aan welke kant (L/R) de hardste pieken zitten.
 
-### [v.0.0.1830] - Trainers van Sielo: Hiker, prompts ronde 1
+### [v.0.0.1830] - Protagonist: Gemini-sprites werken in de game (proef)
+- Jordi: "voordat we iets over de sprites designs zeggen, kan je iets met de sprites op technisch vlak?" V1 De Koffer en M2 De Jetlag (front en rug) omgezet naar 64×64 met 15 kleuren (`docs/concept/sprites/protagonist/omzet.py`) en in een echt gevecht getest (`r2/in_gevecht.png`). Alleen een proef; Brendan en May staan nog gewoon in de ROM.
+
+### [v.0.0.1831] - Trainers van Sielo: Hiker, prompts ronde 1
 - Jordi wil de trainerklassen aanpassen aan Sielo, te beginnen met de Hiker: magerder, actiever, Andes-poncho, getinte huid. Bijlagen en Gemini-prompts (front en overworld) in `docs/concept/sprites/trainers_sielo/`. Nog niets in de ROM.

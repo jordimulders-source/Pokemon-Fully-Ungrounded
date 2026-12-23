@@ -141,7 +141,6 @@ static void Task_RouteWave(u8); // Project Grounded
 static void Task_RouteBubbles(u8); // Project Grounded
 static void Task_Keccles(u8); // Project Grounded
 
-static void Task_ClassIntro(u8); // Project Grounded (src/data/class_intros.h)
 static void Task_Mamallpa(u8); // Fully Ungrounded (src/data/mamallpa_intro.h)
 static void Task_RealmIntro(u8); // Realm Trio (src/data/realm_intro.h)
 static void Task_LaBanda(u8); // de gang La Banda (src/data/labanda_intro.h)
@@ -425,7 +424,6 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_ROUTE_WAVE] = Task_RouteWave, // Project Grounded
     [B_TRANSITION_ROUTE_BUBBLES] = Task_RouteBubbles, // Project Grounded
     [B_TRANSITION_KECCLES] = Task_Keccles, // Project Grounded
-    [B_TRANSITION_CLASS_INTRO] = Task_ClassIntro, // Project Grounded (src/data/class_intros.h)
     [B_TRANSITION_MAMALLPA] = Task_Mamallpa, // Fully Ungrounded (src/data/mamallpa_intro.h)
     [B_TRANSITION_KUNTURAY] = Task_RealmIntro,
     [B_TRANSITION_PUMAKAY] = Task_RealmIntro,
@@ -5313,15 +5311,13 @@ static void Task_Keccles(u8 taskId)
     RouteTransition_Run(taskId, &sRT_Keccles);
 }
 
-// Project Grounded: gedeelde hulpjes voor de klasse-intro's
+// Gedeelde hulpjes voor de intro's hieronder
 #include "data/intro_lib.h"
 
 // Project Grounded: trainerklasse-intro's (met de gedeelde runner)
-#include "data/class_intros.h"
 
 // Fully Ungrounded: Mamallpa
 #include "data/mamallpa_intro.h"
 #include "data/realm_intro.h"
 #include "data/labanda_intro.h"
 #include "data/fu_opening.h"
-#include "data/class_intros2_b.h"

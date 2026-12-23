@@ -1,6 +1,5 @@
-// Project Grounded: gedeelde hulpjes voor de klasse-intro's (src/data/class_intros*.h): kleurmenging en de tijd sinds
-// de start van de transitie. Wordt onderaan src/battle_transition.c ingevoegd. Al het andere (GI_/LI_/LI2_-hulpjes van de
-// gymleider- en legendary-intro's) is in Fully Ungrounded met die intro's verdwenen.
+// Gedeelde hulpjes voor de intro's (Mamallpa, Realm Trio, La Banda, opening): kleurmenging en de tijd sinds de start
+// van de transitie. Wordt onderaan src/battle_transition.c ingevoegd.
 
 #include "graphics.h"
 #include "trainer_pokemon_sprites.h"

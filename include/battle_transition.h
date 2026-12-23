@@ -64,7 +64,6 @@ enum BattleTransition
     B_TRANSITION_ROUTE_WAVE, // Project Grounded: zee/surfen, golf van rechts naar links
     B_TRANSITION_ROUTE_BUBBLES, // Project Grounded: onder water, luchtbellen
     B_TRANSITION_KECCLES, // Project Grounded: Keccles, lab vol schoolborden, de camouflage golft weg
-    B_TRANSITION_CLASS_INTRO, // Project Grounded (class_intros.h): lichte intro per trainerklasse
     B_TRANSITION_MAMALLPA, // Fully Ungrounded: Mamallpa (src/data/mamallpa_intro.h)
     B_TRANSITION_KUNTURAY, // Realm Trio, src/data/realm_intro.h
     B_TRANSITION_PUMAKAY,
@@ -90,6 +89,5 @@ enum BattleTransitionGroup
     B_TRANSITION_GROUP_E_READER,
 };
 
-bool32 ClassIntro_HasIntro(u32 trainerClass); // Project Grounded (src/data/class_intros.h)
 
 #endif // GUARD_BATTLE_TRANSITION_H

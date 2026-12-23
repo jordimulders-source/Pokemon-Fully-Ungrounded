@@ -8850,3 +8850,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1964] - Soundtrack: eerst theorie, dan componeren
 - Jordi wil "echt all in gaan met deze soundtrack" en eerst de muziektheorie begrijpen. Werkwijze in `docs/concept/MUZIEK.md`.
+
+### [v.0.0.1965] - Studie: leitmotifs in Pokémon
+- Theoriegesprek met Jordi vastgelegd in `docs/concept/muziek/LEITMOTIF_STUDIE.md`: waar de openingsscène van FR/LG terugkomt (o.a. Indigo Plateau, champion, Frontier Brain, Suicune) en welke theorie besproken is.

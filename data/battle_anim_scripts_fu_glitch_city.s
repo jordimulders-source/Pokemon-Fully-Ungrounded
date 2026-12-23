@@ -44,8 +44,8 @@ gBattleAnimMove_GlitchCity::
 	stopsound
 	createvisualtask AnimTask_FuGCTear, 2, 2, 1
 	delay 6
-	createvisualtask AnimTask_FuGCTypeTable, 2, 2, 14, 36, 34
-	delay 84
+	createvisualtask AnimTask_FuGCTypeTable, 2, 1, 14, 36, 34
+	delay 79
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 3, 0, 8, 1
 	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 3, 0, 8, 1
 	delay 40

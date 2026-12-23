@@ -8540,3 +8540,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1875] - Titelthema met een Zuid-Amerikaanse tint
 - Nieuw nummer `MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`): het Pokémon-thema van het titelscherm, noot voor noot hetzelfde, met drie begeleidende klanken vervangen: piano → charango, harp → nylongitaar, fluit → quena. Trompetten, hoorns, strijkers, bas en slagwerk zijn ongewijzigd (Jordi: "alleen een lichte tint ervan vervangen, het moet echt duidelijk de pokemon theme blijven").
 - Speelt op het titelscherm en staat in de jukebox ("Title Screen"); het origineel blijft als "Title (Emerald)". Wacht op Jordi's oordeel.
+
+### [v.0.0.1876] - Glitch City: alle 19 types in de typetabel
+- De animatie van Glitch City toonde 12 van de 19 types; Normal, Ice, Poison, Ground, Flying, Bug en Rock ontbraken (Jordi). Nu staan ze er alle 19 in (5 + 5 + 5 + 4), met de echte kleuren van de type-iconen (`tools/grounded/glitch_types.py`).
+- De blokjes verschijnen sneller, zodat het omklappen ook in de opening helemaal te zien blijft.

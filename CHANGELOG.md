@@ -8760,3 +8760,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1939] - Protagonisten: voet van de sombrero
 - Jordi: "Een na laatste loop sprite van sombrero is de voet niet perfect waar die naar links loopt". In dat frame de benen en voeten opnieuw volgens de Bug Catcher: geen gat meer tussen de benen, geen losse turquoise pixel aan de achterste voet (`ow/m2_overworld_r5.png`, vergelijking `ow/sombrero_voet.png`). Nog niet in de ROM.
+
+### [v.0.0.1940] - Kaartgenerator: gras gerepareerd
+- `spel.py` liep vast op de gletsjer: de nieuwe opzet (`proef7.py`) zette het gras uit in de biomentabel die de oude plekken ook gebruiken. De nieuwe opzet heeft nu een eigen kopie (`landschap.py`).
+- Gecontroleerd: alle plekken opnieuw getekend en de wereld opnieuw gegenereerd, geen enkel verschil met de kaarten in de ROM.
+
+### [v.0.0.1941] - Kabouter: front ronde 1 omgezet
+- Gemini-model van Jordi 1:1 overgenomen op 64x64 met 15 kleuren, drie versies (`docs/concept/sprites/trainers_sielo/kabouter/r1/vel.png`). Wacht op Jordi, nog niet in de ROM.

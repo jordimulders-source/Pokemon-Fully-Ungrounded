@@ -109,6 +109,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 
 ### Eigen kaarten speelbaar maken (proto5, 22 dec)
 - **Volgorde:** `tools/concept/kaarten/spel.py` (tekenen + compileren) → `tools/grounded/maptools/sielo_wereld.py` (in de game) → `looptest.py` (zelf lopen, warps controleren). Teksten, trainers en items alleen in `sielo_inhoud.py`; `data/maps/` van deze kaarten wordt overschreven.
+- **Hele wereld opnieuw tekenen als controle (23 dec):** draai `spel.py <map> <plek>` per plek met `xargs -P4` (±1,5 minuut in totaal), daarna `sielo_wereld.py <map>`; zonder inhoudelijke wijziging moet `git diff` leeg zijn. `landschap.py` heeft een eigen kopie van `BIO`: `proef7.py` paste de gedeelde tabel aan (gras uit), waardoor de oude plek gletsjer vastliep.
 - **Naadloos aan elkaar = samen compileren:** stapel de kaarten op één canvas (`groep()`), dan delen ze tegels, paletten én metatiles. De grens is dan meestal 1024 metatiles, niet de tegels; los strooiwerk (stenen, gras over een oever) kost de meeste.
 - **Hoogtes aan beide kanten van een naadloze rand gelijk houden** (`hoger=1` tilt een hele kaart een niveau op), anders loop je tegen een onzichtbare muur.
 - **Marge van 8 cellen rond elke kaart**, gevuld met bomen of rotsen; pijl-warps op de oude rand. Effen randen rechtdoor trekken, niet per 32 pixels herhalen (geeft strepen).

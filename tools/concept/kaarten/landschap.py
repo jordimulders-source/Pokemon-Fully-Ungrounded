@@ -5,6 +5,8 @@ Een gebied (dict): m=(breed,hoog)  buiten='mist'|'zee'|'lucht'|'sterren'|'diep'|
  z=[(vlek)] water; stroom=[(x,breed,y0,y1)] rivier met watervallen; o=[(functie,x,y,(b,d))]; h=[(gebouw,x,y)]; rand=[(x0,x1,y)] sprongrand (alleen omlaag)
  it=[(x,y)] items; wandh=rijen wand naar buiten; na=functie(k). Beelden: proef7.py"""
 from bouwer import *
+BIO={k:dict(v) for k,v in BIO.items()}                       # eigen kopie: proef7.py past biomen aan, de oude plekken (bouwer.plek) houden de hunne
+def steen_(b): R=BIO[b]['ro']; return [kei(R,0,32,32),kei(R,1,32,32)]
 import heapq
 MIST=hx('ffffff','e8f0f8','d0e0f0','b0c8e0','90a8d0'); STERR=hx('f8f8ff','a8a0f0','382870','201848','100828'); DIEPZ=hx('a8f0f0','58c0d8','3888b8','285890','183060')
 BUITEN={'mist':MIST,'zee':WV,'lucht':LUCHTB,'sterren':STERR,'diep':DIEPZ}

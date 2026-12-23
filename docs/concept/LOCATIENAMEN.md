@@ -27,7 +27,10 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 
 In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
 
-**Naam zonder plek:** **Rocoto Road** (Jordi, 23 dec: "Ik zou iets Rocoto Road willen noemen"). *Rocoto* = scherpe rode peper uit de Andes. Voorstel Claude: de Laguneroute (Zoutvlakte → Rode lagune); wacht op Jordi.
+**Namen van Jordi zonder plek (23 dec):**
+- **Cape Quechua** ("Cape Quechua zou ook een toffe naam zijn trouwens"). Kanttekening Claude: Quechua is een volk en een taal, uit de Andes en niet van de kust; alternatief Cape Cocha (*qucha* = meer of zee in het Quechua). Wacht op Jordi.
+- **Rio de Saudade** ("En Rio de Saudade"). *Saudade* = Portugees voor weemoed, heimwee. Voorstel Claude: de Strandstad (gym 6, inspiratie Rio de Janeiro). Wacht op Jordi.
+- **Rocoto Road** (Jordi, 23 dec: "Ik zou iets Rocoto Road willen noemen"). *Rocoto* = scherpe rode peper uit de Andes. Voorstel Claude: de Laguneroute (Zoutvlakte → Rode lagune); wacht op Jordi.
 
 ## Routes die nog een naam nodig hebben (voorstellen Claude, 23 dec, wachten op Jordi)
 | Werktitel | Suggesties |

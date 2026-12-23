@@ -42,7 +42,9 @@ for k in Q:                                                   # wissels tussen d
     for u,(a,b) in Q[k].get('naar',{}).items(): VER[k,u]=(a,b)
 def nr(k): return KAART[k][1] if k in KAART else k.upper()
 PIC={}; KAMERS=[('HOUSE1',0),('SMALL',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
-scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm['startstad']='LA CALTURA'
+scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm.update(  # namen in de game: docs/concept/LOCATIENAMEN.md (de werktitels blijven in de codenamen en MAPSEC's)
+    startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
+    **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
 def niveaus(l,lo,hi,vis=False):
     m=(lo+hi+1)//2; return [(s,*((lo,m) if i<4 and not vis else (m,hi))) for i,s in enumerate(l.split())]
 for k,q in REGIO.items():
@@ -71,10 +73,10 @@ for k,q in REGIO.items():
         for i,(g,doel,x,y) in enumerate(q['dive']): s+=f'\tgoto_if_lt VAR_TEMP_0, {g}, {naam}_OnDive{i}\n' if i<len(q['dive'])-1 else f'\tgoto {naam}_OnDive{i}\n'; e+=f'\n{naam}_OnDive{i}:\n\tsetdivewarp MAP_{doel.upper()}, {x}, {y}\n\tend\n'
         I['script']=s+e+'\n'
     if 'bordnaar' in Z:
-        I['borden']=[f"{q['scherm']}|{dict(W='West',O='East',N='North',Z='South')[Z['richt'][u]]}: {scherm[VER[k,u][0]]}" for u in Z['bordnaar']]
+        I['borden']=[f"{scherm[k]}|{dict(W='West',O='East',N='North',Z='South')[Z['richt'][u]]}: {scherm[VER[k,u][0]]}" for u in Z['bordnaar']]
     elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
-            x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{q['scherm']}|{r_}: {scherm[VER[k,u][0]]}")
+            x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
     if 'w' in q: WILD[k]=dict(land=niveaus(q['w'],*q['lv']),kans=q.get('kans',16),**(dict(vis=niveaus(q['vis'],*q['lv'],True)) if 'vis' in q else {}))
     if 'surf' in q: WILD.setdefault(k,{})['surf']=niveaus(q['surf'],*q['lv'])
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)

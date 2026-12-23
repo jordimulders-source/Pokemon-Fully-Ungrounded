@@ -12,4 +12,19 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 - **Routes krijgen ook een naam, geen nummer** (Jordi, 23 dec: "Ik wil routes ook namen gaan geven en niet route 301 oid").
 - No-go's voor locatienamen (voorstel Claude, nog niet bevestigd): echte plaatsnamen; een kaal woordenboekwoord; een grap die alleen met uitleg werkt; lang of lastig uit te spreken; volken, geloof, politiek, drugs of schuttingtaal; lijkt te veel op een Pokémon, move of bestaande plaats; overal dezelfde truc (niet elke stad "La ...").
 - **Vorm van routenamen** (Jordi, 23 dec): "Ik zou het een beetje zoals de alternatieve route namen in kalos willen doen". In Kalos: Frans woord + Engels wegwoord (Parterre Way, Versant Road, Rivière Walk, Menhir Trail, Muraille Coast).
-- Voorstellen Claude in die vorm (Spaans woord + Engels wegwoord, max. 16 tekens), wachten op Jordi: Hoogvlakte = Altiplano Trail; Bergroute = Nevado Pass; Jungle-afdaling = Bajada Trail / Selva Descent; Meerroute = Orilla Walk; Spoorroute = Riel Road; Rivierroute = Corriente Walk; Strandroute = Marea Coast. Eerdere samentrekkingen (Altipaso, Paso Nevón, Bajungla, Lagovía) vervallen als routevorm.
+- **Niet alleen Spaans** (Jordi, 23 dec, "Ja" op de zeven routenamen): "en dan dus niet exclusief Spaans, maar waar het goed past wel".
+
+## Routes
+| Naam | Werktitel | Betekenis |
+|---|---|---|
+| **Altiplano Trail** | Hoogvlakte | hoogvlakte van de Andes |
+| **Nevado Pass** | Bergroute | *nevado* = besneeuwd, besneeuwde bergtop |
+| **Bajada Path** | Jungle-afdaling | *bajada* = afdaling |
+| **Orilla Walk** | Meerroute | *orilla* = oever |
+| **Riel Road** | Spoorroute | *riel* = rails |
+| **Corriente Walk** | Rivierroute | *corriente* = stroming |
+| **Marea Coast** | Strandroute | *marea* = getij |
+
+In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
+
+**Naam zonder plek:** **Rocoto Road** (Jordi, 23 dec: "Ik zou iets Rocoto Road willen noemen"). *Rocoto* = scherpe rode peper uit de Andes. Voorstel Claude: de Laguneroute (Zoutvlakte → Rode lagune); wacht op Jordi.

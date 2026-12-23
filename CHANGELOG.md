@@ -8811,3 +8811,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1953] - Startstad heet La Caltura
 - Eerste locatienaam (Jordi: "La Caltura is wel vet ja"): *cultura* + *altura*. Staat in `docs/concept/LOCATIENAMEN.md` en in de game op de regiokaart, in de naambalk (`MAPSEC_START_TOWN`) en op de wegwijzers van de Meerroute en de Hoge pas. Zonder City of Town erachter (Jordi: "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben").
+
+### [v.0.0.1954] - Zeven routes met een naam
+- Jordi: "Ik wil routes ook namen gaan geven en niet route 301 oid", "een beetje zoals de alternatieve route namen in kalos", "niet exclusief Spaans, maar waar het goed past wel". Werknamen: Altiplano Trail (Hoogvlakte), Nevado Pass (Bergroute), Bajada Path (Jungle-afdaling), Orilla Walk (Meerroute), Riel Road (Spoorroute), Corriente Walk (Rivierroute), Marea Coast (Strandroute).
+- Op de regiokaart, in de naambalk en op de borden. Lijst: `docs/concept/LOCATIENAMEN.md`.

@@ -81,7 +81,7 @@ Hoogmeer_Text_AmparoPost:
 
 Hoogmeer_Text_Sign1:
 	.string "HOOG MEER\n"
-	.string "South: MEERROUTE$"
+	.string "South: ORILLA WALK$"
 
 Hoogmeer_Text_Sign2:
 	.string "HOOG MEER\n"

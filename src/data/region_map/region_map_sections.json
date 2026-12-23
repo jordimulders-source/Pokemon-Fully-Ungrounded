@@ -1649,7 +1649,7 @@
     },
     {
       "id": "MAPSEC_JUNGLE_AFDALING",
-      "name": "JUNGLE-AFDALING"
+      "name": "BAJADA PATH"
     },
     {
       "id": "MAPSEC_RUIMTE",
@@ -1657,7 +1657,7 @@
     },
     {
       "id": "MAPSEC_STRANDROUTE",
-      "name": "STRANDROUTE"
+      "name": "MAREA COAST"
     },
     {
       "id": "MAPSEC_STRANDSTAD",
@@ -1689,7 +1689,7 @@
     },
     {
       "id": "MAPSEC_RIVIERROUTE",
-      "name": "RIVIERROUTE",
+      "name": "CORRIENTE WALK",
       "x": 16,
       "y": 2,
       "width": 1,
@@ -1713,7 +1713,7 @@
     },
     {
       "id": "MAPSEC_SPOORROUTE",
-      "name": "SPOORROUTE",
+      "name": "RIEL ROAD",
       "x": 0,
       "y": 10,
       "width": 1,
@@ -1745,7 +1745,7 @@
     },
     {
       "id": "MAPSEC_MEERROUTE",
-      "name": "MEERROUTE",
+      "name": "ORILLA WALK",
       "x": 24,
       "y": 10,
       "width": 1,
@@ -1857,7 +1857,7 @@
     },
     {
       "id": "MAPSEC_HOOGVLAKTE",
-      "name": "HOOGVLAKTE"
+      "name": "ALTIPLANO TRAIL"
     },
     {
       "id": "MAPSEC_ZOUTVLAKTE",
@@ -1873,7 +1873,7 @@
     },
     {
       "id": "MAPSEC_BERGROUTE",
-      "name": "BERGROUTE"
+      "name": "NEVADO PASS"
     },
     {
       "id": "MAPSEC_ZEEROUTE",

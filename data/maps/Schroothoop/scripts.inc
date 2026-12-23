@@ -64,7 +64,7 @@ Schroothoop_Text_EladioPost:
 
 Schroothoop_Text_Sign1:
 	.string "SCHROOTHOOP\n"
-	.string "North: SPOORROUTE$"
+	.string "North: RIEL ROAD$"
 
 Schroothoop_Text_Sign2:
 	.string "SCHROOTHOOP\n"

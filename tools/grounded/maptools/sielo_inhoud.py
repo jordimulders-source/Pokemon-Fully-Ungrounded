@@ -174,7 +174,7 @@ INHOUD=dict(
    ('picnicker',21,30,'Picnicker','Ines','Female','Female',[('CUYBY',5)],"You stepped on my picnic! Nearly!","There goes lunch.","It was only cheese. I will live."),
    ('camper',34,17,'Camper','Mateo','Male','Male',[('KISKIDDO',5),('NICKIT',6)],"I live up here now! It has been two days!","I miss my bed.","The tunnel over there comes out at the salt flat. It is dark, so I have only heard about it.")],
   items=['POTION','POKE_BALL','REPEL','ORAN_BERRY'],
-  borden=["HOOGVLAKTE|West: the salt flat East: the city","The salt flat is just ahead. Bring something for your eyes."]),
+  borden=["ALTIPLANO TRAIL|West: the salt flat East: the city","The salt flat is just ahead. Bring something for your eyes."]),
  zoutvlakte=dict(
   uit=dict(oost=('HOOGVLAKTE','west'),west=('LAGUNEROUTE','oost'),tunnel=('SPOORTUNNEL','oost')),
   deur={(24,15):'ZOUTVLAKTE_POKEMON_CENTER_1F',(32,15):'ZOUTVLAKTE_MART',(27,30):"dicht:The door is locked. A note says: GYM closed for now. Please do not lick the building.",

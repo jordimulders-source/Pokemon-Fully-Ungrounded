@@ -8859,3 +8859,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1967] - Eigen nummers en salsapiano ontleed
 - Analyse van Realm Trio, Altiplano, Mamallpa en Keccles en de voorbeelden van Jordi (Dry Bones Burnout, El Gran Varon, Vigilante) in `docs/concept/muziek/THEORIE.md`.
+
+### [v.0.0.1968] - Dry Bones Burnout ontleed
+- Hoofdnummer en mariachideel (bladmuziek van Jordi) ontleed in `docs/concept/muziek/THEORIE.md`, met de les hoe we naar een voorbeeldnummer verwijzen.

@@ -24,6 +24,12 @@ Doel (Jordi): "ik wil alles volledig begrijpen voordat we weloverwogen keuzes ga
 - **El Gran Varon (Willie Colon):** plechtige intro in kwinten zonder terts, dan een dalende bas onder hetzelfde akkoord (Bb A G F), dan pas salsa.
 - **Vigilante (Willie Colon), Jordi: "een prog rock nummer van 10 min [...] met allerlei solos":** herhalende vloer met wisselende solisten; geen bladmuziek.
 
+## Dry Bones Burnout, hoofdnummer en mariachi (23 dec, bladmuziek van Jordi: "ik vind dit echt ge-ni-aal")
+- Riff (maat 33/52) heeft het ritme van de pianolinkerhand uit de intermission min een aanslag (0 3 5 7 8 10 van 12) en gebruikt zes naast elkaar liggende tonen (C t/m F) rond D.
+- Thema begint op de tritonus (G# boven D) en glijdt naar A; in maat 44-46 zakt een middenstem D C# C terwijl de bas blijft; jazzdeel met dalende kwinten G C F, E A D.
+- Mariachi (maat 60-66): melodie in tertsen en triolen, akkoorden rond F-groot; de bas houdt het ritme van het thema (0 3 5 6 8 10). Les: genre mag wisselen zolang een laag gelijk blijft.
+- **Verwijzen naar een nummer (Jordi):** "puur vigilante noemen [is] niet voldoende voor de techniek". Vraag dus welk onderdeel hij bedoelt: wat blijft, wat verandert, waar valt het ritme, komt het thuis, welk moment.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

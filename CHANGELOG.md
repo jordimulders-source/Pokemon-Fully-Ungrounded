@@ -8771,3 +8771,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1942] - Protagonisten: gele muts loopt
 - Sombrero met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m2_overworld.png`).
 - Gele muts (stilstaand C, zonder koffer): zes nieuwe loopframes op de pasjes van Wally, naast Brendan en Wally in `ow/gele_muts_loop.gif`. Wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.1943] - Oude trainerintro's eruit
+- Alle klasse-intro's uit Ungrounded zijn weg (Fisherman met zijn vangsten, Hiker, Collector enz.). Gewone trainers krijgen de standaardovergang, naar plek en levelverschil (surfend en onder water de golf of de bellen).
+- Blijven: La Banda, Mamallpa, het Realm Trio, de Regi's en Keccles.
+- Scheelt 131 KB ROM.

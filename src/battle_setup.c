@@ -921,11 +921,6 @@ enum BattleTransition GetTrainerBattleTransition(void)
         || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
         return B_TRANSITION_AQUA;
 
-    // Project Grounded: lichte intro per trainerklasse (gewone trainers; wie hierboven een eigen transitie of mugshot
-    // heeft, is al weg). Gaat vóór de route-transitie: de klasse zegt meer over het gevecht dan de plek.
-    if (ClassIntro_HasIntro(trainerClass))
-        return B_TRANSITION_CLASS_INTRO;
-
     // Project Grounded: onder water of surfend
     if (GetGroundedRouteTransition() >= 0)
         return GetGroundedRouteTransition();

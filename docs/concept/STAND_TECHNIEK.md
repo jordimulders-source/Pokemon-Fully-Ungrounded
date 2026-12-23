@@ -34,7 +34,7 @@ Stap 3, deel 1: Spacetime, Yoshi's Island en Ultra Space zijn eruit. Het bouwt (
   - Legendaries vallen terug op vanilla: `BattleSetup_StartLegendaryBattle` kent alleen nog Groudon/Kyogre/Rayquaza
     (hun vanilla-transities), Deoxys, Mew/Jirachi, Mewtwo en de beasts (vanilla-muziek); de rest Blur +
     `MUS_RG_VS_LEGEND`. Regi's: vanilla Regirock/Regice/Registeel, overige Grid Squares.
-  - Blijft: klasse-intro's (`src/data/class_intros*.h`, hulpjes in `intro_lib.h`), Keccles (film + `film.py`,
+  - Klasse-intro's zijn er sinds 23 dec ook uit (Jordi: "De oude npc trainer intros mogen eruit"). Blijft: `intro_lib.h` (gebruikt door de Sielo-intro's), Keccles (film + `film.py`,
     `film_art.py`, `film_delta.py`, `keccles_transition.py`), zee-/onderwatertransitie (`route_transitions.py`), de
     vanilla-transities, en `graphics/grounded/yoshis_island/{boo,shyguy}_intro` (bronsprites).
   - Ook weg: bouwscripts van Spacetime/Yoshi's Island/Ultra Space/Glimwood/Chargestone/Coronet/Hall of Origin/

@@ -94,6 +94,9 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 - Testen: `python3 tools/grounded/maptools/testrom.py` (zie `docs/lessen/TESTEN.md`); testkaart `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
 - Afronden: `make -j4` slaagt (bij alleen documenten mag dit over) → changelogsectie → Stand van zaken bijwerken (kort) → commit, merge naar `main` en push. Geen ROM tenzij gevraagd.
 
+## Kaartenwerkbank
+- https://claude.ai/artifact/TwYXL5jtZb8tauAjmyat4o: alle kaarten bekijken, rondlopen, notities prikken en zelf aanpassen (Jordi). Zegt hij "verwerk de kaarten": volg `tools/concept/kaarten/werkbank/README.md`. Na elke wijziging aan kaarten de werkbank verversen, maar eerst zijn openstaande aanpassingen verwerken.
+
 ## Dialogen (Dialoogstudio)
 - Jordi's Dialoogstudio: https://claude.ai/artifact/LP3qyGyvhaj6p5GS32Gjxz. Werkwijze ('verwerk de dialogen', import/export): `docs/lessen/NAASLAG.md` (onderaan). Na de Hoenn-opruiming verwijst hij naar verdwenen labels; niet automatisch bijwerken.
 

@@ -8791,3 +8791,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Blonde man en blonde vrouw: ogen zonder wit, zoals sombrero en gele muts (Jordi: "Let op consistentie in ogen"), loopframes op de pasjes van de School Kid en May.
 - Rugzak, vissershoedje en alien omgezet uit de nieuwe Gemini-modellen, nu op Emerald-lengte, met loopframes. Alien in A (vierkante witte ring) en B (breder oog). Vel: `docs/concept/sprites/protagonist/ow/ogen_alle.png`.
 - Nieuwe prompts voor vlechten (Lass) en baret (Rocket Grunt). Alles wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.1948] - Kaartenwerkbank
+- Jordi: "Kan je een mappen werkbank bouwen hier? Dan kan ik makkelijk feedback geven en misschien dingen aanpassen". Werkbank met alle 221 kaarten uit de repo: wereldkaart, notities op een plek, oordeel per kaart, stukken kaart stempelen, cellen open of dicht zetten, personages en items verplaatsen, en zelf rondlopen (deuren, trappen, gesprekken).
+- `tools/concept/kaarten/werkbank/`: `maak_data.py` (data), `handwerk.py` (aanpassingen in de game zetten en onthouden; `sielo_wereld.py` past ze na een herbouw opnieuw toe), werkwijze in de README. Aan de game zelf is niets veranderd.

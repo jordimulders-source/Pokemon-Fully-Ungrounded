@@ -317,3 +317,6 @@ for k,W in WILD.items():
     E_.append(e)
 wr('src/data/wild_encounters.json',json.dumps(j,indent=2,ensure_ascii=False)+'\n')
 print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershuis-warp',st)
+# ---- met de hand gemaakte aanpassingen uit de kaartenwerkbank blijven staan
+sys.path.insert(0,R+'tools/concept/kaarten/werkbank'); import handwerk
+for r in handwerk.alles(): print('LET OP (handwerk)',r)

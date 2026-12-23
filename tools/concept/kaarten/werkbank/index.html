@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaartenwerkbank Sielo</title>
+<meta name="claude:search" content="Werkbank voor de kaarten van de regio Sielo: een wereldkaart met alle plekken, waar je op een kaart notities prikt, tegels stempelt, cellen loopbaar maakt, personages verplaatst en zelf rondloopt. Donkerblauwe zee met gele verbindingslijnen en pixelkaarten; een soort map-editor in de browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--zee:#263c62;--diep:#17263f;--vak:#1e3050;--rand:#3d5786;--ink:#f3f6ff;--stil:#b3c3e2;--geel:#ffd65a;--ok:#5fd08a;--mis:#ff8a73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--diep);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden}
+h1,h2{font:600 26px/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0}
+h2{font-size:21px;margin:0 0 8px}
+header{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--rand)}
+header h1{flex:1 1 150px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--vak);border:1px solid var(--rand);border-radius:8px}
+button,select{min-height:44px;padding:0 12px;cursor:pointer;font-size:15px}
+button:hover{border-color:var(--geel)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--geel);border-color:var(--geel);color:#17263f;font-weight:600}
+:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+textarea{width:100%;min-height:96px;padding:10px;resize:vertical}
+input[type=search]{width:100%;min-height:44px;padding:0 12px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:0}
+#veld{position:relative;background:var(--zee);min-height:0;overflow:hidden}
+#doek{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#gereed{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px;overflow-x:auto}
+#gereed button{flex:none}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:20px}
+#lagen{position:absolute;left:10px;top:10px;max-width:250px;background:var(--diep);border:1px solid var(--rand);border-radius:8px}
+#lagen summary{padding:10px 14px;cursor:pointer;min-height:44px}
+#lagen label{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 14px;font-size:15px}
+#lagen input{width:20px;height:20px;accent-color:var(--geel)}
+#meld{position:absolute;left:50%;transform:translateX(-50%);bottom:74px;background:var(--diep);border:1px solid var(--geel);border-radius:8px;padding:8px 14px;max-width:90%;font-size:15px}
+#kruis{position:absolute;right:14px;bottom:76px;display:grid;grid-template-columns:repeat(3,54px);gap:4px}
+#kruis button{height:54px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#praat{position:absolute;left:50%;transform:translateX(-50%);bottom:74px;width:min(520px,94%);background:#f8f8f8;color:#2b2b38;border:4px solid #5a7bb5;border-radius:10px;padding:12px 16px;white-space:pre-line}
+aside{border-left:1px solid var(--rand);overflow-y:auto;padding:14px;display:grid;gap:18px;align-content:start}
+.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.stil{color:var(--stil);font-size:14px;margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li>button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px}
+li small{color:var(--stil);font-size:13px;flex:none;text-align:right}
+.not{border:1px solid var(--rand);border-radius:8px;padding:10px 12px;display:grid;gap:8px;background:var(--vak)}
+.not.k{border-color:var(--ok)}
+.not p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.not .a{border-top:1px solid var(--rand);padding-top:8px;color:var(--ok)}
+.tekst{white-space:pre-line;background:#f8f8f8;color:#2b2b38;border-radius:8px;padding:10px 12px;font-size:15px;margin:0}
+.rol{overflow:auto;max-height:340px;border:1px solid var(--rand);border-radius:8px;background:#000}
+canvas.px{image-rendering:pixelated;display:block}
+#stuk{max-width:100%;background:#000;border-radius:6px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 38dvh}aside{border-left:0;border-top:1px solid var(--rand)}h1{font-size:22px}header{padding:6px 10px;gap:6px}header h1{flex:1 1 40%;order:-1}#terug{order:-2}#stand{order:-1}header select{flex:1 0 55%}main.loop{grid-template-rows:minmax(0,1fr) 0}main.loop aside{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<button id="terug" hidden>Wereld</button>
+<h1 id="titel">Kaartenwerkbank Sielo</h1>
+<select id="oordeel" aria-label="Jouw oordeel over deze kaart" hidden><option value="">Nog geen oordeel</option><option value="goed">Goed zo</option><option value="anders">Aanpassen</option><option value="opnieuw">Opnieuw bouwen</option></select>
+<button id="terugdraai" aria-label="Ongedaan maken" title="Ongedaan maken" hidden disabled>↶</button><button id="opnieuw" aria-label="Opnieuw doen" title="Opnieuw doen" hidden disabled>↷</button>
+<span id="stand" class="stil" role="status">Laden…</span>
+</header>
+<main id="main">
+<div id="veld">
+<canvas id="doek" tabindex="0" aria-label="Kaart"></canvas>
+<details id="lagen" hidden><summary>Lagen</summary><div id="laaglijst"></div></details>
+<div id="zoom"><button id="in" aria-label="Inzoomen">+</button><button id="uit" aria-label="Uitzoomen">−</button><button id="pas" aria-label="Alles in beeld" title="Alles in beeld">▣</button></div>
+<div id="kruis" hidden><i></i><button data-d="1" aria-label="Omhoog">▲</button><i></i><button data-d="2" aria-label="Links">◀</button><button id="knopa" aria-label="Praten">A</button><button data-d="3" aria-label="Rechts">▶</button><i></i><button data-d="0" aria-label="Omlaag">▼</button><i></i></div>
+<div id="praat" hidden></div><div id="meld" role="status" hidden></div>
+<div id="gereed" role="toolbar" aria-label="Gereedschap" hidden></div>
+</div>
+<aside id="paneel"></aside>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),doek=$('doek'),cx=doek.getContext('2d'),wis=e=>{while(e.firstChild)e.firstChild.remove()};
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+let W,wereld,spr,bundel={},S=null,tool='kijk',cam={x:0,y:0,z:1},camW=null,db=null,klaar=false,vuil=false,stempel=null,sub='pak',lk='dicht',kies=null,concept=null,sel=null,zoekt='',oud=false;
+let noten=[],oordelen={},aanp={};
+const LAGEN=[['wissels','Uitgangen',1],['mensen','Personages en items',1],['noten','Notities',1],['raster','Raster',0],['dicht','Waar je niet kunt lopen',0],['hoogte','Hoogtes',0],['los','Onbereikbare plekken',0],['scherm','Schermmaat van de GBA',0]],L=Object.fromEntries(LAGEN.map(l=>[l[0],!!l[2]]));
+const TOOLS=[['kijk','Kijken'],['noot','Notitie'],['stempel','Stempel'],['loopb','Loopbaar'],['sleep','Verplaatsen'],['loop','Rondlopen']];
+const HK=['#fff','#4aa3ff','#8d6bff','#6fd36f','#b6d94c','#ffd23f','#ffa63d','#ff7a3d','#ff4d4d','#ff4da6'];
+const OK={goed:'#5fd08a',anders:'#ffd65a',opnieuw:'#ff8a73'},ON={goed:'goed',anders:'aanpassen',opnieuw:'opnieuw'};
+/* ---------- laden */
+const beeld=s=>new Promise((g,f)=>{const i=new Image;i.onload=()=>g(i);i.onerror=f;i.src=s});
+async function haal(b){return bundel[b]??=fetch(`d/${String(b).padStart(2,'0')}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete bundel[b];throw e})}
+async function open(naam,plek){
+  const m=W.kaarten[naam];if(!m)return;stand('Kaart laden…');
+  let d;try{d=await haal(m.b)}catch{stand('Kaart laden lukt niet. Probeer het nog eens.');return}
+  const k=d.k[naam],t=d.ts[k.ts];t.p??=await beeld('data:image/png;base64,'+t.plat);t.q??=await beeld('data:image/png;base64,'+t.boven);t.gg??=u8(t.g);
+  if(!S)camW={...cam};
+  const c=u8(k.c),v=new Uint16Array(c.length/2);for(let i=0;i<v.length;i++)v[i]=c[2*i]|c[2*i+1]<<8;
+  S={naam,k,t,W:k.W,H:k.H,orig:v,c:v.slice(),ob:k.ob.map(o=>({...o,ox:o.x,oy:o.y})),undo:[],redo:[],grond:mk(k.W*16,k.H*16),boven:mk(k.W*16,k.H*16),bin:k.bin,wacht:0};
+  if(naam!==kiesN){kies=null;concept=null}kiesN=naam;sel=null;stempel=stempel?.ts===m.b+'/'+k.ts?stempel:null;
+  laadAanp();teken();if(plek)Object.assign(cam,plek);else if(tool!=='loop')pasIn();
+  if(S.bin&&['stempel','loopb','sleep'].includes(tool))tool='kijk';
+  $('titel').textContent=k.n;location.hash!=='#'+naam&&history.replaceState(null,'','#'+naam);ui();stand();
+}
+let kiesN=null;
+function sluit(){S=null;if(tool==='loop')tool='kijk';sel=null;kies=null;concept=null;camW?cam={...camW}:pasIn();$('titel').textContent='Kaartenwerkbank Sielo';history.replaceState(null,'','#');ui()}
+function stand(t){if(t){$('stand').textContent=t;return}$('stand').textContent=!klaar?(db===null?'Verbinden…':db?'Notities laden…':'Opslaan kan hier niet'):bezig?'Opslaan…':'Opgeslagen'}
+let mt;function meld(t){$('meld').textContent=t;$('meld').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('meld').hidden=true,3500)}
+/* ---------- opslag */
+let bezig=0,rij=Promise.resolve();
+function schrijf(f){if(!db){meld('Opslaan kan hier niet; kopieer je tekst voor je weggaat.');return Promise.resolve(false)}bezig++;stand();return rij=rij.then(f).then(()=>true,()=>{meld('Opslaan lukte niet. Probeer het nog eens.');return false}).then(r=>{bezig--;stand();return r})}
+const sleutel=()=>S.naam+'_'+S.k.basis;
+function diff(){const cellen={},ev=[];for(let i=0;i<S.c.length;i++)if(S.c[i]!==S.orig[i])cellen[i]=S.c[i];for(const o of S.ob)if(o.x!==o.ox||o.y!==o.oy)ev.push({g:o.g,scr:o.scr,vl:o.vl,van:[o.ox,o.oy],naar:[o.x,o.y]});return{cellen,ev}}
+function bewaar(){clearTimeout(S.wacht);const s=S;s.wacht=setTimeout(()=>spoel(s),500)}
+function spoel(s){if(!s?.wacht)return;clearTimeout(s.wacht);s.wacht=0;const h=S;S=s;const d=diff(),id=sleutel(),n=s.naam,b=s.k.basis;S=h;const leeg=!Object.keys(d.cellen).length&&!d.ev.length;if(leeg)delete aanp[id];else aanp[id]={map:n,basis:b,...d};schrijf(()=>leeg?db.doc('aanpassing/'+id).delete():db.doc('aanpassing/'+id).set({map:n,basis:b,...d,tijd:Date.now()}))}
+addEventListener('pagehide',()=>spoel(S));document.addEventListener('visibilitychange',()=>{if(document.hidden)spoel(S)});
+function laadAanp(){if(!S||S.wacht)return;const a=aanp[sleutel()];S.c.set(S.orig);for(const o of S.ob){o.x=o.ox;o.y=o.oy}
+  if(a){for(const[i,v]of Object.entries(a.cellen||{}))if(+i<S.c.length)S.c[+i]=v;for(const e of a.ev||[]){const o=S.ob.find(o=>o.g===e.g&&o.scr===e.scr&&o.ox===e.van[0]&&o.oy===e.van[1]);if(o)[o.x,o.y]=e.naar}}}
+async function verbind(){
+  const c=window.claude;try{db=c?.use?await c.use('db')||false:false}catch{db=false}
+  if(!db){klaar=false;stand();$('stand').textContent='Opslaan kan hier niet';ui();return}
+  stand();const m=new Set,af=n=>s=>{if(s.metadata?.fromCache&&!m.has(n))return false;m.add(n);if(m.size===3&&!klaar){klaar=true;stand();ui()}return true},fout=()=>{$('stand').textContent='Notities laden lukt niet; ververs de pagina'};
+  setTimeout(()=>{if(!klaar)fout()},15000);
+  const an=af('n'),ao=af('o'),aa=af('a');
+  db.collection('notitie').onSnapshot(s=>{noten=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.tijd-b.tijd);an(s);ververs()},fout);
+  db.collection('kaart').onSnapshot(s=>{oordelen=Object.fromEntries(s.docs.map(d=>[d.id,d.data().oordeel]));ao(s);ververs()},fout);
+  db.collection('aanpassing').onSnapshot(s=>{aanp=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));aa(s);if(S&&!S.wacht&&!bezig&&!gebaar){const v=JSON.stringify(diff()),a=aanp[sleutel()];if(v!==JSON.stringify({cellen:a?.cellen||{},ev:a?.ev||[]})){laadAanp();teken();S.undo=[];S.redo=[]}}ververs()},fout);
+}
+/* paneel opnieuw tekenen zonder een veld te raken waarin getypt wordt */
+function ververs(){vuil=true;const a=document.activeElement;if(a&&$('paneel').contains(a)&&/TEXTAREA|INPUT/.test(a.tagName))return;paneel()}
+/* ---------- kaart tekenen */
+function cel(i,c=S.c){const t=S.t,m=c[i]&1023,x=i%S.W*16,y=(i/S.W|0)*16,sx=m%32*16,sy=(m>>5)*16,g=S.grond.getContext('2d'),b=S.boven.getContext('2d');g.fillStyle=t.leeg;g.fillRect(x,y,16,16);g.drawImage(t.p,sx,sy,16,16,x,y,16,16);b.clearRect(x,y,16,16);b.drawImage(t.q,sx,sy,16,16,x,y,16,16)}
+function teken(c){for(let i=0;i<S.c.length;i++)cel(i,c);S.los=null;vuil=true}
+const dichtB=v=>v>>10&3,hoogB=v=>v>>12,naamB=i=>W.mb[S.t.gg[S.c[i]&1023]]||'';
+function mag(a,b){const h=hoogB(a),i=hoogB(b);if(dichtB(b))return false;if(!h||!i||h===15||i===15)return true;return h===i||(h===1&&i===3)||(h===3&&i===1)}
+function losse(){if(S.los)return S.los;const z=new Uint8Array(S.c.length),q=[];for(const[x,y]of S.k.wa){const i=y*S.W+x;if(!z[i]){z[i]=1;q.push(i)}}
+  for(const i of q){const x=i%S.W;for(const[d,o]of[[1,x<S.W-1],[-1,x>0],[S.W,1],[-S.W,1]]){const j=i+d;if(o&&j>=0&&j<z.length&&!z[j]&&mag(S.c[i],S.c[j])){z[j]=1;q.push(j)}}}
+  return S.los=q.length>1?z:z.fill(1)}
+function sprite(g,x,y){const p=W.sprites[g];if(p)cx.drawImage(spr,...p,x*16+8-p[2]/2,y*16+16-p[3],p[2],p[3])}
+const tekst=(t,x,y,s,k='#fff',h='center')=>{cx.font=`600 ${s}px Inter,system-ui,sans-serif`;cx.textAlign=h;cx.textBaseline='middle';cx.lineWidth=s/3.2;cx.lineJoin='round';cx.strokeStyle='#14223b';cx.strokeText(t,x,y);cx.fillStyle=k;cx.fillText(t,x,y)};
+const nootVan=n=>noten.filter(q=>q.map===n),bewerkt=n=>Object.values(aanp).filter(a=>a.map===n);
+function verf(){
+  requestAnimationFrame(verf);if(loper)stapLoop();if(!vuil)return;vuil=false;
+  const r=devicePixelRatio||1,w=doek.clientWidth,h=doek.clientHeight;if(doek.width!==Math.round(w*r)||doek.height!==Math.round(h*r)){doek.width=Math.round(w*r);doek.height=Math.round(h*r)}
+  cx.setTransform(r,0,0,r,0,0);cx.fillStyle='#263c62';cx.fillRect(0,0,w,h);if(!W)return;
+  if(loper){const z=Math.min(w/240,h/160),B=240*z,H=160*z,ox=(w-B)/2,oy=Math.max(0,(h-H)/2-(h-H>150?50:0));cx.fillStyle='#0b1424';cx.fillRect(0,0,w,h);cx.save();cx.beginPath();cx.rect(ox,oy,B,H);cx.clip();cx.fillStyle=S.t.leeg;cx.fillRect(ox,oy,B,H);cx.translate(ox,oy);cx.scale(z,z);cx.translate(-Math.round(loper.px*16-112),-Math.round(loper.py*16-72));cx.imageSmoothingEnabled=false;rand();kaartje(true);cx.restore();return}
+  cx.translate(cam.x,cam.y);cx.scale(cam.z,cam.z);cx.imageSmoothingEnabled=cam.z*r<1;
+  if(!S){
+    cx.drawImage(wereld,0,0);const z=1/cam.z,P=W.schaal;cx.lineCap='round';
+    for(const[a,ax,ay,b,bx,by]of W.lijnen){const p=W.kaarten[a].p,q=W.kaarten[b].p;for(const[k,d]of[['#14223b',5],['#ffd65a',2.5]]){cx.strokeStyle=k;cx.lineWidth=d*z;cx.beginPath();cx.moveTo(p[0]+(ax+.5)*P,p[1]+(ay+.5)*P);cx.lineTo(q[0]+(bx+.5)*P,q[1]+(by+.5)*P);cx.stroke()}}
+    const s=Math.max(11,Math.min(16,cam.z*34))*z,vol=[];
+    for(const[n,k]of Object.entries(W.kaarten)){if(!k.p)continue;const w=k.W*P,o=oordelen[n],b=nootVan(n).filter(x=>x.status!=='klaar').length,e=bewerkt(n).length;if(o){cx.strokeStyle=OK[o];cx.lineWidth=3*z;cx.strokeRect(k.p[0]-2*z,k.p[1]-2*z,w+4*z,k.H*P+4*z)}
+      cx.font=`600 ${s}px Inter,system-ui,sans-serif`;const tb=cx.measureText(k.n).width,tx=k.p[0]+w/2-tb/2,ty=k.p[1]-s*1.4;if(cam.z>.13&&!vol.some(q=>tx<q[0]+q[2]&&tx+tb>q[0]&&Math.abs(ty-q[1])<s*1.1)&&vol.push([tx,ty,tb]))tekst(k.n,k.p[0]+w/2,k.p[1]-s*.8,s,o?OK[o]:'#fff');
+      const x=k.p[0]+w,y=k.p[1];if(b){cx.fillStyle='#ffd65a';cx.beginPath();cx.arc(x,y,11*z,0,7);cx.fill();cx.font=`600 ${12*z}px Inter`;cx.fillStyle='#14223b';cx.textAlign='center';cx.fillText(b,x,y+z)}
+      if(e){cx.fillStyle='#5fd08a';cx.fillRect(x-9*z,y+k.H*P-9*z,18*z,18*z);cx.font=`600 ${12*z}px Inter`;cx.fillStyle='#14223b';cx.textAlign='center';cx.fillText('✎',x,y+k.H*P+z)}}
+    return}
+  kaartje();
+  const z=1/cam.z;
+  if(gebaar?.vak){const v=vak(gebaar);cx.strokeStyle='#fff';cx.lineWidth=2*z;cx.fillStyle='#ffffff33';cx.fillRect(v.x*16,v.y*16,v.w*16,v.h*16);cx.strokeRect(v.x*16,v.y*16,v.w*16,v.h*16)}
+  else if(tool==='stempel'&&stempel&&sub!=='pak'&&zweef){const m=sub==='plak'?stempel:{w:1,h:1};cx.strokeStyle='#ffd65a';cx.lineWidth=2*z;cx.strokeRect(zweef[0]*16,zweef[1]*16,m.w*16,m.h*16)}
+}
+/* buiten de kaart herhaalt de game een blok van 2x2 */
+function rand(){const x0=Math.floor(loper.px)-8,y0=Math.floor(loper.py)-6;for(let y=y0;y<y0+14;y++)for(let x=x0;x<x0+18;x++)if(!binnen(x,y)){const m=S.k.r[(y&1)*2+(x&1)]&1023;cx.drawImage(S.t.p,m%32*16,(m>>5)*16,16,16,x*16,y*16,16,16)}}
+function kaartje(l){
+  cx.drawImage(S.grond,0,0);const ob=[...S.ob];
+  if(l||L.mensen){const r=ob.filter(o=>o.g);if(l)r.push({g:loper.beeld,x:loper.px,y:loper.py,ik:1});r.sort((a,b)=>a.y-b.y||(a.ik?1:0));for(const o of r)sprite(o.g,o.x,o.y)}
+  cx.drawImage(S.boven,0,0);if(l)return;
+  const z=1/cam.z,R=(x,y,k)=>{cx.fillStyle=k;cx.fillRect(x*16,y*16,16,16)};
+  if(L.dicht||L.hoogte||L.los){const q=L.los&&losse();for(let i=0;i<S.c.length;i++){const x=i%S.W,y=i/S.W|0,v=S.c[i],h=hoogB(v);if(L.dicht&&dichtB(v))R(x,y,'#ff3b3b77');if(L.hoogte&&!dichtB(v)){R(x,y,HK[Math.min(h,9)]+'66');if(cam.z>.9)tekst(h,x*16+8,y*16+8,7)}if(q&&!q[i]&&!dichtB(v))R(x,y,'#ff2bd6aa')}}
+  if(L.raster){cx.strokeStyle='#0006';cx.lineWidth=z;cx.beginPath();for(let x=0;x<=S.W;x++){cx.moveTo(x*16,0);cx.lineTo(x*16,S.H*16)}for(let y=0;y<=S.H;y++){cx.moveTo(0,y*16);cx.lineTo(S.W*16,y*16)}cx.stroke()}
+  cx.lineWidth=2*z;for(const o of S.ob)if(o.x!==o.ox||o.y!==o.oy){cx.strokeStyle='#5fd08a';cx.setLineDash([4*z,4*z]);cx.beginPath();cx.moveTo(o.ox*16+8,o.oy*16+8);cx.lineTo(o.x*16+8,o.y*16+8);cx.stroke();cx.setLineDash([])}
+  if(L.mensen)for(const o of S.ob)if(o.s==='bord'){cx.strokeStyle='#fff';cx.strokeRect(o.x*16+2,o.y*16+2,12,12)}
+  if(L.wissels){const g=new Map;for(const[x,y,d]of S.k.wa){cx.fillStyle='#ffd65a99';cx.fillRect(x*16,y*16,16,16);if(![...g.values()].some(q=>q[2]===d&&Math.abs(q[0]-x)+Math.abs(q[1]-y)<7))g.set(d+x+','+y,[x,y,d])}if(cam.z>.55)for(const[x,y,d]of g.values())if(W.kaarten[d]&&(!W.kaarten[d].bin||cam.z>1.6))tekst(W.kaarten[d].n.replace(S.k.n+': ',''),x*16+8,y*16-6*z,12*z,'#ffd65a')}
+  if(sel){cx.strokeStyle='#fff';cx.lineWidth=3*z;cx.strokeRect(sel.x*16-1,sel.y*16-1,18,18)}
+  if(L.noten||tool==='noot'){nootVan(S.naam).forEach((n,i)=>{if(n.x==null)return;pin(n,i+1,n.status==='klaar'?'#5fd08a':'#ffd65a',z)});if(concept?.x!=null)pin(concept,'+','#fff',z)}
+  if(L.scherm){const w=doek.clientWidth,h=doek.clientHeight,x=(w/2-cam.x)/cam.z-120,y=(h/2-cam.y)/cam.z-80;cx.strokeStyle='#fff';cx.lineWidth=2*z;cx.strokeRect(x,y,240,160)}
+}
+function pin(n,t,k,z){cx.strokeStyle=k;cx.lineWidth=(kies===n.id?4:2)*z;cx.strokeRect(n.x*16,n.y*16,n.w*16,n.h*16);cx.fillStyle=k;cx.beginPath();cx.arc(n.x*16,n.y*16,12*z,0,7);cx.fill();cx.font=`600 ${13*z}px Inter,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#14223b';cx.fillText(t,n.x*16,n.y*16+z)}
+/* ---------- camera en gebaren */
+function pasIn(){const w=doek.clientWidth,h=doek.clientHeight,B=S?S.W*16:W.maat[0],H=S?S.H*16:W.maat[1];cam.z=Math.min((w-16)/B,(h-(S?80:16))/H);if(!S)cam.z=Math.max(cam.z,.14);cam.x=(w-B*cam.z)/2;cam.y=(h-(S?64:0)-H*cam.z)/2;vuil=true}
+function zoom(f,x=doek.clientWidth/2,y=doek.clientHeight/2){const z=Math.max(S?.2:.08,Math.min(S?8:2,cam.z*f));f=z/cam.z;cam.x=x-(x-cam.x)*f;cam.y=y-(y-cam.y)*f;cam.z=z;vuil=true}
+function naar(x,y){cam.z=Math.max(cam.z,1.5);cam.x=doek.clientWidth/2-(x*16+8)*cam.z;cam.y=doek.clientHeight/2-(y*16+8)*cam.z;vuil=true}
+const pt=new Map;let gebaar=null,zweef=null,knijp=null;
+const plek=e=>{const b=doek.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},opcel=(x,y)=>[Math.floor((x-cam.x)/cam.z/16),Math.floor((y-cam.y)/cam.z/16)],binnen=(x,y)=>x>=0&&y>=0&&x<S.W&&y<S.H;
+const vak=g=>{const k=(v,m)=>Math.max(0,Math.min(m-1,v)),x=k(Math.min(g.a[0],g.b[0]),S.W),y=k(Math.min(g.a[1],g.b[1]),S.H);return{x,y,w:k(Math.max(g.a[0],g.b[0]),S.W)-x+1,h:k(Math.max(g.a[1],g.b[1]),S.H)-y+1}};
+const evOp=(x,y)=>S.ob.find(o=>o.x===x&&o.y===y)||S.ob.find(o=>o.g&&o.s!=='item'&&o.x===x&&o.y-1===y);
+function magBewerken(){if(db&&!klaar){meld('Even wachten tot je eerdere werk geladen is.');return false}return true}
+doek.addEventListener('contextmenu',e=>e.preventDefault());
+doek.addEventListener('pointerdown',e=>{
+  if(loper||!W)return;doek.setPointerCapture(e.pointerId);const p=plek(e);pt.set(e.pointerId,p);doek.focus({preventScroll:true});
+  if(pt.size===2){if(gebaar?.batch)draai(gebaar.batch,true);if(gebaar?.ob){gebaar.ob.x=gebaar.van[0];gebaar.ob.y=gebaar.van[1]}gebaar=null;const[a,b]=[...pt.values()];knijp={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};vuil=true;return}
+  if(pt.size>2)return;gebaar={start:p,laatst:p,soort:'pan'};
+  if(!S||e.button===1||spatie)return;const c=opcel(...p);
+  if(e.button===2&&!S.bin){gebaar={...gebaar,soort:'pak',vak:1,a:c,b:c};return}
+  if(tool==='noot')Object.assign(gebaar,{soort:'noot',vak:1,a:c,b:c});
+  if(['stempel','loopb','sleep'].includes(tool)){if(!magBewerken())return;if(oud){oud=false;teken();paneel()}}
+  if(tool==='stempel'){if(sub==='pak'||sub==='vul')Object.assign(gebaar,{soort:sub,vak:1,a:c,b:c});else if(stempel){Object.assign(gebaar,{soort:'plak',a:c,batch:{c:new Map}});plak(c)}else{sub='pak';paneel();meld('Pak eerst een stuk van de kaart.')}}
+  if(tool==='loopb'){Object.assign(gebaar,{soort:'loopb',batch:{c:new Map}});zetLoop(c)}
+  if(tool==='sleep'){const o=evOp(...c);if(o?.g){Object.assign(gebaar,{soort:'sleep',ob:o,van:[o.x,o.y]});sel=o}}
+  vuil=true});
+doek.addEventListener('pointermove',e=>{
+  if(!W||loper)return;const p=plek(e);if(S){const c=opcel(...p);if(!zweef||c[0]!==zweef[0]||c[1]!==zweef[1]){zweef=c;if(tool==='stempel')vuil=true}}
+  if(!pt.has(e.pointerId))return;pt.set(e.pointerId,p);
+  if(knijp&&pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];cam.x+=m[0]-knijp.m[0];cam.y+=m[1]-knijp.m[1];zoom(d/(knijp.d||1),...m);knijp={d,m};return}
+  const g=gebaar;if(!g)return;if(Math.hypot(p[0]-g.start[0],p[1]-g.start[1])>6)g.ver=1;const c=S&&opcel(...p);
+  if(g.soort==='pan'){if(g.ver){cam.x+=p[0]-g.laatst[0];cam.y+=p[1]-g.laatst[1];g.laatst=p;vuil=true}}
+  else if(g.vak){g.b=c;vuil=true}
+  else if(g.soort==='plak'){const s=stempel,q=[g.a[0]+Math.floor((c[0]-g.a[0])/s.w)*s.w,g.a[1]+Math.floor((c[1]-g.a[1])/s.h)*s.h];plak(q)}
+  else if(g.soort==='loopb')zetLoop(c);
+  else if(g.soort==='sleep'&&binnen(...c)){[g.ob.x,g.ob.y]=c;vuil=true}});
+const los=e=>{
+  if(!pt.delete(e.pointerId))return;if(knijp){if(!pt.size)knijp=null;return}
+  const g=gebaar;gebaar=null;vuil=true;if(!g)return;if(e.type==='pointercancel'){if(g.batch)draai(g.batch,true);if(g.ob)[g.ob.x,g.ob.y]=g.van;return}
+  if(g.soort==='pan'){if(!g.ver&&e.button!==1)tik(...g.start)}
+  else if(g.soort==='noot'){const v=vak(g);kies=null;concept={...v,t:concept?.t||''};paneel();$('ntekst')?.focus()}
+  else if(g.soort==='pak'){pakStuk(vak(g))}
+  else if(g.soort==='vul'){if(stempel){const b={c:new Map},v=vak(g);gebaar={batch:b};for(let y=0;y<v.h;y++)for(let x=0;x<v.w;x++)zet(v.x+x,v.y+y,stempel.c[y%stempel.h*stempel.w+x%stempel.w]);gebaar=null;boek(b)}else meld('Pak eerst een stuk van de kaart.')}
+  else if(g.batch)boek(g.batch);
+  else if(g.soort==='sleep'){const o=g.ob;if(S.ob.some(q=>q!==o&&q.g&&q.x===o.x&&q.y===o.y)||dichtB(S.c[o.y*S.W+o.x])){[o.x,o.y]=g.van;meld('Daar kan niemand staan.')}else if(o.x!==g.van[0]||o.y!==g.van[1])boek({c:new Map,ob:o,van:g.van,naar:[o.x,o.y]});paneel()}};
+doek.addEventListener('pointerup',los);doek.addEventListener('pointercancel',los);
+doek.addEventListener('wheel',e=>{e.preventDefault();if(!loper&&W)zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),...plek(e))},{passive:false});
+function tik(px,py){
+  if(!S){const x=(px-cam.x)/cam.z,y=(py-cam.y)/cam.z,P=W.schaal,k=Object.entries(W.kaarten).find(([,k])=>k.p&&x>=k.p[0]&&y>=k.p[1]-30&&x<=k.p[0]+k.W*P&&y<=k.p[1]+k.H*P);if(k)open(k[0]);return}
+  const[x,y]=opcel(px,py);if(!binnen(x,y))return;
+  const i=nootVan(S.naam).findIndex(n=>n.x!=null&&Math.hypot(n.x*16*cam.z+cam.x-px,n.y*16*cam.z+cam.y-py)<20);if(i>=0){kies=nootVan(S.naam)[i].id;sel=null;paneel();$('n-'+kies)?.scrollIntoView({block:'center'});vuil=true;return}
+  const o=evOp(x,y),w=S.k.wa.find(q=>q[0]===x&&q[1]===y);
+  sel=o||{x,y,s:w?'uitgang':'cel',w};paneel();$('paneel').scrollTop=0;vuil=true}
+/* ---------- bewerken */
+function buurHoogte(x,y){const t={};for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&binnen(x+a,y+b)){const v=S.c[(y+b)*S.W+x+a],h=hoogB(v);if(!dichtB(v)&&h>1&&h<15)t[h]=(t[h]||0)+1}const k=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];return k?+k[0]:null}
+/* gewone grond neemt de hoogte van de plek over, anders loop je tegen een onzichtbare muur; trappen (0) en water (1) houden hun eigen hoogte */
+function zet(x,y,v){if(!binnen(x,y))return;const i=y*S.W+x,o=S.c[i];if(S.k.wa.some(w=>w[0]===x&&w[1]===y)){gebaar.uitg=1;return}
+  if(!dichtB(v)&&hoogB(v)>1){const h=!dichtB(o)&&hoogB(o)>1?hoogB(o):buurHoogte(x,y)??hoogB(v);v=v&0xfff|h<<12}
+  zetW(i,v)}
+function zetW(i,v){const b=gebaar.batch.c,o=S.c[i];if(o===v)return;if(!b.has(i))b.set(i,[o,v]);else b.get(i)[1]=v;S.c[i]=v;S.los=null;cel(i);vuil=true}
+function plak([X,Y]){const s=stempel;for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)zet(X+x,Y+y,s.c[y*s.w+x])}
+function zetLoop([x,y]){if(!binnen(x,y))return;const i=y*S.W+x,v=S.c[i];if(S.k.wa.some(w=>w[0]===x&&w[1]===y)){gebaar.uitg=1;return}
+  if(lk==='dicht')zetW(i,v&~0xc00|0x400);else if(lk==='open'){const h=hoogB(v)>1&&hoogB(v)<15?hoogB(v):buurHoogte(x,y)??3;zetW(i,v&0x3ff|(buurHoogte(x,y)??h)<<12)}else zetW(i,v&0xfff|+lk<<12)}
+function boek(b){if(b.c.size||b.ob){S.undo.push(b);S.redo=[];S.los=null;bewaar();knoppen()}if(gebaar?.uitg)meld('Uitgangen blijven zoals ze zijn; zet er een notitie bij als er een moet verhuizen.')}
+function draai(b,terug){for(const[i,[o,n]]of b.c){S.c[i]=terug?o:n;cel(i)}if(b.ob)[b.ob.x,b.ob.y]=terug?b.van:b.naar;S.los=null;vuil=true}
+function ongedaan(r){const a=r?S.redo:S.undo,b=a.pop();if(!b)return;draai(b,!r);(r?S.undo:S.redo).push(b);bewaar();knoppen();paneel()}
+function pakStuk(v){const c=[];for(let y=0;y<v.h;y++)for(let x=0;x<v.w;x++)c.push(S.c[(v.y+y)*S.W+v.x+x]);stempel={w:v.w,h:v.h,c,ts:W.kaarten[S.naam].b+'/'+S.k.ts};tool='stempel';sub='plak';ui()}
+/* losse tegel uit de tegelset: neem over hoe die op de kaart het vaakst gebruikt wordt */
+function pakTegel(a,b){const t=new Map;for(const v of S.orig){const m=v&1023;let q=t.get(m);if(!q)t.set(m,q={});q[v]=(q[v]||0)+1}const c=[];for(let y=a[1];y<=b[1];y++)for(let x=a[0];x<=b[0];x++){const m=y*32+x,q=t.get(m);c.push(q?+Object.entries(q).sort((a,b)=>b[1]-a[1])[0][0]:m|0x3000)}stempel={w:b[0]-a[0]+1,h:b[1]-a[1]+1,c,ts:W.kaarten[S.naam].b+'/'+S.k.ts};sub='plak';paneel()}
+/* ---------- rondlopen: zelfde regels als de game voor hoogtes, deuren en uitgangen */
+let loper=null,toets=null,wissel=false;const D=[[0,1],[0,-1],[-1,0],[1,0]];
+function beginLoop(x,y,d=0){loper={x,y,px:x,py:y,d,t:0,n:0,h:hoogB(S.c[y*S.W+x]),beeld:'speler'+Math.min(d,2)};$('kruis').hidden=false;vuil=true}
+function stopLoop(){loper=null;toets=null;$('kruis').hidden=true;$('praat').hidden=true;pasIn()}
+function startplek(){const w=S.k.wa,q=sel&&binnen(sel.x,sel.y)&&!dichtB(S.c[sel.y*S.W+sel.x])&&!evOp(sel.x,sel.y)?[sel.x,sel.y]:w[0]?[w[0][0],w[0][1]]:null;if(q){const i=q[1]*S.W+q[0];return/DOOR/.test(naamB(i))?[q[0],q[1]+1]:q}const i=S.c.findIndex(v=>!dichtB(v));return[i%S.W,i/S.W|0]}
+async function ga(w){const[, ,d,n]=w;if(!W.kaarten[d]){toets=null;meld('Deze uitgang gaat naar waar je vandaan kwam.');return}wissel=true;toets0=toets;spoel(S);await open(d);const q=S?.naam===d&&S.k.wa[n];if(q){const deur=/DOOR/.test(naamB(q[1]*S.W+q[0]));beginLoop(q[0],q[1]+(deur?1:0),deur?0:loper?.d??0)}wissel=false}
+let toets0=null,vorige=0;
+function stapLoop(){
+  const nu=performance.now(),dt=Math.min(50,nu-vorige);vorige=nu;const p=loper;if(wissel||!$('praat').hidden)return;
+  if(p.t>0){p.t=Math.max(0,p.t-dt/135);const[a,b]=D[p.d];p.px=p.x-a*p.t*p.s;p.py=p.y-b*p.t*p.s;loopbeeld(p);vuil=true;if(p.t)return;const v=S.c[p.y*S.W+p.x],w=S.k.wa.find(q=>q[0]===p.x&&q[1]===p.y);if(hoogB(v)!==15)p.h=hoogB(v);if(w&&!/ARROW/.test(naamB(p.y*S.W+p.x))){ga(w);return}}
+  if(toets==null){if(p.beeld!=='speler'+Math.min(p.d,2)){loopbeeld(p);vuil=true}return}
+  p.d=toets;const[a,b]=D[p.d],x=p.x+a,y=p.y+b,hier=naamB(p.y*S.W+p.x),w=S.k.wa.find(q=>q[0]===p.x&&q[1]===p.y);
+  if(w&&hier.includes(['SOUTH','NORTH','WEST','EAST'][p.d]+'_ARROW')){ga(w);return}
+  loopbeeld(p);vuil=true;if(!binnen(x,y))return;const i=y*S.W+x,v=S.c[i];
+  if(/JUMP_/.test(naamB(i))&&naamB(i).endsWith(['SOUTH','NORTH','WEST','EAST'][p.d])&&binnen(x+a,y+b)){p.x=x+a;p.y=y+b;p.t=1;p.s=2;p.n++;return}
+  if(S.ob.some(o=>o.g&&o.x===x&&o.y===y)||!mag(p.h<<12,v))return;p.x=x;p.y=y;p.t=1;p.s=1;p.n++}
+/* beelden 0-2 staan stil (voor, achter, links), 3-8 zijn de passen; rechts = links gespiegeld */
+function loopbeeld(p){const k=Math.min(p.d,2),b=p.t>.35?3+k*2+p.n%2:k;p.beeld='speler'+b+(p.d===3?'r':'')}
+function praat(){const q=$('praat');if(!q.hidden){const n=q.rij.shift();n==null?q.hidden=true:q.textContent=n;return}if(!loper||loper.t)return;const[a,b]=D[loper.d],o=S.ob.find(o=>o.x===loper.x+a&&o.y===loper.y+b)||S.ob.find(o=>o.x===loper.x+2*a&&o.y===loper.y+2*b);if(!o)return;q.rij=(o.t?.length?o.t.flatMap(t=>t.split('\n\n')):[o.n]);q.textContent=q.rij.shift();q.hidden=false}
+let spatie=false;const TK={ArrowDown:0,ArrowUp:1,ArrowLeft:2,ArrowRight:3,s:0,w:1,a:2,d:3};
+addEventListener('keydown',e=>{const typt=/TEXTAREA|INPUT|SELECT/.test(e.target.tagName);if(typt)return;
+  if(loper){if(e.key in TK){toets=TK[e.key];e.preventDefault()}else if(e.key===' '||e.key==='Enter'){if(e.target.tagName!=='BUTTON'||e.key===' '){e.preventDefault();e.repeat||praat()}}else if(e.key==='Escape')kiesTool('kijk');return}
+  if(e.key===' '&&e.target===doek){spatie=true;e.preventDefault()}if(S&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();ongedaan(e.shiftKey)}
+  if(e.key==='Escape'&&S){concept=null;sel=null;kies=null;paneel();vuil=true}
+  if(e.target===doek&&e.key in TK&&e.key.startsWith('Arrow')){const[a,b]=D[TK[e.key]];cam.x-=a*60;cam.y-=b*60;vuil=true;e.preventDefault()}if(e.key==='+')zoom(1.3);if(e.key==='-')zoom(1/1.3)});
+addEventListener('keyup',e=>{if(e.key===' ')spatie=false;if(TK[e.key]===toets)toets=null});addEventListener('blur',()=>toets=null);
+for(const b of $('kruis').querySelectorAll('[data-d]')){b.addEventListener('pointerdown',e=>{e.preventDefault();if(!$('praat').hidden)praat();toets=+b.dataset.d});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>{if(toets===+b.dataset.d)toets=null})}
+$('knopa').onclick=praat;$('praat').onclick=praat;
+/* ---------- bediening */
+function kiesTool(t){if(t===tool&&t!=='loop')return;const was=tool;tool=t;if(was==='loop')stopLoop();if(t==='loop'){spoel(S);beginLoop(...startplek());doek.focus()}if(t==='stempel'&&!stempel)sub='pak';ui()}
+function knoppen(){$('terugdraai').disabled=!S?.undo.length;$('opnieuw').disabled=!S?.redo.length}
+function ui(){
+  const k=!!S;for(const i of['terug','oordeel','gereed','lagen'])$(i).hidden=!k;for(const i of['terugdraai','opnieuw'])$(i).hidden=!k||S.bin||!!loper;$('main').className=loper?'loop':'';$('lagen').hidden=!k||!!loper;$('zoom').hidden=!!loper;
+  if(k){$('oordeel').value=oordelen[S.naam]||'';wis($('gereed'));for(const[t,n]of TOOLS)if((!loper||t==='loop')&&(!S.bin||!['stempel','loopb','sleep'].includes(t)))$('gereed').append(el('button',{id:'t-'+t,'aria-pressed':String(tool===t),onclick:()=>kiesTool(tool===t&&t==='loop'?'kijk':t)},t==='loop'&&tool==='loop'?'Stop met lopen':n))}
+  doek.style.cursor=tool==='kijk'?'grab':'crosshair';knoppen();paneel();vuil=true}
+const uitgeklapt=new Set;function klap(k,t,...q){const d=el('details',{open:uitgeklapt.has(k)},el('summary',{style:'cursor:pointer;min-height:36px'},t),...q);d.ontoggle=()=>d.isConnected&&uitgeklapt[d.open?'add':'delete'](k);return d}
+const kn=(t,f,p)=>el('button',{onclick:f,...p},t);
+function rijk(t,klein,f){return el('li',{},el('button',{onclick:f},el('span',{},t),el('small',{},klein)))}
+function nootKaart(n,nr){
+  const d=el('div',{className:'not'+(n.status==='klaar'?' k':''),id:'n-'+n.id});
+  const zicht=()=>{wis(d);const w=kn('Weg',()=>{if(w.textContent==='Weg'){w.textContent='Zeker weg?';setTimeout(()=>w.textContent='Weg',3000)}else schrijf(()=>db.doc('notitie/'+n.id).delete())});
+    d.append(el('p',{},(nr?nr+'. ':'')+n.tekst),n.antwoord?el('p',{className:'a'},'Claude: '+n.antwoord):'',el('div',{className:'r'},n.x!=null&&S&&kn('Toon',()=>{kies=n.id;naar(n.x+n.w/2,n.y+n.h/2)}),!S&&n.map&&kn(W.kaarten[n.map]?.n||n.map,async()=>{await open(n.map);if(n.x!=null)naar(n.x+n.w/2,n.y+n.h/2);kies=n.id;paneel()}),kn('Wijzig',bewerk),kn(n.status==='klaar'?'Heropen':'Klaar',()=>schrijf(()=>db.doc('notitie/'+n.id).update({status:n.status==='klaar'?'open':'klaar'}))),w))};
+  const bewerk=()=>{wis(d);const t=el('textarea',{id:'w-'+n.id,value:n.tekst,'aria-label':'Notitie wijzigen'});d.append(t,el('div',{className:'r'},kn('Bewaar',async()=>{const v=t.value.trim();if(v&&await schrijf(()=>db.doc('notitie/'+n.id).update({tekst:v,status:'open'})))paneel()}),kn('Laat maar',zicht)));t.focus()};
+  zicht();return d}
+function schrijver(uitleg){
+  const t=el('textarea',{id:'ntekst',value:concept?.t||'',placeholder:'Wat moet hier anders?','aria-label':'Nieuwe notitie'});t.oninput=()=>{concept??={};concept.t=t.value;hot()};
+  return el('div',{},el('p',{className:'stil'},uitleg),t,el('div',{className:'r'},kn('Notitie bewaren',async()=>{const v=t.value.trim();if(!v)return;if(!magBewerken())return;const c=concept||{},d={map:S?.naam||'',x:c.x??null,y:c.y??null,w:c.w??null,h:c.h??null,bij:c.bij||'',basis:S?.k.basis||'',tekst:v,status:'open',antwoord:'',tijd:Date.now()};if(await schrijf(()=>db.collection('notitie').add(d))){concept=null;hot();paneel();vuil=true}}),concept?.x!=null&&kn('Plek loslaten',()=>{concept={t:t.value};paneel();vuil=true})))}
+function paneel(){
+  const p=$('paneel'),top=p.scrollTop;wis(p);if(!W)return;const V=(h,...k)=>p.append(el('section',{},h&&el('h2',{},h),...k));
+  if(!S){
+    const o=noten.filter(n=>n.status!=='klaar'),b=Object.keys(W.kaarten).filter(n=>W.kaarten[n].p),g=b.filter(n=>oordelen[n]==='goed').length;
+    V('',el('p',{},'Tik op een kaart om hem te openen. Notities, oordelen en aanpassingen bewaart de pagina zelf.'),el('p',{className:'stil'},`${g} van ${b.length} kaarten goed, ${o.length} open notities, ${Object.keys(aanp).length} kaarten met aanpassingen. Zeg in de chat “verwerk de kaarten” als ik ermee aan de slag kan.`));
+    const ul=el('ul'),vul=()=>{wis(ul);const z=zoekt.toLowerCase();for(const n of b.filter(n=>W.kaarten[n].n.toLowerCase().includes(z)).sort((x,y)=>W.kaarten[x].n.localeCompare(W.kaarten[y].n))){const q=nootVan(n).filter(x=>x.status!=='klaar').length;ul.append(rijk(W.kaarten[n].n,[ON[oordelen[n]],q&&q+(q>1?' notities':' notitie'),bewerkt(n).length&&'bewerkt'].filter(Boolean).join(', '),()=>open(n)))}if(!ul.firstChild)ul.append(el('li',{className:'stil'},'Geen kaart met die naam.'))};
+    V('Over de hele wereld',schrijver('Voor alles wat niet bij één kaart hoort.'),...noten.filter(n=>!n.map).map(n=>nootKaart(n)));
+    V('Kaarten',el('input',{type:'search',id:'zoek',placeholder:'Zoek een kaart','aria-label':'Zoek een kaart',value:zoekt,oninput:e=>{zoekt=e.target.value;vul()}}),el('div',{style:'height:8px'}),ul);vul();
+    if(o.some(n=>n.map))V('Open notities',el('div',{style:'display:grid;gap:8px'},...o.filter(n=>n.map).map(n=>nootKaart(n))));p.scrollTop=top;return}
+  const oudE=Object.values(aanp).filter(a=>a.map===S.naam&&a.basis!==S.k.basis);
+  if(tool==='stempel'){
+    V('Stempel',el('div',{className:'r'},...[['pak','Pakken'],['plak','Plakken'],['vul','Vullen']].map(([s,n])=>kn(n,()=>{sub=s;paneel();vuil=true},{'aria-pressed':String(sub===s)}))),el('p',{className:'stil',style:'margin-top:8px'},{pak:'Sleep over een stuk van de kaart om het te kopiëren.',plak:'Tik of sleep om het stuk neer te zetten.',vul:'Sleep een vlak en het vult zich met het stuk.'}[sub]+' Met twee vingers of de spatiebalk schuif je de kaart.'));
+    if(stempel){const c=mk(stempel.w*16,stempel.h*16),g=c.getContext('2d');c.className='px';c.id='stuk';c.style.width=Math.min(300,stempel.w*32)+'px';stempel.c.forEach((v,i)=>{const m=v&1023;g.fillStyle=S.t.leeg;g.fillRect(i%stempel.w*16,(i/stempel.w|0)*16,16,16);g.drawImage(S.t.p,m%32*16,(m>>5)*16,16,16,i%stempel.w*16,(i/stempel.w|0)*16,16,16)});V('',c)}
+    const c=mk(512,S.t.n/2),g=c.getContext('2d');c.className='px';g.fillStyle=S.t.leeg;g.fillRect(0,0,512,c.height);g.drawImage(S.t.p,0,0);let a=null;const q=e=>{const b=c.getBoundingClientRect();return[Math.max(0,Math.min(31,(e.clientX-b.left)/b.width*32|0)),Math.max(0,Math.min(S.t.n/32-1,(e.clientY-b.top)/b.height*S.t.n/32|0))]};
+    c.onpointerdown=e=>{a=q(e);if(e.pointerType==='mouse')c.setPointerCapture(e.pointerId)};c.onpointerup=e=>{if(!a)return;const b=q(e);pakTegel([Math.min(a[0],b[0]),Math.min(a[1],b[1])],[Math.max(a[0],b[0]),Math.max(a[1],b[1])]);a=null};c.onpointercancel=()=>a=null;
+    V('Tegels van deze kaart',el('p',{className:'stil',style:'margin-bottom:8px'},'Alleen wat al op deze kaart voorkomt past in de tegelset. Iets nieuws nodig? Zet een notitie.'),el('div',{className:'rol'},c))}
+  if(tool==='loopb'){V('Loopbaar maken',el('div',{className:'r'},...[['dicht','Dicht'],['open','Open']].map(([s,n])=>kn(n,()=>{lk=s;paneel()},{'aria-pressed':String(lk===s)})),el('select',{id:'hoogte','aria-label':'Hoogte',onchange:e=>{if(e.target.value){lk=e.target.value;L.hoogte=true;lagen();paneel();vuil=true}}},...[['','Hoogte…'],['0','Trap (0)'],...[3,5,7,9,11,13].map(h=>[String(h),'Hoogte '+h])].map(([v,n])=>el('option',{value:v,selected:lk===v},n)))),el('p',{className:'stil',style:'margin-top:8px'},'Tik of sleep over de cellen. Rood is dicht. Tussen twee hoogtes kun je alleen via een trap lopen.'))}
+  if(tool==='sleep')V('Verplaatsen',el('p',{className:'stil'},'Sleep een personage, Pokémon of item naar een andere plek.'));
+  if(sel){const o=sel,w=o.w,i=o.y*S.W+o.x;V(o.n||(w?'Uitgang':'Deze plek'),
+      o.team&&el('p',{},'Team: '+o.team.join(', ')),...(o.t||[]).map(t=>el('p',{className:'tekst',style:'margin-bottom:8px'},t)),
+      !o.n&&!w&&el('p',{className:'stil'},(dichtB(S.c[i])?'Niet loopbaar':'Loopbaar')+`, hoogte ${hoogB(S.c[i])}, cel ${o.x}, ${o.y}`+(/GRASS/.test(naamB(i))?', hoog gras':/WATER/.test(naamB(i))?', water':'')),
+      el('div',{className:'r'},w&&W.kaarten[w[2]]&&kn('Naar '+W.kaarten[w[2]].n,()=>{const n=w[3];spoel(S);open(w[2]).then(()=>{const q=S.k.wa[n];if(q&&!S.bin)naar(q[0],q[1])})}),kn('Notitie hierbij',()=>{concept={x:o.x,y:o.y,w:1,h:1,bij:o.scr||'',t:concept?.t||''};paneel();$('ntekst').focus();vuil=true}),kn('Hier lopen',()=>kiesTool('loop'))))}
+  const nn=nootVan(S.naam);
+  V('Notities',schrijver(concept?.x!=null?`Bij de gekozen plek (${concept.w} × ${concept.h}).`:'Geldt voor de hele kaart. Kies het gereedschap Notitie om een plek aan te wijzen.'),el('div',{style:'display:grid;gap:8px;margin-top:10px'},...nn.map((n,i)=>nootKaart(n,i+1))));
+  const d=diff(),nc=Object.keys(d.cellen).length;
+  if(nc||d.ev.length||oudE.length){V('Jouw aanpassingen',el('p',{className:'stil',style:'margin-bottom:8px'},[nc&&nc+' cellen',d.ev.length&&d.ev.length+' verplaatst',oudE.length&&'een eerdere ronde ligt nog bij Claude'].filter(Boolean).join(', ')),(nc||d.ev.length)&&el('div',{className:'r'},kn(oud?'Toon nieuw':'Toon origineel',()=>{oud=!oud;teken(oud?S.orig:S.c);paneel()}),kn('Alles terugzetten',()=>{const b={c:new Map};gebaar={batch:b};for(const i of Object.keys(d.cellen))zetW(+i,S.orig[i]);gebaar=null;for(const o of S.ob){o.x=o.ox;o.y=o.oy}boek(b);bewaar();paneel()})))}else oud=false;
+  const lijst=(s)=>S.ob.filter(o=>s.includes(o.s)).map(o=>rijk(o.n,o.team?.join(', ')||'',()=>{sel=o;naar(o.x,o.y);paneel();$('paneel').scrollTop=0}));
+  for(const[s,n]of[[['trainer'],'Trainers'],[['npc'],'Personages'],[['item'],'Items']]){const q=lijst(s);if(q.length)p.append(klap(n,`${n} (${q.length})`,el('ul',{},...q)))}
+  const wi=Object.entries(S.k.wild);if(wi.length)p.append(klap('wild','Wilde Pokémon',...wi.map(([n,q])=>el('p',{className:'stil',style:'margin-bottom:8px'},n+': '+q.join(', ')))));
+  const u=[...new Set(S.k.wa.map(w=>w[2]))].filter(n=>W.kaarten[n]);if(u.length)p.append(klap('uit',`Uitgangen (${u.length})`,el('ul',{},...u.map(n=>rijk(W.kaarten[n].n,'',()=>{spoel(S);open(n)})))));
+  p.scrollTop=top}
+function lagen(){wis($('laaglijst'));for(const[k,n]of LAGEN)$('laaglijst').append(el('label',{},el('input',{type:'checkbox',id:'l-'+k,checked:L[k],onchange:e=>{L[k]=e.target.checked;vuil=true}}),n))}
+$('terug').onclick=()=>{spoel(S);if(loper)stopLoop();if(S.bin){const n=S.naam.split('_')[0];if(W.kaarten[n])return void open(n)}sluit()};
+$('oordeel').onchange=e=>{const n=S.naam,v=e.target.value;if(!magBewerken()){e.target.value=oordelen[n]||'';return}schrijf(()=>v?db.doc('kaart/'+n).set({oordeel:v,basis:W.kaarten[n].basis,tijd:Date.now()}):db.doc('kaart/'+n).delete())};
+$('terugdraai').onclick=()=>ongedaan();$('opnieuw').onclick=()=>ongedaan(true);$('in').onclick=()=>zoom(1.4);$('uit').onclick=()=>zoom(1/1.4);$('pas').onclick=pasIn;
+new ResizeObserver(()=>vuil=true).observe(doek);
+addEventListener('hashchange',()=>{const n=location.hash.slice(1);if(n&&n!==S?.naam)open(n);else if(!n&&S)sluit()});
+/* wat je aan het typen was blijft staan als er een nieuwe versie van de pagina komt */
+const hot=()=>window.claude?.hot?.snapshot?.(()=>({map:S?.naam,concept,cam:{...cam},tool:tool==='loop'?'kijk':tool}));
+async function start(h={}){
+  lagen();try{[W,wereld,spr]=await Promise.all([fetch('wereld.json').then(r=>r.json()),beeld('wereld.png'),beeld('sprites.png')])}catch{stand('De kaarten laden niet. Ververs de pagina.');return}
+  /* rechtslopen: gespiegelde speler */
+  {const c=mk(spr.width,spr.height+40),g=c.getContext('2d');g.drawImage(spr,0,0);let x=0;for(let i=0;i<9;i++){const p=W.sprites['speler'+i];g.save();g.translate(x+p[2],spr.height);g.scale(-1,1);g.drawImage(spr,...p,0,0,p[2],p[3]);g.restore();W.sprites['speler'+i+'r']=[x,spr.height,p[2],p[3]];x+=p[2]}spr=c}
+  pasIn();ui();requestAnimationFrame(verf);const n=h.map||location.hash.slice(1);if(n&&W.kaarten[n]){tool=h.tool||'kijk';kiesN=n;concept=h.concept||null;await open(n,h.cam)}else if(h.concept){concept=h.concept;paneel()}
+  hot();stand();verbind()}
+const hr=window.claude?.hot;hr?.ready?hr.ready(start):start(hr?.data??{});
+}
+</script>
+</body>
+</html>

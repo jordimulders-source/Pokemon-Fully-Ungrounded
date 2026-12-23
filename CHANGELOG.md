@@ -8776,3 +8776,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle klasse-intro's uit Ungrounded zijn weg (Fisherman met zijn vangsten, Hiker, Collector enz.). Gewone trainers krijgen de standaardovergang, naar plek en levelverschil (surfend en onder water de golf of de bellen).
 - Blijven: La Banda, Mamallpa, het Realm Trio, de Regi's en Keccles.
 - Scheelt 131 KB ROM.
+
+### [v.0.0.1944] - Kabouter: stijl vergeleken met Emerald, versie D
+- Belijning en vormen gemeten en groot naast de Ruin Maniac en Wattson gelegd (`kabouter/r1/stijl.png`). Versie D houdt de zwarte schaduwrand én de stoppels. Wacht op Jordi.
+
+### [v.0.0.1945] - Protagonisten: overworlds sombrero en gele muts af
+- Gele muts met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m3_overworld.png`).
+- Sombrero: ook de laatste pas opzij hersteld (zwart gat en losse turquoise pixels weg), `af/m2_overworld.png` bijgewerkt, vergelijking `ow/sombrero_voet2.png`. Nog niet in de ROM.
+
+### [v.0.0.1946] - Kabouter: frontprompt ronde 2, met knapzak
+- Jordi: "Nee we maken een nieuwe sprite, met een knapzak ook. De ruin maniac is geen goed model, doe een andere". Nieuwe prompt met Wattson als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).

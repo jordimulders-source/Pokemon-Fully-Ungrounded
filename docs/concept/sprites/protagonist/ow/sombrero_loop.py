@@ -10,12 +10,12 @@ PAS=[[".d5fedaaaadef...",".d5c82dddd8cd...","..dc882888c8d...","...dc2626d55d...
      [".d5fffefeefff...",".d5c88ffff2cd...","..dc8888288cd...","..9228828cd55d..","..932288ccda5d..","...932944444f...","....f44bfff.....","....f6aaf.......",".....fff........"],
      ["...fffefeefff5d.","...dc8ffff28c5d.","...d8c888288cd..","..d55d88288cd...","..d5ad228ccdf...","..9322944444f...","...99fffb44f....",".......faa6f....","........fff....."],
      ["....ddaaaeefeff.",".....dddd8ff....","....d82888cd....","....d68d55dd9...","...f4dddaad229..","..f5a444b44b39..","..f56a4444baf...","...f5af...ff....","....ff.........."],
-     ["....ddaaaeefeff.",".....dddd8ff....","....d8dd88cd....","...dd55d8cd9....","..ffd5addd229...","..ff4b44ff4b39..","..f6fb44444a5f..","...ff....f6af...","..........ff...."]]
+     ["....ddaaaeefeff.",".....dddd8ff....","....d8dd88cd....","...dd55d8cd9....","...fd5addd229...","..fab444444b39..","..ffab4444a65f..","...ff....f5af...","..........ff...."]]
 F=[A[:,k*16:k*16+16] for k in range(3)]; U=list(F)
 for j,p in enumerate(PAS):
     m=np.zeros((32,16),int); m[12:23]=F[j//2][11:22]; assert all(len(l)==16 for l in p),(j,[len(l) for l in p])
     m[23:32]=[[0 if c=='.' else int(c,16) for c in l] for l in p]; U.append(m)
-S=np.hstack(U); o=Image.fromarray(S.astype('uint8'),'P'); o.putpalette(pal); o.save(D+'m2_overworld_r5.png',bits=4)
+S=np.hstack(U); o=Image.fromarray(S.astype('uint8'),'P'); o.putpalette(pal); o.save(D+'m2_overworld_r6.png',bits=4)
 BG=(136,192,112)
 def beeld(a,p): q=np.array((p+[0]*48)[:48]).reshape(-1,3); q[0]=BG; return q[a].astype('uint8')
 def off(n): x=Image.open(G+n); return beeld(np.array(x)[:,:144],x.getpalette())

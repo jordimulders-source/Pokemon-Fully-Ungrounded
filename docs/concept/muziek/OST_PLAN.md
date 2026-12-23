@@ -1,7 +1,7 @@
 # OST-plan: gevechten, routes en steden (23 dec)
 
 Jordi (23 dec): "Denk na over wat muziek voor de game. Battle themes, routes, stadjes". **Alles hieronder is een voorstel van Claude,
-niets is besloten** behalve wat onder "Ligt vast" staat. Feedback en regels: `../MUZIEK.md`, `../../lessen/MUZIEK_MELODIE.md`.
+niets is besloten** behalve wat onder "Ligt vast" en "Leitmotif" staat. Feedback en regels: `../MUZIEK.md`, `../../lessen/MUZIEK_MELODIE.md`.
 
 ## Ligt vast (goedgekeurd door Jordi)
 Titel (cumbia, 659) · Altiplano (612) · bossa nova-dorp (613) · regenwoud, dorp in de nacht (615) · Battle! Trainer (624, trainer of
@@ -16,9 +16,22 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.
 
-## Rode draad (voorstel)
-**De roep van Mamallpa.** De eerste noten van haar thema zitten verstopt in een paar natuurnummers, als begeleiding. Pas in haar
-   gevecht hoor je waar ze vandaan kwamen. Hoort bij het open voorstel in `VERHAAL.md` dat ze de hele game al aanwezig is.
+## Leitmotif: het thema van Mamallpa (besloten)
+Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken".
+- **Het motief** (uit `tools/grounded/mamallpa_theme.py`, `M_I` maat 1): **B E G B**, drie korte noten omhoog en een lange. In majeur is het
+  D G B D; de kop van haar warme deel (`M_W`, D G B) is al dezelfde vorm. Zo past het in de toonsoort van elk nummer.
+- **Voorgestelde plekken (Claude, Jordi kiest):**
+
+| Plek | Hoe je het hoort |
+|---|---|
+| Hoge sneeuw | eerste keer: heel zacht in het koor op de achtergrond |
+| Las Ruincas | herkenbaar, op de Andesharp |
+| Jungle | in de baslijn, traag |
+| Inkapad | het patroon waaruit het hele nummer is opgebouwd |
+| Een nieuwe natuurskill | kort deuntje van een paar seconden |
+| Einde van het verhaal | haar warme deel, voluit |
+
+- Goedgekeurde nummers blijven zoals ze zijn; het motief komt alleen in nieuwe.
 
 ## Gevechten
 | Gevecht | Stijl | Gedragen door | Idee |

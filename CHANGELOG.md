@@ -8844,3 +8844,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1962] - Soundtrackplan: niet alles Latijns
 - Jordi: "niet elk nummer moet verplicht latijns amerikaans te zijn". Plan aangepast (`docs/concept/muziek/OST_PLAN.md`): wild, gym leader, Elite Four, woestijn, sneeuw, zuiden, zee, spoor, Helado Heights en San Picante zijn nu vrij van stijl.
 - Rode draad met de vreemde synthtoon (San Picante tot de ruimte) geschrapt; Jordi: "Dit lijkt me echt een slecht idee".
+
+### [v.0.0.1963] - Mamallpa's thema wordt leitmotif
+- Jordi: "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken". Motief (B E G B) en een voorstel voor zes plekken in `docs/concept/muziek/OST_PLAN.md`.

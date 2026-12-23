@@ -64,17 +64,14 @@ AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anythi
 
 ## M1 ronde 2: op de juiste maat laten tekenen (23 dec, nog niet getest)
 Jordi over versie A: "Maar de Brendan maat is dus niet netjes want dan kloppen de vormen niet meer". Rijen en kolommen schrappen (A, B en C) is dus geen eindroute, hooguit een maatbijlage. Bijlagen, in deze volgorde: 1 = `m1_rug_v1.jpg` (vormen), 2 = `bijlage_maat_m1.png` (maat en raster, `bijlage_maat.py`). Nieuw gesprek.
+Kort gehouden: "exactly 64×64" in woorden werd in ronde 1 genegeerd (het werd 80×80); een bijlage met vakken werkte wel bij de overworlds (proef d). Dus één taak, en de maat uit de bijlage.
 ```
-Two images are attached. Both show the same back sprite of my own character: four frames of one throw, in four boxes.
+Two images are attached: the same back sprite of my own character, four frames of one throw in four boxes.
 
-IMAGE 1 has the correct SHAPES, but its pixels are too small: every box is 80 pixels wide.
-IMAGE 2 has the correct SIZE: every box is exactly 64×64 pixels. It was made by deleting rows and columns from image 1, so its shapes are damaged: broken outlines, squashed fingers, uneven curves.
+IMAGE 1 has the correct SHAPES, but its pixels are too small.
+IMAGE 2 has the correct PIXEL SIZE: every box is exactly 64×64 pixels. Its shapes are damaged, because it was shrunk by deleting rows and columns.
 
-Draw the four boxes again on the grid of IMAGE 2: exactly 64×64 pixels per box, the same pixel size as image 2, and head, body, arms and hands in the same place and the same size as in image 2. Take the shapes from IMAGE 1 and draw them properly for this smaller grid: round cap, clean brim, clear tuft of hair, natural face, smooth sleeves, a clean straight bag strap, and hands with clearly separate fingers.
+Your only task: repair IMAGE 2. Keep its pixel size, its boxes and the place and size of the head, body, arms and hands. Redraw the damaged outlines, curves, face and fingers so that they look like the shapes in IMAGE 1, with the larger pixels of IMAGE 2.
 
-Do not change the design, the colors, the four poses or the order of the boxes. The head, cap, hair and face are identical in all four boxes. The hands are empty. Exactly two arms in every box.
-
-GRAPHICS: every pixel is one clear square, all the same size as in image 2, no smaller pixels anywhere. The outline is one pixel thick and unbroken. The eye is one column of 2 to 3 dark pixels with one column of white pixels to its left. Only the flat colors of image 2, at most 15, no gradients, no anti-aliasing. White background, thin light grey border around each box, no shadow, no text.
-
-AVOID: the finer pixels of image 1, a larger or smaller figure than in image 2, an arm or hand crossing the edge of a box, copying the damaged lines of image 2.
+Design, colors, poses and order of the boxes stay the same. Hands empty. Every pixel is one clear square, no smaller pixels anywhere, no gradients, no anti-aliasing, white background.
 ```

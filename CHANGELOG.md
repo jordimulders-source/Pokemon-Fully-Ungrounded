@@ -8725,6 +8725,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle negen Gemini-modellen van Jordi pixel voor pixel omgezet (16x32, 15 kleuren) en zes loopframes per personage gemaakt: `docs/concept/sprites/protagonist/ow/` (`vel_r1.png`, `loop_r1.gif`).
 - Ingrepen: wit tussen haar en schouder doorzichtig, pupil opzij bij de vrouw met de rugzak, alien van dubbele fijnheid verkleind (ogen 3x3). Wacht op Jordi, nog niet in de ROM.
 
-### [v.0.0.1929] - Protagonisten: overworlds vergeleken met Emerald
+### [v.0.0.1929] - Trainers van Sielo: Gaucho, front ronde 3
+- Jordi: "Qua stijl en ontwerp vind ik deze subliem". Omgezet naar 64x64 met 15 kleuren (`gaucho/r3/vel.png`, versie D); overworldprompt klaar. Nog niet in de ROM.
+
+### [v.0.0.1930] - Protagonisten: overworlds vergeleken met Emerald
 - Jordi: "Alien, sombrero, rugzak, hawaii vind ik al meteen uit de toon vallen, te lang". Gemeten: hun lijf is 10-12 rijen, bij Brendan en May 8. Prompts ronde 2 met vaste maat (`ow/PROMPTS_R2.md`).
 - Loopframes schuifelen vergeleken met Emerald (`ow/vergelijk_loop.gif`, `ow/vergelijk_passen.png`); worden opnieuw gemaakt.

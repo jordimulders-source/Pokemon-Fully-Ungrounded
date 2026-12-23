@@ -13,4 +13,8 @@ Gekozen voorstel 3 (de oude baas): gedrongen opa met een witte baard, een baret 
 
 **Jordi:** "Ik vind hem behoorlijk uit de toon vallen qua stijl idd" · "Misschien nieuwe prompt met die veteran als bijlage" · "Ik vind namelijk ook de vorm niet in de stijl" · "Rechte lijnen enso". Kleuren lossen de vorm niet op.
 
-**Stand:** prompt ronde 3 klaar (Expert als bijlage; nog vragen of dat "die veteran" is), wacht op het Gemini-model van Jordi. Daarna de overworldprompt. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.
+**Front r3, Jordi (23 dec): "Qua stijl en ontwerp vind ik deze subliem. Maar past die in de game".** Model `r3/gemini_front.jpg`: raster exact 64x64 (cel 32), 59 hoog, 39 breed. `front_r3.py` maakt vier kleurverdelingen (`r3/vel.png`); D is het trouwst (drie poncho-roden, eigen balrood, zandkleur van het model; alleen huidlicht en huidmidden samen). Stijlmeting binnen Emerald, op donkere pixels na (hoed, laarzen).
+
+**In een echt gevecht getest** (tijdelijk op de plek van de Gentleman): `r3/gevecht.png`, kleuren en maat kloppen.
+
+**Stand:** front D (`r3/uit/front_d.png`) klaar, nog niet in de ROM; overworldprompt klaar (`PROMPTS.md`, Hiker als mal), wacht op het overworldmodel van Jordi. Daarna nieuwe trainerklasse in de code. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.

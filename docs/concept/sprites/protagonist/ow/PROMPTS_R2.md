@@ -71,17 +71,17 @@ Two images are attached. IMAGE 1 shows my own character: its battle sprite from 
 
 Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the head, the hair, the skin, the clothes, the bag and the colors. Standing still.
 
-SIZE, the most important rule: the figure is exactly 20 pixels tall, like the person in image 2. Head together: the top 12 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The head takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
+SIZE, the most important rule: the figure is exactly 20 pixels tall, like the person in image 2. The whole head: the top 12 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The head takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
 
 REPLACE:
-1. HEAD: this hero is an alien, not a human. One perfectly round, glossy black ball in place of the head and the hat of image 2 together, with a small purple shine on the upper left, on a thin cream neck. No hair, no hat, no ears, no nose, no mouth.
+1. HEAD: this hero is an alien, not a human. One perfectly round, glossy black ball in place of the head and the hat of image 2 together, with a small purple shine on the upper left, resting directly on the shoulders. No hair, no hat, no ears, no nose, no mouth.
 2. SKIN: cream arms, hands, legs and feet, with a small blue and red band around each wrist and ankle.
 3. BODY: red, with a small golden pattern on the chest (front view only).
 4. CAPE: a short red cape with a golden edge over the shoulders and the upper back.
 5. LEGS: short blue trousers with one white line, bare cream lower legs.
 6. BAG: a small cream bag on the hip (front view: on the viewer's left; back view: on the viewer's right; side view: not visible). No backpack.
 
-GRAPHICS: exactly those of image 2. Each eye is a white ring of a few pixels with one blue pixel in it: two eyes in the front view, one in the side view, none in the back view. Every item of clothing is only a few pixels, so simplify: leave out every detail of image 1 that is not listed here. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing. Every pixel is a clear square as large as in image 2. White background, no shadow, no text.
+GRAPHICS: exactly those of image 2. Each eye is a white ring of a few pixels with one blue pixel in it: two eyes in the front view, one in the side view, none in the back view. Every item of clothing is only a few pixels, so simplify: leave out every detail of image 1 that is not listed here. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing. Every pixel is a clear square as large as in image 2: each box is a grid of only 16 by 32 squares, never half squares. The head is a circle of 12 by 12 of these squares. White background, no shadow, no text.
 
 AVOID: a figure taller than in image 2, a long body, long legs, finer pixels, anything crossing the edge of a box, any clothes, hat, hair, bag or colors of the person in image 2.
 ```

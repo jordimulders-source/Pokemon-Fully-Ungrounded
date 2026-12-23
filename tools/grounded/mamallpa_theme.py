@@ -24,6 +24,9 @@ from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, SHAKER
 M_A = ['E5:4 G5:2 A5:2 B5:6 A5:2', 'G5:2 A5:2 G5:2 E5:2 D5:8', 'E5:4 G5:2 A5:2 B5:4 D6:4', 'E6:8 D6:4 B5:4',
        'A5:4 B5:2 A5:2 G5:4 E5:4', 'D5:4 E5:2 G5:2 A5:8', 'B5:3 A5:1 G5:2 E5:2 F#5:4 D#5:2 F#5:2', 'E5:16']
 M_A_CH = ['Em', 'D', ('Em', 'G'), 'C', 'Am', 'D', ('C', 'B7'), 'Em']
+# v5 (23 dec): regel 3 en 4 geneuried door Jordi (twee opnames, ritme gelijk; `docs/concept/MUZIEK.md`), bas ongewijzigd
+M_A5 = M_A[:4] + ['B5:4 D6:2 A5:2 G5:8', 'A5:2 F#5:2 A5:2 F#5:2 D5:8', 'B5:4 G5:2 E5:2 C5:4 E5:4', 'E5:6 D#5:2 E5:8']
+M_A5_CH = M_A_CH[:6] + ['C', 'Em']                         # gitaar/fluiten/koor: B7 schuurde met C en E in zijn derde maat; bas houdt M_A_CH
 # C: mysterieus, E-frygisch boven een E-drone
 M_C = ['E5:6 F5:2 E5:8', 'D5:4 E5:4 F5:4 G5:4', 'A5:6 G5:2 F5:4 E5:4', 'E5:16',
        'B5:6 C6:2 B5:8', 'A5:4 B5:4 C6:4 D6:4', 'E6:6 D6:2 C6:4 B5:4', 'B5:12 r:4']
@@ -55,8 +58,10 @@ def parse(text):
     return out
 
 
-def make(orch, form):
+def make(orch, form, v5=False, naam=None):
     bpm = 120
+    M_A = M_A5 if v5 else globals()['M_A']
+    HARM = M_A5_CH if v5 else M_A_CH
     tr = [('ira', 75, 104, 40, 'ds'), ('arca', 75, 104, 88, 'ds'), ('toyo', 75, 88, 64, 'ds'),
           ('chuli', 75, 72, 72, 'ds')]
     if orch == 'koper':
@@ -68,7 +73,7 @@ def make(orch, form):
         tr += [('hoorn', 60, 96, 52, 'ds'), ('str', 48, 86, 78, 'ds')]
     tr += [('koor', 52, 92, 64, 'ds'), ('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
            ('bombo', 127, 108, 64, 'drum'), ('chaj', 127, 84, 72, 'drum')]   # v2: geen PSG meer (Jordi: minder synths)
-    a = Arr('vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
+    a = Arr(naam or 'vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
     has = {t[0] for t in tr}
     I, A1 = 0, 6
     A2, C = A1 + 8, A1 + 16
@@ -92,14 +97,16 @@ def make(orch, form):
 
     huayno = [(q * 4 + o, l, v) for q in range(4) for o, l, v in ((0, 2, 106), (2, 1, 68), (3, 1, 84))]
 
-    def groove(b, spec, mode='full'):
+    def groove(b, spec, mode='full', harm=None):
         """mode: full (huayno), light (warm), half (mysterieus: alleen bombo op 1 en 3, drone-bas)."""
+        if mode != 'half':
+            for ch, s0, ln in chords_of(harm or spec):
+                strum(a, 'strum', b, ch, [(s0 + x, l, v - (18 if mode == 'light' else 0)) for x, l, v in huayno if x < ln])
         for ch, s0, ln in chords_of(spec):
             root = CHORD[ch][0]
             r, f = place(root, 33), place((root + 7) % 12, 33)
             if mode == 'half':
                 continue
-            strum(a, 'strum', b, ch, [(s0 + x, l, v - (18 if mode == 'light' else 0)) for x, l, v in huayno if x < ln])
             for h in range(0, ln, 8):
                 a.n('bass', b, s0 + h, 3, r, 108 if mode == 'full' else 96)
                 a.n('bass', b, s0 + h + 4, 3, f if h == 0 else r + 12 if r + 12 <= 52 else r, 96)
@@ -204,23 +211,23 @@ def make(orch, form):
     if V4:
         # A: melodie op hoorn, strijkers verdubbelen zacht; zampoña's als hoquetus-ostinato eronder
         for i in range(8):
-            lead('hoorn', A1 + i, M_A[i] if i != 7 else 'E5:8', 100, -12)
-            lead('str', A1 + i, M_A[i] if i != 7 else 'E5:8', 74)
+            lead('hoorn', A1 + i, M_A[i] if i != 7 or v5 else 'E5:8', 100, -12)
+            lead('str', A1 + i, M_A[i] if i != 7 or v5 else 'E5:8', 74)
             if i != 7:
-                ostinato(A1 + i, M_A_CH[i], 74)
-            groove(A1 + i, M_A_CH[i])
+                ostinato(A1 + i, HARM[i], 74)
+            groove(A1 + i, M_A_CH[i], harm=HARM[i])
         run16(A1 + 7, FILL, start=8, vel=96)
         # A2: de zampoña's nemen de melodie over (sikuri), strijkers spelen een lange tegenstem eronder
         for i in range(8):
             hock(A2 + i, M_A[i], vel=106, toyo=i < 4)
-            groove(A2 + i, M_A_CH[i])
+            groove(A2 + i, M_A_CH[i], harm=HARM[i])
             for ch, s0, ln in chords_of(M_A_CH[i]) if i < 4 else ():   # maat 5-8: het koor neemt het over
                 a.n('str', A2 + i, s0, ln - 0.3, place(CHORD[ch][1][1], 60), 80)
     else:
         section_a(A1)
         section_a(A2, full=True, koor=True)              # v3: waar het koor zingt, valt de toyo weg (kanalen)
     for i, v in ((4, 58), (5, 66), (6, 76), (7, 86)):        # v3: opbouw vanaf ±36-40 s
-        choir(A2 + i, M_A_CH[i], v)
+        choir(A2 + i, HARM[i], v)
     for k in range(8):
         a.n('bombo', A2 + 7, 8 + k, 1.5, BOMBO, 64 + k * 7)
 
@@ -278,8 +285,9 @@ def make(orch, form):
                 lead('str', X + i, M_A[i], 80)
         warm(X + 8, W_SHORT)
 
-    a.vibrato('ira', depth=8, speed=40, min_len=6, delay=4)
-    a.vibrato('arca', depth=8, speed=40, min_len=6, delay=4)
+    if not v5:                                               # v5: Jordi, "de fluit zonder trilling" klinkt beter
+        a.vibrato('ira', depth=8, speed=40, min_len=6, delay=4)
+        a.vibrato('arca', depth=8, speed=40, min_len=6, delay=4)
     if 'quena' in has:
         a.vibrato('quena', depth=12, speed=44, min_len=5, delay=3)
     if 'tpt' in has:
@@ -304,4 +312,4 @@ SONGS = [('sikuri', 'b'), ('sikuri', 'eind')]
 
 if __name__ == '__main__':
     for o, f in SONGS:
-        make(o, f)
+        make(o, f, v5=f == 'b')                                # v5 = song 618; 'eind' blijft v4 (afgevallen)

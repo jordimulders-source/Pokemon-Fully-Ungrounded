@@ -8515,3 +8515,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1868] - Realm Trio-thema: goedgekeurd, in de gevechtsintro's en de jukebox (23 dec)
 - Jordi over song 650 (`MUS_FU_VS_TRIO_P`): "perfect!". De gevechtsintro's van Kunturay, Pumakay en Yakuray en de jukebox gebruiken hem nu; beeld van de intro's ongewijzigd, opnames in `docs/concept/intros/<naam>/r4/`.
 - `GetBattleBGM`: ook gevechten met het Realm Trio of Mamallpa zonder intro krijgen hun eigen thema (was de Kanto-legendarymuziek).
+
+### [v.0.0.1869] - Opening: Grand Finale op Orbiwatch (23 dec)
+- In de battle shot van Pyrowyrm is Orbiwatch het doelwit in plaats van Cosmodome (Jordi). Video `opening_r6.mp4` opnieuw opgenomen en langer: loopt door op het titelscherm met de berg en daarna het hoofdmenu. `titelvideo.py` kan nu ook een save laden en op Start drukken.

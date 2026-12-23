@@ -4,8 +4,10 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Klasse | Stand | Map |
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
-| Fisherman | prompts klaar (vlotvisser + pechvogel), wacht op Gemini-model van Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; Jordi kiest eerst de kleding voor ronde 2 | `gaucho/` |
+| Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
+| Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; prompt ronde 2 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
+
+**Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle 182 trainerfoto's in de ROM, genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`).
 
 ## Recept (bewezen op de Hiker, 22 dec)
 1. Bijlagen: de oude front op 12x en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.
@@ -14,4 +16,5 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 4. Testen op een kaart met zo'n trainer: aanlopen, gevecht en (als die er is) de klasse-intro; die gebruikt vanzelf de nieuwe front.
 5. **Overworld altijd naast andere trainers leggen vóór Jordi hem ziet** (`hiker/r1/vergelijking_overworld.png`): Gemini-kleuren zijn te vlak. Doel: spreiding van de helderheid ±56 of meer (Emerald 57–84), donkere rand, een licht vlak, en hoed/haar/rugzak van achteren uit elkaar te houden. Alleen kleuren aanpassen, nooit de vorm (`hiker/overworld_c.py`). De pixelgrootte is het lastigste (Jordi): 1 modelpixel = 1 gamepixel, elke keer nameten.
 6. **Gezicht in de prompt (Jordi, 23 dec, Fisherman r1: "die blik vind ik heel typisch AI"):** geen "comic panic", uitpuilende ogen of opeengeklemde tanden vragen. Emerald-gezichten zijn een paar pixels; vraag om één droge uitdrukking en benoem het standaardgezicht in AVOID. Tegen "generiek": een concreet persoon (leeftijd, bouw, eigen kledingstuk), niet losse gewone kleren. De grap moet helemaal in beeld staan ("je kan ook niet goed zien waarom die zo raar kijkt"): niets laten raden wat buiten beeld is. De pose moet bij een gevecht passen ("Slapende trainer is een raar idee voor een battle"). Na een afgekeurd idee eerst korte ideeën laten kiezen, dan pas een prompt. Jordi over een Krabby aan de hoed: "Nee geen pokemon in de sprite".
-7. **Weinig accessoires (Jordi, 23 dec, Gaucho):** "Niet overdrijven met alle accessoires."
+7. **Weinig accessoires (Jordi, 23 dec, Gaucho):** "Niet overdrijven met alle accessoires." Maar wel een kenmerkende look: kies de kledingstukken die het silhouet maken (hoed, wijde broek) en bedek ze niet.
+8. **Overworld te lang (Jordi, 23 dec, Fisherman: "Nee niet gelukt"):** "about 21 pixels tall" is te vaag; Gemini maakte 25 px met een lijf van 14 rijen. Nieuwe aanpak: nieuw gesprek met de goedgekeurde Hiker-overworld als vaste mal ("edit image 1") plus de front, en het aantal rijen per deel noemen. Nog te bewijzen.

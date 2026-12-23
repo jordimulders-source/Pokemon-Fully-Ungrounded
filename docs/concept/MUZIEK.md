@@ -331,4 +331,5 @@ Voorgesteld: huayno, samba, bossa nova, cumbia, tango, Andes-rock, reggaeton. Jo
 - **Cumbia** (659, 76%, `previews/fu_title_cumbia_v1.mp3`): accordeon op het thema, trompet op de fanfares, nylongitaar, marimba, güiro, conga's, bel.
 - Oordeel: "Cumbia klinkt by far het beste. Al kan geen enkele van de stijlen de explosieve opening goed nadoen".
 - **Cumbia A** (660, `previews/fu_title_cumbia_a.mp3`): maat 0-4 door het originele orkest (koper, pauken, bekkens, buisklok) op 144 bpm, met de vertraging van het origineel naar de cumbia. **Cumbia B** (661, `fu_title_cumbia_b.mp3`): ook maat 25-28. Instelling `orkest` in `STIJL`. Opname van de opening vergeleken met `MUS_TITLE`: even hard (binnen 0,2 dB).
-- Wacht op Jordi (A of B); tot dan speelt het titelscherm `MUS_TITLE`.
+- A en B afgekeurd: "Nee dit slaat nergens op. Nu is het de intro en dan een ander nummer. Doe maar de cumboa uit het vorige berixht". Uit de ROM; de previews blijven.
+- **Gekozen: cumbia (659, `previews/fu_title_cumbia_v1.mp3`)**, speelt op het titelscherm. Niet meer wijzigen.

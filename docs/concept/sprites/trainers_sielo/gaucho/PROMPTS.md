@@ -30,3 +30,30 @@ Now draw the overworld sprite of the old gaucho you just designed, in exactly th
 
 Same flat black beret, same white hair and white beard, same tan skin, same long deep red poncho with its one black band (the band only 1 pixel high), same black boots. Use exactly the same colors as the battle sprite. Standing still, calm face, both arms hidden under the poncho, no Poké Ball. The figure is about 20 pixels tall and 14 to 16 pixels wide, and the head with beret is a little more than half of the height. From behind, the black beret, the white hair and the red poncho must be three clearly separate areas. Strong contrast: a visible lighter highlight on the beret and on the poncho, a nearly black outline. At most 15 flat colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 ```
+
+# Ronde 2 (23 dec)
+Jordi over r1: "Is dit echt een gaucho? Ik vind het niet heel kenmerkend"; daarna: "Ik wil veel meer een kenmerkende look, maar dan wel een oudere man". De kleding, snor, riem en houding hieronder zijn van Claude. De overworldprompt van ronde 1 vervalt; nieuwe versie na een goede front.
+## Front (nieuw gesprek, bijlage: r1/gemini_front.jpg)
+```
+The attached image is a pixel art trainer sprite in the style of Pokémon Emerald (Game Boy Advance). Use it ONLY for the graphics: the pixel size, the 64×64 grid, the outline and the hard-edged shading. The character himself is not recognizable enough. Draw a NEW old man with a COMPLETELY NEW POSE and NEW CLOTHES.
+
+He must be recognized at first glance, even as a black silhouette, as a classic GAUCHO: the traditional horseman of the Argentine pampas.
+
+WHO HE IS: a proud, tough old gaucho of about 70. Weathered tan skin, deep lines in his cheeks, thick white eyebrows, a huge white mustache that hangs down past the corners of his mouth, and white hair down to his neck. No full beard: his chin is visible. A natural, respectful portrayal, not a caricature.
+
+CLOTHES, only these:
+1. HAT: a black gaucho hat with a low, flat-topped crown and a very wide, perfectly straight, flat brim. The brim is about 26 pixels wide, much wider than his head.
+2. NECKERCHIEF: red, tied in one knot at the front of his neck.
+3. SHIRT: plain white, with long loose sleeves.
+4. PONCHO: deep red with exactly one broad black band near the edge. He does not wear it over his whole body: it is thrown over one shoulder only, the shoulder on the right side of the picture, and hangs down beside his body to his knee in two or three large folds. His chest, belt and both legs stay visible.
+5. BELT: one wide dark brown leather belt with a single big round silver buckle.
+6. TROUSERS: bombachas, extremely wide and baggy sand-colored gaucho trousers. Each leg balloons out far to the side and is gathered tightly at the top of the boot.
+7. BOOTS: tall, plain black riding boots.
+
+POSE: the stance of a man who has spent his whole life on a horse. Legs: planted wide apart and slightly bow-legged, with a clear open gap between them, both feet flat at the bottom. Arm on the left side of the picture: stretched out toward the left at chest height, holding out one Poké Ball. Arm on the right side of the picture: bent, the hand resting on the belt buckle, partly in front of the poncho. Back straight, chest forward, chin up.
+FACE: calm, dry and unimpressed. The eyes are just below the hat brim and look at the opponent on the left. Each eye is one black column 2 pixels high with a little white next to it. The mouth is hidden by the mustache.
+
+GRAPHICS: the whole figure is 56 to 60 pixels tall on a 64×64 pixel grid, with at least 2 empty pixels on every side, so every pixel is as large and chunky as in the attachment. The head with hat is about 16 pixels tall. At most 15 flat colors in total, 2 to 3 clearly different shades per material, strong contrast between light and dark, nearly black outline, light from the upper left. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the beret, the closed poncho, the full beard and the pose from the attachment; a cowboy hat with a curled brim, a sombrero, a Mexican serape, jeans, narrow trousers; any other accessories (no knife, rope, lasso, cup, gourd, bag, cane, cigar, spurs); any animal or Pokémon; small patterns or fringe; chibi proportions; finer pixels than in the attachment; modern HD pixel art.
+```

@@ -59,7 +59,8 @@ Claude's eerste acht voorstellen (De Kraag, De Tuinbroek enz.) zijn vervallen: "
 
 ### Fronts v1 (23 dec)
 - Alle negen fronts binnen: `r3/<m1..m4,v1..v4,alien>_front_v1.png` (Gemini) → `_front_64_v1.png` (64×64, 15 kleuren, via `r3/front.py`; vellen `r3/vel_front_*.png`). Raster 15,05, 55–60 px hoog, alles binnen het vak.
-- Jordi over de mannen: "Ze hebben nu ewl allemaal precies Brendan's pose" / "niet per se negatief hoor" / "maar check eerst of deze goed zijn". Vrouwen en alien zonder tekst gestuurd. Nog geen eindoordeel.
+- Jordi over de mannen: "Ze hebben nu ewl allemaal precies Brendan's pose" / "niet per se negatief hoor" / "maar check eerst of deze goed zijn". Mannen: nog geen eindoordeel.
+- Jordi over de vrouwen en de alien (23 dec): "ik vind de vrouwen designs een beetje saai, op de baret na, maar die lijkt wel heel erg op sword/shield, maar doe alsnog checken of ze kloppen. Als de alien erdoorheen komt dan is die wat mij betreft goed". **Alien goedgekeurd** (technische controle gehaald). Vrouwen kloppen technisch, maar het ontwerp gaat opnieuw: "nee doe ik morgen wel" (Jordi).
 - Claude: M1 en M4 hebben vrijwel dezelfde houding; de slippers van M2 lezen als blote voeten of dichte schoenen. De rest klopt met de beschrijving.
 
 ## Techniek

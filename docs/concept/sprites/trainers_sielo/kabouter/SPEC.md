@@ -15,4 +15,6 @@
 **Front r1 (23 dec), Jordi: "Klopt deze sprite?"** Model `r1/gemini_front.jpg`: raster exact 64x64 (cel 16), 48 breed, 59 hoog (gevraagd 50-54; zonder muts wel een stuk kleiner dan de anderen). `front_r1.py` maakt drie versies, vorm 1:1 (`r1/vel.png`): A = zwart en donkerblauw apart, stoppels in huidkleur; B = stoppels eigen kleur, zwart en donkerblauw samen; C = als B, baardtouwtje als lijn van 1 pixel. Het touwtje is in het model dunner dan 1 pixel en valt in A en B grotendeels weg. Wit gat onder de arm is doorzichtig gemaakt.
 Meting tegen Emerald: hoogte, contrast en helderheid erbinnen; verzadiging (53, Emerald tot 44), donkere pixels (26%, tot 21) en donkere rand (85%, tot 80) erboven, losse pixels eronder (2,7%, vanaf 4,4).
 
-**Stand:** wacht op Jordi's keuze A/B/C; daarna overworldprompt. Nog niet in de ROM.
+**Stijl, Jordi (23 dec): "Klopt de stijl ook goed? Belijning en vormen".** Gemeten tegen 22 Emerald-fronts: rechte randstukken, gekleurde rand aan de lichtkant en donkere binnenlijnen vallen binnen Emerald. In B en C was de zwarte schaduwrand donkerblauw geworden; daarom versie D (zwart, donkerblauw en stoppels alle drie apart; mutsrand en donker haar delen een kleur). Zwakker volgens Claude: gladde muts met weinig plooien en een gezicht met meer schaduwvlakken dan Emerald (`r1/stijl.png`).
+
+**Stand:** wacht op Jordi's keuze A/B/C/D (Claude: D); daarna overworldprompt. Nog niet in de ROM.

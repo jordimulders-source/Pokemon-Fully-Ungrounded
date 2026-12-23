@@ -8777,6 +8777,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Blijven: La Banda, Mamallpa, het Realm Trio, de Regi's en Keccles.
 - Scheelt 131 KB ROM.
 
-### [v.0.0.1944] - Protagonisten: overworlds sombrero en gele muts af
+### [v.0.0.1944] - Kabouter: stijl vergeleken met Emerald, versie D
+- Belijning en vormen gemeten en groot naast de Ruin Maniac en Wattson gelegd (`kabouter/r1/stijl.png`). Versie D houdt de zwarte schaduwrand én de stoppels. Wacht op Jordi.
+
+### [v.0.0.1945] - Protagonisten: overworlds sombrero en gele muts af
 - Gele muts met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m3_overworld.png`).
 - Sombrero: ook de laatste pas opzij hersteld (zwart gat en losse turquoise pixels weg), `af/m2_overworld.png` bijgewerkt, vergelijking `ow/sombrero_voet2.png`. Nog niet in de ROM.

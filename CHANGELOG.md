@@ -8757,3 +8757,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1938] - Octavio is een Gaucho
 - Jordi: "Ja, maak Octavio voorgoed een Gaucho". Octavio (Wijnvallei) heeft nu klasse, front en overworld van de Gaucho; team en teksten zijn gelijk. Prijzengeld is dat van de Gaucho (10 in plaats van 20 per level-eenheid).
+
+### [v.0.0.1939] - Protagonisten: voet van de sombrero
+- Jordi: "Een na laatste loop sprite van sombrero is de voet niet perfect waar die naar links loopt". In dat frame de benen en voeten opnieuw volgens de Bug Catcher: geen gat meer tussen de benen, geen losse turquoise pixel aan de achterste voet (`ow/m2_overworld_r5.png`, vergelijking `ow/sombrero_voet.png`). Nog niet in de ROM.

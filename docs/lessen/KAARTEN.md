@@ -1,5 +1,6 @@
 # Lessen: Kaarten, tilesets en events
 
+- **Kaartenwerkbank (23 dec):** feedback en aanpassingen van Jordi komen uit de werkbank; vóór je een kaart wijzigt eerst uitlezen (`tools/concept/kaarten/werkbank/README.md`), anders passen zijn aanpassingen niet meer op de nieuwe versie.
 - **Regio = inspiratie, geen nabouw (Jordi, 9 dec):** stel bij mapping geen (extra) echte Zuid-Amerikaanse plekken voor; "dan gaan we juist meer zuid Amerika nabouwen".
 - **Alleen gymsteden zijn op een echte stad gebaseerd (Jordi, 9 dec);** de rest is vrij (vast wel: enorme waterval à la Iguazú, Galápagos).
 - **Zo moet het NIET (Jordi, 22 dec, over de mock-ups van La Paz/altiplano r1–r2):** "die eerste zelfgemaakte kaarten met bergen zijn niet mooi, want daar zijn de gebouwen dus niet consistent. Plus de bergen zien er heel raar uit vanuit het perspectief hoe we op de wereld kijken." Dus: geen bergketen of lucht als horizon op een kaart (bergen = kliffen van bovenaf, zoals in Emerald), en geen gebouwen uit verschillende bronnen door elkaar.

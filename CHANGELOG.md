@@ -8796,5 +8796,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Goedgekeurd door Jordi: blonde man, blonde vrouw, vissershoedje en alien B (`docs/concept/sprites/protagonist/af/`).
 - Rugzak, Jordi: "Gezicht rugzak is teveel een effen vlak". De twee huidtinten van het model terug, met licht erbij (`ow/rugzak_gezicht.png`). Wacht op Jordi. Nog niets in de ROM.
 
-### [v.0.0.1949] - Startstad heet La Caltura
+### [v.0.0.1949] - Fisherman in kleuren B
+- Jordi koos variant B: zelfde pixels, meer contrast (donkerder rand en haar, lichtere hoed, broek en vislijn), in de front en de overworld.
+
+### [v.0.0.1950] - Protagonisten: rugzak, zachter gezicht
+- Jordi over r3: "Te blokkerig. Lijkt nu een zieke kaaklijn". Drie versies zonder rand om de kaak (`docs/concept/sprites/protagonist/ow/rugzak_gezicht_r4.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1951] - Protagonisten: rugzak, kin loopt in
+- Jordi over r4: de onderkant van het hoofd oogt vierkant door de lichtere kleur in de twee hoeken; dat hebben andere sprites niet. Die hoeken zijn weg, twee versies (`docs/concept/sprites/protagonist/ow/rugzak_kin_r5.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1952] - Kaartenwerkbank
+- Jordi: "Kan je een mappen werkbank bouwen hier? Dan kan ik makkelijk feedback geven en misschien dingen aanpassen". Werkbank met alle 221 kaarten uit de repo: wereldkaart, notities op een plek, oordeel per kaart, stukken kaart stempelen, cellen open of dicht zetten, personages en items verplaatsen, en zelf rondlopen (deuren, trappen, gesprekken).
+- `tools/concept/kaarten/werkbank/`: `maak_data.py` (data), `handwerk.py` (aanpassingen in de game zetten en onthouden; `sielo_wereld.py` past ze na een herbouw opnieuw toe), werkwijze in de README. Aan de game zelf is niets veranderd.
+
+### [v.0.0.1953] - Startstad heet La Caltura
 - Eerste locatienaam (Jordi: "La Caltura is wel vet ja"): *cultura* + *altura*. Staat in `docs/concept/LOCATIENAMEN.md` en in de game op de regiokaart, in de naambalk (`MAPSEC_START_TOWN`) en op de wegwijzers van de Meerroute en de Hoge pas. Zonder City of Town erachter (Jordi: "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben").

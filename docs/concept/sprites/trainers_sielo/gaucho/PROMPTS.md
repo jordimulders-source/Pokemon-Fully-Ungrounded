@@ -58,7 +58,7 @@ GRAPHICS: the whole figure is 56 to 60 pixels tall on a 64×64 pixel grid, with 
 AVOID: the beret, the closed poncho, the full beard and the pose from the attachment; a cowboy hat with a curled brim, a sombrero, a Mexican serape, jeans, narrow trousers; any other accessories (no knife, rope, lasso, cup, gourd, bag, cane, cigar, spurs); any animal or Pokémon; small patterns or fringe; chibi proportions; finer pixels than in the attachment; modern HD pixel art.
 ```
 
-# Ronde 3 (23 dec): Emerald-vorm
+# Ronde 3 (23 dec): Emerald-vorm (GELUKT, Jordi: "Qua stijl en ontwerp vind ik deze subliem")
 Jordi over r2: "Ik vind hem behoorlijk uit de toon vallen qua stijl idd", "Misschien nieuwe prompt met die veteran als bijlage", "Ik vind namelijk ook de vorm niet in de stijl", "Rechte lijnen enso". Design r2 is ok en blijft, in woorden; het r2-beeld gaat niet mee, want de blokvorm zou meekomen. Bijlage: Expert ♂ (aanname van Claude, "Veteran" staat niet in de repo).
 ## Front (nieuw gesprek, bijlage: alleen bijlage_expert.png)
 ```
@@ -79,4 +79,22 @@ CHANGE:
 GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 56 to 60 pixels tall. The head is about 13 pixels wide without the hat. At most 15 flat colors, 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: on the light side it is a darker shade of the material itself (brown along skin and trousers, blue-gray along the shirt, dark red along the poncho); nearly black only on the shadow side. The black hat and boots are drawn in dark blue-gray with a visible lighter highlight. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 
 AVOID: a square head, a straight back, legs like posts, a rectangular torso, a thick black outline around everything, a cowboy hat, a sombrero, a Mexican serape, any other accessories (no knife, rope, cup, bag, cane, spurs), any animal or Pokémon, chibi proportions, finer pixels than in the attachment, modern HD pixel art.
+```
+## Overworld r3 (NIEUW gesprek, bijlagen: bijlage_1_hiker_overworld.png, bijlage_2_gaucho_front.png)
+```
+Two images are attached. IMAGE 1 is the finished overworld sprite of another character, the Hiker, from my Game Boy Advance game, enlarged 16 times: front view, back view and left side view. IMAGE 2 is the battle sprite of the Gaucho.
+
+Edit IMAGE 1: turn the Hiker into the Gaucho by changing his clothes and colors. Treat image 1 as a fixed template. Keep the same image size, the same pixel size, the same positions, the same three views, the same total height, the same big head, the same short stubby body, the same eyes and the same tiny legs. Do not make him taller, slimmer or more realistic.
+
+SIZE CHECK, in sprite pixels: the whole figure is exactly 21 pixels tall and at most 14 pixels wide. The hat and head together take the top 11 rows. Everything below the chin is only 10 rows: about 6 rows shirt and poncho, 2 rows trousers, 2 rows boots.
+
+CHANGE only this, with the colors of image 2:
+- Hat: the dark blue-gray gaucho hat with a low, flat crown, the same width as the Hiker's hat, without the feather; one lighter blue-gray highlight on the crown and brim, a nearly black underside.
+- Face: light tan skin, a white mustache of 1 or 2 rows below the eyes. Hair: white, visible beside the face in the front and side view, and as a clear white band under the hat in the back view.
+- Body: white shirt with light blue-gray shadow and a small red neckerchief of 1 or 2 pixels at the throat.
+- Poncho: deep red, over his right shoulder only. Front view: it covers the left third of the body in the picture. Back view: it covers the right half of the back, the other half is white shirt. Side view (facing left): plain white shirt with a red strip of poncho along his back. One black row near the bottom edge of the poncho.
+- Remove the backpack and its straps in all views.
+- Trousers: sand-colored and baggy. Boots: dark blue-gray with a nearly black sole.
+
+Keep the strong contrast and nearly black outline of image 1. At most 15 flat colors, no gradients, no anti-aliasing. No Poké Ball. Plain white background, no ground, no shadow, no text.
 ```

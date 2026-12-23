@@ -8840,3 +8840,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1961] - Plan voor de soundtrack (voorstel)
 - Jordi: "Denk na over wat muziek voor de game. Battle themes, routes, stadjes". Voorstel per gevecht, landschap en stad in `docs/concept/muziek/OST_PLAN.md`: stijl, wat het nummer draagt, twee rode draden (Cosmic-toon, roep van Mamallpa) en een volgorde. Nog niets gecomponeerd.
+
+### [v.0.0.1962] - Soundtrackplan: niet alles Latijns
+- Jordi: "niet elk nummer moet verplicht latijns amerikaans te zijn". Plan aangepast (`docs/concept/muziek/OST_PLAN.md`): wild, gym leader, Elite Four, woestijn, sneeuw, zuiden, zee, spoor, Helado Heights en San Picante zijn nu vrij van stijl.
+- Rode draad met de vreemde synthtoon (San Picante tot de ruimte) geschrapt; Jordi: "Dit lijkt me echt een slecht idee".

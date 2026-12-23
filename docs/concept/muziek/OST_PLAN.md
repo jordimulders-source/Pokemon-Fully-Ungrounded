@@ -8,25 +8,24 @@ Titel (cumbia, 659) · Altiplano (612) · bossa nova-dorp (613) · regenwoud, do
 gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · Keccles (610).
 
 ## Uitgangspunten
+- **Jordi (23 dec), over de eerste versie van dit plan: "niet elk nummer moet verplicht latijns amerikaans te zijn".** Versie 2 hieronder:
+  een nummer begint bij wat de plek of het gevecht moet oproepen; een Latijnse stijl alleen waar die iets toevoegt.
 - **Elk nummer wordt door iets anders gedragen** (Jordi, 22 dec: "je wil bijna altijd hetzelfde idee nummer maken"). Daarom staat de
   drager in elke tabel; twee nummers met dezelfde drager komen niet vlak na elkaar.
-- **Elke stijl één vaste plek**, zodat je hoort waar je bent. Dembow is van La Banda, salsa van Keccles.
+- Dembow is van La Banda, salsa van Keccles.
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.
 
-## Twee rode draden
-1. **De toon die er niet hoort.** In San Picante klinkt heel zacht één vreemde synthtoon. In de kratergrot zijn het er een paar, in
-   Astrazonas een motief, in de ruimte het hele nummer. Sluit aan op Jordi's idee (9 dec) van "lichte hints naar Cosmic", "Beetje
-   Earthbound stijl waar heel geleidelijk de Starmen worden geïntroduceerd".
-2. **De roep van Mamallpa.** De eerste noten van haar thema zitten verstopt in een paar natuurnummers, als begeleiding. Pas in haar
+## Rode draad (voorstel)
+**De roep van Mamallpa.** De eerste noten van haar thema zitten verstopt in een paar natuurnummers, als begeleiding. Pas in haar
    gevecht hoor je waar ze vandaan kwamen. Hoort bij het open voorstel in `VERHAAL.md` dat ze de hele game al aanwezig is.
 
 ## Gevechten
 | Gevecht | Stijl | Gedragen door | Idee |
 |---|---|---|---|
-| **Wild** | chacarera (Argentinië) | ritme: drie tegen twee, bombo en gitaarslagen | galopperend, alsof er iets uit het gras springt; na de snelle Pokémon-intro wisselen trompet en strijkers elkaar af |
-| **Gym leader** | diablada (carnaval van Oruro) | twee kopergroepen die elkaar antwoorden | trots en groot, met zware trom |
-| **Elite Four** | candombe (Uruguay) | drie trommels met elk een eigen patroon | trommels eerst, dan strijkers en koor in stoten; weinig melodie |
+| **Wild** | klassiek Pokémon-gevecht | snelle, eigen basriff | meteen spanning na de snelle intro; trompet en strijkers wisselen elkaar af |
+| **Gym leader** | groots en sportief | orgel en koper die elkaar antwoorden | een wedstrijd in een vol stadion |
+| **Elite Four** | donker orkest | pauken en lage strijkers, koor in stoten | dreigend, weinig melodie |
 | **Kampioen** | nog open | het motief van La Caltura, nu voluit | wacht op wie de kampioen is |
 | **Corporatie** | kille mars met synths | machineachtige basriff | strak en onmenselijk, als contrast met La Banda |
 | **El presidente** | tango nuevo | bandoneon tegen felle strijkers | elegant en gevaarlijk; rol in het verhaal is nog open |
@@ -35,13 +34,13 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 | Landschap | Plekken | Stijl | Gedragen door |
 |---|---|---|---|
 | Hoogvlakte | Altiplano Trail, Nevado Pass, Orilla Walk, hoog meer | **af: Altiplano** | |
-| Woestijn | Rocoto Road, woestijnroute, kloven, cactuswoestijn | landó (Afro-Peruaans) | cajón en bas, met veel stilte |
+| Woestijn | Rocoto Road, woestijnroute, kloven, cactuswoestijn | leeg en heet, western-achtig | bas en losse gitaartonen, met veel stilte |
 | Jungle | Bajada Path, Corriente Walk, watervalroute | chicha (Amazone-cumbia uit Peru) | orgel, met korte surfgitaarriffs als antwoord |
-| Hoge sneeuw | Hoge pas, sneeuwtoppen, gletsjer | yaraví (traag Andeslied) | charango-arpeggio en wisselende akkoorden, koor op afstand |
-| Zuiden | wijnvallei, meren | zamba (Argentinië, niet samba) | nylongitaar en strijkers als duet |
+| Hoge sneeuw | Hoge pas, sneeuwtoppen, gletsjer | helder en koud | piano- en belarpeggio met wisselende akkoorden, koor op afstand |
+| Zuiden | wijnvallei, meren | pastoraal, herfstig | nylongitaar en strijkers als duet |
 | Strand | Marea Coast, kustpad | samba | de batucada zelf; koor en cavaquinho erbovenop |
-| Zee (surfen) | Azul Strait | vals criollo (Peru), driekwart | gitaarloopjes over cajón |
-| Spoor | Riel Road, schroothoop | huayno als trein | ritme dat op gang komt, güiro als stoom |
+| Zee (surfen) | Azul Strait | Pokémon-surfwals, driekwart | wiegende strijkers en harp |
+| Spoor | Riel Road, schroothoop | treinritme | slagwerk dat op gang komt, ruis als stoom |
 | Inkapad (Victory Road) | | sikuri | één patroon dat steeds voller wordt tot aan de League |
 
 ## Steden
@@ -49,13 +48,17 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 |---|---|---|---|
 | **La Caltura** | rustige morenada (dans uit La Paz) | tuba en ratel (matraca) | wiegend en warm; een kort motief dat later terugkomt bij de League en de kampioen |
 | **Salterra** | marimba en klokjes | twee stemmen die elkaar spiegelen | de zoutvlakte als spiegel: gaat de ene omhoog, dan gaat de andere omlaag |
-| **Helado Heights** | wals | getokkelde charango en pizzicato | warm binnen, koud buiten |
-| **San Picante** | trage cueca (Chili) | gitaar en handgeklap | loom woestijnstadje, plus de eerste vreemde toon |
+| **Helado Heights** | wals | celesta en pizzicato | warm binnen, koud buiten |
+| **San Picante** | loom en stoffig | gitaar en contrabas | stil woestijnstadje |
 | **Las Ruincas** | huayno uit Cuzco | Andesharp met viool | tussen stad en mystiek |
 | **Havenstad** | milonga (voorloper van de tango) | bandoneon en contrabas | nachtelijke haven; familie van het thema van el presidente |
 | **Rio de Saudade** | **af: bossa nova** | | |
 | **Smeltkroes** | kaseko (Suriname) | snaredrum en blazers | het drukste en vrolijkste stadsthema |
-| **Astrazonas** | **af: regenwoud (615)** | | met de Cosmic-tonen als aparte versie |
+| **Astrazonas** | **af: regenwoud (615)** | |  |
+
+## Waar het Latijnse blijft (voorstel)
+La Caltura, Las Ruincas, Havenstad, Smeltkroes, de jungle, het strand, het Inkapad en el presidente, naast wat al goedgekeurd is.
+De rest is vrij.
 
 ## Volgorde
 1. **Wild gevecht:** hoor je het vaakst, en de eerste versie is afgekeurd.
@@ -69,3 +72,6 @@ Daarna gym leader, jungle, sneeuw, en de rest in de volgorde van de regio. Corpo
 - **Chicha** staat of valt met een geloofwaardige surfgitaar; lukt die niet, dan draagt het orgel het alleen.
 - **Nieuwe samples** nodig: matraca, mogelijk een betere bandoneon en harp.
 - **Ruimte** is geen probleem: ±21 nieuwe nummers van 20-50 KB is hooguit ±1 MB, plus enkele samples, van ±11,3 MB vrij.
+
+## Afgevallen
+- Een vreemde synthtoon die vanaf San Picante steeds vaker terugkomt, tot in de ruimte (voorstel Claude). Jordi (23 dec): "Dit lijkt me echt een slecht idee".

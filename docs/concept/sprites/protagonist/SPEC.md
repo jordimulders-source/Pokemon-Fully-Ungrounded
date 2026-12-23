@@ -57,6 +57,11 @@ Claude's eerste acht voorstellen (De Kraag, De Tuinbroek enz.) zijn vervallen: "
 - Alien: "daar pakken we het geschrapte cosmic/normal sigilyph counterpart en daar maken we een trainer van, dus die maken we iets beter een trainer sprite, die hoeft dus niet meer precies hetzelfde ontwerp te hebben" (`../nazca_astronaut/`, laatste stand r17). De Bezoeker is vervallen.
 - Kleuren van de mannen zijn van Claude. Prompts en bijlagen: `r3/PROMPTS.md`, `r3/maak.py` (vakkenrecept). De rugprompt met vier vakken is nog niet bewezen.
 
+### Fronts v1 (23 dec)
+- Alle negen fronts binnen: `r3/<m1..m4,v1..v4,alien>_front_v1.png` (Gemini) → `_front_64_v1.png` (64×64, 15 kleuren, via `r3/front.py`; vellen `r3/vel_front_*.png`). Raster 15,05, 55–60 px hoog, alles binnen het vak.
+- Jordi over de mannen: "Ze hebben nu ewl allemaal precies Brendan's pose" / "niet per se negatief hoor" / "maar check eerst of deze goed zijn". Vrouwen en alien zonder tekst gestuurd. Nog geen eindoordeel.
+- Claude: M1 en M4 hebben vrijwel dezelfde houding; de slippers van M2 lezen als blote voeten of dichte schoenen. De rest klopt met de beschrijving.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

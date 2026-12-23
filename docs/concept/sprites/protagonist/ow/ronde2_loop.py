@@ -16,9 +16,9 @@ AP=[["..a29ffffff9d...","..a9d9477499d...","..fbdd499499d...","...d95599db92a.."
  ["...d9ffffff92a..","...dd9ddd9999a..","...d999d999dbf..","..a9bd9994449...","..a2d4449d52a...","...aadbbb525a...",".....f1bbbbf....",".......f552f....","........fff....."],
  [".....ffffff.....",".....d9dd9d.....","....d9d99d9d....","....a2b99ddd....","....a229d9d4d...","...f2bbbbb1dd...","...f55bbbbb52f..","....ff...f25f...","..........ff...."],
  [".....ffffff.....",".....d9dd9d.....","....d9d99d9d....","....d99b2add....","....d9922ad4d...","...f2bb1bbbdd...","...f52bbbb55f...","....f52f..ff....",".....ff........."]]
-RS=[[".....eeeeee.....","....ecceccce....","...eacceeccce...","..eccaeaaeaace..","..eeceaaaaecee..","..ececcaaccece..",".caeaaaaaaaaeac.",".caeaafaafaaeac.","..c3aafaafaa3e..","...caaaaaaaaece.","....acaaaacaeee.","...a93caac39a...","..a375a11a573a..",".c35b3a22a3b53c.","ca5a33aaaa33a5ac",".ccd539b9935dcc.","...db999999bd...","...d999bb999d...","....f11ff11f....",".....ff..ff....."],
- [".....eeeeee.....","....ecccccce....","...eaccccccae...","..ecaacccccace..","..eccaacacacce..","..ecccccccccce..",".caececccceceac.",".caeeceffeceeac.","..cfeefccfeefc..","...5ffccccff5...","....afeccefa....","...a99ffff99a...","..a35b9999b53a..",".c35ad3333da53c.","ca5a5d9999d5a5ac",".ccdbd5335dbdcc.","...d99dddd99d...","...d999bb999d...","....f12ff21f....",".....ff..ff....."],
- ["......eeeee.....","....eeccccce....","...ecccccccce...","..ececcccccaae..","..eeaecaccaace..","...cccecceccce..","...caaaeececee..","...cafaeaeceece.","..caafaaaceecce.","...caaaacceecee.","....ccaa55.eee..",".....a3bbbb.....","....a5999b9b....","....a3b33a9b....","....a3a35a93d...","....a5caacb9d...",".....d9cc9dd....",".....d999d......",".....f12df......",".....fffff......"]]
+RS=[[".....eeeeee.....","....ecceccce....","...eacceeccce...","..eccaeaaeaace..","..eece4444ecee..","..ececc44ccece..",".c4e86666668e4c.",".c4e84f66f48e4c.","..c384f66f483e..","...c88444488ece.","....8c8888c8eee.","...a93caac39a...","..a375a11a573a..",".c35b3a22a3b53c.","ca5a33aaaa33a5ac",".ccd539b9935dcc.","...db999999bd...","...d999bb999d...","....f11ff11f....",".....ff..ff....."],
+ [".....eeeeee.....","....ecccccce....","...eaccccccae...","..ecaacccccace..","..eccaacacacce..","..ecccccccccce..",".c4ececcccece4c.",".c4eeceffecee4c.","..cfeefccfeefc..","...5ffccccff5...","....afeccefa....","...a99ffff99a...","..a35b9999b53a..",".c35ad3333da53c.","ca5a5d9999d5a5ac",".ccdbd5335dbdcc.","...d99dddd99d...","...d999bb999d...","....f12ff21f....",".....ff..ff....."],
+ ["......eeeee.....","....eeccccce....","...ecccccccce...","..ececcccccaae..","..eeaecaccaace..","...cccecceccce..","...c648eececee..","...c6f4e4eceece.","..c46f448ceecce.","...c8448cceecee.","....cc8855.eee..",".....a3bbbb.....","....a5999b9b....","....a3b33a9b....","....a3a35a93d...","....a5caacb9d...",".....d9cc9dd....",".....d999d......",".....f12df......",".....fffff......"]]
 RP=[["..ca93caac39a...",".c3375a11a573a..","..a5b3a22a3b5a..","...d33aaaa33ac..","...d539b993aac..","...db99999bcc...","....d99bddd.....",".....f11f.......","......ff........"],
  ["...a93caac39ac..","..a375a11a5733c.","..a5b3a22a3b5a..","..ca33aaaa33d...","..cac39b9935d...","...ccb99999bd...",".....dddb99d....",".......f11f.....","........ff......"],
  ["..ca99ffff99a...",".c335b9999b53a..","..a5ad3333da5a..","...a5d9999d5ac..","...dbd5335dbac..","...d99dddd9cc...","....d99bddd.....",".....f12f.......","......ff........"],
@@ -46,6 +46,7 @@ def bouw(k,stil,pas,uit):
     for j,L in enumerate(pas): m=np.zeros((32,16),'uint8'); m[1:23]=U[j//2][:22]; m[23:]=num(L); U.append(m)
     S=np.hstack(U); pal=Image.open(D+k+'_stil_r2.png').getpalette()[:48]
     if k=='m4': pal[9:12]=[int(v) for v in np.median(np.load(D+'m4_r2_raster.npy')[22:24,6:9].reshape(-1,3),0)]; print('huid',pal[9:12])
+    if k=='v2': pal[12:15]=[0xab,0x58,0x36]; pal[24:27]=[0x86,0x3d,0x2b]; pal[18:21]=[0xc8,0x73,0x48] # huid, schaduw (model), licht
     o=Image.fromarray(S,'P'); o.putpalette(pal); o.save(D+uit,bits=4); return beeld(S,pal)
 f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',17)
 def model(k):
@@ -67,7 +68,7 @@ def toon(L,nm,s=7,X=150):
     W.save(D+nm+'_frames.png')
 br=('Brendan',off(G+'brendan/walking.png'))
 A=bouw('alien',al(OA),AP,'alien_overworld_r2a.png'); A2=bouw('alien',al(OB),AP,'alien_overworld_r2b.png')
-R=bouw('v2',RS,RP,'v2_overworld_r2.png'); M=bouw('m4',HS,HP,'m4_overworld_r2.png')
+R=bouw('v2',RS,RP,'v2_overworld_r3.png'); M=bouw('m4',HS,HP,'m4_overworld_r2.png')
 toon([br,('Rugzak',R),('Vissershoedje',M),('Alien A',A),('Alien B',A2)],'ronde2')
 # groot: stilstaand, model naast sprite
 s=12; W=Image.new('RGB',(4*52*s//1,2*(24*s+26)),BG); d=ImageDraw.Draw(W)
@@ -82,3 +83,9 @@ for j,(n,v) in enumerate(L):
     x,y=(j%4)*35*s+8,(j//4)*(24*s+30); d.text((x,y+4),n,font=f,fill=(0,0,0))
     for q,z in enumerate((0,2)): W.paste(Image.fromarray(v[8:32,z*16:z*16+16]).resize((16*s,24*s),0),(x+q*17*s,y+28))
 W.save(D+'ogen_alle.png')
+# gezicht rugzak: model, vlak, nieuw, met gele muts en Brendan als maatstaf
+s=14; L=[('Model',model('v2')),('Oud (r2)',off(D+'v2_overworld_r2.png')),('Nieuw (r3)',R),('Brendan',br[1])]; W=Image.new('RGB',(4*(33*s+12),24*s+30),BG); d=ImageDraw.Draw(W)
+for j,(n,v) in enumerate(L):
+    d.text((j*(33*s+12)+8,5),n,font=f,fill=(0,0,0))
+    for q,z in enumerate((0,2)): W.paste(Image.fromarray(v[8:32,z*16:z*16+16]).resize((16*s,24*s),0),(j*(33*s+12)+q*(16*s+4)+4,28))
+W.save(D+'rugzak_gezicht.png')

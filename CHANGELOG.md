@@ -8683,3 +8683,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos ronde 2 voor de vrouw met vlechten en de vrouw met de baret: `af/v3_rug.png`, `af/v4_rug.png`.
 - Blonde vrouw (ronde 2): hoofd van opzij in alle vier de vakken, roze lok langs het oor, roze lijn door de stip in de knot naar voor en achter; dun (2A) en dik (2B).
 - Man met de sombrero: riem in het worpvak over de andere schouder, zodat de tas niet meer van kant verandert. Overzicht: `rug/vel_ruggen_r3.png`. Nog niet in de ROM.
+
+### [v.0.0.1918] - Protagonisten: rug blonde vrouw af, tas sombrero overal gelijk
+- Blonde vrouw: 2A gekozen door Jordi (`af/v1_rug.png`).
+- Man met de sombrero: ook in vak 2 loopt de riem nu vanaf de rechterschouder schuin over de rug (Jordi: "Daar hangt die over de linkerschouder, niet diagonaal"). `rug/vel_m2_riem.png`.

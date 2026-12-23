@@ -8720,3 +8720,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Ik wil graag een kabouter trainer class. Deze hebben altijd iemand uit de gnomini lijn". `TRAINER_CLASS_GNOME` ("GNOME" in de game) zit in de code.
 - `tools/grounded/klasse_check.py` controleert dat elke kabouter een Gnomini, Gnomad of Gnometrotter in het team heeft.
 - Nog geen sprites en nog geen trainers op de kaarten; het uiterlijk wacht op Jordi (`docs/concept/sprites/trainers_sielo/kabouter/SPEC.md`).
+
+### [v.0.0.1928] - Protagonisten: overworlds ronde 1
+- Alle negen Gemini-modellen van Jordi pixel voor pixel omgezet (16x32, 15 kleuren) en zes loopframes per personage gemaakt: `docs/concept/sprites/protagonist/ow/` (`vel_r1.png`, `loop_r1.gif`).
+- Ingrepen: wit tussen haar en schouder doorzichtig, pupil opzij bij de vrouw met de rugzak, alien van dubbele fijnheid verkleind (ogen 3x3). Wacht op Jordi, nog niet in de ROM.

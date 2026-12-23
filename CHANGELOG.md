@@ -8575,3 +8575,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1884] - Protagonisten ronde 5 omgezet
 - Zes fronts met eigen houdingen omgezet naar 64×64/15 kleuren; drie mannen af. Oogvarianten voor de blonde en de zwarte dame, nieuwe jasprompt voor de Latina (`r3/PROMPTS_R6.md`).
+
+### [v.0.0.1885] - Protagonisten: blonde dame af, zwarte dame opnieuw
+- Blonde dame met ogen B gekozen. Nieuwe prompt voor de zwarte dame, met het hoofd van M3 als voorbeeld voor maat en ogen (`r3/PROMPTS_R6.md`).

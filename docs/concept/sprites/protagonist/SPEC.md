@@ -86,6 +86,8 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 - Controle: alle zes op het raster, 64×64, 15 kleuren, één geheel. **M1, M2 en M4 kloppen** (`*_front_64_v3.png`). Vellen: `vel_front_r5.png` (alle versies), `vel_front_negen_r5.png`.
 - Ogen zwarte dame klopten niet (halve pixels van Gemini, één oogwit weg) en blonde dame: varianten A/B/C in `vel_ogen_r5.png`, wacht op keuze. Jas: `PROMPTS_R6.md`.
 
+- **Oogkeuze (23 dec):** Jordi: "Blond kan B goed. Zwarte dame is niet te redden ben ik bang, nieuwe prompt". Blonde dame = `v1_front_64_v3b.png`. Zwarte dame opnieuw (`PROMPTS_R6.md`): haar gezicht was 7 px breed (M3: 10), één huidtint naast zwart haar, oog tegen het haar aan.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

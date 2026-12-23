@@ -8624,3 +8624,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1899] - Protagonisten: rug M1 op 64x64
 - Vijf Gemini-beelden op de sprites van Brendan en May; drie staan zuiver op 64x64 en zijn omgezet zonder te krimpen (`rug/rug64.py`, vel `rug/vel_m1_r3.png`). Algemene rugprompt voor alle acht mensen toegevoegd. Keuze wacht op Jordi.
+
+### [v.0.0.1900] - Protagonisten: rug M1, tasriem hersteld
+- Versie 5b: in het derde beeld van de worp loopt de riem nu over de goede schouder (`rug/vel_m1_5b.png`); de andere drie beelden ongewijzigd. Wacht op Jordi.

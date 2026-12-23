@@ -45,7 +45,7 @@ ELITE_FOUR_LORELEI_FRLG ELITE_FOUR_BRUNO_FRLG ELITE_FOUR_AGATHA_FRLG ELITE_FOUR_
 ]
 G=[(t,k.split()) for t,k in G]
 alles=[k for _,l in G for k in l]
-ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
+ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG','FISHERMAN_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
 assert len(alles)==len(set(alles)) and set(alles)-ERUIT==set(PIC),set(PIC)^(set(alles)-ERUIT)
 NAAM={'KECLEON':'Keccles','GUEST_DITTO':'Ditto','GUEST_BURGLAR':'Burglar (Simon)','INTERVIEWER':'Interviewer (Gabby & Ty)','RS_BRENDAN':'Brendan (Ruby/Sapphire)','RS_MAY':'May (Ruby/Sapphire)',
 'RIVAL_EARLY_FRLG':'Rival (begin)','RIVAL_LATE_FRLG':'Rival (later)','CHAMPION_RIVAL_FRLG':'Rival (champion)','LEADER_TATE_AND_LIZA':'Tate & Liza','LEADER_LT_SURGE_FRLG':'Lt. Surge',
@@ -55,7 +55,7 @@ def naam(k):
     n=re.sub(r'_FRLG$','',k); n=re.sub(r'^(LEADER|ELITE_FOUR|CHAMPION|SALON_MAIDEN|DOME_ACE|PALACE_MAVEN|ARENA_TYCOON|FACTORY_HEAD|PIKE_QUEEN|PYRAMID_KING)_','',n)
     n=re.sub(r'_M$',' ♂',re.sub(r'_F$',' ♀',n)).replace('_',' ').title().replace(' And ',' & ')
     return re.sub('Poke(mon|fan|maniac)',lambda m:'Poké'+m[1],n)
-STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie bezig'}
+STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie in de ROM'}
 def foto(png,pal):
     i=Image.open(png).crop((0,0,64,64)); assert i.mode=='P',png
     if pal.endswith('.pal'): kl=[tuple(map(int,r.split()[:3])) for r in open(pal).read().split('\n')[3:] if r.strip()]

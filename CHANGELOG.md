@@ -8786,3 +8786,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1946] - Kabouter: frontprompt ronde 2, met knapzak
 - Jordi: "Nee we maken een nieuwe sprite, met een knapzak ook. De ruin maniac is geen goed model, doe een andere". Nieuwe prompt met Wattson als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).
+
+### [v.0.0.1947] - Protagonisten: vijf overworlds met loopframes
+- Blonde man en blonde vrouw: ogen zonder wit, zoals sombrero en gele muts (Jordi: "Let op consistentie in ogen"), loopframes op de pasjes van de School Kid en May.
+- Rugzak, vissershoedje en alien omgezet uit de nieuwe Gemini-modellen, nu op Emerald-lengte, met loopframes. Alien in A (vierkante witte ring) en B (breder oog). Vel: `docs/concept/sprites/protagonist/ow/ogen_alle.png`.
+- Nieuwe prompts voor vlechten (Lass) en baret (Rocket Grunt). Alles wacht op Jordi, nog niet in de ROM.

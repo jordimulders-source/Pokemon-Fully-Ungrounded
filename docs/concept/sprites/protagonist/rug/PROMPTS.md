@@ -120,3 +120,23 @@ AVOID: legs or a full body, finer pixels, a different design per box, anything c
 - Raster: 2, 3 en 5 staan zuiver op 64x64 en zijn omgezet zonder rijen of kolommen te schrappen (`rug64.py`, `m1_rug_64_r3_*.png`); 1 en 4 zijn te fijn (80) en alleen ter vergelijking. Vel `vel_m1_r3.png`, worp `worp_m1_r3.gif`. Keuze wacht op Jordi.
 - Jordi: "Ze zijn niet allemaal consistent met het ontwerp ook". Nagekeken: 1 mist de tas in drie vakken en de kuif wisselt; 2 heeft overal de tas, maar een veel te kleine kuif; 3 mist de tas in twee vakken en de kuif in een; 4 en 5 hebben overal kuif en tas (4 is te fijn; bij 5 loopt de riem in "los" langs de borst).
 - Jordi: "Bij 5 verandert de tas idd bij het 3e beeld". Versie 5b (`riem_m1.py`, `m1_rug_64_r3_5b.png`, vel `vel_m1_5b.png`): alleen in dat beeld de riem verplaatst naar de schouder dicht bij ons, schuin over de borst zoals bij Brendan; de tas hangt daar aan de andere heup, uit beeld. Wacht op Jordi.
+- **5b goedgekeurd** (Jordi, 23 dec: "Prima. Niemand die dat op zal vallen verder. Armgrootte van May zie ik niet erin, dus prima."): `af/m1_rug.png`.
+
+## M3, eigen prompt (23 dec, nog niet getest)
+Jordi vroeg of een algemene of een specifieke prompt beter werkt; advies Claude: specifiek per protagonist, want Gemini volgt de tekst sterker dan de bijlage. Deze is de proef. Nieuw gesprek. Beeld 1: `rug/bijlage_m3.png`; beeld 2: `r3/bijlage_rug_man.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hat, hair, skin, clothes and colors.
+
+THE HERO FROM BEHIND:
+1. BEANIE: a mustard yellow knitted beanie in place of the white hat, worn far back on his head, soft and rounded, with a folded edge. The same beanie in all four boxes.
+2. HAIR AND FACE: very short black hair, visible in front of the beanie above his forehead, on the RIGHT, and below the beanie at his neck. Dark brown skin, dark eye.
+3. COAT: a camel brown trench coat with a wide collar lying around his neck. From behind the coat covers his whole back, with a fold running down the middle. Long camel sleeves down to the wrist.
+4. BOX 3 (bottom left), where his chest is visible: the coat hangs open, with the burgundy vest and the small white shirt collar under it.
+5. HANDS: bare dark brown hands without gloves, empty. No bag, no backpack and no strap in any box.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```

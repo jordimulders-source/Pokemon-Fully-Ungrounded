@@ -8627,3 +8627,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1900] - Protagonisten: rug M1, tasriem hersteld
 - Versie 5b: in het derde beeld van de worp loopt de riem nu over de goede schouder (`rug/vel_m1_5b.png`); de andere drie beelden ongewijzigd. Wacht op Jordi.
+
+### [v.0.0.1901] - Protagonisten: rug M1 af
+- Rug van M1 (versie 5b) goedgekeurd door Jordi: `af/m1_rug.png`, nog niet in de ROM. Eigen rugprompt voor M3 als proef.

@@ -88,7 +88,7 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 
 - **Oogkeuze (23 dec):** Jordi: "Blond kan B goed. Zwarte dame is niet te redden ben ik bang, nieuwe prompt". Blonde dame = `v1_front_64_v3b.png`. Zwarte dame opnieuw (`PROMPTS_R6.md`): haar gezicht was 7 px breed (M3: 10), één huidtint naast zwart haar, oog tegen het haar aan.
 
-- **Latina met nepbontjas (23 dec, `v3_front_v4.jpg`):** Jordi: "Deze is goed, alleen weet niet of ik de kleuren van de broek en schoenen er goed bij vind passen"; "Probeer wat pallette swaps en check of deze goed is". Klopt technisch (64×64, 15 kleuren, één geheel); acht kleurcombinaties in `vel_kleur_latina.png` (`kleur_latina.py`). Keuze Jordi: "Ik vind 8" → lichte jeans, crème schoenen: `v3_front_64_v4_af.png`.
+- **Latina met nepbontjas (23 dec, `v3_front_v4.jpg`):** Jordi: "Deze is goed, alleen weet niet of ik de kleuren van de broek en schoenen er goed bij vind passen"; "Probeer wat pallette swaps en check of deze goed is". Klopt technisch (64×64, 15 kleuren, één geheel); acht kleurcombinaties in `vel_kleur_latina.png` (`kleur_latina.py`). Keuze Jordi: "Ik vind 8" → lichte jeans, crème schoenen: `v3_front_64_v4_af.png`. Daarna: "En toon nog wat donkere schoen kleuren" → `vel_schoen_latina.png` (`schoen_latina.py`), wacht op keuze.
 
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.

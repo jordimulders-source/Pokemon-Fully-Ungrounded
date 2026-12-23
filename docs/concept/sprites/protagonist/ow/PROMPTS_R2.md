@@ -10,6 +10,10 @@ Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of i
 
 SIZE, the most important rule: the figure is exactly 20 pixels tall, like the person in image 2. Hat and head together: the top 12 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The hat takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
 
+FEET: exactly the outline of the feet and lower legs in image 2. In the front and back view the shoes are not wider than the legs directly above them: no single pixel sticking out on the outer side of a shoe.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material keeps the light and dark shades of image 2, in the colors of image 1: hat or hair, skin, clothes and shoes each have at least 2 shades. The dark line under the hat or hair stays.
+
 REPLACE:
 1. HAT: a cream straw hat with black bands, a round crown and a brim that is wider than his head, but not wider than the box.
 2. SKIN AND HAIR: brown skin, shaggy black hair down to the neck.
@@ -30,6 +34,10 @@ Two images are attached. IMAGE 1 shows my own character: his battle sprite from 
 Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the head, the hair, the skin, the clothes, the bag and the colors. Standing still.
 
 SIZE, the most important rule: the figure is exactly 19 pixels tall, like the person in image 2. Hat and head together: the top 11 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The hat takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
+
+FEET: exactly the outline of the feet and lower legs in image 2. In the front and back view the shoes are not wider than the legs directly above them: no single pixel sticking out on the outer side of a shoe.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material keeps the light and dark shades of image 2, in the colors of image 1: hat or hair, skin, clothes and shoes each have at least 2 shades. The dark line under the hat or hair stays.
 
 REPLACE:
 1. HAT: a cream bucket hat with a soft, sloping brim all around.
@@ -52,6 +60,10 @@ Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of i
 
 SIZE, the most important rule: the figure is exactly 20 pixels tall, like the person in image 2. Hair and head together: the top 12 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The hair takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
 
+FEET: exactly the outline of the feet and lower legs in image 2. In the front and back view the shoes are not wider than the legs directly above them: no single pixel sticking out on the outer side of a shoe.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material keeps the light and dark shades of image 2, in the colors of image 1: hat or hair, skin, clothes and shoes each have at least 2 shades. The dark line under the hat or hair stays.
+
 REPLACE:
 1. HAIR: dark brown with volume, combed back into one round bun low at the back of her head, against the neck. A tiny golden earring. No hat, no bandana.
 2. SKIN: deep brown face, ears and hands.
@@ -72,6 +84,10 @@ Two images are attached. IMAGE 1 shows my own character: its battle sprite from 
 Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the head, the hair, the skin, the clothes, the bag and the colors. Standing still.
 
 SIZE, the most important rule: the figure is exactly 19 pixels tall, like the person in image 2. The whole head: the top 11 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The head takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
+
+FEET: exactly the outline of the feet and lower legs in image 2. In the front and back view the shoes are not wider than the legs directly above them: no single pixel sticking out on the outer side of a shoe.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material keeps the light and dark shades of image 2, in the colors of image 1: hat or hair, skin, clothes and shoes each have at least 2 shades. The dark line under the hat or hair stays.
 
 REPLACE:
 1. HEAD: this hero is an alien, not a human. One perfectly round, glossy black ball in place of the head and the hat of image 2 together, with a small purple shine on the upper left, resting directly on the shoulders. No hair, no hat, no ears, no nose, no mouth.

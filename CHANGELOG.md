@@ -8744,3 +8744,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1934] - Protagonisten: gele muts op de kaart (stilstaand) en sombrero ronde 3
 - Man met de gele muts: koffer weg, schoenen met licht en schaduw, bredere broekspijpen (C, gekozen door Jordi). Loopframes volgen.
 - Sombrero: hoofd en hoed van ronde 1 op het korte lijf van ronde 2 (`ow/vel_m2_r3.png`), wacht op Jordi.
+
+### [v.0.0.1935] - Protagonisten: sombrero ronde 4
+- Jordi: "Ronde 3 klopt qua perspectief niet" en "voeten met 1 pixel aan de buitenkant wat verder geen overworld sprites hebben". Ronde 4 heeft de kijkhoek van Emerald, schaduw en kleuren van zijn eigen sprite en rechte voeten (`ow/vel_m2_r4.png`). Voetregel in de prompts en lessen.

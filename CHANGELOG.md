@@ -8872,3 +8872,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1971] - Battle! Mamallpa v5 (proef) en de rol van het gevecht
 - v5: hymneregels van Jordi, fluit zonder trilling, originele bas (`docs/concept/muziek/previews/fu_mamallpa_sikuri_b_v5.mp3`); wacht op Jordi.
 - Het gevecht met Mamallpa als conclusie van de arc van de protagonist: `docs/concept/VERHAAL.md`.
+
+### [v.0.0.1972] - Mamallpa: lage panfluit terug bij het koor
+- Vanaf 0:36 blijft de lage panfluit onder de melodie (keuze Jordi, clip 54 nr. 1); de gitaar levert een paar akkoordnoten in. Idee van Jordi voor 0:44 en 1:00 (opbouw, daarna vertraging met panfluit) in `docs/concept/MUZIEK.md`.

@@ -219,7 +219,7 @@ def make(orch, form, v5=False, naam=None):
         run16(A1 + 7, FILL, start=8, vel=96)
         # A2: de zampoña's nemen de melodie over (sikuri), strijkers spelen een lange tegenstem eronder
         for i in range(8):
-            hock(A2 + i, M_A[i], vel=106, toyo=i < 4)
+            hock(A2 + i, M_A[i], vel=106, toyo=i < 4 or v5)        # v5: lage fluit blijft onder het koor (Jordi, clip 54 nr. 1)
             groove(A2 + i, M_A_CH[i], harm=HARM[i])
             for ch, s0, ln in chords_of(M_A_CH[i]) if i < 4 else ():   # maat 5-8: het koor neemt het over
                 a.n('str', A2 + i, s0, ln - 0.3, place(CHORD[ch][1][1], 60), 80)
@@ -304,6 +304,9 @@ def make(orch, form, v5=False, naam=None):
                 ev[1] += d
     order = ['ira', 'arca', 'bass', 'bombo', 'chaj'] + (['hoorn', 'str', 'strum'] if V4 else []) + ['chuli', 'koor', 'toyo'] + (['quena'] if 'quena' in has else []) + \
         (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ([] if V4 else ['strum']) + ['pluck']
+    if v5:                                                   # bij het koor levert de gitaar in, niet de fluit of het koor
+        order = [x for x in order if x not in ('toyo', 'koor')]
+        order[order.index('chaj') + 1:order.index('chaj') + 1] = ['toyo', 'koor']
     a.build(A1, END, order)
 
 

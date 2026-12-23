@@ -8515,3 +8515,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1868] - Realm Trio-thema: goedgekeurd, in de gevechtsintro's en de jukebox (23 dec)
 - Jordi over song 650 (`MUS_FU_VS_TRIO_P`): "perfect!". De gevechtsintro's van Kunturay, Pumakay en Yakuray en de jukebox gebruiken hem nu; beeld van de intro's ongewijzigd, opnames in `docs/concept/intros/<naam>/r4/`.
 - `GetBattleBGM`: ook gevechten met het Realm Trio of Mamallpa zonder intro krijgen hun eigen thema (was de Kanto-legendarymuziek).
+
+### [v.0.0.1869] - Logo La Banda: vorm gekozen
+- Jordi koos nr. 2 (frontaal, zwarte kop): "Boven middelste is goed maar coathief hoort niet zo boos te kijken en mist de witte vlekken om de ogen heen". Vel in `docs/concept/logos/la_banda/r2/`, prompt voor ogen en vlekken in `PROMPTS.md`.

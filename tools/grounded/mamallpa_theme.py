@@ -522,14 +522,15 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
             groove(b0 + 8 + i, I_RIFF_CH[i])
 
     def hymne_bouwt(b0):
-        """v16: Jordi: "ik bedoel eigenlijk dat de hymne een hele loop is": alle 8 maten van de hymne op de panfluiten, van rustig naar vol."""
+        """v16: Jordi: "ik bedoel eigenlijk dat de hymne een hele loop is": alle 8 maten van de hymne op de panfluiten, van rustig naar vol.
+        v17: "dan komt de percussie weer erin van de loop": tot en met maat 8 alleen een zachte trom; het huaynoritme valt pas met de loop in."""
         for i in range(8):
             b = b0 + i
-            hock(b, M_A[i], vel=(78, 80, 82, 84, 86, 88, 92, 92)[i], toyo=False)
+            hock(b, M_A[i], vel=(74, 75, 76, 77, 78, 79, 81, 76)[i], toyo=False)
             if i >= 2:                                       # onderstem: lange noten een octaaf lager
                 for pos, d, n in parse(M_A[i]):
                     if d >= 4:
-                        a.n('toyo', b, pos, d * 0.94, n - 12, 60 + i * 4)
+                        a.n('toyo', b, pos, d * 0.94, n - 12, 50 + i * 3)
             for ch, s0, ln in chords_of(HARM[i]):
                 if i < 4:
                     t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
@@ -537,20 +538,19 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
                     for k in range(s0 // 2, (s0 + ln) // 2):
                         a.n('pluck', b, k * 2, 1.9, t[[0, 1, 2, 3, 2, 1, 2, 1][k]], (60 if k % 4 == 0 else 46) + i * 4)
                 if i >= 2:
-                    strum(a, 'strum', b, ch, [(s0 + x, l, v - (0, 0, 52, 46, 38, 32, 26, 18)[i]) for x, l, v in huayno if x < ln and (i > 3 or x % 8 == 0)])
-                st = (16, 16, 8, 8, 8, 4, 4, 4)[i]
+                    strum(a, 'strum', b, ch, [(s0 + x, l, v - (0, 0, 54, 50, 46, 42, 37, 32)[i]) for x, l, v in huayno if x < ln and x % (8 if i < 5 else 4) == 0])
+                st = (16, 16, 16, 8, 8, 8, 8, 4)[i]
                 for k in range(0, ln, st):
                     a.n('bass', b, s0 + k, min(ln, st) - 0.6, place(CHORD[ch][0], 33), 78 + i * 4)
             if i >= 4:
-                choir(b, HARM[i], 36 + (i - 4) * 9)
-            slag = (((0, 64),), ((0, 66), (8, 48)), ((0, 70), (8, 56)), ((0, 72), (3, 50), (8, 60)), ((0, 78), (3, 56), (8, 68), (11, 52)),
-                    ((0, 84), (3, 60), (8, 74), (11, 58)), ((0, 90), (3, 66), (4, 76), (8, 86), (11, 66), (12, 78)), ((0, 96), (3, 72), (4, 84)))[i]
+                choir(b, HARM[i], 30 + (i - 4) * 7)
+            slag = ((0, 54 + i * 4),) + (((8, 38 + i * 4),) if 2 <= i < 7 else ())
             for pos, v in slag:
                 a.n('bombo', b, pos, 2.5, BOMBO, v)
-            for k in range(0, 16, (8, 8, 4, 4, 4, 2, 2, 2)[i]):
-                a.n('chaj', b, k + (4 if i < 2 else 0), 0.5, SHAKER, 40 + i * 3)
+            for k in (4, 12):                                # dezelfde zachte tikken als onder de panfluit
+                a.n('chaj', b, k, 0.5, SHAKER, 44)
         for k in range(8):
-            a.n('bombo', b0 + 7, 8 + k, 1.5 if k < 7 else 3, BOMBO, 64 + k * 8)
+            a.n('bombo', b0 + 7, 8 + k, 1.5 if k < 7 else 3, BOMBO, 52 + k * 8)
 
     om = [0]
 

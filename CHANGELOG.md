@@ -8902,3 +8902,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1981] - Mamallpa v16 (proef): de hele hymne bouwt op
 - Song 623: na de panfluit de complete hymne van 8 maten, rustig beginnend en steeds sneller en voller, tot hij vol op de hoorn terugkomt. Wacht op Jordi.
+
+### [v.0.0.1982] - Mamallpa v17 (proef): percussie pas bij de loop
+- Song 623: de hele hymne bouwt geleidelijk op en het volle ritme valt pas in als de loop begint. Wacht op Jordi.

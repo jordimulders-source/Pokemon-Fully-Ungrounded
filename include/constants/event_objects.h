@@ -443,6 +443,7 @@ enum
     OBJ_EVENT_GFX_RUSTED_SWORD_OW, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
     OBJ_EVENT_GFX_RUSTED_SHIELD_OW, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
     OBJ_EVENT_GFX_GIANT_LOG, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
+    OBJ_EVENT_GFX_GAUCHO, // Fully Ungrounded (docs/concept/sprites/trainers_sielo/gaucho)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -629,6 +630,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_MEGA_FOREST             0x1199 // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
 #define OBJ_EVENT_PAL_TAG_HIKER                   0x119B // Sielo: Hiker met poncho (docs/concept/sprites/trainers_sielo/)
 #define OBJ_EVENT_PAL_TAG_FISHERMAN               0x119C // Sielo: vlotvisser (docs/concept/sprites/trainers_sielo/)
+#define OBJ_EVENT_PAL_TAG_GAUCHO                  0x119D // Sielo: Gaucho (docs/concept/sprites/trainers_sielo/)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/hoopa_ring_sprite.py)
 
 #if OW_FOLLOWERS_POKEBALLS

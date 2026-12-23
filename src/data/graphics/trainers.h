@@ -90,6 +90,9 @@ const u16 gTrainerPalette_PsychicM[] = INCGFX_U16("graphics/trainers/front_pics/
 const u32 gTrainerFrontPic_PsychicF[] = INCGFX_U32("graphics/trainers/front_pics/psychic_f.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicF[] = INCGFX_U16("graphics/trainers/front_pics/psychic_f.png", ".gbapal");
 
+const u32 gTrainerFrontPic_Gaucho[] = INCGFX_U32("graphics/trainers/front_pics/gaucho.png", ".4bpp.smol");
+const u16 gTrainerPalette_Gaucho[] = INCGFX_U16("graphics/trainers/front_pics/gaucho.png", ".gbapal");
+
 const u32 gTrainerFrontPic_Gentleman[] = INCGFX_U32("graphics/trainers/front_pics/gentleman.png", ".4bpp.smol");
 const u16 gTrainerPalette_Gentleman[] = INCGFX_U16("graphics/trainers/front_pics/gentleman.png", ".gbapal");
 
@@ -1234,6 +1237,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SCIENTIST] = // Project Grounded
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Scientist, gTrainerPalette_Scientist),
+    },
+    [TRAINER_PIC_GAUCHO] = // Fully Ungrounded
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gaucho, gTrainerPalette_Gaucho),
     },
     [TRAINER_PIC_JOEY] = // Project Grounded: Joey als partner (achterkant uit tools/grounded/joey_back.py)
     {

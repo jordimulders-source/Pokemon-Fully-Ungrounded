@@ -8678,3 +8678,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1916] - Protagonisten: ruggen van de vrouwen, ronde 2
 - Jordi maakte de vier vrouwen opnieuw in Gemini ("voor vergelijkingsmateriaal"); alle vier omgezet naar 4 × 64×64, max. 15 kleuren, en naast ronde 1 gezet: `docs/concept/sprites/protagonist/rug/vel_dames_r2.png`. Jordi kiest per vrouw. Nog niet in de ROM.
+
+### [v.0.0.1917] - Trainers: evil teams eruit, Hoenn en Kanto samen
+- Jordi: "Alle evil teams mogen eruit". Aqua, Magma, Rocket en Neo Plasma (met bazen en Colress): 23 trainerfoto's en 17 overworlds uit de game. De battle sim houdt de foto's voor 15 Ungrounded-teams; de PNG's blijven in de repo. Een overworld zonder plaatje valt terug op Ninja Boy.
+- Vel met alle trainers opnieuw: Hoenn en Kanto per klasse in één kader (Jordi: "vanaf nu clusteren we die voor de inspiratie als we een class veranderen"), zelfde nummers.

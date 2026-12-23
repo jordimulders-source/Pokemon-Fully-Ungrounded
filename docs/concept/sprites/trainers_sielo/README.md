@@ -7,10 +7,12 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
 | Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; prompt ronde 2 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
 
-**Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle 182 trainerfoto's in de ROM, genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`).
+**Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle trainerfoto's genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).
+- **Hoenn en Kanto samen (Jordi, 23 dec):** "Kanto en Hoenn sprites zijn anders, dus vanaf nu clusteren we die voor de inspiratie als we een class veranderen." Bij elke klasse die verandert dus beide versies bekijken en als bijlage meegeven. Battle Girl/Crush Girl en Guitarist/Rocker staan ook samen (koppeling van Claude).
+- **Alle evil teams eruit (Jordi, 23 dec):** 102–124. Foto's en overworlds zitten niet meer in de game; de battle sim heeft de foto's nog voor 15 Ungrounded-teams. PNG's blijven in de repo. Kleine resten: klassenamen, muziek en de transities van Aqua/Magma.
 
 ## Recept (bewezen op de Hiker, 22 dec)
-1. Bijlagen: de oude front op 12x en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.
+1. Bijlagen: de oude front op 12x, zowel de Hoenn- als de Kanto-versie van de klasse, en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.
 2. `python3 omzet.py <naam>` (repo-root): neemt elke modelpixel over, voegt kleuren samen tot 15, maakt de zes loopframes (bovenlijf 1 px lager, een voet omhoog) en een overworldversie in de kleuren van de front. Per trainer invullen: `REPARATIE`, `OP`, `FRONTKLEUR`, en de plek van de vakken in de overworldplaat.
 3. In de ROM: `graphics/trainers/front_pics/<naam>.png`, `graphics/object_events/pics/people/<naam>.png`, eigen palettag (`OBJ_EVENT_PAL_TAG_HIKER` als voorbeeld, 4 plekken).
 4. Testen op een kaart met zo'n trainer: aanlopen, gevecht en (als die er is) de klasse-intro; die gebruikt vanzelf de nieuwe front.

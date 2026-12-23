@@ -62,14 +62,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfBirch;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mustard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RayquazaShinyStill;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_N;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ghetsis;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Burglar;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoPlasmaGruntM;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeoPlasmaGruntF;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Zinzolin;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rood;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ShadowTriad;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Petrel;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantWailord;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlasmaFrigate;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
@@ -83,7 +76,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RuinSeal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedSwordOW;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedShieldOW;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantLog;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Colress;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Zinnia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Man4;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Man5;
@@ -136,10 +128,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MovingBox;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CableCar;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scientist2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DevonEmployee;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaMemberM;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaMemberF;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberM;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sidney;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Phoebe;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
@@ -214,8 +202,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanWate
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayWatering;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanDecorating;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayDecorating;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Archie;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maxie;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KyogreFront;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GroudonFront;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fossil;
@@ -345,7 +331,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Erika;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Koga;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sabrina;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaine;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Giovanni;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MomFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Celio;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TeachyTVHost;
@@ -422,8 +407,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketGruntM;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketGruntF;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -494,14 +477,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MUSTARD] =                  &gObjectEventGraphicsInfo_Mustard,
     [OBJ_EVENT_GFX_RAYQUAZA_SHINY_STILL] =     &gObjectEventGraphicsInfo_RayquazaShinyStill,
     [OBJ_EVENT_GFX_N] =                        &gObjectEventGraphicsInfo_N,
-    [OBJ_EVENT_GFX_GHETSIS] =                  &gObjectEventGraphicsInfo_Ghetsis,
     [OBJ_EVENT_GFX_BURGLAR] =                  &gObjectEventGraphicsInfo_Burglar,
-    [OBJ_EVENT_GFX_NEO_PLASMA_GRUNT_M] = &gObjectEventGraphicsInfo_NeoPlasmaGruntM, // Project Grounded (Neo Plasma)
-    [OBJ_EVENT_GFX_NEO_PLASMA_GRUNT_F] = &gObjectEventGraphicsInfo_NeoPlasmaGruntF, // Project Grounded (Neo Plasma)
-    [OBJ_EVENT_GFX_ZINZOLIN] = &gObjectEventGraphicsInfo_Zinzolin, // Project Grounded (Neo Plasma)
-    [OBJ_EVENT_GFX_ROOD] = &gObjectEventGraphicsInfo_Rood, // Project Grounded (Neo Plasma)
-    [OBJ_EVENT_GFX_SHADOW_TRIAD] = &gObjectEventGraphicsInfo_ShadowTriad, // Project Grounded (Neo Plasma)
-    [OBJ_EVENT_GFX_PETREL] =                   &gObjectEventGraphicsInfo_Petrel,
     [OBJ_EVENT_GFX_GIANT_WAILORD] =            &gObjectEventGraphicsInfo_GiantWailord,
     [OBJ_EVENT_GFX_PLASMA_FRIGATE] =           &gObjectEventGraphicsInfo_PlasmaFrigate, // Project Grounded
     [OBJ_EVENT_GFX_CYNTHIA] =                  &gObjectEventGraphicsInfo_Cynthia, // Project Grounded (strandresort)
@@ -515,7 +491,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_RUSTED_SWORD_OW] = &gObjectEventGraphicsInfo_RustedSwordOW, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
     [OBJ_EVENT_GFX_RUSTED_SHIELD_OW] = &gObjectEventGraphicsInfo_RustedShieldOW, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
     [OBJ_EVENT_GFX_GIANT_LOG] = &gObjectEventGraphicsInfo_GiantLog, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
-    [OBJ_EVENT_GFX_COLRESS] =                  &gObjectEventGraphicsInfo_Colress,
     [OBJ_EVENT_GFX_ZINNIA] =                   &gObjectEventGraphicsInfo_Zinnia,
     [OBJ_EVENT_GFX_DEOXYS_TRIANGLE_RED] =      &gObjectEventGraphicsInfo_DeoxysTriangleRed, // Project Grounded
     [OBJ_EVENT_GFX_MAN_4] =                    &gObjectEventGraphicsInfo_Man4,
@@ -570,10 +545,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CABLE_CAR] =                &gObjectEventGraphicsInfo_CableCar,
     [OBJ_EVENT_GFX_SCIENTIST_2] =              &gObjectEventGraphicsInfo_Scientist2,
     [OBJ_EVENT_GFX_DEVON_EMPLOYEE] =           &gObjectEventGraphicsInfo_DevonEmployee,
-    [OBJ_EVENT_GFX_AQUA_MEMBER_M] =            &gObjectEventGraphicsInfo_AquaMemberM,
-    [OBJ_EVENT_GFX_AQUA_MEMBER_F] =            &gObjectEventGraphicsInfo_AquaMemberF,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_M] =           &gObjectEventGraphicsInfo_MagmaMemberM,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_F] =           &gObjectEventGraphicsInfo_MagmaMemberF,
     [OBJ_EVENT_GFX_SIDNEY] =                   &gObjectEventGraphicsInfo_Sidney,
     [OBJ_EVENT_GFX_PHOEBE] =                   &gObjectEventGraphicsInfo_Phoebe,
     [OBJ_EVENT_GFX_GLACIA] =                   &gObjectEventGraphicsInfo_Glacia,
@@ -648,8 +619,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAY_WATERING] =             &gObjectEventGraphicsInfo_MayWatering,
     [OBJ_EVENT_GFX_BRENDAN_DECORATING] =       &gObjectEventGraphicsInfo_BrendanDecorating,
     [OBJ_EVENT_GFX_MAY_DECORATING] =           &gObjectEventGraphicsInfo_MayDecorating,
-    [OBJ_EVENT_GFX_ARCHIE] =                   &gObjectEventGraphicsInfo_Archie,
-    [OBJ_EVENT_GFX_MAXIE] =                    &gObjectEventGraphicsInfo_Maxie,
     [OBJ_EVENT_GFX_KYOGRE_FRONT] =             &gObjectEventGraphicsInfo_KyogreFront,
     [OBJ_EVENT_GFX_GROUDON_FRONT] =            &gObjectEventGraphicsInfo_GroudonFront,
     [OBJ_EVENT_GFX_FOSSIL] =                   &gObjectEventGraphicsInfo_Fossil,
@@ -851,14 +820,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_KOGA] = &gObjectEventGraphicsInfo_Koga,
     [OBJ_EVENT_GFX_SABRINA] = &gObjectEventGraphicsInfo_Sabrina,
     [OBJ_EVENT_GFX_BLAINE] = &gObjectEventGraphicsInfo_Blaine,
-    [OBJ_EVENT_GFX_GIOVANNI] = &gObjectEventGraphicsInfo_Giovanni,
     [OBJ_EVENT_GFX_BLUE] = &gObjectEventGraphicsInfo_Blue,
     [OBJ_EVENT_GFX_LORELEI] = &gObjectEventGraphicsInfo_Lorelei,
     [OBJ_EVENT_GFX_BRUNO] = &gObjectEventGraphicsInfo_Bruno,
     [OBJ_EVENT_GFX_AGATHA] = &gObjectEventGraphicsInfo_Agatha,
     [OBJ_EVENT_GFX_LANCE] = &gObjectEventGraphicsInfo_Lance,
-    [OBJ_EVENT_GFX_ROCKET_GRUNT_M] = &gObjectEventGraphicsInfo_RocketGruntM,
-    [OBJ_EVENT_GFX_ROCKET_GRUNT_F] = &gObjectEventGraphicsInfo_RocketGruntF,
 #endif // !IS_FRLG
 };
 

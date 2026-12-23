@@ -295,38 +295,13 @@ static const struct SpriteFrameImage sPicTable_N[] = { // Project Grounded
     overworld_ascending_frames(gObjectEventPic_N, 4, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_Ghetsis[] = { // Project Grounded
-    overworld_ascending_frames(gObjectEventPic_Ghetsis, 4, 4),
-};
-
 static const struct SpriteFrameImage sPicTable_Burglar[] = { // Project Grounded
     overworld_ascending_frames(gObjectEventPic_Burglar, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_NeoPlasmaGruntM[] = { // Project Grounded (Neo Plasma)
-    overworld_ascending_frames(gObjectEventPic_NeoPlasmaGruntM, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_NeoPlasmaGruntF[] = { // Project Grounded (Neo Plasma)
-    overworld_ascending_frames(gObjectEventPic_NeoPlasmaGruntF, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_Zinzolin[] = { // Project Grounded (Neo Plasma)
-    overworld_ascending_frames(gObjectEventPic_Zinzolin, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_Rood[] = { // Project Grounded (Neo Plasma)
-    overworld_ascending_frames(gObjectEventPic_Rood, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_ShadowTriad[] = { // Project Grounded (Neo Plasma)
-    overworld_ascending_frames(gObjectEventPic_ShadowTriad, 2, 4),
 };
 static const struct SpriteFrameImage sPicTable_GiantWailord[] = { // Project Grounded
     obj_frame_tiles(gObjectEventPic_GiantWailord),
 };
 
-static const struct SpriteFrameImage sPicTable_Petrel[] = { // Project Grounded
-    overworld_ascending_frames(gObjectEventPic_Petrel, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_Colress[] = {
-    overworld_ascending_frames(gObjectEventPic_Colress, 4, 4),
-};
 static const struct SpriteFrameImage sPicTable_Zinnia[] = {
     overworld_ascending_frames(gObjectEventPic_Zinnia, 2, 4),
 };
@@ -557,22 +532,6 @@ static const struct SpriteFrameImage sPicTable_Scientist2[] = {
 
 static const struct SpriteFrameImage sPicTable_DevonEmployee[] = {
     overworld_ascending_frames(gObjectEventPic_DevonEmployee, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_AquaMemberM[] = {
-    overworld_ascending_frames(gObjectEventPic_AquaMemberM, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_AquaMemberF[] = {
-    overworld_ascending_frames(gObjectEventPic_AquaMemberF, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_MagmaMemberM[] = {
-    overworld_ascending_frames(gObjectEventPic_MagmaMemberM, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_MagmaMemberF[] = {
-    overworld_ascending_frames(gObjectEventPic_MagmaMemberF, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Sidney[] = {
@@ -1004,14 +963,6 @@ static const struct SpriteFrameImage sPicTable_BrendanDecorating[] = {
 
 static const struct SpriteFrameImage sPicTable_MayDecorating[] = {
     obj_frame_tiles(gObjectEventPic_MayDecorating),
-};
-
-static const struct SpriteFrameImage sPicTable_Archie[] = {
-    overworld_ascending_frames(gObjectEventPic_Archie, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Maxie[] = {
-    overworld_ascending_frames(gObjectEventPic_Maxie, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_KyogreFront[] = {
@@ -2607,9 +2558,6 @@ static const struct SpriteFrameImage sPicTable_Sabrina[] = {
 static const struct SpriteFrameImage sPicTable_Blaine[] = {
     overworld_ascending_frames(gObjectEventPic_Blaine, 2, 4),
 };
-static const struct SpriteFrameImage sPicTable_Giovanni[] = {
-    overworld_ascending_frames(gObjectEventPic_Giovanni, 2, 4),
-};
 static const struct SpriteFrameImage sPicTable_Blue[] = {
     overworld_ascending_frames(gObjectEventPic_Blue, 2, 4),
 };
@@ -2624,11 +2572,5 @@ static const struct SpriteFrameImage sPicTable_Agatha[] = {
 };
 static const struct SpriteFrameImage sPicTable_Lance[] = {
     overworld_ascending_frames(gObjectEventPic_Lance, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_RocketGruntM[] = { // Project Grounded
-    overworld_ascending_frames(gObjectEventPic_RocketGruntM, 2, 4),
-};
-static const struct SpriteFrameImage sPicTable_RocketGruntF[] = { // Project Grounded
-    overworld_ascending_frames(gObjectEventPic_RocketGruntF, 2, 4),
 };
 #endif // !IS_FRLG

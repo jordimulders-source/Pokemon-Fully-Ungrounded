@@ -3,7 +3,7 @@
 
 python3.11 tools/grounded/battle_sim_autotest.py [uitvoermap] [--ungrounded] [--traag] [--seconden N]
   standaard: elk showcase-team één keer aan elke kant + een paar random/Ungrounded-gevechten, zonder move-animaties
-  --ungrounded    in plaats daarvan alle 113 Ungrounded-teams als tegenstander (±200 seconden)
+  --ungrounded    in plaats daarvan alle 93 Ungrounded-teams als tegenstander (±200 seconden)
   --traag    met move-animaties
   --doubles  alleen de doubles-gevechten
 Verdeeld over 4 processen; stopt met nieuwe gevechten na --seconden (standaard 90) en meldt wat niet gedraaid is.
@@ -142,7 +142,7 @@ def main():
         jobs += [('random singles %d' % k, 'random singles', 0, 0), ('random doubles %d' % k, 'random doubles', 0, 0)]
     jobs += [('showcase - ungrounded s', 'singles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED), ('showcase - ungrounded d', 'doubles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED)]
     if a.ungrounded:
-        jobs = [('ungrounded %d' % n, 'doubles' if n % 3 == 0 else 'singles', RANDOM_SHOWCASE, UNGROUNDED + n) for n in range(113)]
+        jobs = [('ungrounded %d' % n, 'doubles' if n % 3 == 0 else 'singles', RANDOM_SHOWCASE, UNGROUNDED + n) for n in range(93)]
     if a.doubles:
         jobs = [j for j in jobs if 'doubles' in j[1]]
     jobs = [j + (a.zaad * 1000 + n + 1,) for n, j in enumerate(jobs)]

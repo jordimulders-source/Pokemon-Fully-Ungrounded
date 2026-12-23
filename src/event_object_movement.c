@@ -601,6 +601,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Turd,                  OBJ_EVENT_PAL_TAG_TURD}, // Project Grounded (strandresort)
     {gObjectEventPal_StoneStatue,           OBJ_EVENT_PAL_TAG_STONE_STATUE}, // Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
     {gObjectEventPal_Hiker,                 OBJ_EVENT_PAL_TAG_HIKER},
+    {gObjectEventPal_Fisherman,             OBJ_EVENT_PAL_TAG_FISHERMAN},
     {gObjectEventPal_HoopaRing,             OBJ_EVENT_PAL_TAG_HOOPA_RING}, // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/hoopa_ring_sprite.py)
     {gObjectEventPal_RuinSeal,              OBJ_EVENT_PAL_TAG_RUIN_SEAL}, // Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/ruin_seal_sprite.py)
     {gObjectEventPal_MegaForest,            OBJ_EVENT_PAL_TAG_MEGA_FOREST}, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
@@ -3284,7 +3285,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
 
-    if (graphicsId >= NUM_OBJ_EVENT_GFX)
+    if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL) // NULL: evil teams zijn uit de game
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
     return gObjectEventGraphicsInfoPointers[graphicsId];

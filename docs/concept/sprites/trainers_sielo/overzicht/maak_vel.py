@@ -1,6 +1,7 @@
 """Vel met alle trainerfoto's die in de ROM zitten (genummerd). Repo-root: python3 docs/concept/sprites/trainers_sielo/overzicht/maak_vel.py
 Bron: gTrainerPicInfo in src/data/graphics/trainers.h; 'x in Sielo' telt TRAINER_SIELO_* in src/data/trainers.party.
-De nummers zijn waar Jordi naar verwijst: groepen of volgorde hieronder dus niet meer omgooien."""
+De nummers zijn waar Jordi naar verwijst: de volgorde in G ligt vast. Het vel zelf clustert Hoenn en Kanto per klasse (Jordi, 23 dec).
+ERUIT = besloten eruit: het nummer blijft vergeven, de trainer staat niet meer op het vel."""
 import re, collections
 from PIL import Image, ImageDraw, ImageFont
 UIT="docs/concept/sprites/trainers_sielo/overzicht/alle_trainers.png"
@@ -44,7 +45,8 @@ ELITE_FOUR_LORELEI_FRLG ELITE_FOUR_BRUNO_FRLG ELITE_FOUR_AGATHA_FRLG ELITE_FOUR_
 ]
 G=[(t,k.split()) for t,k in G]
 alles=[k for _,l in G for k in l]
-assert len(alles)==len(set(alles)) and set(alles)==set(PIC),(set(PIC)^set(alles),[k for k in alles if alles.count(k)>1])
+ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG','FISHERMAN_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
+assert len(alles)==len(set(alles)) and set(alles)-ERUIT==set(PIC),set(PIC)^(set(alles)-ERUIT)
 NAAM={'KECLEON':'Keccles','GUEST_DITTO':'Ditto','GUEST_BURGLAR':'Burglar (Simon)','INTERVIEWER':'Interviewer (Gabby & Ty)','RS_BRENDAN':'Brendan (Ruby/Sapphire)','RS_MAY':'May (Ruby/Sapphire)',
 'RIVAL_EARLY_FRLG':'Rival (begin)','RIVAL_LATE_FRLG':'Rival (later)','CHAMPION_RIVAL_FRLG':'Rival (champion)','LEADER_TATE_AND_LIZA':'Tate & Liza','LEADER_LT_SURGE_FRLG':'Lt. Surge',
 'LEADER_GIOVANNI_FRLG':'Giovanni (Kanto)','ROCKET_GRUNT_M_FRLG':'Rocket Grunt ♂ (Kanto)','ROCKET_GRUNT_F_FRLG':'Rocket Grunt ♀ (Kanto)','PROFESSOR_OAK_FRLG':'Oak (Kanto)','AQUA_LEADER_ARCHIE':'Archie','MAGMA_LEADER_MAXIE':'Maxie'}
@@ -53,33 +55,71 @@ def naam(k):
     n=re.sub(r'_FRLG$','',k); n=re.sub(r'^(LEADER|ELITE_FOUR|CHAMPION|SALON_MAIDEN|DOME_ACE|PALACE_MAVEN|ARENA_TYCOON|FACTORY_HEAD|PIKE_QUEEN|PYRAMID_KING)_','',n)
     n=re.sub(r'_M$',' ♂',re.sub(r'_F$',' ♀',n)).replace('_',' ').title().replace(' And ',' & ')
     return re.sub('Poke(mon|fan|maniac)',lambda m:'Poké'+m[1],n)
-STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie bezig'}
+STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie in de ROM'}
 def foto(png,pal):
     i=Image.open(png).crop((0,0,64,64)); assert i.mode=='P',png
     if pal.endswith('.pal'): kl=[tuple(map(int,r.split()[:3])) for r in open(pal).read().split('\n')[3:] if r.strip()]
     else: p=i.getpalette(); kl=[tuple(p[j:j+3]) for j in range(0,len(p),3)]
     uit=Image.new('RGBA',(64,64)); uit.putdata([(0,0,0,0) if v%16==0 else kl[v%16]+(255,) for v in i.getdata()]); return uit
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; f=lambda z,b=1:ImageFont.truetype(F if b else F.replace('-Bold',''),z)
+NR={k:i for i,k in enumerate(alles,1)}
+# Clusters: Hoenn en Kanto van dezelfde klasse samen in een kader (inspiratie voor de Sielo-versie)
+EXTRA={'POKEMON_BREEDER_M':['POKEMON_BREEDER_F','POKEMON_BREEDER_FRLG'],'BATTLE_GIRL':['CRUSH_GIRL_FRLG'],'GUITARIST':['ROCKER_FRLG']}  # zelfde klasse, andere naam in Kanto
+def clusters(l):
+    uit=[]; weg=set()
+    for k in l:
+        if k in weg: continue
+        c=[k]
+        if k in EXTRA: c+=EXTRA[k]
+        else:
+            b=re.sub(r'_[MF]$','',k)
+            c=[q for q in l if q==k or (b!=k and re.sub(r'_[MF]$','',q)==b)]
+            c+=[q+'_FRLG' for q in c if q+'_FRLG' in NR]
+        c=[q for q in c if q not in ERUIT]
+        weg.update(c); uit.append(c)
+    return uit
+D=dict(G); gewoon=clusters(D["Gewone trainers"]); los={k for c in gewoon for k in c}
+kanto=[k for k in D["Kanto: klassen die Hoenn niet heeft"] if k not in los]
+assert not [k for k in D["Kanto: tweede versie van een klasse hierboven"] if k not in los and k not in ERUIT]
+SECT=[("Klassen met een Hoenn- en een Kanto-versie",[c for c in gewoon if any('_FRLG' in k for k in c)]),
+("Klassen met alleen een Hoenn-versie",[c for c in gewoon if not any('_FRLG' in k for k in c)]),
+("Klassen met alleen een Kanto-versie",[[k] for k in kanto])]
+SECT+=[(t,[[k] for k in l if k not in ERUIT]) for t,l in G[4:]]
 S=3; C=8; pad=28; cw=64*S+24; ch=64*S+78; kop=62; top=130
-W=pad*2+C*cw; H=top+sum(kop+-(-len(l)//C)*ch for _,l in G)+pad
+def rijen(cl):
+    r=[[]]
+    for c in cl:
+        if sum(map(len,r[-1]))+len(c)>C: r.append([])
+        r[-1].append(c)
+    return r
+W=pad*2+C*cw; H=top+sum(kop+len(rijen(cl))*ch for _,cl in SECT)+pad
 img=Image.new('RGB',(W,H),(246,242,233)); d=ImageDraw.Draw(img)
-d.text((pad,24),f"Alle trainers in de game ({len(alles)})",font=f(38),fill=(50,40,35))
-d.text((pad,78),"Groen = staat nu in de wereld van Sielo, met hoe vaak. De rest zit in de ROM maar staat (nog) niet op een kaart van Sielo.",font=f(20,0),fill=(90,80,70))
-y0=top; nr=0
-for t,l in G:
-    d.text((pad,y0+10),f"{t} ({nr+1}–{nr+len(l)})",font=f(28),fill=(90,60,40)); d.line((pad,y0+50,W-pad,y0+50),fill=(200,185,165),width=2); y0+=kop
-    for k,key in enumerate(l):
-        nr+=1; x=pad+k%C*cw; y=y0+k//C*ch; n=tel[key]
-        d.rounded_rectangle((x+4,y,x+cw-4,y+ch-10),14,fill=(222,240,214) if n else (255,253,248),outline=(120,170,100) if n else (220,212,198),width=2)
-        a=foto(*PIC[key]).resize((64*S,64*S),Image.NEAREST); img.paste(a,(x+12,y+6),a)
-        d.text((x+13,y+7),str(nr),font=f(22),fill=(190,60,40),stroke_width=3,stroke_fill=(255,253,248))
-        s=naam(key); z=19
-        while d.textlength(s,font=f(z))>cw-20: z-=1
-        d.text((x+cw/2,y+64*S+20),s,font=f(z),fill=(40,35,30),anchor='mm')
-        r=' · '.join(q for q in (f"{n}×" if n else '',STAND.get(key,'')) if q)
-        d.text((x+cw/2,y+64*S+45),r,font=f(16,0),fill=(60,110,50),anchor='mm')
-    y0+=-(-len(l)//C)*ch
-img.save(UIT,optimize=True); print(W,H,nr,sum(1 for k in alles if tel[k]))
+over=[k for k in alles if k not in ERUIT]
+d.text((pad,24),f"Trainers in de game ({len(over)}), Hoenn en Kanto per klasse bij elkaar",font=f(34),fill=(50,40,35))
+d.text((pad,78),"Eén kader = één klasse. Groen = staat nu in Sielo, met hoe vaak. H = Hoenn, K = Kanto. Nummers zijn dezelfde als op het eerste vel.",font=f(20,0),fill=(90,80,70))
+y=top; gedaan=[]
+for t,cl in SECT:
+    d.text((pad,y+10),t,font=f(28),fill=(90,60,40)); d.line((pad,y+50,W-pad,y+50),fill=(200,185,165),width=2); y+=kop
+    klas=t.startswith("Klassen")
+    for r in rijen(cl):
+        x=pad
+        for c in r:
+            d.rounded_rectangle((x+4,y,x+len(c)*cw-4,y+ch-10),14,fill=(255,253,248),outline=(150,130,105) if len(c)>1 else (220,212,198),width=3 if len(c)>1 else 2)
+            for key in c:
+                gedaan.append(key); n=tel[key]
+                if n: d.rounded_rectangle((x+9,y+5,x+cw-9,y+ch-15),10,fill=(222,240,214))
+                a=foto(*PIC[key]).resize((64*S,64*S),Image.NEAREST); img.paste(a,(x+12,y+6),a)
+                d.text((x+13,y+7),str(NR[key]),font=f(22),fill=(190,60,40),stroke_width=3,stroke_fill=(255,253,248))
+                if klas: d.text((x+cw-14,y+7),'K' if '_FRLG' in key else 'H',font=f(20),fill=(120,110,100),anchor='ra')
+                q=naam(key); z=19
+                while d.textlength(q,font=f(z))>cw-24: z-=1
+                d.text((x+cw/2,y+64*S+20),q,font=f(z),fill=(40,35,30),anchor='mm')
+                d.text((x+cw/2,y+64*S+45),' · '.join(v for v in (f"{n}×" if n else '',STAND.get(key,'')) if v),font=f(16,0),fill=(60,110,50),anchor='mm')
+                x+=cw
+        y+=ch
+assert sorted(gedaan)==sorted(over),set(over)^set(gedaan)
+img.save(UIT,optimize=True); print(W,H,len(over))
 z=collections.defaultdict(list)
-for i,k in enumerate(alles,1): z[foto(*PIC[k]).tobytes()].append(i)
+for i,k in enumerate(alles,1):
+    if k not in ERUIT: z[foto(*PIC[k]).tobytes()].append(i)
 print('exact dubbel:',[v for v in z.values() if len(v)>1])

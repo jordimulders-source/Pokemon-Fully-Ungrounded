@@ -26,3 +26,8 @@ Het r1-model is een geschrapt ontwerp (Jordi: "Alleen de emerald visser is genoe
 ## Front r3 omgezet (23 dec)
 Model van Jordi: `r3/gemini_front.jpg` (raster exact 64×64, cel 24). Sprite: `r3/uit/front.png` (`front_r3.py`), vel: `r3/vel.png`. Vorm 1:1; alleen kleuren samengevoegd tot 15 en het gat tussen arm en blouse doorzichtig gemaakt. Nog niet in de ROM: gaat samen met de overworld. Wacht op het overworldmodel van Jordi.
 Los grijs pixeltje naast de lach weggehaald (Jordi, 23 dec: "ja haal dat grijze pixeltje maar weg").
+
+## Overworld r3 en in de ROM (23 dec)
+Model poging 2 (`r3/gemini_overworld_2.jpg`, Hiker als mal) is precies 14×21; `ow_r3.py` maakt de 9 frames, eigen palettag `OBJ_EVENT_PAL_TAG_FISHERMAN`. Getest op Meren en Hoogvlakte (samen met de Hiker): lopen, spiegeling, gevecht, klasse-intro. Oude sprites in `oud/`.
+**Crash opgelost:** de klasse-intro toonde Goldeen (niet in de dex, komt er ook niet in: Jordi), dus elk gevecht met een Fisherman gaf een blauw scherm; nu Feebas. In de Collector-intro Charizard → Dragonite.
+**Stijlcontrole (Jordi: "Check of de stijl consistent is van deze sprite"):** maat, pixelgrootte, rand, aantal kleuren en vlakverdeling binnen Emerald; contrast lager (front 50, Emerald 60–77; overworld voor 54, Emerald 63–81). Variant B (`kleur_b.py`, zelfde pixels, sterkere kleuren): 64 en 66. In de ROM staat A; keuze aan Jordi (`r3/vel_a_b.png`). De Hiker-front wijkt meer af: contrast 40 en geen bijna-zwarte rand.

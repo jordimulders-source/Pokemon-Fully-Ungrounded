@@ -8751,3 +8751,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1936] - Nieuwe trainerklasse: Gaucho
 - `TRAINER_CLASS_GAUCHO` met eigen front (kleurversie C) en overworld in de ROM. Onderste hoedrand smaller, naar de Hiker en de Fisherman (Jordi: "Kijk naar de andere sprites").
 - Getest: aanlopen, alle richtingen en een gevecht. Er staat nog geen Gaucho op een kaart.
+
+### [v.0.0.1937] - Octavio is een Gaucho
+- Jordi: "Ja, maak Octavio voorgoed een Gaucho". Octavio (Wijnvallei) heeft nu klasse, front en overworld van de Gaucho; team en teksten zijn gelijk. Prijzengeld is dat van de Gaucho (10 in plaats van 20 per level-eenheid).

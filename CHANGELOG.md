@@ -8563,3 +8563,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1881] - Protagonisten ronde 4: zes nieuwe ontwerpen
 - M1, M2, M4, V1, V2 en V3 opnieuw naar beschrijvingen van Jordi, elk met een eigen Emerald-houding als bijlage (`docs/concept/sprites/protagonist/r3/PROMPTS_R4.md`). M3, V4 en de alien blijven.
+
+### [v.0.0.1882] - Titelthema in drie stijlen: huayno, samba, cumbia
+- Titelthema v5 (origineel met een laag ernaast) afgekeurd: "Nee dit werkt niet, we gaan hem remixen naar een andere stijl". Drie versies op verzoek: huayno (657), samba (658), cumbia (659), `tools/grounded/fu_title_stijlen.py`.
+- Jordi: "Let op toonhoogten en verander het nummer verder niet, op misschien het tempo na". Elke noot van het thema is gelijk aan het origineel (plek, lengte, toonhoogte; het script controleert dat); alleen instrumenten, slagwerk en tempo wisselen (huayno 93%, samba 112%, cumbia 76%).
+- Alle gebruikte instrumenten in de emulator nagemeten op zuiverheid (binnen 14 cent). 0 wegvallende noten.
+- Het titelscherm speelt tot de keuze weer het originele thema; de drie versies staan in de jukebox.

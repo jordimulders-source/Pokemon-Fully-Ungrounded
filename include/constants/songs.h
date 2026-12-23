@@ -593,6 +593,9 @@
 #define MUS_FU_VS_GANG_DRUMS        654 // Fully Ungrounded: Battle! Gang v8: v7 met een climax op drums (tools/grounded/fu_sfeer.py)
 #define MUS_FU_VS_GANG_FINALE       655 // Fully Ungrounded: Battle! Gang v9: v7 met een nieuwe climax (tools/grounded/fu_sfeer.py)
 #define MUS_FU_TITLE                656 // Fully Ungrounded: titelthema: mus_title met een doorlopende laag charango, bombo en zampona (tools/grounded/fu_title.py)
+#define MUS_FU_TITLE_HUAYNO             657 // Fully Ungrounded: titelthema als huayno, noten van mus_title (tools/grounded/fu_title_stijlen.py)
+#define MUS_FU_TITLE_SAMBA              658 // Fully Ungrounded: titelthema als samba, noten van mus_title (tools/grounded/fu_title_stijlen.py)
+#define MUS_FU_TITLE_CUMBIA             659 // Fully Ungrounded: titelthema als cumbia, noten van mus_title (tools/grounded/fu_title_stijlen.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

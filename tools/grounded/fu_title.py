@@ -15,7 +15,16 @@ START, BAR, T = 24, 96, 8                 # opmaat van een tel, ticks per maat, 
 VOICES = {23: 'voice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 120',
           24: 'voice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
           40: 'voice_keysplit_all voicegroup_fu_drumset',
-          76: 'voice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73'}
+          76: 'voice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73',
+          25: 'voice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',
+          28: 'voice_directsound 60, 0, DirectSoundWaveData_fu_nylonsolo, 255, 0, 255, 200',
+          12: 'voice_directsound 60, 0, DirectSoundWaveData_fu_marimba, 255, 0, 255, 150',
+          11: 'voice_keysplit voicegroup_fu_vibes_keysplit, keysplit_fu_s71',
+          21: 'voice_keysplit voicegroup_fu_accordion_keysplit, keysplit_fu_s66',
+          33: 'voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149',
+          52: 'voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 165',
+          57: 'voice_keysplit voicegroup_fu_trombone_keysplit, keysplit_fu_s61',
+          74: 'voice_keysplit voicegroup_fu_schoon_quena_keysplit, keysplit_fu_s75'}
 VOL = {'strum': 120, 'perc': 122, 'zamp': 92}
 THEMA = 90 / 112                          # het nummer speelt op -V112 i.p.v. -V090: het thema blijft zo even hard, de laag krijgt ruimte
 PAN = {'strum': 44, 'perc': 64, 'zamp': 88}

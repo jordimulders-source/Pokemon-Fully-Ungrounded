@@ -320,5 +320,13 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
 `MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`): `mus_title` noot voor noot, met een doorlopende laag ernaast. Jordi: "het moet echt duidelijk de pokemon theme blijven".
 - v1 (`previews/fu_title_v1.mp3`): piano → charango, harp → nylongitaar, fluit → quena. "Ik hoor bijna geen verschil".
 - v2/v3: ook snelle strijkers, pauken (en hoorns) vervangen; achterhaald door: "waar ik meer naar op zoek was, was wat zuid amerikaanse elementen naast de melodie de hele tijd wat zou passen, ipv alleen secties anders maken".
-- v4: de laag, maar gemeten even zacht als v1; v5 (`previews/fu_title_v5.mp3`): de laag ±4 dB harder en akkoorden rechtgezet. In de ROM, wacht op Jordi.
+- v4: de laag, maar gemeten even zacht als v1; v5 (`previews/fu_title_v5.mp3`): de laag ±4 dB harder en akkoorden rechtgezet. Afgekeurd: "Nee dit werkt niet, we gaan hem remixen naar een andere stijl".
 - Laag: `STRUM`, `PERC`, `FORM` (per deel), `CH` (akkoord per tel), `VOL` (sterkte).
+
+### Remix in een andere stijl (23 dec)
+Voorgesteld: huayno, samba, bossa nova, cumbia, tango, Andes-rock, reggaeton. Jordi: "Probeer 1, 2 en 4. 3 verschillende versies" (huayno, samba, cumbia) en "Let op toonhoogten en verander het nummer verder niet, op misschien het tempo na".
+- `tools/grounded/fu_title_stijlen.py`: alle noten van `mus_title` blijven staan (`controle` in `bouw()`), per spoor en deel een ander instrument, eigen slagwerk op het triolenraster. De pauken zijn vervangen door slagwerk zonder toonhoogte.
+- **Huayno** (657, 93% tempo, `previews/fu_title_huayno_v1.mp3`): zampoña en quena op het thema, trompet op de fanfares en het slot, charango, bombo.
+- **Samba** (658, 112%, `previews/fu_title_samba_v1.mp3`): trombone, trompet en koor op het thema, charango, surdo's, caixa, tamborim, agogô; geswingd.
+- **Cumbia** (659, 76%, `previews/fu_title_cumbia_v1.mp3`): accordeon op het thema, trompet op de fanfares, nylongitaar, marimba, güiro, conga's, bel.
+- Wacht op Jordi's keuze; tot dan speelt het titelscherm `MUS_TITLE`.

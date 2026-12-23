@@ -17,4 +17,6 @@ Meting tegen Emerald: hoogte, contrast en helderheid erbinnen; verzadiging (53, 
 
 **Stijl, Jordi (23 dec): "Klopt de stijl ook goed? Belijning en vormen".** Gemeten tegen 22 Emerald-fronts: rechte randstukken, gekleurde rand aan de lichtkant en donkere binnenlijnen vallen binnen Emerald. In B en C was de zwarte schaduwrand donkerblauw geworden; daarom versie D (zwart, donkerblauw en stoppels alle drie apart; mutsrand en donker haar delen een kleur). Zwakker volgens Claude: gladde muts met weinig plooien en een gezicht met meer schaduwvlakken dan Emerald (`r1/stijl.png`).
 
-**Stand:** wacht op Jordi's keuze A/B/C/D (Claude: D); daarna overworldprompt. Nog niet in de ROM.
+**Jordi, letterlijk (23 dec), over r1:** "Nee we maken een nieuwe sprite, met een knapzak ook. De ruin maniac is geen goed model, doe een andere". R1 (A t/m D) vervalt.
+
+**Stand:** frontprompt ronde 2 klaar (`PROMPTS.md`, bijlage Wattson: `bijlage_front_r2.png`), wacht op Gemini-model van Jordi. Nog niet in de ROM.

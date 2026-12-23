@@ -8720,3 +8720,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Ik wil graag een kabouter trainer class. Deze hebben altijd iemand uit de gnomini lijn". `TRAINER_CLASS_GNOME` ("GNOME" in de game) zit in de code.
 - `tools/grounded/klasse_check.py` controleert dat elke kabouter een Gnomini, Gnomad of Gnometrotter in het team heeft.
 - Nog geen sprites en nog geen trainers op de kaarten; het uiterlijk wacht op Jordi (`docs/concept/sprites/trainers_sielo/kabouter/SPEC.md`).
+
+### [v.0.0.1928] - Kabouter: uiterlijk en frontprompt ronde 1
+- Jordi: "wel een volwassen man, maar een kleine die als een kabouter verkleed is en een beetje stereotype kabouter idee als humor". Prompt en bijlage (Ruin Maniac) in `docs/concept/sprites/trainers_sielo/kabouter/`, met leprechaunkleding als alternatief.

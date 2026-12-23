@@ -41,8 +41,16 @@ def m1(f,r,P,U):
     nh=[i for i in U if i not in (b[1],b[2],c(255,213,98))]; k=np.isin(r,b[1:])&(v<22); r=np.where(k,np.array(nh)[((f[:,:,None]-P[nh][None,None])**2).sum(-1).argmin(-1)],r)
     r[(f[:,:,2]-f[:,:,0]>60)&(f[:,:,2]-f[:,:,1]>30)&(f[:,:,2]>120)]=c(32,82,106)   # blauwe iris als op het front
     return r
+def m3(f,r,P,U):
+    r[(r==2)&(f[:,:,0]-f[:,:,2]>12)]=4   # donkerbruine lijn blijft bruin, niet haargrijs
+    q=(r==15)&(np.arange(64)[:,None]<34); q[:,1:-1]&=np.isin(r[:,:-2],[9,10])&(f[:,2:].sum(2)<190); q[:,[0,-1]]=0; y,x=np.where(q); oy,ox=y[0],x[0]; g=r[oy-3:oy+9,ox-9:ox+5]; g[g==9]=10   # gezicht krijgt geen jaskleur
+    h=np.ones_like(r,bool); h[:,ox-18:ox+5]=0; r[h&(r==2)]=4   # buiten het hoofd geen haargrijs
+    r[y,x+1]=np.where(f[y,x+1].sum(1)<40,1,2)   # pupil naast het oogwit
+    return r
+EXTRA={'m1':m1,'m3':m3}
 def rgb(a,P): q=P[a].astype('uint8'); q[a==0]=BG; return q
-GAT={('m1','r3_1',1):[(32,71),(58,66)],('m1','r3_1',2):[(22,44)],('m1','r3_1',4):[(59,69)],
+GAT={('m3','r1',1):[(46,52),(25,56)],('m3','r1',3):'arm',('m3','r1',4):[(28,55),(48,55)],
+ ('m1','r3_1',1):[(32,71),(58,66)],('m1','r3_1',2):[(22,44)],('m1','r3_1',4):[(59,69)],
  ('m1','r3_2',1):[(25,56),(46,52)],('m1','r3_2',4):[(47,54),(27,56)],('m1','r3_3',1):[(22,59),(41,58)],
  ('m1','r3_4',1):[(29,73),(52,74)],('m1','r3_5',1):[(22,57),(41,57)]}   # opening tussen arm en romp: {(naam,versie,vak): [(x,y),...]}
 if __name__=='__main__':
@@ -50,10 +58,12 @@ if __name__=='__main__':
     for t in ('brendan','may'):
         i=Image.open(G+t+'.png'); a=np.array(i); rijen.append((t,rgb(a,np.array(i.getpalette()).reshape(-1,3)).reshape(4,64,64,3)))
     for v in sys.argv[2:]:
-        B,F=lees(n,v); I=[index(f,P,U,m1 if n=='m1' else None) for f in F]
+        B,F=lees(n,v); I=[index(f,P,U,EXTRA.get(n)) for f in F]
         for k,f in enumerate(I):
             wit=F[k].min(2)>232; l,m=nd.label(wit&(f>0))
             print('   vak',k+1,'witte vlakken',[(int(np.where(l==q)[1][0]),int(np.where(l==q)[0][0]),int((l==q).sum())) for q in range(1,m+1) if (l==q).sum()>5])
+            if GAT.get((n,v,k+1))=='arm':   # gaatje in de elleboog van M3
+                g=wit.copy(); g[:55]=0; g[:,16:]=0; f[g]=0; continue
             for x,y in GAT.get((n,v,k+1),[]):
                 if l[y,x]: f[l==l[y,x]]=0
                 else: print('GAT klopt niet',v,k+1,x,y)
@@ -71,5 +81,5 @@ if __name__=='__main__':
         z=np.full((192,len(rijen)*198,3),230,'uint8')
         for i,(_,F) in enumerate(rijen): z[:,i*198:i*198+192]=np.asarray(Image.fromarray(np.asarray(F[f])).resize((192,192),0))
         fr.append(Image.fromarray(z)); du.append(round(t/6)*100)
-    fr[0].save(f'rug/worp_{n}_r3.gif',save_all=True,append_images=fr[1:],duration=du,loop=0)
-    W.save(f'rug/vel_{n}_r3.png'); print(W.size)
+    fr[0].save(f'rug/worp_{n}_{sys.argv[-1].split('_')[0]}.gif',save_all=True,append_images=fr[1:],duration=du,loop=0)
+    W.save(f'rug/vel_{n}_{sys.argv[-1].split('_')[0]}.png'); print(W.size)

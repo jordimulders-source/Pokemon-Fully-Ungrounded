@@ -140,6 +140,7 @@ Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It
 
 GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 ```
+Uitslag (`m3_rug_r1.jpg` → `m3_rug_64_r1.png`, vel `vel_m3_r1.png`, worp `worp_m3_r1.gif`): in een keer goed. Zuiver 64x64, beanie, haar en jas in alle vakken gelijk, 12 kleuren uit zijn frontpalet. De eigen prompt werkt dus. Wacht op Jordi.
 
 # De andere zeven, elk een eigen prompt (23 dec, nog niet getest)
 Jordi: "Schrijf de andere zeven prompts ook alvast". Per personage een nieuw gesprek; beeld 1 = eigen front, beeld 2 = Brendan of May (alien: Brendan). Kanten van tassen afgeleid van de fronts en gespiegeld naar de rug; in vak 3 is de borst zichtbaar en wisselt de riem dus van kant. Hoe de kleding er van achteren uitziet is invulling van Claude.

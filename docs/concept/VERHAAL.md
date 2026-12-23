@@ -27,6 +27,7 @@
 
 ## Eén worden met de natuur (het metroidvania-element)
 - **Jordi (23 dec, letterlijk):** "Daarnaast heb ik het metroidvania element bedacht. Het heeft te maken met waardering krijgen en samenwerken voor de natuur. Je protag is aan het begin best wel verwend en kijkt niet echt om naar de natuur, maar door de game heen krijg je steeds meer HM achtige skills voor traversal en opruimen van hazards, plus bemoeienis van oa Mamallpa. Aan het einde ben je echt 1 met de natuur. En dan heeft Mamallpa door dat je klaar voor haar bent."
+- **Het gevecht met Mamallpa (Jordi, 23 dec, letterlijk):** "de mamallpa fight moet echt een soort conclusie zijn voor jouw persoonlijke arc als protag. dit is de laatste test voordat je een wordt met de natuur en de natuur en jij op 1 lijn zitten, mamallpa is geen vijand, geen dreiging (al zou ze dat kunnen zijn), het is geen kyogre of groudon, maar meer een zacian/zamazenta of koraidon/miraidon"
 - **Voorstellen Claude (23 dec, open):**
   - Elke skill leer je door iets voor een plek of een Pokémon te doen, niet door een badge alleen. De Pokémon van die plek helpen je daarna overal.
   - Drie fasen: eerst helpen anderen jou, dan werk je samen, aan het eind reageert de natuur uit zichzelf op je.

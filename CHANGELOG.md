@@ -8868,3 +8868,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1970] - Mamallpa: hymne geneuried door Jordi
 - Regel 3 en 4 van de hymne uit twee opnames van Jordi omgezet in noten (twee lezingen) en de bas vergeleken met de gevechtsnummers van Gen 3; staat in `docs/concept/MUZIEK.md`. Het nummer zelf is nog niet gewijzigd.
+
+### [v.0.0.1971] - Battle! Mamallpa v5 (proef) en de rol van het gevecht
+- v5: hymneregels van Jordi, fluit zonder trilling, originele bas (`docs/concept/muziek/previews/fu_mamallpa_sikuri_b_v5.mp3`); wacht op Jordi.
+- Het gevecht met Mamallpa als conclusie van de arc van de protagonist: `docs/concept/VERHAAL.md`.

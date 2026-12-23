@@ -8532,3 +8532,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Logo: hoofd van Coathief, zwart met witte vlekken en rode ogen (`docs/concept/logos/la_banda/af/la_banda.png`).
 - Nieuwe trainerklasse La Banda (`TRAINER_CLASS_LA_BANDA`): krijgt Battle! Gang en de eigen intro (`B_TRANSITION_LA_BANDA`, 7,8 s, op de slagen van de muziek). Nog geen trainers met deze klasse.
 - Jordi over de rode achtergrond: "het rood eromheen vind ik niet mooi", "ik beschrijf wel". Volgende versie volgt zijn beschrijving.
+
+### [v.0.0.1874] - Gevechtsintro La Banda r2
+- Naar Jordi: "de achtergrond wordt zwart en het coathief logo komt 3 keer op de maat in en en out faden heel snel in het midden, telkens groter, dan gaat het scherm trillen en wordt die als een soort wanted papier doormiddengescheurd en dan begint het gevecht" en "hij moet echt lekker op de maat zijn".
+- Logo, trillen en scheur op de hardste slagen van Battle! Gang (gemeten: hooguit twee beelden verschil). 4,3 s in de ROM; langere variant (7 s, een logo per loop) als video. Het logo heeft op zwart een dun wit randje.

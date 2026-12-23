@@ -13,7 +13,7 @@
 - **De overheid heeft geen echte bad guy: het systeem is de tegenstander** ("beetje The Wire-achtig"). Het systeem laat mensen met een grijze moraliteit foute dingen doen; er is geen schurk aan de top. Er zijn uiteindelijk wel slechte mensen.
 
 - **El presidente en de corporatie (Jordi, 23 dec, letterlijk):** "En uiteraard hadden we het al over villains en ik dacht aan een el presidente politicus die dan samenwerkt met een super evil corporatie die bijv ontbost of natuurgebieden verwoest voor profits".
-  - **Open:** hoe dit zich verhoudt tot "geen echte bad guy: het systeem is de tegenstander" hierboven. Voorstel Claude: de presidente is grijs, de corporatie is de puur slechte kant.
+  - **Open:** hoe dit zich verhoudt tot "geen echte bad guy: het systeem is de tegenstander" hierboven. Jordi (23 dec): "nog niet besloten, komt nog. Een president is uiteindelijk een uitvorende kraxht. Je kan moeilijk zeggen dat Stringer Bell niet evil is".
 
 ## Conclusie
 - Je lost niet magisch het hele conflict op, maar iets kleins binnen een veel groter, overkoepelend probleem (zoals True Detective seizoen 1).
@@ -30,7 +30,7 @@
 - **Voorstellen Claude (23 dec, open):**
   - Elke skill leer je door iets voor een plek of een Pokémon te doen, niet door een badge alleen. De Pokémon van die plek helpen je daarna overal.
   - Drie fasen: eerst helpen anderen jou, dan werk je samen, aan het eind reageert de natuur uit zichzelf op je.
-  - Opgeruimde hazards zijn schade van de corporatie (afval, gif, kapotte dammen); de plek herstelt zichtbaar en opent een pad.
+  - **Hazards (Jordi, 23 dec):** "Hazards hoeven niet per se uit de corporatie  te zijn, kan ook een grotopening zijn met rotsen ervoor. Of super snel rivier water waar je nog niet goed kan Surfen etc".
   - Mamallpa is de hele game al aanwezig zonder dat je het weet: kleine tekens, zoals bloemen in je voetstappen of een beving op het juiste moment.
 
 ## Keccles

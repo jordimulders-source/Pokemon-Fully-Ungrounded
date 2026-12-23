@@ -87,14 +87,14 @@ Strandstad_Text_Npc7:
 	.string "LEDYBA: Ledi!$"
 
 Strandstad_Text_Sign1:
-	.string "STRANDSTAD\n"
+	.string "RIO DE SAUDADE\n"
 	.string "West: MAREA COAST$"
 
 Strandstad_Text_Sign2:
-	.string "STRANDSTAD\n"
+	.string "RIO DE SAUDADE\n"
 	.string "East: GLITCH CITY$"
 
 Strandstad_Text_Sign3:
-	.string "STRANDSTAD\n"
+	.string "RIO DE SAUDADE\n"
 	.string "North: BAJADA PATH$"
 

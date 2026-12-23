@@ -49,5 +49,5 @@ Glitchcity_Text_ZeroPost:
 
 Glitchcity_Text_Sign1:
 	.string "GLITCH CITY\n"
-	.string "West: STRANDSTAD$"
+	.string "West: RIO DE SAUDADE$"
 

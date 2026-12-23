@@ -71,5 +71,5 @@ Strandroute_Text_Sign1:
 
 Strandroute_Text_Sign2:
 	.string "MAREA COAST\n"
-	.string "East: STRANDSTAD$"
+	.string "East: RIO DE SAUDADE$"
 

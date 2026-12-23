@@ -8819,3 +8819,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1955] - Ideeën: Salt Cave, één met de natuur, el presidente
 - Drie ideeën van Jordi letterlijk vastgelegd: Salt Cave in de zoutvlakte met zoutpuzzel (`DUNGEONS.md`), het metroidvania-element met groeiende skills en Mamallpa, en el presidente met een super evil corporatie (`VERHAAL.md`). Voorstellen erbij, nog open.
 - Suggesties voor negen routes zonder naam (`LOCATIENAMEN.md`).
+
+### [v.0.0.1956] - Rio de Saudade, Locro Lagoon, Rocoto Road en Azul Strait
+- Namen van Jordi in de game: Rio de Saudade (Strandstad), Locro Lagoon (Rode lagune), Rocoto Road (Laguneroute); Azul Strait (Zeeroute) goedgekeurd. Op de regiokaart, in de naambalk, op borden en in teksten.
+- Salt Cave: zout dat oplost en weer aangroeit is de puzzel. Hazards mogen ook natuurlijk zijn (rotsen, snelle rivier). Nieuwe ronde suggesties voor zeven routes (`LOCATIENAMEN.md`).

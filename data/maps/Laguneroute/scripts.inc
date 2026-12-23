@@ -44,10 +44,10 @@ Laguneroute_Text_BrunoPost:
 	.string "exaggerating.$"
 
 Laguneroute_Text_Sign1:
-	.string "East: ZOUTVLAKTE North: RODE\n"
-	.string "LAGUNE$"
+	.string "East: ZOUTVLAKTE\n"
+	.string "North: LOCRO LAGOON$"
 
 Laguneroute_Text_Sign2:
-	.string "RODE LAGUNE ahead. Yes, it is\n"
+	.string "LOCRO LAGOON ahead. Yes, it is\n"
 	.string "supposed to look like that.$"
 

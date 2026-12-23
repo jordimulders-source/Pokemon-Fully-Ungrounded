@@ -8878,3 +8878,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1973] - Mamallpa v6 (proef): opbouw en de top van de Andes
 - Song 619 is nu v6 (was een afgevallen variant): opbouw naar een climax op 0:44, vertraging met alleen de panfluit op 0:59. Wacht op Jordi; song 618 blijft v5.
+
+### [v.0.0.1974] - Mamallpa v7 (proef): langere opbouw en brede top
+- Song 620 (langere opbouw) en 621 (ook een breder panfluitdeel op gelijk tempo) als test naast v6; nieuwe fluitklank `fu_adem` (20 KB). Wacht op Jordi.

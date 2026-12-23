@@ -1417,8 +1417,8 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_OCTAVIO ===
 Name: OCTAVIO
-Class: Gentleman
-Pic: Gentleman
+Class: Gaucho
+Pic: Gaucho
 Gender: Male
 Music: Rich
 Double Battle: No

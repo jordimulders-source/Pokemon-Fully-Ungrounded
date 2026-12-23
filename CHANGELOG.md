@@ -8754,3 +8754,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1937] - Protagonisten: sombrero loopt
 - Jordi: "4a lijkt beter. Laat hem eens lopen naast brendan". Zes nieuwe loopframes op de pasjes van de Bug Catcher uit Emerald, naast Brendan in `docs/concept/sprites/protagonist/ow/sombrero_loop.gif`. Nog niet in de ROM.
+
+### [v.0.0.1938] - Octavio is een Gaucho
+- Jordi: "Ja, maak Octavio voorgoed een Gaucho". Octavio (Wijnvallei) heeft nu klasse, front en overworld van de Gaucho; team en teksten zijn gelijk. Prijzengeld is dat van de Gaucho (10 in plaats van 20 per level-eenheid).

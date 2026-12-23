@@ -26,4 +26,6 @@ Model van Jordi: `r3/gemini_overworld.jpg` (cel 26, 14x21, zelfde maat als de Hi
 
 **Onderrand hoed, Jordi (23 dec): "C maar de onderste rand moet niet zo breed. Kijk naar de andere sprites".** Gemeten: de donkere rij onder de hoed is 8 breed bij Hiker en Fisherman, 6 bij Gentleman en Camper; C was 10. Gebruikt: E = 8 breed, in het donkerblauw van de hoed (bij de anderen is die rij ook lichter dan de ogen; in zwart vielen de ogen weg). F = 6 breed staat ook op `r3/hoed.png`.
 
-**In de ROM (23 dec):** `TRAINER_CLASS_GAUCHO` ("GAUCHO", prijzengeld 10), `TRAINER_PIC_GAUCHO` (front C), `OBJ_EVENT_GFX_GAUCHO` met eigen palettag. Getest met Octavio (Wijnvallei) tijdelijk als Gaucho: aanlopen, alle vier de richtingen, gevecht (`r3/in_game.png`, `r3/loopt_in_game.gif`). Nog geen Gaucho op een kaart, geen klasse-intro.
+**In de ROM (23 dec):** `TRAINER_CLASS_GAUCHO` ("GAUCHO", prijzengeld 10), `TRAINER_PIC_GAUCHO` (front C), `OBJ_EVENT_GFX_GAUCHO` met eigen palettag. Getest met Octavio (Wijnvallei) tijdelijk als Gaucho: aanlopen, alle vier de richtingen, gevecht (`r3/in_game.png`, `r3/loopt_in_game.gif`). Geen klasse-intro.
+
+**Octavio (Wijnvallei) is een Gaucho** (Jordi, 23 dec: "Ja, maak Octavio voorgoed een Gaucho"). Code `gau` in `sielo_regio.py`; team en teksten ongewijzigd.

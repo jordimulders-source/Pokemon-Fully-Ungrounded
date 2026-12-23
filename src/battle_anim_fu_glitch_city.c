@@ -28,13 +28,15 @@
 // ongebruikte tags lenen alleen hun paletplek; de kleuren schrijven we zelf (zie Grand Finale)
 #define FUGC_PAL_TYPES_A ANIM_TAG_ORANGE
 #define FUGC_PAL_TYPES_B ANIM_TAG_PINK_ORB
+#define FUGC_PAL_TYPES_C ANIM_TAG_PURPLE_FLAME
 #define FUGC_PAL_BLOCKS  ANIM_TAG_GLASS
 
 #define FUGC_MAP        ((u16 *)BG_SCREEN_ADDR(26)) // tilemap van BG3 (64x32: tweede helft op scherm 27)
 #define FUGC_ROWS       14                          // zichtbare tegelrijen boven het tekstvak
 #define FUGC_BG_PALS    0x1C                        // BG-paletten 2, 3 en 4
 #define FUGC_CENTER_Y   56                          // hierom klapt het beeld
-#define FUGC_TYPES      12
+#define FUGC_TYPES      19                          // alle types; beeld en paletten: tools/grounded/glitch_types.py
+#define FUGC_COLUMNS    5
 #define FUGC_MAX_Y      104
 
 struct FuGCState
@@ -57,10 +59,11 @@ static const u16 sFuGCTypesPals[] = INCGFX_U16("graphics/battle_anims/sprites/fu
 static const u32 sFuGCBlocksGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_glitch_blocks.png", ".4bpp");
 static const u16 sFuGCBlocksPal[] = INCGFX_U16("graphics/battle_anims/sprites/fu_glitch_blocks.png", ".gbapal");
 
-// welk palet elk typeblokje gebruikt (fire water grass electric / fight psychic dark ghost / dragon fairy steel cosmic)
-static const u8 sFuGCTypePal[FUGC_TYPES] = { 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0 };
+// welk palet elk typeblokje gebruikt (normal fire water grass electric / ice fight poison ground flying /
+// psychic bug rock ghost dragon / dark steel fairy cosmic)
+static const u8 sFuGCTypePal[FUGC_TYPES] = { 0, 0, 1, 2, 0, 1, 0, 1, 0, 1, 1, 2, 0, 1, 2, 0, 0, 1, 2 };
 
-static const struct SpriteFrameImage sFuGCTypeImages[] =
+static const struct SpriteFrameImage sFuGCTypeImages[FUGC_TYPES] =
 {
     overworld_frame(sFuGCTypesGfx, 4, 2, 0), overworld_frame(sFuGCTypesGfx, 4, 2, 1),
     overworld_frame(sFuGCTypesGfx, 4, 2, 2), overworld_frame(sFuGCTypesGfx, 4, 2, 3),
@@ -68,6 +71,10 @@ static const struct SpriteFrameImage sFuGCTypeImages[] =
     overworld_frame(sFuGCTypesGfx, 4, 2, 6), overworld_frame(sFuGCTypesGfx, 4, 2, 7),
     overworld_frame(sFuGCTypesGfx, 4, 2, 8), overworld_frame(sFuGCTypesGfx, 4, 2, 9),
     overworld_frame(sFuGCTypesGfx, 4, 2, 10), overworld_frame(sFuGCTypesGfx, 4, 2, 11),
+    overworld_frame(sFuGCTypesGfx, 4, 2, 12), overworld_frame(sFuGCTypesGfx, 4, 2, 13),
+    overworld_frame(sFuGCTypesGfx, 4, 2, 14), overworld_frame(sFuGCTypesGfx, 4, 2, 15),
+    overworld_frame(sFuGCTypesGfx, 4, 2, 16), overworld_frame(sFuGCTypesGfx, 4, 2, 17),
+    overworld_frame(sFuGCTypesGfx, 4, 2, 18),
 };
 static const struct SpriteFrameImage sFuGCBlockImages[] =
 {
@@ -79,10 +86,12 @@ static const struct SpriteFrameImage sFuGCBlockImages[] =
 #define FUGC_FRAME(n) static const union AnimCmd sAnim_FuGC##n[] = { ANIMCMD_FRAME(n, 1), ANIMCMD_END };
 FUGC_FRAME(0) FUGC_FRAME(1) FUGC_FRAME(2) FUGC_FRAME(3) FUGC_FRAME(4) FUGC_FRAME(5)
 FUGC_FRAME(6) FUGC_FRAME(7) FUGC_FRAME(8) FUGC_FRAME(9) FUGC_FRAME(10) FUGC_FRAME(11)
+FUGC_FRAME(12) FUGC_FRAME(13) FUGC_FRAME(14) FUGC_FRAME(15) FUGC_FRAME(16) FUGC_FRAME(17) FUGC_FRAME(18)
 static const union AnimCmd *const sAnims_FuGCFrames[] =
 {
     sAnim_FuGC0, sAnim_FuGC1, sAnim_FuGC2, sAnim_FuGC3, sAnim_FuGC4, sAnim_FuGC5,
     sAnim_FuGC6, sAnim_FuGC7, sAnim_FuGC8, sAnim_FuGC9, sAnim_FuGC10, sAnim_FuGC11,
+    sAnim_FuGC12, sAnim_FuGC13, sAnim_FuGC14, sAnim_FuGC15, sAnim_FuGC16, sAnim_FuGC17, sAnim_FuGC18,
 };
 
 static void SpriteCB_FuGCDummy(struct Sprite *sprite)
@@ -406,7 +415,7 @@ static u32 FuGC_BattlerPals(void)
 }
 
 // ---------------------------------------------------------------------------
-// De typetabel: twaalf typeblokjes (4 x 3) verschijnen om de beurt, wachten even, klappen samen met de stad op
+// De typetabel: alle 19 typeblokjes (5 + 5 + 5 + 4) verschijnen om de beurt, wachten even, klappen samen met de stad op
 // hun kop, blijven zo even staan en verdwijnen om de beurt.
 // arg0 frames per blokje, arg1 wachten rechtop, arg2 duur van het klappen, arg3 wachten op de kop
 // ---------------------------------------------------------------------------
@@ -436,6 +445,7 @@ static void AnimTask_FuGCTypeTable_Step(u8 taskId)
     s16 *d = gTasks[taskId].data;
     s32 i, t;
     struct Sprite *s;
+    s32 inRow;
 
     d[1]++;
     switch (d[0])
@@ -445,7 +455,8 @@ static void AnimTask_FuGCTypeTable_Step(u8 taskId)
             return;
         d[1] = 0;
         i = d[2]++;
-        s = FuGC_CreateSprite(&sFuGCTypeTemplate, 120 - 51 + (i % 4) * 34, FUGC_CENTER_Y - 19 + (i / 4) * 19, 1,
+        inRow = min(FUGC_COLUMNS, FUGC_TYPES - i / FUGC_COLUMNS * FUGC_COLUMNS); // de laatste rij is korter: midden onder de rest
+        s = FuGC_CreateSprite(&sFuGCTypeTemplate, 120 - (inRow - 1) * 17 + (i % FUGC_COLUMNS) * 34, FUGC_CENTER_Y - 27 + (i / FUGC_COLUMNS) * 18, 1,
                              d[9 + sFuGCTypePal[i]], i);
         if (s != NULL)
         {
@@ -456,7 +467,7 @@ static void AnimTask_FuGCTypeTable_Step(u8 taskId)
                 s->oam.matrixNum = d[8];
             }
         }
-        if (i % 2 == 0)
+        if (i % 4 == 0)
             PlaySE(SE_BALL_TRAY_BALL);
         if (d[2] == FUGC_TYPES)
             d[0]++;
@@ -545,6 +556,7 @@ void AnimTask_FuGCTypeTable(u8 taskId)
         SetOamMatrix(d[8], 0x100, 0, 0, 0x100);
     d[9] = FuGC_LoadPal(FUGC_PAL_TYPES_A, &sFuGCTypesPals[0]);
     d[10] = FuGC_LoadPal(FUGC_PAL_TYPES_B, &sFuGCTypesPals[16]);
+    d[11] = FuGC_LoadPal(FUGC_PAL_TYPES_C, &sFuGCTypesPals[32]);
     gTasks[taskId].func = AnimTask_FuGCTypeTable_Step;
 }
 

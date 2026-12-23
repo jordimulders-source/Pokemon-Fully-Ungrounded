@@ -126,3 +126,4 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Lijst met typekleuren (22 dec, `src/move_relearner.c`):** rijen van 16 px op een tegelgrens, elke rij een eigen BG-palet (`PutWindowRectTilemapOverridePalette`): dan heeft elk type zijn echte kleur zonder kleurtekort. Knoptekens zoals `{SELECT_BUTTON}` zijn onzichtbaar op het donkere palet: schrijf "Select:".
 - **`gRelearnMode` blijft op SCRIPT staan** als je bij de NPC niets kiest; dan telt elke TM als bezit. Het statusscherm zet hem daarom terug.
 - **Naamscherm (22 dec, `src/naming_screen.c`):** alles via `DoNamingScreen`; nieuwe soort invoer = een regel in `sTemplates` (lengte, icoon, kleur, titel). Kleur van een type buiten `fu_ui.c`: `FuTypeColor(type)`.
+- **Animatie langer gemaakt? Controleer de opening (23 dec):** de battle shots in `fu_opening.h` knippen op een vaste tel (Glitch City 171 beelden); een lijst van types altijd alle 19 tonen.

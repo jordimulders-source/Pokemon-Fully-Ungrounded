@@ -8776,3 +8776,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle klasse-intro's uit Ungrounded zijn weg (Fisherman met zijn vangsten, Hiker, Collector enz.). Gewone trainers krijgen de standaardovergang, naar plek en levelverschil (surfend en onder water de golf of de bellen).
 - Blijven: La Banda, Mamallpa, het Realm Trio, de Regi's en Keccles.
 - Scheelt 131 KB ROM.
+
+### [v.0.0.1944] - Protagonisten: overworlds sombrero en gele muts af
+- Gele muts met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m3_overworld.png`).
+- Sombrero: ook de laatste pas opzij hersteld (zwart gat en losse turquoise pixels weg), `af/m2_overworld.png` bijgewerkt, vergelijking `ow/sombrero_voet2.png`. Nog niet in de ROM.

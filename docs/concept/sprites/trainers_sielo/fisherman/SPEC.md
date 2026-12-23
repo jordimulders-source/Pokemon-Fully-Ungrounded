@@ -17,3 +17,7 @@ Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus he
 **Slapende visser afgekeurd (Jordi, 23 dec):** "Slapende trainer is een raar idee voor een battle". De frontprompt van ronde 2 in `PROMPTS.md` is vervallen; Jordi kiest eerst een nieuw idee, daarna pas een prompt.
 
 **Idee "Krabby aan zijn hoed" afgekeurd (Jordi, 23 dec):** "Nee geen pokemon in de sprite". Nog open: de misworp (haak in zijn eigen hoed), de uitwerper (zwaait de hengel naar voren), en nieuw voorstel van Claude: de uitwerper met zijn eigen teenslipper aan de haak.
+
+## Gekozen idee (Jordi, 23 dec)
+"Die Braziliaanse visser is prima. En dan een soort makeshift hengel van riet met een lijn eraan, met een pokeball eraan, die heeft die over zijn schouder heen, big smile, blouse aan, geen shirt, wel laarzen zodat die het water in kan"
+Ingevuld door Claude (mag Jordi wijzigen): strohoed en kleuren van het r1-model blijven, broek in de laarzen, donkergroene rubberlaarzen, vrije hand in de zij.

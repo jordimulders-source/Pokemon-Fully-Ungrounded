@@ -8905,3 +8905,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1982] - Mamallpa v17 (proef): percussie pas bij de loop
 - Song 623: de hele hymne bouwt geleidelijk op en het volle ritme valt pas in als de loop begint. Wacht op Jordi.
+
+### [v.0.0.1983] - Mamallpa v18 (proef): tweede climax en ritmestuk terug
+- Song 623: de hele hymne bouwt na de panfluit in 20 seconden op naar een climax, daarna het ritmestuk van 0:08 en de lus. Wacht op Jordi.

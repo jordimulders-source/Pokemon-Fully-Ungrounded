@@ -552,6 +552,49 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
         for k in range(8):
             a.n('bombo', b0 + 7, 8 + k, 1.5 if k < 7 else 3, BOMBO, 52 + k * 8)
 
+    def hymne_climax(b0):
+        """v18: Jordi: "tussen 25 en 46 moet die dus weer opbouwen en climaxen": de hele hymne, elke twee maten een laag erbij, zoals opbouw()."""
+        for i in range(8):
+            b, v = b0 + i, i * 5
+            hock(b, M_A[i], vel=min(116, 78 + v), toyo=False, chuli=i >= 6)       # laag 4: de hoge fluitjes, een octaaf erboven
+            if 2 <= i < 4:                                   # laag 2: lage panfluit
+                for pos, d, n in parse(M_A[i]):
+                    if d >= 4:
+                        a.n('toyo', b, pos, d * 0.94, n - 12, 62 + v)
+            if i >= 4:                                       # laag 3: hoorn neemt de lage stem over, koor eronder
+                lead('hoorn', b, M_A[i], 72 + v, -12)
+                choir(b, HARM[i], 40 + (i - 4) * 14)
+            for ch, s0, ln in chords_of(HARM[i]):
+                if i < 4:
+                    t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
+                    t += [t[0] + 12]
+                    for k in range(s0 // 2, (s0 + ln) // 2):
+                        a.n('pluck', b, k * 2, 1.9, t[[0, 1, 2, 3, 2, 1, 2, 1][k]], (60 if k % 4 == 0 else 46) + i * 6)
+                if i >= 2:
+                    strum(a, 'strum', b, ch, [(s0 + x, l, w - (0, 0, 50, 42, 32, 24, 14, 4)[i]) for x, l, w in huayno
+                                              if x < ln and (x % 8 == 0 or (3 < i < 6 and x % 4 == 0)) and not (i == 7 and x >= 12)])
+                st = (16, 16, 8, 4, 2, 2, 2, 2)[i]           # bas: van hele noten naar de doorlopende achtsten van de eerste opbouw
+                for k in range(0, ln, st):
+                    if not (i == 7 and s0 + k >= 12):
+                        a.n('bass', b, s0 + k, min(ln, st) - 0.4, place(CHORD[ch][0], 33), (80 if k % 4 == 0 else 66) + v)
+            slag = (((0, 62),), ((0, 66), (8, 50)), ((0, 72), (3, 50), (8, 62)), ((0, 78), (3, 56), (8, 70), (11, 54)),
+                    ((0, 86), (3, 64), (4, 74), (8, 82), (11, 62), (12, 74)), ((0, 92), (3, 70), (4, 80), (8, 90), (11, 70), (12, 82)))
+            if i < 6:
+                for pos, w in slag[i]:
+                    a.n('bombo', b, pos, 2.5, BOMBO, w)
+            elif i == 6:
+                for pos in range(0, 16, 2):
+                    a.n('bombo', b, pos, 1.8, BOMBO, 78 + pos + (12 if pos % 8 == 0 else 0))
+            else:                                            # roffel van drie tellen, een klap, en een korte adem voor de loop
+                for pos in range(12):
+                    a.n('bombo', b, pos, 1.2, BOMBO, 72 + pos * 4)
+                a.n('bombo', b, 12, 3, BOMBO, 126)
+            for k in range(0, 16 if i < 7 else 12, (8, 8, 4, 4, 2, 2, 1, 1)[i]):
+                a.n('chaj', b, k + (4 if i < 2 else 0), 0.5, SHAKER, 42 + i * 4)
+        for i in range(2):                                   # Jordi: "dan komt het stuk wat vanaf 8 sec in de volledige versie speelt weer erin en loopt die"
+            run16(b0 + 8 + i, I_RIFF[i], vel=112, toyo=True)
+            groove(b0 + 8 + i, I_RIFF_CH[i])
+
     om = [0]
 
     def top(b0):
@@ -598,7 +641,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
                 choir(b, ch, 56 + (i - 6) * 20)
                 strum(a, 'strum', b, ch, [(x, l, v - 40 + (i - 6) * 18) for x, l, v in huayno if i == 6 or x < 8])
         if v10 >= 6:
-            (hymne_bouwt if v10 == 13 else roep_acht if v10 in (10, 11) else roep_bouwt)(b0 + (4 if v10 == 9 else 8))
+            (hymne_climax if v10 == 14 else hymne_bouwt if v10 == 13 else roep_acht if v10 in (10, 11) else roep_bouwt)(b0 + (4 if v10 == 9 else 8))
             return
         if v10:
             naar_begin10(b0 + 8)
@@ -652,7 +695,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
         a.tempo_changes = [] if breed else list(TEMPO7 if lang else TEMPO6)
         if terug:                                            # het tempo klimt over de hele roep, op 120 zodra de puls begint
             a.tempo_changes = [t for t in a.tempo_changes if t[0] < X + (4 if v10 == 9 else 6)] + [(X + (4 if v10 == 9 else 8 if v9 else 6) + d, q) for d, q in
-                               (((0, 82), (1, 87), (2, 93), (3, 100), (3.5, 106), (4, 116), (4.5, 120)) if v10 == 6 else ((0, 82), (1, 87), (2, 94), (3, 103), (3.5, 111), (4, 120)) if v10 == 12 else ((0, 82), (2, 87), (4, 95), (5, 101), (6, 108), (7, 115), (7.5, 120)) if v10 == 13 else ((0, 120),) if v10 >= 7 else ((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 and v10 < 4 else ((0, 84), (1, 92), (1.5, 102), (2, 112), (4, 116), (6, 120)) if v10 else
+                               (((0, 82), (1, 87), (2, 93), (3, 100), (3.5, 106), (4, 116), (4.5, 120)) if v10 == 6 else ((0, 82), (1, 87), (2, 94), (3, 103), (3.5, 111), (4, 120)) if v10 == 12 else ((0, 82), (2, 87), (4, 95), (5, 101), (6, 108), (7, 115), (7.5, 120)) if v10 == 13 else ((0, 82), (1, 86), (2, 91), (3, 97), (4, 104), (5, 111), (6, 119), (7, 126), (8, 120)) if v10 == 14 else ((0, 120),) if v10 >= 7 else ((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 and v10 < 4 else ((0, 84), (1, 92), (1.5, 102), (2, 112), (4, 116), (6, 120)) if v10 else
                                 ((0, 84), (1, 88), (2, 95), (2.5, 100), (3, 106), (3.5, 113), (4, 120)))]
             if wijd:                                         # na de climax meteen terug naar 120
                 a.tempo_changes = [t for t in TEMPO7 if t[0] < X - 1] + [(X - 1, 136), (X - 0.5, 126), (X, 120)]
@@ -704,7 +747,7 @@ SONGS[2:] = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, naam='vs_mamallpa
              ('sikuri', 'b', dict(v5=True, v6=True, lang=True, breed=True, naam='vs_mamallpa_koper_eind'))]     # 621: v7 proef C, ook de brede top
 SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, naam='vs_mamallpa_quena_b')))           # 622: v8, B + de hele roep terug
 SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=12, naam='vs_mamallpa_koper_eind'))    # 621: v15: 8 maten panfluit (82), roep van 4 maten die versnelt, 4 maten ritme
-SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=13, naam='vs_mamallpa_quena_eind')))       # 623: v16: 8 maten panfluit (82), dan de hele hymne op de panfluiten, van rustig naar vol
+SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=14, naam='vs_mamallpa_quena_eind')))       # 623: v18: 8 maten panfluit (82), de hele hymne als tweede climax, het ritmestuk van 0:08, loop
 
 if __name__ == '__main__':
     for o, f, kw in SONGS:

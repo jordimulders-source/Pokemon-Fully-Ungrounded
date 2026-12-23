@@ -91,3 +91,4 @@ Gemeten bovenste stem: zampoña 34 %, strijkers 33 %, charango 20 %, hoorn/koor 
 - Een zin die terugkeert altijd helemaal en aan één stuk (4 maten); 2 maten en dan opnieuw beginnen voelt onderbroken (Jordi).
 - Laat een bekende zin nooit terugkeren in een oplopend tempo: elke maat duurt dan anders en de zin voelt afgekapt (Jordi). Tempo wisselen op de grens tussen twee zinnen, en in seconden rekenen, niet alleen in maten.
 - Spreek eerst af welk stuk iemand bedoelt ("roep" was voor Claude de intro, voor Jordi de hymne); een kale clip met een tik per maat had vijf rondes gescheeld.
+- Een goedgekeurd deel nooit weghalen om iets anders passend te maken; moet het toch, meld het dan vooraf (ritmestuk van 0:08, Mamallpa v16).

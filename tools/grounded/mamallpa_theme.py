@@ -91,7 +91,7 @@ def parse(text):
     return out
 
 
-def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, terug=False, v9=False, slot=2, v10=False):
+def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, terug=False, v9=False, slot=2, v10=0):
     bpm = 120
     M_A = M_A5 if v5 else globals()['M_A']
     HARM = M_A5_CH if v5 else M_A_CH
@@ -401,13 +401,22 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
         """v10: twee maten panfluit alleen, dan speelt de groep de hele roep (4 maten in plaats van 2), daarna de 2 maten puls."""
         M = M_I[:2] + M_I
         CH = ['Em', 'Em', 'Em', 'C', ('Em', 'G'), 'C']
+        if v10 == 3:                                         # geen herhaling: de groep gaat verder waar de fluit ophield en klimt
+            M = M_I[:2] + ['B4:2 E5:2 G5:2 B5:6 D6:4', 'C6:2 B5:2 G5:2 A5:10', 'D5:2 G5:2 B5:2 D6:10', 'E6:12 r:4']
+            CH = ['Em', 'Em', ('Em', 'G'), 'Am', 'G', 'C']
         for i in range(6):
             b = b0 + i
-            if i < 2:
+            if i < 2 and v10 == 1:
                 for pos, d, n in parse(M[i]):
                     a.n('toyo', b, pos, d * 0.94, n, 118)
+            elif i < 2:                                      # om en om over twee sporen: dan klinken de korte noten uit (op een spoor kapt de naklank ze af)
+                hock(b, M[i], vel=98, toyo=False)
             else:
-                hock(b, M[i], vel=(74, 78, 82, 86)[i - 2])
+                hock(b, M[i], vel=(74, 78, 82, 86)[i - 2], toyo=v10 == 1)
+                if v10 > 1:                                  # onderstem: alleen de lange noten, een octaaf lager
+                    for pos, d, n in parse(M[i]):
+                        if d >= 4:
+                            a.n('toyo', b, pos, d * 0.94, n - 12, 78)
             for ch, s0, ln in chords_of(CH[i]):
                 t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
                 t += [t[0] + 12]
@@ -501,7 +510,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
         a.tempo_changes = [] if breed else list(TEMPO7 if lang else TEMPO6)
         if terug:                                            # het tempo klimt over de hele roep, op 120 zodra de puls begint
             a.tempo_changes = [t for t in a.tempo_changes if t[0] < X + 6] + [(X + (8 if v9 else 6) + d, q) for d, q in
-                               (((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 else
+                               (((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 and v10 < 4 else ((0, 84), (1, 92), (1.5, 102), (2, 112), (4, 116), (6, 120)) if v10 else
                                 ((0, 84), (1, 88), (2, 95), (2.5, 100), (3, 106), (3.5, 113), (4, 120)))]
     elif form == 'b':
         warm(X, range(8))
@@ -546,7 +555,7 @@ SONGS = [('sikuri', 'b', dict(v5=True)),                   # 618: v5
 SONGS[2:] = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, naam='vs_mamallpa_koper_b')),                      # 620: v7 proef B, langere opbouw
              ('sikuri', 'b', dict(v5=True, v6=True, lang=True, breed=True, naam='vs_mamallpa_koper_eind'))]     # 621: v7 proef C, ook de brede top
 SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, naam='vs_mamallpa_quena_b')))           # 622: v8, B + de hele roep terug
-SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=True, naam='vs_mamallpa_koper_eind'))    # 621: v10 (proef C en E vervallen)
+SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=1, naam='vs_mamallpa_koper_eind'))    # 621: v10 (proef C en E vervallen)
 SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, naam='vs_mamallpa_quena_eind')))        # 623: v9 D, begeleiding geleidelijk
 
 if __name__ == '__main__':

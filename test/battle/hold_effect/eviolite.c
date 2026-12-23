@@ -27,8 +27,8 @@ SINGLE_BATTLE_TEST("Eviolite boosts Defense and Sp. Def for unevolved Pokemon", 
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
-        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.5), results[3].damage);
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.3), results[1].damage);
+        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.3), results[3].damage);
     }
 }
 
@@ -77,6 +77,6 @@ SINGLE_BATTLE_TEST("Eviolite uses original species after Transform", s16 damage)
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.3), results[1].damage);
     }
 }

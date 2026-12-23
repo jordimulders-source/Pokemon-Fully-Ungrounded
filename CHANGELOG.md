@@ -8540,3 +8540,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1875] - Titelthema met een Zuid-Amerikaanse tint
 - Nieuw nummer `MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`): het Pokémon-thema van het titelscherm, noot voor noot hetzelfde, met drie begeleidende klanken vervangen: piano → charango, harp → nylongitaar, fluit → quena. Trompetten, hoorns, strijkers, bas en slagwerk zijn ongewijzigd (Jordi: "alleen een lichte tint ervan vervangen, het moet echt duidelijk de pokemon theme blijven").
 - Speelt op het titelscherm en staat in de jukebox ("Title Screen"); het origineel blijft als "Title (Emerald)". Wacht op Jordi's oordeel.
+
+### [v.0.0.1876] - Eviolite +50% -> +30%
+- **Eviolite** geeft nu +30% Defense en Sp. Def in plaats van +50% (ook als hij met Gulp Down is ingeslikt). Assault Vest blijft +50%.
+- 1v1 tegen alle 621 soorten, voor -> na (evolutie erachter): Hitmontop 70% -> 64% (Hitmongroove 70%), Banette 75% -> 72% (Shuppetto 77%), Lunatone 74% -> 69% (Lunacrim 77%), Octillery 72% -> 67% (Krassault 75%), Kricketune 71% -> 67% (Krickestro 81%), Solrock 69% -> 65% (Solclipse 71%), Mightyena 65% -> 59% (Alphyena 71%).

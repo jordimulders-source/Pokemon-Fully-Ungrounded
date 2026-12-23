@@ -94,7 +94,7 @@ SINGLE_BATTLE_TEST("Eviolite boosts Guard Split's altered Defense and Sp. Def st
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
-        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.5), results[3].damage);
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.3), results[1].damage);
+        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.3), results[3].damage);
     }
 }

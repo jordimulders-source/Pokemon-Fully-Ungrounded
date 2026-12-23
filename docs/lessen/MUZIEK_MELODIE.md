@@ -79,3 +79,10 @@ Gemeten bovenste stem: zampoña 34 %, strijkers 33 %, charango 20 %, hoorn/koor 
 - [ ] Is de melodie het drukste spoor? → loopjes naar het ostinato, melodie langere tonen.
 - [ ] Heeft elke laag een eigen register én ritme?
 - [ ] `melodie_check.py` gedraaid en de uitkomst in het bericht gezet?
+
+## Lessen uit Battle! Mamallpa v6-v9 (23 dec)
+- Blijft een opbouw "hangen" terwijl de melodie wel beweegt: kijk naar het akkoord. Vier maten op hetzelfde akkoord staat stil; laat de bas meeklimmen in plaats van de melodie hoger te maken.
+- "Er lijkt een maat afgekapt": tel de zinnen. 6 maten = 4 + 2, dus de tweede zin mist zijn einde.
+- Een rustig deel hoeft niet af te remmen; minder slagen per maat geeft hetzelfde gevoel op gelijk tempo.
+- Korte versieringen plus een echo klinken als dubbele tonen (afgekeurd in v7 C).
+- "Geleidelijk terug" per maat meten in de opname: de groep fluiten gaf eerst een sprong van bijna 5 dB.

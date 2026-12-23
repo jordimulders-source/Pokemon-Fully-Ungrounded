@@ -359,8 +359,8 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
                 for pos, d, n in parse(M_I[i]):
                     a.n('toyo', b, pos, d * 0.94, n, 118)
             else:
-                hock(b, M_I[i], vel=96 + i * 4, chuli=i == 3)
-                choir(b, ch, 58 + (i - 2) * 16)
+                hock(b, M_I[i], vel=(80 + (i - 2) * 6) if v9 else 96 + i * 4, chuli=i == 3 and not v9)   # v9: trapsgewijs, niet ineens
+                choir(b, ch, 46 + (i - 2) * 12 if v9 else 58 + (i - 2) * 16)
             t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
             t += [t[0] + 12]
             for k in range(8 if i < 2 or not v9 else 0):     # v9: de slaggitaar neemt het over
@@ -372,7 +372,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
             for pos, nt, v in slag:
                 a.n('bombo', b, pos, 2.5 if nt == BOMBO else 0.75, nt, v)
             if v9 and i:                                     # begeleiding komt geleidelijk terug: slaggitaar van zacht naar vol
-                strum(a, 'strum', b, ch, [(x, l, v - (0, 52, 38, 22)[i]) for x, l, v in huayno if i > 1 or x % 8 == 0])
+                strum(a, 'strum', b, ch, [(x, l, v - (0, 40, 36, 22)[i]) for x, l, v in huayno if i > 1 or x % 8 == 0])
             for k in range(0, 16, (8, 4, 2, 2)[i]):
                 a.n('chaj', b, k + (4 if i == 0 else 0), 0.5, SHAKER, 44 + i * 6)
         for k in range(8):                                   # dezelfde roffel als in het begin

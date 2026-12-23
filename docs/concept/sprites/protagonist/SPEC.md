@@ -1,7 +1,7 @@
 # Protagonist: 4 mannen, 4 vrouwen en een geheime alien (22 dec)
 ## Stand en volgende stap (23 dec) – hier beginnen
 - **Alle negen fronts af** (Jordi): `af/<m1..m4, v1..v4, alien>_front.png` (64×64, max. 15 kleuren), samen op `af/vel_fronts.png`. Niet meer wijzigen.
-- **Nu: ruggen**, 4 frames van 64×64 onder elkaar (stilstaan + 3 frames balworp). Mensen altijd via Gemini. De rugprompt met vier vakken staat in `r3/PROMPTS.md` → "Rug" en is **nog nooit getest**: eerst één personage als proef, met alleen het eigen frontbeeld als bijlage. Maat, uitsnede en frames vergelijken met Brendan en May; omzetter `omzet.py` / `r3/front.py`.
+- **Nu: ruggen**, 4 frames van 64×64 onder elkaar (stilstaan + 3 frames balworp). Mensen altijd via Gemini. De rugprompt met vier vakken staat in `r3/PROMPTS.md` → "Rug" en is **nog nooit getest**: eerst één personage als proef, met alleen het eigen frontbeeld als bijlage. Maat, uitsnede en frames vergelijken met Brendan en May; omzetter `omzet.py` / `r3/front.py`. **Proef: M1**, nieuwe prompt en bijlage in `rug/PROMPTS.md` (wacht op Jordi's Gemini-beeld; de oude rugprompt ging uit van de Emerald-bijlage en is vervallen).
 - **Daarna: overworlds** (9 frames van 16×32), vakkenrecept van de goedgekeurde proef: `ow_d.py`, prompt in `r3/PROMPTS.md` → "Overworld". Figuur 19-21 pixels hoog en 14-16 breed.
 - **Later:** rennen, fiets, surfen, vissen, field move, keuzescherm met het geheim van de alien, in de ROM.
 - Regels van Jordi: elke Gemini-prompt volledig in de chat, alle versies op één vel tonen, geen poses die op elkaar lijken, elke protagonist houdt zijn eigen tas.

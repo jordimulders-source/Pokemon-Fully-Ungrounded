@@ -86,3 +86,4 @@ Gemeten bovenste stem: zampoña 34 %, strijkers 33 %, charango 20 %, hoorn/koor 
 - Een rustig deel hoeft niet af te remmen; minder slagen per maat geeft hetzelfde gevoel op gelijk tempo.
 - Korte versieringen plus een echo klinken als dubbele tonen (afgekeurd in v7 C).
 - "Geleidelijk terug" per maat meten in de opname: de groep fluiten gaf eerst een sprong van bijna 5 dB.
+- Akkoorden per halve maat wisselen op hoog tempo (±140 bpm) klinkt dissonant door de naklank en door D naast D#; één akkoord per maat, en B zonder septiem onder loopjes.

@@ -8887,3 +8887,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1976] - Mamallpa v9 (proef): akkoorden klimmen mee, twee eindes
 - Song 623 (begeleiding geleidelijk terug) en 621 (ook 3,5 maat afsluiting); panfluitzin loopt uit en de opbouw blijft niet meer op één akkoord staan. Wacht op Jordi.
+
+### [v.0.0.1977] - Mamallpa v10 (proef): minder dissonant, roep langer
+- Song 621: één akkoord per maat vlak voor de climax, en de fluitgroep speelt de hele roep van vier maten voordat het ritme en de hymne terugkomen. Wacht op Jordi.

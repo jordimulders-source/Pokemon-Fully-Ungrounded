@@ -8,4 +8,5 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 
 - Jordi (23 dec) wilde bij de beginstad "een verwijzing naar de hoogte doen en laten starten met La", "wel pokemon stijl houden", met "woord grappen met alt of altura"; op La Caltura: "is wel vet ja".
 - **Zonder City/Town achter de naam** (Jordi, 23 dec): "Ik merk dat sinds gen 8 er geen city of town meer wordt gebruikt", "Maar alles daarvoor wel", "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben".
+- **Routes krijgen ook een naam, geen nummer** (Jordi, 23 dec: "Ik wil routes ook namen gaan geven en niet route 301 oid").
 - No-go's voor locatienamen (voorstel Claude, nog niet bevestigd): echte plaatsnamen; een kaal woordenboekwoord; een grap die alleen met uitleg werkt; lang of lastig uit te spreken; volken, geloof, politiek, drugs of schuttingtaal; lijkt te veel op een Pokémon, move of bestaande plaats; overal dezelfde truc (niet elke stad "La ...").

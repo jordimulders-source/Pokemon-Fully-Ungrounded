@@ -8578,3 +8578,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1885] - Protagonisten: blonde dame af, zwarte dame opnieuw
 - Blonde dame met ogen B gekozen. Nieuwe prompt voor de zwarte dame, met het hoofd van M3 als voorbeeld voor maat en ogen (`r3/PROMPTS_R6.md`).
+
+### [v.0.0.1886] - Protagonisten: Latina met nepbontjas
+- Front omgezet, acht kleurcombinaties voor broek en schoenen (`r3/vel_kleur_latina.png`).

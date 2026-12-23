@@ -8527,3 +8527,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1872] - Negen protagonist-fronts omgezet
 - Vier mannen, vier vrouwen en de alien naar 64×64 met 15 kleuren (`docs/concept/sprites/protagonist/r3/`). Nog niet in de ROM.
+
+### [v.0.0.1873] - La Banda: logo af, gevechtsintro r1
+- Logo: hoofd van Coathief, zwart met witte vlekken en rode ogen (`docs/concept/logos/la_banda/af/la_banda.png`).
+- Nieuwe trainerklasse La Banda (`TRAINER_CLASS_LA_BANDA`): krijgt Battle! Gang en de eigen intro (`B_TRANSITION_LA_BANDA`, 7,8 s, op de slagen van de muziek). Nog geen trainers met deze klasse.
+- Jordi over de rode achtergrond: "het rood eromheen vind ik niet mooi", "ik beschrijf wel". Volgende versie volgt zijn beschrijving.

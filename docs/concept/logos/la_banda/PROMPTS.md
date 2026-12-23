@@ -3,6 +3,8 @@
 Opgemeten uit de Aqua- en Magma-logo's in de game: symmetrisch, 1 of 2 kleuren, dikke vormen, de beginletter is het beest.
 Bijlage: `bijlage_coathief.png`. Drie keer frontaal en drie keer van opzij (Jordi: "even nadenken of frontaal of zijkant werkt, misschien allebei proberen").
 
+**Uitslag ronde 3 (`r3/gemini_r3.png`):** Jordi vroeg "werkt linksboven?"; ja, leesbaar tot 32 px. In gebruik: `af/la_banda.png`.
+
 ## Ronde 3: ogen en vlekken (in hetzelfde Gemini-gesprek)
 Jordi over het vel van ronde 2 (`r2/gemini_r2.png`): "Boven middelste is goed maar coathief hoort niet zo boos te kijken en mist de witte vlekken om de ogen heen". De vorm van nr. 2 ligt dus vast.
 ```

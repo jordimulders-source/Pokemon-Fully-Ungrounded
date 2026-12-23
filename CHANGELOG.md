@@ -8896,3 +8896,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1979] - Mamallpa v13 (proef): rustig stuk van 8 even lange maten
 - Song 621: 4 maten panfluit op een vast rustig tempo, dan de roep van 4 maten op het tempo van het begin. Wacht op Jordi.
+
+### [v.0.0.1980] - Mamallpa v14 (proef): panfluit en roep elk 8 maten
+- Song 621 (roep twee keer, tweede keer voller) en 623 (roep klimt na vier maten verder). Wacht op Jordi.

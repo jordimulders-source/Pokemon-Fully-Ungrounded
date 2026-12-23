@@ -8731,3 +8731,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1930] - Protagonisten: overworlds vergeleken met Emerald
 - Jordi: "Alien, sombrero, rugzak, hawaii vind ik al meteen uit de toon vallen, te lang". Gemeten: hun lijf is 10-12 rijen, bij Brendan en May 8. Prompts ronde 2 met vaste maat (`ow/PROMPTS_R2.md`).
 - Loopframes schuifelen vergeleken met Emerald (`ow/vergelijk_loop.gif`, `ow/vergelijk_passen.png`); worden opnieuw gemaakt.
+
+### [v.0.0.1931] - Gaucho: kleurversie C
+- Jordi: "Ik vind c het beste". `gaucho/r3/uit/front_c.png` is de front; de bijlage voor de overworld heeft nu dezelfde kleuren.
+
+### [v.0.0.1932] - Kabouter: uiterlijk en frontprompt ronde 1
+- Jordi: "wel een volwassen man, maar een kleine die als een kabouter verkleed is en een beetje stereotype kabouter idee als humor". Prompt en bijlage (Ruin Maniac) in `docs/concept/sprites/trainers_sielo/kabouter/`, met leprechaunkleding als alternatief.
+
+### [v.0.0.1933] - Gaucho: overworldmodel omgezet
+- Model van Jordi omgezet naar 16x32 met 15 kleuren. Jordi: de hoed is aan de onderkant afgekapt; vier versies in `gaucho/r3/hoed.png`, wacht op zijn keuze.

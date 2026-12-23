@@ -1,8 +1,9 @@
 """Graphics voor de gevechtsintro van La Banda (src/data/labanda_intro.h). Bron: het logo dat Jordi koos
 (docs/concept/logos/la_banda/r3/gemini_r3.png, linksboven). Gebruik: python3 tools/grounded/labanda_intro.py
-  labanda_logo.png + labanda_logo_map.bin (128x128) en labanda_grid_map.bin (128x128 = 2x2 koppen van 64): 8bpp, affien
-  labanda_bg.png + labanda_rings_map.bin + labanda_rays_map.bin: ringen en stralen in 8 fasen (het bewegen doet het palet)
-Kleuren: logo 1 = kop, 2 = vlekken, 3 = ogen; achtergrond 1-8 = fase, 9 = dekvlak."""
+  labanda_logo.png + labanda_map1-3.bin: het logo in drie formaten op ware grootte (8bpp, affien, 256x256)
+  labanda_tear.png + labanda_left_map.bin / labanda_right_map.bin: het beeld met het grootste logo als papier, doormidden
+  gescheurd (4bpp, 512x256; elke helft een eigen laag); labanda_whole_map.bin = het hele papier, voor onder de scheur
+Kleuren: 1 = kop, 2 = vlekken, 3 = ogen, 4 = wit randje, 5 = papier, 6/7 = scheurrand (wit, grijs)."""
 import os, math, numpy as np
 from PIL import Image, ImageDraw
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); G = R + '/graphics/battle_transitions/labanda_'
@@ -28,6 +29,14 @@ def logo(n, h):
             o[y, x] = o[y, n - 1 - x] = c.argmax()
     return o
 
+def rand(o, d):
+    """wit randje van d pixels om de kop"""
+    m = o > 0; r = m.copy(); n = int(d) + 1; h, w = o.shape; q = np.pad(m, n)
+    for y in range(-n, n + 1):
+        for x in range(-n, n + 1):
+            if x * x + y * y <= d * d + 0.5: r |= q[n + y:n + y + h, n + x:n + x + w]
+    return np.where(m, o, np.where(r, 4, 0)).astype('uint8')
+
 def bewaar(tiles, p, bits):
     w = 16; hh = -(-len(tiles) // w); im = np.zeros((hh * 8, w * 8), 'uint8')
     for i, t in enumerate(tiles): im[i // w * 8:i // w * 8 + 8, i % w * 8:i % w * 8 + 8] = t
@@ -35,29 +44,38 @@ def bewaar(tiles, p, bits):
     pal = [255, 0, 255, 16, 16, 20, 255, 255, 255, 216, 30, 32] + sum([[20 * i + 40] * 3 for i in range(9)], []); q.putpalette((pal + [0] * 768)[:3 * n]); q.save(p, bits=bits)
 
 def main():
-    # affien: geen spiegeling, bytes
-    tiles, ids = [np.zeros((8, 8), 'uint8')], {bytes(64): 0}
-    def zet(im, naam):
-        m = np.zeros((16, 16), 'uint8')
-        for y in range(16):
-            for x in range(16):
+    tiles, ids = [np.zeros((8, 8), 'uint8')], {bytes(64): 0}      # affien: geen spiegeling, bytes
+    for k, (h, d) in enumerate(((56, 1.5), (96, 2), (146, 2.5)), 1):
+        im = rand(logo(256, h), d); m = np.zeros((32, 32), 'uint8')
+        for y in range(32):
+            for x in range(32):
                 t = im[y * 8:y * 8 + 8, x * 8:x * 8 + 8]; b = t.tobytes()
                 if b not in ids: ids[b] = len(tiles); tiles.append(t)
-                m[y, x] = ids[b]
-        m.tofile(G + naam)
-    zet(logo(128, 122), 'logo_map.bin'); zet(np.tile(logo(64, 58), (2, 2)), 'grid_map.bin'); assert len(tiles) <= 256, len(tiles)
+                assert ids[b] < 256; m[y, x] = ids[b]
+        m.tofile(G + 'map%d.bin' % k)
     bewaar(tiles, G + 'logo.png', 8)
-    bt, bi = [np.zeros((8, 8), 'uint8'), np.full((8, 8), 9, 'uint8')], {}
-    def tekst(f, naam):
-        y, x = np.mgrid[:160, :240]; im = f(x - 119.5, y - 79.5).astype('uint8'); m = np.zeros((32, 32), '<u2')
+
+    paper = im[48:208, 8:248].copy(); paper[paper == 0] = 5       # zelfde plek als op het scherm
+    rng = np.random.default_rng(7); x, dx, lijn = 116.0, 0.0, []
+    for y in range(160):                                          # kartelige scheur van boven naar beneden
+        if y % 5 == 0: dx = rng.uniform(-2.2, 2.2) + (120 - x) * .06
+        x += dx * .6 + rng.integers(-1, 2) * .6; lijn.append(int(round(x)))
+    wl, wr = 3.0, 2.0; L, Rr = paper.copy(), paper.copy(); xs = np.arange(240)
+    for y, c in enumerate(lijn):
+        wl = min(max(wl + rng.uniform(-1.2, 1.2), 1), 6); wr = min(max(wr + rng.uniform(-1.2, 1.2), 1), 6)
+        L[y, c:] = 0; Rr[y, :c] = 0
+        L[y, max(c - int(wl), 0):c] = 6; L[y, c - int(wl) - 1] = 7
+        Rr[y, c:c + int(wr)] = 6; Rr[y, c + int(wr)] = 7
+    bt, bi = [np.zeros((8, 8), 'uint8')], {bytes(64): 0}
+    for q, naam in ((L, 'left_map.bin'), (Rr, 'right_map.bin'), (paper, 'whole_map.bin')):
+        m = np.zeros((1 if q is paper else 2, 32, 32), '<u2')
         for r in range(20):
             for c in range(30):
-                t = im[r * 8:r * 8 + 8, c * 8:c * 8 + 8]
-                for fl, q in ((0, t), (1, t[:, ::-1]), (2, t[::-1]), (3, t[::-1, ::-1])):
-                    if q.tobytes() in bi: m[r, c] = bi[q.tobytes()] | fl << 10 | 1 << 12; break
-                else: bi[t.tobytes()] = len(bt); m[r, c] = len(bt) | 1 << 12; bt.append(t)
+                t = q[r * 8:r * 8 + 8, c * 8:c * 8 + 8]
+                for fl, v in ((0, t), (1, t[:, ::-1]), (2, t[::-1]), (3, t[::-1, ::-1])):
+                    if v.tobytes() in bi: n = bi[v.tobytes()] | fl << 10; break
+                else: n = bi[t.tobytes()] = len(bt); bt.append(t)
+                m[0, r, c] = n
         m.tofile(G + naam)
-    tekst(lambda x, y: (np.hypot(x, y) / 5).astype(int) % 8 + 1, 'rings_map.bin')
-    tekst(lambda x, y: (np.degrees(np.arctan2(y, x)) % 360 / 3.75).astype(int) % 8 + 1, 'rays_map.bin')
-    bewaar(bt, G + 'bg.png', 4); print(len(tiles), 'logotegels', len(bt), 'achtergrondtegels'); assert len(bt) <= 1024
+    bewaar(bt, G + 'tear.png', 4); print(len(tiles), 'logotegels', len(bt), 'scheurtegels')
 if __name__ == '__main__': main()

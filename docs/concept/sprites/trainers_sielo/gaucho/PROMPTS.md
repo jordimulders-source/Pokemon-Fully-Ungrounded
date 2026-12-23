@@ -57,3 +57,26 @@ GRAPHICS: the whole figure is 56 to 60 pixels tall on a 64×64 pixel grid, with 
 
 AVOID: the beret, the closed poncho, the full beard and the pose from the attachment; a cowboy hat with a curled brim, a sombrero, a Mexican serape, jeans, narrow trousers; any other accessories (no knife, rope, lasso, cup, gourd, bag, cane, cigar, spurs); any animal or Pokémon; small patterns or fringe; chibi proportions; finer pixels than in the attachment; modern HD pixel art.
 ```
+
+# Ronde 3 (23 dec): Emerald-vorm
+Jordi over r2: "Ik vind hem behoorlijk uit de toon vallen qua stijl idd", "Misschien nieuwe prompt met die veteran als bijlage", "Ik vind namelijk ook de vorm niet in de stijl", "Rechte lijnen enso". Design r2 is ok en blijft, in woorden; het r2-beeld gaat niet mee, want de blokvorm zou meekomen. Bijlage: Expert ♂ (aanname van Claude, "Veteran" staat niet in de repo).
+## Front (nieuw gesprek, bijlage: alleen bijlage_expert.png)
+```
+The attached image is an official old man trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Redesign him into a new trainer: an old GAUCHO, the traditional horseman of the Argentine pampas. The result must look as if the same Game Freak artist drew it for the same game.
+
+KEEP from the attachment: the drawing style and the way the body is built. The same size and the same small head compared to the body, the same soft, curved and tapered shapes, the same slim wrists and small hands with separate fingers, the same shading in curved areas, the same thin outline.
+
+SHAPE, the most important rule: no straight lines and no blocks. Every contour is a curve or a diagonal that keeps changing direction. No straight vertical or horizontal edge is longer than 5 pixels, except the hat brim. The shoulders slope, the back is slightly rounded, the arms taper toward the wrist, the head is round with a clear cheek and chin, the legs bend at the knee, the boots have a narrow ankle and a pointed toe. Cloth hangs in flowing, uneven folds that become narrower toward the end.
+
+CHANGE:
+1. FACE: weathered tan skin, thick white eyebrows, a big white mustache that hangs down past his mouth, no beard, white hair down to his neck. Calm, dry and unimpressed. Keep the face as simple as in the attachment.
+2. HAT: a black gaucho hat with a low, flat crown and a wide, thin brim, seen slightly from above so that the brim is a flat oval, not a straight bar. Tilted a little.
+3. CLOTHES: a loose white shirt with wide sleeves; a small red neckerchief; a dark brown leather belt with one round silver buckle.
+4. PONCHO: deep red with one black band near the edge, thrown over the shoulder on the right side of the picture. It falls beside his body to his knee and swings out a little at the bottom.
+5. TROUSERS instead of the blue robe: very wide, baggy, sand-colored gaucho trousers (bombachas) that balloon around the knees and are gathered into black riding boots.
+6. POSE: he leans back slightly, with his weight on the leg on the right side of the picture and the other foot forward, knees bent outward like a man who has always ridden horses. The arm on the left side of the picture is stretched out in a relaxed curve and holds up one Poké Ball between his fingers: a full round ball, 7 pixels wide, red on top, white below. The other hand rests on his belt.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 56 to 60 pixels tall. The head is about 13 pixels wide without the hat. At most 15 flat colors, 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: on the light side it is a darker shade of the material itself (brown along skin and trousers, blue-gray along the shirt, dark red along the poncho); nearly black only on the shadow side. The black hat and boots are drawn in dark blue-gray with a visible lighter highlight. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a square head, a straight back, legs like posts, a rectangular torso, a thick black outline around everything, a cowboy hat, a sombrero, a Mexican serape, any other accessories (no knife, rope, cup, bag, cane, spurs), any animal or Pokémon, chibi proportions, finer pixels than in the attachment, modern HD pixel art.
+```

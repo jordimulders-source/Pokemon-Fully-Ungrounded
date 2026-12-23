@@ -9,6 +9,8 @@ Gekozen voorstel 3 (de oude baas): gedrongen opa met een witte baard, een baret 
 
 **Front r2, Jordi:** "Design ok, maar hoe is de sprite?" Model `r2/gemini_front.jpg` staat zuiver op 64x64 (cel 16), figuur 41 breed en 60 hoog. Omgezet met `front_r2.py` naar 15 kleuren, vorm 1:1: `r2/uit/front.png`, vel `r2/vel.png`. Zwakste punt volgens Claude: de Poké Ball (witte helft maar een paar pixels) en de hand eronder.
 
-**Stijlmeting (`stijl_check.py`, tegen Emerald p10-p90):** hoogte 60, contrast 76 (60-77), verzadiging en vlakverdeling binnen Emerald. Erbuiten: rand donker 95% (42-80; Emerald kleurt de rand aan de lichtkant), donkere pixels 37% (9-21, hoed + laarzen + rand), losse pixels 2,8% (4,4-9,1). Voorstel aan Jordi: variant B met gekleurde rand langs hemd, hand en broek.
+**Stijlmeting (`stijl_check.py`, tegen Emerald p10-p90):** hoogte 60, contrast 76 (60-77), verzadiging en vlakverdeling binnen Emerald. Erbuiten: rand donker 95% (42-80; Emerald kleurt de rand aan de lichtkant), donkere pixels 37% (9-21, hoed + laarzen + rand), losse pixels 2,8% (4,4-9,1). Varianten B (gekleurde rand) en C (rand + Emerald-kleuren) gemaakt (`kleur_bc.py`, `r2/vel_abc.png`); C valt op rand, donker en contrast binnen Emerald.
 
-**Stand:** oordeel over de sprite ligt bij Jordi, daarna de overworldprompt. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.
+**Jordi:** "Ik vind hem behoorlijk uit de toon vallen qua stijl idd" · "Misschien nieuwe prompt met die veteran als bijlage" · "Ik vind namelijk ook de vorm niet in de stijl" · "Rechte lijnen enso". Kleuren lossen de vorm niet op.
+
+**Stand:** prompt ronde 3 klaar (Expert als bijlage; nog vragen of dat "die veteran" is), wacht op het Gemini-model van Jordi. Daarna de overworldprompt. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.

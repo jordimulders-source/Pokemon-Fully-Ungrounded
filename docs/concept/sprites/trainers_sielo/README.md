@@ -5,7 +5,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
 | Fisherman | in de ROM (23 dec): front en overworld r3, kleuren A; variant B wacht op Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | front r2 omgezet ("Design ok"), oordeel over de sprite bij Jordi; daarna overworld | `gaucho/` |
+| Gaucho (nieuwe klasse) | design r2 ok, vorm "niet in de stijl"; prompt ronde 3 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle trainerfoto's genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).
 - **Hoenn en Kanto samen (Jordi, 23 dec):** "Kanto en Hoenn sprites zijn anders, dus vanaf nu clusteren we die voor de inspiratie als we een class veranderen." Bij elke klasse die verandert dus beide versies bekijken en als bijlage meegeven. Battle Girl/Crush Girl en Guitarist/Rocker staan ook samen (koppeling van Claude).
@@ -24,3 +24,4 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 8. **Overworld te lang (Jordi, 23 dec, Fisherman: "Nee niet gelukt"):** "about 21 pixels tall" is te vaag; Gemini maakte 25 px met een lijf van 14 rijen. Nieuwe aanpak: nieuw gesprek met de goedgekeurde Hiker-overworld als vaste mal ("edit image 1") plus de front, en het aantal rijen per deel noemen. **Werkte meteen:** precies 14×21.
 9. **Stijl meten:** `python3 docs/concept/sprites/trainers_sielo/stijl_check.py` (tegen 32 fronts en 68 overworlds uit Emerald). Gemini-modellen zijn vooral te flets: rand niet zwart genoeg, lichtste tint te donker.
 10. **Altijd een echt gevecht testen:** klasse-intro's kunnen soorten tonen die niet in de dex zitten (blauw scherm "disabled species").
+11. **Vorm eerst, dan de meting (Gaucho r2, Jordi: "Rechte lijnen enso"):** `stijl_check.py` meet geen vorm; een zuiver raster en goede kleuren zeggen niets over een blokhoofd, rechte rug of paalbenen. Zelf naast Emerald kijken naar contouren. Een nieuwe trainer krijgt een echte Emerald-sprite als bijlage, niet het vorige Gemini-beeld.

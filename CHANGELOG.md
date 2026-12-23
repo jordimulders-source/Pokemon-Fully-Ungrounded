@@ -8646,5 +8646,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1906] - Protagonisten: rugprompts voor alle anderen
 - Eigen rugprompt voor M2, M4, V1, V2, V3, V4 en de alien (`docs/concept/sprites/protagonist/rug/PROMPTS.md`), nog niet getest.
 
-### [v.0.0.1907] - Protagonisten: rug M3
+### [v.0.0.1907] - Trainers van Sielo: Gaucho, front ronde 1
+- Jordi: "Is dit echt een gaucho? Ik vind het niet heel kenmerkend". Model bewaard in `gaucho/r1/`; eerst de kleding kiezen, dan prompt ronde 2.
+
+### [v.0.0.1908] - Protagonisten: rug M3
 - Rug van M3 (beanie, trenchcoat) met de eigen prompt in één keer op 64x64, omgezet naar zijn frontpalet (`rug/m3_rug_64_r1.png`, vel `rug/vel_m3_r1.png`). Wacht op Jordi.

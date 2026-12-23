@@ -5,7 +5,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
 | Fisherman | prompts klaar (vlotvisser + pechvogel), wacht op Gemini-model van Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | prompts ronde 1 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
+| Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; Jordi kiest eerst de kleding voor ronde 2 | `gaucho/` |
 
 ## Recept (bewezen op de Hiker, 22 dec)
 1. Bijlagen: de oude front op 12x en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.

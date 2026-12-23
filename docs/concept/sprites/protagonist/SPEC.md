@@ -94,6 +94,11 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 
 - **Zwarte dame versie 5 (23 dec, `v2_front_v5.jpg`), afgekeurd.** Jordi: "Ik vraag me of die technisch klopt. Ben toch ook niet helemaal fan van de stijl, ze valt uit de toon, huid iets te licht, beetje gekke secretaresse outfit. Laten we de outfit overboord gooien en voor iets meer stylish sportief travel wear gaan". Controle: raster goed, maar ±34 kleuren, ogen ongelijk breed (2 en 3 px), lippen vallen weg, bruine in plaats van zwarte omlijning. Nieuwe prompt `PROMPTS_R8.md`; kleuren (geel/paars), kledingstukken en houding zijn invulling van Claude.
 
+### Zwarte dame, versie 6 (23 dec)
+- Jordi: "Outfit en pose goed, maar klopt ie?" en "Haar huid mag nog wel een tint donkerder".
+- Klopte niet: linkeroog 3 pixels breed en rechteroog 2, bruine in plaats van zwarte buitenrand, ±30 kleuren, lippen vielen weg bij het omzetten. Hersteld met `r3/zwarte_dame.py`; outfit en pose ongewijzigd.
+- Drie huidtinten (`r3/vel_v2_v6.png`): b = Gemini, c = een tint donkerder, d = nog donkerder (dicht bij M3, voorstel van Claude). Wacht op Jordi's keuze.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

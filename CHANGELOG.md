@@ -8596,3 +8596,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1890] - Protagonisten: zwarte dame, sportieve outfit
 - Versie 5 omgezet en afgekeurd; nieuwe prompt met sportieve reiskleding, donkerdere huid en de stijl van M3 (`r3/PROMPTS_R8.md`).
+
+### [v.0.0.1891] - Protagonisten: zwarte dame versie 6
+- Sportieve outfit omgezet en hersteld (ogen gelijk, zwarte buitenrand, lippen, 15 kleuren); huid in twee donkerdere tinten ter keuze (`r3/vel_v2_v6.png`, script `r3/zwarte_dame.py`).

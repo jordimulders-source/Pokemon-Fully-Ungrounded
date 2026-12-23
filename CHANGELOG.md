@@ -8581,3 +8581,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1886] - Protagonisten: Latina met nepbontjas
 - Front omgezet, acht kleurcombinaties voor broek en schoenen (`r3/vel_kleur_latina.png`).
+
+### [v.0.0.1887] - Protagonisten: Latina af
+- Lichte jeans en crème schoenen gekozen (nr. 8). Alleen de front van de zwarte dame staat nog open.

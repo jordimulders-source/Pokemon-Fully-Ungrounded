@@ -8847,3 +8847,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1963] - Mamallpa's thema wordt leitmotif
 - Jordi: "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken". Motief (B E G B) en een voorstel voor zes plekken in `docs/concept/muziek/OST_PLAN.md`.
+
+### [v.0.0.1964] - Soundtrack: eerst theorie, dan componeren
+- Jordi wil "echt all in gaan met deze soundtrack" en eerst de muziektheorie begrijpen. Werkwijze in `docs/concept/MUZIEK.md`.

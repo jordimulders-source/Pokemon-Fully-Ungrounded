@@ -3,6 +3,7 @@
 **Plan voor de hele OST (voorstel, 23 dec): `muziek/OST_PLAN.md`** (gevechten, routes, steden).
 
 ## Besloten
+- **Werkwijze soundtrack (Jordi, 23 dec, letterlijk):** "ik wil namelijk echt all in gaan met deze soundtrack, in ungrounded was het al leuk om gewoon dingetjes in elkaar te zetten snel en als het prima klonk dan was het klaar, maar ik wil hier meer componeren voor zover ik dat kan zonder muziektheorie kennis"; "ik wil alles volledig begrijpen voordat we weloverwogen keuzes gaan maken"; "eerst even in gesprek voordat je gelijk naar resultaten kijkt". Hij wil mp3's uit alle generaties uploaden om de muziektheorie erachter te bespreken. Dus: eerst uitleggen en bespreken (met korte clips), niet uit jezelf componeren.
 - **Mamallpa's thema is het leitmotif van de game, op bepaalde plekken** (Jordi, 23 dec: "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken"). Motief en voorgestelde plekken: `muziek/OST_PLAN.md`.
 - **Niet elk nummer Latijns-Amerikaans** (Jordi, 23 dec, letterlijk): "niet elk nummer moet verplicht latijns amerikaans te zijn". Aanvulling (23 dec): "ik ben overigens niet tegen zuid amerikaanse stijlen, super leuk juist, maar dat doen andere pokemon games ook niet exclusief".
 - De soundtrack wordt gebaseerd op diverse **Zuid-Amerikaanse en Latijns-Amerikaanse muziekstijlen** (Jordi, 22 okt). Welke stijlen: zie hieronder (wordt aangevuld).

@@ -5103,6 +5103,8 @@ static u16 GetTrainerBattleBGM(u16 trainerId)
 
     switch (trainerClass)
     {
+    case TRAINER_CLASS_LA_BANDA: // Fully Ungrounded: Battle! Gang
+        return MUS_FU_VS_GANG_FINALE;
     case TRAINER_CLASS_TEAM_ROCKET: // Project Grounded: Rocket-sidequest (FRLG-trainermuziek)
         return MUS_RG_VS_TRAINER;
     case TRAINER_CLASS_ROCKET_EXEC: // Project Grounded: Petrel

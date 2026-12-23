@@ -569,6 +569,7 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_LA_BANDA, // Fully Ungrounded: de gang, eigen intro en muziek
 
     TRAINER_CLASS_COUNT,
 };

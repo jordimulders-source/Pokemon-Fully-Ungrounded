@@ -69,6 +69,7 @@ enum BattleTransition
     B_TRANSITION_KUNTURAY, // Realm Trio, src/data/realm_intro.h
     B_TRANSITION_PUMAKAY,
     B_TRANSITION_YAKURAY,
+    B_TRANSITION_LA_BANDA, // de gang La Banda, src/data/labanda_intro.h
     B_TRANSITION_REGIAQUA, // Fully Ungrounded: stippenpatroon zoals de andere Regi's
     B_TRANSITION_REGICOSMO,
     B_TRANSITION_COUNT

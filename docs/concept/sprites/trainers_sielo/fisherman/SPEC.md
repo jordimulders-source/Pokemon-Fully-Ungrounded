@@ -15,3 +15,5 @@ Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus he
 **Voorstel ronde 2 (Claude, `PROMPTS.md`):** oude vlotvisser die slaapt op zijn eigen vlotje, strohoed over zijn gezicht, hengel tussen zijn tenen. Alternatief: de opschepper, armen wijd ("zó groot!") met iets piepkleins aan de haak.
 
 **Slapende visser afgekeurd (Jordi, 23 dec):** "Slapende trainer is een raar idee voor een battle". De frontprompt van ronde 2 in `PROMPTS.md` is vervallen; Jordi kiest eerst een nieuw idee, daarna pas een prompt.
+
+**Idee "Krabby aan zijn hoed" afgekeurd (Jordi, 23 dec):** "Nee geen pokemon in de sprite". Nog open: de misworp (haak in zijn eigen hoed), de uitwerper (zwaait de hengel naar voren), en nieuw voorstel van Claude: de uitwerper met zijn eigen teenslipper aan de haak.

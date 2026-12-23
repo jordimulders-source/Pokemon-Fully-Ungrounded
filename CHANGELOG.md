@@ -8633,3 +8633,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1902] - Trainers van Sielo: Fisherman, slapende visser vervallen
 - Jordi: "Slapende trainer is een raar idee voor een battle". Eerst een nieuw idee kiezen, dan een nieuwe prompt.
+
+### [v.0.0.1903] - Trainers van Sielo: Fisherman, geen Pokémon in de sprite
+- Jordi over het idee met een Krabby aan de hoed: "Nee geen pokemon in de sprite".

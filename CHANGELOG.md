@@ -8819,3 +8819,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1955] - Ideeën: Salt Cave, één met de natuur, el presidente
 - Drie ideeën van Jordi letterlijk vastgelegd: Salt Cave in de zoutvlakte met zoutpuzzel (`DUNGEONS.md`), het metroidvania-element met groeiende skills en Mamallpa, en el presidente met een super evil corporatie (`VERHAAL.md`). Voorstellen erbij, nog open.
 - Suggesties voor negen routes zonder naam (`LOCATIENAMEN.md`).
+
+### [v.0.0.1956] - Protagonisten: rugzak, donkere hals
+- Jordi: "De nek moet nog donkerder? Dat is bij alle sprites?" Nagemeten: 149 van de 159 sprites in de game hebben een donkere rij onder de kin. De hals van de rugzak is nu ook donker, op A en B (`docs/concept/sprites/protagonist/ow/rugzak_nek_r6.png`). Wacht op zijn keuze. Nog niets in de ROM.

@@ -8908,3 +8908,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1983] - Mamallpa v18 (proef): tweede climax en ritmestuk terug
 - Song 623: de hele hymne bouwt na de panfluit in 20 seconden op naar een climax, daarna het ritmestuk van 0:08 en de lus. Wacht op Jordi.
+
+### [v.0.0.1984] - Mamallpa v19 (proef): stilte na de tweede climax weg
+- Song 623: trom, bas en gitaar lopen door tot in het ritmestuk. Wacht op Jordi.

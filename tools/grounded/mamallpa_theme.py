@@ -572,11 +572,10 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
                         a.n('pluck', b, k * 2, 1.9, t[[0, 1, 2, 3, 2, 1, 2, 1][k]], (60 if k % 4 == 0 else 46) + i * 6)
                 if i >= 2:
                     strum(a, 'strum', b, ch, [(s0 + x, l, w - (0, 0, 50, 42, 32, 24, 14, 4)[i]) for x, l, w in huayno
-                                              if x < ln and (x % 8 == 0 or (3 < i < 6 and x % 4 == 0)) and not (i == 7 and x >= 12)])
+                                              if x < ln and (x % 8 == 0 or (3 < i < 6 and x % 4 == 0))])
                 st = (16, 16, 8, 4, 2, 2, 2, 2)[i]           # bas: van hele noten naar de doorlopende achtsten van de eerste opbouw
                 for k in range(0, ln, st):
-                    if not (i == 7 and s0 + k >= 12):
-                        a.n('bass', b, s0 + k, min(ln, st) - 0.4, place(CHORD[ch][0], 33), (80 if k % 4 == 0 else 66) + v)
+                    a.n('bass', b, s0 + k, min(ln, st) - 0.4, place(CHORD[ch][0], 33), (80 if k % 4 == 0 else 66) + v)
             slag = (((0, 62),), ((0, 66), (8, 50)), ((0, 72), (3, 50), (8, 62)), ((0, 78), (3, 56), (8, 70), (11, 54)),
                     ((0, 86), (3, 64), (4, 74), (8, 82), (11, 62), (12, 74)), ((0, 92), (3, 70), (4, 80), (8, 90), (11, 70), (12, 82)))
             if i < 6:
@@ -585,11 +584,12 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
             elif i == 6:
                 for pos in range(0, 16, 2):
                     a.n('bombo', b, pos, 1.8, BOMBO, 78 + pos + (12 if pos % 8 == 0 else 0))
-            else:                                            # roffel van drie tellen, een klap, en een korte adem voor de loop
-                for pos in range(12):
-                    a.n('bombo', b, pos, 1.2, BOMBO, 72 + pos * 4)
-                a.n('bombo', b, 12, 3, BOMBO, 126)
-            for k in range(0, 16 if i < 7 else 12, (8, 8, 4, 4, 2, 2, 1, 1)[i]):
+            else:                                            # roffel die doorloopt tot in het ritmestuk (Jordi: geen stilte)
+                for pos in range(16):
+                    a.n('bombo', b, pos, 0.9, BOMBO, 66 + pos * 4)
+                for pos in (10, 12, 14):                     # gitaar slaat door tot de volgende maat
+                    strum(a, 'strum', b, 'Em', [(pos, 1.8, 84 + pos)])
+            for k in range(0, 16, (8, 8, 4, 4, 2, 2, 1, 1)[i]):
                 a.n('chaj', b, k + (4 if i < 2 else 0), 0.5, SHAKER, 42 + i * 4)
         for i in range(2):                                   # Jordi: "dan komt het stuk wat vanaf 8 sec in de volledige versie speelt weer erin en loopt die"
             run16(b0 + 8 + i, I_RIFF[i], vel=112, toyo=True)

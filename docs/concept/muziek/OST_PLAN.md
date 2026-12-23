@@ -8,7 +8,7 @@ Titel (cumbia, 659) · Altiplano (612) · bossa nova-dorp (613) · regenwoud, do
 gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · Keccles (610).
 
 ## Uitgangspunten
-- **Jordi (23 dec), over de eerste versie van dit plan: "niet elk nummer moet verplicht latijns amerikaans te zijn".** Versie 2 hieronder:
+- **Jordi (23 dec), over de eerste versie van dit plan: "niet elk nummer moet verplicht latijns amerikaans te zijn".** Aanvulling (23 dec): "ik ben overigens niet tegen zuid amerikaanse stijlen, super leuk juist, maar dat doen andere pokemon games ook niet exclusief". Versie 2 hieronder:
   een nummer begint bij wat de plek of het gevecht moet oproepen; een Latijnse stijl alleen waar die iets toevoegt.
 - **Elk nummer wordt door iets anders gedragen** (Jordi, 22 dec: "je wil bijna altijd hetzelfde idee nummer maken"). Daarom staat de
   drager in elke tabel; twee nummers met dezelfde drager komen niet vlak na elkaar.

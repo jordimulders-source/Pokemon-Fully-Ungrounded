@@ -8767,3 +8767,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1941] - Kabouter: front ronde 1 omgezet
 - Gemini-model van Jordi 1:1 overgenomen op 64x64 met 15 kleuren, drie versies (`docs/concept/sprites/trainers_sielo/kabouter/r1/vel.png`). Wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.1942] - Protagonisten: gele muts loopt
+- Sombrero met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m2_overworld.png`).
+- Gele muts (stilstaand C, zonder koffer): zes nieuwe loopframes op de pasjes van Wally, naast Brendan en Wally in `ow/gele_muts_loop.gif`. Wacht op Jordi, nog niet in de ROM.

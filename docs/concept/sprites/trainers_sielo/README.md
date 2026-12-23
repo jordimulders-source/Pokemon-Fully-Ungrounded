@@ -4,7 +4,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Klasse | Stand | Map |
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
-| Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
+| Fisherman | in de ROM (23 dec): front en overworld r3, kleuren A; variant B wacht op Jordi | `fisherman/` |
 | Gaucho (nieuwe klasse) | front r2 omgezet ("Design ok"), oordeel over de sprite bij Jordi; daarna overworld | `gaucho/` |
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle 182 trainerfoto's in de ROM, genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`).
@@ -17,4 +17,6 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 5. **Overworld altijd naast andere trainers leggen vóór Jordi hem ziet** (`hiker/r1/vergelijking_overworld.png`): Gemini-kleuren zijn te vlak. Doel: spreiding van de helderheid ±56 of meer (Emerald 57–84), donkere rand, een licht vlak, en hoed/haar/rugzak van achteren uit elkaar te houden. Alleen kleuren aanpassen, nooit de vorm (`hiker/overworld_c.py`). De pixelgrootte is het lastigste (Jordi): 1 modelpixel = 1 gamepixel, elke keer nameten.
 6. **Gezicht in de prompt (Jordi, 23 dec, Fisherman r1: "die blik vind ik heel typisch AI"):** geen "comic panic", uitpuilende ogen of opeengeklemde tanden vragen. Emerald-gezichten zijn een paar pixels; vraag om één droge uitdrukking en benoem het standaardgezicht in AVOID. Tegen "generiek": een concreet persoon (leeftijd, bouw, eigen kledingstuk), niet losse gewone kleren. De grap moet helemaal in beeld staan ("je kan ook niet goed zien waarom die zo raar kijkt"): niets laten raden wat buiten beeld is. De pose moet bij een gevecht passen ("Slapende trainer is een raar idee voor een battle"). Na een afgekeurd idee eerst korte ideeën laten kiezen, dan pas een prompt. Jordi over een Krabby aan de hoed: "Nee geen pokemon in de sprite".
 7. **Weinig accessoires (Jordi, 23 dec, Gaucho):** "Niet overdrijven met alle accessoires." Maar wel een kenmerkende look: kies de kledingstukken die het silhouet maken (hoed, wijde broek) en bedek ze niet.
-8. **Overworld te lang (Jordi, 23 dec, Fisherman: "Nee niet gelukt"):** "about 21 pixels tall" is te vaag; Gemini maakte 25 px met een lijf van 14 rijen. Nieuwe aanpak: nieuw gesprek met de goedgekeurde Hiker-overworld als vaste mal ("edit image 1") plus de front, en het aantal rijen per deel noemen. Nog te bewijzen.
+8. **Overworld te lang (Jordi, 23 dec, Fisherman: "Nee niet gelukt"):** "about 21 pixels tall" is te vaag; Gemini maakte 25 px met een lijf van 14 rijen. Nieuwe aanpak: nieuw gesprek met de goedgekeurde Hiker-overworld als vaste mal ("edit image 1") plus de front, en het aantal rijen per deel noemen. **Werkte meteen:** precies 14×21.
+9. **Stijl meten:** `python3 docs/concept/sprites/trainers_sielo/stijl_check.py` (tegen 32 fronts en 68 overworlds uit Emerald). Gemini-modellen zijn vooral te flets: rand niet zwart genoeg, lichtste tint te donker.
+10. **Altijd een echt gevecht testen:** klasse-intro's kunnen soorten tonen die niet in de dex zitten (blauw scherm "disabled species").

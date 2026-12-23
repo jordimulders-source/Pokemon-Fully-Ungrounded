@@ -8798,3 +8798,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1949] - Fisherman in kleuren B
 - Jordi koos variant B: zelfde pixels, meer contrast (donkerder rand en haar, lichtere hoed, broek en vislijn), in de front en de overworld.
+
+### [v.0.0.1950] - Protagonisten: rugzak, zachter gezicht
+- Jordi over r3: "Te blokkerig. Lijkt nu een zieke kaaklijn". Drie versies zonder rand om de kaak (`docs/concept/sprites/protagonist/ow/rugzak_gezicht_r4.png`). Wacht op zijn keuze. Nog niets in de ROM.

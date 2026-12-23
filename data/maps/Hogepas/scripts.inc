@@ -74,5 +74,5 @@ Hogepas_Text_Sign1:
 
 Hogepas_Text_Sign2:
 	.string "HOGE PAS\n"
-	.string "South: STARTSTAD$"
+	.string "South: LA CALTURA$"
 

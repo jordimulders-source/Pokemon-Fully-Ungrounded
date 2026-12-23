@@ -8798,3 +8798,31 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1949] - Fisherman in kleuren B
 - Jordi koos variant B: zelfde pixels, meer contrast (donkerder rand en haar, lichtere hoed, broek en vislijn), in de front en de overworld.
+
+### [v.0.0.1950] - Protagonisten: rugzak, zachter gezicht
+- Jordi over r3: "Te blokkerig. Lijkt nu een zieke kaaklijn". Drie versies zonder rand om de kaak (`docs/concept/sprites/protagonist/ow/rugzak_gezicht_r4.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1951] - Protagonisten: rugzak, kin loopt in
+- Jordi over r4: de onderkant van het hoofd oogt vierkant door de lichtere kleur in de twee hoeken; dat hebben andere sprites niet. Die hoeken zijn weg, twee versies (`docs/concept/sprites/protagonist/ow/rugzak_kin_r5.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1952] - Kaartenwerkbank
+- Jordi: "Kan je een mappen werkbank bouwen hier? Dan kan ik makkelijk feedback geven en misschien dingen aanpassen". Werkbank met alle 221 kaarten uit de repo: wereldkaart, notities op een plek, oordeel per kaart, stukken kaart stempelen, cellen open of dicht zetten, personages en items verplaatsen, en zelf rondlopen (deuren, trappen, gesprekken).
+- `tools/concept/kaarten/werkbank/`: `maak_data.py` (data), `handwerk.py` (aanpassingen in de game zetten en onthouden; `sielo_wereld.py` past ze na een herbouw opnieuw toe), werkwijze in de README. Aan de game zelf is niets veranderd.
+
+### [v.0.0.1953] - Startstad heet La Caltura
+- Eerste locatienaam (Jordi: "La Caltura is wel vet ja"): *cultura* + *altura*. Staat in `docs/concept/LOCATIENAMEN.md` en in de game op de regiokaart, in de naambalk (`MAPSEC_START_TOWN`) en op de wegwijzers van de Meerroute en de Hoge pas. Zonder City of Town erachter (Jordi: "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben").
+
+### [v.0.0.1954] - Zeven routes met een naam
+- Jordi: "Ik wil routes ook namen gaan geven en niet route 301 oid", "een beetje zoals de alternatieve route namen in kalos", "niet exclusief Spaans, maar waar het goed past wel". Werknamen: Altiplano Trail (Hoogvlakte), Nevado Pass (Bergroute), Bajada Path (Jungle-afdaling), Orilla Walk (Meerroute), Riel Road (Spoorroute), Corriente Walk (Rivierroute), Marea Coast (Strandroute).
+- Op de regiokaart, in de naambalk en op de borden. Lijst: `docs/concept/LOCATIENAMEN.md`.
+
+### [v.0.0.1955] - Ideeën: Salt Cave, één met de natuur, el presidente
+- Drie ideeën van Jordi letterlijk vastgelegd: Salt Cave in de zoutvlakte met zoutpuzzel (`DUNGEONS.md`), het metroidvania-element met groeiende skills en Mamallpa, en el presidente met een super evil corporatie (`VERHAAL.md`). Voorstellen erbij, nog open.
+- Suggesties voor negen routes zonder naam (`LOCATIENAMEN.md`).
+
+### [v.0.0.1956] - Protagonisten: rugzak, donkere hals
+- Jordi: "De nek moet nog donkerder? Dat is bij alle sprites?" Nagemeten: 149 van de 159 sprites in de game hebben een donkere rij onder de kin. De hals van de rugzak is nu ook donker, op A en B (`docs/concept/sprites/protagonist/ow/rugzak_nek_r6.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1957] - Rio de Saudade, Locro Lagoon, Rocoto Road en Azul Strait
+- Namen van Jordi in de game: Rio de Saudade (Strandstad), Locro Lagoon (Rode lagune), Rocoto Road (Laguneroute); Azul Strait (Zeeroute) goedgekeurd. Op de regiokaart, in de naambalk, op borden en in teksten.
+- Salt Cave: zout dat oplost en weer aangroeit is de puzzel. Hazards mogen ook natuurlijk zijn (rotsen, snelle rivier). Nieuwe ronde suggesties voor zeven routes (`LOCATIENAMEN.md`).

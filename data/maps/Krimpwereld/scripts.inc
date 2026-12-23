@@ -48,5 +48,5 @@ Krimpwereld_Text_Sign1:
 
 Krimpwereld_Text_Sign2:
 	.string "KRIMPWERELD\n"
-	.string "East: STRANDROUTE$"
+	.string "East: MAREA COAST$"
 

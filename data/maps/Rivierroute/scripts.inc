@@ -62,10 +62,10 @@ Rivierroute_Text_SantiagoPost:
 	.string "questions. She does sigh.$"
 
 Rivierroute_Text_Sign1:
-	.string "RIVIERROUTE\n"
+	.string "CORRIENTE WALK\n"
 	.string "North: SMELTKROES$"
 
 Rivierroute_Text_Sign2:
-	.string "RIVIERROUTE\n"
+	.string "CORRIENTE WALK\n"
 	.string "West: VERDRONKEN WOUD$"
 

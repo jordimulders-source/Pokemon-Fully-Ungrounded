@@ -12,6 +12,9 @@
   - **Nog open:** wat ze doen, hoe serieus ze zijn, wie de leider is, welke Pokémon ze gebruiken. Voorstellen van Claude (22 dec, niet gekozen): nachtgang met avondklok (La Queda), tolheffers (El Peaje), waterverkopers (La Sequía), jonge zakkenrollers.
 - **De overheid heeft geen echte bad guy: het systeem is de tegenstander** ("beetje The Wire-achtig"). Het systeem laat mensen met een grijze moraliteit foute dingen doen; er is geen schurk aan de top. Er zijn uiteindelijk wel slechte mensen.
 
+- **El presidente en de corporatie (Jordi, 23 dec, letterlijk):** "En uiteraard hadden we het al over villains en ik dacht aan een el presidente politicus die dan samenwerkt met een super evil corporatie die bijv ontbost of natuurgebieden verwoest voor profits".
+  - **Open:** hoe dit zich verhoudt tot "geen echte bad guy: het systeem is de tegenstander" hierboven. Jordi (23 dec): "nog niet besloten, komt nog. Een president is uiteindelijk een uitvorende kraxht. Je kan moeilijk zeggen dat Stringer Bell niet evil is".
+
 ## Conclusie
 - Je lost niet magisch het hele conflict op, maar iets kleins binnen een veel groter, overkoepelend probleem (zoals True Detective seizoen 1).
 
@@ -21,6 +24,14 @@
 - **Arc:** van **verwend nest dat nergens tegen kan** tot **voorvechter voor de zwakkeren**. Kantelpunten: armoede zien, de schoonheid van de natuur, zwakkeren die zichzelf niet kunnen verdedigen.
 - **Einde:** raakt zo verknocht aan de regio dat hij niet terugkeert van zijn sabbatical en blijft; als kampioen is er genoeg te doen en te verdienen.
 - **Uiterlijk (Jordi, 22 dec):** keuze uit 4 mannen en 4 vrouwen (geen palette swaps) plus een alien als geheim personage; zie `sprites/protagonist/SPEC.md`.
+
+## Eén worden met de natuur (het metroidvania-element)
+- **Jordi (23 dec, letterlijk):** "Daarnaast heb ik het metroidvania element bedacht. Het heeft te maken met waardering krijgen en samenwerken voor de natuur. Je protag is aan het begin best wel verwend en kijkt niet echt om naar de natuur, maar door de game heen krijg je steeds meer HM achtige skills voor traversal en opruimen van hazards, plus bemoeienis van oa Mamallpa. Aan het einde ben je echt 1 met de natuur. En dan heeft Mamallpa door dat je klaar voor haar bent."
+- **Voorstellen Claude (23 dec, open):**
+  - Elke skill leer je door iets voor een plek of een Pokémon te doen, niet door een badge alleen. De Pokémon van die plek helpen je daarna overal.
+  - Drie fasen: eerst helpen anderen jou, dan werk je samen, aan het eind reageert de natuur uit zichzelf op je.
+  - **Hazards (Jordi, 23 dec):** "Hazards hoeven niet per se uit de corporatie  te zijn, kan ook een grotopening zijn met rotsen ervoor. Of super snel rivier water waar je nog niet goed kan Surfen etc".
+  - Mamallpa is de hele game al aanwezig zonder dat je het weet: kleine tekens, zoals bloemen in je voetstappen of een beving op het juiste moment.
 
 ## Keccles
 - Keert terug, **inclusief zijn intro**, en is een **echte compagnon die de hele game meegaat**. Drijvende kracht achter de karakterverandering van de protagonist. Past in de regio als Pokémon (camouflage in de jungle) én met zijn filosofische persoonlijkheid.

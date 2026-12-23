@@ -59,10 +59,10 @@ Zeeroute_Text_Npc3:
 	.string "WINGULL: Pyuuu!$"
 
 Zeeroute_Text_Sign1:
-	.string "ZEEROUTE\n"
+	.string "AZUL STRAIT\n"
 	.string "West: HAVENSTAD$"
 
 Zeeroute_Text_Sign2:
-	.string "ZEEROUTE\n"
-	.string "East: STRANDSTAD$"
+	.string "AZUL STRAIT\n"
+	.string "East: RIO DE SAUDADE$"
 

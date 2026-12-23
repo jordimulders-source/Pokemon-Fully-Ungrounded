@@ -63,10 +63,10 @@ Meerroute_Text_AnselmPost:
 	.string "it right? Keep the hill.$"
 
 Meerroute_Text_Sign1:
-	.string "MEERROUTE\n"
-	.string "West: STARTSTAD$"
+	.string "ORILLA WALK\n"
+	.string "West: LA CALTURA$"
 
 Meerroute_Text_Sign2:
-	.string "MEERROUTE\n"
+	.string "ORILLA WALK\n"
 	.string "North: HOOG MEER$"
 

@@ -75,5 +75,5 @@ Diepejungle_Text_Sign1:
 
 Diepejungle_Text_Sign2:
 	.string "DIEPE JUNGLE\n"
-	.string "West: JUNGLE-AFDALING$"
+	.string "West: BAJADA PATH$"
 

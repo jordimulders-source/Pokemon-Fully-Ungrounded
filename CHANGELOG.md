@@ -8589,3 +8589,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1888] - Protagonisten: zwarte dame opnieuw
 - Versie 4 omgezet en afgekeurd; nieuwe prompt met lage knot, lichter haar, blik naar de speler en losse blazer/rok (`r3/PROMPTS_R7.md`).
 - Latina: cognac schoenen gekozen, versie met blik naar links gemaakt (`r3/vel_blik_latina.png`).
+- Latina: ook twee versies met de blik naar linksbeneden (`r3/vel_blik_latina.png`, C en D).

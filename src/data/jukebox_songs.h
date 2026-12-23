@@ -1,6 +1,7 @@
 // Gemaakt door tools/grounded/jukebox.py
 static const struct JukeboxSong sSongs_Sielo[] =
 {
+    {MUS_FU_TITLE, 0, COMPOUND_STRING("Title Screen")},
     {MUS_FU_ALTIPLANO, 0, COMPOUND_STRING("Altiplano")},
     {MUS_FU_BOSSA_VILLAGE, 0, COMPOUND_STRING("Bossa Nova Village")},
     {MUS_FU_RAINFOREST, 0, COMPOUND_STRING("Town at Night")},
@@ -124,7 +125,7 @@ static const struct JukeboxSong sSongs_Places[] =
 
 static const struct JukeboxSong sSongs_Events[] =
 {
-    {MUS_TITLE, 0, COMPOUND_STRING("Title Screen")},
+    {MUS_TITLE, 0, COMPOUND_STRING("Title (Emerald)")},
     {MUS_INTRO, 0, COMPOUND_STRING("Opening")},
     {MUS_CREDITS, 0, COMPOUND_STRING("Credits")},
     {MUS_HALL_OF_FAME, 0, COMPOUND_STRING("Hall of Fame")},

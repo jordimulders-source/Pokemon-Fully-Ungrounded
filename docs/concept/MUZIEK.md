@@ -315,3 +315,6 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   **v9** (655 `MUS_FU_VS_GANG_FINALE`, `fu_sfeer.py gang10`, `previews/fu_vs_gang_finale_v9.mp3`): v7 met een nieuwe climax op 0:49-1:06. Laatste zestiende van de opbouw is stil; dan een melodie van acht maten zonder herhaling op Dm Bb Gm A7 Dm Eb/Bb Gm A7 (strijkers en trompet, eerste helft koor en pauken,
   tweede helft hoorn een octaaf lager en volle sub), de 32sten-golven uit de intro eronder, maat 8 hamert iedereen hetzelfde ritme met de snare mee. De rest is noot voor noot v7. Piek 119, 0 afgekapt. Wacht op Jordi.
 - **Battle! Gang v9 goedgekeurd (Jordi, 22 dec: "akkoord")**: 655 `MUS_FU_VS_GANG_FINALE`, niet meer wijzigen; staat in de jukebox als "Battle! Gang" (in plaats van 614). Nog niet aan trainers gekoppeld.
+
+## Titelthema (23 dec)
+`MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`, `previews/fu_title_v1.mp3`): `mus_title` noot voor noot, alleen piano → charango, harp → nylongitaar, fluit → quena. Jordi: "gewoon de instrumenten iets meer in het zuid amerikaanse thema", "alleen een lichte tint ervan vervangen, het moet echt duidelijk de pokemon theme blijven". v1 wacht op Jordi. Meer of minder tint = regels in `SWAP`.

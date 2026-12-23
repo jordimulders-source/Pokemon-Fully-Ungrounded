@@ -699,7 +699,7 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_BG3_ON
                                     | DISPCNT_OBJ_ON
                                     | DISPCNT_OBJWIN_ON);
-        m4aSongNumStart(MUS_TITLE);
+        m4aSongNumStart(MUS_FU_TITLE);
         gMain.state = 5;
         break;
     case 5:

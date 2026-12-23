@@ -8536,3 +8536,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1874] - Gevechtsintro La Banda r2
 - Naar Jordi: "de achtergrond wordt zwart en het coathief logo komt 3 keer op de maat in en en out faden heel snel in het midden, telkens groter, dan gaat het scherm trillen en wordt die als een soort wanted papier doormiddengescheurd en dan begint het gevecht" en "hij moet echt lekker op de maat zijn".
 - Logo, trillen en scheur op de hardste slagen van Battle! Gang (gemeten: hooguit twee beelden verschil). 4,3 s in de ROM; langere variant (7 s, een logo per loop) als video. Het logo heeft op zwart een dun wit randje.
+
+### [v.0.0.1875] - Titelthema met een Zuid-Amerikaanse tint
+- Nieuw nummer `MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`): het Pokémon-thema van het titelscherm, noot voor noot hetzelfde, met drie begeleidende klanken vervangen: piano → charango, harp → nylongitaar, fluit → quena. Trompetten, hoorns, strijkers, bas en slagwerk zijn ongewijzigd (Jordi: "alleen een lichte tint ervan vervangen, het moet echt duidelijk de pokemon theme blijven").
+- Speelt op het titelscherm en staat in de jukebox ("Title Screen"); het origineel blijft als "Title (Emerald)". Wacht op Jordi's oordeel.

@@ -209,3 +209,4 @@
 .include "sound/voicegroups/grounded_keccles.inc"
 .include "sound/voicegroups/fu.inc"
 .include "sound/voicegroups/fu_concerto.inc"
+.include "sound/voicegroups/fu_title.inc"

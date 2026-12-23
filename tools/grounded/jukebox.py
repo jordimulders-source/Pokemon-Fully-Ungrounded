@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 SONGS = [
  ('Sielo', [  # eigen muziek; van schetsen met varianten alleen de versie die nog in de race is
-  ('MUS_FU_ALTIPLANO', 'Altiplano'), ('MUS_FU_BOSSA_VILLAGE', 'Bossa Nova Village'), ('MUS_FU_RAINFOREST', 'Town at Night'), ('MUS_FU_VS_GANG_FINALE', 'Battle! Gang'), ('MUS_FU_VS_TRAINER_A', 'Battle! Trainer'),
+  ('MUS_FU_TITLE', 'Title Screen'), ('MUS_FU_ALTIPLANO', 'Altiplano'), ('MUS_FU_BOSSA_VILLAGE', 'Bossa Nova Village'), ('MUS_FU_RAINFOREST', 'Town at Night'), ('MUS_FU_VS_GANG_FINALE', 'Battle! Gang'), ('MUS_FU_VS_TRAINER_A', 'Battle! Trainer'),
   ('MUS_FU_VS_TRIO_P', 'Battle! Realm Trio'), ('MUS_FU_VS_MAMALLPA_SIKURI_B', 'Battle! Mamallpa'), ('MUS_GROUNDED_VS_KECCLES', 'Battle! Keccles')]),
  ('Battles', [
   ('MUS_VS_WILD', 'Wild Pokémon'), ('MUS_VS_TRAINER', 'Trainer'), ('MUS_VS_GYM_LEADER', 'Gym Leader'), ('MUS_VS_RIVAL', 'Rival'),
@@ -44,7 +44,7 @@ SONGS = [
   ('MUS_RG_VICTORY_ROAD', 'Kanto Victory Road'), ('MUS_RG_TRAINER_TOWER', 'Trainer Tower'), ('MUS_RG_UNION_ROOM', 'Union Room'),
   ('MUS_RG_NET_CENTER', 'Network Center')]),
  ('Events', [
-  ('MUS_TITLE', 'Title Screen'), ('MUS_INTRO', 'Opening'), ('MUS_CREDITS', 'Credits'), ('MUS_HALL_OF_FAME', 'Hall of Fame'), ('MUS_EVOLUTION', 'Evolution'),
+  ('MUS_TITLE', 'Title (Emerald)'), ('MUS_INTRO', 'Opening'), ('MUS_CREDITS', 'Credits'), ('MUS_HALL_OF_FAME', 'Hall of Fame'), ('MUS_EVOLUTION', 'Evolution'),
   ('MUS_FOLLOW_ME', 'Follow Me'), ('MUS_HELP', 'Help Me!'), ('MUS_ABNORMAL_WEATHER', 'Abnormal Weather'), ('MUS_ROULETTE', 'Roulette'),
   ('MUS_CONTEST', 'Contest'), ('MUS_CONTEST_LOBBY', 'Contest Lobby'), ('MUS_ENCOUNTER_BRENDAN', 'Brendan'), ('MUS_ENCOUNTER_MAY', 'May'),
   ('MUS_ENCOUNTER_AQUA', 'Team Aqua'), ('MUS_ENCOUNTER_MAGMA', 'Team Magma'), ('MUS_ENCOUNTER_ELITE_FOUR', 'Elite Four Appears'),

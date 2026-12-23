@@ -62,7 +62,7 @@ GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, 
 AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anything crossing the edge of a box.
 ```
 
-## M1 ronde 2: op de juiste maat laten tekenen (23 dec, nog niet getest)
+## M1 ronde 2: op de juiste maat laten tekenen (23 dec, afgekeurd)
 Jordi over versie A: "Maar de Brendan maat is dus niet netjes want dan kloppen de vormen niet meer". Rijen en kolommen schrappen (A, B en C) is dus geen eindroute, hooguit een maatbijlage. Bijlagen, in deze volgorde: 1 = `m1_rug_v1.jpg` (vormen), 2 = `bijlage_maat_m1.png` (maat en raster, `bijlage_maat.py`). Nieuw gesprek.
 Kort gehouden: "exactly 64×64" in woorden werd in ronde 1 genegeerd (het werd 80×80); een bijlage met vakken werkte wel bij de overworlds (proef d). Dus één taak, en de maat uit de bijlage.
 ```
@@ -74,4 +74,29 @@ IMAGE 2 has the correct PIXEL SIZE: every box is exactly 64×64 pixels. Its shap
 Your only task: repair IMAGE 2. Keep its pixel size, its boxes and the place and size of the head, body, arms and hands. Redraw the damaged outlines, curves, face and fingers so that they look like the shapes in IMAGE 1, with the larger pixels of IMAGE 2.
 
 Design, colors, poses and order of the boxes stay the same. Hands empty. Every pixel is one clear square, no smaller pixels anywhere, no gradients, no anti-aliasing, white background.
+```
+
+**Uitslag (`m1_rug_v2.jpg`):** raster klopt nu precies (64×64 per vak), maar Gemini trok de vervormde vormen van de maatbijlage over. Jordi: "Ik heb niet het gevoel dat dit werkt. De pet heeft zon lelijke vorm". Les: maat uit een bijlage werkt, maar geef nooit een beschadigde versie van het eigen ontwerp mee.
+
+## M1 ronde 3: Brendans vakken voor de maat, eigen front voor het ontwerp (23 dec, nog niet getest)
+Nieuw gesprek. Beeld 1: `rug/bijlage_m1.png`; beeld 2: `r3/bijlage_rug_man.png`. Vakken staan al in gamevolgorde.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of a player character from Pokémon Emerald (Game Boy Advance): one person seen diagonally from behind, in four grey boxes of exactly 64×64 pixels, enlarged 10 times. The four boxes are four frames of throwing a Poké Ball.
+
+Redraw IMAGE 2 so that it shows the hero from IMAGE 1. Keep the layout exactly: the same four boxes in the same 2×2 order, the same pixel size, the same viewing angle from behind, the head equally large and in the same place in each box, the body cut off by the bottom edge of the box in the same way.
+Box 1 (top left): ready to throw, throwing hand held out behind him. Box 2 (top right): the throwing arm pulled up and back. Box 3 (bottom left): the arm stretched forward, just after the throw. Box 4 (bottom right): standing still, both arms down.
+
+REPLACE:
+1. CAP: his orange baseball cap, worn backwards. The crown is a high, smooth, round dome that follows the back of his skull, curved at the top, not flat and not squashed. The turquoise brim starts at the lower edge of the cap at the back of his head and points to the LEFT and slightly down: a short, slightly curved brim. The cap is exactly the same shape in all four boxes.
+2. HAIR AND FACE: a tuft of blond hair sticks out from under the cap above his forehead, on the RIGHT; short blond hair at the neck. Light skin, one ear, one blue eye, nose and mouth in profile.
+3. TOP: a pale grey hood lying on his upper back; the football shirt, turquoise at the top, a white zigzag band across the middle, orange below; long white sleeves with turquoise cuffs down to the wrist in all four boxes.
+4. BAG: one orange strap runs diagonally across his back, from the shoulder on the RIGHT side of the image down to the hip on the LEFT side, where the orange bag hangs, partly cut off by the bottom edge.
+5. HANDS: bare hands, no gloves, all empty: no Poké Ball.
+6. Remove everything of the person in IMAGE 2: the white hat, the headband, the green backpack, the red and blue shirt, the gloves.
+
+It is the same man in all four boxes, with exactly the same colors as in IMAGE 1.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, black outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+
+AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anything crossing the edge of a box.
 ```

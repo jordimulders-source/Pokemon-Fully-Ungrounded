@@ -8618,3 +8618,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1897] - Protagonisten: proefrug M1, ronde 2
 - Jordi: "Maar de Brendan maat is dus niet netjes want dan kloppen de vormen niet meer". Inkrimpen vervalt; nieuwe prompt met maatbijlage zodat Gemini hem zelf op 64×64 tekent (`rug/PROMPTS.md`).
+
+### [v.0.0.1898] - Protagonisten: proefrug M1, ronde 3
+- Ronde 2 afgekeurd (Jordi: "De pet heeft zon lelijke vorm"); maat klopte wel. Nieuwe prompt met Brendans vakken voor de maat en het eigen front voor het ontwerp (`rug/PROMPTS.md`).

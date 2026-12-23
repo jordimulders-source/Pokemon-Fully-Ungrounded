@@ -8508,3 +8508,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1866] - Jump Scare 80 -> 60 kracht
 - **Jump Scare** (Ghost, fysiek): kracht 80 -> **60**, dus 120 in de eerste beurt (180 met STAB). 30% flinch, 100% accuracy en 10 PP blijven. Zelfde waarde als in Ungrounded (Jordi).
 - Nagemeten, 1v1 met dezelfde sets en seeds: Banette 85% -> 77%, Guarangle 82% -> 73%, Mimikyu 85% -> 76%, Brambleghast 74% -> 62%, Annihilape 86% -> 81%, Shuppetto 79% -> 75%, Dragapult 90% -> 87%.
+
+### [v.0.0.1867] - Protagonisten ronde 3 naar de ideeën van Jordi
+- Vier mannen van Jordi, vier vrouwen in diverse stijlen, en de geschrapte Nazca-astronaut (counterpart van Sigilyph) als geheime alien-trainer. Prompts en bijlagen in `docs/concept/sprites/protagonist/r3/`.

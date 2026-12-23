@@ -57,3 +57,4 @@ Zwart lijf en zwarte kop met één groot blauw oog; ronde romp met een groene zi
 Jordi: "we stoppen even, ik krijg dit design niet mooi voorlopig helaas".
 - Laatste stand: `sprite_r17/astro_a_L1.png` (romp Paracas-rood met masker, korte mouwen met blauw/rood/blauw-armband, blauwe dijen met witte getrapte zigzag, patronen als tekening op de huid). Open punt toen: "het gaat om de aansluiting, niet om het patroon zelf" / "de patronen aansluiting op elkaar, daar zitten horizontale zwarte lijnen tussen"; welke lijnen precies: genummerde kaart `sprite_r17/zwarte_lijnen.png`, nog geen antwoord.
 - Wel af en bruikbaar: model (r11), silhouet (spleet rij 28 met ^, armcorrectie r9), keurder-PASS-versie r8 (zwart + groen/rood zigzag).
+- **22 dec (Jordi): geen Pokémon meer, maar de geheime alien-protagonist.** Zie `../protagonist/SPEC.md`, ronde 3.

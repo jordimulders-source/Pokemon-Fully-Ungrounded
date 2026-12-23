@@ -8687,3 +8687,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1918] - Protagonisten: rug blonde vrouw af, tas sombrero overal gelijk
 - Blonde vrouw: 2A gekozen door Jordi (`af/v1_rug.png`).
 - Man met de sombrero: ook in vak 2 loopt de riem nu vanaf de rechterschouder schuin over de rug (Jordi: "Daar hangt die over de linkerschouder, niet diagonaal"). `rug/vel_m2_riem.png`.
+
+### [v.0.0.1919] - Trainers van Sielo: Gaucho, front ronde 2 omgezet
+- Jordi: "Design ok, maar hoe is de sprite?" Model 1:1 overgenomen op 64x64 met 15 kleuren (`gaucho/r2/vel.png`), nog niet in de ROM.

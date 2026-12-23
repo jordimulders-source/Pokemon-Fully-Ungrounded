@@ -7,4 +7,6 @@ Gekozen voorstel 3 (de oude baas): gedrongen opa met een witte baard, een baret 
 
 **Ronde 2, Jordi:** "Ik wil veel meer een kenmerkende look, maar dan wel een oudere man".
 
-**Stand:** prompt ronde 2 klaar (`PROMPTS.md`), wacht op het Gemini-model van Jordi. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.
+**Front r2, Jordi:** "Design ok, maar hoe is de sprite?" Model `r2/gemini_front.jpg` staat zuiver op 64x64 (cel 16), figuur 41 breed en 60 hoog. Omgezet met `front_r2.py` naar 15 kleuren, vorm 1:1: `r2/uit/front.png`, vel `r2/vel.png`. Zwakste punt volgens Claude: de Poké Ball (witte helft maar een paar pixels) en de hand eronder.
+
+**Stand:** oordeel over de sprite ligt bij Jordi, daarna de overworldprompt. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.

@@ -5,7 +5,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
 | Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; prompt ronde 2 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
+| Gaucho (nieuwe klasse) | front r2 omgezet ("Design ok"), oordeel over de sprite bij Jordi; daarna overworld | `gaucho/` |
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle 182 trainerfoto's in de ROM, genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`).
 

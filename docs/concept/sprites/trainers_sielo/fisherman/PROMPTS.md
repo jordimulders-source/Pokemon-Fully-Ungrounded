@@ -52,9 +52,11 @@ AVOID: visible eyes, a grin, a shocked face, a young handsome man, an open shirt
 De overworldprompt van ronde 1 past niet meer bij de kleren; nieuwe versie na een goede front.
 
 # Ronde 3 (23 dec): idee van Jordi
-## Front (nieuw gesprek, bijlagen: 1 = bijlage_front.png, 2 = r1/gemini_front.png)
+## Front (nieuw gesprek, bijlage: alleen bijlage_front.png; r1 is geschrapt)
 ```
-Two images are attached. IMAGE 1 is the official Fisherman trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times: match its graphics exactly (pixel size, line thickness, dark outline, hard-edged shading, few colors, and a face drawn with only a few simple pixels). IMAGE 2 is my own Brazilian fisherman: keep this man, with his dark brown skin, short black hair, lean build, frayed straw hat and orange and blue colors. Do not copy his pose, his face expression, his rod or his bare feet.
+The attached image is the official Fisherman trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Redesign this Fisherman for a new region inspired by South America. Match the graphics of the attachment exactly: pixel size, line thickness, dark outline, hard-edged shading, few colors, and a face drawn with only a few simple pixels.
+
+WHO HE IS: a raft fisherman (jangadeiro) from the hot northeast coast of Brazil. Afro-Brazilian, dark brown skin, short black hair, a lean adult man with a big straw hat. A natural, friendly, respectful portrayal, not a caricature.
 
 Draw this fisherman as a new battle sprite:
 1. POSE: standing upright, relaxed and confident, ready for a battle, in three-quarter view facing left. One hand holds a fishing rod that rests over his shoulder; the other hand is on his hip.
@@ -62,8 +64,8 @@ Draw this fisherman as a new battle sprite:
 3. FACE: a big, warm, happy smile. Relaxed, friendly eyes under the hat brim.
 4. CLOTHES: a loose orange blouse with short sleeves, worn open on his bare chest, with NO shirt underneath. Blue trousers tucked into high, dark green rubber boots up to just below the knee, so he can walk into the water.
 
-GRAPHICS: the whole picture fits on a 64×64 pixel grid, so every pixel is as large and chunky as in image 1. The man is about 54 to 58 pixels tall including hat and boots; the head with hat is about 17 pixels tall. Rod, line and Poké Ball stay inside the square, and the ball hangs clear of his body so it is easy to see. The rod is 2 pixels thick, the line 1 pixel, the ball about 7 pixels wide. At most 15 flat colors in total: the reed rod uses the same yellow-browns as the hat. 2 to 3 clearly different shades per material, strong contrast between light and dark, nearly black outline, light from the upper left. No gradients, no anti-aliasing, no soft texture. Show only this character, enlarged so every pixel is a clear square. Plain white background, no water, no ground, no shadow, no text.
+GRAPHICS: the whole picture fits on a 64×64 pixel grid, so every pixel is as large and chunky as in the attachment. The man is about 54 to 58 pixels tall including hat and boots; the head with hat is about 17 pixels tall. Rod, line and Poké Ball stay inside the square, and the ball hangs clear of his body so it is easy to see. The rod is 2 pixels thick, the line 1 pixel, the ball about 7 pixels wide. At most 15 flat colors in total: the reed rod uses the same yellow-browns as the hat. 2 to 3 clearly different shades per material, strong contrast between light and dark, nearly black outline, light from the upper left. No gradients, no anti-aliasing, no soft texture. Show only this character, enlarged so every pixel is a clear square. Plain white background, no water, no ground, no shadow, no text.
 
-AVOID: any Pokémon or fish, wide staring eyes, clenched teeth, a smirk, separately drawn teeth, an undershirt, bare feet, a modern fishing rod or reel, holding the rod in front of him, chibi proportions, finer pixels than in image 1, modern HD pixel art, a woven texture on the hat, a sombrero, exaggerated facial features.
+AVOID: any Pokémon or fish, wide staring eyes, clenched teeth, a smirk, separately drawn teeth, an undershirt, bare feet, a modern fishing rod or reel, holding the rod in front of him, chibi proportions, finer pixels than in the attachment, modern HD pixel art, a woven texture on the hat, a sombrero, exaggerated facial features.
 ```
 Overworldprompt: na een goede front (laarzen in plaats van blote voeten, geen wit hemd).

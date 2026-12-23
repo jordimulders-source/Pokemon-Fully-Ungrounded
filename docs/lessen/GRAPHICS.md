@@ -87,3 +87,4 @@ Lees vóór werk aan sprites, trainerfoto's, overworld-sprites, vormen of kleurv
   - Fijne patronen in de prompt (gevlochten hoed, geweven tas) laten Gemini naar een dubbel zo fijn raster springen: aantallen noemen ("exactly two broad rings", "three large triangles").
   - **Nieuwe houding werkt (6 van 6, 23 dec):** alleen het eigen beeld als bijlage, "COMPLETELY NEW POSE", en per arm, been, voet en hoofd uitschrijven waar het is (`protagonist/r3/PROMPTS_R5.md`).
   - Gemini tekent in ogen, mond en gesp soms halve pixels die bij het omzetten verdwijnen: gezicht altijd op 64×64 nakijken; herstel via `HAND` in `r3/front.py`. Reken met de echte beeldmaat (2048, niet de getoonde 2000).
+  - Een prompt die alleen leesbare ogen eist ("10 pixels wide", "no lashes") levert een simplistisch gezicht op (Jordi, 23 dec): geef het detail van een goedgekeurde sprite mee en benoem lokken, wimpers, lippen, neusschaduw en 3 huidtinten.

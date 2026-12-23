@@ -90,6 +90,8 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 
 - **Latina met nepbontjas (23 dec, `v3_front_v4.jpg`):** Jordi: "Deze is goed, alleen weet niet of ik de kleuren van de broek en schoenen er goed bij vind passen"; "Probeer wat pallette swaps en check of deze goed is". Klopt technisch (64×64, 15 kleuren, één geheel); acht kleurcombinaties in `vel_kleur_latina.png` (`kleur_latina.py`). Keuze Jordi: "Ik vind 8" → lichte jeans, crème schoenen: `v3_front_64_v4_af.png`. Daarna: "En toon nog wat donkere schoen kleuren" → `vel_schoen_latina.png` (`schoen_latina.py`), wacht op keuze.
 
+- **Zwarte dame versie 4 (23 dec, `v2_front_v4.jpg`), afgekeurd.** Jordi: "Ik ben geen fan van haar hoofd. Plus ik had voor het kapsel iets anders in gedachten. Wat meer een knot die lager zit, achter onderkant hoofd/nek en iets lichtere haarkleur. Echt wat meer Braziliaans/Colombiaanse look als ik dat goed zeg. De blik mag naar ons en nu ziet ze er te simplistisch uit in vergelijking met de anderen. De kleding is ook net teveel een onesie". Alle versies: `vel_zwarte_dame.png`; nieuwe prompt `PROMPTS_R7.md` (keuzes van Claude: crème rok met blad, open blazer met blote buik, bruine tas, geen handschoenen).
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

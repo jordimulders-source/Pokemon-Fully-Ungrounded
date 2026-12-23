@@ -8630,3 +8630,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1901] - Protagonisten: rug M1 af
 - Rug van M1 (versie 5b) goedgekeurd door Jordi: `af/m1_rug.png`, nog niet in de ROM. Eigen rugprompt voor M3 als proef.
+
+### [v.0.0.1902] - Trainers van Sielo: Fisherman, slapende visser vervallen
+- Jordi: "Slapende trainer is een raar idee voor een battle". Eerst een nieuw idee kiezen, dan een nieuwe prompt.

@@ -13,3 +13,5 @@ Bijlagen: `bijlage_front.png` (12x), `bijlage_overworld.png` (16x). Prompts: `PR
 Analyse Claude: de prompt vroeg om "comic panic" (uitpuilende ogen, opeengeklemde tanden = standaardgezicht) en om losse gewone kleren; de lijn hangt slap, dus je ziet niet dat er iets trekt. Pixelgrootte was goed (64×64).
 Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus het idee moet anders". De pechvogel (iets onzichtbaars dat trekt) is dus vervallen.
 **Voorstel ronde 2 (Claude, `PROMPTS.md`):** oude vlotvisser die slaapt op zijn eigen vlotje, strohoed over zijn gezicht, hengel tussen zijn tenen. Alternatief: de opschepper, armen wijd ("zó groot!") met iets piepkleins aan de haak.
+
+**Slapende visser afgekeurd (Jordi, 23 dec):** "Slapende trainer is een raar idee voor een battle". De frontprompt van ronde 2 in `PROMPTS.md` is vervallen; Jordi kiest eerst een nieuw idee, daarna pas een prompt.

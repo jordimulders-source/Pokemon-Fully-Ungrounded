@@ -29,6 +29,8 @@ Same wide straw hat, same dark brown skin, same short black hair, same open oran
 ```
 
 # Ronde 2 (23 dec): de slapende visser
+**VERVALLEN** (Jordi: "Slapende trainer is een raar idee voor een battle").
+
 Nieuw idee (Jordi: "dus het idee moet anders"). De eerdere versie van ronde 2, met een onzichtbare trekker, is vervallen.
 ## Front (nieuw gesprek, bijlage: bijlage_front.png)
 ```

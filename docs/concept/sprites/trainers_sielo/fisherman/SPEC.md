@@ -13,3 +13,12 @@ Bijlagen: `bijlage_front.png` (12x), `bijlage_overworld.png` (16x). Prompts: `PR
 Analyse Claude: de prompt vroeg om "comic panic" (uitpuilende ogen, opeengeklemde tanden = standaardgezicht) en om losse gewone kleren; de lijn hangt slap, dus je ziet niet dat er iets trekt. Pixelgrootte was goed (64×64).
 Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus het idee moet anders". De pechvogel (iets onzichtbaars dat trekt) is dus vervallen.
 **Voorstel ronde 2 (Claude, `PROMPTS.md`):** oude vlotvisser die slaapt op zijn eigen vlotje, strohoed over zijn gezicht, hengel tussen zijn tenen. Alternatief: de opschepper, armen wijd ("zó groot!") met iets piepkleins aan de haak.
+
+**Slapende visser afgekeurd (Jordi, 23 dec):** "Slapende trainer is een raar idee voor een battle". De frontprompt van ronde 2 in `PROMPTS.md` is vervallen; Jordi kiest eerst een nieuw idee, daarna pas een prompt.
+
+**Idee "Krabby aan zijn hoed" afgekeurd (Jordi, 23 dec):** "Nee geen pokemon in de sprite". Nog open: de misworp (haak in zijn eigen hoed), de uitwerper (zwaait de hengel naar voren), en nieuw voorstel van Claude: de uitwerper met zijn eigen teenslipper aan de haak.
+
+## Gekozen idee (Jordi, 23 dec)
+"Die Braziliaanse visser is prima. En dan een soort makeshift hengel van riet met een lijn eraan, met een pokeball eraan, die heeft die over zijn schouder heen, big smile, blouse aan, geen shirt, wel laarzen zodat die het water in kan"
+Ingevuld door Claude (mag Jordi wijzigen): strohoed, oranje blouse en blauwe broek, broek in de laarzen, donkergroene rubberlaarzen, vrije hand in de zij.
+Het r1-model is een geschrapt ontwerp (Jordi: "Alleen de emerald visser is genoeg [...] Dat is een geschrapt ontwerp"): niet als bijlage gebruiken.

@@ -8631,5 +8631,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1901] - Protagonisten: rug M1 af
 - Rug van M1 (versie 5b) goedgekeurd door Jordi: `af/m1_rug.png`, nog niet in de ROM. Eigen rugprompt voor M3 als proef.
 
-### [v.0.0.1902] - Protagonisten: rugprompts voor alle anderen
+### [v.0.0.1902] - Trainers van Sielo: Fisherman, slapende visser vervallen
+- Jordi: "Slapende trainer is een raar idee voor een battle". Eerst een nieuw idee kiezen, dan een nieuwe prompt.
+
+### [v.0.0.1903] - Trainers van Sielo: Fisherman, geen Pokémon in de sprite
+- Jordi over het idee met een Krabby aan de hoed: "Nee geen pokemon in de sprite".
+
+### [v.0.0.1904] - Trainers van Sielo: Fisherman, idee van Jordi
+- Braziliaanse visser met een zelfgemaakte hengel van riet over zijn schouder, Poké Ball aan de lijn, big smile, blouse zonder shirt en laarzen. Prompt ronde 3 klaar.
+
+### [v.0.0.1905] - Trainers van Sielo: Gaucho, prompts ronde 1
+- Nieuwe trainerklasse. Jordi koos de oude baas (witte baard, baret, lange poncho, Poké Ball in de hand): "Niet overdrijven met alle accessoires. Ik wil 3 zonder kalebas". Prompts en bijlagen in `docs/concept/sprites/trainers_sielo/gaucho/`.
+
+### [v.0.0.1906] - Protagonisten: rugprompts voor alle anderen
 - Eigen rugprompt voor M2, M4, V1, V2, V3, V4 en de alien (`docs/concept/sprites/protagonist/rug/PROMPTS.md`), nog niet getest.

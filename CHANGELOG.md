@@ -8740,3 +8740,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1933] - Gaucho: overworldmodel omgezet
 - Model van Jordi omgezet naar 16x32 met 15 kleuren. Jordi: de hoed is aan de onderkant afgekapt; vier versies in `gaucho/r3/hoed.png`, wacht op zijn keuze.
+
+### [v.0.0.1934] - Protagonisten: gele muts op de kaart (stilstaand) en sombrero ronde 3
+- Man met de gele muts: koffer weg, schoenen met licht en schaduw, bredere broekspijpen (C, gekozen door Jordi). Loopframes volgen.
+- Sombrero: hoofd en hoed van ronde 1 op het korte lijf van ronde 2 (`ow/vel_m2_r3.png`), wacht op Jordi.

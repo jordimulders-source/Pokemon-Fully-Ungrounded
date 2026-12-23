@@ -8602,3 +8602,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1892] - Protagonisten: alle negen fronts af
 - Zwarte dame met huid C gekozen; alle eindfronts in `docs/concept/sprites/protagonist/af/`, overdracht voor ruggen en overworlds bovenaan de SPEC.
+
+### [v.0.0.1893] - Titelthema: cumbia met de originele opening
+- Jordi: "Cumbia klinkt by far het beste. Al kan geen enkele van de stijlen de explosieve opening goed nadoen".
+- Twee versies: A (660) met de eerste vier maten door het originele orkest op het originele tempo, daarna cumbia; B (661) ook met het orkest waar die opening terugkomt (maat 25-28), over het cumbiaslagwerk heen. Noten gelijk aan het origineel, 0 weggevallen. Beide in de jukebox.

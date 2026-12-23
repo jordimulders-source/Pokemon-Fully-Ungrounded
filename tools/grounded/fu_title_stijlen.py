@@ -32,6 +32,11 @@ STIJL = {
         (3, 58): BAS, (3, 48): BAS, (3, 56): BAS, (4, 60): ACC, (4, 56): [(4, 15, ACC), (26, 28, TRP), (41, 57, TRP)], (4, 48): SOLO,
         (6, 48): [(0, 20, NYL), (21, 24, MAR), (25, 57, NYL)], (6, 56): NYL}),
 }
+# cumbia met het originele orkest op de knallen (Jordi, 23 dec: "geen enkele van de stijlen [kan] de explosieve opening goed nadoen"):
+# A = alleen de opening (maat 0-4, origineel tempo), B = ook waar die terugkomt (maat 25-28, met het cumbiaslagwerk eronder)
+STIJL['cumbia_a'] = dict(STIJL['cumbia'], orkest=[(0, 4)])
+STIJL['cumbia_b'] = dict(STIJL['cumbia'], orkest=[(0, 4), (25, 28)])
+ORKEST = .75                                         # -V120 tegenover -V090: het orkest klinkt precies zo hard als in mus_title
 # gemeten luidheid per klank (toontest in de emulator, 23 dec); zo klinkt elke partij even hard als in het origineel
 RMS = {1: 2276, 14: 994, 46: 1063, 48: 2240, 56: 1198, 58: 2197, 60: 1500, 73: 2382,
        CHAR: 900, NYL: 1500, SOLO: 2690, MAR: 2700, VIB: 2370, ACC: 1590, BAS: 2530, KOOR: 2520, TBN: 2360, QUE: 2670, ZAM: 2530}
@@ -91,21 +96,45 @@ def groove(stijl, bar):
 PAUK = {'huayno': BOM, 'samba': SUR_H, 'cumbia': TUM}
 
 
+def orkest(st, tick):
+    return any(a <= maat(tick) <= b for a, b in st.get('orkest', ()))
+
+
+def orkestspoor(t, st):
+    """pauken/bekkens van het origineel, alleen waar het orkest speelt."""
+    out, a, vorige, aan = mido.MidiTrack(), 0, 0, set()
+    for x in t:
+        a += x.time
+        if x.type == 'note_on' and x.velocity:
+            if not orkest(st, a):
+                continue
+            aan.add(x.note)
+        elif x.type in ('note_on', 'note_off'):
+            if x.note not in aan:
+                continue
+            aan.discard(x.note)
+        if x.type == 'control_change' and x.control == 7:
+            x = x.copy(value=round(x.value * ORKEST))
+        out.append(x.copy(time=a - vorige)); vorige = a
+    return out
+
+
 def slagwerk(stijl, m):
+    st, stijl = STIJL[stijl], stijl.split('_')[0]
     ev = {}
-    for bar in range(1, 57):
+    for bar in range(5 if 'orkest' in st else 1, 57):
         for k, nt, v in groove(stijl, bar):
             ev[(START + (bar - 1) * BAR + k * T, nt)] = v
     # de paukenfiguren van het thema (fanfares) en zijn bekkens blijven op hun plek, op het slagwerk van de stijl
     a = 0
     for x in m.tracks[5]:
         a += x.time
-        if x.type == 'note_on' and x.velocity and (maat(a) <= 4 or 25 <= maat(a) <= 28 or maat(a) >= 56):
+        if x.type == 'note_on' and x.velocity and not orkest(st, a) and (maat(a) <= 4 or 25 <= maat(a) <= 28 or maat(a) >= 56):
             ev[(a, PAUK[stijl])] = min(127, x.velocity + 8)
     a = 0
     for x in m.tracks[9]:
         a += x.time
-        if x.type == 'note_on' and x.velocity and x.note in (49, 57):
+        if x.type == 'note_on' and x.velocity and not orkest(st, a) and x.note in (49, 57):
             ev[(a, CRASH)] = 84
     return [(t, t + (40 if n == CRASH else 14 if n in (BOM, SUR_L, SUR_H, GUI_L) else 6), n, v) for (t, n), v in sorted(ev.items())]
 
@@ -125,9 +154,12 @@ def bouw(stijl):
     src, m = mido.MidiFile(f'{REPO}/sound/songs/midi/mus_title.mid'), mido.MidiFile(f'{REPO}/sound/songs/midi/mus_title.mid')
     st = STIJL[stijl]
     for t in m.tracks:
+        a = 0
         for k, x in enumerate(t):
-            if x.type == 'set_tempo':
-                t[k] = x.copy(tempo=round(x.tempo / st['tempo']))
+            a += x.time
+            if x.type == 'set_tempo':                # opening op het originele tempo; de vertraging die er al zit (maat 4) loopt door naar de cumbia
+                f = st['tempo'] if 'orkest' not in st or maat(a) > 4 else {(4, 72): .9}.get((maat(a), (a - START) % BAR), 1)
+                t[k] = x.copy(tempo=round(x.tempo / f))
     for i in range(1, 11):
         if i in (5, 9):
             continue
@@ -142,17 +174,20 @@ def bouw(stijl):
                 continue
             if x.type == 'control_change' and x.control == 7:
                 vol = x.value
-                ev.append((a, x.copy(value=min(127, max(1, round(vol * (st['psg'] if psg else gain * BASIS)))))))
+                ev.append((a, x.copy(value=min(127, max(1, round(vol * (ORKEST if orkest(st, a) else st['psg'] if psg else gain * BASIS)))))))
                 continue
-            if x.type == 'control_change' and x.control == 1 and not psg:
+            if x.type == 'control_change' and x.control == 1 and not psg and not orkest(st, a):
                 x = x.copy(value=min(x.value, 2))    # diepe vibrato van het koper maakt fluiten vals
             if x.type == 'note_on' and x.velocity and not psg:
-                new = klank(st['map'], i, prog, a)
+                new = prog if orkest(st, a) else klank(st['map'], i, prog, a)
                 assert new is not None, (stijl, i, prog, maat(a))
-                if (prog, new) != cur:
-                    cur, gain = (prog, new), sterkte(i, prog, new)
+                if (prog, new, orkest(st, a)) != cur:
+                    cur, gain = (prog, new, orkest(st, a)), ORKEST / BASIS if orkest(st, a) else sterkte(i, prog, new)
                     ev += [(a, mido.Message('program_change', channel=x.channel, program=new)),
                            (a, mido.Message('control_change', channel=x.channel, control=7, value=min(127, max(1, round(vol * gain * BASIS)))))]
+            if psg and x.type == 'note_on' and x.velocity and orkest(st, a) != bool(cur):
+                cur = orkest(st, a)
+                ev.append((a, mido.Message('control_change', channel=x.channel, control=7, value=max(1, round(vol * (ORKEST if cur else st['psg']))))))
             ev.append((a, x))
         nt, now = mido.MidiTrack(), 0
         for tick, x in ev:
@@ -163,8 +198,13 @@ def bouw(stijl):
     ch5 = next(x.channel for x in src.tracks[5] if hasattr(x, 'channel'))
     slag = slagwerk(stijl, src)
     fu_title.VOL['slag'], fu_title.PAN['slag'] = 127 if stijl == 'huayno' else 120, 64
-    m.tracks[5] = fu_title.track('slag', slag, ch5, (KIT,))
-    del m.tracks[9]
+    if 'orkest' in st:
+        vrij = min(set(range(16)) - {x.channel for t in src.tracks for x in t if hasattr(x, 'channel')})
+        m.tracks[5], m.tracks[9] = orkestspoor(src.tracks[5], st), orkestspoor(src.tracks[9], st)
+        m.tracks.append(fu_title.track('slag', slag, vrij, (KIT,)))
+    else:
+        m.tracks[5] = fu_title.track('slag', slag, ch5, (KIT,))
+        del m.tracks[9]
     m.save(f'{REPO}/sound/songs/midi/mus_fu_title_{stijl}.mid')
     print(stijl, 'noten gelijk aan het origineel;', len(slag), 'slagen')
 

@@ -329,4 +329,6 @@ Voorgesteld: huayno, samba, bossa nova, cumbia, tango, Andes-rock, reggaeton. Jo
 - **Huayno** (657, 93% tempo, `previews/fu_title_huayno_v1.mp3`): zampoña en quena op het thema, trompet op de fanfares en het slot, charango, bombo.
 - **Samba** (658, 112%, `previews/fu_title_samba_v1.mp3`): trombone, trompet en koor op het thema, charango, surdo's, caixa, tamborim, agogô; geswingd.
 - **Cumbia** (659, 76%, `previews/fu_title_cumbia_v1.mp3`): accordeon op het thema, trompet op de fanfares, nylongitaar, marimba, güiro, conga's, bel.
-- Wacht op Jordi's keuze; tot dan speelt het titelscherm `MUS_TITLE`.
+- Oordeel: "Cumbia klinkt by far het beste. Al kan geen enkele van de stijlen de explosieve opening goed nadoen".
+- **Cumbia A** (660, `previews/fu_title_cumbia_a.mp3`): maat 0-4 door het originele orkest (koper, pauken, bekkens, buisklok) op 144 bpm, met de vertraging van het origineel naar de cumbia. **Cumbia B** (661, `fu_title_cumbia_b.mp3`): ook maat 25-28. Instelling `orkest` in `STIJL`. Opname van de opening vergeleken met `MUS_TITLE`: even hard (binnen 0,2 dB).
+- Wacht op Jordi (A of B); tot dan speelt het titelscherm `MUS_TITLE`.

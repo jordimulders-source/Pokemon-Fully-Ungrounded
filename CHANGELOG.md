@@ -8862,3 +8862,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1968] - Dry Bones Burnout ontleed
 - Hoofdnummer en mariachideel (bladmuziek van Jordi) ontleed in `docs/concept/muziek/THEORIE.md`, met de les hoe we naar een voorbeeldnummer verwijzen.
+
+### [v.0.0.1969] - Battle! Mamallpa heropend
+- Jordi: "het nummer is nog niet af". Feedback per deel en metingen in `docs/concept/MUZIEK.md`; het nummer zelf is nog niet gewijzigd.

@@ -44,10 +44,10 @@ Spoorroute_Text_EzequielPost:
 	.string "to be surprised.$"
 
 Spoorroute_Text_Sign1:
-	.string "SPOORROUTE\n"
+	.string "RIEL ROAD\n"
 	.string "North: ZOUTVLAKTE$"
 
 Spoorroute_Text_Sign2:
-	.string "SPOORROUTE\n"
+	.string "RIEL ROAD\n"
 	.string "South: SCHROOTHOOP$"
 

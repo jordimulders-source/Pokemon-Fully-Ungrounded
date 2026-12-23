@@ -84,5 +84,5 @@ Smeltkroes_Text_Sign2:
 
 Smeltkroes_Text_Sign3:
 	.string "SMELTKROES\n"
-	.string "South: RIVIERROUTE$"
+	.string "South: CORRIENTE WALK$"
 

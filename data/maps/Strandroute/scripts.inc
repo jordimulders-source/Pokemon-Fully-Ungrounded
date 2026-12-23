@@ -66,10 +66,10 @@ Strandroute_Text_CatalinaPost:
 	.string "to do nothing with great care.$"
 
 Strandroute_Text_Sign1:
-	.string "STRANDROUTE\n"
+	.string "MAREA COAST\n"
 	.string "West: KRIMPWERELD$"
 
 Strandroute_Text_Sign2:
-	.string "STRANDROUTE\n"
+	.string "MAREA COAST\n"
 	.string "East: STRANDSTAD$"
 

@@ -2,6 +2,7 @@
 
 **Gebruik altijd deze namen** (Jordi, 17 dec: "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu"): in de chat, in documenten, SPEC's, makeropdrachten en commits. Schrijf "Hoatoxin", niet "hoatzin fase 2"; de kolom *Wat* is alleen geheugensteun. Staat ergens anders "naam open" bij een soort die hier staat, dan is dat verouderd: deze lijst wint.
 
+- Namen van plekken staan apart in `LOCATIENAMEN.md` (scripts lezen dit bestand als soortenlijst).
 - Werknamen zijn rond "totdat ze ooit aangepast worden" (Jordi, 7 nov). Een nieuwe of gewijzigde naam komt **eerst hier**; de rest verwijst hiernaar.
 - Regionale vormen houden de naam van de soort (Kadabra, Oricorio enz.); tussen aanhalingstekens = eigen (werk)naam, zoals op het overzichtsvel.
 - Type = zoals op het overzichtsvel. Geschiedenis en citaten van de naamkeuzes: `NAAMVOORSTELLEN.md`. Gereserveerd: **Intirano** (reserve voor Sunperor).

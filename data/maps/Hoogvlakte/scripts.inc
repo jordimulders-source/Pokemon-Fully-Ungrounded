@@ -80,7 +80,7 @@ Hoogvlakte_Text_MateoPost:
 	.string "have only heard about it.$"
 
 Hoogvlakte_Text_Sign1:
-	.string "HOOGVLAKTE\n"
+	.string "ALTIPLANO TRAIL\n"
 	.string "West: the salt flat East: the city$"
 
 Hoogvlakte_Text_Sign2:

@@ -94,6 +94,9 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 - Testen: `python3 tools/grounded/maptools/testrom.py` (zie `docs/lessen/TESTEN.md`); testkaart `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
 - Afronden: `make -j4` slaagt (bij alleen documenten mag dit over) → changelogsectie → Stand van zaken bijwerken (kort) → commit, merge naar `main` en push. Geen ROM tenzij gevraagd.
 
+## Kaartenwerkbank
+- https://claude.ai/artifact/TwYXL5jtZb8tauAjmyat4o: alle kaarten bekijken, rondlopen, notities prikken en zelf aanpassen (Jordi). Zegt hij "verwerk de kaarten": volg `tools/concept/kaarten/werkbank/README.md`. Na elke wijziging aan kaarten de werkbank verversen, maar eerst zijn openstaande aanpassingen verwerken.
+
 ## Dialogen (Dialoogstudio)
 - Jordi's Dialoogstudio: https://claude.ai/artifact/LP3qyGyvhaj6p5GS32Gjxz. Werkwijze ('verwerk de dialogen', import/export): `docs/lessen/NAASLAG.md` (onderaan). Na de Hoenn-opruiming verwijst hij naar verdwenen labels; niet automatisch bijwerken.
 
@@ -106,6 +109,8 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/sprites/STAND_ARCHIEF.md` (naslag).
 - **Fase: concept + skelet** (23 okt). **Regionaam: Sielo** (4 dec). Concept: `docs/concept/CONCEPT.md` (index van alle conceptdocumenten). **Mappingfase gestart (9 dec):** `docs/concept/MAPPING.md` (Jordi: "niet Zuid-Amerika namaken, het moet een inspiratie zijn"); alleen gymsteden zijn op een echte stad gebaseerd; vast verder alleen een enorme waterval (Iguazú) en de Galápagos; rest vrij. Regiokaart: v5 (15 dec, `regiokaart5_namen.png`, v4 gekrompen naar 28×15 = maat in de game; voorlopig, alles mag nog wijzigen). Dex ±445 soorten + Mew/Mewtwo/Zarude.
 - **Namen: `docs/concept/NAMEN.md` is de enige naamlijst** (137 soorten met frontsprite, met type en spritepad). Altijd die namen gebruiken (zie Vaste regels); "naam open" elders is verouderd.
+- **Locatienamen (gestart 23 dec):** `docs/concept/LOCATIENAMEN.md`. Startstad = **La Caltura**; zonder City/Town erachter (Jordi); alles werknamen; routes krijgen een naam zoals de bijnamen in Kalos (woord + Trail/Pass/Walk, niet alleen Spaans), zeven af en in de ROM; de no-go's zijn nog open; de rest heeft nog werktitels.
+- **Verhaal (23 dec):** metroidvania = één worden met de natuur, met Mamallpa; el presidente + evil corporatie (`VERHAAL.md`); Salt Cave met zoutpuzzel (`DUNGEONS.md`). Uitwerking open.
 - **Frontsprites: 137 af**, allemaal op het overzichtsvel `docs/concept/sprites/showcase/frontsprites_af.png` (`maak_vel.py` leest NAMEN.md; nieuwe soort = rij in NAMEN.md + vel opnieuw maken). Indeling (Jordi, 21 nov): New (lijnen op volgorde) → Evolutions of existing Pokémon → Regional forms / convergent → Legendaries. Per soort: `docs/concept/sprites/<map>/SPEC.md` (naam bovenaan) en `af/`.
 - **Rollen:** starters Palpaca → Llamauler → Cholucha (Fighting), Bandolingo → Coathief → Vigiloot (Dark), Nocticue → Moonkey → Curiqui (Psychic); regional birds Kiskiddo → Princadee → Sunperor; electric rodent Zapacha; early route bug Tillegs → Harvestilt; pseudo's Sputnot → Orbiwatch → Cosmodome (Steel/Cosmic) en Stellet → Supernyx → Singulord (Dragon/Cosmic); legendaries Kunturay, Pumakay, Yakuray (Realm Trio) + Mamallpa (opper), Regiaqua, Regicosmo.
 - **Gevechtsintro Mamallpa (22 dec):** r1 "prachtig"; r2 in de ROM (r3 afgekeurd, teruggezet) (de berg wordt Mamallpa; `B_TRANSITION_MAMALLPA`, 8 s op haar thema, `docs/concept/intros/mamallpa/r2/`). Werkwijze: `docs/lessen/INTROS.md` (onderaan).

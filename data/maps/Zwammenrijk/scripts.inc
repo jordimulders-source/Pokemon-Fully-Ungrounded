@@ -32,5 +32,5 @@ Zwammenrijk_Text_Npc3:
 
 Zwammenrijk_Text_Sign1:
 	.string "ZWAMMENRIJK\n"
-	.string "South: JUNGLE-AFDALING$"
+	.string "South: BAJADA PATH$"
 

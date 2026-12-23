@@ -88,7 +88,7 @@ Strandstad_Text_Npc7:
 
 Strandstad_Text_Sign1:
 	.string "STRANDSTAD\n"
-	.string "West: STRANDROUTE$"
+	.string "West: MAREA COAST$"
 
 Strandstad_Text_Sign2:
 	.string "STRANDSTAD\n"
@@ -96,5 +96,5 @@ Strandstad_Text_Sign2:
 
 Strandstad_Text_Sign3:
 	.string "STRANDSTAD\n"
-	.string "North: JUNGLE-AFDALING$"
+	.string "North: BAJADA PATH$"
 

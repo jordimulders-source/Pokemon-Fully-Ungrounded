@@ -92,6 +92,8 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 
 - **Zwarte dame versie 4 (23 dec, `v2_front_v4.jpg`), afgekeurd.** Jordi: "Ik ben geen fan van haar hoofd. Plus ik had voor het kapsel iets anders in gedachten. Wat meer een knot die lager zit, achter onderkant hoofd/nek en iets lichtere haarkleur. Echt wat meer Braziliaans/Colombiaanse look als ik dat goed zeg. De blik mag naar ons en nu ziet ze er te simplistisch uit in vergelijking met de anderen. De kleding is ook net teveel een onesie". Alle versies: `vel_zwarte_dame.png`; nieuwe prompt `PROMPTS_R7.md` (keuzes van Claude: crème rok met blad, open blazer met blote buik, bruine tas, geen handschoenen).
 
+- **Zwarte dame versie 5 (23 dec, `v2_front_v5.jpg`), afgekeurd.** Jordi: "Ik vraag me of die technisch klopt. Ben toch ook niet helemaal fan van de stijl, ze valt uit de toon, huid iets te licht, beetje gekke secretaresse outfit. Laten we de outfit overboord gooien en voor iets meer stylish sportief travel wear gaan". Controle: raster goed, maar ±34 kleuren, ogen ongelijk breed (2 en 3 px), lippen vallen weg, bruine in plaats van zwarte omlijning. Nieuwe prompt `PROMPTS_R8.md`; kleuren (geel/paars), kledingstukken en houding zijn invulling van Claude.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

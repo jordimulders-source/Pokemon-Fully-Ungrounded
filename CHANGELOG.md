@@ -8593,3 +8593,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1889] - Protagonisten: Latina definitief
 - Lichte jeans, cognac schoenen, blik naar rechts.
+
+### [v.0.0.1890] - Protagonisten: zwarte dame, sportieve outfit
+- Versie 5 omgezet en afgekeurd; nieuwe prompt met sportieve reiskleding, donkerdere huid en de stijl van M3 (`r3/PROMPTS_R8.md`).

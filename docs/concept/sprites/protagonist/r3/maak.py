@@ -12,43 +12,59 @@ for e,n in(('brendan','man'),('may','vrouw')):
     blad(f'graphics/trainers/front_pics/{e}.png',(64,64),[(0,0)],16,'bijlage_front_'+n)
     blad(f'graphics/trainers/back_pics/{e}.png',(64,64),[(0,64*i) for i in range(4)],10,'bijlage_rug_'+n)
     blad(f'graphics/object_events/pics/people/{e}/walking.png',(16,32),[(16*i,0) for i in range(3)],24,'bijlage_ow_'+n)
-F='''The attached image shows an official player character sprite from Pokémon Emerald (Game Boy Advance) in a grey box of exactly 64×64 pixels, enlarged 16 times. Use it ONLY for the GRAPHICS: figure size, pixel size, body proportions, face, outline, shading. Do not copy anything about that person's hair or clothes.
+blad('docs/concept/sprites/nazca_astronaut/sprite_r17/astro_a_L1.png',(64,64),[(0,0)],16,'bijlage_alien')
+KOP="""{bijlage} shows an official player character sprite from Pokémon Emerald (Game Boy Advance) in a grey box of exactly 64×64 pixels, enlarged 16 times. Use it ONLY for the GRAPHICS: figure size, pixel size, body proportions, face, outline, shading. Do not copy anything about that person's hair, clothes or pose.
 
-Draw a NEW playable hero in the same kind of box: the same 64×64 grid, the same pixel size, feet at the same height, the same figure height (about 55 pixels). Three-quarter front view, relaxed but lively standing pose, one hand holding a Poké Ball at chest height.
+Draw a NEW playable hero in the same kind of box: the same 64×64 grid, the same pixel size, feet at the same height, the same figure height (about 55 pixels), everything inside the box. Three-quarter front view, full body.
+"""
+STAART="""
+GRAPHICS: {gezicht}. At most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing. Bright, clear colors like the attachment. Every pixel is a clear square as large as in the attachment. Simplify small details so they stay readable at this size. White background, no ground, no shadow, no text, no logos.
 
+AVOID: a bigger or taller figure, finer pixels, {mijd}, anything that resembles an existing game or anime character."""
+F=KOP.format(bijlage='The attached image')+"""
 THE HERO: {wie}
-1. HAIR: {haar}
-2. TOP: {top}
-3. BOTTOM: {onder}
-4. SHOES AND BAG: {rest}
-{extra}
-STYLE: playful, slightly exaggerated Pokémon fashion that a traveller could really wear: one big eye-catching shape, the rest simple. A main character, not a gym leader: no costume, no props, no logos. Bright, clear colors like the attachment.
+{punten}
+POSE: {pose}
 
-GRAPHICS: face with eyes, eyebrow and mouth as clear as in the attachment. At most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing. Every pixel is a clear square as large as in the attachment. White background, no ground, no shadow, no text.
-
-AVOID: a bigger or taller figure, finer pixels, a child or teenager, small patterns, anything that resembles an existing game or anime character.'''
-ZELF='an adult {} of about thirty from a big modern city who has just quit an office job and is travelling for the first time.'
-P=[('M1','man','De Kraag',ZELF.format('man')+' White, light skin, blue eyes, tall and lanky, a slightly overconfident grin.','thick blond hair, short at the sides, blown up and back into one big wave.','a short cobalt blue jacket with a gigantic upturned yellow collar that reaches past his ears, sleeves pushed up, plain white shirt underneath.','wide yellow knee-length shorts over tight navy leggings.','white high-top sneakers with thick blue soles; a small navy sling bag on his back.'),
-('M2','man','De Tuinbroek',ZELF.format('man')+' Black, Afro-South American, dark brown skin, brown eyes, broad and strong, a warm smile.','long black dreadlocks tied up high on top of the head, falling out to all sides like a fountain.','a purple long-sleeved shirt with one broad white stripe across the chest.','very baggy bright orange dungarees with one shoulder strap hanging loose and thick rolled-up cuffs at the ankles.','purple sneakers with white soles; a round orange backpack.'),
-('M3','man','De Sjerp',ZELF.format('man')+' Mestizo, warm medium-brown skin, dark brown eyes, short and compact, thin moustache, one raised eyebrow.','glossy black, chin-length, the upper half tied in a small knot, loose strands beside the face.','a short teal track jacket, zipped to the chin, with one wide white diagonal band.','white trousers that are narrow at the knee and very wide at the bottom, with a long coral red scarf knotted around the waist whose two ends swing out behind him.','coral red sneakers; a flat teal backpack.'),
-('M4','man','De Jaspanden',ZELF.format('man')+' White, light skin, green eyes, slim, a little stubble and a sleepy half smile.','a big messy mop of brown curls that almost covers one eye.','a long open leaf green coat without a collar, split at the back into two broad pointed tails that swing outward, over a thick cream turtleneck sweater.','loose rust red trousers that end above the ankle, cream socks visible.','brown low boots; a cream roll-top backpack.'),
-('V1','vrouw','De Ballonmouw',ZELF.format('woman')+' White, light skin, blue eyes, athletic, a determined grin.','golden blond, one very thick long braid that swings out to one side, short fringe.','a very short hot pink jacket with enormous round balloon sleeves, tight at the wrists, over a long white shirt that hangs out in two points.','tight navy trousers with one broad pink stripe down the side.','chunky white ankle boots with pink soles; a small navy backpack.'),
-('V2','vrouw','De Jumpsuit',ZELF.format('woman')+' Black, Afro-South American, dark brown skin, brown eyes, tall, a big open laugh.','black, two large round afro puffs high on the head.','a sunny yellow sleeveless jumpsuit with a wide pointed collar.','the same yellow jumpsuit, with extremely wide legs like two bells; a sky blue sweater tied around the hips by its sleeves.','sky blue platform sneakers; a sky blue bag across the back.'),
-('V3','vrouw','De Scheve Jas',ZELF.format('woman')+' Mestiza, warm medium-brown skin, dark brown eyes, medium height, a cool sideways look.','jet black, perfectly straight, down to the waist, with a blunt fringe.','a bright red coat with a big hood hanging down, cut diagonally: on one side it ends at the waist, on the other side it reaches the knee in one sharp point.','wide white shorts over black tights.','black sneakers with thick red soles; a white box-shaped backpack.'),
-('V4','vrouw','De Trui',ZELF.format('woman')+' White, light skin with freckles, green eyes, short and sturdy, a curious expression with raised eyebrows.','chestnut brown, a short wavy bob that stands out wide on both sides, tucked behind one ear.','a gigantic lilac knitted sweater that slides off one shoulder over a mint green top, sleeves so long that they bunch up at the wrists.','a short mint green pleated skirt over dark purple leggings.','big brown hiking boots with mint green laces; a mint green backpack.')]
-def prompt(p):
-    extra='' if len(p)<9 else p[8]
-    return F.format(wie=p[3],haar=p[4],top=p[5],onder=p[6],rest=p[7],extra=extra)
-AL=('A','man','De Bezoeker',None)
-alien=F.replace('THE HERO: {wie}\n1. HAIR: {haar}\n2. TOP: {top}\n3. BOTTOM: {onder}\n4. SHOES AND BAG: {rest}\n{extra}','''THE HERO: a small alien who is convinced that nobody notices he is not human. He pretends to be an ordinary office worker on holiday. Friendly, polite, slightly nervous.
-1. HEAD: large, smooth and round like a ball, pale lilac skin, no hair, no ears, no nose, on a very thin neck. Two enormous perfectly round dark eyes with one white highlight each, wide apart, and a tiny straight polite mouth.
-2. TOP: a mustard yellow office suit jacket that is far too big: shoulders much wider than his body, sleeves that hang past his hands. White shirt, a turquoise tie worn on his back instead of his chest, so in front you only see the loop around the neck. A small white visitor badge without text.
-3. BOTTOM: mustard yellow suit trousers, far too long, bunched up over the shoes.
-4. HANDS AND SHOES: one lilac hand with three round fingertips pokes out of a sleeve and holds the Poké Ball; brown shoes, worn on the wrong feet.
-''').replace('that a traveller could really wear: one big eye-catching shape, the rest simple','with one joke: a suit that does not fit').replace(' a child or teenager,',' a grey alien with almond-shaped eyes, antennae, a space suit,')
+STYLE: Pokémon anime fashion: stylish, confident and a little exaggerated, but clothes a traveller could really wear. A main character, not a gym leader, not a costume.
+"""+STAART.format(gezicht='face with eyes, eyebrow and mouth as clear as in the attachment',mijd='a child or teenager, small busy patterns')
+# mannen: ideeen van Jordi (22 dec), kleuren van Claude; vrouwen: Claude
+P=[('M1','man','Voetbalshirt','an adult man of about thirty, white, light skin, blond hair, blue eyes, a cheerful grin.',
+ ['HEAD: an orange baseball cap worn backwards, with a tuft of blond hair sticking out at the front.','TOP: a long light grey sweater with a hood, and over it a football shirt in loud colors: turquoise with broad orange vertical stripes, a made-up design. The hood hangs out over the shirt at the back, the grey sleeves and the grey hem stick out from under it.','BOTTOM: loose black shorts to the knee, bare lower legs, white socks.','SHOES AND BAG: big white sneakers with loose, dangling orange laces; a navy backpack hanging from only one shoulder.'],
+ 'standing loosely, one hand on the strap of the backpack, the other hand holding a Poké Ball at chest height.'),
+('M2','man','Cowboyhoed','an adult mestizo man of about thirty, warm medium-brown skin, dark brown eyes, black hair.',
+ ['HEAD: a fashionable cream cowboy hat with a wide curved brim, black hair of medium length down to the jaw.','TOP: an oversized, clearly impractical purple knitted sweater with frayed edges: loose threads hanging from the hem and the sleeves.','BOTTOM: light blue ripped jeans with open tears at the knees.','SHOES AND BAG: simple flip-flops on bare feet; a yellow gym bag hanging from one shoulder.'],
+ 'very self-assured: chin up, weight on one leg, a confident half smile, one thumb in his pocket, the other hand holding a Poké Ball.'),
+('M3','man','Trenchcoat','an adult Black man of about thirty, Afro-South American, dark brown skin, brown eyes, short black hair.',
+ ['HEAD: a mustard yellow beanie that sits only halfway on his head, so that a strip of his short black hair is visible at the front.','TOP: an elegant long camel trench coat, open, with a wide collar and a hanging belt, over a white shirt and a wine red sweater vest.','BOTTOM: neat navy trousers, slightly cropped at the ankle.','SHOES AND BAG: clean brown leather shoes; a slim brown business bag carried by its handle in one hand.'],
+ 'very self-assured: he has just casually tossed a Poké Ball into the air with one hand; the ball floats just above his open palm at shoulder height. The other hand holds the bag. The coat swings a little.'),
+('M4','man','Hawaiiblouse','an adult white man of about thirty, light skin, brown hair, green eyes, a big relaxed holiday smile. An over-the-top summer outfit.',
+ ['HEAD: a white bucket hat, brown hair sticking out under it.','TOP: a bright coral red Hawaiian shirt with a few large, simple cream flowers and short wide sleeves, with one button too many open, so that a bit of his chest is visible.','BOTTOM: loose sand-colored linen trousers, rolled up at the ankle.','SHOES AND BAG: brown sandals on bare feet; a mint green tote bag hanging from one shoulder.'],
+ 'leaning back a little, one hand on the tote bag, the other hand holding a Poké Ball up beside his shoulder.'),
+('V1','vrouw','Roze pak','an adult white woman of about thirty, light skin, blond hair, blue eyes, a sharp confident smile. Style: modern tailoring.',
+ ['HEAD: sleek blond hair in a very high, long ponytail, dark sunglasses pushed up on her head.','TOP: a hot pink suit jacket, oversized, with strong square shoulders and the sleeves pushed up, worn open over a short white top.','BOTTOM: matching hot pink suit trousers, high waist, extremely wide straight legs.','SHOES AND BAG: chunky white sneakers; a small round navy bag on a strap across her body.'],
+ 'one hand in her trouser pocket, the other hand holding a Poké Ball at chest height, the ponytail swinging.'),
+('V2','vrouw','Seventies','an adult Black woman of about thirty, Afro-South American, dark brown skin, brown eyes, a wide open laugh. Style: glamorous seventies.',
+ ['HEAD: one very large, perfectly round black afro, big golden hoop earrings.','TOP: a sunny yellow blouse with a large pointed collar and wide trumpet sleeves, knotted at the waist.','BOTTOM: tight high-waisted orange trousers that flare out into huge bells below the knee.','SHOES AND BAG: brown platform shoes; a brown shoulder bag with a long fringe.'],
+ 'hip to one side, one hand on her hip, the other arm raised with a Poké Ball next to her head.'),
+('V3','vrouw','Motorjack','an adult mestiza woman of about thirty, warm medium-brown skin, dark brown eyes, black hair, a cool half smile. Style: rock and motorcycle fashion.',
+ ['HEAD: long wavy black hair swept entirely over to one side, the other side of the head shaved very short, a silver earring.','TOP: a short bright red leather motorcycle jacket with one white band across each upper arm and a high collar, open over a black top.','BOTTOM: high-waisted black trousers with a silver belt buckle.','SHOES AND BAG: heavy black boots with thick white soles; a small black backpack.'],
+ 'legs apart, one hand holding the collar of the jacket, the other hand holding a Poké Ball low beside her hip.'),
+('V4','vrouw','Cape en baret','an adult white woman of about thirty, light skin with freckles, wavy chestnut brown hair, green eyes, a curious smile. Style: classic and elegant.',
+ ['HEAD: a dark green beret worn at an angle, wavy chestnut brown hair to the shoulders.','TOP: a short, wide emerald green cape coat to the hips with two golden buttons, over a cream turtleneck sweater.','BOTTOM: a short brown pleated skirt over thick cream tights.','SHOES AND BAG: high dark brown lace-up boots to just below the knee; a brown leather satchel on a long strap.'],
+ 'one foot slightly forward, one hand on the strap of the satchel, the other hand coming out from under the cape with a Poké Ball.')]
+def prompt(p): return F.format(wie=p[3],punten='\n'.join(f'{i+1}. {t}' for i,t in enumerate(p[4])),pose=p[5])
+alien="""Two images are attached. IMAGE 1 is my own alien creature, inspired by the Nazca drawing of the astronaut. """+KOP.format(bijlage='IMAGE 2')+"""
+THE HERO: the alien from IMAGE 1, redesigned as a Pokémon TRAINER. It does not have to be an exact copy, but it must be recognizable at once.
+KEEP: the large, round, glossy black head without mouth, nose or ears; the two big round eyes, a white ring with a blue iris and a small white light; the cream-colored skin; the blue-red-blue bands around wrists and ankles; the red chest with a golden woven mask pattern; the blue thighs with a white stepped zigzag. The colored patterns are drawings on the skin of the alien, not clothes.
+CHANGE:
+1. BODY: the solid proportions and natural pose of the player character in image 2: real shoulders, bent elbows and knees, hands with fingers, feet flat on the ground. The head stays larger than a human head, but the whole figure is still about 55 pixels tall.
+2. TRAINER GEAR: a short red woven travel cape over one shoulder with a golden edge, and a small cream shoulder bag. Nothing else.
+POSE: one hand raised in a friendly greeting, as in image 1, the other hand holding a Poké Ball at chest height.
+"""+STAART.format(gezicht='the eyes as clear and lively as in image 1',mijd='a stiff symmetrical pose, straight tube arms and legs, a space suit, antennae, a human face').replace('the attachment','image 2')
 RUG='''The newly attached image shows the official back sprites of a player character from Pokémon Emerald in four grey boxes of exactly 64×64 pixels, enlarged 10 times: one person seen diagonally from behind, in four frames of throwing a Poké Ball.
 
-Redraw this image so that it shows the hero you just designed. Keep the layout exactly: the same four boxes, the same pixel size, the same four poses, the same size and position of head, body and arms in every box, cut off at the bottom of the box in the same way. Replace only the hair, the skin, the clothes and the bag. It is the same person in all four boxes, with exactly the same colors as in your front sprite.
+Redraw this image so that it shows the hero you just designed. Keep the layout exactly: the same four boxes, the same pixel size, the same four poses, the same size and position of head, body and arms in every box, cut off at the bottom of the box in the same way. Replace only the hair, the skin, the clothes and the bag. It is the same person in all four boxes, with exactly the same colors as in your front sprite. A bag on the back or over one shoulder stays visible; a bag carried in the hand is left out.
 
 GRAPHICS: exactly those of the attachment. At most 15 flat colors, dark outline, no gradients, no anti-aliasing, every pixel a clear square. White background, no shadow, no text.
 
@@ -60,7 +76,7 @@ Redraw this image so that it shows the hero you just designed. Keep the layout e
 Simplify: every item of clothing is only a few pixels. Keep only the hair shape, the one big eye-catching shape of the outfit and the main colors. At most 15 flat colors, the same colors as your front sprite, no gradients, no anti-aliasing, every pixel a clear square. White background, no shadow, no text.
 
 AVOID: a taller or bigger figure, longer legs, finer pixels, anything crossing the edge of a box, copying the hair or clothes of the person in the attachment.'''
-o='# Gemini-prompts protagonisten, ronde 3 (22 dec)\nPer personage een nieuw gesprek: front, dan (als de front goed is) rug en overworld in hetzelfde gesprek. Bijlagen: `r3/bijlage_front_man|vrouw.png`, `bijlage_rug_*`, `bijlage_ow_*`. De Bezoeker gebruikt `man`. Gemaakt door `r3/maak.py`.\n'
+o='# Gemini-prompts protagonisten, ronde 3 (22 dec)\nPer personage een nieuw gesprek: front, dan (als de front goed is) rug en overworld in hetzelfde gesprek. Bijlagen: `r3/bijlage_front_man|vrouw.png`, `bijlage_rug_*`, `bijlage_ow_*`. De alien: `bijlage_alien.png` plus `bijlage_front_man.png`, daarna `man`. Gemaakt door `r3/maak.py`.\n'
 for p in P: o+=f'\n## {p[0]} {p[2]}\n```\n{prompt(p)}\n```\n'
-o+=f'\n## Alien: De Bezoeker\n```\n{alien}\n```\n\n## Rug (voor allemaal)\n```\n{RUG}\n```\n\n## Overworld (voor allemaal)\n```\n{OW}\n```\n'
+o+=f'\n## Alien\n```\n{alien}\n```\n\n## Rug (voor allemaal)\n```\n{RUG}\n```\n\n## Overworld (voor allemaal)\n```\n{OW}\n```\n'
 open(D+'PROMPTS.md','w').write(o)

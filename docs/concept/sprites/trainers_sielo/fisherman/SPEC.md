@@ -20,4 +20,5 @@ Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus he
 
 ## Gekozen idee (Jordi, 23 dec)
 "Die Braziliaanse visser is prima. En dan een soort makeshift hengel van riet met een lijn eraan, met een pokeball eraan, die heeft die over zijn schouder heen, big smile, blouse aan, geen shirt, wel laarzen zodat die het water in kan"
-Ingevuld door Claude (mag Jordi wijzigen): strohoed en kleuren van het r1-model blijven, broek in de laarzen, donkergroene rubberlaarzen, vrije hand in de zij.
+Ingevuld door Claude (mag Jordi wijzigen): strohoed, oranje blouse en blauwe broek, broek in de laarzen, donkergroene rubberlaarzen, vrije hand in de zij.
+Het r1-model is een geschrapt ontwerp (Jordi: "Alleen de emerald visser is genoeg [...] Dat is een geschrapt ontwerp"): niet als bijlage gebruiken.

@@ -8678,3 +8678,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1916] - Protagonisten: ruggen van de vrouwen, ronde 2
 - Jordi maakte de vier vrouwen opnieuw in Gemini ("voor vergelijkingsmateriaal"); alle vier omgezet naar 4 × 64×64, max. 15 kleuren, en naast ronde 1 gezet: `docs/concept/sprites/protagonist/rug/vel_dames_r2.png`. Jordi kiest per vrouw. Nog niet in de ROM.
+
+### [v.0.0.1917] - Protagonisten: ruggen vlechten en baret af, blond en sombrero hersteld
+- Jordi koos ronde 2 voor de vrouw met vlechten en de vrouw met de baret: `af/v3_rug.png`, `af/v4_rug.png`.
+- Blonde vrouw (ronde 2): hoofd van opzij in alle vier de vakken, roze lok langs het oor, roze lijn door de stip in de knot naar voor en achter; dun (2A) en dik (2B).
+- Man met de sombrero: riem in het worpvak over de andere schouder, zodat de tas niet meer van kant verandert. Overzicht: `rug/vel_ruggen_r3.png`. Nog niet in de ROM.

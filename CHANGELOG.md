@@ -8783,3 +8783,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1945] - Protagonisten: overworlds sombrero en gele muts af
 - Gele muts met loopframes goedgekeurd door Jordi (`docs/concept/sprites/protagonist/af/m3_overworld.png`).
 - Sombrero: ook de laatste pas opzij hersteld (zwart gat en losse turquoise pixels weg), `af/m2_overworld.png` bijgewerkt, vergelijking `ow/sombrero_voet2.png`. Nog niet in de ROM.
+
+### [v.0.0.1946] - Kabouter: frontprompt ronde 2, met knapzak
+- Jordi: "Nee we maken een nieuwe sprite, met een knapzak ook. De ruin maniac is geen goed model, doe een andere". Nieuwe prompt met Wattson als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).

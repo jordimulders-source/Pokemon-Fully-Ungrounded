@@ -8516,5 +8516,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over song 650 (`MUS_FU_VS_TRIO_P`): "perfect!". De gevechtsintro's van Kunturay, Pumakay en Yakuray en de jukebox gebruiken hem nu; beeld van de intro's ongewijzigd, opnames in `docs/concept/intros/<naam>/r4/`.
 - `GetBattleBGM`: ook gevechten met het Realm Trio of Mamallpa zonder intro krijgen hun eigen thema (was de Kanto-legendarymuziek).
 
-### [v.0.0.1869] - Opening: Grand Finale op Orbiwatch (23 dec)
+### [v.0.0.1869] - Logo La Banda: vorm gekozen
+- Jordi koos nr. 2 (frontaal, zwarte kop): "Boven middelste is goed maar coathief hoort niet zo boos te kijken en mist de witte vlekken om de ogen heen". Vel in `docs/concept/logos/la_banda/r2/`, prompt voor ogen en vlekken in `PROMPTS.md`.
+
+### [v.0.0.1870] - Opening: Grand Finale op Orbiwatch (23 dec)
 - In de battle shot van Pyrowyrm is Orbiwatch het doelwit in plaats van Cosmodome (Jordi). Video `opening_r6.mp4` opnieuw opgenomen en langer: loopt door op het titelscherm met de berg en daarna het hoofdmenu. `titelvideo.py` kan nu ook een save laden en op Start drukken.

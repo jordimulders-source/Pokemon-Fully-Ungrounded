@@ -1,7 +1,25 @@
 # Logo La Banda: prompts voor Gemini (22 dec)
-**Geldig: ronde 2 (hieronder).** Jordi over ronde 1: "ik vind dit geen goede pokemon logos, dit lijkt niet op een team aqua/magma/rocket/skull/plasma/neo-plasma logo, iets te overdesigned, meer gta". Kleuren: "zwart wit rood zou ik zeggen". Claude tekent niet zelf, alleen een prompt (Jordi: "nee prompt maar gewoon").
+**Geldig: ronde 3 (hieronder).** Jordi over ronde 1: "ik vind dit geen goede pokemon logos, dit lijkt niet op een team aqua/magma/rocket/skull/plasma/neo-plasma logo, iets te overdesigned, meer gta". Kleuren: "zwart wit rood zou ik zeggen". Claude tekent niet zelf, alleen een prompt (Jordi: "nee prompt maar gewoon").
 Opgemeten uit de Aqua- en Magma-logo's in de game: symmetrisch, 1 of 2 kleuren, dikke vormen, de beginletter is het beest.
 Bijlage: `bijlage_coathief.png`. Drie keer frontaal en drie keer van opzij (Jordi: "even nadenken of frontaal of zijkant werkt, misschien allebei proberen").
+
+## Ronde 3: ogen en vlekken (in hetzelfde Gemini-gesprek)
+Jordi over het vel van ronde 2 (`r2/gemini_r2.png`): "Boven middelste is goed maar coathief hoort niet zo boos te kijken en mist de witte vlekken om de ogen heen". De vorm van nr. 2 ligt dus vast.
+```
+Take emblem 2 from the sheet (top row, middle). The black head shape is final: keep the outline, the ears, the snout and the proportions exactly the same. Only change the eyes and add the white markings around them.
+
+Eyes: the creature must not look angry. Remove the slanted angry eyes. Give it calm, open, alert red eyes, as in the attached sprite of the creature. No slanted brow line, no frown, no pupils.
+
+White markings: add flat white patches around each eye, placed as in the attached sprite: one above the eye, one below the eye, and one small separate spot beside the eye on the outer side of the face. Mirror them on both sides. Black must stay visible between the patches and the eye.
+
+Make one sheet with 4 versions in a 2 x 2 grid on a plain light grey background. The head is identical in all four, only the eyes and patches differ:
+1. Round red eyes, small white patches.
+2. Round red eyes, large bold white patches.
+3. Almond-shaped red eyes, level and relaxed, small white patches.
+4. Half-closed red eyes with a flat horizontal upper edge, cool and unbothered, large bold white patches.
+
+Keep the same simplicity: only flat black, white and red, thick simple shapes, perfectly symmetrical, readable at 32 x 32 pixels. No outlines, no shading, no text.
+```
 
 ## Ronde 2, prompt
 ```

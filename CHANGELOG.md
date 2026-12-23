@@ -8511,3 +8511,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1867] - Protagonisten ronde 3 naar de ideeën van Jordi
 - Vier mannen van Jordi, vier vrouwen in diverse stijlen, en de geschrapte Nazca-astronaut (counterpart van Sigilyph) als geheime alien-trainer. Prompts en bijlagen in `docs/concept/sprites/protagonist/r3/`.
+
+### [v.0.0.1868] - Realm Trio-thema: goedgekeurd, in de gevechtsintro's en de jukebox (23 dec)
+- Jordi over song 650 (`MUS_FU_VS_TRIO_P`): "perfect!". De gevechtsintro's van Kunturay, Pumakay en Yakuray en de jukebox gebruiken hem nu; beeld van de intro's ongewijzigd, opnames in `docs/concept/intros/<naam>/r4/`.
+- `GetBattleBGM`: ook gevechten met het Realm Trio of Mamallpa zonder intro krijgen hun eigen thema (was de Kanto-legendarymuziek).

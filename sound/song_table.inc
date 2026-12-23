@@ -625,11 +625,11 @@ gSongTable::
 	song mus_fu_dembow, MUSIC_PLAYER_BGM, 0 @ 616
 	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
-	song mus_fu_vs_mamallpa_sikuri_eind, MUSIC_PLAYER_BGM, 0 @ 619
-	song mus_fu_vs_mamallpa_koper_b, MUSIC_PLAYER_BGM, 0 @ 620
-	song mus_fu_vs_mamallpa_koper_eind, MUSIC_PLAYER_BGM, 0 @ 621
-	song mus_fu_vs_mamallpa_quena_b, MUSIC_PLAYER_BGM, 0 @ 622
-	song mus_fu_vs_mamallpa_quena_eind, MUSIC_PLAYER_BGM, 0 @ 623
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 619 (vrij)
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 620 (vrij)
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 621 (vrij)
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 622 (vrij)
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 623 (vrij)
 	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 624
 	song mus_fu_vs_trainer_b, MUSIC_PLAYER_BGM, 0 @ 625
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 626 (vrij)

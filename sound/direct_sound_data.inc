@@ -10061,11 +10061,3 @@ DirectSoundWaveData_fu_dembow_timb_lo::
 	.align 2
 DirectSoundWaveData_fu_dembow_oud::
 	.incbin "sound/direct_sound_samples/fu/fu_dembow_oud.bin"
-
-	.align 2
-DirectSoundWaveData_fu_adem_67::
-	.incbin "sound/direct_sound_samples/fu/fu_adem_67.bin"
-
-	.align 2
-DirectSoundWaveData_fu_adem_79::
-	.incbin "sound/direct_sound_samples/fu/fu_adem_79.bin"

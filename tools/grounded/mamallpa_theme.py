@@ -726,6 +726,13 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
                 d = rnd.randint(0, 1)
                 ev[0] += d
                 ev[1] += d
+    if v10 == 14:                                            # v20: rustige hymne om en om over de maatstreep heen (anders kapt detach
+        van, tot = (X + 8) * 192, (X + 12) * 192             # de laatste noot van de maat af: 0,2 s stilte); na de afwijkingen, zodat de rest gelijk blijft
+        nu = sorted((ev for fl in ('ira', 'arca') for ev in a.parts[fl] if van <= ev[0] < tot), key=lambda ev: ev[0])
+        for fl in ('ira', 'arca'):
+            a.parts[fl][:] = [ev for ev in a.parts[fl] if not van <= ev[0] < tot]
+        for i, ev in enumerate(nu):
+            a.parts['ira' if i % 2 == 0 else 'arca'].append(ev)
     order = ['ira', 'arca', 'bass', 'bombo', 'chaj'] + (['hoorn', 'str', 'strum'] if V4 else []) + ['chuli', 'koor', 'toyo'] + (['quena'] if 'quena' in has else []) + \
         (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ([] if V4 else ['strum']) + ['pluck']
     if v5:                                                   # bij het koor levert de gitaar in, niet de fluit of het koor
@@ -741,13 +748,8 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
 
 
 # v2 (18 dec): Jordi koos de sikuri-bezetting; koper en quena vervallen (v1-previews blijven in docs/concept/muziek)
-SONGS = [('sikuri', 'b', dict(v5=True)),                   # 618: v5
-         ('sikuri', 'b', dict(v5=True, v6=True, naam='vs_mamallpa_sikuri_eind'))]   # 619: v6 (proef A), was de afgevallen 'eind'
-SONGS[2:] = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, naam='vs_mamallpa_koper_b')),                      # 620: v7 proef B, langere opbouw
-             ('sikuri', 'b', dict(v5=True, v6=True, lang=True, breed=True, naam='vs_mamallpa_koper_eind'))]     # 621: v7 proef C, ook de brede top
-SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, naam='vs_mamallpa_quena_b')))           # 622: v8, B + de hele roep terug
-SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=12, naam='vs_mamallpa_koper_eind'))    # 621: v15: 8 maten panfluit (82), roep van 4 maten die versnelt, 4 maten ritme
-SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=14, naam='vs_mamallpa_quena_eind')))       # 623: v18: 8 maten panfluit (82), de hele hymne als tweede climax, het ritmestuk van 0:08, loop
+# 618: goedgekeurd door Jordi (v19, 23 dec). De andere v-/v10-waarden zijn afgevallen proefversies (docs/concept/MUZIEK.md).
+SONGS = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=14))]
 
 if __name__ == '__main__':
     for o, f, kw in SONGS:

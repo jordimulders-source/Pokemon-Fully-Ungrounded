@@ -8911,3 +8911,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1984] - Mamallpa v19 (proef): stilte na de tweede climax weg
 - Song 623: trom, bas en gitaar lopen door tot in het ritmestuk. Wacht op Jordi.
+
+### [v.0.0.1985] - Battle! Mamallpa definitief (v19)
+- Jordi: "hebbes". Song 618 is nu v19: nieuwe hymne met Jordi's eigen regels, eerste climax, panfluit alleen, de hele hymne als tweede climax, ritmestuk, lus op 1:54. Werkt meteen in het gevecht, haar gevechtsintro, de jukebox en de battle sim.
+- Proefversies (songs 619-623) en de ongebruikte fluitklank `fu_adem` uit de ROM; previews van v6-v9 weg.
+
+### [v.0.0.1986] - Battle! Mamallpa v20: laatste controle
+- Drie gaatjes van 0,2 seconde in de rustige hymne (1:33, 1:36, 1:39) gedicht: vier fluitnoten klinken nu door.

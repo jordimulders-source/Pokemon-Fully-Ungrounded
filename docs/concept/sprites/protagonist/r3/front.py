@@ -18,7 +18,7 @@ def label(m,acht=False):
     return l,k
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 C=15.05; X0=30.1; Y0=30.4
-LEEG={'v2':[(40,19),(25,28),(35,30),(37,28),(38,29),(38,28),(39,29),(39,30),(40,31)],'v3':[(34,35)],'alien':[(22,17)],'m3':[(24,32),(18,43)]}
+LEEG={'v2v2':[(27,22),(36,25),(38,31),(39,33)],'v3v2':[(39,32),(37,33),(38,35)],'v2':[(40,19),(25,28),(35,30),(37,28),(38,29),(38,28),(39,29),(39,30),(40,31)],'v3':[(34,35)],'alien':[(22,17)],'m3':[(24,32),(18,43)]}
 # vaste kleuren per materiaal (startwaarden; daarna de mediaan van de echte pixels)
 PAL={
 'm1':[(0,0,0),(44,44,44),(30,38,75),(125,85,80),(185,155,80),(250,112,55),(62,208,208),(25,135,150),(255,255,255),(200,208,218),(120,125,145),(253,215,195),(225,160,145),(240,222,130),(70,105,165)],
@@ -32,18 +32,21 @@ def lab(c):
     x=c@np.array([[.4124,.2126,.0193],[.3576,.7152,.1192],[.1805,.0722,.9505]])/[.9505,1,1.089]
     x=np.where(x>.008856,np.cbrt(x),7.787*x+16/116); return np.stack([116*x[...,1]-16,500*(x[...,0]-x[...,1]),200*(x[...,1]-x[...,2])],-1)
 def cel(n,v=1):
-    a=np.array(Image.open(D+f'{n}_front_v{v}.png').convert('RGB')).astype(float); o=np.zeros((64,64,3))
+    f=D+f'{n}_front_v{v}'; f+='.png' if os.path.exists(f+'.png') else '.jpg'
+    a=np.array(Image.open(f).convert('RGB')).astype(float); o=np.zeros((64,64,3)); k=a.shape[0]/1024
+    r=lambda q:int(round(q*k))
     for y in range(64):
         for x in range(64):
-            b=a[int(Y0+y*C+4):int(Y0+y*C+12),int(X0+x*C+4):int(X0+x*C+12)].reshape(-1,3); o[y,x]=np.median(b,0)
+            o[y,x]=np.median(a[r(Y0+y*C+4):r(Y0+y*C+12),r(X0+x*C+4):r(X0+x*C+12)].reshape(-1,3),0)
     return o
 def zet(n,v=1):
-    o=cel(n,v); o[[0,-1]]=253; o[:,[0,-1]]=253
+    o=cel(n,v)
+    if v==1: o[[0,-1]]=253; o[:,[0,-1]]=253
     wit=o.min(2)>243; l,k=label(wit); bg=l==l[0,0]
     for i in range(1,k+1):
         ys,xs=np.where(l==i)
         if i!=l[0,0] and len(ys)>1: print(n,'wit vlak',len(ys),'bij',(xs[0],ys[0]))
-    for x,y in LEEG.get(n,[]): bg|=(l==l[y,x])&wit
+    for x,y in LEEG.get(n if v==1 else f'{n}v{v}',[]): bg|=(l==l[y,x])&wit
     f=o[~bg]
     # samenvoegen in Lab (Ward, gewicht = wortel van het aantal pixels): kleine maar aparte kleuren (haar, ogen) blijven
     p=lab(f); g=[[i] for i in range(len(p))]
@@ -53,7 +56,7 @@ def zet(n,v=1):
         w=n0**.5; d=((m[:,None]-m)**2).sum(2)*(w[:,None]*w/(w[:,None]+w)); np.fill_diagonal(d,1e9); i,j=np.unravel_index(d.argmin(),d.shape)
         g[i]+=g[j]; n0[i]+=n0[j]; m[i]=p[g[i]].mean(0); del g[j]; n0=np.delete(n0,j); m=np.delete(m,j,0)
     c=np.array([np.median(f[i],0) for i in g]); pal=np.clip(np.round(c/255*31),0,31)*255//31
-    if n in PAL:
+    if v==1 and n in PAL:
         pal=np.array(PAL[n],float)
         for _ in range(3):
             t=((p[:,None]-lab(pal))**2).sum(2).argmin(1); pal=np.array([np.median(f[t==i],0) if (t==i).any() else pal[i] for i in range(15)])
@@ -65,4 +68,4 @@ def zet(n,v=1):
     ys,xs=np.where(~bg); print(n,'x',xs.min(),xs.max(),'y',ys.min(),ys.max(),'kleurfout gem',round(err.mean(),1),'max',int(err.max()),'losse delen',label(~bg,True)[1])
     return im,bg
 if __name__=='__main__':
-    for n in sys.argv[1:]: zet(n)
+    for n in sys.argv[1:]: zet(*((n.split(':')[0],int(n.split(':')[1])) if ':' in n else (n,)))

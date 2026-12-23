@@ -76,6 +76,11 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 - Jordi: "Beschrijf de poses ook, zodat ze niet hetzelfde zijn": elke prompt heeft een eigen POSE-regel.
 - Van Claude (mag weg): alle kleuren, de soort tas, handschoenen/kniebrace/riem van M1, sombrero vueltiao en mochila van M2, schelpenketting en stoppels van M4. "Bont puffer" gelezen als nepbont. Prompts: `r3/PROMPTS_R4.md`.
 
+### Ronde 4: oordeel en ronde 5 (23 dec)
+- Jordi: "Het zijn echt precies dezelfde poses. Vgm heeft de cowboy teveel detail. De latina heeft alleen een bontkraag, maar de hele jas moest van een soort nepbacht zijn. Ben geen fan van de schelpenketting, de zwarte vrouw is net iets te zakelijk, net niet genoeg pokemon trainer protag"; en "Ik vroeg nog om dat niet te doen" (over de poses).
+- Fout van Claude: de prompt vroeg de houding van de Emerald-bijlage te behouden. Ronde 5 (`r3/PROMPTS_R5.md`): alleen het eigen beeld als bijlage, nieuw bedachte houding per personage. Beelden ronde 4: `r3/*_front_v2.jpg`, vel `r3/vel_front_r4.png`.
+- Cowboy r4: getekend met halve pixels (dubbel zo fijn raster), daardoor onbruikbaar op 64×64.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

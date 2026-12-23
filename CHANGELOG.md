@@ -8569,3 +8569,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Let op toonhoogten en verander het nummer verder niet, op misschien het tempo na". Elke noot van het thema is gelijk aan het origineel (plek, lengte, toonhoogte; het script controleert dat); alleen instrumenten, slagwerk en tempo wisselen (huayno 93%, samba 112%, cumbia 76%).
 - Alle gebruikte instrumenten in de emulator nagemeten op zuiverheid (binnen 14 cent). 0 wegvallende noten.
 - Het titelscherm speelt tot de keuze weer het originele thema; de drie versies staan in de jukebox.
+
+### [v.0.0.1883] - Protagonisten ronde 5: eigen poses
+- Zes fronts van ronde 4 omgezet (`vel_front_r4.png`); poses waren kopieën van Emerald. Nieuwe prompts met eigen houdingen en de correcties van Jordi (`r3/PROMPTS_R5.md`).

@@ -1661,7 +1661,7 @@
     },
     {
       "id": "MAPSEC_STRANDSTAD",
-      "name": "STRANDSTAD"
+      "name": "RIO DE SAUDADE"
     },
     {
       "id": "MAPSEC_FORTREE_JUNGLE",
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "MAPSEC_RODE_LAGUNE",
-      "name": "RODE LAGUNE"
+      "name": "LOCRO LAGOON"
     },
     {
       "id": "MAPSEC_SNEEUWBERGEN",
@@ -1877,11 +1877,11 @@
     },
     {
       "id": "MAPSEC_ZEEROUTE",
-      "name": "ZEEROUTE"
+      "name": "AZUL STRAIT"
     },
     {
       "id": "MAPSEC_LAGUNEROUTE",
-      "name": "LAGUNEROUTE"
+      "name": "ROCOTO ROAD"
     }
   ]
 }

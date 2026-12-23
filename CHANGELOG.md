@@ -8822,3 +8822,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1956] - Protagonisten: rugzak, donkere hals
 - Jordi: "De nek moet nog donkerder? Dat is bij alle sprites?" Nagemeten: 149 van de 159 sprites in de game hebben een donkere rij onder de kin. De hals van de rugzak is nu ook donker, op A en B (`docs/concept/sprites/protagonist/ow/rugzak_nek_r6.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1957] - Rio de Saudade, Locro Lagoon, Rocoto Road en Azul Strait
+- Namen van Jordi in de game: Rio de Saudade (Strandstad), Locro Lagoon (Rode lagune), Rocoto Road (Laguneroute); Azul Strait (Zeeroute) goedgekeurd. Op de regiokaart, in de naambalk, op borden en in teksten.
+- Salt Cave: zout dat oplost en weer aangroeit is de puzzel. Hazards mogen ook natuurlijk zijn (rotsen, snelle rivier). Nieuwe ronde suggesties voor zeven routes (`LOCATIENAMEN.md`).

@@ -64,7 +64,7 @@ RodeLagune_Text_RufinoPost:
 	.string "I did, once.$"
 
 RodeLagune_Text_Sign1:
-	.string "RODE LAGUNE\p"
+	.string "LOCRO LAGOON\p"
 	.string "Please do not feed the FLAMIGO.\n"
 	.string "They will tell the others.$"
 

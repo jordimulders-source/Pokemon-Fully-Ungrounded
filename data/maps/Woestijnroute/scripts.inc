@@ -62,7 +62,7 @@ Woestijnroute_Text_ElenaPost:
 
 Woestijnroute_Text_Sign1:
 	.string "WOESTIJNROUTE\n"
-	.string "East: RODE LAGUNE$"
+	.string "East: LOCRO LAGOON$"
 
 Woestijnroute_Text_Sign2:
 	.string "WOESTIJNROUTE\n"

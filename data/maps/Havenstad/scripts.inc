@@ -99,7 +99,7 @@ Havenstad_Text_Npc7:
 
 Havenstad_Text_Geef:
 	.string "The sea south of here goes all the\n"
-	.string "way to STRANDSTAD. No bridge, no\l"
+	.string "way to RIO DE SAUDADE. No bridge, no\l"
 	.string "road.\p"
 	.string "I am too old for it. Take my gear.\n"
 	.string "It works, I think.$"
@@ -119,5 +119,5 @@ Havenstad_Text_Sign2:
 
 Havenstad_Text_Sign3:
 	.string "HAVENSTAD\n"
-	.string "South: ZEEROUTE$"
+	.string "South: AZUL STRAIT$"
 

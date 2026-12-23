@@ -40,4 +40,4 @@ Kandidaten (Claude):
 
 ## Salt Cave (zoutvlakte)
 - **Jordi (23 dec, letterlijk):** "ik wil een Salt Cave in de salt flats. Hier zit een puzzel in, nog uitwerken hoe maar heeft met zout te maken."
-- **Puzzelvoorstellen Claude (23 dec, open):** (1) **oplossen en aangroeien:** water oplaten lost zoutwanden op, droogleggen laat zout op de waterlijn aangroeien tot nieuwe vloer; (2) **zoutblokken duwen** in water, waar ze een paar stappen als brug dienen en dan oplossen; (3) **krakende korst:** vloer die één keer houdt, met een route die je moet plannen.
+- **Gekozen: voorstel 1** (Jordi, 23 dec: "Salt Cave prima idee"). Voorstellen Claude: (1) **oplossen en aangroeien:** water oplaten lost zoutwanden op, droogleggen laat zout op de waterlijn aangroeien tot nieuwe vloer; (2) **zoutblokken duwen** in water, waar ze een paar stappen als brug dienen en dan oplossen; (3) **krakende korst:** vloer die één keer houdt, met een route die je moet plannen.

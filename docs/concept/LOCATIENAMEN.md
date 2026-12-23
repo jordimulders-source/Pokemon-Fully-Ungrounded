@@ -5,6 +5,8 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | Naam | Werktitel | Woordgrap |
 |---|---|---|
 | **La Caltura** | Startstad (inspiratie La Paz) | *cultura* + *altura* (hoogte) |
+| **Rio de Saudade** (naam van Jordi) | Strandstad (gym 6, inspiratie Rio de Janeiro) | *saudade* = Portugees voor weemoed |
+| **Locro Lagoon** (naam van Jordi) | Rode lagune | *locro* = oranjerode stoofpot uit de Andes |
 
 - Jordi (23 dec) wilde bij de beginstad "een verwijzing naar de hoogte doen en laten starten met La", "wel pokemon stijl houden", met "woord grappen met alt of altura"; op La Caltura: "is wel vet ja".
 - **Zonder City/Town achter de naam** (Jordi, 23 dec): "Ik merk dat sinds gen 8 er geen city of town meer wordt gebruikt", "Maar alles daarvoor wel", "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben".
@@ -24,24 +26,37 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **Riel Road** | Spoorroute | *riel* = rails |
 | **Corriente Walk** | Rivierroute | *corriente* = stroming |
 | **Marea Coast** | Strandroute | *marea* = getij |
+| **Rocoto Road** (naam van Jordi) | Laguneroute | *rocoto* = scherpe rode peper uit de Andes |
+| **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
 
 In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
 
-**Namen van Jordi zonder plek (23 dec):**
-- **Cape Quechua** ("Cape Quechua zou ook een toffe naam zijn trouwens"). Kanttekening Claude: Quechua is een volk en een taal, uit de Andes en niet van de kust; alternatief Cape Cocha (*qucha* = meer of zee in het Quechua). Wacht op Jordi.
-- **Rio de Saudade** ("En Rio de Saudade"). *Saudade* = Portugees voor weemoed, heimwee. Voorstel Claude: de Strandstad (gym 6, inspiratie Rio de Janeiro). Wacht op Jordi.
-- **Locro Lagoon** ("Locro Lagoon"). *Locro* = stoofpot uit de Andes met pompoen en mais. Voorstel Claude: de Rode lagune, aan het eind van Rocoto Road. Wacht op Jordi.
-- **Rocoto Road** (Jordi, 23 dec: "Ik zou iets Rocoto Road willen noemen"). *Rocoto* = scherpe rode peper uit de Andes. Voorstel Claude: de Laguneroute (Zoutvlakte → Rode lagune); wacht op Jordi.
+## Cape Quechua (naam van Jordi)
+- "Cape Quechua zou ook een toffe naam zijn trouwens"; Cape Cocha (voorstel Claude) "vind ik niet goed. Je zou niet een cape kunnen verstoppen in de bergen?"
+- Voorstel Claude: een landtong in het **Hoog meer** (hoog in de Andes, waar het Quechua vandaan komt), verstopt en pas later bereikbaar. Wacht op Jordi.
 
-## Routes die nog een naam nodig hebben (voorstellen Claude, 23 dec, wachten op Jordi)
-| Werktitel | Suggesties |
-|---|---|
-| Laguneroute | Rocoto Road, Flamenco Way |
-| Woestijnroute | Duna Trail, Camanchaca Way |
-| Hoge pas | Apacheta Pass, Condor Pass |
-| Cactuswoestijn | Cardon Trail, Espina Road |
-| Kloven | Quebrada Road, Rocoto Road |
-| Kustpad | Faro Walk, Brisa Coast |
-| Watervalroute | Rocio Walk, Garua Way |
-| Inkapad | Chasqui Trail, Tambo Trail |
-| Zeeroute | Jangada Strait, Azul Strait |
+## Routes die nog een naam nodig hebben
+Ronde 1 (Claude) vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail, Espina Road, Quebrada Road, Faro Walk, Brisa Coast, Garua Way, Rocio Walk, Chasqui Trail, Tambo Trail; Jordi: "voor de rest nog niet overtuigd".
+
+Ronde 2 (Claude, 23 dec, wacht op Jordi), in de stijl van Jordi's eigen Rocoto Road en Locro Lagoon (eten of drinken + zelfde beginklank):
+
+| Werktitel | Suggestie | Betekenis |
+|---|---|---|
+| Woestijnroute | Dulce Dunes | *dulce de leche*, zandkleurig |
+| Hoge pas | Pisco Pass | *pisco*, druivendrank uit Peru en Chili |
+| Cactuswoestijn | Tuna Trail | *tuna* = cactusvijg |
+| Kloven | Canela Canyon | *canela* = kaneel, roodbruin |
+| Kustpad | Ceviche Coast | *ceviche*, visgerecht |
+| Watervalroute | Guava Grove | guave |
+| Inkapad | Choclo Climb | *choclo* = Andesmais (Quechua) |
+
+## Gymsteden (voorstellen Claude, 23 dec, wachten op Jordi)
+| Werktitel | Gym | Suggesties |
+|---|---|---|
+| Zoutvlakte | 1 Ground | Salterra (*sal* + *terra*), Blancasal (*blanca* + *sal*) |
+| Sneeuwbergen | 2 Ice | Helado Heights (*helado* = ijskoud én ijsje), Nevalta (*nieve* + *alta*) |
+| Woestijndorp | 3 Fire | Solarena (*sol* + *arena* = zand), San Picante |
+| Ruïnestad | 4 Dragon | Piedraco (*piedra* = steen + *draco*), Ruinca (*ruina* + Inca) |
+| Havenstad | 5 Poison | Malos Aires (Buenos Aires, maar dan slechte lucht), Tangoro (*tango* + *oro*) |
+| Smeltkroes | 7 Grass | Moksi (Sranantongo voor gemengd), Moksi Market |
+| Diepe jungle | 8 Cosmic | Selvastra (*selva* + *astra*), Astrazonas (*astra* + Amazonas) |

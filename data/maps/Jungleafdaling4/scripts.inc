@@ -35,5 +35,5 @@ Jungleafdaling4_Text_Sign1:
 
 Jungleafdaling4_Text_Sign2:
 	.string "BAJADA PATH\n"
-	.string "South: STRANDSTAD$"
+	.string "South: RIO DE SAUDADE$"
 

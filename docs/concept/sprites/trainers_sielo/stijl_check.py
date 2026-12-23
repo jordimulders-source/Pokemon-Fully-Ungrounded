@@ -31,7 +31,7 @@ for n in dict.fromkeys(em):
         if q and q[0].shape==(64,64): R.append(meet(*q)); U.append(n)
 print(U)
 q=laad(O+'hiker/oud/front.png') if os.path.exists(O+'hiker/oud/front.png') else None
-tabel('FRONT',R+[meet(*laad(O+'fisherman/oud/front.png'))],{'Fisherman':meet(*laad(T+'fisherman.png')),'Hiker':meet(*laad(T+'hiker.png')),**{'Gaucho '+k:meet(*laad(O+'gaucho/r2/uit/front'+s+'.png')) for k,s in(('A',''),('B','_b'),('C','_c'))}})
+tabel('FRONT',R+[meet(*laad(O+'fisherman/oud/front.png'))],{'Fisherman':meet(*laad(T+'fisherman.png')),'Hiker':meet(*laad(T+'hiker.png')),**{'Gaucho '+k:meet(*laad(O+'gaucho/'+q+'.png')) for k,q in(('r2','r2/uit/front'),('r3 D','r3/uit/front_d'))}})
 P='graphics/object_events/pics/people/'; info=open('src/data/object_events/object_event_graphics_info.h').read(); pic=open('src/data/object_events/object_event_graphics.h').read()
 pal=lambda n:np.array(open(f'graphics/object_events/palettes/npc_{n}.pal').read().split()[3:],int).reshape(-1,3)
 R=[]

@@ -368,6 +368,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SHADOW_TRIAD] = { _("SHADOW"), 40, BALL_POKE }, // Project Grounded: Battle Stadium (Neo Plasma; met de naam TRIAD: "SHADOW TRIAD")
     [TRAINER_CLASS_NEO_PLASMA] = { _("NEO PLASMA"), 20, BALL_POKE }, // Project Grounded: Battle Stadium (Neo Plasma-grunts)
     [TRAINER_CLASS_LA_BANDA] = { _("LA BANDA"), 10 }, // Fully Ungrounded
+    [TRAINER_CLASS_GNOME] = { _("GNOME"), 10 }, // Fully Ungrounded: kabouter
     [TRAINER_CLASS_TEAM_ROCKET] = { _("TEAM ROCKET"), 10 }, // Project Grounded: Rocket-sidequest
     [TRAINER_CLASS_ROCKET_EXEC] = { _("ROCKET EXEC"), 25, BALL_ULTRA }, // Project Grounded: Rocket-sidequest
     [TRAINER_CLASS_AI] = { _("AI"), 1, BALL_POKE }, // Project Grounded: AI CLAUDE (Route 114), betaalt in tokens

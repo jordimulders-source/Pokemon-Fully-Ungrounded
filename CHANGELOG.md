@@ -8643,5 +8643,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1905] - Trainers van Sielo: Gaucho, prompts ronde 1
 - Nieuwe trainerklasse. Jordi koos de oude baas (witte baard, baret, lange poncho, Poké Ball in de hand): "Niet overdrijven met alle accessoires. Ik wil 3 zonder kalebas". Prompts en bijlagen in `docs/concept/sprites/trainers_sielo/gaucho/`.
 
-### [v.0.0.1906] - Trainers van Sielo: Gaucho, front ronde 1
+### [v.0.0.1906] - Protagonisten: rugprompts voor alle anderen
+- Eigen rugprompt voor M2, M4, V1, V2, V3, V4 en de alien (`docs/concept/sprites/protagonist/rug/PROMPTS.md`), nog niet getest.
+
+### [v.0.0.1907] - Trainers van Sielo: Gaucho, front ronde 1
 - Jordi: "Is dit echt een gaucho? Ik vind het niet heel kenmerkend". Model bewaard in `gaucho/r1/`; eerst de kleding kiezen, dan prompt ronde 2.

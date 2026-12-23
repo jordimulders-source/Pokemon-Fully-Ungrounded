@@ -140,3 +140,147 @@ Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It
 
 GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 ```
+
+# De andere zeven, elk een eigen prompt (23 dec, nog niet getest)
+Jordi: "Schrijf de andere zeven prompts ook alvast". Per personage een nieuw gesprek; beeld 1 = eigen front, beeld 2 = Brendan of May (alien: Brendan). Kanten van tassen afgeleid van de fronts en gespiegeld naar de rug; in vak 3 is de borst zichtbaar en wisselt de riem dus van kant. Hoe de kleding er van achteren uitziet is invulling van Claude.
+
+## M2, de man met de sombrero
+Beeld 1: `rug/bijlage_m2.png`; beeld 2: `r3/bijlage_rug_man.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hat, hair, skin, clothes, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HAT: a Colombian straw hat (sombrero vueltiao), cream with black bands, in place of the white hat. A round crown and a wide brim that curls up at the sides. The whole hat stays inside the box. The same hat in all four boxes.
+2. HAIR AND FACE: shaggy, half-long black hair that covers his neck and ear under the hat. Brown skin, dark eye.
+3. SWEATER: a loose red knitted sweater with darker red knit bands. From behind it is red all over. Long red sleeves with frayed cuffs at the wrist.
+4. BAG: a cream shoulder bag on a cream strap. The strap hangs over the shoulder on the LEFT side of the image, close to his neck, and the bag hangs at the hip on the LEFT, partly cut off by the bottom edge. No backpack.
+5. BOX 3 (bottom left), where his chest is visible: the cream band with the turquoise zigzag runs across his chest. The strap lies over the far shoulder, on the RIGHT; the bag is hidden behind his body.
+6. HANDS: bare brown hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## M4, de man met de bucket hat
+Beeld 1: `rug/bijlage_m4.png`; beeld 2: `r3/bijlage_rug_man.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hat, hair, skin, clothes, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HAT: a cream bucket hat with a soft, sloping brim all around, in place of the white hat. The same hat in all four boxes.
+2. HAIR AND FACE: long, wavy brown hair that falls from under the hat down to his shoulders and covers his neck. Light tanned skin, green eye.
+3. SHIRT: a loose Hawaiian shirt, orange with purple patches and dark red edges, with a collar. Wide SHORT sleeves that end above the elbow; his forearms are bare.
+4. BAG: a purple cloth tote bag. Its strap hangs over the shoulder on the LEFT side of the image, and the bag hangs at the hip on the LEFT, partly cut off by the bottom edge. No backpack.
+5. BOX 3 (bottom left), where his chest is visible: the shirt hangs open over his bare chest, no undershirt. The purple strap lies over the far shoulder, on the RIGHT; the bag is hidden behind his body.
+6. HANDS: bare hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## V1, de blonde vrouw
+Beeld 1: `rug/bijlage_v1.png`; beeld 2: `r3/bijlage_rug_vrouw.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hair, skin, clothes, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HAIR: golden blond hair in two round space buns high on her head, one on the LEFT and one on the RIGHT, each with a pink center. No hat and no bandana. The hair is combed up, so her neck is bare; one loose pink strand hangs in front of her ear. The same hair in all four boxes.
+2. FACE: light skin, blue eye.
+3. TOP: a short, light blue off-shoulder top. Her neck, shoulders and upper back are bare; the blue top starts below the shoulders, with short puffed sleeves around the upper arms. The rest of her arms is bare. Below the top a strip of bare skin, and at the bottom edge the white waistband of her skirt.
+4. BAG: one pink strap runs diagonally across her back, from the shoulder on the RIGHT side of the image down to the hip on the LEFT side, where the pink bag hangs, partly cut off by the bottom edge. No backpack.
+5. BOX 3 (bottom left), where her chest is visible: the pink strap runs from the near shoulder, on the LEFT, diagonally down across the blue top to the RIGHT; the bag is hidden behind her body.
+6. HANDS: bare hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## V2, de zwarte vrouw
+Beeld 1: `rug/bijlage_v2.png`; beeld 2: `r3/bijlage_rug_vrouw.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hair, skin, clothes, backpack and colors.
+
+THE HERO FROM BEHIND:
+1. HAIR: dark brown hair with volume, combed back into a round, curly bun LOW at the back of her head, against the neck, on the LEFT side of the image. No bun on top of the head, no hat and no bandana. The same hair in all four boxes.
+2. FACE: deep brown skin, dark eye, a small golden hoop earring.
+3. JACKET: a short, wide, sunny yellow windbreaker with purple shoulders and a high yellow collar. The sleeves are pushed up to the elbow; her forearms are bare.
+4. BACKPACK: a purple and yellow travel backpack in the middle of her back, between her shoulders, partly cut off by the bottom edge.
+5. BOX 3 (bottom left), where her chest is visible: the jacket hangs open over a white sports top. One purple strap lies over the near shoulder, on the LEFT, and a part of the backpack is visible behind that shoulder.
+6. HANDS: bare deep brown hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## V3, de vrouw met de vlechtjes
+Beeld 1: `rug/bijlage_v3.png`; beeld 2: `r3/bijlage_rug_vrouw.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hair, skin, clothes, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HAIR: smooth black hair with a middle parting, in two braids that start low behind her ears. One braid points diagonally down to the LEFT, the other diagonally to the RIGHT. Each braid has a small golden band near its end. No hat and no bandana. The braids stay inside the box. The same two braids in all four boxes.
+2. FACE: warm brown skin, dark eye.
+3. JACKET: a short, thick, fluffy cream faux fur jacket with a big soft collar. It covers her whole upper back and ends above the waist. Long, thick, fluffy sleeves down to the wrist. Below the jacket a strip of bare skin, and at the bottom edge the top of her light blue jeans.
+4. BAG: a small mustard yellow bag at the hip on the LEFT side of the image, partly cut off by the bottom edge. Its strap runs under the jacket, so no strap is visible on her back. No backpack.
+5. BOX 3 (bottom left), where her chest is visible: the jacket hangs open over a short white top and a bare belly.
+6. HANDS: bare hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## V4, de vrouw met de baret
+Beeld 1: `rug/bijlage_v4.png`; beeld 2: `r3/bijlage_rug_vrouw.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: hat, hair, skin, clothes, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HAT: a dark green beret, soft and round, with a tiny stem on top, in place of the green bandana. It is worn sloping toward the back of her head. No loose ends of cloth. The same beret in all four boxes.
+2. HAIR AND FACE: long, wavy brown hair that falls from under the beret over her neck and shoulders. Light skin, green eye.
+3. CAPE: a green cape that covers her shoulders, her whole back and her upper arms, with a few folds. Under it cream sleeves cover her forearms down to the wrist.
+4. BAG: one dark brown strap runs diagonally over the cape, from the shoulder on the LEFT side of the image down to the hip on the RIGHT side, where the brown leather bag hangs, partly cut off by the bottom edge. No backpack.
+5. BOX 3 (bottom left), where her chest is visible: the cape has two small golden buttons at the front, with a small cream collar. The strap runs from the far shoulder, on the RIGHT, diagonally down to the near hip, on the LEFT, where the bag hangs.
+6. HANDS: bare hands without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```
+
+## Alien
+Beeld 1: `rug/bijlage_alien.png`; beeld 2: `r3/bijlage_rug_man.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: head, eyes, skin, patterns, cape, bag and colors.
+
+THE HERO FROM BEHIND:
+1. HEAD: this hero is an alien, not a human. A large, perfectly round, glossy black ball in place of the head and the hat, about as large as the head and the white hat of IMAGE 2 together, on a thin neck. No hair, no hat, no ears, no nose, no mouth. A soft purple shine on the upper LEFT. The whole head stays inside the box. The same head in all four boxes.
+2. EYE: because the head is turned to the right, one eye is visible, near the RIGHT edge of the ball: a white square ring with a blue iris and a small light, as in IMAGE 1.
+3. BODY: cream-colored skin. The arms are bare and cream, with a blue-red-blue band around each wrist.
+4. CAPE: a short red woven cape with a golden edge lies over the upper back and hangs down over the shoulder on the RIGHT side of the image. Below the cape the back is red.
+5. BAG: a small cream shoulder bag at the hip on the RIGHT side of the image, partly cut off by the bottom edge. Its strap disappears under the cape. No backpack.
+6. BOX 3 (bottom left), where the chest is visible: the chest is red with the golden woven mask pattern of IMAGE 1. The cape hangs over the near shoulder, on the LEFT.
+7. HANDS: bare cream hands with fingers, without gloves, empty.
+
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+```

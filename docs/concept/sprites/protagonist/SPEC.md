@@ -81,6 +81,11 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 - Fout van Claude: de prompt vroeg de houding van de Emerald-bijlage te behouden. Ronde 5 (`r3/PROMPTS_R5.md`): alleen het eigen beeld als bijlage, nieuw bedachte houding per personage. Beelden ronde 4: `r3/*_front_v2.jpg`, vel `r3/vel_front_r4.png`.
 - Cowboy r4: getekend met halve pixels (dubbel zo fijn raster), daardoor onbruikbaar op 64×64.
 
+### Ronde 5: oordeel (23 dec)
+- Jordi: "Beter. De 3 mannen vind ik prima als die kloppen. Zwarte vrouwen vraag ik me af of de ogen kloppen. Latina is perfect op de jas na en de blonde dame heeft door de pose een gek recht oog, die moet misschien meer naar links kijken. Met de jas bedoel ik bijgevoegd, maar dan niet grijs, maar lichter" (foto: korte, open jas zonder kraag, helemaal van langharig nepbont).
+- Controle: alle zes op het raster, 64×64, 15 kleuren, één geheel. **M1, M2 en M4 kloppen** (`*_front_64_v3.png`). Vellen: `vel_front_r5.png` (alle versies), `vel_front_negen_r5.png`.
+- Ogen zwarte dame klopten niet (halve pixels van Gemini, één oogwit weg) en blonde dame: varianten A/B/C in `vel_ogen_r5.png`, wacht op keuze. Jas: `PROMPTS_R6.md`.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

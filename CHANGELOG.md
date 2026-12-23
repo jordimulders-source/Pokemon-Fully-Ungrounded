@@ -8572,3 +8572,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1883] - Protagonisten ronde 5: eigen poses
 - Zes fronts van ronde 4 omgezet (`vel_front_r4.png`); poses waren kopieën van Emerald. Nieuwe prompts met eigen houdingen en de correcties van Jordi (`r3/PROMPTS_R5.md`).
+
+### [v.0.0.1884] - Protagonisten ronde 5 omgezet
+- Zes fronts met eigen houdingen omgezet naar 64×64/15 kleuren; drie mannen af. Oogvarianten voor de blonde en de zwarte dame, nieuwe jasprompt voor de Latina (`r3/PROMPTS_R6.md`).

@@ -9,7 +9,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle trainerfoto's genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).
 - **Hoenn en Kanto samen (Jordi, 23 dec):** "Kanto en Hoenn sprites zijn anders, dus vanaf nu clusteren we die voor de inspiratie als we een class veranderen." Bij elke klasse die verandert dus beide versies bekijken en als bijlage meegeven. Battle Girl/Crush Girl en Guitarist/Rocker staan ook samen (koppeling van Claude).
-- **Alle evil teams eruit (Jordi, 23 dec):** 102–124. Foto's en overworlds zitten niet meer in de game; de battle sim heeft de foto's nog voor 15 Ungrounded-teams. PNG's blijven in de repo. Kleine resten: klassenamen, muziek en de transities van Aqua/Magma.
+- **Alle evil teams eruit (Jordi, 23 dec):** 102–124. Foto's en overworlds zitten niet meer in de game; hun 15 Ungrounded-teams zijn ook uit de battle sim (Jordi: "die mogen ook uit de battle sim"). Cyrus, Mars, Jupiter, Saturn en N (teams zonder eigen foto) staan nog in de sim: gevraagd aan Jordi. PNG's blijven in de repo. Kleine resten: klassenamen, muziek en de transities van Aqua/Magma.
 
 ## Recept (bewezen op de Hiker, 22 dec)
 1. Bijlagen: de oude front op 12x, zowel de Hoenn- als de Kanto-versie van de klasse, en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.

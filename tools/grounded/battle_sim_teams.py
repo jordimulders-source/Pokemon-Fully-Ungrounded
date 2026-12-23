@@ -27,11 +27,16 @@ SHOW_PARTY = os.path.join(OUT_DIR, 'showcase.party')
 SHOW_OUT = os.path.join(OUT_DIR, 'showcase_teams.h')
 
 
+# De evil teams (Aqua, Magma, Rocket, Neo Plasma) zijn eruit (Jordi, 23 dec: "die mogen ook uit de battle sim")
+ERUIT = set('''ARCHIE_SOOTOPOLIS MAXIE_SOOTOPOLIS COLRESS_MAGMA MATT SHELLY_SEAFLOOR_CAVERN TABITHA_MOSSDEEP STADIUM_GIOVANNI
+STADIUM_GHETSIS STADIUM_ZINZOLIN STADIUM_ROOD STADIUM_SHADOW_TRIAD STADIUM_PLASMA_GRUNT_M STADIUM_PLASMA_GRUNT_F STADIUM_PETREL PLASMA_NIGEL'''.split())
+
+
 def pool_ids():
     ids = []
     for line in open(os.path.join(REPO, 'docs/ungrounded/STADIUM_TEAMS.md')):
         m = re.match(r'^\| ([A-Z0-9_]+) \| \d+ \|', line)
-        if m and m.group(1) not in ids:
+        if m and m.group(1) not in ids and m.group(1) not in ERUIT:
             ids.append(m.group(1))
     return ids
 

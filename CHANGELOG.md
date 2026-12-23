@@ -8776,3 +8776,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle klasse-intro's uit Ungrounded zijn weg (Fisherman met zijn vangsten, Hiker, Collector enz.). Gewone trainers krijgen de standaardovergang, naar plek en levelverschil (surfend en onder water de golf of de bellen).
 - Blijven: La Banda, Mamallpa, het Realm Trio, de Regi's en Keccles.
 - Scheelt 131 KB ROM.
+
+### [v.0.0.1944] - Kabouter: stijl vergeleken met Emerald, versie D
+- Belijning en vormen gemeten en groot naast de Ruin Maniac en Wattson gelegd (`kabouter/r1/stijl.png`). Versie D houdt de zwarte schaduwrand én de stoppels. Wacht op Jordi.

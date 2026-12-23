@@ -104,7 +104,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
     V4 = orch == 'sikuri'                                    # v4: melodie wisselt van instrument (Gen 3-praktijk)
     if V4:
         tr += [('hoorn', 60, 96, 52, 'ds'), ('str', 48, 86, 78, 'ds')]
-    if v10 == 6:                                             # tweede spoor voor de ene panfluit: om en om, zodat elke noot zijn volle lengte klinkt
+    if v10 >= 6:                                             # tweede spoor voor de ene panfluit: om en om, zodat elke noot zijn volle lengte klinkt
         tr += [('toyo2', 75, 88, 64, 'ds')]
     if breed:                                                # solo-panfluit met adem + zachte echo (de weidsheid van de top)
         tr += [('solo', 77, 104, 58, 'ds'), ('echo', 77, 104, 100, 'ds')]
@@ -114,7 +114,8 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
     has = {t[0] for t in tr}
     I, A1 = 0, 6
     A2, C = A1 + 8, A1 + 16
-    nD, nT = (12 if lang else 8), (16 if breed else (12 + slot + (2 if v10 and v10 != 6 else 0) if v9 else 12) if terug else 8)
+    wijd = v10 == 8                                          # panfluit op 120, twee keer zo breed uitgeschreven
+    nD, nT = (12 if lang else 8), 22 if wijd else 10 if v10 == 9 else (16 if breed else (12 + slot + (2 if v10 and v10 < 6 else 0) if v9 else 12) if terug else 8)
     X = C + (nD if v6 else 8)                                                # na C: B (8) of A3 (8) + warm (4)
     END = X + (nT if v6 else 8) if form == 'b' else X + 12
 
@@ -481,11 +482,30 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
     om = [0]
 
     def top(b0):
-        for i in range((8 if v9 else 6) if terug else 8):
+        if wijd:
+            for i in range(16):
+                b, ch = b0 + i, M_T9_CH[i // 2]
+                if i % 2 == 0:
+                    for pos, d, n in parse(M_T9[i // 2]):
+                        d = 16 - pos if (i // 2, pos) in ((5, 4), (7, 0)) else d
+                        om[0] ^= 1
+                        a.n(('toyo', 'toyo2')[om[0]], b, pos * 2, d * 2 - 0.2, n, 118 + (4 if pos % 8 == 0 else 0))
+                    a.n('bass', b, 0, 31, place(CHORD[ch][0], 33), 80)
+                t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
+                t += [t[0] + 12]
+                for k in range(4):                           # een gitaarnoot per tel: de puls loopt door, de rust komt van de weinige slagen
+                    a.n('pluck', b, k * 4, 3.8, t[(0, 1, 2, 3, 2, 1, 2, 1)[k + 4 * (i % 2)]], 62 if k % 2 == 0 else 50)
+                a.n('bombo', b, 0, 3, BOMBO, 60 if i % 2 == 0 else 46)
+                a.n('chaj', b, 8, 0.5, SHAKER, 44)
+            roep_bouwt(b0 + 16)
+            return
+        for i in range(4 if v10 == 9 else (8 if v9 else 6) if terug else 8):
             b = b0 + i
             for pos, d, n in parse((M_T9 if v9 else M_T)[i]):                  # een panfluit, in het midden (spoor toyo), geen trilling
-                if v10 == 6:
-                    if (i, pos) in ((5, 4), (7, 0)):         # laatste noot van een halve/hele zin: door tot het eind van de maat
+                if v10 >= 6:
+                    if v10 == 9 and i == 3 and pos:          # v13: een zin van 4 maten, de hoge noot klinkt de hele vierde maat
+                        continue
+                    if (i, pos) in ((5, 4), (7, 0), ((3, 0) if v10 == 9 else None)):         # laatste noot van een halve/hele zin: door tot het eind van de maat
                         d = 16 - pos
                     om[0] ^= 1
                     a.n(('toyo', 'toyo2')[om[0]], b, pos, d * 0.97, n, 118 + (4 if pos % 8 == 0 else 0))
@@ -504,8 +524,8 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
             if i >= 6 and not v9:                                       # aanloop naar de hymne
                 choir(b, ch, 56 + (i - 6) * 20)
                 strum(a, 'strum', b, ch, [(x, l, v - 40 + (i - 6) * 18) for x, l, v in huayno if i == 6 or x < 8])
-        if v10 == 6:
-            roep_bouwt(b0 + 8)
+        if v10 >= 6:
+            roep_bouwt(b0 + (4 if v10 == 9 else 8))
             return
         if v10:
             naar_begin10(b0 + 8)
@@ -558,9 +578,11 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
         (top_breed if breed else top)(X)
         a.tempo_changes = [] if breed else list(TEMPO7 if lang else TEMPO6)
         if terug:                                            # het tempo klimt over de hele roep, op 120 zodra de puls begint
-            a.tempo_changes = [t for t in a.tempo_changes if t[0] < X + 6] + [(X + (8 if v9 else 6) + d, q) for d, q in
-                               (((0, 82), (1, 87), (2, 93), (3, 100), (3.5, 106), (4, 116), (4.5, 120)) if v10 == 6 else ((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 and v10 < 4 else ((0, 84), (1, 92), (1.5, 102), (2, 112), (4, 116), (6, 120)) if v10 else
+            a.tempo_changes = [t for t in a.tempo_changes if t[0] < X + (4 if v10 == 9 else 6)] + [(X + (4 if v10 == 9 else 8 if v9 else 6) + d, q) for d, q in
+                               (((0, 82), (1, 87), (2, 93), (3, 100), (3.5, 106), (4, 116), (4.5, 120)) if v10 == 6 else ((0, 120),) if v10 >= 7 else ((0, 84), (1, 86), (2, 90), (3, 94), (4, 99), (4.5, 103), (5, 108), (5.5, 114), (6, 120)) if v10 and v10 < 4 else ((0, 84), (1, 92), (1.5, 102), (2, 112), (4, 116), (6, 120)) if v10 else
                                 ((0, 84), (1, 88), (2, 95), (2.5, 100), (3, 106), (3.5, 113), (4, 120)))]
+            if wijd:                                         # na de climax meteen terug naar 120
+                a.tempo_changes = [t for t in TEMPO7 if t[0] < X - 1] + [(X - 1, 136), (X - 0.5, 126), (X, 120)]
     elif form == 'b':
         warm(X, range(8))
     else:
@@ -593,7 +615,7 @@ def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False, ter
     if v5:                                                   # bij het koor levert de gitaar in, niet de fluit of het koor
         order = [x for x in order if x not in ('toyo', 'koor')]
         order[order.index('chaj') + 1:order.index('chaj') + 1] = ['toyo', 'koor']
-    if v10 == 6:
+    if v10 >= 6:
         order.insert(order.index('toyo') + 1, 'toyo2')
     if breed:
         order = ['solo'] + order + ['echo']
@@ -606,8 +628,8 @@ SONGS = [('sikuri', 'b', dict(v5=True)),                   # 618: v5
 SONGS[2:] = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, naam='vs_mamallpa_koper_b')),                      # 620: v7 proef B, langere opbouw
              ('sikuri', 'b', dict(v5=True, v6=True, lang=True, breed=True, naam='vs_mamallpa_koper_eind'))]     # 621: v7 proef C, ook de brede top
 SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, naam='vs_mamallpa_quena_b')))           # 622: v8, B + de hele roep terug
-SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=6, naam='vs_mamallpa_koper_eind'))    # 621: v11 (proef C, E en v10 vervallen)
-SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, naam='vs_mamallpa_quena_eind')))        # 623: v9 D, begeleiding geleidelijk
+SONGS[3] = ('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=9, naam='vs_mamallpa_koper_eind'))    # 621: v13 (eerdere proeven op dit nummer vervallen): 4 maten panfluit op 82, 4 maten roep op 120
+SONGS.append(('sikuri', 'b', dict(v5=True, v6=True, lang=True, terug=True, v9=True, v10=8, naam='vs_mamallpa_quena_eind')))       # 623: v12 B (v9 D vervallen)
 
 if __name__ == '__main__':
     for o, f, kw in SONGS:

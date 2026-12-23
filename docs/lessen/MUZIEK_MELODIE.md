@@ -89,3 +89,4 @@ Gemeten bovenste stem: zampoña 34 %, strijkers 33 %, charango 20 %, hoorn/koor 
 - Akkoorden per halve maat wisselen op hoog tempo (±140 bpm) klinkt dissonant door de naklank en door D naast D#; één akkoord per maat, en B zonder septiem onder loopjes.
 - Een solofluit op één spoor klinkt afgekapt: `detach` haalt de naklank van elke noot af (een noot van 2 zestienden houdt er 0,5 over). Wissel de noten over twee sporen met dezelfde klank en plek (`toyo`/`toyo2`).
 - Een zin die terugkeert altijd helemaal en aan één stuk (4 maten); 2 maten en dan opnieuw beginnen voelt onderbroken (Jordi).
+- Laat een bekende zin nooit terugkeren in een oplopend tempo: elke maat duurt dan anders en de zin voelt afgekapt (Jordi). Tempo wisselen op de grens tussen twee zinnen, en in seconden rekenen, niet alleen in maten.

@@ -5179,6 +5179,12 @@ u16 GetBattleBGM(void)
         case SPECIES_ENTEI:
         case SPECIES_SUICUNE:
             return MUS_C_VS_LEGEND_BEAST;
+        case SPECIES_KUNTURAY:
+        case SPECIES_PUMAKAY:
+        case SPECIES_YAKURAY:
+            return MUS_FU_VS_TRIO_P;
+        case SPECIES_MAMALLPA:
+            return MUS_FU_VS_MAMALLPA_SIKURI_B;
         default:
             return MUS_RG_VS_LEGEND;
         }

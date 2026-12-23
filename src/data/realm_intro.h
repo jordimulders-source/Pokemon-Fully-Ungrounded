@@ -1,5 +1,5 @@
 // Fully Ungrounded: de gevechtsintro's van het Realm Trio (B_TRANSITION_KUNTURAY / _PUMAKAY / _YAKURAY). Ingevoegd in
-// src/battle_transition.c, na mamallpa_intro.h. Eén motor, drie werelden. Vier maten van hun thema (MUS_FU_VS_TRIO_D,
+// src/battle_transition.c, na mamallpa_intro.h. Eén motor, drie werelden. Vier maten van hun thema (MUS_FU_VS_TRIO_P,
 // 160 bpm): sikuri-roep, de lange kreet op tel 6-8, bombo op 0, 9, 12 en 14; op tel 16 zet de band in en begint het gevecht.
 //   Kunturay  zijn schaduw glijdt over de kaart; boven de wolken schiet ze over de wolkenzee naar de zon; rook, dan vuur
 //   Pumakay   op elke dreun verliest de kaart kleur; in de kale mijn slaat zijn onzichtbare stap na stap groen uit de grond,

@@ -574,13 +574,13 @@ void BattleSetup_StartLegendaryBattle(void)
         CreateBattleStartTask(B_TRANSITION_MAMALLPA, MUS_FU_VS_MAMALLPA_SIKURI_B);
         break;
     case SPECIES_KUNTURAY:
-        CreateBattleStartTask(B_TRANSITION_KUNTURAY, MUS_FU_VS_TRIO_D);
+        CreateBattleStartTask(B_TRANSITION_KUNTURAY, MUS_FU_VS_TRIO_P);
         break;
     case SPECIES_PUMAKAY:
-        CreateBattleStartTask(B_TRANSITION_PUMAKAY, MUS_FU_VS_TRIO_D);
+        CreateBattleStartTask(B_TRANSITION_PUMAKAY, MUS_FU_VS_TRIO_P);
         break;
     case SPECIES_YAKURAY:
-        CreateBattleStartTask(B_TRANSITION_YAKURAY, MUS_FU_VS_TRIO_D);
+        CreateBattleStartTask(B_TRANSITION_YAKURAY, MUS_FU_VS_TRIO_P);
         break;
     case SPECIES_RAIKOU:
     case SPECIES_ENTEI:

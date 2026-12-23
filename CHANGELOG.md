@@ -8708,3 +8708,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1924] - Battle sim: Galactic en N eruit
 - Jordi: "Galactic teams en N mogen ook weg". Cyrus, Mars, Jupiter, Saturn en N uit de battle sim (98 → 93 teams); de overworld van N uit de ROM.
+
+### [v.0.0.1925] - Protagonisten: alle negen ruggen af, overworldprompts klaar
+- Jordi: "Sombrero is goed, rugzak ronde 2, de rest ook goed". Alle negen ruggen in `docs/concept/sprites/protagonist/af/` (`vel_ruggen.png`, `worp_ruggen.gif`).
+- Volgende stap: overworlds. Per protagonist een eigen prompt en bijlage in `ow/PROMPTS.md`. Nog niet in de ROM.

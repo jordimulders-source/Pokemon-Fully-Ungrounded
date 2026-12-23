@@ -8,6 +8,7 @@ Jordi: "draai als je de analyse klaar hebt dezelfde maar dan met alle pokemon in
 - Vervangt voor conclusies `TOERNOOI.md` (alleen de 137 nieuwe, avondklok, slechtere sets).
 - **Na dit toernooi gewijzigd:** Kricketune, Ledian, Mightyena, Delibird, Solrock, Lunatone, Octillery en Banette hebben lagere stats (`docs/concept/POKEMON.md`, onderaan); hun cijfers hieronder zijn van ervoor.
 - Ook daarna gewijzigd: Jump Scare 80 -> 60 kracht; de gebruikers ervan staan hieronder te hoog.
+- Ook daarna gewijzigd: Eviolite +50% -> +30%; dragers staan hieronder te hoog.
 - Vetgedrukt = nieuw. Opnieuw draaien: `tools/grounded/toernooi/README.md`.
 
 | # | Pokémon | Type | Tier | Elo | % | W-V-G | Item | Ability | Moves | Beste winst | Beste verlies |

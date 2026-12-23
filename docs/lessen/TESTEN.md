@@ -60,3 +60,5 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **Een te kleine setzoeker maakt een goede soort slecht (22 dec):** met 16 willekeurige sets kwam Pyrowyrm op 46%, met een betere set 77%. Geen conclusie over een soort trekken zonder een vast raster (Band/Specs, Scarf, Sash, Vest, opzetten, herstel per ability) te hebben geprobeerd. "De nummer twee scheelt maar 2 punten" zegt niets over sets die nooit getest zijn.
 - **De klok telt mee:** mGBA neemt de echte tijd over; Crimson Moon is 's avonds en 's nachts 1,5x zo sterk (Lunacrim ±10 punten). Zet de tijd vast bij metingen.
 - **Uit de ROM gehaalde soorten:** gebruik `IsSpeciesEnabled` op evolutiedoelen; `SanitizeSpeciesId` op een uitgezette soort geeft een foutscherm.
+
+- **Balans meten met het toernooi:** voor een cijfer per Pokémon altijd tegen alle 621 soorten; een steekproef van 150 tegenstanders zat er bij Hitmontop 9 punten naast. Een steekproef is alleen goed voor gemiddelden over veel soorten. Gewicht van typing/ability meten: bytes in de toernooi-ROM patchen, zelfde seeds.

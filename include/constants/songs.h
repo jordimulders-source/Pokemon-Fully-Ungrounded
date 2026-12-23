@@ -596,8 +596,6 @@
 #define MUS_FU_TITLE_HUAYNO             657 // Fully Ungrounded: titelthema als huayno, noten van mus_title (tools/grounded/fu_title_stijlen.py)
 #define MUS_FU_TITLE_SAMBA              658 // Fully Ungrounded: titelthema als samba, noten van mus_title (tools/grounded/fu_title_stijlen.py)
 #define MUS_FU_TITLE_CUMBIA             659 // Fully Ungrounded: titelthema als cumbia, noten van mus_title (tools/grounded/fu_title_stijlen.py)
-#define MUS_FU_TITLE_CUMBIA_A           660 // Fully Ungrounded: titelthema als cumbia, orkest op de opening (tools/grounded/fu_title_stijlen.py)
-#define MUS_FU_TITLE_CUMBIA_B           661 // Fully Ungrounded: titelthema als cumbia, orkest op de opening en maat 25-28 (tools/grounded/fu_title_stijlen.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

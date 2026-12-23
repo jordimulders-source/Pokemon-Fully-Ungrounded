@@ -31,7 +31,7 @@ Jungleafdaling4_Text_Npc2:
 
 Jungleafdaling4_Text_Sign1:
 	.string "BAJADA PATH\n"
-	.string "East: DIEPE JUNGLE$"
+	.string "East: ASTRAZONAS$"
 
 Jungleafdaling4_Text_Sign2:
 	.string "BAJADA PATH\n"

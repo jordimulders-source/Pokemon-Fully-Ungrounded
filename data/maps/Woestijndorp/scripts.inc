@@ -77,18 +77,18 @@ Woestijndorp_Text_Npc5:
 	.string "they are here to look at it.$"
 
 Woestijndorp_Text_Sign1:
-	.string "WOESTIJNDORP\n"
+	.string "SAN PICANTE\n"
 	.string "East: WOESTIJNROUTE$"
 
 Woestijndorp_Text_Sign2:
-	.string "WOESTIJNDORP\n"
+	.string "SAN PICANTE\n"
 	.string "North: KRATERVALLEI$"
 
 Woestijndorp_Text_Sign3:
-	.string "WOESTIJNDORP\n"
+	.string "SAN PICANTE\n"
 	.string "South: CACTUSWOESTIJN$"
 
 Woestijndorp_Text_Sign4:
-	.string "WOESTIJNDORP\n"
+	.string "SAN PICANTE\n"
 	.string "East: HOGE PAS$"
 

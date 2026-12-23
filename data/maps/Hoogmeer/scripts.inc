@@ -85,5 +85,5 @@ Hoogmeer_Text_Sign1:
 
 Hoogmeer_Text_Sign2:
 	.string "HOOG MEER\n"
-	.string "East: RUÏNESTAD$"
+	.string "East: LAS RUINCAS$"
 

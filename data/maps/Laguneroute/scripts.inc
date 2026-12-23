@@ -44,7 +44,7 @@ Laguneroute_Text_BrunoPost:
 	.string "exaggerating.$"
 
 Laguneroute_Text_Sign1:
-	.string "East: ZOUTVLAKTE\n"
+	.string "East: SALTERRA\n"
 	.string "North: LOCRO LAGOON$"
 
 Laguneroute_Text_Sign2:

@@ -66,5 +66,5 @@ Woestijnroute_Text_Sign1:
 
 Woestijnroute_Text_Sign2:
 	.string "WOESTIJNROUTE\n"
-	.string "West: WOESTIJNDORP$"
+	.string "West: SAN PICANTE$"
 

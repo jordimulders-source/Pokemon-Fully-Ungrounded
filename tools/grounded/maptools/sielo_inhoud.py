@@ -194,7 +194,7 @@ INHOUD=dict(
   trainers=[('hiker',27,39,'Hiker','Tomas','Male','Hiker',[('MUDBRAY',9),('GEODUDE',9)],"Careful, it gets steep! Let me slow you down!","I slowed myself down.","Up the stairs, then up the other stairs. You will notice when it turns white."),
    ('lass',30,22,'Lass','Paloma','Female','Girl',[('SWABLU_REGIONAL',10),('WOOLOO',10)],"Is it snow or is it wool? I keep picking up the wrong one!","It was snow. My hands are freezing.","The wool one walks away. That is how you tell.")],
   items=['SUPER_POTION','GREAT_BALL','ETHER','NEVER_MELT_ICE'],
-  borden=["Uphill: SNEEUWBERGEN|Downhill: the city|Sideways: not recommended","SNEEUWBERGEN, just ahead. Please stamp your feet before entering."]),
+  borden=["Uphill: HELADO HEIGHTS|Downhill: the city|Sideways: not recommended","HELADO HEIGHTS, just ahead. Please stamp your feet before entering."]),
  sneeuwbergen=dict(
   uit=dict(west=('BERGROUTE','oost'),grot=('IJSGROT','oost')),stop=[('zuid','Sneeuwbergen_EventScript_StopSouth','VAR_SIELO_JUNGLE')],
   script='''Sneeuwbergen_EventScript_StopSouth::
@@ -216,7 +216,7 @@ INHOUD=dict(
   npc=[('expert_m',28,22,"The LEADER has gone out. The door froze behind them. We are all being very polite about it."),
    ('little_boy',23,46,"Do not eat the snow by the trees. Do not ask me why."),('hiker',40,23,"I climbed all the way up here for the view. It is white."),
    ('girl_1',25,34,"The ice holds. I checked. Then I checked again from the side."),('old_woman',32,41,"Warm yourself up in the CENTER, dear. It is the big house with the chimney.")],
-  items=['HYPER_POTION'],borden=["SNEEUWBERGEN|A small village with a large amount of snow.","SNEEUWBERGEN GYM"],
+  items=['HYPER_POTION'],borden=["HELADO HEIGHTS|A small village with a large amount of snow.","HELADO HEIGHTS GYM"],
   pc=('picnicker',"Everybody here says they came to heal their POKéMON. Everybody here is sitting next to the stove."),
   mart=('man_4',"They sell ice here. I respect that."),
   waren=['POKE_BALL','GREAT_BALL','SUPER_POTION','ICE_HEAL','AWAKENING','PARALYZE_HEAL','REPEL']),
@@ -233,7 +233,7 @@ INHOUD=dict(
   trainers=[('fisherman',14,38,'Fisherman','Anselmo','Male','Male',[('MAGIKARP',12),('BARBOACH',14)],"A red pond, a red face and no fish! Battle me!","Still no fish.","Maybe they only bite for people they like."),
    ('youngster',26,8,'Youngster','Bruno','Male','Male',[('GLIGAR',14),('VULPIX',14)],"I ran all the way from the salt flat! I am not even tired!","Fine. I am tired.","The lagoon is just north of here. It is really red. I am not exaggerating.")],
   items=['SUPER_REPEL','GREAT_BALL','HARD_STONE','REVIVE'],
-  borden=["East: ZOUTVLAKTE North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
+  borden=["East: SALTERRA North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
  spoortunnel=dict(uit=dict(west=('HOOGVLAKTE','grot'),oost=('ZOUTVLAKTE','tunnel')),
   trainers=[('worker_m',20,21,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
   items=['SUPER_POTION','GREAT_BALL','METAL_COAT']),

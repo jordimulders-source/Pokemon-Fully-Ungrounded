@@ -68,5 +68,5 @@ Verdronkenwoud_Text_Sign1:
 
 Verdronkenwoud_Text_Sign2:
 	.string "VERDRONKEN WOUD\n"
-	.string "West: DIEPE JUNGLE$"
+	.string "West: ASTRAZONAS$"
 

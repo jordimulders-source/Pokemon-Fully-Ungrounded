@@ -58,7 +58,7 @@ Psychictempel_Text_TeofiloPost:
 
 Psychictempel_Text_Sign1:
 	.string "PSYCHIC TEMPEL\n"
-	.string "South: RUÏNESTAD$"
+	.string "South: LAS RUINCAS$"
 
 Psychictempel_Text_Sign2:
 	.string "PSYCHIC TEMPEL\n"

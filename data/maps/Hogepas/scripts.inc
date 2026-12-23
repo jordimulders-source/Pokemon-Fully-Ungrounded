@@ -70,7 +70,7 @@ Hogepas_Text_RenataPost:
 
 Hogepas_Text_Sign1:
 	.string "HOGE PAS\n"
-	.string "West: WOESTIJNDORP$"
+	.string "West: SAN PICANTE$"
 
 Hogepas_Text_Sign2:
 	.string "HOGE PAS\n"

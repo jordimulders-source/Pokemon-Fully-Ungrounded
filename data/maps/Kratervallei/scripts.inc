@@ -44,5 +44,5 @@ Kratervallei_Text_AbelPost:
 
 Kratervallei_Text_Sign1:
 	.string "KRATERVALLEI\n"
-	.string "South: WOESTIJNDORP$"
+	.string "South: SAN PICANTE$"
 

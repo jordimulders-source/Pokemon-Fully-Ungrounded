@@ -70,10 +70,10 @@ Diepejungle_Text_Npc6:
 	.string "AIPOM: Kiki!$"
 
 Diepejungle_Text_Sign1:
-	.string "DIEPE JUNGLE\n"
+	.string "ASTRAZONAS\n"
 	.string "East: VERDRONKEN WOUD$"
 
 Diepejungle_Text_Sign2:
-	.string "DIEPE JUNGLE\n"
+	.string "ASTRAZONAS\n"
 	.string "West: BAJADA PATH$"
 

@@ -6,6 +6,11 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 |---|---|---|
 | **La Caltura** | Startstad (inspiratie La Paz) | *cultura* + *altura* (hoogte) |
 | **Rio de Saudade** (naam van Jordi) | Strandstad (gym 6, inspiratie Rio de Janeiro) | *saudade* = Portugees voor weemoed |
+| **Salterra** | Zoutvlakte (gym 1 Ground) | *sal* (zout) + *terra* (aarde) |
+| **Helado Heights** | Sneeuwbergen (gym 2 Ice) | *helado* = ijskoud en ijsje |
+| **San Picante** | Woestijndorp (gym 3 Fire) | *picante* = pittig, met San zoals San Pedro |
+| **Las Ruincas** | Ruïnestad (gym 4 Dragon) | *ruinas* + Inca; "Las" van Jordi |
+| **Astrazonas** | Diepe jungle (gym 8 Cosmic) | *astra* (sterren) + Amazonas |
 | **Locro Lagoon** (naam van Jordi) | Rode lagune | *locro* = oranjerode stoofpot uit de Andes |
 
 - Jordi (23 dec) wilde bij de beginstad "een verwijzing naar de hoogte doen en laten starten met La", "wel pokemon stijl houden", met "woord grappen met alt of altura"; op La Caltura: "is wel vet ja".
@@ -50,13 +55,19 @@ Ronde 2 (Claude, 23 dec, wacht op Jordi), in de stijl van Jordi's eigen Rocoto R
 | Watervalroute | Guava Grove | guave |
 | Inkapad | Choclo Climb | *choclo* = Andesmais (Quechua) |
 
-## Gymsteden (voorstellen Claude, 23 dec, wachten op Jordi)
-| Werktitel | Gym | Suggesties |
-|---|---|---|
-| Zoutvlakte | 1 Ground | Salterra (*sal* + *terra*), Blancasal (*blanca* + *sal*) |
-| Sneeuwbergen | 2 Ice | Helado Heights (*helado* = ijskoud én ijsje), Nevalta (*nieve* + *alta*) |
-| Woestijndorp | 3 Fire | Solarena (*sol* + *arena* = zand), San Picante |
-| Ruïnestad | 4 Dragon | Piedraco (*piedra* = steen + *draco*), Ruinca (*ruina* + Inca) |
-| Havenstad | 5 Poison | Malos Aires (Buenos Aires, maar dan slechte lucht), Tangoro (*tango* + *oro*) |
-| Smeltkroes | 7 Grass | Moksi (Sranantongo voor gemengd), Moksi Market |
-| Diepe jungle | 8 Cosmic | Selvastra (*selva* + *astra*), Astrazonas (*astra* + Amazonas) |
+## Gymsteden: stand 23 dec
+- Jordi: "Salterra, Helado Heights, San Picante, Las Ruincas, Astrazonas vind ik goed."
+- **Smeltkroes (gym 7 Grass):** "Moksi maar iets erbij". Voorstellen Claude, open: Nieuw Moksi (zoals Nieuw Nickerie en Nieuw Amsterdam in Suriname), Moksiana (Moksi + Guiana), Moksi Foto (*foto* = stad in het Sranantongo). *Moksi* = gemengd.
+- **Havenstad (gym 5 Poison): Malos Aires nog niet zeker:** "is wel grappig, maar dan moeten we er wel echt een smerige stad van maken en daar ben ik nog niet 100% zeker van". Nog niet in de game.
+- **Alliteratie:** "Daarnaast hoeven niet alles alliteratie".
+
+## Routes ronde 3 (voorstellen Claude, wachten op Jordi)
+| Werktitel | Suggesties |
+|---|---|
+| Woestijnroute | Dulce Dunes, Mirage Trail |
+| Hoge pas | Pisco Pass, Soroche Pass (*soroche* = hoogteziekte) |
+| Cactuswoestijn | Tuna Trail, Pincho Road (*pincho* = stekel) |
+| Kloven | Canela Canyon, Eco Canyon (*eco* = echo) |
+| Kustpad | Ceviche Coast, Pampero Coast (*pampero* = koude wind over de pampa) |
+| Watervalroute | Guava Grove, Rugido Way (*rugido* = gebrul, van de waterval) |
+| Inkapad | Choclo Climb, Chaski Road (*chaski* = Inca-koerier) |

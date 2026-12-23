@@ -41,5 +41,5 @@ Jungleafdaling_Text_HipolitoPost:
 
 Jungleafdaling_Text_Sign1:
 	.string "BAJADA PATH\n"
-	.string "North: SNEEUWBERGEN$"
+	.string "North: HELADO HEIGHTS$"
 

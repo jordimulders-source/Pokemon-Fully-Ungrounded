@@ -71,12 +71,12 @@ Sneeuwbergen_Text_Npc5:
 	.string "chimney.$"
 
 Sneeuwbergen_Text_Sign1:
-	.string "SNEEUWBERGEN\p"
+	.string "HELADO HEIGHTS\p"
 	.string "A small village with a large\n"
 	.string "amount of snow.$"
 
 Sneeuwbergen_Text_Sign2:
-	.string "SNEEUWBERGEN GYM$"
+	.string "HELADO HEIGHTS GYM$"
 
 Sneeuwbergen_Text_StopSouth:
 	.string "The path down to the jungle is\n"

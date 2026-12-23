@@ -67,11 +67,11 @@ Kleurenberg_Text_JoaquinPost:
 
 Kleurenberg_Text_Sign1:
 	.string "KLEURENBERG\n"
-	.string "West: SNEEUWBERGEN$"
+	.string "West: HELADO HEIGHTS$"
 
 Kleurenberg_Text_Sign2:
 	.string "KLEURENBERG\n"
-	.string "East: RUÏNESTAD$"
+	.string "East: LAS RUINCAS$"
 
 Kleurenberg_Text_Sign3:
 	.string "KLEURENBERG\n"

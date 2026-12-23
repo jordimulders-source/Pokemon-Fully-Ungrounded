@@ -39,5 +39,5 @@ Inkapad_Text_PrudencioPost:
 
 Inkapad_Text_Sign1:
 	.string "INKAPAD\n"
-	.string "West: RUÏNESTAD$"
+	.string "West: LAS RUINCAS$"
 

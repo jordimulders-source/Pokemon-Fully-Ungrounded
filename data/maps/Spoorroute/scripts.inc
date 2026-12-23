@@ -45,7 +45,7 @@ Spoorroute_Text_EzequielPost:
 
 Spoorroute_Text_Sign1:
 	.string "RIEL ROAD\n"
-	.string "North: ZOUTVLAKTE$"
+	.string "North: SALTERRA$"
 
 Spoorroute_Text_Sign2:
 	.string "RIEL ROAD\n"

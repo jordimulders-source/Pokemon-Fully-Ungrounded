@@ -8833,3 +8833,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1959] - Kabouter: frontprompt ronde 3
 - Jordi over ronde 2: "Hij is saai, geen karakter, ook niet echt een kabouter". Nieuwe prompt: overdreven kabouter/leprechaun midden in een dansje, met knapzak; Pokémaniac als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).
 - Aangescherpt na Jordi: "Het moet echt een comic relief trainer zijn": zijn pak valt tijdens het dansen uit elkaar en hij merkt niets.
+
+### [v.0.0.1960] - Vijf gymsteden met een naam
+- Jordi: Salterra (Zoutvlakte), Helado Heights (Sneeuwbergen), San Picante (Woestijndorp), Las Ruincas (Ruïnestad) en Astrazonas (Diepe jungle). Op de regiokaart, in de naambalk en op de borden.
+- Moksi krijgt er iets bij, Malos Aires is nog niet zeker; niet alles hoeft alliteratie (`LOCATIENAMEN.md`).

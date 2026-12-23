@@ -482,7 +482,7 @@
     },
     {
       "id": "MAPSEC_WOESTIJNDORP",
-      "name": "WOESTIJNDORP",
+      "name": "SAN PICANTE",
       "x": 2,
       "y": 5,
       "width": 1,
@@ -1777,7 +1777,7 @@
     },
     {
       "id": "MAPSEC_RUINESTAD",
-      "name": "RUÏNESTAD",
+      "name": "LAS RUINCAS",
       "x": 15,
       "y": 8,
       "width": 2,
@@ -1833,7 +1833,7 @@
     },
     {
       "id": "MAPSEC_DIEPE_JUNGLE",
-      "name": "DIEPE JUNGLE"
+      "name": "ASTRAZONAS"
     },
     {
       "id": "MAPSEC_FAIRY_WERELD",
@@ -1861,7 +1861,7 @@
     },
     {
       "id": "MAPSEC_ZOUTVLAKTE",
-      "name": "ZOUTVLAKTE"
+      "name": "SALTERRA"
     },
     {
       "id": "MAPSEC_RODE_LAGUNE",
@@ -1869,7 +1869,7 @@
     },
     {
       "id": "MAPSEC_SNEEUWBERGEN",
-      "name": "SNEEUWBERGEN"
+      "name": "HELADO HEIGHTS"
     },
     {
       "id": "MAPSEC_BERGROUTE",

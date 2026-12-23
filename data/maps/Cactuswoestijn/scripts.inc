@@ -67,7 +67,7 @@ Cactuswoestijn_Text_IsidroPost:
 
 Cactuswoestijn_Text_Sign1:
 	.string "CACTUSWOESTIJN\n"
-	.string "North: WOESTIJNDORP$"
+	.string "North: SAN PICANTE$"
 
 Cactuswoestijn_Text_Sign2:
 	.string "CACTUSWOESTIJN\n"

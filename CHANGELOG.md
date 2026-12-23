@@ -8875,3 +8875,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1972] - Mamallpa: lage panfluit terug bij het koor
 - Vanaf 0:36 blijft de lage panfluit onder de melodie (keuze Jordi, clip 54 nr. 1); de gitaar levert een paar akkoordnoten in. Idee van Jordi voor 0:44 en 1:00 (opbouw, daarna vertraging met panfluit) in `docs/concept/MUZIEK.md`.
+
+### [v.0.0.1973] - Mamallpa v6 (proef): opbouw en de top van de Andes
+- Song 619 is nu v6 (was een afgevallen variant): opbouw naar een climax op 0:44, vertraging met alleen de panfluit op 0:59. Wacht op Jordi; song 618 blijft v5.

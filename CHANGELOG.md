@@ -8837,3 +8837,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1960] - Vijf gymsteden met een naam
 - Jordi: Salterra (Zoutvlakte), Helado Heights (Sneeuwbergen), San Picante (Woestijndorp), Las Ruincas (Ruïnestad) en Astrazonas (Diepe jungle). Op de regiokaart, in de naambalk en op de borden.
 - Moksi krijgt er iets bij, Malos Aires is nog niet zeker; niet alles hoeft alliteratie (`LOCATIENAMEN.md`).
+
+### [v.0.0.1961] - Plan voor de soundtrack (voorstel)
+- Jordi: "Denk na over wat muziek voor de game. Battle themes, routes, stadjes". Voorstel per gevecht, landschap en stad in `docs/concept/muziek/OST_PLAN.md`: stijl, wat het nummer draagt, twee rode draden (Cosmic-toon, roep van Mamallpa) en een volgorde. Nog niets gecomponeerd.

@@ -1,5 +1,7 @@
 # Muziek
 
+**Plan voor de hele OST (voorstel, 23 dec): `muziek/OST_PLAN.md`** (gevechten, routes, steden).
+
 ## Besloten
 - De soundtrack wordt gebaseerd op diverse **Zuid-Amerikaanse en Latijns-Amerikaanse muziekstijlen** (Jordi, 22 okt). Welke stijlen: zie hieronder (wordt aangevuld).
 - **Grotendeels een nieuwe OST** (Jordi, 22 okt): alle Ungrounded-muziek (remixes, gym-/legendary-/gebiedsthema's, rips) is eruit; alleen de vanilla Emerald-nummers en Keccles' thema's bleven. Vanilla-nummers zijn plaatshouders; een groot deel (of alles) wordt opnieuw gemaakt.

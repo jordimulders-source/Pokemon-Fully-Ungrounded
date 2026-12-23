@@ -8853,3 +8853,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1965] - Studie: leitmotifs in Pokémon
 - Theoriegesprek met Jordi vastgelegd in `docs/concept/muziek/LEITMOTIF_STUDIE.md`: waar de openingsscène van FR/LG terugkomt (o.a. Indigo Plateau, champion, Frontier Brain, Suicune) en welke theorie besproken is.
+
+### [v.0.0.1966] - Muziektheorie vastgelegd
+- Wat Jordi en Claude over noten, akkoorden, maatsoorten, progressies en de rol van de bas besproken hebben: `docs/concept/muziek/THEORIE.md`.

@@ -181,7 +181,7 @@ static const char sCI2A_Bobber[] =
 #define FI_LIFE    40
 static const struct { u16 species; s16 scale, vx, vy, spin; } sCI2A_Catches[FI_CATCHES] = {
     {SPECIES_MAGIKARP,  320, -28, -100,     0},   // spartelt (spiegelen) i.p.v. draaien
-    {SPECIES_GOLDEEN,   300, -40, -104,  1400},
+    {SPECIES_FEEBAS,    300, -40, -104,  1400},
     {SPECIES_TENTACOOL, 300, -20, -108, -1800},
     {SPECIES_CARVANHA,  280, -48,  -96,  2600},
     {SPECIES_WAILMER,   224,  -8,  -64,   300},   // zwaar: komt nauwelijks boven water
@@ -189,7 +189,7 @@ static const struct { u16 species; s16 scale, vx, vy, spin; } sCI2A_Catches[FI_C
 
 static const u8 *const sCI2A_Catch[FI_CATCHES + 1] = {
     COMPOUND_STRING("1. Magikarp (again)"),
-    COMPOUND_STRING("2. Goldeen (meh)"),
+    COMPOUND_STRING("2. Feebas (meh)"),
     COMPOUND_STRING("3. Tentacool (ow)"),
     COMPOUND_STRING("4. Carvanha (OW!)"),
     COMPOUND_STRING("5. Wailmer (heavy)"),
@@ -832,7 +832,7 @@ static const struct TIntro sCI_Ninja2 = {CINinja2_Init, CINinja2_Update};
 static const u16 sCI2A_CardPal[7] = {0, RGB(4, 4, 6), RGB(31, 26, 6), RGB(31, 31, 30), RGB(18, 26, 31), RGB(18, 18, 20), RGB(31, 6, 4)};
 // 1 rand, 2 lijf, 3 buik, 4 wit, 5 roze, 6 naad
 static const u16 sCI2A_WailordPal[7] = {0, RGB(3, 5, 12), RGB(9, 16, 28), RGB(29, 27, 20), RGB(31, 31, 31), RGB(31, 15, 17), RGB(5, 9, 19)};
-static const u16 sCI2A_CardMons[CO_CARDS] = {SPECIES_PIKACHU, SPECIES_CHARIZARD, SPECIES_MEW, SPECIES_GENGAR, SPECIES_EEVEE};
+static const u16 sCI2A_CardMons[CO_CARDS] = {SPECIES_PIKACHU, SPECIES_DRAGONITE, SPECIES_MEW, SPECIES_GENGAR, SPECIES_EEVEE};
 static const u16 sCI2A_Holo[6] = {RGB(31, 18, 22), RGB(31, 28, 14), RGB(18, 31, 18), RGB(14, 28, 31), RGB(20, 18, 31), RGB(31, 18, 31)};
 
 static void CI2A_DrawWailord(void)

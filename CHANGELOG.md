@@ -8657,3 +8657,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1910] - Trainers van Sielo: Gaucho, prompt ronde 2
 - Jordi: "Ik wil veel meer een kenmerkende look, maar dan wel een oudere man". Nieuwe prompt met brede platte hoed, witte snor, halsdoek, poncho over één schouder en wijde bombacha.
+
+### [v.0.0.1911] - Trainers van Sielo: Fisherman, los pixeltje weg
+- Het losse grijze pixeltje naast zijn lach is weg (Jordi).

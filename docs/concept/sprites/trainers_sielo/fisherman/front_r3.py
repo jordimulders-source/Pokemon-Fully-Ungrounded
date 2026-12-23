@@ -15,6 +15,8 @@ for n in(15,18):
     P=z.palet(o[m],n,vast=[(255,255,255),(238,48,50),(62,92,72)]); print(n,P.astype(int).tolist())
     f=z.index(o,m,P)
     if n==15:
+        print('rond de mond');print(f[14:21,16:26]); f[17,21]=f[17,22]   # los grijs pixeltje naast de lach weg (Jordi, 23 dec)
+        print('wordt',P[f[17,21]-1])
         z.bewaar(f,P,R+'uit/front.png')
         e=np.sqrt(((o-P[f-1])**2).sum(2))*m; print('grootste',[(int(x),int(y),o[y,x].astype(int).tolist(),int(e[y,x])) for y,x in zip(*np.unravel_index(e.ravel().argsort()[::-1][:14],e.shape))])
 m0=m

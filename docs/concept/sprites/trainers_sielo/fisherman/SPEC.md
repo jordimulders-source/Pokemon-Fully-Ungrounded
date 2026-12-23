@@ -25,3 +25,4 @@ Het r1-model is een geschrapt ontwerp (Jordi: "Alleen de emerald visser is genoe
 
 ## Front r3 omgezet (23 dec)
 Model van Jordi: `r3/gemini_front.jpg` (raster exact 64×64, cel 24). Sprite: `r3/uit/front.png` (`front_r3.py`), vel: `r3/vel.png`. Vorm 1:1; alleen kleuren samengevoegd tot 15 en het gat tussen arm en blouse doorzichtig gemaakt. Nog niet in de ROM: gaat samen met de overworld. Wacht op het overworldmodel van Jordi.
+Los grijs pixeltje naast de lach weggehaald (Jordi, 23 dec: "ja haal dat grijze pixeltje maar weg").

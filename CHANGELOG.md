@@ -8815,3 +8815,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1954] - Zeven routes met een naam
 - Jordi: "Ik wil routes ook namen gaan geven en niet route 301 oid", "een beetje zoals de alternatieve route namen in kalos", "niet exclusief Spaans, maar waar het goed past wel". Werknamen: Altiplano Trail (Hoogvlakte), Nevado Pass (Bergroute), Bajada Path (Jungle-afdaling), Orilla Walk (Meerroute), Riel Road (Spoorroute), Corriente Walk (Rivierroute), Marea Coast (Strandroute).
 - Op de regiokaart, in de naambalk en op de borden. Lijst: `docs/concept/LOCATIENAMEN.md`.
+
+### [v.0.0.1955] - Ideeën: Salt Cave, één met de natuur, el presidente
+- Drie ideeën van Jordi letterlijk vastgelegd: Salt Cave in de zoutvlakte met zoutpuzzel (`DUNGEONS.md`), het metroidvania-element met groeiende skills en Mamallpa, en el presidente met een super evil corporatie (`VERHAAL.md`). Voorstellen erbij, nog open.
+- Suggesties voor negen routes zonder naam (`LOCATIENAMEN.md`).

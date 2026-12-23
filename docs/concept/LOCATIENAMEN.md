@@ -28,3 +28,16 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
 
 **Naam zonder plek:** **Rocoto Road** (Jordi, 23 dec: "Ik zou iets Rocoto Road willen noemen"). *Rocoto* = scherpe rode peper uit de Andes. Voorstel Claude: de Laguneroute (Zoutvlakte → Rode lagune); wacht op Jordi.
+
+## Routes die nog een naam nodig hebben (voorstellen Claude, 23 dec, wachten op Jordi)
+| Werktitel | Suggesties |
+|---|---|
+| Laguneroute | Rocoto Road, Flamenco Way |
+| Woestijnroute | Duna Trail, Camanchaca Way |
+| Hoge pas | Apacheta Pass, Condor Pass |
+| Cactuswoestijn | Cardon Trail, Espina Road |
+| Kloven | Quebrada Road, Rocoto Road |
+| Kustpad | Faro Walk, Brisa Coast |
+| Watervalroute | Rocio Walk, Garua Way |
+| Inkapad | Chasqui Trail, Tambo Trail |
+| Zeeroute | Jangada Strait, Azul Strait |

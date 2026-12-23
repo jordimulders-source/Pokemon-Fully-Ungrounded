@@ -37,3 +37,7 @@ Kandidaten (Claude):
 - **Marcahuasi** (Peru, ±4000 m). Een plateau vol rotsformaties die op gezichten en dieren lijken (het 'Monument voor de Mensheid'); er gaan verhalen over energie en verloren beschavingen. → Een Psychic/Rock-gebied waarin de rotsen je aankijken en meebewegen.
 - **Cerro Uritorco** (Argentinië, Capilla del Monte). De ufo-hoofdstad van Argentinië: lichtverschijnselen, mensen die er mediteren en de 'verborgen stad Erks' zoeken. → Psychic met droge humor (Elgyem/Beheeyem, Sigilyph, NPC's die naar de hemel staren); past in de route door Noord-Argentinië.
 - **De chincanas van Sacsayhuamán** (Cuzco). Legende: tunnels onder de vesting die naar de Coricancha (de Zonnetempel) leiden; wie erin ging, kwam niet terug, of kwam eruit met een gouden maiskolf. → Een verborgen Psychic-labyrint onder Cuzco (de Dragon-gym-stad).
+
+## Salt Cave (zoutvlakte)
+- **Jordi (23 dec, letterlijk):** "ik wil een Salt Cave in de salt flats. Hier zit een puzzel in, nog uitwerken hoe maar heeft met zout te maken."
+- **Puzzelvoorstellen Claude (23 dec, open):** (1) **oplossen en aangroeien:** water oplaten lost zoutwanden op, droogleggen laat zout op de waterlijn aangroeien tot nieuwe vloer; (2) **zoutblokken duwen** in water, waar ze een paar stappen als brug dienen en dan oplossen; (3) **krakende korst:** vloer die één keer houdt, met een route die je moet plannen.

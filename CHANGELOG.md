@@ -8621,3 +8621,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1898] - Protagonisten: proefrug M1, ronde 3
 - Ronde 2 afgekeurd (Jordi: "De pet heeft zon lelijke vorm"); maat klopte wel. Nieuwe prompt met Brendans vakken voor de maat en het eigen front voor het ontwerp (`rug/PROMPTS.md`).
+
+### [v.0.0.1899] - Protagonisten: rug M1 op 64x64
+- Vijf Gemini-beelden op de sprites van Brendan en May; drie staan zuiver op 64x64 en zijn omgezet zonder te krimpen (`rug/rug64.py`, vel `rug/vel_m1_r3.png`). Algemene rugprompt voor alle acht mensen toegevoegd. Keuze wacht op Jordi.

@@ -78,7 +78,7 @@ Design, colors, poses and order of the boxes stay the same. Hands empty. Every p
 
 **Uitslag (`m1_rug_v2.jpg`):** raster klopt nu precies (64×64 per vak), maar Gemini trok de vervormde vormen van de maatbijlage over. Jordi: "Ik heb niet het gevoel dat dit werkt. De pet heeft zon lelijke vorm". Les: maat uit een bijlage werkt, maar geef nooit een beschadigde versie van het eigen ontwerp mee.
 
-## M1 ronde 3: Brendans sprite met het ontwerp van M1 (23 dec, nog niet getest)
+## M1 ronde 3: Brendans sprite met het ontwerp van M1 (23 dec, getest: vijf beelden)
 Jordi: "Laten we gewoon weer de brendan/may sprites met de ontwerpen van onze protags doen". Mannen op Brendan (`r3/bijlage_rug_man.png`), vrouwen op May (`r3/bijlage_rug_vrouw.png`); vakken staan al in gamevolgorde. Nieuw gesprek. Beeld 1: `rug/bijlage_m1.png`; beeld 2: `r3/bijlage_rug_man.png`.
 ```
 IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
@@ -114,3 +114,8 @@ GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, 
 
 AVOID: legs or a full body, finer pixels, a different design per box, anything crossing the left, right or top edge of a box.
 ```
+
+## Uitslag M1 ronde 3 (`m1_rug_r3_1..5.jpg`)
+- Jordi: "ik had slechts bij 1 ook de blonde protagonist toegevoegd. De andere vier waren de zwarte man, 2 vrouwen en de alien". Alle vijf werden toch M1, op Brendan (1, 2) of May (3, 4, 5): de details komen uit de tekst van de M1-prompt, dus die beschrijving wint van het front in de bijlage. Voor de anderen de algemene prompt, die geen personage beschrijft.
+- Raster: 2, 3 en 5 staan zuiver op 64x64 en zijn omgezet zonder rijen of kolommen te schrappen (`rug64.py`, `m1_rug_64_r3_*.png`); 1 en 4 zijn te fijn (80) en alleen ter vergelijking. Vel `vel_m1_r3.png`, worp `worp_m1_r3.gif`. Keuze wacht op Jordi.
+- Jordi: "Ze zijn niet allemaal consistent met het ontwerp ook". Nagekeken: 1 mist de tas in drie vakken en de kuif wisselt; 2 heeft overal de tas, maar een veel te kleine kuif; 3 mist de tas in twee vakken en de kuif in een; 4 en 5 hebben overal kuif en tas (4 is te fijn; bij 5 loopt de riem in "los" langs de borst).

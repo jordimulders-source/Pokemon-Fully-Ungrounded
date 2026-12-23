@@ -8552,3 +8552,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1878] - Gevechtsintro La Banda r3: meer effecten
 - Jordi over r2: "Hij is een beetje saai nog, doe wat meer met de effecten". Zelfde verloop, nieuw: de wereld flitst en valt grijs en gestoord weg; elk logo komt met een flits, een schokgolf en storing; de ogen gloeien na; het papier scheurt eerst twee keer in en dan in een ruk, met rondvliegende snippers.
 - Twee versies: A zwart met licht door de scheur (in de ROM), B het logo wordt bij het trillen een licht affiche (`LB_POSTER` in `src/data/labanda_intro.h`). Alles binnen een beeld van de slag.
+
+### [v.0.0.1879] - Gevechtsintro La Banda: versie A gekozen
+- Jordi koos de eerste versie (A, zwart met licht door de scheur). Die stond al in de ROM; geen codewijziging. B (licht affiche) blijft als video in `docs/concept/intros/la_banda/r3/`.

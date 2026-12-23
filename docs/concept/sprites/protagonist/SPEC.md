@@ -64,6 +64,17 @@ Claude's eerste acht voorstellen (De Kraag, De Tuinbroek enz.) zijn vervallen: "
 - Eindoordeel per ontwerp (Jordi, 23 dec): "blonde man is wel mislukt he, zwarte vrouw ogen ook, baret, zwarte man en alien vind ik de beste, bruine haren man ook wel, maar het design is net wat te saai". Dus: V4, M3 en alien = beste; M1 opnieuw; V2 alleen de ogen; M4 uitbundiger. Prompts: `r3/PROMPTS_V2.md`. V1, V3 en M2 niet genoemd.
 - Claude: M1 en M4 hebben vrijwel dezelfde houding; de slippers van M2 lezen als blote voeten of dichte schoenen. De rest klopt met de beschrijving.
 
+## Ronde 4 (23 dec): zes ontwerpen opnieuw
+Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorjack moest gebeuren: "Ja opnieuw."):
+- M1: "De blonde man mag iets unieker eruit zien. Iets meer als een pokemon trainer."
+- M2: "De cowboy mag wat meer zuid Amerikaans eruit zien, dus ook een hoed die wat meer in colombia voor komt en ietsje interessantere kleding, wel zelfde idee."
+- M4: "Die gast met de Hawaii blouse mag ook iets unieker, iets relaxter nog, geen onder shirt, iets meer free spirit idee"
+- V3: "De Latina dame mag twee vlechtjes hebben naar beide zijkanten diagonaal gericht. En dan zo'n soort bont puffer die open is tot boven de navel met een topje eronder, zelfverzekerde speelse pose, lange broek met pumps eronder"
+- V1: "De blonde dame draagt een off shoulder top, space buns als haar met roze highlights, rokje en gympen, tas over 1 schouder en een pose met de hand met pokeball een beetje open, hoofd meer diagonaal gericht naar de verre schouder"
+- V2: "De zwarte dame heeft krulletjes in een soort knot, dus geen volledige afro, maar zeker niet recht haar, draagt een blazer met hoge schouders en de onderkant van die blazer heeft een soort gordel, zakelijke skirt die erbij past en hakken."
+- Allemaal: "een beetje de pokemon kant op, als in niet te regulier uitziend, stylish, leeftijd eind 20/begin 30, ze hebben allemaal ook een bag nodig in stijl voor de immersie"
+- Van Claude (mag weg): alle kleuren, de soort tas, handschoenen/kniebrace/riem van M1, sombrero vueltiao en mochila van M2, schelpenketting en stoppels van M4. "Bont puffer" gelezen als nepbont. Prompts: `r3/PROMPTS_R4.md`.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

@@ -12,7 +12,7 @@ for e,n in(('brendan','man'),('may','vrouw')):
     blad(f'graphics/trainers/front_pics/{e}.png',(64,64),[(0,0)],16,'bijlage_front_'+n)
     blad(f'graphics/trainers/back_pics/{e}.png',(64,64),[(0,64*i) for i in range(4)],10,'bijlage_rug_'+n)
     blad(f'graphics/object_events/pics/people/{e}/walking.png',(16,32),[(16*i,0) for i in range(3)],24,'bijlage_ow_'+n)
-for e,n in (('aqua_grunt_m','m1'),('champion_blue','m2'),('cooltrainer_m','m3'),('pokemon_breeder_m','m4')):
+for e,n in (('aqua_grunt_m','m1'),('champion_blue','m2'),('cooltrainer_m','m3'),('pokemon_breeder_m','m4'),('aqua_grunt_f','v1'),('pike_queen_lucy','v2'),('pokemon_breeder_f','v3')):
     blad(f'graphics/trainers/front_pics/{e}.png',(64,64),[(0,0)],16,'bijlage_pose_'+n)
 blad('docs/concept/sprites/nazca_astronaut/sprite_r17/astro_a_L1.png',(64,64),[(0,0)],16,'bijlage_alien')
 KOP="""{bijlage} shows an official player character sprite from Pokémon Emerald (Game Boy Advance) in a grey box of exactly 64×64 pixels, enlarged 16 times. Use it ONLY for the GRAPHICS: figure size, pixel size, body proportions, face, outline, shading. Do not copy anything about that person's hair, clothes or pose.

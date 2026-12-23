@@ -8560,3 +8560,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `MUS_FU_TITLE` opnieuw: het originele Pokémon-thema staat er weer helemaal in, met van de eerste tot de laatste maat een laag ernaast: charango-rasgueo (nylongitaar in het rustige deel), bombo met rand en chajchas, en korte zampoña-stoten om en om. In het triolenritme van het thema zelf (tinku / bombo legüero), op de akkoorden van het thema.
 - v1 (piano/harp/fluit vervangen): Jordi "Ik hoor bijna geen verschil"; v2/v3 (ook strijkers, pauken en hoorns vervangen) niet gebruikt, want Jordi zocht "wat zuid amerikaanse elementen naast de melodie de hele tijd wat zou passen, ipv alleen secties anders maken".
 - 0 wegvallende noten, geen vervorming. Wacht op Jordi's oordeel.
+
+### [v.0.0.1881] - Protagonisten ronde 4: zes nieuwe ontwerpen
+- M1, M2, M4, V1, V2 en V3 opnieuw naar beschrijvingen van Jordi, elk met een eigen Emerald-houding als bijlage (`docs/concept/sprites/protagonist/r3/PROMPTS_R4.md`). M3, V4 en de alien blijven.

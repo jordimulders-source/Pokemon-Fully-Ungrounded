@@ -8636,3 +8636,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1903] - Trainers van Sielo: Fisherman, geen Pokémon in de sprite
 - Jordi over het idee met een Krabby aan de hoed: "Nee geen pokemon in de sprite".
+
+### [v.0.0.1904] - Trainers van Sielo: Gaucho, prompts ronde 1
+- Nieuwe trainerklasse. Jordi koos de oude baas (witte baard, baret, lange poncho, Poké Ball in de hand): "Niet overdrijven met alle accessoires. Ik wil 3 zonder kalebas". Prompts en bijlagen in `docs/concept/sprites/trainers_sielo/gaucho/`.

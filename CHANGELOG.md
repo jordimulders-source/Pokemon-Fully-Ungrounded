@@ -8606,5 +8606,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1893] - Protagonisten: prompt voor de proefrug
 - Rugprompt met vier vakken voor M1, met alleen zijn eigen front als bijlage (`docs/concept/sprites/protagonist/rug/`). Nog niet getest.
 
-### [v.0.0.1894] - Protagonisten: proefrug M1 omgezet
+### [v.0.0.1894] - Protagonisten: reserveprompt rug
+- Vakkenrecept met Brendan als bijlage voor M3, onderaan `rug/PROMPTS.md`; de proef met M1 gaat voor.
+
+### [v.0.0.1895] - Titelthema: cumbia met de originele opening
+- Jordi: "Cumbia klinkt by far het beste. Al kan geen enkele van de stijlen de explosieve opening goed nadoen".
+- Twee versies: A (660) met de eerste vier maten door het originele orkest op het originele tempo, daarna cumbia; B (661) ook met het orkest waar die opening terugkomt (maat 25-28), over het cumbiaslagwerk heen. Noten gelijk aan het origineel, 0 weggevallen. Beide in de jukebox.
+
+### [v.0.0.1896] - Protagonisten: proefrug M1 omgezet
 - Het rugrecept werkt: model van M1 uitgelezen en omgezet naar vier frames van 64×64 in het palet van zijn front, in drie maten (`docs/concept/sprites/protagonist/rug/vel_m1_v1.png`), met de worp als gif. Nog niet in de ROM; keuze wacht op Jordi.

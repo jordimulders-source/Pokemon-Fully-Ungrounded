@@ -8918,3 +8918,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1986] - Battle! Mamallpa v20: laatste controle
 - Drie gaatjes van 0,2 seconde in de rustige hymne (1:33, 1:36, 1:39) gedicht: vier fluitnoten klinken nu door.
+
+### [v.0.0.1987] - La Caltura: brainstorm over drie kaarten in een kloof
+- Jordi's ideeën (drie kaarten, kabelkar, later open, hints, kloof met hoogteverschillen) en een voorstel voor de indeling in `docs/concept/MAPPING.md`. Alleen documenten.

@@ -187,3 +187,8 @@ Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: 
 - **Besloten (Jordi):** "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Dansvloer D, zie `kaarten/disco/README.md`.
 - **Plek (Jordi, 22 dec): "Aan de Hoge pas"**, de terugweg van Woestijndorp (gym 3) naar Startstad.
 - **Voorlopig (Claude):** zijingang; wilde Pokémon rond lv 28-32 (ace gym 3 ±30, gym 4 ±36). De kaart van de Hoge pas moet nog gemaakt worden.
+
+## La Caltura: drie kaarten in een kloof (23 dec, brainstorm)
+- **Jordi (letterlijk):** "die wil ik uit drie maps laten bestaan verbonden met een kabelkar, je komt in het verhaal meermaals daar terug en dan unlock je dus de mogelijkheid om naar een andere plek in de stad te gaan"; "Hier mogen early game best al wat hints voor zijn, plus ik wil dat de gehele stad in een kloof zit, met flink wat hoogteverschillen".
+- **Open, gym:** Jordi: "vgm hebben we daar ook een gym gestopt toch? dan kan je daar heen". In de documenten heeft de stad geen gym (alle acht zitten elders); Jordi kiest.
+- **Voorstel Claude (open):** start in het midden; na gym 1 de rand boven (uitgang naar Nevado Pass); na gym 3 kom je via de Hoge pas op de rand aan en gaat de bodem open (uitgang Bajada Path, zelf pas later open).

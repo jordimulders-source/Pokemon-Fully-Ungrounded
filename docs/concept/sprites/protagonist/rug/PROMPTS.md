@@ -96,3 +96,21 @@ Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains.
 
 GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 ```
+
+## Algemene rugprompt, voor alle acht mensen (23 dec, nog niet getest)
+Jordi: "Ah damn ik dacht dat je een algemene prompt had gedaan". Per personage een nieuw gesprek. Beeld 1: `rug/bijlage_<m1..m4, v1..v4>.png`; beeld 2: `r3/bijlage_rug_man.png` (mannen) of `r3/bijlage_rug_vrouw.png` (vrouwen).
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of a player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person.
+
+FROM IMAGE 2, the build of the sprite: the four boxes, the pixel size, the four poses, the viewing angle from behind, the size and place of head, body, arms and hands, and where the body is cut off at the bottom.
+
+FROM IMAGE 1, the person: hair, headwear, skin, eye color, clothes, bag and all colors. Think about how this outfit looks from behind: the back of the hair or headwear, the back of the clothes, the sleeves exactly as long as in IMAGE 1. Hair or headwear keeps its own shape and may be larger or smaller than that of the person in IMAGE 2. A bag worn over the shoulder is visible on the back or hip, with its strap across the back; a bag carried in the hand is left out. Both hands are empty: no Poké Ball.
+
+Nothing of the hair, hat, clothes, gloves, bag or colors of the person in IMAGE 2 remains. It is the same hero in all four boxes, with the same head, clothes and colors.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+
+AVOID: legs or a full body, finer pixels, a different design per box, anything crossing the left, right or top edge of a box.
+```

@@ -8890,3 +8890,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1977] - Mamallpa v10 (proef): minder dissonant, roep langer
 - Song 621: één akkoord per maat vlak voor de climax, en de fluitgroep speelt de hele roep van vier maten voordat het ritme en de hymne terugkomen. Wacht op Jordi.
+
+### [v.0.0.1978] - Mamallpa v11 (proef): rustig stuk van 12 maten, niets kapt meer af
+- Song 621: 8 maten panfluit en de roep van 4 maten aan één stuk, elke maat voller; elke noot klinkt zijn volle lengte. Wacht op Jordi.

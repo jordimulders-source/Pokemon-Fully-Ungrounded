@@ -87,3 +87,5 @@ Gemeten bovenste stem: zampoña 34 %, strijkers 33 %, charango 20 %, hoorn/koor 
 - Korte versieringen plus een echo klinken als dubbele tonen (afgekeurd in v7 C).
 - "Geleidelijk terug" per maat meten in de opname: de groep fluiten gaf eerst een sprong van bijna 5 dB.
 - Akkoorden per halve maat wisselen op hoog tempo (±140 bpm) klinkt dissonant door de naklank en door D naast D#; één akkoord per maat, en B zonder septiem onder loopjes.
+- Een solofluit op één spoor klinkt afgekapt: `detach` haalt de naklank van elke noot af (een noot van 2 zestienden houdt er 0,5 over). Wissel de noten over twee sporen met dezelfde klank en plek (`toyo`/`toyo2`).
+- Een zin die terugkeert altijd helemaal en aan één stuk (4 maten); 2 maten en dan opnieuw beginnen voelt onderbroken (Jordi).

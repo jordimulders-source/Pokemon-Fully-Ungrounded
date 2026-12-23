@@ -1,0 +1,58 @@
+# Rugprompts protagonisten (23 dec)
+Eén proef eerst: **M1**. Enige bijlage: het eigen front (`rug/bijlage_m1.png`, `af/m1_front.png` 16× vergroot). Nieuw gesprek.
+- Gekozen omdat zijn front ook al een worp is, met dezelfde arm (links in beeld van achteren), en pet, capuchon en schoudertas meteen testen of losse onderdelen in alle vakken gelijk blijven.
+- Vakken in de prompt: 1 stilstaan, 2 uithalen laag, 3 arm hoog, 4 losgelaten. **Volgorde in de game is anders** (`sBackAnims_Hoenn`): frame 0 = vak 2, 1 = vak 3, 2 = vak 4, 3 = vak 1.
+- De hand is leeg: de game tekent de bal zelf. Maat uit Brendan (stilstaan: bovenkant hoofd op rij 12 van 64, hoofd met muts ±26 hoog en 34 breed, onderkant afgesneden bij het middel).
+
+## M1 (nog niet getest)
+```
+The attached image is my own character sprite: one person on a grid of exactly 64×64 pixels, enlarged. Draw the BACK SPRITE of this same person, as seen in a Pokémon Emerald battle (Game Boy Advance), when the player's own trainer stands in the lower left of the screen.
+
+LAYOUT: one square image with four equal boxes, two by two, each with a thin light grey border. Each box is its own grid of exactly 64×64 pixels. The same person in all four boxes, always seen from the same side.
+
+VIEW: we stand close behind him. We see his back. His head is turned to the RIGHT side of the image, so we see the back of the cap and a small part of his face in profile: one ear, one eye, nose, mouth. He is drawn much larger than in the attached image: only head, back and arms, cut off at the waist by the bottom edge of the box. No legs. The head with cap is about 26 pixels tall and there are about 12 empty rows above it.
+
+THE FOUR BOXES are one throw:
+1. TOP LEFT, standing still: back straight, both arms hanging down loosely, slightly away from the body.
+2. TOP RIGHT, winding up: the arm on the LEFT side of the image swings out to the left, elbow bent, hand open at shoulder height. The other arm is bent in front of his body.
+3. BOTTOM LEFT, about to throw: the same left arm is now raised, the open hand next to the back of his head. The upper body turns to the right.
+4. BOTTOM RIGHT, just thrown: he leans forward to the right. The same arm is now stretched out to the upper right, past his face, fingers spread. The other arm hangs back at the lower left.
+The hands are EMPTY in all four boxes: no Poké Ball anywhere. He has exactly two arms in every box.
+
+HIS DESIGN FROM BEHIND, colors exactly as in the attached image:
+- the orange cap is worn backwards, so its turquoise brim points to the LEFT, away from his face; the tuft of blond hair sticks out at the front, on the RIGHT, above his forehead; a little blond hair below the cap.
+- the pale grey hood hangs down on his upper back, just below the neck.
+- the football shirt: turquoise at the top, a white zigzag band across the middle of the back, orange below it.
+- long white sleeves with turquoise cuffs, bare hands.
+- one orange bag strap runs diagonally across his back, from his shoulder on the RIGHT side of the image down to his hip on the LEFT side, where the orange bag hangs, partly cut off by the bottom edge.
+The head, cap, hair and shirt have the same size and the same shapes in all four boxes; only the pose changes.
+
+GRAPHICS: every pixel is a clear square, all pixels the same size, no smaller pixels anywhere. The eye is one column of 2 dark pixels with one column of 2 white pixels next to it. At most 15 flat colors in the whole image, 2 to 3 shades per material, dark outline as in the attached image, no gradients, no anti-aliasing. White background, no ground, no shadow, no text.
+
+AVOID: a full body with legs, a front view, a view straight from behind without a face, a small figure in a large empty box, anything crossing the edge of a box except at the bottom, a different design per box.
+```
+
+## Reserve: vakkenrecept met Brendan als tweede bijlage (niet getest)
+Uit een parallel gesprek; alleen gebruiken als het recept van M1 qua maat of raster niet lukt. Neemt de worp van Brendan over.
+Recept: vakkenrecept van de overworlds (beeld 1 eigen front, beeld 2 Brendan of May in vier vakken).
+
+### M3 trenchcoat
+Nieuw gesprek. Beeld 1: `rug/bijlage_m3.png`; beeld 2: `r3/bijlage_rug_man.png`.
+```
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of a player character from Pokémon Emerald (Game Boy Advance): one person seen diagonally from behind, in four grey boxes of exactly 64×64 pixels, enlarged 10 times. The four boxes are four frames of throwing a Poké Ball.
+
+Redraw IMAGE 2 so that it shows the hero from IMAGE 1. Keep the layout exactly: the same four boxes in the same 2×2 order, the same pixel size, the same viewing angle from behind, the head equally large and in the same place in each box, the body cut off by the bottom edge of the box in the same way.
+Box 1 (top left): ready to throw, throwing hand held out behind him. Box 2 (top right): the throwing arm pulled up and back. Box 3 (bottom left): the arm stretched forward, just after the throw. Box 4 (bottom right): standing still, both arms down.
+
+REPLACE:
+1. HEAD: his mustard yellow beanie, seen from behind, with a strip of short black hair under it at the neck; dark brown skin, one ear and a bit of his cheek and eye visible.
+2. TOP: the long camel trench coat seen from behind: wide collar, a seam down the middle of the back, the belt at the bottom edge. Long sleeves down to the wrist in all four boxes.
+3. HANDS: bare dark brown hands, no gloves, no wristbands. All hands are empty: no Poké Ball, no bag.
+4. Remove everything of the person in IMAGE 2: the white hat, the headband, the green backpack, the red and blue shirt.
+
+It is the same man in all four boxes, with exactly the same colors as in IMAGE 1.
+
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, black outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
+
+AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anything crossing the edge of a box.
+```

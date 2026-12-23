@@ -8693,15 +8693,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Crash opgelost:** elk gevecht met een Fisherman gaf een blauw scherm, omdat de klasse-intro Goldeen toonde (niet in de dex, komt er ook niet in). Nu Feebas. In de Collector-intro is Charizard om dezelfde reden Dragonite geworden.
 - Stijlcontrole tegen Emerald (`trainers_sielo/stijl_check.py`): alleen het contrast is wat laag; variant B met sterkere kleuren wacht op Jordi.
 
-### [v.0.0.1920] - Trainers: evil teams eruit, Hoenn en Kanto samen
+### [v.0.0.1920] - Trainers van Sielo: Gaucho, front ronde 2 omgezet
+- Jordi: "Design ok, maar hoe is de sprite?" Model 1:1 overgenomen op 64x64 met 15 kleuren (`gaucho/r2/vel.png`), nog niet in de ROM.
+
+### [v.0.0.1921] - Trainers: evil teams eruit, Hoenn en Kanto samen
 - Jordi: "Alle evil teams mogen eruit". Aqua, Magma, Rocket en Neo Plasma (met bazen en Colress): 23 trainerfoto's en 17 overworlds uit de game. De battle sim houdt de foto's voor 15 Ungrounded-teams; de PNG's blijven in de repo. Een overworld zonder plaatje valt terug op Ninja Boy.
 - Vel met alle trainers opnieuw: Hoenn en Kanto per klasse in één kader (Jordi: "vanaf nu clusteren we die voor de inspiratie als we een class veranderen"), zelfde nummers.
 
-### [v.0.0.1921] - Battle sim: evil teams eruit
+### [v.0.0.1922] - Battle sim: evil teams eruit
 - De 15 Ungrounded-teams van Aqua, Magma, Rocket en Neo Plasma (Archie, Maxie, Colress, Matt, Shelly, Tabitha, Giovanni, Ghetsis, Zinzolin, Rood, Shadow Triad, twee grunts, Nigel, Petrel) zijn uit de battle sim, met hun foto's: 113 → 98 teams.
 
-### [v.0.0.1922] - Trainers van Sielo: Kanto-Hiker en Kanto-Fisherman eruit
+### [v.0.0.1923] - Trainers van Sielo: Kanto-Hiker en Kanto-Fisherman eruit
 - Regel van Jordi: "Zodra we een class vervangen hebben mogen de sprites uit de andere regio's weg". De Kanto-Hiker en de Kanto-Fisherman zijn uit de ROM; script `klasse_eruit.py` voor de volgende klassen.
 
-### [v.0.0.1923] - Battle sim: Galactic en N eruit
+### [v.0.0.1924] - Battle sim: Galactic en N eruit
 - Jordi: "Galactic teams en N mogen ook weg". Cyrus, Mars, Jupiter, Saturn en N uit de battle sim (98 → 93 teams); de overworld van N uit de ROM.

@@ -36,6 +36,10 @@ voice_group fu_schoon_quena_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_quena_69, 255, 0, 255, 190
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_quena_81, 255, 0, 255, 190
 
+voice_group fu_adem_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_adem_67, 255, 0, 255, 165
+	voice_directsound 60, 0, DirectSoundWaveData_fu_adem_79, 255, 0, 255, 165
+
 voice_group fu_schoon_zampona_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_67, 255, 0, 255, 185
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_79, 255, 0, 255, 185

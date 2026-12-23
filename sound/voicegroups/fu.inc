@@ -80,7 +80,7 @@ voice_group fu
 	voice_keysplit voicegroup_fu_schoon_quena_keysplit, keysplit_fu_s75  @ 74
 	voice_keysplit voicegroup_fu_zampona_keysplit, keysplit_fu_s73  @ 75
 	voice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73  @ 76
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 77
+	voice_keysplit voicegroup_fu_adem_keysplit, keysplit_fu_s73  @ 77
 	voice_directsound 60, 0, DirectSoundWaveData_fu_cuica, 255, 0, 255, 150  @ 78
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 79
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0  @ 80

@@ -127,6 +127,17 @@ def windy(note, progs, dur, breath=0.0, vib=None, rest=0.25):
     return a
 
 
+def adem(note):
+    """Panfluit met adem: de vaste panfluit (75) + octaaf erboven (±-16 dB) en lucht die blijft doorklinken, met een blaasstoot vooraan."""
+    n, f = int(SR * 1.3), 440 * 2 ** ((note - 69) / 12)
+    a = fit(render(75, note, 1.3, 112), n)
+    b = fit(render(75, note + 12, 1.3, 112), n)
+    a = a / np.abs(a).max() + 0.16 * b / np.abs(b).max()
+    lucht = lowpass(highpass(RNG.standard_normal(n), max(900, f * 1.3)), f * 3.5)
+    t = np.arange(n) / SR
+    return a + lucht / np.abs(lucht).max() * (0.17 + 0.55 * np.exp(-t / 0.045))
+
+
 def accordion(note):
     """Accordeon met musette (twee rietjes, één ±12 cent hoger): GM 21 + een verschoven kopie."""
     n = int(SR * 1.4)
@@ -396,6 +407,9 @@ def bank():
         B['fu_schoon_quena_%d' % nt] = ('wind', nt, lambda nt=nt, br=br: windy(nt, ((75, 1.0),), 1.3, breath=br, rest=0.02))
     for nt, br in ((67, 0.28), (79, 0.22)):
         B['fu_schoon_zampona_%d' % nt] = ('wind', nt, lambda nt=nt, br=br: windy(nt, ((75, 1.0),), 1.3, breath=br, rest=0.02))
+    # 23 dec: solo-panfluit met hoorbare adem en een octaaf-boventoon (Jordi's voorbeeld bij Battle! Mamallpa), zonder trilling
+    for nt in (67, 79):
+        B['fu_adem_%d' % nt] = ('wind', nt, lambda nt=nt: adem(nt))
     B['fu_schoon_bombo'] = ('drum', None, lambda: zonder_waas(drum_mix(((41, 1.0, -450), (35, 0.7, 0)), 0.7), 400, 0.018))
     B['fu_schoon_bombo_aro'] = ('drum', None, lambda: zonder_waas(drum_mix(((37, 1.0, -200), (77, 0.5, -300)), 0.18), 40, 0.03))
     # 22 dec: bossa nova, dembow-gang en regenwoud (fu_sfeer.py); schoon (geen DPCM), want het zijn zachte partijen
@@ -539,6 +553,7 @@ PROGRAMS = {
     23: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170',
     27: '\tvoice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',
     74: '\tvoice_keysplit voicegroup_fu_schoon_quena_keysplit, keysplit_fu_s75',
+    77: '\tvoice_keysplit voicegroup_fu_adem_keysplit, keysplit_fu_s73',   # solo-panfluit met adem
     76: '\tvoice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73',
     # 22 dec (fu_sfeer.py): vibrafoon, marimba, rhodes, synthbas, kalimba, synthpluck
     11: '\tvoice_keysplit voicegroup_fu_vibes_keysplit, keysplit_fu_s71',
@@ -584,6 +599,7 @@ KEYSPLITS = {   # naam: (tabel, [(sample, release)])
     'vibes': ('fu_s71', [('fu_vibes_65', 190, 252), ('fu_vibes_77', 190, 251)]),       # derde veld = decay (naar 0)
     'rhodes': ('fu_s59', [('fu_rhodes_53', 190, 254), ('fu_rhodes_65', 190, 254)]),
     'schoon_quena': ('fu_s75', [('fu_schoon_quena_69', 190), ('fu_schoon_quena_81', 190)]),
+    'adem': ('fu_s73', [('fu_adem_67', 165), ('fu_adem_79', 165)]),
     'schoon_zampona': ('fu_s73', [('fu_schoon_zampona_67', 185), ('fu_schoon_zampona_79', 185)]),
 }
 # drumkit vanaf noot 36: (sample, toets, pan, release); 'stock:' = vanilla-sample (speelt zoals in vanilla, no_resample)

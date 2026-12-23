@@ -56,6 +56,15 @@ M_T_CH = ['G', 'C', 'G', 'C', 'Am', 'D', 'Em', 'B7']
 TEMPO6 = [(22, 120), (24, 124), (26, 130), (27, 136), (28, 142), (28.5, 148), (29, 132), (29.25, 116), (29.5, 100), (29.75, 88), (30, 82),
           (36, 88), (36.5, 94), (37, 102), (37.25, 108), (37.5, 114), (37.75, 120)]
 
+# v7 (23 dec, proef): Jordi: "nog net een paar maten langer doorbouwt naar die climax": vier maten erbij, steeds kortere stukjes en dan stuwend op B7
+M_DL = M_D[:6] + ['F#5:2 A5:2 D6:4 G5:2 B5:2 E6:4', 'A5:2 C6:2 E6:4 B5:2 D#6:2 F#6:4',
+                  'F#5:2 B5:2 F#5:2 A5:2 F#5:2 B5:2 A5:2 D#6:2', 'F#5:2 A5:2 B5:2 F#5:2 A5:2 B5:2 D#6:2 F#6:2'] + M_D[6:]
+M_DL_CH = M_D_CH[:6] + [('D', 'Em'), ('Am', 'B7'), 'B7', 'B7'] + M_D_CH[6:]
+TEMPO7 = [(22, 120), (24, 122), (26, 126), (28, 131), (30, 137), (31, 142), (32, 146), (32.5, 148)] + [(b + 4, q) for b, q in TEMPO6 if b >= 29]
+# top naar de opbouw van Jordi's voorbeeld (tempo blijft gelijk, rust door minder slagen, 2 maten per akkoord): zelfde melodie, twee keer zo breed
+M_TL = ['D5:8 G5:7 A5:1 B5:12 A5:3 G5:1', 'G5:7 F#5:1 E5:8 D5:14 r:2', 'D5:8 G5:7 A5:1 B5:7 C6:1 D6:8', 'E6:24 D6:4 B5:4',
+        'C6:8 B5:3 C6:1 A5:4 G5:8 E5:8', 'G5:8 A5:20 r:4', 'B4:4 E5:4 G5:4 B5:20', 'A5:8 F#5:8 r:16']
+
 
 def chords_of(spec):
     return [(spec, 0, 16)] if isinstance(spec, str) else [(spec[0], 0, 8), (spec[1], 8, 8)]
@@ -72,7 +81,7 @@ def parse(text):
     return out
 
 
-def make(orch, form, v5=False, naam=None, v6=False):
+def make(orch, form, v5=False, naam=None, v6=False, lang=False, breed=False):
     bpm = 120
     M_A = M_A5 if v5 else globals()['M_A']
     HARM = M_A5_CH if v5 else M_A_CH
@@ -85,14 +94,17 @@ def make(orch, form, v5=False, naam=None, v6=False):
     V4 = orch == 'sikuri'                                    # v4: melodie wisselt van instrument (Gen 3-praktijk)
     if V4:
         tr += [('hoorn', 60, 96, 52, 'ds'), ('str', 48, 86, 78, 'ds')]
+    if breed:                                                # solo-panfluit met adem + zachte echo (de weidsheid van de top)
+        tr += [('solo', 77, 104, 58, 'ds'), ('echo', 77, 104, 100, 'ds')]
     tr += [('koor', 52, 92, 64, 'ds'), ('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
            ('bombo', 127, 108, 64, 'drum'), ('chaj', 127, 84, 72, 'drum')]   # v2: geen PSG meer (Jordi: minder synths)
     a = Arr(naam or 'vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
     has = {t[0] for t in tr}
     I, A1 = 0, 6
     A2, C = A1 + 8, A1 + 16
-    X = C + 8                                                # na C: B (8) of A3 (8) + warm (4)
-    END = X + 8 if form == 'b' else X + 12
+    nD, nT = (12 if lang else 8), (16 if breed else 8)
+    X = C + (nD if v6 else 8)                                                # na C: B (8) of A3 (8) + warm (4)
+    END = X + (nT if v6 else 8) if form == 'b' else X + 12
 
     def hock(bar, text, vel=104, toyo=True, chuli=False, ln=None):
         """Sikuri: de melodie om en om over ira (links) en arca (rechts), toyo een octaaf lager, chuli hoger."""
@@ -291,9 +303,11 @@ def make(orch, form, v5=False, naam=None, v6=False):
                 tremolo(b, M_W_CH[i])
 
     def opbouw(b0):
-        for i in range(8):
-            b, m = b0 + i, M_D[i]
-            up = i * 3
+        MD, CH_ = (M_DL, M_DL_CH) if lang else (M_D, M_D_CH)
+        for j in range(nD):
+            b, m = b0 + j, MD[j]
+            i = j if j < 6 else max(5, j - nD + 8)           # fase: de extra maten horen bij fase 5
+            up = round(j * 21 / 7) if not lang else round(j * 2.4)
             if i in (0, 2) or i >= 4:                        # hoorn + strijkers roepen
                 lead('hoorn', b, m, 92 + up, -12)
                 if i < 4 or i == 7:
@@ -301,10 +315,10 @@ def make(orch, form, v5=False, naam=None, v6=False):
             else:                                            # fluiten antwoorden
                 hock(b, m, vel=98 + up, toyo=True)
             if i in (4, 5):
-                ostinato(b, M_D_CH[i], 80 + up)
+                ostinato(b, CH_[j], 80 + up)
             if i == 6:
                 hock(b, m, vel=108, toyo=False)
-            for ch, s0, ln in chords_of(M_D_CH[i]):          # bas: achtsten die blijven liggen, de motor
+            for ch, s0, ln in chords_of(CH_[j]):          # bas: achtsten die blijven liggen, de motor
                 for k in range(0, ln if i < 7 else 2, 2):
                     a.n('bass', b, s0 + k, 1.6 if i < 7 else 11, place(CHORD[ch][0], 33), (106 if k % 4 == 0 else 84) + i)
                 if 2 <= i < 7:
@@ -312,7 +326,7 @@ def make(orch, form, v5=False, naam=None, v6=False):
             if i == 7:
                 strum(a, 'strum', b, 'B7', [(0, 11, 112)])
             if i >= 4:
-                choir(b, M_D_CH[i], 62 + (i - 4) * 10)
+                choir(b, CH_[j], 62 + (j - 4) * (5 if lang else 10))
             if i < 7:
                 for half in (0, 8):                          # huayno-puls blijft, steeds voller
                     if i == 6 and half == 8:                 # daar neemt de roffel het over
@@ -325,8 +339,11 @@ def make(orch, form, v5=False, naam=None, v6=False):
                     a.n('chaj', b, k, 0.5, SHAKER, (66 if k % 4 == 0 else 48) + up)
             else:
                 a.n('bombo', b, 0, 3, BOMBO, 124)
+                if lang:                                     # grotere klap: panfluiten erbij in octaven
+                    a.n('ira', b, 0, 11, p('B5'), 118)
+                    a.n('toyo', b, 0, 11, p('F#5'), 110)
         for k in range(8):                                   # roffel naar de top
-            a.n('bombo', b0 + 6, 8 + k, 1.5, BOMBO, 70 + k * 7)
+            a.n('bombo', b0 + nD - 2, 8 + k, 1.5, BOMBO, 70 + k * 7)
 
     def top(b0):
         for i in range(8):
@@ -350,10 +367,46 @@ def make(orch, form, v5=False, naam=None, v6=False):
         for k in range(16):
             a.n('bombo', b0 + 7, k, 1.2, BOMBO, 44 + k * 5)
 
+    def top_breed(b0):
+        for i in range(8):
+            for pos, d, n in parse(M_TL[i]):
+                a.n('solo', b0 + 2 * i, pos, d * 0.95 if d >= 3 else 0.9, n, 116 + (6 if d >= 7 else 0))
+                if d >= 4:
+                    a.n('echo', b0 + 2 * i, pos + 3, min(d, 8) * 0.8, n, 44)
+        for i in range(16):
+            b, ch = b0 + i, M_T_CH[i // 2]
+            t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
+            t += [t[0] + 12]
+            stap = 4 if i < 4 else 2                         # gitaar: eerst per tel, daarna achtsten
+            for k in range(0, 16, stap):
+                a.n('pluck', b, k, stap - 0.1, t[[0, 1, 2, 3, 2, 1, 2, 1][k // 2]], (64 if k % 8 == 0 else 50) + max(0, i - 8) * 3)
+            if i % 2 == 0 or i >= 8:
+                a.n('bass', b, 0, 30 if i < 8 else 15, place(CHORD[ch][0], 33), 76 + i * 2)
+            if i < 4:                                        # percussie komt trapsgewijs terug
+                slag, sh = (), (4, 12)
+            elif i < 8:
+                slag, sh = ((0, BOMBO, 60),), (4, 12)
+            elif i < 12:
+                slag, sh = ((0, BOMBO, 72), (3, BOMBO, 50), (8, BOMBO, 64)), range(0, 16, 4)
+            else:
+                slag, sh = ((0, BOMBO, 84), (2, ARO, 44), (3, BOMBO, 62), (8, BOMBO, 78), (10, ARO, 44), (11, BOMBO, 60)), range(0, 16, 2)
+            if i < 15:
+                for pos, nt, v in slag:
+                    a.n('bombo', b, pos, 2.5 if nt == BOMBO else 0.75, nt, v + max(0, i - 12) * 8)
+            for k in sh:
+                a.n('chaj', b, k, 0.5, SHAKER, 42 + i * 2)
+            if i >= 12:
+                choir(b, ch, 48 + (i - 12) * 14)
+            if i in (13, 14):
+                strum(a, 'strum', b, ch, [(x, l, v - 40 + (i - 13) * 16) for x, l, v in huayno if x % 8 == 0])
+        run16(b0 + 15, 'F#4 A4 B4 D#5 F#5 A5 B5 D#6', start=8, vel=98)   # niet de kop van de hymne: die moet vers binnenkomen
+        for k in range(16):
+            a.n('bombo', b0 + 15, k, 1.2, BOMBO, 44 + k * 5)
+
     if v6:
         opbouw(C)
-        top(X)
-        a.tempo_changes = [t for t in TEMPO6]
+        (top_breed if breed else top)(X)
+        a.tempo_changes = [] if breed else list(TEMPO7 if lang else TEMPO6)
     elif form == 'b':
         warm(X, range(8))
     else:
@@ -386,12 +439,16 @@ def make(orch, form, v5=False, naam=None, v6=False):
     if v5:                                                   # bij het koor levert de gitaar in, niet de fluit of het koor
         order = [x for x in order if x not in ('toyo', 'koor')]
         order[order.index('chaj') + 1:order.index('chaj') + 1] = ['toyo', 'koor']
+    if breed:
+        order = ['solo'] + order + ['echo']
     a.build(A1, END, order)
 
 
 # v2 (18 dec): Jordi koos de sikuri-bezetting; koper en quena vervallen (v1-previews blijven in docs/concept/muziek)
 SONGS = [('sikuri', 'b', dict(v5=True)),                   # 618: v5
-         ('sikuri', 'b', dict(v5=True, v6=True, naam='vs_mamallpa_sikuri_eind'))]   # 619: v6 (proef), was de afgevallen 'eind'
+         ('sikuri', 'b', dict(v5=True, v6=True, naam='vs_mamallpa_sikuri_eind'))]   # 619: v6 (proef A), was de afgevallen 'eind'
+SONGS[2:] = [('sikuri', 'b', dict(v5=True, v6=True, lang=True, naam='vs_mamallpa_koper_b')),                      # 620: v7 proef B, langere opbouw
+             ('sikuri', 'b', dict(v5=True, v6=True, lang=True, breed=True, naam='vs_mamallpa_koper_eind'))]     # 621: v7 proef C, ook de brede top
 
 if __name__ == '__main__':
     for o, f, kw in SONGS:

@@ -8708,3 +8708,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1924] - Battle sim: Galactic en N eruit
 - Jordi: "Galactic teams en N mogen ook weg". Cyrus, Mars, Jupiter, Saturn en N uit de battle sim (98 → 93 teams); de overworld van N uit de ROM.
+
+### [v.0.0.1925] - Trainers van Sielo: Gaucho, prompt ronde 3
+- Jordi: "Ik vind namelijk ook de vorm niet in de stijl", "Rechte lijnen enso". Kleurvarianten B en C gemaakt (`gaucho/r2/vel_abc.png`), nieuwe prompt met een echte Emerald-sprite als bijlage.

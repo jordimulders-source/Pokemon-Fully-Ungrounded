@@ -7,6 +7,8 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
 | Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; prompt ronde 2 klaar, wacht op Gemini-model van Jordi | `gaucho/` |
 
+**Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle 182 trainerfoto's in de ROM, genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`).
+
 ## Recept (bewezen op de Hiker, 22 dec)
 1. Bijlagen: de oude front op 12x en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.
 2. `python3 omzet.py <naam>` (repo-root): neemt elke modelpixel over, voegt kleuren samen tot 15, maakt de zes loopframes (bovenlijf 1 px lager, een voet omhoog) en een overworldversie in de kleuren van de front. Per trainer invullen: `REPARATIE`, `OP`, `FRONTKLEUR`, en de plek van de vakken in de overworldplaat.

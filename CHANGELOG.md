@@ -8664,3 +8664,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1912] - Titelthema gekozen: cumbia
 - Cumbia A en B (opening door het originele orkest) afgekeurd: "Nee dit slaat nergens op. Nu is het de intro en dan een ander nummer. Doe maar de cumboa uit het vorige berixht". Beide uit de ROM.
 - Het titelscherm speelt nu de cumbia (659, `MUS_FU_TITLE_CUMBIA`), ongewijzigd; in de jukebox als "Title Screen". Huayno en samba staan niet meer in de jukebox.
+
+### [v.0.0.1913] - Trainers: vel met alle trainers
+- Genummerd vel met alle 182 trainerfoto's in de ROM (`docs/concept/sprites/trainers_sielo/overzicht/alle_trainers.png`), groen = staat in de wereld van Sielo. Basis voor de keuze blijft / verandert / eruit.

@@ -74,4 +74,4 @@ Daarna gym leader, jungle, sneeuw, en de rest in de volgorde van de regio. Corpo
 - **Ruimte** is geen probleem: ±21 nieuwe nummers van 20-50 KB is hooguit ±1 MB, plus enkele samples, van ±11,3 MB vrij.
 
 ## Afgevallen
-- Een vreemde synthtoon die vanaf San Picante steeds vaker terugkomt, tot in de ruimte (voorstel Claude). Jordi (23 dec): "Dit lijkt me echt een slecht idee".
+- Een vreemde synthtoon die vanaf San Picante steeds vaker terugkomt, tot in de ruimte (voorstel Claude). Jordi (23 dec): "Dit lijkt me echt een slecht idee", "dan wordt alles super dissonant".

@@ -8881,3 +8881,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1974] - Mamallpa v7 (proef): langere opbouw en brede top
 - Song 620 (langere opbouw) en 621 (ook een breder panfluitdeel op gelijk tempo) als test naast v6; nieuwe fluitklank `fu_adem` (20 KB). Wacht op Jordi.
+
+### [v.0.0.1975] - Mamallpa v8 (proef): het begin keert terug
+- Song 622: versie B met de hele roep en de puls van het begin vóór de herhaling. Versie C (621) vervalt. Wacht op Jordi.

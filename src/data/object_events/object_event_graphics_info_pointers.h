@@ -61,7 +61,6 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAcro
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfBirch;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mustard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RayquazaShinyStill;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_N;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Burglar;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantWailord;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlasmaFrigate;
@@ -476,7 +475,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PROF_BIRCH] =               &gObjectEventGraphicsInfo_ProfBirch,
     [OBJ_EVENT_GFX_MUSTARD] =                  &gObjectEventGraphicsInfo_Mustard,
     [OBJ_EVENT_GFX_RAYQUAZA_SHINY_STILL] =     &gObjectEventGraphicsInfo_RayquazaShinyStill,
-    [OBJ_EVENT_GFX_N] =                        &gObjectEventGraphicsInfo_N,
     [OBJ_EVENT_GFX_BURGLAR] =                  &gObjectEventGraphicsInfo_Burglar,
     [OBJ_EVENT_GFX_GIANT_WAILORD] =            &gObjectEventGraphicsInfo_GiantWailord,
     [OBJ_EVENT_GFX_PLASMA_FRIGATE] =           &gObjectEventGraphicsInfo_PlasmaFrigate, // Project Grounded

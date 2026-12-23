@@ -45,7 +45,8 @@ ELITE_FOUR_LORELEI_FRLG ELITE_FOUR_BRUNO_FRLG ELITE_FOUR_AGATHA_FRLG ELITE_FOUR_
 ]
 G=[(t,k.split()) for t,k in G]
 alles=[k for _,l in G for k in l]
-assert len(alles)==len(set(alles)) and set(alles)==set(PIC),(set(PIC)^set(alles),[k for k in alles if alles.count(k)>1])
+ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
+assert len(alles)==len(set(alles)) and set(alles)-ERUIT==set(PIC),set(PIC)^(set(alles)-ERUIT)
 NAAM={'KECLEON':'Keccles','GUEST_DITTO':'Ditto','GUEST_BURGLAR':'Burglar (Simon)','INTERVIEWER':'Interviewer (Gabby & Ty)','RS_BRENDAN':'Brendan (Ruby/Sapphire)','RS_MAY':'May (Ruby/Sapphire)',
 'RIVAL_EARLY_FRLG':'Rival (begin)','RIVAL_LATE_FRLG':'Rival (later)','CHAMPION_RIVAL_FRLG':'Rival (champion)','LEADER_TATE_AND_LIZA':'Tate & Liza','LEADER_LT_SURGE_FRLG':'Lt. Surge',
 'LEADER_GIOVANNI_FRLG':'Giovanni (Kanto)','ROCKET_GRUNT_M_FRLG':'Rocket Grunt ♂ (Kanto)','ROCKET_GRUNT_F_FRLG':'Rocket Grunt ♀ (Kanto)','PROFESSOR_OAK_FRLG':'Oak (Kanto)','AQUA_LEADER_ARCHIE':'Archie','MAGMA_LEADER_MAXIE':'Maxie'}
@@ -62,7 +63,6 @@ def foto(png,pal):
     uit=Image.new('RGBA',(64,64)); uit.putdata([(0,0,0,0) if v%16==0 else kl[v%16]+(255,) for v in i.getdata()]); return uit
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; f=lambda z,b=1:ImageFont.truetype(F if b else F.replace('-Bold',''),z)
 NR={k:i for i,k in enumerate(alles,1)}
-ERUIT=set(dict(G)["Teams"])   # alle evil teams (Jordi, 23 dec)
 # Clusters: Hoenn en Kanto van dezelfde klasse samen in een kader (inspiratie voor de Sielo-versie)
 EXTRA={'POKEMON_BREEDER_M':['POKEMON_BREEDER_F','POKEMON_BREEDER_FRLG'],'BATTLE_GIRL':['CRUSH_GIRL_FRLG'],'GUITARIST':['ROCKER_FRLG']}  # zelfde klasse, andere naam in Kanto
 def clusters(l):
@@ -75,15 +75,16 @@ def clusters(l):
             b=re.sub(r'_[MF]$','',k)
             c=[q for q in l if q==k or (b!=k and re.sub(r'_[MF]$','',q)==b)]
             c+=[q+'_FRLG' for q in c if q+'_FRLG' in NR]
+        c=[q for q in c if q not in ERUIT]
         weg.update(c); uit.append(c)
     return uit
 D=dict(G); gewoon=clusters(D["Gewone trainers"]); los={k for c in gewoon for k in c}
 kanto=[k for k in D["Kanto: klassen die Hoenn niet heeft"] if k not in los]
-assert not [k for k in D["Kanto: tweede versie van een klasse hierboven"] if k not in los]
+assert not [k for k in D["Kanto: tweede versie van een klasse hierboven"] if k not in los and k not in ERUIT]
 SECT=[("Klassen met een Hoenn- en een Kanto-versie",[c for c in gewoon if any('_FRLG' in k for k in c)]),
 ("Klassen met alleen een Hoenn-versie",[c for c in gewoon if not any('_FRLG' in k for k in c)]),
 ("Klassen met alleen een Kanto-versie",[[k] for k in kanto])]
-SECT+=[(t,[[k] for k in l]) for t,l in G[4:]]
+SECT+=[(t,[[k] for k in l if k not in ERUIT]) for t,l in G[4:]]
 S=3; C=8; pad=28; cw=64*S+24; ch=64*S+78; kop=62; top=130
 def rijen(cl):
     r=[[]]
@@ -119,5 +120,6 @@ for t,cl in SECT:
 assert sorted(gedaan)==sorted(over),set(over)^set(gedaan)
 img.save(UIT,optimize=True); print(W,H,len(over))
 z=collections.defaultdict(list)
-for i,k in enumerate(alles,1): z[foto(*PIC[k]).tobytes()].append(i)
+for i,k in enumerate(alles,1):
+    if k not in ERUIT: z[foto(*PIC[k]).tobytes()].append(i)
 print('exact dubbel:',[v for v in z.values() if len(v)>1])

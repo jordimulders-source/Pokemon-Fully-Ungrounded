@@ -129,7 +129,6 @@ const u32 gObjectEventPic_ProfBirch[] = INCGFX_U32("graphics/object_events/pics/
 const u32 gObjectEventPic_Mustard[] = INCGFX_U32("graphics/object_events/pics/people/mustard.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project Grounded
 const u16 gObjectEventPal_RayquazaShiny[] = INCGFX_U16("graphics/object_events/palettes/rayquaza_shiny.pal", ".gbapal"); // Project Grounded
 const u16 gObjectEventPal_Mustard[] = INCGFX_U16("graphics/object_events/palettes/mustard.pal", ".gbapal"); // Project Grounded
-const u32 gObjectEventPic_N[] = INCGFX_U32("graphics/object_events/pics/people/n.png", ".4bpp", "-mwidth 4 -mheight 4"); // Project Grounded
 const u16 gObjectEventPal_N[] = INCGFX_U16("graphics/object_events/palettes/n.pal", ".gbapal"); // Project Grounded
 const u16 gObjectEventPal_Ghetsis[] = INCGFX_U16("graphics/object_events/palettes/ghetsis.pal", ".gbapal"); // Project Grounded
 const u32 gObjectEventPic_Burglar[] = INCGFX_U32("graphics/object_events/pics/people/burglar.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project Grounded

@@ -8685,3 +8685,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1918] - Battle sim: evil teams eruit
 - De 15 Ungrounded-teams van Aqua, Magma, Rocket en Neo Plasma (Archie, Maxie, Colress, Matt, Shelly, Tabitha, Giovanni, Ghetsis, Zinzolin, Rood, Shadow Triad, twee grunts, Nigel, Petrel) zijn uit de battle sim, met hun foto's: 113 → 98 teams.
+
+### [v.0.0.1919] - Trainers van Sielo: Kanto-Hiker eruit
+- Regel van Jordi: "Zodra we een class vervangen hebben mogen de sprites uit de andere regio's weg". De Kanto-Hiker is uit de ROM; script `klasse_eruit.py` voor de volgende klassen.
+
+### [v.0.0.1920] - Battle sim: Galactic en N eruit
+- Jordi: "Galactic teams en N mogen ook weg". Cyrus, Mars, Jupiter, Saturn en N uit de battle sim (98 → 93 teams); de overworld van N uit de ROM.

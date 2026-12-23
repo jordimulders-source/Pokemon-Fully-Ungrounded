@@ -4,7 +4,12 @@ Eén proef eerst: **M1**. Enige bijlage: het eigen front (`rug/bijlage_m1.png`, 
 - Vakken in de prompt: 1 stilstaan, 2 uithalen laag, 3 arm hoog, 4 losgelaten. **Volgorde in de game is anders** (`sBackAnims_Hoenn`): frame 0 = vak 2, 1 = vak 3, 2 = vak 4, 3 = vak 1.
 - De hand is leeg: de game tekent de bal zelf. Maat uit Brendan (stilstaan: bovenkant hoofd op rij 12 van 64, hoofd met muts ±26 hoog en 34 breed, onderkant afgesneden bij het middel).
 
-## M1 (nog niet getest)
+## Uitslag proef M1 (23 dec, `m1_rug_v1.jpg`): het recept werkt
+- In één keer raak: zuiver raster (12,19 beeldpixels), vier juiste houdingen, zelfde ontwerp per vak. Afwijking: vakken van 80×80 in plaats van 64×64, alles dus 1,25× te fijn; bij 0,8 is hij precies zo hoog als Brendan (51 px).
+- `natief.py` leest uit, `omzet_rug.py` maakt 64×256 in gamevolgorde met het palet van het front: hele rijen en kolommen weg, in het hoofd overal dezelfde. Versies op `vel_m1_v1.png`: A Brendan-maat, B tussenmaat, C hoofd heel (armen ingekort). Worp in gametempo: `worp_m1_v1.gif`. Advies Claude: A. Wacht op Jordi.
+- Zwakste plek van A: de open hand in het vak "arm hoog" (vingers gaan samen).
+
+## M1
 ```
 The attached image is my own character sprite: one person on a grid of exactly 64×64 pixels, enlarged. Draw the BACK SPRITE of this same person, as seen in a Pokémon Emerald battle (Game Boy Advance), when the player's own trainer stands in the lower left of the screen.
 

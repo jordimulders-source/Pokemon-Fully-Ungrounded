@@ -12,4 +12,7 @@
 
 **Jordi, letterlijk (23 dec):** "Eerder Leprechaun, of is dat iets anders. Ik wil een beetje een hybride. Dus wel een volwassen man, maar een kleine die als een kabouter verkleed is en een beetje stereotype kabouter idee als humor"
 
-**Stand:** frontprompt ronde 1 klaar (`PROMPTS.md`), wacht op Gemini-beeld van Jordi. Kabouterkleding als hoofdversie, leprechaunkleding als alternatief.
+**Front r1 (23 dec), Jordi: "Klopt deze sprite?"** Model `r1/gemini_front.jpg`: raster exact 64x64 (cel 16), 48 breed, 59 hoog (gevraagd 50-54; zonder muts wel een stuk kleiner dan de anderen). `front_r1.py` maakt drie versies, vorm 1:1 (`r1/vel.png`): A = zwart en donkerblauw apart, stoppels in huidkleur; B = stoppels eigen kleur, zwart en donkerblauw samen; C = als B, baardtouwtje als lijn van 1 pixel. Het touwtje is in het model dunner dan 1 pixel en valt in A en B grotendeels weg. Wit gat onder de arm is doorzichtig gemaakt.
+Meting tegen Emerald: hoogte, contrast en helderheid erbinnen; verzadiging (53, Emerald tot 44), donkere pixels (26%, tot 21) en donkere rand (85%, tot 80) erboven, losse pixels eronder (2,7%, vanaf 4,4).
+
+**Stand:** wacht op Jordi's keuze A/B/C; daarna overworldprompt. Nog niet in de ROM.

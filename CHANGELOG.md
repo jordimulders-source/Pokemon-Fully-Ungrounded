@@ -8615,3 +8615,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1896] - Protagonisten: proefrug M1 omgezet
 - Het rugrecept werkt: model van M1 uitgelezen en omgezet naar vier frames van 64×64 in het palet van zijn front, in drie maten (`docs/concept/sprites/protagonist/rug/vel_m1_v1.png`), met de worp als gif. Nog niet in de ROM; keuze wacht op Jordi.
+
+### [v.0.0.1897] - Protagonisten: proefrug M1, ronde 2
+- Jordi: "Maar de Brendan maat is dus niet netjes want dan kloppen de vormen niet meer". Inkrimpen vervalt; nieuwe prompt met maatbijlage zodat Gemini hem zelf op 64×64 tekent (`rug/PROMPTS.md`).

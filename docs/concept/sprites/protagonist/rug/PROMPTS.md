@@ -6,7 +6,7 @@ Eén proef eerst: **M1**. Enige bijlage: het eigen front (`rug/bijlage_m1.png`, 
 
 ## Uitslag proef M1 (23 dec, `m1_rug_v1.jpg`): het recept werkt
 - In één keer raak: zuiver raster (12,19 beeldpixels), vier juiste houdingen, zelfde ontwerp per vak. Afwijking: vakken van 80×80 in plaats van 64×64, alles dus 1,25× te fijn; bij 0,8 is hij precies zo hoog als Brendan (51 px).
-- `natief.py` leest uit, `omzet_rug.py` maakt 64×256 in gamevolgorde met het palet van het front: hele rijen en kolommen weg, in het hoofd overal dezelfde. Versies op `vel_m1_v1.png`: A Brendan-maat, B tussenmaat, C hoofd heel (armen ingekort). Worp in gametempo: `worp_m1_v1.gif`. Advies Claude: A. Wacht op Jordi.
+- `natief.py` leest uit, `omzet_rug.py` maakt 64×256 in gamevolgorde met het palet van het front: hele rijen en kolommen weg, in het hoofd overal dezelfde. Versies op `vel_m1_v1.png`: A Brendan-maat, B tussenmaat, C hoofd heel (armen ingekort). Worp in gametempo: `worp_m1_v1.gif`. Alle drie afgevallen, zie ronde 2 onderaan.
 - Zwakste plek van A: de open hand in het vak "arm hoog" (vingers gaan samen).
 
 ## M1
@@ -60,4 +60,21 @@ It is the same man in all four boxes, with exactly the same colors as in IMAGE 1
 GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, black outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 
 AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anything crossing the edge of a box.
+```
+
+## M1 ronde 2: op de juiste maat laten tekenen (23 dec, nog niet getest)
+Jordi over versie A: "Maar de Brendan maat is dus niet netjes want dan kloppen de vormen niet meer". Rijen en kolommen schrappen (A, B en C) is dus geen eindroute, hooguit een maatbijlage. Bijlagen, in deze volgorde: 1 = `m1_rug_v1.jpg` (vormen), 2 = `bijlage_maat_m1.png` (maat en raster, `bijlage_maat.py`). Nieuw gesprek.
+```
+Two images are attached. Both show the same back sprite of my own character: four frames of one throw, in four boxes.
+
+IMAGE 1 has the correct SHAPES, but its pixels are too small: every box is 80 pixels wide.
+IMAGE 2 has the correct SIZE: every box is exactly 64×64 pixels. It was made by deleting rows and columns from image 1, so its shapes are damaged: broken outlines, squashed fingers, uneven curves.
+
+Draw the four boxes again on the grid of IMAGE 2: exactly 64×64 pixels per box, the same pixel size as image 2, and head, body, arms and hands in the same place and the same size as in image 2. Take the shapes from IMAGE 1 and draw them properly for this smaller grid: round cap, clean brim, clear tuft of hair, natural face, smooth sleeves, a clean straight bag strap, and hands with clearly separate fingers.
+
+Do not change the design, the colors, the four poses or the order of the boxes. The head, cap, hair and face are identical in all four boxes. The hands are empty. Exactly two arms in every box.
+
+GRAPHICS: every pixel is one clear square, all the same size as in image 2, no smaller pixels anywhere. The outline is one pixel thick and unbroken. The eye is one column of 2 to 3 dark pixels with one column of white pixels to its left. Only the flat colors of image 2, at most 15, no gradients, no anti-aliasing. White background, thin light grey border around each box, no shadow, no text.
+
+AVOID: the finer pixels of image 1, a larger or smaller figure than in image 2, an arm or hand crossing the edge of a box, copying the damaged lines of image 2.
 ```

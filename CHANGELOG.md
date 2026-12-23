@@ -8675,3 +8675,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zeven Gemini-beelden van Jordi omgezet naar 4 × 64×64, max. 15 kleuren: gestreepte hoed (M2), vissershoedje (M4), blonde vrouw (V1), paarse rugzak (V2), vlechten (V3), groene baret (V4) en de alien. Kleuren per personage met de hand gekoppeld (`rug/kleur_r1.py`), openingen tussen arm en romp doorzichtig.
 - Highlights van de blonde vrouw ("zijn niet zo mooi") naar haar front hersteld in twee versies: B (lok langs het oor + streepje in de knot) en C (alleen de lok). `rug/highlights_v1.py`.
 - De vrouw met de groene baret probeert Jordi opnieuw; de huidige is reserve. Overzicht: `rug/vel_ruggen_r1.png`. Nog niet in de ROM.
+
+### [v.0.0.1916] - Protagonisten: ruggen van de vrouwen, ronde 2
+- Jordi maakte de vier vrouwen opnieuw in Gemini ("voor vergelijkingsmateriaal"); alle vier omgezet naar 4 × 64×64, max. 15 kleuren, en naast ronde 1 gezet: `docs/concept/sprites/protagonist/rug/vel_dames_r2.png`. Jordi kiest per vrouw. Nog niet in de ROM.

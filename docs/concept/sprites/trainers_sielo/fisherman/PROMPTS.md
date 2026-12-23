@@ -79,3 +79,22 @@ Now draw the overworld sprite of the NEW fisherman you just designed, in exactly
 
 Same straw hat, same dark brown skin, same short black hair, same open orange blouse on a bare chest with no shirt underneath, same blue trousers, same dark green rubber boots. Use exactly the same colors as the battle sprite. Standing still, arms at the sides, no fishing rod, no Poké Ball. The figure is 14 pixels wide at most and about 21 pixels tall, and the head with hat is a little more than half of that. From behind, the hat, the black hair and the orange blouse must be three clearly separate areas. The blue trousers and the green boots must be clearly different from each other. Strong contrast: a bright highlight on the hat, a nearly black outline. At most 15 flat colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 ```
+
+**Overworld r3 poging 1 (`r3/gemini_overworld_1.jpg`): "Nee niet gelukt" (Jordi, 23 dec).** Gemeten: 25 px hoog (Emerald 20, Hiker 21); hoofd met hoed 11 rijen (goed), lijf 14 rijen in plaats van 9 à 10; hoed 16 breed (Hiker 14).
+## Overworld poging 2 (NIEUW gesprek, bijlagen: bijlage_1_hiker_overworld.png, bijlage_2_fisherman_front.png)
+```
+Two images are attached. IMAGE 1 is the finished overworld sprite of another character, the Hiker, from my Game Boy Advance game, enlarged 16 times: front view, back view and left side view. IMAGE 2 is the battle sprite of the Fisherman.
+
+Edit IMAGE 1: turn the Hiker into the Fisherman by changing his clothes and colors. Treat image 1 as a fixed template. Keep the same image size, the same pixel size, the same positions, the same three views, the same total height, the same big head, the same short stubby body, the same eyes and the same tiny legs. Do not make him taller, slimmer or more realistic.
+
+SIZE CHECK, in sprite pixels: the whole figure is exactly 21 pixels tall and at most 14 pixels wide. The hat and head together take the top 11 rows. Everything below the chin (blouse, trousers and boots together) is only 10 rows: about 6 rows blouse, 2 rows trousers, 2 rows boots.
+
+CHANGE only this, with the colors of image 2:
+- Hat: the plain yellow straw hat, same shape and width as the Hiker's hat, without the feather and without the dark band; one bright highlight and a darker underside of the brim.
+- Skin: dark brown, in two shades. Short black hair.
+- Poncho becomes the open orange blouse, with a narrow strip of bare brown chest in the middle in the front view, no shirt underneath. From behind: plain orange with a darker orange shadow along both sides and the bottom.
+- Remove the backpack in the back view and the side view, and draw the orange blouse there instead.
+- Trousers: blue. Boots: dark green, with a nearly black sole.
+
+Keep the strong contrast and nearly black outline of image 1. At most 15 flat colors, no gradients, no anti-aliasing. No fishing rod, no Poké Ball. Plain white background, no ground, no shadow, no text.
+```

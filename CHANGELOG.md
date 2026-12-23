@@ -8667,3 +8667,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1913] - Trainers: vel met alle trainers
 - Genummerd vel met alle 182 trainerfoto's in de ROM (`docs/concept/sprites/trainers_sielo/overzicht/alle_trainers.png`), groen = staat in de wereld van Sielo. Basis voor de keuze blijft / verandert / eruit.
+
+### [v.0.0.1914] - Trainers van Sielo: Fisherman, overworld poging 2
+- Eerste overworldmodel: "Nee niet gelukt" (Jordi); 25 px hoog in plaats van 20 à 21, het lijf is te lang. Nieuwe prompt met de Hiker als mal.

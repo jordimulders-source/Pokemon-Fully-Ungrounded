@@ -17,4 +17,6 @@ Gekozen voorstel 3 (de oude baas): gedrongen opa met een witte baard, een baret 
 
 **In een echt gevecht getest** (tijdelijk op de plek van de Gentleman): `r3/gevecht.png`, kleuren en maat kloppen.
 
-**Stand:** front D (`r3/uit/front_d.png`) klaar, nog niet in de ROM; overworldprompt klaar (`PROMPTS.md`, Hiker als mal), wacht op het overworldmodel van Jordi. Daarna nieuwe trainerklasse in de code. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.
+**Kleuren, Jordi (23 dec): "Ik vind c het beste".** Gekozen: `r3/uit/front_c.png` (het gevechtsbeeld hierboven toont nog D).
+
+**Stand:** front C klaar, nog niet in de ROM; overworldprompt klaar (`PROMPTS.md`, Hiker als mal), wacht op het overworldmodel van Jordi. Daarna nieuwe trainerklasse in de code. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.

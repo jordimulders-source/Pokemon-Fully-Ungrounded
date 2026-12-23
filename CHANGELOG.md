@@ -8731,3 +8731,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1930] - Protagonisten: overworlds vergeleken met Emerald
 - Jordi: "Alien, sombrero, rugzak, hawaii vind ik al meteen uit de toon vallen, te lang". Gemeten: hun lijf is 10-12 rijen, bij Brendan en May 8. Prompts ronde 2 met vaste maat (`ow/PROMPTS_R2.md`).
 - Loopframes schuifelen vergeleken met Emerald (`ow/vergelijk_loop.gif`, `ow/vergelijk_passen.png`); worden opnieuw gemaakt.
+
+### [v.0.0.1931] - Gaucho: kleurversie C
+- Jordi: "Ik vind c het beste". `gaucho/r3/uit/front_c.png` is de front; de bijlage voor de overworld heeft nu dezelfde kleuren.

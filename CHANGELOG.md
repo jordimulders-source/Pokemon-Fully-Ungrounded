@@ -8636,3 +8636,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1903] - Trainers van Sielo: Fisherman, geen Pokémon in de sprite
 - Jordi over het idee met een Krabby aan de hoed: "Nee geen pokemon in de sprite".
+
+### [v.0.0.1904] - Trainers van Sielo: Fisherman, idee van Jordi
+- Braziliaanse visser met een zelfgemaakte hengel van riet over zijn schouder, Poké Ball aan de lijn, big smile, blouse zonder shirt en laarzen. Prompt ronde 3 klaar.

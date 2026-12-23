@@ -4,7 +4,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Klasse | Stand | Map |
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
-| Fisherman | prompts klaar (vlotvisser + pechvogel), wacht op Gemini-model van Jordi | `fisherman/` |
+| Fisherman | front r3 omgezet (`fisherman/r3/`), wacht op het overworldmodel van Jordi | `fisherman/` |
 | Gaucho (nieuwe klasse) | front r1 "niet heel kenmerkend"; Jordi kiest eerst de kleding voor ronde 2 | `gaucho/` |
 
 ## Recept (bewezen op de Hiker, 22 dec)

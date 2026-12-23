@@ -68,4 +68,14 @@ GRAPHICS: the whole picture fits on a 64×64 pixel grid, so every pixel is as la
 
 AVOID: any Pokémon or fish, wide staring eyes, clenched teeth, a smirk, separately drawn teeth, an undershirt, bare feet, a modern fishing rod or reel, holding the rod in front of him, chibi proportions, finer pixels than in the attachment, modern HD pixel art, a woven texture on the hat, a sombrero, exaggerated facial features.
 ```
-Overworldprompt: na een goede front (laarzen in plaats van blote voeten, geen wit hemd).
+## Overworld (zelfde gesprek als de front, bijlage: bijlage_overworld.png)
+```
+The newly attached image shows the official overworld sprite of the Fisherman from Pokémon Emerald, enlarged 16 times. Use it ONLY as a reference for the graphics: size, pixel size, head-to-body proportions, outline, strong contrast and simple eyes. Do not copy his clothes or colors.
+
+Now draw the overworld sprite of the NEW fisherman you just designed, in exactly those graphics. Three views, each in its own box of 16×32 pixels, side by side on one baseline:
+1. facing down toward the viewer, straight front view, both eyes visible;
+2. facing up, straight back view;
+3. facing left, side view.
+
+Same straw hat, same dark brown skin, same short black hair, same open orange blouse on a bare chest with no shirt underneath, same blue trousers, same dark green rubber boots. Use exactly the same colors as the battle sprite. Standing still, arms at the sides, no fishing rod, no Poké Ball. The figure is 14 pixels wide at most and about 21 pixels tall, and the head with hat is a little more than half of that. From behind, the hat, the black hair and the orange blouse must be three clearly separate areas. The blue trousers and the green boots must be clearly different from each other. Strong contrast: a bright highlight on the hat, a nearly black outline. At most 15 flat colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+```

@@ -8651,3 +8651,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1908] - Protagonisten: rug M3
 - Rug van M3 (beanie, trenchcoat) met de eigen prompt in één keer op 64x64, omgezet naar zijn frontpalet (`rug/m3_rug_64_r1.png`, vel `rug/vel_m3_r1.png`). Wacht op Jordi.
+
+### [v.0.0.1909] - Trainers van Sielo: Fisherman, front omgezet
+- Front van Jordi (rieten hengel over de schouder) 1:1 omgezet naar 64×64 met 15 kleuren (`fisherman/r3/`). Nog niet in de ROM: gaat samen met de overworld, prompt klaar.

@@ -8523,4 +8523,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de battle shot van Pyrowyrm is Orbiwatch het doelwit in plaats van Cosmodome (Jordi). Video `opening_r6.mp4` opnieuw opgenomen en langer: loopt door op het titelscherm met de berg en daarna het hoofdmenu. `titelvideo.py` kan nu ook een save laden en op Start drukken.
 
 ### [v.0.0.1871] - Trainers van Sielo: Fisherman, prompts ronde 2
-- Jordi over het eerste model: "ietwat generiek", "die blik vind ik heel typisch AI". Twee nieuwe prompts: een oude, onverstoorbare visser (A) of hetzelfde ontwerp met een ander gezicht en een strakke lijn (B).
+- Jordi over het eerste model: "ietwat generiek", "die blik vind ik heel typisch AI". "En je kan ook niet goed zien waarom die zo raar kijkt", "dus het idee moet anders". Nieuwe prompt: oude vlotvisser die slaapt op zijn vlotje, hoed over zijn gezicht, hengel tussen zijn tenen.

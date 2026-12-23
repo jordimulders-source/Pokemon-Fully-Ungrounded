@@ -28,29 +28,23 @@ Now draw the overworld sprite of the NEW Fisherman you just designed, in exactly
 Same wide straw hat, same dark brown skin, same short black hair, same open orange shirt over white, same rolled-up blue trousers and bare feet. Use exactly the same colors as the battle sprite. Standing still, calm face, arms at the sides, no fishing rod. The figure is about 20 pixels tall and the head with hat is a little more than half of that. From behind, the hat, the black hair and the orange shirt must be three clearly separate areas. Strong contrast: a bright highlight on the hat, a nearly black outline. At most 15 flat colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 ```
 
-# Ronde 2 (23 dec)
-## A. Nieuw ontwerp (nieuw gesprek, bijlage: bijlage_front.png)
+# Ronde 2 (23 dec): de slapende visser
+Nieuw idee (Jordi: "dus het idee moet anders"). De eerdere versie van ronde 2, met een onzichtbare trekker, is vervallen.
+## Front (nieuw gesprek, bijlage: bijlage_front.png)
 ```
-The attached image is the official Fisherman trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Redesign this Fisherman for a new region inspired by South America. The graphics must match the attachment exactly in style: pixel size, line thickness, dark outline, hard-edged shading, small number of colors, and also the way the face is drawn: tiny, simple, only a few pixels.
+The attached image is the official Fisherman trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Redesign this Fisherman for a new region inspired by South America. The graphics must match the attachment exactly in style: pixel size, line thickness, dark outline, hard-edged shading, small number of colors.
 
-KEEP from the attachment: the long fishing rod pointing to the upper left and the red-orange and white Poké Ball on the fishing line.
+THE JOKE, clear at first glance: he is fast asleep while fishing, and his foot is holding the fishing rod.
 
-THE JOKE: something enormous is dragging him away, and he could not care less. This happens to him every day.
+WHO HE IS: an old raft fisherman (jangadeiro) from the hot northeast coast of Brazil. Afro-Brazilian, dark brown skin, thin and wiry, long legs, big bare feet, a short pointed white beard. A natural, respectful portrayal, not a caricature.
+POSE: he lies on his back on a very small raft, his head on the right, his feet on the left. His upper body is propped up against a round woven fish basket, both hands folded behind his head. One knee is bent up high; the other leg is crossed over it, so one big bare foot sticks up in the air. The fishing rod is clamped between the toes of that foot and points to the upper left. The line hangs straight down from the rod tip, with the Poké Ball from the attachment at the end.
+FACE: an enormous palm-straw hat has been pulled down over his face. No eyes are visible. Only the white beard and a small, relaxed open mouth stick out from under the brim.
+OUTFIT: a sleeveless tunic of thick cotton in rusty red-orange with one large cream-colored patch, a cream rope as a belt, short ragged cream trousers.
+RAFT: only three or four thick, light brown logs tied together with rope, seen from the side, just as long as he is. It lies flat along the bottom of the picture.
 
-WHO HE IS: an old raft fisherman (jangadeiro) from the northeast coast of Brazil. Afro-Brazilian, dark brown skin, very thin and wiry, long arms and legs, big bare feet, a short pointed white beard. A natural, respectful portrayal, not a caricature.
-FACE: completely calm, almost bored. The hat brim hangs low and covers his eyes entirely; no eyes are visible. We only see his nose, the white beard and a small closed mouth.
-POSE: his body is one long straight diagonal, leaning so far back to the right that he should fall over, as relaxed as a man lying in a hammock. Legs stretched out toward the lower left, resting on his heels, toes up. ONE hand holds the rod loosely at his hip. The OTHER hand rests on top of his hat to keep it on.
-ROD AND LINE: the rod is bent double into a deep hook shape toward the left. The line is one perfectly straight, tight diagonal from the rod tip down to the lower left corner, with the Poké Ball near its end. It does not hang down.
-OUTFIT: an enormous palm-straw hat, wider than his shoulders, with one bite-shaped piece missing from the brim. A long sleeveless tunic of thick cotton dyed rusty red-brown with tree bark, with one large cream-colored patch, tied at the waist with a thick cream rope. Short, ragged cream trousers. A round woven fish basket hangs from the rope on his back and swings behind him.
+GRAPHICS: the whole picture fits on a 64×64 pixel grid, so every pixel is as large and chunky as in the attachment. The man and raft together are about 56 to 60 pixels wide; the raised foot and the rod give the picture height, about 45 to 55 pixels in total. The hat is about 18 pixels wide. Rod, line and Poké Ball stay inside the square. The rod is 2 pixels thick, the line 1 pixel. At most 15 flat colors in total, 2 to 3 clearly different shades per material, strong contrast between light and dark, nearly black outline, light from the upper left. No gradients, no anti-aliasing. Big clear shapes: hat, knee, foot and rod must be readable in the silhouette. Show only this, enlarged so every pixel is a clear square. Plain white background, no water, no fish, no shadow, no text, no letters Z.
 
-GRAPHICS: the whole picture fits on a 64×64 pixel grid, so every pixel is as large and chunky as in the attachment. Rod, line and Poké Ball stay inside the square. The rod is 2 pixels thick, the line 1 pixel. At most 15 flat colors in total, 2 to 3 clearly different shades per material, strong contrast between light and dark, nearly black outline, light from the upper left. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no water, no ground, no fish, no raft, no shadow, no text.
-
-AVOID: visible eyes, wide open eyes, clenched teeth, sweat drops, a shocked or laughing face, a young handsome man, an open shirt over a white undershirt, blue jeans, sitting, a slack hanging line, shoes, chibi proportions, finer pixels than in the attachment, modern HD pixel art, a sombrero.
+AVOID: visible eyes, a grin, a shocked face, a young handsome man, an open shirt over a white undershirt, blue jeans, hands on the rod, a sail, a boat, a hammock, a sombrero, chibi proportions, finer pixels than in the attachment, modern HD pixel art.
 ```
-## B. Zelfde ontwerp, ander gezicht (in het bestaande gesprek)
-```
-Keep this exact character, clothes, colors, pixel size and pose. Change only two things:
-1. FACE: remove the wide open eyes and the clenched teeth. He is calm and stubborn, as if this happens every day. Pull the hat lower so the brim covers his eyes completely, and give him a small closed mouth and a little black stubble. Draw the face as simply as in the attached Emerald sprite, with only a few pixels.
-2. FISHING LINE: it now hangs down loosely. Make it one perfectly straight, tight diagonal from the rod tip to the lower left corner, with the Poké Ball near its end, so we see that something very strong is pulling.
-Change nothing else.
-```
+## Overworld
+De overworldprompt van ronde 1 past niet meer bij de kleren; nieuwe versie na een goede front.

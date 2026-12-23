@@ -8670,3 +8670,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1914] - Trainers van Sielo: Fisherman, overworld poging 2
 - Eerste overworldmodel: "Nee niet gelukt" (Jordi); 25 px hoog in plaats van 20 à 21, het lijf is te lang. Nieuwe prompt met de Hiker als mal.
+
+### [v.0.0.1915] - Protagonisten: ruggen van de andere zeven omgezet
+- Zeven Gemini-beelden van Jordi omgezet naar 4 × 64×64, max. 15 kleuren: gestreepte hoed (M2), vissershoedje (M4), blonde vrouw (V1), paarse rugzak (V2), vlechten (V3), groene baret (V4) en de alien. Kleuren per personage met de hand gekoppeld (`rug/kleur_r1.py`), openingen tussen arm en romp doorzichtig.
+- Highlights van de blonde vrouw ("zijn niet zo mooi") naar haar front hersteld in twee versies: B (lok langs het oor + streepje in de knot) en C (alleen de lok). `rug/highlights_v1.py`.
+- De vrouw met de groene baret probeert Jordi opnieuw; de huidige is reserve. Overzicht: `rug/vel_ruggen_r1.png`. Nog niet in de ROM.

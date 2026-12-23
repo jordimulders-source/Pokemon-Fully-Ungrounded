@@ -97,7 +97,7 @@ Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains.
 GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 ```
 
-## Algemene rugprompt, voor alle acht mensen (23 dec, nog niet getest)
+## Algemene rugprompt, voor alle acht mensen (23 dec, getest: alle zeven gaven meteen het juiste personage)
 Jordi: "Ah damn ik dacht dat je een algemene prompt had gedaan". Per personage een nieuw gesprek. Beeld 1: `rug/bijlage_<m1..m4, v1..v4>.png`; beeld 2: `r3/bijlage_rug_man.png` (mannen) of `r3/bijlage_rug_vrouw.png` (vrouwen).
 ```
 IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of a player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.

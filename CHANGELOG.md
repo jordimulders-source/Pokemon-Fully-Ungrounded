@@ -8865,3 +8865,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1969] - Battle! Mamallpa heropend
 - Jordi: "het nummer is nog niet af". Feedback per deel en metingen in `docs/concept/MUZIEK.md`; het nummer zelf is nog niet gewijzigd.
+
+### [v.0.0.1970] - Mamallpa: hymne geneuried door Jordi
+- Regel 3 en 4 van de hymne uit twee opnames van Jordi omgezet in noten (twee lezingen) en de bas vergeleken met de gevechtsnummers van Gen 3; staat in `docs/concept/MUZIEK.md`. Het nummer zelf is nog niet gewijzigd.

@@ -78,25 +78,21 @@ Design, colors, poses and order of the boxes stay the same. Hands empty. Every p
 
 **Uitslag (`m1_rug_v2.jpg`):** raster klopt nu precies (64×64 per vak), maar Gemini trok de vervormde vormen van de maatbijlage over. Jordi: "Ik heb niet het gevoel dat dit werkt. De pet heeft zon lelijke vorm". Les: maat uit een bijlage werkt, maar geef nooit een beschadigde versie van het eigen ontwerp mee.
 
-## M1 ronde 3: Brendans vakken voor de maat, eigen front voor het ontwerp (23 dec, nog niet getest)
-Nieuw gesprek. Beeld 1: `rug/bijlage_m1.png`; beeld 2: `r3/bijlage_rug_man.png`. Vakken staan al in gamevolgorde. Jordi: "Gemini kan ook niet afbeeldingrn licht aanpassen, dus die aanpak moeten we niet doen": de prompt vraagt daarom een nieuw beeld.
+## M1 ronde 3: Brendans sprite met het ontwerp van M1 (23 dec, nog niet getest)
+Jordi: "Laten we gewoon weer de brendan/may sprites met de ontwerpen van onze protags doen". Mannen op Brendan (`r3/bijlage_rug_man.png`), vrouwen op May (`r3/bijlage_rug_vrouw.png`); vakken staan al in gamevolgorde. Nieuw gesprek. Beeld 1: `rug/bijlage_m1.png`; beeld 2: `r3/bijlage_rug_man.png`.
 ```
-IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of a player character from Pokémon Emerald (Game Boy Advance): one person seen diagonally from behind, in four grey boxes of exactly 64×64 pixels, enlarged 10 times. The four boxes are four frames of throwing a Poké Ball.
+IMAGE 1 is the front sprite of my own hero. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance): four frames of throwing a Poké Ball, in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
 
-Draw a completely NEW image: the back sprite of the hero from IMAGE 1, in four frames. Do not edit or trace either image. IMAGE 1 is only for his design and colors. IMAGE 2 is only a guide for size and layout: the same four boxes in the same 2×2 order, the same pixel size, the same viewing angle from behind, the head equally large and in the same place in each box, the body cut off by the bottom edge of the box in the same way.
-Box 1 (top left): ready to throw, throwing hand held out behind him. Box 2 (top right): the throwing arm pulled up and back. Box 3 (bottom left): the arm stretched forward, just after the throw. Box 4 (bottom right): standing still, both arms down.
+Draw the back sprites of IMAGE 2 with the hero from IMAGE 1 in place of that person. Everything about the build of the sprite comes from IMAGE 2: the four boxes, the pixel size, the four poses, the viewing angle, the size and place of head, body, arms and hands, and where the body is cut off at the bottom. Everything about the person comes from IMAGE 1: cap, hair, skin, clothes, bag and colors.
 
 THE HERO FROM BEHIND:
-1. CAP: his orange baseball cap, worn backwards. The crown is a high, smooth, round dome that follows the back of his skull, curved at the top, not flat and not squashed. The turquoise brim starts at the lower edge of the cap at the back of his head and points to the LEFT and slightly down: a short, slightly curved brim. The cap is exactly the same shape in all four boxes.
-2. HAIR AND FACE: a tuft of blond hair sticks out from under the cap above his forehead, on the RIGHT; short blond hair at the neck. Light skin, one ear, one blue eye, nose and mouth in profile.
-3. TOP: a pale grey hood lying on his upper back; the football shirt, turquoise at the top, a white zigzag band across the middle, orange below; long white sleeves with turquoise cuffs down to the wrist in all four boxes.
-4. BAG: one orange strap runs diagonally across his back, from the shoulder on the RIGHT side of the image down to the hip on the LEFT side, where the orange bag hangs, partly cut off by the bottom edge.
-5. HANDS: bare hands, no gloves, all empty: no Poké Ball.
-6. Nothing of the person in IMAGE 2 appears: no white hat, no headband, no green backpack, no red and blue shirt, no gloves.
+1. CAP: an orange baseball cap worn backwards, in place of the white hat. The crown is a high, smooth, round dome that follows the back of his skull. The turquoise brim sits at the back of his head and points to the LEFT and slightly down, short and slightly curved. The same cap in all four boxes.
+2. HAIR AND FACE: a tuft of blond hair sticks out from under the cap above his forehead, on the RIGHT; short blond hair at the neck. Light skin, blue eye.
+3. TOP: a pale grey hood lying on his upper back; the football shirt, turquoise at the top, a white zigzag band across the middle, orange below; long white sleeves with turquoise cuffs down to the wrist.
+4. BAG: one orange strap runs diagonally across his back, from the shoulder on the RIGHT side of the image down to the hip on the LEFT side, where the orange bag hangs, partly cut off by the bottom edge. No backpack.
+5. HANDS: bare hands without gloves, empty.
 
-It is the same man in all four boxes, with exactly the same colors as in IMAGE 1.
+Nothing of the clothes, hat, hair or colors of the person in IMAGE 2 remains.
 
-GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, black outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
-
-AVOID: legs or a full body, a smaller figure, a fifth pose, finer pixels, anything crossing the edge of a box.
+GRAPHICS: at most 15 flat colors, 2 to 3 clearly different shades per material, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. White background, no shadow, no text.
 ```

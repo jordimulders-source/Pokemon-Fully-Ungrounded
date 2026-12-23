@@ -7,3 +7,9 @@ Niet gekozen: 1 rietbootvisser (caballito de totora), 2 netwerper, 4 oude zeebon
 **Ingevuld door Claude (geen besluit van Jordi):** hoed blijft op zijn hoofd; hengel in plaats van handlijn; oranje open hemd over wit (kleuren van de oude Fisherman), opgerolde blauwe broek; de Poké Ball blijft als dobber aan de lijn; geen vlot of vis in beeld.
 
 Bijlagen: `bijlage_front.png` (12x), `bijlage_overworld.png` (16x). Prompts: `PROMPTS.md`.
+
+## Oordeel ronde 1 (Jordi, 23 dec; `r1/gemini_front.png`)
+"ik vind hem ietwat generiek, plus die blik vind ik heel typisch AI"
+Analyse Claude: de prompt vroeg om "comic panic" (uitpuilende ogen, opeengeklemde tanden = standaardgezicht) en om losse gewone kleren; de lijn hangt slap, dus je ziet niet dat er iets trekt. Pixelgrootte was goed (64×64).
+Daarna Jordi: "en je kan ook niet goed zien waarom die zo raar kijkt" · "dus het idee moet anders". De pechvogel (iets onzichtbaars dat trekt) is dus vervallen.
+**Voorstel ronde 2 (Claude, `PROMPTS.md`):** oude vlotvisser die slaapt op zijn eigen vlotje, strohoed over zijn gezicht, hengel tussen zijn tenen. Alternatief: de opschepper, armen wijd ("zó groot!") met iets piepkleins aan de haak.

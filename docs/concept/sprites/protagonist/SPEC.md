@@ -57,6 +57,13 @@ Claude's eerste acht voorstellen (De Kraag, De Tuinbroek enz.) zijn vervallen: "
 - Alien: "daar pakken we het geschrapte cosmic/normal sigilyph counterpart en daar maken we een trainer van, dus die maken we iets beter een trainer sprite, die hoeft dus niet meer precies hetzelfde ontwerp te hebben" (`../nazca_astronaut/`, laatste stand r17). De Bezoeker is vervallen.
 - Kleuren van de mannen zijn van Claude. Prompts en bijlagen: `r3/PROMPTS.md`, `r3/maak.py` (vakkenrecept). De rugprompt met vier vakken is nog niet bewezen.
 
+### Fronts v1 (23 dec)
+- Alle negen fronts binnen: `r3/<m1..m4,v1..v4,alien>_front_v1.png` (Gemini) → `_front_64_v1.png` (64×64, 15 kleuren, via `r3/front.py`; vellen `r3/vel_front_*.png`). Raster 15,05, 55–60 px hoog, alles binnen het vak.
+- Jordi over de mannen: "Ze hebben nu ewl allemaal precies Brendan's pose" / "niet per se negatief hoor" / "maar check eerst of deze goed zijn". Mannen, eindoordeel: "ja dus de poses van de mannen zijn eigenlijk het enige ding"; nieuwe poses via `r3/PROMPTS_POSE.md`.
+- Jordi over de vrouwen en de alien (23 dec): "ik vind de vrouwen designs een beetje saai, op de baret na, maar die lijkt wel heel erg op sword/shield, maar doe alsnog checken of ze kloppen. Als de alien erdoorheen komt dan is die wat mij betreft goed". **Alien goedgekeurd** (technische controle gehaald). Vrouwen kloppen technisch, maar het ontwerp gaat opnieuw: "nee doe ik morgen wel" (Jordi).
+- Eindoordeel per ontwerp (Jordi, 23 dec): "blonde man is wel mislukt he, zwarte vrouw ogen ook, baret, zwarte man en alien vind ik de beste, bruine haren man ook wel, maar het design is net wat te saai". Dus: V4, M3 en alien = beste; M1 opnieuw; V2 alleen de ogen; M4 uitbundiger. Prompts: `r3/PROMPTS_V2.md`. V1, V3 en M2 niet genoemd.
+- Claude: M1 en M4 hebben vrijwel dezelfde houding; de slippers van M2 lezen als blote voeten of dichte schoenen. De rest klopt met de beschrijving.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

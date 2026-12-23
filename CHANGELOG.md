@@ -8518,3 +8518,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1869] - Logo La Banda: vorm gekozen
 - Jordi koos nr. 2 (frontaal, zwarte kop): "Boven middelste is goed maar coathief hoort niet zo boos te kijken en mist de witte vlekken om de ogen heen". Vel in `docs/concept/logos/la_banda/r2/`, prompt voor ogen en vlekken in `PROMPTS.md`.
+
+### [v.0.0.1870] - Opening: Grand Finale op Orbiwatch (23 dec)
+- In de battle shot van Pyrowyrm is Orbiwatch het doelwit in plaats van Cosmodome (Jordi). Video `opening_r6.mp4` opnieuw opgenomen en langer: loopt door op het titelscherm met de berg en daarna het hoofdmenu. `titelvideo.py` kan nu ook een save laden en op Start drukken.
+
+### [v.0.0.1871] - Trainers van Sielo: Fisherman, prompts ronde 2
+- Jordi over het eerste model: "ietwat generiek", "die blik vind ik heel typisch AI". "En je kan ook niet goed zien waarom die zo raar kijkt", "dus het idee moet anders". Nieuwe prompt: oude vlotvisser die slaapt op zijn vlotje, hoed over zijn gezicht, hengel tussen zijn tenen.
+
+### [v.0.0.1872] - Negen protagonist-fronts omgezet
+- Vier mannen, vier vrouwen en de alien naar 64×64 met 15 kleuren (`docs/concept/sprites/protagonist/r3/`). Nog niet in de ROM.

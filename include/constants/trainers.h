@@ -570,6 +570,7 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_LA_BANDA, // Fully Ungrounded: de gang, eigen intro en muziek
+    TRAINER_CLASS_GNOME, // Fully Ungrounded: kabouter, altijd iemand uit de Gnomini-lijn in het team (tools/grounded/klasse_check.py)
 
     TRAINER_CLASS_COUNT,
 };

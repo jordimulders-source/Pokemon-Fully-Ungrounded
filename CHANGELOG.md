@@ -8715,3 +8715,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1926] - Protagonisten: alle negen ruggen af, overworldprompts klaar
 - Jordi: "Sombrero is goed, rugzak ronde 2, de rest ook goed". Alle negen ruggen in `docs/concept/sprites/protagonist/af/` (`vel_ruggen.png`, `worp_ruggen.gif`).
 - Volgende stap: overworlds. Per protagonist een eigen prompt en bijlage in `ow/PROMPTS.md`. Nog niet in de ROM.
+
+### [v.0.0.1927] - Nieuwe trainerklasse: Kabouter
+- Jordi: "Ik wil graag een kabouter trainer class. Deze hebben altijd iemand uit de gnomini lijn". `TRAINER_CLASS_GNOME` ("GNOME" in de game) zit in de code.
+- `tools/grounded/klasse_check.py` controleert dat elke kabouter een Gnomini, Gnomad of Gnometrotter in het team heeft.
+- Nog geen sprites en nog geen trainers op de kaarten; het uiterlijk wacht op Jordi (`docs/concept/sprites/trainers_sielo/kabouter/SPEC.md`).

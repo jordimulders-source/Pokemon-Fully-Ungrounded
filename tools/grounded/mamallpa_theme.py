@@ -43,6 +43,20 @@ I_RIFF_CH = [('Em', 'D'), ('C', 'B7')]
 FILL = 'E5 G5 A5 B5 D6 B5 A5 G5'                           # hoquetus-vulling in de laatste halve maat
 
 
+# v6 (23 dec, proef): Jordi: "1 spannings/tempo opbouw en 1 vertraging waar de panfluit geisoleerd wordt"; "op de top van de andes".
+# D: opbouw uit de roep: hoorn roept, fluiten antwoorden, een kwart hoger, dan steeds kortere stukjes (tempo 120 -> 148)
+M_D = ['B4:2 E5:2 G5:2 B5:10', 'A5:2 G5:2 E5:2 D5:4 E5:6', 'E5:2 A5:2 C6:2 E6:10', 'D6:2 C6:2 A5:2 G5:4 A5:6',
+       'C5:2 E5:2 G5:4 D5:2 F#5:2 A5:4', 'E5:2 G5:2 B5:4 A5:2 C6:2 E6:4',
+       'B4:1 D#5:1 F#5:2 D#5:1 F#5:1 A5:2 F#5:1 A5:1 B5:2 A5:1 B5:1 D#6:2', 'B5:12 r:4']
+M_D_CH = ['Em', 'Em', 'Am', 'Am', ('C', 'D'), ('Em', 'Am'), 'B7', 'B7']
+# T: de top: panfluit alleen (begin = het warme deel dat Jordi goed vond), in maat 7 de roep, dan terug naar de hymne
+M_T = ['D5:4 G5:4 B5:6 A5:2', 'G5:4 E5:4 D5:8', 'D5:4 G5:4 B5:4 D6:4', 'E6:12 D6:2 B5:2',
+       'C6:4 B5:2 A5:2 G5:4 E5:4', 'G5:4 A5:10 r:2', 'B4:2 E5:2 G5:2 B5:10', 'A5:4 F#5:4 r:8']
+M_T_CH = ['G', 'C', 'G', 'C', 'Am', 'D', 'Em', 'B7']
+TEMPO6 = [(22, 120), (24, 124), (26, 130), (27, 136), (28, 142), (28.5, 148), (29, 132), (29.25, 116), (29.5, 100), (29.75, 88), (30, 82),
+          (36, 88), (36.5, 94), (37, 102), (37.25, 108), (37.5, 114), (37.75, 120)]
+
+
 def chords_of(spec):
     return [(spec, 0, 16)] if isinstance(spec, str) else [(spec[0], 0, 8), (spec[1], 8, 8)]
 
@@ -58,7 +72,7 @@ def parse(text):
     return out
 
 
-def make(orch, form, v5=False, naam=None):
+def make(orch, form, v5=False, naam=None, v6=False):
     bpm = 120
     M_A = M_A5 if v5 else globals()['M_A']
     HARM = M_A5_CH if v5 else M_A_CH
@@ -234,24 +248,25 @@ def make(orch, form, v5=False, naam=None):
     # ---------------- C: mysterieus (E-frygisch, halve puls, toyo + chuli wijd, wind) ----------------
     # v3 (Jordi: "meer opbouwen naar een climax [...] met wat meer koren, wat epischer, dat stuk is iets te stil"):
     # koor door het hele deel, eerste helft halve puls met zware bombo, tweede helft volle huayno-puls als climax
-    for i in range(8):
-        if V4:                                           # v4: koor + strijkers zingen de melodie, zampoña's als ostinato
-            lead('koor', C + i, M_C[i], 96 + i * 3, -12)
-            lead('str', C + i, M_C[i], 84 + i * 3)
-            ostinato(C + i, M_C_CH[i], 80 if i < 4 else 92)
-        else:
-            hock(C + i, M_C[i], vel=104 if i < 4 else 114, toyo=False, chuli=orch != 'koper')
-            choir(C + i, M_C_CH[i], 92 + i * 3)
-        groove(C + i, M_C_CH[i], mode='half' if i < 4 else 'full')
-        if i < 4:
-            drums(a, 'bombo', C + i, [(4, 92), (12, 92)], BOMBO, ln=2.5)
-            drums(a, 'bombo', C + i, [(2, 56), (10, 56)], ARO)
-        if orch == 'koper':
-            brass_pad(C + i, M_C_CH[i], vel=72)
-        if orch == 'quena' and i in (3, 7):                  # quena als echo uit de verte
-            a.n('quena', C + i, 4, 10, p('B5') if i == 3 else p('D#6'), 78)
-    for k in range(8):
-        a.n('bombo', C + 7, 8 + k, 1.5, BOMBO, 56 + k * 9)
+    if not v6:
+        for i in range(8):
+            if V4:                                           # v4: koor + strijkers zingen de melodie, zampoña's als ostinato
+                lead('koor', C + i, M_C[i], 96 + i * 3, -12)
+                lead('str', C + i, M_C[i], 84 + i * 3)
+                ostinato(C + i, M_C_CH[i], 80 if i < 4 else 92)
+            else:
+                hock(C + i, M_C[i], vel=104 if i < 4 else 114, toyo=False, chuli=orch != 'koper')
+                choir(C + i, M_C_CH[i], 92 + i * 3)
+            groove(C + i, M_C_CH[i], mode='half' if i < 4 else 'full')
+            if i < 4:
+                drums(a, 'bombo', C + i, [(4, 92), (12, 92)], BOMBO, ln=2.5)
+                drums(a, 'bombo', C + i, [(2, 56), (10, 56)], ARO)
+            if orch == 'koper':
+                brass_pad(C + i, M_C_CH[i], vel=72)
+            if orch == 'quena' and i in (3, 7):                  # quena als echo uit de verte
+                a.n('quena', C + i, 4, 10, p('B5') if i == 3 else p('D#6'), 78)
+        for k in range(8):
+            a.n('bombo', C + 7, 8 + k, 1.5, BOMBO, 56 + k * 9)
 
     # ---------------- warm deel ----------------
     def warm(b0, bars):
@@ -275,7 +290,71 @@ def make(orch, form, v5=False, naam=None):
             if not V4:
                 tremolo(b, M_W_CH[i])
 
-    if form == 'b':
+    def opbouw(b0):
+        for i in range(8):
+            b, m = b0 + i, M_D[i]
+            up = i * 3
+            if i in (0, 2) or i >= 4:                        # hoorn + strijkers roepen
+                lead('hoorn', b, m, 92 + up, -12)
+                if i < 4 or i == 7:
+                    lead('str', b, m, 72 + up)
+            else:                                            # fluiten antwoorden
+                hock(b, m, vel=98 + up, toyo=True)
+            if i in (4, 5):
+                ostinato(b, M_D_CH[i], 80 + up)
+            if i == 6:
+                hock(b, m, vel=108, toyo=False)
+            for ch, s0, ln in chords_of(M_D_CH[i]):          # bas: achtsten die blijven liggen, de motor
+                for k in range(0, ln if i < 7 else 2, 2):
+                    a.n('bass', b, s0 + k, 1.6 if i < 7 else 11, place(CHORD[ch][0], 33), (106 if k % 4 == 0 else 84) + i)
+                if 2 <= i < 7:
+                    strum(a, 'strum', b, ch, [(s0 + x, l, v - 18 + up) for x, l, v in huayno if x < ln and (i < 4 or x % 8 == 0)])
+            if i == 7:
+                strum(a, 'strum', b, 'B7', [(0, 11, 112)])
+            if i >= 4:
+                choir(b, M_D_CH[i], 62 + (i - 4) * 10)
+            if i < 7:
+                for half in (0, 8):                          # huayno-puls blijft, steeds voller
+                    if i == 6 and half == 8:                 # daar neemt de roffel het over
+                        continue
+                    for pos, nt, v in ((0, BOMBO, 100), (2, ARO, 60), (3, BOMBO, 74), (4, BOMBO, 90), (6, ARO, 64), (7, ARO, 52)):
+                        if i >= 2 or pos in (0, 4):
+                            a.n('bombo', b, half + pos, 2.5 if nt == BOMBO else 0.75, nt, min(122, v + up))
+                step = 2 if i < 4 else 1
+                for k in range(0, 16, step):
+                    a.n('chaj', b, k, 0.5, SHAKER, (66 if k % 4 == 0 else 48) + up)
+            else:
+                a.n('bombo', b, 0, 3, BOMBO, 124)
+        for k in range(8):                                   # roffel naar de top
+            a.n('bombo', b0 + 6, 8 + k, 1.5, BOMBO, 70 + k * 7)
+
+    def top(b0):
+        for i in range(8):
+            b = b0 + i
+            for pos, d, n in parse(M_T[i]):                  # een panfluit, in het midden (spoor toyo), geen trilling
+                a.n('toyo', b, pos, d * 0.94 if d >= 2 else 0.85, n, 118 + (4 if pos % 8 == 0 else 0))
+            ch = M_T_CH[i]
+            t = sorted(place(x, 55) for x in CHORD[ch][1][:3])
+            t += [t[0] + 12]
+            for k in range(8):                               # lichte gitaar: gebroken akkoord in achtsten
+                a.n('pluck', b, k * 2, 1.9, t[[0, 1, 2, 3, 2, 1, 2, 1][k]], (62 if k % 4 == 0 else 48) + max(0, i - 5) * 10)
+            a.n('bass', b, 0, 15, place(CHORD[ch][0], 33), 80)
+            a.n('bombo', b, 0, 3, BOMBO, 66)
+            a.n('bombo', b, 8, 0.75, ARO, 40)
+            for k in (4, 12):
+                a.n('chaj', b, k, 0.5, SHAKER, 44)
+            if i >= 6:                                       # aanloop naar de hymne
+                choir(b, ch, 56 + (i - 6) * 20)
+                strum(a, 'strum', b, ch, [(x, l, v - 40 + (i - 6) * 18) for x, l, v in huayno if i == 6 or x < 8])
+        run16(b0 + 7, FILL, start=8, vel=98)
+        for k in range(16):
+            a.n('bombo', b0 + 7, k, 1.2, BOMBO, 44 + k * 5)
+
+    if v6:
+        opbouw(C)
+        top(X)
+        a.tempo_changes = [t for t in TEMPO6]
+    elif form == 'b':
         warm(X, range(8))
     else:
         section_a(X, full=True)                              # A3: tutti
@@ -311,8 +390,9 @@ def make(orch, form, v5=False, naam=None):
 
 
 # v2 (18 dec): Jordi koos de sikuri-bezetting; koper en quena vervallen (v1-previews blijven in docs/concept/muziek)
-SONGS = [('sikuri', 'b'), ('sikuri', 'eind')]
+SONGS = [('sikuri', 'b', dict(v5=True)),                   # 618: v5
+         ('sikuri', 'b', dict(v5=True, v6=True, naam='vs_mamallpa_sikuri_eind'))]   # 619: v6 (proef), was de afgevallen 'eind'
 
 if __name__ == '__main__':
-    for o, f in SONGS:
-        make(o, f, v5=f == 'b')                                # v5 = song 618; 'eind' blijft v4 (afgevallen)
+    for o, f, kw in SONGS:
+        make(o, f, **kw)

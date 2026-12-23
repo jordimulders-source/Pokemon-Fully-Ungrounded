@@ -25,7 +25,7 @@ AVOID: a child or teenager, small busy patterns, anything that resembles an exis
 ```
 Keep this sprite exactly as it is: the same box, pose, hair, clothes, bag and colors. Change ONLY the face.
 
-FACE, very important: each eye is exactly 2 pixels wide and 2 pixels high: one column of 2 dark pixels (black) and directly next to it one column of 2 white pixels, both eyes at the same height, looking the same way. Directly above each eye a short dark eyebrow. The mouth is one short closed line, no teeth. No loose dots on the cheeks or nose. The white pixels are pure white, not grey, and clearly stand out against her dark brown skin. Between the dark column and the skin nothing else is added. The mouth is a broad friendly smile of one dark red line.
+FACE, very important: each eye is exactly 2 pixels wide and 2 pixels high: one column of 2 dark pixels (black) and directly next to it one column of 2 white pixels, both eyes at the same height, looking the same way. Directly above each eye a short dark eyebrow. No loose dots on the cheeks or nose. The white pixels are pure white, not grey, and clearly stand out against her dark brown skin. Between the dark column and the skin nothing else is added. The mouth is a broad friendly smile of one dark red line, closed, no teeth.
 
 Everything outside the face stays pixel for pixel the same.
 ```

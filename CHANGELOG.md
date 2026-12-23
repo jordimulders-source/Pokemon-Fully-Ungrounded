@@ -8826,3 +8826,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1957] - Rio de Saudade, Locro Lagoon, Rocoto Road en Azul Strait
 - Namen van Jordi in de game: Rio de Saudade (Strandstad), Locro Lagoon (Rode lagune), Rocoto Road (Laguneroute); Azul Strait (Zeeroute) goedgekeurd. Op de regiokaart, in de naambalk, op borden en in teksten.
 - Salt Cave: zout dat oplost en weer aangroeit is de puzzel. Hazards mogen ook natuurlijk zijn (rotsen, snelle rivier). Nieuwe ronde suggesties voor zeven routes (`LOCATIENAMEN.md`).
+
+### [v.0.0.1958] - Protagonisten: overworld rugzak af
+- Jordi kiest B (inlopende kin, donkere hals): `docs/concept/sprites/protagonist/af/v2_overworld.png`. Zeven van de negen overworlds af; vlechten en baret wachten op Gemini-modellen. Nog niets in de ROM.

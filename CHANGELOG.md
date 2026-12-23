@@ -8654,3 +8654,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1909] - Trainers van Sielo: Fisherman, front omgezet
 - Front van Jordi (rieten hengel over de schouder) 1:1 omgezet naar 64×64 met 15 kleuren (`fisherman/r3/`). Nog niet in de ROM: gaat samen met de overworld, prompt klaar.
+
+### [v.0.0.1910] - Trainers van Sielo: Gaucho, prompt ronde 2
+- Jordi: "Ik wil veel meer een kenmerkende look, maar dan wel een oudere man". Nieuwe prompt met brede platte hoed, witte snor, halsdoek, poncho over één schouder en wijde bombacha.

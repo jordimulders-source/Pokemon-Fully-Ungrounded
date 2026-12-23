@@ -8747,3 +8747,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1935] - Protagonisten: sombrero ronde 4
 - Jordi: "Ronde 3 klopt qua perspectief niet" en "voeten met 1 pixel aan de buitenkant wat verder geen overworld sprites hebben". Ronde 4 heeft de kijkhoek van Emerald, schaduw en kleuren van zijn eigen sprite en rechte voeten (`ow/vel_m2_r4.png`). Voetregel in de prompts en lessen.
+
+### [v.0.0.1936] - Nieuwe trainerklasse: Gaucho
+- `TRAINER_CLASS_GAUCHO` met eigen front (kleurversie C) en overworld in de ROM. Onderste hoedrand smaller, naar de Hiker en de Fisherman (Jordi: "Kijk naar de andere sprites").
+- Getest: aanlopen, alle richtingen en een gevecht. Er staat nog geen Gaucho op een kaart.

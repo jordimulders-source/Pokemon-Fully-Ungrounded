@@ -5,7 +5,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
 | Fisherman | in de ROM (23 dec): front en overworld r3, kleuren A; variant B wacht op Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | front r3 "subliem", kleurversie C gekozen (`gaucho/r3/uit/front_c.png`); overworld wacht op keuze onderkant hoed (`gaucho/r3/hoed.png`), dan pas in de ROM | `gaucho/` |
+| Gaucho (nieuwe klasse, `TRAINER_CLASS_GAUCHO`) | in de ROM (23 dec): front r3 kleuren C, overworld r3 met hoedrand E; nog niet op een kaart | `gaucho/` |
 | Kabouter (nieuwe klasse, `TRAINER_CLASS_GNOME`) | klasse in de code (23 dec), altijd iemand uit de Gnomini-lijn (`klasse_check.py`); kleine volwassen man verkleed als kabouter; frontprompt r1 klaar, wacht op Gemini-model van Jordi | `kabouter/` |
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle trainerfoto's genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).
@@ -27,3 +27,4 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 10. **Altijd een echt gevecht testen:** klasse-intro's kunnen soorten tonen die niet in de dex zitten (blauw scherm "disabled species").
 11. **Vorm eerst, dan de meting (Gaucho r2, Jordi: "Rechte lijnen enso"):** `stijl_check.py` meet geen vorm; een zuiver raster en goede kleuren zeggen niets over een blokhoofd, rechte rug of paalbenen. Zelf naast Emerald kijken naar contouren. Een nieuwe trainer krijgt een echte Emerald-sprite als bijlage, niet het vorige Gemini-beeld.
 12. **Recept dat een "subliem" gaf (Gaucho r3):** een echte Emerald-sprite als enige bijlage, het ontwerp in woorden, een blok SHAPE ("no straight lines and no blocks", geen rechte rand langer dan 5 pixels, taps, gebogen) en een blok OUTLINE (rand in de donkere tint van het materiaal, zwart alleen aan de schaduwkant). Meer dan 15 kleuren: elke modelkleur met de hand aan een kleur van hetzelfde materiaal koppelen (`KOPPEL` in `gaucho/front_r3.py`), niet op afstand.
+13. **Overworld met hoed:** onder de hoedrand hoort een donkere rij van 8 breed (Hiker, Fisherman), donker maar lichter dan de ogen; vraag erom in de prompt.

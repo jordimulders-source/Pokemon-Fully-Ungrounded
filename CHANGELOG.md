@@ -8795,3 +8795,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1948] - Protagonisten: vier overworlds goedgekeurd
 - Goedgekeurd door Jordi: blonde man, blonde vrouw, vissershoedje en alien B (`docs/concept/sprites/protagonist/af/`).
 - Rugzak, Jordi: "Gezicht rugzak is teveel een effen vlak". De twee huidtinten van het model terug, met licht erbij (`ow/rugzak_gezicht.png`). Wacht op Jordi. Nog niets in de ROM.
+
+### [v.0.0.1949] - Startstad heet La Caltura
+- Eerste locatienaam (Jordi: "La Caltura is wel vet ja"): *cultura* + *altura*. Staat in `docs/concept/LOCATIENAMEN.md` en in de game op de regiokaart, in de naambalk (`MAPSEC_START_TOWN`) en op de wegwijzers van de Meerroute en de Hoge pas. Zonder City of Town erachter (Jordi: "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben").

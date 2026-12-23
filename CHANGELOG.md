@@ -8795,3 +8795,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1948] - Protagonisten: vier overworlds goedgekeurd
 - Goedgekeurd door Jordi: blonde man, blonde vrouw, vissershoedje en alien B (`docs/concept/sprites/protagonist/af/`).
 - Rugzak, Jordi: "Gezicht rugzak is teveel een effen vlak". De twee huidtinten van het model terug, met licht erbij (`ow/rugzak_gezicht.png`). Wacht op Jordi. Nog niets in de ROM.
+
+### [v.0.0.1949] - Fisherman in kleuren B
+- Jordi koos variant B: zelfde pixels, meer contrast (donkerder rand en haar, lichtere hoed, broek en vislijn), in de front en de overworld.

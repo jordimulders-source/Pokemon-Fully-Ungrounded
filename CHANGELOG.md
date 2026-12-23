@@ -8801,3 +8801,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1950] - Protagonisten: rugzak, zachter gezicht
 - Jordi over r3: "Te blokkerig. Lijkt nu een zieke kaaklijn". Drie versies zonder rand om de kaak (`docs/concept/sprites/protagonist/ow/rugzak_gezicht_r4.png`). Wacht op zijn keuze. Nog niets in de ROM.
+
+### [v.0.0.1951] - Protagonisten: rugzak, kin loopt in
+- Jordi over r4: de onderkant van het hoofd oogt vierkant door de lichtere kleur in de twee hoeken; dat hebben andere sprites niet. Die hoeken zijn weg, twee versies (`docs/concept/sprites/protagonist/ow/rugzak_kin_r5.png`). Wacht op zijn keuze. Nog niets in de ROM.

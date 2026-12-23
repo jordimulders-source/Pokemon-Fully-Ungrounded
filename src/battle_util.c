@@ -7905,7 +7905,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
             if (gBattleMons[battlerDef].volatiles.transformed && gBattleMons[battlerDef].volatiles.transformedMonSpecies != SPECIES_NONE)
                 species = gBattleMons[battlerDef].volatiles.transformedMonSpecies;
             if (CanEvolve(species))
-                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+                modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.3)); // FU: 1.5 -> 1.3 (Jordi)
         }
         break;
     case HOLD_EFFECT_ASSAULT_VEST:
@@ -7928,7 +7928,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     {
     case HOLD_EFFECT_EVIOLITE:
         if (CanEvolve(gBattleMons[battlerDef].species))
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.3)); // FU: 1.5 -> 1.3 (Jordi)
         break;
     case HOLD_EFFECT_ASSAULT_VEST:
         if (!usesDefStat)

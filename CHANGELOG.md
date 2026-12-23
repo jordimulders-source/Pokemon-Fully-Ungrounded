@@ -8545,7 +8545,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De animatie van Glitch City toonde 12 van de 19 types; Normal, Ice, Poison, Ground, Flying, Bug en Rock ontbraken (Jordi). Nu staan ze er alle 19 in (5 + 5 + 5 + 4), met de echte kleuren van de type-iconen (`tools/grounded/glitch_types.py`).
 - De blokjes verschijnen sneller, zodat het omklappen ook in de opening helemaal te zien blijft.
 
-### [v.0.0.1877] - Titelthema: doorlopende Zuid-Amerikaanse laag
+### [v.0.0.1877] - Eviolite +50% -> +30%
+- **Eviolite** geeft nu +30% Defense en Sp. Def in plaats van +50% (ook als hij met Gulp Down is ingeslikt). Assault Vest blijft +50%.
+- 1v1 tegen alle 621 soorten, voor -> na (evolutie erachter): Hitmontop 70% -> 64% (Hitmongroove 70%), Banette 75% -> 72% (Shuppetto 77%), Lunatone 74% -> 69% (Lunacrim 77%), Octillery 72% -> 67% (Krassault 75%), Kricketune 71% -> 67% (Krickestro 81%), Solrock 69% -> 65% (Solclipse 71%), Mightyena 65% -> 59% (Alphyena 71%).
+
+### [v.0.0.1878] - Gevechtsintro La Banda r3: meer effecten
+- Jordi over r2: "Hij is een beetje saai nog, doe wat meer met de effecten". Zelfde verloop, nieuw: de wereld flitst en valt grijs en gestoord weg; elk logo komt met een flits, een schokgolf en storing; de ogen gloeien na; het papier scheurt eerst twee keer in en dan in een ruk, met rondvliegende snippers.
+- Twee versies: A zwart met licht door de scheur (in de ROM), B het logo wordt bij het trillen een licht affiche (`LB_POSTER` in `src/data/labanda_intro.h`). Alles binnen een beeld van de slag.
+
+### [v.0.0.1879] - Gevechtsintro La Banda: versie A gekozen
+- Jordi koos de eerste versie (A, zwart met licht door de scheur). Die stond al in de ROM; geen codewijziging. B (licht affiche) blijft als video in `docs/concept/intros/la_banda/r3/`.
+
+### [v.0.0.1880] - Titelthema: doorlopende Zuid-Amerikaanse laag
 - `MUS_FU_TITLE` opnieuw: het originele Pokémon-thema staat er weer helemaal in, met van de eerste tot de laatste maat een laag ernaast: charango-rasgueo (nylongitaar in het rustige deel), bombo met rand en chajchas, en korte zampoña-stoten om en om. In het triolenritme van het thema zelf (tinku / bombo legüero), op de akkoorden van het thema.
 - v1 (piano/harp/fluit vervangen): Jordi "Ik hoor bijna geen verschil"; v2/v3 (ook strijkers, pauken en hoorns vervangen) niet gebruikt, want Jordi zocht "wat zuid amerikaanse elementen naast de melodie de hele tijd wat zou passen, ipv alleen secties anders maken".
 - 0 wegvallende noten, geen vervorming. Wacht op Jordi's oordeel.

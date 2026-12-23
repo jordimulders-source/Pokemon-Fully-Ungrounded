@@ -3,6 +3,7 @@
   labanda_logo.png + labanda_map1-3.bin: het logo in drie formaten op ware grootte (8bpp, affien, 256x256)
   labanda_tear.png + labanda_left_map.bin / labanda_right_map.bin: het beeld met het grootste logo als papier, doormidden
   gescheurd (4bpp, 512x256; elke helft een eigen laag); labanda_whole_map.bin = het hele papier, voor onder de scheur
+  labanda_ring.png + ring_map.bin: omtrek voor de schokgolf; labanda_scraps.png: snippers; labanda_tear_line.bin: x van de scheur
 Kleuren: 1 = kop, 2 = vlekken, 3 = ogen, 4 = wit randje, 5 = papier, 6/7 = scheurrand (wit, grijs)."""
 import os, math, numpy as np
 from PIL import Image, ImageDraw
@@ -55,11 +56,29 @@ def main():
         m.tofile(G + 'map%d.bin' % k)
     bewaar(tiles, G + 'logo.png', 8)
 
+    ring = rand(logo(256, 146), 5); ring = np.where(ring == 4, 8, 0).astype('uint8')     # schokgolf: alleen de omtrek
+    et, ei, m = [np.zeros((8, 8), 'uint8')], {bytes(64): 0}, np.zeros((32, 32), 'uint8')
+    for y in range(32):
+        for x in range(32):
+            t = ring[y * 8:y * 8 + 8, x * 8:x * 8 + 8]; b = t.tobytes()
+            if b not in ei: ei[b] = len(et); et.append(t)
+            m[y, x] = ei[b]
+    m.tofile(G + 'ring_map.bin'); bewaar(et, G + 'ring.png', 8)
+
     paper = im[48:208, 8:248].copy(); paper[paper == 0] = 5       # zelfde plek als op het scherm
     rng = np.random.default_rng(7); x, dx, lijn = 116.0, 0.0, []
     for y in range(160):                                          # kartelige scheur van boven naar beneden
         if y % 5 == 0: dx = rng.uniform(-2.2, 2.2) + (120 - x) * .06
         x += dx * .6 + rng.integers(-1, 2) * .6; lijn.append(int(round(x)))
+    np.array(lijn, 'uint8').tofile(G + 'tear_line.bin')
+    sn = []                                                       # vier papiersnippers
+    for hoeken in ([(2, 4), (12, 1), (14, 8), (5, 12)], [(4, 1), (11, 3), (9, 14), (3, 10)],
+                   [(1, 8), (9, 2), (13, 12)], [(3, 3), (14, 6), (11, 11), (6, 9)]):      # 16x16, hoekig; 1 = papier, 2 = scheurrand
+        v = Image.new('L', (16, 16)); ImageDraw.Draw(v).polygon(hoeken, fill=1); m = np.pad(np.array(v) > 0, 1)
+        binnen = m[1:-1, 1:-1] & m[:-2, 1:-1] & m[2:, 1:-1] & m[1:-1, :-2] & m[1:-1, 2:]
+        t = np.where(binnen, 1, np.where(m[1:-1, 1:-1], 2, 0)).astype('uint8')
+        sn += [t[:8, :8], t[:8, 8:], t[8:, :8], t[8:, 8:]]
+    bewaar(sn, G + 'scraps.png', 4)
     wl, wr = 3.0, 2.0; L, Rr = paper.copy(), paper.copy(); xs = np.arange(240)
     for y, c in enumerate(lijn):
         wl = min(max(wl + rng.uniform(-1.2, 1.2), 1), 6); wr = min(max(wr + rng.uniform(-1.2, 1.2), 1), 6)
@@ -76,6 +95,10 @@ def main():
                     if v.tobytes() in bi: n = bi[v.tobytes()] | fl << 10; break
                 else: n = bi[t.tobytes()] = len(bt); bt.append(t)
                 m[0, r, c] = n
+        vol = np.full((8, 8), 5, 'uint8')                         # papier loopt buiten beeld door (trillen)
+        if vol.tobytes() not in bi: bi[vol.tobytes()] = len(bt); bt.append(vol)
+        if q is L: m[1, :20, 30:] = bi[vol.tobytes()]
+        else: m[0, :20, 30:] = bi[vol.tobytes()]
         m.tofile(G + naam)
     bewaar(bt, G + 'tear.png', 4); print(len(tiles), 'logotegels', len(bt), 'scheurtegels')
 if __name__ == '__main__': main()

@@ -8832,3 +8832,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1959] - Kabouter: frontprompt ronde 3
 - Jordi over ronde 2: "Hij is saai, geen karakter, ook niet echt een kabouter". Nieuwe prompt: overdreven kabouter/leprechaun midden in een dansje, met knapzak; Pokémaniac als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).
+- Aangescherpt na Jordi: "Het moet echt een comic relief trainer zijn": zijn pak valt tijdens het dansen uit elkaar en hij merkt niets.

@@ -19,6 +19,6 @@ Meting tegen Emerald: hoogte, contrast en helderheid erbinnen; verzadiging (53, 
 
 **Jordi, letterlijk (23 dec), over r1:** "Nee we maken een nieuwe sprite, met een knapzak ook. De ruin maniac is geen goed model, doe een andere". R1 (A t/m D) vervalt.
 
-**Jordi, letterlijk (23 dec), over r2** (`r2/gemini_front.jpg`): "Hij is saai, geen karakter, ook niet echt een kabouter". R2 vervalt.
+**Jordi, letterlijk (23 dec), over r2** (`r2/gemini_front.jpg`): "Hij is saai, geen karakter, ook niet echt een kabouter". R2 vervalt. Daarna, letterlijk: "Echt een man in een outfit", "Maar dan jiet grappig", "Het moet echt een comic relief trainer zijn".
 
 **Stand:** frontprompt ronde 3 klaar (`PROMPTS.md`, bijlage Pokémaniac: `bijlage_front_r3.png`), wacht op Gemini-model van Jordi. Nog niet in de ROM.

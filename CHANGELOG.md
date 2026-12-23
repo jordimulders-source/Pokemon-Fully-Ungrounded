@@ -8602,3 +8602,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1892] - Protagonisten: alle negen fronts af
 - Zwarte dame met huid C gekozen; alle eindfronts in `docs/concept/sprites/protagonist/af/`, overdracht voor ruggen en overworlds bovenaan de SPEC.
+
+### [v.0.0.1893] - Protagonisten: proefprompt rug
+- Vier houdingen, proef met de trenchcoat (`docs/concept/sprites/protagonist/rug/PROMPTS.md`).

@@ -26,3 +26,10 @@ Lage noot die blijft terugkomen (D), erboven A, A#, A, F#; daarna een klim A, A#
 - Zoek niet alleen op precies gelijke afstanden: vorm, ritme en de lage noot eronder tellen ook (Frontier Brain en Suicune werden eerst gemist).
 - Bekijk het hele nummer en ook de openingsscène, niet alleen het begin en de titelmelodie.
 - Vergelijk met alle andere nummers: korte rijtjes komen overal voor.
+
+## Hoe het intro-thema herkenbaar blijft (gemeten, 23 dec; Jordi vroeg ernaar)
+- Het motief bestaat uit twee dingen: een vaste noot die blijft hameren (de puls) en erboven een paar hoge noten: eerst A, A#, A, F#, daarna de klim A, A#, C, C#.
+- Champion: klim C#, D, E boven F# (zelfde stappen, zelfde soort puls). Frontier Brain: klim E, F, F#, G boven E (kleinere stappen).
+- Indigo Plateau: E, F, E, C# boven A = precies de eerste vier hoge noten, elke 3,5 s in plaats van elke 0,64 s (5,5x zo traag). Werkt omdat de puls op eigen tempo doorgaat en de noten erbovenuit springen.
+- Les voor ons: niet alles tegelijk vertragen; de begeleiding houdt de beweging en het motief ligt bovenop. Clip 79 stopte de trage noten juist onderin.
+- Proefclips: 81 (vergelijking, bevat opnames uit de games: alleen in de chat), 82 (jungle: zelfde noten, 2x zo traag, bovenop de puls), 83 (dorpje: zelfde noten en ritme, op C en G zodat het vrolijk klinkt).

@@ -8544,3 +8544,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1876] - Glitch City: alle 19 types in de typetabel
 - De animatie van Glitch City toonde 12 van de 19 types; Normal, Ice, Poison, Ground, Flying, Bug en Rock ontbraken (Jordi). Nu staan ze er alle 19 in (5 + 5 + 5 + 4), met de echte kleuren van de type-iconen (`tools/grounded/glitch_types.py`).
 - De blokjes verschijnen sneller, zodat het omklappen ook in de opening helemaal te zien blijft.
+
+### [v.0.0.1877] - Titelthema: doorlopende Zuid-Amerikaanse laag
+- `MUS_FU_TITLE` opnieuw: het originele Pokémon-thema staat er weer helemaal in, met van de eerste tot de laatste maat een laag ernaast: charango-rasgueo (nylongitaar in het rustige deel), bombo met rand en chajchas, en korte zampoña-stoten om en om. In het triolenritme van het thema zelf (tinku / bombo legüero), op de akkoorden van het thema.
+- v1 (piano/harp/fluit vervangen): Jordi "Ik hoor bijna geen verschil"; v2/v3 (ook strijkers, pauken en hoorns vervangen) niet gebruikt, want Jordi zocht "wat zuid amerikaanse elementen naast de melodie de hele tijd wat zou passen, ipv alleen secties anders maken".
+- 0 wegvallende noten, geen vervorming. Wacht op Jordi's oordeel.

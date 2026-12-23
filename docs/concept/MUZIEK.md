@@ -317,4 +317,8 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
 - **Battle! Gang v9 goedgekeurd (Jordi, 22 dec: "akkoord")**: 655 `MUS_FU_VS_GANG_FINALE`, niet meer wijzigen; staat in de jukebox als "Battle! Gang" (in plaats van 614). Nog niet aan trainers gekoppeld.
 
 ## Titelthema (23 dec)
-`MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`, `previews/fu_title_v1.mp3`): `mus_title` noot voor noot, alleen piano → charango, harp → nylongitaar, fluit → quena. Jordi: "gewoon de instrumenten iets meer in het zuid amerikaanse thema", "alleen een lichte tint ervan vervangen, het moet echt duidelijk de pokemon theme blijven". v1 wacht op Jordi. Meer of minder tint = regels in `SWAP`.
+`MUS_FU_TITLE` (656, `tools/grounded/fu_title.py`): `mus_title` noot voor noot, met een doorlopende laag ernaast. Jordi: "het moet echt duidelijk de pokemon theme blijven".
+- v1 (`previews/fu_title_v1.mp3`): piano → charango, harp → nylongitaar, fluit → quena. "Ik hoor bijna geen verschil".
+- v2/v3: ook snelle strijkers, pauken (en hoorns) vervangen; achterhaald door: "waar ik meer naar op zoek was, was wat zuid amerikaanse elementen naast de melodie de hele tijd wat zou passen, ipv alleen secties anders maken".
+- v4: de laag, maar gemeten even zacht als v1; v5 (`previews/fu_title_v5.mp3`): de laag ±4 dB harder en akkoorden rechtgezet. In de ROM, wacht op Jordi.
+- Laag: `STRUM`, `PERC`, `FORM` (per deel), `CH` (akkoord per tel), `VOL` (sterkte).

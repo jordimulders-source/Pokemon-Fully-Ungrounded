@@ -8829,3 +8829,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1958] - Protagonisten: overworld rugzak af
 - Jordi kiest B (inlopende kin, donkere hals): `docs/concept/sprites/protagonist/af/v2_overworld.png`. Zeven van de negen overworlds af; vlechten en baret wachten op Gemini-modellen. Nog niets in de ROM.
+
+### [v.0.0.1959] - Kabouter: frontprompt ronde 3
+- Jordi over ronde 2: "Hij is saai, geen karakter, ook niet echt een kabouter". Nieuwe prompt: overdreven kabouter/leprechaun midden in een dansje, met knapzak; Pokémaniac als bijlage (`docs/concept/sprites/trainers_sielo/kabouter/PROMPTS.md`).

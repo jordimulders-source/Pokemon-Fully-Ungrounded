@@ -54,3 +54,28 @@ GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figu
 
 AVOID: a real gnome, dwarf or elf, pointed ears, a big round nose, a child, a grin, clenched teeth, bulging eyes, an angry frown, a realistic or heavily shaded face, muscular bare arms, a smooth cone-shaped hat, Santa Claus (no white fur trim), any other accessories (no fishing rod, lantern, mushroom, shovel, pipe, cane, backpack), patterns on the bundle, any animal or Pokémon, a square head, a straight back, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.
 ```
+
+# Ronde 3 (23 dec): overdreven kabouter, in beweging
+Jordi over r2: "Hij is saai, geen karakter, ook niet echt een kabouter". Bijlage: de Pokémaniac uit Emerald (volwassen man in een zelfgemaakt pak, veel beweging; keuze van Claude). Dansje, neus, grijns, groene jas, buik en sokken zijn van Claude.
+## Front (nieuw gesprek, bijlage: alleen bijlage_front_r3.png)
+```
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times: a grown man in a homemade monster costume, having the time of his life. Draw a NEW trainer in exactly the same style and with the same energy: a small, round, grown man in a homemade GNOME costume, half garden gnome, half leprechaun, with a knapsack on a stick. The result must look as if the same Game Freak artist drew it for the same game.
+
+CHARACTER: a cheeky little rascal who loves being a gnome more than anything. He is caught in the middle of a merry leprechaun jig. Everything about him is exaggerated and playful. If you saw only his black silhouette, you would still say at once: a dancing gnome with a knapsack.
+
+KEEP from the attachment: the drawing style, the lively off-balance pose, the size of the pixels, the thin outline, the clear shading in curved areas, the simple face made of a few pixels. Do not copy his hair, monster suit, claws, tail or shirt.
+
+DESIGN:
+1. HAT: enormous, bright red and pointed, almost a third of his total height and wider than his head. It is pulled down to his eyebrows. The long tip bends over and swings behind him to the right side of the picture because of the dance. Three or four dark red folds.
+2. FACE: a big, round, rosy potato nose, the largest part of the face. Round pink cheeks. A wide, mischievous grin on one side of his mouth. Bushy dark brown eyebrows, one raised high, one low. Small bright eyes looking sideways at the viewer, one dark column of 2 pixels each.
+3. BEARD: a huge, fluffy white costume beard that fans out wider than his face, reaches his belly and swings to the right with the movement. The dark eyebrows show that it is not his own.
+4. CLOTHES: a homemade costume one size too small. A bright green leprechaun jacket with short tails that fly up behind him and two big golden buttons; a small strip of his round bare belly peeks out below it. A wide black belt with one oversized golden buckle. Short brown knee breeches. White and red striped socks. Big, pointed brown shoes whose toes curl up into a clear hook.
+5. KNAPSACK: a crooked wooden stick over his shoulder on the right side of the picture, with one plump round bundle of mustard-yellow cloth tied to its end, about 14 pixels wide, with a knot with two loose ends. It swings outward from the dance. The whole bundle is visible and does not touch the hat.
+6. POSE: he hops on the leg on the right side of the picture, knee bent. The other knee is lifted high and sideways, with the curled shoe pointing outward. His body leans back a little, belly forward. One hand holds the stick; the other fist is planted on his hip with the elbow far out.
+
+SHAPE: short and round, a very round belly, short legs, large hat, large shoes. Adult face and adult hands, not a child. All contours are lively curves and diagonals. No straight edge longer than 5 pixels, except the stick. Cloth has uneven folds.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is about 54 pixels tall INCLUDING the hat and fits completely inside the square. Every line is at least one full pixel thick and follows the pixel grid. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoe. No gradients, no anti-aliasing. Three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a stiff standing or walking pose, a neutral or serious face, an ordinary man with a red cap, a small or smooth hat, a slim or tall body, plain boots, Santa Claus (no fur trim, no red coat), pointed elf ears, a top hat, shamrocks, a pipe, a pot of gold, a lantern, a mushroom, a Poké Ball, any animal or Pokémon, a realistic face, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.
+```

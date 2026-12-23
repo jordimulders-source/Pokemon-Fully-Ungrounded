@@ -20,6 +20,7 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken".
 - **Het motief** (uit `tools/grounded/mamallpa_theme.py`, `M_I` maat 1): **B E G B**, drie korte noten omhoog en een lange. In majeur is het
   D G B D; de kop van haar warme deel (`M_W`, D G B) is al dezelfde vorm. Zo past het in de toonsoort van elk nummer.
+- **Bijgesteld (23 dec, na v20):** de hymne in plaats van de roep; Jordi: "ik ben het eens met de hymne, maar is dat lang genoeg voor een goed leitmotif?". Voorstel Claude, nog te bevestigen: motief = twee maten (E G A B A, G A G E D; ritme lang kort kort lang kort), hint = de eerste vijf noten, hele hymne alleen op grote momenten. Op Jordi's vraag drie proefclips van verstoppen (78 tweede stem in een route, 79 vier keer zo traag in de bas, 80 versierd in een wals in majeur); verzonnen nummers, niet in de ROM.
 - **Voorgestelde plekken (Claude, Jordi kiest):**
 
 | Plek | Hoe je het hoort |

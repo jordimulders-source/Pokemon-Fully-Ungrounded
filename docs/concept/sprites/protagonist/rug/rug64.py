@@ -13,8 +13,8 @@ def raster(a):
         c=a.shape[0]/N; w=round(.03*len(e)),round(.47*len(e)); s[N]=max(np.mean([e[int(round(o+k*c))] for k in range(int((w[1]-w[0])/c)-1)])/e[w[0]:w[1]].mean() for o in np.arange(w[0],w[0]+c,.5))
     return max(s,key=s.get),s
 def lees(n,v):
-    if (n,v)==('v4','r1'):   # raster van 128 (16 px), vakken van 61: onderaan en gecentreerd in 64x64, zonder krimpen
-        a=np.array(Image.open('rug/v4_rug_r1.jpg').convert('RGB')).astype(float).reshape(128,16,128,16,3)[:,4:12,:,4:12]
+    if (n,v) in (('v4','r1'),('v1','r2')):   # raster van 128 (16 px), vakken van 61: onderaan en gecentreerd in 64x64, zonder krimpen
+        a=np.array(Image.open(f'rug/{n}_rug_{v}.jpg').convert('RGB')).astype(float).reshape(128,16,128,16,3)[:,4:12,:,4:12]
         o=np.median(a.transpose(0,2,1,3,4).reshape(128,128,64,3),2); F=[]
         for y,x in ((2,2),(2,65),(65,2),(65,65)):
             f=np.full((64,64,3),255.); f[3:,1:62]=o[y:y+61,x:x+61]; F.append(f)

@@ -13,13 +13,15 @@ G['v1']="253,219,201:14 222,163,74:9 231,165,149:10 251,203,95:12 1,1,2:1 168,11
 G['v2']="78,39,24:4 165,90,56:9 53,26,21:2 230,171,37:11 246,209,68:13 1,1,2:1 157,66,175:8 114,58,37:6 119,51,136:7 134,69,43:6 76,31,92:5 71,29,84:5 198,122,42:10 97,41,114:5 149,62,165:8 251,223,87:13 229,229,229:15 195,196,205:14 92,84,83:12 39,18,46:5 165,40,65:3"
 G['v3']="246,235,208:14 1,1,1:1 55,54,64:2 214,140,99:11 230,198,170:13 189,109,82:7 110,60,62:3 228,193,163:13 101,54,57:3 175,95,76:7 166,118,106:8 174,129,115:8 149,100,92:8 129,77,73:3 71,93,126:4 140,94,45:9 234,164,52:12 127,169,209:10 193,148,131:13 200,132,44:9 205,211,219:5 58,32,34:3 87,124,165:6 140,144,154:5"
 G['v4']="48,108,81:4 252,213,199:13 253,230,190:14 35,74,66:2 117,67,61:5 162,98,70:7 31,56,56:2 92,52,55:3 74,42,48:3 67,146,99:6 140,85,78:5 217,191,154:12 225,156,141:11 36,30,31:1 216,147,131:11 150,113,90:8 200,121,109:9 167,134,106:8 230,168,153:11 190,162,129:12 202,175,138:12 240,185,80:10"
+# ronde 2: haar donkerder getekend, zwart bestaat alleen als donkerbruine lijn
+G['v2:r2']="64,34,24:4 40,21,17:2 159,89,58:9 252,204,72:13 90,46,33:4 240,173,49:11 133,67,159:8 102,50,128:7 118,62,42:6 65,35,75:5 136,72,48:6 59,32,66:5 77,38,91:5 182,107,54:10 208,208,215:14 229,156,51:11 209,130,57:10 84,77,83:12 133,40,59:3 1,1,2:1"
 NIEUW={'alien':{5:(115,24,49)},'m2':{9:(41,131,148)},'m4':{7:(238,107,49)},'v1':{6:(213,131,115),4:(82,131,189)},'v2':{8:(148,74,172)},'v3':{5:(197,205,213)},'v4':{9:(197,123,107)}}
 WIT={'v1':lambda k,x,y:y>=57,'v2':lambda k,x,y:k==2 and y>44,'v3':lambda k,x,y:k==2 and y>44}   # witte kleding; ander ingesloten wit = opening
-def zet(n):
-    with contextlib.redirect_stdout(io.StringIO()): B,F=rug64.lees(n,'r1')
+def zet(n,v='r1'):
+    with contextlib.redirect_stdout(io.StringIO()): B,F=rug64.lees(n,v)
     P,U=rug64.palet(n); P=P.copy()
     for i,c in NIEUW[n].items(): P[i]=c
-    A=[(tuple(map(int,q.split(':')[0].split(','))),int(q.split(':')[1])) for q in G[n].split()]; C=np.array([a[0] for a in A],float); I=np.array([a[1] for a in A]); uit=[]
+    A=[(tuple(map(int,q.split(':')[0].split(','))),int(q.split(':')[1])) for q in G.get(f'{n}:{v}',G[n]).split()]; C=np.array([a[0] for a in A],float); I=np.array([a[1] for a in A]); uit=[]
     for k,f in enumerate(F):
         r=I[((f[:,:,None]-C[None,None])**2).sum(-1).argmin(-1)]
         w=f.min(2)>232; l,m=nd.label(w,np.ones((3,3)))
@@ -36,10 +38,15 @@ def zet(n):
         for j in range(1,m+1):
             if (l==j).sum()<8 and n!='m2': r[l==j]=0
         uit.append(r)
+    if (n,v)==('v1','r2'):   # wit tussen arm en romp weg, rok blijft
+        for k in (0,3):
+            for y in range(54,64):
+                for x in range(64):
+                    if uit[k][y,x]==15 and not (y==63 and 27<=x<=36): uit[k][y,x]=0
     return P,uit,F
 def bewaar(n,P,I,pad):
     a=np.vstack(I).astype('uint8'); assert a.shape==(256,64) and a.max()<16
     i=Image.fromarray(a,'P'); i.putpalette(P.astype('uint8').ravel().tolist()); i.save(pad); return a
 if __name__=='__main__':
-    for n in sys.argv[1:] or G:
-        P,I,F=zet(n); a=bewaar(n,P,I,f'rug/{n}_rug_64_r1.png'); print(n,'kleuren',len(set(a.ravel())-{0}))
+    for q in sys.argv[1:] or [n for n in G if ':' not in n]:   # naam of naam:versie
+        n,v=(q+':r1').split(':')[:2]; P,I,F=zet(n,v); a=bewaar(n,P,I,f'rug/{n}_rug_64_{v}.png'); print(n,v,'kleuren',len(set(a.ravel())-{0}))

@@ -8599,3 +8599,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1891] - Protagonisten: zwarte dame versie 6
 - Sportieve outfit omgezet en hersteld (ogen gelijk, zwarte buitenrand, lippen, 15 kleuren); huid in twee donkerdere tinten ter keuze (`r3/vel_v2_v6.png`, script `r3/zwarte_dame.py`).
+
+### [v.0.0.1892] - Protagonisten: alle negen fronts af
+- Zwarte dame met huid C gekozen; alle eindfronts in `docs/concept/sprites/protagonist/af/`, overdracht voor ruggen en overworlds bovenaan de SPEC.

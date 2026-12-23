@@ -1,4 +1,12 @@
 # Protagonist: 4 mannen, 4 vrouwen en een geheime alien (22 dec)
+## Stand en volgende stap (23 dec) – hier beginnen
+- **Alle negen fronts af** (Jordi): `af/<m1..m4, v1..v4, alien>_front.png` (64×64, max. 15 kleuren), samen op `af/vel_fronts.png`. Niet meer wijzigen.
+- **Nu: ruggen**, 4 frames van 64×64 onder elkaar (stilstaan + 3 frames balworp). Mensen altijd via Gemini. De rugprompt met vier vakken staat in `r3/PROMPTS.md` → "Rug" en is **nog nooit getest**: eerst één personage als proef, met alleen het eigen frontbeeld als bijlage. Maat, uitsnede en frames vergelijken met Brendan en May; omzetter `omzet.py` / `r3/front.py`.
+- **Daarna: overworlds** (9 frames van 16×32), vakkenrecept van de goedgekeurde proef: `ow_d.py`, prompt in `r3/PROMPTS.md` → "Overworld". Figuur 19-21 pixels hoog en 14-16 breed.
+- **Later:** rennen, fiets, surfen, vissen, field move, keuzescherm met het geheim van de alien, in de ROM.
+- Regels van Jordi: elke Gemini-prompt volledig in de chat, alle versies op één vel tonen, geen poses die op elkaar lijken, elke protagonist houdt zijn eigen tas.
+- Controle per beeld: ogen, mond en buitenrand op 64×64 nakijken (`docs/lessen/GRAPHICS.md`); een technische fout herstellen, outfit en pose met rust laten.
+
 **Jordi, letterlijk:** "Ik wil iig voor de protag 4 mogelijke mannen en 4 mogelijke vrouwen, beide blond haar, blauwe ogen, witte huid, zwarte huidskleur en haren, meer afro zuid amerikaans uiterlijk, wat meer mestizo of hoe ze dat in zuid amerika noemen en wit met bruine haren en groene ogen. Het moeten geen pallette swaps worden en ik heb front, back en overworld nodig." · "als secret character een alien toevoegen, die je dan als een soort geheim kan ontdekken in het begin (dus voordat je character en naam gekozen hebt al)" · "ik ben niet goed in gedetailleerd menselijke characters te designen, wordt vaak te saai".
 
 Vast uit `VERHAAL.md`: dertiger uit Castelia City, kantoorbaan opgezegd, nooit gereisd, weet weinig van natuur; alle keuzes dezelfde achtergrond.
@@ -97,7 +105,7 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 ### Zwarte dame, versie 6 (23 dec)
 - Jordi: "Outfit en pose goed, maar klopt ie?" en "Haar huid mag nog wel een tint donkerder".
 - Klopte niet: linkeroog 3 pixels breed en rechteroog 2, bruine in plaats van zwarte buitenrand, ±30 kleuren, lippen vielen weg bij het omzetten. Hersteld met `r3/zwarte_dame.py`; outfit en pose ongewijzigd.
-- Drie huidtinten (`r3/vel_v2_v6.png`): b = Gemini, c = een tint donkerder, d = nog donkerder (dicht bij M3, voorstel van Claude). Wacht op Jordi's keuze.
+- Drie huidtinten (`r3/vel_v2_v6.png`): b = Gemini, c = een tint donkerder, d = nog donkerder (dicht bij M3, voorstel van Claude). Jordi koos **C** ("C is goed"): `af/v2_front.png`.
 
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.

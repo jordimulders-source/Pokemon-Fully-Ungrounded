@@ -73,6 +73,7 @@ Jordi, letterlijk (op de vraag wat er met de cowboy, het roze pak en het motorja
 - V1: "De blonde dame draagt een off shoulder top, space buns als haar met roze highlights, rokje en gympen, tas over 1 schouder en een pose met de hand met pokeball een beetje open, hoofd meer diagonaal gericht naar de verre schouder"
 - V2: "De zwarte dame heeft krulletjes in een soort knot, dus geen volledige afro, maar zeker niet recht haar, draagt een blazer met hoge schouders en de onderkant van die blazer heeft een soort gordel, zakelijke skirt die erbij past en hakken."
 - Allemaal: "een beetje de pokemon kant op, als in niet te regulier uitziend, stylish, leeftijd eind 20/begin 30, ze hebben allemaal ook een bag nodig in stijl voor de immersie"
+- Jordi: "Beschrijf de poses ook, zodat ze niet hetzelfde zijn": elke prompt heeft een eigen POSE-regel.
 - Van Claude (mag weg): alle kleuren, de soort tas, handschoenen/kniebrace/riem van M1, sombrero vueltiao en mochila van M2, schelpenketting en stoppels van M4. "Bont puffer" gelezen als nepbont. Prompts: `r3/PROMPTS_R4.md`.
 
 ## Techniek

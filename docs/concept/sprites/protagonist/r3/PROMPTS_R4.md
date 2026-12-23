@@ -13,6 +13,7 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a white man, li
 3. BOTTOM: loose dark grey shorts with one broad orange stripe down the side, a belt with two small Poké Balls on it, one turquoise knee band.
 4. SHOES: oversized white high-top sneakers with thick turquoise soles and loose orange laces.
 5. BAG AND HANDS: a chunky orange trainer backpack hanging from only one shoulder. Fingerless turquoise gloves. The hand that is stretched forward holds a Poké Ball, the other hand is a fist.
+POSE: ready for battle. Legs wide apart with bent knees, body low and leaning forward. The arm on the left side of the image is stretched out sideways at shoulder height and shows the Poké Ball, the other arm is bent outwards with a clenched fist.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 
@@ -33,6 +34,7 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a mestizo man f
 3. BOTTOM: light blue ripped jeans with an open tear at each knee.
 4. SHOES: bare feet in flip-flops with thick turquoise soles.
 5. BAG AND HANDS: a round woven Colombian mochila bag in cream and terracotta with a tassel, hanging from one shoulder. The outstretched hand holds a Poké Ball.
+POSE: cool and unimpressed. Body turned diagonally, upper body leaning back slightly, chin up, legs apart. The arm on the left side of the image is stretched out straight at shoulder height and holds out the Poké Ball, the other hand is a loose fist beside his hip.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 
@@ -53,6 +55,7 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a white man, ta
 3. BOTTOM: very loose, low cream linen trousers with a hanging purple cord at the waist, rolled up unevenly, one leg higher than the other.
 4. SHOES: simple brown sandals on bare feet.
 5. BAG AND HANDS: a big slouchy purple tote bag hanging from one shoulder. The hand that points outward loosely holds a Poké Ball, the other hand rests on the hip. Relaxed, sunken shoulders.
+POSE: totally relaxed. Weight on one leg, hips to one side, shoulders low, head tilted a little. The arm on the left side of the image hangs loosely outwards with the Poké Ball in an open palm, the other hand rests on his hip.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 
@@ -73,6 +76,7 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a white woman, 
 3. BOTTOM: a short flared white skirt with a broad pink band along the hem.
 4. SHOES: chunky white and pink sneakers with thick soles, sky blue socks.
 5. BAG AND HANDS: a round pink bag on a strap over one shoulder. One arm is held a little open, away from the body, with a Poké Ball in the open hand.
+POSE: light and flirty. Standing on one hip with the legs close together. The arm on the right side of the image is held open away from the body with the Poké Ball in the open hand, the other arm hangs low and slightly outwards. Her head is turned diagonally towards her far shoulder, chin slightly raised.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 
@@ -93,6 +97,7 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a Black woman, 
 3. BOTTOM: a matching royal purple business pencil skirt to the knee, with one golden line along the side.
 4. SHOES: golden high heels, with a clear gap under the arch of the foot.
 5. BAG AND HANDS: a stylish cream handbag with a golden clasp on the arm that hangs down. That hand also shows a Poké Ball. The other hand is on her hip.
+POSE: powerful and calm, like a boss. Standing tall and straight, long legs, one foot placed to the side. The hand on the left side of the image is on her hip with the elbow pointing out, the other arm hangs down with the handbag and the Poké Ball. Head straight, looking down at the opponent a little.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 
@@ -112,7 +117,8 @@ MY CHARACTER: a playable Pokémon trainer, the hero of the game, a Latina woman,
 2. TOP: a short, very big, fluffy fur puffer jacket in bright cherry red with a wide cream fur collar. The jacket is open down to just above the navel, with a small white top visible underneath.
 3. BOTTOM: long high-waisted turquoise trousers, tight at the hips and wide at the bottom.
 4. SHOES: cherry red pumps with high heels, sticking out from under the trousers.
-5. BAG AND HANDS: a small golden bag on a strap over one shoulder. One hand holds up a Poké Ball, the other arm is spread out playfully.
+5. BAG AND HANDS: a small golden bag on a strap over one shoulder. One hand shows a Poké Ball.
+POSE: playful and self-confident. Standing on one leg, the other lower leg kicked up behind her, hips swung to one side. Both arms spread out wide and low, one hand showing the Poké Ball, head tilted with a teasing look.
 
 STYLE: Pokémon main character fashion: stylish, playful and slightly exaggerated, one big eye-catching shape, not ordinary everyday clothes. An adult, clearly late twenties or early thirties, not a child or teenager.
 

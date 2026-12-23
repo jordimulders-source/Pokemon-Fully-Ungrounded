@@ -1,5 +1,5 @@
 # Overworldprompts protagonisten (23 dec)
-Vakkenrecept (bewezen bij Hiker, De Koffer, De Jetlag). Per personage een nieuw gesprek. Beeld 1 = `ow/bijlage_<naam>.png`, beeld 2 = `r3/bijlage_ow_man.png` (mannen, alien) of `r3/bijlage_ow_vrouw.png` (vrouwen). Gemaakt door `ow/maak.py`. Nog niet getest.
+Vakkenrecept (bewezen bij Hiker, De Koffer, De Jetlag). Per personage een nieuw gesprek. Beeld 1 = `ow/bijlage_<naam>.png`, beeld 2 = `r3/bijlage_ow_man.png` (mannen, alien) of `r3/bijlage_ow_vrouw.png` (vrouwen). Gemaakt door `ow/maak.py`. Getest 23 dec: 8 van 9 meteen op het goede raster, de alien op dubbele fijnheid.
 
 ## Blonde man
 Beeld 1: `ow/bijlage_m1.png`; beeld 2: `r3/bijlage_ow_man.png`

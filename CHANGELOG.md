@@ -8737,3 +8737,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1932] - Kabouter: uiterlijk en frontprompt ronde 1
 - Jordi: "wel een volwassen man, maar een kleine die als een kabouter verkleed is en een beetje stereotype kabouter idee als humor". Prompt en bijlage (Ruin Maniac) in `docs/concept/sprites/trainers_sielo/kabouter/`, met leprechaunkleding als alternatief.
+
+### [v.0.0.1933] - Gaucho: overworldmodel omgezet
+- Model van Jordi omgezet naar 16x32 met 15 kleuren. Jordi: de hoed is aan de onderkant afgekapt; vier versies in `gaucho/r3/hoed.png`, wacht op zijn keuze.

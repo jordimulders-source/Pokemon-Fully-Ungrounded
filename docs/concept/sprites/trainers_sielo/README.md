@@ -5,7 +5,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 |---|---|---|
 | Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
 | Fisherman | in de ROM (23 dec): front en overworld r3, kleuren A; variant B wacht op Jordi | `fisherman/` |
-| Gaucho (nieuwe klasse) | front r3 "subliem", kleurversie C gekozen (`gaucho/r3/uit/front_c.png`); wacht op het overworldmodel van Jordi, dan pas in de ROM | `gaucho/` |
+| Gaucho (nieuwe klasse) | front r3 "subliem", kleurversie C gekozen (`gaucho/r3/uit/front_c.png`); overworld wacht op keuze onderkant hoed (`gaucho/r3/hoed.png`), dan pas in de ROM | `gaucho/` |
 | Kabouter (nieuwe klasse, `TRAINER_CLASS_GNOME`) | klasse in de code (23 dec), altijd iemand uit de Gnomini-lijn (`klasse_check.py`); kleine volwassen man verkleed als kabouter; frontprompt r1 klaar, wacht op Gemini-model van Jordi | `kabouter/` |
 
 **Overzicht (23 dec):** `overzicht/alle_trainers.png`, alle trainerfoto's genummerd; Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).

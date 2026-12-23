@@ -20,3 +20,6 @@ Gekozen voorstel 3 (de oude baas): gedrongen opa met een witte baard, een baret 
 **Kleuren, Jordi (23 dec): "Ik vind c het beste".** Gekozen: `r3/uit/front_c.png` (het gevechtsbeeld hierboven toont nog D).
 
 **Stand:** front C klaar, nog niet in de ROM; overworldprompt klaar (`PROMPTS.md`, Hiker als mal), wacht op het overworldmodel van Jordi. Daarna nieuwe trainerklasse in de code. Daarna: omzetten, nieuwe trainerklasse in de code, front + overworld in de ROM.
+
+## Overworld r3 (23 dec)
+Model van Jordi: `r3/gemini_overworld.jpg` (cel 26, 14x21, zelfde maat als de Hiker). Jordi: "Hoed is een beetje afgekapt in allemaal he", "Nee de onderkant", "De bovenkant is juist gord". Dus de bovenkant niet wijzigen. `ow_r3.py` maakt vier versies van de onderkant (`r3/hoed.png`): A = model, B = onderste randrij donker, C = donkere rij onder de rand over de bovenste gezichtsrij, D = die rij erbij met de hoed 1 rij omhoog. Wacht op Jordi's keuze; daarna loopframes en in de ROM.

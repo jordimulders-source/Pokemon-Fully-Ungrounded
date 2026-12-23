@@ -8791,3 +8791,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Blonde man en blonde vrouw: ogen zonder wit, zoals sombrero en gele muts (Jordi: "Let op consistentie in ogen"), loopframes op de pasjes van de School Kid en May.
 - Rugzak, vissershoedje en alien omgezet uit de nieuwe Gemini-modellen, nu op Emerald-lengte, met loopframes. Alien in A (vierkante witte ring) en B (breder oog). Vel: `docs/concept/sprites/protagonist/ow/ogen_alle.png`.
 - Nieuwe prompts voor vlechten (Lass) en baret (Rocket Grunt). Alles wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.1948] - Protagonisten: vier overworlds goedgekeurd
+- Goedgekeurd door Jordi: blonde man, blonde vrouw, vissershoedje en alien B (`docs/concept/sprites/protagonist/af/`).
+- Rugzak, Jordi: "Gezicht rugzak is teveel een effen vlak". De twee huidtinten van het model terug, met licht erbij (`ow/rugzak_gezicht.png`). Wacht op Jordi. Nog niets in de ROM.

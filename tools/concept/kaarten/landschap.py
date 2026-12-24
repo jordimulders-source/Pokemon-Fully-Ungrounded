@@ -24,6 +24,7 @@ def hoogtes(S):
         n,s=q[0],q[1]; m=vlek(W,H,*q[2:6],seed=len(L)+int(q[2]*3+q[3]),ruw=.2) if s=='v' else rechthoek(W,H,*q[2:6]) if s=='r' else weg(W,H,q[2],b=q[3])
         L[m]=np.maximum(L[m],n)
     for x,b,y0,y1 in [*S.get('stroom',()),*S.get('recht',())]: c=L[:,x+b//2].copy(); L[max(0,y0):y1+1,x-1:x+b+1]=c[max(0,y0):y1+1,None]
+    if 'hf' in S: L=np.maximum(L,S['hf'](W,H))                    # eigen hoogtefunctie (contouren), zie lacaltura.py
     N=L.max(); T=[None]*(N+1); boven=np.zeros((H,W),bool); WH=wanden(S,N+1)
     for n in range(N,-1,-1):                                    # onder elk vlak is plaats voor zijn wand en een richel
         m=schoon(L>=n); b=neer(boven,(WH[n+1] if n<N else 2)+1); m|=b if n<N else False
@@ -116,6 +117,8 @@ def gebied(S,naam):
                 for x in range(W):
                     if rots[y,x] and not rots[y-1,x] and not(rots[y+1,x] and rots[y+2,x]): rots[y,x]=False
         achter=~rots&(sh(rots,-1,0)|sh(rots,-2,0)); L[(L<0)&~rots]=0; L[achter]=-1; land=~rots&~achter&~np.any([neer(T[n],WH[n])&~T[n] for n in range(1,N)]+[leegm],0)
+    if S.get('zij'):                                            # wanden met zijkant (als Emerald): de cel ernaast is ook wand
+        for n in range(1,N): E=neer(T[n],WH[n]); land&=~((sh(T[n],0,1)|sh(T[n],0,-1))&~E)
     wd=(L>=0)&~land
     # water: vijvers en stromen
     nat=leegm.copy()
@@ -144,7 +147,7 @@ def gebied(S,naam):
         for a,b in zip(pts,pts[1:]): leg(a,b)
     for n,o,x,y,w,h in huizen:
         if n=='boot': continue
-        c=sorted(((abs(a-x-w//2)+abs(b-y-1),int(a),int(b)) for b,a in zip(*np.nonzero(p))))
+        c=sorted(((abs(a-x-w//2)+abs(b-y-1),int(a),int(b)) for b,a in zip(*np.nonzero(p&((L==L[min(y+1,H-1),x+w//2]) if S.get('zij') else True)))))
         if c and y+2<H: leg((x+w//2,y+1),c[0][1:]) if vr[y+1:y+3,x+w//2:x+w//2+2].all() else leg((x+w//2-1,y+1),c[0][1:])
     for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~bez&~nat
     if zweef: achtergrond(k,bt)

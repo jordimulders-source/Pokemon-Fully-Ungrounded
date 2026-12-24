@@ -8993,3 +8993,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2009] - Team Star: waarom de melodie van maat 46 werkt
 - Zinsbouw, wringende D en herhaling in tweeklanken vastgelegd (`docs/concept/muziek/THEORIE.md`). In Ungrounded lopen vier proeven met bladmuziek op `claude/namaak-*` (Treasures of Ruin, Colress, Area Zero, Giratina). Alleen documenten.
+
+### [v.0.0.2010] - La Caltura: schets r2 naar de hoge kaarten van Emerald
+- Kloof opnieuw opgezet met doorlopende terrassen, zijwanden en alleen lucht boven de rand; huizen verspreid, paden en kliffen minder recht (`docs/concept/kaarten/lacaltura/r2/`, r1 bewaard). Beide kabelbanen hebben aan twee kanten een station, plus twee goederenlijnen als decoratie. Past binnen het tegelbudget, nog niet in de ROM.

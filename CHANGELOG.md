@@ -9064,3 +9064,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2028] - Dadaïstisch team: twee backsprites van de driehoekman
 - Achterstevoren gooien en laten vallen, omgezet uit Jordi's Gemini-modellen (`docs/concept/sprites/dada_team/rug/`). Nog niet in de ROM.
+
+### [v.0.0.2029] - Dadaïstisch team: beide worpen om en om
+- De driehoekman wisselt per gevecht tussen laten vallen en achterstevoren gooien (Jordi). Sprites staan samen op één vel; nog niet in de ROM.

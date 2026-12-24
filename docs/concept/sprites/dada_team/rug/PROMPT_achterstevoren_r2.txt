@@ -1,0 +1,15 @@
+IMAGE 1 and IMAGE 2 are back sprites of the same character: a silent, dadaist figure with a white pyramid as a head, a long black nose and a suit with black and white rings. Each image has four grey boxes. IMAGE 2 is drawn correctly: every box is a grid of about 61×61 small square pixels. In IMAGE 1 the first three boxes are drawn with pixels that are too large.
+
+Draw IMAGE 1 again with the pixel size of IMAGE 2. Keep the same four boxes in the same order, the same poses, the same place, the same size of head and body and the same angle. Nothing is added, removed or changed in the design.
+
+THE FOUR BOXES, as in IMAGE 1:
+1. BOX 1 (top left): seen from the front, the arm on the RIGHT side of the image bent, the closed black mitten in front of the chest, next to the center of the rings and not on top of it.
+2. BOX 2 (top right): seen from the front, the same arm raised, the closed mitten next to the head.
+3. BOX 3 (bottom left): seen from the front, the same arm thrown back over the shoulder to the upper right, with an open flat mitten.
+4. BOX 4 (bottom right): copy box 4 of IMAGE 2: seen from behind, both arms hanging down.
+
+With the smaller pixels the edges become finer: the sides of the pyramid are clean, slightly crooked diagonal lines, the nose is a smooth thin shape with a droop at the tip, the eyes are small round black holes with the RIGHT one 2 pixels lower, the rings are round. In boxes 1, 2 and 3 the head, the nose, the torso and the hanging arm are identical and in exactly the same place.
+
+GRAPHICS: every pixel in the whole image is a clear square of the same size, as in IMAGE 2, no larger pixels anywhere. Strictly black and white with a few flat greys, dark outline, no gradients, no anti-aliasing. White background, no shadow, no text.
+
+AVOID: large blocks, a different pose, a new design, a mouth, fingers, a Poké Ball, legs, anything crossing the edge of a box except the body at the bottom.

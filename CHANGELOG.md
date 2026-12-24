@@ -8924,3 +8924,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1988] - La Caltura: kabelkar naar Helado Heights
 - Jordi: de kant van Helado Heights bereik je alleen met de kabelkar, en van gedeelten waar je nog niet kunt komen zie je alvast een stukje (`docs/concept/MAPPING.md`). Alleen documenten.
+
+### [v.0.0.1989] - La Caltura: uitwerking akkoord
+- Jordi: "helemaal akkoord" op de kabelkar na gym 1, de zichtbare stukken van rand en bodem en de lokkertjes (`docs/concept/MAPPING.md`). Gym en het moment voor de bodem nog open. Alleen documenten.

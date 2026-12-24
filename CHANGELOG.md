@@ -9057,3 +9057,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2026] - Dadaïstisch team: overworlds van de andere drie
 - Wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder) omgezet uit Jordi's Gemini-modellen, met negen frames. Alle vier delen hetzelfde lijf en dezelfde pasjes. Nog niet in de ROM.
+
+### [v.0.0.2027] - Dadaïstisch team: overworlds akkoord, prompts backsprite
+- Alle vier de overworlds goedgekeurd door Jordi.
+- Twee prompts voor de backsprite van de driehoekman: achterstevoren gooien en laten vallen (`docs/concept/sprites/dada_team/rug/`).

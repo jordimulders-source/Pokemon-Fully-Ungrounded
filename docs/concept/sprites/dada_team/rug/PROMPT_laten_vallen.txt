@@ -1,0 +1,23 @@
+IMAGE 1 is the front sprite of my own character: a silent, dadaist figure with a white pyramid as a head, a long black nose and a black and white suit. IMAGE 2 shows the official back sprites of the player character from Pokémon Emerald (Game Boy Advance), in four grey boxes of exactly 64×64 pixels, enlarged 10 times.
+
+Draw the back sprites of the character from IMAGE 1. The build of the sprite comes from IMAGE 2: the same four boxes in the same 2×2 order, the same pixel size, the same close distance, the body cut off at the waist by the bottom edge of the box, no legs. The character comes from IMAGE 1. The poses are NEW and described below; do not copy the throwing poses of IMAGE 2.
+
+THE FOUR BOXES:
+All four boxes show him from BEHIND, in the viewing angle of box 4 of IMAGE 2, head turned to the right. Head, nose, back and the arm on the LEFT side of the image are identical in all four boxes, pixel for pixel, in the same place. Only the arm on the RIGHT side of the image moves:
+1. BOX 1 (top left): the arm is half raised, stiff and straight, pointing diagonally down to the right. Closed mitten, a round black fist.
+2. BOX 2 (top right): the arm is stretched out stiffly to the right, perfectly horizontal at shoulder height. Closed mitten, a round black fist.
+3. BOX 3 (bottom left): the arm is exactly as in box 2, but the mitten is now open: flat, hanging down from the wrist, as if he has just let something fall.
+4. BOX 4 (bottom right): standing still, both arms hanging down along the body.
+He does not throw. He holds out his arm and simply lets go, with total seriousness, like a ritual. He does not lean, turn or bend.
+
+HIS DESIGN:
+1. HEAD: one oversized white PYRAMID, point upward, as in IMAGE 1: handmade, slightly crooked edges, slightly rounded corners, a white side and a light grey side with a clear edge between them, so you see the volume. It replaces the head and the hat of IMAGE 2, but is a little larger: about 32 pixels wide at the bottom and 30 pixels tall, clearly wider than his neck. The whole pyramid stays inside the box. No hair, no ears, no pattern. The same head in all four boxes.
+2. NOSE: long, thin and solid black, about 14 pixels long, with a slight droop at the tip. It sticks out past the RIGHT edge of the head and points to the right, above the stretched arm, without touching it.
+3. EYE: one small, perfectly round black hole near the right edge of the head. The other eye is not visible.
+4. SUIT: one loose full-body suit with CONCENTRIC RINGS, like ripples in water. The exact center is one black dot in the middle of the torso, on the back as well as on the chest, well above the bottom edge of the box. Around it black and white rings grow larger and larger, each ring about 3 pixels thick. The same rings continue over the arms as larger and larger arcs. The center of the rings is never covered by an arm.
+5. HANDS: plain black mittens without fingers, one shape with at most a small thumb. The hands are EMPTY in all four boxes: no Poké Ball.
+He has exactly two arms in every box. Nothing of the person in IMAGE 2 remains: no hat, hair, skin, backpack, shirt or colors.
+
+GRAPHICS: strictly black and white with a few greys for shading. At most 15 flat colors, dark outline, no gradients, no anti-aliasing, every pixel a clear square as large as in IMAGE 2. Light from the upper left. White background, no shadow, no text.
+
+AVOID: legs or a full body, a smaller figure, stripes or a spiral in place of rings, a flat triangle as a head, a mouth, fingers, a robe, a hood, a cape, a fifth pose, finer pixels, anything crossing the edge of a box except the body at the bottom.

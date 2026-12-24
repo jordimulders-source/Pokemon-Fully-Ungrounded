@@ -9018,3 +9018,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2015] - Dadaïstisch team: patroon gekozen
 - Jordi kiest A: ringen om elkaar heen vanuit het midden (`docs/concept/sprites/dada_team/patronen_r1.png`).
+
+### [v.0.0.2016] - Dadaïstisch team: gedrag goedgekeurd
+- Drie voorbeeldscènes (steen, bulldozer in cadeaupapier, halve schoen) als maatstaf in `VERHAAL.md`.

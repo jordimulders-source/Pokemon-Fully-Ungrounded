@@ -18,6 +18,11 @@
   - **Uiterlijk (Jordi):** "qua ontwerp wil ik ze wel een beetje erop laten lijken, maar niet volledig overnemen, de overdreven grote hoofden, kostuums en lange neuzen zou ik wel over willen nemen, alleen ff nadenken of we ook een stippen patroon pakken of juist iets anders, met een knipoog". Patroon open.
   - **Muziek (Jordi):** "Battle theme 1 of meerdere worden dan volledig geinspireerd door hun muziek", eerst bladmuziek bestuderen; zie `MUZIEK.md`.
   - **Gedrag (Jordi, 24 dec):** "ja het is sowieso show dont tell, dus misschien dat we ze dingen laten doen waar je dan over kan theoriseren maar in principe is het de bedoeling dat ze ongrijpbaar zijn".
+  - **Voorbeelden van gedrag (Claude, 24 dec; Jordi: "die gedrag dingen kloppen precies met waar ik naar op zoek ben idd"), maatstaf voor nieuwe scènes:**
+    - Ze staan met z'n vieren in een perfecte cirkel om een doodgewone steen. Kom je later terug, dan is de steen weg en staan zij er nog.
+    - Ze hebben een bulldozer van de corporatie keurig ingepakt in cadeaupapier. De corporatie is woedend; onduidelijk of ze de natuur hielpen.
+    - Je verslaat er een, hij zegt "Klunp." en geeft jou een prijs: een halve schoen. Veel later verkoopt iemand de andere helft.
+    - Waarom het werkt (Claude): ze doen iets heel precies en met volle ernst, het heeft een zichtbaar gevolg, en niemand legt het uit.
   - **Patroon (Jordi, 24 dec):** "als patroon kunnen we ook cirkels doen die vanuit het midden steeds groter worden". Twee lezingen als staal in `sprites/dada_team/patronen_r1.png` (A ringen om elkaar heen, B stippen die naar buiten toe groter worden); **Jordi: "A bedoel ik"** (ringen om elkaar heen). Het strepenvoorstel van Claude is vervallen.
 
 ## Conclusie

@@ -7,6 +7,7 @@ Verhaal, gedrag en muziek: `../../VERHAAL.md` → Tegenstanders, `../../MUZIEK.m
 - "de hoofden worden dan geometrische vormen zoals bij angine de poitrine"
 - Patroon: A, ringen om elkaar heen (`patronen_r1.png`).
 - **Scheve ogen** (24 dec): "zijn de ogen diagonaal door de pose of is dat uberhaupt zo, dat moeten we ook bedneken, ik denk dat uberhaupt wel humor is". Dus vast kenmerk, los van de pose, ook op de overworld. Stand: het rechteroog in beeld zit lager bij zwart-wit, wit-zwart en rood-geel; bij blauw-roze staan de ogen in de goedgekeurde front (bijna) recht, aanpassen wacht op Jordi.
+- **Backsprite zwart-wit** (24 dec): "de driehoek man wil ik straks ook een backsprite van, voor het geval we een dubbel battle met hem erin zetten". Alleen zwart-wit (piramide); nog te maken, na de overworld. Als bondgenoot valt hij onder de regel "werpbewegingen alleen voor protagonisten en bondgenoten"; recept: `../protagonist/SPEC.md`.
 - "de overdreven grote hoofden, kostuums en lange neuzen zou ik wel over willen nemen", "niet volledig overnemen".
 
 ## Hoofden (voorstel van Claude; fronts door Jordi goedgekeurd)

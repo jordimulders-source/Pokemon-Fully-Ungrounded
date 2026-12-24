@@ -9043,3 +9043,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2022] - Dadaïstisch team: scheve ogen zijn een vast kenmerk
 - Los van de pose, bij alle vier en ook op de overworld (Jordi). De front van blauw-roze heeft ze nog (bijna) recht.
+
+### [v.0.0.2023] - Dadaïstisch team: backsprite voor zwart-wit gepland
+- Jordi wil straks een backsprite van de driehoekman voor een mogelijk dubbelgevecht (`sprites/dada_team/SPEC.md`).

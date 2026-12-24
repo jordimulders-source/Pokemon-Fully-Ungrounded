@@ -129,7 +129,7 @@ def gebied(S,naam):
     str_&=L>=0; nat|=str_&land; val=str_&wd
     bez=leegm.copy(); huizen=[]; ob=[]
     for n,x,y in S.get('h',()):
-        o=geb(n); w,h=(o.w+15)//16,(o.h+7)//16; bez[max(0,y-h+1):y+1,x:x+w]=True; huizen.append((n,o,x,y,w,h))
+        o=geb(n); w,h=(o.w+15)//16,(o.h+7)//16; bez[max(0,y-h+1):y+1,x:x+w+(1 if S.get('erf') and w%2==0 else 0)]=True; huizen.append((n,o,x,y,w,h))
         if not land[y-1:y+2,x:x+w].all() or len(set(L[y-2:y+2,x:x+w].ravel()))>1: print(naam,'gebouw',n,x,y,'staat niet vlak')
     for q in S.get('o',()):
         o=q[0](); x,y=q[1:3]; d=q[3]; ob.append((o,x,y,d,q[4] if len(q)>4 else 'gebouw')); 
@@ -149,7 +149,9 @@ def gebied(S,naam):
         if n=='boot': continue
         c=sorted(((abs(a-x-w//2)+abs(b-y-1),int(a),int(b)) for b,a in zip(*np.nonzero(p&((L==L[min(y+1,H-1),x+w//2]) if S.get('zij') else True)))))
         if c and y+2<H: leg((x+w//2,y+1),c[0][1:]) if vr[y+1:y+3,x+w//2:x+w//2+2].all() else leg((x+w//2-1,y+1),c[0][1:])
-    for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~bez&~nat
+    if S.get('erf'):                                            # pad loopt in een strook van drie cellen door tot onder de drempel
+        for n,o,x,y,w,h in huizen: d=x+w//2; p[y:min(H,y+3),max(0,d-1):d+2]|=land[y:min(H,y+3),max(0,d-1):d+2]
+    for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~nat&(~bez if not S.get('erf') else True)
     if zweef: achtergrond(k,bt)
     k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
     for b in set(bio): k.ramps+=[*paar(b),BIO[b]['W']]

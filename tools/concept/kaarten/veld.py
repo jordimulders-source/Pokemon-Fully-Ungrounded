@@ -140,7 +140,7 @@ class Kaart:
             s.zet(w&(dep<5)&b,R[3])
         if gras:
             hang=np.array([3,5,7,6,4,3,5,8,9,6,4,3,4,6,5,3])[s.xx%16]-(3 if deksteen else 0); pl=np.ones_like(w) if not deksteen else np.isin(s.xx//16%5,(1,3))
-            s.zet(w&pl&(dep<hang),G[2]); s.zet(w&pl&(dep<hang-2)&(s.xx%3==0),G[1]); s.zet(w&pl&(dep==hang),G[4]); foot=w&(dep>=h-2)&(((s.xx*5+s.yy)%7)<4); s.zet(foot,G[3])
+            s.zet(w&pl&(dep<hang),G[2]); s.zet(w&pl&(dep<hang-2)&(s.xx%3==0),G[1]); s.zet(w&pl&(dep==hang),G[4]); foot=w&(dep>=h-2)&(((s.xx*5+s.yy)%getattr(s,'voet',7))<4); s.zet(foot,G[3])
         if rand:
             r1=top&edge(top,1); s.zet(top&edge(top,3)&~s.vrij(),G[0]); out=~u&(sh(top,0,1)|sh(top,0,-1)|sh(top,-1,0)|sh(top,1,0)); s.zet(out,G[4])
         kk=np.zeros_like(k);

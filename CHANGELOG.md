@@ -8996,3 +8996,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2010] - La Caltura: schets r2 naar de hoge kaarten van Emerald
 - Kloof opnieuw opgezet met doorlopende terrassen, zijwanden en alleen lucht boven de rand; huizen verspreid, paden en kliffen minder recht (`docs/concept/kaarten/lacaltura/r2/`, r1 bewaard). Beide kabelbanen hebben aan twee kanten een station, plus twee goederenlijnen als decoratie. Past binnen het tegelbudget, nog niet in de ROM.
+
+### [v.0.0.2011] - La Caltura: schets r3 met markten, groot gebouw en echte deuren
+- Paden zijn uitgesleten zandpaden met een rafelrand die recht op de deuren uitkomen; bestrating alleen op de pleinen.
+- Kloof met de hand uitgezet: ongelijke terrassen, inhammen, landtongen, links en rechts verschillend.
+- Groot gebouw met klokkentoren achter de fontein.
+- Deuren opnieuw getekend: huizen hebben een open voordeur, Center/Mart/stations een symmetrische schuifdeur (alleen in La Caltura).
+- Drie markten met zestien kramen (fruit, potten, doeken, hoeden, bloemen, grill, Poké Balls, evolutiestenen), kleden, karren, terrasjes, waslijnen, vlaggetjes, lantaarns.
+- Derde, gele kabelbaan die de kaart uit gaat als shortcut; bestemming open.
+- Alle drie de kaarten binnen het tegelbudget (781 / 956 / 900 van 960 metatiles). Niet in de ROM.

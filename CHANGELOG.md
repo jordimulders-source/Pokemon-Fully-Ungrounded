@@ -8931,5 +8931,58 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1990] - La Caltura: geen gym
 - Jordi: "Geen gym in de stad"; de Ice-gym blijft in Helado Heights (`docs/concept/MAPPING.md`). Alleen documenten.
 
-### [v.0.0.1991] - La Caltura: mall, dungeon en evolutiestenen
+### [v.0.0.1991] - Muziekarchief: eerste studie
+- Jordi heeft gen 1, gen 2 en Crown Tundra in het archief gezet; eerste bevindingen in `docs/concept/muziek/ARCHIEF_STUDIE.md` (wilde gevechten op een halve toon, Lavender Town, dag/nacht in Johto, leitmotif van Calyrex). Meetscripts `tools/grounded/archief_*.py`. Alleen documenten en tools.
+
+### [v.0.0.1992] - Mamallpa's motief in twintig genres
+- Jordi: "Ga eens in allerlei genres en ritmes en instrumenten het Mamallpa motief maken. Wil onderzoeken wat ik er wel en neit mee kan".
+- Twintig proefjes van 5-25 s: cumbia, samba, bossa nova, tango, bachata, festejo, joropo, dembow, wals, western, jazz, funk, metal, techno, 7/8, fanfare, bedreiging, tempel, jungle en een deuntje voor een nieuwe skill. Opgenomen uit de game, 0 wegvallende noten, niet in de ROM.
+- Luisterpagina met pianorol (motief gemarkeerd) en ja/misschien/nee: https://claude.ai/artifact/Tr8HZn37dUkRuih6iahjtn; alles in `docs/concept/muziek/motief/`.
+- Tools: `motief_genres.py`, `motief_opnemen.py` (neemt proefjes op zonder ze aan de ROM toe te voegen), `motief_data.py`.
+
+### [v.0.0.1993] - Mamallpa's motief: negen noten
+- Jordi over de twintig proefjes: "Wat me opvalt is dat die pas herkenbaar wordt na 8-9 noten. De eerste 2 lijnen dus. Toon die eerst hier even voordat je opnieuw gaat probeen". Fragment en notenbeeld van de eerste twee maten in `docs/concept/muziek/motief/`; nog geen nieuwe proefjes. Alleen documenten.
+
+### [v.0.0.1994] - Tweede motief-optie van Mamallpa
+- Jordi: "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief". Fragment en notenbeeld in `docs/concept/muziek/motief/`. Alleen documenten.
+
+### [v.0.0.1995] - Mamallpa's twee motieven: 24 genres en dertien trucjes
+- Jordi: "Ja dit zijn beide werkbare motieven, ga hier maar mee spelen als in mijn eerdere verzoek" en "En doe daarnaast maar spelen met dingen waar je in de 9 noten een trucje gaat toepassen, bijv iets veranderen, wat motieven soms ook doen he".
+- Ronde 2 met het complete thema (negen noten) en het galopstukje: twaalf genres met het thema, zes met de galop, zes met allebei, en dertien trucjes (o.a. ondersteboven, achterstevoren, één noot anders, afgebroken, canon, drie snelheden). Luisterpagina: https://claude.ai/artifact/1fXMS4ZHhfDPjCx6SntKC7. Niet in de ROM.
+- Nieuw: `tools/grounded/motief_genres2.py`, `motief_data2.py`; `motief_opnemen.py` kent `MOTIEF=2`.
+
+### [v.0.0.1996] - Oordeel over ronde 2 van de motieven
+- Jordi: "Ja dit werkt eigenlijk allemaal. Die oude spelcomputer doet me aan SF2 denken, specifiek E Honda". Alleen documenten.
+
+### [v.0.0.1997] - Galopstukje vergeleken met E. Honda (SF2)
+- Op bladmuziek van Jordi: zelfde toonladder, zelfde tempo en elf noten achter elkaar gelijk met de belpartij; het thema van negen noten hooguit zes. Uitwerking: `docs/concept/muziek/motief/r2/README.md`. Alleen documenten.
+
+### [v.0.0.1998] - Gelijkenis met E. Honda is geen probleem
+- Jordi: "Nee vond het vooral grappig. Dat stuk wordt bij e Honda dominanter als het theme versnelt, dus daarom ken ik die". Alleen documenten.
+
+### [v.0.0.1999] - Giratina en Driftveil ontleed
+- Op bladmuziek en MIDI van Jordi; bevindingen in `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2000] - Citaat over Driftveil verbeterd
+- Jordi bedoelde "iconisch", niet "ironisch" (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2001] - Area Zero ontleed
+- Op bladmuziek van Jordi; bevindingen in `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2002] - Area Zero: bladmuziek naast de Ungrounded-versie
+- Noten vrijwel gelijk; de Ungrounded-versie kost samen met het gevecht ±2,1 MB door knippen uit het origineel (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2003] - Battle! (Team Star Grunt) ontleed
+- Bevindingen in `docs/concept/muziek/THEORIE.md`: zelfde ritme als Giratina, en wat er op blad 7 gebeurt. Alleen documenten.
+
+### [v.0.0.2004] - Battle! Colress: bladmuziek naast de MIDI uit Ungrounded
+- Bas vrijwel gelijk; de tellende stem en de Amen-break zaten niet in de Ungrounded-versie, koper en orgel niet in de bladmuziek (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2005] - Battle! Colress: tweede bladmuziek (39 bladen)
+- Dit is vrijwel zeker de bron van de MIDI uit Ungrounded; de tellende stem was daarin per ongeluk een koorpartij geworden. Opbouw en aftelschema vastgelegd (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2006] - Battle! Treasures of Ruin ontleed
+- Loopje zonder terts, hamerende bas en slot vastgelegd, met een vergelijking met de versie uit Ungrounded (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2007] - La Caltura: mall, dungeon en evolutiestenen
 - Jordi: de markt wordt een outdoor mall met spulletjes, optionele dungeon op de bodem, bodem na gym 3 open, evolutiestenen te koop; miniaturen vervallen (`docs/concept/MAPPING.md`). Alleen documenten.

@@ -30,6 +30,59 @@ Doel (Jordi): "ik wil alles volledig begrijpen voordat we weloverwogen keuzes ga
 - Mariachi (maat 60-66): melodie in tertsen en triolen, akkoorden rond F-groot; de bas houdt het ritme van het thema (0 3 5 6 8 10). Les: genre mag wisselen zolang een laag gelijk blijft.
 - **Verwijzen naar een nummer (Jordi):** "puur vigilante noemen [is] niet voldoende voor de techniek". Vraag dus welk onderdeel hij bedoelt: wat blijft, wat verandert, waar valt het ritme, komt het thuis, welk moment.
 
+## Battle! Giratina en Driftveil City (24 dec, bladmuziek van Jordi)
+Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak over instrumenten. Jordi over Giratina: "mogelijk mn favoriete pokemon nummer"; over Driftveil: "vrij ironisch, waarom is die zo whimsical" (verbeterd door Jordi: "Iconisch bedoelde ik ipv ironisch").
+- **Giratina, bladmuziek tegen MIDI:** dezelfde noten; alleen wordt het 6/4-stuk bij de tweede ronde niet herhaald. Beide van dezelfde bewerker, dus geen onafhankelijke controle van het origineel.
+- **Een ritme draagt alles:** aanslagen op achtste 0 3 6 9 12 14 van de 16 (3+3+3+3+2+2 over twee maten). Zit in het intromotief (maat 3), de bas (21) en het thema (25). In maat 55 komt het intromotief terug, een zestiende verschoven.
+- **Loopje (maat 21):** C Eb E Eb C E C#: kleine en grote terts en de halve toon boven thuis door elkaar. Thema in kwinten en kwarten, zonder terts.
+- **Schuiven:** loopje van C naar D naar Eb en terug (maat 63-71), daarna 6/4 met alles samen op dezelfde aanslagen (75).
+- **Driftveil:** Es mineur, 140 bpm. Luchtig door korte noten, stiltes (twee tikken, dan rust), chromatische tussennoot in het loopje (Bb A Ab) en vijf mineurakkoorden die telkens een halve toon zakken (Ebm Dm Dbm Cm Bm, maat 22). Mineur is dus niet vanzelf droevig.
+
+## Area Zero (24 dec, schermafbeeldingen van Jordi)
+Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwerk ontbreken; tempo 120 volgens de Ungrounded-meting). Geschreven door Toby Fox, bewerkt door Go Ichinose (bronnen: RPGFan, Dot Esports).
+- **Loopje:** F Gb Db Eb Ab Db Eb Ab, boven een lange Eb. Zelfde noten, telkens andere instrumenten.
+- **Verband:** de trompetten (na C) beginnen met F Gb Db Eb, de eerste vier noten van het loopje, in een ander ritme. Daarna steeds hetzelfde begin en een hoger antwoord.
+- **De stap F-Gb** (halve toon) zit in alles: loopje, melodie (F Gb F) en bovenste noot van de akkoorden.
+- **Akkoorden:** alleen grote septiemakkoorden die in hun geheel schuiven: Gb G Gb, Gb E C. Zelfde truc als de zakkende mineurakkoorden in Driftveil, maar zwevend.
+- **Lege maten:** het loopje speelt vaak een maat en zwijgt een maat.
+- **Vergeleken met de Ungrounded-versie (Jordi: "Die kost heel veel mbs"):** dezelfde toonsoort, 120 bpm, en het loopje is noot voor noot gelijk. De melodie loopt grotendeels gelijk; verschillen: maat 27 mist in Ungrounded Eb en Ab, en maat 28, 30 en 32 hebben daar B, B, F# waar de bladmuziek Bb, Bb, F heeft; de opname geeft geen zeker antwoord. Hoorbaar maakt dat weinig uit: de laatste versie bestaat uit knippen uit het origineel.
+- **Kosten in Ungrounded (berekend uit de bestanden):** Area Zero 37 samples, ±1,4 MB; Battle! Area Zero 10 samples, ±0,7 MB; de noten zelf minder dan 2 KB. De allereerste versie met noten kostte ±10 KB aan eigen samples, maar klank en stem werden afgekeurd.
+
+## Battle! (Team Star Grunt) (24 dec, schermafbeeldingen van Jordi)
+Jordi: "Beste grunt theme in pokemon imo, voor meest lame team. In blad 7 gaat die echt los, wat een nummer". Bron: bladmuziek van een fan op MuseScore, blad 1-14 (maat 1-81, het slot ontbreekt), 180 bpm. Intro f mineur, vanaf maat 30 c mineur.
+- **Zelfde ritme als Giratina:** de hoofdmelodie (maat 30: Eb D Bb C Eb D, de eerste vier noten dubbel) wisselt van noot op achtste 0 3 6 9 12 14 (3+3+3+3+2+2).
+- **Gitaarloopje:** F Bb Eb F Bb C, zes noten, twee keer, plus vier om de twee maten vol te maken (6+6+4). Blijft maat 30-44 hetzelfde terwijl de bas eronder C Bb Ab Bb doet.
+- **Blad 7, de omslag (maat 45-46):** breuk met G Ab Bb en een roffel, dan: bekkens twee keer zo vaak (basdrum en snare blijven hetzelfde patroon), gitaren van loopje naar doorhakkende achtsten, melodie van gelijkmatig naar los met rusten. De melodie begon met Eb-D en begint nu met D-Eb.
+- **Akkoorden daarna:** C Ab Bb Eb, dan G Ab Bb terug naar C, twee maten per akkoord en aan het eind sneller. Alleen grondtoon en kwint in de gitaren.
+- **Refrein (maat 62):** lange noten in de melodie boven dezelfde drukke drums.
+- **Intro (maat 18-23):** een tritonus die elke maat een halve toon omhoog schuift, zes keer.
+
+## Battle! Colress (24 dec, schermafbeeldingen van Jordi)
+Jordi: "Colress is trouwens mn favoriete pokemon nummer". Bron: fanbladmuziek op MuseScore ("FIVE...FOUR...THREE...TWO...ONE", Go Ichinose), blad 1-20 (maat 1-48), 157 bpm, naast de MIDI uit Ungrounded (76 maten). Bladmuziek maat x = MIDI maat x+3. Jordi: "Weet niet of deze alle instrumenten heeft" en "Ik weet niet of die midi compleet was": beide zijn onvolledig en vullen elkaar aan.
+- **Alleen in de bladmuziek:** de tellende stem (FIVE t/m ONE), de Amen-break als eigen partij. **Alleen in de MIDI:** koperakkoorden, orgel, piano, orkestslag, tweede lead en alles na maat 48.
+- **Tweede bladmuziek (39 bladen, maat 1-76, Hitomi Sato en Go Ichinose):** vrijwel zeker de bron van de MIDI. Zelfde partijnamen, 76 maten, tempo en versieringen; de nagekeken maten van bas, orgel, piano, leads, koper en stem zijn gelijk. Dus twee onafhankelijke bronnen, niet drie.
+- **Stem in Ungrounded:** de tellende stem staat in de tweede bladmuziek op een slagwerkbalk met woorden eronder. In de MIDI zijn die woorden weg en is de plek op de balk een toonhoogte geworden (Five = D5). Ungrounded speelde die op het koor: het ritme klopt, de tonen betekenen niets. Het effectenspoor stond ook op een slagwerkbalk, dus die tonen zijn net zo onbetrouwbaar.
+- **Aftellen als bouwplan (maat in de tweede bladmuziek):** Five in 9-10, Four in 11-12, Three in 13-14, Two in 15-16, en in 17-18 zestien keer One in achtsten, steeds lager geschreven. In maat 40 telt hij in kwarten Five Four Three Two boven een klimmende bas C# F# B E, met One op de eerste tel van 41.
+- **Opbouw:** 1-8 intro, 9-20 aftellen op C#, 21-24 naar D, 25-28 C#, 29-32 D, 33-36 gebroken stuk, 37-40 stilte met orgel en aftellen, 41-52 zakkende bas, 53-68 loopjes en melodie, 69-76 rustig slot, terug naar 9.
+- **Basloopje (maat 6):** C# C# B A# G# A A# B C#: een octaafsprong, omlaag en weer terug. Schuift een halve toon omhoog naar D (maat 18, 26) en terug.
+- **Glijbaan (maat 38-48):** dezelfde bas zakt nu alleen nog, in halve tonen: C# C# C B A# A G# G F#. De MIDI en de tweede bladmuziek hebben de G# niet en acht gelijke achtsten; omdat die twee bij elkaar horen staat het 1 tegen 1. Alleen de opname kan dat beslissen.
+- **Koper (MIDI maat 47):** akkoorden die in hun geheel schuiven: C#m Bm Em D#m Dm C#m Cm. De laatste vier staan ook in Driftveil (Ebm Dm Dbm Cm).
+- **Stem als instrument:** de geschreven toonhoogte van de partij 54321 zakt per maat: C, G, C, G, C, G (maat 6-11), steeds een octaaf lager.
+
+## Battle! Treasures of Ruin (24 dec, schermafbeeldingen van Jordi)
+Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bpm, componist volgens de pagina Toby Fox. De bas is vanaf maat 16 volledig gelezen (extra afbeeldingen van Jordi); van maat 14-15 is de onderkant niet gezien.
+- **Opening:** boven de hamer op B hangt eerst een lange F (maat 5-8, de tritonus), vanaf maat 9 een F# (de zuivere kwint): spanning die een halve toon omhoog oplost.
+- **Loopje:** B C# E F#, zestien noten per maat, van maat 11 tot en met 56; daarna A B E F# tot en met maat 64. Er zit geen terts van B in (geen D en geen D#), dus het past bij majeur en mineur en onder verschillende basnoten (B, E, G, F#).
+- **Majeur en mineur:** het thema van maat 21 gebruikt D# (majeur), dat van maat 29 D (mineur), boven hetzelfde loopje.
+- **Hamer:** B B B B C in 1+2+1+2+2 zestienden, twee keer per maat; begint in maat 5 heel zacht op de marimba en wordt later de bas. De C is de halve toon boven de grondtoon (frygisch).
+- **Tweede loopje (maat 53-60):** onder het eerste loopt een lager loopje E F# A B, ook in zestienden. Samen vijf tonen (E F# A B C#): een pentatonische ladder, dus zonder halve tonen; daarom botsen ze niet. Een gitaar verdubbelt in maat 53-56 de hoge riff.
+- **Hamer valt weg in maat 53:** de bas gaat van het hortende 1+2+1+2+2 naar gelijke achtsten (B in 53-56, E in 57-60, G# in 61-63), de Ko.-partij naar gelijke kwarten. De spanning komt daar dus van strakker, niet van drukker.
+- **Aanloop in de bas:** op de B-maten eindigt de lage synth vaak op G#-A (maat 18, 23, 24, 27, 28, 39, 40, 43, 44), een opstapje terug naar B. De gemeten G#-A in maat 23 van Ungrounded is dus echt.
+- **Gitaar:** komt maar op twee plekken: het tussenloopje van maat 24 en de riff van maat 53-56.
+- **Slot:** bas naar G#, tegen de A van het loopje. In maat 64 wordt de G# steeds sneller herhaald (achtsten, zestienden, 32sten), maat 65 is alleen die toon.
+- **Opbouw:** 1-4 strijkers (E-B, dan F#-C#), 5-12 hamer, 13-16 trommels, 17-20 groove, 21-36 en 37-52 de twee thema's, 53-56 hoge marimba, 57-60 vibrafoon, 61-65 slot.
+- **Ungrounded v8:** vrijwel alles behalve bas en drums is opname (±447 KB). De bas uit noten klopt in de nagekeken maten tot 52 grotendeels; van 53 tot 64 wijkt hij duidelijk af (bladmuziek: strakke achtsten op B, E en G#). Dat valt samen met 1:23-1:43, waar v7 volgens Jordi niet lekker liep. Of het in v8 nog hoorbaar stoort is niet nagegaan.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

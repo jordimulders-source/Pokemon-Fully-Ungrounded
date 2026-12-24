@@ -9040,3 +9040,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2021] - Dadaïstisch team: overworld r1 beoordeeld, prompt r2
 - r1 te groot (24 in plaats van 20 pixels) en te frontaal; prompt r2 zet het lijf vast en vraagt om de kijkhoek van bovenaf.
+
+### [v.0.0.2022] - Dadaïstisch team: scheve ogen zijn een vast kenmerk
+- Los van de pose, bij alle vier en ook op de overworld (Jordi). De front van blauw-roze heeft ze nog (bijna) recht.

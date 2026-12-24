@@ -6,6 +6,7 @@ Verhaal, gedrag en muziek: `../../VERHAAL.md` → Tegenstanders, `../../MUZIEK.m
 - "midden van de ring zit in het midden van het lichaam. Maar ik moet wel ff kijken hoe dit uitpakt. Als dat niet lukt kunnen we altijd nog vierkantjes ervan maken ipv stippen."
 - "de hoofden worden dan geometrische vormen zoals bij angine de poitrine"
 - Patroon: A, ringen om elkaar heen (`patronen_r1.png`).
+- **Scheve ogen** (24 dec): "zijn de ogen diagonaal door de pose of is dat uberhaupt zo, dat moeten we ook bedneken, ik denk dat uberhaupt wel humor is". Dus vast kenmerk, los van de pose, ook op de overworld. Stand: het rechteroog in beeld zit lager bij zwart-wit, wit-zwart en rood-geel; bij blauw-roze staan de ogen in de goedgekeurde front (bijna) recht, aanpassen wacht op Jordi.
 - "de overdreven grote hoofden, kostuums en lange neuzen zou ik wel over willen nemen", "niet volledig overnemen".
 
 ## Hoofden (voorstel van Claude; fronts door Jordi goedgekeurd)

@@ -9076,3 +9076,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2032] - Studie Angine de Poitrine: twee artikelen erbij
 - MuseScore (Sarniezz) en guitar.com (interview Khn) naast de bladmuziek gelegd: tweede stem, lussen leegmaken en hoe Khn over theorie denkt (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2033] - Studie Angine de Poitrine: zeven opnames gemeten
+- Sarniezz, Fabienk, Mata Zyklek, Sherpa en Yor Zarad naast elkaar gelegd: wat is telkens hetzelfde idee, en wat verschilt per nummer (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 0). Mata Zyklek is 5/4, niet 14 tellen; kwarttonen liggen echt halverwege en zijn zeldzaam.
+- Besluiten van Jordi: battle theme in hun stijl, geen nummer van hen; twee themes ("1 grunt en 1 voor de driehoek, wat de leider is"); ergens een korte kreet ("een BLEH oofz"). Ook in `VERHAAL.md`.

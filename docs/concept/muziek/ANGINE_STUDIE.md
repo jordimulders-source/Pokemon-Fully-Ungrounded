@@ -2,18 +2,42 @@
 
 Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`). Alleen lessen: geen bladmuziek, geen uitgeschreven riffs of melodieën (deze repo is openbaar). Nog niets gecomponeerd; Jordi en Claude bespreken dit eerst.
 
+**Doel (Jordi, 24 dec, letterlijk):** "het idee is niet dat we een angine de poitrine nummer gaan maken, maar we maken een battle theme in angine de poitrine stijl, volgens hun filosofie van muziek maken". "elk nummer dat ze maken is namelijk echt anders, maar telkens volgens hetzelfde idee".
+
+**Twee battle themes (Jordi, 24 dec):** "ik neig naar 2 battle themes"; "1 grunt en 1 voor de driehoek, wat de leider is".
+
 ## Bronnen en hoe zeker ze zijn
 - **Bladmuziek via Jordi (24 dec, "alle sheet music die ik kan vinden"):** Sarniezz (22 bladen, maat 1-183, compleet), Fabienk (11 bladen, compleet, volgens de maker een "attempted transcription"), Mata Zyklek (4 bladen tabulatuur voor een gewone gitaar met twee verstemde snaren; geen bas en drums). Alles van fans, gelezen van schermafbeeldingen.
 - **Artikel van michaelquoc.com (8 apr 2026), geplakt door Jordi.** Het noemt zichzelf een synthese van meerdere modellen; citaten en cijfers zijn hier niet nagezocht. Hieronder staat per punt of de bladmuziek het bevestigt.
 - **Tweede artikel over Fabienk, geplakt door Jordi (24 dec; lijkt van MusicRadar):** met een interview en de apparatuur. Klopt op de nagekeken punten met de bladmuziek.
 - **Nog twee artikelen, geplakt door Jordi (24 dec):** MuseScore (24 mrt 2026, over Sarniezz) en guitar.com (interview met Khn uit Guitar World).
-- **Nog niet beluisterd of gemeten:** geen opnames. Klank, echte toonhoogte van de kwarttonen en timing zijn dus open.
+- **Zeven opnames via Jordi (24 dec), gemeten met de computer:** Sarniezz, Fabienk, Mata Zyklek en Sherpa bij KEXP, Fabienk studio, Yor Zarad studio en live. De opnames staan niet in de repo. Gemeten: lengte van de lus, tempo, toonhoogte, timing en hoe hard laag, midden, hoog en slagwerk zijn. Wat voor instrument of effect iets is, is niet gemeten.
+- **Twee extra bladen via Jordi:** begin van Yor Zarad (7/8, kwart = 107, een blad van de 16) en een stukje tabulatuur "Section A" op 180 zonder titel. Dat laatste is zo goed als zeker **Sherpa**: tempo, lus van 4 maten en de twee hoofdtonen (een kwint uit elkaar) kloppen met de opname.
+
+## 0. Hetzelfde idee, vijf keer anders (gemeten)
+| Nummer | Een lus | Telling | Truc met de telling | Begin | Halverwege |
+|---|---|---|---|---|---|
+| Sarniezz | 24 achtsten, 4,1 s | 12/8 en 4/4 | zelfde noten, andere telling | drums en bas eerst, gitaar vanaf 0:25-0:33 | rond 3:43-3:52 bijna leeg, daarna een nieuwe riff |
+| Fabienk | 28 achtsten, 6,6 s | 7/8 en 2/4 | twee tellingen tegelijk | riff alleen tot 0:33, dan drums en bas samen | 3:30 leeg, nieuwe basriff, lagen erbij tot 4:30 |
+| Mata Zyklek | 20 tellen, 6,4 s (vaak per 2: 12,8 s) | 5/4 | oneven maat | drums, dan bas, hoog komt er langzaam bij tot 1:30 | 4:28 terug naar drums en bas, weer opgebouwd tot 5:19 |
+| Sherpa | 32 achtsten, 5,3 s (later per 2) | 4/4 op 180 | groepjes van 3 over een gewone 4/4 | riff alleen tot 1:36, dan drums, bas pas op 2:19 | 5:31 kaal, daarna weer voller |
+| Yor Zarad | 28 achtsten, 7,85 s | 7/8 | oneven maat | gitaar alleen, drums rond 0:16, bas rond 0:39 | 2:37 bijna stil, weer opgebouwd; 4:58 nog eens zonder bas |
+
+**Wat overal hetzelfde is:**
+1. **Een lengte voor het hele nummer.** De lus duurt van begin tot eind even lang, op honderdsten van een seconde. Ook als er een heel nieuwe riff komt, past die in dezelfde lengte. Live en studio hebben ook precies hetzelfde tempo (Fabienk 6,56 s, Yor Zarad 7,85 s).
+2. **Een truc met de telling per nummer**, en die wordt het hele nummer uitgebuit. Zelfs Sherpa, dat gewoon 4/4 is, heeft er een.
+3. **Kaal beginnen en stapelen.** De bas is vaak de grote klap: bij Sherpa wacht hij 2 minuten en 19 seconden.
+4. **Ergens na de helft of rond de helft leegmaken en opnieuw opbouwen**, meestal met een nieuw idee.
+5. **Strak spelen.** De slagen liggen in alle nummers gemiddeld 7 tot 8 duizendsten van een seconde naast het raster (de meting zelf is niet veel fijner). Het vreemde zit dus in de noten en de telling, niet in slordig spelen.
+
+**Wat per nummer anders is:** de telling, het tempo, wie begint, hoe lang de opbouw duurt en hoeveel kwarttonen erin zitten.
 
 ## 1. Maatsoort: de lus blijft, de telling verandert
 - **Sarniezz, een lus van 24 achtsten:** eerst geteld als 2 maten van 12/8 (maat 1-48), vanaf maat 49 als 3 maten van 4/4. Vanaf maat 73 speelt de bas weer bijna dezelfde rij van 24 noten als in het 12/8-deel (alleen rond noot 11-14 kleine verschillen), met de maatstrepen en drumaccenten ergens anders. Zelfde riff, ander gevoel. Het artikel zegt hetzelfde met 48 achtsten (4 x 12 = 6 x 8).
 - **Fabienk, 7/8 in zinnen van 4 maten (28 achtsten):** vanaf maat 35 komt er een melodie in 2/4 overheen, 7 maten lang, ook 28 achtsten. De bas speelt intussen gewoon zijn 7/8-riff vier keer door. Twee maatsoorten tegelijk die precies samen uitkomen. Het tweede artikel telt dezelfde 14 tellen als 3 maten van 4/4 plus een van 2/4, met een bekkenslag op elk begin; de melodie loopt met de drums mee, niet met de bas. Ook het tweede deel (vanaf maat 60) houdt die 14 tellen, zonder 7/8 eronder.
 - **Fabienk, verschuiven door te knippen:** een losse maat van 5/8 (7 min 2) laat alles twee achtsten eerder beginnen; de riff begint dan midden in de oude maat. De bewerker schrijft er zelf "shift" bij. Later een losse 2/8 om terug te komen.
-- **Mata Zyklek, 5/4 van begin tot eind in de tabulatuur** (188 bpm). De tijden erboven kloppen daarmee: A1 t/m D1 zijn elk 80 tellen = 25,5 s. **Dit botst met het eerste artikel (lus van 14 tellen).** Waarschijnlijk is Fabienk verwisseld met Mata Zyklek: de 14 tellen (3 x 4 + 2) passen precies op Fabienk. Een van de analisten in het artikel telt 10/4, dat is twee maten van 5/4 en past wel. De 14 dus niet bij Mata Zyklek gebruiken.
+- **Mata Zyklek, 5/4 van begin tot eind in de tabulatuur** (188 bpm). De tijden erboven kloppen daarmee: A1 t/m D1 zijn elk 80 tellen = 25,5 s. **Dit botst met het eerste artikel (lus van 14 tellen).** Waarschijnlijk is Fabienk verwisseld met Mata Zyklek: de 14 tellen (3 x 4 + 2) passen precies op Fabienk. Een van de analisten in het artikel telt 10/4, dat is twee maten van 5/4 en past wel. De 14 dus niet bij Mata Zyklek gebruiken. **Bevestigd met de opname:** de lus is 20 tellen, van begin tot eind; een lus van 14 is er niet te vinden.
+- **Sherpa, groepjes van 3 over 4/4:** lange en korte noten wisselen af (2 + 1 achtste), dus het accent schuift door de maat; aan het eind van elke 4 maten komt een klein loopje om weer op de 1 uit te komen. De 17/4 uit een artikel is in de opname niet terug te vinden, een lus van 32 achtsten wel.
 
 - **Tellen van 7/8:** 1-2, 1-2, 1-2-3 (tweede artikel).
 - **De eerste noot staat naast de tel** (Fabienk begint met een opmaat na een korte rust): je weet niet waar de 1 zit tot de drums invallen.
@@ -31,6 +55,8 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - Een tweede partij speelt hetzelfde met een paar gaten of een octaaf hoger, zodat het in elkaar haakt (Fabienk gitaar 2 en bas).
 
 ## 4. Kwarttonen
+- **Echt halverwege (gemeten):** de tonen liggen niet zomaar ergens tussenin, ze klonteren rond het midden van een halve toon. In Fabienk (live) en Yor Zarad liggen de meest gebruikte op 47 tot 51 honderdsten van een halve toon (50 is precies het midden).
+- **Weinig (ruwe meting):** in Fabienk en Yor Zarad ongeveer een op de tien tot een op de zes gemeten tonen, in Mata Zyklek en Sarniezz minder dan een op de tien, in Sherpa bijna geen. De rest zijn gewone tonen. De kwarttoon is dus kruiden, geen hoofdgerecht.
 - **Als trapjes, niet als sprongen:** ze staan vooral tussen twee gewone buurnoten, zodat een stap van een halve toon in tweeën wordt geknipt. Bevestigd in Sarniezz en Fabienk; ook de kern van het artikel (een losse sprong klinkt als vals, een rijtje kleine stapjes als bedoeld).
 - **Horizontaal, niet verticaal:** de samenklank is meestal gewoon. Sarniezz maat 127-132: open akkoorden (grondtoon, kwint, octaaf) die in hun geheel een kwarttoon opschuiven.
 - **Tweede stem:** in Sarniezz maat 100-104 lopen de gitaren samen op, vooral in tertsen en kwarten. MuseScore (David Bennett) zegt hetzelfde: gewone samenklanken, soms op een grondtoon die een kwarttoon verschoven is.
@@ -47,16 +73,18 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - Sarniezz: drumsolo zonder de rest (133-137), dan het slotdeel met een nieuwe riff van 3 maten.
 - Volgens het artikel komt dit door hun loopstation: je kunt alleen een laag toevoegen of weghalen.
 
-- De geroepen zin in Fabienk is een vast meezingmoment; de bladmuziek zet hem in het tweede deel, waar bijna alles stil is.
+- **Stemmen (Jordi, 24 dec, letterlijk):** "er zitten geen vocalen in hun nummers, behalve af een toe een YO, of BLEH achtig geluid, op fabienk na waar ze met een gekke hoge stem Fabien, Sebastien zingen". In de bladmuziek van Fabienk staan die namen bij de overgangen. **Wens voor ons nummer (Jordi):** "in de battle theme zou ik wel een kort iets willen, een BLEH oofz". Welke kreet en waar: open.
 
 ## 6. Hoe Khn denkt (guitar.com)
 - Hij denkt altijd in toonladders en intervallen, maar als kaart en kompas, niet als regels: je mag dwalen en achteraf benoemen wat er gebeurde. Het klinkt vreemd, maar is niet willekeurig.
 - Dat past bij hoe Jordi de dada-groep beschrijft en bij de maatstaf voor hun scènes: iets heel precies, met volle ernst, zonder uitleg.
 
-## 7. Klank (tweede artikel, niet zelf gemeten)
+## 7. Klank (tweede artikel; in de opnames niet nagemeten)
 - Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
+- **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest.
+- **Lengte:** hun nummers duren 5 tot 7 minuten en wachten soms anderhalve minuut met de drums. In een gevecht kan dat niet; het stapelen moet dan per lus gaan in plaats van per minuut.
 - Een riff van 24 achtsten die eerst als 12/8 en daarna als 4/4 klinkt, past goed bij een lus op de GBA: de noten blijven, alleen de drums veranderen.
 - **Techniek:** `BEND` werkt per spoor. Bij een riff van een noot tegelijk, of een open akkoord dat in zijn geheel verschuift, is een spoor dus genoeg. Alleen gewone en kwarttonen die tegelijk klinken kosten extra sporen. Nog niet getest; let op noten die nog uitklinken als de bend verandert.
 - Let op onze eigen regels: "Twee melodieën tegelijk" en "geen instrument dat het hele nummer draagt" passen bij het haken van de partijen; hun lange herhaling botst met "elke 8 maten iets nieuws". Dat is een keuze voor Jordi.

@@ -25,6 +25,7 @@
     - Waarom het werkt (Claude): ze doen iets heel precies en met volle ernst, het heeft een zichtbaar gevolg, en niemand legt het uit.
   - **Patroon (Jordi, 24 dec):** "als patroon kunnen we ook cirkels doen die vanuit het midden steeds groter worden". Twee lezingen als staal in `sprites/dada_team/patronen_r1.png` (A ringen om elkaar heen, B stippen die naar buiten toe groter worden); **Jordi: "A bedoel ik"** (ringen om elkaar heen). Het strepenvoorstel van Claude is vervallen.
   - **Vier verschillende (Jordi, 24 dec):** zwart-wit, wit-zwart, blauw-roze en rood-geel, van elk kunnen er meer zijn; hoofden zijn geometrische vormen; midden van de ringen in het midden van het lichaam. Ontwerp: `sprites/dada_team/SPEC.md`.
+  - **Leider en muziek (Jordi, 24 dec):** twee battle themes: "1 grunt en 1 voor de driehoek, wat de leider is" (driehoek = zwart-wit); "in de battle theme zou ik wel een kort iets willen, een BLEH oofz". Studie: `muziek/ANGINE_STUDIE.md`.
 
 ## Conclusie
 - Je lost niet magisch het hele conflict op, maar iets kleins binnen een veel groter, overkoepelend probleem (zoals True Detective seizoen 1).

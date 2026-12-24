@@ -70,8 +70,9 @@ Jordi: "Colress is trouwens mn favoriete pokemon nummer". Bron: fanbladmuziek op
 - **Stem als instrument:** de geschreven toonhoogte van de partij 54321 zakt per maat: C, G, C, G, C, G (maat 6-11), steeds een octaaf lager.
 
 ## Battle! Treasures of Ruin (24 dec, schermafbeeldingen van Jordi)
-Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-66, 152 bpm. De onderste regel is op veel bladen afgesneden (bas deels onzichtbaar, maat 66 niet gezien).
-- **Loopje:** B C# E F#, zestien noten per maat, van maat 12 tot en met 56; daarna A B E F# tot en met maat 64. Er zit geen terts van B in (geen D en geen D#), dus het past bij majeur en mineur en onder verschillende basnoten (B, E, G, F#).
+Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bpm, componist volgens de pagina Toby Fox. De onderste regel is op veel bladen afgesneden, dus de bas is deels onzichtbaar.
+- **Opening:** boven de hamer op B hangt eerst een lange F (maat 5-8, de tritonus), vanaf maat 9 een F# (de zuivere kwint): spanning die een halve toon omhoog oplost.
+- **Loopje:** B C# E F#, zestien noten per maat, van maat 11 tot en met 56; daarna A B E F# tot en met maat 64. Er zit geen terts van B in (geen D en geen D#), dus het past bij majeur en mineur en onder verschillende basnoten (B, E, G, F#).
 - **Majeur en mineur:** het thema van maat 21 gebruikt D# (majeur), dat van maat 29 D (mineur), boven hetzelfde loopje.
 - **Hamer:** B B B B C in 1+2+1+2+2 zestienden, twee keer per maat; begint in maat 5 heel zacht op de marimba en wordt later de bas. De C is de halve toon boven de grondtoon (frygisch).
 - **Slot:** bas naar G#, tegen de A van het loopje. In maat 64 wordt de G# steeds sneller herhaald (achtsten, zestienden, 32sten), maat 65 is alleen die toon.

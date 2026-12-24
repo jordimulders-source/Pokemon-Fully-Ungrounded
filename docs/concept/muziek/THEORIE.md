@@ -31,7 +31,7 @@ Doel (Jordi): "ik wil alles volledig begrijpen voordat we weloverwogen keuzes ga
 - **Verwijzen naar een nummer (Jordi):** "puur vigilante noemen [is] niet voldoende voor de techniek". Vraag dus welk onderdeel hij bedoelt: wat blijft, wat verandert, waar valt het ritme, komt het thuis, welk moment.
 
 ## Battle! Giratina en Driftveil City (24 dec, bladmuziek van Jordi)
-Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak over instrumenten. Jordi over Giratina: "mogelijk mn favoriete pokemon nummer"; over Driftveil: "vrij ironisch, waarom is die zo whimsical".
+Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak over instrumenten. Jordi over Giratina: "mogelijk mn favoriete pokemon nummer"; over Driftveil: "vrij ironisch, waarom is die zo whimsical" (verbeterd door Jordi: "Iconisch bedoelde ik ipv ironisch").
 - **Giratina, bladmuziek tegen MIDI:** dezelfde noten; alleen wordt het 6/4-stuk bij de tweede ronde niet herhaald. Beide van dezelfde bewerker, dus geen onafhankelijke controle van het origineel.
 - **Een ritme draagt alles:** aanslagen op achtste 0 3 6 9 12 14 van de 16 (3+3+3+3+2+2 over twee maten). Zit in het intromotief (maat 3), de bas (21) en het thema (25). In maat 55 komt het intromotief terug, een zestiende verschoven.
 - **Loopje (maat 21):** C Eb E Eb C E C#: kleine en grote terts en de halve toon boven thuis door elkaar. Thema in kwinten en kwarten, zonder terts.

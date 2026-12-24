@@ -9021,3 +9021,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2016] - Dadaïstisch team: gedrag goedgekeurd
 - Drie voorbeeldscènes (steen, bulldozer in cadeaupapier, halve schoen) als maatstaf in `VERHAAL.md`.
+
+### [v.0.0.2017] - Dadaïstisch team: vier kleuren en eerste prompt
+- Vier verschillende: zwart-wit, wit-zwart, blauw-roze en rood-geel, met geometrische hoofden (`docs/concept/sprites/dada_team/SPEC.md`).
+- Gemini-prompt r1 voor de zwart-witte als proef voor het ringenpatroon.

@@ -1,4 +1,4 @@
-"""Schets Nevado Pass, clip 92: vertrek, sneeuw, motief. Voorganger: clips 90 en 91, zie git (Jordi, 24 dec: "het werkt allebei als basis vind ik"). Alleen fluidsynth, nog geen GBA-versie. Uitvoer in de map uit SCHETS_UIT."""
+"""Schets Nevado Pass, clip 105: begin van clip 90 tot 0:14, dan de geneurie van Jordi, dan het motief. Voorgangers: clips 90-92, zie git (Jordi, 24 dec: "het werkt allebei als basis vind ik"). Alleen fluidsynth, nog geen GBA-versie. Uitvoer in de map uit SCHETS_UIT."""
 import mido,subprocess,wave,re,numpy as np,os
 D=os.environ.get('SCHETS_UIT','/tmp/schets').rstrip('/')+'/';os.makedirs(D,exist_ok=True);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2';R=44100
 N=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
@@ -86,31 +86,31 @@ def maat(t,c,i,deel):
     for n in k: st.append((t,15.7,n+12,54 if deel==0 else 64))
     if i in (3,7):
         for j in range(6): dr.append((t+8+j*D3,1,(47,47,45,45,43,43)[j],82+j*4))
-for i in range(8):
+for i in range(7):
     t=16*(i+1);maat(t,CA[i],i,0);lz(ho,t,WIJD[i],98,.96,-12);lz(fl,t,WIJD[i],84,.96)
-CS=['G','D','Bb','F','G','D','Em','A']
-SNEEUW=['B5:8 D6:8','A5:12 F#5:4','A#5:8 D6:8','C6:12 A5:4','B5:8 G5:4 B5:4','A5:16','G5:8 B5:8','A5:8 C#6:8']
-gl=s.spoor('mel4',9,82,72);ko=s.spoor('koor',52,62,52)
-def sneeuwmaat(t,c,i):
-    k=[p(x) for x in AK[c].split()];r=p(WT[c]);r+=12 if r<28 else 0;up=[k[0]+12,k[1]+12,k[2]+12,k[0]+24,k[2]+12,k[1]+12]
-    bas.append((t,7.6,r,88));bas.append((t+8,7.4,r,78))
-    for h in (0,8):
-        for j in range(6): ha.append((t+h+j*D3,2.4,up[j],78 if j==0 else 62))
-    for n in k: ko.append((t,15.8,n+12,70)); st.append((t,15.7,n+12,46))
-    for b in range(4):
-        for x,v in ((0,54),(2*D3,40)): dr.append((t+4*b+x,1,42,v+(i//4)*8))
-    if i>=4:
-        for x in (0,8): dr.append((t+x,1,36,72+4*i))
-    if i>=6:
-        for b in range(4): tb.append((t+4*b,3,r+12 if r<36 else r,60+8*(i-6)+5*b))
-    if i==7:
-        for j in range(6): dr.append((t+8+j*D3,1,(47,47,45,45,43,43)[j],76+j*5))
+# maat 8 (0:14) = de tweede aanloop: Jordi's tongroffel aan het begin van zijn eerste opname duurt precies een maat
+t=128;maat(t,'A',7,0)
+for i,a in enumerate('A3 B3 C#4 D4 E4 F#4 G4 A4 B4 C#5 D5 E5'.split()):
+    for ev,sh in ((ho,0),(fl,12),(st,0)): ev.append((t+i*D3,1.25,p(a)+sh,78+i*3))
+# de tweede geneurie van Jordi (24 dec), acht zinnen van twee maten, in de galop
+AK['F#m']='F#3 A3 C#4';WT['F#m']='F#1'
+Z=['A3:.5 A3:.5 D4:1 F#4:1 D4:1 E4:2 C#4:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 G4:1 E4:2 D4:1.4 r:.6','A3:.5 B3:.5 D4:.5 B3:.5 F#4:1 A4:1 A4:2 F#4:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 E5:1 E5:2 D5:1.4 r:.6',
+   'C#4:.5 C#4:.5 E4:1 G4:1 E4:1 D4:2 A3:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 G4:1 E4:2 D4:1.4 r:.6','A3:.5 C#4:.5 E4:1 A4:1 C#5:1 C#5:2 A4:1.4 r:.6','E4:1 G4:1 B4:1 E5:1 E5:2 D5:2']
+CJ='D A Em G D Bm Em C A D Em G A F#m Em C'.split();KOPER={3:0,6:4,7:8};br=s.spoor('mel4',61,84,76)
+def maten(z):
+    uit,q=[[],[]],0
+    for y in z.replace('1.4 r:.6','1.5 r:.5').split():
+        a,l=y.split(':');l=float(l)*4;uit[int(q//16)].append(f'{a}:{l:g}');q+=l
+    return [' '.join(x) for x in uit]
+for i,z in enumerate(Z):
+    for j,m in enumerate(maten(z)):
+        n=2*i+j;t=144+16*n;kop=i in KOPER;maat(t,CJ[n],3 if n in(7,15) else 0,int(i>=4 or kop))
+        lz(ho,t,m,92 if kop else 104,.94);lz(fl,t,m,84,.94,12)
+        if kop: lz(tr,t,m,102+KOPER[i],.92);lz(br,t,m,90+KOPER[i],.92)
 for i in range(8):
-    t=16*(i+9);sneeuwmaat(t,CS[i],i);lz(gl,t,SNEEUW[i],100,.98);lz(fl,t,SNEEUW[i],70,.96,-12)
-for i in range(8):
-    t=16*(i+17);maat(t,CB[i],i,1);lz(tr,t,A[i],100,.9);lz(ho,t,A[i],90,.9,-12);lz(fl,t,A[i],84,.9)
-for t in (16,272): dr.append((t,5,49,100))
-e=16*25
+    t=400+16*i;maat(t,CB[i],i,1);lz(tr,t,A[i],104,.9);lz(br,t,A[i],92,.9,-12);lz(ho,t,A[i],90,.9,-12);lz(fl,t,A[i],84,.9)
+for t in (16,144,240,272,336,368,400,464): dr.append((t,5,49,96))
+e=528
 for a in ('D5','A4'): st.append((e,7,p(a),80))
 tr.append((e,7,p('D5'),96));ho.append((e,7,p('F#4'),92));fl.append((e,7,p('A5'),80));bas.append((e,7,p('D2'),104));tb.append((e,6,p('D2'),104));dr+=[(e,1,36,110),(e,6,49,100)]
 
@@ -123,5 +123,5 @@ def maakt(nr,naam,TP):
     def sec(t): return sum((min(t,c)-a)*15/b for (a,b),c in zip(TP,[x[0] for x in TP[1:]]+[1e9]) if t>a)
     schuur(s,naam);a=s.geluid();n=int((sec(e+7)+1)*R);a=np.vstack([a,np.zeros((n,2))])[:n].copy();a[-R:]*=np.linspace(1,0,R)[:,None];a=a/abs(a).max()*.88
     w=wave.open(f'{D}{nr}_{naam}.wav','wb');w.setparams((2,2,R,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes());w.close()
-    print(nr,'sneeuw',round(sec(144),1),'motief',round(sec(272),1),'haar noten',round(sec(368),1),'slot',round(sec(e),1),'lengte',round(n/R,1))
-maakt(92,'motief_na_de_sneeuw',[(0,138),(136,135),(140,130),(144,126)])
+    print(nr,'aanloop 2',round(sec(128),1),'zinnen',[round(sec(144+32*i),1) for i in range(8)],'motief',round(sec(400),1),'haar noten',round(sec(496),1),'slot',round(sec(e),1),'lengte',round(n/R,1))
+maakt(105,'clip90_dan_jouw_stuk_dan_motief',[(0,138),(136,135),(140,130),(144,126)])

@@ -8977,3 +8977,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2004] - Battle! Colress: bladmuziek naast de MIDI uit Ungrounded
 - Bas vrijwel gelijk; de tellende stem en de Amen-break zaten niet in de Ungrounded-versie, koper en orgel niet in de bladmuziek (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2005] - Battle! Colress: tweede bladmuziek (39 bladen)
+- Dit is vrijwel zeker de bron van de MIDI uit Ungrounded; de tellende stem was daarin per ongeluk een koorpartij geworden. Opbouw en aftelschema vastgelegd (`docs/concept/muziek/THEORIE.md`). Alleen documenten.

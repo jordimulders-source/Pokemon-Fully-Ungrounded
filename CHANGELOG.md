@@ -8939,3 +8939,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Twintig proefjes van 5-25 s: cumbia, samba, bossa nova, tango, bachata, festejo, joropo, dembow, wals, western, jazz, funk, metal, techno, 7/8, fanfare, bedreiging, tempel, jungle en een deuntje voor een nieuwe skill. Opgenomen uit de game, 0 wegvallende noten, niet in de ROM.
 - Luisterpagina met pianorol (motief gemarkeerd) en ja/misschien/nee: https://claude.ai/artifact/Tr8HZn37dUkRuih6iahjtn; alles in `docs/concept/muziek/motief/`.
 - Tools: `motief_genres.py`, `motief_opnemen.py` (neemt proefjes op zonder ze aan de ROM toe te voegen), `motief_data.py`.
+
+### [v.0.0.1993] - Mamallpa's motief: negen noten
+- Jordi over de twintig proefjes: "Wat me opvalt is dat die pas herkenbaar wordt na 8-9 noten. De eerste 2 lijnen dus. Toon die eerst hier even voordat je opnieuw gaat probeen". Fragment en notenbeeld van de eerste twee maten in `docs/concept/muziek/motief/`; nog geen nieuwe proefjes. Alleen documenten.

@@ -20,6 +20,7 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken".
 - **Het motief** (uit `tools/grounded/mamallpa_theme.py`, `M_I` maat 1): **B E G B**, drie korte noten omhoog en een lange. In majeur is het
   D G B D; de kop van haar warme deel (`M_W`, D G B) is al dezelfde vorm. Zo past het in de toonsoort van elk nummer.
+- **Herkenbaar pas na 8-9 noten (Jordi, 24 dec), "De eerste 2 lijnen dus":** B4 E5 G5 B5 (lang) | A5 G5 E5 D5 E5. Alleen de eerste vier noten is te weinig (`motief/README.md`).
 - **Voorgestelde plekken (Claude, Jordi kiest):**
 
 | Plek | Hoe je het hoort |

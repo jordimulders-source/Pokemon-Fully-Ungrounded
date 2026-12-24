@@ -7,6 +7,9 @@ Jordi (24 dec): "Ga eens in allerlei genres en ritmes en instrumenten het Mamall
 - Proefjes schrijven: `tools/grounded/motief_genres.py`; opnemen uit de game: `motief_opnemen.py` (registreert ze tijdelijk en zet alles terug); noten voor de pagina: `motief_data.py`.
 - 0 wegvallende noten in de stemverdeler, 0 keer overlopen in de opname. Alleen gemeten, door niemand beluisterd voor ze naar Jordi gingen.
 
+## Feedback ronde 1 (Jordi, 24 dec)
+"Wat me opvalt is dat die pas herkenbaar wordt na 8-9 noten. De eerste 2 lijnen dus. Toon die eerst hier even voordat je opnieuw gaat probeen". De eerste twee maten zijn negen noten: B4 E5 G5 B5 (lang) | A5 G5 E5 D5 E5 (`thema_9_noten.mp3`, uit v20 geknipt, en `.png`). Ronde 1 gebruikte alleen de eerste vier. Volgende ronde pas na zijn reactie op dit fragment.
+
 ## Wat er per proefje met het motief gebeurt
 | Proefje | Groep | Wat er gebeurt |
 |---|---|---|

@@ -9037,3 +9037,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2020] - Overworlds: mal is altijd een originele Emerald-sprite
 - Regel van Jordi: nieuwe overworlds krijgen een originele Emerald-sprite als mal, zodat ze niet steeds verder afwijken (`trainers_sielo/README.md`).
 - Prompt overworld zwart-wit (dadaïstisch team) aangepast: mal is nu Man 1.
+
+### [v.0.0.2021] - Dadaïstisch team: overworld r1 beoordeeld, prompt r2
+- r1 te groot (24 in plaats van 20 pixels) en te frontaal; prompt r2 zet het lijf vast en vraagt om de kijkhoek van bovenaf.

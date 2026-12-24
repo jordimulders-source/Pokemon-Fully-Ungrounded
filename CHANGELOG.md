@@ -8956,3 +8956,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1997] - Galopstukje vergeleken met E. Honda (SF2)
 - Op bladmuziek van Jordi: zelfde toonladder, zelfde tempo en elf noten achter elkaar gelijk met de belpartij; het thema van negen noten hooguit zes. Uitwerking: `docs/concept/muziek/motief/r2/README.md`. Alleen documenten.
+
+### [v.0.0.1998] - Gelijkenis met E. Honda is geen probleem
+- Jordi: "Nee vond het vooral grappig. Dat stuk wordt bij e Honda dominanter als het theme versnelt, dus daarom ken ik die". Alleen documenten.

@@ -15,7 +15,7 @@ Jordi hoorde in "Oude spelcomputer" E. Honda en stuurde bladmuziek (niet in deze
 - Zelfde toonladder: mineur-pentatonisch (Honda in B mineur, wij in E mineur; de pianobewerking staat in Es mineur). Beide 120 bpm en doorlopende zestienden.
 - **Elf noten achter elkaar gelijk** (een kwart verschoven, zelfde ritme, een zestiende anders in de maat): galop noten 3-13, A B A G E D E G A B D. Ook noten 19-29 hebben dezelfde elf stappen, maar bij Honda deels in triolen.
 - De negen noten van het thema: hooguit zes gelijk (B A G E D E). De melodie van Honda (shakuhachi) lijkt niet op het galopstukje.
-- Voorstel Claude: spelcomputerversie niet zo gebruiken, of de lijn daar aanpassen; Jordi beslist. Aan het goedgekeurde nummer is niets gewijzigd.
+- Stoort het? Jordi: "Nee vond het vooral grappig. Dat stuk wordt bij e Honda dominanter als het theme versnelt, dus daarom ken ik die". Er is niets gewijzigd.
 
 | Proefje | Groep | Wat er gebeurt |
 |---|---|---|

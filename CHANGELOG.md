@@ -8933,3 +8933,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1991] - Muziekarchief: eerste studie
 - Jordi heeft gen 1, gen 2 en Crown Tundra in het archief gezet; eerste bevindingen in `docs/concept/muziek/ARCHIEF_STUDIE.md` (wilde gevechten op een halve toon, Lavender Town, dag/nacht in Johto, leitmotif van Calyrex). Meetscripts `tools/grounded/archief_*.py`. Alleen documenten en tools.
+
+### [v.0.0.1992] - Mamallpa's motief in twintig genres
+- Jordi: "Ga eens in allerlei genres en ritmes en instrumenten het Mamallpa motief maken. Wil onderzoeken wat ik er wel en neit mee kan".
+- Twintig proefjes van 5-25 s: cumbia, samba, bossa nova, tango, bachata, festejo, joropo, dembow, wals, western, jazz, funk, metal, techno, 7/8, fanfare, bedreiging, tempel, jungle en een deuntje voor een nieuwe skill. Opgenomen uit de game, 0 wegvallende noten, niet in de ROM.
+- Luisterpagina met pianorol (motief gemarkeerd) en ja/misschien/nee: https://claude.ai/artifact/Tr8HZn37dUkRuih6iahjtn; alles in `docs/concept/muziek/motief/`.
+- Tools: `motief_genres.py`, `motief_opnemen.py` (neemt proefjes op zonder ze aan de ROM toe te voegen), `motief_data.py`.

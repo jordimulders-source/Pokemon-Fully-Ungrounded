@@ -1,0 +1,24 @@
+Two images are attached. IMAGE 1 is an official overworld sprite from Pokémon Emerald (Game Boy Advance), a bald man, enlarged 16 times: front view, back view and left side view. IMAGE 2 is the battle sprite of a new character: a strange figure with a black cube as a head, a long white nose and a black suit with white rings.
+
+Edit IMAGE 1: put the head and the suit of image 2 on the bald man. Keep the same image size, the same pixel size, the same positions and the same three views. He simply stands still with his arms down, not in the pose of image 2.
+
+BODY, very important: the body of the bald man stays exactly as it is, only the colors change. Everything below his chin is only 8 pixels tall: a tiny, short body with stubby arms, very short legs and small feet. Do not make the body longer or wider. The head is clearly taller than the body.
+
+HEAD SIZE: the top of the cube is at the same height as the top of the bald head. The bottom of the cube is at the same height as his chin. So the head is 12 pixels tall and the whole figure is exactly 20 pixels tall and at most 14 pixels wide, nose included.
+
+CAMERA, very important: the game looks down on the characters from above at an angle, exactly as in image 1, where you see much of the top of the bald head. So the cube has clear volume:
+- Front view: a black cube, 11 pixels wide, turned a little. You see three sides: the top as a grey surface of 3 rows, a large dark front side on the left and a narrower, nearly black side on the right.
+- The bottom edge of the cube is not a straight horizontal line. It is a wide, shallow V: the left and right corners are 1 or 2 pixels higher than the lowest point. The head hangs over the shoulders and covers the top of the chest.
+- Back view: the same cube, also with a grey top and two dark sides.
+- Side view: the same cube turned to the left, also with a grey top and two sides.
+- A thin lighter grey line separates the sides, so the black cube never becomes one dark blob.
+
+DETAILS, with the colors of image 2:
+- Eyes: two white dots, 1 pixel wide and 2 pixels tall. The eye on the LEFT in the picture is 1 pixel lower than the other one. No mouth. No eyes in the back view.
+- Nose: solid white with a black outline. Front view: 2 pixels wide and 4 pixels long, starting between the eyes and hanging down. Side view: a thin line that sticks out 4 pixels to the left with a slight droop. Back view: no nose.
+- Suit: because the body is so small, only a simple version of the rings. Front and back view: one white dot in the middle of the torso, one black ring around it, one white ring around that, nothing more. Arms and legs: black with one or two white bands. Side view: two or three curved bands.
+- Hands and feet: white with a black outline. The feet stand 10 pixels wide in total, exactly as in image 1.
+
+Keep the strong contrast and nearly black outline of image 1. Only black, white and greys. No gradients, no anti-aliasing. Plain light green background, no ground, no shadow, no text.
+
+AVOID: a flat square as a head, a straight horizontal bottom edge of the head, a hat, a long body, long legs, a tall figure, a big target that fills the whole torso.

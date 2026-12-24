@@ -1,0 +1,23 @@
+Two images are attached. IMAGE 1 is an official overworld sprite from Pokémon Emerald (Game Boy Advance), a bald man, enlarged 16 times: front view, back view and left side view. IMAGE 2 is the battle sprite of a new character: a strange figure with a pink ball as a head, a long blue nose and a suit with blue and pink rings.
+
+Edit IMAGE 1: put the head and the suit of image 2 on the bald man. Keep the same image size, the same pixel size, the same positions and the same three views. He simply stands still with his arms down, not in the pose of image 2.
+
+BODY, very important: the body of the bald man stays exactly as it is, only the colors change. Everything below his chin is only 8 pixels tall: a tiny, short body with stubby arms, very short legs and small feet. Do not make the body longer or wider. The head is clearly taller than the body.
+
+HEAD SIZE: the top of the ball is at the same height as the top of the bald head. The bottom of the ball is at the same height as his chin. So the head is 12 pixels tall and the whole figure is exactly 20 pixels tall and at most 14 pixels wide, nose included.
+
+CAMERA, very important: the game looks down on the characters from above at an angle, exactly as in image 1, where you see much of the top of the bald head. So the ball has clear volume:
+- Front view: a perfectly round pink ball, 12 pixels wide and 12 pixels tall, lit from the upper left. A small light pink highlight sits high on the ball, because we look at it from above. The lower right part is dark pink.
+- The bottom of the ball is a round curve. It hangs over the shoulders and covers the top of the chest. There is no neck.
+- Back view: the same ball without a face.
+- Side view: the same ball, just as round.
+
+DETAILS, with the colors of image 2:
+- Eyes: two dark blue dots, 1 pixel wide and 2 pixels tall. The eye on the LEFT in the picture is 1 pixel lower than the other one. No mouth. No eyes in the back view.
+- Nose: solid blue. Front view: 2 pixels wide and 4 pixels long, starting between the eyes and hanging down. Side view: a thin line that sticks out 4 pixels to the left with a slight droop. Back view: no nose.
+- Suit: because the body is so small, only a simple version of the rings. Front and back view: one blue dot in the middle of the torso, one pink ring around it, one blue ring around that, nothing more. Arms and legs: one or two pink bands on blue. Side view: two or three curved bands.
+- Hands and feet: blue. The feet stand 10 pixels wide in total, exactly as in image 1.
+
+Keep the strong contrast and nearly black outline of image 1. Only blue and pink in 2 or 3 shades each, and nearly black for the outline. No gradients, no anti-aliasing. Plain light green background, no ground, no shadow, no text.
+
+AVOID: a flat circle without shading, hair, a straight horizontal bottom edge of the head, a hat, a long body, long legs, a tall figure, a big target that fills the whole torso.

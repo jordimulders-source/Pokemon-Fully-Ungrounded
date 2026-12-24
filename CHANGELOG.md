@@ -9008,3 +9008,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2012] - Muzieklessen: gecomprimeerde samples lussen niet
 - Les in `docs/lessen/MUZIEK.md` rechtgezet: er stond dat lussen werken bij gecomprimeerde samples, maar de mixer ondersteunt dat niet (24 dec gevonden bij het namaken van nummers voor Ungrounded). In deze game heeft geen enkel gecomprimeerd sample een lus, dus hier hoeft niets hersteld te worden.
+
+### [v.0.0.2013] - Concept: dadaïstisch team
+- Idee van Jordi vastgelegd in `VERHAAL.md` (nonsensteam, misschien aliens, misschien mannen in pakken, geïnspireerd door Angine de Poitrine) en `MUZIEK.md` (battle theme, eerst bladmuziek bestuderen). Naam en patroon open.

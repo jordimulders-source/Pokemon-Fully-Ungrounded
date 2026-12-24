@@ -8927,3 +8927,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1989] - La Caltura: uitwerking akkoord
 - Jordi: "helemaal akkoord" op de kabelkar na gym 1, de zichtbare stukken van rand en bodem en de lokkertjes (`docs/concept/MAPPING.md`). Gym en het moment voor de bodem nog open. Alleen documenten.
+
+### [v.0.0.1990] - La Caltura: geen gym
+- Jordi: "Geen gym in de stad"; de Ice-gym blijft in Helado Heights (`docs/concept/MAPPING.md`). Alleen documenten.

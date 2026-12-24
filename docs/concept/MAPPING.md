@@ -190,8 +190,8 @@ Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: 
 
 ## La Caltura: drie kaarten in een kloof (23 dec, brainstorm)
 - **Jordi (letterlijk):** "die wil ik uit drie maps laten bestaan verbonden met een kabelkar, je komt in het verhaal meermaals daar terug en dan unlock je dus de mogelijkheid om naar een andere plek in de stad te gaan"; "Hier mogen early game best al wat hints voor zijn, plus ik wil dat de gehele stad in een kloof zit, met flink wat hoogteverschillen".
-- **Open, gym:** Jordi: "vgm hebben we daar ook een gym gestopt toch? dan kan je daar heen". In de documenten heeft de stad geen gym (alle acht zitten elders); Jordi kiest.
+- **Gym: besloten (Jordi, 24 dec): "Geen gym in de stad".** De Ice-gym (gym 2) blijft in Helado Heights.
 - **Voorstel Claude (open):** start in het midden; na gym 1 de rand boven (uitgang naar Nevado Pass); na gym 3 kom je via de Hoge pas op de rand aan en gaat de bodem open (uitgang Bajada Path, zelf pas later open).
 - **Jordi (24 dec, letterlijk):** "je hebt een kabelkar nodig om de kant op te kunnen waar helado heights is, je kan voordat je de kabelkar naar een ander gedeelte kan pakken wel alvast een stukje zien van de gedeelten waar je nog niet terecht kan komen."
 - **Uitwerking Claude, akkoord van Jordi (24 dec: "helemaal akkoord"):** de lijn naar boven gaat na gym 1 open; de weg naar Nevado Pass begint alleen op de rand. Aan de boven- en onderkant van de middenkaart ligt een echt stuk van de rand en de bodem (huizen, bewoners, kabelstation), afgesneden door de kloofwand; op de andere kaart komt datzelfde stuk herkenbaar terug. Boven een opvallend item en beneden een grotingang als lokkertje; van boven zie je het plein waar je begon.
-- **Nog open:** wel of geen gym in de stad, en wanneer de bodem opengaat (voorstel: na gym 3).
+- **Nog open:** wanneer de bodem opengaat (voorstel: na gym 3), en wat er op de rand en de bodem te doen is.

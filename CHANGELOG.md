@@ -9054,3 +9054,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2025] - Dadaïstisch team: overworld zwart-wit af, met loopframes
 - Voeten waren te smal; beenvorm en pasjes komen nu van de Emerald-mal (`docs/concept/sprites/dada_team/af/zwartwit_overworld.png`). Nog niet in de ROM.
 - Overworldprompts voor wit-zwart, blauw-roze en rood-geel.
+
+### [v.0.0.2026] - Dadaïstisch team: overworlds van de andere drie
+- Wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder) omgezet uit Jordi's Gemini-modellen, met negen frames. Alle vier delen hetzelfde lijf en dezelfde pasjes. Nog niet in de ROM.

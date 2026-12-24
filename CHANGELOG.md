@@ -8930,3 +8930,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1990] - La Caltura: geen gym
 - Jordi: "Geen gym in de stad"; de Ice-gym blijft in Helado Heights (`docs/concept/MAPPING.md`). Alleen documenten.
+
+### [v.0.0.1991] - Muziekarchief: eerste studie
+- Jordi heeft gen 1, gen 2 en Crown Tundra in het archief gezet; eerste bevindingen in `docs/concept/muziek/ARCHIEF_STUDIE.md` (wilde gevechten op een halve toon, Lavender Town, dag/nacht in Johto, leitmotif van Calyrex). Meetscripts `tools/grounded/archief_*.py`. Alleen documenten en tools.

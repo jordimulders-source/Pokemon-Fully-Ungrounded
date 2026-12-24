@@ -54,6 +54,7 @@ Jordi: "Beste grunt theme in pokemon imo, voor meest lame team. In blad 7 gaat d
 - **Gitaarloopje:** F Bb Eb F Bb C, zes noten, twee keer, plus vier om de twee maten vol te maken (6+6+4). Blijft maat 30-44 hetzelfde terwijl de bas eronder C Bb Ab Bb doet.
 - **Blad 7, de omslag (maat 45-46):** breuk met G Ab Bb en een roffel, dan: bekkens twee keer zo vaak (basdrum en snare blijven hetzelfde patroon), gitaren van loopje naar doorhakkende achtsten, melodie van gelijkmatig naar los met rusten. De melodie begon met Eb-D en begint nu met D-Eb.
 - **Akkoorden daarna:** C Ab Bb Eb, dan G Ab Bb terug naar C, twee maten per akkoord en aan het eind sneller. Alleen grondtoon en kwint in de gitaren.
+- **De melodie van maat 46 (Jordi: "die melodie doe je mee hummen en krijg je de kippenvel van"):** D Eb, Ab Bb D Ab, Eb Bb F Eb D Eb. Niet het Giratina-ritme; dat zit alleen in de melodie ervoor (maat 30-44). Bouw: zin van twee maten (op C), dezelfde zin (op Ab), dan een langere derde zin die klimt naar Bb en G (maat 50-53). De D wringt boven C (none) en boven Ab (tritonus) en stapt naar Eb; boven Bb is de D juist thuis. Vanaf maat 54 begint de herhaling tweestemmig (D+F, Eb+G).
 - **Refrein (maat 62):** lange noten in de melodie boven dezelfde drukke drums.
 - **Intro (maat 18-23):** een tritonus die elke maat een halve toon omhoog schuift, zes keer.
 

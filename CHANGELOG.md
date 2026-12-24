@@ -8990,3 +8990,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2008] - La Caltura: eerste schets van de drie kaarten
 - Rand, midden en bodem als één kloof getekend en in drie overlappende kaarten geknipt (`docs/concept/kaarten/lacaltura/`, `tools/concept/kaarten/lacaltura.py`); alle drie passen binnen het tegelbudget. Nog niet in de ROM.
 - Jordi: evolutiestenen zijn te koop op de bodem (`docs/concept/MAPPING.md`).
+
+### [v.0.0.2009] - Team Star: waarom de melodie van maat 46 werkt
+- Zinsbouw, wringende D en herhaling in tweeklanken vastgelegd (`docs/concept/muziek/THEORIE.md`). In Ungrounded lopen vier proeven met bladmuziek op `claude/namaak-*` (Treasures of Ruin, Colress, Area Zero, Giratina). Alleen documenten.

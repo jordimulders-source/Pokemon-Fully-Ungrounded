@@ -38,6 +38,14 @@ Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak 
 - **Schuiven:** loopje van C naar D naar Eb en terug (maat 63-71), daarna 6/4 met alles samen op dezelfde aanslagen (75).
 - **Driftveil:** Es mineur, 140 bpm. Luchtig door korte noten, stiltes (twee tikken, dan rust), chromatische tussennoot in het loopje (Bb A Ab) en vijf mineurakkoorden die telkens een halve toon zakken (Ebm Dm Dbm Cm Bm, maat 22). Mineur is dus niet vanzelf droevig.
 
+## Area Zero (24 dec, schermafbeeldingen van Jordi)
+Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwerk ontbreken; tempo onbekend). Geschreven door Toby Fox, bewerkt door Go Ichinose (bronnen: RPGFan, Dot Esports).
+- **Loopje:** F Gb Db Eb Ab Db Eb Ab, boven een lange Eb. Zelfde noten, telkens andere instrumenten.
+- **Verband:** de trompetten (na C) beginnen met F Gb Db Eb, de eerste vier noten van het loopje, in een ander ritme. Daarna steeds hetzelfde begin en een hoger antwoord.
+- **De stap F-Gb** (halve toon) zit in alles: loopje, melodie (F Gb F) en bovenste noot van de akkoorden.
+- **Akkoorden:** alleen grote septiemakkoorden die in hun geheel schuiven: Gb G Gb, Gb E C. Zelfde truc als de zakkende mineurakkoorden in Driftveil, maar zwevend.
+- **Lege maten:** het loopje speelt vaak een maat en zwijgt een maat.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

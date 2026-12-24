@@ -8965,3 +8965,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2000] - Citaat over Driftveil verbeterd
 - Jordi bedoelde "iconisch", niet "ironisch" (`docs/concept/muziek/THEORIE.md`). Alleen documenten.
+
+### [v.0.0.2001] - Area Zero ontleed
+- Op bladmuziek van Jordi; bevindingen in `docs/concept/muziek/THEORIE.md`. Alleen documenten.

@@ -70,11 +70,14 @@ Jordi: "Colress is trouwens mn favoriete pokemon nummer". Bron: fanbladmuziek op
 - **Stem als instrument:** de geschreven toonhoogte van de partij 54321 zakt per maat: C, G, C, G, C, G (maat 6-11), steeds een octaaf lager.
 
 ## Battle! Treasures of Ruin (24 dec, schermafbeeldingen van Jordi)
-Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bpm, componist volgens de pagina Toby Fox. De onderste regel is op veel bladen afgesneden, dus de bas is deels onzichtbaar.
+Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bpm, componist volgens de pagina Toby Fox. De bas is vanaf maat 37 volledig gelezen (extra afbeeldingen van Jordi); in maat 14-36 is hij op enkele bladen nog afgesneden.
 - **Opening:** boven de hamer op B hangt eerst een lange F (maat 5-8, de tritonus), vanaf maat 9 een F# (de zuivere kwint): spanning die een halve toon omhoog oplost.
 - **Loopje:** B C# E F#, zestien noten per maat, van maat 11 tot en met 56; daarna A B E F# tot en met maat 64. Er zit geen terts van B in (geen D en geen D#), dus het past bij majeur en mineur en onder verschillende basnoten (B, E, G, F#).
 - **Majeur en mineur:** het thema van maat 21 gebruikt D# (majeur), dat van maat 29 D (mineur), boven hetzelfde loopje.
 - **Hamer:** B B B B C in 1+2+1+2+2 zestienden, twee keer per maat; begint in maat 5 heel zacht op de marimba en wordt later de bas. De C is de halve toon boven de grondtoon (frygisch).
+- **Tweede loopje (maat 53-60):** onder het eerste loopt een lager loopje E F# A B, ook in zestienden. Samen vijf tonen (E F# A B C#): een pentatonische ladder, dus zonder halve tonen; daarom botsen ze niet. Een gitaar verdubbelt in maat 53-56 de hoge riff.
+- **Hamer valt weg in maat 53:** de bas gaat van het hortende 1+2+1+2+2 naar gelijke achtsten (B in 53-56, E in 57-60, G# in 61-63), de Ko.-partij naar gelijke kwarten. De spanning komt daar dus van strakker, niet van drukker.
+- **Aanloop in de bas:** in maat 39, 40, 43 en 44 eindigt de lage synth op G#-A, een opstapje terug naar B.
 - **Slot:** bas naar G#, tegen de A van het loopje. In maat 64 wordt de G# steeds sneller herhaald (achtsten, zestienden, 32sten), maat 65 is alleen die toon.
 - **Opbouw:** 1-4 strijkers (E-B, dan F#-C#), 5-12 hamer, 13-16 trommels, 17-20 groove, 21-36 en 37-52 de twee thema's, 53-56 hoge marimba, 57-60 vibrafoon, 61-65 slot.
 - **Ungrounded v8:** vrijwel alles behalve bas en drums is opname (±447 KB). De bas uit noten klopt in de nagekeken maten tot 52 grotendeels; van 53 tot 64 wijkt hij duidelijk af (bladmuziek: strakke achtsten op B, E en G#). Dat valt samen met 1:23-1:43, waar v7 volgens Jordi niet lekker liep. Of het in v8 nog hoorbaar stoort is niet nagegaan.

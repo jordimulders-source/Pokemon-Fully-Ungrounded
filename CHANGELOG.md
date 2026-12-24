@@ -9005,3 +9005,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Drie markten met zestien kramen (fruit, potten, doeken, hoeden, bloemen, grill, Poké Balls, evolutiestenen), kleden, karren, terrasjes, waslijnen, vlaggetjes, lantaarns.
 - Derde, gele kabelbaan die de kaart uit gaat als shortcut; bestemming open.
 - Alle drie de kaarten binnen het tegelbudget (781 / 956 / 900 van 960 metatiles). Niet in de ROM.
+
+### [v.0.0.2012] - Muzieklessen: gecomprimeerde samples lussen niet
+- Les in `docs/lessen/MUZIEK.md` rechtgezet: er stond dat lussen werken bij gecomprimeerde samples, maar de mixer ondersteunt dat niet (24 dec gevonden bij het namaken van nummers voor Ungrounded). In deze game heeft geen enkel gecomprimeerd sample een lus, dus hier hoeft niets hersteld te worden.

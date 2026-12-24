@@ -8953,3 +8953,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1996] - Oordeel over ronde 2 van de motieven
 - Jordi: "Ja dit werkt eigenlijk allemaal. Die oude spelcomputer doet me aan SF2 denken, specifiek E Honda". Alleen documenten.
+
+### [v.0.0.1997] - Galopstukje vergeleken met E. Honda (SF2)
+- Op bladmuziek van Jordi: zelfde toonladder, zelfde tempo en elf noten achter elkaar gelijk met de belpartij; het thema van negen noten hooguit zes. Uitwerking: `docs/concept/muziek/motief/r2/README.md`. Alleen documenten.

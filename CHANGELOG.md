@@ -9061,3 +9061,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2027] - Dadaïstisch team: overworlds akkoord, prompts backsprite
 - Alle vier de overworlds goedgekeurd door Jordi.
 - Twee prompts voor de backsprite van de driehoekman: achterstevoren gooien en laten vallen (`docs/concept/sprites/dada_team/rug/`).
+
+### [v.0.0.2028] - Dadaïstisch team: twee backsprites van de driehoekman
+- Achterstevoren gooien en laten vallen, omgezet uit Jordi's Gemini-modellen (`docs/concept/sprites/dada_team/rug/`). Nog niet in de ROM.

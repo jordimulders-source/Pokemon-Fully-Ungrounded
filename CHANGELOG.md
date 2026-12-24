@@ -8974,3 +8974,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2003] - Battle! (Team Star Grunt) ontleed
 - Bevindingen in `docs/concept/muziek/THEORIE.md`: zelfde ritme als Giratina, en wat er op blad 7 gebeurt. Alleen documenten.
+
+### [v.0.0.2004] - Battle! Colress: bladmuziek naast de MIDI uit Ungrounded
+- Bas vrijwel gelijk; de tellende stem en de Amen-break zaten niet in de Ungrounded-versie, koper en orgel niet in de bladmuziek (`docs/concept/muziek/THEORIE.md`). Alleen documenten.

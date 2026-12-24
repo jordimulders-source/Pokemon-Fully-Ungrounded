@@ -57,6 +57,15 @@ Jordi: "Beste grunt theme in pokemon imo, voor meest lame team. In blad 7 gaat d
 - **Refrein (maat 62):** lange noten in de melodie boven dezelfde drukke drums.
 - **Intro (maat 18-23):** een tritonus die elke maat een halve toon omhoog schuift, zes keer.
 
+## Battle! Colress (24 dec, schermafbeeldingen van Jordi)
+Jordi: "Colress is trouwens mn favoriete pokemon nummer". Bron: fanbladmuziek op MuseScore ("FIVE...FOUR...THREE...TWO...ONE", Go Ichinose), blad 1-20 (maat 1-48), 157 bpm, naast de MIDI uit Ungrounded (76 maten). Bladmuziek maat x = MIDI maat x+3. Jordi: "Weet niet of deze alle instrumenten heeft" en "Ik weet niet of die midi compleet was": beide zijn onvolledig en vullen elkaar aan. Hij heeft nog een tweede bladmuziekbron.
+- **Alleen in de bladmuziek:** de tellende stem (FIVE t/m ONE), de Amen-break als eigen partij. **Alleen in de MIDI:** koperakkoorden, orgel, piano, orkestslag, tweede lead en alles na maat 48.
+- **Stem in Ungrounded:** een spoor "Vocals" op het koorinstrument, met andere noten; de stem die telt zat er dus niet in.
+- **Basloopje (maat 6):** C# C# B A# G# A A# B C#: een octaafsprong, omlaag en weer terug. Schuift een halve toon omhoog naar D (maat 18, 26) en terug.
+- **Glijbaan (maat 38-48):** dezelfde bas zakt nu alleen nog, in halve tonen: C# C# C B A# A G# G F#. De MIDI mist de G# en heeft acht gelijke achtsten.
+- **Koper (MIDI maat 47):** akkoorden die in hun geheel schuiven: C#m Bm Em D#m Dm C#m Cm. De laatste vier staan ook in Driftveil (Ebm Dm Dbm Cm).
+- **Stem als instrument:** de geschreven toonhoogte van de partij 54321 zakt per maat: C, G, C, G, C, G (maat 6-11), steeds een octaaf lager.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

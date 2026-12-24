@@ -10,6 +10,8 @@ Jordi (24 dec): "Ga eens in allerlei genres en ritmes en instrumenten het Mamall
 ## Feedback ronde 1 (Jordi, 24 dec)
 "Wat me opvalt is dat die pas herkenbaar wordt na 8-9 noten. De eerste 2 lijnen dus. Toon die eerst hier even voordat je opnieuw gaat probeen". De eerste twee maten zijn negen noten: B4 E5 G5 B5 (lang) | A5 G5 E5 D5 E5 (`thema_9_noten.mp3`, uit v20 geknipt, en `.png`). Ronde 1 gebruikte alleen de eerste vier. Volgende ronde pas na zijn reactie op dit fragment.
 
+**Tweede optie (Jordi, 24 dec):** "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief". Dat zijn 8,0-12,0 s van v20 (`ritme_8_seconden.mp3` en `.png`): panfluiten om de beurt in doorlopende zestienden, snaren in lang-kort-kort. Nog open: het ritme alleen, of met de noten erbij.
+
 ## Wat er per proefje met het motief gebeurt
 | Proefje | Groep | Wat er gebeurt |
 |---|---|---|

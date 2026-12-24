@@ -8942,3 +8942,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1993] - Mamallpa's motief: negen noten
 - Jordi over de twintig proefjes: "Wat me opvalt is dat die pas herkenbaar wordt na 8-9 noten. De eerste 2 lijnen dus. Toon die eerst hier even voordat je opnieuw gaat probeen". Fragment en notenbeeld van de eerste twee maten in `docs/concept/muziek/motief/`; nog geen nieuwe proefjes. Alleen documenten.
+
+### [v.0.0.1994] - Tweede motief-optie van Mamallpa
+- Jordi: "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief". Fragment en notenbeeld in `docs/concept/muziek/motief/`. Alleen documenten.

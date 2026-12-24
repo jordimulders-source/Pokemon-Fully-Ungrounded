@@ -55,7 +55,7 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - Een tweede partij speelt hetzelfde met een paar gaten of een octaaf hoger, zodat het in elkaar haakt (Fabienk gitaar 2 en bas).
 
 ## 4. Kwarttonen
-- **Echt halverwege (gemeten):** de tonen liggen niet zomaar ergens tussenin, ze klonteren rond het midden van een halve toon. In Fabienk (live) en Yor Zarad liggen de meest gebruikte op 47 tot 51 honderdsten van een halve toon (50 is precies het midden).
+- **Echt halverwege (gemeten):** de tonen liggen niet zomaar ergens tussenin, ze klonteren rond het midden van een halve toon. In Yor Zarad liggen de drie meest gebruikte op 47 tot 51 honderdsten van een halve toon (50 is precies het midden). In Fabienk (live) geldt dat ook voor drie van de vijf meest gebruikte; de andere twee liggen hoger, rond 65.
 - **Weinig (ruwe meting):** in Fabienk en Yor Zarad ongeveer een op de tien tot een op de zes gemeten tonen, in Mata Zyklek en Sarniezz minder dan een op de tien, in Sherpa bijna geen. De rest zijn gewone tonen. De kwarttoon is dus kruiden, geen hoofdgerecht.
 - **Als trapjes, niet als sprongen:** ze staan vooral tussen twee gewone buurnoten, zodat een stap van een halve toon in tweeën wordt geknipt. Bevestigd in Sarniezz en Fabienk; ook de kern van het artikel (een losse sprong klinkt als vals, een rijtje kleine stapjes als bedoeld).
 - **Horizontaal, niet verticaal:** de samenklank is meestal gewoon. Sarniezz maat 127-132: open akkoorden (grondtoon, kwint, octaaf) die in hun geheel een kwarttoon opschuiven.

@@ -48,6 +48,15 @@ Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwe
 - **Vergeleken met de Ungrounded-versie (Jordi: "Die kost heel veel mbs"):** dezelfde toonsoort, 120 bpm, en het loopje is noot voor noot gelijk. De melodie loopt grotendeels gelijk; verschillen: maat 27 mist in Ungrounded Eb en Ab, en maat 28, 30 en 32 hebben daar B, B, F# waar de bladmuziek Bb, Bb, F heeft; de opname geeft geen zeker antwoord. Hoorbaar maakt dat weinig uit: de laatste versie bestaat uit knippen uit het origineel.
 - **Kosten in Ungrounded (berekend uit de bestanden):** Area Zero 37 samples, ±1,4 MB; Battle! Area Zero 10 samples, ±0,7 MB; de noten zelf minder dan 2 KB. De allereerste versie met noten kostte ±10 KB aan eigen samples, maar klank en stem werden afgekeurd.
 
+## Battle! (Team Star Grunt) (24 dec, schermafbeeldingen van Jordi)
+Jordi: "Beste grunt theme in pokemon imo, voor meest lame team. In blad 7 gaat die echt los, wat een nummer". Bron: bladmuziek van een fan op MuseScore, blad 1-14 (maat 1-81, het slot ontbreekt), 180 bpm. Intro f mineur, vanaf maat 30 c mineur.
+- **Zelfde ritme als Giratina:** de hoofdmelodie (maat 30: Eb D Bb C Eb D, de eerste vier noten dubbel) wisselt van noot op achtste 0 3 6 9 12 14 (3+3+3+3+2+2).
+- **Gitaarloopje:** F Bb Eb F Bb C, zes noten, twee keer, plus vier om de twee maten vol te maken (6+6+4). Blijft maat 30-44 hetzelfde terwijl de bas eronder C Bb Ab Bb doet.
+- **Blad 7, de omslag (maat 45-46):** breuk met G Ab Bb en een roffel, dan: bekkens twee keer zo vaak (basdrum en snare blijven hetzelfde patroon), gitaren van loopje naar doorhakkende achtsten, melodie van gelijkmatig naar los met rusten. De melodie begon met Eb-D en begint nu met D-Eb.
+- **Akkoorden daarna:** C Ab Bb Eb, dan G Ab Bb terug naar C, twee maten per akkoord en aan het eind sneller. Alleen grondtoon en kwint in de gitaren.
+- **Refrein (maat 62):** lange noten in de melodie boven dezelfde drukke drums.
+- **Intro (maat 18-23):** een tritonus die elke maat een halve toon omhoog schuift, zes keer.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

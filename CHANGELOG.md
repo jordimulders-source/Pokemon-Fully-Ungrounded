@@ -8921,3 +8921,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1987] - La Caltura: brainstorm over drie kaarten in een kloof
 - Jordi's ideeën (drie kaarten, kabelkar, later open, hints, kloof met hoogteverschillen) en een voorstel voor de indeling in `docs/concept/MAPPING.md`. Alleen documenten.
+
+### [v.0.0.1988] - La Caltura: kabelkar naar Helado Heights
+- Jordi: de kant van Helado Heights bereik je alleen met de kabelkar, en van gedeelten waar je nog niet kunt komen zie je alvast een stukje (`docs/concept/MAPPING.md`). Alleen documenten.

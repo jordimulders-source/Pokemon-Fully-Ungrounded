@@ -8968,3 +8968,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2001] - Area Zero ontleed
 - Op bladmuziek van Jordi; bevindingen in `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2002] - Area Zero: bladmuziek naast de Ungrounded-versie
+- Noten vrijwel gelijk; de Ungrounded-versie kost samen met het gevecht ±2,1 MB door knippen uit het origineel (`docs/concept/muziek/THEORIE.md`). Alleen documenten.

@@ -39,12 +39,14 @@ Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak 
 - **Driftveil:** Es mineur, 140 bpm. Luchtig door korte noten, stiltes (twee tikken, dan rust), chromatische tussennoot in het loopje (Bb A Ab) en vijf mineurakkoorden die telkens een halve toon zakken (Ebm Dm Dbm Cm Bm, maat 22). Mineur is dus niet vanzelf droevig.
 
 ## Area Zero (24 dec, schermafbeeldingen van Jordi)
-Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwerk ontbreken; tempo onbekend). Geschreven door Toby Fox, bewerkt door Go Ichinose (bronnen: RPGFan, Dot Esports).
+Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwerk ontbreken; tempo 120 volgens de Ungrounded-meting). Geschreven door Toby Fox, bewerkt door Go Ichinose (bronnen: RPGFan, Dot Esports).
 - **Loopje:** F Gb Db Eb Ab Db Eb Ab, boven een lange Eb. Zelfde noten, telkens andere instrumenten.
 - **Verband:** de trompetten (na C) beginnen met F Gb Db Eb, de eerste vier noten van het loopje, in een ander ritme. Daarna steeds hetzelfde begin en een hoger antwoord.
 - **De stap F-Gb** (halve toon) zit in alles: loopje, melodie (F Gb F) en bovenste noot van de akkoorden.
 - **Akkoorden:** alleen grote septiemakkoorden die in hun geheel schuiven: Gb G Gb, Gb E C. Zelfde truc als de zakkende mineurakkoorden in Driftveil, maar zwevend.
 - **Lege maten:** het loopje speelt vaak een maat en zwijgt een maat.
+- **Vergeleken met de Ungrounded-versie (Jordi: "Die kost heel veel mbs"):** dezelfde toonsoort, 120 bpm, en het loopje is noot voor noot gelijk. De melodie loopt hetzelfde op drie noten na (maat 28, 30, 32: Ungrounded B, B, F#; bladmuziek Bb, Bb, F); de opname geeft geen zeker antwoord. Hoorbaar maakt dat weinig uit: de laatste versie bestaat uit knippen uit het origineel.
+- **Kosten in Ungrounded (berekend uit de bestanden):** Area Zero 37 samples, ±1,4 MB; Battle! Area Zero 10 samples, ±0,7 MB; de noten zelf minder dan 2 KB. De allereerste versie met noten kostte ±10 KB aan eigen samples, maar klank en stem werden afgekeurd.
 
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.

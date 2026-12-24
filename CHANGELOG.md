@@ -8950,3 +8950,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Ja dit zijn beide werkbare motieven, ga hier maar mee spelen als in mijn eerdere verzoek" en "En doe daarnaast maar spelen met dingen waar je in de 9 noten een trucje gaat toepassen, bijv iets veranderen, wat motieven soms ook doen he".
 - Ronde 2 met het complete thema (negen noten) en het galopstukje: twaalf genres met het thema, zes met de galop, zes met allebei, en dertien trucjes (o.a. ondersteboven, achterstevoren, één noot anders, afgebroken, canon, drie snelheden). Luisterpagina: https://claude.ai/artifact/1fXMS4ZHhfDPjCx6SntKC7. Niet in de ROM.
 - Nieuw: `tools/grounded/motief_genres2.py`, `motief_data2.py`; `motief_opnemen.py` kent `MOTIEF=2`.
+
+### [v.0.0.1996] - Oordeel over ronde 2 van de motieven
+- Jordi: "Ja dit werkt eigenlijk allemaal. Die oude spelcomputer doet me aan SF2 denken, specifiek E Honda". Alleen documenten.

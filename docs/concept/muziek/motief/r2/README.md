@@ -1,7 +1,8 @@
 # Ronde 2: twee motieven (24 dec)
 
 Jordi: "Ja dit zijn beide werkbare motieven, ga hier maar mee spelen als in mijn eerdere verzoek" en "En doe daarnaast maar spelen met dingen waar je in de 9 noten een trucje gaat toepassen, bijv iets veranderen, wat motieven soms ook doen he".
-**Onderzoek, geen nummers:** niets staat in de ROM, niets is gekozen. Wacht op Jordi's oordeel.
+**Onderzoek, geen nummers:** niets staat in de ROM, er is nog niets aan een plek gekoppeld.
+**Oordeel Jordi (24 dec):** "Ja dit werkt eigenlijk allemaal. Die oude spelcomputer doet me aan SF2 denken, specifiek E Honda".
 
 - Luisterpagina: https://claude.ai/artifact/1fXMS4ZHhfDPjCx6SntKC7
 - Twee motieven, altijd compleet: het **thema** (negen noten: B E G B | A G E D E) en het **galopstukje** (8,0-12,0 s van v20). Wat verder zingt komt ook uit haar nummer (het vervolg van het thema); zelf verzonnen is alleen de begeleiding, plus een tweede stem op trombone in de samba en de versiering in "Versierd".

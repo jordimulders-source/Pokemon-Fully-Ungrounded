@@ -187,3 +187,6 @@ Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: 
 - **Besloten (Jordi):** "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Dansvloer D, zie `kaarten/disco/README.md`.
 - **Plek (Jordi, 22 dec): "Aan de Hoge pas"**, de terugweg van Woestijndorp (gym 3) naar Startstad.
 - **Voorlopig (Claude):** zijingang; wilde Pokémon rond lv 28-32 (ace gym 3 ±30, gym 4 ±36). De kaart van de Hoge pas moet nog gemaakt worden.
+
+## Nevado Pass (bergroute, startstad naar Sneeuwbergen)
+- **Jordi (24 dec, letterlijk):** "ok deze map gaan we uiteindelijk nog aanpassen, want ik wil de transitie van hooggebergte naar sneeuwgebergte maken, dus dat is het idee, het is een klim, maar wel de allervroegste sneeuwroute in pokemon historie (expres) dus wat minder high stakes dan in andere pokemon sneeuw routes, maar het avontuur begint hier nu wel echt, want nu moet je echt zwaar terrein door, je komt gekke pokemon voor het eerst tegen, sloshie, globsnail, regionale poliwag etc". De huidige kaart (`kaarten/proto5/`, `bergroute.py`) wordt dus later aangepast.

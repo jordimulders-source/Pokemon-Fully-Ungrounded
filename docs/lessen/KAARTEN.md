@@ -134,3 +134,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Surfen** kan alleen vanaf hoogte 3 (laagste niveau); water op een hoger vlak is dus decor. **Duiken tussen kaarten van ongelijke maat:** `MAP_SCRIPT_ON_DIVE_WARP` met `getplayerxy` en `setdivewarp` per strook (`dive=` in `sielo_regio.py`).
 - `testrom.py` en `bouwtest` geven ook "klaar" als `make` faalt: eerst de foutregels lezen, anders test je de oude ROM.
 - **Onderwatermist** (`FogHorizontal_Main`) telt licht op en was gemaakt voor donkere bodems; op een lichte zeebodem spoelt hij de textuur weg. Staat nu op (1, 15). Een kaart met weer dus altijd één keer in de emulator naast het beeld leggen.
+- **Een ander kaartdeel "alvast zien" (La Caltura, 24 dec):** de speler ziet maar 5 cellen omhoog en 4 omlaag; zet het lokkertje dus vlak op de rand boven of onder de klif en controleer met een uitsnede van 240×160 vanaf een cel waar je kunt staan (`SCH` in `lacaltura.py`).

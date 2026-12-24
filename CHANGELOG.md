@@ -8986,3 +8986,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2007] - La Caltura: mall, dungeon en evolutiestenen
 - Jordi: de markt wordt een outdoor mall met spulletjes, optionele dungeon op de bodem, bodem na gym 3 open, evolutiestenen te koop; miniaturen vervallen (`docs/concept/MAPPING.md`). Alleen documenten.
+
+### [v.0.0.2008] - La Caltura: eerste schets van de drie kaarten
+- Rand, midden en bodem als één kloof getekend en in drie overlappende kaarten geknipt (`docs/concept/kaarten/lacaltura/`, `tools/concept/kaarten/lacaltura.py`); alle drie passen binnen het tegelbudget. Nog niet in de ROM.
+- Jordi: evolutiestenen zijn te koop op de bodem (`docs/concept/MAPPING.md`).

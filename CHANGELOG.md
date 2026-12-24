@@ -9029,3 +9029,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2018] - Dadaïstisch team: zwart-wit front goed, prompts voor de andere drie
 - Front zwart-wit (piramidehoofd) omgezet naar 64×64 met 7 kleuren; nog niet in de ROM.
 - Prompts voor wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder), elk met een iets andere pose.
+
+### [v.0.0.2019] - Dadaïstisch team: alle vier de fronts af
+- Zwart-wit (piramide), wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder) op 64×64 (`docs/concept/sprites/dada_team/af/`); Jordi: "uitstekend". Nog niet in de ROM.
+- Prompt voor de eerste overworldsprite (zwart-wit) als proef.

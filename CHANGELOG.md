@@ -9011,3 +9011,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2013] - Concept: dadaïstisch team
 - Idee van Jordi vastgelegd in `VERHAAL.md` (nonsensteam, misschien aliens, misschien mannen in pakken, geïnspireerd door Angine de Poitrine) en `MUZIEK.md` (battle theme, eerst bladmuziek bestuderen). Naam en patroon open.
+
+### [v.0.0.2014] - Dadaïstisch team: gedrag en patroonstalen
+- Jordi: ongrijpbaar, show don't tell, ze doen dingen waarover je kunt theoriseren (`VERHAAL.md`).
+- Twee patroonstalen met cirkels (`docs/concept/sprites/dada_team/patronen_r1.png`), wacht op keuze.

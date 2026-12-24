@@ -17,7 +17,9 @@
 - **Dadaïstisch "evil" team (Jordi, 24 dec, letterlijk; naam open):** "ik wil een 'evil' team toevoegen bestaande uit aliens, geinspireerd door angine de poitrine"; "het hele idee is om een 'evil' team te maken dat dadaistisch is, je komt ze op plekken tegen, hun dialogen zijn nonsens, hun motieven onbekend, maar ze zijn er wel en ze maken andere evil teams boos, ze vechten tegen jou, ze lijken op aliens en het zou goed kunnen dat ze het zijn, ze praten met worden als blep en klunp waar geen kaas van te maken is, maar het zouden net zo goed mannen in pakken kunnen zijn, het lijken ook mannen in pakken"; "Het hele idee is het dadaisme dus, dat niet overal een duidelijk motief achter zit".
   - **Uiterlijk (Jordi):** "qua ontwerp wil ik ze wel een beetje erop laten lijken, maar niet volledig overnemen, de overdreven grote hoofden, kostuums en lange neuzen zou ik wel over willen nemen, alleen ff nadenken of we ook een stippen patroon pakken of juist iets anders, met een knipoog". Patroon open.
   - **Muziek (Jordi):** "Battle theme 1 of meerdere worden dan volledig geinspireerd door hun muziek", eerst bladmuziek bestuderen; zie `MUZIEK.md`.
-  - **Voorstellen Claude (24 dec, open):** patroon = strepen met één verdwaalde stip; het spel beantwoordt nooit of het aliens zijn.
+  - **Gedrag (Jordi, 24 dec):** "ja het is sowieso show dont tell, dus misschien dat we ze dingen laten doen waar je dan over kan theoriseren maar in principe is het de bedoeling dat ze ongrijpbaar zijn".
+  - **Patroon (Jordi, 24 dec):** "als patroon kunnen we ook cirkels doen die vanuit het midden steeds groter worden". Twee lezingen als staal in `sprites/dada_team/patronen_r1.png` (A ringen om elkaar heen, B stippen die naar buiten toe groter worden); wacht op Jordi welke hij bedoelt.
+  - **Voorstel Claude (24 dec, open):** strepen met één verdwaalde stip.
 
 ## Conclusie
 - Je lost niet magisch het hele conflict op, maar iets kleins binnen een veel groter, overkoepelend probleem (zoals True Detective seizoen 1).

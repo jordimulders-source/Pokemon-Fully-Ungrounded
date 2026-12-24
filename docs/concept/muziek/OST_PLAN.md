@@ -24,7 +24,8 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
 - **Jordi over de proefclips (23 dec):** "ik hoor 79 en 80 zelfs met piano niet, 78 wel". Dus: vier keer zo traag, en majeur + driekwartsmaat + versiering tegelijk, gaan te ver. In 78 bleven noten, ritme en tempo gelijk en wisselden alleen instrument en plek.
 - **Jordi over de nieuwe clips 82 (jungle) en 83 (dorpje):** "ja nu hoor ik ze overduidelijk". Werkt dus: zelfde noten en ritme, één verandering tegelijk (2x zo traag, óf andere akkoorden), bovenop een begeleiding die op tempo doorgaat. 78 (tweede stem) hoorde hij ook. Voorstel Claude voor drie sterktes: duidelijk (82/83), subtiel (78), hint (vijf noten). Plekken nog te kiezen.
 - **Jordi (24 dec):** "misschien iets too much zelfs" (na clips 82/83; niet duidelijk of dit over de clips of het plan met de plekken gaat) en over haar plek: "gezien het mamallpa design zou ze rond de rainbow mountain area moeten zitten, daar kom je meermaals in de buurt gedurende de game als het goed is".
-- **Voorgestelde plekken (Claude, Jordi kiest):**
+- **Suggesties van Jordi voor de plekken (24 dec, letterlijk):** "ik zat eraan te denken om een early game route te doen die in de buurt zit die een vrij vergelijkbaar ritme krijgt, een stadje waar het een beetje erin verweven zit en ook een dungeon in de buurt die het heeft. Ook zou ik denk ik Huacasa een eigen theme willen geven waar ook prima een verwijzing in kan, dit zijn een aantal suggesties". Welke route, welk stadje en welke dungeon is nog open.
+- **Eerder voorgestelde plekken (Claude, 23 dec; Jordi's suggesties hierboven gaan voor):**
 
 | Plek | Hoe je het hoort |
 |---|---|

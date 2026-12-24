@@ -22,6 +22,7 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
   D G B D; de kop van haar warme deel (`M_W`, D G B) is al dezelfde vorm. Zo past het in de toonsoort van elk nummer.
 - **Bijgesteld (23 dec, na v20):** de hymne in plaats van de roep; Jordi: "ik ben het eens met de hymne, maar is dat lang genoeg voor een goed leitmotif?". Voorstel Claude, nog te bevestigen: motief = twee maten (E G A B A, G A G E D; ritme lang kort kort lang kort), hint = de eerste vijf noten, hele hymne alleen op grote momenten. Op Jordi's vraag drie proefclips van verstoppen (78 tweede stem in een route, 79 vier keer zo traag in de bas, 80 versierd in een wals in majeur); verzonnen nummers, niet in de ROM.
 - **Jordi over de proefclips (23 dec):** "ik hoor 79 en 80 zelfs met piano niet, 78 wel". Dus: vier keer zo traag, en majeur + driekwartsmaat + versiering tegelijk, gaan te ver. In 78 bleven noten, ritme en tempo gelijk en wisselden alleen instrument en plek.
+- **Jordi over de nieuwe clips 82 (jungle) en 83 (dorpje):** "ja nu hoor ik ze overduidelijk". Werkt dus: zelfde noten en ritme, één verandering tegelijk (2x zo traag, óf andere akkoorden), bovenop een begeleiding die op tempo doorgaat. 78 (tweede stem) hoorde hij ook. Voorstel Claude voor drie sterktes: duidelijk (82/83), subtiel (78), hint (vijf noten). Plekken nog te kiezen.
 - **Voorgestelde plekken (Claude, Jordi kiest):**
 
 | Plek | Hoe je het hoort |

@@ -1,4 +1,4 @@
-"""Schets Nevado Pass, clip 105: begin van clip 90 tot 0:14, dan de geneurie van Jordi, dan het motief. Voorgangers: clips 90-92, zie git (Jordi, 24 dec: "het werkt allebei als basis vind ik"). Alleen fluidsynth, nog geen GBA-versie. Uitvoer in de map uit SCHETS_UIT."""
+"""Schets Nevado Pass, clips 109/110 (105 met marstrommel): begin van clip 90 tot 0:14, dan de geneurie van Jordi, dan het motief. Voorgangers: clips 90-92, zie git (Jordi, 24 dec: "het werkt allebei als basis vind ik"). Alleen fluidsynth, nog geen GBA-versie. Uitvoer in de map uit SCHETS_UIT."""
 import mido,subprocess,wave,re,numpy as np,os
 D=os.environ.get('SCHETS_UIT','/tmp/schets').rstrip('/')+'/';os.makedirs(D,exist_ok=True);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2';R=44100
 N=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
@@ -71,6 +71,12 @@ for i,a in enumerate(loop):
     for ev,sh,v in ((fl,0,80),(ho,-12,80),(st,-12,84)): ev.append((8+i*2/3,.62,p(a)+sh,v+i*2))
 for i in range(6): dr.append((8+i*D3,1,(43,43,45,45,47,38)[i],78+i*6))
 tb.append((8,2.4,p('A2'),90));tb.append((12,2.4,p('A2'),104))
+# marstrommel (route_studie.py: Hoenn-routes hebben 1-2,5 snareslagen per tel, 70% naast de tel; steden bijna geen). Eigen patroon.
+# per slag: (tel, derde van de tel, kracht); accenten op tel 2 en 4, zachte slagen ertussen, om de maat een roffeltje
+MARS=[[(0,0,84),(0,2,60),(1,0,112),(1,2,64),(2,0,80),(2,1,56),(2,2,64),(3,0,112),(3,2,70)],
+      [(0,0,84),(0,2,60),(1,0,112),(1,1,54),(1,2,64),(2,0,86),(3,0,72),(3,.5,52),(3,1,58),(3,1.5,62),(3,2,72),(3,2.5,82)]]
+def mars(t,i,deel):
+    for b,d,v in MARS[i%2]: dr.append((t+4*b+d*D3,.6,38,min(120,v+4*deel)))
 def maat(t,c,i,deel):
     k=[p(x) for x in AK[c].split()];r=p(WT[c]);r+=12 if r<28 else 0
     for b in range(4):
@@ -78,10 +84,10 @@ def maat(t,c,i,deel):
         bas.append((q,2.3,r if b!=3 else r+7,104 if b%2==0 else 90));bas.append((q+2*D3,1.1,r,84))
         for x,l,v in ((0,2.3,84 if b%2==0 else 72),(2*D3,1.1,62)):
             for j,n in enumerate(k): gt.append((q+x+j*.09,l,n+12,v))
-        for x,v in ((0,74),(D3,44),(2*D3,60)): dr.append((q+x,1,42,v))
+        for x,v in ((0,50),(2*D3,38)): dr.append((q+x,1,42,v))
         for j in range(3): ha.append((q+j*D3,1.2,k[j]+12,50))
-    for x in (0,8,8+2*D3): dr.append((t+x,1,36,106))
-    for x in (4,12): dr.append((t+x,1,38,94))
+    for x in (0,8): dr.append((t+x,1,36,100))
+    mars(t,i,deel)
     tb.append((t,3,r if r>=36 else r+12,98));tb.append((t+2*D3,1.2,r if r>=36 else r+12,72))
     for n in k: st.append((t,15.7,n+12,54 if deel==0 else 64))
     if i in (3,7):
@@ -104,7 +110,7 @@ def maten(z):
     return [' '.join(x) for x in uit]
 for i,z in enumerate(Z):
     for j,m in enumerate(maten(z)):
-        n=2*i+j;t=144+16*n;kop=i in KOPER;maat(t,CJ[n],3 if n in(7,15) else 0,int(i>=4 or kop))
+        n=2*i+j;t=144+16*n;kop=i in KOPER;maat(t,CJ[n],3 if n in(7,15) else n%2,int(i>=4 or kop))
         lz(ho,t,m,92 if kop else 104,.94);lz(fl,t,m,84,.94,12)
         if kop: lz(tr,t,m,102+KOPER[i],.92);lz(br,t,m,90+KOPER[i],.92)
 for i in range(8):
@@ -124,4 +130,10 @@ def maakt(nr,naam,TP):
     schuur(s,naam);a=s.geluid();n=int((sec(e+7)+1)*R);a=np.vstack([a,np.zeros((n,2))])[:n].copy();a[-R:]*=np.linspace(1,0,R)[:,None];a=a/abs(a).max()*.88
     w=wave.open(f'{D}{nr}_{naam}.wav','wb');w.setparams((2,2,R,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes());w.close()
     print(nr,'aanloop 2',round(sec(128),1),'zinnen',[round(sec(144+32*i),1) for i in range(8)],'motief',round(sec(400),1),'haar noten',round(sec(496),1),'slot',round(sec(e),1),'lengte',round(n/R,1))
-maakt(105,'clip90_dan_jouw_stuk_dan_motief',[(0,138),(136,135),(140,130),(144,126)])
+dv=next(q for q in s.t if q['n']=='drum');pv=next(q for q in s.t if q['n']=='pauk')
+TP=[(0,138),(136,135),(140,130),(144,126)]
+dv['v']=112;maakt(109,'marstrommel',TP)
+dv['v']=127;pv['v']=112
+for q in s.t:
+    if q['n'] in ('gt','str','harp','bas'): q['v']=int(q['v']*.9)
+maakt(110,'marstrommel_voorop',TP)

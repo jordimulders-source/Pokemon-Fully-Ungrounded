@@ -1,4 +1,4 @@
-"""Schets Nevado Pass, clip 96: de melodie die Jordi neuriede bij clip 90 (24 dec), met bas, percussie en koper vanaf zin 6. Uitvoer in SCHETS_UIT."""
+"""Schets Nevado Pass, clip 99: de tweede geneurie van Jordi (24 dec) met bas, percussie en koper in zin 4, 7 en 8. Uitvoer in SCHETS_UIT."""
 import mido,subprocess,wave,re,numpy as np,os
 D=os.environ.get('SCHETS_UIT','/tmp/schets').rstrip('/')+'/';os.makedirs(D,exist_ok=True);SF='/usr/share/sounds/sf2/FluidR3_GM.sf2';R=44100
 N=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
@@ -40,10 +40,10 @@ def schuur(s,naam):
     print(naam,'schurend:',sorted(z,key=lambda q:q[2]))
 
 AK['A']='E3 A3 C#4';WT['A']='A1';AK['F#m']='F#3 A3 C#4';WT['F#m']='F#1'
-Z=['D4:2 F#4:1 D4:1 E4:2 C#4:1.4 r:.6','F#4:1 A4:1 C5:1 A4:1 F#4:2 C#4:1.4 r:.6','E4:2 A4:1 F#4:1 E4:2 C#4:1.4 r:.6','B3:1 E4:.5 B3:.5 G4:1.5 F#4:.5 r:.5 E4:.5 G4:.5 E4:.5 B4:1.5 r:.5',
-   'D4:2 F#4:1 D4:1 E4:2 C#4:1.4 r:.6','B3:.5 D4:.5 F#4:.5 D4:.5 B4:1 C#5:.5 F#4:2 D4:1.5 r:1','D4:.5 E4:.5 G4:.5 E4:.5 B4:1.5 G4:2 E4:1.5 r:1','E4:.5 E4:.5 G4:.5 E4:.5 B4:1 D5:1 C5:2 E5:2']
-CH='D A D F#m A A Em G D A Bm D Em C G C'.split()
-s=T(128)
+Z=['A3:.5 A3:.5 D4:1 F#4:1 D4:1 E4:2 C#4:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 G4:1 E4:2 D4:1.4 r:.6','A3:.5 B3:.5 D4:.5 B3:.5 F#4:1 A4:1 A4:2 F#4:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 E5:1 E5:2 D5:1.4 r:.6',
+   'C#4:.5 C#4:.5 E4:1 G4:1 E4:1 D4:2 A3:1.4 r:.6','E4:.5 E4:.5 G4:1 B4:1 G4:1 E4:2 D4:1.4 r:.6','A3:.5 C#4:.5 E4:1 A4:1 C#5:1 C#5:2 A4:1.4 r:.6','E4:1 G4:1 B4:1 E5:1 E5:2 D5:2']
+CH='D A Em G D Bm Em C A D Em G A F#m Em C'.split();KOPER={3:0,6:4,7:8}   # zin met trompet: extra kracht
+s=T(127)
 ho=s.spoor('mel',60,112,72);fl=s.spoor('mel2',73,84,58);tr=s.spoor('mel3',56,112,60);br=s.spoor('mel4',61,84,76)
 gt=s.spoor('gt',25,82,40);bas=s.spoor('bas',33,110);st=s.spoor('str',48,66);tb=s.spoor('pauk',47,98);dr=s.spoor('drum',0,96,drum=True)
 def zin(ev,t,z,v,sh=0,leg=.94):
@@ -57,12 +57,12 @@ for i,a in enumerate('A3 B3 C#4 D4 E4 F#4 G4 A4 B4 C#5 D5 E5'.split()):
 for i in range(8): dr.append((8+i,1,(43,43,45,45,47,47,38,38)[i],74+i*5))
 tb+=[(8,2.4,p('A2'),88),(12,2.4,p('A2'),102)]
 for i,z in enumerate(Z):
-    t=16+32*i;kop=i>=5
+    t=16+32*i;kop=i in KOPER
     assert zin([],0,z,1)==32,(i,zin([],0,z,1))
     zin(ho,t,z,100 if not kop else 92);zin(fl,t,z,88,12)
-    if kop: zin(tr,t,z,104+4*(i-5));zin(br,t,z,92+4*(i-5))
+    if kop: zin(tr,t,z,104+KOPER[i]);zin(br,t,z,92+KOPER[i])
 for i,c in enumerate(CH):
-    t=16+16*i;k=[p(x) for x in AK[c].split()];r=p(WT[c]);r+=12 if r<28 else 0;f=i//4;kop=i>=10
+    t=16+16*i;k=[p(x) for x in AK[c].split()];r=p(WT[c]);r+=12 if r<28 else 0;f=i//4;kop=i//2 in KOPER
     for x,l in ((0,3),(3,3),(6,2),(8,3),(11,3),(14,2)):
         for j,n in enumerate(k): gt.append((t+x+j*.1,l*.9,n+12,84 if x in(0,8) else 70))
         bas.append((t+x,l*.85,r+7 if x==6 else r,102 if x in(0,8) else 88))
@@ -71,11 +71,11 @@ for i,c in enumerate(CH):
     for x in (0,6,8,11): dr.append((t+x,1,36,104 if x in(0,8) else 88))
     for x in (4,12): dr.append((t+x,1,38,92))
     if kop: tb+=[(t,3,r+12 if r<36 else r,92),(t+8,3,r+12 if r<36 else r,80)]
-    if i in(3,7,9,15):
+    if i in(5,7,11,15):
         for x,n in ((12,47),(13,47),(14,45),(15,43)): dr.append((t+x,1,n,90))
-for t in (16,16+32*4,16+32*5,16+32*7): dr.append((t,5,49,96))
-dr.append((272,5,49,90));schuur(s,'96')
+for t in (16,16+32*3,16+32*4,16+32*6,16+32*7): dr.append((t,5,49,96))
+dr.append((272,5,49,90));schuur(s,'99')
 a=s.geluid();n=int((272*15/s.b+1.6)*R);a=np.vstack([a,np.zeros((n,2))])[:n].copy();a[-R:]*=np.linspace(1,0,R)[:,None];a=a/abs(a).max()*.88
-w=wave.open(D+'96_jouw_melodie_met_koper.wav','wb');w.setparams((2,2,R,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes());w.close()
+w=wave.open(D+'99_neurie2_met_band.wav','wb');w.setparams((2,2,R,0,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes());w.close()
 M=('mel','mel2','mel3','mel4');db=lambda q:round(20*np.log10(np.sqrt((q**2).mean())+1e-9),1);u=15/s.b
 print([round((16+32*i)*u,1) for i in range(8)],'lengte',round(n/R,1),'melodie',db(s.geluid(alleen=M)),'rest',db(s.geluid(zonder=M)));[os.remove(D+x) for x in('x.mid','x.wav')]

@@ -8930,3 +8930,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1990] - La Caltura: geen gym
 - Jordi: "Geen gym in de stad"; de Ice-gym blijft in Helado Heights (`docs/concept/MAPPING.md`). Alleen documenten.
+
+### [v.0.0.1991] - La Caltura: mall, dungeon en evolutiestenen
+- Jordi: de markt wordt een outdoor mall met spulletjes, optionele dungeon op de bodem, bodem na gym 3 open, evolutiestenen te koop; miniaturen vervallen (`docs/concept/MAPPING.md`). Alleen documenten.

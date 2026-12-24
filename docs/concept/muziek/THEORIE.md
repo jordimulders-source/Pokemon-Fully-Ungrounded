@@ -30,6 +30,14 @@ Doel (Jordi): "ik wil alles volledig begrijpen voordat we weloverwogen keuzes ga
 - Mariachi (maat 60-66): melodie in tertsen en triolen, akkoorden rond F-groot; de bas houdt het ritme van het thema (0 3 5 6 8 10). Les: genre mag wisselen zolang een laag gelijk blijft.
 - **Verwijzen naar een nummer (Jordi):** "puur vigilante noemen [is] niet voldoende voor de techniek". Vraag dus welk onderdeel hij bedoelt: wat blijft, wat verandert, waar valt het ritme, komt het thuis, welk moment.
 
+## Battle! Giratina en Driftveil City (24 dec, bladmuziek van Jordi)
+Bron: pianobewerkingen van fans (bij Giratina ook een MIDI), dus geen uitspraak over instrumenten. Jordi over Giratina: "mogelijk mn favoriete pokemon nummer"; over Driftveil: "vrij ironisch, waarom is die zo whimsical".
+- **Giratina, bladmuziek tegen MIDI:** dezelfde noten; alleen wordt het 6/4-stuk bij de tweede ronde niet herhaald. Beide van dezelfde bewerker, dus geen onafhankelijke controle van het origineel.
+- **Een ritme draagt alles:** aanslagen op achtste 0 3 6 9 12 14 van de 16 (3+3+3+3+2+2 over twee maten). Zit in het intromotief (maat 3), de bas (21) en het thema (25). In maat 55 komt het intromotief terug, een zestiende verschoven.
+- **Loopje (maat 21):** C Eb E Eb C E C#: kleine en grote terts en de halve toon boven thuis door elkaar. Thema in kwinten en kwarten, zonder terts.
+- **Schuiven:** loopje van C naar D naar Eb en terug (maat 63-71), daarna 6/4 met alles samen op dezelfde aanslagen (75).
+- **Driftveil:** Es mineur, 140 bpm. Luchtig door korte noten, stiltes (twee tikken, dan rust), chromatische tussennoot in het loopje (Bb A Ab) en vijf mineurakkoorden die telkens een halve toon zakken (Ebm Dm Dbm Cm Bm, maat 22). Mineur is dus niet vanzelf droevig.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

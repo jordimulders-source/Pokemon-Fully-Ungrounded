@@ -8959,3 +8959,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1998] - Gelijkenis met E. Honda is geen probleem
 - Jordi: "Nee vond het vooral grappig. Dat stuk wordt bij e Honda dominanter als het theme versnelt, dus daarom ken ik die". Alleen documenten.
+
+### [v.0.0.1999] - Giratina en Driftveil ontleed
+- Op bladmuziek en MIDI van Jordi; bevindingen in `docs/concept/muziek/THEORIE.md`. Alleen documenten.

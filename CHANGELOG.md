@@ -9015,3 +9015,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2014] - Dadaïstisch team: gedrag en patroonstalen
 - Jordi: ongrijpbaar, show don't tell, ze doen dingen waarover je kunt theoriseren (`VERHAAL.md`).
 - Twee patroonstalen met cirkels (`docs/concept/sprites/dada_team/patronen_r1.png`), wacht op keuze.
+
+### [v.0.0.2015] - Dadaïstisch team: patroon gekozen
+- Jordi kiest A: ringen om elkaar heen vanuit het midden (`docs/concept/sprites/dada_team/patronen_r1.png`).

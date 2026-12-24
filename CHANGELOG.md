@@ -9046,3 +9046,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2023] - Dadaïstisch team: backsprite voor zwart-wit gepland
 - Jordi wil straks een backsprite van de driehoekman voor een mogelijk dubbelgevecht (`sprites/dada_team/SPEC.md`).
+
+### [v.0.0.2024] - Dadaïstisch team: ogen twee aan twee scheef, overworld r2
+- Fronts van blauw-roze en wit-zwart hebben nu het linkeroog lager, zwart-wit en rood-geel het rechteroog (Jordi: "2 van de 4").
+- Overworld zwart-wit r2 omgezet: 21 pixels hoog, met volume en een leesbare ring; ook een versie met het oog 1 pixel lager.

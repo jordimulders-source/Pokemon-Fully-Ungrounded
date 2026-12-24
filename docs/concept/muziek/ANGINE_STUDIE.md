@@ -5,15 +5,20 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 ## Bronnen en hoe zeker ze zijn
 - **Bladmuziek via Jordi (24 dec, "alle sheet music die ik kan vinden"):** Sarniezz (22 bladen, maat 1-183, compleet), Fabienk (11 bladen, compleet, volgens de maker een "attempted transcription"), Mata Zyklek (4 bladen tabulatuur voor een gewone gitaar met twee verstemde snaren; geen bas en drums). Alles van fans, gelezen van schermafbeeldingen.
 - **Artikel van michaelquoc.com (8 apr 2026), geplakt door Jordi.** Het noemt zichzelf een synthese van meerdere modellen; citaten en cijfers zijn hier niet nagezocht. Hieronder staat per punt of de bladmuziek het bevestigt.
+- **Tweede artikel over Fabienk, geplakt door Jordi (24 dec; lijkt van MusicRadar):** met een interview en de apparatuur. Klopt op de nagekeken punten met de bladmuziek.
 - **Nog niet beluisterd of gemeten:** geen opnames. Klank, echte toonhoogte van de kwarttonen en timing zijn dus open.
 
 ## 1. Maatsoort: de lus blijft, de telling verandert
 - **Sarniezz, een lus van 24 achtsten:** eerst geteld als 2 maten van 12/8 (maat 1-48), vanaf maat 49 als 3 maten van 4/4. Vanaf maat 73 speelt de bas weer bijna dezelfde rij van 24 noten als in het 12/8-deel (alleen rond noot 11-14 kleine verschillen), met de maatstrepen en drumaccenten ergens anders. Zelfde riff, ander gevoel. Het artikel zegt hetzelfde met 48 achtsten (4 x 12 = 6 x 8).
-- **Fabienk, 7/8 in zinnen van 4 maten (28 achtsten):** vanaf maat 35 komt er een melodie in 2/4 overheen, 7 maten lang, ook 28 achtsten. De bas speelt intussen gewoon zijn 7/8-riff vier keer door. Twee maatsoorten tegelijk die precies samen uitkomen.
+- **Fabienk, 7/8 in zinnen van 4 maten (28 achtsten):** vanaf maat 35 komt er een melodie in 2/4 overheen, 7 maten lang, ook 28 achtsten. De bas speelt intussen gewoon zijn 7/8-riff vier keer door. Twee maatsoorten tegelijk die precies samen uitkomen. Het tweede artikel telt dezelfde 14 tellen als 3 maten van 4/4 plus een van 2/4, met een bekkenslag op elk begin; de melodie loopt met de drums mee, niet met de bas. Ook het tweede deel (vanaf maat 60) houdt die 14 tellen, zonder 7/8 eronder.
 - **Fabienk, verschuiven door te knippen:** een losse maat van 5/8 (7 min 2) laat alles twee achtsten eerder beginnen; de riff begint dan midden in de oude maat. De bewerker schrijft er zelf "shift" bij. Later een losse 2/8 om terug te komen.
-- **Mata Zyklek, 5/4 van begin tot eind in de tabulatuur** (188 bpm). De tijden erboven kloppen daarmee: A1 t/m D1 zijn elk 80 tellen = 25,5 s. **Dit botst met het artikel (lus van 14 tellen).** Een van de analisten in het artikel telt 10/4, dat is twee maten van 5/4 en past wel. De 14 niet overnemen zonder de opname.
+- **Mata Zyklek, 5/4 van begin tot eind in de tabulatuur** (188 bpm). De tijden erboven kloppen daarmee: A1 t/m D1 zijn elk 80 tellen = 25,5 s. **Dit botst met het eerste artikel (lus van 14 tellen).** Waarschijnlijk is Fabienk verwisseld met Mata Zyklek: de 14 tellen (3 x 4 + 2) passen precies op Fabienk. Een van de analisten in het artikel telt 10/4, dat is twee maten van 5/4 en past wel. De 14 dus niet bij Mata Zyklek gebruiken.
+
+- **Tellen van 7/8:** 1-2, 1-2, 1-2-3 (tweede artikel).
+- **De eerste noot staat naast de tel** (Fabienk begint met een opmaat na een korte rust): je weet niet waar de 1 zit tot de drums invallen.
 
 ## 2. Ritme
+- Fabienk: de drums slaan eerst precies het ritme van de riff mee, pas daarna komt een eigen 7/8-beat.
 - De drums houden een herkenbare beat (hihat gelijkmatig, kick en snare op vaste plekken); de rare telling zit in de lengte van de riff. Daarom kun je blijven knikken.
 - Breuken worden aangekondigd met samen gespeelde klappen of een roffel, daarna landt iedereen op de eerste tel.
 - Sarniezz maat 49-72: bas en drums spelen alleen losse gezamenlijke stoten, de gitaar loopt alleen door. Daarna komt de volle groove terug.
@@ -30,11 +35,19 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - **Niet overal:** het laatste deel van Sarniezz (maat 138-183) heeft in de bladmuziek geen kwarttonen meer. Kwarttonen zijn een kleur per deel, geen verplichting.
 - **Herhaling went het oor:** dezelfde kwarttoon op dezelfde plek in elke ronde.
 
+- **Bedoeling volgens Khn (interview in het tweede artikel):** begonnen vanuit een Arabische kleur, daarna bewust weg van het clichébeeld; chromatische loopjes worden twee keer zo lang en bouwen zo meer spanning op.
+- **Harmonie zit in de bas, niet in akkoorden:** het tweede deel van Fabienk draait rond E, met uitstapjes naar G en kort A aan het eind van elke ronde (in de bladmuziek terug te zien).
+
 ## 5. Opbouw: stapelen in plaats van couplet en refrein
 - Riff alleen, dan drums erbij, dan de tweede partij, dan een melodie erop, dan een breuk. Sarniezz: bas en drums 9-16, gitaar erbij 17, solo erop 33, breuk 49.
 - **Fabienk begint halverwege opnieuw:** stilte (maat 59), dan kick met een nieuwe basriff in 2/4, en per herhaling één laag erbij (snare en gitaar, tweede gitaar, melodie met hihat, tweestemmig) tot iedereen aan het slot de melodie in octaven speelt.
 - Sarniezz: drumsolo zonder de rest (133-137), dan het slotdeel met een nieuwe riff van 3 maten.
 - Volgens het artikel komt dit door hun loopstation: je kunt alleen een laag toevoegen of weghalen.
+
+- De geroepen zin in Fabienk is een vast meezingmoment; de bladmuziek zet hem in het tweede deel, waar bijna alles stil is.
+
+## 6. Klank (tweede artikel, niet zelf gemeten)
+- Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
 - Een riff van 24 achtsten die eerst als 12/8 en daarna als 4/4 klinkt, past goed bij een lus op de GBA: de noten blijven, alleen de drums veranderen.

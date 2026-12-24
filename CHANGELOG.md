@@ -9070,3 +9070,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2030] - Studie: hoe de muziek van Angine de Poitrine in elkaar zit
 - Drie nummers ontleed uit bladmuziek van Jordi (Sarniezz, Fabienk, Mata Zyklek) en vergeleken met een artikel: maatsoort, ritme, riffs, kwarttonen en opbouw (`docs/concept/muziek/ANGINE_STUDIE.md`). Alleen lessen, geen bladmuziek in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2031] - Studie Angine de Poitrine aangevuld
+- Tweede artikel (over Fabienk) verwerkt: de lus van 14 tellen hoort bij Fabienk, niet bij Mata Zyklek; verder harmonie in de bas, klank en apparatuur (`docs/concept/muziek/ANGINE_STUDIE.md`).

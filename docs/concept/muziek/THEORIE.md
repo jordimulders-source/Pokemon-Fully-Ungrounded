@@ -45,7 +45,7 @@ Bron: bigbandbewerking van een fan, pagina 3-8 en 10-12 (1, 2 en 9 en het slagwe
 - **De stap F-Gb** (halve toon) zit in alles: loopje, melodie (F Gb F) en bovenste noot van de akkoorden.
 - **Akkoorden:** alleen grote septiemakkoorden die in hun geheel schuiven: Gb G Gb, Gb E C. Zelfde truc als de zakkende mineurakkoorden in Driftveil, maar zwevend.
 - **Lege maten:** het loopje speelt vaak een maat en zwijgt een maat.
-- **Vergeleken met de Ungrounded-versie (Jordi: "Die kost heel veel mbs"):** dezelfde toonsoort, 120 bpm, en het loopje is noot voor noot gelijk. De melodie loopt hetzelfde op drie noten na (maat 28, 30, 32: Ungrounded B, B, F#; bladmuziek Bb, Bb, F); de opname geeft geen zeker antwoord. Hoorbaar maakt dat weinig uit: de laatste versie bestaat uit knippen uit het origineel.
+- **Vergeleken met de Ungrounded-versie (Jordi: "Die kost heel veel mbs"):** dezelfde toonsoort, 120 bpm, en het loopje is noot voor noot gelijk. De melodie loopt grotendeels gelijk; verschillen: maat 27 mist in Ungrounded Eb en Ab, en maat 28, 30 en 32 hebben daar B, B, F# waar de bladmuziek Bb, Bb, F heeft; de opname geeft geen zeker antwoord. Hoorbaar maakt dat weinig uit: de laatste versie bestaat uit knippen uit het origineel.
 - **Kosten in Ungrounded (berekend uit de bestanden):** Area Zero 37 samples, ±1,4 MB; Battle! Area Zero 10 samples, ±0,7 MB; de noten zelf minder dan 2 KB. De allereerste versie met noten kostte ±10 KB aan eigen samples, maar klank en stem werden afgekeurd.
 
 ## Werkt goed in de uitleg

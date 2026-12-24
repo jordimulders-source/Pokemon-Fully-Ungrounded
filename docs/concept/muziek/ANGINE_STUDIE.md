@@ -6,6 +6,7 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - **Bladmuziek via Jordi (24 dec, "alle sheet music die ik kan vinden"):** Sarniezz (22 bladen, maat 1-183, compleet), Fabienk (11 bladen, compleet, volgens de maker een "attempted transcription"), Mata Zyklek (4 bladen tabulatuur voor een gewone gitaar met twee verstemde snaren; geen bas en drums). Alles van fans, gelezen van schermafbeeldingen.
 - **Artikel van michaelquoc.com (8 apr 2026), geplakt door Jordi.** Het noemt zichzelf een synthese van meerdere modellen; citaten en cijfers zijn hier niet nagezocht. Hieronder staat per punt of de bladmuziek het bevestigt.
 - **Tweede artikel over Fabienk, geplakt door Jordi (24 dec; lijkt van MusicRadar):** met een interview en de apparatuur. Klopt op de nagekeken punten met de bladmuziek.
+- **Nog twee artikelen, geplakt door Jordi (24 dec):** MuseScore (24 mrt 2026, over Sarniezz) en guitar.com (interview met Khn uit Guitar World).
 - **Nog niet beluisterd of gemeten:** geen opnames. Klank, echte toonhoogte van de kwarttonen en timing zijn dus open.
 
 ## 1. Maatsoort: de lus blijft, de telling verandert
@@ -32,6 +33,7 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 ## 4. Kwarttonen
 - **Als trapjes, niet als sprongen:** ze staan vooral tussen twee gewone buurnoten, zodat een stap van een halve toon in tweeën wordt geknipt. Bevestigd in Sarniezz en Fabienk; ook de kern van het artikel (een losse sprong klinkt als vals, een rijtje kleine stapjes als bedoeld).
 - **Horizontaal, niet verticaal:** de samenklank is meestal gewoon. Sarniezz maat 127-132: open akkoorden (grondtoon, kwint, octaaf) die in hun geheel een kwarttoon opschuiven.
+- **Tweede stem:** in Sarniezz maat 100-104 lopen de gitaren samen op, vooral in tertsen en kwarten. MuseScore (David Bennett) zegt hetzelfde: gewone samenklanken, soms op een grondtoon die een kwarttoon verschoven is.
 - **Niet overal:** het laatste deel van Sarniezz (maat 138-183) heeft in de bladmuziek geen kwarttonen meer. Kwarttonen zijn een kleur per deel, geen verplichting.
 - **Herhaling went het oor:** dezelfde kwarttoon op dezelfde plek in elke ronde.
 
@@ -40,13 +42,18 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 
 ## 5. Opbouw: stapelen in plaats van couplet en refrein
 - Riff alleen, dan drums erbij, dan de tweede partij, dan een melodie erop, dan een breuk. Sarniezz: bas en drums 9-16, gitaar erbij 17, solo erop 33, breuk 49.
+- **Lussen leegmaken voor een nieuw idee** (MuseScore): in Sarniezz valt de tweede gitaar weg in maat 49-71 en stopt alles behalve de drums in 133-137; in Fabienk is maat 59 de lege plek. Wegvallen is dus net zo belangrijk als stapelen.
 - **Fabienk begint halverwege opnieuw:** stilte (maat 59), dan kick met een nieuwe basriff in 2/4, en per herhaling één laag erbij (snare en gitaar, tweede gitaar, melodie met hihat, tweestemmig) tot iedereen aan het slot de melodie in octaven speelt.
 - Sarniezz: drumsolo zonder de rest (133-137), dan het slotdeel met een nieuwe riff van 3 maten.
 - Volgens het artikel komt dit door hun loopstation: je kunt alleen een laag toevoegen of weghalen.
 
 - De geroepen zin in Fabienk is een vast meezingmoment; de bladmuziek zet hem in het tweede deel, waar bijna alles stil is.
 
-## 6. Klank (tweede artikel, niet zelf gemeten)
+## 6. Hoe Khn denkt (guitar.com)
+- Hij denkt altijd in toonladders en intervallen, maar als kaart en kompas, niet als regels: je mag dwalen en achteraf benoemen wat er gebeurde. Het klinkt vreemd, maar is niet willekeurig.
+- Dat past bij hoe Jordi de dada-groep beschrijft en bij de maatstaf voor hun scènes: iets heel precies, met volle ernst, zonder uitleg.
+
+## 7. Klank (tweede artikel, niet zelf gemeten)
 - Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)

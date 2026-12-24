@@ -9073,3 +9073,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2031] - Studie Angine de Poitrine aangevuld
 - Tweede artikel (over Fabienk) verwerkt: de lus van 14 tellen hoort bij Fabienk, niet bij Mata Zyklek; verder harmonie in de bas, klank en apparatuur (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2032] - Studie Angine de Poitrine: twee artikelen erbij
+- MuseScore (Sarniezz) en guitar.com (interview Khn) naast de bladmuziek gelegd: tweede stem, lussen leegmaken en hoe Khn over theorie denkt (`docs/concept/muziek/ANGINE_STUDIE.md`).

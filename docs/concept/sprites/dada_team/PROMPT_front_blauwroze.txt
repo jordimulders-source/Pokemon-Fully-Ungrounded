@@ -1,0 +1,20 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times: a grown man in a homemade costume. Draw a completely NEW trainer in exactly the same drawing style: a member of a strange, silent, dadaist group. The result must look as if the same Game Freak artist drew it for the same game.
+
+CHARACTER: nobody can tell whether this is an alien or a man in a homemade suit. It could truly be either. It performs an absurd little ritual with total concentration and complete seriousness, as if it is the most important thing in the world. It is never explained. It is strange and funny because it is so solemn, not because it is silly or scary.
+
+SILHOUETTE: an enormous geometric head on a thin, slightly saggy human body. The head is about 24 pixels tall and clearly wider than the shoulders. A very long nose sticks out of it. If you saw only the black silhouette, you would remember it forever.
+
+DESIGN:
+1. HEAD: one oversized perfectly round SPHERE, like a ball mask made by hand from papier-mâché. The surface is slightly uneven, so it looks handmade. Plain pink with a light pink highlight and two darker pink shades in curved areas, so you see the volume. No pattern on the head, no hair, no ears.
+2. NOSE: very long, thin and solid blue, about 14 pixels long, starting in the middle of the head and pointing to the left, with the tip curling upward.
+3. EYES: two small, perfectly round dark blue holes, not at exactly the same height. No pupils, no eyebrows, no mouth.
+4. SUIT: one loose full-body suit that covers everything, including hands and feet. It sags a little at the knees and elbows, with a few folds, so there could be a man inside.
+5. PATTERN, the most important part: CONCENTRIC RINGS, like ripples in water. The exact center is one blue dot in the middle of the torso. Around it, blue and pink rings grow larger and larger outward, each ring about 3 pixels thick. The same rings continue over the arms and the legs as larger and larger arcs, as if one giant target were printed on the whole figure. The rings bend slightly along the folds of the suit.
+6. HANDS: plain blue mittens without fingers. FEET: plain blue, long, soft and flat.
+7. POSE: one gigantic, silent step to the left on the tips of the toes, the front leg stretched far forward. The upper body leans far back. Both arms are stretched stiffly backward behind the body, like two wings. The arms, the legs and the nose do not cover the center of the rings on the torso.
+
+COLORS: strictly blue and pink, with darker and lighter shades of these two colors for shading, and black for the outline on the shadow side.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 50 to 60 pixels tall and fits completely inside the square. Every line is at least one full pixel thick and follows the pixel grid. At most 15 flat colors in total. Light from the upper left. Thin outline, black on the shadow side. No gradients, no anti-aliasing. Three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain light green background, no ground, no shadow, no text.
+
+AVOID: polka dots, stripes, a spiral, a separate small target on the chest, a pattern on the head, a round human head, a human face, a mouth, a clown, a jester, a robot, a classic grey alien, antennae, a spacesuit, a cape, a hat, a musical instrument, a weapon, a Poké Ball, any animal or Pokémon, a copy of the hair or costume in the attachment, finer pixels than in the attachment, modern HD pixel art.

@@ -9025,3 +9025,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2017] - Dadaïstisch team: vier kleuren en eerste prompt
 - Vier verschillende: zwart-wit, wit-zwart, blauw-roze en rood-geel, met geometrische hoofden (`docs/concept/sprites/dada_team/SPEC.md`).
 - Gemini-prompt r1 voor de zwart-witte als proef voor het ringenpatroon.
+
+### [v.0.0.2018] - Dadaïstisch team: zwart-wit front goed, prompts voor de andere drie
+- Front zwart-wit (piramidehoofd) omgezet naar 64×64 met 7 kleuren; nog niet in de ROM.
+- Prompts voor wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder), elk met een iets andere pose.

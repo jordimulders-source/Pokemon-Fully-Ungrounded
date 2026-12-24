@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Mamallpa: spelen met twee motieven</title>
+<meta name="claude:search" content="Luisterpagina met twee muzikale motieven van Mamallpa, een melodie van negen noten en een galopritme, in 24 genres plus dertien variaties waarin iets aan de melodie verandert. Per proefje een afspeelknop, een pianorol waarin beide motieven een eigen kleur hebben, en knoppen ja, misschien en nee met een notitieveld; het oordeel is te kopiëren. Diepgroen, oker en terracotta. Ook: leitmotif-onderzoek, muziekproeven.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#122b2a);--ink:light-dark(#23211f,#f4f2e0);--zacht:light-dark(#5a524b,#b9c9bf);--rol:light-dark(#e3efe9,#1c4442);--noot:light-dark(#86b3a3,#467a6d);--motief:light-dark(#b8432f,#f0c257);--galop:light-dark(#1f7a8c,#6fd0e0);--lijn:light-dark(#d5cdb8,#2f5a56);--kop:#1c4442;--oker:#ccaa5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grandstander,Karla,sans-serif;line-height:1.05;margin:0}
+.b{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+header{background:var(--kop);color:#f4f2e0;overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:24px}
+header h1{font-size:clamp(34px,6.4vw,52px)}
+.tx{padding-block:clamp(28px,5vw,56px)}.tx p{max-width:46ch}
+header img{width:100%;max-width:400px;image-rendering:pixelated;display:block;justify-self:end;margin-bottom:-2px}
+button{font:600 16px Karla,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--lijn);background:none;color:inherit;padding:0 16px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--motief);outline-offset:2px}
+.org{background:var(--oker);border-color:var(--oker);color:#23211f}
+h2{font-size:30px;padding-top:44px}
+article{padding:20px 0 24px;border-bottom:1px solid var(--lijn)}
+.kop{display:flex;align-items:center;gap:14px}
+.kop h3{font-size:22px;flex:1}.kop span{color:var(--zacht);font-size:15px;white-space:nowrap}
+.sp{width:52px;height:52px;border-radius:50%;padding:0;flex:none;background:var(--motief);border:0;display:grid;place-items:center}
+.sp svg{width:22px;fill:var(--bg)}
+article p{margin:10px 0;max-width:70ch}
+.rol{display:block;width:100%;height:96px;background:var(--rol);border-radius:8px;cursor:pointer}
+.keus{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keus button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{font:16px Karla,sans-serif;flex:1 1 220px;min-height:44px;height:44px;padding:9px 12px;border-radius:12px;border:2px solid var(--lijn);background:none;color:inherit;resize:vertical}
+.leg{margin:24px 0 0}.leg span{white-space:nowrap;margin-right:12px}.leg b{display:inline-block;width:22px;height:8px;border-radius:3px;margin:0 4px 2px 0}.k1{background:var(--motief)}.k2{background:var(--galop)}.k0{background:var(--noot)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}nav a{color:inherit;padding:10px 0;text-underline-offset:4px}
+footer{background:var(--kop);color:#f4f2e0;margin-top:48px;padding-block:32px}
+footer pre{white-space:pre-wrap;user-select:all;font:15px/1.5 Karla,sans-serif;margin:16px 0 0}
+@media(max-width:560px){header .in{grid-template-columns:1fr;gap:0}.tx{padding-bottom:0}header img{max-width:230px}}
+</style></head><body>
+<header class="b"><div class="in"><div class="tx"><h1>Spelen met twee motieven</h1>
+<p>Haar thema van negen noten en het galopstukje van 0:08, in 24 genres. Daarna dertien trucjes waarin er iets aan de negen noten verandert.</p>
+<div class="keus"><button class="org" data-o="thema">Haar thema</button><button class="org" data-o="galop">Het galopstukje</button></div></div>
+<img src="mamallpa.png" alt="Mamallpa"></div></header>
+<main class="b"><div class="in"><p class="leg"><span><b class="k1"></b> haar thema</span> <span><b class="k2"></b> het galopstukje</span> <span><b class="k0"></b> begeleiding</span></p><p style="margin:4px 0 0;max-width:64ch">Tik in een balk om ernaartoe te springen. Bij de trucjes hoor je altijd eerst het origineel.</p><nav id="nav"></nav><div id="lijst"></div></div></main>
+<footer class="b"><div class="in"><button class="org" id="kop">Kopieer mijn oordeel</button><pre id="uit"></pre></div></footer>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),PLAY='<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>',STOP='<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+const SL='mamallpa-motief-r2';let st={};try{st=JSON.parse(localStorage.getItem(SL))||{}}catch(e){}
+const au=new Audio();let nu=null,D=[];
+const O=[...document.querySelectorAll('[data-o]')];for(const b of O)b.t=b.textContent;
+function tekst(){return D.filter(d=>st[d.id]&&(st[d.id].k||st[d.id].n)).map(d=>d.titel+': '+(st[d.id].k||'geen keuze')+(st[d.id].n?'. '+st[d.id].n:'')).join('\n')}
+function bewaar(){try{localStorage.setItem(SL,JSON.stringify(st))}catch(e){}$('#uit').textContent=tekst()||'Nog geen keuzes.'}
+function knoppen(){for(const b of document.querySelectorAll('.sp')){const a=b.dataset.i===nu&&!au.paused;b.innerHTML=a?STOP:PLAY;b.setAttribute('aria-label',(a?'Pauzeer ':'Speel ')+b.dataset.t)}for(const b of O)b.textContent=nu===b.dataset.o&&!au.paused?'Pauzeer':b.t}
+function speel(id,f){if(nu!==id){nu=id;au.src=id+'.mp3'}else if(f===undefined&&!au.paused){au.pause();return}
+ if(f!==undefined){const z=()=>{au.currentTime=f*au.duration};au.readyState?z():au.addEventListener('loadedmetadata',z,{once:true})}
+ au.play().catch(()=>{})}
+for(const e of['play','pause','ended'])au.addEventListener(e,()=>{knoppen();if(e==='play')requestAnimationFrame(loop)});
+function loop(){for(const s of document.querySelectorAll('.rol')){const l=$('.kn',s),d=s.d;if(l){const x=d.id===nu?au.currentTime/d.duur*s.clientWidth:-9;l.setAttribute('x',x)}}if(!au.paused)requestAnimationFrame(loop)}
+function teken(s){const d=s.d,w=s.clientWidth,h=96,ns=d.noten.map(n=>n[2]),lo=Math.min(...ns),hi=Math.max(...ns),y=n=>8+(hi-n)/(hi-lo)*(h-20);
+ s.innerHTML=[0,2,1].map(m=>d.noten.filter(n=>n[3]===m).map(n=>`<rect x="${(n[0]/d.duur*w).toFixed(1)}" y="${(y(n[2])-(m?1:0)).toFixed(1)}" width="${Math.max(2,(n[1]-n[0])/d.duur*w-1).toFixed(1)}" height="${m?6:4}" rx="1.5" fill="var(--${['noot','motief','galop'][m]})"/>`).join('')).join('')+'<rect class="kn" x="-9" y="0" width="2" height="96" fill="var(--ink)"/>'}
+for(const b of O)b.onclick=()=>speel(b.dataset.o);
+$('#kop').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(tekst());b.textContent='Gekopieerd'}catch(x){b.textContent='Selecteer de tekst hieronder'}setTimeout(()=>b.textContent='Kopieer mijn oordeel',2500)};
+fetch('data.json').then(r=>r.json()).then(x=>{D=x;const L=$('#lijst');
+ for(const g of[...new Set(D.map(d=>d.groep))]){const h=document.createElement('h2');h.textContent=g;h.id='g'+L.children.length;L.append(h);$('#nav').insertAdjacentHTML('beforeend',`<a href="#${h.id}">${g}</a>`);
+  for(const d of D.filter(d=>d.groep===g)){const a=document.createElement('article'),s0=st[d.id]||{};
+   a.innerHTML=`<div class="kop"><button class="sp" data-i="${d.id}" data-t="${d.titel}"></button><h3>${d.titel}</h3><span>${Math.round(d.duur)} s</span></div><p>${d.uitleg}</p><svg class="rol" role="img" aria-label="Noten van ${d.titel}"></svg><div class="keus">${['Ja','Misschien','Nee'].map(k=>`<button data-k="${k}" aria-pressed="${s0.k===k}">${k}</button>`).join('')}<textarea id="n-${d.id}" rows="1" aria-label="Notitie bij ${d.titel}" placeholder="Wat valt je op?"></textarea></div>`;
+   L.append(a);const s=$('.rol',a);s.d=d;$('textarea',a).value=s0.n||'';
+   $('.sp',a).onclick=()=>speel(d.id);s.onclick=e=>{const r=s.getBoundingClientRect();speel(d.id,(e.clientX-r.left)/r.width)};
+   $('textarea',a).oninput=e=>{(st[d.id]??={}).n=e.target.value.trim();bewaar()};
+   for(const b of a.querySelectorAll('[data-k]'))b.onclick=()=>{const o=st[d.id]??={};o.k=o.k===b.dataset.k?'':b.dataset.k;for(const c of a.querySelectorAll('[data-k]'))c.setAttribute('aria-pressed',c.dataset.k===o.k);bewaar()}}}
+ const ro=new ResizeObserver(es=>es.forEach(e=>teken(e.target)));document.querySelectorAll('.rol').forEach(s=>ro.observe(s));knoppen();bewaar()}).catch(()=>{$('#lijst').textContent='De proefjes konden niet laden. Ververs de pagina.'});
+}</script></body></html>

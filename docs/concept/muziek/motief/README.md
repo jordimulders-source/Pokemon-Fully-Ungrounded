@@ -12,6 +12,8 @@ Jordi (24 dec): "Ga eens in allerlei genres en ritmes en instrumenten het Mamall
 
 **Tweede optie (Jordi, 24 dec):** "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief". Dat zijn 8,0-12,0 s van v20 (`ritme_8_seconden.mp3` en `.png`): panfluiten om de beurt in doorlopende zestienden, snaren in lang-kort-kort. Nog open: het ritme alleen, of met de noten erbij.
 
+**Beide goedgekeurd als motief (Jordi, 24 dec):** "Ja dit zijn beide werkbare motieven, ga hier maar mee spelen als in mijn eerdere verzoek". Ronde 2 (24 genres en dertien trucjes): `r2/README.md`.
+
 ## Wat er per proefje met het motief gebeurt
 | Proefje | Groep | Wat er gebeurt |
 |---|---|---|

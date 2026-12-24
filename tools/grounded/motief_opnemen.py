@@ -6,10 +6,16 @@ Uitvoer: docs/concept/muziek/motief/<naam>.mp3. Daarna `make` voor een schone RO
 import glob, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-import motief_genres as mg
-UIT, MID = 'docs/concept/muziek/motief/', 'sound/songs/midi/'
+if os.environ.get('MOTIEF') == '2':                                  # ronde 2: motief_genres2.py -> motief/r2/
+    import motief_genres2 as mg
+    UIT = mg.MAP
+else:
+    import motief_genres as mg
+    UIT = 'docs/concept/muziek/motief/'
+MID = 'sound/songs/midi/'
 VOL = json.load(open(UIT + 'volume.json')) if os.path.exists(UIT + 'volume.json') else {}
 werk = os.path.abspath(sys.argv[1]); namen = sys.argv[2:] or list(mg.CLIPS)
+os.makedirs(mg.UIT, exist_ok=True)
 for n in namen:
     mg.CLIPS[n][0]()
 B = ['include/constants/songs.h', 'sound/song_table.inc', MID + 'midi.cfg']

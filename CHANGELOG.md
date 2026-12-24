@@ -8945,3 +8945,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1994] - Tweede motief-optie van Mamallpa
 - Jordi: "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief". Fragment en notenbeeld in `docs/concept/muziek/motief/`. Alleen documenten.
+
+### [v.0.0.1995] - Mamallpa's twee motieven: 24 genres en dertien trucjes
+- Jordi: "Ja dit zijn beide werkbare motieven, ga hier maar mee spelen als in mijn eerdere verzoek" en "En doe daarnaast maar spelen met dingen waar je in de 9 noten een trucje gaat toepassen, bijv iets veranderen, wat motieven soms ook doen he".
+- Ronde 2 met het complete thema (negen noten) en het galopstukje: twaalf genres met het thema, zes met de galop, zes met allebei, en dertien trucjes (o.a. ondersteboven, achterstevoren, één noot anders, afgebroken, canon, drie snelheden). Luisterpagina: https://claude.ai/artifact/1fXMS4ZHhfDPjCx6SntKC7. Niet in de ROM.
+- Nieuw: `tools/grounded/motief_genres2.py`, `motief_data2.py`; `motief_opnemen.py` kent `MOTIEF=2`.

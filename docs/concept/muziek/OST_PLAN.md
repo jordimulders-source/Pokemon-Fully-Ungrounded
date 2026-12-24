@@ -22,6 +22,7 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
   D G B D; de kop van haar warme deel (`M_W`, D G B) is al dezelfde vorm. Zo past het in de toonsoort van elk nummer.
 - **Herkenbaar pas na 8-9 noten (Jordi, 24 dec), "De eerste 2 lijnen dus":** B4 E5 G5 B5 (lang) | A5 G5 E5 D5 E5. Alleen de eerste vier noten is te weinig (`motief/README.md`).
 - **Tweede motief als optie (Jordi, 24 dec):** "Het stukje vanaf 8 seconden, het ritme net na de intro en voor de hymne is ook een optie voor een motief" (`motief/README.md`).
+- **Beide zijn "werkbare motieven" (Jordi, 24 dec);** ronde 2 met genres en trucjes: `motief/r2/README.md`.
 - **Voorgestelde plekken (Claude, Jordi kiest):**
 
 | Plek | Hoe je het hoort |

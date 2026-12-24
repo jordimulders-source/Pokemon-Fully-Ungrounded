@@ -9067,3 +9067,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2029] - Dadaïstisch team: beide worpen om en om
 - De driehoekman wisselt per gevecht tussen laten vallen en achterstevoren gooien (Jordi). Sprites staan samen op één vel; nog niet in de ROM.
+
+### [v.0.0.2030] - Studie: hoe de muziek van Angine de Poitrine in elkaar zit
+- Drie nummers ontleed uit bladmuziek van Jordi (Sarniezz, Fabienk, Mata Zyklek) en vergeleken met een artikel: maatsoort, ritme, riffs, kwarttonen en opbouw (`docs/concept/muziek/ANGINE_STUDIE.md`). Alleen lessen, geen bladmuziek in de repo. Nog niets gecomponeerd.

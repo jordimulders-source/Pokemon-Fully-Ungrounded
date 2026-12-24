@@ -10,8 +10,8 @@ DESIGN:
 3. EYES: two small, perfectly round black holes, not at exactly the same height. No pupils, no eyebrows, no mouth.
 4. SUIT: one loose full-body suit that covers everything, including hands and feet. It sags a little at the knees and elbows, with a few folds, so there could be a man inside.
 5. PATTERN, the most important part: CONCENTRIC RINGS, like ripples in water. The exact center is one black dot in the middle of the torso. Around it, black and white rings grow larger and larger outward, each ring about 3 pixels thick. The same rings continue over the arms and the legs as larger and larger arcs, as if one giant target were printed on the whole figure. The rings bend slightly along the folds of the suit.
-6. HANDS: plain black mittens. FEET: plain black, long, soft and flat.
-7. POSE: standing on one leg, the other knee pulled up high, perfectly balanced. One arm points straight up at nothing with one finger. The other arm is stretched stiffly to the side with a flat hand. The arms and the raised leg do not cover the center of the rings on the torso.
+6. HANDS: plain black mittens without fingers. FEET: plain black, long, soft and flat.
+7. POSE: standing on one leg, the other knee pulled up high, perfectly balanced. One arm points straight up at nothing. The other arm is stretched stiffly to the side. The arms and the raised leg do not cover the center of the rings on the torso.
 
 COLORS: strictly black and white, with a few greys for shading only.
 

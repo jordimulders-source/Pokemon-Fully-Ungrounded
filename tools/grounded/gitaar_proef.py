@@ -75,6 +75,53 @@ def midden(note, gain=3.0, prog=27, sf=MS, hoog=3300):
     return y / np.abs(y).max() + .1 * ds.plectrum(len(y))
 
 
+def zang(note, gain=3.0, prog=27, sf=MS):
+    """midden(), maar vloeiend: de overdrive drukt de aanslag plat en houdt de toon vast (18 dB/s), zodat er geen gat valt."""
+    x = bron(prog, note, sf=sf) + .15 * bron(25, note)
+    x = ds.verval(ds.filt(x, 'highpass', 420, 1), 18)
+    y = np.tanh(gain * x / np.abs(x).max() + .2) - np.tanh(.2)
+    y = ds.piek(ds.filt(ds.filt(y, 'highpass', 130, 2), 'lowpass', 3300, 2), 1200, 7, .7)
+    y = ds.tik(ds.verval(y, 18), 2, .02)
+    return y / np.abs(y).max() + .06 * ds.plectrum(len(y))
+
+
+def zang_oct(note):
+    a, b = zang(note), zang(note + 12, 2)
+    return a / np.abs(a).max() + .7 * b / np.abs(b).max()
+
+
+def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0):
+    """Aaneengesloten lijn: elke toon duurt tot de volgende (+ `over` s uitklinken). glij = de tweede toon van een paar wordt niet
+    opnieuw aangeslagen maar op dezelfde snaar gegrepen (hammer-on/slide): toonhoogte verandert, klank loopt door. Op de GBA kan
+    dat met een pitch bend op een aangehouden noot."""
+    ev = lengtes(tonen, 'lang')
+    k = 0
+    while k < len(ev):
+        groep = [ev[k]]
+        if glij and k + 1 < len(ev) and ev[k][2] == 1 and abs(ev[k + 1][1] - ev[k][1]) <= 12 and ev[k][0] % 3 == 0:
+            groep.append(ev[k + 1])
+        k += len(groep)
+        i0 = groep[0][0]
+        duur = (groep[-1][0] + groep[-1][2] - i0) * ACHT
+        a, rate = u if i0 % 2 else g
+        n = int((duur + over * 3) * SR)
+        toon = np.full(n, float(basis + groep[0][1]))
+        if len(groep) > 1:
+            q = int(ACHT * SR); m = int(.018 * SR)                 # 18 ms schuiven
+            toon[q:] = basis + groep[1][1]; toon[q - m:q] = np.linspace(basis + groep[0][1], basis + groep[1][1], m)
+        pos = np.cumsum(2 ** ((toon - wortel) / 12) * rate / SR)
+        x = np.interp(pos, np.arange(len(a)), a, right=0)
+        if len(groep) > 1:                                         # de vinger geeft een klein zetje
+            t = np.arange(n - q) / SR; x[q:] *= 1 + .35 * np.exp(-t / .06)
+        d = int(duur * SR); x[d:] *= np.exp(-np.arange(n - d) / SR / over)
+        s = int((start + i0 * ACHT) * SR); x = x[:max(0, len(gm) - s)]
+        gm[s:s + len(x)] += vol * x * (1 if i0 % 3 == 0 else .9)
+
+
+TEGEN = [24, None, None, 22, None, 21.5, 24, None, None, 27, None, 25, 24, None, None, 22,
+         None, 21.5, 24, None, None, 27, None, 25, 30, None, 27, None, 25, None, 24, None]
+
+
 def midden_oct(note):
     a, b = midden(note), midden(note + 12, 2)
     return a / np.abs(a).max() + .8 * b / np.abs(b).max()
@@ -124,7 +171,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -132,7 +179,10 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     u = op(g) if wissel else g
     m = np.zeros(int(SR * (64 * ACHT + 1.2)))
     gm = np.zeros_like(m)
-    for k in range(2):
+    if vloeiend:
+        for k in range(2):
+            vloei(gm, riff(k), 32 * k * ACHT, g, u, wortel, D + omhoog, vloeiend == 'glij', over)
+    for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
             leg(gm, (32 * k + i) * ACHT, u if i % 2 else g,      # hand gaat door: tel = down, ertussen = up
@@ -142,7 +192,10 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     g2 = np.zeros_like(gm)
     if tweede:                                                     # vult precies de gaten van de riff: twee korte tikken per groepje
         h = gba(tweede(74), rate); hu = op(h)
-        for k in range(2):
+        if vloeiend:
+            for k in range(2):
+                vloei(g2, TEGEN, 32 * k * ACHT, h, hu, 74, D, True, over)
+        for k in range(0 if vloeiend else 2):
             for q, x in enumerate(HAAK):
                 t = (32 * k + q * 3 + 2) * ACHT
                 leg(g2, t, h, 74, D + x, .42 * ACHT, 1); leg(g2, t + ACHT / 2, hu, 74, D + x - (5 if q % 2 else 3), .42 * ACHT, .8)
@@ -183,7 +236,13 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('midden_warme_gitaar', lambda n: midden(n, 3, 26, None, 2600), 'mix', W),
            ('midden_octaaf_hoger', midden, 'mix', dict(W, omhoog=12)),
            ('midden_twee_gitaren', midden, 'mix', dict(W, tweede=midden)),
-           ('midden_twee_gitaren_octaver', midden_oct, 'mix', dict(W, tweede=midden_oct))]
+           ('midden_twee_gitaren_octaver', midden_oct, 'mix', dict(W, tweede=midden_oct)),
+           # ronde 3 (Jordi: "er zitten telkens pauzes tussen de tonen en dat is bij angine de poitrine echt nooit")
+           ('aaneen', zang, 'lang', dict(W, vloeiend='los')), ('aaneen_glijdend', zang, 'lang', dict(W, vloeiend='glij')),
+           ('aaneen_in_elkaar_klinkend', zang, 'lang', dict(W, vloeiend='glij', over=.12)),
+           ('aaneen_schoner', lambda n: zang(n, 1.0), 'lang', dict(W, vloeiend='glij')),
+           ('aaneen_twee_gitaren', zang, 'lang', dict(W, vloeiend='glij', tweede=zang)),
+           ('aaneen_twee_gitaren_octaver', zang_oct, 'lang', dict(W, vloeiend='glij', tweede=zang_oct))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

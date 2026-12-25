@@ -9202,3 +9202,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2065] - Bleb Florp: gitaarproefjes ronde 2
 - Zes clips met een middenrijke overdrive en losse lijnen in plaats van powerchords, waarvan twee met twee gitaren die in elkaar haken (`docs/concept/muziek/gitaarproef/10` t/m `15`). Melodie gelijk; niet in de ROM. Het hele nummer wacht op Jordi's keuze.
+
+### [v.0.0.2066] - Bleb Florp: gitaarproefjes ronde 3, zonder pauzes
+- Jordi over ronde 2: "er zitten telkens pauzes tussen de tonen en dat is bij angine de poitrine echt nooit". Zes nieuwe clips waarin elke toon doorloopt tot de volgende (`docs/concept/muziek/gitaarproef/16` t/m `21`), vijf daarvan met tonen die zonder nieuwe aanslag in elkaar glijden. Melodie gelijk; niet in de ROM.

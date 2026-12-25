@@ -9086,3 +9086,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2035] - Bleb Florp: namen van de vier
 - Klunp (leider, piramide), Floyl (kubus), Slunk (bol) en Ooump (cilinder), bedacht door Jordi. Alleen in de documenten.
+
+### [v.0.0.2034] - Studie Angine de Poitrine: dronen en climaxen
+- Uitgezocht waarom de climaxen van Yor Zarad en Sarniezz sneller en harder voelen: het tempo blijft precies gelijk; de tel wordt korter, de drums drukker, er vallen gaten voor de klap en de klank wordt feller (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).

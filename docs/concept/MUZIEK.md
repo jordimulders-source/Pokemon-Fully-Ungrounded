@@ -41,6 +41,7 @@
   - **Jordi (letterlijk):** "ik vind alle gitaren een beetje gek klinken, maar dat komt denk ik door de melodie die je hebt gekozen die heel dissonant is". Nagekeken: samples zuiver; in 42-50 botsten kleine en grote terts 6 tot 17 keer per clip naast elkaar en kwarttonen waren tot 15% van de tijd, in 47 ook aangehouden.
   - **Gitaarproef ronde 11 (25 dec, wacht op Jordi):** een terts tegelijk, geen halve tonen achter elkaar, steeds thuis. 51 ritme van de oude riff, 52 korte zin, 53 = 52 met een kwarttoontrapje aan het eind, 54 grote terts (lichter), 55 = 52 op de ronde jazzgitaar. 51, 52, 54 en 55 zijn helemaal zonder kwarttonen.
   - **Gitaarproef ronde 12 (25 dec, wacht op Jordi):** naar de tabulaturen van Utzp en Mata Zyklek die Jordi stuurde, met eigen riffs: 56 dicht bij huis (geen rust, klein bereik, elke vierde keer een trapje), 57 landing met lucht (wisselend ritme, loopje naar de grondtoon, korte rust). Gitaar van 44.
+  - **Versterkerstand voor Fabienk (tekst via Jordi, "geen idee of dit helpt"; bron lijkt ToneMirror, niet gecontroleerd):** gain 3.5, bass 5, mid 5, treble 6, presence 4.5, volume 5.5. Nagebootst in **ronde 13 (25 dec, wacht op Jordi):** 58 = riff van 52, 59 = riff van 57, zonder de extra middenbult van clip 43-57.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

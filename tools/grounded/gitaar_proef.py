@@ -178,7 +178,7 @@ LANDING = _l * 2
 GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
 
 
-def echte(note, gain=1.6, mid=1500):
+def echte(note, gain=1.6, mid=1500, amp=False):
     """Opgenomen elektrische gitaar door een klein versterkertje: laag eruit, licht vervormen, bult in het midden (Fabienk KEXP,
     gitaar alleen: helft van de energie tussen 1 en 2 kHz)."""
     zones = {54: 'Fs3', 57: 'A3', 60: 'C4', 63: 'Ds4', 66: 'Fs4', 69: 'A4', 72: 'C5'}
@@ -188,6 +188,11 @@ def echte(note, gain=1.6, mid=1500):
     x = x[np.argmax(np.abs(x) > .03 * np.abs(x).max()):]           # begint precies op de aanslag
     x = resample(x, rate, SR); n = int(1.6 * SR); st = 2 ** ((note - k) / 12)
     x = np.interp(np.arange(n) * st, np.arange(len(x)), x, right=0)
+    if amp:                                                        # stand via Jordi: gain 3.5, bas 5, midden 5, hoog 6, presence 4.5
+        x = ds.filt(x, 'highpass', 90, 1); x /= np.abs(x).max()
+        y = np.tanh(1.2 * x + .1) - np.tanh(.1)                    # lichte overdrive, alles vlak, alleen iets meer hoog
+        y = ds.piek(ds.filt(y, 'lowpass', 5000, 2), 2800, 4, .8)   # luidspreker: niets boven 5 kHz, klein bultje
+        return y / np.abs(y).max()
     x = ds.filt(x, 'highpass', 260, 1); x /= np.abs(x).max()
     y = np.tanh(gain * x + .15) - np.tanh(.15)
     y = ds.piek(ds.piek(ds.filt(ds.filt(y, 'highpass', 150, 2), 'lowpass', 5200, 2), mid, 13, .8), 2800, 5, .8)
@@ -458,7 +463,9 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('zuiver_oud_ritme', echte, 'lang', dict(T, lijn=ZUIVER_OUD_RITME)), ('zuiver_korte_zin', echte, 'lang', dict(T, lijn=ZUIVER_KORT)),
            ('zuiver_met_een_trapje', echte, 'lang', dict(T, lijn=ZUIVER_TRAP)), ('zuiver_grote_terts', echte, 'lang', dict(T, lijn=ZUIVER_LICHT)),
            ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT)),
-           ('dicht_bij_huis', echte, 'lang', dict(T, lijn=DICHTBIJ)), ('landing_met_lucht', echte, 'lang', dict(T, lijn=LANDING, stap=.5))]
+           ('dicht_bij_huis', echte, 'lang', dict(T, lijn=DICHTBIJ)), ('landing_met_lucht', echte, 'lang', dict(T, lijn=LANDING, stap=.5)),
+           ('versterkerstand_riff_van_52', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('versterkerstand_riff_van_57', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=LANDING, stap=.5))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

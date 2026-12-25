@@ -9240,3 +9240,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2077] - Angine-studie: Mata Zyklek aangevuld, twee proefjes
 - Tweede tabulatuur van Mata Zyklek (via Jordi) verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md`; de tabulatuur zelf staat niet in de repo.
 - Twee clips met een eigen riff (`docs/concept/muziek/gitaarproef/56` en `57`): dicht bij de grondtoon zonder rust, en weglopen, landen en lucht. Niet in de ROM.
+
+### [v.0.0.2078] - Bleb Florp: gitaar met de versterkerstand voor Fabienk
+- Versterkerstanden via Jordi (gain 3.5, bass 5, mid 5, treble 6, presence 4.5, volume 5.5) nagebootst op de opgenomen gitaar (`docs/concept/muziek/gitaarproef/58` en `59`). Niet in de ROM.

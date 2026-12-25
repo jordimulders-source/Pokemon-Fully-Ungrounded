@@ -12,3 +12,11 @@ Eigen melodieën, eigen instrumentenset (`tools/grounded/kjarkas_genres.py`), di
 | 6 cueca | Claude | niet nagemeten |
 
 *Conjunto andino* (RYM) is vooral een bezetting, geen ritme; daarom geen eigen clip.
+
+## Wat maakt elk genre dat genre? (kennis van Claude, niet nagezocht; alleen huayno deels gemeten)
+- **Huayno:** tweedelige maat, elke tel in drie ongelijke stukjes (huppel); korte zinnen in paren; grotendeels vijftoons; dans uit de Andes.
+- **Caporal:** zware trom met swing, stoere marsachtige pas, belletjes aan de laarzen; La Paz, eind jaren 60, geïnspireerd op de Afro-Boliviaanse saya.
+- **Chuntunqui:** langzaam en wiegend, zangmelodie met lange tonen; van oorsprong verbonden met kerst; romántico = liefdesballade. Minst zeker.
+- **Tinku:** even zware klap op elke tel, geslagen charango, kort herhaald motief; komt van een ritueel gevecht in Potosí.
+- **Taquirari:** majeur, accenten naast de tel, zwierig; uit het warme laagland (Santa Cruz, Beni).
+- **Cueca:** telt tegelijk in tweeën en drieën (6/8 tegen 3/4); paardans met zakdoeken en een vaste vorm.

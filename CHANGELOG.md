@@ -9223,3 +9223,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2072] - Bleb Florp: gitaarproefjes over de toonladder en de "reset"
 - Vraag van Jordi na 33-35: "komt het misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt?" Drie clips die lijn en toonladder los van elkaar veranderen (`docs/concept/muziek/gitaarproef/39` t/m `41`). Niet in de ROM.
+
+### [v.0.0.2073] - Bleb Florp: toonladders van Angine de Poitrine en een echte gitaarklank
+- Toonladders en akkoorden uit de bladmuziek van Sarniezz, Fabienk en Mata Zyklek gehaald (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 4b): een gewone, open ladder met trapjes van kwarttonen, geen metaltonen.
+- Vijf clips met een eigen lijn in die ladder en vier verschillende gitaren, waaronder een opgenomen elektrische gitaar (`docs/concept/muziek/gitaarproef/42` t/m `46`). Niet in de ROM. Gitaarsamples: tonejs-instruments, CC-BY 3.0.

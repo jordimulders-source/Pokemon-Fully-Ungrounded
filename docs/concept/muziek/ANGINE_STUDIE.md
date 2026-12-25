@@ -70,6 +70,23 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - **Bedoeling volgens Khn (interview in het tweede artikel):** begonnen vanuit een Arabische kleur, daarna bewust weg van het clichébeeld; chromatische loopjes worden twee keer zo lang en bouwen zo meer spanning op.
 - **Harmonie zit in de bas, niet in akkoorden:** het tweede deel van Fabienk draait rond E, met uitstapjes naar G en kort A aan het eind van elke ronde (in de bladmuziek terug te zien).
 
+## 4b. Toonladders en akkoorden: het patroon (25 dec, op verzoek van Jordi)
+Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondtoon. Bijna alles is te lezen als een gewone, open ladder met trapjes ertussen:
+
+| Nummer | Grondtoon | Gewone tonen | Kwarttonen zitten | Akkoorden |
+|---|---|---|---|---|
+| Sarniezz, hoofdriff | E | 1, b3, 5, b7 (samen Em7), ook de grote 3 | tussen b7 en 1, en tussen b3 en 3 | een grondtoon |
+| Sarniezz, slot (maat 138-183) | E | 1, 3, 4, 5, 6, b7 | geen | open akkoorden op E en D, daarna rond G |
+| Fabienk | E | 1, 4, 5, 6, b7 (melodie met grote 6) | tussen 5 en 6, tussen 6 en b7 en tussen b7 en 1 | E als dreun; tweede deel met uitstapjes naar G en A |
+| Mata Zyklek | G, later D | 1, b7 | vanaf de grondtoon in vier trapjes omhoog | zelfde idee op een andere grondtoon |
+
+- **Patroon 1: een open ladder** met b7 en vaak een grote 6; grote en kleine terts door elkaar. Dat past bij wat Jordi vond: "E-dorisch". (De akkoordenrij die daarbij stond, Em - G - Gsus2 - Gm - G#° - D - A, is niet in de bladmuziek nagezocht.)
+- **Patroon 2: kwarttonen als trap** tussen twee gewone tonen, bijna altijd naar de grondtoon of naar de grote terts toe.
+- **Patroon 3: een grondtoon als dreun,** met hooguit een uitstapje naar b3, 4 of b7. Geen akkoordenschema zoals in een popnummer.
+- **Uitzondering:** in de opnames van Yor Zarad meet ik wel veel kleine secunde boven de grondtoon (niet met bladmuziek gecontroleerd). Van Sherpa is de ladder niet vastgesteld: daar meet ik bijna alleen de grondtoon.
+- **Onze riff (v1-v3) had juist de tonen van Doom:** kleine secunde en tritonus boven een steeds herhaalde lage noot. Jordi stuurde de ontleding van E1M1: "gebruikt een pedaaltoon (een constant herhaalde lage noot) met dalende melodielijnen", met een spanning naar de tritonus.
+- **Klank, gitaar alleen (begin van Fabienk, KEXP):** de helft van de energie zit tussen 1000 en 2000 Hz en maar 12% onder 500 Hz; de tweede boventoon is sterker dan de grondtoon. In het begin van Yor Zarad is het andersom (vooral 250-500 Hz). Er is dus niet een gitaarklank.
+
 ## 5. Opbouw: stapelen in plaats van couplet en refrein
 - Riff alleen, dan drums erbij, dan de tweede partij, dan een melodie erop, dan een breuk. Sarniezz: bas en drums 9-16, gitaar erbij 17, solo erop 33, breuk 49.
 - **Lussen leegmaken voor een nieuw idee** (MuseScore): in Sarniezz valt de tweede gitaar weg in maat 49-71 en stopt alles behalve de drums in 133-137; in Fabienk is maat 59 de lege plek. Wegvallen is dus net zo belangrijk als stapelen.

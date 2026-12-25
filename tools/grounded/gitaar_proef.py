@@ -144,6 +144,40 @@ GOLF = [5, 6, 7, 6, 5, 3, 5, 6, 7, 10, 7, 6, 5, 3, 2.5, 1, 2.5, 3, 5, 6, 5, 3, 5
 ANDERS = {0: 0, 1: 2, 2.5: 3.5, 3: 5, 5: 7, 6: 8.5, 7: 10, 10: 12, 12: 14}
 
 
+# ronde 9 (Jordi: A "toonladders, akkoordprogressie uit angine de poitrine nummers halen en kijken of er een patroon in zit",
+# B "kijken wat voor instrument we gebruiken voor de gitaar"). Patroon (ANGINE_STUDIE.md, hoofdstuk 4b): een gewone, open ladder
+# (1 2 b3/3 4 5 6 b7, zoals dorisch) met trapjes van kwarttonen van b3 naar 3 en van b7 naar 1; geen kleine secunde of tritonus.
+# De lijn is eigen werk, geen riff van de band.
+DORISCH = [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 5, 4, _, 7, 9, 10, 10.5, 11, 11.5, 12, 10, 9, 7, 5, 4, 3.5, 3, 0, _] + \
+          [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 9, 10, _, 12, 11.5, 11, 10.5, 10, 9, 7, 9, 10, 9, 7, 5, 4, 3.5, 3, 4]
+BAS_1_3_4 = [0, _, 0, 0, _, 0, 10, 12, 0, _, 0, 0, _, 0, -2, _, 3, _, 3, 3, _, 3, 5, 3, 5, _, 5, 5, _, 3, -2, -1]     # i - III - IV
+# echte elektrische gitaar: npm pack tonejs-instrument-guitar-electric-wav (samples CC-BY 3.0, tonejs-instruments), uitgepakt in:
+GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
+
+
+def echte(note, gain=1.6, mid=1500):
+    """Opgenomen elektrische gitaar door een klein versterkertje: laag eruit, licht vervormen, bult in het midden (Fabienk KEXP,
+    gitaar alleen: helft van de energie tussen 1 en 2 kHz)."""
+    zones = {54: 'Fs3', 57: 'A3', 60: 'C4', 63: 'Ds4', 66: 'Fs4', 69: 'A4', 72: 'C5'}
+    k = min(zones, key=lambda q: abs(q - note))
+    rate, x = wavfile.read(os.path.join(GITAAR_WAV, zones[k] + '.wav'))
+    x = x.astype(float); x = x.mean(1) if x.ndim > 1 else x
+    x = x[np.argmax(np.abs(x) > .03 * np.abs(x).max()):]           # begint precies op de aanslag
+    x = resample(x, rate, SR); n = int(1.6 * SR); st = 2 ** ((note - k) / 12)
+    x = np.interp(np.arange(n) * st, np.arange(len(x)), x, right=0)
+    x = ds.filt(x, 'highpass', 260, 1); x /= np.abs(x).max()
+    y = np.tanh(gain * x + .15) - np.tanh(.15)
+    y = ds.piek(ds.piek(ds.filt(ds.filt(y, 'highpass', 150, 2), 'lowpass', 5200, 2), mid, 13, .8), 2800, 5, .8)
+    return y / np.abs(y).max()
+
+
+def hals(note):
+    """Ronder: jazzgitaar (halselement) uit de soundfont, licht vervormd."""
+    x = ds.filt(bron(26, note, 1.6, MS), 'highpass', 220, 1); y = np.tanh(2 * x / np.abs(x).max() + .15) - np.tanh(.15)
+    y = ds.piek(ds.filt(y, 'lowpass', 4000, 2), 1400, 10, .7)
+    return ds.tik(y, 5, .02) / np.abs(y).max()
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
@@ -293,7 +327,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -325,7 +359,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm *= .115 / np.sqrt((gm[:int(SR * 32 * ACHT)] ** 2).mean())
     b, kick, snare, hat = uit_rom('fu_dada_bas_38'), uit_rom('fu_dada_kick'), uit_rom('fu_dada_snare'), uit_rom('fu_dembow_hat') \
         if os.path.exists(fs.OUT + 'fu_dembow_hat.wav') else None
-    for i, x, ln in lengtes(lijn[32:] if basvolgt else riff(1), soort):
+    for i, x, ln in lengtes(bas or lijn[32:] if bas or basvolgt else riff(1), soort):
         leg(m, (32 + i) * ACHT, b, 38, D - 12 + x, ln * ACHT, .42)
     for q in range(32, 64):
         t = q * ACHT
@@ -353,6 +387,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
 W = dict(wissel=True)
 G = dict(wissel=True, vloeiend='glij')
 M = dict(wissel=True, vloeiend='los', schuif=1)
+A9 = dict(lijn=DORISCH, bas=BAS_1_3_4)
 PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {}), ('kort_en_lang', None, 'mix', {}),
            ('kort_en_lang_down_en_up', None, 'mix', W), ('zelfde_maar_octaaf_hoger', None, 'mix', dict(W, omhoog=12)),
            ('dun_en_helder', strat, 'mix', W), ('octaver_en_echo', octaver, 'mix', dict(W, echo=.3)),
@@ -388,7 +423,11 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('vol_lopende_lijn_vloeiend', mond, 'lang', dict(M, lijn=VOL_LOPEND, vloeiend='glij')),
            ('golf_zelfde_ladder', sarniezz, 'lang', dict(M, lijn=GOLF, basvolgt=True)),
            ('riff_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in VOL_RIFF], basvolgt=True)),
-           ('golf_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in GOLF], basvolgt=True))]
+           ('golf_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in GOLF], basvolgt=True)),
+           ('dorisch_klank_van_32', sarniezz, 'lang', dict(M, **A9)), ('dorisch_echte_gitaar_laag', echte, 'lang', dict(M, **A9)),
+           ('dorisch_echte_gitaar', echte, 'lang', dict(M, omhoog=12, **A9)),
+           ('dorisch_echte_gitaar_overdrive', lambda n: echte(n, 6, 1300), 'lang', dict(M, omhoog=12, **A9)),
+           ('dorisch_ronde_gitaar', hals, 'lang', dict(M, omhoog=12, **A9))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

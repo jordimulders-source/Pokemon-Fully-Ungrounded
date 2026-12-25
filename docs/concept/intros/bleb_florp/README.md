@@ -47,3 +47,8 @@ Jordi, letterlijk: "nee florp hoofd komt pas bij de bleh. Het van vorm verandere
 - **Schetsen op de muziek** (`schets/schets.py`, niet uit de ROM): `schets_1_scheve_ringen.mp4` (ringen net niet om hetzelfde middelpunt, het geheel draait een ruk per accent) en `schets_2_vormen.mp4` (rond, vierkant, driehoek, en draaien). Wacht op Jordi.
 - **Hoofden:** `hoofden/PROMPT_<florp>.txt` (bron `prompts.py`), bijlage `hoofden/bijlage_<florp>.png`. De bijlagen zijn de goedgekeurde fronts uit `af/`, 16x vergroot; de modellen in `r1/` hebben bij Slunk en Floyl de ogen nog andersom. Lager oog in beeld: links bij Slunk en Floyl, rechts bij Klunp en Ooump.
 - Voorstel van Claude waar Jordi nog niets over zei: neus opzij; Slunk recht van voren, Floyl en Ooump iets van boven, Klunp iets gedraaid.
+
+## Schetsen ronde 2 (25 dec)
+Jordi, letterlijk: "kan je de eerste opnieuw maken en dan zorgen dat het een vloeiende beweging blijft en bij de tweede ervoor zorgen dat alle 4 de vormen erin zitten ipv 3, de cilinder missen we nog vgm".
+- `schets_1_scheve_ringen_r2.mp4`: vaste draaisnelheid, precies een hele slag per twee accenten; de ringen worden geleidelijk schever. Op de accenten alleen nog de kleurflits (twee beelden omgekeerd).
+- `schets_2_vormen_r2.mp4`: kubus, cilinder, piramide, bol, kubus, cilinder (de volgorde is van Claude). Wacht op Jordi. Ronde 1 staat er nog naast.

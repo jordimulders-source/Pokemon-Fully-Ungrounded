@@ -9387,3 +9387,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Twee schetsen op de muziek (`docs/concept/intros/bleb_florp/schets/`): scheve ringen die draaien, en ringen die van vorm veranderen en draaien. Het hoofd komt pas bij de BLEH (Jordi).
 - Gemini-prompts en bijlagen voor de grote hoofden van Slunk, Floyl, Ooump en Klunp (`hoofden/`), met scheve ogen.
 - Nagemeten: de stem van de BLEH is pas op 7,08 s hoorbaar, niet op 6,98 s. Niets in de ROM gewijzigd.
+
+### [v.0.0.2113] - Bleb Florp: schetsen van de intro, ronde 2
+- Schets 1 draait nu in één vloeiende beweging; schets 2 heeft alle vier de hoofdvormen, nu ook de cilinder (`docs/concept/intros/bleb_florp/schets/*_r2.mp4`). Niets in de ROM gewijzigd.

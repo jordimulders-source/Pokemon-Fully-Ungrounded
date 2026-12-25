@@ -143,7 +143,7 @@ def lang_drums(a, d, roffel):
         x[1] = min(x[1], y[0])
 
 
-def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False):
+def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot='thuis'):
     """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
     a = Kwart(naam, 172, SPOREN)
     a.strict = True
@@ -315,19 +315,40 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False):
         val = [thuis(24 - g + k) for g in range(32) for k in (0, 7, 5)]                     # stilvalt zoals bij de originele intro")
         for i in range(32):                                        # maat 0-1: het loopje, precies als in de lange intro
             a.q('git' if i % 2 == 0 else 'haak', i // 16, i % 16, 1, D + val[i], 112 if i % 3 == 0 else 88)
-        for i in (0, 1):                                           # maat 2: zakt door in achtsten, dan het trapje, steeds trager, naar huis
-            a.q('git', 2, 2 * i, 2, D + val[32 + i], 106)
-        for i, x in enumerate((3.5, 3, 2.5, 2)):                   # v9: een gitaar; de tweede, een octaaf hoger, klonk als afkappen (Jordi)
-            a.q('git', 2, 4 + 3 * i, 3, D + G + x, 108 + 2 * i)
-        for b in range(3):
-            a.q('bas', b, 0, 12 if b < 2 else 16, D - 12, 114)
-            drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)], KICK)
-        drums(a, 'tom', 1, [(11, 78), (14, 90)], TOML)
-        roffel(2, 8, 16, 50, 122, False)
+        VOL = {'git': 104, 'bas': 74, 'haak': 80}                  # gelijk aan SPOREN
+        for b in range(2):
+            a.q('bas', b, 0, 12, D - 12, 114); drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)], KICK)
         knal(0)
-        for part, sh in (('git', G), ('bas', -12)):                # maat 3: thuis, laag, valt stil; maat 4: de kreet, alleen
-            a.q(part, 3, 0, 10, D + sh, 116)
-        a.n('kick', 3, 0, .75, KICK, 122); a.n('snare', 3, 0, .75, SNARE, 114); knal(3)
+        if slot in ('thuis', 'eigen'):                             # v11 (Jordi: in de originele intro "gaat die dan allerlei kanten op
+            for i in range(32, 41):                                # terwijl ik denk dat die daar zou kunnen stoppen", tussen 4 en 5 s):
+                b, p = 2 + (i - 32) // 8, (i - 32) % 8 * 2         # noot voor noot het origineel, tot het accent op 4,36 s
+                a.q('git', b, p, 2, D + val[i] + 12 * (val[i] < 10), 112 if i % 3 == 2 else 92)
+                if i % 3 == 2:
+                    a.q('haak', b, p, 5, D + 12 + val[i], 92)
+            drums(a, 'kick', 2, [(0, 114), (6, 88), (12, 96)], KICK); drums(a, 'tom', 2, [(3, 70), (9, 82)], TOML)
+            a.q('bas', 2, 0, 16, D - 12, 114)
+            hb, hp, hl = 3, 2, 10
+        else:                                                      # v10: zijn laatste vier noten uitlopend (A) of in tempo (B)
+            tempo = slot == 'tempo'
+            drums(a, 'tom', 1, [(11, 78), (14, 90)], TOML)
+            LN = (1, 1, 1, 1) if tempo else (3, 4, 4, 5)                # tempo: in hetzelfde tempo naar huis; anders uitlopend
+            p = 0
+            for i, ln in enumerate(LN):
+                a.q('git' if i % 2 == 0 else 'haak', 2, p, ln, D + val[32 + i], (112 if (32 + i) % 3 == 0 else 88) if tempo else 104)
+                p += ln
+            a.q('bas', 2, 0, 4 if tempo else 12, D - 12, 114); a.n('kick', 2, 0, .75, KICK, 112)
+            if not tempo:
+                a.n('kick', 2, 7, .75, KICK, 96); a.n('tom', 2, 11, .75, TOML, 84)
+            hb, hp, hl = (2, 4, 24) if tempo else (3, 0, 12)
+        eind = [('git', 12), ('bas', -12)]                         # thuis, laag; maat 4: de kreet, alleen
+        if slot == 'eigen':                                        # op zijn eigen noot stoppen (de kleine terts)
+            eind = [('git', val[41]), ('haak', 12 + val[41]), ('bas', -12)]
+        for part, sh in eind:
+            a.q(part, hb, hp, hl, D + sh, 114)
+            for k in range(12 - hp % 4):                           # uitsterven in plaats van dichtknijpen
+                a.cc(part, a.t(3, hp % 4 + k), 7, round(VOL[part] * (1 - k / (12 - hp % 4)) ** .7) if k else VOL[part])
+            a.cc(part, a.t(4, 8), 7, VOL[part])
+        a.n('kick', hb, hp, .75, KICK, 118); knal(hb, hp, 100)
         a.n('kreet', 4, 0, 7, 60, 127); a.n('kreet2', 4, 0, 7, 56, 127)
         drums(a, 'snare', 4, [(13, 90), (14, 104), (15, 120)], SNARE)
     else:
@@ -540,7 +561,7 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False):
     a.build(L, END, VOLGORDE)
 
 
-SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
+SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

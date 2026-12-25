@@ -9160,3 +9160,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2055] - Muziek: achttien nieuwe genreclips
 - Suriname, Brazilië, bachata, Argentinië, western, Colombia en een paar extra, met luisterpagina (`docs/concept/muziek/genres/README.md`). Niet in de ROM.
+
+### [v.0.0.2056] - Battle! Bleb Florp, versie 2
+- Na Jordi's oordeel over v1: gitaar en bas klinken nu als opgenomen snaren die doorklinken in plaats van een korte synth; het loopje in de intro breekt niet meer af; de gitaarlijnen gaan acht maten langer door en het lege stuk duurt twee keer zo lang.
+- Nieuw eindstuk (vanaf 1:52) met de opbouw van het slot van Sarniezz en eigen noten: dun, een zware riff die blijft dreunen, iedereen dezelfde riff, roffel, landing. Het nummer duurt nu 2:45 (lus 2:33) (`docs/concept/muziek/previews/fu_vs_bleb_v2.mp3`).
+- Studie gecorrigeerd: korte losse noten gelden voor Fabienk, niet voor Yor Zarad en Sherpa (`docs/concept/muziek/ANGINE_STUDIE.md`).

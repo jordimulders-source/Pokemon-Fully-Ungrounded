@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Klanken voor de battle themes van Bleb Florp (stijl: Angine de Poitrine; meetwaarden in docs/concept/muziek/ANGINE_STUDIE.md).
-Alles zelf gesynthetiseerd (gitaar, bas, kreet) of uit FluidR3 (drums); niets uit opnames van de band.
-  fu_dada_gtr_50/62      korte tokkelgitaar met overdrive (snaarmodel; -12 dB na ±0,15 s, energie rond 1-2 kHz)
+Gitaar, bas en drums uit FluidR3 door een eigen versterker; de kreet is gesynthetiseerd; niets uit opnames van de band.
+  fu_dada_gtr_50/62/74   gitaar met lichte overdrive die doorklinkt (v1 was een kort snaarmodel: "meer een synth", Jordi)
   fu_dada_oct_62/74      dezelfde gitaar met een octaaf erboven (octaver)
   fu_dada_akk_50         open akkoord (grondtoon, kwint, octaaf) in een sample: een stem, dus als geheel een kwarttoon te schuiven
   fu_dada_bas_38         bas met plectrum en overdrive
   fu_dada_kick/snare/tom gedempte, droge drums        fu_dada_bleh   de kreet
-De programma's (88, 90-93) en drumtoetsen (76-79) staan in fu_samples.py.
+De programma's (88-93) en drumtoetsen (76-79) staan in fu_samples.py.
 Gebruik: python3.11 tools/grounded/dada_samples.py"""
 import os, sys
 import numpy as np
@@ -31,57 +31,59 @@ def piek(x, hz, db, q=1.0):
     return lfilter(b / a[0], a / a[0], x)
 
 
-def snaar(note, dur, t60, plek=0.13, hel=0.5):
-    """Karplus-Strong met fractionele vertraging; `plek` = waar het plectrum de snaar raakt, `hel` = helderheid."""
-    f0 = 440 * 2 ** ((note - 69) / 12)
-    n = int(SR * dur)
-    d = SR / f0 - 0.5                                       # het middelende filter vertraagt een halve sample
-    N = int(d)
-    fr = d - N
-    ex = np.zeros(n)
-    k = int(SR / f0)
-    r = RNG.uniform(-1, 1, k)
-    r = hel * r + (1 - hel) * np.convolve(r, np.ones(5) / 5, 'same')
-    ex[:k] = r - r.mean()
-    c = int(k * plek)
-    ex[c:] -= ex[:-c].copy()                                # kam van de aanslagplek
-    g = 10 ** (-3 / (t60 * f0))
-    b = np.zeros(N + 3)
-    b[N], b[N + 1], b[N + 2] = 0.5 * (1 - fr), 0.5, 0.5 * fr
-    a = np.zeros(N + 3)
-    a[0] = 1
-    a[N:N + 3] = -g * b[N:N + 3]
-    y = lfilter([1.0], a, ex)
-    return y / np.abs(y).max()
+DUUR = 1.25
 
 
-def versterker(x, gain, mid=9, top=3600):
-    x = filt(x, 'highpass', 110)
-    y = np.tanh(gain * x + 0.25) - np.tanh(0.25)
-    y = filt(filt(y, 'highpass', 90), 'lowpass', top, 4)
-    return piek(y, 1350, mid, 0.8)
+def echt(prog, note, dur=DUUR):
+    """Opname van een echte gitaar/bas uit FluidR3, op volle sterkte aan het begin."""
+    x = fs.fit(fs.render(prog, note, dur, 118), int(SR * dur))
+    return x / np.abs(x).max()
+
+
+def buizen(x, gain, laag=110, top=3400):
+    """Lichte buizenversterker + kast: dikke onderkant, wat asymmetrie, geen nasale piek (v1 klonk als een synth)."""
+    y = np.tanh(gain * filt(x, 'highpass', laag * .6, 1) + .15) - np.tanh(.15)
+    y = filt(filt(y, 'highpass', laag * .7), 'lowpass', top, 3)
+    return piek(y, 1400, 4, .9)
+
+
+def verval(y, db):
+    """Laat een noot met `db` dB per seconde uitsterven (gemeten in Yor Zarad en Sherpa: ±20-30): geen orgeltoon, geen getik."""
+    e = lambda t: 20 * np.log10(np.sqrt((y[int(t * SR):int((t + .05) * SR)] ** 2).mean()) + 1e-6)
+    nu = (e(.05) - e(.45)) / .4
+    return y * 10 ** (-max(0, db - nu) * np.arange(len(y)) / SR / 20)
+
+
+def plectrum(n):
+    k = np.zeros(n); m = int(SR * .008)
+    k[:m] = RNG.uniform(-1, 1, m) * np.linspace(1, 0, m) ** 2
+    return filt(k, 'bandpass', [1800, 4500])
 
 
 def gitaar(note, octaaf=0.0):
-    x = snaar(note, 0.8, 0.75)
+    x = echt(27, note) + .5 * echt(25, note)                          # elektrisch + staalsnaren voor de aanslag
     if octaaf:
-        x = x + octaaf * snaar(note + 12, 0.8, 0.6)
-    return versterker(x, 5 if octaaf else 3.2) * np.exp(-np.arange(int(SR * .8)) / SR / 0.32)
+        x = x + octaaf * echt(27, note + 12)
+    y = buizen(x / np.abs(x).max(), 3.0 if octaaf else 2.4)
+    y = piek(y, 1500 if note < 56 else 700, 9 if note < 56 else 3, .7)
+    y = verval(y, 26)
+    return y / np.abs(y).max() + .25 * plectrum(len(y))
 
 
 def akkoord(note):
-    n = int(SR * 0.9)
+    n = int(SR * DUUR)
     y = np.zeros(n)
     for i, (iv, g) in enumerate(((0, 1), (7, .8), (12, .8))):  # elke snaar eigen vervorming: geen gerommel
-        s = int(SR * .006 * i)
-        y[s:] += g * versterker(snaar(note + iv, 0.9, 1.0), 4)[:n - s]
-    return y * np.exp(-np.arange(n) / SR / 0.4)
+        s = int(SR * .009 * i)
+        y[s:] += g * buizen(echt(27, note + iv) + .4 * echt(25, note + iv), 3)[:n - s]
+    y = verval(y, 20)
+    return y / np.abs(y).max() + .2 * plectrum(n)
 
 
 def bas(note):
-    x = snaar(note, 0.8, 1.4, 0.18, 0.7)
-    y = 1.5 * filt(x, 'lowpass', 260) / np.abs(filt(x, 'lowpass', 260)).max() + 0.5 * versterker(x, 5, 3, 3000) / 2
-    return y * np.exp(-np.arange(len(y)) / SR / 0.5)
+    x = echt(34, note)                                                 # basgitaar met plectrum
+    y = filt(x, 'lowpass', 300)
+    return verval(1.2 * y / np.abs(y).max() + .9 * piek(buizen(x, 4, 90, 2600), 900, 6), 16) + .2 * plectrum(len(x))
 
 
 def bleh():
@@ -133,6 +135,7 @@ def snare():
 
 BANK = {   # naam: (samplefrequentie, grondtoets, functie)
     'fu_dada_gtr_50': (11025, 50, lambda: gitaar(50)), 'fu_dada_gtr_62': (11025, 62, lambda: gitaar(62)),
+    'fu_dada_gtr_74': (11025, 74, lambda: gitaar(74)),
     'fu_dada_oct_62': (11025, 62, lambda: gitaar(62, .9)), 'fu_dada_oct_74': (11025, 74, lambda: gitaar(74, .7)),
     'fu_dada_akk_50': (11025, 50, lambda: akkoord(50)),
     'fu_dada_bas_38': (11025, 38, lambda: bas(38)),
@@ -142,10 +145,14 @@ BANK = {   # naam: (samplefrequentie, grondtoets, functie)
     'fu_dada_bleh': (16000, 60, bleh),
 }
 
+GOED = ('fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh')   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
+
 
 def main():
     inc = open(fs.DATA).read()
     for name, (rate, key, fn) in BANK.items():
+        if name in GOED and name not in sys.argv[1:]:
+            continue
         a = fs.norm(resample(fn(), SR, rate))
         fade = int(rate * .02)
         a[-fade:] *= np.linspace(1, 0, fade)

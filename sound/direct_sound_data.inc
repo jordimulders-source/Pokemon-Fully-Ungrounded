@@ -10101,3 +10101,7 @@ DirectSoundWaveData_fu_dada_tom::
 	.align 2
 DirectSoundWaveData_fu_dada_bleh::
 	.incbin "sound/direct_sound_samples/fu/fu_dada_bleh.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_gtr_74::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_74.bin"

@@ -136,6 +136,14 @@ VOL_LOPEND = [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5
              [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5, 3, 2.5, 1, 6, 7, 6, 3, 1, 3, 2.5, 1]
 
 
+# ronde 8 (Jordi: "misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt"): lijn en ladder los van elkaar.
+# GOLF keert onderaan om in plaats van opnieuw te beginnen, ook bij het rondgaan; ANDERS vervangt de ladder (kleine secunde en
+# tritonus boven de grondtoon) door een met hele tonen en neutrale tertsen (kwarttonen).
+GOLF = [5, 6, 7, 6, 5, 3, 5, 6, 7, 10, 7, 6, 5, 3, 2.5, 1, 2.5, 3, 5, 6, 5, 3, 5, 6, 7, 6, 5, 3, 2.5, 1, 0, 1] + \
+       [2.5, 3, 5, 3, 5, 6, 7, 6, 7, 10, 12, 10, 7, 6, 5, 6, 7, 6, 5, 3, 2.5, 3, 5, 3, 2.5, 1, 0, 1, 2.5, 3, 2.5, 3]
+ANDERS = {0: 0, 1: 2, 2.5: 3.5, 3: 5, 5: 7, 6: 8.5, 7: 10, 10: 12, 12: 14}
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
@@ -285,7 +293,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -317,7 +325,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm *= .115 / np.sqrt((gm[:int(SR * 32 * ACHT)] ** 2).mean())
     b, kick, snare, hat = uit_rom('fu_dada_bas_38'), uit_rom('fu_dada_kick'), uit_rom('fu_dada_snare'), uit_rom('fu_dembow_hat') \
         if os.path.exists(fs.OUT + 'fu_dembow_hat.wav') else None
-    for i, x, ln in lengtes(riff(1), soort):
+    for i, x, ln in lengtes(lijn[32:] if basvolgt else riff(1), soort):
         leg(m, (32 + i) * ACHT, b, 38, D - 12 + x, ln * ACHT, .42)
     for q in range(32, 64):
         t = q * ACHT
@@ -377,7 +385,10 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND)),
            # ronde 7 (Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"): klank van 32, geen lege plekken meer
            ('vol_zelfde_riff_opgevuld', sarniezz, 'lang', dict(M, lijn=VOL_RIFF)), ('vol_lopende_lijn', sarniezz, 'lang', dict(M, lijn=VOL_LOPEND)),
-           ('vol_lopende_lijn_vloeiend', mond, 'lang', dict(M, lijn=VOL_LOPEND, vloeiend='glij'))]
+           ('vol_lopende_lijn_vloeiend', mond, 'lang', dict(M, lijn=VOL_LOPEND, vloeiend='glij')),
+           ('golf_zelfde_ladder', sarniezz, 'lang', dict(M, lijn=GOLF, basvolgt=True)),
+           ('riff_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in VOL_RIFF], basvolgt=True)),
+           ('golf_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in GOLF], basvolgt=True))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

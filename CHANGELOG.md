@@ -9220,3 +9220,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2071] - Bleb Florp: gitaarproefjes zonder lege plekken
 - Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"; de tips van Gemini vallen af. Drie clips waarin op elke achtste een nieuwe toon komt (`docs/concept/muziek/gitaarproef/36` t/m `38`). Niet in de ROM.
+
+### [v.0.0.2072] - Bleb Florp: gitaarproefjes over de toonladder en de "reset"
+- Vraag van Jordi na 33-35: "komt het misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt?" Drie clips die lijn en toonladder los van elkaar veranderen (`docs/concept/muziek/gitaarproef/39` t/m `41`). Niet in de ROM.

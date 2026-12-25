@@ -45,6 +45,8 @@
   - **Riff gekozen: 56 (Jordi, 25 dec):** "ja 56 klopt! en specifiek dat stukje op 4-5 sec, die eind van de maat denk ik, dat voelt echt als angine de poitrine" (= het kwarttoontrapje 2, 2.5, 3, 3.5 aan het eind van elke vierde herhaling). Riff niet meer wijzigen.
   - **Gitaarklank nog niet (Jordi):** "nee de gitaarsound wil ik nog testen", "daar ben ik nog niet tevreden over", "ja het klinkt telkens teveel als een synth en niet als een gitaar, waar de bas en drums wel echt klinken". Het hele nummer wacht dus nog.
   - **Gitaarproef ronde 14 (25 dec, wacht op Jordi):** riff van 56, Fender van FreePats (`electric-guitar-FSBS-clean` en `-dist1`, CC0, geen naamsvermelding nodig): per toon vier harde en vier zachte opnames om de beurt, geen glijden, geen eigen vervorming of klankfilter. 60 schoon, 61 door een versterker met overdrive, 62 beide samen, 63 = 60 met het trapje deels gegrepen (niet elke toon aangeslagen), 64 = 60 een octaaf lager. In de ROM kost dit meer ruimte (per toon meerdere samples); aantal bepalen na de keuze.
+  - **Gitaarklank: 60 is de beste (Jordi, 25 dec, letterlijk):** "60 is de beste, watn de meeste angine nummers hebben de hoofdmelodie niet als een versterker, maar ik vind deze net iets te hoog".
+  - **Gitaarproef ronde 15 (25 dec, wacht op Jordi):** gitaar van 60; 65, 66 en 67 = 3, 5 en 7 halve tonen lager (bas zakt mee), 68 = zelfde hoogte, minder schel.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

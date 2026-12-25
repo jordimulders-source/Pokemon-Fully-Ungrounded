@@ -402,7 +402,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None, toets=0, warm=False):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -413,7 +413,9 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     if spel:                                                       # {soort opname: volume}
         for soort_, vol in spel.items():
             if soort_ != 'hamer':
-                z = np.zeros_like(m); ingespeeld(z, lijn, 0, soort_, D + omhoog, spel.get('hamer', False)); gm += vol * z
+                z = np.zeros_like(m); ingespeeld(z, lijn, 0, soort_, D + omhoog + toets, spel.get('hamer', False)); gm += vol * z
+        if warm:                                                   # toonknop iets dicht
+            gm = ds.filt(gm, 'lowpass', 1500, 1)
     elif vloeiend:
         for k in range(2):
             vloei(gm, lijn[int(32 / stap) * k:int(32 / stap) * (k + 1)] if lijn and len(lijn) == 64 / stap else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen, stap=stap)
@@ -440,7 +442,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
         if os.path.exists(fs.OUT + 'fu_dembow_hat.wav') else None
     for i, x, ln in lengtes(bas or lijn[int(32 / stap):] if bas or basvolgt else riff(1), soort):
         if x != 'R':
-            leg(m, (32 + i * stap) * ACHT, b, 38, D - 12 + x, ln * stap * ACHT, .42)
+            leg(m, (32 + i * stap) * ACHT, b, 38, D - 12 + toets + x, ln * stap * ACHT, .42)
     for q in range(32, 64):
         t = q * ACHT
         if q % 8 in (0, 3, 4):
@@ -522,7 +524,12 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('ingespeeld_versterker', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(dist1=1))),
            ('ingespeeld_schoon_en_versterker', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1, dist1=.6))),
            ('ingespeeld_schoon_trapje_gegrepen', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1, hamer=True))),
-           ('ingespeeld_schoon_octaaf_lager', None, 'lang', dict(T, omhoog=0, lijn=DICHTBIJ, spel=dict(clean=1)))]
+           ('ingespeeld_schoon_octaaf_lager', None, 'lang', dict(T, omhoog=0, lijn=DICHTBIJ, spel=dict(clean=1))),
+           # ronde 15 (Jordi: "60 is de beste", "maar ik vind deze net iets te hoog"): alles lager (bas mee), of alleen minder schel
+           ('schoon_3_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3)),
+           ('schoon_5_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5)),
+           ('schoon_7_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-7)),
+           ('schoon_zelfde_hoogte_warmer', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), warm=True))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

@@ -9259,3 +9259,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2080] - Bleb Florp: riff gekozen, gitaar echt ingespeeld
 - Jordi koos de riff van proefclip 56 ("ja 56 klopt!"), met het kwarttoontrapje aan het eind van de vierde maat. De gitaarklank nog niet: "teveel als een synth".
 - Vijf clips met dezelfde riff en een echt ingespeelde Fender (FreePats, CC0), elke aanslag een andere opname (`docs/concept/muziek/gitaarproef/60` t/m `64`). Niet in de ROM.
+
+### [v.0.0.2081] - Bleb Florp: schone gitaar gekozen, lagere proefjes
+- Jordi: "60 is de beste" (schone Fender, geen versterker), "maar ik vind deze net iets te hoog". Vier clips: 3, 5 en 7 halve tonen lager, en dezelfde hoogte met minder hoog in de klank (`docs/concept/muziek/gitaarproef/65` t/m `68`). Niet in de ROM.

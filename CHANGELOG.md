@@ -9100,3 +9100,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2039] - Muziekgesprek afgerond: lessen en geparkeerd idee
 - Lessen uit het namaken van nummers voor Ungrounded in `docs/lessen/MUZIEK.md`: noten niet inkorten (liever een bijpartij weg, Jordi), tempo op hele beelden, luister-mp3's op vast volume, metingen voorspellen het oordeel niet.
 - Geparkeerd idee voor het motief van Mamallpa onderaan `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2040] - Los Kjarkas: Wayayay als maatstaf
+- Favoriet van Jordi; lessen over ritme, melodie en maatwisseling staan in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.

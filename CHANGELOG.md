@@ -9112,3 +9112,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
 - Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2043] - Los Kjarkas: zes genres als kort stukje
+- Huayno, caporal, chuntunqui, tinku, taquirari en cueca met eigen melodieën (`docs/concept/muziek/kjarkas/`). Alleen om te vergelijken; niet in de ROM.

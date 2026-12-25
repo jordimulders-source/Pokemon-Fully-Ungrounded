@@ -131,3 +131,28 @@ _b = 'r:16 | r:10 D5:1 E5:1 G5:2 E5:2 | r:16 | r:10 A4:1 C5:1 D5:2 C5:2'
 G['34_sambarock'] = dict(S=16, Q=4, bpm=118, ch='G Em7 Am7 D7 G Em7 Am7 D7', intro=4, slot='G', bas=('bass', 28, [(0, 0, 3), (3, 7, 1), (4, 7, 3), (7, 0, 1), (8, 0, 3), (11, 7, 1), (12, 7, 3), (15, 0, 1)], .9),
   dr=dict(surdo='-...X...-...X..x', shk='X-xXX-xXX-xXX-xX', tamb='x.x.xx.x.x.xx.x.', ago='X..X......X.....', agoL='.....X..X....X..', cuica=['..........x.....', '....x.........x.'], tambourine='-xX--xX--xX--xX-'),
   comp=[('solo', 55, 'X.xX.xX.X.xX.xXx', .7, .55), ('steel', 60, 'X.-X.-X.X.-X.-X-', .5, .18)], delen=[[('tromb', _a, .55, M, 0)], [('tromb', _a, .55, DU, 0), ('solo', _b, .6, B, 0)]], db=-2)
+
+
+# === Ronde 4 (25 dec): bachata en sertanejo opnieuw, "herken ik totaal niet" (Jordi) ===
+def req(*bars):
+    """Requinto: acht achtsten per maat, laag-midden-hoog-laag-midden-hoog-laag-hoog (Bachata Breakdown)."""
+    return ' | '.join(b if ':' in b else '{0}:2 {1}:2 {2}:2 {0}:2 {1}:2 {2}:2 {0}:2 {3}:2'.format(*b.split()) for b in bars)
+
+
+_arp = req('A4 C5 E5 A5', 'C5 E5 A5 E5', 'A4 D5 F5 A5', 'D5 F5 A5 F5', 'G#4 D5 E5 G#5', 'B4 E5 G#5 E5', 'A4 C5 E5 A5', 'E5:1 F5:1 E5:1 D5:1 C5:2 B4:2 A4:4 r:2 E5:2')
+_zang = 'E5:4 r:2 E5:2 E5:2 F5:2 E5:4 | C5:2 D5:2 E5:8 r:4 | F5:4 r:2 F5:2 F5:2 G5:2 F5:4 | D5:2 E5:2 F5:8 r:4 | G#5:4 r:2 G#5:2 G#5:2 A5:2 B5:4 | G#5:2 F5:2 E5:8 r:4 | A5:4 G5:2 E5:4 D5:2 C5:4 | A4:8 r:8'
+_mam = 'A5:2 A5:1 A5:1 r:2 G5:2 A5:2 E5:2 C5:2 E5:2 | A5:2 A5:1 A5:1 r:2 G5:2 E5:1 D5:1 C5:2 A4:4 | A5:2 A5:1 A5:1 r:2 G5:2 A5:2 F5:2 D5:2 F5:2 | A5:2 A5:1 A5:1 r:2 G5:2 F5:1 E5:1 D5:2 A4:4 | G#5:2 G#5:1 G#5:1 r:2 F5:2 G#5:2 E5:2 D5:2 E5:2 | B5:2 B5:1 B5:1 r:2 A5:2 G#5:1 F5:1 E5:2 B4:4 | C6:2 B5:2 A5:2 G5:2 E5:2 D5:2 C5:2 B4:2 | A4:2 r:2 A5:4 r:8'
+_d, _m, _q = 10, 8, 8                                   # maten: intro 2 + derecho 8 | majao 8 | mambo 8
+G['35_bachata3'] = dict(S=16, Q=4, bpm=128, ch='Am Am Dm Dm E7 E7 Am Am', intro=2, slot='Am', bas=('bass', 28, [(0, 0, 7), (8, 7, 4), (12, 0, 4)], 1.1),
+  dr=dict(gui=['X.x.X.x.X.x.X.x.'] * _d + ['X...X...X...X...'] * _m + ['X.....X.X.....X.'] * _q, boH=['X.x.x.x.X.x.....'] * _d + ['X...x...X.......'] * _m + ['X.x.xxx.X.x.x.xx'] * _q,
+          boL=['............X.x.'] * _d + ['............X...'] * _m + ['............X...'] * _q),
+  comp=[('nylon', 55, 'X.x.x.x.X.x.X.x.', 1.6, .24)],
+  delen=[[('req', _arp, .8, M, 0)], [('req', _zang, .9, DU, 0), ('req', _arp, .35, B, 0)], [('req', _mam, .8, DU, 0)]], db=3)
+_h = 'B4:2 D5:2 D5:1 D5:2 E5:1 D5:2 B4:2 A4:2 B4:2 | A4:2 D5:2 D5:1 D5:2 E5:1 D5:4 r:2 F#5:2 | G5:2 G5:2 G5:1 F#5:2 E5:1 G5:2 E5:2 D5:2 B4:2 | E5:2 E5:2 E5:1 D5:2 C5:1 E5:4 r:2 D5:2'
+_v = 'r:4 B4:2 B4:2 A4:2 B4:2 D5:4 | A4:4 r:12 | r:4 G4:2 G4:2 F#4:2 G4:2 B4:4 | C5:4 r:12'
+_f = 'r:16 | r:4 D5:1 E5:1 F#5:1 A5:1 F#5:1 E5:1 D5:2 A4:4 | r:16 | r:4 E5:1 G5:1 C6:1 G5:1 E5:1 G5:1 E5:2 C5:4'
+G['36_sertanejo3'] = dict(S=16, Q=4, bpm=96, ch='G D Em C G D Em C', intro=1, slot='G', bas=('bass', 28, [(0, 0, 3), (4, 0, 3), (8, 0, 3), (11, 0, 1), (12, 0, 3)], 1.2),
+  dr=dict(kick=['X...X...X...X...'] * 9 + ['X.......X.......'] * 8 + ['X...X...X...X...'] * 8, clap=['....X..X....X..X'] * 9 + ['....x.......x...'] * 8 + ['....X..X....X..X'] * 8,
+          hat='x.X.x.X.x.X.x.X.', shk='x-xxx-xxx-xxx-xx'),
+  comp=[('nylon', 55, '..X...X...X...X.', 1.2, .4)],
+  delen=[[('accv', _h, .8, DU, 0), ('acc', _h, .5, B, 0), ('accv', _h, .3, B, 12)], [('solo', _v, .8, M, 0), ('accv', _f, .55, B, 0)], [('accv', _h, .8, DU, 0), ('acc', _h, .5, B, 0), ('accv', _h, .35, B, 12)]], db=3)

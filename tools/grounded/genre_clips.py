@@ -32,7 +32,7 @@ SL = dict(kick=(V + 'rnd_kick', .8), snare=(V + 'rnd_snare', .5), osnare=(V + 'o
           cow=('sd90_cowbell', .25), tri=('sd90_open_triangle', .28), shk=(FU + 'shaker', .4), guiL=(FU + 'guiro_long', .35), gui=(FU + 'guiro_short', .32), claves=(FU + 'claves', .28),
           cong=(FU + 'conga_open', .45), slap=(FU + 'conga_slap', .4), tumba=(FU + 'tumba', .5), boH=(FU + 'bongo_hi', .4), boL=(FU + 'bongo_lo', .45), bombo=(FU + 'schoon_bombo', .65), aro=(FU + 'schoon_bombo_aro', .4),
           cajB=(FU + 'cajon_bass', .7), cajS=(FU + 'cajon_slap', .45), surdo=(FU + 'surdo', .7), tamb=(FU + 'tamborim', .35), ago=(FU + 'agogo_hi', .25), agoL=(FU + 'agogo_lo', .28), taiko=(V + 'taiko', .7), timp=(V + 'timpani', .6),
-          tambourine=(V + 'tambourine', .3), cuica=(FU + 'cuica', .3))
+          tambourine=(V + 'tambourine', .3), clap=(V + 'tr909_hand_clap', .4), cuica=(FU + 'cuica', .3))
 C = {}; K = {}
 
 

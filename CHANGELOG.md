@@ -9174,3 +9174,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2058] - Muziek: oordeel over de genres, negen nieuwe clips
 - Shortlist telt nu zestien genres; kaseko wordt Smeltkroes, tango nuevo is een optie voor el presidente, kawina hoort bij de jungle (`docs/concept/muziek/GENRE_SHORTLIST.md`, letterlijk in `genres/FEEDBACK.md`).
 - Nieuwe versies van sertanejo, bachata, chamamé, beide westerns, vallenato en surfrock, plus een kwaadaardige champeta en sambarock. Niet in de ROM.
+
+### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
+- Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.

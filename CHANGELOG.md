@@ -9134,3 +9134,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
 - De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2049] - Muziekplan: stijl los van de echte locatie
+- Muziekstijlen hoeven niet precies bij de echte plek te passen (Jordi), vastgelegd in `docs/concept/muziek/OST_PLAN.md`.

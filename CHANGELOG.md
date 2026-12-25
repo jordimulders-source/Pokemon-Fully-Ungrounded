@@ -9390,3 +9390,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2113] - Battle! BLEB FLORP in de jukebox
 - Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.
+
+### [v.0.0.2114] - Bleb Florp: proeven met het hoge deuntje van 0:30-0:52
+- Jordi: "het enige waar ik nog een klein beetje over twijfel is het hoge deuntje [...] vanaf 30 tot 52 sec". Vier varianten (`fu_bleb.py zonder|vraag|flarden|laag`), clips `docs/concept/muziek/previews/fu_vs_bleb_deun_*`. De ROM is niet gewijzigd.

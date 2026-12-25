@@ -161,7 +161,7 @@ ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en
           'e4': (47, [], 32, 13), 'e5': (47, [], 32, 14), 'e6': (47, [], 32, 15)}
 
 
-def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
+def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None):
     """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
     a = Kwart(naam, 172, SPOREN)
     a.strict = True
@@ -449,8 +449,13 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
     antw = [(0, 30), (1, 30), (4, 27), (6, 26.5), (8, 25), (9, 25), (12, 24), (16, 30), (17, 30), (20, 31), (22, 30), (24, 26), (26, 26.5), (28, 27), (30, 27.5)]      # eindigt samen met het trapje
     for k in range(2):
         speel('git', C + 4 * k, 0, G, 88); speel('bas', C + 4 * k, 0, -12, 110)
-        lijn('oct', C + 4 * k, vraag2 if k else vraag, 32, 0, 112)
-        lijn('haak', C + 4 * k + 2, antw, 32, 0 if k else -12, 108)
+        # deun: proeven met het hoge deuntje van 0:30-0:52 (Jordi, 25 dec: "het typische deuntje waar ik me telkens aan erg"); None = zoals het is
+        if deun == 'flarden':                                      # alleen het begin van elke zin, dan rust
+            lijn('oct', C + 4 * k, (vraag2 if k else vraag)[:5], 14, 0, 112)
+            lijn('haak', C + 4 * k + 2, antw[:5], 11, 0 if k else -12, 108)
+        elif deun != 'zonder':
+            lijn('oct', C + 4 * k, vraag2 if k else vraag, 32, -12 if deun == 'laag' and k else 0, 96 if deun == 'laag' else 112)
+            lijn('haak', C + 4 * k + 2, antw, 32, 0 if k and deun != 'laag' else -12, 96 if deun == 'laag' else 108)
     beat(C, 8, 3); knal(C); knal(C + 4, v=96)
 
     # ---- C2: nog acht maten door. Het antwoord van de tweede gitaar komt terug, de octaver draagt een lange lijn
@@ -460,7 +465,10 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
     for k in range(2):
         b = C2 + 4 * k
         speel('git', b, 3 if k else 0, G, 92); speel('bas', b, 3 if k else 0, -12, 110); gaten(b, 100)
-        lijn('oct', b, lang[k], 64, 0, 108)
+        if deun == 'flarden':
+            lijn('oct', b, lang[k][:3], 22, 0, 108)
+        elif deun not in ('zonder', 'vraag'):
+            lijn('oct', b, lang[k], 64, -12 if deun == 'laag' else 0, 92 if deun == 'laag' else 108)
     beat(C2, 4, 3, False); beat(C2 + 4, 4, 4, False); knal(C2); knal(C2 + 4)
     for b in range(8):
         drums(a, 'hat', C2 + b, [(p, 84) for p in (2, 6, 10, 14)], OPEN)
@@ -617,7 +625,8 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
 
 SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True, 'd1'), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})
-SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, n)) for n in ROUTES})   # intro stopt bij noot n
+SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, n)) for n in ROUTES})
+SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, 'd1', n)) for n in ('zonder', 'vraag', 'flarden', 'laag')})   # intro stopt bij noot n
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

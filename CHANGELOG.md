@@ -9135,7 +9135,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
 - De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).
 
-### [v.0.0.2049] - La Caltura: schets r4 met vlaggen en veel meer versiering
+### [v.0.0.2049] - Muziekplan: stijl los van de echte locatie
+- Muziekstijlen hoeven niet precies bij de echte plek te passen (Jordi), vastgelegd in `docs/concept/muziek/OST_PLAN.md`.
+
+### [v.0.0.2050] - Locatienamen: Bajada Path nog niet goedgekeurd
+- De naam van de jungle-afdaling is een werknaam zonder akkoord van Jordi (`docs/concept/LOCATIENAMEN.md`).
+
+### [v.0.0.2051] - La Caltura: schets r4 met vlaggen en veel meer versiering
 - Filosofie voor de hele game (Jordi): "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten"; staat nu bij de vaste regels.
 - Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
 - De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.

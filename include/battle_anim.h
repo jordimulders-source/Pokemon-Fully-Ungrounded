@@ -89,7 +89,11 @@ void DestroyAnimSoundTask(u8 taskId);
 enum BattlerId GetAnimBattlerId(enum AnimBattler wantedBattler);
 bool8 IsBattlerSpriteVisible(enum BattlerId battler);
 void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSpriteInvisible);
-bool8 IsContest(void);
+// Fully Ungrounded: contests zijn eruit; de contest-takken van de animaties vallen zo weg bij het compileren.
+static inline bool8 IsContest(void)
+{
+    return FALSE;
+}
 s8 BattleAnimAdjustPanning(s8 pan);
 s8 BattleAnimAdjustPanning2(s8 pan);
 s16 KeepPanInRange(s16 panArg, int oldPan);

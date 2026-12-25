@@ -1,7 +1,5 @@
 #include "global.h"
 #include "bg.h"
-#include "contest_util.h"
-#include "constants/contest.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -70,11 +68,6 @@ u32 CountPlayerTrainerStars(void)
         if (gSaveBlock2Ptr->berryPick.berriesPicked >= 200 && gSaveBlock2Ptr->pokeJump.jumpsInRow >= 200)
             stars++;
 #endif // FREE_POKEMON_JUMP
-    }
-    else
-    {
-        if (CountPlayerMuseumPaintings() >= CONTEST_CATEGORIES_COUNT)
-            stars++;
     }
 
     return stars;

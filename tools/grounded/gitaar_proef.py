@@ -166,6 +166,14 @@ _z = [7, 10, 7, 5, 3, 5, 0, _]
 ZUIVER_KORT = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) * 2
 ZUIVER_TRAP = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) + (_z * 3 + [10, 10.5, 11, 11.5, 12, _, 12, _])
 ZUIVER_LICHT = ([7, 9, 7, 5, 4, 2, 0, _] * 3 + [7, 9, 12, 9, 7, 9, 12, _]) * 2                      # grote terts
+# ronde 12: twee manieren om thuis te komen, uit tabulatuur via Jordi (eigen riffs, geen noten van de band).
+# DICHTBIJ (idee uit Mata Zyklek): geen rust, klein bereik, meer dan de helft is thuis, elke vierde keer een trapje.
+# LANDING (idee uit Utzp): wisselend ritme in zestienden, loopje naar huis, landen, even lucht (R = rust).
+R = 'R'
+DICHTBIJ = ([0, -2, 0, 0, 3, 2, 0, 0] * 3 + [0, -2, 0, 0, 2, 2.5, 3, 3.5]) * 2
+_l = [0, _, _, R, 7, _, _, 5, _, _, 7, _, 10, _, 7, _, 5, _, 3, _, _, _, 5, _, 3, _, 0, _, _, _, -2, _,
+      0, _, _, R, 7, _, _, 5, _, _, 7, _, 12, _, 10, _, 7, _, _, 5, 3, _, 0, _, R, _, _, _, 7, 5, 3, 2]
+LANDING = _l * 2
 # echte elektrische gitaar: npm pack tonejs-instrument-guitar-electric-wav (samples CC-BY 3.0, tonejs-instruments), uitgepakt in:
 GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
 
@@ -198,11 +206,11 @@ def zang_oct(note):
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
 
 
-def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0, landen=False):
+def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0, landen=False, stap=1):
     """Aaneengesloten lijn: elke toon duurt tot de volgende (+ `over` s uitklinken). glij = de tweede toon van een paar wordt niet
     opnieuw aangeslagen maar op dezelfde snaar gegrepen (hammer-on/slide): toonhoogte verandert, klank loopt door. Op de GBA kan
     dat met een pitch bend op een aangehouden noot."""
-    ev = lengtes(tonen, 'lang')
+    ev = [(i * stap, x, ln * stap) for i, x, ln in lengtes(tonen, 'lang') if x != 'R']
     k = 0
     while k < len(ev):
         groep = [ev[k]]
@@ -342,7 +350,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -352,7 +360,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, lijn[32 * k:32 * k + 32] if lijn and len(lijn) == 64 else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen)
+            vloei(gm, lijn[int(32 / stap) * k:int(32 / stap) * (k + 1)] if lijn and len(lijn) == 64 / stap else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen, stap=stap)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -374,8 +382,9 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm *= .115 / np.sqrt((gm[:int(SR * 32 * ACHT)] ** 2).mean())
     b, kick, snare, hat = uit_rom('fu_dada_bas_38'), uit_rom('fu_dada_kick'), uit_rom('fu_dada_snare'), uit_rom('fu_dembow_hat') \
         if os.path.exists(fs.OUT + 'fu_dembow_hat.wav') else None
-    for i, x, ln in lengtes(bas or lijn[32:] if bas or basvolgt else riff(1), soort):
-        leg(m, (32 + i) * ACHT, b, 38, D - 12 + x, ln * ACHT, .42)
+    for i, x, ln in lengtes(bas or lijn[int(32 / stap):] if bas or basvolgt else riff(1), soort):
+        if x != 'R':
+            leg(m, (32 + i * stap) * ACHT, b, 38, D - 12 + x, ln * stap * ACHT, .42)
     for q in range(32, 64):
         t = q * ACHT
         if q % 8 in (0, 3, 4):
@@ -448,7 +457,8 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('thuis_trapje', echte, 'lang', dict(T, lijn=THUIS_TRAP)), ('thuis_zeven_over_vier', echte, 'lang', dict(T, lijn=THUIS_ZEVEN)),
            ('zuiver_oud_ritme', echte, 'lang', dict(T, lijn=ZUIVER_OUD_RITME)), ('zuiver_korte_zin', echte, 'lang', dict(T, lijn=ZUIVER_KORT)),
            ('zuiver_met_een_trapje', echte, 'lang', dict(T, lijn=ZUIVER_TRAP)), ('zuiver_grote_terts', echte, 'lang', dict(T, lijn=ZUIVER_LICHT)),
-           ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT))]
+           ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('dicht_bij_huis', echte, 'lang', dict(T, lijn=DICHTBIJ)), ('landing_met_lucht', echte, 'lang', dict(T, lijn=LANDING, stap=.5))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

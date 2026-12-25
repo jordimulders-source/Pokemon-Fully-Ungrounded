@@ -9236,3 +9236,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2076] - Angine-studie: begin van Utzp toegevoegd
 - Tabulatuur via Jordi verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md` (hoofdstuk 4b): zelfde open ladder rond E, een loopje dat op de grondtoon landt en daarna stilte. De tabulatuur zelf staat niet in de repo.
+
+### [v.0.0.2077] - Angine-studie: Mata Zyklek aangevuld, twee proefjes
+- Tweede tabulatuur van Mata Zyklek (via Jordi) verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md`; de tabulatuur zelf staat niet in de repo.
+- Twee clips met een eigen riff (`docs/concept/muziek/gitaarproef/56` en `57`): dicht bij de grondtoon zonder rust, en weglopen, landen en lucht. Niet in de ROM.

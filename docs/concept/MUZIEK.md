@@ -40,6 +40,7 @@
   - **Gitaarproef ronde 10 (25 dec, wacht op Jordi):** gitaar van 44, bas speelt de riff mee, elke figuur landt op een langere grondtoon. 47 ritme van de oude riff in de nieuwe ladder, 48 korte zin van een maat, drie keer hetzelfde en dan anders, 49 trapje dat bij de grondtoon begint en eindigt, 50 figuur van zeven over de 4/4. Eigen lijnen; pas in het nummer na akkoord.
   - **Jordi (letterlijk):** "ik vind alle gitaren een beetje gek klinken, maar dat komt denk ik door de melodie die je hebt gekozen die heel dissonant is". Nagekeken: samples zuiver; in 42-50 botsten kleine en grote terts 6 tot 17 keer per clip naast elkaar en kwarttonen waren tot 15% van de tijd, in 47 ook aangehouden.
   - **Gitaarproef ronde 11 (25 dec, wacht op Jordi):** een terts tegelijk, geen halve tonen achter elkaar, steeds thuis. 51 ritme van de oude riff, 52 korte zin, 53 = 52 met een kwarttoontrapje aan het eind, 54 grote terts (lichter), 55 = 52 op de ronde jazzgitaar. 51, 52, 54 en 55 zijn helemaal zonder kwarttonen.
+  - **Gitaarproef ronde 12 (25 dec, wacht op Jordi):** naar de tabulaturen van Utzp en Mata Zyklek die Jordi stuurde, met eigen riffs: 56 dicht bij huis (geen rust, klein bereik, elke vierde keer een trapje), 57 landing met lucht (wisselend ritme, loopje naar de grondtoon, korte rust). Gitaar van 44.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

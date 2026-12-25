@@ -90,6 +90,12 @@ Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondt
   - Lus van 4 maten 4/4 op 129 (7,4 s), vier keer achter elkaar precies hetzelfde. Geen kleine secunde boven de grondtoon en geen tritonus.
   - Het trapje kan ook met gewone halve tonen: de lus eindigt met een snel loopje dat omhoog klimt en precies op de eerste tel op de grondtoon landt. Daarna is het bijna een hele maat stil. **De landing is dus het moment, en de stilte erna laat hem hangen.**
   - Het ritme is afwisselend: achtsten, zestienden, korte rusten en noten naast de tel. Korte (staccato) tonen en een glijder wisselen elkaar af. Hij komt drie keer per lus thuis, met hooguit ±4 s ertussen: minder vaak dan Sarniezz, maar elke zin eindigt wel op de grondtoon.
+- **Mata Zyklek, tweede tabulatuur (via Jordi, 25 dec; maat 18-32 en 48-53, bij de KEXP-opname):** zelfde riff als in de eerste tabulatuur, dus twee bronnen zijn het eens.
+  - In een gewone maat zijn 8 van de 11 tonen de grondtoon. De andere twee liggen er vlak naast (een hele toon eronder, anderhalve halve toon erboven): het bereik is nog geen vier halve tonen.
+  - Drie maten hetzelfde, de vierde eindigt met een trapje van vier kwarttonen omhoog. Daarna dezelfde riff een octaaf lager.
+  - In het riffdeel (maat 18-31) staat geen enkele rust, zoals Jordi al hoorde. Alleen vlak voor een nieuw deel is er een korte rust met een aanloopje.
+  - **Correctie:** een herhaalde grondtoon op zich is dus niet wat Doom maakt. Het verschil is dat de andere tonen hier vlakbij blijven; onze oude riff sprong er tot 10 halve tonen vandaan en raakte daarbij de tritonus.
+- **Twee manieren om thuis te komen:** dicht bij huis blijven zonder rust (Mata Zyklek) of weglopen, landen en lucht laten (begin van Utzp).
 - **Uitzondering:** in de opnames van Yor Zarad meet ik wel veel kleine secunde boven de grondtoon (niet met bladmuziek gecontroleerd). Van Sherpa is de ladder niet vastgesteld: daar meet ik bijna alleen de grondtoon.
 - **Onze riff (v1-v3) had juist de tonen van Doom:** kleine secunde en tritonus boven een steeds herhaalde lage noot. Jordi stuurde de ontleding van E1M1: "gebruikt een pedaaltoon (een constant herhaalde lage noot) met dalende melodielijnen", met een spanning naar de tritonus.
 - **Klank, gitaar alleen (begin van Fabienk, KEXP):** de helft van de energie zit tussen 1000 en 2000 Hz en maar 12% onder 500 Hz; de tweede boventoon is sterker dan de grondtoon. In het begin van Yor Zarad is het andersom (vooral 250-500 Hz). Er is dus niet een gitaarklank.

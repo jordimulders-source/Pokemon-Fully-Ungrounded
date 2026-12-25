@@ -615,7 +615,7 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
     a.build(L, END, VOLGORDE)
 
 
-SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
+SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True, 'd1'), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})
 SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, n)) for n in ROUTES})   # intro stopt bij noot n
 if __name__ == '__main__':

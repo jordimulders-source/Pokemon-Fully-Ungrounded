@@ -9429,3 +9429,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2124] - Video met alle 137 Pokémon
 - Verzoek van Jordi: alle nieuwe Pokémon een voor een, met naam, type, cry, beide frames van de frontsprite en onderin de evolutiemethode: `docs/concept/video/alle_pokemon.mp4` (9:46, 1080p, volgorde van NAMEN.md).
 - Alles komt uit de gamedata (`tools/grounded/pokemon_video.py`); na een wijziging opnieuw draaien. Lanymph en Gnometrotter staan erin als "gepland, nog niet in de ROM". Niets in de ROM gewijzigd.
+
+### [v.0.0.2125] - Video met alle Pokémon: Engels en korter
+- Jordi: "Tekst in het Engels aub" en "hij mag korter. Zodra de cry klaar is naar de volgende". Alle tekst in beeld is nu Engels en elke Pokémon blijft precies zo lang staan als zijn cry duurt: 4:30 in plaats van 9:46 (`docs/concept/video/alle_pokemon.mp4`, `tools/grounded/pokemon_video.py`). Niets in de ROM gewijzigd.

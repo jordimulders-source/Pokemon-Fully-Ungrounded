@@ -3,7 +3,7 @@
 
 Gebruik: python3 tools/grounded/pokemon_video.py uit.mp4 [--vel vel.png] [--lijst]
 Leest alles uit de game zelf: volgorde uit docs/concept/NAMEN.md, de rest uit species_info, graphics/pokemon en
-sound/direct_sound_samples/cries. Na een wijziging dus gewoon opnieuw draaien. Alleen GEPLAND staat met de hand.
+sound/direct_sound_samples/cries. Na een wijziging dus gewoon opnieuw draaien. Alleen GEPLAND staat met de hand. Alle tekst in beeld is Engels (Jordi).
 """
 import glob, os, re, subprocess, sys, tempfile, wave
 import numpy as np
@@ -11,12 +11,12 @@ from PIL import Image, ImageDraw
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 W, H, ZOOM, FPS, RATE = 480, 270, 2, 20, 48000   # getekend op 480x270, tekst onderin op 960x540, video 1920x1080
-WISSEL, MIN_DUUR, CRY_OP = 0.6, 4.2, 0.45   # seconden
+WISSEL, CRY_OP = 0.5, 0.2   # seconden; zodra de cry klaar is, komt de volgende (Jordi)
 
 # Besloten, maar nog niet in de ROM omdat het gebied nog niet bestaat (POKEMON.md)
-GEPLAND = {'PURRPILLAR': [('LANYMPH', 'met een level-up op de tepuis')],
-           'GNOMAD': [('GNOMETROTTER_ROCK', 'met een level-up na 2000 stappen vooraan in het team; '
-                       'de plek bepaalt de vorm')]}
+GEPLAND = {'PURRPILLAR': [('LANYMPH', 'when leveled up on the tepuis')],
+           'GNOMAD': [('GNOMETROTTER_ROCK', 'when leveled up after 2000 steps at the front of the party; '
+                       'the location decides its form')]}
 
 # ------------------------------------------------------------ data uit de broncode
 blok = {}
@@ -47,17 +47,17 @@ def mooi(s):
 
 
 def voorwaarde(k, a):
-    if k == 'IF_KNOWS_MOVE': return f'als hij {mooi(a[0])} kent'
-    if k == 'IF_KNOWS_MOVE_TYPE': return f'als hij een {mooi(a[0])}-move kent'
-    if k == 'IF_TIME' and a[0] == 'TIME_NIGHT': return "'s nachts"
-    if k == 'IF_NOT_TIME' and a[0] == 'TIME_NIGHT': return 'overdag'
-    if k == 'IF_TYPE_IN_PARTY': return f'met een {mooi(a[0])}-type in het team'
-    if k == 'IF_SPECIES_IN_PARTY': return f'met een {naam(a[0][8:])} in het team'
-    if k == 'IF_GENDER' and a[0] == 'MON_FEMALE': return '(alleen vrouwtjes)'
-    if k == 'IF_USED_MOVE_X_TIMES': return f'nadat hij {a[1]} keer {mooi(a[0])} heeft gebruikt'
+    if k == 'IF_KNOWS_MOVE': return f'while knowing {mooi(a[0])}'
+    if k == 'IF_KNOWS_MOVE_TYPE': return f'while knowing a {mooi(a[0])}-type move'
+    if k == 'IF_TIME' and a[0] == 'TIME_NIGHT': return 'at night'
+    if k == 'IF_NOT_TIME' and a[0] == 'TIME_NIGHT': return 'during the day'
+    if k == 'IF_TYPE_IN_PARTY': return f'with a {mooi(a[0])} type in the party'
+    if k == 'IF_SPECIES_IN_PARTY': return f'with a {naam(a[0][8:])} in the party'
+    if k == 'IF_GENDER' and a[0] == 'MON_FEMALE': return '(female only)'
+    if k == 'IF_USED_MOVE_X_TIMES': return f'after using {mooi(a[0])} {a[1]} times'
     if k == 'IF_REGION': return f'in {mooi(a[0])}'
-    if k == 'IF_ATK_GT_DEF': return 'als Attack hoger is dan Defense'
-    if k == 'IF_ATK_LT_DEF': return 'als Defense hoger is dan Attack'
+    if k == 'IF_ATK_GT_DEF': return 'if Attack is higher than Defense'
+    if k == 'IF_ATK_LT_DEF': return 'if Defense is higher than Attack'
     raise SystemExit(f'onbekende voorwaarde {k} {a}')
 
 
@@ -74,17 +74,17 @@ def methode(opties):
     teksten = []
     for meth, par, cond in opties:
         if meth == 'EVO_LEVEL':
-            t = f'vanaf level {par}' if int(par) else 'met een level-up'
+            t = f'at level {par}' if int(par) else 'when leveled up'
         elif meth == 'EVO_ITEM':
-            t = f'met een {mooi(par)}'
+            t = f'with a{"n" if mooi(par)[0] in "AEIOU" else ""} {mooi(par)}'
         else:
             raise SystemExit(f'onbekende methode {meth}')
         teksten.append((t, [voorwaarde(c[0], c[1:]) for c in sorted(cond, key=lambda c: c[0] != 'IF_REGION')]))
     t, eerste = teksten[0]
     uit = ' '.join([t] + eerste)
     for _, e in teksten[1:]:   # twee soorten waarvan er een in het team moet zitten (Solclipse, Lunacrim)
-        a = re.fullmatch(r'met een (\S+) in het team', e[0]).group(1)
-        uit = uit.replace(' in het team', f' of {a} in het team')
+        a = re.fullmatch(r'with a (\S+) in the party', e[0]).group(1)
+        uit = uit.replace(' in the party', f' or {a} in the party')
     return uit
 
 
@@ -109,12 +109,12 @@ for l in open('docs/concept/NAMEN.md'):
     assert [t.title() for t in types] == m.group(2).split('/'), (c, types, m.group(2))
     vorm = re.search(r'\((\w+)\)$', m.group(1))
     if 'Legendar' in sectie: label = 'Legendary'
-    elif c == 'ROTOM_DJ': label = 'Vorm van Rotom'
-    elif c.startswith(('ORICORIO', 'GNOMETROTTER')): label = f'{vorm.group(1).title()}-vorm'
+    elif c == 'ROTOM_DJ': label = 'Rotom form'
+    elif c.startswith(('ORICORIO', 'GNOMETROTTER')): label = f'{vorm.group(1).title()} form'
     elif c.endswith(('_REGIONAL', '_GAUCHO', '_HOENN')): label = 'Regional form'
     elif 'Regional' in sectie: label = 'Regional / convergent'
-    elif 'Evolutions' in sectie: label = 'Nieuwe evolutie'
-    else: label = 'Nieuwe Pokémon'
+    elif 'Evolutions' in sectie: label = 'New evolution'
+    else: label = 'New Pokémon'
     soorten.append(dict(c=c, pad=pad, types=types, label=label))
 
 eigen = {s['c'] for s in soorten}
@@ -125,16 +125,16 @@ for c in blok:
             if d in eigen:
                 van.setdefault(d, []).append((c, methode(o)))
 for s in soorten:
-    s['evo'] = [f'Evolueert in {naam(d)} {methode(o)}.' for d, o in evoluties(s['c']).items()]
+    s['evo'] = [f'Evolves into {naam(d)} {methode(o)}.' for d, o in evoluties(s['c']).items()]
     doel = list(evoluties(s['c']))
     if s['c'] in GEPLAND:
         assert not s['evo'], f'{s["c"]} evolueert nu in de ROM: haal hem uit GEPLAND'
-        s['evo'] = [f'Evolueert in {naam(d)} {t} (gepland, nog niet in de ROM).' for d, t in GEPLAND[s['c']]]
+        s['evo'] = [f'Evolves into {naam(d)} {t} (planned, not in the ROM yet).' for d, t in GEPLAND[s['c']]]
         doel = [d for d, _ in GEPLAND[s['c']]]
-    s['evo'] += [f'{naam(b)} evolueert in {naam(s["c"])} {t}.' for b, t in van.get(s['c'], [])]
+    s['evo'] += [f'{naam(b)} evolves into {naam(s["c"])} {t}.' for b, t in van.get(s['c'], [])]
     if s['c'] == 'ERRORLOG':
-        s['evo'][0] = s['evo'][0].replace('met een Errorlog', 'met nog een Errorlog')
-    assert s['evo'] or s['label'] != 'Nieuwe evolutie', s['c']
+        s['evo'][0] = s['evo'][0].replace('with a Errorlog', 'with another Errorlog')
+    assert s['evo'] or s['label'] != 'New evolution', s['c']
     s['doel'] = doel[0] if doel else None
 
 if '--lijst' in sys.argv:
@@ -253,7 +253,8 @@ def cry(s):
         assert w.getnchannels() == 1
     a = (np.frombuffer(d, np.uint8) - 128.) / 128 if sw == 1 else np.frombuffer(d, '<i2') / 32768.
     n = int(len(a) * RATE / r)
-    return np.interp(np.arange(n) * r / RATE, np.arange(len(a)), a) * .8
+    a = np.interp(np.arange(n) * r / RATE, np.arange(len(a)), a) * .8
+    return a[:np.flatnonzero(abs(a) > .01)[-1] + 1]   # stilte aan het eind telt niet mee
 
 
 uit = sys.argv[1]
@@ -267,7 +268,7 @@ tmp = tempfile.mktemp('.wav')
 geluid, lengtes = [], []
 for s in soorten:
     c = cry(s)
-    n = round(max(MIN_DUUR, CRY_OP + len(c) / RATE + .6) * FPS)
+    n = int(np.ceil((CRY_OP + len(c) / RATE) * FPS)) + 1
     a = np.zeros(n * RATE // FPS); o = int(CRY_OP * RATE); a[o:o + len(c)] = c
     geluid.append(a); lengtes.append(n)
 with wave.open(tmp, 'wb') as w:
@@ -278,11 +279,12 @@ ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '
                        '-tune', 'animation', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', uit], stdin=subprocess.PIPE)
 for i, (s, n) in enumerate(zip(soorten, lengtes)):
     b = beelden(i + 1, s)
+    stap = min(WISSEL * FPS, n / 2)                           # ook bij een korte cry beide frames laten zien
     for k in range(n):
-        f = b[int(k / FPS / WISSEL) % 2]
-        licht = min(1, (k + 1) / 4, (n - k) / 4)             # korte in- en uitfade
+        f = b[int(k / stap) % 2]
+        licht = min(1, (k + 1) / 2)                          # heel korte infade
         ff.stdin.write((f if licht == 1 else (f * licht).astype(np.uint8)).tobytes())
 ff.stdin.close()
 assert ff.wait() == 0
 os.remove(tmp)
-print(f'{len(soorten)} Pokémon, {sum(lengtes) / FPS / 60:.1f} minuten: {uit}')
+print(f'{len(soorten)} Pokémon, {sum(lengtes) / FPS:.0f} s, per stuk {min(lengtes) / FPS:.1f}-{max(lengtes) / FPS:.1f} s: {uit}')

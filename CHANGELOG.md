@@ -9177,3 +9177,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
 - Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.
+
+### [v.0.0.2060] - Muziek: sertanejo versie 3 herkenbaarder
+- Oordeel van Jordi vastgelegd, met wat er in deze versie werkt (`docs/concept/muziek/genres/FEEDBACK.md`).

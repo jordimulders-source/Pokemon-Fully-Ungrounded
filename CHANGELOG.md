@@ -9313,3 +9313,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Op verzoek van Jordi zijn 13 eigen, goedgekeurde Ungrounded-nummers meegemeten. Daardoor vervalt een deel van de vorige conclusie: het zinnetje dat thuiskomt zit in 9 van 22 klachten en in 7 van 25 goedgekeurde nummers.
 - Vijftien loopjes los en kaal, plus een bestand met alles achter elkaar in dezelfde toonsoort: `docs/concept/muziek/loopjes/` (`tools/grounded/loopjes.py`). Wacht op Jordi.
 - `zin_check.py --toets` neemt Ungrounded mee. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2094] - Bleb Florp v8: bas stand 2, intro afgemaakt
+- Bas stand 2 gekozen ("stand 2 is beter ja"), in de ROM.
+- Intro: het vallende loopje speelt weer helemaal uit en komt thuis op 4,2 s; daarna valt het stil en pas dan komt de kreet, op 5,6 s. Riff vanaf 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v8_intro.mp3`).

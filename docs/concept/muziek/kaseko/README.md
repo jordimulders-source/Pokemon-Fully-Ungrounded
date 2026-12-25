@@ -81,4 +81,16 @@ Anders dan 14-15: hoge gitaar tweestemmig (vooral tertsen), lage gitaar breekt h
 | `19_trafassi_highlife_snaar.mp3` | 10 | snaar | 1,8 / 3,0 |
 | `20_alleen_gitaren_fender.mp3`, `21_alleen_gitaren_snaar.mp3` | 16 en 17 | alleen de twee gitaren | - |
 
+## Ronde 5: vrije gitaaropnames (25 dec, wacht op Jordi)
+Jordi: "kijk eens online of je gratis geluiden kan vinden", "dat werkte bij het bleb florp nummer ook". Zelfde bron als daar: **FreePats op GitHub, CC0** (vrij te gebruiken, geen naamsvermelding nodig). Kant-en-klare highlife-loops zijn vooral betaald of zonder duidelijke licentie; niet gebruikt.
+Oorzaak ronde 4 (deels): de Fender in de ROM is voor Bleb Florp bewerkt (1850 Hz -10 dB) en er werden maar 2 tonen van opgerekt. Nu de onbewerkte set, elke aanslag een andere opname (Spaans: een per toon). Zelfde noten als ronde 4; band 1200-2600 Hz 3 dB sterker dan clip 20.
+| Clip | Wat |
+|---|---|
+| `22_alleen_fender_echt.mp3` | alleen gitaren, `electric-guitar-fsbs-clean` |
+| `23_alleen_jazzgitaar.mp3` | alleen gitaren, `electric-guitar-fsbs-jazz` (dezelfde Fender, andere versterker) |
+| `24_alleen_spaanse_gitaar.mp3` | alleen gitaren, `spanish-classical-guitar` |
+| `25_hugo_fender_echt.mp3`, `26_trafassi_fender_echt.mp3` | Fender op clip 9 en 10 |
+
+Klonen naar `/home/user/freepats/` (of `$FREEPATS`). Voor de ROM later een beperkt aantal tonen kiezen.
+
 Nog nodig: een saxofoonsample (niet in de repo).

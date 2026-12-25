@@ -9343,3 +9343,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2101] - Kaseko ronde 4: highlife-gitaar opnieuw
 - Clip 9 (Lieve Hugo) en 10 (Trafassi) zijn de basis (Jordi). Highlife-gitaar opnieuw gemaakt met twee gitaren, in twee klanken (`docs/concept/muziek/kaseko/16` t/m `21`). Niet in de ROM.
+
+### [v.0.0.2102] - Kaseko ronde 5: vrije gitaaropnames
+- Highlife-gitaar met echte, vrije opnames van FreePats (CC0): Fender, jazzgitaar en Spaanse gitaar (`docs/concept/muziek/kaseko/22` t/m `26`). Niet in de ROM.

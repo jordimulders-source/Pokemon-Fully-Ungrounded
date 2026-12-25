@@ -9217,3 +9217,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
 - Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.
+
+### [v.0.0.2071] - Bleb Florp: gitaarproefjes zonder lege plekken
+- Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"; de tips van Gemini vallen af. Drie clips waarin op elke achtste een nieuwe toon komt (`docs/concept/muziek/gitaarproef/36` t/m `38`). Niet in de ROM.

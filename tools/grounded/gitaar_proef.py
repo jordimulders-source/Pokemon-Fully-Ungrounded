@@ -128,6 +128,14 @@ ZONDER_LAAG = [0, 7, _, _, 6, _, _, 3, _, 1, 0, _, _, 7, _, _, 10, _, _, 6, _, 3
 LOPEND = [6, 7, _, 5, 6, _, 2.5, 3, _, 1, 0, _, 6, 7, _, 7, 10, _, 7, 6, 5, 3, 2.5, 1]         # een buurtoon ervoor in de plaats
 
 
+# ronde 7: op elke achtste een nieuwe toon, want een aangehouden toon klinkt in deze riff als een pauze (Jordi hoorde ze ook in
+# clips zonder volumedal). VOL_RIFF = de riff zelf met een doorgangstoon op elke lege plek; VOL_LOPEND = ook de lage noot vervangen.
+VOL_RIFF = [0, 7, 5, 0, 6, 5, 0, 3, 2.5, 1, 0, 1, 0, 7, 6, 0, 10, 7, 0, 6, 5, 3, 2.5, 1, 6, 5, 3, 2.5, 1, 2.5, 0, 0] + \
+           [0, 7, 5, 0, 6, 5, 0, 3, 2.5, 1, 0, 1, 0, 7, 6, 0, 10, 7, 0, 6, 5, 3, 2.5, 1, 6, 7, 6, 3, 1, 3, 2.5, 1]
+VOL_LOPEND = [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5, 3, 2.5, 1, 6, 5, 3, 2.5, 1, 2.5, 1, 0] + \
+             [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5, 3, 2.5, 1, 6, 7, 6, 3, 1, 3, 2.5, 1]
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
@@ -287,7 +295,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif)
+            vloei(gm, lijn[32 * k:32 * k + 32] if lijn and len(lijn) == 64 else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -366,7 +374,10 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('lus_naar_sarniezz', sarniezz, 'lang', dict(wissel=True, vloeiend='los')),
            # ronde 6: voiceclip van Jordi ("dit is wat ik denk te horen"): speelwijze eruit gemeten, geen noten overgenomen
            ('mond_zelfde_riff', mond, 'lang', M), ('mond_zonder_lage_noot', mond, 'lang', dict(M, lijn=ZONDER_LAAG)),
-           ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND))]
+           ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND)),
+           # ronde 7 (Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"): klank van 32, geen lege plekken meer
+           ('vol_zelfde_riff_opgevuld', sarniezz, 'lang', dict(M, lijn=VOL_RIFF)), ('vol_lopende_lijn', sarniezz, 'lang', dict(M, lijn=VOL_LOPEND)),
+           ('vol_lopende_lijn_vloeiend', mond, 'lang', dict(M, lijn=VOL_LOPEND, vloeiend='glij'))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

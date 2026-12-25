@@ -75,14 +75,14 @@ Smeltkroes_Text_Npc6:
 	.string "Leafeon: Leaf!$"
 
 Smeltkroes_Text_Sign1:
-	.string "Smeltkroes\n"
+	.string "Switi Moksi City\n"
 	.string "North: Onweersmoeras$"
 
 Smeltkroes_Text_Sign2:
-	.string "Smeltkroes\n"
+	.string "Switi Moksi City\n"
 	.string "West: Tafelberg$"
 
 Smeltkroes_Text_Sign3:
-	.string "Smeltkroes\n"
+	.string "Switi Moksi City\n"
 	.string "South: Corriente Walk$"
 

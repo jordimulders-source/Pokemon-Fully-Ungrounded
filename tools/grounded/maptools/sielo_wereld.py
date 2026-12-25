@@ -45,7 +45,7 @@ PIC={}; KAMERS=[('HOUSE1',0),('SMALL',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGI
 scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm.update(  # namen in de game: docs/concept/LOCATIENAMEN.md (de werktitels blijven in de codenamen en MAPSEC's)
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
-    zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',
+    zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
     **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
 def niveaus(l,lo,hi,vis=False):
     m=(lo+hi+1)//2; return [(s,*((lo,m) if i<4 and not vis else (m,hi))) for i,s in enumerate(l.split())]

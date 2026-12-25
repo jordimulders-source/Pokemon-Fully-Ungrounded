@@ -7,7 +7,7 @@ Clips en uitleg per genre: `kjarkas/README.md`.
 | **Taquirari** | klein dorp of route | "die taquirari ritme klinkt geinig voor een kleine village of route, lekker vrolijk en upbeat" | `kjarkas/5_taquirari.mp3` |
 | **Cueca** | vergelijkbaar met taquirari | "cueca vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk" | `kjarkas/6_cueca.mp3` |
 | **Chicha** | battle theme, of route | "chicha is ook wel lekker, daar valt een battle theme van te maken denk ik, op zich een route theme ook wel" | `kjarkas/7_chicha.mp3` |
-| **Kaseko** | Smeltkroes ("moet sowieso het Moksi stadje worden") | mag Surinaamser, Jordi doet onderzoek | `genres/08_kaseko.mp3` |
+| **Kaseko** | Switi Moksi City (Smeltkroes) ("moet sowieso het Moksi stadje worden") | mag Surinaamser, Jordi doet onderzoek | `genres/08_kaseko.mp3` |
 | **Kawina** | jungle | "de kawina percussie is echt subliem en schreeuwt jungle" | `genres/09_kawina.mp3` |
 | **Forró** | route, markt of gebouw | "potentieel route nummer of markt of gebouw ofzo" | `genres/11_forro.mp3` |
 | **Maracatu** | open | "lijkt echt op themes die in een jrpg zouden kunnen zitten" | `genres/13_maracatu.mp3` |

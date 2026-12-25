@@ -9283,3 +9283,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Drums klimmen terwijl de riff herhaalt: gewone beat, open hihat, dubbel zo snel, zestienden, met doorlopend bekken. Vroeg in het nummer slaan ze zachter.
 - Twee nieuwe samples: lange crash en crash-ride (55 KB). Het oude bekken duurde maar 0,2 seconde.
 - Gemeten bij Angine de Poitrine (`ANGINE_STUDIE.md` 5c): in volle stukken valt het bekkengeruis bijna nooit stil, terwijl het totale volume vrijwel gelijk blijft.
+
+### [v.0.0.2087] - Smeltkroes heet Switi Moksi City
+- Naam gekozen door Jordi: *switi* (fijn, lekker) + *moksi* (gemengd), Sranantongo; "een teken in de game [...] voor een melting pot die goed werkt". Als enige stad met City erachter.
+- Aangepast op de regiokaart, de borden in de stad en op de drie plekken eromheen (Onweersmoeras, Tafelberg, Corriente Walk). Codenamen blijven Smeltkroes.
+
+### [v.0.0.2088] - Kaseko: theorie en vier ritmeproefjes
+- Voor het stadsthema van Switi Moksi City: bronnen over kaseko verzameld en vier ritmeclips zonder melodie (`docs/concept/muziek/kaseko/`, `tools/grounded/kaseko_ritme.py`). Niet in de ROM.

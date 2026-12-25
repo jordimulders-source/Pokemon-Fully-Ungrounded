@@ -64,5 +64,5 @@ Onweersmoeras_Text_Sign1:
 
 Onweersmoeras_Text_Sign2:
 	.string "Onweersmoeras\n"
-	.string "East: Smeltkroes$"
+	.string "East: Switi Moksi City$"
 

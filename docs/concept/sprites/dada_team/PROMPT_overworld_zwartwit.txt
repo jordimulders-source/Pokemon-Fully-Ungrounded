@@ -1,0 +1,14 @@
+Two images are attached. IMAGE 1 is an official overworld sprite from Pokémon Emerald (Game Boy Advance), a bald man, enlarged 16 times: front view, back view and left side view. IMAGE 2 is the battle sprite of a new character: a strange figure with a white pyramid head, a long black nose and a suit with black and white rings.
+
+Edit IMAGE 1: turn the bald man into the character of image 2 by changing his head, clothes and colors. Treat image 1 as a fixed template. Keep the same image size, the same pixel size, the same positions, the same three views, the same total height, the same short stubby body and the same tiny legs. Do not make him taller, slimmer or more realistic. He simply stands still with his arms down, not in the pose of image 2.
+
+SIZE CHECK, in sprite pixels: the whole figure is exactly 20 pixels tall and at most 14 pixels wide, nose included. The pyramid head takes the top 12 rows. Everything below it is only 8 rows: about 5 rows torso and arms, 2 rows legs, 1 row feet.
+
+CHANGE only this, with the colors of image 2:
+- Head: the head, hair and face of the man disappear completely. In their place comes one white pyramid, 1 or 2 pixels wide at the top and about 12 pixels wide at the bottom, with a light grey shaded side on the right and a dark outline.
+- Eyes: two black dots of 2×2 pixels, one of them 1 pixel lower than the other. No mouth.
+- Nose: solid black. Front view: 2 pixels wide, hanging down from the middle of the head for 4 rows. Side view (facing left): a thin line that sticks out 4 pixels to the left, so the head itself is a little narrower there. Back view: no nose and no eyes, only the white pyramid with grey shading.
+- Suit: concentric black and white rings with the center in the middle of the torso. Front and back view: one black dot, a white ring around it, a black ring around that. The arms and legs have black and white bands, 1 pixel each. Side view: curved black and white bands.
+- Hands and feet: black.
+
+Keep the strong contrast and nearly black outline of image 1. Only black, white and greys. No gradients, no anti-aliasing. Plain light green background, no ground, no shadow, no text.

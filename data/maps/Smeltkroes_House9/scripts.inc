@@ -8,7 +8,7 @@ Smeltkroes_House9_EventScript_Npc::
 
 Smeltkroes_House9_Text_Npc:
 	.string "The flat mountain west of here has\n"
-	.string "POKéMON nobody has ever described.\l"
+	.string "Pokémon nobody has ever described.\l"
 	.string "The people who go up come down and\l"
 	.string "start talking about the view.$"
 

@@ -307,7 +307,7 @@ blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]}
 nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,1000); nrs=[n for n in nrs if n>=1090]+[n for n in nrs if n<1090]; assert len(TR)<=len(nrs),(len(TR),len(nrs)); print('trainernummers over',len(nrs)-len(TR),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
-blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm.upper()}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
+blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
 j=json.loads(rd('src/data/wild_encounters.json')); E_=j['wild_encounter_groups'][0]['encounters']; E_[:]=[e for e in E_ if not e['base_label'].startswith('gSielo')]
 def mons(l,n,vol):
     uit=[]                                                      # l: (soort, laagste, hoogste) op volgorde van zeldzaamheid
@@ -324,3 +324,5 @@ print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershui
 # ---- met de hand gemaakte aanpassingen uit de kaartenwerkbank blijven staan
 sys.path.insert(0,R+'tools/concept/kaarten/werkbank'); import handwerk
 for r in handwerk.alles(): print('LET OP (handwerk)',r)
+# ---- namen gewoon met een hoofdletter, alleen Bleb Florp in caps (Jordi, 25 dec)
+import subprocess; subprocess.run([sys.executable,R+'tools/grounded/namen_hoofdletters.py'],check=True)

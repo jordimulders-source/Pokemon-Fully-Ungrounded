@@ -40,12 +40,12 @@ Diepejungle_EventScript_Sign2::
 
 Diepejungle_Text_Locked:
 	.string "The door is as cold as a clear\n"
-	.string "night. A note says: GYM closed for\l"
+	.string "night. A note says: Gym closed for\l"
 	.string "now. Look up in the meantime.$"
 
 Diepejungle_Text_Npc1:
 	.string "There is no light here at night\n"
-	.string "but the sky. That is why the GYM\l"
+	.string "but the sky. That is why the Gym\l"
 	.string "is here. That, and the rent.$"
 
 Diepejungle_Text_Npc2:
@@ -67,13 +67,13 @@ Diepejungle_Text_Npc5:
 	.string "me a week. Mosquitoes included.$"
 
 Diepejungle_Text_Npc6:
-	.string "AIPOM: Kiki!$"
+	.string "Aipom: Kiki!$"
 
 Diepejungle_Text_Sign1:
-	.string "ASTRAZONAS\n"
-	.string "East: VERDRONKEN WOUD$"
+	.string "Astrazonas\n"
+	.string "East: Verdronken Woud$"
 
 Diepejungle_Text_Sign2:
-	.string "ASTRAZONAS\n"
-	.string "West: BAJADA PATH$"
+	.string "Astrazonas\n"
+	.string "West: Bajada Path$"
 

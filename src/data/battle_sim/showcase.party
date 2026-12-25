@@ -4,7 +4,7 @@
 
 /* Title: Sielo All-Stars */
 === TRAINER_SIELO_ALL_STARS ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -74,7 +74,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Deep Space */
 === TRAINER_DEEP_SPACE ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -144,7 +144,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 
 /* Title: Haunted Fairground */
 === TRAINER_HAUNTED_FAIRGROUND ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -214,7 +214,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 
 /* Title: Carnaval */
 === TRAINER_CARNAVAL ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -284,7 +284,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Prehistoric Park */
 === TRAINER_PREHISTORIC_PARK ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -354,7 +354,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Speed Demons */
 === TRAINER_SPEED_DEMONS ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -424,7 +424,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 
 /* Title: The Great Wall */
 === TRAINER_THE_GREAT_WALL ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -494,7 +494,7 @@ EVs: 252 HP / 4 Def / 252 SpD
 
 /* Title: Most Wanted */
 === TRAINER_MOST_WANTED ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -564,7 +564,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 
 /* Title: Fight Night */
 === TRAINER_FIGHT_NIGHT ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -634,7 +634,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: All You Can Eat */
 === TRAINER_ALL_YOU_CAN_EAT ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -704,7 +704,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 
 /* Title: System Failure */
 === TRAINER_SYSTEM_FAILURE ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -774,7 +774,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Second Chances */
 === TRAINER_SECOND_CHANCES ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -844,7 +844,7 @@ EVs: 252 HP / 4 Def / 252 SpD
 
 /* Title: Familiar Faces */
 === TRAINER_FAMILIAR_FACES ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -914,7 +914,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Old Guard */
 === TRAINER_OLD_GUARD ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -984,7 +984,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Hoenn Reunion */
 === TRAINER_HOENN_REUNION ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1054,7 +1054,7 @@ EVs: 252 HP / 252 Def / 4 SpD
 
 /* Title: Old Meets New */
 === TRAINER_OLD_MEETS_NEW ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1124,7 +1124,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Gods of Sielo */
 === TRAINER_GODS_OF_SIELO ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1194,7 +1194,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Endless Summer */
 === TRAINER_ENDLESS_SUMMER ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1264,7 +1264,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Rainy Season */
 === TRAINER_RAINY_SEASON ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1334,7 +1334,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 
 /* Title: Ski Trip */
 === TRAINER_SKI_TRIP ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1404,7 +1404,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 
 /* Title: Dust Devils */
 === TRAINER_DUST_DEVILS ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1474,7 +1474,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Jungle Run */
 === TRAINER_JUNGLE_RUN ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1544,7 +1544,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Time Out */
 === TRAINER_TIME_OUT ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1620,7 +1620,7 @@ IVs: 0 Spe
 
 /* Title: Street Parade */
 === TRAINER_STREET_PARADE ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1690,7 +1690,7 @@ EVs: 4 HP / 252 Atk / 252 Spe
 
 /* Title: Power Grid */
 === TRAINER_POWER_GRID ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1760,7 +1760,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Shaky Ground */
 === TRAINER_SHAKY_GROUND ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1830,7 +1830,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Title: Best Friends */
 === TRAINER_BEST_FRIENDS ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1900,7 +1900,7 @@ EVs: 252 HP / 4 Def / 252 SpD
 
 /* Title: Golden Oldies */
 === TRAINER_GOLDEN_OLDIES ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1970,7 +1970,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 
 /* Title: Gods at War */
 === TRAINER_GODS_AT_WAR ===
-Name: SHOWCASE
+Name: Showcase
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male

@@ -338,7 +338,7 @@ static void Task_TryLearningNextMoveAfterText(u8);
 static void BufferMonStatsToTaskData(struct Pokemon *, s16 *);
 static void UpdateMonDisplayInfoAfterRareCandy(u8, struct Pokemon *);
 static void Task_DisplayLevelUpStatsPg1(u8);
-static const u8 sText_ObedienceWarnRareCandy[] = _("\pYour badges only command POKéMON\nup to Lv. {STR_VAR_3}. It may stop\lobeying you!"); // Project Grounded
+static const u8 sText_ObedienceWarnRareCandy[] = _("\pYour badges only command Pokémon\nup to Lv. {STR_VAR_3}. It may stop\lobeying you!"); // Project Grounded
 static void DisplayLevelUpStatsPg1(u8);
 static void Task_DisplayLevelUpStatsPg2(u8);
 static void DisplayLevelUpStatsPg2(u8);
@@ -1401,7 +1401,7 @@ static void HealPartyWithBagItems(u8 taskId)
     else if (used == 0)
     {
         PlaySE(SE_FAILURE);
-        StringCopy(gStringVar4, COMPOUND_STRING("No suitable medicine in the BAG.\nThoughts and prayers it is.{PAUSE_UNTIL_PRESS}"));
+        StringCopy(gStringVar4, COMPOUND_STRING("No suitable medicine in the Bag.\nThoughts and prayers it is.{PAUSE_UNTIL_PRESS}"));
     }
     else
     {

@@ -16,5 +16,5 @@ Jungleafdaling2_Text_Npc1:
 	.string "the stairs.$"
 
 Jungleafdaling2_Text_Npc2:
-	.string "TOUCANNON: Kra-kow!$"
+	.string "Toucannon: Kra-kow!$"
 

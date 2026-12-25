@@ -33,7 +33,7 @@ RodeLagune_EventScript_Sign1::
 	end
 
 RodeLagune_Text_Flamigo:
-	.string "FLAMIGO: Miiigo!$"
+	.string "Flamigo: Miiigo!$"
 
 RodeLagune_Text_Npc1:
 	.string "You can walk right across on the\n"
@@ -64,7 +64,7 @@ RodeLagune_Text_RufinoPost:
 	.string "I did, once.$"
 
 RodeLagune_Text_Sign1:
-	.string "LOCRO LAGOON\p"
-	.string "Please do not feed the FLAMIGO.\n"
+	.string "Locro Lagoon\p"
+	.string "Please do not feed the Flamigo.\n"
 	.string "They will tell the others.$"
 

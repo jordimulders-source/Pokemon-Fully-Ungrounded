@@ -21,7 +21,7 @@ Zoutvlakte_PokemonCenter_1F_EventScript_Npc::
 	end
 
 Zoutvlakte_PokemonCenter_1F_Text_Npc:
-	.string "This CENTER used to be a dining\n"
+	.string "This Center used to be a dining\n"
 	.string "car. The nurse says the healing\l"
 	.string "machine is where the oven was.$"
 

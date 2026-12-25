@@ -50,6 +50,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gentleman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sailor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fisherman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gaucho;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Klunp;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Floyl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Slunk;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ooump;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunningTriathleteM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RunningTriathleteF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TuberF;
@@ -461,6 +465,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAILOR] =                   &gObjectEventGraphicsInfo_Sailor,
     [OBJ_EVENT_GFX_FISHERMAN] =                &gObjectEventGraphicsInfo_Fisherman,
     [OBJ_EVENT_GFX_GAUCHO] =                   &gObjectEventGraphicsInfo_Gaucho,
+    [OBJ_EVENT_GFX_KLUNP] =                   &gObjectEventGraphicsInfo_Klunp,
+    [OBJ_EVENT_GFX_FLOYL] =                   &gObjectEventGraphicsInfo_Floyl,
+    [OBJ_EVENT_GFX_SLUNK] =                   &gObjectEventGraphicsInfo_Slunk,
+    [OBJ_EVENT_GFX_OOUMP] =                   &gObjectEventGraphicsInfo_Ooump,
     [OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M] =     &gObjectEventGraphicsInfo_RunningTriathleteM,
     [OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F] =     &gObjectEventGraphicsInfo_RunningTriathleteF,
     [OBJ_EVENT_GFX_TUBER_F] =                  &gObjectEventGraphicsInfo_TuberF,

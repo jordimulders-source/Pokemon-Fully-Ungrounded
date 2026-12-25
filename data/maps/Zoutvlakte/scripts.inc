@@ -28,7 +28,7 @@ Zoutvlakte_EventScript_Npc5::
 
 Zoutvlakte_Text_Locked:
 	.string "The door is locked. A note says:\n"
-	.string "GYM closed for now. Please do not\l"
+	.string "Gym closed for now. Please do not\l"
 	.string "lick the building.$"
 
 Zoutvlakte_Text_Npc1:
@@ -46,7 +46,7 @@ Zoutvlakte_Text_Npc3:
 	.string "look.$"
 
 Zoutvlakte_Text_Npc4:
-	.string "The GYM uses the salt itself.\n"
+	.string "The Gym uses the salt itself.\n"
 	.string "Everyone who comes out of there\l"
 	.string "needs a glass of water.$"
 

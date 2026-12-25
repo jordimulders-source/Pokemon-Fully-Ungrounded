@@ -66,14 +66,14 @@ Kloven_Text_MarisolPost:
 	.string "day.$"
 
 Kloven_Text_Sign1:
-	.string "KLOVEN\n"
-	.string "North: CACTUSWOESTIJN$"
+	.string "Kloven\n"
+	.string "North: Cactuswoestijn$"
 
 Kloven_Text_Sign2:
-	.string "KLOVEN\n"
-	.string "West: WIJNVALLEI$"
+	.string "Kloven\n"
+	.string "West: Wijnvallei$"
 
 Kloven_Text_Sign3:
-	.string "KLOVEN\n"
-	.string "East: SCHROOTHOOP$"
+	.string "Kloven\n"
+	.string "East: Schroothoop$"
 

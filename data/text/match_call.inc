@@ -1,6 +1,6 @@
 MatchCall_WildBattleText1::
 	.string "Hi! It's {STR_VAR_1}!\p"
-	.string "I threw a POKé BALL at a wild\n"
+	.string "I threw a POKé Ball at a wild\n"
 	.string "{STR_VAR_2}. It caught the ball.\p"
 	.string "With its hands. Then it threw it back.\p"
 	.string "We played catch for an hour. I think\n"
@@ -42,7 +42,7 @@ MatchCall_WildBattleText6::
 	.string "I spent forty minutes sneaking up\n"
 	.string "on a {STR_VAR_2}. Crouching.\p"
 	.string "Breathing through my nose.\p"
-	.string "Then my POKéNAV rang. It was me,\n"
+	.string "Then my PokéNav rang. It was me,\n"
 	.string "calling you.\p"
 	.string "I don't know how that works either.\n"
 	.string "It's gone now.$"
@@ -71,7 +71,7 @@ MatchCall_WildBattleText8::
 MatchCall_WildBattleText9::
 	.string "{PLAYER}! It's {STR_VAR_1}! Emergency!\p"
 	.string "A {STR_VAR_2} ran off with my\n"
-	.string "last POKé BALL. It's out there now.\p"
+	.string "last POKé Ball. It's out there now.\p"
 	.string "With a ball.\p"
 	.string "What if it catches ME? Do I get a\n"
 	.string "nickname? Call me back!$"
@@ -124,7 +124,7 @@ MatchCall_WildBattleText14::
 
 MatchCall_WildBattleText15::
 	.string "Hey, {PLAYER}! It's {STR_VAR_1}!\p"
-	.string "I wanted to catch POKéMON, but I\n"
+	.string "I wanted to catch Pokémon, but I\n"
 	.string "couldn't find any.\p"
 	.string "I walked this whole mountain for\n"
 	.string "days.\p"
@@ -153,8 +153,8 @@ MatchCall_NegativeBattleText3::
 	.string "Got wiped out in a battle. Six for\n"
 	.string "six. Flawless victory, as they say.\p"
 	.string "Not for me.\p"
-	.string "My POKéMON aren't talking to me.\p"
-	.string "To be fair, my POKéMON have never\n"
+	.string "My Pokémon aren't talking to me.\p"
+	.string "To be fair, my Pokémon have never\n"
 	.string "talked to me.$"
 
 MatchCall_NegativeBattleText4::
@@ -177,7 +177,7 @@ MatchCall_NegativeBattleText5::
 
 MatchCall_NegativeBattleText6::
 	.string "{STR_VAR_1} here.\p"
-	.string "I lost to a TRAINER who announced\n"
+	.string "I lost to a Trainer who announced\n"
 	.string "every move out loud with a little\l"
 	.string "dance.\p"
 	.string "I was ready for the moves. I was not\n"
@@ -205,7 +205,7 @@ MatchCall_NegativeBattleText9::
 	.string "{PLAYER}! It's {STR_VAR_1}! Listen to\n"
 	.string "this!\p"
 	.string "I was ONE hit away from winning. Then\n"
-	.string "my POKéMON fell asleep. Mid-battle.\p"
+	.string "my Pokémon fell asleep. Mid-battle.\p"
 	.string "Standing up.\p"
 	.string "It says it was “resting its eyes.”\n"
 	.string "I'm so mad I bit a pillow!$"
@@ -222,7 +222,7 @@ MatchCall_NegativeBattleText11::
 	.string "{PLAYER}! It's {STR_VAR_1}! I LOST A\n"
 	.string "BATTLE!\p"
 	.string "I blamed the sun, the wind and my\n"
-	.string "POKéMON's breakfast.\p"
+	.string "Pokémon's breakfast.\p"
 	.string "Then I ran out of things.\p"
 	.string "So now I blame you. You weren't even\n"
 	.string "there. Very suspicious. Bye!$"
@@ -264,7 +264,7 @@ MatchCall_PositiveBattleText1::
 MatchCall_PositiveBattleText2::
 	.string "Hello, {PLAYER}! It's {STR_VAR_1}!\p"
 	.string "I won a battle! I've called everyone\n"
-	.string "in my POKéNAV.\p"
+	.string "in my PokéNav.\p"
 	.string "You're the only one who picked up.\p"
 	.string "Is that sad? Don't answer that. I\n"
 	.string "WON! Bye!$"
@@ -289,7 +289,7 @@ MatchCall_PositiveBattleText4::
 MatchCall_PositiveBattleText5::
 	.string "Yo! {STR_VAR_1}! I won a battle!\p"
 	.string "My {STR_VAR_2} was so good the\n"
-	.string "other TRAINER asked for its\l"
+	.string "other Trainer asked for its\l"
 	.string "autograph.\p"
 	.string "It can't write. It just bit the paper.\n"
 	.string "Still counts. You're next, {PLAYER}!$"
@@ -334,7 +334,7 @@ MatchCall_PositiveBattleText9::
 
 MatchCall_PositiveBattleText10::
 	.string "This is {STR_VAR_1}.\p"
-	.string "I won a battle today. My POKéMON\n"
+	.string "I won a battle today. My Pokémon\n"
 	.string "seemed unusually energetic.\p"
 	.string "I switched them to decaf last week.\n"
 	.string "I don't know what they're on now.\p"
@@ -342,7 +342,7 @@ MatchCall_PositiveBattleText10::
 
 MatchCall_PositiveBattleText11::
 	.string "GAHAHA! {STR_VAR_1} here! I WON!\p"
-	.string "I won so hard the other TRAINER's\n"
+	.string "I won so hard the other Trainer's\n"
 	.string "hat flew off! It's still flying!\p"
 	.string "I'm following it on foot! This could\n"
 	.string "take days! Bye!$"
@@ -383,7 +383,7 @@ MatchCall_SameRouteBattleRequestText1::
 
 MatchCall_SameRouteBattleRequestText2::
 	.string "Hello, {PLAYER}. It's {STR_VAR_1}.\p"
-	.string "My POKéNAV says you're in\n"
+	.string "My PokéNav says you're in\n"
 	.string "{STR_VAR_2}. That's where I am.\p"
 	.string "Coincidence?\p"
 	.string "Yes. It's a game about walking past\n"
@@ -439,12 +439,12 @@ MatchCall_SameRouteBattleRequestText8::
 	.string "{STR_VAR_2}. How fortunate.\p"
 	.string "I've prepared a rematch.\p"
 	.string "And biscuits. The biscuits are for my\n"
-	.string "POKéMON. You get the rematch.$"
+	.string "Pokémon. You get the rematch.$"
 
 MatchCall_SameRouteBattleRequestText9::
 	.string "{PLAYER}! It's {STR_VAR_1}! You're in\n"
 	.string "{STR_VAR_2}?! ME TOO!\p"
-	.string "This is fate! Or the POKéNAV! Same\n"
+	.string "This is fate! Or the PokéNav! Same\n"
 	.string "thing!\p"
 	.string "Come battle me! I'm bouncing! I can't\n"
 	.string "stop bouncing!$"
@@ -557,7 +557,7 @@ MatchCall_DifferentRouteBattleRequestText8::
 MatchCall_DifferentRouteBattleRequestText9::
 	.string "{PLAYER}! {STR_VAR_1}! Rematch! Now!\n"
 	.string "In {STR_VAR_2}!\p"
-	.string "I made my POKéMON watch our last\n"
+	.string "I made my Pokémon watch our last\n"
 	.string "battle on repeat. Forty times.\p"
 	.string "They know all your moves! They also\n"
 	.string "hate me now! Come quick!$"
@@ -609,7 +609,7 @@ MatchCall_PersonalizedText1::
 
 MatchCall_PersonalizedText2::
 	.string "This is {STR_VAR_1}. Hello.\p"
-	.string "I told a new TRAINER about you\n"
+	.string "I told a new Trainer about you\n"
 	.string "today. She cried.\p"
 	.string "Everyone cries here, but she cried\n"
 	.string "about you specifically.\p"
@@ -619,7 +619,7 @@ MatchCall_PersonalizedText2::
 MatchCall_PersonalizedText3::
 	.string "Hello! It's {STR_VAR_1}.\p"
 	.string "I'm making a new perfume.\p"
-	.string "It smells like a POKéMON CENTER:\n"
+	.string "It smells like a Pokémon Center:\n"
 	.string "clean, a little sad, and a bit like a\l"
 	.string "jingle.\p"
 	.string "I'm calling it “Full Restore.” See\n"
@@ -653,7 +653,7 @@ MatchCall_PersonalizedText6::
 
 MatchCall_PersonalizedText7::
 	.string "Hello, this is {STR_VAR_1}…\p"
-	.string "Being a COOLTRAINER is exhausting.\n"
+	.string "Being a Cooltrainer is exhausting.\n"
 	.string "Everyone expects me to be cool.\p"
 	.string "All day.\p"
 	.string "Right now I'm in a sleeping bag,\n"
@@ -673,7 +673,7 @@ MatchCall_PersonalizedText8::
 MatchCall_PersonalizedText9::
 	.string "It's {STR_VAR_1}… Don't turn around…\p"
 	.string "Something has been following you\n"
-	.string "since MT. PYRE.\p"
+	.string "since Mt. Pyre.\p"
 	.string "It follows everyone who leaves.\p"
 	.string "…Or it's your rival. Hard to say. The\n"
 	.string "incense is strong today. Farewell…$"
@@ -690,9 +690,9 @@ MatchCall_PersonalizedText10::
 MatchCall_PersonalizedText11::
 	.string "It's {STR_VAR_1}! Will you listen to\n"
 	.string "this?\p"
-	.string "I got lost in the SAFARI ZONE again.\n"
+	.string "I got lost in the Safari Zone again.\n"
 	.string "Third time this week.\p"
-	.string "My POKéMON know the way out. They\n"
+	.string "My Pokémon know the way out. They\n"
 	.string "just won't tell me. They like it here.\p"
 	.string "Catch you!$"
 
@@ -717,7 +717,7 @@ MatchCall_PersonalizedText13::
 
 MatchCall_PersonalizedText14::
 	.string "Oh, it's {STR_VAR_1}. Ugh.\p"
-	.string "I'm filming in the ABANDONED SHIP\n"
+	.string "I'm filming in the Abandoned Ship\n"
 	.string "again. Twelve views. Three are me.\p"
 	.string "One is a ghost.\p"
 	.string "The ghost keeps commenting “first.”\n"
@@ -733,7 +733,7 @@ MatchCall_PersonalizedText15::
 	.string "Gotta go!$"
 
 MatchCall_PersonalizedText16::
-	.string "It's {STR_VAR_1}! I taught my POKéMON\n"
+	.string "It's {STR_VAR_1}! I taught my Pokémon\n"
 	.string "karate!\p"
 	.string "Now they've opened their own dojo.\n"
 	.string "I'm a student there.\p"
@@ -768,7 +768,7 @@ MatchCall_PersonalizedText19::
 
 MatchCall_PersonalizedText20::
 	.string "It's me, me, {STR_VAR_1}!\p"
-	.string "I'm still on JAGGED PASS. My ankles\n"
+	.string "I'm still on Jagged Pass. My ankles\n"
 	.string "have filed a complaint.\p"
 	.string "They want a desk job. I'm considering\n"
 	.string "it. Ankles know things.\p"
@@ -792,7 +792,7 @@ MatchCall_PersonalizedText22::
 
 MatchCall_PersonalizedText23::
 	.string "It's {STR_VAR_1}.\p"
-	.string "I can sense strong TRAINERS nearby.\n"
+	.string "I can sense strong Trainers nearby.\n"
 	.string "Right now I sense…\p"
 	.string "a growling stomach.\p"
 	.string "That's mine. Psychic powers don't\n"
@@ -810,7 +810,7 @@ MatchCall_PersonalizedText24::
 
 MatchCall_PersonalizedText25::
 	.string "Snivel… It's… {STR_VAR_1}…\p"
-	.string "ROXANNE chewed me out in class. Then\n"
+	.string "Roxanne chewed me out in class. Then\n"
 	.string "she sang a rock song at me.\p"
 	.string "For ten minutes.\p"
 	.string "I learned nothing about rocks. I\n"
@@ -818,7 +818,7 @@ MatchCall_PersonalizedText25::
 	.string "See you…$"
 
 MatchCall_PersonalizedText26::
-	.string "It's {STR_VAR_1}! ROXANNE let me\n"
+	.string "It's {STR_VAR_1}! Roxanne let me\n"
 	.string "battle her!\p"
 	.string "I lost in two turns. I was scared the\n"
 	.string "whole time.\p"
@@ -829,16 +829,16 @@ MatchCall_PersonalizedText26::
 
 MatchCall_PersonalizedText27::
 	.string "Hi, it's {STR_VAR_1}! I'm with my junior\n"
-	.string "partner MEG.\p"
-	.string "MEG lost the match, so now she has\n"
-	.string "to carry my bag. And my POKéMON.\p"
+	.string "partner Meg.\p"
+	.string "Meg lost the match, so now she has\n"
+	.string "to carry my bag. And my Pokémon.\p"
 	.string "And me.\p"
-	.string "MEG? Why are you putting me down?\n"
-	.string "MEG, this is a bridge! I have to go!$"
+	.string "Meg? Why are you putting me down?\n"
+	.string "Meg, this is a bridge! I have to go!$"
 
 MatchCall_PersonalizedText28::
-	.string "I love POKéMON! It's {STR_VAR_1} from\n"
-	.string "the FAN CLUB!\p"
+	.string "I love Pokémon! It's {STR_VAR_1} from\n"
+	.string "the Fan Club!\p"
 	.string "My {STR_VAR_2} just did the\n"
 	.string "cutest thing! It… it…\p"
 	.string "No. I can't. If I say it out loud, the\n"
@@ -854,9 +854,9 @@ MatchCall_PersonalizedText29::
 
 MatchCall_PersonalizedText30::
 	.string "I am… {STR_VAR_1}. People call me an\n"
-	.string "EXPERT.\p"
+	.string "Expert.\p"
 	.string "Today I sneezed so hard I evolved.\n"
-	.string "Not my POKéMON. Me.\p"
+	.string "Not my Pokémon. Me.\p"
 	.string "I look the same, but I have more\n"
 	.string "opinions. Ahh… AHCHOO! Farewell!$"
 
@@ -888,7 +888,7 @@ MatchCall_PersonalizedText34::
 	.string "Hey, there! It's {STR_VAR_1}. Taking it\n"
 	.string "easy?\p"
 	.string "I used to be placid. Now I'm a\n"
-	.string "TRIATHLETE. Life is weird, man.\p"
+	.string "Triathlete. Life is weird, man.\p"
 	.string "Next year I might be a cloud. Who\n"
 	.string "knows. Be cool.$"
 
@@ -917,9 +917,9 @@ MatchCall_PersonalizedText37::
 
 MatchCall_PersonalizedText38::
 	.string "Oh, it's {STR_VAR_1}, hello.\p"
-	.string "I've been swimming to EVERGRANDE\n"
+	.string "I've been swimming to Evergrande\n"
 	.string "for weeks.\p"
-	.string "I keep passing the same SWIMMER.\p"
+	.string "I keep passing the same Swimmer.\p"
 	.string "He says the exact same thing every\n"
 	.string "time. Word for word. Is that normal?\p"
 	.string "Wahaha… Take care.$"
@@ -941,7 +941,7 @@ MatchCall_PersonalizedText40::
 
 MatchCall_PersonalizedText41::
 	.string "Hello, {PLAYER}. {STR_VAR_1} here.\p"
-	.string "The CHAMPION said hi to me again.\n"
+	.string "The Champion said hi to me again.\n"
 	.string "Second time ever.\p"
 	.string "I'm having it engraved on a ring. A\n"
 	.string "dragon ring. Bye for now.$"
@@ -987,7 +987,7 @@ MatchCall_PersonalizedText46::
 	.string "relaxing.\p"
 	.string "I can see a seagull. And a ship.\p"
 	.string "And a sign that says “Welcome to\n"
-	.string "KANTO.” …I'd better go!$"
+	.string "Kanto.” …I'd better go!$"
 
 MatchCall_PersonalizedText47::
 	.string "Oh, {PLAYER}, hello! It's {STR_VAR_1}.\p"
@@ -998,13 +998,13 @@ MatchCall_PersonalizedText47::
 
 MatchCall_PersonalizedText48::
 	.string "Hi, hi! It's {STR_VAR_1}!\p"
-	.string "LIV and I are raising POKéMON\n"
+	.string "Liv and I are raising Pokémon\n"
 	.string "together! We finish each other's…\p"
 	.string "…sandwiches! Wait, that's not it!\n"
-	.string "LIV, what's the word? LIV? Bye-bye!$"
+	.string "Liv, what's the word? Liv? Bye-bye!$"
 
 MatchCall_PersonalizedText49::
-	.string "{STR_VAR_1} here! I'm a SAILOR on land\n"
+	.string "{STR_VAR_1} here! I'm a Sailor on land\n"
 	.string "today.\p"
 	.string "I keep swaying. The ground isn't\n"
 	.string "moving. I am.\p"
@@ -1013,7 +1013,7 @@ MatchCall_PersonalizedText49::
 
 MatchCall_PersonalizedText50::
 	.string "It's {STR_VAR_1}. So? Caught any new\n"
-	.string "POKéMON?\p"
+	.string "Pokémon?\p"
 	.string "I collect them. Also teacups. Also\n"
 	.string "sand. My Sinistea counts as both.\p"
 	.string "If you catch something new, show me.\n"
@@ -1021,7 +1021,7 @@ MatchCall_PersonalizedText50::
 
 MatchCall_PersonalizedText51::
 	.string "This is {STR_VAR_1}.\p"
-	.string "I'm raising six baby POKéMON. I\n"
+	.string "I'm raising six baby Pokémon. I\n"
 	.string "haven't slept since Tuesday.\p"
 	.string "The air here in {STR_VAR_2} is\n"
 	.string "very clean.\p"
@@ -1040,7 +1040,7 @@ MatchCall_PersonalizedText52::
 MatchCall_PersonalizedText53::
 	.string "{STR_VAR_1} here.\p"
 	.string "I believe in cooperating with\n"
-	.string "POKéMON in the wild.\p"
+	.string "Pokémon in the wild.\p"
 	.string "Today a Breloom and I built a\n"
 	.string "shelter.\p"
 	.string "The Breloom lives in it now. I'm\n"
@@ -1048,10 +1048,10 @@ MatchCall_PersonalizedText53::
 	.string "Catch you later!$"
 
 MatchCall_PersonalizedText54::
-	.string "Hi, it's {STR_VAR_1}! The TRAINER who's\n"
+	.string "Hi, it's {STR_VAR_1}! The Trainer who's\n"
 	.string "always prepared!\p"
-	.string "I carry 99 POTIONS, 99 REPELS and\n"
-	.string "one backup POKéNAV.\p"
+	.string "I carry 99 Potions, 99 Repels and\n"
+	.string "one backup PokéNav.\p"
 	.string "I'm calling from the backup. The\n"
 	.string "first one is in the sea.\p"
 	.string "I was prepared for that, too. Be\n"
@@ -1060,7 +1060,7 @@ MatchCall_PersonalizedText54::
 MatchCall_PersonalizedText55::
 	.string "It's {STR_VAR_1}! It's {STR_VAR_1}!\p"
 	.string "{STR_VAR_2} is so busy! I battled\n"
-	.string "eight TRAINERS today.\p"
+	.string "eight Trainers today.\p"
 	.string "Won five, lost three.\p"
 	.string "The three losses were the same guy.\n"
 	.string "He doesn't learn. I respect that.\p"
@@ -1082,7 +1082,7 @@ MatchCall_PersonalizedText57::
 	.string "Hah! Hah! We'll chat… later…$"
 
 MatchCall_PersonalizedText58::
-	.string "Oh, hi! It's DAN!\p"
+	.string "Oh, hi! It's Dan!\p"
 	.string "I'm searching for treasure with\n"
 	.string "{STR_VAR_1}! She's been quiet today.\p"
 	.string "She left a note that says “bye.” Is\n"
@@ -1092,8 +1092,8 @@ MatchCall_PersonalizedText58::
 
 MatchCall_PersonalizedText59::
 	.string "This is {STR_VAR_1}!\p"
-	.string "I trained at DEWFORD GYM again.\p"
-	.string "BRAWLY is so cool, the waves wait for\n"
+	.string "I trained at Dewford Gym again.\p"
+	.string "Brawly is so cool, the waves wait for\n"
 	.string "him.\p"
 	.string "I tried that. The waves didn't wait.\n"
 	.string "One knocked me flat.\p"
@@ -1102,8 +1102,8 @@ MatchCall_PersonalizedText59::
 
 MatchCall_PersonalizedText60::
 	.string "It's a pleasure to chat with a young\n"
-	.string "TRAINER like you.\p"
-	.string "JAY and I have battled together for\n"
+	.string "Trainer like you.\p"
+	.string "Jay and I have battled together for\n"
 	.string "fifty years. She battles. I nod.\p"
 	.string "Today I nodded at the wrong moment.\n"
 	.string "We lost. I'm sleeping on the couch.\p"
@@ -1113,7 +1113,7 @@ MatchCall_PersonalizedText61::
 	.string "Hi, this is {STR_VAR_1}! We won a\n"
 	.string "battle!\p"
 	.string "My sister pretended to be weak to\n"
-	.string "impress a cute SWIMMER.\p"
+	.string "impress a cute Swimmer.\p"
 	.string "Then she forgot to stop pretending.\p"
 	.string "I won it alone. Now she's mad at me.\n"
 	.string "{PLAYER}, talk to her! Okay, bye!$"
@@ -1128,16 +1128,16 @@ MatchCall_PersonalizedText62::
 	.string "free to mock me. Farewell for now!$"
 
 MatchCall_PersonalizedText63::
-	.string "Ahoy! It's {STR_VAR_1}! Still on ROUTE\n"
+	.string "Ahoy! It's {STR_VAR_1}! Still on Route\n"
 	.string "108!\p"
-	.string "A SWIMMER swam by. I shouted\n"
+	.string "A Swimmer swam by. I shouted\n"
 	.string "“AHOY!” She shouted “NO.”\p"
-	.string "Fair enough. That's all from ROUTE\n"
+	.string "Fair enough. That's all from Route\n"
 	.string "108! Brought to you by {STR_VAR_1}!$"
 
 MatchCall_PersonalizedText64::
 	.string "It's {STR_VAR_1}!\p"
-	.string "I beat five TRAINERS today. My\n"
+	.string "I beat five Trainers today. My\n"
 	.string "Slaking did all of it lying down.\p"
 	.string "It's not lazy. It's efficient.\p"
 	.string "I've started giving interviews lying\n"
@@ -1176,7 +1176,7 @@ MatchCall_BattleFrontierStreakText5::
 	.string "Yo, {STR_VAR_1} here!\p"
 	.string "{STR_VAR_3} straight wins at the\n"
 	.string "{STR_VAR_2}!\p"
-	.string "The FRONTIER BRAINS must be\n"
+	.string "The Frontier Brains must be\n"
 	.string "sweating!\p"
 	.string "Do brains sweat? Are they just\n"
 	.string "brains? I never asked. Later!$"
@@ -1208,7 +1208,7 @@ MatchCall_BattleFrontierStreakText9::
 	.string "{PLAYER}! It's {STR_VAR_1}! {STR_VAR_3}\n"
 	.string "WINS?!\p"
 	.string "At the {STR_VAR_2}?! In a ROW?!\p"
-	.string "I'm telling my POKéMON! They'll be so\n"
+	.string "I'm telling my Pokémon! They'll be so\n"
 	.string "jealous! Of you, I mean! Bye!$"
 
 MatchCall_BattleFrontierStreakText10::
@@ -1309,7 +1309,7 @@ MatchCall_BattleFrontierRecordStreakText8::
 	.string "Still, very impressive!$"
 
 MatchCall_BattleFrontierRecordStreakText9::
-	.string "{PLAYER}! {STR_VAR_1}! A RECORD?!\p"
+	.string "{PLAYER}! {STR_VAR_1}! A Record?!\p"
 	.string "{STR_VAR_3} at the {STR_VAR_2}?! I\n"
 	.string "SCREAMED! A Wingull fell over!\p"
 	.string "It's fine! It's up again! It's mad at\n"
@@ -1318,7 +1318,7 @@ MatchCall_BattleFrontierRecordStreakText9::
 MatchCall_BattleFrontierRecordStreakText10::
 	.string "This is {STR_VAR_1}.\p"
 	.string "Your record at the {STR_VAR_2} is\n"
-	.string "{STR_VAR_3}. I've told my POKéMON.\p"
+	.string "{STR_VAR_3}. I've told my Pokémon.\p"
 	.string "They don't care. I care slightly.\n"
 	.string "Goodnight.$"
 
@@ -1358,7 +1358,7 @@ MatchCall_BattleDomeText1::
 	.string "You've won the {STR_VAR_2} {STR_VAR_3}\n"
 	.string "times!\p"
 	.string "Do you get a trophy every time?\n"
-	.string "Where do you keep them? In the BAG?\p"
+	.string "Where do you keep them? In the Bag?\p"
 	.string "Bye!$"
 
 MatchCall_BattleDomeText2::
@@ -1396,7 +1396,7 @@ MatchCall_BattleDomeText6::
 	.string "{PLAYER}? {STR_VAR_1} here.\p"
 	.string "I heard you've been champion {STR_VAR_3}\n"
 	.string "times at the {STR_VAR_2}.\p"
-	.string "I'd better raise my POKéMON before\n"
+	.string "I'd better raise my Pokémon before\n"
 	.string "you pull farther ahead. Or move away.\p"
 	.string "Moving is easier.$"
 
@@ -1511,7 +1511,7 @@ MatchCall_BattlePikeText7::
 	.string "You got past {STR_VAR_3} rooms at the\n"
 	.string "{STR_VAR_2}?\p"
 	.string "That's wicked. …Oh, there goes a rare\n"
-	.string "POKéMON. …No, it's a plastic bag. Bye…$"
+	.string "Pokémon. …No, it's a plastic bag. Bye…$"
 
 MatchCall_BattlePikeText8::
 	.string "Good day, {PLAYER}. {STR_VAR_1}\n"
@@ -1522,7 +1522,7 @@ MatchCall_BattlePikeText8::
 	.string "every one. Ta-ta!$"
 
 MatchCall_BattlePikeText9::
-	.string "{PLAYER}! {STR_VAR_1}! {STR_VAR_3} ROOMS?!\p"
+	.string "{PLAYER}! {STR_VAR_1}! {STR_VAR_3} Rooms?!\p"
 	.string "At the {STR_VAR_2}?! With the\n"
 	.string "creepy twins?!\p"
 	.string "I'd have screamed in room one! I\n"
@@ -1605,7 +1605,7 @@ MatchCall_BattlePyramidText5::
 MatchCall_BattlePyramidText6::
 	.string "{PLAYER}? {STR_VAR_1} here.\p"
 	.string "{STR_VAR_3} floors in the {STR_VAR_2}.\p"
-	.string "In the dark, with wild POKéMON, no\n"
+	.string "In the dark, with wild Pokémon, no\n"
 	.string "items.\p"
 	.string "That's not a facility. That's a\n"
 	.string "weekend at my uncle's. Take care.$"
@@ -1645,7 +1645,7 @@ MatchCall_BattlePyramidText11::
 	.string "The terror of the {STR_VAR_2}!\n"
 	.string "{STR_VAR_3} floors!\p"
 	.string "I tried it once! I fell asleep on\n"
-	.string "floor two! The BRAIN woke me up!\p"
+	.string "floor two! The Brain woke me up!\p"
 	.string "He was not happy! See you!$"
 
 MatchCall_BattlePyramidText12::
@@ -1672,224 +1672,224 @@ MatchCall_BattlePyramidText14::
 	.string "Bye-bye!$"
 
 MatchCall_Text_Mom1::
-	.string "MOM: Your father and you…\n"
-	.string "Everyone is captivated by POKéMON.\p"
-	.string "What is the charm of POKéMON?\p"
+	.string "Mom: Your father and you…\n"
+	.string "Everyone is captivated by Pokémon.\p"
+	.string "What is the charm of Pokémon?\p"
 	.string "Me?\n"
-	.string "I adore POKéMON that help me with\l"
+	.string "I adore Pokémon that help me with\l"
 	.string "my everyday chores.$"
 
 MatchCall_Text_Mom2::
-	.string "MOM: Hi, {PLAYER}!\n"
+	.string "Mom: Hi, {PLAYER}!\n"
 	.string "Your father keeps himself locked\l"
-	.string "away in the PETALBURG GYM.\p"
+	.string "away in the Petalburg Gym.\p"
 	.string "He comes home every so often.\n"
-	.string "But he goes back to the GYM when\l"
+	.string "But he goes back to the Gym when\l"
 	.string "he's eaten everything he can.\p"
 	.string "I'm guessing that losing to you\n"
 	.string "was a big blow to his pride!$"
 
 MatchCall_Text_Mom3::
-	.string "MOM: {PLAYER}…\n"
+	.string "Mom: {PLAYER}…\n"
 	.string "Don't worry about me or the house.\p"
-	.string "Wear those RUNNING SHOES until\n"
+	.string "Wear those Running Shoes until\n"
 	.string "they fall apart, honey!$"
 
 MatchCall_Text_Roxanne_Preparing::
-	.string "ROXANNE: Hello, {PLAYER}! I'm working on\n"
-	.string "my comeback album. I mean, my GYM.\p"
+	.string "Roxanne: Hello, {PLAYER}! I'm working on\n"
+	.string "my comeback album. I mean, my Gym.\p"
 	.string "When it's ready, come back for a\n"
 	.string "rematch. Encore!$"
 
 MatchCall_Text_Roxanne_PreparingPostGame::
-	.string "ROXANNE: CHAMPION! Oh, make me over!\n"
+	.string "Roxanne: Champion! Oh, make me over!\n"
 	.string "Celebrity skin! I'm so jealous.\p"
-	.string "My GYM needs a little more time. Then,\n"
+	.string "My Gym needs a little more time. Then,\n"
 	.string "rematch!$"
 
 MatchCall_Text_Roxanne_RematchReady::
-	.string "ROXANNE: {PLAYER}! My GYM is\n"
-	.string "ready! Here I come, BARRACUDA!\p"
-	.string "Come to RUSTBORO!$"
+	.string "Roxanne: {PLAYER}! My Gym is\n"
+	.string "ready! Here I come, Barracuda!\p"
+	.string "Come to Rustboro!$"
 
 MatchCall_Text_Roxanne_PostRematch::
-	.string "ROXANNE: Battling you was a hit single.\n"
+	.string "Roxanne: Battling you was a hit single.\n"
 	.string "Top of the charts.$"
 
 MatchCall_Text_Brawly_Preparing::
-	.string "BRAWLY: {PLAYER}{KUN}! I'm in training camp.\n"
-	.string "When I'm back in fighting shape, the GYM\l"
+	.string "Brawly: {PLAYER}{KUN}! I'm in training camp.\n"
+	.string "When I'm back in fighting shape, the Gym\l"
 	.string "reopens.\p"
 	.string "Then we run it back!$"
 
 MatchCall_Text_Brawly_PreparingPostGame::
-	.string "BRAWLY: CHAMPION! The best fought the\n"
+	.string "Brawly: Champion! The best fought the\n"
 	.string "best!\p"
-	.string "Still in camp. When the GYM reopens, we\n"
+	.string "Still in camp. When the Gym reopens, we\n"
 	.string "run it back!$"
 
 MatchCall_Text_Brawly_RematchReady::
-	.string "BRAWLY: Fight week!\n"
-	.string "My GYM's ready!\p"
-	.string "Come to DEWFORD!$"
+	.string "Brawly: Fight week!\n"
+	.string "My Gym's ready!\p"
+	.string "Come to Dewford!$"
 
 MatchCall_Text_Brawly_PostRematch::
-	.string "BRAWLY: A trilogy fight? I'd watch that.$"
+	.string "Brawly: A trilogy fight? I'd watch that.$"
 
 MatchCall_Text_Wattson_Preparing::
-	.string "WATTSON: Oh, it's you! I'm retraining.\n"
+	.string "Wattson: Oh, it's you! I'm retraining.\n"
 	.string "And mining. Mostly mining.\p"
-	.string "The GYM reopens when WATTCOIN hits the\n"
+	.string "The Gym reopens when Wattcoin hits the\n"
 	.string "moon. Wahahahaha!$"
 
 MatchCall_Text_Wattson_PreparingPostGame::
-	.string "WATTSON: Wahahahaha! CHAMPION! Want\n"
+	.string "Wattson: Wahahahaha! Champion! Want\n"
 	.string "to invest your prize money? No?\p"
-	.string "The GYM needs a little more time.\n"
+	.string "The Gym needs a little more time.\n"
 	.string "Wahahahaha!$"
 
 MatchCall_Text_Wattson_RematchReady::
-	.string "WATTSON: My GYM's ready!\n"
-	.string "Visit MAUVILLE!\p"
+	.string "Wattson: My Gym's ready!\n"
+	.string "Visit Mauville!\p"
 	.string "Bring coins! Wahahahaha!$"
 
 MatchCall_Text_Wattson_PostRematch::
-	.string "WATTSON: Wahahaha! Battling you uses\n"
+	.string "Wattson: Wahahaha! Battling you uses\n"
 	.string "more power than my data center!$"
 
 MatchCall_Text_Flannery_Preparing::
-	.string "FLANNERY: {PLAYER}… I learned I was\n"
+	.string "Flannery: {PLAYER}… I learned I was\n"
 	.string "trying way too hard.\p"
 	.string "I'm retraining. My natural way. With\n"
 	.string "painkillers.\p"
-	.string "When the GYM reopens, challenge us\n"
+	.string "When the Gym reopens, challenge us\n"
 	.string "again.$"
 
 MatchCall_Text_Flannery_PreparingPostGame::
-	.string "FLANNERY: CHAMPION? Wow!\p"
-	.string "When the GYM's ready, a mark appears by\n"
-	.string "my name in MATCH CALL.\p"
+	.string "Flannery: Champion? Wow!\p"
+	.string "When the Gym's ready, a mark appears by\n"
+	.string "my name in Match Call.\p"
 	.string "Grandpa says that's how it works.\n"
 	.string "Grandpa doesn't know what a phone is.$"
 
 MatchCall_Text_Flannery_RematchReady::
-	.string "FLANNERY: Our GYM's ready!\n"
-	.string "Come to LAVARIDGE for a soak\l"
+	.string "Flannery: Our Gym's ready!\n"
+	.string "Come to Lavaridge for a soak\l"
 	.string "and a challenge!\p"
 	.string "Bring aspirin.$"
 
 MatchCall_Text_Flannery_PostRematch::
-	.string "FLANNERY: You get better every time. So\n"
+	.string "Flannery: You get better every time. So\n"
 	.string "do my headaches.$"
 
 MatchCall_Text_Winona_Preparing::
-	.string "WINONA: Hello, {PLAYER}. I found my weak\n"
+	.string "Winona: Hello, {PLAYER}. I found my weak\n"
 	.string "points. Mostly my fans.\p"
-	.string "When the GYM reopens, I won't lose\n"
+	.string "When the Gym reopens, I won't lose\n"
 	.string "again. Probably.$"
 
 MatchCall_Text_Winona_PreparingPostGame::
-	.string "WINONA: A new CHAMPION? Great. Now the\n"
+	.string "Winona: A new Champion? Great. Now the\n"
 	.string "fans can call you instead of me.\p"
 	.string "Next time we battle, it won't end the\n"
 	.string "same.$"
 
 MatchCall_Text_Winona_RematchReady::
-	.string "WINONA: Our GYM is open again.\n"
-	.string "Come to FORTREE.\p"
+	.string "Winona: Our Gym is open again.\n"
+	.string "Come to Fortree.\p"
 	.string "Quickly, I want to go home.$"
 
 MatchCall_Text_Winona_PostRematch::
-	.string "WINONA: I lost, but my wings won't break.\n"
+	.string "Winona: I lost, but my wings won't break.\n"
 	.string "My phone battery will, though.$"
 
 MatchCall_Text_TateLiza_Preparing::
-	.string "TATE: Oh! You're… LIZA: {PLAYER}!\p"
-	.string "TATE: We're realigning… LIZA: …our\n"
+	.string "Tate: Oh! You're… Liza: {PLAYER}!\p"
+	.string "Tate: We're realigning… Liza: …our\n"
 	.string "chakras!\p"
-	.string "TATE: When our GYM is ready… LIZA: …a\n"
+	.string "Tate: When our Gym is ready… Liza: …a\n"
 	.string "mark appears by our name.\p"
-	.string "TATE: The stars told us. LIZA: And the\n"
-	.string "MATCH CALL manual.$"
+	.string "Tate: The stars told us. Liza: And the\n"
+	.string "Match Call manual.$"
 
 MatchCall_Text_TateLiza_PreparingPostGame::
-	.string "TATE: CHAMPION! LIZA: CHAMPION!\p"
-	.string "TATE: We saw it… LIZA: …in the tarot!\p"
-	.string "TATE: The GYM needs more time… LIZA:\n"
+	.string "Tate: Champion! Liza: Champion!\p"
+	.string "Tate: We saw it… Liza: …in the tarot!\p"
+	.string "Tate: The Gym needs more time… Liza:\n"
 	.string "…until Mercury leaves retrograde.$"
 
 MatchCall_Text_TateLiza_RematchReady::
-	.string "TATE: The GYM is ready!\n"
-	.string "LIZA: The moon is full!\p"
-	.string "TATE: Come to MOSSDEEP…\n"
-	.string "LIZA: …and bring crystals!$"
+	.string "Tate: The Gym is ready!\n"
+	.string "Liza: The moon is full!\p"
+	.string "Tate: Come to Mossdeep…\n"
+	.string "Liza: …and bring crystals!$"
 
 MatchCall_Text_TateLiza_PostRematch::
-	.string "TATE: Our battle… LIZA: …was written in\n"
+	.string "Tate: Our battle… Liza: …was written in\n"
 	.string "the stars.\p"
-	.string "TATE: Again? LIZA: The horoscope says\n"
+	.string "Tate: Again? Liza: The horoscope says\n"
 	.string "yes.$"
 
 MatchCall_Text_Wallace_Preparing::
-	.string "WALLACE: {PLAYER}{KUN}… Our battle had a\n"
+	.string "Wallace: {PLAYER}{KUN}… Our battle had a\n"
 	.string "lovely bouquet.\p"
 	.string "Perhaps you're a talent that ages like\n"
 	.string "fine wine.$"
 
 MatchCall_Text_Wallace_PreparingPostGame::
-	.string "WALLACE: You've reached the peak. I\n"
+	.string "Wallace: You've reached the peak. I\n"
 	.string "opened a bottle in your honor.\p"
 	.string "Two, actually. I hope we meet again.$"
 
 MatchCall_Text_Wallace_RematchReady::
-	.string "WALLACE: Our SOOTOPOLIS GYM has\n"
+	.string "Wallace: Our Sootopolis Gym has\n"
 	.string "reopened. The bar too.\p"
 	.string "Visit anytime. Santé!$"
 
 MatchCall_Text_Wallace_PostRematch::
-	.string "WALLACE: Battling you is like the finest\n"
+	.string "Wallace: Battling you is like the finest\n"
 	.string "vintage.\p"
 	.string "When I close my eyes, I see you… Or it's\n"
 	.string "the wine.$"
 
 MatchCall_Text_Sidney::
-	.string "SIDNEY: Yo, {PLAYER}!\p"
+	.string "Sidney: Yo, {PLAYER}!\p"
 	.string "If you want to battle with me\n"
 	.string "again, you come on back whenever\l"
-	.string "you like to the POKéMON LEAGUE.\p"
+	.string "you like to the Pokémon League.\p"
 	.string "I'll always be here!\n"
 	.string "I'll be waiting!$"
 
 MatchCall_Text_Phoebe::
-	.string "PHOEBE: Hi, {PLAYER}!\p"
+	.string "Phoebe: Hi, {PLAYER}!\p"
 	.string "How about coming back here again\n"
 	.string "sometime?\p"
 	.string "I'd like to see how much tighter\n"
 	.string "your bond has grown with your\l"
-	.string "POKéMON.$"
+	.string "Pokémon.$"
 
 MatchCall_Text_Glacia::
-	.string "GLACIA: Hello, {PLAYER}.\p"
+	.string "Glacia: Hello, {PLAYER}.\p"
 	.string "I trust you haven't become\n"
 	.string "complacent with your power?\p"
 	.string "If you feel the need to cool your\n"
 	.string "hot emotions just a little, do come\l"
-	.string "to the POKéMON LEAGUE…$"
+	.string "to the Pokémon League…$"
 
 MatchCall_Text_Drake::
-	.string "DRAKE: That voice… {PLAYER}, is it?\n"
+	.string "Drake: That voice… {PLAYER}, is it?\n"
 	.string "You sound well…\p"
 	.string "I understand that there is now\n"
-	.string "a facility called the BATTLE\l"
-	.string "FRONTIER that tests the skills of\l"
-	.string "TRAINERS.\p"
+	.string "a facility called the Battle\l"
+	.string "Frontier that tests the skills of\l"
+	.string "Trainers.\p"
 	.string "However, if you wish to have real\n"
 	.string "battles, there is no substitute for\l"
-	.string "the POKéMON LEAGUE!\p"
+	.string "the Pokémon League!\p"
 	.string "Don't you agree, {PLAYER}?$"
 
 MatchCall_Text_OldChampion::
-	.string "WALLACE: Have you met STEVEN?\n"
+	.string "Wallace: Have you met Steven?\n"
 	.string "Incredibly skilled. But he'd rather\l"
 	.string "headbang at rocks.\p"
 	.string "What is a rare stone anyway? All I can\n"
@@ -1898,10 +1898,10 @@ MatchCall_Text_OldChampion::
 MatchCall_Text_MayRayquazaCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "I was just in PACIFIDLOG a little\n"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
+	.string "I was just in Pacifidlog a little\n"
 	.string "while ago.\p"
-	.string "I saw a giant green POKéMON\n"
+	.string "I saw a giant green Pokémon\n"
 	.string "flying high in the sky.\p"
 	.string "I…\n"
 	.string "I've never seen anything like it.\p"
@@ -1913,9 +1913,9 @@ MatchCall_Text_MayRayquazaCall:
 MatchCall_Text_BrendanRayquazaCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "BRENDAN: Hey, {PLAYER}!\n"
-	.string "I was in PACIFIDLOG just now.\p"
-	.string "I saw this huge green POKéMON\n"
+	.string "Brendan: Hey, {PLAYER}!\n"
+	.string "I was in Pacifidlog just now.\p"
+	.string "I saw this huge green Pokémon\n"
 	.string "flying across the sky.\p"
 	.string "I've never seen anything that\n"
 	.string "amazing before.\p"
@@ -1925,96 +1925,96 @@ MatchCall_Text_BrendanRayquazaCall:
 	.string "… … … … … Click!$"
 
 MatchCall_Text_May1::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "MR. BRINEY retired as a SAILOR,\n"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
+	.string "Mr. Briney retired as a Sailor,\n"
 	.string "but I still see him out on the sea\l"
-	.string "with his pet PEEKO sometimes.\p"
+	.string "with his pet Peeko sometimes.\p"
 	.string "He must love the sea still.$"
 
 MatchCall_Text_May2::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
 	.string "You know how little towns like\n"
-	.string "PETALBURG and DEWFORD have GYMS?\p"
+	.string "Petalburg and Dewford have Gyms?\p"
 	.string "For some reason, the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "Slateport doesn't have a Gym.\p"
+	.string "When they finally build a Gym there,\n"
+	.string "I should apply to be the Leader.$"
 
 MatchCall_Text_May3::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
 	.string "Do you remember a man named\n"
-	.string "the CUTTER in RUSTBORO?\l"
+	.string "the CUTTER in Rustboro?\l"
 	.string "He had a house there, remember?\p"
 	.string "Well, I found out his younger\n"
-	.string "brother lives in MAUVILLE.\p"
+	.string "brother lives in Mauville.\p"
 	.string "Can you guess his name?\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "The ROCK SMASH GUY!$"
+	.string "The Rock Smash Guy!$"
 
 MatchCall_Text_May4::
-	.string "MAY: {PLAYER}{KUN}?\p"
-	.string "RUSTURF TUNNEL…\n"
+	.string "May: {PLAYER}{KUN}?\p"
+	.string "Rusturf Tunnel…\n"
 	.string "They named it that because it\l"
-	.string "joins RUSTBORO and VERDANTURF.$"
+	.string "joins Rustboro and Verdanturf.$"
 
 MatchCall_Text_May5::
-	.string "MAY: {PLAYER}{KUN}, how are you?\p"
-	.string "I'm out on ROUTE 111 now.\p"
+	.string "May: {PLAYER}{KUN}, how are you?\p"
+	.string "I'm out on Route 111 now.\p"
 	.string "I'm going to get a rest at an old\n"
 	.string "lady's house.\p"
 	.string "She lives just north of\n"
 	.string "the desert.$"
 
 MatchCall_Text_May6::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
-	.string "Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
+	.string "Did you know about the Mirage\n"
+	.string "Tower in the desert?\p"
 	.string "They say, like a mirage, it seems\n"
 	.string "to mysteriously come and go.\p"
 	.string "I wish I could see it.$"
 
 MatchCall_Text_May7::
-	.string "MAY: {PLAYER}{KUN}, yahoo!\n"
-	.string "I'm on ROUTE 119 now.\p"
+	.string "May: {PLAYER}{KUN}, yahoo!\n"
+	.string "I'm on Route 119 now.\p"
 	.string "There's a big river here, and\n"
 	.string "it often rains.\p"
 	.string "I got soaked!$"
 
 MatchCall_Text_May8::
-	.string "MAY: {PLAYER}{KUN}, hi.\p"
-	.string "MT. PYRE is a memorial to POKéMON\n"
+	.string "May: {PLAYER}{KUN}, hi.\p"
+	.string "Mt. Pyre is a memorial to Pokémon\n"
 	.string "whose lives have ended.\p"
 	.string "Maybe as a result, it's infested\n"
-	.string "with many GHOST-type POKéMON!$"
+	.string "with many Ghost-type Pokémon!$"
 
 MatchCall_Text_May9::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
 	.string "I was thinking of going to the hot\n"
-	.string "spring in LAVARIDGE.\p"
-	.string "But on the way, around JAGGED\n"
-	.string "PASS, I ran into some bad-looking\l"
+	.string "spring in Lavaridge.\p"
+	.string "But on the way, around Jagged\n"
+	.string "Pass, I ran into some bad-looking\l"
 	.string "characters. The mood was ugly!$"
 
 MatchCall_Text_May10::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "May: Hi, {PLAYER}{KUN}!\n"
 	.string "Did you see the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
+	.string "They say Capt. Stern discovered\n"
+	.string "the Seafloor Cavern while on his\l"
 	.string "submarine expedition.$"
 
 MatchCall_Text_May11::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "May: Hi, {PLAYER}{KUN}!\n"
 	.string "Don't you think it's neat?\p"
 	.string "Even if you don't have a boat,\n"
 	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
+	.string "a Pokémon's move.\p"
 	.string "Did you know there's more?\p"
-	.string "There's a POKéMON move that lets\n"
+	.string "There's a Pokémon move that lets\n"
 	.string "you go to the bottom of the sea.$"
 
 MatchCall_Text_May12::
-	.string "MAY: Hi, {PLAYER}{KUN}!\n"
+	.string "May: Hi, {PLAYER}{KUN}!\n"
 	.string "Hope things are okay!\p"
 	.string "Have you been on the sea and\n"
 	.string "found your way to the other side\l"
@@ -2025,124 +2025,124 @@ MatchCall_Text_May12::
 	.string "come up to the surface. Easy!$"
 
 MatchCall_Text_May13::
-	.string "MAY: Hi, {PLAYER}{KUN}!\p"
+	.string "May: Hi, {PLAYER}{KUN}!\p"
 	.string "How's it going?\n"
-	.string "Are you filling your POKéDEX?\p"
+	.string "Are you filling your Pokédex?\p"
 	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
+	.string "super-ancient Pokémon out there.\l"
 	.string "And there are three of them!\p"
 	.string "I would love to see even one…$"
 
 MatchCall_Text_May14::
-	.string "MAY: {PLAYER}{KUN}!\n"
+	.string "May: {PLAYER}{KUN}!\n"
 	.string "I heard the rumors!\p"
-	.string "You beat the SOOTOPOLIS GYM\n"
-	.string "LEADER?\p"
+	.string "You beat the Sootopolis Gym\n"
+	.string "Leader?\p"
 	.string "That means you don't have far\n"
 	.string "to go, do you?$"
 
 MatchCall_Text_May15::
-	.string "MAY: There isn't a single TRAINER\n"
-	.string "left in HOENN who doesn't know who\l"
+	.string "May: There isn't a single Trainer\n"
+	.string "left in Hoenn who doesn't know who\l"
 	.string "you are, {PLAYER}{KUN}!\p"
 	.string "When I tell people that I'm friends\n"
 	.string "with you, {PLAYER}{KUN}, they're all\l"
 	.string "surprised!$"
 
 MatchCall_Text_Brendan1::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "MR. BRINEY retired as a SAILOR,\n"
+	.string "Brendan: Hey, {PLAYER}!\p"
+	.string "Mr. Briney retired as a Sailor,\n"
 	.string "but I still see him out on the sea\l"
-	.string "with his pet PEEKO sometimes.\p"
+	.string "with his pet Peeko sometimes.\p"
 	.string "I guess he must love\n"
 	.string "the sea still.$"
 
 MatchCall_Text_Brendan2::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
+	.string "Brendan: Hey, {PLAYER}!\p"
 	.string "I don't get how little towns like\n"
-	.string "PETALBURG and DEWFORD have GYMS.\p"
+	.string "Petalburg and Dewford have Gyms.\p"
 	.string "I mean, not when the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "Slateport doesn't have a Gym.\p"
+	.string "When they finally build a Gym there,\n"
+	.string "I should apply to be the Leader.$"
 
 MatchCall_Text_Brendan3::
-	.string "BRENDAN: Yo, {PLAYER}!\p"
+	.string "Brendan: Yo, {PLAYER}!\p"
 	.string "Do you remember a guy named\n"
-	.string "the CUTTER in RUSTBORO?\l"
+	.string "the CUTTER in Rustboro?\l"
 	.string "He had a house there, right?\p"
 	.string "Well, it turns out his little\n"
-	.string "brother lives in MAUVILLE.\p"
+	.string "brother lives in Mauville.\p"
 	.string "Can you guess his name?\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "The ROCK SMASH GUY!$"
+	.string "The Rock Smash Guy!$"
 
 MatchCall_Text_Brendan4::
-	.string "BRENDAN: This voice… {PLAYER}?\p"
-	.string "They gave RUSTURF TUNNEL its name\n"
-	.string "because it joins RUSTBORO and\l"
-	.string "VERDANTURF.\p"
+	.string "Brendan: This voice… {PLAYER}?\p"
+	.string "They gave Rusturf Tunnel its name\n"
+	.string "because it joins Rustboro and\l"
+	.string "Verdanturf.\p"
 	.string "Did you know that?$"
 
 MatchCall_Text_Brendan5::
-	.string "BRENDAN: {PLAYER}, what's up?\p"
-	.string "Hey, I'm out on ROUTE 111 now.\p"
+	.string "Brendan: {PLAYER}, what's up?\p"
+	.string "Hey, I'm out on Route 111 now.\p"
 	.string "I'm going to rest up at an old\n"
 	.string "lady's house north of the desert.\p"
 	.string "If you're in the area, you should\n"
 	.string "visit her, too.$"
 
 MatchCall_Text_Brendan6::
-	.string "BRENDAN: Hey, {PLAYER}!\p"
-	.string "Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
+	.string "Brendan: Hey, {PLAYER}!\p"
+	.string "Did you know about the Mirage\n"
+	.string "Tower in the desert?\p"
 	.string "They say, like a mirage, it can be\n"
 	.string "seen only sometimes.\p"
 	.string "I'd like to see that!$"
 
 MatchCall_Text_Brendan7::
-	.string "BRENDAN: Who's this? Oh, {PLAYER}?\n"
-	.string "Guess what? I'm on ROUTE 119 now.\p"
+	.string "Brendan: Who's this? Oh, {PLAYER}?\n"
+	.string "Guess what? I'm on Route 119 now.\p"
 	.string "There's a big river here, and\n"
 	.string "it rains all the time.\p"
 	.string "I got soaked to the bone!$"
 
 MatchCall_Text_Brendan8::
-	.string "BRENDAN: {PLAYER}!\p"
-	.string "MT. PYRE is a memorial to POKéMON\n"
+	.string "Brendan: {PLAYER}!\p"
+	.string "Mt. Pyre is a memorial to Pokémon\n"
 	.string "whose lives have ended.\p"
 	.string "That's probably why it's infested\n"
-	.string "with many GHOST-type POKéMON!$"
+	.string "with many Ghost-type Pokémon!$"
 
 MatchCall_Text_Brendan9::
-	.string "BRENDAN: Hey there, {PLAYER}.\p"
+	.string "Brendan: Hey there, {PLAYER}.\p"
 	.string "I was on my way back to the hot\n"
-	.string "spring in LAVARIDGE.\p"
-	.string "But around JAGGED PASS, I ran into\n"
+	.string "spring in Lavaridge.\p"
+	.string "But around Jagged Pass, I ran into\n"
 	.string "some nasty-looking characters.\p"
 	.string "Those creeps…\n"
-	.string "I think they were TEAM MAGMA.$"
+	.string "I think they were Team Magma.$"
 
 MatchCall_Text_Brendan10::
-	.string "BRENDAN: Hi, {PLAYER}!\n"
+	.string "Brendan: Hi, {PLAYER}!\n"
 	.string "Did you catch the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
+	.string "They say Capt. Stern discovered\n"
+	.string "the Seafloor Cavern while on his\l"
 	.string "submarine expedition.$"
 
 MatchCall_Text_Brendan11::
-	.string "BRENDAN: Hey there, {PLAYER}!\n"
+	.string "Brendan: Hey there, {PLAYER}!\n"
 	.string "Don't you think it's awesome?\p"
 	.string "Even if you don't have a boat,\n"
 	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
+	.string "a Pokémon's move.\p"
 	.string "And, there's a move that lets you\n"
 	.string "travel to the bottom of the sea.\p"
-	.string "Man, POKéMON can do anything!$"
+	.string "Man, Pokémon can do anything!$"
 
 MatchCall_Text_Brendan12::
-	.string "BRENDAN: Howdy, {PLAYER}!\n"
+	.string "Brendan: Howdy, {PLAYER}!\n"
 	.string "How are you holding up?\p"
 	.string "Ever found your way to the other\n"
 	.string "side blocked while on the sea?\p"
@@ -2152,274 +2152,274 @@ MatchCall_Text_Brendan12::
 	.string "come up to the surface. Simple!$"
 
 MatchCall_Text_Brendan13::
-	.string "BRENDAN: Hey there, {PLAYER}!\p"
+	.string "Brendan: Hey there, {PLAYER}!\p"
 	.string "How's it going? Filling up your\n"
-	.string "POKéDEX successfully?\p"
+	.string "Pokédex successfully?\p"
 	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
+	.string "super-ancient Pokémon out there.\l"
 	.string "And not just one--three!\p"
 	.string "I'd love to catch even one…$"
 
 MatchCall_Text_Brendan14::
-	.string "BRENDAN: {PLAYER}!\n"
+	.string "Brendan: {PLAYER}!\n"
 	.string "I heard the rumors!\p"
-	.string "You beat the SOOTOPOLIS GYM\n"
-	.string "LEADER? Awesome!\p"
+	.string "You beat the Sootopolis Gym\n"
+	.string "Leader? Awesome!\p"
 	.string "You're getting awful close now!$"
 
 MatchCall_Text_Brendan15::
-	.string "BRENDAN: There isn't a TRAINER in\n"
-	.string "all of HOENN who doesn't know who\l"
+	.string "Brendan: There isn't a Trainer in\n"
+	.string "all of Hoenn who doesn't know who\l"
 	.string "you are, {PLAYER}!\p"
 	.string "When I tell people that I'm friends\n"
 	.string "with you, {PLAYER}, they get pretty\l"
 	.string "envious!$"
 
 MatchCall_Text_Wally1::
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "Wally: Oh, {PLAYER}!\p"
 	.string "I've been getting healthier and\n"
 	.string "more physically fit.\p"
-	.string "I hope I can become a TRAINER like\n"
+	.string "I hope I can become a Trainer like\n"
 	.string "you soon, {PLAYER}!$"
 
 MatchCall_Text_Wally2::
-	.string "WALLY: {PLAYER}, hello!\p"
-	.string "After RUSTURF TUNNEL went\n"
-	.string "through, WANDA's been very happy!$"
+	.string "Wally: {PLAYER}, hello!\p"
+	.string "After Rusturf Tunnel went\n"
+	.string "through, Wanda's been very happy!$"
 
 MatchCall_Text_Wally3::
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "Wally: Oh, {PLAYER}!\p"
 	.string "I… I left my uncle's place in\n"
-	.string "VERDANTURF without telling anyone.\p"
+	.string "Verdanturf without telling anyone.\p"
 	.string "I wonder if he's furious with me…\p"
 	.string "{PLAYER}, you understand how\n"
 	.string "I feel, don't you?$"
 
 MatchCall_Text_Wally4::
-	.string "WALLY: {PLAYER}?\n"
-	.string "It's me, WALLY!\p"
-	.string "The world of TRAINERS is amazing!\p"
-	.string "When I have my POKéMON with me,\n"
+	.string "Wally: {PLAYER}?\n"
+	.string "It's me, Wally!\p"
+	.string "The world of Trainers is amazing!\p"
+	.string "When I have my Pokémon with me,\n"
 	.string "all sorts of people say hi!\p"
 	.string "It's as if everyone's getting\n"
-	.string "connected through POKéMON!$"
+	.string "connected through Pokémon!$"
 
 MatchCall_Text_Wally5::
-	.string "WALLY: {PLAYER}? It's awesome!\n"
-	.string "That RALTS we caught together?\l"
+	.string "Wally: {PLAYER}? It's awesome!\n"
+	.string "That Ralts we caught together?\l"
 	.string "It evolved, {PLAYER}!\p"
 	.string "Maybe I'm talented…\p"
 	.string "Oh, but I shouldn't get a big head\n"
 	.string "like that!\p"
-	.string "After all, it's the POKéMON that\n"
+	.string "After all, it's the Pokémon that\n"
 	.string "should be praised!$"
 
 MatchCall_Text_Wally6::
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "WALLY appears to be out of\n"
-	.string "the POKéNAV's service area…$"
+	.string "Wally appears to be out of\n"
+	.string "the PokéNav's service area…$"
 
 MatchCall_Text_Wally7::
-	.string "WALLY: Oh, {PLAYER}!\p"
+	.string "Wally: Oh, {PLAYER}!\p"
 	.string "Before I met you, I hardly ever\n"
 	.string "left my house…\p"
 	.string "But now, I'm on an adventure with\n"
-	.string "my very own POKéMON…\p"
+	.string "my very own Pokémon…\p"
 	.string "{PLAYER}…\n"
 	.string "Thank you…$"
 
 MatchCall_Text_Scott1::
-	.string "SCOTT: POKéMON are everywhere.\n"
-	.string "TRAINERS too.\p"
+	.string "Scott: Pokémon are everywhere.\n"
+	.string "Trainers too.\p"
 	.string "So I have to be everywhere. I am\n"
 	.string "everywhere.\p"
 	.string "Busy, busy!$"
 
 MatchCall_Text_Scott2::
-	.string "SCOTT: I'm on ROUTE 119. Lots of tall\n"
+	.string "Scott: I'm on Route 119. Lots of tall\n"
 	.string "grass. Great for hiding.\p"
 	.string "Shorts were a bad idea, though.\n"
 	.string "Ticklish.$"
 
 MatchCall_Text_Scott3::
-	.string "SCOTT: Have you climbed MT. PYRE? I\n"
+	.string "Scott: Have you climbed Mt. Pyre? I\n"
 	.string "have. I was two floors behind you.$"
 
 MatchCall_Text_Scott4::
-	.string "SCOTT: TEAM MAGMA and TEAM AQUA…\n"
+	.string "Scott: Team Magma and Team Aqua…\n"
 	.string "Thugs. Creepy people.\p"
 	.string "…Why are you looking at me like that?$"
 
 MatchCall_Text_Scott5::
-	.string "SCOTT: Tough TRAINERS at the bottom of\n"
+	.string "Scott: Tough Trainers at the bottom of\n"
 	.string "the sea? I can't swim.\p"
 	.string "But I can wait. At the surface. Right\n"
 	.string "above you.$"
 
 MatchCall_Text_Scott6::
-	.string "SCOTT: Collected all the BADGES? Then\n"
-	.string "the POKéMON LEAGUE.\p"
+	.string "Scott: Collected all the Badges? Then\n"
+	.string "the Pokémon League.\p"
 	.string "And after that, somewhere even better.\n"
 	.string "I'll show you. I know where you'll be.$"
 
 MatchCall_Text_Scott7::
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "SCOTT appears to be out of\n"
-	.string "the POKéNAV's service area…$"
+	.string "Scott appears to be out of\n"
+	.string "the PokéNav's service area…$"
 
 MatchCall_Text_Norman1::
-	.string "DAD: In RUSTBORO there's a man called\n"
+	.string "Dad: In Rustboro there's a man called\n"
 	.string "the CUTTER. Sounds like a true-crime\l"
 	.string "doc. Go visit him.$"
 
 MatchCall_Text_Norman2::
-	.string "DAD: You're getting stronger, {PLAYER}.\n"
+	.string "Dad: You're getting stronger, {PLAYER}.\n"
 	.string "The stronger you get, the more episodes\l"
 	.string "I miss.\p"
 	.string "Hard to explain. Like a season finale.$"
 
 MatchCall_Text_Norman3::
-	.string "DAD: Four GYM BADGES… Fine. I'll pause\n"
+	.string "Dad: Four Gym Badges… Fine. I'll pause\n"
 	.string "my show. We'll battle like I promised.\p"
 	.string "Come anytime!$"
 
 MatchCall_Text_Norman4::
-	.string "DAD: Visit Mother sometimes. I'm staying\n"
+	.string "Dad: Visit Mother sometimes. I'm staying\n"
 	.string "here to binge. I mean, train.$"
 
 MatchCall_Text_Norman5::
-	.string "DAD: MAGMA EMBLEM? Never heard of it.\n"
+	.string "Dad: Magma Emblem? Never heard of it.\n"
 	.string "Sounds like a bad spin-off.\p"
 	.string "Probably something with a volcano.$"
 
 MatchCall_Text_Norman_Preparing::
-	.string "DAD: Hiyah! Haah! …Oh, {PLAYER}! You\n"
+	.string "Dad: Hiyah! Haah! …Oh, {PLAYER}! You\n"
 	.string "caught me in the middle of a… training\l"
 	.string "session. The TV is not on. Shh.$"
 
 MatchCall_Text_Norman_PreparingPostGame::
-	.string "DAD: POKéMON LEAGUE CHAMPION? Plot\n"
+	.string "Dad: Pokémon League Champion? Plot\n"
 	.string "twist of the year!\p"
 	.string "Okay! I won't be left behind! After this\n"
 	.string "episode.$"
 
 MatchCall_Text_Norman_RematchReady::
-	.string "DAD: Good timing! I finished\n"
+	.string "Dad: Good timing! I finished\n"
 	.string "my show. Now I challenge you\l"
 	.string "to battle.\p"
-	.string "PETALBURG GYM. Anytime!$"
+	.string "Petalburg Gym. Anytime!$"
 
 MatchCall_Text_Norman_PostRematch::
-	.string "DAD: …You amaze me, {PLAYER}. Better\n"
+	.string "Dad: …You amaze me, {PLAYER}. Better\n"
 	.string "than any finale.$"
 
 MatchCall_Text_Steven1::
-	.string "STEVEN: ROCK ON! Been to MAUVILLE? Get\n"
-	.string "a MACH BIKE at the BIKE SHOP.\p"
-	.string "Then shred through GRANITE CAVE. You\n"
+	.string "Steven: ROCK ON! Been to Mauville? Get\n"
+	.string "a Mach Bike at the Bike Shop.\p"
+	.string "Then shred through Granite Cave. You\n"
 	.string "might find something METAL.$"
 
 MatchCall_Text_Steven2::
-	.string "STEVEN: I've met a lot of TRAINERS. But\n"
+	.string "Steven: I've met a lot of Trainers. But\n"
 	.string "you're one of a kind. Like a\l"
 	.string "limited-edition vinyl.$"
 
 MatchCall_Text_Steven3::
-	.string "STEVEN: Are your POKéMON partners?\n"
+	.string "Steven: Are your Pokémon partners?\n"
 	.string "Friends? Bandmates?\p"
 	.string "Depends on how you think. I say\n"
 	.string "BANDMATES. HEAVY METAAAAAL!$"
 
 MatchCall_Text_Steven4::
-	.string "STEVEN: Can't talk! Trouble at the\n"
-	.string "SPACE CENTER! Encore later! Bye!$"
+	.string "Steven: Can't talk! Trouble at the\n"
+	.string "Space Center! Encore later! Bye!$"
 
 MatchCall_Text_Steven5::
-	.string "STEVEN: No need to talk. Talking is for\n"
+	.string "Steven: No need to talk. Talking is for\n"
 	.string "ballads.\p"
 	.string "Believe in yourself and do what's right.\n"
 	.string "SLAYEEEER!$"
 
 MatchCall_Text_Steven6::
 	.string "… … … … … …\p"
-	.string "STEVEN appears not to be getting\n"
+	.string "Steven appears not to be getting\n"
 	.string "the call…$"
 
 MatchCall_Text_Steven7::
-	.string "STEVEN: HALL OF FAME! That's the HEAVY\n"
+	.string "Steven: Hall of Fame! That's the HEAVY\n"
 	.string "METAL HALL OF FAME, right?\p"
 	.string "… … …\p"
 	.string "See you on tour!$"
 
 MatchCall_Text_BirchRegisterCall:
-	.string "PROF. BIRCH: Your POKéNAV has MATCH\n"
-	.string "CALL now! Let me register too.\p"
-	.string "Then I can check your POKéDEX from the\n"
+	.string "Prof. Birch: Your PokéNav has Match\n"
+	.string "Call now! Let me register too.\p"
+	.string "Then I can check your Pokédex from the\n"
 	.string "field.\p"
 	.string "I'm in the field a lot. Checking\n"
 	.string "droppings.\p"
 	.string "… … … … … …$"
 
 MatchCall_Text_RegisteredBirch:
-	.string "Registered PROF. BIRCH\n"
-	.string "in the POKéNAV.$"
+	.string "Registered Prof. Birch\n"
+	.string "in the PokéNav.$"
 
 MatchCall_Text_UnusedProfBirch:
-	.string "PROF. BIRCH: When one has both\n"
-	.string "the POKéDEX and POKéNAV, studying\l"
-	.string "POKéMON becomes more fun, eh?$"
+	.string "Prof. Birch: When one has both\n"
+	.string "the Pokédex and PokéNav, studying\l"
+	.string "Pokémon becomes more fun, eh?$"
 
 MatchCall_Text_MrStone1::
-	.string "MR. STONE: Oh? Uh… {PLAYER}{KUN}? The\n"
-	.string "POKéNAV works!\p"
+	.string "Mr. Stone: Oh? Uh… {PLAYER}{KUN}? The\n"
+	.string "PokéNav works!\p"
 	.string "Other people will be registered too, so\n"
 	.string "call them.\p"
 	.string "How do I know you look happy? I'm\n"
 	.string "watching from my office window.\l"
-	.string "Between rounds of SOLITAIRE.$"
+	.string "Between rounds of Solitaire.$"
 
 MatchCall_Text_MrStone2::
-	.string "MR. STONE: What was that errand? Oh,\n"
+	.string "Mr. Stone: What was that errand? Oh,\n"
 	.string "right.\p"
-	.string "LETTER to STEVEN in DEWFORD. Parcel to\n"
-	.string "CAPT. STERN in SLATEPORT.\p"
+	.string "Letter to Steven in Dewford. Parcel to\n"
+	.string "Capt. Stern in Slateport.\p"
 	.string "I think. Bye-bye!$"
 
 MatchCall_Text_MrStone3::
-	.string "MR. STONE: You met STEVEN? Who? Oh, my\n"
+	.string "Mr. Stone: You met Steven? Who? Oh, my\n"
 	.string "son. Right!\p"
-	.string "Come see me at my office in RUSTBORO.\n"
+	.string "Come see me at my office in Rustboro.\n"
 	.string "There's a reward. Somewhere.$"
 
 MatchCall_Text_MrStone4::
-	.string "MR. STONE: DEVON was digging RUSTURF\n"
-	.string "TUNNEL, but we stopped to protect the\l"
-	.string "POKéMON.\p"
+	.string "Mr. Stone: Devon was digging Rusturf\n"
+	.string "Tunnel, but we stopped to protect the\l"
+	.string "Pokémon.\p"
 	.string "Also, we lost the drill.$"
 
 MatchCall_Text_MrStone5::
-	.string "MR. STONE: You're NORMAN's child? Who's\n"
-	.string "NORMAN?\p"
+	.string "Mr. Stone: You're Norman's child? Who's\n"
+	.string "Norman?\p"
 	.string "…Doesn't matter. No wonder you're so\n"
 	.string "capable!$"
 
 MatchCall_Text_MrStone6::
-	.string "MR. STONE: You beat your own father?\n"
+	.string "Mr. Stone: You beat your own father?\n"
 	.string "Astounding!\p"
 	.string "I've never beaten my son at anything.\n"
-	.string "Not even SOLITAIRE.$"
+	.string "Not even Solitaire.$"
 
 MatchCall_Text_MrStone7::
-	.string "Hello! This is DEVON CORPORATI… Oh,\n"
+	.string "Hello! This is Devon Corporati… Oh,\n"
 	.string "{PLAYER}!\p"
-	.string "The PRESIDENT is… out. He's playing\n"
+	.string "The President is… out. He's playing\n"
 	.string "cards in the break room.$"
 
 MatchCall_Text_MrStone8::
 	.string "…Huh? …What's that?\p"
-	.string "GROU… Yes? …DON?\p"
+	.string "Grou… Yes? …Don?\p"
 	.string "You're breaking up…\n"
 	.string "…can't hear…\p"
 	.string "BZZZZ…$"
@@ -2432,12 +2432,12 @@ MatchCall_Text_MrStone9::
 	.string "BZZZZ…$"
 
 MatchCall_Text_MrStone10::
-	.string "MR. STONE: I have no idea what you've\n"
+	.string "Mr. Stone: I have no idea what you've\n"
 	.string "been doing.\p"
 	.string "But walk the road you believe in. I'll be\n"
 	.string "in your corner. Playing cards.$"
 
 MatchCall_Text_MrStone11::
-	.string "MR. STONE: …Who is this? {PLAYER}{KUN}? Didn't\n"
+	.string "Mr. Stone: …Who is this? {PLAYER}{KUN}? Didn't\n"
 	.string "recognize you. I never do.\p"
-	.string "Come visit DEVON sometime!$"
+	.string "Come visit Devon sometime!$"

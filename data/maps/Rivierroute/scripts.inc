@@ -29,12 +29,12 @@ Rivierroute_EventScript_Sign2::
 	end
 
 Rivierroute_Text_Npc1:
-	.string "This is the last CENTER before the\n"
+	.string "This is the last Center before the\n"
 	.string "drowned forest. I would not skip\l"
 	.string "it. I skipped it.$"
 
 Rivierroute_Text_Npc2:
-	.string "CHEWTLE: Grr. Grr!$"
+	.string "Chewtle: Grr. Grr!$"
 
 Rivierroute_Text_PrimitivoIntro:
 	.string "The river took my boat, my hat and\n"
@@ -62,10 +62,10 @@ Rivierroute_Text_SantiagoPost:
 	.string "questions. She does sigh.$"
 
 Rivierroute_Text_Sign1:
-	.string "CORRIENTE WALK\n"
-	.string "North: SMELTKROES$"
+	.string "Corriente Walk\n"
+	.string "North: Smeltkroes$"
 
 Rivierroute_Text_Sign2:
-	.string "CORRIENTE WALK\n"
-	.string "West: VERDRONKEN WOUD$"
+	.string "Corriente Walk\n"
+	.string "West: Verdronken Woud$"
 

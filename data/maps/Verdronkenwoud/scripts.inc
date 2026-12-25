@@ -34,7 +34,7 @@ Verdronkenwoud_Text_Npc1:
 	.string "ladder.$"
 
 Verdronkenwoud_Text_Npc2:
-	.string "MASQUERAIN: Rrrain...$"
+	.string "Masquerain: Rrrain...$"
 
 Verdronkenwoud_Text_AurelioIntro:
 	.string "The bugs here can swim! I cannot!\n"
@@ -63,10 +63,10 @@ Verdronkenwoud_Text_PerpetuaPost:
 	.string "hate it.$"
 
 Verdronkenwoud_Text_Sign1:
-	.string "VERDRONKEN WOUD\n"
-	.string "East: CORRIENTE WALK$"
+	.string "Verdronken Woud\n"
+	.string "East: Corriente Walk$"
 
 Verdronkenwoud_Text_Sign2:
-	.string "VERDRONKEN WOUD\n"
-	.string "West: ASTRAZONAS$"
+	.string "Verdronken Woud\n"
+	.string "West: Astrazonas$"
 

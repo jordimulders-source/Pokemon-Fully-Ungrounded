@@ -93,6 +93,16 @@ const u16 gTrainerPalette_PsychicF[] = INCGFX_U16("graphics/trainers/front_pics/
 const u32 gTrainerFrontPic_Gaucho[] = INCGFX_U32("graphics/trainers/front_pics/gaucho.png", ".4bpp.smol");
 const u16 gTrainerPalette_Gaucho[] = INCGFX_U16("graphics/trainers/front_pics/gaucho.png", ".gbapal");
 
+// Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+const u32 gTrainerFrontPic_Klunp[] = INCGFX_U32("graphics/trainers/front_pics/klunp.png", ".4bpp.smol");
+const u16 gTrainerPalette_Klunp[] = INCGFX_U16("graphics/trainers/front_pics/klunp.png", ".gbapal");
+const u32 gTrainerFrontPic_Floyl[] = INCGFX_U32("graphics/trainers/front_pics/floyl.png", ".4bpp.smol");
+const u16 gTrainerPalette_Floyl[] = INCGFX_U16("graphics/trainers/front_pics/floyl.png", ".gbapal");
+const u32 gTrainerFrontPic_Slunk[] = INCGFX_U32("graphics/trainers/front_pics/slunk.png", ".4bpp.smol");
+const u16 gTrainerPalette_Slunk[] = INCGFX_U16("graphics/trainers/front_pics/slunk.png", ".gbapal");
+const u32 gTrainerFrontPic_Ooump[] = INCGFX_U32("graphics/trainers/front_pics/ooump.png", ".4bpp.smol");
+const u16 gTrainerPalette_Ooump[] = INCGFX_U16("graphics/trainers/front_pics/ooump.png", ".gbapal");
+
 const u32 gTrainerFrontPic_Gentleman[] = INCGFX_U32("graphics/trainers/front_pics/gentleman.png", ".4bpp.smol");
 const u16 gTrainerPalette_Gentleman[] = INCGFX_U16("graphics/trainers/front_pics/gentleman.png", ".gbapal");
 
@@ -486,6 +496,8 @@ const u8 gTrainerBackPic_Yoshi[] = INCGFX_U8("graphics/trainers/back_pics/yoshi.
 const u16 gTrainerBackPicPalette_Yoshi[] = INCGFX_U16("graphics/trainers/back_pics/yoshi.png", ".gbapal");
 const u8 gTrainerBackPic_Joey[] = INCGFX_U8("graphics/trainers/back_pics/joey.png", ".4bpp"); // Project Grounded: Joey als partner (tools/grounded/joey_back.py)
 const u16 gTrainerBackPicPalette_Joey[] = INCGFX_U16("graphics/trainers/back_pics/joey.png", ".gbapal");
+const u8 gTrainerBackPic_Klunp[] = INCGFX_U8("graphics/trainers/back_pics/klunp.png", ".4bpp"); // Fully Ungrounded: Klunp als bondgenoot (docs/concept/sprites/dada_team/rug)
+const u16 gTrainerBackPicPalette_Klunp[] = INCGFX_U16("graphics/trainers/back_pics/klunp.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pics/leaf.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCGFX_U16("graphics/trainers/back_pics/old_man.png", ".gbapal");
@@ -555,6 +567,35 @@ static const union AnimCmd *const sBackAnims_Kanto[] =
     sAnim_GeneralFrame0,
     sAnimCmd_Kanto,
     sAnimCmd_Point_HGSS_Red_Leaf,
+};
+
+// Fully Ungrounded: Klunp laat de bal vallen of gooit hem achterstevoren, om en om per gevecht (Jordi).
+// De bal komt los op tick KLUNP_BAL_LOS (battle_controllers.h), dat is het derde beeld van elke worp.
+static const union AnimCmd sAnimCmd_KlunpValt[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_FRAME(0, 6),
+    ANIMCMD_FRAME(3, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnimCmd_KlunpAchterstevoren[] =
+{
+    ANIMCMD_FRAME(4, 16),
+    ANIMCMD_FRAME(5, 6),
+    ANIMCMD_FRAME(6, 16),
+    ANIMCMD_FRAME(4, 6),
+    ANIMCMD_FRAME(3, 50),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sBackAnims_Klunp[] =
+{
+    sAnim_GeneralFrame3,
+    sAnimCmd_KlunpValt,
+    sAnimCmd_KlunpAchterstevoren,
 };
 
 const union AnimCmd *const sBackAnims_OldManPokedude[] = {
@@ -1241,6 +1282,23 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_GAUCHO] = // Fully Ungrounded
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gaucho, gTrainerPalette_Gaucho),
+    },
+    [TRAINER_PIC_KLUNP] = // Fully Ungrounded: Bleb Florp
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Klunp, gTrainerPalette_Klunp),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Klunp, gTrainerBackPicPalette_Klunp, sBackAnims_Klunp),
+    },
+    [TRAINER_PIC_FLOYL] = // Fully Ungrounded: Bleb Florp
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Floyl, gTrainerPalette_Floyl),
+    },
+    [TRAINER_PIC_SLUNK] = // Fully Ungrounded: Bleb Florp
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Slunk, gTrainerPalette_Slunk),
+    },
+    [TRAINER_PIC_OOUMP] = // Fully Ungrounded: Bleb Florp
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ooump, gTrainerPalette_Ooump),
     },
     [TRAINER_PIC_JOEY] = // Project Grounded: Joey als partner (achterkant uit tools/grounded/joey_back.py)
     {

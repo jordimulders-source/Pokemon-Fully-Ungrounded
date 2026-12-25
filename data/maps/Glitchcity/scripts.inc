@@ -48,6 +48,6 @@ Glitchcity_Text_ZeroPost:
 	.string "are only for show.$"
 
 Glitchcity_Text_Sign1:
-	.string "GLITCH CITY\n"
-	.string "West: RIO DE SAUDADE$"
+	.string "Glitch City\n"
+	.string "West: Rio de Saudade$"
 

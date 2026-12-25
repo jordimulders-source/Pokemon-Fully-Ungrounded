@@ -30,10 +30,10 @@ Jungleafdaling4_Text_Npc2:
 	.string "that.$"
 
 Jungleafdaling4_Text_Sign1:
-	.string "BAJADA PATH\n"
-	.string "East: ASTRAZONAS$"
+	.string "Bajada Path\n"
+	.string "East: Astrazonas$"
 
 Jungleafdaling4_Text_Sign2:
-	.string "BAJADA PATH\n"
-	.string "South: RIO DE SAUDADE$"
+	.string "Bajada Path\n"
+	.string "South: Rio de Saudade$"
 

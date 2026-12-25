@@ -34,7 +34,7 @@ Woestijnroute_Text_Npc1:
 	.string "asleep.$"
 
 Woestijnroute_Text_Npc2:
-	.string "SANDILE: Krr. ...Krr.$"
+	.string "Sandile: Krr. ...Krr.$"
 
 Woestijnroute_Text_FaustoIntro:
 	.string "I have been walking in circles\n"
@@ -61,10 +61,10 @@ Woestijnroute_Text_ElenaPost:
 	.string "was already taken, by the cactus.$"
 
 Woestijnroute_Text_Sign1:
-	.string "WOESTIJNROUTE\n"
-	.string "East: LOCRO LAGOON$"
+	.string "Woestijnroute\n"
+	.string "East: Locro Lagoon$"
 
 Woestijnroute_Text_Sign2:
-	.string "WOESTIJNROUTE\n"
-	.string "West: SAN PICANTE$"
+	.string "Woestijnroute\n"
+	.string "West: San Picante$"
 

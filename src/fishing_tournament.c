@@ -20,11 +20,11 @@
 static const u8 sRecordOwner_0[] = _("OLD GUS");
 static const u8 sRecordOwner_1[] = _("a TUBER named KEVIN");
 static const u8 sRecordOwner_2[] = _("GRANDMA DOROTHY");
-static const u8 sRecordOwner_3[] = _("MR. BRINEY's ex");
+static const u8 sRecordOwner_3[] = _("Mr. Briney's ex");
 static const u8 sRecordOwner_4[] = _("a man who won't say his name");
-static const u8 sRecordOwner_5[] = _("SLATEPORT's harbor master");
+static const u8 sRecordOwner_5[] = _("Slateport's harbor master");
 static const u8 sRecordOwner_6[] = _("a suspiciously wet child");
-static const u8 sRecordOwner_7[] = _("DEWFORD's mayor (again)");
+static const u8 sRecordOwner_7[] = _("Dewford's mayor (again)");
 
 static const u8 *const sRecordOwners[] =
 {

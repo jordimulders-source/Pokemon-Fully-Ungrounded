@@ -7,7 +7,7 @@ Music: Male
 Double Battle: No
 
 === TRAINER_GABBY_AND_TY_2 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -36,7 +36,7 @@ Level: 38
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_GABBY_AND_TY_3 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -69,7 +69,7 @@ Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_GABBY_AND_TY_4 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -102,7 +102,7 @@ Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_GABBY_AND_TY_5 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -135,7 +135,7 @@ Level: 57
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 === TRAINER_GABBY_AND_TY_6 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -168,7 +168,7 @@ Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_PHILLIP ===
-Name: PHILLIP
+Name: Phillip
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -185,7 +185,7 @@ Level: 84
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_KECCLES_FRONTIER ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -257,7 +257,7 @@ Nature: Timid
 - Nasty Plot
 
 === TRAINER_KECCLES_1 ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -299,7 +299,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Scratch
 
 === TRAINER_KECCLES_2 ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -358,7 +358,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Poison Gas
 
 === TRAINER_KECCLES_3 ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -429,7 +429,7 @@ Nature: Timid
 - Nasty Plot
 
 === TRAINER_BURGLAR_1 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -465,7 +465,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Hone Claws
 
 === TRAINER_BURGLAR_2 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -509,7 +509,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Nasty Plot
 
 === TRAINER_BURGLAR_3 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -566,7 +566,7 @@ Nature: Timid
 - Foul Play
 
 === TRAINER_BURGLAR_4 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -634,7 +634,7 @@ Nature: Timid
 - Foul Play
 
 === TRAINER_BURGLAR_5 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -708,7 +708,7 @@ Nature: Timid
 - Burning Jealousy
 
 === TRAINER_BURGLAR_6 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -782,7 +782,7 @@ Nature: Timid
 - Burning Jealousy
 
 === TRAINER_BURGLAR_7 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -856,7 +856,7 @@ Nature: Timid
 - Burning Jealousy
 
 === TRAINER_BURGLAR_8 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -930,7 +930,7 @@ Nature: Timid
 - Burning Jealousy
 
 === TRAINER_BURGLAR_9 ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -1070,9 +1070,110 @@ Ability: Protean
 - Moonblast
 - Aura Sphere
 
+/* Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team/SPEC.md); teams zijn een voorstel */
+=== TRAINER_KLUNP ===
+Name: KLUNP
+Class: Bleb Florp
+Pic: Klunp
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_K
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+BEHEEYEM
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Abduction
+- Psybeam
+- Power Gem
+- Signal Beam
+
+CLAYDOL_REGIONAL
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Petrify
+- Extrasensory
+- Earth Power
+- Recover
+
+PROBOPASS
+Level: 43
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Moai Watch
+- Tri Attack
+- Discharge
+- Gravity
+
+=== TRAINER_FLOYL ===
+Name: FLOYL
+Class: Bleb Florp
+Pic: Floyl
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_F
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+EISCUE
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SPINDA
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== TRAINER_SLUNK ===
+Name: SLUNK
+Class: Bleb Florp
+Pic: Slunk
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_S
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+CASTFORM
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+PORYGON2
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== TRAINER_OOUMP ===
+Name: OOUMP
+Class: Bleb Florp
+Pic: Ooump
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_O
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SOLROCK
+Level: 39
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+EXPLOUD
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
 /* SIELO-TESTKAARTEN BEGIN (sielo_wereld.py) */
 === TRAINER_SIELO_BENITO ===
-Name: BENITO
+Name: Benito
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1089,7 +1190,7 @@ Level: 5
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 === TRAINER_SIELO_INES ===
-Name: INES
+Name: Ines
 Class: Picnicker
 Pic: Picnicker
 Gender: Female
@@ -1102,7 +1203,7 @@ Level: 5
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 === TRAINER_SIELO_MATEO ===
-Name: MATEO
+Name: Mateo
 Class: Camper
 Pic: Camper
 Gender: Male
@@ -1119,7 +1220,7 @@ Level: 6
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
 === TRAINER_SIELO_TOMAS ===
-Name: TOMAS
+Name: Tomas
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1136,7 +1237,7 @@ Level: 9
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_SIELO_PALOMA ===
-Name: PALOMA
+Name: Paloma
 Class: Lass
 Pic: Lass
 Gender: Female
@@ -1153,7 +1254,7 @@ Level: 10
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_SIELO_RUFINO ===
-Name: RUFINO
+Name: Rufino
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1170,7 +1271,7 @@ Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SIELO_ANSELMO ===
-Name: ANSELMO
+Name: Anselmo
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -1187,7 +1288,7 @@ Level: 14
 IVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe
 
 === TRAINER_SIELO_BRUNO ===
-Name: BRUNO
+Name: Bruno
 Class: Youngster
 Pic: Youngster
 Gender: Male
@@ -1204,7 +1305,7 @@ Level: 14
 IVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe
 
 === TRAINER_SIELO_EMILIO ===
-Name: EMILIO
+Name: Emilio
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1221,7 +1322,7 @@ Level: 8
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_SIELO_RAMON ===
-Name: RAMON
+Name: Ramon
 Class: Black Belt
 Pic: Black Belt
 Gender: Male
@@ -1238,7 +1339,7 @@ Level: 12
 IVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe
 
 === TRAINER_SIELO_FAUSTO ===
-Name: FAUSTO
+Name: Fausto
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1255,7 +1356,7 @@ Level: 21
 IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 
 === TRAINER_SIELO_ELENA ===
-Name: ELENA
+Name: Elena
 Class: Picnicker
 Pic: Picnicker
 Gender: Female
@@ -1272,7 +1373,7 @@ Level: 22
 IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 
 === TRAINER_SIELO_ABEL ===
-Name: ABEL
+Name: Abel
 Class: Psychic
 Pic: Psychic M
 Gender: Male
@@ -1289,7 +1390,7 @@ Level: 25
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
 === TRAINER_SIELO_SEVERO ===
-Name: SEVERO
+Name: Severo
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1310,7 +1411,7 @@ Level: 27
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SIELO_RENATA ===
-Name: RENATA
+Name: Renata
 Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
@@ -1327,7 +1428,7 @@ Level: 28
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SIELO_NESTOR ===
-Name: NESTOR
+Name: Nestor
 Class: Camper
 Pic: Camper
 Gender: Male
@@ -1344,7 +1445,7 @@ Level: 38
 IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
 
 === TRAINER_SIELO_ISIDRO ===
-Name: ISIDRO
+Name: Isidro
 Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
@@ -1361,7 +1462,7 @@ Level: 37
 IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
 
 === TRAINER_SIELO_IGNACIO ===
-Name: IGNACIO
+Name: Ignacio
 Class: Black Belt
 Pic: Black Belt
 Gender: Male
@@ -1378,7 +1479,7 @@ Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_LEANDRO ===
-Name: LEANDRO
+Name: Leandro
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1399,7 +1500,7 @@ Level: 39
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_MARISOL ===
-Name: MARISOL
+Name: Marisol
 Class: Lass
 Pic: Lass
 Gender: Female
@@ -1416,7 +1517,7 @@ Level: 39
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_OCTAVIO ===
-Name: OCTAVIO
+Name: Octavio
 Class: Gaucho
 Pic: Gaucho
 Gender: Male
@@ -1433,7 +1534,7 @@ Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_EVARISTO ===
-Name: EVARISTO
+Name: Evaristo
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -1454,7 +1555,7 @@ Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_NOELIA ===
-Name: NOELIA
+Name: Noelia
 Class: Cooltrainer
 Pic: Cooltrainer F
 Gender: Female
@@ -1471,7 +1572,7 @@ Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_SIELO_HILARIO ===
-Name: HILARIO
+Name: Hilario
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -1488,7 +1589,7 @@ Level: 44
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 
 === TRAINER_SIELO_BALTASAR ===
-Name: BALTASAR
+Name: Baltasar
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -1505,7 +1606,7 @@ Level: 45
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 
 === TRAINER_SIELO_ROCIO ===
-Name: ROCIO
+Name: Rocio
 Class: Beauty
 Pic: Beauty
 Gender: Female
@@ -1522,7 +1623,7 @@ Level: 45
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 
 === TRAINER_SIELO_DAMASO ===
-Name: DAMASO
+Name: Damaso
 Class: Scientist
 Pic: Scientist
 Gender: Male
@@ -1539,7 +1640,7 @@ Level: 48
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIELO_LISANDRO ===
-Name: LISANDRO
+Name: Lisandro
 Class: Youngster
 Pic: Youngster
 Gender: Male
@@ -1556,7 +1657,7 @@ Level: 47
 IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
 
 === TRAINER_SIELO_GASPAR ===
-Name: GASPAR
+Name: Gaspar
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1577,7 +1678,7 @@ Level: 50
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIELO_YOLANDA ===
-Name: YOLANDA
+Name: Yolanda
 Class: Lass
 Pic: Lass
 Gender: Female
@@ -1594,7 +1695,7 @@ Level: 49
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIELO_TADEO ===
-Name: TADEO
+Name: Tadeo
 Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
@@ -1615,7 +1716,7 @@ Level: 51
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIELO_ANIBAL ===
-Name: ANIBAL
+Name: Anibal
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -1632,7 +1733,7 @@ Level: 52
 IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
 
 === TRAINER_SIELO_CATALINA ===
-Name: CATALINA
+Name: Catalina
 Class: Beauty
 Pic: Beauty
 Gender: Female
@@ -1649,7 +1750,7 @@ Level: 53
 IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
 
 === TRAINER_SIELO_ZERO ===
-Name: ZERO
+Name: Zero
 Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
@@ -1666,7 +1767,7 @@ Level: 55
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_EZEQUIEL ===
-Name: EZEQUIEL
+Name: Ezequiel
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1683,7 +1784,7 @@ Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SIELO_FERMIN ===
-Name: FERMIN
+Name: Fermin
 Class: Youngster
 Pic: Youngster
 Gender: Male
@@ -1700,7 +1801,7 @@ Level: 20
 IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 
 === TRAINER_SIELO_ELADIO ===
-Name: ELADIO
+Name: Eladio
 Class: Kindler
 Pic: Kindler
 Gender: Male
@@ -1717,7 +1818,7 @@ Level: 20
 IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
 
 === TRAINER_SIELO_GRACIELA ===
-Name: GRACIELA
+Name: Graciela
 Class: Picnicker
 Pic: Picnicker
 Gender: Female
@@ -1734,7 +1835,7 @@ Level: 30
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SIELO_ANSELM ===
-Name: ANSELM
+Name: Anselm
 Class: Camper
 Pic: Camper
 Gender: Male
@@ -1751,7 +1852,7 @@ Level: 30
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SIELO_TEODORO ===
-Name: TEODORO
+Name: Teodoro
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -1768,7 +1869,7 @@ Level: 33
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_SIELO_AMPARO ===
-Name: AMPARO
+Name: Amparo
 Class: Lass
 Pic: Lass
 Gender: Female
@@ -1785,7 +1886,7 @@ Level: 32
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_SIELO_CANDIDO ===
-Name: CANDIDO
+Name: Candido
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -1802,7 +1903,7 @@ Level: 32
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_SIELO_JOAQUIN ===
-Name: JOAQUIN
+Name: Joaquin
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1819,7 +1920,7 @@ Level: 33
 IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_SIELO_CELESTE ===
-Name: CELESTE
+Name: Celeste
 Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
@@ -1836,7 +1937,7 @@ Level: 47
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIELO_PRUDENCIO ===
-Name: PRUDENCIO
+Name: Prudencio
 Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
@@ -1857,7 +1958,7 @@ Level: 37
 IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
 
 === TRAINER_SIELO_LEOCADIO ===
-Name: LEOCADIO
+Name: Leocadio
 Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
@@ -1874,7 +1975,7 @@ Level: 37
 IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
 
 === TRAINER_SIELO_WENCESLAO ===
-Name: WENCESLAO
+Name: Wenceslao
 Class: Expert
 Pic: Expert M
 Gender: Male
@@ -1891,7 +1992,7 @@ Level: 37
 IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
 
 === TRAINER_SIELO_TEOFILO ===
-Name: TEOFILO
+Name: Teofilo
 Class: Psychic
 Pic: Psychic M
 Gender: Male
@@ -1912,7 +2013,7 @@ Level: 57
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_AMBROSIO ===
-Name: AMBROSIO
+Name: Ambrosio
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -1929,7 +2030,7 @@ Level: 58
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_VALERIO ===
-Name: VALERIO
+Name: Valerio
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -1946,7 +2047,7 @@ Level: 58
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_EULALIA ===
-Name: EULALIA
+Name: Eulalia
 Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
@@ -1963,7 +2064,7 @@ Level: 58
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_PABLITO ===
-Name: PABLITO
+Name: Pablito
 Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
@@ -1980,7 +2081,7 @@ Level: 59
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_RAMIRO ===
-Name: RAMIRO
+Name: Ramiro
 Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
@@ -2001,7 +2102,7 @@ Level: 58
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 === TRAINER_SIELO_AURORA ===
-Name: AURORA
+Name: Aurora
 Class: Psychic
 Pic: Psychic F
 Gender: Female
@@ -2022,7 +2123,7 @@ Level: 60
 IVs: 23 HP / 23 Atk / 23 Def / 23 SpA / 23 SpD / 23 Spe
 
 === TRAINER_SIELO_FILOMENA ===
-Name: FILOMENA
+Name: Filomena
 Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
@@ -2039,7 +2140,7 @@ Level: 60
 IVs: 23 HP / 23 Atk / 23 Def / 23 SpA / 23 SpD / 23 Spe
 
 === TRAINER_SIELO_CRISPIN ===
-Name: CRISPIN
+Name: Crispin
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -2060,7 +2161,7 @@ Level: 61
 IVs: 23 HP / 23 Atk / 23 Def / 23 SpA / 23 SpD / 23 Spe
 
 === TRAINER_SIELO_EMPERATRIZ ===
-Name: EMPERATRIZ
+Name: Emperatriz
 Class: Cooltrainer
 Pic: Cooltrainer F
 Gender: Female
@@ -2081,7 +2182,7 @@ Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SIELO_PRIMITIVO ===
-Name: PRIMITIVO
+Name: Primitivo
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -2098,7 +2199,7 @@ Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SIELO_SANTIAGO ===
-Name: SANTIAGO
+Name: Santiago
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
@@ -2119,7 +2220,7 @@ Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SIELO_AURELIO ===
-Name: AURELIO
+Name: Aurelio
 Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
@@ -2140,7 +2241,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SIELO_PERPETUA ===
-Name: PERPETUA
+Name: Perpetua
 Class: Expert
 Pic: Expert F
 Gender: Female
@@ -2157,7 +2258,7 @@ Level: 67
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SIELO_HIPOLITO ===
-Name: HIPOLITO
+Name: Hipolito
 Class: Hiker
 Pic: Hiker
 Gender: Male
@@ -2174,7 +2275,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SIELO_MAXIMO ===
-Name: MAXIMO
+Name: Maximo
 Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male

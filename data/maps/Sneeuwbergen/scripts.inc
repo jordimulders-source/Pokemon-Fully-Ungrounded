@@ -45,11 +45,11 @@ Sneeuwbergen_EventScript_Sign2::
 
 Sneeuwbergen_Text_Locked:
 	.string "The door is frozen shut. A note\n"
-	.string "says: GYM closed for now. It is\l"
+	.string "says: Gym closed for now. It is\l"
 	.string "not personal.$"
 
 Sneeuwbergen_Text_Npc1:
-	.string "The LEADER has gone out. The door\n"
+	.string "The Leader has gone out. The door\n"
 	.string "froze behind them. We are all\l"
 	.string "being very polite about it.$"
 
@@ -66,17 +66,17 @@ Sneeuwbergen_Text_Npc4:
 	.string "checked again from the side.$"
 
 Sneeuwbergen_Text_Npc5:
-	.string "Warm yourself up in the CENTER,\n"
+	.string "Warm yourself up in the Center,\n"
 	.string "dear. It is the big house with the\l"
 	.string "chimney.$"
 
 Sneeuwbergen_Text_Sign1:
-	.string "HELADO HEIGHTS\p"
+	.string "Helado Heights\p"
 	.string "A small village with a large\n"
 	.string "amount of snow.$"
 
 Sneeuwbergen_Text_Sign2:
-	.string "HELADO HEIGHTS GYM$"
+	.string "Helado Heights Gym$"
 
 Sneeuwbergen_Text_StopSouth:
 	.string "The path down to the jungle is\n"

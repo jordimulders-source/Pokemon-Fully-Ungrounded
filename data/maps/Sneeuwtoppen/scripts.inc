@@ -29,7 +29,7 @@ Sneeuwtoppen_Text_Npc1:
 	.string "here for nine days.$"
 
 Sneeuwtoppen_Text_Npc2:
-	.string "GLACEON: Glaa...$"
+	.string "Glaceon: Glaa...$"
 
 Sneeuwtoppen_Text_IgnacioIntro:
 	.string "I punched a snowman this morning!\n"
@@ -42,10 +42,10 @@ Sneeuwtoppen_Text_IgnacioPost:
 	.string "I rebuilt him. We are fine now.$"
 
 Sneeuwtoppen_Text_Sign1:
-	.string "SNEEUWTOPPEN\n"
-	.string "East: CACTUSWOESTIJN$"
+	.string "Sneeuwtoppen\n"
+	.string "East: Cactuswoestijn$"
 
 Sneeuwtoppen_Text_Sign2:
-	.string "SNEEUWTOPPEN\n"
-	.string "South: MEREN$"
+	.string "Sneeuwtoppen\n"
+	.string "South: Meren$"
 

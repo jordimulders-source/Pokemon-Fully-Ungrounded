@@ -29,5 +29,5 @@ Havenstad_Mart_EventScript_Npc::
 
 Havenstad_Mart_Text_Npc:
 	.string "I asked for something fresh. They\n"
-	.string "gave me a REPEL.$"
+	.string "gave me a Repel.$"
 

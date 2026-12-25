@@ -36,7 +36,7 @@ Schroothoop_Text_Npc1:
 
 Schroothoop_Text_Npc2:
 	.string "West of here the canyons begin.\n"
-	.string "The POKéMON are a good deal\l"
+	.string "The Pokémon are a good deal\l"
 	.string "stronger there. I drove to the\l"
 	.string "fence once. Good fence.$"
 
@@ -63,10 +63,10 @@ Schroothoop_Text_EladioPost:
 	.string "is the fastest thing in this yard.$"
 
 Schroothoop_Text_Sign1:
-	.string "SCHROOTHOOP\n"
-	.string "North: RIEL ROAD$"
+	.string "Schroothoop\n"
+	.string "North: Riel Road$"
 
 Schroothoop_Text_Sign2:
-	.string "SCHROOTHOOP\n"
-	.string "West: KLOVEN$"
+	.string "Schroothoop\n"
+	.string "West: Kloven$"
 

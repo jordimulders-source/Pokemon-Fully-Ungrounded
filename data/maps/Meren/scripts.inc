@@ -45,7 +45,7 @@ Meren_Text_Npc2:
 	.string "something said thank you.$"
 
 Meren_Text_Npc3:
-	.string "DUCKLETT: Kwa?$"
+	.string "Ducklett: Kwa?$"
 
 Meren_Text_EvaristoIntro:
 	.string "Shh! You are scaring the fish!\n"
@@ -72,14 +72,14 @@ Meren_Text_NoeliaPost:
 	.string "the shortcut, and I do.$"
 
 Meren_Text_Sign1:
-	.string "MEREN\n"
-	.string "East: WIJNVALLEI$"
+	.string "Meren\n"
+	.string "East: Wijnvallei$"
 
 Meren_Text_Sign2:
-	.string "MEREN\n"
-	.string "West: GLETSJER$"
+	.string "Meren\n"
+	.string "West: Gletsjer$"
 
 Meren_Text_Sign3:
-	.string "MEREN\n"
-	.string "North: SNEEUWTOPPEN$"
+	.string "Meren\n"
+	.string "North: Sneeuwtoppen$"
 

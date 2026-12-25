@@ -44,7 +44,7 @@ Woestijndorp_EventScript_Sign4::
 
 Woestijndorp_Text_Locked:
 	.string "The door handle is far too hot to\n"
-	.string "touch. A note says: GYM closed for\l"
+	.string "touch. A note says: Gym closed for\l"
 	.string "now. Do try the handle if you do\l"
 	.string "not believe us.$"
 
@@ -77,18 +77,18 @@ Woestijndorp_Text_Npc5:
 	.string "they are here to look at it.$"
 
 Woestijndorp_Text_Sign1:
-	.string "SAN PICANTE\n"
-	.string "East: WOESTIJNROUTE$"
+	.string "San Picante\n"
+	.string "East: Woestijnroute$"
 
 Woestijndorp_Text_Sign2:
-	.string "SAN PICANTE\n"
-	.string "North: KRATERVALLEI$"
+	.string "San Picante\n"
+	.string "North: Kratervallei$"
 
 Woestijndorp_Text_Sign3:
-	.string "SAN PICANTE\n"
-	.string "South: CACTUSWOESTIJN$"
+	.string "San Picante\n"
+	.string "South: Cactuswoestijn$"
 
 Woestijndorp_Text_Sign4:
-	.string "SAN PICANTE\n"
-	.string "East: HOGE PAS$"
+	.string "San Picante\n"
+	.string "East: Hoge Pas$"
 

@@ -28,7 +28,7 @@ Ruinestad_EventScript_Npc5::
 
 Ruinestad_Text_Locked:
 	.string "The door is one single slab of\n"
-	.string "stone. A note says: GYM closed for\l"
+	.string "stone. A note says: Gym closed for\l"
 	.string "now. Lifting is at your own risk.$"
 
 Ruinestad_Text_Npc1:
@@ -44,7 +44,7 @@ Ruinestad_Text_Npc2:
 
 Ruinestad_Text_Npc3:
 	.string "The water comes down from the\n"
-	.string "mountain, past the GYM, into the\l"
+	.string "mountain, past the Gym, into the\l"
 	.string "field. Five hundred years without\l"
 	.string "a plumber.$"
 

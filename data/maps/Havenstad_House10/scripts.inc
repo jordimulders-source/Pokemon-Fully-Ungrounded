@@ -7,7 +7,7 @@ Havenstad_House10_EventScript_Npc::
 	end
 
 Havenstad_House10_Text_Npc:
-	.string "My GRIMER keeps the drains clean.\n"
-	.string "The drains keep my GRIMER happy. I\l"
+	.string "My Grimer keeps the drains clean.\n"
+	.string "The drains keep my Grimer happy. I\l"
 	.string "do nothing and it is wonderful.$"
 

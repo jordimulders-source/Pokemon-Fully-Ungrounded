@@ -42,6 +42,6 @@ Gletsjer_Text_HilarioPost:
 	.string "I can sail on in eleven years.$"
 
 Gletsjer_Text_Sign1:
-	.string "GLETSJER\n"
-	.string "East: MEREN$"
+	.string "Gletsjer\n"
+	.string "East: Meren$"
 

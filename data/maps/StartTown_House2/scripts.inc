@@ -7,7 +7,7 @@ StartTown_House2_EventScript_Npc::
 	end
 
 StartTown_House2_Text_Npc:
-	.string "If a POKéMON is asleep or frozen\n"
+	.string "If a Pokémon is asleep or frozen\n"
 	.string "it is easier to catch. A sleeping\l"
 	.string "one is kinder.$"
 

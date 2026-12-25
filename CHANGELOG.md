@@ -9006,7 +9006,136 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Derde, gele kabelbaan die de kaart uit gaat als shortcut; bestemming open.
 - Alle drie de kaarten binnen het tegelbudget (781 / 956 / 900 van 960 metatiles). Niet in de ROM.
 
-### [v.0.0.2012] - La Caltura: schets r4 met vlaggen en veel meer versiering
+### [v.0.0.2012] - Muzieklessen: gecomprimeerde samples lussen niet
+- Les in `docs/lessen/MUZIEK.md` rechtgezet: er stond dat lussen werken bij gecomprimeerde samples, maar de mixer ondersteunt dat niet (24 dec gevonden bij het namaken van nummers voor Ungrounded). In deze game heeft geen enkel gecomprimeerd sample een lus, dus hier hoeft niets hersteld te worden.
+
+### [v.0.0.2013] - Concept: dadaïstisch team
+- Idee van Jordi vastgelegd in `VERHAAL.md` (nonsensteam, misschien aliens, misschien mannen in pakken, geïnspireerd door Angine de Poitrine) en `MUZIEK.md` (battle theme, eerst bladmuziek bestuderen). Naam en patroon open.
+
+### [v.0.0.2014] - Dadaïstisch team: gedrag en patroonstalen
+- Jordi: ongrijpbaar, show don't tell, ze doen dingen waarover je kunt theoriseren (`VERHAAL.md`).
+- Twee patroonstalen met cirkels (`docs/concept/sprites/dada_team/patronen_r1.png`), wacht op keuze.
+
+### [v.0.0.2015] - Dadaïstisch team: patroon gekozen
+- Jordi kiest A: ringen om elkaar heen vanuit het midden (`docs/concept/sprites/dada_team/patronen_r1.png`).
+
+### [v.0.0.2016] - Dadaïstisch team: gedrag goedgekeurd
+- Drie voorbeeldscènes (steen, bulldozer in cadeaupapier, halve schoen) als maatstaf in `VERHAAL.md`.
+
+### [v.0.0.2017] - Dadaïstisch team: vier kleuren en eerste prompt
+- Vier verschillende: zwart-wit, wit-zwart, blauw-roze en rood-geel, met geometrische hoofden (`docs/concept/sprites/dada_team/SPEC.md`).
+- Gemini-prompt r1 voor de zwart-witte als proef voor het ringenpatroon.
+
+### [v.0.0.2018] - Dadaïstisch team: zwart-wit front goed, prompts voor de andere drie
+- Front zwart-wit (piramidehoofd) omgezet naar 64×64 met 7 kleuren; nog niet in de ROM.
+- Prompts voor wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder), elk met een iets andere pose.
+
+### [v.0.0.2019] - Dadaïstisch team: alle vier de fronts af
+- Zwart-wit (piramide), wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder) op 64×64 (`docs/concept/sprites/dada_team/af/`); Jordi: "uitstekend". Nog niet in de ROM.
+- Prompt voor de eerste overworldsprite (zwart-wit) als proef.
+
+### [v.0.0.2020] - Overworlds: mal is altijd een originele Emerald-sprite
+- Regel van Jordi: nieuwe overworlds krijgen een originele Emerald-sprite als mal, zodat ze niet steeds verder afwijken (`trainers_sielo/README.md`).
+- Prompt overworld zwart-wit (dadaïstisch team) aangepast: mal is nu Man 1.
+
+### [v.0.0.2021] - Dadaïstisch team: overworld r1 beoordeeld, prompt r2
+- r1 te groot (24 in plaats van 20 pixels) en te frontaal; prompt r2 zet het lijf vast en vraagt om de kijkhoek van bovenaf.
+
+### [v.0.0.2022] - Dadaïstisch team: scheve ogen zijn een vast kenmerk
+- Los van de pose, bij alle vier en ook op de overworld (Jordi). De front van blauw-roze heeft ze nog (bijna) recht.
+
+### [v.0.0.2023] - Dadaïstisch team: backsprite voor zwart-wit gepland
+- Jordi wil straks een backsprite van de driehoekman voor een mogelijk dubbelgevecht (`sprites/dada_team/SPEC.md`).
+
+### [v.0.0.2024] - Dadaïstisch team: ogen twee aan twee scheef, overworld r2
+- Fronts van blauw-roze en wit-zwart hebben nu het linkeroog lager, zwart-wit en rood-geel het rechteroog (Jordi: "2 van de 4").
+- Overworld zwart-wit r2 omgezet: 21 pixels hoog, met volume en een leesbare ring; ook een versie met het oog 1 pixel lager.
+
+### [v.0.0.2025] - Dadaïstisch team: overworld zwart-wit af, met loopframes
+- Voeten waren te smal; beenvorm en pasjes komen nu van de Emerald-mal (`docs/concept/sprites/dada_team/af/zwartwit_overworld.png`). Nog niet in de ROM.
+- Overworldprompts voor wit-zwart, blauw-roze en rood-geel.
+
+### [v.0.0.2026] - Dadaïstisch team: overworlds van de andere drie
+- Wit-zwart (kubus), blauw-roze (bol) en rood-geel (cilinder) omgezet uit Jordi's Gemini-modellen, met negen frames. Alle vier delen hetzelfde lijf en dezelfde pasjes. Nog niet in de ROM.
+
+### [v.0.0.2027] - Dadaïstisch team: overworlds akkoord, prompts backsprite
+- Alle vier de overworlds goedgekeurd door Jordi.
+- Twee prompts voor de backsprite van de driehoekman: achterstevoren gooien en laten vallen (`docs/concept/sprites/dada_team/rug/`).
+
+### [v.0.0.2028] - Dadaïstisch team: twee backsprites van de driehoekman
+- Achterstevoren gooien en laten vallen, omgezet uit Jordi's Gemini-modellen (`docs/concept/sprites/dada_team/rug/`). Nog niet in de ROM.
+
+### [v.0.0.2029] - Dadaïstisch team: beide worpen om en om
+- De driehoekman wisselt per gevecht tussen laten vallen en achterstevoren gooien (Jordi). Sprites staan samen op één vel; nog niet in de ROM.
+
+### [v.0.0.2030] - Studie: hoe de muziek van Angine de Poitrine in elkaar zit
+- Drie nummers ontleed uit bladmuziek van Jordi (Sarniezz, Fabienk, Mata Zyklek) en vergeleken met een artikel: maatsoort, ritme, riffs, kwarttonen en opbouw (`docs/concept/muziek/ANGINE_STUDIE.md`). Alleen lessen, geen bladmuziek in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2031] - Studie Angine de Poitrine aangevuld
+- Tweede artikel (over Fabienk) verwerkt: de lus van 14 tellen hoort bij Fabienk, niet bij Mata Zyklek; verder harmonie in de bas, klank en apparatuur (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2032] - Studie Angine de Poitrine: twee artikelen erbij
+- MuseScore (Sarniezz) en guitar.com (interview Khn) naast de bladmuziek gelegd: tweede stem, lussen leegmaken en hoe Khn over theorie denkt (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2033] - Studie Angine de Poitrine: zeven opnames gemeten
+- Sarniezz, Fabienk, Mata Zyklek, Sherpa en Yor Zarad naast elkaar gelegd: wat is telkens hetzelfde idee, en wat verschilt per nummer (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 0). Mata Zyklek is 5/4, niet 14 tellen; kwarttonen liggen echt halverwege en zijn zeldzaam.
+- Besluiten van Jordi: battle theme in hun stijl, geen nummer van hen; twee themes ("1 grunt en 1 voor de driehoek, wat de leider is"); ergens een korte kreet ("een BLEH oofz"). Ook in `VERHAAL.md`.
+
+### [v.0.0.2034] - Dadaïstisch team heet voorlopig Bleb Florp
+- Werknaam van Jordi: "doe voor nu maar Bleb Florp". Alleen in de documenten, nog niets in de ROM.
+
+### [v.0.0.2035] - Bleb Florp: namen van de vier
+- Klunp (leider, piramide), Floyl (kubus), Slunk (bol) en Ooump (cilinder), bedacht door Jordi. Alleen in de documenten.
+
+### [v.0.0.2036] - Studie Angine de Poitrine: dronen en climaxen
+- Uitgezocht waarom de climaxen van Yor Zarad en Sarniezz sneller en harder voelen: het tempo blijft precies gelijk; de tel wordt korter, de drums drukker, er vallen gaten voor de klap en de klank wordt feller (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
+- Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+
+### [v.0.0.2038] - Soundtrack: iets geïnspireerd door Los Kjarkas
+- Wens van Jordi vastgelegd, met een voorstel voor de plek (La Caltura of Las Ruincas) in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.
+
+### [v.0.0.2039] - Muziekgesprek afgerond: lessen en geparkeerd idee
+- Lessen uit het namaken van nummers voor Ungrounded in `docs/lessen/MUZIEK.md`: noten niet inkorten (liever een bijpartij weg, Jordi), tempo op hele beelden, luister-mp3's op vast volume, metingen voorspellen het oordeel niet.
+- Geparkeerd idee voor het motief van Mamallpa onderaan `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2040] - Los Kjarkas: Wayayay als maatstaf
+- Favoriet van Jordi; lessen over ritme, melodie en maatwisseling staan in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.
+
+### [v.0.0.2041] - Bleb Florp in de game
+- Trainerklasse BLEB FLORP met Klunp, Floyl, Slunk en Ooump: foto's, loopsprites en een team (lv 39-43) per persoon.
+- Klunp kan als bondgenoot meevechten; hij laat zijn bal vallen of gooit hem achterstevoren, om en om per gevecht.
+- Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
+- Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.
+
+### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
+- Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2043] - Los Kjarkas: zes genres als kort stukje
+- Huayno, caporal, chuntunqui, tinku, taquirari en cueca met eigen melodieën (`docs/concept/muziek/kjarkas/`). Alleen om te vergelijken; niet in de ROM.
+
+### [v.0.0.2044] - Namen niet meer in caps
+- Jordi: "ik zie dat alle namen caps zijn, daar is pokemon ook mee gestopt, laten wij dat ook niet doen in deze game, maar dan met Bleb Florp en hun namen juist als uitzondering".
+- Trainernamen, trainerklassen, plaatsnamen, borden, Pokémon, items en termen in dialogen en menu's staan gewoon met een hoofdletter: "Fisherman Evaristo", "San Picante", "Pokémon". Alleen BLEB FLORP, KLUNP, FLOYL, SLUNK en OOUMP blijven in caps, ook in hun dialogen op de testkaart. Ook in de battle sim.
+- Alleen hoofdletters zijn veranderd, geen woorden. Geschreeuw ("GAHAHA", "BALLS BALLS BALLS") en afkortingen (PC, TM, HP) blijven staan.
+- Nieuw: `tools/grounded/namen_hoofdletters.py` (vaker draaien mag; `--proef -v` toont eerst wat er verandert); `sielo_wereld.py` draait hem vanzelf, zodat de caps niet terugkomen.
+- Niet omgezet: FRLG-bestanden, de Union Room, Easy Chat en het debugmenu.
+
+### [v.0.0.2045] - Los Kjarkas: wat de zes genres kenmerkt
+- Korte uitleg per genre in `docs/concept/muziek/kjarkas/README.md`.
+
+### [v.0.0.2046] - Los Kjarkas: taquirari voor een klein dorp of route
+- Feedback van Jordi op de genrestukjes vastgelegd (`docs/concept/muziek/kjarkas/README.md`). Plek nog open.
+
+### [v.0.0.2047] - Los Kjarkas: feedback op de cueca
+- Oordeel van Jordi vastgelegd, met de Wijnvallei als voorstel voor de plek (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
+- De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2049] - La Caltura: schets r4 met vlaggen en veel meer versiering
 - Filosofie voor de hele game (Jordi): "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten"; staat nu bij de vaste regels.
 - Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
 - De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.

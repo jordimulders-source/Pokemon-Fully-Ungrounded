@@ -1,2 +1,2 @@
 gText_PkmnCenterQuickHeal::
-	.string "Your POKéMON are fully healed. Next!$"
+	.string "Your Pokémon are fully healed. Next!$"

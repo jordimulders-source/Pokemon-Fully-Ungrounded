@@ -7,7 +7,7 @@ StartTown_House13_EventScript_Npc::
 	end
 
 StartTown_House13_Text_Npc:
-	.string "I named my POKéMON after my best\n"
+	.string "I named my Pokémon after my best\n"
 	.string "friend. Now they both come when I\l"
 	.string "call.$"
 

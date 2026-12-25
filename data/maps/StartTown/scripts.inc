@@ -127,7 +127,7 @@ StartTown_Text_Npc4:
 
 StartTown_Text_Npc5:
 	.string "Three terraces of stairs, and they\n"
-	.string "built the POKéMON CENTER at the\l"
+	.string "built the Pokémon Center at the\l"
 	.string "bottom.$"
 
 StartTown_Text_Npc6:
@@ -145,7 +145,7 @@ StartTown_Text_Npc8:
 	.string "All the stairs.$"
 
 StartTown_Text_ScientistIntro:
-	.string "Ah, someone without a POKéMON!\n"
+	.string "Ah, someone without a Pokémon!\n"
 	.string "Perfect.\p"
 	.string "I have three of them here and only\n"
 	.string "two hands. Would you take one off\l"

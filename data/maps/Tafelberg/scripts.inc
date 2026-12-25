@@ -29,7 +29,7 @@ Tafelberg_Text_Npc1:
 	.string "We have flat at home.$"
 
 Tafelberg_Text_Npc2:
-	.string "BELLSPROUT: Bell, bell.$"
+	.string "Bellsprout: Bell, bell.$"
 
 Tafelberg_Text_EmperatrizIntro:
 	.string "Everything up here has been alone\n"
@@ -45,10 +45,10 @@ Tafelberg_Text_EmperatrizPost:
 	.string "as if I was the rare one.$"
 
 Tafelberg_Text_Sign1:
-	.string "TAFELBERG\n"
-	.string "North: NEVELWOUD$"
+	.string "Tafelberg\n"
+	.string "North: Nevelwoud$"
 
 Tafelberg_Text_Sign2:
-	.string "TAFELBERG\n"
-	.string "East: SMELTKROES$"
+	.string "Tafelberg\n"
+	.string "East: Smeltkroes$"
 

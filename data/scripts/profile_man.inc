@@ -98,10 +98,10 @@ ProfileMan_EventScript_Ret::
 	return
 
 ProfileMan_Text_CollectTrainerProfiles:
-	.string "Hello there, TRAINER! You've got a\n"
+	.string "Hello there, Trainer! You've got a\n"
 	.string "wonderful, very marketable smile.\p"
-	.string "I collect the profiles of POKéMON\n"
-	.string "TRAINERS. As a hobby. Not for money.\p"
+	.string "I collect the profiles of Pokémon\n"
+	.string "Trainers. As a hobby. Not for money.\p"
 	.string "…Mostly not for money.$"
 
 ProfileMan_Text_MayISeeYourProfile:
@@ -112,7 +112,7 @@ ProfileMan_Text_EasyChatExplanation:
 	.string "Pick four words. That's your profile.\p"
 	.string "Choose a group, then a word. Four\n"
 	.string "times. Like a dating app, but with\l"
-	.string "fewer POKéMON in the photos.\p"
+	.string "fewer Pokémon in the photos.\p"
 	.string "Don't overthink it. Nobody reads\n"
 	.string "them. Except me. And my clients.$"
 
@@ -151,7 +151,7 @@ ProfileMan_Text_FantasticProfile:
 	.string "Four words, and I feel like I've\n"
 	.string "known you my whole life.\p"
 	.string "I'll print it, frame it, and sell it\n"
-	.string "to a guy in LILYCOVE. He collects.\p"
+	.string "to a guy in Lilycove. He collects.\p"
 	.string "Thank you!$"
 
 @ Project Grounded: eenmalige Nugget na je eerste profiel (FLAG_RECEIVED_PROFILE_MAN_NUGGET)
@@ -166,4 +166,4 @@ ProfileMan_Text_YouKnowSecretSaying:
 	.string "Oh?\n"
 	.string "You know the secret saying!\p"
 	.string "That means you're now a fellow member\n"
-	.string "of the MYSTERY EVENT CLUB!$"
+	.string "of the Mystery Event Club!$"

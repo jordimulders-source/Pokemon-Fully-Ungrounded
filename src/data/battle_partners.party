@@ -6,7 +6,7 @@ Gender: Male
 Music: Male
 
 === PARTNER_STEVEN ===
-Name: STEVEN
+Name: Steven
 Class: Rival
 Pic: Steven
 Gender: Male
@@ -44,7 +44,7 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Dragon Claw
 
 === PARTNER_WALLY ===
-Name: WALLY
+Name: Wally
 Class: Rival
 Pic: Wally
 Gender: Male
@@ -77,7 +77,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Draining Kiss
 
 === PARTNER_KECCLES ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -118,7 +118,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 - Protect
 
 === PARTNER_JOEY ===
-Name: JOEY
+Name: Joey
 Class: Youngster
 Pic: Joey
 Gender: Male
@@ -148,3 +148,31 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 - Poison Fang
 - Howl
+
+=== PARTNER_KLUNP ===
+Name: KLUNP
+Class: Bleb Florp
+Pic: Klunp
+Gender: Male
+Music: Suspicious
+AI: Check Bad Move / Try To Faint / Check Viability
+
+PROBOPASS
+Level: 43
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Moai Watch
+- Tri Attack
+- Discharge
+- Bug Buzz
+
+UNOWN_K
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+CLAYDOL_REGIONAL
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Petrify
+- Extrasensory
+- Earth Power
+- Recover

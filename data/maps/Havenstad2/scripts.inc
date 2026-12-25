@@ -24,5 +24,5 @@ Havenstad2_Text_Npc2:
 	.string "stairs up to eat it. I break even.$"
 
 Havenstad2_Text_Npc3:
-	.string "WINGULL: Pyuuu!$"
+	.string "Wingull: Pyuuu!$"
 

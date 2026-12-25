@@ -150,7 +150,6 @@ gStdScripts_End::
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
-	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
 	.include "data/scripts/config.inc"
@@ -222,19 +221,7 @@ Common_ShowEasyChatScreen::
 	fadescreen FADE_FROM_BLACK
 	return
 
-Common_EventScript_ReadyPetalburgGymForBattle::
-	clearflag FLAG_HIDE_PETALBURG_GYM_GREETER
-	setflag FLAG_PETALBURG_MART_EXPANDED_ITEMS
-	return
-
-Common_EventScript_BufferTrendyPhrase::
-	dotimebasedevents
-	setvar VAR_0x8004, 0
-	special BufferTrendyPhraseString
-	return
-
 	.include "data/scripts/surf.inc"
-
 EventScript_CancelMessageBox::
 	special UseBlankMessageToCancelPokemonPic
 	release
@@ -283,7 +270,6 @@ EventScript_RegionMap::
 
 	.include "data/scripts/prof_birch.inc"
 
-	.include "data/scripts/kecleon.inc"
 
 Common_EventScript_NameReceivedPartyMon::
 	fadescreen FADE_TO_BLACK
@@ -522,18 +508,14 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	releaseall
 	end
 
-
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/questionnaire.inc"
 	.include "data/scripts/trainer_script.inc"
 	.include "data/scripts/berry_tree.inc"
 	.include "data/scripts/tv.inc"
 	.include "data/text/tv.inc"
-	.include "data/scripts/interview.inc"
-	.include "data/text/pokemon_news.inc"
 	.include "data/scripts/field_move_scripts.inc"
 	.include "data/scripts/item_ball_scripts.inc"
-	.include "data/scripts/profile_man.inc"
 	.include "data/scripts/day_care.inc"
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/players_house.inc"
@@ -553,7 +535,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/grounded_gifts.inc"
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/apricorn_tree.inc"
-	.include "data/scripts/map_compat_stubs.inc" @ Fully Ungrounded: stubs voor labels uit verdwenen kaarten (map_compat.py)
 	.include "data/maps/StartTown/scripts.inc"
 	.include "data/maps/StartTown_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/StartTown_PokemonCenter_2F/scripts.inc"

@@ -16,9 +16,7 @@ extern const u8 EventScript_NotEnoughMonsForDoubleBattle[];
 extern const u8 EventSnippet_Lock[];
 extern const u8 EventSnippet_FacePlayer[];
 extern const u8 EventSnippet_StartTrainerApproach[];
-extern const u8 EventSnippet_TryDoNormalTrainerBattle[];
 extern const u8 EventSnippet_RevealTrainer[];
-extern const u8 EventSnippet_GetTrainerFlag[];
 extern const u8 EventSnippet_PlayTrainerEncounterMusic[];
 extern const u8 EventSnippet_SetTrainerFacingDirection[];
 extern const u8 EventSnippet_TrainerApproach[];
@@ -186,15 +184,6 @@ extern const u8 gTVPokemonBattleUpdateText04[];
 extern const u8 gTVPokemonBattleUpdateText05[];
 extern const u8 gTVPokemonBattleUpdateText06[];
 extern const u8 gTVPokemonBattleUpdateText07[];
-extern const u8 gPokeNewsTextSlateport_Upcoming[];
-extern const u8 gPokeNewsTextSlateport_Ongoing[];
-extern const u8 gPokeNewsTextSlateport_Ending[];
-extern const u8 gPokeNewsTextGameCorner_Upcoming[];
-extern const u8 gPokeNewsTextGameCorner_Ongoing[];
-extern const u8 gPokeNewsTextGameCorner_Ending[];
-extern const u8 gPokeNewsTextLilycove_Upcoming[];
-extern const u8 gPokeNewsTextLilycove_Ongoing[];
-extern const u8 gPokeNewsTextLilycove_Ending[];
 
 //field effects
 extern const u8 EventScript_UseStrength[];
@@ -392,10 +381,11 @@ extern const u8 EventScript_PolishedWindow[];
 extern const u8 EventScript_BeautifulSkyWindow[];
 extern const u8 EventScript_BlinkingLights[];
 extern const u8 EventScript_NeatlyLinedUpTools[];
-extern const u8 CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg[];
 extern const u8 EventScript_Questionnaire[];
-extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
+
+extern const u8 CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg[];
+extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 
 #endif // GUARD_EVENT_SCRIPTS_H

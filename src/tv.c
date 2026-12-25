@@ -145,28 +145,17 @@ static const u16 sNumberOneVarsAndThresholds[][2] = {
     {VAR_DAILY_BP,  30}
 };
 
+// Fully Ungrounded: het nieuws uit Slateport, Mauville en Lilycove is weg. Zonder tekst komt een soort nieuws nooit op tv.
 static const u8 *const sPokeNewsTextGroup_Upcoming[NUM_POKENEWS_TYPES + 1] = {
     [POKENEWS_NONE]        = NULL,
-    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Upcoming,
-    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Upcoming,
-    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Upcoming,
-    [POKENEWS_BLENDMASTER] = NULL, // Fully Ungrounded: Berry Blender eruit
 };
 
 static const u8 *const sPokeNewsTextGroup_Ongoing[NUM_POKENEWS_TYPES + 1] = {
     [POKENEWS_NONE]        = NULL,
-    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ongoing,
-    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ongoing,
-    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ongoing,
-    [POKENEWS_BLENDMASTER] = NULL,
 };
 
 static const u8 *const sPokeNewsTextGroup_Ending[NUM_POKENEWS_TYPES + 1] = {
     [POKENEWS_NONE]        = NULL,
-    [POKENEWS_SLATEPORT]   = gPokeNewsTextSlateport_Ending,
-    [POKENEWS_GAME_CORNER] = gPokeNewsTextGameCorner_Ending,
-    [POKENEWS_LILYCOVE]    = gPokeNewsTextLilycove_Ending,
-    [POKENEWS_BLENDMASTER] = NULL,
 };
 
 static const u8 *const sTVFanClubTextGroup[] = {
@@ -1452,7 +1441,7 @@ static bool8 ShouldApplyPokeNewsEffect(u8 newsKind)
 static bool8 IsAddingPokeNewsDisallowed(u8 newsKind)
 {
     u8 i;
-    if (newsKind == POKENEWS_NONE || newsKind == POKENEWS_BLENDMASTER) // Fully Ungrounded: Berry Blender eruit
+    if (newsKind == POKENEWS_NONE || sPokeNewsTextGroup_Upcoming[newsKind] == NULL)
         return TRUE;
 
     // Check if this type of news is already active

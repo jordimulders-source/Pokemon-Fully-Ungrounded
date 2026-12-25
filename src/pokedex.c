@@ -1204,7 +1204,7 @@ static const u8 sSearchMovementMap_ShiftHoennDex[SEARCH_COUNT][4] =
 
 static const struct SearchOptionText sDexModeOptions[] =
 {
-    [DEX_MODE_HOENN]    = {COMPOUND_STRING("Hoenn region's Pokédex"),   COMPOUND_STRING("HOENN DEX")},
+    [DEX_MODE_HOENN]    = {COMPOUND_STRING("Sielo region's Pokédex"),   COMPOUND_STRING("SIELO DEX")},
     [DEX_MODE_NATIONAL] = {COMPOUND_STRING("National edition Pokédex"), COMPOUND_STRING("NATIONAL DEX")},
     {},
 };

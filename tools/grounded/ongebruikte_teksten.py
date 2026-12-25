@@ -78,6 +78,8 @@ def tel(f):
         return CACHE[f][1:]
     t = open(f, encoding='utf-8', errors='replace').read()
     asm = f.endswith(('.inc', '.s', '.pory'))
+    if f.endswith('.h'):
+        t = re.sub(r'(?m)^\s*extern\b[^;]*;', '', t)  # een declaratie is geen gebruik
     if '//' in t or '/*' in t or asm:
         t = zonder_commentaar(t, asm)
     if not f.endswith(('.json', '.party')):

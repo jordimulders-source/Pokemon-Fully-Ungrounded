@@ -9149,3 +9149,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2052] - Muziek: genres uitproberen, met chicha
 - Experiment verbreed van Los Kjarkas naar genres voor de hele game (Jordi). Eerste nieuwe clip: chicha (`docs/concept/muziek/kjarkas/7_chicha.mp3`). Niet in de ROM.
+
+### [v.0.0.2053] - Muziek: shortlist met genres
+- Genres die Jordi ziet zitten: taquirari, cueca en chicha (`docs/concept/muziek/GENRE_SHORTLIST.md`).

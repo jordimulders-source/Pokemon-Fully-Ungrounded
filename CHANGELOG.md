@@ -9092,3 +9092,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
 - Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+
+### [v.0.0.2038] - Soundtrack: iets geïnspireerd door Los Kjarkas
+- Wens van Jordi vastgelegd, met een voorstel voor de plek (La Caltura of Las Ruincas) in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.

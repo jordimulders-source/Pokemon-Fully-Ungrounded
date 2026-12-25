@@ -9414,3 +9414,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "ik zie korte flarden zitten, maar dan de flarden iets langer" en "ik denk dat wat me stoort is dat het 20 sec lang een doorlopende toon is wat niet als een gitaar klinkt".
 - Oorzaak: op die hoogte stak de aanslag nauwelijks uit, sloten de noten zonder gaatje aan en was alles boven F5 een opgerekte F5. Nieuw: `pluk` in `dada_samples.py` (zelfde Fender, echte opnames tot A#5, aanslag en uitklinken; programma 98-99, 177 KB).
 - Clips `docs/concept/muziek/previews/fu_vs_bleb_deun_6` t/m `10` (`fu_bleb.py flarden2|flarden3|pluk_flarden2|pluk_flarden3|pluk_heel`). Het nummer in de ROM is nog hetzelfde.
+
+### [v.0.0.2121] - Bleb Florp: muziek van de grunts definitief
+- Jordi over de clips van het hoge deuntje: "7, maak het nummer definitief complet". Van 0:30 tot 0:52 nu langere flarden met rust ertussen in plaats van een doorlopende lijn, met de bestaande gitaarklank. In de ROM (song 619, `fu_bleb.py lang`) en daarmee ook in de jukebox.
+- Hele nummer opnieuw opgenomen: `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`. De geplukte gitaar (`fu_dada_pluk_*`, programma 98-99) is afgevallen en er weer uit.

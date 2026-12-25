@@ -57,3 +57,8 @@ Jordi, letterlijk: "kan je de eerste opnieuw maken en dan zorgen dat het een vlo
 Modellen `hoofden/r1/gemini_<florp>.png`, prompts ernaast. Jordi, letterlijk: "Er kijkt er maar 1 de speler aan voor mijn gevoel, en die neus zit ook schuiner dan zou moeten? die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden".
 - Neus opzij was een voorstel van Claude, geen keuze van Jordi. Nu: naar voren, een klein beetje naar beneden.
 - Prompts ronde 2: `hoofden/PROMPT_<florp>.txt`, zelfde bijlagen. Ook Klunp nu recht van voren (geen tweede vlak).
+
+## Schetsen ronde 3 (25 dec)
+Jordi over ronde 2, letterlijk: "de eerste stopt nu alsnog meermaals, de tweede is prima, maar ik zou graag alle vormen twee keer willen zien, hij voelt nu onafgemaakt".
+- **Schets 1:** gemeten met `schets/stilstand.py`: ronde 2 stond in de eerste 2,4 s na elke kick een kwart seconde stil, en de stip op de slotnoot haperde. Nu groeien de ringen gelijkmatig (op elke kick een ring verder), draait alles vanaf het begin met een vaste snelheid, is de kleurflits vervangen door een zachte zwelling en krimpen de ringen de hele slotnoot lang. Geen stilstand van 0,10 tot 6,67 s.
+- **Schets 2:** bol, kubus, cilinder, piramide, en nog een keer. De groeiende cirkels zijn de eerste bol; wissels op de laatste kick (2,44) en de zes accenten. De laatste piramide draait en krimpt de hele slotnoot lang, in plaats van de stip. De tweede bol staat 0,4 s stil.

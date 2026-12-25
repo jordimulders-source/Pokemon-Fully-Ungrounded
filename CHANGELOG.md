@@ -9403,3 +9403,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2117] - Bleb Florp: hoofden ronde 1 afgekeurd, prompts ronde 2
 - Jordi: "Er kijkt er maar 1 de speler aan voor mijn gevoel", "die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden". Nieuwe prompts in `docs/concept/intros/bleb_florp/hoofden/`. Niets in de ROM gewijzigd.
+
+### [v.0.0.2118] - Bleb Florp: schetsen van de intro, ronde 3
+- Schets 1 beweegt nu zonder stops tot de stilte voor de BLEH; schets 2 toont alle vier de vormen twee keer (`docs/concept/intros/bleb_florp/schets/*_r3.mp4`). Niets in de ROM gewijzigd.

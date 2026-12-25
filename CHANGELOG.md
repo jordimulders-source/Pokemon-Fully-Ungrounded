@@ -9089,3 +9089,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2036] - Studie Angine de Poitrine: dronen en climaxen
 - Uitgezocht waarom de climaxen van Yor Zarad en Sarniezz sneller en harder voelen: het tempo blijft precies gelijk; de tel wordt korter, de drums drukker, er vallen gaten voor de klap en de klank wordt feller (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
+- Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).

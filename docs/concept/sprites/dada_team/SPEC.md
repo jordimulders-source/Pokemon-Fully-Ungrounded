@@ -53,3 +53,14 @@ Types uit de repo. De teams in de ROM volgen dit voorstel.
 | Floyl (kubus) | Eiscue (Ice), Spinda (Normal/Fighting) | Eiscue heeft zelf een kubus als hoofd; Spinda heeft geen gewone pas |
 | Slunk (bol) | Porygon2 (Electric/Psychic), Castform (Psychic) | Porygon2 is rond, blauw en roze; Castform is een bol |
 | Ooump (cilinder) | Exploud (Steel/Electric), Solrock (Rock/Cosmic) | Exploud is een en al keel (angine); Solrock is geel met rood |
+
+### Meer kandidaten (voorstel Claude, 25 dec, wacht op Jordi)
+Jordi over Unown: "vind dat ook een licht nutteloze pokemon dus dat is geen zekerheidje dat ik die erin wil houden". Daarom werkt elke rij ook zonder Unown. Alle soorten hieronder zitten in de dex; teams in de ROM zijn nog niet aangepast.
+| Wie | Extra kandidaten | Waarom |
+|---|---|---|
+| Iedereen, in plaats van Unown | **Smeargle** (Normal); anders Ditto (Normal) of Elgyem (Cosmic) | Smeargle maakt kunst die niemand uitlegt; Ditto is alles en niets; Elgyem is een alien |
+| Iedereen, muziek | Krickestro (Bug/Fairy), Hitmongroove (Fighting/Ground), Toxtricity (Electric/Poison) | Dirigent, ritme, gitaar |
+| Klunp (piramide) | Sigilyph (Cosmic/Flying), Huacasa (Ghost/Rock) | Abstract teken met een oog; levende tempel |
+| Floyl (kubus) | Garganacl (Rock), Malamar (Dark/Psychic) | Opgebouwd uit blokken; staat voor zijn evolutie op zijn kop |
+| Slunk (bol) | Jellicent (Water/Ghost), Blobble (Water) | Bestaat in blauw en in roze; een pudding |
+| Ooump (cilinder) | Alolan Exeggutor (Grass/Dragon), Hypno (Psychic/Dark) | Een lange stam met een paar hoofden; geel, met een slinger |

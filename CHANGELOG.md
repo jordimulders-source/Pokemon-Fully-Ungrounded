@@ -9371,3 +9371,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2108] - Kaseko ronde 6: warmere highlife-gitaar
 - Klank en speelwijze van de highlife-gitaar gemeten aan een voorbeeld van Jordi: minder schel, korter, lager en vooral enkele, herhaalde noten (`docs/concept/muziek/kaseko/27` t/m `30`). Niet in de ROM.
+
+### [v.0.0.2109] - Bleb Florp: intro met zeven lengtes van de slotnoot
+- Jordi over v14: "dat de noot voor de bleh langer blijft hangen, iets te lang", "bij 2" (a1 met een slotnoot van 1,4 s).
+- `fu_bleb.py e1`-`e6` en `d1`: zelfde aanloop (a1), slotnoot 0,52 / 0,70 / 0,87 / 1,05 / 1,13 / 1,22 / 1,31 s, daarna steeds 0,35 s stilte en de kreet. Clips `docs/concept/muziek/previews/fu_vs_bleb_v15_*`. In de ROM nog de stop op 5,41 s.

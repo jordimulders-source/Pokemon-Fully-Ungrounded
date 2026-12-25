@@ -155,7 +155,10 @@ ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en
           # aan en stopten vlak voor de slotnoot; nu loopt de bas door en sluit de C# aan. Vierde getal: slotnoot zo lang op volle sterkte
           # (zestienden) zonder wegzakken, dan 0,35 s stilte, zoals in de lange intro (16)
           'c1': (46, [(30, 4, 14)], 34, 0), 'c2': (46, [(30, 4, 14)], 34, 12), 'c3': (46, [(30, 4, 14)], 34, 16),
-          'd1': (47, [], 32, 12), 'd2': (47, [], 32, 16)}
+          'd1': (47, [], 32, 12), 'd2': (47, [], 32, 16),
+          # v15 (Jordi over v14: "de noot voor de bleh [blijft] langer [...] hangen, iets te lang", bij clip 2 = d2): slotnoot 0,52-1,31 s
+          'e1': (47, [], 32, 6), 'e2': (47, [], 32, 8), 'e3': (47, [], 32, 10),
+          'e4': (47, [], 32, 13), 'e5': (47, [], 32, 14), 'e6': (47, [], 32, 15)}
 
 
 def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):

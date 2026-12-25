@@ -150,7 +150,12 @@ ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en
           'a3': (46, [(30, 1, 15.5), (31, 1, 15), (32, 1, 14.5), (33, 1, 14)], 34),  # het trapje van de lange intro, vier keer zo snel
           'b1': (48, [], 34),                                      # 5,58: G# en meteen B
           'b2': (48, [(34, 2, 17)], 36),                           # G# E B: zo zakt het loopje zelf ook (3,1-3,5 s)
-          'b3': (48, [(34, 4, 14)], 38)}                           # G#, lange C#, B
+          'b3': (48, [(34, 4, 14)], 38),                     # G#, lange C#, B
+          # v14 (Jordi over a2: "daar zit net een stilte voor de lage b die wat gek klinkt"): de bas en de kick sloegen midden in de lange C#
+          # aan en stopten vlak voor de slotnoot; nu loopt de bas door en sluit de C# aan. Vierde getal: slotnoot zo lang op volle sterkte
+          # (zestienden) zonder wegzakken, dan 0,35 s stilte, zoals in de lange intro (16)
+          'c1': (46, [(30, 4, 14)], 34, 0), 'c2': (46, [(30, 4, 14)], 34, 12), 'c3': (46, [(30, 4, 14)], 34, 16),
+          'd1': (47, [], 32, 12), 'd2': (47, [], 32, 16)}
 
 
 def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
@@ -344,16 +349,22 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
             if stop > 41:                                          # posities in zestienden vanaf maat 2, zoals in de lange intro
                 w = route[2] if route else (stop - 32) * 2
                 for p, ln, x in route[1] if route else ():
-                    a.q('git', 2, p, ln, D + x, 108, True)
+                    a.q('git', 2, p, ln + .3 * (len(route) > 3), D + x, 108, True)
                     if p == 30 and ln == 4:                                 # het accent op 5,41 s houdt de tweede gitaar
                         a.q('haak', 2, p, w - p, D + 12 + val[47], 92)
-                for m in range(16, w, 16):
-                    a.q('bas', 2, m, min(16, w - m), D - 12, 114)
+                door = route and len(route) > 3
+                if door:
+                    a.q('bas', 2, 16, w - 16 + .3, D - 12, 114)
+                for m in range(16, min(w, 32) if door else w, 16):
+                    if not door:
+                        a.q('bas', 2, m, min(16, w - m), D - 12, 114)
                     drums(a, 'kick', 2, [(m + p, v) for p, v in ((0, 114), (6, 88), (12, 96)) if m + p < w - 1], KICK)
                     drums(a, 'tom', 2, [(m + p, v) for p, v in ((3, 70), (9, 82)) + (((14, 92),) if m > 16 else ()) if m + p < w - 1], TOML)
                 kr = w + 10 if route or stop == 47 else w + 12                  # kreet na het uitsterven; de riff op de eerste halve maat daarna
+                vol = route[3] if door else 0
+                kr = w + vol + 4 if vol else kr
                 L = 2 + -(-(kr + 7) // 8) * .5
-                kb, kp, hb, hp, hl = 2, kr, 2, w, kr - w - 2
+                kb, kp, hb, hp, hl = 2, kr, 2, w, vol or kr - w - 2
         else:                                                      # v10: zijn laatste vier noten uitlopend (A) of in tempo (B)
             tempo = slot == 'tempo'
             drums(a, 'tom', 1, [(11, 78), (14, 90)], TOML)
@@ -371,6 +382,8 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
             eind = [('git', val[stop] + 12 * (val[stop] < 10)), ('bas', -12)] + ([('haak', 12 + val[stop])] if stop % 3 == 2 else [])
         for part, sh in eind:
             a.q(part, hb, hp, hl, D + sh, 114, True if route else None)
+            if route and len(route) > 3 and route[3]:
+                continue
             van, duur = (hp + 16 * (hb - 3), hl) if hl < 12 else (0, 12)         # uitsterven in plaats van dichtknijpen
             for k in range(duur):
                 a.cc(part, a.t(3, 0) + (a.t(3, 1) - a.t(3, 0)) * (van + k), 7, round(VOL[part] * (1 - k / duur) ** .7) if k else VOL[part])

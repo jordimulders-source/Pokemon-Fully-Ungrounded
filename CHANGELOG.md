@@ -9364,3 +9364,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: instrumenten die samen dezelfde lijn spelen zijn "het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet per se hetzelfde doet als een gitaar bijvoorbeeld". Vastgelegd in `docs/lessen/MUZIEK.md` en `MUZIEK_MELODIE.md`.
 - Nagemeten: Fully Ungrounded heeft gemiddeld 3,0 verschillende lijnen en 4,2 hoorbare partijen, Emerald 3,6 en 5,5. Correctie: verdubbelen op zich is niet fout, Emerald doet het evenveel.
 - `dominant_check.py` toont nu ook het aantal lijnen en wat de bas doet. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2107] - Bleb Florp: langer slot voor de intro, en het gaatje in a2 gedicht
+- Jordi: a1 "zit het dichtste bij"; over a2: "daar zit net een stilte voor de lage b die wat gek klinkt, daarom koos ik daar niet voor"; over het halflange en het volle slot: "Graag beide proberen".
+- `fu_bleb.py d1`/`d2`: a1 met een slotnoot van 1,05 of 1,4 s op volle sterkte, dan 0,35 s stilte. `c1`-`c3`: a2 met doorlopende bas (het gaatje kwam van een bas en kick midden in de lange noot), met het korte, halflange en volle slot. Clips `docs/concept/muziek/previews/fu_vs_bleb_v14_*`. In de ROM nog de stop op 5,41 s.

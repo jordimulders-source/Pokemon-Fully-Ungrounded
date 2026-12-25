@@ -9336,3 +9336,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2099] - Kaseko: West-Afrikaanse gitaar
 - Idee van Jordi: een gitaar zoals in West-Afrikaanse muziek "moet er sws in". Twee proefjes met een getokkelde highlife-gitaar (`docs/concept/muziek/kaseko/14` en `15`). Niet in de ROM.
+
+### [v.0.0.2100] - Melodieonderzoek: dominantie gemeten op het geluid, blindtest
+- Jordi: "1 instrument die heel dominant heel veel wil doen, waardoor er een chiptune effect ontstaat denk ik", nog niet bewezen. Nieuw: `tools/grounded/dominant_check.py` speelt nummers na zoals de GBA en meet hoe hard elk geluid echt klinkt.
+- Uitkomst: 16 van de 19 afgekeurde versies zijn dominanter dan de goedgekeurde versie van hetzelfde nummer; over alle nummers samen is het verschil zwak en er zijn uitzonderingen (`docs/concept/muziek/MELODIE_PATROON.md`).
+- Blindtest van acht clips (Zygarde en Realm Trio C) in `docs/concept/muziek/blindtest/`, wacht op Jordi. Geen muziek, samples of ROM gewijzigd.

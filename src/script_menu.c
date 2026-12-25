@@ -47,8 +47,6 @@ static EWRAM_DATA u8 sDynamicMenuEventId = 0;
 static EWRAM_DATA struct DynamicMultichoiceStack *sDynamicMultiChoiceStack = NULL;
 static EWRAM_DATA u16 *sDynamicMenuEventScratchPad = NULL;
 
-static u8 sLilycoveSSTidalSelections[SSTIDAL_SELECTION_COUNT];
-static u8 sLilycoveSSTidalCount; // Project Grounded
 
 static void FreeListMenuItems(struct ListMenuItem *items, u32 count);
 static void Task_HandleScrollingMultichoiceInput(u8 taskId);
@@ -59,7 +57,6 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 cursorPos);
 static void InitMultichoiceCheckWrap(bool8 ignoreBPress, u8 count, u8 windowId, u8 multichoiceId);
 static void CreatePCMultichoice(void);
-static void CreateLilycoveSSTidalMultichoice(void);
 static bool8 IsPicboxClosed(void);
 static void CreateStartMenuForPokenavTutorial(void);
 static void InitMultichoiceNoWrap(bool8 ignoreBPress, u8 unusedCount, u8 windowId, u8 multichoiceId);
@@ -776,169 +773,6 @@ void ScriptMenu_DisplayPCStartupPrompt(void)
 {
     LoadMessageBoxAndFrameGfx(0, TRUE);
     AddTextPrinterParameterized2(0, FONT_NORMAL, gText_WhichPCShouldBeAccessed, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-}
-
-bool8 ScriptMenu_CreateLilycoveSSTidalMultichoice(void)
-{
-    if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
-    {
-        return FALSE;
-    }
-    else
-    {
-        gSpecialVar_Result = 0xFF;
-        CreateLilycoveSSTidalMultichoice();
-        return TRUE;
-    }
-}
-
-// gSpecialVar_0x8004 is 1 if the Sailor was shown multiple event tickets at the same time
-// otherwise gSpecialVar_0x8004 is 0
-static void CreateLilycoveSSTidalMultichoice(void)
-{
-    u8 selectionCount = 0;
-    u8 count;
-    u32 pixelWidth;
-    u8 width;
-    u8 windowId;
-    u8 i;
-    u32 j;
-
-    for (i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
-    {
-        sLilycoveSSTidalSelections[i] = 0xFF;
-    }
-
-    GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_WIDTH);
-
-    if (gSpecialVar_0x8004 == 0)
-    {
-        sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SLATEPORT;
-        selectionCount++;
-
-        if (FlagGet(FLAG_MET_SCOTT_ON_SS_TIDAL) == TRUE)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_BATTLE_FRONTIER;
-            selectionCount++;
-        }
-    }
-
-    if (CheckBagHasItem(ITEM_EON_TICKET, 1) == TRUE && FlagGet(FLAG_ENABLE_SHIP_SOUTHERN_ISLAND) == TRUE)
-    {
-        if (gSpecialVar_0x8004 == 0)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
-            selectionCount++;
-        }
-
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_EON_TICKET) == FALSE)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
-            selectionCount++;
-            FlagSet(FLAG_SHOWN_EON_TICKET);
-        }
-    }
-
-    if (CheckBagHasItem(ITEM_MYSTIC_TICKET, 1) == TRUE && FlagGet(FLAG_ENABLE_SHIP_NAVEL_ROCK) == TRUE)
-    {
-        if (gSpecialVar_0x8004 == 0)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_NAVEL_ROCK;
-            selectionCount++;
-        }
-
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_MYSTIC_TICKET) == FALSE)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_NAVEL_ROCK;
-            selectionCount++;
-            FlagSet(FLAG_SHOWN_MYSTIC_TICKET);
-        }
-    }
-
-    if (CheckBagHasItem(ITEM_OLD_SEA_MAP, 1) == TRUE && FlagGet(FLAG_ENABLE_SHIP_FARAWAY_ISLAND) == TRUE)
-    {
-        if (gSpecialVar_0x8004 == 0)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
-            selectionCount++;
-        }
-
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_OLD_SEA_MAP) == FALSE)
-        {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
-            selectionCount++;
-            FlagSet(FLAG_SHOWN_OLD_SEA_MAP);
-        }
-    }
-
-    // Project Grounded: Flower Paradise (Shaymin) met het Bloom Ticket uit de Battle Frontier
-    if (gSpecialVar_0x8004 == 0 && CheckBagHasItem(ITEM_BLOOM_TICKET, 1) == TRUE)
-    {
-        sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FLOWER_PARADISE;
-        selectionCount++;
-    }
-
-    sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_EXIT;
-    selectionCount++;
-
-    count = selectionCount;
-    sLilycoveSSTidalCount = count;
-    // Project Grounded: meer dan 6 keuzes past niet in een gewoon venster; dan de scrollbare lijst (met alleen de
-    // bestemmingen waarvoor je een ticket hebt, zie GetLilycoveSSTidalSelectionText)
-    if (count > 6)
-    {
-        gSpecialVar_0x8004 = SCROLL_MULTI_SS_TIDAL_DESTINATION;
-        ShowScrollableMultichoice();
-    }
-    else
-    {
-        pixelWidth = 0;
-
-        for (j = 0; j < SSTIDAL_SELECTION_COUNT; j++)
-        {
-            u8 selection = sLilycoveSSTidalSelections[j];
-            if (selection != 0xFF)
-            {
-                pixelWidth = DisplayTextAndGetWidth(sLilycoveSSTidalDestinations[selection], pixelWidth);
-            }
-        }
-
-        width = ConvertPixelWidthToTileWidth(pixelWidth);
-        windowId = CreateWindowFromRect(MAX_MULTICHOICE_WIDTH - width, (6 - count) * 2, width, count * 2);
-        SetStandardWindowBorderStyle(windowId, FALSE);
-
-        for (selectionCount = 0, i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
-        {
-            if (sLilycoveSSTidalSelections[i] != 0xFF)
-            {
-                AddTextPrinterParameterized(windowId, FONT_NORMAL, sLilycoveSSTidalDestinations[sLilycoveSSTidalSelections[i]], 8, selectionCount * 16 + 1, TEXT_SKIP_DRAW, NULL);
-                selectionCount++;
-            }
-        }
-
-        InitMenuInUpperLeftCornerNormal(windowId, count, count - 1);
-        CopyWindowToVram(windowId, COPYWIN_FULL);
-        InitMultichoiceCheckWrap(FALSE, count, windowId, MULTI_SSTIDAL_LILYCOVE);
-    }
-}
-
-// Project Grounded: de scrollbare veerbootlijst (field_specials.c) toont alleen de beschikbare bestemmingen
-u8 GetLilycoveSSTidalSelectionCount(void)
-{
-    return sLilycoveSSTidalCount;
-}
-
-const u8 *GetLilycoveSSTidalSelectionText(u8 i)
-{
-    return sLilycoveSSTidalDestinations[sLilycoveSSTidalSelections[i]];
-}
-
-void GetLilycoveSSTidalSelection(void)
-{
-    if (gSpecialVar_Result != MULTI_B_PRESSED)
-    {
-        gSpecialVar_Result = sLilycoveSSTidalSelections[gSpecialVar_Result];
-    }
 }
 
 #define tState       data[0]

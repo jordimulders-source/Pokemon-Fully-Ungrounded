@@ -51,21 +51,3 @@ u32 Ultra_CosmoemTarget(struct Pokemon *mon)
     return (GetMonData(mon, MON_DATA_PERSONALITY) >> 16) & 1;
 }
 
-// special (Cozmo): VAR_RESULT = 0 geen Solgaleo/Lunala in het team, 1 Solgaleo, 2 Lunala (de eerste in het team).
-void Ultra_FindPartySunMoon(void)
-{
-    u32 i;
-
-    gSpecialVar_Result = 0;
-    for (i = 0; i < CalculatePlayerPartyCount(); i++)
-    {
-        u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-            continue;
-        if (species == SPECIES_SOLGALEO || species == SPECIES_LUNALA)
-        {
-            gSpecialVar_Result = (species == SPECIES_SOLGALEO) ? 1 : 2;
-            return;
-        }
-    }
-}

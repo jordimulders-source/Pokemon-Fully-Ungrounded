@@ -66,7 +66,6 @@ static void ClearPokeNews(void);
 static u8 GetTVGroupByShowId(u8);
 static void SetTVMetatilesOnMap(int, int, u16);
 static u8 FindAnyPokeNewsOnTheAir(void);
-static void TakeGabbyAndTyOffTheAir(void);
 static s8 FindFirstEmptyRecordMixTVShowSlot(TVShow *);
 static bool8 IsRecordMixShowAlreadySpawned(u8, bool8);
 static void StorePlayerIdInRecordMixShow(TVShow *);
@@ -103,7 +102,6 @@ static void InterviewBefore_RecentHappenings(void);
 static void InterviewBefore_PkmnFanClubOpinions(void);
 static void InterviewBefore_Dummy(void);
 static void InterviewBefore_BravoTrainerBTProfile(void);
-static void InterviewBefore_FanClubSpecial(void);
 static void ChangeBoxPokemonNickname_CB(void);
 static void DoTVShowPokemonFanClubLetter(void);
 static void DoTVShowRecentHappenings(void);
@@ -122,10 +120,7 @@ static void DoTVShowDewfordTrendWatcherNetwork(void);
 static void DoTVShowHoennTreasureInvestigators(void);
 static void DoTVShowFindThatGamer(void);
 static void DoTVShowBreakingNewsTV(void);
-static void DoTVShowPokemonLotteryWinnerFlashReport(void);
 static void DoTVShowThePokemonBattleSeminar(void);
-static void DoTVShowTrainerFanClubSpecial(void);
-static void DoTVShowTrainerFanClub(void);
 static void DoTVShowSpotTheCuties(void);
 static void DoTVShowWhatsNo1InHoennToday(void);
 static void DoTVShowSafariFanClub(void);
@@ -249,15 +244,6 @@ static const u8 *const sTVPokemonBattleUpdateTextGroup[] = {
     gTVPokemonBattleUpdateText07
 };
 
-static const u8 *const sTVTrainerFanClubSpecialTextGroup[] = {
-    gTVTrainerFanClubSpecialText00,
-    gTVTrainerFanClubSpecialText01,
-    gTVTrainerFanClubSpecialText02,
-    gTVTrainerFanClubSpecialText03,
-    gTVTrainerFanClubSpecialText04,
-    gTVTrainerFanClubSpecialText05
-};
-
 static const u8 *const sTVNameRaterTextGroup[] = {
     gTVNameRaterText00,
     gTVNameRaterText01,
@@ -354,10 +340,6 @@ static const u8 *const sTVBreakingNewsTextGroup[] = {
     gTVBreakingNewsText12
 };
 
-static const u8 *const sTVPokemonLotteryWinnerFlashReportTextGroup[] = {
-    gTVPokemonLotteryWinnerFlashReportText00
-};
-
 static const u8 *const sTVThePokemonBattleSeminarTextGroup[] = {
     gTVThePokemonBattleSeminarText00,
     gTVThePokemonBattleSeminarText01,
@@ -366,21 +348,6 @@ static const u8 *const sTVThePokemonBattleSeminarTextGroup[] = {
     gTVThePokemonBattleSeminarText04,
     gTVThePokemonBattleSeminarText05,
     gTVThePokemonBattleSeminarText06
-};
-
-static const u8 *const sTVTrainerFanClubTextGroup[] = {
-    gTVTrainerFanClubText00,
-    gTVTrainerFanClubText01,
-    gTVTrainerFanClubText02,
-    gTVTrainerFanClubText03,
-    gTVTrainerFanClubText04,
-    gTVTrainerFanClubText05,
-    gTVTrainerFanClubText06,
-    gTVTrainerFanClubText07,
-    gTVTrainerFanClubText08,
-    gTVTrainerFanClubText09,
-    gTVTrainerFanClubText10,
-    gTVTrainerFanClubText11
 };
 
 static const u8 *const sTVCutiesTextGroup[] = {
@@ -426,18 +393,6 @@ static const u8 *const sTVSafariFanClubTextGroup[] = {
     gTVSafariFanClubText08,
     gTVSafariFanClubText09,
     gTVSafariFanClubText10
-};
-
-static const u8 *const sTVInSearchOfTrainersTextGroup[] = {
-    gTVInSearchOfTrainersText00,
-    gTVInSearchOfTrainersText01,
-    gTVInSearchOfTrainersText02,
-    gTVInSearchOfTrainersText03,
-    gTVInSearchOfTrainersText04,
-    gTVInSearchOfTrainersText05,
-    gTVInSearchOfTrainersText06,
-    gTVInSearchOfTrainersText07,
-    gTVInSearchOfTrainersText08
 };
 
 void ClearTVShowData(void)
@@ -505,7 +460,7 @@ u8 FindAnyTVShowOnTheAir(void)
 void UpdateTVScreensOnMap(int width, int height)
 {
     FlagSet(FLAG_SYS_TV_WATCH);
-    if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xFF || FindAnyPokeNewsOnTheAir() != 0xFF || IsGabbyAndTyShowOnTheAir()))
+    if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xFF || FindAnyPokeNewsOnTheAir() != 0xFF))
     {
         FlagClear(FLAG_SYS_TV_WATCH);
         SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
@@ -546,130 +501,6 @@ u8 GetSelectedTVShow(void)
 }
 
 // IN SEARCH OF TRAINERS
-
-void ResetGabbyAndTy(void)
-{
-    gSaveBlock1Ptr->gabbyAndTyData.mon1 = SPECIES_NONE;
-    gSaveBlock1Ptr->gabbyAndTyData.mon2 = SPECIES_NONE;
-    gSaveBlock1Ptr->gabbyAndTyData.lastMove = MOVE_NONE;
-    gSaveBlock1Ptr->gabbyAndTyData.quote[0] = -1;
-    gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.onAir = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.valA_5 = 0;
-    gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn2 = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon2 = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem2 = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall2 = FALSE;
-    gSaveBlock1Ptr->gabbyAndTyData.valB_4 = 0;
-    gSaveBlock1Ptr->gabbyAndTyData.mapnum = 0;
-    gSaveBlock1Ptr->gabbyAndTyData.battleNum = 0;
-}
-
-void GabbyAndTyBeforeInterview(void)
-{
-    u8 i;
-
-    gSaveBlock1Ptr->gabbyAndTyData.mon1 = gBattleResults.playerMon1Species;
-    gSaveBlock1Ptr->gabbyAndTyData.mon2 = gBattleResults.playerMon2Species;
-    gSaveBlock1Ptr->gabbyAndTyData.lastMove = gBattleResults.lastUsedMovePlayer;
-    if (gSaveBlock1Ptr->gabbyAndTyData.battleNum != 0xFF)
-        gSaveBlock1Ptr->gabbyAndTyData.battleNum++;
-
-    gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn = gBattleResults.playerMonWasDamaged;
-
-    if (gBattleResults.playerFaintCounter != 0)
-        gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon = TRUE;
-    else
-        gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon = FALSE;
-
-    if (gBattleResults.numHealingItemsUsed != 0)
-        gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem = TRUE;
-    else
-        gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem = FALSE;
-
-    for (i = 0; i < POKEBALL_COUNT; i++)
-    {
-        if (gBattleResults.catchAttempts[i])
-        {
-            gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall = TRUE;
-            break;
-        }
-    }
-
-    TakeGabbyAndTyOffTheAir();
-    if (gSaveBlock1Ptr->gabbyAndTyData.lastMove == MOVE_NONE)
-        FlagSet(FLAG_TEMP_SKIP_GABBY_INTERVIEW);
-}
-
-void GabbyAndTyAfterInterview(void)
-{
-    gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn2 = gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn;
-    gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon2 = gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon;
-    gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem2 = gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem;
-    gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall2 = gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall;
-    gSaveBlock1Ptr->gabbyAndTyData.onAir = TRUE;
-    gSaveBlock1Ptr->gabbyAndTyData.mapnum = gMapHeader.regionMapSectionId;
-    IncrementGameStat(GAME_STAT_GOT_INTERVIEWED);
-}
-
-static void TakeGabbyAndTyOffTheAir(void)
-{
-    gSaveBlock1Ptr->gabbyAndTyData.onAir = FALSE;
-}
-
-// See gabby_and_ty.inc for details
-u8 GabbyAndTyGetBattleNum(void)
-{
-    if (gSaveBlock1Ptr->gabbyAndTyData.battleNum > 5)
-        return (gSaveBlock1Ptr->gabbyAndTyData.battleNum % 3) + 6;
-
-    return gSaveBlock1Ptr->gabbyAndTyData.battleNum;
-}
-
-bool8 IsGabbyAndTyShowOnTheAir(void)
-{
-    return gSaveBlock1Ptr->gabbyAndTyData.onAir;
-}
-
-bool8 GabbyAndTyGetLastQuote(void)
-{
-    if (gSaveBlock1Ptr->gabbyAndTyData.quote[0] == EC_EMPTY_WORD)
-    {
-        return FALSE;
-    }
-    CopyEasyChatWord(gStringVar1, gSaveBlock1Ptr->gabbyAndTyData.quote[0]);
-    gSaveBlock1Ptr->gabbyAndTyData.quote[0] = -1;
-    return TRUE;
-}
-
-u8 GabbyAndTyGetLastBattleTrivia(void)
-{
-    if (!gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn2)
-        return 1;
-
-    if (gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall2)
-        return 2;
-
-    if (gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem2)
-        return 3;
-
-    if (gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon2)
-        return 4;
-
-    return 0;
-}
-
-// See gabby_and_ty.inc for details
-// Fully Ungrounded: Gabby en Ty stonden op Route 111/118/120, elk gevecht met een eigen object. In de nieuwe regio
-// krijgen ze vaste local ids op de kaart waar ze staan (LOCALID_GABBY_AND_TY_* in constants/tv.h).
-void GetGabbyAndTyLocalIds(void)
-{
-    gSpecialVar_0x8004 = LOCALID_GABBY_AND_TY_GABBY;
-    gSpecialVar_0x8005 = LOCALID_GABBY_AND_TY_TY;
-}
 
 void InterviewAfter(void)
 {
@@ -850,36 +681,6 @@ void PutBattleUpdateOnTheAir(u8 opponentLinkPlayerId, enum Move move, enum Speci
                 show->battleUpdate.linkOpponentLanguage = gLinkPlayers[opponentLinkPlayerId].language;
         }
     }
-}
-
-void PutFanClubSpecialOnTheAir(void)
-{
-    TVShow *show;
-    u8 name[32];
-    u32 id;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8006];
-    show->fanClubSpecial.score = gSpecialVar_0x8005 * 10;
-    StringCopy(show->fanClubSpecial.playerName, gSaveBlock2Ptr->playerName);
-    show->fanClubSpecial.kind = TVSHOW_FAN_CLUB_SPECIAL;
-    show->fanClubSpecial.active = TRUE;
-    id = GetPlayerIDAsU32();
-    show->fanClubSpecial.idLo = id;
-    show->fanClubSpecial.idHi = id >> 8;
-    StringCopy(name, gStringVar1);
-    StripExtCtrlCodes(name);
-    StringCopy(show->fanClubSpecial.idolName, name);
-    StorePlayerIdInNormalShow(show);
-    show->fanClubSpecial.language = gGameLanguage;
-#if FREE_LINK_BATTLE_RECORDS == FALSE
-    if (show->fanClubSpecial.language == LANGUAGE_JAPANESE || gSaveBlock1Ptr->linkBattleRecords.languages[0] == LANGUAGE_JAPANESE)
-        show->fanClubSpecial.idolNameLanguage = LANGUAGE_JAPANESE;
-    else
-        show->fanClubSpecial.idolNameLanguage = gSaveBlock1Ptr->linkBattleRecords.languages[0];
-#else
-    if (show->fanClubSpecial.language == LANGUAGE_JAPANESE)
-        show->fanClubSpecial.idolNameLanguage = LANGUAGE_JAPANESE;
-#endif //FREE_LINK_BATTLE_RECORDS
 }
 
 void TryPutSmartShopperOnAir(void)
@@ -1341,24 +1142,6 @@ void TryPutBreakingNewsOnAir(void)
     }
 }
 
-void TryPutLotteryWinnerReportOnAir(void)
-{
-    TVShow *show;
-
-    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_LOTTO_WINNER, FALSE) != TRUE)
-    {
-        show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-        show->lottoWinner.kind = TVSHOW_LOTTO_WINNER;
-        show->lottoWinner.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-        StringCopy(show->lottoWinner.playerName, gSaveBlock2Ptr->playerName);
-        show->lottoWinner.whichPrize = 4 - gSpecialVar_0x8004;
-        show->lottoWinner.item = gSpecialVar_0x8005;
-        StorePlayerIdInRecordMixShow(show);
-        show->lottoWinner.language = gGameLanguage;
-    }
-}
-
 void TryPutBattleSeminarOnAir(enum Species foeSpecies, enum Species species, u8 moveIndex, const u16 *movePtr, enum Move betterMove)
 {
     TVShow *show;
@@ -1477,42 +1260,6 @@ static u8 MonDataIdxToRibbon(u8 monDataIdx)
     if (monDataIdx == MON_DATA_EARTH_RIBBON)    return EARTH_RIBBON;
     if (monDataIdx == MON_DATA_WORLD_RIBBON)    return WORLD_RIBBON;
     return CHAMPION_RIBBON;
-}
-
-void TryPutTrainerFanClubOnAir(void)
-{
-    TVShow *show;
-
-    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_TRAINER_FAN_CLUB, FALSE) != TRUE)
-    {
-        show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-        show->trainerFanClub.kind = TVSHOW_TRAINER_FAN_CLUB;
-        show->trainerFanClub.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-        StringCopy(show->trainerFanClub.playerName, gSaveBlock2Ptr->playerName);
-        show->trainerFanClub.words[0] = gSaveBlock1Ptr->easyChatProfile[0];
-        show->trainerFanClub.words[1] = gSaveBlock1Ptr->easyChatProfile[1];
-        StorePlayerIdInRecordMixShow(show);
-        show->trainerFanClub.language = gGameLanguage;
-    }
-}
-
-bool8 ShouldHideFanClubInterviewer(void)
-{
-    sCurTVShowSlot = FindFirstEmptyNormalTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot == -1)
-        return TRUE;
-
-    TryReplaceOldTVShowOfKind(TVSHOW_FAN_CLUB_SPECIAL);
-    if (gSpecialVar_Result == TRUE)
-        return TRUE;
-
-#if FREE_LINK_BATTLE_RECORDS == FALSE
-    if (gSaveBlock1Ptr->linkBattleRecords.entries[0].name[0] == EOS)
-        return TRUE;
-#endif //FREE_LINK_BATTLE_RECORDS
-
-    return FALSE;
 }
 
 // Check var thresholds required to trigger the Number One show
@@ -1909,9 +1656,6 @@ void InterviewBefore(void)
     case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
         InterviewBefore_BravoTrainerBTProfile();
         break;
-    case TVSHOW_FAN_CLUB_SPECIAL:
-        InterviewBefore_FanClubSpecial();
-        break;
     }
 }
 
@@ -1965,14 +1709,6 @@ static void InterviewBefore_BravoTrainerBTProfile(void)
     if (!gSpecialVar_Result)
         InitializeEasyChatWordArray(gSaveBlock1Ptr->tvShows[sCurTVShowSlot].bravoTrainerTower.words,
                         ARRAY_COUNT(gSaveBlock1Ptr->tvShows[sCurTVShowSlot].bravoTrainerTower.words));
-}
-
-static void InterviewBefore_FanClubSpecial(void)
-{
-    TryReplaceOldTVShowOfKind(TVSHOW_FAN_CLUB_SPECIAL);
-    if (!gSpecialVar_Result)
-        InitializeEasyChatWordArray(gSaveBlock1Ptr->tvShows[sCurTVShowSlot].fanClubSpecial.words,
-                        ARRAY_COUNT(gSaveBlock1Ptr->tvShows[sCurTVShowSlot].fanClubSpecial.words));
 }
 
 static bool8 IsPartyMonNicknamedOrNotEnglish(u8 monIdx)
@@ -2411,17 +2147,8 @@ void DoTVShow(void)
         case TVSHOW_BREAKING_NEWS:
             DoTVShowBreakingNewsTV();
             break;
-        case TVSHOW_LOTTO_WINNER:
-            DoTVShowPokemonLotteryWinnerFlashReport();
-            break;
         case TVSHOW_BATTLE_SEMINAR:
             DoTVShowThePokemonBattleSeminar();
-            break;
-        case TVSHOW_FAN_CLUB_SPECIAL:
-            DoTVShowTrainerFanClubSpecial();
-            break;
-        case TVSHOW_TRAINER_FAN_CLUB:
-            DoTVShowTrainerFanClub();
             break;
         case TVSHOW_CUTIES:
             DoTVShowSpotTheCuties();
@@ -2944,60 +2671,6 @@ static void DoTVShowPokemonBattleUpdate(void)
     ShowFieldMessage(sTVPokemonBattleUpdateTextGroup[state]);
 }
 
-void DoTVShowInSearchOfTrainers(void)
-{
-    u8 state;
-
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case 0:
-        GetMapName(gStringVar1, gSaveBlock1Ptr->gabbyAndTyData.mapnum, 0);
-        if (gSaveBlock1Ptr->gabbyAndTyData.battleNum > 1)
-            sTVShowState = 1;
-        else
-            sTVShowState = 2;
-        break;
-    case 1:
-        sTVShowState = 2;
-        break;
-    case 2:
-        if (!gSaveBlock1Ptr->gabbyAndTyData.battleTookMoreThanOneTurn)
-            sTVShowState = 4;
-        else if (gSaveBlock1Ptr->gabbyAndTyData.playerThrewABall)
-            sTVShowState = 5;
-        else if (gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem)
-            sTVShowState = 6;
-        else if (gSaveBlock1Ptr->gabbyAndTyData.playerLostAMon)
-            sTVShowState = 7;
-        else
-            sTVShowState = 3;
-        break;
-    case 3:
-        StringCopy(gStringVar1, GetSpeciesName(gSaveBlock1Ptr->gabbyAndTyData.mon1));
-        StringCopy(gStringVar2, GetMoveName(gSaveBlock1Ptr->gabbyAndTyData.lastMove));
-        StringCopy(gStringVar3, GetSpeciesName(gSaveBlock1Ptr->gabbyAndTyData.mon2));
-        sTVShowState = 8;
-        break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-        sTVShowState = 8;
-        break;
-    case 8:
-        CopyEasyChatWord(gStringVar1, gSaveBlock1Ptr->gabbyAndTyData.quote[0]);
-        StringCopy(gStringVar2, GetSpeciesName(gSaveBlock1Ptr->gabbyAndTyData.mon1));
-        StringCopy(gStringVar3, GetSpeciesName(gSaveBlock1Ptr->gabbyAndTyData.mon2));
-        gSpecialVar_Result = TRUE;
-        sTVShowState = 0;
-        TakeGabbyAndTyOffTheAir();
-        break;
-    }
-    ShowFieldMessage(sTVInSearchOfTrainersTextGroup[state]);
-}
-
 static void DoTVShowPokemonAngler(void)
 {
     TVShow *show;
@@ -3426,28 +3099,6 @@ static void DoTVShowBreakingNewsTV(void)
     ShowFieldMessage(sTVBreakingNewsTextGroup[state]);
 }
 
-static void DoTVShowPokemonLotteryWinnerFlashReport(void)
-{
-    TVShow *show;
-    u8 state;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    TVShowConvertInternationalString(gStringVar1, show->lottoWinner.playerName, show->lottoWinner.language);
-    if (show->lottoWinner.whichPrize == 0)
-        StringCopy(gStringVar2, sText_Jackpot);
-    else if (show->lottoWinner.whichPrize == 1)
-        StringCopy(gStringVar2, gText_First);
-    else if (show->lottoWinner.whichPrize == 2)
-        StringCopy(gStringVar2, gText_Second);
-    else
-        StringCopy(gStringVar2, gText_Third);
-    StringCopy(gStringVar3, GetItemName(show->lottoWinner.item));
-    TVShowDone();
-    ShowFieldMessage(sTVPokemonLotteryWinnerFlashReportTextGroup[state]);
-}
-
 static void DoTVShowThePokemonBattleSeminar(void)
 {
     TVShow *show;
@@ -3510,151 +3161,6 @@ static void DoTVShowThePokemonBattleSeminar(void)
         break;
     }
     ShowFieldMessage(sTVThePokemonBattleSeminarTextGroup[state]);
-}
-
-static void DoTVShowTrainerFanClubSpecial(void)
-{
-    TVShow *show;
-    u8 state;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case 0:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        CopyEasyChatWord(gStringVar3, show->fanClubSpecial.words[0]);
-        if (show->fanClubSpecial.score >= 90)
-            sTVShowState = 1;
-        else if (show->fanClubSpecial.score >= 70)
-            sTVShowState = 2;
-        else if (show->fanClubSpecial.score >= 30)
-            sTVShowState = 3;
-        else
-            sTVShowState = 4;
-        break;
-    case 1:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        ConvertIntToDecimalString(2, show->fanClubSpecial.score);
-        sTVShowState = 5;
-        break;
-    case 2:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        ConvertIntToDecimalString(2, show->fanClubSpecial.score);
-        sTVShowState = 5;
-        break;
-    case 3:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        ConvertIntToDecimalString(2, show->fanClubSpecial.score);
-        sTVShowState = 5;
-        break;
-    case 4:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        ConvertIntToDecimalString(2, show->fanClubSpecial.score);
-        sTVShowState = 5;
-        break;
-    case 5:
-        TVShowConvertInternationalString(gStringVar1, show->fanClubSpecial.idolName, show->fanClubSpecial.idolNameLanguage);
-        TVShowConvertInternationalString(gStringVar2, show->fanClubSpecial.playerName, show->fanClubSpecial.language);
-        CopyEasyChatWord(gStringVar3, show->fanClubSpecial.words[0]);
-        TVShowDone();
-        break;
-    }
-    ShowFieldMessage(sTVTrainerFanClubSpecialTextGroup[state]);
-}
-
-static void DoTVShowTrainerFanClub(void)
-{
-    TVShow *show;
-    u8 state;
-    u32 playerId;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case 0:
-        TVShowConvertInternationalString(gStringVar1, show->trainerFanClub.playerName, show->trainerFanClub.language);
-        playerId = ((show->common.trainerIdHi << 8) + show->common.trainerIdLo);
-        switch (playerId % 10)
-        {
-        case 0:
-            sTVShowState = 1;
-            break;
-        case 1:
-            sTVShowState = 2;
-            break;
-        case 2:
-            sTVShowState = 3;
-            break;
-        case 3:
-            sTVShowState = 4;
-            break;
-        case 4:
-            sTVShowState = 5;
-            break;
-        case 5:
-            sTVShowState = 6;
-            break;
-        case 6:
-            sTVShowState = 7;
-            break;
-        case 7:
-            sTVShowState = 8;
-            break;
-        case 8:
-            sTVShowState = 9;
-            break;
-        case 9:
-            sTVShowState = 10;
-            break;
-        }
-        break;
-    case 1:
-        sTVShowState = 11;
-        break;
-    case 2:
-        sTVShowState = 11;
-        break;
-    case 3:
-        sTVShowState = 11;
-        break;
-    case 4:
-        sTVShowState = 11;
-        break;
-    case 5:
-        sTVShowState = 11;
-        break;
-    case 6:
-        sTVShowState = 11;
-        break;
-    case 7:
-        sTVShowState = 11;
-        break;
-    case 8:
-        sTVShowState = 11;
-        break;
-    case 9:
-        sTVShowState = 11;
-        break;
-    case 10:
-        sTVShowState = 11;
-        break;
-    case 11:
-        TVShowConvertInternationalString(gStringVar1, show->trainerFanClub.playerName, show->trainerFanClub.language);
-        CopyEasyChatWord(gStringVar2, show->trainerFanClub.words[0]);
-        CopyEasyChatWord(gStringVar3, show->trainerFanClub.words[1]);
-        TVShowDone();
-        break;
-    }
-    ShowFieldMessage(sTVTrainerFanClubTextGroup[state]);
 }
 
 static void DoTVShowSpotTheCuties(void)

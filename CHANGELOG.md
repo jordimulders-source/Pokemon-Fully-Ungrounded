@@ -9308,3 +9308,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2092] - Kaseko ronde 2: handpercussie
 - Jordi over ronde 1: de percussie van clip 4 is "vet", maar "Motorhead achtig", te veel drumstel en te weinig handen. Vier nieuwe clips met conga, bongo en claves, zonder zware voettrom (`docs/concept/muziek/kaseko/5` t/m `8`). Niet in de ROM.
+
+### [v.0.0.2093] - Melodieonderzoek: Ungrounded erbij, loopjes om te beluisteren
+- Op verzoek van Jordi zijn 13 eigen, goedgekeurde Ungrounded-nummers meegemeten. Daardoor vervalt een deel van de vorige conclusie: het zinnetje dat thuiskomt zit in 9 van 22 klachten en in 7 van 25 goedgekeurde nummers.
+- Vijftien loopjes los en kaal, plus een bestand met alles achter elkaar in dezelfde toonsoort: `docs/concept/muziek/loopjes/` (`tools/grounded/loopjes.py`). Wacht op Jordi.
+- `zin_check.py --toets` neemt Ungrounded mee. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2094] - Bleb Florp v8: bas stand 2, intro afgemaakt
+- Bas stand 2 gekozen ("stand 2 is beter ja"), in de ROM.
+- Intro: het vallende loopje speelt weer helemaal uit en komt thuis op 4,2 s; daarna valt het stil en pas dan komt de kreet, op 5,6 s. Riff vanaf 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v8_intro.mp3`).
+
+### [v.0.0.2095] - Melodieonderzoek: Jordi's omschrijving van het patroon
+- Jordi na de loopjes: het probleem zijn niet de noten, maar "1 instrument dat met weinig begeleiding heel veel noten achter elkaar speelt en op en neer gaat", "een patroon wat Claude doet als die muziek maakt zonder sturing". Zijn oordeel per Ungrounded-nummer staat in `docs/concept/muziek/MELODIE_PATROON.md`.
+- Nagemeten: Zygarde (algemeen legendary-thema) speelt 211 noten in 66 seconden zonder pauze; SickBlik heeft de meeste adem, op Genesect na. Het past beter dan de eerdere kenmerken, maar is geen scheidslijn.
+- `zin_check.py` toont nu ook pauzes, langste stuk en kleine stappen van de leider. Geen muziek, samples of ROM gewijzigd.

@@ -9255,3 +9255,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Gebleven: alle graphics en tilesets, de save-indeling (een bestaande save blijft werken), de kabelbaanrit (voor La Caltura), daycare, move tutors, ruilen met NPC's. Volledige lijst en open keuzes: `docs/concept/PLAN_HOENN_ERUIT.md`.
 - ROM: ±12,2 MB vrij.
 - Nieuw: `tools/grounded/ongebruikte_teksten.py` en `tools/grounded/dode_scripts.py`.
+
+### [v.0.0.2080] - Bleb Florp: riff gekozen, gitaar echt ingespeeld
+- Jordi koos de riff van proefclip 56 ("ja 56 klopt!"), met het kwarttoontrapje aan het eind van de vierde maat. De gitaarklank nog niet: "teveel als een synth".
+- Vijf clips met dezelfde riff en een echt ingespeelde Fender (FreePats, CC0), elke aanslag een andere opname (`docs/concept/muziek/gitaarproef/60` t/m `64`). Niet in de ROM.

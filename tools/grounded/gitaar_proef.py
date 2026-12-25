@@ -199,6 +199,53 @@ def echte(note, gain=1.6, mid=1500, amp=False):
     return y / np.abs(y).max()
 
 
+FREEPATS = os.environ.get('FREEPATS', '/home/user/freepats')         # git clone github.com/freepats/electric-guitar-FSBS-clean en -dist1 (CC0)
+_opname = {}
+
+
+def opname(soort, note, hard, keer):
+    """Ronde 14 (Jordi: "teveel als een synth en niet als een gitaar"): Fender, elke toon vier keer hard en vier keer zacht echt
+    ingespeeld. Geen vervorming of klankfilter erbij; alleen GBA-kwaliteit (8 bits, 21024 Hz). Geeft (sample, rate, grondtoon)."""
+    import glob, re
+    m = os.path.join(FREEPATS, 'electric-guitar-fsbs-' + soort, 'samples', 'bridge')
+    zones = {}
+    for f in glob.glob(m + '/*_01.flac'):
+        t = re.match(r'([A-G])(#|b|s)?(\d)_(s\d)_01', os.path.basename(f))
+        if t:
+            zones['C D EF G A B'.index(t[1]) + {'#': 1, 's': 1, 'b': -1}.get(t[2], 0) + 12 * (int(t[3]) + 1)] = os.path.basename(f)[:-8]
+    k = min(zones, key=lambda q: (abs(q - note), q)); key = (soort, k, hard, keer)
+    if key not in _opname:
+        f = os.path.join(m, zones[k] + ('_' if hard else '_soft_') + '%02d.flac' % (keer + 1))
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                             capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).astype(float)
+        i = np.argmax(np.abs(x) > .04 * np.abs(x).max()); x = x[max(0, i - int(.002 * SR)):][:int(1.6 * SR)]
+        x = ds.filt(x, 'highpass', 40, 1)                          # alleen de onhoorbare trilling eruit (tikt bij het afkappen)
+        a, rate = gba(x, 21024)
+        _opname[key] = (.25 / np.sqrt((a[:int(.17 * rate)] ** 2).mean()) * a, rate)   # elke opname even luid
+    return _opname[key] + (k,)
+
+
+def ingespeeld(gm, tonen, start, soort, basis, hamer=False, los=.012):
+    """Echte aanslagen om de beurt, hard op de tel en zacht ertussen; geen kunstmatig glijden. hamer = het trapje wordt op een snaar
+    gegrepen: om de andere toon geen nieuwe aanslag, de opname loopt door op de nieuwe hoogte."""
+    ev = lengtes(tonen, 'lang'); k = n = 0
+    while k < len(ev):
+        i, x, ln = ev[k]; groep = [(i, x, ln)]
+        if hamer and k + 1 < len(ev) and 0 < ev[k + 1][1] - x <= 1 and x >= 2:
+            groep.append(ev[k + 1])
+        k += len(groep); hard = i % 4 == 0 or x >= 2
+        a, rate, wortel = opname(soort, basis + groep[0][1], hard, n % 4); n += 1
+        duur = sum(g[2] for g in groep) * ACHT; m = int((duur + 4 * los) * SR)
+        toon = np.full(m, float(basis + x))
+        if len(groep) > 1:
+            q = int(ln * ACHT * SR); toon[q:] = basis + groep[1][1]
+        y = np.interp(np.cumsum(2 ** ((toon - wortel) / 12) * rate / SR), np.arange(len(a)), a, right=0)
+        d = int(duur * SR); y[d:] *= np.exp(-np.arange(m - d) / SR / los)
+        s0 = int((start + i * ACHT) * SR); y = y[:len(gm) - s0]
+        gm[s0:s0 + len(y)] += y * (1 if hard else .8)
+
+
 def hals(note):
     """Ronder: jazzgitaar (halselement) uit de soundfont, licht vervormd."""
     x = ds.filt(bron(26, note, 1.6, MS), 'highpass', 220, 1); y = np.tanh(2 * x / np.abs(x).max() + .15) - np.tanh(.15)
@@ -355,7 +402,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -363,7 +410,11 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     u = op(g) if wissel else g
     m = np.zeros(int(SR * (64 * ACHT + 1.2)))
     gm = np.zeros_like(m)
-    if vloeiend:
+    if spel:                                                       # {soort opname: volume}
+        for soort_, vol in spel.items():
+            if soort_ != 'hamer':
+                z = np.zeros_like(m); ingespeeld(z, lijn, 0, soort_, D + omhoog, spel.get('hamer', False)); gm += vol * z
+    elif vloeiend:
         for k in range(2):
             vloei(gm, lijn[int(32 / stap) * k:int(32 / stap) * (k + 1)] if lijn and len(lijn) == 64 / stap else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen, stap=stap)
     for k in range(0 if vloeiend else 2):
@@ -465,7 +516,13 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT)),
            ('dicht_bij_huis', echte, 'lang', dict(T, lijn=DICHTBIJ)), ('landing_met_lucht', echte, 'lang', dict(T, lijn=LANDING, stap=.5)),
            ('versterkerstand_riff_van_52', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=ZUIVER_KORT)),
-           ('versterkerstand_riff_van_57', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=LANDING, stap=.5))]
+           ('versterkerstand_riff_van_57', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=LANDING, stap=.5)),
+           # ronde 14 (Jordi: "ja 56 klopt!", maar "het klinkt telkens teveel als een synth"): riff van 56, alleen de gitaar anders
+           ('ingespeeld_schoon', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1))),
+           ('ingespeeld_versterker', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(dist1=1))),
+           ('ingespeeld_schoon_en_versterker', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1, dist1=.6))),
+           ('ingespeeld_schoon_trapje_gegrepen', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1, hamer=True))),
+           ('ingespeeld_schoon_octaaf_lager', None, 'lang', dict(T, omhoog=0, lijn=DICHTBIJ, spel=dict(clean=1)))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

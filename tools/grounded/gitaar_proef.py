@@ -158,6 +158,14 @@ THUIS_OUD_RITME = [7, 5, _, 4, 3.5, _, 3, 0, _, 3, 0, _, 7, 9, _, 10, 9, _, 7, 5
 THUIS_KORT = ([7, 9, 7, 5, 4, 3, 0, _] * 3 + [7, 9, 10, 11, 12, _, 12, _]) * 2
 THUIS_TRAP = ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 5, 4, 3, 0, _, 0, _]) + ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 9, 10, 11, 12, _, 0, _])
 THUIS_ZEVEN = ([7, 5, 4, 3.5, 3, 0, _] * 4 + [7, 9, 10, 11]) + ([7, 5, 4, 3.5, 3, 0, _] * 4 + [3, 4, 0, _])   # 7 over de 4/4
+# ronde 11 (Jordi: "alle gitaren een beetje gek [...] door de melodie die je hebt gekozen die heel dissonant is"): een terts tegelijk,
+# geen halve tonen of kwarttonen achter elkaar; alleen ZUIVER_TRAP heeft een keer per vier maten een trapje, op weg naar huis.
+ZUIVER_OUD_RITME = [7, 5, _, 3, 5, _, 3, 0, _, -2, 0, _, 7, 10, _, 12, 10, _, 7, 5, _, 3, _, 0, 7, 5, 3, 5, 3, _, 0, _] + \
+                   [7, 5, _, 3, 5, _, 3, 0, _, -2, 0, _, 7, 10, _, 12, 10, _, 7, 5, _, 3, _, 0, 7, 10, 7, 5, 3, _, 0, _]
+_z = [7, 10, 7, 5, 3, 5, 0, _]
+ZUIVER_KORT = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) * 2
+ZUIVER_TRAP = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) + (_z * 3 + [10, 10.5, 11, 11.5, 12, _, 12, _])
+ZUIVER_LICHT = ([7, 9, 7, 5, 4, 2, 0, _] * 3 + [7, 9, 12, 9, 7, 9, 12, _]) * 2                      # grote terts
 # echte elektrische gitaar: npm pack tonejs-instrument-guitar-electric-wav (samples CC-BY 3.0, tonejs-instruments), uitgepakt in:
 GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
 
@@ -437,7 +445,10 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('dorisch_echte_gitaar_overdrive', lambda n: echte(n, 6, 1300), 'lang', dict(M, omhoog=12, **A9)),
            ('dorisch_ronde_gitaar', hals, 'lang', dict(M, omhoog=12, **A9)),
            ('thuis_oud_ritme', echte, 'lang', dict(T, lijn=THUIS_OUD_RITME)), ('thuis_korte_zin', echte, 'lang', dict(T, lijn=THUIS_KORT)),
-           ('thuis_trapje', echte, 'lang', dict(T, lijn=THUIS_TRAP)), ('thuis_zeven_over_vier', echte, 'lang', dict(T, lijn=THUIS_ZEVEN))]
+           ('thuis_trapje', echte, 'lang', dict(T, lijn=THUIS_TRAP)), ('thuis_zeven_over_vier', echte, 'lang', dict(T, lijn=THUIS_ZEVEN)),
+           ('zuiver_oud_ritme', echte, 'lang', dict(T, lijn=ZUIVER_OUD_RITME)), ('zuiver_korte_zin', echte, 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('zuiver_met_een_trapje', echte, 'lang', dict(T, lijn=ZUIVER_TRAP)), ('zuiver_grote_terts', echte, 'lang', dict(T, lijn=ZUIVER_LICHT)),
+           ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

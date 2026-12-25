@@ -9230,3 +9230,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2074] - Bleb Florp: gitaarproefjes die telkens thuiskomen
 - Jordi: het Doom-gevoel is weg, "maar het ritmische nu ook, het duurt best lang voordat die thuis komt". Vier clips met korte figuren die steeds op de grondtoon landen (`docs/concept/muziek/gitaarproef/47` t/m `50`), gitaar van 44, bas speelt mee. Niet in de ROM.
+
+### [v.0.0.2075] - Bleb Florp: gitaarproefjes met een welluidende melodie
+- Jordi: alle gitaren klinken "een beetje gek", door de melodie "die heel dissonant is". Samples nagemeten en zuiver (hooguit 3 cent ernaast), dus het zat in de noten. Vijf clips zonder botsende tonen (`docs/concept/muziek/gitaarproef/51` t/m `55`). Niet in de ROM.

@@ -105,6 +105,15 @@ def lus(note, gain=3.0):
     return y / np.abs(y).max() + .06 * ds.plectrum(len(y))
 
 
+def sarniezz(note):
+    """Geluste gitaar, afgesteld op Sarniezz (KEXP) 0:30-1:00: aanslag, dan 10-13 dB terug en doorklinken; veel 250-500 Hz en glans."""
+    x = lus(note, 1.5)
+    x = ds.piek(ds.piek(ds.piek(x, 330, 14, .6), 1350, -9, .9), 3200, 9, .7)
+    t = np.arange(len(x)) / SR
+    x = x * (.17 + .83 * np.exp(-t / .045)) * 10 ** (-6 * t / 20)
+    return x / np.abs(x).max() + .05 * ds.plectrum(len(x))
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
@@ -334,7 +343,9 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('chip_zonder_gitaar', zang, 'lang', dict(G, lagen=('drone', 'ruis', 'lead'), gitaar=False)),
            # ronde 5 (Jordi: "samples gebruiken die de gitaren toestaan om door te blijven klinken")
            ('lus_blijft_klinken', lus, 'lang', G), ('lus_schoner', lambda n: lus(n, 1.0), 'lang', G),
-           ('lus_met_drone_en_detune', lus, 'lang', dict(G, lagen=('drone', 'detune')))]
+           ('lus_met_drone_en_detune', lus, 'lang', dict(G, lagen=('drone', 'detune'))),
+           # afgesteld op de plek die Jordi noemde ("sarniezz bijv vanaf 30 sec")
+           ('lus_naar_sarniezz', sarniezz, 'lang', dict(wissel=True, vloeiend='los'))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

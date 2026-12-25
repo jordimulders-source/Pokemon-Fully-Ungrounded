@@ -9211,3 +9211,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2068] - Bleb Florp: gitaarproefjes ronde 4 en 5
 - Drie clips met een gitaarsample met lus, zodat de toon blijft klinken zolang de noot duurt (idee van Jordi), en zeven met de eigen geluidskanalen van de GBA erbij (tips van Gemini, via Jordi): drone, ruis, detune, valse echo (`docs/concept/muziek/gitaarproef/22` t/m `31`). Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2069] - Bleb Florp: gitaarproefje afgesteld op Sarniezz
+- Clip 32 (`docs/concept/muziek/gitaarproef/`): geluste gitaar met de aanslag en het doorklinken van Sarniezz vanaf 0:30, het voorbeeld dat Jordi noemde. Niet in de ROM.

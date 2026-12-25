@@ -9184,3 +9184,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2061] - Battle! Bleb Florp, versie 3: schone gitaar
 - Jordi over v2: "het gitaar geluid is nu echt net doom", "en dat vind ik niet kloppen". Gitaar, akkoorden en bas nagemeten tegen de opnames en bijna zonder vervorming gemaakt: sterke grondtoon, aflopende boventonen, duidelijke aanslag. Noten, opbouw en drums zijn gelijk gebleven.
 - Twee gitaren om te vergelijken: A schoon (in de ROM) en B feller met een licht randje (`docs/concept/muziek/previews/fu_vs_bleb_v3A.mp3`, `fu_vs_bleb_v3B.mp3`).
+
+### [v.0.0.2062] - La Caltura r6: kijkhoek van Emerald, passende deuren, bergen als grens
+- Huizen, Pokémon Center en Mart opnieuw getekend in de kijkhoek van Emerald: daken en terrassen van bovenaf, lagere muren.
+- Deuren van huizen volgen de boog van de opening; de deuren van Center en Mart zijn ongewijzigd, de kabelstations kregen die van het Center. Het kleurverschil zat in de voorbeeldfilm (deur niet in het palet van de kaart) en is hersteld.
+- Geen lucht meer achter de stad: een besneeuwde bergketen in het noorden, bergruggen aan de zijkanten en rotsblokken op de kaartranden. Geen bomen meer op de rand.
+- `veld.py`: schaduwen worden alleen rond het object zelf berekend (renders veel sneller bij veel objecten).
+- Tegelbudget: 1002 / 1002 / 993 metatiles (grens 1024). Beelden in `docs/concept/kaarten/lacaltura/r6/`. Nog niet in de ROM.

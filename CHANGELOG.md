@@ -9268,3 +9268,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2083] - Bleb Florp: gitaar afgestemd op Fabienk
 - Jordi wees de gitaar aan in Fabienk (studio) vanaf 1:31. Hoogte en boventonen gemeten en de schone Fender daarop afgestemd (`docs/concept/muziek/gitaarproef/73`, en `74` met chorus). De opname zelf staat niet in de repo. Niet in de ROM.
+
+### [v.0.0.2084] - Bleb Florp: gitaar zonder scherpe randjes
+- Jordi: 73 en 74 "kloppen maar zijn te dof", 65 is ok "maar heeft die scherpe randjes teveel". Drie clips ertussenin (`docs/concept/muziek/gitaarproef/75` t/m `77`). Niet in de ROM.

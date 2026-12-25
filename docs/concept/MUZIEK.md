@@ -50,6 +50,8 @@
   - **Gear Fabienk (tekst via Jordi, 25 dec; bronnen spreken elkaar tegen, niets officieel bevestigd, door Claude niet gecontroleerd):** dubbelhalsgitaar van Raphael Le Breton (gitaar met kwarttoonfrets boven een microtonale bas), looper, ringmodulator (o.a. Warm Audio RingBringer), schone versterker zoals Roland Jazz Chorus, overdrive en boost voor riffs en solo's. Schone vervanger: Stratocaster in een Fender Twin.
   - **Gitaarproef ronde 16 (25 dec, wacht op Jordi):** gitaar van 60 op de hoogte van 66; 69 chorus, 70 klein randje, 71 ringmodulator, 72 chorus met ringmodulator alleen in het trapje.
   - **Gitaarproef ronde 17 (25 dec, wacht op Jordi):** Jordi: "fabienk studio vanaf 1:31", "maar dat is wel met veel andere geluiden". Gemeten in de volle mix (dus een schatting): de tonen liggen vooral rond B3-E4, dezelfde hoogte als clip 65; sterk tot ±1000 Hz, daarboven veel zachter dan onze Fender. 73 = Fender van 60 op de hoogte van 65 met die klankverdeling, 74 = met chorus.
+  - **Jordi over ronde 17 (letterlijk):** "73 en 74 kloppen maar zijn te dof omdat die iets teveel samplen, 65 is ok, maar heeft die scherpe randjes teveel".
+  - **Gitaarproef ronde 18 (25 dec, wacht op Jordi):** hoogte van 65. 75 = ongeveer halverwege 65 en 73; 76 = alleen de scherpe band (rond 1300-2600 Hz) zachter, het hoog erboven blijft; 77 = 76 met een zachtere plectrumtik.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

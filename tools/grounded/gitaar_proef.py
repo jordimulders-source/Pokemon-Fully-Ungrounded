@@ -252,6 +252,13 @@ def effecten(x, welke, grond):
     n = np.arange(len(x)); t = n / SR
     if 'fabienk' in welke:                                         # boventonen naar Fabienk (studio) vanaf 1:31: sterk midden, zacht hoog
         x = ds.piek(ds.filt(ds.filt(x, 'lowpass', 1600, 2), 'lowpass', 1650, 4), 1000, 5, 1.0)
+    if 'tussen' in welke:                                          # ronde 18: half zo ver als 'fabienk'
+        x = ds.piek(ds.filt(ds.filt(x, 'lowpass', 2600, 1), 'lowpass', 3000, 2), 1000, 3, 1.0)
+    if 'randjes' in welke:                                         # alleen de scherpe band 1300-2600 Hz zachter, de lucht erboven blijft
+        x = ds.piek(ds.piek(x, 1850, -10, 1.0), 1000, 3, .8)
+    if 'plectrum' in welke:                                        # alleen de eerste 40 ms van elke aanslag zachter in het hoog
+        d = ds.filt(x, 'lowpass', 1300, 2); t8 = t % ACHT; w = np.clip(1 - t8 / .04, 0, 1) * .75
+        x = x * (1 - w) + d * w
     if 'rand' in welke:
         v = np.abs(x).max(); y = np.tanh(2.2 * x / v + .1) - np.tanh(.1); x = y / np.abs(y).max() * v
     if 'ring' in welke or 'ring_trap' in welke:
@@ -558,7 +565,11 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('chorus_ring_alleen_trapje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring_trap', 'chorus'))),
            # ronde 17 (Jordi: "fabienk studio vanaf 1:31")
            ('klank_fabienk', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('fabienk',))),
-           ('klank_fabienk_chorus', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('fabienk', 'chorus')))]
+           ('klank_fabienk_chorus', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('fabienk', 'chorus'))),
+           # ronde 18 (Jordi: 73/74 "kloppen maar zijn te dof", 65 "is ok, maar heeft die scherpe randjes teveel")
+           ('tussen_65_en_73', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('tussen',))),
+           ('randjes_eraf', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('randjes',))),
+           ('randjes_eraf_zachter_plectrum', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('randjes', 'plectrum')))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

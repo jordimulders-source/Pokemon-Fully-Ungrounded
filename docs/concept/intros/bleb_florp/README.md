@@ -52,3 +52,8 @@ Jordi, letterlijk: "nee florp hoofd komt pas bij de bleh. Het van vorm verandere
 Jordi, letterlijk: "kan je de eerste opnieuw maken en dan zorgen dat het een vloeiende beweging blijft en bij de tweede ervoor zorgen dat alle 4 de vormen erin zitten ipv 3, de cilinder missen we nog vgm".
 - `schets_1_scheve_ringen_r2.mp4`: vaste draaisnelheid, precies een hele slag per twee accenten; de ringen worden geleidelijk schever. Op de accenten alleen nog de kleurflits (twee beelden omgekeerd).
 - `schets_2_vormen_r2.mp4`: kubus, cilinder, piramide, bol, kubus, cilinder (de volgorde is van Claude). Wacht op Jordi. Ronde 1 staat er nog naast.
+
+## Hoofden ronde 1 (25 dec): afgekeurd
+Modellen `hoofden/r1/gemini_<florp>.png`, prompts ernaast. Jordi, letterlijk: "Er kijkt er maar 1 de speler aan voor mijn gevoel, en die neus zit ook schuiner dan zou moeten? die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden".
+- Neus opzij was een voorstel van Claude, geen keuze van Jordi. Nu: naar voren, een klein beetje naar beneden.
+- Prompts ronde 2: `hoofden/PROMPT_<florp>.txt`, zelfde bijlagen. Ook Klunp nu recht van voren (geen tweede vlak).

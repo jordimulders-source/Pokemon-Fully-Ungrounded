@@ -9400,3 +9400,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2116] - Bleb Florp: proeven met het hoge deuntje van 0:30-0:52
 - Jordi: "het enige waar ik nog een klein beetje over twijfel is het hoge deuntje [...] vanaf 30 tot 52 sec". Vier varianten (`fu_bleb.py zonder|vraag|flarden|laag`), clips `docs/concept/muziek/previews/fu_vs_bleb_deun_*`. De ROM is niet gewijzigd.
+
+### [v.0.0.2117] - Bleb Florp: hoofden ronde 1 afgekeurd, prompts ronde 2
+- Jordi: "Er kijkt er maar 1 de speler aan voor mijn gevoel", "die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden". Nieuwe prompts in `docs/concept/intros/bleb_florp/hoofden/`. Niets in de ROM gewijzigd.

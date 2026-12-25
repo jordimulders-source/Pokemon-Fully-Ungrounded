@@ -315,17 +315,17 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False):
         val = [thuis(24 - g + k) for g in range(32) for k in (0, 7, 5)]                     # stilvalt zoals bij de originele intro")
         for i in range(32):                                        # maat 0-1: het loopje, precies als in de lange intro
             a.q('git' if i % 2 == 0 else 'haak', i // 16, i % 16, 1, D + val[i], 112 if i % 3 == 0 else 88)
-        for i, x in enumerate(val[32:36] + [12 + t for t in (3.5, 3, 2.5, 2)]):             # maat 2: zakt door in achtsten, trapje naar huis
-            a.q('git', 2, 2 * i, 2, D + x, 104 + 2 * i)
-            if i > 3:
-                a.q('oct', 2, 2 * i, 2, D + 12 + x, 88 + 4 * i)
+        for i in (0, 1):                                           # maat 2: zakt door in achtsten, dan het trapje, steeds trager, naar huis
+            a.q('git', 2, 2 * i, 2, D + val[32 + i], 106)
+        for i, x in enumerate((3.5, 3, 2.5, 2)):                   # v9: een gitaar; de tweede, een octaaf hoger, klonk als afkappen (Jordi)
+            a.q('git', 2, 4 + 3 * i, 3, D + G + x, 108 + 2 * i)
         for b in range(3):
             a.q('bas', b, 0, 12 if b < 2 else 16, D - 12, 114)
             drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)], KICK)
         drums(a, 'tom', 1, [(11, 78), (14, 90)], TOML)
         roffel(2, 8, 16, 50, 122, False)
         knal(0)
-        for part, sh in (('git', G), ('bas', -12), ('oct', 24)):   # maat 3: thuis, valt stil; maat 4: de kreet, alleen
+        for part, sh in (('git', G), ('bas', -12)):                # maat 3: thuis, laag, valt stil; maat 4: de kreet, alleen
             a.q(part, 3, 0, 10, D + sh, 116)
         a.n('kick', 3, 0, .75, KICK, 122); a.n('snare', 3, 0, .75, SNARE, 114); knal(3)
         a.n('kreet', 4, 0, 7, 60, 127); a.n('kreet2', 4, 0, 7, 56, 127)

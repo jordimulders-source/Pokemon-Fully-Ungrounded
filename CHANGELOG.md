@@ -9322,3 +9322,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi na de loopjes: het probleem zijn niet de noten, maar "1 instrument dat met weinig begeleiding heel veel noten achter elkaar speelt en op en neer gaat", "een patroon wat Claude doet als die muziek maakt zonder sturing". Zijn oordeel per Ungrounded-nummer staat in `docs/concept/muziek/MELODIE_PATROON.md`.
 - Nagemeten: Zygarde (algemeen legendary-thema) speelt 211 noten in 66 seconden zonder pauze; SickBlik heeft de meeste adem, op Genesect na. Het past beter dan de eerdere kenmerken, maar is geen scheidslijn.
 - `zin_check.py` toont nu ook pauzes, langste stuk en kleine stappen van de leider. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2096] - Bleb Florp v9: intro landt laag en vloeiend
+- Jordi over v8: "op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu". Dat was de tweede gitaar, die vanaf 3,5 s een octaaf hoger inviel. Die is weg; het trapje vertraagt nu en komt thuis op de lage B. Tijden gelijk: landing 4,2 s, stil 5,2 s, kreet 5,6 s, riff 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v9_intro.mp3`).
+
+### [v.0.0.2097] - Kaseko ronde 3: zachter, op gemeten ritme
+- Ritme gemeten aan vier nummers van Jordi (Lieve Hugo, Trafassi, Sabroso, Sabakoe) en vijf zachtere clips daarop gebouwd (`docs/concept/muziek/kaseko/9` t/m `13`). Nieuw: `tools/grounded/ritme_vouw.py`. Niet in de ROM.

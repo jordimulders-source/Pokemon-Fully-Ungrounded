@@ -68,21 +68,6 @@ extern const u8 gTVBravoTrainerText05[];
 extern const u8 gTVBravoTrainerText06[];
 extern const u8 gTVBravoTrainerText07[];
 extern const u8 gTVBravoTrainerText08[];
-extern const u8 BravoTrainerBattleTower_Text_Intro[];
-extern const u8 BravoTrainerBattleTower_Text_NewRecord[];
-extern const u8 BravoTrainerBattleTower_Text_Lost[];
-extern const u8 BravoTrainerBattleTower_Text_Won[];
-extern const u8 BravoTrainerBattleTower_Text_LostFinal[];
-extern const u8 BravoTrainerBattleTower_Text_Satisfied[];
-extern const u8 BravoTrainerBattleTower_Text_Unsatisfied[];
-extern const u8 BravoTrainerBattleTower_Text_None1[];
-extern const u8 BravoTrainerBattleTower_Text_None2[];
-extern const u8 BravoTrainerBattleTower_Text_None3[];
-extern const u8 BravoTrainerBattleTower_Text_None4[];
-extern const u8 BravoTrainerBattleTower_Text_Response[];
-extern const u8 BravoTrainerBattleTower_Text_ResponseSatisfied[];
-extern const u8 BravoTrainerBattleTower_Text_ResponseUnsatisfied[];
-extern const u8 BravoTrainerBattleTower_Text_Outro[];
 extern const u8 gTVFanClubOpinionsText00[];
 extern const u8 gTVFanClubOpinionsText01[];
 extern const u8 gTVFanClubOpinionsText02[];
@@ -259,25 +244,6 @@ extern const u8 TVSpotTheCuties_Text_RibbonVictory[];
 extern const u8 TVSpotTheCuties_Text_RibbonArtist[];
 extern const u8 TVSpotTheCuties_Text_RibbonEffort[];
 extern const u8 TVSpotTheCuties_Text_Outro[];
-extern const u8 gTVPokemonNewsBattleFrontierText00[];
-extern const u8 gTVPokemonNewsBattleFrontierText01[];
-extern const u8 gTVPokemonNewsBattleFrontierText02[];
-extern const u8 gTVPokemonNewsBattleFrontierText03[];
-extern const u8 gTVPokemonNewsBattleFrontierText04[];
-extern const u8 gTVPokemonNewsBattleFrontierText05[];
-extern const u8 gTVPokemonNewsBattleFrontierText06[];
-extern const u8 gTVPokemonNewsBattleFrontierText07[];
-extern const u8 gTVPokemonNewsBattleFrontierText08[];
-extern const u8 gTVPokemonNewsBattleFrontierText09[];
-extern const u8 gTVPokemonNewsBattleFrontierText10[];
-extern const u8 gTVPokemonNewsBattleFrontierText11[];
-extern const u8 gTVPokemonNewsBattleFrontierText12[];
-extern const u8 gTVPokemonNewsBattleFrontierText13[];
-extern const u8 gTVPokemonNewsBattleFrontierText14[];
-extern const u8 gTVPokemonNewsBattleFrontierText15[];
-extern const u8 gTVPokemonNewsBattleFrontierText16[];
-extern const u8 gTVPokemonNewsBattleFrontierText17[];
-extern const u8 gTVPokemonNewsBattleFrontierText18[];
 extern const u8 gTVWhatsNo1InHoennTodayText00[];
 extern const u8 gTVWhatsNo1InHoennTodayText01[];
 extern const u8 gTVWhatsNo1InHoennTodayText02[];
@@ -583,7 +549,6 @@ extern const u8 EventScript_Blueprint[];
 extern const u8 EventScript_WirelessBoxResults[];
 extern const u8 EventScript_CableBoxResults[];
 extern const u8 EventScript_Questionnaire[];
-extern const u8 EventScript_TrainerHillTimer[];
 extern const u8 EventScript_CurrentTooFast[];
 extern const u8 EventScript_UseSurf[];
 extern const u8 EventScript_UseWaterfall[];
@@ -612,10 +577,6 @@ extern const u8 SecretBase_EventScript_PutAwayDecoration[];
 extern const u8 SecretBase_EventScript_SetDecoration[];
 
 // Battle Pyramid.
-extern const u8 BattlePyramid_Retire[];
-extern const u8 BattlePyramid_WarpToNextFloor[];
-extern const u8 BattlePyramid_TrainerBattle[];
-extern const u8 BattlePyramid_FindItemBall[];
 
 // fldeff misc
 extern const u8 SecretBase_EventScript_CaveUseSecretPower[];
@@ -623,7 +584,6 @@ extern const u8 SecretBase_EventScript_TreeUseSecretPower[];
 extern const u8 SecretBase_EventScript_ShrubUseSecretPower[];
 
 // trainer hill
-extern const u8 TrainerHill_EventScript_TrainerBattle[];
 
 // Item Use
 extern const u8 BerryTree_EventScript_ItemUsePlantBerry[];

@@ -20,7 +20,6 @@
 #include "easy_chat.h"
 #include "event_data.h"
 #include "money.h"
-#include "trainer_hill.h"
 #include "trainer_tower.h"
 #include "tv.h"
 #include "coins.h"
@@ -30,8 +29,6 @@
 #include "battle_records.h"
 #include "item.h"
 #include "pokedex.h"
-#include "apprentice.h"
-#include "frontier_util.h"
 #include "pokedex.h"
 #include "save.h"
 #include "link_rfu.h"
@@ -228,12 +225,9 @@ void NewGameInitData(void)
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
     InitLilycoveLady();
-    ResetAllApprenticeData();
-    ClearRankingHallRecords();
     InitMatchCallCounters();
     ClearMysteryGift();
     WipeTrainerNameRecords();
-    ResetTrainerHillResults();
     ResetTrainerTowerResults();
     ResetContestLinkResults();
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);

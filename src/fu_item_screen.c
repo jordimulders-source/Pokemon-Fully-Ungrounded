@@ -88,12 +88,9 @@ u8 *FuItem_Number(u8 *dst, const u8 *label, u32 value)
     return ConvertIntToDecimalStringN(dst, value, STR_CONV_MODE_LEFT_ALIGN, 3);
 }
 
-u8 *FuItem_Price(u8 *dst, u32 amount, bool32 bp)
+u8 *FuItem_Price(u8 *dst, u32 amount)
 {
-    if (!bp)
-        dst = StringCopy(dst, COMPOUND_STRING("¥"));
-    dst = ConvertIntToDecimalStringN(dst, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
-    return bp ? StringCopy(dst, COMPOUND_STRING(" BP")) : dst;
+    return ConvertIntToDecimalStringN(StringCopy(dst, COMPOUND_STRING("¥")), amount, STR_CONV_MODE_LEFT_ALIGN, 6);
 }
 
 // type, nummer, power, accuracy en PP van de move in een TM of HM
@@ -125,7 +122,7 @@ void FuItem_Note(const u8 *str)
 }
 
 // kopen en verkopen: aantal met pijltjes, het totaal en wat er daarna in de portemonnee zit
-void FuItem_DrawQuantity(const u8 *name, s32 owned, u32 count, u32 total, u32 after, bool32 bp, const u8 *action)
+void FuItem_DrawQuantity(const u8 *name, s32 owned, u32 count, u32 total, u32 after, const u8 *action)
 {
     u8 text[40];
 
@@ -147,10 +144,10 @@ void FuItem_DrawQuantity(const u8 *name, s32 owned, u32 count, u32 total, u32 af
     FuPrint(WIN, FONT_NORMAL, INFO_X + (FU_CELL_W - GetStringWidth(FONT_NORMAL, text, 0)) / 2, FU_FOOTER_Y + 12, C_WHITE, C_SHADE, text);
 
     FuPrint(WIN, FONT_SMALL, INFO_X + 46, FU_FOOTER_Y + 1, C_LABEL, C_DARK, COMPOUND_STRING("Total"));
-    FuItem_Price(text, total, bp);
+    FuItem_Price(text, total);
     FuPrintRight(WIN, FONT_NORMAL, 234, FU_FOOTER_Y, C_WHITE, C_SHADE, text);
     FuPrint(WIN, FONT_SMALL, INFO_X + 46, FU_FOOTER_Y + 14, C_LABEL, C_DARK, COMPOUND_STRING("You'll have"));
-    FuItem_Price(text, after, bp);
+    FuItem_Price(text, after);
     FuPrintRight(WIN, FONT_SMALL, 234, FU_FOOTER_Y + 14, C_LABEL, C_DARK, text);
     FuPrintRight(WIN, FONT_SMALL, 234, FU_FOOTER_Y + 27, C_LINE, C_DARK, action);
     CopyWindowToVram(WIN, COPYWIN_GFX);

@@ -2,10 +2,7 @@
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
-#include "frontier_util.h"
 #include "battle_message.h"
-#include "battle_tent.h"
-#include "battle_factory.h"
 #include "bg.h"
 #include "data.h"
 #include "daycare.h"
@@ -769,9 +766,7 @@ static inline bool32 ShouldShowMoveRelearner(void)
          && !sMonSummaryScreen->lockMovesFlag
          && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
          && sMonSummaryScreen->mode != SUMMARY_MODE_SELECT_MOVE // Project Grounded: niet bij "welke move vergeten?" (zwart na evolutie)
-         && sMonSummaryScreen->hasRelearnableMoves
-         && !InBattleFactory()
-         && !InSlateportBattleTent());
+         && sMonSummaryScreen->hasRelearnableMoves);
 }
 
 static inline bool32 ShouldShowRename(void)
@@ -780,8 +775,6 @@ static inline bool32 ShouldShowRename(void)
          && !sMonSummaryScreen->lockMovesFlag
          && !sMonSummaryScreen->summary.isEgg
          && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
-         && !InBattleFactory()
-         && !InSlateportBattleTent()
          && GetPlayerIDAsU32() == sMonSummaryScreen->summary.OTID);
 }
 
@@ -1066,21 +1059,18 @@ static void DrawInfoRows(void)
     }
     PrintFit(PANEL_X, ROW_Y(1), width, C_WHITE, text);
 
-    if (!InBattleFactory() && !InSlateportBattleTent())
+    if (!IsInGamePartnerMon())
     {
-        if (!IsInGamePartnerMon())
-        {
-            GetMetText(text);
-            PrintFit(PANEL_X, ROW_Y(2), width, C_LABEL, text);
-        }
-        if (!sMonSummaryScreen->isWildMon)
-        {
-            end = StringCopy(text, COMPOUND_STRING("OT "));
-            end = StringCopy(end, sum->OTName);
-            end = StringCopy(end, COMPOUND_STRING("  ID "));
-            ConvertIntToDecimalStringN(end, (u16)sum->OTID, STR_CONV_MODE_LEADING_ZEROS, 5);
-            PrintFit(PANEL_X, ROW_Y(3), width, C_LABEL, text);
-        }
+        GetMetText(text);
+        PrintFit(PANEL_X, ROW_Y(2), width, C_LABEL, text);
+    }
+    if (!sMonSummaryScreen->isWildMon)
+    {
+        end = StringCopy(text, COMPOUND_STRING("OT "));
+        end = StringCopy(end, sum->OTName);
+        end = StringCopy(end, COMPOUND_STRING("  ID "));
+        ConvertIntToDecimalStringN(end, (u16)sum->OTID, STR_CONV_MODE_LEADING_ZEROS, 5);
+        PrintFit(PANEL_X, ROW_Y(3), width, C_LABEL, text);
     }
 
     if (sum->level < MAX_LEVEL)

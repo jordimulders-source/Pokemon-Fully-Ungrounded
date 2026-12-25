@@ -460,7 +460,7 @@ bool32 AreBattleTowerLinkSpeciesSame(enum Species *speciesList1, enum Species *s
         }
     }
 
-    // var below is read by BattleFrontier_BattleTowerLobby_EventScript_AbortLink
+    // var below was read by the Battle Tower lobby script (removed)
     gSpecialVar_0x8005 = numSameSpecies;
 
     return haveSameSpecies;

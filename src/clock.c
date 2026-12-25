@@ -57,8 +57,6 @@ void DoDailyEvents(u32 daysSince)
     UpdateWeatherPerDay(daysSince);
     UpdatePartyPokerusTime(daysSince);
     UpdateBirchState(daysSince);
-    UpdateFrontierManiac(daysSince);
-    UpdateFrontierGambler(daysSince);
     SetShoalItemFlag(daysSince);
     if (!OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES)
     {

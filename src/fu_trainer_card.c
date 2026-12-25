@@ -134,7 +134,7 @@ static void DrawFront(void)
     DrawStars(VALUE_RIGHT - stars * 10, 25, stars);
     FuPx(WIN, C_LINE, TEXT_X, 37, VALUE_RIGHT - TEXT_X, 1);
 
-    FuItem_Price(text, GetMoney(&gSaveBlock1Ptr->money), FALSE);
+    FuItem_Price(text, GetMoney(&gSaveBlock1Ptr->money));
     PrintRow(TEXT_X, 41, COMPOUND_STRING("Money"), text);
     FuPrint(WIN, FONT_NORMAL, TEXT_X, TIME_Y, C_LABEL, C_DARK, COMPOUND_STRING("Play time"));
     DrawTime(TRUE, FALSE);

@@ -61,7 +61,6 @@ struct MartInfo
     u16 itemCount;
     u16 fullCount;
     u8 martType;
-    bool8 bpShop; // Grounded: prijzen in Battle Points (Battle Frontier), alleen kopen
 };
 
 struct ShopData
@@ -139,7 +138,7 @@ static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
 
 static bool32 CanSell(void)
 {
-    return sMartInfo.martType == MART_TYPE_NORMAL && !sMartInfo.bpShop;
+    return sMartInfo.martType == MART_TYPE_NORMAL;
 }
 
 static void DrawShopButton(u32 win, u32 action, bool32 selected)
@@ -203,27 +202,14 @@ static u32 ShopBuyPrice(u16 itemId)
     return GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
 }
 
-// Grounded: BP-winkels (Battle Frontier) betalen met Battle Points i.p.v. geld
 static u32 ShopFunds(void)
 {
-    if (sMartInfo.bpShop)
-        return gSaveBlock2Ptr->frontier.battlePoints;
     return GetMoney(&gSaveBlock1Ptr->money);
 }
 
 static void ShopRemoveFunds(u32 cost)
 {
-    if (sMartInfo.bpShop)
-    {
-        if (gSaveBlock2Ptr->frontier.battlePoints < cost)
-            gSaveBlock2Ptr->frontier.battlePoints = 0;
-        else
-            gSaveBlock2Ptr->frontier.battlePoints -= cost;
-    }
-    else
-    {
-        RemoveMoney(&gSaveBlock1Ptr->money, cost);
-    }
+    RemoveMoney(&gSaveBlock1Ptr->money, cost);
 }
 
 static void SetShopMenuCallback(void (*callback)(void))
@@ -490,7 +476,7 @@ static void DrawCell(u32 i)
     if (price == 0)
         StringCopy(text, COMPOUND_STRING("Free"));
     else
-        FuItem_Price(text, price, sMartInfo.bpShop);
+        FuItem_Price(text, price);
     FuPrint(FU_ITEM_WIN, FONT_SMALL_NARROWER, x + (FU_CELL_W + 1 - GetStringWidth(FONT_SMALL_NARROWER, text, 0)) / 2, y + 31, color, active ? C_SHADE : C_DARK, text);
 }
 
@@ -542,8 +528,8 @@ static void DrawBuyMenu(void)
     u8 text[20];
 
     FuStripes(FU_ITEM_WIN, C_NAVY, C_STRIPE, 0, FU_HEADER_H, 30, FU_FOOTER_Y - 1 - FU_HEADER_H);
-    FuHeader(FU_ITEM_WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, sMartInfo.bpShop ? COMPOUND_STRING("BP shop") : sTitles[sMartInfo.martType]);
-    FuItem_Price(text, ShopFunds(), sMartInfo.bpShop);
+    FuHeader(FU_ITEM_WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, sTitles[sMartInfo.martType]);
+    FuItem_Price(text, ShopFunds());
     FuPrintRight(FU_ITEM_WIN, FONT_NORMAL, 234, 1, C_WHITE, C_SHADE, text);
     DrawCells();
 }
@@ -639,7 +625,7 @@ static void DrawBuyFooter(u8 taskId)
     u32 total = PriceOf(tItemId) * tItemCount;
     s32 owned = sMartInfo.martType == MART_TYPE_NORMAL ? CountTotalItemQuantityInBag(tItemId) : -1;
 
-    FuItem_DrawQuantity(NameOf(tItemId), owned, tItemCount, total, ShopFunds() - total, sMartInfo.bpShop, COMPOUND_STRING("A Buy   B Back"));
+    FuItem_DrawQuantity(NameOf(tItemId), owned, tItemCount, total, ShopFunds() - total, COMPOUND_STRING("A Buy   B Back"));
 }
 
 static void TryChooseItem(u8 taskId)
@@ -659,7 +645,7 @@ static void TryChooseItem(u8 taskId)
         sShopData->maxQuantity = min(sShopData->maxQuantity, ShopFunds() / price);
 
     if (ShopFunds() < price)
-        problem = sMartInfo.bpShop ? COMPOUND_STRING("You don't have\nenough BP.") : COMPOUND_STRING("You don't have\nenough money.");
+        problem = COMPOUND_STRING("You don't have\nenough money.");
     else if (sShopData->maxQuantity == 0)
         problem = COMPOUND_STRING("No more room for this.");
     if (problem != NULL)
@@ -849,7 +835,6 @@ static void RecordItemPurchase(u8 taskId)
 
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
-    sMartInfo.bpShop = FALSE;
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
@@ -862,20 +847,8 @@ void CreatePokemartMenuWithPrices(const u16 *itemsForSale, const u16 *prices)
     sMartInfo.priceList = prices;
 }
 
-// Grounded: winkel met prijzen in Battle Points (src/bp_shop.c); alleen kopen
-void CreateBpMartMenu(const u16 *itemsForSale, const u16 *prices)
-{
-    sMartInfo.bpShop = TRUE;
-    CreateShopMenu(MART_TYPE_NORMAL);
-    SetShopItemsForSale(itemsForSale);
-    sMartInfo.priceList = prices;
-    ClearItemPurchases();
-    SetShopMenuCallback(ScriptContext_Enable);
-}
-
 void CreateDecorationShop1Menu(const u16 *itemsForSale)
 {
-    sMartInfo.bpShop = FALSE;
     CreateShopMenu(MART_TYPE_DECOR);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
@@ -883,7 +856,6 @@ void CreateDecorationShop1Menu(const u16 *itemsForSale)
 
 void CreateDecorationShop2Menu(const u16 *itemsForSale)
 {
-    sMartInfo.bpShop = FALSE;
     CreateShopMenu(MART_TYPE_DECOR2);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);

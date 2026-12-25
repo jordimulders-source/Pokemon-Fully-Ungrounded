@@ -7,11 +7,9 @@
 #include "battle_message.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "battle_z_move.h"
 #include "bg.h"
 #include "data.h"
-#include "frontier_util.h"
 #include "item_use.h"
 #include "link.h"
 #include "main.h"
@@ -240,7 +238,7 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
     }
     else
     {
-        trainerPicId = GetFrontierTrainerFrontSpriteId(gPartnerTrainerId);
+        trainerPicId = GetTrainerPicFromId(gPartnerTrainerId);
         xPos = 32;
         yPos = 80;
     }
@@ -330,7 +328,7 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
     else if (IsAiVsAiBattle())
         trainerPal = GetTrainerFrontPicPalette(GetTrainerPicFromId(gPartnerTrainerId));
     else
-        trainerPal = GetTrainerFrontPicPalette(GetFrontierTrainerFrontSpriteId(gPartnerTrainerId)); // 2 vs 2 multi battle in Battle Frontier, load front sprite and pal.
+        trainerPal = GetTrainerFrontPicPalette(GetTrainerPicFromId(gPartnerTrainerId));
 
     BtlController_HandleIntroTrainerBallThrow(battler, 0xD6F9, trainerPal, 16, Controller_PlayerPartnerShowIntroHealthbox);
 }

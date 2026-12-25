@@ -22,7 +22,6 @@
 #include "malloc.h"
 #include "gpu_regs.h"
 #include "constants/game_stat.h"
-#include "trainer_hill.h"
 #include "trainer_tower.h"
 #include "constants/rgb.h"
 
@@ -530,9 +529,7 @@ static void CB2_ShowTrainerHillRecords(void)
         SetDispcntReg();
         SetVBlankCallback(VblankCB_TrainerHillRecords);
         if (gSpecialVar_0x8004)
-            PrintTrainerTowerRecords();
-        else
-            PrintOnTrainerHillRecordsWindow();
+            PrintTrainerTowerRecords(); // Fully Ungrounded: Trainer Hill-records zijn weg
         CreateTask(Task_TrainerHillWaitForPaletteFade, 8);
         SetMainCallback2(MainCB2_TrainerHillRecords);
         gMain.state = 0;

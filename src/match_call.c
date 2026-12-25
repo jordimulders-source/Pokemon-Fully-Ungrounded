@@ -35,13 +35,6 @@
 #include "constants/songs.h"
 #include "constants/trainers.h"
 
-// In this file only the values normally associated with Battle Pike and Factory are swapped.
-// Note that this is *not* a bug, because they are properly swapped consistently in this file.
-// There would only be an issue if anything in this file interacted with something expecting
-// the usual value order, or vice versa.
-#define MATCH_CALL_FACTORY  FRONTIER_FACILITY_PIKE
-#define MATCH_CALL_PIKE     FRONTIER_FACILITY_FACTORY
-
 // Each match call message has variables that can be populated randomly or
 // dependent on the trainer. The below are IDs for how to populate the vars
 // in a given message.
@@ -51,8 +44,6 @@ enum {
     STR_MAP_NAME,
     STR_SPECIES_IN_ROUTE,
     STR_SPECIES_IN_PARTY,
-    STR_FACILITY_NAME,
-    STR_FRONTIER_STREAK,
     STR_NONE = -1,
 };
 #define STRS_NORMAL_MSG      {STR_TRAINER_NAME, STR_NONE,             STR_NONE}
@@ -60,18 +51,12 @@ enum {
 #define STRS_BATTLE_NEGATIVE {STR_TRAINER_NAME, STR_NONE,             STR_NONE}
 #define STRS_BATTLE_POSITIVE {STR_TRAINER_NAME, STR_SPECIES_IN_PARTY, STR_NONE}
 #define STRS_BATTLE_REQUEST  {STR_TRAINER_NAME, STR_MAP_NAME,         STR_NONE}
-#define STRS_FRONTIER        {STR_TRAINER_NAME, STR_FACILITY_NAME,    STR_FRONTIER_STREAK}
 
 #define NUM_STRVARS_IN_MSG 3
 
 // Topic IDs for sMatchCallGeneralTopics
 enum {
-    GEN_TOPIC_PERSONAL = 1,
-    GEN_TOPIC_STREAK,
-    GEN_TOPIC_STREAK_RECORD,
-    GEN_TOPIC_B_DOME,
-    GEN_TOPIC_B_PIKE,
-    GEN_TOPIC_B_PYRAMID,
+    GEN_TOPIC_PERSONAL = 1, // Fully Ungrounded: de Battle Frontier-onderwerpen (reeksen, Dome, Pike, Pyramid) zijn weg
 };
 
 // Topic IDs for sMatchCallBattleTopics
@@ -123,14 +108,7 @@ struct MultiTrainerMatchCallText
     const u8 *text;
 };
 
-struct BattleFrontierStreakInfo
-{
-    u16 facilityId;
-    u16 streak;
-};
-
 static EWRAM_DATA struct MatchCallState sMatchCallState = {0};
-static EWRAM_DATA struct BattleFrontierStreakInfo sBattleFrontierStreakInfo = {0};
 
 static u32 GetCurrentTotalMinutes(struct Time *);
 static u32 GetNumRegisteredTrainers(void);
@@ -150,7 +128,6 @@ static const struct MatchCallText *GetBattleMatchCallText(int, u8 *);
 static const struct MatchCallText *GetGeneralMatchCallText(int, u8 *);
 static bool32 ShouldTrainerRequestBattle(int);
 static void BuildMatchCallString(int, const struct MatchCallText *, u8 *);
-static u16 GetFrontierStreakInfo(u16, u32 *);
 static void PopulateMatchCallStringVars(int, const s8 *);
 static void PopulateMatchCallStringVar(int, int, u8 *);
 static bool32 MatchCall_LoadGfx(u8);
@@ -165,8 +142,6 @@ static void PopulateTrainerName(int, u8 *);
 static void PopulateMapName(int, u8 *);
 static void PopulateSpeciesFromTrainerLocation(int, u8 *);
 static void PopulateSpeciesFromTrainerParty(int, u8 *);
-static void PopulateBattleFrontierFacilityName(int, u8 *);
-static void PopulateBattleFrontierStreak(int, u8 *);
 
 #define TEXT_ID(topic, id) (((topic) << 8) | ((id) & 0xFF))
 
@@ -343,96 +318,6 @@ static const struct MatchCallText sMatchCallPersonalizedTexts[] =
     { .text = MatchCall_PersonalizedText64, .stringVarFuncIds = STRS_NORMAL_MSG },
 };
 
-static const struct MatchCallText sMatchCallBattleFrontierStreakTexts[] =
-{
-    { .text = MatchCall_BattleFrontierStreakText1,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText2,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText3,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText4,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText5,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText6,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText7,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText8,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText9,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText10, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText11, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText12, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText13, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierStreakText14, .stringVarFuncIds = STRS_FRONTIER },
-};
-
-static const struct MatchCallText sMatchCallBattleFrontierRecordStreakTexts[] =
-{
-    { .text = MatchCall_BattleFrontierRecordStreakText1,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText2,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText3,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText4,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText5,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText6,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText7,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText8,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText9,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText10, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText11, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText12, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText13, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleFrontierRecordStreakText14, .stringVarFuncIds = STRS_FRONTIER },
-};
-
-static const struct MatchCallText sMatchCallBattleDomeTexts[] =
-{
-    { .text = MatchCall_BattleDomeText1,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText2,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText3,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText4,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText5,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText6,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText7,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText8,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText9,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText10, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText11, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText12, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText13, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattleDomeText14, .stringVarFuncIds = STRS_FRONTIER },
-};
-
-static const struct MatchCallText sMatchCallBattlePikeTexts[] =
-{
-    { .text = MatchCall_BattlePikeText1,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText2,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText3,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText4,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText5,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText6,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText7,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText8,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText9,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText10, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText11, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText12, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText13, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePikeText14, .stringVarFuncIds = STRS_FRONTIER },
-};
-
-static const struct MatchCallText sMatchCallBattlePyramidTexts[] =
-{
-    { .text = MatchCall_BattlePyramidText1,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText2,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText3,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText4,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText5,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText6,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText7,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText8,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText9,  .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText10, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText11, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText12, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText13, .stringVarFuncIds = STRS_FRONTIER },
-    { .text = MatchCall_BattlePyramidText14, .stringVarFuncIds = STRS_FRONTIER },
-};
-
 static const struct MatchCallText *const sMatchCallBattleTopics[] =
 {
     [B_TOPIC_WILD - 1]     = sMatchCallWildBattleTexts,
@@ -449,11 +334,6 @@ static const struct MatchCallText *const sMatchCallBattleRequestTopics[] =
 static const struct MatchCallText *const sMatchCallGeneralTopics[] =
 {
     [GEN_TOPIC_PERSONAL - 1]      = sMatchCallPersonalizedTexts,
-    [GEN_TOPIC_STREAK - 1]        = sMatchCallBattleFrontierStreakTexts,
-    [GEN_TOPIC_STREAK_RECORD - 1] = sMatchCallBattleFrontierRecordStreakTexts,
-    [GEN_TOPIC_B_DOME - 1]        = sMatchCallBattleDomeTexts,
-    [GEN_TOPIC_B_PIKE - 1]        = sMatchCallBattlePikeTexts,
-    [GEN_TOPIC_B_PYRAMID - 1]     = sMatchCallBattlePyramidTexts,
 };
 
 extern const u8 gBirchDexRatingText_AreYouCurious[];
@@ -981,7 +861,6 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
     bool32 newRematchRequest = FALSE;
 
     matchCallId = GetTrainerMatchCallId(trainerId);
-    sBattleFrontierStreakInfo.facilityId = 0;
 
     // If the player is on the same route as the trainer
     // and they can be rematched, they will always request a battle
@@ -1062,43 +941,7 @@ static const struct MatchCallText *GetBattleMatchCallText(int matchCallId, u8 *s
 
 static const struct MatchCallText *GetGeneralMatchCallText(int matchCallId, u8 *str)
 {
-    int i;
-    int count;
     u32 topic, id;
-    u16 rand;
-
-    rand = Random();
-    if (!(rand & 1))
-    {
-        // Count the number of facilities with a win streak
-        for (count = 0, i = 0; i < NUM_FRONTIER_FACILITIES; i++)
-        {
-            if (GetFrontierStreakInfo(i, &topic) > 1)
-                count++;
-        }
-
-        if (count)
-        {
-            // At least one facility with a win streak
-            // Randomly choose one to have a call about
-            count = Random() % count;
-            for (i = 0; i < NUM_FRONTIER_FACILITIES; i++)
-            {
-                sBattleFrontierStreakInfo.streak = GetFrontierStreakInfo(i, &topic);
-                if (sBattleFrontierStreakInfo.streak < 2)
-                    continue;
-
-                if (!count)
-                    break;
-
-                count--;
-            }
-
-            sBattleFrontierStreakInfo.facilityId = i;
-            id = sMatchCallTrainers[matchCallId].battleFrontierRecordStreakTextIndex - 1;
-            return &sMatchCallGeneralTopics[topic][id];
-        }
-    }
 
     topic = (sMatchCallTrainers[matchCallId].generalTextId >> 8) - 1;
     id = (sMatchCallTrainers[matchCallId].generalTextId & 0xFF) - 1;
@@ -1127,8 +970,6 @@ static void (*const sPopulateMatchCallStringVarFuncs[])(int, u8 *) =
     [STR_MAP_NAME]         = PopulateMapName,
     [STR_SPECIES_IN_ROUTE] = PopulateSpeciesFromTrainerLocation,
     [STR_SPECIES_IN_PARTY] = PopulateSpeciesFromTrainerParty,
-    [STR_FACILITY_NAME]    = PopulateBattleFrontierFacilityName,
-    [STR_FRONTIER_STREAK]  = PopulateBattleFrontierStreak,
 };
 
 static void PopulateMatchCallStringVar(int matchCallId, int funcId, u8 *destStr)
@@ -1234,35 +1075,6 @@ static void PopulateSpeciesFromTrainerParty(int matchCallId, u8 *destStr)
     StringCopy(destStr, speciesName);
 }
 
-static const u8 *const sBattleFrontierFacilityNames[NUM_FRONTIER_FACILITIES] =
-{
-    [FRONTIER_FACILITY_TOWER]   = gText_BattleTower2,
-    [FRONTIER_FACILITY_DOME]    = gText_BattleDome,
-    [FRONTIER_FACILITY_PALACE]  = gText_BattlePalace,
-    [FRONTIER_FACILITY_ARENA]   = gText_BattleArena,
-    [MATCH_CALL_PIKE]           = gText_BattlePike,
-    [MATCH_CALL_FACTORY]        = gText_BattleFactory,
-    [FRONTIER_FACILITY_PYRAMID] = gText_BattlePyramid,
-};
-
-static void PopulateBattleFrontierFacilityName(int matchCallId, u8 *destStr)
-{
-    StringCopy(destStr, sBattleFrontierFacilityNames[sBattleFrontierStreakInfo.facilityId]);
-}
-
-static void PopulateBattleFrontierStreak(int matchCallId, u8 *destStr)
-{
-    int i = 0;
-    int streak = sBattleFrontierStreakInfo.streak;
-    while (streak != 0)
-    {
-        streak /= 10;
-        i++;
-    }
-
-    ConvertIntToDecimalStringN(destStr, sBattleFrontierStreakInfo.streak, STR_CONV_MODE_LEFT_ALIGN, i);
-}
-
 static int GetNumOwnedBadges(void)
 {
     u32 i;
@@ -1303,87 +1115,6 @@ static bool32 ShouldTrainerRequestBattle(int matchCallId)
     }
 
     return FALSE;
-}
-
-static u16 GetFrontierStreakInfo(u16 facilityId, u32 *topicTextId)
-{
-    int i;
-    int j;
-    u16 streak = 0;
-
-    switch (facilityId)
-    {
-    case FRONTIER_FACILITY_DOME:
-        for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock2Ptr->frontier.domeRecordWinStreaks); i++)
-        {
-            for (j = 0; j < FRONTIER_LVL_MODE_COUNT; j++)
-            {
-                if (streak < gSaveBlock2Ptr->frontier.domeRecordWinStreaks[i][j])
-                    streak = gSaveBlock2Ptr->frontier.domeRecordWinStreaks[i][j];
-            }
-        }
-        *topicTextId = GEN_TOPIC_B_DOME - 1;
-        break;
-    case MATCH_CALL_PIKE:
-        for (i = 0; i < FRONTIER_LVL_MODE_COUNT; i++)
-        {
-            if (streak < gSaveBlock2Ptr->frontier.pikeRecordStreaks[i])
-                streak = gSaveBlock2Ptr->frontier.pikeRecordStreaks[i];
-        }
-        *topicTextId = GEN_TOPIC_B_PIKE - 1;
-        break;
-    case FRONTIER_FACILITY_TOWER:
-        for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock2Ptr->frontier.towerRecordWinStreaks); i++)
-        {
-            for (j = 0; j < FRONTIER_LVL_MODE_COUNT; j++)
-            {
-                if (streak < gSaveBlock2Ptr->frontier.towerRecordWinStreaks[i][j])
-                    streak = gSaveBlock2Ptr->frontier.towerRecordWinStreaks[i][j];
-            }
-        }
-        *topicTextId = GEN_TOPIC_STREAK_RECORD - 1;
-        break;
-    case FRONTIER_FACILITY_PALACE:
-        for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock2Ptr->frontier.palaceRecordWinStreaks); i++)
-        {
-            for (j = 0; j < FRONTIER_LVL_MODE_COUNT; j++)
-            {
-                if (streak < gSaveBlock2Ptr->frontier.palaceRecordWinStreaks[i][j])
-                    streak = gSaveBlock2Ptr->frontier.palaceRecordWinStreaks[i][j];
-            }
-        }
-        *topicTextId = GEN_TOPIC_STREAK_RECORD - 1;
-        break;
-    case MATCH_CALL_FACTORY:
-        for (i = 0; i < (int)ARRAY_COUNT(gSaveBlock2Ptr->frontier.factoryRecordWinStreaks); i++)
-        {
-            for (j = 0; j < FRONTIER_LVL_MODE_COUNT; j++)
-            {
-                if (streak < gSaveBlock2Ptr->frontier.factoryRecordWinStreaks[i][j])
-                    streak = gSaveBlock2Ptr->frontier.factoryRecordWinStreaks[i][j];
-            }
-        }
-        *topicTextId = GEN_TOPIC_STREAK_RECORD - 1;
-        break;
-    case FRONTIER_FACILITY_ARENA:
-        for (i = 0; i < FRONTIER_LVL_MODE_COUNT; i++)
-        {
-            if (streak < gSaveBlock2Ptr->frontier.arenaRecordStreaks[i])
-                streak = gSaveBlock2Ptr->frontier.arenaRecordStreaks[i];
-        }
-        *topicTextId = GEN_TOPIC_STREAK_RECORD - 1;
-        break;
-    case FRONTIER_FACILITY_PYRAMID:
-        for (i = 0; i < FRONTIER_LVL_MODE_COUNT; i++)
-        {
-            if (streak < gSaveBlock2Ptr->frontier.pyramidRecordStreaks[i])
-                streak = gSaveBlock2Ptr->frontier.pyramidRecordStreaks[i];
-        }
-        *topicTextId = GEN_TOPIC_B_PYRAMID - 1;
-        break;
-    }
-
-    return streak;
 }
 
 void BufferPokedexRatingForMatchCall(u8 *destStr)

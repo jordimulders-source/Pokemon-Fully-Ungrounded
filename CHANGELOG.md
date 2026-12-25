@@ -9355,3 +9355,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2104] - Bleb Florp: intro met stop op 5,41 s, plus zes latere stops
 - Jordi: "behoud 5,41 en probeer nog een paar noten later". Stop op 5,41 s staat nu in de ROM (`fu_bleb.py lang`).
 - Nieuw: stops op 5,58 / 5,76 / 5,93 / 6,10 / 6,28 / 6,45 s (`fu_bleb.py s48` t/m `s53`, `docs/concept/muziek/previews/fu_vs_bleb_v12_07` t/m `12`). Kreet 1,05 s na de stop; de riff schuift mee naar 7,7 s (eerste drie) of 8,4 s (laatste drie). De rest van het nummer is noot voor noot gelijk.
+
+### [v.0.0.2105] - Bleb Florp: zes korte routes naar de slotnoot van de originele intro
+- Jordi: "het is of 5,41 of 5,58. de laatste noot voor de bleh moet hetzelfde zijn als in de originele intro en daar moet die zo natuurlijk mogelijk en kort mogelijk naar toe werken, probeer een paar variaties".
+- `fu_bleb.py a1`-`a3` (vanaf 5,41) en `b1`-`b3` (vanaf 5,58); slotnoot = de lage B van het origineel, met dezelfde bas. Slot op 5,58 / 5,76 / 5,76 en 5,76 / 5,93 / 6,10 s. Clips `docs/concept/muziek/previews/fu_vs_bleb_v13_*`. In de ROM nog de versie met de stop op 5,41 s.

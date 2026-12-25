@@ -101,7 +101,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - Dat past bij hoe Jordi de dada-groep beschrijft en bij de maatstaf voor hun scènes: iets heel precies, met volle ernst, zonder uitleg.
 
 ## 7. Klank (tweede artikel; in de opnames niet nagemeten)
-- Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
+- Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. **Nagemeten 25 dec:** die overdrive is licht: in vijf van de zeven opnames is de grondtoon (vrijwel) de sterkste toon en in alle zeven steekt de aanslag 6-19 dB boven de naklank uit. (Automatische meting in de mix, in Yor Zarad op weinig noten.) Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
 - **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest.

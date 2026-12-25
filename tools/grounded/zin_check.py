@@ -20,10 +20,14 @@ NOOT = 'C C# D Eb E F F# G Ab A Bb B'.split()
 M = 'sound/songs/midi/mus_%s.mid'
 
 
+def bestand(pad, boom=None):
+    return subprocess.run(['git', 'show', '%s:%s' % (boom, pad)], capture_output=True, check=True, text=True).stdout if boom else open(pad).read()
+
+
 @functools.lru_cache(None)
-def klanken(groep):
+def klanken(groep, boom=None):
     uit = []
-    for r in open('sound/voicegroups/%s.inc' % groep):
+    for r in bestand('sound/voicegroups/%s.inc' % groep, boom).splitlines():
         r = r.strip()
         if r.startswith('voice_') and not r.startswith('voice_group'):
             m = re.search(r'(?:DirectSoundWaveData_|voicegroup_)(\w+)', r)
@@ -32,10 +36,10 @@ def klanken(groep):
     return uit
 
 
-def lees(song, data=None):
+def lees(song, data=None, boom=None):
     """noten: (begin, eind, toon, kracht, partij, klank) zonder slagwerk; een lijn die over twee sporen verdeeld is wordt een partij"""
-    m = re.search(r'^mus_%s\.mid:.*?-G_?(\S+)' % re.escape(song), open('sound/songs/midi/midi.cfg').read(), re.M)
-    nm, fu = klanken(m.group(1) if m else 'fu'), not m or m.group(1).startswith('fu')
+    m = re.search(r'^mus_%s\.mid:.*?-G_?(\S+)' % re.escape(song), bestand('sound/songs/midi/midi.cfg', boom), re.M)
+    nm, fu = klanken(m.group(1) if m else 'fu', boom), not m or m.group(1).startswith('fu')
     mid = mido.MidiFile(file=io.BytesIO(data)) if data else mido.MidiFile(song if song.endswith('.mid') else M % song)
     tb, tempo, a, b, per = mid.ticks_per_beat, [], 0, None, collections.defaultdict(list)
     for i, spoor in enumerate(mid.tracks):
@@ -104,8 +108,8 @@ def boog(n):
     return False
 
 
-def meet(song, data=None, stuk=None):
-    N, tb, a, b, sec, fu = lees(song, data)
+def meet(song, data=None, stuk=None, boom=None):
+    N, tb, a, b, sec, fu = lees(song, data, boom)
     W, uit = 16 * tb, []
     if stuk:
         maten = range(0, b + 1, tb * 2)
@@ -163,6 +167,9 @@ GOED = {'altiplano v4': ('a6ad8695d', 'fu_altiplano'), 'keccles': (None, 'ground
         'mamallpa v20': ('7efd76e2a', 'fu_vs_mamallpa_sikuri_b'), 'trio P': ('2dc9b0072', 'fu_vs_trio_p'), 'trainer r15': ('1c39e8396', 'fu_vs_trainer_a'),
         'gang v9': ('911489a5e', 'fu_vs_gang_finale'), 'bossa v2': ('08ef15b5d', 'fu_bossa_village'), 'dorp in de nacht': ('58c7593ed', 'fu_rainforest'),
         'bleb v4-1': ('33f5c4cc4', 'gen::basis'), 'bleb v4-2': ('33f5c4cc4', 'gen::funk'), 'bleb v4-3': ('33f5c4cc4', 'gen::extra')}
+# eigen nummers uit Ungrounded waarvan vastligt dat Jordi ze goedkeurde (Mewtwo: "super vet", Zacian: "prima")
+UG = '6da62e55c'
+UNGROUNDED = {n: (UG, 'grounded_vs_' + n) for n in 'zarude shaymin magikarp jirachi sickblik tornadus thundurus landorus lugia legendary ultra_beast mewtwo zacian'.split()}
 EMERALD = ('vs_wild vs_trainer vs_gym_leader vs_rival vs_champion vs_elite_four vs_aqua_magma vs_aqua_magma_leader vs_frontier_brain vs_kyogre_groudon vs_regi '
            'vs_mew rg_vs_trainer rg_vs_wild rg_vs_gym_leader rg_vs_champion rg_vs_deoxys rg_vs_legend route101 route104 route110 route111 route113 route119 '
            'route120 littleroot oldale petalburg rustboro dewford slateport verdanturf fallarbor lilycove fortree sootopolis ever_grande cycling surf').split()
@@ -179,11 +186,11 @@ def oud(naam, rij):
             data = open(os.path.join(w, M % ('fu_bleb_' + versie)), 'rb').read()
     else:
         data = subprocess.run(['git', 'show', '%s:%s' % (commit, M % f)], capture_output=True, check=True).stdout if commit else None
-    return naam, meet(f if not data or not f.startswith('gen:') else 'fu_vs_bleb', data, stuk)
+    return naam, meet(f if not data or not f.startswith('gen:') else 'fu_vs_bleb', data, stuk, commit if commit == UG else None)
 
 
 def toets():
-    werk = [(k, n, r) for k, d in (('klacht', KLACHT), ('goed', GOED), ('emerald', {e: (None, e) for e in EMERALD})) for n, r in d.items()]
+    werk = [(k, n, r) for k, d in (('klacht', KLACHT), ('goed', GOED), ('ungrounded', UNGROUNDED), ('emerald', {e: (None, e) for e in EMERALD})) for n, r in d.items()]
     with Pool() as p:
         R = p.starmap(oud, [(n, r) for _, n, r in werk])
     G = collections.defaultdict(list)

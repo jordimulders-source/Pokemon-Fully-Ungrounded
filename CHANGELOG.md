@@ -9301,3 +9301,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2090] - Kaseko: theorie en vier ritmeproefjes
 - Voor het stadsthema van Switi Moksi City: bronnen over kaseko verzameld en vier ritmeclips zonder melodie (`docs/concept/muziek/kaseko/`, `tools/grounded/kaseko_ritme.py`). Niet in de ROM.
+
+### [v.0.0.2091] - Melodieonderzoek: Ungrounded erbij, loopjes om te beluisteren
+- Op verzoek van Jordi zijn 13 eigen, goedgekeurde Ungrounded-nummers meegemeten. Daardoor vervalt een deel van de vorige conclusie: het zinnetje dat thuiskomt zit in 9 van 22 klachten en in 7 van 25 goedgekeurde nummers.
+- Vijftien loopjes los en kaal, plus een bestand met alles achter elkaar in dezelfde toonsoort: `docs/concept/muziek/loopjes/` (`tools/grounded/loopjes.py`). Wacht op Jordi.
+- `zin_check.py --toets` neemt Ungrounded mee. Geen muziek, samples of ROM gewijzigd.

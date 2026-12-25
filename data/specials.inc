@@ -163,7 +163,6 @@ gSpecials::
 	def_special StartRegiBattle, waitstate=1
 	def_special CableCar, waitstate=1
 	def_special Debug_StartMapWildBattle
-	def_special Debug_BattleTest_Start
 	def_special Debug_ClearForcedEncounter
 	def_special SetTrainerFacingDirection
 	def_special DoDiveWarp

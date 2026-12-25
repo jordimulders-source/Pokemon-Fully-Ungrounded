@@ -53,6 +53,24 @@ Daarom speelt `tools/grounded/dominant_check.py` elk nummer na met de echte samp
 - **Eerlijk over de methode:** dit is de derde telwijze (eerst per instrument: geen verschil; daarna gelijk ritme samen; daarna ook verdeelde lijnen samen). De p-waarde is dus te gunstig. Alle uitkomsten zijn hier vermeld.
 - **Het chiptune-effect zelf is nog niet bewezen:** dat hoort een meting niet. Daarvoor ligt `blindtest/` klaar.
 
+## Het grote punt volgens Jordi: het klinkt kaal (25 dec)
+Over de uitleg dat trompet, hoorn en blokgolf in Zygarde dezelfde lijn spelen: "**Dit is het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet
+per se hetzelfde doet als een gitaar bijvoorbeeld. Ik luister bijv ook niet vaak naar akoestische muziek**".
+
+Nagemeten per 4 seconden (partijen binnen 12 dB van de sterkste; zelfde ritme = één lijn):
+
+| | hoorbare partijen | verschillende lijnen | partijen per lijn | bas met eigen ritme | bas hoorbaar |
+|---|---|---|---|---|---|
+| klachten Fully Ungrounded (22) | 4,3 | 3,0 | 1,6 | 41% | 64% |
+| goedgekeurd Fully Ungrounded (12) | 4,2 | 3,0 | 1,6 | 41% | 69% |
+| Emerald/FireRed (39) | **5,5** | **3,6** | 1,7 | 49% | **89%** |
+
+- **Kaal klopt:** onze nummers hebben minder hoorbare partijen en minder verschillende lijnen dan Emerald, en de bas valt vaker weg. Dat geldt ook voor de goedgekeurde.
+- **De bas klopt ook, binnen hetzelfde nummer:** bij 16 van de 19 afgekeurde versies had de bas minder een eigen ritme dan in de goedgekeurde versie (Trainer 28-66% -> 72%, Mamallpa v3 21% -> v4 46%). Tussen
+  verschillende nummers is er geen verschil. Er zijn zes kenmerken bekeken, dus dit kan deels toeval zijn.
+- **Verdubbelen op zich is niet fout (correctie):** Emerald verdubbelt evenveel (1,7 partijen per lijn). Het verschil is dat daar meer ándere lijnen naast staan. Bij Zygarde zelf zijn het 3,8 lijnen, evenveel als
+  Emerald gemiddeld: dat nummer is dus niet kaal in aantal lijnen, wel is één lijn er 44% van de tijd de baas.
+
 ## Conclusie (bijgewerkt nadat Jordi vroeg om de eigen, goedgekeurde nummers uit Ungrounded mee te nemen)
 1. **Er is een vaste gewoonte:** een melodie gaat vanaf de grondtoon in stapjes omhoog en meteen terug. Die vorm zit in klachten én in goedgekeurde nummers, ook in Ungrounded
    (Tornadus/Thundurus/Landorus, Zarude, SickBlik). De melodie zelf is dus niet de oorzaak van de klacht.

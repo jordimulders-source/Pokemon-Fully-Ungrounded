@@ -9355,3 +9355,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2104] - Bleb Florp: intro met stop op 5,41 s, plus zes latere stops
 - Jordi: "behoud 5,41 en probeer nog een paar noten later". Stop op 5,41 s staat nu in de ROM (`fu_bleb.py lang`).
 - Nieuw: stops op 5,58 / 5,76 / 5,93 / 6,10 / 6,28 / 6,45 s (`fu_bleb.py s48` t/m `s53`, `docs/concept/muziek/previews/fu_vs_bleb_v12_07` t/m `12`). Kreet 1,05 s na de stop; de riff schuift mee naar 7,7 s (eerste drie) of 8,4 s (laatste drie). De rest van het nummer is noot voor noot gelijk.
+
+### [v.0.0.2105] - Muziek: rijker geluid in plaats van kaal
+- Jordi: instrumenten die samen dezelfde lijn spelen zijn "het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet per se hetzelfde doet als een gitaar bijvoorbeeld". Vastgelegd in `docs/lessen/MUZIEK.md` en `MUZIEK_MELODIE.md`.
+- Nagemeten: Fully Ungrounded heeft gemiddeld 3,0 verschillende lijnen en 4,2 hoorbare partijen, Emerald 3,6 en 5,5. Correctie: verdubbelen op zich is niet fout, Emerald doet het evenveel.
+- `dominant_check.py` toont nu ook het aantal lijnen en wat de bas doet. Geen muziek, samples of ROM gewijzigd.

@@ -232,6 +232,28 @@ def doe(w):
         o2,i2,_,_=speel(f,d,c,g,tot=eind);y=sum(o2.values())[int(s0*SR):int(eind*SR)];y=y*.11/np.sqrt(np.mean(y**2));y=np.tanh(y*1.1)/1.1;n=int(.4*SR);y[-n:]*=np.linspace(1,0,n)
         R_.append((v,y,meet(o2,i2,ls,eind)))
     return nm,{k:[p[1] for p in b] for k,b in blok.items()},R_
+def rijk(w):
+    """per 4 s: aantal verschillende lijnen (zelfde ritme = een lijn; hoorbaar = binnen 12 dB van de sterkste), aantal verdubbelingen, bas eigen ritme"""
+    g,n,r=w;f=r[1];stk=r[2] if len(r)>2 else None;c=r[0]
+    o,inf,D,ls=speel('fu_bleb' if f.startswith('gen') else f,data(r),c);a,b=(0,D) if not stk else (stk[0],min(stk[1],D))
+    P=[p for p in o if p[1]!='SLAGWERK'];E={p:frames(o[p],D) for p in P};A=[];t=a
+    while t+4<=b+.1:
+        i,j=int(t*2),int(t*2+8);X=[]
+        for p in P:
+            q=[x for x in inf[p] if t<=x[0]<t+4];e=E[p][i:j].sum()
+            if q and e>0:X.append([{round(x[0]*12) for x in q},e,mean(x[2] for x in q),1,len({x[2]%12 for x in q})])
+        X.sort(key=lambda x:-x[1]);L=[]
+        if X:
+            X=[x for x in X if x[1]>=X[0][1]/16]
+            for x in X:
+                for y in L:
+                    if len(x[0]&y[0])/len(x[0]|y[0])>=.6:y[3]+=1;break
+                else:L.append(x)
+            m=max(L,key=lambda x:(x[2]>=52,x[1]));B=[x for x in X if x[2]<52]
+            los=[x for x in L if x is not m and x[2]>=52 and x[4]>=3 and len(x[0])>=4]
+            A.append((len(X),len(L),len(X)/len(L),len(los),(1-len(B[0][0]&m[0])/len(B[0][0])) if B else np.nan,bool(B) ))
+        t+=2
+    A=np.array(A,float);return g,n,dict(partijen=A[:,0].mean(),lijnen=A[:,1].mean(),per_lijn=A[:,2].mean(),tweede_melodie=100*np.mean(A[:,3]>=1),bas_eigen=100*np.nanmean(A[:,4]) if np.isfinite(A[:,4]).any() else 0,bas_hoorbaar=100*A[:,5].mean())
 def toets():
     for c in sorted({r[0] for _,_,r in W if r[0]}):haal(c)                     # eerst alles ophalen, dan pas parallel
     with Pool(4) as p:Q=p.map(lijnen,W,chunksize=1)
@@ -264,3 +286,4 @@ if __name__=='__main__':
     else:
         for f in q:
             d=lijnen(('',f,(None,f)))[2];print('%-26s dominant en druk %3.0f%% van de tijd | sterkste geluid %3.0f%% van de melodische kracht | %.1f noten/s'%(f,d['dom_druk'],d['aandeel'],d['druk']))
+            q=rijk(('',f,(None,f)))[2];print('    rijkdom: %.1f hoorbare partijen in %.1f verschillende lijnen (Emerald 5,5 en 3,6) | bas %.0f%% eigen ritme, %.0f%% van de tijd hoorbaar'%(q['partijen'],q['lijnen'],q['bas_eigen'],q['bas_hoorbaar']))

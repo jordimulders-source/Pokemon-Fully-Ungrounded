@@ -9128,3 +9128,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2046] - Los Kjarkas: taquirari voor een klein dorp of route
 - Feedback van Jordi op de genrestukjes vastgelegd (`docs/concept/muziek/kjarkas/README.md`). Plek nog open.
+
+### [v.0.0.2047] - Los Kjarkas: feedback op de cueca
+- Oordeel van Jordi vastgelegd, met de Wijnvallei als voorstel voor de plek (`docs/concept/muziek/OST_PLAN.md`).

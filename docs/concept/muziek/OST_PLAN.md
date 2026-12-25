@@ -38,6 +38,7 @@ Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Vo
 - **Nog onbekend:** welk instrument wat speelt en de tweede stem (niet uit de meting te halen).
 - **Zes genres als kort stukje (25 dec):** `kjarkas/README.md`.
 - **Taquirari (Jordi, 25 dec): "geinig voor een kleine village of route, lekker vrolijk en upbeat"**; plek open.
+- **Cueca (Jordi, 25 dec): "vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk"**; plek open, voorstel Claude: Wijnvallei.
 - **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
 
 ## Leitmotif: het thema van Mamallpa (besloten)

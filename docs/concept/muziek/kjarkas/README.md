@@ -24,3 +24,4 @@ Eigen melodieën, eigen instrumentenset (`tools/grounded/kjarkas_genres.py`), di
 ## Feedback Jordi (25 dec)
 - **Tinku:** "tinku lijkt een beetje op realm trio intro". Klopt: zelfde charangoritme en trom met rand. Voorstel Claude: laten afvallen.
 - **Taquirari:** "die taquirari ritme klinkt geinig voor een kleine village of route, lekker vrolijk en upbeat". Plek nog open.
+- **Cueca:** "cueca vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk". Plek open; voorstel Claude: Wijnvallei.

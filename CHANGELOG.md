@@ -9227,3 +9227,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2073] - Bleb Florp: toonladders van Angine de Poitrine en een echte gitaarklank
 - Toonladders en akkoorden uit de bladmuziek van Sarniezz, Fabienk en Mata Zyklek gehaald (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 4b): een gewone, open ladder met trapjes van kwarttonen, geen metaltonen.
 - Vijf clips met een eigen lijn in die ladder en vier verschillende gitaren, waaronder een opgenomen elektrische gitaar (`docs/concept/muziek/gitaarproef/42` t/m `46`). Niet in de ROM. Gitaarsamples: tonejs-instruments, CC-BY 3.0.
+
+### [v.0.0.2074] - Bleb Florp: gitaarproefjes die telkens thuiskomen
+- Jordi: het Doom-gevoel is weg, "maar het ritmische nu ook, het duurt best lang voordat die thuis komt". Vier clips met korte figuren die steeds op de grondtoon landen (`docs/concept/muziek/gitaarproef/47` t/m `50`), gitaar van 44, bas speelt mee. Niet in de ROM.

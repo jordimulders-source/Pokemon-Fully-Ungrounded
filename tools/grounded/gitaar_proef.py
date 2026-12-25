@@ -151,6 +151,13 @@ ANDERS = {0: 0, 1: 2, 2.5: 3.5, 3: 5, 5: 7, 6: 8.5, 7: 10, 10: 12, 12: 14}
 DORISCH = [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 5, 4, _, 7, 9, 10, 10.5, 11, 11.5, 12, 10, 9, 7, 5, 4, 3.5, 3, 0, _] + \
           [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 9, 10, _, 12, 11.5, 11, 10.5, 10, 9, 7, 9, 10, 9, 7, 5, 4, 3.5, 3, 4]
 BAS_1_3_4 = [0, _, 0, 0, _, 0, 10, 12, 0, _, 0, 0, _, 0, -2, _, 3, _, 3, 3, _, 3, 5, 3, 5, _, 5, 5, _, 3, -2, -1]     # i - III - IV
+# ronde 10 (Jordi: "ja het doom gevoel is weg, maar het ritmische nu ook", "daar komt de melodie telkens thuis"): korte figuren die op
+# de grondtoon landen en daar blijven hangen. Aankomen, niet vertrekken: Doom begint op de lage noot en springt weg.
+THUIS_OUD_RITME = [7, 5, _, 4, 3.5, _, 3, 0, _, 3, 0, _, 7, 9, _, 10, 9, _, 7, 5, _, 4, _, 0, 7, 5, 4, 3.5, 3, _, 0, _] + \
+                  [7, 5, _, 4, 3.5, _, 3, 0, _, 3, 0, _, 7, 9, _, 10, 9, _, 7, 5, _, 4, _, 0, 10, 9, 7, 5, 4, 3, 0, _]
+THUIS_KORT = ([7, 9, 7, 5, 4, 3, 0, _] * 3 + [7, 9, 10, 11, 12, _, 12, _]) * 2
+THUIS_TRAP = ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 5, 4, 3, 0, _, 0, _]) + ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 9, 10, 11, 12, _, 0, _])
+THUIS_ZEVEN = ([7, 5, 4, 3.5, 3, 0, _] * 4 + [7, 9, 10, 11]) + ([7, 5, 4, 3.5, 3, 0, _] * 4 + [3, 4, 0, _])   # 7 over de 4/4
 # echte elektrische gitaar: npm pack tonejs-instrument-guitar-electric-wav (samples CC-BY 3.0, tonejs-instruments), uitgepakt in:
 GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
 
@@ -183,7 +190,7 @@ def zang_oct(note):
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
 
 
-def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0):
+def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0, landen=False):
     """Aaneengesloten lijn: elke toon duurt tot de volgende (+ `over` s uitklinken). glij = de tweede toon van een paar wordt niet
     opnieuw aangeslagen maar op dezelfde snaar gegrepen (hammer-on/slide): toonhoogte verandert, klank loopt door. Op de GBA kan
     dat met een pitch bend op een aangehouden noot."""
@@ -211,7 +218,7 @@ def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif
             t = np.arange(n - q) / SR; x[q:] *= 1 + .35 * np.exp(-t / .06)
         d = int(duur * SR); x[d:] *= np.exp(-np.arange(n - d) / SR / over)
         s = int((start + i0 * ACHT) * SR); x = x[:max(0, len(gm) - s)]
-        gm[s:s + len(x)] += vol * x * (1 if i0 % 3 == 0 else .9)
+        gm[s:s + len(x)] += vol * x * ((1 if groep[-1][2] > 1 else .72) if landen else (1 if i0 % 3 == 0 else .9))
 
 
 # --- de vier geluidskanalen van de GBA zelf (kosten geen samplestem): twee blokgolven, wave, noise ---
@@ -327,7 +334,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -337,7 +344,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, lijn[32 * k:32 * k + 32] if lijn and len(lijn) == 64 else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif)
+            vloei(gm, lijn[32 * k:32 * k + 32] if lijn and len(lijn) == 64 else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -387,6 +394,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
 W = dict(wissel=True)
 G = dict(wissel=True, vloeiend='glij')
 M = dict(wissel=True, vloeiend='los', schuif=1)
+T = dict(M, omhoog=12, basvolgt=True, landen=True)                  # bas speelt de riff mee, zoals bij de band
 A9 = dict(lijn=DORISCH, bas=BAS_1_3_4)
 PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {}), ('kort_en_lang', None, 'mix', {}),
            ('kort_en_lang_down_en_up', None, 'mix', W), ('zelfde_maar_octaaf_hoger', None, 'mix', dict(W, omhoog=12)),
@@ -427,7 +435,9 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('dorisch_klank_van_32', sarniezz, 'lang', dict(M, **A9)), ('dorisch_echte_gitaar_laag', echte, 'lang', dict(M, **A9)),
            ('dorisch_echte_gitaar', echte, 'lang', dict(M, omhoog=12, **A9)),
            ('dorisch_echte_gitaar_overdrive', lambda n: echte(n, 6, 1300), 'lang', dict(M, omhoog=12, **A9)),
-           ('dorisch_ronde_gitaar', hals, 'lang', dict(M, omhoog=12, **A9))]
+           ('dorisch_ronde_gitaar', hals, 'lang', dict(M, omhoog=12, **A9)),
+           ('thuis_oud_ritme', echte, 'lang', dict(T, lijn=THUIS_OUD_RITME)), ('thuis_korte_zin', echte, 'lang', dict(T, lijn=THUIS_KORT)),
+           ('thuis_trapje', echte, 'lang', dict(T, lijn=THUIS_TRAP)), ('thuis_zeven_over_vier', echte, 'lang', dict(T, lijn=THUIS_ZEVEN))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

@@ -625,7 +625,7 @@ gSongTable::
 	song mus_fu_dembow, MUSIC_PLAYER_BGM, 0 @ 616
 	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
-	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 619 (vrij)
+	song mus_fu_vs_bleb, MUSIC_PLAYER_BGM, 0 @ 619
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 620 (vrij)
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 621 (vrij)
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 622 (vrij)

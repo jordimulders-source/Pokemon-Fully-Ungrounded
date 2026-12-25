@@ -137,3 +137,6 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - Een leitmotif is pas herkenbaar als de hele zin klinkt (Mamallpa: negen noten, Jordi); een opgaand mineurakkoord alleen is te gewoon. In een genreproef het motief compleet houden en de gaten vullen met ander materiaal uit hetzelfde nummer, niet met eigen vondsten.
 - PSG-partijen niet in de volgorde van `Arr.build` zetten: dan tellen ze ten onrechte als DirectSound-stem en "vallen" ze weg.
 - Pentatonische loopjes in doorlopende zestienden lijken snel op bestaande nummers: zegt Jordi dat iets hem ergens aan doet denken, vergelijk dan de intervallen noot voor noot in plaats van op geheugen te antwoorden.
+- **Kwarttonen op de GBA (25 dec):** een pitchwheel van een halve halve-toon met bendbereik 2 (`Kwart.q` in `fu_bleb.py`, noot als 52.5) komt in de opname binnen 6 cent goed uit. Een open akkoord als één sample schuift in zijn geheel mee en kost maar één stem.
+- **Kwarttonen of intonatie in een mix meten:** kijk naar boventoon 3-6 (FFT), niet naar de grondtoon (daar zit de bas) en zoek eerst het echte begin van het nummer; pyin raakt de weg kwijt.
+- **Nieuwe samples niet toevoegen terwijl `make` loopt:** de lijst van `.bin`-bestanden wordt bij de start bepaald (`file not found: ...bin`); gewoon opnieuw `make`.

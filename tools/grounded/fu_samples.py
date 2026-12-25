@@ -624,6 +624,20 @@ PROGRAMS.update({
     46: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150',   # droge pauk voor doorlopende ritmes (47 klinkt lang na en kost 2-3 stemmen)
 })
 
+# Bleb Florp (25 dec, klanken uit dada_samples.py): 88 tokkelgitaar, 90 gitaar met octaver,
+# 91 open akkoord, 92 bas met plectrum, 93 kreet "bleh"
+PROGRAMS.update({
+    88: '\tvoice_keysplit voicegroup_fu_dada_gtr_keysplit, keysplit_fu_s56',
+    90: '\tvoice_keysplit voicegroup_fu_dada_oct_keysplit, keysplit_fu_s68',
+    91: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_akk_50, 255, 0, 255, 90',
+    92: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_bas_38, 255, 0, 255, 90',
+    93: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_bleh, 255, 0, 255, 120',
+})
+KEYSPLITS.update({'dada_gtr': ('fu_s56', [('fu_dada_gtr_50', 90), ('fu_dada_gtr_62', 90)]),
+                  'dada_oct': ('fu_s68', [('fu_dada_oct_62', 90), ('fu_dada_oct_74', 90)])})
+DRUMKIT += [('fu_dada_kick', 60, 64, 0), ('fu_dada_snare', 60, 64, 0), ('fu_dada_tom', 64, 80, 0), ('fu_dada_tom', 57, 48, 0)]   # 76-79
+DRUM_NAMES += '\n@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag'
+
 
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',

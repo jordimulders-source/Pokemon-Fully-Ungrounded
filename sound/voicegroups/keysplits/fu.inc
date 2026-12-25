@@ -40,3 +40,11 @@ voice_group fu_schoon_zampona_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_67, 255, 0, 255, 185
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_79, 255, 0, 255, 185
 
+voice_group fu_dada_gtr_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_50, 255, 0, 255, 90
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_62, 255, 0, 255, 90
+
+voice_group fu_dada_oct_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_oct_62, 255, 0, 255, 90
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_oct_74, 255, 0, 255, 90
+

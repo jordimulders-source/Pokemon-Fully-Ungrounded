@@ -9391,5 +9391,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2113] - Battle! BLEB FLORP in de jukebox
 - Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.
 
-### [v.0.0.2114] - Bleb Florp: proeven met het hoge deuntje van 0:30-0:52
+### [v.0.0.2114] - Blindtest muziek: weghalen maakt het kaler
+- Jordi beluisterde acht clips blind. Bij Zygarde en Realm Trio C was het origineel het minst kaal; melodie zachter, met pauzes of zonder verdubbeling was steeds kaler. De verklaring van Claude (de dominante, verdubbelde lijn maakt het kaal) klopt dus niet.
+- Les: kaal oplossen door andere lijnen toe te voegen, niet door de melodie te verzwakken. Ook genoteerd: "de typische doom gitaar die me niet bevalt in zon nummer". Uitslag: `docs/concept/muziek/blindtest/README.md`.
+
+### [v.0.0.2115] - Bleb Florp: schetsen van de intro, ronde 2
+- Schets 1 draait nu in één vloeiende beweging; schets 2 heeft alle vier de hoofdvormen, nu ook de cilinder (`docs/concept/intros/bleb_florp/schets/*_r2.mp4`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2116] - Bleb Florp: proeven met het hoge deuntje van 0:30-0:52
 - Jordi: "het enige waar ik nog een klein beetje over twijfel is het hoge deuntje [...] vanaf 30 tot 52 sec". Vier varianten (`fu_bleb.py zonder|vraag|flarden|laag`), clips `docs/concept/muziek/previews/fu_vs_bleb_deun_*`. De ROM is niet gewijzigd.

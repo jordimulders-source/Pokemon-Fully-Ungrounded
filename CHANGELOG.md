@@ -9146,3 +9146,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
 - De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.
 - Alle drie de kaarten onder de harde grens van 1024 metatiles (936 / 996 / 993). Niet in de ROM.
+
+### [v.0.0.2052] - Muziek: genres uitproberen, met chicha
+- Experiment verbreed van Los Kjarkas naar genres voor de hele game (Jordi). Eerste nieuwe clip: chicha (`docs/concept/muziek/kjarkas/7_chicha.mp3`). Niet in de ROM.

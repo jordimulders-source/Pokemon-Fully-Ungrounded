@@ -13,6 +13,7 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 - **Elk nummer wordt door iets anders gedragen** (Jordi, 22 dec: "je wil bijna altijd hetzelfde idee nummer maken"). Daarom staat de
   drager in elke tabel; twee nummers met dezelfde drager komen niet vlak na elkaar.
 - Dembow is van La Banda, salsa van Keccles.
+- **Nu bezig (Jordi, 25 dec): experimenteren met genres** "die we mogelijk ergens in de game kunnen gaan gebruiken", met korte clips: `kjarkas/README.md`.
 - **Stijl hoeft niet bij de echte locatie te passen (Jordi, 25 dec):** "we hoeven niet precies alles goed te zetten hoor geabseerd op irl locatie".
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.

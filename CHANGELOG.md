@@ -9157,3 +9157,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw gevechtsnummer in de stijl van Angine de Poitrine, met een zelfverzonnen riff: song 619 `MUS_FU_VS_BLEB` (`tools/grounded/fu_bleb.py`, `docs/concept/muziek/previews/fu_vs_bleb_v1.mp3`). Intro 11 s, lus 78 s: riff in groepjes van drie boven een beat in vieren, een lege plek halverwege, opbouw met roffel en een climax waarin iedereen dezelfde riff speelt. Met een korte kreet voor het begin van de lus en op de climax.
 - Eigen klanken gesynthetiseerd: tokkelgitaar, gitaar met octaver, open akkoord, bas met plectrum, droge drums en de kreet (`tools/grounded/dada_samples.py`).
 - Nog niet gekoppeld aan de trainers van Bleb Florp en niet in de jukebox; wacht op Jordi. Het nummer voor Klunp volgt.
+
+### [v.0.0.2055] - Muziek: achttien nieuwe genreclips
+- Suriname, Brazilië, bachata, Argentinië, western, Colombia en een paar extra, met luisterpagina (`docs/concept/muziek/genres/README.md`). Niet in de ROM.

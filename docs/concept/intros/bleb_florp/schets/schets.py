@@ -7,6 +7,8 @@ MP3 = 'docs/concept/muziek/previews/fu_vs_bleb_v15_4_slotnoot_1.05s.mp3'
 ROZE, BLAUW, DONKER, KAART = map(np.array, ((248,152,176),(64,112,184),(32,48,96),(112,168,112)))
 KICK = [i * 60 / 172 for i in range(8)]
 ACC = [2.79, 3.31, 3.84, 4.36, 4.88, 5.41]
+WISSEL = [KICK[-1]] + ACC      # schets 2: laatste kick + zes accenten
+VORM = [0, 4, 'cilinder', 3, 0, 4, 'cilinder', 3]   # bol (de cirkels), kubus, cilinder, piramide, en nog een keer
 SLOT, STIL, BLEH, SNARE, RIFF = 5.58, 6.70, 7.08, [7.41, 7.50, 7.59], 7.67
 B, H, N, S = 240, 160, 15, 18.2
 Y, X = np.mgrid[0:H, 0:B]; X = X - 119.5; Y = Y - 79.5
@@ -26,39 +28,49 @@ def straal(x, y, hoeken, mix):
     if not hoeken or mix <= 0: return r
     a = np.arctan2(y, x); st = 2 * np.pi / hoeken
     return r * (1 - mix) + mix * r * np.cos((a % st) - st / 2) / np.cos(st / 2) * 1.25
+def ringen1(t):
+    """Schets 1: alles beweegt aan een stuk door. Het front loopt gelijkmatig naar buiten (op elke kick precies een ring verder),
+    de draaiing heeft een vaste snelheid, de accenten zijn een zachte zwelling en de slotnoot trekt alles in 1,1 s naar binnen."""
+    im = np.empty((H, B, 3)); im[:] = KAART
+    if t >= STIL: im[:] = ROZE; return im
+    front = S * (t / (60 / 172) + .35)
+    if front > 170: im[:] = ROZE
+    th = np.pi * t / (60 / 172 * 1.5)
+    A = 6 + 9 * glad(t / 5.4)
+    p = np.clip((t - SLOT) / (STIL - SLOT), 0, 1); krimp = (1 - p) ** 1.3
+    zwel = 1 + .16 * sum(np.exp(-(t - a) / .16) * (1 - np.exp(-(t - a) / .02)) for a in ACC + [SLOT] if t >= a)
+    for n in range(N, 0, -1):
+        R = min(S * n * zwel, front) * krimp
+        if front < S * (n - 1) or R < 1: continue
+        f = th + n * .55
+        im[np.hypot(X - A * krimp * np.cos(f), Y - A * krimp * np.sin(f)) < R] = BLAUW if n % 2 else ROZE
+    return im
 def beeld(t):
     im = np.empty((H, B, 3)); im[:] = KAART if t < KICK[-1] + .2 else ROZE
-    if t >= STIL: im[:] = ROZE
+    if V == 1: im = ringen1(t)
+    elif t >= STIL: im[:] = ROZE
     else:
-        dicht = uit((t - SLOT) / .22)
+        dicht = 1 - (1 - np.clip((t - SLOT) / (STIL - SLOT), 0, 1)) ** 1.3    # de laatste piramide krimpt de hele slotnoot lang
         # draaiing: elke accent een ruk van een halve slag die uitloopt
-        th = sum(np.pi * uit((t - a) / .5) for a in ACC)
-        if V == 1: th = np.pi * t / (60 / 172 * 1.5)    # vaste snelheid: een hele slag per twee accenten
-        ex = glad((t - 2.44) / 2.6) if V == 1 else sum(uit((t - a) / .15) for a in ACC) / 6
-        na = [i for i, a in enumerate(ACC) if t >= a]
-        k = na[-1] if na else -1
-        vorm = [4, 'cilinder', 3, 0, 4, 'cilinder']    # kubus, cilinder, piramide, bol, kubus, cilinder
+        th = sum(np.pi * uit((t - a) / .5) for a in WISSEL) + 1.5 * np.pi * np.clip((t - SLOT) / (STIL - SLOT), 0, 1)
+        ex = sum(uit((t - a) / .15) for a in WISSEL) / 7
+        k = sum(t >= a for a in WISSEL)
         for n in range(N, 0, -1):
             if t < SLOT and n <= 8:
                 j = n - 1
                 if t < KICK[j]: continue
                 g = uit((t - KICK[j] + .05) / .16); R = S * (n - 1) + S * g
-            elif t < KICK[-1] + .1: continue
-            else: R = S * n
-            R = R * (1 - dicht) + (9 if n == 1 else 0) * dicht
+            elif t < KICK[-1]: continue
+            else: R = min(S * n, S * 7 + (t - KICK[-1]) / .12 * S * 8)
+            R = R * (1 - dicht)
             if R < 1: continue
-            if V == 1:
-                A = 15 * ex * (1 - dicht); f = th + n * .55
-                x, y = X - A * np.cos(f), Y - A * np.sin(f); d = np.hypot(x, y)
-            else:
-                f = (th + n * .09 * ex) * (1 - dicht); x = X*np.cos(f)+Y*np.sin(f); y = Y*np.cos(f)-X*np.sin(f)
-                oud = vorm[k-1] if k > 0 else 0; nu = vorm[k] if k >= 0 else 0
-                m = uit((t - ACC[k]) / .12) if k >= 0 else 0
-                d = straal(x, y, oud, 1 if oud == 'cilinder' else .8) * (1 - m) + straal(x, y, nu, 1 if nu == 'cilinder' else .8) * m if t < SLOT else straal(x, y, nu, .8 * (1 - dicht))
+            if True:
+                f = th + n * .09 * ex * (1 - glad(dicht * 2.5)); x = X*np.cos(f)+Y*np.sin(f); y = Y*np.cos(f)-X*np.sin(f)
+                oud, nu = VORM[max(k - 1, 0)], VORM[k]
+                m = uit((t - WISSEL[k-1]) / .12) if k else 1
+                d = straal(x, y, oud, 1 if oud == 'cilinder' else .8) * (1 - m) + straal(x, y, nu, 1 if nu == 'cilinder' else .8) * m
             im[d < R] = BLAUW if n % 2 else ROZE
-        if t >= SLOT + .22:
-            im[:] = ROZE; tr = 1.5 * np.sin(t * 90); im[np.hypot(X - tr, Y) < 9 + 2 * np.sin(t * 40)] = BLAUW
-        for a in ACC:                      # klap: twee beelden omgekeerde kleuren
+        for a in WISSEL:                   # klap: twee beelden omgekeerde kleuren
             if 0 <= t - a < .034: 
                 bl = (im == BLAUW).all(-1); im[:] = BLAUW; im[bl] = ROZE
     p = Image.fromarray(im.astype('uint8'))
@@ -72,7 +84,7 @@ def beeld(t):
 pr = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x480','-r','60','-i','-','-i',MP3,
     '-t','8.6','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',UIT], stdin=subprocess.PIPE)
 vel = Image.new('RGB', (720 * 4 // 2, 480 * 4 // 2))
-toon = [1.1, 2.7, 3.0, 3.25, 3.5, 3.78, 4.3, 4.8, 5.1, 5.35, 5.45, 5.56, 5.62, 5.67, 6.2, 7.2]
+toon = [.2, 1.1, 2.3, 2.49, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.56, 5.65, 5.9, 6.3, 7.2]
 for i in range(int(8.6 * 60)):
     b = beeld(i / 60); pr.stdin.write(b.tobytes())
     for j, q in enumerate(toon):

@@ -9233,3 +9233,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2075] - Bleb Florp: gitaarproefjes met een welluidende melodie
 - Jordi: alle gitaren klinken "een beetje gek", door de melodie "die heel dissonant is". Samples nagemeten en zuiver (hooguit 3 cent ernaast), dus het zat in de noten. Vijf clips zonder botsende tonen (`docs/concept/muziek/gitaarproef/51` t/m `55`). Niet in de ROM.
+
+### [v.0.0.2076] - Angine-studie: begin van Utzp toegevoegd
+- Tabulatuur via Jordi verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md` (hoofdstuk 4b): zelfde open ladder rond E, een loopje dat op de grondtoon landt en daarna stilte. De tabulatuur zelf staat niet in de repo.

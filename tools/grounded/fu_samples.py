@@ -637,8 +637,9 @@ for _k in range(4):
         PROGRAMS[_p + _k] = '\tvoice_keysplit voicegroup_fu_dada_%s%d_keysplit, keysplit_fu_dada7' % (_s, _k)
         KEYSPLITS['dada_%s%d' % (_s, _k)] = ('fu_dada7', [('fu_dada_fender_%d_%s%d' % (
             z, _s if z == 59 else 'h', _k if z < 64 else _k % 2), 50) for z, _ in DADA_ZONES])
-DRUMKIT += [('fu_dada_kick', 60, 64, 0), ('fu_dada_snare', 60, 64, 0), ('fu_dada_tom', 64, 80, 0), ('fu_dada_tom', 57, 48, 0)]   # 76-79
-DRUM_NAMES += '\n@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag'
+DRUMKIT += [('fu_dada_kick', 60, 64, 0), ('fu_dada_snare', 60, 64, 0), ('fu_dada_tom', 64, 80, 0), ('fu_dada_tom', 57, 48, 0),   # 76-79
+            ('fu_dada_crash', 60, 40, 200), ('fu_dada_ruis', 60, 92, 200)]                                                              # 80-81
+DRUM_NAMES += '\n@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag, 80 lange crash, 81 crash-ride (ruis)'
 
 
 def write_voicegroup():

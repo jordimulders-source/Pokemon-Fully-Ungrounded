@@ -154,19 +154,30 @@ def snare():
     return a / np.abs(a).max() + 0.7 * r / np.abs(r).max()
 
 
+def bekken(noot, dur, tau, slag):
+    """Bekken dat echt uitklinkt (het crashbekken op toets 53 duurt maar 0,2 s). slag = hoe hard de klap boven het geruis uitsteekt."""
+    a = filt(fs.render('drum', noot, dur + .3, 124)[:int(SR * dur)], 'highpass', 500)
+    t = np.arange(len(a)) / SR
+    e = np.sqrt(np.convolve(a * a, np.ones(882) / 882, 'same')) + 1e-4
+    a = a / e ** .6 * np.exp(-t / tau) * (1 + slag * np.exp(-t / .03))      # vlak de klank, zodat het geruis blijft staan
+    return a
+
+
 BANK = {   # naam: (samplefrequentie, grondtoets, functie)
     'fu_dada_bas_38': (11025, 38, lambda: bas(38)),
     'fu_dada_kick': (16000, 60, lambda: kick()),
     'fu_dada_snare': (fs.HELDER, 60, lambda: snare()),
     'fu_dada_tom': (16000, 60, lambda: droog(((45, 1., 0),), .28, .12)),
     'fu_dada_bleh': (16000, 60, bleh),
+    'fu_dada_crash': (fs.HELDER, 60, lambda: bekken(49, 1.6, .7, 1.2)),
+    'fu_dada_ruis': (fs.HELDER, 60, lambda: bekken(59, 1.0, .6, .8)),       # crash-ride: elke tel aangeslagen blijft hij ruisen
 }
 
 for _n, (_f, _h, _z) in ZONES.items():
     for _i in range(_h + _z):
         BANK['fu_dada_fender_%d_%s%d' % (_n, 'h' if _i < _h else 'z', _i % _h)] = (fs.HELDER if _n < 64 else 16000, _n, lambda n=_n, i=_i, h=_h: fender(n, i < h, i % h))
 
-GOED = ('fu_dada_bas_38', 'fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh')   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
+GOED = ('fu_dada_bas_38', 'fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh', 'fu_dada_crash', 'fu_dada_ruis', *(n for n in BANK if 'fender' in n))   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
 
 
 def main():

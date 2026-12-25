@@ -127,6 +127,11 @@ Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondt
 
 **Antwoord op Jordi's vraag:** hier worden dus alleen de drums sneller en harder; de gitaar blijft gelijk. Juist doordat de rest niet beweegt, valt de roffel zo op (dat laatste is uitleg van Claude).
 
+**5c. Bekkens (gemeten 25 dec, op Jordi's vraag of de drums "sneller en voor het gehoor harder" spelen "met veel bekkens"):** klopt. Hoog = 5,5-10,5 kHz (automatisch gemeten in de mix, dus ook een beetje gitaar en snare):
+- In volle stukken valt het hoog bijna nooit stil: de zachtste momenten liggen maar 2-5 dB onder het gemiddelde (Yor Zarad 4:24-4:54, Sarniezz 4:00-4:54, Mata Zyklek 1:08 en 2:20). In kale stukken is dat 10 dB of veel meer. Dat past bij een bekken dat blijft ruisen.
+- Het totale volume verandert daarbij nauwelijks. Fabienk van 2:27 naar 2:38: totaal +0,4 dB, het hoog +2,4 dB en de bodem van het hoog +8 dB. Daardoor klinkt het harder zonder dat het veel harder is.
+- Op de GBA kan dat met een lang bekken-sample dat steeds opnieuw wordt aangeslagen; dat kost een stem.
+
 **Het dronen (Sarniezz, 0:50-1:47):** een minuut lang vrijwel hetzelfde volume en dezelfde lus, en om en om een donkere en een lichte ronde. Dat past bij het slot van de riff dat om en om laag en hoog ligt. Hij herhaalt dus, maar staat nooit helemaal stil. Of dat het lekkere verklaart, is een vermoeden van Claude.
 
 **Black midi is niet gemeten:** daar zijn geen opnames van.

@@ -10169,3 +10169,11 @@ DirectSoundWaveData_fu_dada_fender_77_h0::
 	.align 2
 DirectSoundWaveData_fu_dada_fender_77_h1::
 	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_77_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_crash::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_crash.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_ruis::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_ruis.bin"

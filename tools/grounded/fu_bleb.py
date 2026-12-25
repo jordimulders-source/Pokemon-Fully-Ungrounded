@@ -10,6 +10,7 @@ import fu_themes
 from fu_themes import Arr, drums
 
 KICK, SNARE, TOMH, TOML, HAT, OPEN, CRASH = 76, 77, 78, 79, 71, 72, 53
+CRASH2, RUIS = 80, 81                                               # echte lange bekkens (25 dec)
 R = V = None                                                        # rust; de vorige noot klinkt door
 
 
@@ -75,8 +76,71 @@ SPOREN = [('git', 88, 104, 44, 'ds'), ('haak', 89, 80, 98, 'ds'), ('oct', 90, 84
           ('akk', 91, 78, 30, 'ds'), ('bas', 92, 74, 64, 'ds'),
           ('kreet', 93, 127, 64, 'ds'), ('kreet2', 93, 127, 64, 'ds'), ('kick', 127, 127, 64, 'drum'),
           ('snare', 127, 120, 64, 'drum'), ('hat', 127, 66, 78, 'drum'), ('tom', 127, 116, 52, 'drum'),
-          ('crash', 127, 84, 64, 'drum'), ('psg', 6, 40, 64, 'psg')]
-VOLGORDE = ['kreet', 'kreet2', 'snare', 'kick', 'git', 'bas', 'haak', 'oct', 'akk', 'tom', 'crash', 'hat']
+          ('crash', 127, 84, 64, 'drum'), ('ruis', 127, 84, 64, 'drum'), ('psg', 6, 40, 64, 'psg')]
+VOLGORDE = ['kreet', 'kreet2', 'snare', 'kick', 'git', 'bas', 'haak', 'oct', 'akk', 'tom', 'crash', 'ruis', 'hat']
+
+
+def lang_drums(a, d, roffel):
+    """Lange versie (25 dec, Jordi: "bij Angine de Poitrine gaan drums sneller en voor het gehoor harder spelen, met veel bekkens ook
+    erbij"). De riff herhaalt, de drums klimmen: 0 gewone beat, 1 open hihat, 2 dubbel zo snel (snare op elke tel ertussen), 3 zestienden.
+    ruis = om de hoeveel zestienden het crash-ride-bekken; zo valt het hoog niet meer stil, zoals gemeten in Yor Zarad en Sarniezz."""
+    P = {0: ([(0, 118), (6, 92), (8, 112)], [(4, 112), (12, 116)]),
+         1: ([(0, 120), (3, 90), (6, 100), (8, 114), (11, 90)], [(4, 116), (12, 120), (7, 50), (10, 56), (15, 62)]),
+         2: ([(0, 122), (4, 116), (8, 122), (12, 116), (15, 88)], [(2, 116), (6, 120), (10, 116), (14, 122)]),
+         3: ([(0, 124), (3, 92), (4, 118), (8, 124), (11, 92), (12, 118), (15, 96)],
+             [(2, 120), (6, 124), (10, 120), (14, 127), (5, 60), (7, 66), (9, 70), (13, 78)])}
+
+    def wis(b, n, delen=('kick', 'snare', 'hat')):
+        s, e = a.t(b, 0), a.t(b + n, 0)
+        for k in delen:
+            a.parts[k] = [x for x in a.parts[k] if not s <= x[0] < e]
+
+    def trap(b, n, stand, ruis=0, vast=()):
+        for m in range(b, b + n):
+            if m in vast:                                          # deze maat heeft een eigen roffel
+                continue
+            wis(m, 1)
+            drums(a, 'kick', m, P[stand][0], KICK); drums(a, 'snare', m, P[stand][1], SNARE)
+            if ruis:
+                for p in range(0, 16, ruis):
+                    a.n('ruis', m, p, ruis, RUIS, 118 if p % 8 == 0 else 98)
+                if stand > 1 and ruis > 2:
+                    drums(a, 'hat', m, [(p, 74) for p in range(2, 16, 4)], HAT)
+            elif stand == 1:
+                drums(a, 'hat', m, [(p, 92) for p in range(2, 16, 4)], OPEN); drums(a, 'hat', m, [(p, 70) for p in range(0, 16, 4)], HAT)
+            else:
+                drums(a, 'hat', m, [(p, 90 if p % 4 == 0 else 62) for p in range(0, 16, 2)], HAT)
+
+    trap(d['C2'], 4, 1); trap(d['C2'] + 4, 4, 2)                       # tweede lijn: halverwege dubbel zo snel
+    trap(d['T'], 4, 1, 4); trap(d['T'] + 4, 4, 2, 4); trap(d['T'] + 8, 4, 3, 4)
+    for k, (st, r) in enumerate(((0, 0), (1, 0), (2, 4), (3, 4))):     # dronen: zestien maten dezelfde riff, elke vier een trap op
+        trap(d['J'] + 4 * k, 4, st, r)
+        if k:                                                      # elke trap wordt aangekondigd
+            b = d['J'] + 4 * k - 1
+            s = a.t(b, 12)
+            a.parts['snare'] = [x for x in a.parts['snare'] if not s <= x[0] < s + a.t(0, 4)]
+            roffel(b, 12, 16, 70 + 10 * k, 112 + 5 * k)
+    trap(d['K'], 2, 3, 2)
+    trap(d['M'], 4, 1, 4); trap(d['M'] + 4, 4, 2, 4); trap(d['M'] + 8, 4, 3, 2)
+    f = d['X'] + 2                                                  # tweede climax: kick en snare blijven, het bekken komt erbovenop
+    wis(f, 8, ('hat',))
+    for m in range(8):
+        for p in range(0, 16, 4 if m < 4 else 2):
+            a.n('ruis', f + m, p, 4 if m < 4 else 2, RUIS, 120 if p % 8 == 0 else 104)
+    trap(f + 12, 4, 2, 4); trap(f + 16, 4, 3, 2)
+    # vroeg in het nummer slaan ze zachter, zodat er iets te groeien valt
+    for van, tot, g in (('L', 'B', .80), ('B', 'C', .85), ('C', 'C2', .9), ('E', 'F', .92), ('F', 'T', .94), ('J', 'K', None)):
+        s, e = a.t(d[van], 0), a.t(d[tot], 0)
+        for k in ('kick', 'snare', 'hat', 'tom'):
+            for x in a.parts[k]:
+                if s <= x[0] < e:
+                    x[3] = int(x[3] * (g or .84 + .16 * ((x[0] - s) // a.t(4, 0)) / 3))
+    for x in a.parts['crash']:                                      # het echte bekken, dat mag uitklinken
+        x[2] = CRASH2
+        x[1] = x[0] + a.t(0, 10)
+    a.parts['crash'].sort()
+    for x, y in zip(a.parts['crash'], a.parts['crash'][1:]):
+        x[1] = min(x[1], y[0])
 
 
 def grunt(naam='vs_bleb', versie='basis'):
@@ -285,7 +349,7 @@ def grunt(naam='vs_bleb', versie='basis'):
 
     E = C2 + 8
     F = E + 16
-    if versie == 'funk':
+    if versie in ('funk', 'lang'):
         F = funk(E)
     else:
         # ---- D: leeg, zestien maten. Bas met een halve riff, toms; de gitaar legt lange tonen die langs de ladder klimmen en telkens
@@ -408,7 +472,7 @@ def grunt(naam='vs_bleb', versie='basis'):
         if k:
             knal(b + 2, v=94)
     # ---- slot: vier keer raken, stilte, terug naar de kale riff
-    N = tekeer(M + 12) if versie == 'extra' else M + 12
+    N = tekeer(M + 12) if versie in ('extra', 'lang') else M + 12
     for i, p in enumerate((0, 6, 12, 18)):
         x = (0, 3, 2, 0)[i]                                       # komt thuis
         for part, sh in (('git', G), ('bas', -12), ('oct', 24)):
@@ -416,6 +480,8 @@ def grunt(naam='vs_bleb', versie='basis'):
         a.n('kick', N, p, .75, KICK, 122); a.n('snare', N, p, .75, SNARE, 114); knal(N, p, 100)
     drums(a, 'snare', N + 1, [(13, 84), (14, 100), (15, 116)], SNARE)
     END = N + 2
+    if versie == 'lang':
+        lang_drums(a, dict(L=L, B=B, C=C, C2=C2, E=E, F=F, T=T, H=H, I=I, J=J, K=K, M=M, X=M + 12, N=N, END=END), roffel)
     m = 240 / a.bpm
     print('  tijden:', ' '.join('%s %d:%04.1f' % ((n,) + divmod(b * m, 60)) for n, b in zip(
         'intro riff gaten lijn lijn2 leeg opbouw top1 afbreken dun dronen unisono landing slot einde'.split(),
@@ -423,7 +489,7 @@ def grunt(naam='vs_bleb', versie='basis'):
     a.build(L, END, VOLGORDE)
 
 
-SONGS = {'grunt': grunt, 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
+SONGS = {'lang': lambda: grunt('vs_bleb', 'lang'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

@@ -9277,3 +9277,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zes versies, allemaal opgenomen uit de game (`docs/concept/muziek/previews/fu_vs_bleb_v4_*.mp3`): 1 de eerste opbouw met riff 56 (song 619 in de ROM), 2 met een break en een funky bas, 3 met een tweede climax over de eerste heen, 4 puur uit de lessen over Angine de Poitrine, 5 rondetafel van drie agents (`docs/concept/muziek/rondetafel/`), 6 vrije versie: vier vormen met lussen van 3, 4, 5 en 7. Versie 2-6 staan niet in de ROM.
 - Fout gevonden: in v1-v3 knipte de omzetting elke gitaartoon in de game kort af. Dat waren (mede) de "pauzes tussen de tonen". Hersteld.
 - Nieuw: `tools/grounded/fu_bleb_vrij.py`, `tools/grounded/bleb_opnemen.py`.
+
+### [v.0.0.2086] - Bleb Florp v5: de lange versie, drums met echte bekkens
+- Jordi over v4: 1 t/m 3 "alle drie subliem", 5 en 6 "werken niet". Versie 1, 2 en 3 zijn samengevoegd tot een lang nummer (3:35 tot de lus): funky bas én dubbele climax. Nu song 619 in de ROM (`docs/concept/muziek/previews/fu_vs_bleb_v5_lang.mp3`).
+- Drums klimmen terwijl de riff herhaalt: gewone beat, open hihat, dubbel zo snel, zestienden, met doorlopend bekken. Vroeg in het nummer slaan ze zachter.
+- Twee nieuwe samples: lange crash en crash-ride (55 KB). Het oude bekken duurde maar 0,2 seconde.
+- Gemeten bij Angine de Poitrine (`ANGINE_STUDIE.md` 5c): in volle stukken valt het bekkengeruis bijna nooit stil, terwijl het totale volume vrijwel gelijk blijft.

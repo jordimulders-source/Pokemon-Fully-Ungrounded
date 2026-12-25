@@ -26,13 +26,15 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 |---|---|---|
 | **Altiplano Trail** | Hoogvlakte | hoogvlakte van de Andes |
 | **Nevado Pass** | Bergroute | *nevado* = besneeuwd, besneeuwde bergtop |
-| **Bajada Path** | Jungle-afdaling | *bajada* = afdaling |
+| Bajada Path (werknaam, nog niet goedgekeurd) | Jungle-afdaling | *bajada* = afdaling |
 | **Orilla Walk** | Meerroute | *orilla* = oever |
 | **Riel Road** | Spoorroute | *riel* = rails |
 | **Corriente Walk** | Rivierroute | *corriente* = stroming |
 | **Marea Coast** | Strandroute | *marea* = getij |
 | **Rocoto Road** (naam van Jordi) | Laguneroute | *rocoto* = scherpe rode peper uit de Andes |
 | **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
+
+**Bajada Path (Jordi, 25 dec):** "ik moet nog wennen aan de namen en sowieso is dit nog een werknaam die ik nog niet eens expliciet had goedgekeurd, dus daarom blijft die sws nog niet hangen". Noem in gesprekken met Jordi altijd de werktitel erbij, zodat hij weet welke plek het is.
 
 In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
 

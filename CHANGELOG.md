@@ -9134,3 +9134,71 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
 - De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2049] - Muziekplan: stijl los van de echte locatie
+- Muziekstijlen hoeven niet precies bij de echte plek te passen (Jordi), vastgelegd in `docs/concept/muziek/OST_PLAN.md`.
+
+### [v.0.0.2050] - Locatienamen: Bajada Path nog niet goedgekeurd
+- De naam van de jungle-afdaling is een werknaam zonder akkoord van Jordi (`docs/concept/LOCATIENAMEN.md`).
+
+### [v.0.0.2051] - La Caltura: schets r4 met vlaggen en veel meer versiering
+- Filosofie voor de hele game (Jordi): "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten"; staat nu bij de vaste regels.
+- Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
+- De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.
+- Alle drie de kaarten onder de harde grens van 1024 metatiles (936 / 996 / 993). Niet in de ROM.
+
+### [v.0.0.2052] - Muziek: genres uitproberen, met chicha
+- Experiment verbreed van Los Kjarkas naar genres voor de hele game (Jordi). Eerste nieuwe clip: chicha (`docs/concept/muziek/kjarkas/7_chicha.mp3`). Niet in de ROM.
+
+### [v.0.0.2053] - Muziek: shortlist met genres
+- Genres die Jordi ziet zitten: taquirari, cueca en chicha (`docs/concept/muziek/GENRE_SHORTLIST.md`).
+
+### [v.0.0.2054] - Battle! Bleb Florp, eerste versie (gewone leden)
+- Nieuw gevechtsnummer in de stijl van Angine de Poitrine, met een zelfverzonnen riff: song 619 `MUS_FU_VS_BLEB` (`tools/grounded/fu_bleb.py`, `docs/concept/muziek/previews/fu_vs_bleb_v1.mp3`). Intro 11 s, lus 78 s: riff in groepjes van drie boven een beat in vieren, een lege plek halverwege, opbouw met roffel en een climax waarin iedereen dezelfde riff speelt. Met een korte kreet voor het begin van de lus en op de climax.
+- Eigen klanken gesynthetiseerd: tokkelgitaar, gitaar met octaver, open akkoord, bas met plectrum, droge drums en de kreet (`tools/grounded/dada_samples.py`).
+- Nog niet gekoppeld aan de trainers van Bleb Florp en niet in de jukebox; wacht op Jordi. Het nummer voor Klunp volgt.
+
+### [v.0.0.2055] - Muziek: achttien nieuwe genreclips
+- Suriname, Brazilië, bachata, Argentinië, western, Colombia en een paar extra, met luisterpagina (`docs/concept/muziek/genres/README.md`). Niet in de ROM.
+
+### [v.0.0.2056] - Battle! Bleb Florp, versie 2
+- Na Jordi's oordeel over v1: gitaar en bas klinken nu als opgenomen snaren die doorklinken in plaats van een korte synth; het loopje in de intro breekt niet meer af; de gitaarlijnen gaan acht maten langer door en het lege stuk duurt twee keer zo lang.
+- Nieuw eindstuk (vanaf 1:52) met de opbouw van het slot van Sarniezz en eigen noten: dun, een zware riff die blijft dreunen, iedereen dezelfde riff, roffel, landing. Het nummer duurt nu 2:45 (lus 2:33) (`docs/concept/muziek/previews/fu_vs_bleb_v2.mp3`).
+- Studie gecorrigeerd: korte losse noten gelden voor Fabienk, niet voor Yor Zarad en Sherpa (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2057] - La Caltura r5: gebouwen met karakter en deuren die opengaan
+- Nieuwe gebouwen naar de bouwstijl van La Paz (`tools/concept/kaarten/huizen.py`): koloniaal huis met pannendak en erker, baksteenhuis met buitentrap, leemhuis met strodak en oven, Pokémon Center met kerkgevel, Mart met getrapte top. Allemaal op een voet van de rots van de kloof.
+- Deuren zijn dicht en gaan in vier standen open: huizen draaien, Center, Mart en kabelstations schuiven. Voorbeeldfilm in `docs/concept/kaarten/lacaltura/r5/deuren.gif` (en `deuren_traag.gif`), gemaakt met `deurfilm.py`.
+- Tegelbudget: 931 / 981 / 1000 metatiles (grens 1024). In het midden zijn daarvoor enkele parasols, bankjes, een kar en grote keien weg. Nog niet in de ROM.
+
+### [v.0.0.2058] - Muziek: oordeel over de genres, negen nieuwe clips
+- Shortlist telt nu zestien genres; kaseko wordt Smeltkroes, tango nuevo is een optie voor el presidente, kawina hoort bij de jungle (`docs/concept/muziek/GENRE_SHORTLIST.md`, letterlijk in `genres/FEEDBACK.md`).
+- Nieuwe versies van sertanejo, bachata, chamamé, beide westerns, vallenato en surfrock, plus een kwaadaardige champeta en sambarock. Niet in de ROM.
+
+### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
+- Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.
+
+### [v.0.0.2060] - Muziek: sertanejo versie 3 herkenbaarder
+- Oordeel van Jordi vastgelegd, met wat er in deze versie werkt (`docs/concept/muziek/genres/FEEDBACK.md`).
+
+### [v.0.0.2061] - Battle! Bleb Florp, versie 3: schone gitaar
+- Jordi over v2: "het gitaar geluid is nu echt net doom", "en dat vind ik niet kloppen". Gitaar, akkoorden en bas nagemeten tegen de opnames en bijna zonder vervorming gemaakt: sterke grondtoon, aflopende boventonen, duidelijke aanslag. Noten, opbouw en drums zijn gelijk gebleven.
+- Twee gitaren om te vergelijken: A schoon (in de ROM) en B feller met een licht randje (`docs/concept/muziek/previews/fu_vs_bleb_v3A.mp3`, `fu_vs_bleb_v3B.mp3`).
+
+### [v.0.0.2062] - Pokémon van Bleb Florp gekozen
+- Jordi: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". De teams van Klunp (ook als bondgenoot), Floyl, Slunk en Ooump bestaan nu alleen uit deze soorten; Unown en de rest van het eerste voorstel zijn eruit.
+- Wie welke soort heeft is een voorlopige verdeling (`docs/concept/sprites/dada_team/SPEC.md`).
+
+### [v.0.0.2063] - La Caltura r6: kijkhoek van Emerald, passende deuren, bergen als grens
+- Huizen, Pokémon Center en Mart opnieuw getekend in de kijkhoek van Emerald: daken en terrassen van bovenaf, lagere muren.
+- Deuren van huizen volgen de boog van de opening; de deuren van Center en Mart zijn ongewijzigd, de kabelstations kregen die van het Center. Het kleurverschil zat in de voorbeeldfilm (deur niet in het palet van de kaart) en is hersteld.
+- Geen lucht meer achter de stad: een besneeuwde bergketen in het noorden, bergruggen aan de zijkanten en rotsblokken op de kaartranden. Geen bomen meer op de rand.
+- `veld.py`: schaduwen worden alleen rond het object zelf berekend (renders veel sneller bij veel objecten).
+- Tegelbudget: 1002 / 1002 / 993 metatiles (grens 1024). Beelden in `docs/concept/kaarten/lacaltura/r6/`. Nog niet in de ROM.
+
+### [v.0.0.2064] - Bleb Florp: op zoek naar de gitaarklank
+- Jordi over v3: "de gitaren klinken nog steeds als doom, we moeten naar een gitaarsound op zoek". Gemeten per toon: bij Angine de Poitrine zijn de meeste tonen kort en klinken er enkele lang door, bij ons waren ze vrijwel allemaal even lang en steeds met dezelfde aanslag.
+- Negen proefjes met dezelfde riff in `docs/concept/muziek/gitaarproef/` (`tools/grounded/gitaar_proef.py`): nootlengte, down- en upstrokes, klank. Niet in de ROM; het nummer zelf is niet gewijzigd.
+
+### [v.0.0.2065] - Bleb Florp: gitaarproefjes ronde 2
+- Zes clips met een middenrijke overdrive en losse lijnen in plaats van powerchords, waarvan twee met twee gitaren die in elkaar haken (`docs/concept/muziek/gitaarproef/10` t/m `15`). Melodie gelijk; niet in de ROM. Het hele nummer wacht op Jordi's keuze.

@@ -47,7 +47,8 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - De drums houden een herkenbare beat (hihat gelijkmatig, kick en snare op vaste plekken); de rare telling zit in de lengte van de riff. Daarom kun je blijven knikken.
 - Breuken worden aangekondigd met samen gespeelde klappen of een roffel, daarna landt iedereen op de eerste tel.
 - Sarniezz maat 49-72: bas en drums spelen alleen losse gezamenlijke stoten, de gitaar loopt alleen door. Daarna komt de volle groove terug.
-- Bijna alles staat in korte, losse noten met rusten ertussen (Fabienk: vrijwel overal staccato). De rusten horen bij de riff.
+- **Nootlengte verschilt per nummer (gecorrigeerd 25 dec):** hier stond eerst dat bijna alles kort en los is; dat was te algemeen. Fabienk is echt staccato (vlak voor de volgende noot is de gitaar ±40 dB weggezakt), maar in Yor Zarad en Sherpa klinken gitaar en bas door tot de volgende noot (hooguit ±7 dB zachter, uitsterven ±15-30 dB per seconde). Jordi hoorde dit: "Hun gitaren en bassen klinken worden wat langer aangeslagen voor mijn gevoel." (Meting in de volle mix, dus ruw.)
+- **Per toon nagemeten (25 dec, preciezer dan hierboven):** in alle zeven opnames is de helft van de tonen binnen ±15-130 ms 12 dB weggezakt (Yor Zarad, Sarniezz en Mata Zyklek rond 55-75 ms, Sherpa het langst), en een klein deel klinkt veel langer door (de langste 10%: ±90-590 ms). Het gaat dus om de afwisseling: veel kort, een paar lang.
 
 ## 3. Riffs
 - Kort, weinig tonen, veel herhaling. Bas en gitaar spelen de hoofdriff samen, in octaven.
@@ -101,7 +102,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - Dat past bij hoe Jordi de dada-groep beschrijft en bij de maatstaf voor hun scènes: iets heel precies, met volle ernst, zonder uitleg.
 
 ## 7. Klank (tweede artikel; in de opnames niet nagemeten)
-- Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
+- Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. **Nagemeten 25 dec:** die overdrive is licht: in vijf van de zeven opnames is de grondtoon (vrijwel) de sterkste toon en in alle zeven steekt de aanslag 6-19 dB boven de naklank uit. (Automatische meting in de mix, in Yor Zarad op weinig noten.) Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
 - **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest.

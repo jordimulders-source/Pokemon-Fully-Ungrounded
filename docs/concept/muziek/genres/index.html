@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Genres voor Sielo</title>
+<meta name="claude:search" content="Luisterpagina met korte muziekclips van Latijns-Amerikaanse en andere genres, zoals kaseko, forró, bachata, tango nuevo, western en vallenato, gegroepeerd per land. Per clip een afspeelknop, een balk om te springen, uitleg en de knoppen ja, misschien en nee met een notitieveld; het oordeel is te kopiëren. Gekleurde vlakken per land en een pixelfiguur bovenaan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1420);--ink:light-dark(#2a1526,#f7eef3);--zacht:light-dark(#6a5264,#cbb6c6);--lijn:light-dark(#e2d3dd,#4a3548);--accent:light-dark(#c8203c,#ff8a6b);--balk:light-dark(#f1e4ec,#3a2738);--kop:#8c1d4f;--geel:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grandstander,Karla,sans-serif;line-height:1.05;margin:0}
+.b{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+header,footer{background:var(--kop);color:#fff6ee}
+header .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:24px}
+h1{font-size:clamp(34px,6.4vw,52px)}
+.tx{padding-block:clamp(28px,5vw,56px)}.tx p{max-width:46ch}
+header img{width:100%;max-width:320px;image-rendering:pixelated;display:block;justify-self:end}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav a{color:inherit;padding:10px 0;text-underline-offset:4px}
+h2{font-size:30px;padding:44px 0 6px;color:var(--accent)}
+article{padding:20px 0 24px;border-bottom:1px solid var(--lijn)}
+.kop{display:flex;align-items:center;gap:14px}.kop h3{font-size:23px;flex:1}.kop span{color:var(--zacht);font-size:15px;white-space:nowrap}
+article p{margin:10px 0;max-width:70ch}.waar{color:var(--zacht)}
+button{font:600 16px Karla,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--lijn);background:none;color:inherit;padding:0 16px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,.balk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sp{width:52px;height:52px;border-radius:50%;padding:0;flex:none;background:var(--accent);border:0;display:grid;place-items:center}.sp svg{width:22px;fill:var(--bg)}
+.balk{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;accent-color:var(--accent)}
+.balk::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--balk)}.balk::-moz-range-track{height:12px;border-radius:6px;background:var(--balk)}
+.balk::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-5px;border-radius:50%;background:var(--accent)}.balk::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--accent)}
+.keus{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.keus button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{font:16px Karla,sans-serif;flex:1 1 220px;min-height:44px;height:44px;padding:9px 12px;border-radius:12px;border:2px solid var(--lijn);background:none;color:inherit;resize:vertical}
+footer{margin-top:48px;padding-block:32px}footer button{background:var(--geel);border-color:var(--geel);color:#2a1526}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;font:15px/1.5 Karla,sans-serif;margin:16px 0 0}
+@media(max-width:560px){header .in{grid-template-columns:1fr;gap:0}.tx{padding-bottom:0}header img{max-width:190px}}
+</style></head><body>
+<header class="b"><div class="in"><div class="tx"><h1>Genres voor Sielo</h1>
+<p>Korte schetsen om te horen welk genre ergens in de game past. Let op ritme en gevoel; de klank is nog niet die van de GBA.</p><nav id="nav"></nav></div>
+<img src="rotom.png" alt="DJ Rotom"></div></header>
+<main class="b"><div class="in" id="lijst"></div></main>
+<footer class="b"><div class="in"><button id="kop">Kopieer mijn oordeel</button><pre id="uit"></pre></div></footer>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),PLAY='<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>',STOP='<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+const SL='sielo-genres-r1';let st={};try{st=JSON.parse(localStorage.getItem(SL))||{}}catch(e){}
+const D=[
+['Nieuw in deze ronde','35_bachata3','Bachata, versie 3','Opnieuw opgebouwd uit de theorie: eerst het vaste tokkelpatroon van acht noten per maat, dan het refrein, dan de drukke mambo.','strand in de avond',52],
+['Nieuw in deze ronde','36_sertanejo3','Sertanejo, versie 3','Een meezingbare hook op een volle accordeon, met kick op elke tel en handgeklap. Daartussen een kaal couplet.','feest, stad',66],
+['Vorige ronde','26_sertanejo2','Sertanejo, versie 2','Nu de hitkant: een luide accordeonriff die eroverheen knalt, met een stevige beat.','feest, stad',45],
+['Vorige ronde','27_bachata2','Bachata, versie 2','Hogere gitaar met chorus, snelle loopjes en aanzetten naast de tel, güira duidelijker.','strand in de avond',37],
+['Vorige ronde','28_chamame2','Chamamé, versie 2','Rustiger en weemoediger: eerst gitaar, dan een zuivere accordeon.','platteland, waterval',44],
+['Vorige ronde','29_western_film2','Filmwestern, versie 2','De stalen bas is eruit. De trompet klinkt nu zacht en ver weg, met strijkers eromheen.','woestijnroute, duel',42],
+['Vorige ronde','30_western_eenzaam2','Eenzame western, versie 2','De gitaar speelt een octaaf lager, strijkers als cello’s.','woestijn, kloven',58],
+['Vorige ronde','31_vallenato2','Vallenato, versie 2','Zelfde stuk met een andere, zuiver gestemde accordeon.','dorp, route',44],
+['Vorige ronde','32_surfrock2','Surfrock, versie 2','Nieuw nummer: dubbel aangeslagen riff, rollende toms, daarna een hoge melodie. Zonder de Misirlou-toonladder.','battle theme',28],
+['Vorige ronde','33_champeta_evil','Champeta, kwaadaardig','In mineur, met synthbas en dreigende trombones onder de gitaarlusjes.','gevecht, schurken',62],
+['Vorige ronde','34_sambarock','Sambarock','In de geest van Jorge Ben: de slaggitaar drijft alles, met surdo, agogô en cuíca.','Rio de Saudade, feest',44],
+['Suriname','08_kaseko','Kaseko','Snel en feestelijk: de snaredrum rolt door en de blazers roepen elkaar toe.','Smeltkroes, een feest, een vrolijk gevecht',31],
+['Suriname','09_kawina','Kawina','Vooral trommels en hout. Een voorzanger roept, de groep antwoordt; hier doen instrumenten dat.','Smeltkroes, dorp aan de rivier',36],
+['Brazilië','10_sertanejo','Sertanejo','Brede, zoete accordeonmelodie in twee stemmen, met gitaar eronder.','platteland, Wijnvallei, aftiteling',43],
+['Brazilië','11_forro','Forró (baião)','Accordeon, triangel en een diepe trom. De melodie heeft één verhoogde noot die hem brutaal maakt.','route, markt',22],
+['Brazilië','12_choro','Choro','Watervlugge snarenmelodie over een lopende bas, tussen klassiek en straatmuziek in.','stad overdag, minigame',26],
+['Brazilië','13_maracatu','Maracatu','Zware trommels die langs elkaar heen slaan, met een bel en donkere blazers.','gevecht, tempel',47],
+['Dominicaanse Republiek','14_bachata','Bachata','Gedreven door een heldere stalen gitaar die nooit stilvalt, met bongo en een tik op de vierde tel.','strand in de avond, Rio de Saudade',36],
+['Argentinië','15_chamame','Chamamé','Accordeon in twee stemmen, wiegend tussen twee en drie.','waterval, platteland',39],
+['Argentinië','16_chacarera','Chacarera','Dans van het platteland: gitaar, viool en een grote trom die ná de tel slaat.','gaucho’s, droge vlakte',32],
+['Argentinië','17_tangonuevo','Tango nuevo, als gevecht','In de geest van Piazzolla: 3+3+2 in bas en piano, bandoneon tegen strijkers, daarna alles samen.','battle theme, el presidente, Havenstad',48],
+['Western','18_western_film','Filmwestern','In de geest van Morricone: fluiten, galop, klokken en een grommende gitaar; daarna trompet.','woestijnroute, rivaal, duel',42],
+['Western','19_western_eenzaam','Eenzame western','Kant van Red Dead 2: één gitaar, veel stilte, later strijkers in de verte.','woestijn, San Picante, kloven',58],
+['Colombia','20_vallenato','Vallenato','Snelle accordeonloopjes, rasp en handtrom: verhalen vertellen met een lach.','route, dorp',44],
+['Colombia','21_champeta','Champeta','Van de kust bij Cartagena, met Afrikaanse gitaarlusjes over een dikke bas.','strand, haven, La Banda-achtig',42],
+['Colombia','22_currulao','Currulao','Van de Stille Oceaankust: marimba’s die in elkaar grijpen boven grote trommels.','jungle, mangrove, mystiek dorp',38],
+['Rest van Zuid-Amerika','23_joropo','Joropo (Venezuela en Colombia)','Razendsnelle harp met sambaballen, muziek van de cowboys op de vlakte.','vlakte, waterval, race',27],
+['Rest van Zuid-Amerika','24_lando','Landó (Peru)','Loom en sensueel, met de houten kistdrum en veel ruimte.','dorp in de avond, woestijn',63],
+['Buiten Zuid-Amerika','25_surfrock','Surfrock','Snelle, natte gitaar met een oosterse toonladder.','zeeroute, gevecht',29],
+['Nog geen oordeel uit de vorige ronde','1_huayno','Huayno','De huppel van de Andes.','bergdorp',24],
+['Nog geen oordeel uit de vorige ronde','2_caporal','Caporal','Stoere showdans met zware trom.','La Caltura',25],
+['Nog geen oordeel uit de vorige ronde','3_chuntunqui','Chuntunqui romántico','Langzame liefdesballade.','rustig verhaalmoment',32]
+].map(([g,id,t,u,w,s])=>({g,id,t,u,w,s}));
+const au=new Audio();let nu=null;
+function tekst(){return D.filter(d=>st[d.id]&&(st[d.id].k||st[d.id].n)).map(d=>d.t+': '+(st[d.id].k||'geen keuze')+(st[d.id].n?'. '+st[d.id].n:'')).join('\n')}
+function bewaar(){try{localStorage.setItem(SL,JSON.stringify(st))}catch(e){}$('#uit').textContent=tekst()||'Nog geen keuzes.'}
+function knoppen(){for(const b of document.querySelectorAll('.sp')){const a=b.dataset.i===nu&&!au.paused;b.innerHTML=a?STOP:PLAY;b.setAttribute('aria-label',(a?'Pauzeer ':'Speel ')+b.dataset.t)}}
+function speel(id,f){if(nu!==id){if(nu)$('#b-'+nu).value=0;nu=id;au.src=id+'.mp3'}else if(f===undefined&&!au.paused){au.pause();return}
+ if(f!==undefined){const z=()=>{au.currentTime=f*au.duration};au.readyState?z():au.addEventListener('loadedmetadata',z,{once:true})}
+ au.play().catch(()=>{})}
+for(const e of['play','pause','ended'])au.addEventListener(e,knoppen);
+au.addEventListener('timeupdate',()=>{if(nu&&au.duration)$('#b-'+nu).value=au.currentTime/au.duration*1000});
+const L=$('#lijst');
+for(const g of[...new Set(D.map(d=>d.g))]){const h=document.createElement('h2');h.textContent=g;h.id='g'+L.children.length;L.append(h);$('#nav').insertAdjacentHTML('beforeend',`<a href="#${h.id}">${g}</a>`);
+ for(const d of D.filter(d=>d.g===g)){const a=document.createElement('article'),s0=st[d.id]||{};
+  a.innerHTML=`<div class="kop"><button class="sp" id="s-${d.id}" data-i="${d.id}" data-t="${d.t}"></button><h3>${d.t}</h3><span>${d.s} s</span></div><p>${d.u} <span class="waar">Bijvoorbeeld: ${d.w}.</span></p><input class="balk" type="range" min="0" max="1000" value="0" id="b-${d.id}" aria-label="Plek in ${d.t}"><div class="keus">${['Ja','Misschien','Nee'].map(k=>`<button data-k="${k}" aria-pressed="${s0.k===k}">${k}</button>`).join('')}<textarea id="n-${d.id}" rows="1" placeholder="Notitie" aria-label="Notitie bij ${d.t}"></textarea></div>`;
+  L.append(a);$('textarea',a).value=s0.n||'';$('.sp',a).onclick=()=>speel(d.id);$('.balk',a).onchange=e=>speel(d.id,e.target.value/1000);
+  $('textarea',a).oninput=e=>{(st[d.id]??={}).n=e.target.value.trim();bewaar()};
+  for(const b of a.querySelectorAll('[data-k]'))b.onclick=()=>{const o=st[d.id]??={};o.k=o.k===b.dataset.k?'':b.dataset.k;for(const c of a.querySelectorAll('[data-k]'))c.setAttribute('aria-pressed',c.dataset.k===o.k);bewaar()}}}
+$('#kop').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(tekst());b.textContent='Gekopieerd'}catch(x){b.textContent='Selecteer de tekst hieronder'}setTimeout(()=>b.textContent='Kopieer mijn oordeel',2500)};
+knoppen();bewaar()}</script></body></html>

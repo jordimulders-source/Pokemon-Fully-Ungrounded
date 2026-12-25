@@ -10061,3 +10061,47 @@ DirectSoundWaveData_fu_dembow_timb_lo::
 	.align 2
 DirectSoundWaveData_fu_dembow_oud::
 	.incbin "sound/direct_sound_samples/fu/fu_dembow_oud.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_gtr_50::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_50.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_gtr_62::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_62.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_oct_62::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_oct_62.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_oct_74::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_oct_74.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_akk_50::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_akk_50.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_bas_38::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_bas_38.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_kick::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_kick.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_snare::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_snare.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_tom::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_tom.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_bleh::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_bleh.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_gtr_74::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_74.bin"

@@ -60,13 +60,16 @@ class Kaart:
     def zet(s,m,c): s.a[m,:3]=c; s.a[m,3]=255
     def donker(s,m,n=1,ramps=None):
         """één tint donkerder binnen elke grondramp; de textuur valt in de schaduw weg (scheelt veel tegels)"""
-        a=s.a.astype(int); k=(a[...,0]<<16)|(a[...,1]<<8)|a[...,2]
+        ry,rx=np.flatnonzero(m.any(1)),np.flatnonzero(m.any(0))
+        if not len(ry): return
+        z=(slice(ry[0],ry[-1]+1),slice(rx[0],rx[-1]+1)); m=m[z]                     # alleen het stukje rond het object: scheelt minuten bij honderden rotsen
+        a=s.a[z].astype(int); k=(a[...,0]<<16)|(a[...,1]<<8)|a[...,2]
         for _ in range(n):
             nk=k.copy()
             for R in (ramps or s.ramps):
                 for i in range(4): v=R[i]; w=R[i+1 if s.zacht(R) and i else 2 if i<2 else 3]; nk[m&(k==(v[0]<<16|v[1]<<8|v[2]))]=w[0]<<16|w[1]<<8|w[2]
             k=nk
-        s.a[...,0],s.a[...,1],s.a[...,2]=k>>16,(k>>8)&255,k&255
+        q=s.a[z]; q[...,0],q[...,1],q[...,2]=k>>16,(k>>8)&255,k&255
     def zacht(s,R): return R in (PAD,) or R in getattr(s,'blokramps',[])
     def textuur(s,m,t,R,basis=1):
         """vlak nu, textuur pas na de schaduwen (zie leg): alleen in 8px-tegels die helemaal leeg zijn gebleven"""

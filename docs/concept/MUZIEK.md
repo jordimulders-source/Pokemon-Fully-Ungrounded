@@ -51,7 +51,15 @@
   - **Gitaarproef ronde 16 (25 dec, wacht op Jordi):** gitaar van 60 op de hoogte van 66; 69 chorus, 70 klein randje, 71 ringmodulator, 72 chorus met ringmodulator alleen in het trapje.
   - **Gitaarproef ronde 17 (25 dec, wacht op Jordi):** Jordi: "fabienk studio vanaf 1:31", "maar dat is wel met veel andere geluiden". Gemeten in de volle mix (dus een schatting): de tonen liggen vooral rond B3-E4, dezelfde hoogte als clip 65; sterk tot ±1000 Hz, daarboven veel zachter dan onze Fender. 73 = Fender van 60 op de hoogte van 65 met die klankverdeling, 74 = met chorus.
   - **Jordi over ronde 17 (letterlijk):** "73 en 74 kloppen maar zijn te dof omdat die iets teveel samplen, 65 is ok, maar heeft die scherpe randjes teveel".
-  - **Gitaarproef ronde 18 (25 dec, wacht op Jordi):** hoogte van 65. 75 = ongeveer halverwege 65 en 73; 76 = alleen de scherpe band (rond 1300-2600 Hz) zachter, het hoog erboven blijft; 77 = 76 met een zachtere plectrumtik.
+  - **Gitaarproef ronde 18 (25 dec, 76 gekozen):** hoogte van 65. 75 = ongeveer halverwege 65 en 73; 76 = alleen de scherpe band (rond 1300-2600 Hz) zachter, het hoog erboven blijft; 77 = 76 met een zachtere plectrumtik.
+  - **Oordeel (25 dec):** "ga maar met 76 bouwen"; "ik denk dat dat het beste is wat we met een gba sound kunnen bereiken".
+  - **v4, zes versies (25 dec, wacht op Jordi):** opdracht: "bouw maar naar een eindresultaat. Probeer wat speelse dingen en meerdere versies". Opnames `previews/fu_vs_bleb_v4_*.mp3`:
+    1. "de versie die we eerst al hadden": opbouw van v3 met riff 56 en gitaar 76. In de ROM (619).
+    2. "eentje waar een break komt en daarna een super funky bass lijn, zoals in fabienk (3:06 in de studio versie)": klappen en kreet op 0:56, bas vanaf 0:59 met octaafsprongen en gaten, elke paar maten een laag erbij, vanaf 1:14 komt onze riff eroverheen. Alleen het karakter is gemeten (korte tonen, bereik, dichtheid), geen noten overgenomen.
+    3. "eentje waar de climax nog 1 tempo extra helemaal te keer gaat": na de landing (2:25) klappen op 2:42, vanaf 2:45 riff en drums dubbel zo snel aangeslagen, 2:56 kwarttoontrap van een octaaf met roffel, 3:01 laatste landing. Opgevat als: klok gelijk, alleen het spelen versnelt.
+    4. "puur de vastgelegde lessen": nieuw nummer in 7/8 met een melodie in 2/4 erboven (vanaf 0:28), leeg op 0:47, nieuwe basriff 0:52, dronen 1:20, landing 1:48.
+    5. "een ronde tafel gesprek [...] met objectieve agents": `muziek/rondetafel/README.md`.
+    6. "eentje waar ik je helemaal vrij in laat": de vier vormen stellen zich voor, elk met een eigen luslengte (3, 4, 5, 7), lopen uit elkaar en landen steeds samen; ruzie 0:36, kreet 0:48, dans 0:51, uit de hand 1:15, vanaf 1:27 eindelijk allemaal dezelfde riff.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

@@ -73,3 +73,12 @@ keysplit fu_s56, 0
 keysplit fu_s68, 0
 	split 0, 68
 	split 1, 127
+
+keysplit fu_dada7, 0
+	split 0, 60
+	split 1, 62
+	split 2, 65
+	split 3, 69
+	split 4, 72
+	split 5, 75
+	split 6, 127

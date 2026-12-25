@@ -9271,3 +9271,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2084] - Bleb Florp: gitaar zonder scherpe randjes
 - Jordi: 73 en 74 "kloppen maar zijn te dof", 65 is ok "maar heeft die scherpe randjes teveel". Drie clips ertussenin (`docs/concept/muziek/gitaarproef/75` t/m `77`). Niet in de ROM.
+
+### [v.0.0.2085] - Bleb Florp: gitaar gekozen, zes versies van het gevecht
+- Jordi koos gitaar 76 ("ga maar met 76 bouwen", "het beste [...] wat we met een gba sound kunnen bereiken"): schone Fender (FreePats, CC0), 22 samples in de ROM, elke aanslag een andere opname. De oude gitaarsamples zijn eruit.
+- Zes versies, allemaal opgenomen uit de game (`docs/concept/muziek/previews/fu_vs_bleb_v4_*.mp3`): 1 de eerste opbouw met riff 56 (song 619 in de ROM), 2 met een break en een funky bas, 3 met een tweede climax over de eerste heen, 4 puur uit de lessen over Angine de Poitrine, 5 rondetafel van drie agents (`docs/concept/muziek/rondetafel/`), 6 vrije versie: vier vormen met lussen van 3, 4, 5 en 7. Versie 2-6 staan niet in de ROM.
+- Fout gevonden: in v1-v3 knipte de omzetting elke gitaartoon in de game kort af. Dat waren (mede) de "pauzes tussen de tonen". Hersteld.
+- Nieuw: `tools/grounded/fu_bleb_vrij.py`, `tools/grounded/bleb_opnemen.py`.

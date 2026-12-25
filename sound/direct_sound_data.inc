@@ -10063,26 +10063,6 @@ DirectSoundWaveData_fu_dembow_oud::
 	.incbin "sound/direct_sound_samples/fu/fu_dembow_oud.bin"
 
 	.align 2
-DirectSoundWaveData_fu_dada_gtr_50::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_50.bin"
-
-	.align 2
-DirectSoundWaveData_fu_dada_gtr_62::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_62.bin"
-
-	.align 2
-DirectSoundWaveData_fu_dada_oct_62::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_oct_62.bin"
-
-	.align 2
-DirectSoundWaveData_fu_dada_oct_74::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_oct_74.bin"
-
-	.align 2
-DirectSoundWaveData_fu_dada_akk_50::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_akk_50.bin"
-
-	.align 2
 DirectSoundWaveData_fu_dada_bas_38::
 	.incbin "sound/direct_sound_samples/fu/fu_dada_bas_38.bin"
 
@@ -10103,5 +10083,89 @@ DirectSoundWaveData_fu_dada_bleh::
 	.incbin "sound/direct_sound_samples/fu/fu_dada_bleh.bin"
 
 	.align 2
-DirectSoundWaveData_fu_dada_gtr_74::
-	.incbin "sound/direct_sound_samples/fu/fu_dada_gtr_74.bin"
+DirectSoundWaveData_fu_dada_fender_59_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_h2::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_h2.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_h3::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_h3.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_z0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_z0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_z1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_z1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_z2::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_z2.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_59_z3::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_59_z3.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_61_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_61_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_61_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_61_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_61_h2::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_61_h2.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_61_h3::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_61_h3.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_64_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_64_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_64_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_64_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_67_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_67_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_67_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_67_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_71_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_71_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_71_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_71_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_74_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_74_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_74_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_74_h1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_77_h0::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_77_h0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dada_fender_77_h1::
+	.incbin "sound/direct_sound_samples/fu/fu_dada_fender_77_h1.bin"

@@ -40,15 +40,75 @@ voice_group fu_schoon_zampona_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_67, 255, 0, 255, 185
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_79, 255, 0, 255, 185
 
-voice_group fu_dada_gtr_keysplit
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_50, 255, 0, 255, 25
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_62, 255, 0, 255, 25
+voice_group fu_dada_h0_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h0, 255, 0, 255, 50
 
-voice_group fu_dada_hoog_keysplit
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_62, 255, 0, 255, 25
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_gtr_74, 255, 0, 255, 25
+voice_group fu_dada_z0_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_z0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h0, 255, 0, 255, 50
 
-voice_group fu_dada_oct_keysplit
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_oct_62, 255, 0, 255, 25
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_oct_74, 255, 0, 255, 25
+voice_group fu_dada_h1_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h1, 255, 0, 255, 50
+
+voice_group fu_dada_z1_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_z1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h1, 255, 0, 255, 50
+
+voice_group fu_dada_h2_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_h2, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h2, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h0, 255, 0, 255, 50
+
+voice_group fu_dada_z2_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_z2, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h2, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h0, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h0, 255, 0, 255, 50
+
+voice_group fu_dada_h3_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_h3, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h3, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h1, 255, 0, 255, 50
+
+voice_group fu_dada_z3_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_59_z3, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_61_h3, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_64_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_67_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_71_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h1, 255, 0, 255, 50
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h1, 255, 0, 255, 50
 

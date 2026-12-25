@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Klanken voor de battle themes van Bleb Florp (stijl: Angine de Poitrine; meetwaarden in docs/concept/muziek/ANGINE_STUDIE.md).
-Gitaar, bas en drums uit FluidR3 door een eigen versterker; de kreet is gesynthetiseerd; niets uit opnames van de band.
-  fu_dada_gtr_50/62/74   schone elektrische gitaar die doorklinkt (v1 kort snaarmodel: "meer een synth"; v2 vervormd: "echt net doom", Jordi)
-  fu_dada_oct_62/74      dezelfde gitaar met een octaaf erboven (octaver)
-  fu_dada_akk_50         open akkoord (grondtoon, kwint, octaaf) in een sample: een stem, dus als geheel een kwarttoon te schuiven
+Gitaar = echte opnames van FreePats; bas en drums uit FluidR3 door een eigen versterker; de kreet is gesynthetiseerd; niets uit opnames van de band.
+  fu_dada_fender_*       schone Fender, 18 losse aanslagen op 7 hoogtes (h = hard, z = zacht), van FreePats (CC0)
   fu_dada_bas_38         bas met plectrum en overdrive
   fu_dada_kick/snare/tom gedempte, droge drums        fu_dada_bleh   de kreet
-De programma's (88-93) en drumtoetsen (76-79) staan in fu_samples.py.
+De programma's (88-97) en drumtoetsen (76-79) staan in fu_samples.py.
 Gebruik: python3.11 tools/grounded/dada_samples.py"""
 import os, sys
 import numpy as np
@@ -83,26 +81,23 @@ def tik(y, db=7, tau=.035):
     return y * (1 + (10 ** (db / 20) - 1) * np.exp(-np.arange(len(y)) / SR / tau))
 
 
-def gitaar(note, octaaf=0.0):
-    x = echt(27, note) + .6 * echt(25, note)                          # elektrisch schoon + staalsnaren voor de aanslag
-    y = schoon(x / np.abs(x).max(), note)
-    y = y / np.abs(y).max()
-    if octaaf:
-        h = echt(27, note + 12); h = schoon(h, note + 12)
-        y = y + octaaf * h / np.abs(h).max()
-    y = tik(verval(y, 26))
-    return y / np.abs(y).max() + .22 * plectrum(len(y))
+FREEPATS = os.environ.get('FREEPATS', '/home/user/freepats')         # git clone github.com/freepats/electric-guitar-FSBS-clean (CC0)
+ZONES = {59: ('B3_s5', 4, 4), 61: ('C#4_s5', 4, 0), 64: ('E4_s6', 2, 0), 67: ('G4_s6', 2, 0), 71: ('B4_s6', 2, 0), 74: ('D5_s6', 2, 0),
+         77: ('F5_s6', 2, 0)}                                        # grondtoets: (bestand, harde aanslagen, zachte aanslagen)
 
 
-def akkoord(note):
-    n = int(SR * DUUR)
-    y = np.zeros(n)
-    for i, (iv, g) in enumerate(((0, 1), (7, .8), (12, .8))):  # elke snaar los, een duidelijke haal
-        s = int(SR * .012 * i)
-        h = schoon(echt(27, note + iv) + .6 * echt(25, note + iv), note + iv)
-        y[s:] += g * (h / np.abs(h).max())[:n - s]
-    y = tik(verval(y, 22), 5)
-    return y / np.abs(y).max() + .22 * plectrum(n)
+def fender(note, hard, keer):
+    """Gitaar van proefclip 76 (Jordi, 25 dec: "ga maar met 76 bouwen"): schone Fender, elke aanslag een eigen opname; alleen de
+    scherpe band rond 1850 Hz zachter. Geen vervorming."""
+    import subprocess
+    f = os.path.join(FREEPATS, 'electric-guitar-fsbs-clean/samples/bridge', ZONES[note][0] + ('_%02d' if hard else '_soft_%02d') % (keer + 1) + '.flac')
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float)
+    i = np.argmax(np.abs(x) > .04 * np.abs(x).max())
+    x = filt(x[max(0, i - int(.002 * SR)):][:int((1.3 if note < 64 else .9) * SR)], 'highpass', 40, 1)
+    x = piek(piek(x, 1850, -10, 1.0), 1000, 3, .8)
+    x = x / np.sqrt((x[:int(.17 * SR)] ** 2).mean())
+    return x if hard else .8 * x
 
 
 def bas(note):
@@ -160,10 +155,6 @@ def snare():
 
 
 BANK = {   # naam: (samplefrequentie, grondtoets, functie)
-    'fu_dada_gtr_50': (11025, 50, lambda: gitaar(50)), 'fu_dada_gtr_62': (11025, 62, lambda: gitaar(62)),
-    'fu_dada_gtr_74': (11025, 74, lambda: gitaar(74)),
-    'fu_dada_oct_62': (11025, 62, lambda: gitaar(62, .9)), 'fu_dada_oct_74': (11025, 74, lambda: gitaar(74, .7)),
-    'fu_dada_akk_50': (11025, 50, lambda: akkoord(50)),
     'fu_dada_bas_38': (11025, 38, lambda: bas(38)),
     'fu_dada_kick': (16000, 60, lambda: kick()),
     'fu_dada_snare': (fs.HELDER, 60, lambda: snare()),
@@ -171,15 +162,22 @@ BANK = {   # naam: (samplefrequentie, grondtoets, functie)
     'fu_dada_bleh': (16000, 60, bleh),
 }
 
-GOED = ('fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh')   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
+for _n, (_f, _h, _z) in ZONES.items():
+    for _i in range(_h + _z):
+        BANK['fu_dada_fender_%d_%s%d' % (_n, 'h' if _i < _h else 'z', _i % _h)] = (fs.HELDER if _n < 64 else 16000, _n, lambda n=_n, i=_i, h=_h: fender(n, i < h, i % h))
+
+GOED = ('fu_dada_bas_38', 'fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh')   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
 
 
 def main():
     inc = open(fs.DATA).read()
+    top = {n: max(np.abs(resample(fn(), SR, rate)).max() for m, (rate, k, fn) in BANK.items() if m[:17] == n[:17])
+           for n, (rate, _, fn) in BANK.items() if 'fender' in n}      # binnen een zone houden de aanslagen hun onderlinge volume
     for name, (rate, key, fn) in BANK.items():
         if name in GOED and name not in sys.argv[1:]:
             continue
-        a = fs.norm(resample(fn(), SR, rate))
+        a = resample(fn(), SR, rate)
+        a = a / top[name] * .97 if name in top else fs.norm(a)
         fade = int(rate * .02)
         a[-fade:] *= np.linspace(1, 0, fade)
         write_wav(fs.OUT + name + '.wav', a, rate, key, None)

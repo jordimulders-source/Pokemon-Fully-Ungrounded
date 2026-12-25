@@ -431,7 +431,9 @@ def uit_rom(naam):
 
 def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None, toets=0, warm=False, effect=()):
     wortel = 56 + omhoog
-    g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
+    if klank is None and not spel:
+        raise SystemExit('clip %s gebruikte een oude gitaarsample die uit de ROM is; de mp3 staat nog in de map' % nr)
+    g = np.zeros(8) if klank is None else gba(klank(wortel), rate)
     if klank is None:
         wortel = 50 + omhoog
     u = op(g) if wissel else g

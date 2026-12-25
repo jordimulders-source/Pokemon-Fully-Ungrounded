@@ -29,15 +29,6 @@ gBattlescriptsForUsingItem::
 	.4byte BattleScript_ItemIncreaseStat             @ EFFECT_ITEM_INCREASE_ALL_STATS
 	.4byte BattleScript_UsePokeFlute                 @ EFFECT_ITEM_USE_POKE_FLUTE
 
-	.align 2
-gBattlescriptsForSafariActions::
-	.4byte BattleScript_ActionWatchesCarefully
-	.4byte BattleScript_ActionGetNear
-	.4byte BattleScript_ActionThrowPokeblock
-	.4byte BattleScript_ActionWallyThrow
-	.4byte BattleScript_ActionThrowRock
-	.4byte BattleScript_ActionThrowBait
-
 BattleScript_ItemEnd:
 	end
 
@@ -177,11 +168,6 @@ BattleScript_BallThrowByWally::
 	printstring STRINGID_TRAINER1USEDITEM
 	handleballthrow
 
-BattleScript_SafariBallThrow::
-	printstring STRINGID_PLAYERUSEDITEM
-	updatestatusicon BS_ATTACKER
-	handleballthrow
-
 BattleScript_SuccessBallThrow::
 	setbyte sMON_CAUGHT, TRUE
 	incrementgamestat GAME_STAT_POKEMON_CAPTURES
@@ -230,11 +216,6 @@ BattleScript_ShakeBallThrow::
 	waitanimation
 	waitmessage B_WAIT_TIME_LONG
 	handlefailedvictorycatch
-	jumpifword CMP_NO_COMMON_BITS, gBattleTypeFlags, BATTLE_TYPE_SAFARI, BattleScript_ShakeBallThrowEnd
-	jumpifbyte CMP_NOT_EQUAL, gNumSafariBalls, 0, BattleScript_ShakeBallThrowEnd
-	printstring STRINGID_OUTOFSAFARIBALLS
-	waitmessage B_WAIT_TIME_LONG
-	setbyte gBattleOutcome, B_OUTCOME_NO_SAFARI_BALLS
 BattleScript_ShakeBallThrowEnd::
 	finishaction
 
@@ -251,7 +232,7 @@ BattleScript_RunByUsingItem::
 	setbyte gBattleOutcome, B_OUTCOME_RAN
 	finishturn
 
-BattleScript_ActionWatchesCarefully:
+BattleScript_ActionWatchesCarefully::
 	printfromtable gSafariReactionStringIds
 	waitmessage B_WAIT_TIME_LONG
 #if IS_FRLG
@@ -259,20 +240,7 @@ BattleScript_ActionWatchesCarefully:
 #endif
 	end
 
-BattleScript_ActionGetNear:
-	printfromtable gSafariGetNearStringIds
-	waitmessage B_WAIT_TIME_LONG
-	end
-
-BattleScript_ActionThrowPokeblock:
-	printstring STRINGID_THREWPOKEBLOCKATPKMN
-	waitmessage B_WAIT_TIME_LONG
-	playanimation BS_ATTACKER, B_ANIM_POKEBLOCK_THROW, NULL
-	printfromtable gSafariPokeblockResultStringIds
-	waitmessage B_WAIT_TIME_LONG
-	end
-
-BattleScript_ActionWallyThrow:
+BattleScript_ActionWallyThrow::
 	printstring STRINGID_RETURNMON
 	waitmessage B_WAIT_TIME_LONG
 	returnatktoball
@@ -336,15 +304,3 @@ BattleScript_GhostBallDodge::
 	printstring STRINGID_ITDODGEDBALL
 	waitmessage B_WAIT_TIME_LONG
 	finishaction
-
-BattleScript_ActionThrowRock::
-	printstring STRINGID_THREWROCK
-	waitmessage B_WAIT_TIME_LONG
-	playanimation BS_ATTACKER, B_ANIM_ROCK_THROW
-	end
-
-BattleScript_ActionThrowBait::
-	printstring STRINGID_THREWBAIT
-	waitmessage B_WAIT_TIME_LONG
-	playanimation BS_ATTACKER, B_ANIM_POKEBLOCK_THROW
-	end

@@ -686,13 +686,7 @@
 #define FLAG_RECEIVED_RESORT_WINE  0x277 // Project Grounded: Wallace' wijn (Berry Juice) in het PARADISO RESORT ontvangen
 #define FLAG_HIDE_RESORT_RIVAL     0x278 // Project Grounded: rivaal in het PARADISO RESORT; in OnTransition gezet/gewist (post-game)
 #define FLAG_HIDE_SKY_PILLAR_GIRATINA  0x279 // Project Grounded: Giratina (static) onderin de omgekeerde Sky Pillar
-#define FLAG_FISH_TOURNEY_WEEK_BIT0  0x27A // Project Grounded: visserstoernooi (Dewford), 0x27A-0x27E = (week % 31) + 1 van de laatst opgehaalde prijs
-#define FLAG_FISH_TOURNEY_WEEK_BIT1  0x27B // Project Grounded: visserstoernooi, weekbit 1
-#define FLAG_FISH_TOURNEY_WEEK_BIT2  0x27C // Project Grounded: visserstoernooi, weekbit 2
-#define FLAG_FISH_TOURNEY_WEEK_BIT3  0x27D // Project Grounded: visserstoernooi, weekbit 3
-#define FLAG_FISH_TOURNEY_WEEK_BIT4  0x27E // Project Grounded: visserstoernooi, weekbit 4
-#define FLAG_FISH_TOURNEY_TROPHY     0x27F // Project Grounded: visserstoernooi, trofee (1e plaats) ooit ontvangen
-#define FLAG_FISH_TOURNEY_LUCKY_EGG  0x280 // Project Grounded: visserstoernooi, Lucky Egg (eerste troostprijs) ontvangen
+// 0x27A-0x280: vrij (was het visserstoernooi, Project Grounded)
 #define FLAG_HIDE_FLOWER_PARADISE_SHAYMIN  0x281 // Project Grounded: Shaymin gevangen
 #define FLAG_RECEIVED_GRACIDEA  0x282 // Project Grounded: Gracidea na het vangen van Shaymin
 #define FLAG_RECEIVED_KUBFU  0x283 // Project Grounded: Kubfu van de dojomeester (Dewford)
@@ -2015,13 +2009,7 @@
 #define FLAG_ITEM_BEACON_LIGHTHOUSE_THUNDER_STONE        FLAG_GROUNDED(103) // Project Grounded: vuurtoren 1F: Thunder Stone
 #define FLAG_ITEM_BEACON_LIGHTHOUSE_ELECTIRIZER          FLAG_GROUNDED(104) // Project Grounded: vuurtoren 2F: Electirizer
 // }
-// Forces-trio op routes (src/forces.c): DONE = gevangen/verslagen (permanent), HIDE = objectflag, per kaartlading gezet.
-#define FLAG_FORCES_TORNADUS_DONE               FLAG_GROUNDED(50)
-#define FLAG_FORCES_THUNDURUS_DONE              FLAG_GROUNDED(51)
-#define FLAG_FORCES_LANDORUS_DONE               FLAG_GROUNDED(52)
-#define FLAG_FORCES_HIDE_TORNADUS               FLAG_GROUNDED(53)
-#define FLAG_FORCES_HIDE_THUNDURUS              FLAG_GROUNDED(54)
-#define FLAG_FORCES_HIDE_LANDORUS               FLAG_GROUNDED(55)
+// FLAG_GROUNDED 50-55: vrij (was het Forces-trio, Project Grounded)
 
 // Hoopa-quest (Mirage Bazaar, Route 111; data/maps/MirageBazaar/scripts.inc)
 #define FLAG_HOOPA_WISH_RICHES                  FLAG_GROUNDED(0)  // wens: rijkdom (Big Nugget)
@@ -2130,11 +2118,7 @@
 // abandoned_ship_night { (tools/grounded/maptools/abandoned_ship_night.py; FLAG_GROUNDED 1400-1439: 1400-1402 nieuwe items (blok nieuwe_items), 1410 spookmatroos, 1403-1409 en 1411-1439 nog vrij)
 #define FLAG_HIDE_NIGHT_CABINS_SAILOR                    FLAG_GROUNDED(1410) // Project Grounded: Abandoned Ship benedendek: de spookmatroos is na zijn praatje opgelost (verbergt hem)
 // }
-// enamorus { (src/enamorus.c, tools/grounded/maptools/enamorus_towns.py; FLAG_GROUNDED 1360-1399: 1360-1362 in gebruik, 1363-1399 nog vrij)
-#define FLAG_ENAMORUS_DONE                      FLAG_GROUNDED(1360) // Project Grounded: Enamorus gevangen (liefdesdagen blijven, zonder Enamorus)
-#define FLAG_ENAMORUS_HIDE                      FLAG_GROUNDED(1361) // Project Grounded: verbergt Enamorus (gezet/gewist door src/enamorus.c)
-#define FLAG_LOVEDAY_HIDE                       FLAG_GROUNDED(1362) // Project Grounded: verbergt koppels, Birch en zijn drol (liefdesdag)
-// }
+// FLAG_GROUNDED 1360-1399: vrij (was Enamorus, Project Grounded)
 
 // legends2 { (tools/grounded/maptools/legends2.py; FLAG_GROUNDED 1520-1579: 1520-1540 in gebruik, 1541-1579 nog vrij)
 #define FLAG_CAUGHT_KANTO_ARTICUNO                       FLAG_GROUNDED(1520) // Project Grounded: Articuno (Shoal Cave) gevangen

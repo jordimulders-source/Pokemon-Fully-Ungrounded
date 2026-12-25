@@ -451,8 +451,6 @@ void SetControllerToPlayerPartner(enum BattlerId battler);
 void PlayerPartnerBufferExecCompleted(enum BattlerId battler);
 
 // safari controller
-void SetControllerToSafari(enum BattlerId battler);
-void SafariBufferExecCompleted(enum BattlerId battler);
 
 // wally controller
 void SetControllerToWally(enum BattlerId battler);

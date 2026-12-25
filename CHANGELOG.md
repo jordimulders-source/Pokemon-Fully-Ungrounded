@@ -9337,7 +9337,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2099] - Kaseko: West-Afrikaanse gitaar
 - Idee van Jordi: een gitaar zoals in West-Afrikaanse muziek "moet er sws in". Twee proefjes met een getokkelde highlife-gitaar (`docs/concept/muziek/kaseko/14` en `15`). Niet in de ROM.
 
-### [v.0.0.2100] - Melodieonderzoek: dominantie gemeten op het geluid, blindtest
+### [v.0.0.2100] - Bleb Florp v12: intro op zes stopmomenten
+- Jordi over v11: "nee net te vroeg", "doe in de volgende ronde het op diverse momente stoppen", "dan kan ik netjes aangeven waar". Zes clips, steeds één noot later: 4,53 / 4,71 / 4,88 / 5,06 / 5,23 / 5,41 s. Tot de stop noot voor noot de originele intro; de kreet schuift mee, de riff blijft op 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v12_*.mp3`, `fu_bleb.py s42` t/m `s47`).
+- In de ROM staat voorlopig nr. 3 (4,88 s).
+
+### [v.0.0.2101] - Kaseko ronde 4: highlife-gitaar opnieuw
+- Clip 9 (Lieve Hugo) en 10 (Trafassi) zijn de basis (Jordi). Highlife-gitaar opnieuw gemaakt met twee gitaren, in twee klanken (`docs/concept/muziek/kaseko/16` t/m `21`). Niet in de ROM.
+
+### [v.0.0.2102] - Kaseko ronde 5: vrije gitaaropnames
+- Highlife-gitaar met echte, vrije opnames van FreePats (CC0): Fender, jazzgitaar en Spaanse gitaar (`docs/concept/muziek/kaseko/22` t/m `26`). Niet in de ROM.
+
+### [v.0.0.2103] - Melodieonderzoek: dominantie gemeten op het geluid, blindtest
 - Jordi: "1 instrument die heel dominant heel veel wil doen, waardoor er een chiptune effect ontstaat denk ik", nog niet bewezen. Nieuw: `tools/grounded/dominant_check.py` speelt nummers na zoals de GBA en meet hoe hard elk geluid echt klinkt.
 - Uitkomst: 16 van de 19 afgekeurde versies zijn dominanter dan de goedgekeurde versie van hetzelfde nummer; over alle nummers samen is het verschil zwak en er zijn uitzonderingen (`docs/concept/muziek/MELODIE_PATROON.md`).
 - Blindtest van acht clips (Zygarde en Realm Trio C) in `docs/concept/muziek/blindtest/`, wacht op Jordi. Geen muziek, samples of ROM gewijzigd.

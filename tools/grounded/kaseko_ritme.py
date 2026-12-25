@@ -92,11 +92,40 @@ R3 = {
 # Highlife-gitaar (idee Jordi: "een gitaar die ik ook in west afrikaanse muziek tegenkom"): tok = getokkelde lijn per maat, cijfer = trede op de vijftoonsladder van het akkoord.
 R3['14_highlife_een_gitaar'] = dict(R3['13_als_sabakoe'], uitleg='clip 13 met een getokkelde highlife-gitaar', tok=[['5..34.2.5..34.3.', '6..45.3.4.32.3..']])
 R3['15_highlife_twee_gitaren'] = dict(R3['9_als_hugo'], uitleg='clip 9 met twee gitaren die in elkaar grijpen', tok=[['5..3.5..6..5.3..', '5..3.5..4..3.2..'], ['.2..3...2..3...2', '..3..2.3..2..3.2']])
+# Ronde 4: hi = hoge gitaar in tertsen, lo = lage gitaar die het akkoord breekt; cijfer = trap van de toonladder geteld vanaf de grondtoon van het akkoord (0-9), snaren klinken door, helder.
+# Zelfde noten, twee klanken: 'fen' (opname) of 'req' (berekende snaar met chorus).
+HL_H = dict(hi=['4..45.4.2.4..2..', '4..45.7..5.4.2..', '7..75.4.5..4.2..', '4..42.0.2..2....'], lo=['0..2.4.20..2.4.2', '0..2.4.20.2.4.2.'])
+HL_T = dict(hi=['4.42.4.45.4.2.4.', '4.42.4.57.5.4.2.', '7.75.4.57.5.4.5.', '4.42.0.24...2...'], lo=['..4.2.4...4.2.42', '..4.2.4..24.2.4.'])
+for nm, basis, hl, kl in (('16_hugo_highlife_fender', '9_als_hugo', HL_H, 'fen'), ('17_hugo_highlife_snaar', '9_als_hugo', HL_H, 'req'), ('18_trafassi_highlife_fender', '10_als_trafassi', HL_T, 'fen'), ('19_trafassi_highlife_snaar', '10_als_trafassi', HL_T, 'req')):
+    R3[nm] = dict(R3[basis], hl=hl, klank=kl, uitleg='highlife in tertsen met tweede gitaar, klank ' + kl, mix=dict(git=-12, org=-12, hi=1, lo=-4))
+for nm, van in (('20_alleen_gitaren_fender', '16_hugo_highlife_fender'), ('21_alleen_gitaren_snaar', '17_hugo_highlife_snaar')): R3[nm] = dict(R3[van], solo=1, uitleg='alleen de twee gitaren van ' + van[:2])
+# Ronde 5: zelfde noten als ronde 4, klank uit de volledige FreePats-sets.
+for nm, van, kl in (('22_alleen_fender_echt', '20_alleen_gitaren_fender', 'fender'), ('23_alleen_jazzgitaar', '20_alleen_gitaren_fender', 'jazz'), ('24_alleen_spaanse_gitaar', '20_alleen_gitaren_fender', 'spaans'),
+                    ('25_hugo_fender_echt', '16_hugo_highlife_fender', 'fender'), ('26_trafassi_fender_echt', '18_trafassi_highlife_fender', 'fender')):
+    R3[nm] = dict(R3[van], klank=kl, uitleg='opnames van FreePats: ' + kl)
 AK.update({'Eb': (3, (0, 4, 7)), 'G': (7, (0, 4, 7)), 'D': (2, (0, 4, 7))})
 
 def zacht(y, ms, hz):
     n = int(ms * SR / 1000); y = y.copy(); y[:n] *= np.linspace(0, 1, n) ** 1.5      # ronde inzet
     F = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR); return np.fft.irfft(F / np.sqrt(1 + (f / hz) ** 4), len(y))
+
+# Volledige FreePats-gitaren (CC0, github.com/freepats/<map>, klonen naar $FREEPATS): elke toon uit de dichtstbijzijnde opname, elke aanslag een andere, geen filter.
+FP = os.environ.get('FREEPATS', '/home/user/freepats'); LIJST = {}; RUW = {}
+SETS = dict(fender='electric-guitar-fsbs-clean/samples/bridge', jazz='electric-guitar-fsbs-jazz/samples/bridge', spaans='spanish-classical-guitar/samples')
+def opname(kl, m, sec, soft, rng):
+    import re
+    if kl not in LIJST:
+        L = LIJST[kl] = {}
+        for f in sorted(os.listdir(os.path.join(FP, SETS[kl]))):
+            z = re.match(r'([A-G]#?)(\d)(_s\d)?(_soft)?(_\d+)?\.flac$', f)
+            if z: L.setdefault(bool(z[4]), {}).setdefault(12 * int(z[2]) + 12 + 'C C# D D# E F F# G G# A A# B'.split().index(z[1]), []).append(f)
+    L = LIJST[kl]; dicht = lambda t: min(t, key=lambda k: abs(k - m)); k = dicht(L[False]); fs = L[False][k]
+    if soft and True in L and abs(dicht(L[True]) - m) <= 3: k = dicht(L[True]); fs = L[True][k]
+    f = fs[rng.integers(len(fs))]
+    if (kl, f) not in RUW:
+        d = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-t', '4', '-i', os.path.join(FP, SETS[kl], f), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
+        i = np.argmax(abs(d) > .04 * abs(d).max()); d = d[max(0, i - int(.002 * SR)):]; RUW[kl, f] = d / np.sqrt((d[:int(.17 * SR)] ** 2).mean()) * .2
+    d = RUW[kl, f]; n = int((sec + .15) * SR); y = np.interp(np.arange(n) * 2 ** ((m - k) / 12), np.arange(len(d)), d, right=0); e = int(sec * SR); y[e:] *= np.exp(-np.arange(n - e) / (.04 * SR)); return y
 
 def bouw3(naam):
     x = R3[naam]; q = 60 / x['bpm'] / 4; rng = np.random.default_rng(7); ch = x['ch'].split(); n = 13; N = int((n * 16 * q + 1.8) * SR); st = {}
@@ -124,11 +153,22 @@ def bouw3(naam):
                 if z != '.':
                     duur = next((k for k in range(1, 5) if i + k >= 16 or pa[i + k] != '.'), 4)
                     zet('tok%d' % u, zacht(g.note('fen', lad[int(z)], duur * q * 1.15, .5), 2.5, 5000), (b * 16 + i) * q + rng.normal(0, .004), rng.uniform(.8, 1.05), (.35, -.4)[u])
+    if 'hl' in x:
+        top = AK[ch[0]][0]; lad = [m for m in range(36, 100) if (m - top) % 12 in (0, 2, 4, 5, 7, 9, 11)]
+        for b in range(3, n):
+            r = AK[ch[(b - 1) % 4]][0]
+            for u, laag in (('hi', 64), ('lo', 52)):
+                pa = x['hl'][u][(b - 1) % len(x['hl'][u])]; assert len(pa) == 16, pa; w = lad.index(next(m for m in range(laag, laag + 12) if m % 12 == r))
+                for i, z in enumerate(pa):
+                    if z == '.': continue
+                    d = int(z); st_ = [d] if u == 'lo' else [d, d - (3 if d in (0, 7) else 2)]
+                    for j, dd in enumerate(st_): zet(u, opname(x['klank'], lad[w + dd], q * 3.2, u == 'lo' and i % 4 != 0, rng) if x['klank'] in SETS else (lambda y: zacht(y, 9, 4500) if x['klank'] == 'req' else y)(g.note(x['klank'], lad[w + dd], q * 3.2, .5)), (b * 16 + i) * q + j * .006 + rng.normal(0, .003), (1, .7)[j] * (1.05 if i in (0, 3, 6, 11) else .8), dict(hi=.35, lo=-.45)[u])
     e = n * 16 * q; r, iv = AK[ch[0]]
     zet('bas', g.note('bass', next(m for m in range(31, 43) if m % 12 == r), q * 6, .9), e, 1); zet('cong', zacht(g.note('cong', 60, .1, 1.), 5, 2600), e, .8, -.2)
     for j, m in enumerate([m for m in range(58, 70) if (m - r) % 12 in iv]): zet('git', zacht(g.note('fen', m, q * 6, .4), 3, 3500), e + j * .02, 1, .25)
     doel = dict(bas=0, git=-2 if 'tok' not in x else -7, tok0=1, tok1=-2, org=-8, cong=-7, tumba=-4, boH=-13, boL=-12, shk=-17, sn=-15); doel.update(x['mix'])
     W_ = np.zeros((2, N)); rms = lambda L: np.sqrt((L[:, np.abs(L).max(0) > 1e-4] ** 2).mean()); ref = rms(st['bas'])
+    if x.get('solo'): k0 = int(3 * 16 * q * SR); st = {k: st[k][:, k0:] for k in ('hi', 'lo')}; N -= k0; W_ = np.zeros((2, N))
     for k, L in st.items(): W_ += L * ref / rms(L) * 10 ** (doel[k] / 20)
     for dl, gn in ((.023, .14), (.041, .11), (.067, .08), (.103, .05)):
         k = int(dl * SR); W_[0, k:] += W_[1, :-k] * gn; W_[1, k:] += W_[0, :-k] * gn

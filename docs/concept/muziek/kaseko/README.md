@@ -69,4 +69,28 @@ Letterlijk: "ik herken ook vaak een gitaar die ik ook in west afrikaanse muziek 
 | `14_highlife_een_gitaar.mp3` | clip 13 met een getokkelde gitaar |
 | `15_highlife_twee_gitaren.mp3` | clip 9 met twee gitaren die in elkaar grijpen (hoog rechts, laag links) |
 
+## Oordeel ronde 3 en ronde 4: highlife-gitaar opnieuw (25 dec, wacht op Jordi)
+Jordi: "ik denk dat het highlife is, maar die is hier niet goed nagemaakt. Ik denk dat ronde 9 tm 13 goed is, en dat ik vooral de Lieve Hugo en Trafassi versies zie zitten, 2 verschillende stijlen muziek uit hetzelfde genre". Daarna: "het is idd de highlife gitaar weet ik na wat youtuben", "dus die moet je eerst gaan namaken". **Basis = clip 9 en 10; 14 en 15 afgevallen; eerst de gitaar, dan de melodie.**
+Bronnen (alleen zoekresultaten gelezen): tokkelen met twee vingers ([Wikipedia: Highlife](https://en.wikipedia.org/wiki/Highlife)); schone, heldere klank zonder vervorming, solo- plus ritmegitaar, patronen van 2 of 4 maten ([tystringz](https://tystringz.com/blog/afrobeats-guitar-techniques)). Tertsen zijn een keuze van Claude, niet uit deze bronnen.
+Anders dan 14-15: hoge gitaar tweestemmig (vooral tertsen), lage gitaar breekt het akkoord, snaren klinken door, geen filter op de opname, slaggitaar en orgel naar achteren. Dezelfde noten in twee klanken:
+| Clip | Basis | Klank | Aanslag (mediaan / p90; echte nummers 1,3-1,6 / 2,0-2,5) |
+|---|---|---|---|
+| `16_hugo_highlife_fender.mp3` | 9 | opname van een Fender | 1,1 / 1,9 |
+| `17_hugo_highlife_snaar.mp3` | 9 | berekende snaar met chorus | 1,7 / 3,0 |
+| `18_trafassi_highlife_fender.mp3` | 10 | Fender | 1,2 / 1,9 |
+| `19_trafassi_highlife_snaar.mp3` | 10 | snaar | 1,8 / 3,0 |
+| `20_alleen_gitaren_fender.mp3`, `21_alleen_gitaren_snaar.mp3` | 16 en 17 | alleen de twee gitaren | - |
+
+## Ronde 5: vrije gitaaropnames (25 dec, wacht op Jordi)
+Jordi: "kijk eens online of je gratis geluiden kan vinden", "dat werkte bij het bleb florp nummer ook". Zelfde bron als daar: **FreePats op GitHub, CC0** (vrij te gebruiken, geen naamsvermelding nodig). Kant-en-klare highlife-loops zijn vooral betaald of zonder duidelijke licentie; niet gebruikt.
+Oorzaak ronde 4 (deels): de Fender in de ROM is voor Bleb Florp bewerkt (1850 Hz -10 dB) en er werden maar 2 tonen van opgerekt. Nu de onbewerkte set, elke aanslag een andere opname (Spaans: een per toon). Zelfde noten als ronde 4; band 1200-2600 Hz 3 dB sterker dan clip 20.
+| Clip | Wat |
+|---|---|
+| `22_alleen_fender_echt.mp3` | alleen gitaren, `electric-guitar-fsbs-clean` |
+| `23_alleen_jazzgitaar.mp3` | alleen gitaren, `electric-guitar-fsbs-jazz` (dezelfde Fender, andere versterker) |
+| `24_alleen_spaanse_gitaar.mp3` | alleen gitaren, `spanish-classical-guitar` |
+| `25_hugo_fender_echt.mp3`, `26_trafassi_fender_echt.mp3` | Fender op clip 9 en 10 |
+
+Klonen naar `/home/user/freepats/` (of `$FREEPATS`). Voor de ROM later een beperkt aantal tonen kiezen.
+
 Nog nodig: een saxofoonsample (niet in de repo).

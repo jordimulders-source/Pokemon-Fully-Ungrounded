@@ -211,18 +211,34 @@ def grunt(naam='vs_bleb', versie='basis'):
         een = [(0, 0, 2), (3, 0, 1), (4, 12, 1), (6, 10, 1), (7, 12, 1), (10, 0, 1), (11, 3, 1), (12, 5, 1), (14, 3, 1)]
         twee = [(0, 0, 2), (3, 0, 1), (4, 12, 1), (7, 10, 1), (8, 7, 1), (10, 5, 1), (12, 2, 1), (13, 2.5, 1), (14, 3, 1), (15, 3.5, 1)]
         vier = [(0, 0, 2), (3, 0, 1), (4, 12, 1), (6, 15, 1), (7, 12, 1), (9, 10, 1), (10, 7, 1), (12, 10, 1), (13, 10.5, 1), (14, 11, 1), (15, 11.5, 1)]
+        if versie.startswith('lang'):                              # v6 (Jordi over v5: "doet nu weer het doom ding", "afgekapt"): tonen lopen
+            trapje = [(8, 2, 2), (10, 2.5, 2), (12, 3, 2), (14, 3.5, 2)]                        # door tot de volgende, trapje in achtsten
+            hoogtrap = [(8, 10, 2), (10, 10.5, 2), (12, 11, 2), (14, 11.5, 2)]
+            if versie == 'lang':                                   # A: dezelfde noten als v5
+                een = [(0, 0, 3), (3, 0, 1), (4, 12, 2), (6, 10, 1), (7, 12, 2), (10, 0, 1), (11, 3, 1), (12, 5, 2), (14, 3, 2)]
+                twee = [(0, 0, 3), (3, 0, 1), (4, 12, 3), (7, 10, 1)] + trapje
+                vier = [(0, 0, 3), (3, 0, 1), (4, 12, 2), (6, 15, 1), (7, 12, 1)] + hoogtrap
+            else:                                                  # B: niet telkens terug naar de lage grondtoon, maar lopen
+                een = [(0, 0, 3), (3, 3, 1), (4, 5, 2), (6, 7, 3), (10, 5, 2), (12, 3, 2), (14, 2, 2)]
+                twee = [(0, 0, 3), (3, 7, 1), (4, 12, 2), (6, 10, 2)] + trapje
+                vier = [(0, 0, 3), (3, 3, 1), (4, 5, 2), (6, 7, 2)] + hoogtrap
         f = b0 + 2
         for m in range(28):
             pat = (een, twee, een, vier)[m % 4]
+            if versie.startswith('lang') and m >= 12 and m % 2:    # zodra de riff eroverheen speelt eindigt de bas met de riff mee
+                pat = [(p, x, min(n, 8 - p)) for p, x, n in pat if p < 8] + (trapje if m % 4 == 3 else [(8, 3, 2), (10, 2, 2), (12, 0, 2), (14, 0, 2)])
             sh = 3 if m >= 12 and m % 8 == 6 else 0                  # een uitstapje naar de kleine terts, zoals hun bas ook even weggaat
             for p, x, ln in pat:
-                a.q('bas', f + m, p, ln, D - 12 + x + (sh if p < 12 else 0), 122 if p in (0, 4) else 104)
+                a.q('bas', f + m, p, ln, D - 12 + x + (sh if p < (8 if versie.startswith('lang') else 12) else 0), 122 if p in (0, 4) else 104)
             drums(a, 'kick', f + m, [(0, 122), (3, 96), (10, 110)] + ([(13, 88)] if m % 2 else []), KICK)
             drums(a, 'hat', f + m, [(p, 88 if p % 4 == 2 else 60) for p in range(0, 16, 1 if m >= 20 else 2)], HAT)
             if m >= 4:
                 drums(a, 'snare', f + m, [(4, 118), (12, 120)] + ([(7, 44), (9, 48), (15, 56)] if m >= 8 else []), SNARE)
             if m >= 8:                                             # gitaar prikt in de gaten van de bas
-                for p, x in ((2, 12), (5, 15), (9 if m % 4 < 3 else 8, 14), (13, 12))[:3 if m % 2 or m % 4 == 3 else 4]:
+                if versie.startswith('lang'):
+                    for p, x in ((2, 12), (5, 15), (9, 14), (13, 12))[:2 if m % 2 else 4]:
+                        a.q('haak', f + m, p, 2, D + 12 + x, 104)
+                for p, x in () if versie.startswith('lang') else ((2, 12), (5, 15), (9 if m % 4 < 3 else 8, 14), (13, 12))[:3 if m % 2 or m % 4 == 3 else 4]:
                     a.q('haak', f + m, p, 1, D + 12 + x, 104)
         for k in range(4):                                         # de riff komt terug, eerst zacht
             speel('git', f + 12 + 4 * k, 0, G, 74 + 8 * k)
@@ -244,10 +260,21 @@ def grunt(naam='vs_bleb', versie='basis'):
         f = b0 + 2
         hoog = ((24, 27), (26, 29), (27, 31), (31, 34))
         for m in range(8):
-            for i, x in enumerate(CEL[:4] + TRAP if m % 4 == 3 else CEL):
+            if versie.startswith('lang'):                          # v6: alleen de drums zijn dubbel zo snel, de gitaren klinken door
+                for i, x in enumerate(CEL[:4] + TRAP if m % 4 == 3 else CEL):
+                    a.q('git', f + m, 2 * i, 2, D + G + x, 118 if i % 4 == 0 else 106); a.q('bas', f + m, 2 * i, 2, D - 12 + x, 122 if i % 4 == 0 else 110)
+                if m % 4 == 3:                                     # het trapje spelen ze samen
+                    for i, x in enumerate(TRAP):
+                        a.q('oct' if m >= 4 else 'haak', f + m, 8 + 2 * i, 2, D + 24 + x, 110)
+                for i in range(4 if m % 4 == 3 else 8):            # drie achtsten rond: lang, kort
+                    q = (i + 8 * m) % 3
+                    ln = 4 if q == 0 and i not in (3, 7) else 2
+                    if q != 1 or i == 0:
+                        a.q('oct' if m >= 4 else 'haak', f + m, 2 * i, ln, D + thuis(hoog[m // 2][q > 1]), 114 if q == 0 else 96)
+            for i, x in () if versie.startswith('lang') else enumerate(CEL[:4] + TRAP if m % 4 == 3 else CEL):
                 for q in (0, 1):
                     a.q('git', f + m, 2 * i + q, 1, D + G + x, 118 - 16 * q); a.q('bas', f + m, 2 * i + q, 1, D - 12 + x, 122 - 14 * q)
-            for p in range(16):                                    # drie zestienden rond over de vier heen
+            for p in () if versie.startswith('lang') else range(16):   # drie zestienden rond over de vier heen
                 x = hoog[m // 2][(p + 16 * m) % 3 > 1]
                 a.q('oct' if m >= 4 else 'haak', f + m, p, 1, D + thuis(x), 116 if (p + 16 * m) % 3 == 0 else 84)
             drums(a, 'kick', f + m, [(p, 122 if p % 4 == 0 else 104) for p in range(0, 16, 2)], KICK)
@@ -349,7 +376,7 @@ def grunt(naam='vs_bleb', versie='basis'):
 
     E = C2 + 8
     F = E + 16
-    if versie in ('funk', 'lang'):
+    if versie in ('funk', 'lang', 'lang_b'):
         F = funk(E)
     else:
         # ---- D: leeg, zestien maten. Bas met een halve riff, toms; de gitaar legt lange tonen die langs de ladder klimmen en telkens
@@ -472,7 +499,7 @@ def grunt(naam='vs_bleb', versie='basis'):
         if k:
             knal(b + 2, v=94)
     # ---- slot: vier keer raken, stilte, terug naar de kale riff
-    N = tekeer(M + 12) if versie in ('extra', 'lang') else M + 12
+    N = tekeer(M + 12) if versie in ('extra', 'lang', 'lang_b') else M + 12
     for i, p in enumerate((0, 6, 12, 18)):
         x = (0, 3, 2, 0)[i]                                       # komt thuis
         for part, sh in (('git', G), ('bas', -12), ('oct', 24)):
@@ -480,7 +507,7 @@ def grunt(naam='vs_bleb', versie='basis'):
         a.n('kick', N, p, .75, KICK, 122); a.n('snare', N, p, .75, SNARE, 114); knal(N, p, 100)
     drums(a, 'snare', N + 1, [(13, 84), (14, 100), (15, 116)], SNARE)
     END = N + 2
-    if versie == 'lang':
+    if versie.startswith('lang'):
         lang_drums(a, dict(L=L, B=B, C=C, C2=C2, E=E, F=F, T=T, H=H, I=I, J=J, K=K, M=M, X=M + 12, N=N, END=END), roffel)
     m = 240 / a.bpm
     print('  tijden:', ' '.join('%s %d:%04.1f' % ((n,) + divmod(b * m, 60)) for n, b in zip(
@@ -489,7 +516,7 @@ def grunt(naam='vs_bleb', versie='basis'):
     a.build(L, END, VOLGORDE)
 
 
-SONGS = {'lang': lambda: grunt('vs_bleb', 'lang'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
+SONGS = {'lang': lambda: grunt('vs_bleb', 'lang'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

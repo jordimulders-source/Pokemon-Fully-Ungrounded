@@ -9283,3 +9283,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Drums klimmen terwijl de riff herhaalt: gewone beat, open hihat, dubbel zo snel, zestienden, met doorlopend bekken. Vroeg in het nummer slaan ze zachter.
 - Twee nieuwe samples: lange crash en crash-ride (55 KB). Het oude bekken duurde maar 0,2 seconde.
 - Gemeten bij Angine de Poitrine (`ANGINE_STUDIE.md` 5c): in volle stukken valt het bekkengeruis bijna nooit stil, terwijl het totale volume vrijwel gelijk blijft.
+
+### [v.0.0.2087] - Bleb Florp v6: bas en gitaar niet meer afgekapt
+- Jordi over v5: bekkens en drums "nu goed", maar de bas vanaf 0:56 "doet nu weer het doom ding" en de gitaar in de tweede climax "wordt ook afgekapt".
+- Oorzaak: niet te veel instrumenten (0 noten weg), maar te kort geschreven noten: 59% en 56% van de tijd geluid, tegen 87-91% waar het goed was. Nu 85-89%. In de tweede climax spelen alleen de drums nog dubbel zo snel.
+- Twee versies van de bas: A dezelfde noten maar langer (song 619 in de ROM), B lopend, zonder steeds terug te springen naar de lage grondtoon (`fu_vs_bleb_v6A_bas_langer.mp3`, `v6B_bas_loopt.mp3`).

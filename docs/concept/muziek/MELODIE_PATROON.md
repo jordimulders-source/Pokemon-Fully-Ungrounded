@@ -1,0 +1,101 @@
+# Zit er een patroon in de afgekeurde melodieën? (25 dec, onderzoek op verzoek van Jordi)
+
+Vraag van Jordi: vergelijk Bleb Florp v4 versie 6 vanaf 0:51 ("1 instrument wil heel dominant de melodie gaan bepalen, vanaf 51 sec [...] is dat een
+specifieke toonladder oid, dat is eentje die eigenlijk continu gebeurt als je muziek maakt, welk genre dan ook") "met allerlein afgekeurde versies waarin ik klaag
+over dat een instrument teveel de melodie wil bepalen en kijk of daar een patroon in zit".
+
+## Conclusie: deels
+1. **Er is een vaste gewoonte.** Claude laat een melodie vaak vanaf de grondtoon in stapjes omhoog gaan en meteen terugkomen. De bekendste vorm is
+   1-b3-4-5-4-b3 (in E: **E G A B A G**). Die reeks zit in 33 van onze 60 gemeten versies en in 2 van de 39 nummers uit Emerald/FireRed.
+2. **Die gewoonte is niet de oorzaak van de klacht.** Ze zit ook in wat Jordi goedkeurde (8 van 12, o.a. Mamallpa v20 en Realm Trio P). Sterkste bewijs: de leidende
+   melodie van Mamallpa v3 ("de fluit draagt de hele melodie") zit **noot voor noot** in v4 ("echt zoveel beter"). Alleen de verdeling over de instrumenten veranderde.
+3. **Het is geen toonladder.** Klacht en goedgekeurd gebruiken dezelfde ladders, even vaak.
+4. **Wat wel vaker bij een klacht hoort:** een zinnetje dat na vier maten op zijn begintoon eindigt, terwijl geen andere partij een eigen melodie heeft.
+   In minstens een kwart van de zinnen: 9 van 22 klachten, 1 van 12 goedgekeurde, 0 van 39 originele nummers. Dat verklaart dus **niet** de andere 13 klachten.
+5. **De ontleding van Bleb 6 klopt als beschrijving, maar is geen algemeen recept.** Het begin 1-2-b3-1 leidt in geen enkele andere klachtversie een zin in.
+
+## De klachten (letterlijk) en wat er gemeten is
+"Zinnetje" = deel van de zinnen van 4 maten dat thuiskomt (eindtoon = begintoon) of een boog maakt (omhoog in stapjes en terug), zonder andere partij met een eigen melodie.
+"Leider" = zijn deel van de kracht (volume x duur) van alles behalve bas en slagwerk. "Roep" = hoe vaak 1-b3-4-5-4-b3 voorkomt, in alle partijen samen.
+
+| Nummer | Datum | Jordi | zinnetje | leider | roep |
+|---|---|---|---|---|---|
+| Bleb Florp v4 versie 6, 0:51-1:15 | 25 dec | "1 instrument wil heel dominant de melodie gaan bepalen, vanaf 51 sec" | 100% | 66% | 0 |
+| Realm Trio v2 | 18 dec | "de melodie laten bepalen door 1 enkel instrument" | 66% | 33% | 2 |
+| Realm Trio v3 | 18 dec | "ik vind nog steeds dat 1 toon teveel de melodie bepaalt" | 66% | 35% | 2 |
+| Realm Trio v4 | 18 dec | "gewoon 1 toon met wat instrumentatie erachter, dus nog keihard chiptune" | 66% | 30% | 8 |
+| Realm Trio L, rond 0:29 | 22 dec | "rond 29 sec wil de fluit denk ik weer iets teveel de melodie dragen" | 50% | 32% | 10 (hele nummer) |
+| Battle! Gang v2 | 22 dec | "nu doe je het weer 1 synth de hele melodie laten spelen" | 50% | 53% | 1 |
+| Wild gevecht | 22 dec | "wild battle ook weer dat fluitje" | 40% | 45% | 4 |
+| Samba | 22 dec | "1 fluitje het hele nummer bepaalt" | 28% | 49% | 0 |
+| Reggaeton (bende) | 22 dec | "reggaeton zelfde" | 0% | 47% | 0 |
+| Realm Trio A / B / C | 22 dec | "Wederom is het 1 toon die de algemene melodie drijft" | 11 / 30 / 22% | 33 / 28 / 31% | 2 / 5 / 0 |
+| Realm Trio K | 22 dec | "nu wil de elektrische gitaar weer veel te veel doen"; "geen instrument dat heel het nummer wil dragen" | 16% | 30% | 6 |
+| Battle! Trainer ronde 1 (A, B, C) | 18 dec | "1 toon vrijwel de hele melodie bepaalt" | 0% | 47-60% | 0 |
+| Battle! Trainer ronde 2 | 18 dec | "1 toon die de hele melodie bepaalt en continu aanwezig is" | 12% | 40% | 0 |
+| Battle! Trainer ronde 3 | 18 dec | "de hoorn bepaalt de hele melodie en gaat van begin tot eind niet weg" | 0% | 36% | 0 |
+| Battle! Trainer ronde 4 | 19 dec | "elke keer dezelfde instrument die veel te lang dezelfde melodie aanhoudt" | 10% | 40% | 0 |
+| Battle! Mamallpa v3 | 18 dec | "de fluit draagt de hele melodie" | 0% | 43% | 9 |
+| Battle! Gang op dembow v1 | 22 dec | "een fluit toon die weer teveel wil doen" | 0% | 47% | 0 |
+| Bossa nova-dorp v1, vanaf 0:36 | 22 dec | "vanaf 36 sec is er ook weer een toon die teveel melodie wil spelen" | 0% | 40% | 0 |
+
+**Goedgekeurd (12):** Altiplano v4, Keccles, Mamallpa v4 en v20, Realm Trio P, Trainer ronde 15, Gang v9, bossa nova-dorp v2, dorp in de nacht (`MUS_FU_RAINFOREST`) en
+Bleb Florp v4 versie 1, 2 en 3. Gemiddeld 10% zinnetje, leider 38%; de hoogste is Mamallpa v4 met 37% zinnetje.
+
+## Vergelijking met de controlegroep
+Gemiddelden per nummerfamilie (alle Realm Trio-versies samen tellen dus als een), omdat versies van hetzelfde nummer op elkaar lijken.
+
+| Kenmerk | klacht | goedgekeurd | origineel | oordeel |
+|---|---|---|---|---|
+| zin begint op de grondtoon | 51% | 39% | 25% | gewoonte van Claude, geen verschil met goedgekeurd |
+| zin begint én eindigt op de grondtoon | 23% | 1% | 2% | vaker bij klachten (10 van 22 versies; ook in 4 van 12 goedgekeurde) |
+| boog vanaf de grondtoon en terug | 26% | 8% | 2% | vaker bij klachten, deels door Bleb 6 zelf |
+| begint precies 1-2-b3-1 (of 1-2-3-1) | 14% | <1% | <1% | klachten: alleen Bleb 6; verder een enkele zin in Bleb v4 1-3 en in één origineel nummer |
+| zakt via b7 naar 5 | 49% | 34% | 22% | komt overal voor |
+| tweede helft in het ritme van de eerste (vraag en antwoord) | 69% | 66% | 52% | geen verschil met goedgekeurd |
+| later een octaaf hoger herhaald | 4 van 22 | 2 van 12 | 3 van 39 | geen patroon |
+| kleine stapjes in plaats van sprongen | 57% | 51% | 60% | geen verschil |
+| noten per maat van de leider | 4,7 | 4,4 | 6,2 | geen verschil met goedgekeurd |
+| deel van de noten op de tel | 64% | 59% | 50% | geen duidelijk verschil |
+| hetzelfde instrument achter elkaar voorop | 15 maten | 15 maten | 11 maten | geen verschil |
+| deel van de kracht bij de leider | 47% | 37% | 35% | vaker hoog bij klachten, maar zie hieronder |
+| noten binnen mineur-pentatonisch | 70% | 68% | 54% | geen verschil met goedgekeurd |
+| nummer staat in mineur | 77% | 78% | 21% | wij schrijven veel vaker mineur |
+
+- **Aandeel van de leider:** in 5 van de 6 nummers met zowel een klacht- als een goedgekeurde versie lag het bij de klacht hoger. Toch voorspelt het niets: een grens die op de andere
+  families is gekozen, herkent maar 7 van de 22 klachten en 9 van de 12 goedgekeurde (met "hoogste stem" als leider: 14 van 22, maar dan 4 van 12). De Realm Trio-versies zitten met 28-35% op het gemiddelde van Emerald en werden toch afgekeurd.
+- **Precies op de plekken die Jordi noemde** (bossa v1 0:36, Trio L 0:29, Bleb 6 0:51) heeft geen enkele andere partij een eigen melodie; in de rest van die nummers wel (0,5, 0,8 en
+  0,2 per zin). Het gaat om maar acht zinnen, dus een aanwijzing, geen bewijs.
+- **Zelfde noten, ander oordeel:** Mamallpa v3 en v4 (hele melodie gelijk; de fluit leidde alles, daarna hoorn + strijkers, fluit, koor en charango om de beurt). Realm Trio K en P
+  openen op 0:12 met dezelfde zin E G A B A G E: K op één gitaar, P op de panfluiten met strijkers erbij.
+- **Ook tussenversies die om iets anders afvielen** (26, o.a. Trio D-J en M-O, Trainer 5, 6, 12 en 13) hebben de roep (15 van 26) en een even sterke leider (45%). Het kenmerk
+  hoort dus bij hoe wij schrijven, niet bij deze ene klacht.
+
+## Controlescript: `tools/grounded/zin_check.py`
+`python3.11 tools/grounded/zin_check.py <song>` toont per 4 maten de leider, zijn aandeel, thuis/boog en de andere eigen lijnen; `--toets` herhaalt de meting op alle groepen
+(haalt de oude versies uit git; is de geschiedenis niet compleet, haal die eerst op).
+
+| alarm bij zinnetje in minstens | klachten gevonden | goedgekeurd, toch alarm | origineel, toch alarm |
+|---|---|---|---|
+| 15% van de zinnen | 11 van 22 | 2 van 12 | 3 van 39 |
+| **25%** | **9 van 22** | **1 van 12** (Mamallpa v4) | **0 van 39** |
+| 40% | 7 van 22 | 0 van 12 | 0 van 39 |
+
+Het is dus **geen keuring**: het mist bij 25% nog 13 van de 22 klachten. Geen alarm betekent niets; wel alarm is reden om opnieuw te kijken. De grens is bovendien gekozen op dezelfde
+nummers waarop hij getoetst is, dus bij nieuwe nummers zal hij het eerder slechter doen dan beter.
+
+## Hoe zeker is dit?
+- **Gemeten:** alle noten hierboven, uit de MIDI van precies die versie (git) of uit de generator (Bleb 2, 3 en 6). 22 klachtversies uit 7 nummerfamilies, 12 goedgekeurde uit 9 en 39
+  originele nummers.
+- **Aangenomen:** wie de leider is (sterkste partij boven C4 per 4 maten; steekproeven met de hand nagekeken en ook met "hoogste stem" doorgerekend) en waar een zin begint (elke 4 maten vanaf het
+  begin van de lus). Met zinnen van 2 maten verdwijnt het verschil in thuiskomen; dat past bij "na vier maten thuis", maar maakt het ook kwetsbaar.
+- **Grondtoon:** eigen nummers uit de documentatie en de generator; bij Emerald alleen de 28 nummers waar toonsoortprofiel en bas overeenkwamen. De automatische schatting zat er bij eigen
+  nummers een paar keer naast (Trainer r1 C, bossa, dorp in de nacht). De roep, thuis en boog zijn zonder grondtoon gemeten.
+- **Toeval:** er zijn ruim dertig kenmerken bekeken op weinig nummers. Het verschil in thuiskomen en aandeel van de leider kan deels toeval zijn; dat de roep van ons is en niet van
+  Emerald niet. Wel hebben we vaak om Andesmuziek gevraagd, en die is van zichzelf mineur-pentatonisch: dat verklaart een deel van de roep.
+- **Onderschat:** het script mist een deel van de tweede melodieën (ook in Emerald). Vergelijk dus alleen groepen, niet losse percentages.
+- **Niet te meten uit noten:** de klank ("een wiebelende gitaar die geen gitaar is") en hoe hard een sample echt klinkt.
+- **Niet meegeteld:** Realm Trio v5 (de band is daar een geluidsopname, geen noten, en over v5 is geen letterlijke klacht op dit punt gevonden); de titelcumbia (melodie van het originele
+  titelthema, niet van ons); de algemene opmerking van 23 okt "niet elk nummer moet een fluitje de melodie laten spelen" (over dezelfde vijf schetsen). In de documenten van
+  Ungrounded is deze klacht bij zoeken op trefwoorden niet gevonden; wat er het dichtst bij komt ging over een storend geluid (sneeuwnummer: "instrument vanaf 7 sec, dominant, heel
+  irritant", dat waren de sleebellen; Magikarp: "het eerste dominante deuntje te hoog") en telt dus niet mee.

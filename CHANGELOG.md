@@ -9284,9 +9284,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Twee nieuwe samples: lange crash en crash-ride (55 KB). Het oude bekken duurde maar 0,2 seconde.
 - Gemeten bij Angine de Poitrine (`ANGINE_STUDIE.md` 5c): in volle stukken valt het bekkengeruis bijna nooit stil, terwijl het totale volume vrijwel gelijk blijft.
 
-### [v.0.0.2087] - Smeltkroes heet Switi Moksi City
+### [v.0.0.2087] - Bleb Florp v6: bas en gitaar niet meer afgekapt
+- Jordi over v5: bekkens en drums "nu goed", maar de bas vanaf 0:56 "doet nu weer het doom ding" en de gitaar in de tweede climax "wordt ook afgekapt".
+- Oorzaak: niet te veel instrumenten (0 noten weg), maar te kort geschreven noten: 59% en 56% van de tijd geluid, tegen 87-91% waar het goed was. Nu 85-89%. In de tweede climax spelen alleen de drums nog dubbel zo snel.
+- Twee versies van de bas: A dezelfde noten maar langer (song 619 in de ROM), B lopend, zonder steeds terug te springen naar de lage grondtoon (`fu_vs_bleb_v6A_bas_langer.mp3`, `v6B_bas_loopt.mp3`).
+
+### [v.0.0.2088] - Onderzoek: zit er een patroon in de afgekeurde melodieën?
+- Op verzoek van Jordi: Bleb Florp versie 6 (0:51) vergeleken met 21 andere versies waarbij hij klaagde dat één instrument de melodie bepaalt, 12 goedgekeurde versies en 39 originele nummers.
+- Uitkomst: deels. Er is een vaste gewoonte (vanaf de grondtoon omhoog en terug, vaak E G A B A G: 33 van onze 60 versies, 2 van 39 originele), maar die zit ook in de goedgekeurde nummers. Mamallpa v3 (afgekeurd) en v4 (goed) hebben dezelfde melodie. Geen aparte toonladder.
+- Nieuw: `docs/concept/muziek/MELODIE_PATROON.md` en `tools/grounded/zin_check.py` (vindt 9 van 22 klachten, 1 vals alarm bij 12 goedgekeurde, 0 bij 39 originele; dus geen keuring). Les in `docs/lessen/MUZIEK.md` gecorrigeerd.
+- Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2089] - Smeltkroes heet Switi Moksi City
 - Naam gekozen door Jordi: *switi* (fijn, lekker) + *moksi* (gemengd), Sranantongo; "een teken in de game [...] voor een melting pot die goed werkt". Als enige stad met City erachter.
 - Aangepast op de regiokaart, de borden in de stad en op de drie plekken eromheen (Onweersmoeras, Tafelberg, Corriente Walk). Codenamen blijven Smeltkroes.
 
-### [v.0.0.2088] - Kaseko: theorie en vier ritmeproefjes
+### [v.0.0.2090] - Kaseko: theorie en vier ritmeproefjes
 - Voor het stadsthema van Switi Moksi City: bronnen over kaseko verzameld en vier ritmeclips zonder melodie (`docs/concept/muziek/kaseko/`, `tools/grounded/kaseko_ritme.py`). Niet in de ROM.

@@ -9195,3 +9195,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Geen lucht meer achter de stad: een besneeuwde bergketen in het noorden, bergruggen aan de zijkanten en rotsblokken op de kaartranden. Geen bomen meer op de rand.
 - `veld.py`: schaduwen worden alleen rond het object zelf berekend (renders veel sneller bij veel objecten).
 - Tegelbudget: 1002 / 1002 / 993 metatiles (grens 1024). Beelden in `docs/concept/kaarten/lacaltura/r6/`. Nog niet in de ROM.
+
+### [v.0.0.2064] - Bleb Florp: op zoek naar de gitaarklank
+- Jordi over v3: "de gitaren klinken nog steeds als doom, we moeten naar een gitaarsound op zoek". Gemeten per toon: bij Angine de Poitrine zijn de meeste tonen kort en klinken er enkele lang door, bij ons waren ze vrijwel allemaal even lang en steeds met dezelfde aanslag.
+- Negen proefjes met dezelfde riff in `docs/concept/muziek/gitaarproef/` (`tools/grounded/gitaar_proef.py`): nootlengte, down- en upstrokes, klank. Niet in de ROM; het nummer zelf is niet gewijzigd.

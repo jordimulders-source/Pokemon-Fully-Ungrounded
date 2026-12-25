@@ -4973,6 +4973,8 @@ static u16 GetTrainerBattleBGM(u16 trainerId)
     {
     case TRAINER_CLASS_LA_BANDA: // Fully Ungrounded: Battle! Gang
         return MUS_FU_VS_GANG_FINALE;
+    case TRAINER_CLASS_BLEB_FLORP: // Klunp krijgt later een eigen nummer (Jordi)
+        return MUS_FU_VS_BLEB;
     case TRAINER_CLASS_TEAM_ROCKET: // Project Grounded: Rocket-sidequest (FRLG-trainermuziek)
         return MUS_RG_VS_TRAINER;
     case TRAINER_CLASS_ROCKET_EXEC: // Project Grounded: Petrel

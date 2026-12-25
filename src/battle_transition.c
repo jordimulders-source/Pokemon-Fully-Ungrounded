@@ -143,6 +143,7 @@ static void Task_Keccles(u8); // Project Grounded
 
 static void Task_Mamallpa(u8); // Fully Ungrounded (src/data/mamallpa_intro.h)
 static void Task_RealmIntro(u8); // Realm Trio (src/data/realm_intro.h)
+static void Task_BlebFlorp(u8); // het dadateam (src/data/bleb_intro.h)
 static void Task_LaBanda(u8); // de gang La Banda (src/data/labanda_intro.h)
 static void Task_Groudon(u8);
 static void Task_Rayquaza(u8);
@@ -429,6 +430,7 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_PUMAKAY] = Task_RealmIntro,
     [B_TRANSITION_YAKURAY] = Task_RealmIntro,
     [B_TRANSITION_LA_BANDA] = Task_LaBanda,
+    [B_TRANSITION_BLEB_FLORP] = Task_BlebFlorp,
 };
 
 static const TransitionStateFunc sTaskHandlers[] =
@@ -1058,7 +1060,7 @@ static bool8 Transition_StartIntro(struct Task *task)
     // freeing up sprite slots for the transition
     gWeatherPtr->noShadows = TRUE;
     CpuCopy32(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
-    if (sTasks_Intro[task->tTransitionId] != NULL && (task->tTransitionId < B_TRANSITION_MAMALLPA || task->tTransitionId > B_TRANSITION_LA_BANDA)) // Mamallpa, het Realm Trio en La Banda: geen flitsen vooraf
+    if (sTasks_Intro[task->tTransitionId] != NULL && (task->tTransitionId < B_TRANSITION_MAMALLPA || task->tTransitionId > B_TRANSITION_LA_BANDA) && task->tTransitionId != B_TRANSITION_BLEB_FLORP) // Mamallpa, het Realm Trio, La Banda en BLEB FLORP: geen flitsen vooraf
     {
         CreateTask(sTasks_Intro[task->tTransitionId], 4);
         task->tState++;
@@ -5320,4 +5322,5 @@ static void Task_Keccles(u8 taskId)
 #include "data/mamallpa_intro.h"
 #include "data/realm_intro.h"
 #include "data/labanda_intro.h"
+#include "data/bleb_intro.h"
 #include "data/fu_opening.h"

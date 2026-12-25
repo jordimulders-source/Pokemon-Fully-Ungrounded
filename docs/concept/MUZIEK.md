@@ -47,6 +47,8 @@
   - **Gitaarproef ronde 14 (25 dec, wacht op Jordi):** riff van 56, Fender van FreePats (`electric-guitar-FSBS-clean` en `-dist1`, CC0, geen naamsvermelding nodig): per toon vier harde en vier zachte opnames om de beurt, geen glijden, geen eigen vervorming of klankfilter. 60 schoon, 61 door een versterker met overdrive, 62 beide samen, 63 = 60 met het trapje deels gegrepen (niet elke toon aangeslagen), 64 = 60 een octaaf lager. In de ROM kost dit meer ruimte (per toon meerdere samples); aantal bepalen na de keuze.
   - **Gitaarklank: 60 is de beste (Jordi, 25 dec, letterlijk):** "60 is de beste, watn de meeste angine nummers hebben de hoofdmelodie niet als een versterker, maar ik vind deze net iets te hoog".
   - **Gitaarproef ronde 15 (25 dec, wacht op Jordi):** gitaar van 60; 65, 66 en 67 = 3, 5 en 7 halve tonen lager (bas zakt mee), 68 = zelfde hoogte, minder schel.
+  - **Gear Fabienk (tekst via Jordi, 25 dec; bronnen spreken elkaar tegen, niets officieel bevestigd, door Claude niet gecontroleerd):** dubbelhalsgitaar van Raphael Le Breton (gitaar met kwarttoonfrets boven een microtonale bas), looper, ringmodulator (o.a. Warm Audio RingBringer), schone versterker zoals Roland Jazz Chorus, overdrive en boost voor riffs en solo's. Schone vervanger: Stratocaster in een Fender Twin.
+  - **Gitaarproef ronde 16 (25 dec, wacht op Jordi):** gitaar van 60 op de hoogte van 66; 69 chorus, 70 klein randje, 71 ringmodulator, 72 chorus met ringmodulator alleen in het trapje.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

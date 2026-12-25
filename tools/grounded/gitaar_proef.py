@@ -246,6 +246,24 @@ def ingespeeld(gm, tonen, start, soort, basis, hamer=False, los=.012):
         gm[s0:s0 + len(y)] += y * (1 if hard else .8)
 
 
+def effecten(x, welke, grond):
+    """Ronde 16, naar gear-tekst via Jordi. chorus = tweede, licht zwevende kopie (Jazz Chorus; GBA: tweede stem met detune);
+    rand = heel lichte overdrive; ring = maal een sinus op de grondtoon (GBA: in de sample gebakken); ring_trap = alleen in het trapje."""
+    n = np.arange(len(x)); t = n / SR
+    if 'rand' in welke:
+        v = np.abs(x).max(); y = np.tanh(2.2 * x / v + .1) - np.tanh(.1); x = y / np.abs(y).max() * v
+    if 'ring' in welke or 'ring_trap' in welke:
+        y = x * np.sin(2 * np.pi * 440 * 2 ** ((grond - 69) / 12) * t) * 1.4
+        mix = np.full(len(x), .4)
+        if 'ring_trap' in welke:
+            a = (t / ACHT) % 32; mix = np.convolve(np.where((a >= 28) & (t < 64 * ACHT), .6, 0), np.ones(200) / 200, 'same')
+        x = (1 - mix) * x + mix * y
+    if 'chorus' in welke:
+        w = (.009 + .0022 * np.sin(2 * np.pi * .8 * t)) * SR
+        x = .62 * x + .62 * np.interp(n - w, n, x, left=0)
+    return x
+
+
 def hals(note):
     """Ronder: jazzgitaar (halselement) uit de soundfont, licht vervormd."""
     x = ds.filt(bron(26, note, 1.6, MS), 'highpass', 220, 1); y = np.tanh(2 * x / np.abs(x).max() + .15) - np.tanh(.15)
@@ -402,7 +420,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None, toets=0, warm=False):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1, spel=None, toets=0, warm=False, effect=()):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -416,6 +434,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
                 z = np.zeros_like(m); ingespeeld(z, lijn, 0, soort_, D + omhoog + toets, spel.get('hamer', False)); gm += vol * z
         if warm:                                                   # toonknop iets dicht
             gm = ds.filt(gm, 'lowpass', 1500, 1)
+        gm = effecten(gm, effect, D + omhoog + toets)
     elif vloeiend:
         for k in range(2):
             vloei(gm, lijn[int(32 / stap) * k:int(32 / stap) * (k + 1)] if lijn and len(lijn) == 64 / stap else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen, stap=stap)
@@ -529,7 +548,12 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('schoon_3_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3)),
            ('schoon_5_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5)),
            ('schoon_7_lager', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-7)),
-           ('schoon_zelfde_hoogte_warmer', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), warm=True))]
+           ('schoon_zelfde_hoogte_warmer', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), warm=True)),
+           # ronde 16 (gear-tekst via Jordi: Jazz Chorus, edge of breakup, ring modulator); hoogte van 66
+           ('schoon_chorus', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('chorus',))),
+           ('schoon_klein_randje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('rand',))),
+           ('schoon_ringmodulator', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring',))),
+           ('chorus_ring_alleen_trapje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring_trap', 'chorus')))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

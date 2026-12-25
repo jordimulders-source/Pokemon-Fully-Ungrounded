@@ -9262,3 +9262,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2081] - Bleb Florp: schone gitaar gekozen, lagere proefjes
 - Jordi: "60 is de beste" (schone Fender, geen versterker), "maar ik vind deze net iets te hoog". Vier clips: 3, 5 en 7 halve tonen lager, en dezelfde hoogte met minder hoog in de klank (`docs/concept/muziek/gitaarproef/65` t/m `68`). Niet in de ROM.
+
+### [v.0.0.2082] - Bleb Florp: gitaarproefjes met effecten
+- Naar een tekst over de gear van Angine de Poitrine (via Jordi): de schone Fender met chorus, een klein randje, een ringmodulator, en chorus met de ringmodulator alleen in het trapje (`docs/concept/muziek/gitaarproef/69` t/m `72`). Niet in de ROM.

@@ -9432,3 +9432,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2125] - Video met alle Pokémon: Engels en korter
 - Jordi: "Tekst in het Engels aub" en "hij mag korter. Zodra de cry klaar is naar de volgende". Alle tekst in beeld is nu Engels en elke Pokémon blijft precies zo lang staan als zijn cry duurt: 4:30 in plaats van 9:46 (`docs/concept/video/alle_pokemon.mp4`, `tools/grounded/pokemon_video.py`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2126] - Gevechtsintro van BLEB FLORP in de game
+- De cirkels van het patroon komen op de maat over de kaart in de kleuren van de florp, gaan spiralen zodra ze er allemaal zijn, trekken weg op de slotnoot en bij de BLEH staat zijn hoofd er, dat op elke snareslag dichterbij springt. SLUNK, FLOYL en OOUMP elk in hun eigen kleuren.
+- KLUNP: bol, kubus, cilinder en piramide komen twee keer langs; zijn piramide draait rechtop, blijft hangen en krijgt bij de BLEH zijn gezicht.
+- Battle! Bleb Florp en de intro hangen aan de klasse BLEB FLORP: elke trainer van die klasse krijgt ze vanzelf. KLUNP krijgt later een eigen nummer.
+- 60 beelden per seconde; slagen en beeld vallen hooguit twee beelden uit elkaar. Opnames: `docs/concept/intros/bleb_florp/r1/`. ROM: 11,7 MB vrij.

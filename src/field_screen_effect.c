@@ -559,7 +559,6 @@ void Task_DoDoorWarp(u8 taskId)
     s16 *y = &task->data[3];
     u8 playerObjId = gPlayerAvatar.objectEventId;
     u8 followerObjId = GetFollowerNPCObjectId();
-    struct ObjectEvent *followerObject = GetFollowerObject();
 
     switch (task->tState)
     {
@@ -573,12 +572,6 @@ void Task_DoDoorWarp(u8 taskId)
         FreezeObjectEvents();
         PlayerGetDestCoords(x, y);
         PlaySE(GetDoorSoundEffect(*x, *y - 1));
-        if (followerObject)
-        {
-            // Put follower into pokeball
-            ClearObjectEventMovement(followerObject, &gSprites[followerObject->spriteId]);
-            ObjectEventSetHeldMovement(followerObject, MOVEMENT_ACTION_ENTER_POKEBALL);
-        }
         task->tDoorTask = FieldAnimateDoorOpen(*x, *y - 1);
         EndORASDowsing();
         task->tState = DOORWARP_START_WALK_UP;
@@ -1157,7 +1150,6 @@ static void Task_StairWarp(u8 taskId)
         LockPlayerFieldControls();
         FreezeObjectEvents();
         CameraObjectFreeze();
-        HideFollowerForFieldEffect();
         tState++;
         break;
     case 1:

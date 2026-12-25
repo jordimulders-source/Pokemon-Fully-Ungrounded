@@ -869,7 +869,6 @@ void DestroyFollowerNPC(void)
 
     RemoveObjectEvent(&gObjectEvents[GetFollowerNPCData(FNPC_DATA_OBJ_ID)]);
     ClearFollowerNPCData();
-    UpdateFollowingPokemon();
 }
 
 #define RETURN_STATE(state, dir) return newState == MOVEMENT_INVALID ? state + (dir - 1) : ReturnFollowerNPCDelayedState(dir - 1);
@@ -1856,11 +1855,6 @@ void ScriptHideNPCFollower(struct ScriptContext *ctx)
 void ScriptCheckFollowerNPC(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = PlayerHasFollowerNPC();
-}
-
-void ScriptUpdateFollowingMon(struct ScriptContext *ctx)
-{
-    UpdateFollowingPokemon();
 }
 
 void ScriptChangeFollowerNPCBattlePartner(struct ScriptContext *ctx)

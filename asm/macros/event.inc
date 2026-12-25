@@ -2309,17 +2309,6 @@
 	stringvar \stringVarId
 	.endm
 
-	@ Executes Follower actions
-	.macro getfolloweraction
-	callnative GetFollowerAction
-	.endm
-
-	@ Checks if Field move is being used by the current follower.
-	.macro isfollowerfieldmoveuser var:req
-	callnative IsFollowerFieldMoveUser, requests_effects=1
-	.2byte \var
-	.endm
-
 	@ Saves the direction from where source object event would need to turn to to face the target into the specified var.
 	.macro getdirectiontoface var:req, sourceId:req, targetId:req
 	callnative GetDirectionToFaceScript, requests_effects=1
@@ -2505,12 +2494,6 @@
 	.2byte \dest
 	.endm
 
-	@ Hides any follower Pokémon if present, putting them into their Poké Ball; by default waits for their movement to finish.
-	.macro hidefollower wait=1
-	.byte SCR_OP_HIDEFOLLOWER
-	.2byte \wait
-	.endm
-
 	.macro increasedifficulty
 	callnative Script_IncreaseDifficulty, requests_effects=1
 	.endm
@@ -2690,8 +2673,6 @@
 		checkfollowernpc
 		compare VAR_RESULT, FALSE
 		goto_if_ne 1f
-		hidefollower
-		waitmovement OBJ_EVENT_ID_FOLLOWER
 		callnative ScriptSetFollowerNPC
 		.if \script == 0
 			.set setScript, FALSE
@@ -2703,7 +2684,6 @@
 		.byte setScript
 		.2byte \battlePartner
 		.4byte \script
-		updatefollowingmon
 		1:
 	.else
 		.error "setfollowernpc unavailable with FNPC_ENABLE_NPC_FOLLOWERS defined as FALSE"
@@ -2753,11 +2733,6 @@
 	@ Checks if you have a follower NPC. Returns the result to VAR_RESULT.
 	.macro checkfollowernpc
 	callnative ScriptCheckFollowerNPC
-	.endm
-
-	@ Updates Pokemon follower.
-	.macro updatefollowingmon
-	callnative ScriptUpdateFollowingMon
 	.endm
 
 	@ Changes the battle partner of the existing follower NPC.

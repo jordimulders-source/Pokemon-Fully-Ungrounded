@@ -233,4 +233,3 @@ const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
 };
 #endif
 
-#include "data/text/follower_messages.h"

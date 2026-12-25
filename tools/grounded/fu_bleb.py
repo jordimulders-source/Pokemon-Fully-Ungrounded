@@ -143,7 +143,7 @@ def lang_drums(a, d, roffel):
         x[1] = min(x[1], y[0])
 
 
-def grunt(naam='vs_bleb', versie='basis'):
+def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False):
     """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
     a = Kwart(naam, 172, SPOREN)
     a.strict = True
@@ -218,6 +218,10 @@ def grunt(naam='vs_bleb', versie='basis'):
                 een = [(0, 0, 3), (3, 0, 1), (4, 12, 2), (6, 10, 1), (7, 12, 2), (10, 0, 1), (11, 3, 1), (12, 5, 2), (14, 3, 2)]
                 twee = [(0, 0, 3), (3, 0, 1), (4, 12, 3), (7, 10, 1)] + trapje
                 vier = [(0, 0, 3), (3, 0, 1), (4, 12, 2), (6, 15, 1), (7, 12, 1)] + hoogtrap
+                if knop:                                           # v7 (Jordi over A: "al erg goed", doom "heeeeeel licht nog te horen"):
+                    een, twee, vier = [[(0, 0, 4)] + x[2:] for x in (een, twee, vier)]    # 1: geen tweede tik op de lage grondtoon
+                if knop > 1:                                       # 2: ook niet terugspringen naar laag midden in de maat
+                    een = [(p, 7 if p == 10 else x, n) for p, x, n in een]
             else:                                                  # B: niet telkens terug naar de lage grondtoon, maar lopen
                 een = [(0, 0, 3), (3, 3, 1), (4, 5, 2), (6, 7, 3), (10, 5, 2), (12, 3, 2), (14, 2, 2)]
                 twee = [(0, 0, 3), (3, 7, 1), (4, 12, 2), (6, 10, 2)] + trapje
@@ -307,28 +311,51 @@ def grunt(naam='vs_bleb', versie='basis'):
 
     # ---- intro (8 maten): het vallende loopje (maat 0-1 zoals in v1), maar het breekt niet meer af: dezelfde figuur in drieen
     # gaat steeds trager, van zestienden naar achtsten naar kwarten, tot alleen de grondtoon overblijft; dan de kreet
-    knal(0)
-    val = [thuis(24 - g + k) for g in range(32) for k in (0, 7, 5)]
-    for i in range(32):
-        a.q('git' if i % 2 == 0 else 'haak', i // 16, i % 16, 1, D + val[i], 112 if i % 3 == 0 else 88)
-    for i in range(32, 56):                                        # achtsten, maat 2-4
-        p = (i - 32) * 2
-        a.q('git', 2, p, 2, D + val[i] + 12 * (val[i] < 10), 112 if i % 3 == 2 else 92)
-        if i % 3 == 2:                                             # het accent van de groep: tweede gitaar klinkt door
-            a.q('haak', 2, p, 5, D + 12 + val[i], 92)
-    for i, x in enumerate((3.5, 3, 2.5, 2)):                       # het trapje omlaag: vooraankondiging
-        a.q('git', 5, 4 * i, 4, D + G + x, 108)
-    a.q('git', 6, 0, 16, D + G, 112)
-    for b in range(6):
-        a.q('bas', b, 0, 12 if b < 2 else 16, D - 12, 114)
-        drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)] if b < 2 else [(0, 114), (6, 88), (12, 96)], KICK)
-        if b >= 2:
-            drums(a, 'tom', b, [(3, 70), (9, 82)] + ([(14, 92)] if b > 3 else []), TOML)
-    a.q('bas', 6, 0, 16, D - 12, 118); a.n('kick', 6, 0, .75, KICK, 118); knal(6)
-    a.n('kreet', 7, 4, 7, 60, 127); a.n('kreet2', 7, 4, 7, 56, 127)              # twee stemmen, een grote terts uit elkaar
-    drums(a, 'snare', 7, [(13, 90), (14, 104), (15, 120)], SNARE)
+    if kort:                                                       # v7: zelfde idee in de helft van de tijd (Jordi: kreet op 5-6 s, het
+        val = [thuis(24 - int(g * 1.75) + k) for g in range(16) for k in (0, 7, 5)]         # teken om naar het gevecht over te gaan)
+        for i in range(16):                                        # maat 0: zestienden
+            a.q('git' if i % 2 == 0 else 'haak', 0, i, 1, D + val[i], 114 if i % 3 == 0 else 90)
+        for i in range(16, 32):                                    # maat 1-2: achtsten
+            p, x = (i - 16) * 2, D + val[i] + 12 * (val[i] < 10)
+            a.q('git', 1, p, 2, x, 114 if i % 3 == 1 else 94)
+            if i % 3 == 1:
+                a.q('haak', 1, p, min(5, 32 - p), D + 12 + val[i], 94)
+        for i, x in enumerate((3.5, 3, 2.5, 2)):                   # maat 3: het trapje omlaag in kwarten, roffel eronder
+            a.q('git', 3, 4 * i, 4, D + G + x, 108 + 4 * i); a.q('oct', 3, 4 * i, 4, D + 24 + x, 92 + 6 * i)
+        for b in range(4):
+            a.q('bas', b, 0, 12 if b == 0 else 16, D - 12, 114)
+            drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)] if b in (0, 3) else [(0, 114), (6, 90), (12, 98)], KICK)
+        drums(a, 'tom', 1, [(3, 74), (9, 84), (14, 92)], TOML); drums(a, 'tom', 2, [(3, 84), (9, 92), (12, 98), (14, 104)], TOMH)
+        roffel(3, 0, 16, 40, 124, False)
+        knal(0)
+        for part, sh in (('git', G), ('bas', -12), ('oct', 24)):   # maat 4: thuis, tegelijk met de kreet
+            a.q(part, 4, 0, 6, D + sh, 118)
+        a.n('kick', 4, 0, .75, KICK, 124); a.n('snare', 4, 0, .75, SNARE, 118); knal(4)
+        a.n('kreet', 4, 0, 7, 60, 127); a.n('kreet2', 4, 0, 7, 56, 127)
+        drums(a, 'snare', 4, [(13, 90), (14, 104), (15, 120)], SNARE)
+    else:
+        knal(0)
+        val = [thuis(24 - g + k) for g in range(32) for k in (0, 7, 5)]
+        for i in range(32):
+            a.q('git' if i % 2 == 0 else 'haak', i // 16, i % 16, 1, D + val[i], 112 if i % 3 == 0 else 88)
+        for i in range(32, 56):                                        # achtsten, maat 2-4
+            p = (i - 32) * 2
+            a.q('git', 2, p, 2, D + val[i] + 12 * (val[i] < 10), 112 if i % 3 == 2 else 92)
+            if i % 3 == 2:                                             # het accent van de groep: tweede gitaar klinkt door
+                a.q('haak', 2, p, 5, D + 12 + val[i], 92)
+        for i, x in enumerate((3.5, 3, 2.5, 2)):                       # het trapje omlaag: vooraankondiging
+            a.q('git', 5, 4 * i, 4, D + G + x, 108)
+        a.q('git', 6, 0, 16, D + G, 112)
+        for b in range(6):
+            a.q('bas', b, 0, 12 if b < 2 else 16, D - 12, 114)
+            drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)] if b < 2 else [(0, 114), (6, 88), (12, 96)], KICK)
+            if b >= 2:
+                drums(a, 'tom', b, [(3, 70), (9, 82)] + ([(14, 92)] if b > 3 else []), TOML)
+        a.q('bas', 6, 0, 16, D - 12, 118); a.n('kick', 6, 0, .75, KICK, 118); knal(6)
+        a.n('kreet', 7, 4, 7, 60, 127); a.n('kreet2', 7, 4, 7, 56, 127)              # twee stemmen, een grote terts uit elkaar
+        drums(a, 'snare', 7, [(13, 90), (14, 104), (15, 120)], SNARE)
 
-    L = 8
+    L = 5 if kort else 8
     # ---- A: de riff alleen met bas en kick, na vier maten de hele beat
     for k in range(2):
         speel('git', L + 4 * k, k, G, 100); speel('bas', L + 4 * k, k, -12, 108)
@@ -516,7 +543,7 @@ def grunt(naam='vs_bleb', versie='basis'):
     a.build(L, END, VOLGORDE)
 
 
-SONGS = {'lang': lambda: grunt('vs_bleb', 'lang'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
+SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 1, True), 'knop2': lambda: grunt('bleb_knop2', 'lang', 2, True), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

@@ -74,6 +74,57 @@ def bouw2(naam):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '160k', f'docs/concept/muziek/kaseko/{naam}.mp3'], input=(W_.T * 32767).astype('<i2').tobytes(), check=True)
     print(naam, f"{N / SR:.1f}s, bas en gitaar vanaf {2 * 16 * q:.1f}s |", x['uitleg'])
 
+# Ronde 3 (Jordi over ronde 2: "nog te hard"): ritme gemeten aan Lieve Hugo, Trafassi en Sabroso (kaseko/README.md). Halve maat van 8 stappen: lage trom op 1 en 5,
+# accenten op 4 en 7 (3-3-2) of 4 en 6; de rest zacht of leeg. X accent, x zacht, - fluistering. mix = dB t.o.v. de bas.
+VOL3 = dict(X=1., x=.45); VOL3['-'] = .2
+R3 = {
+ '9_als_hugo': dict(bpm=122, ch='Bb Eb F Bb', uitleg='tempo van Lieve Hugo; conga op 1, 4 en 7, bongo fluistert',
+   hand=dict(cong='X..X..x.X..X..x.', tumba='X...X...X...X...', boH='..-..-....-..-.-', shk='x.-.x.-.x.-.x.-.'), git='..x...X...x...X.', mix={}),
+ '10_als_trafassi': dict(bpm=131, ch='G C D G', uitleg='tempo van Wasmasjien; zelfde ritme, iets meer drive, gitaar op de accenten',
+   hand=dict(cong='X..X..x.X..X..xx', tumba='X...X...X...X...', boL='......-.......-.', boH='..-.......-..-..', shk='x-x-x-x-x-x-x-x-'), git='...X..x....X..x.', mix={}),
+ '11_als_sabroso': dict(bpm=138, ch='Bb Eb F Bb', uitleg='tempo van Sabroso; accenten op 4 en 6, snare als fluistering',
+   hand=dict(cong='X..X.x..X..X.x..', tumba='X...X...X...X...', sn='---x-x---.-x-x--', shk='x.x.x.x.x.x.x.x.'), git='..X...X...X...X.', mix=dict(sn=-17)),
+ '12_restaurant': dict(bpm=122, ch='Bb Eb F Bb', uitleg='zo min mogelijk: alleen een conga en maracas onder gitaar en bas',
+   hand=dict(cong='x..X..-.x..X..-.', tumba='x...x...x...x...', shk='x.-.x.-.x.-.x.-.'), git='..x...X...x..xX.', mix=dict(cong=-10, tumba=-9)),
+ '13_als_sabakoe': dict(bpm=121, ch='Bb Eb F Bb', uitleg='tempo van Moi Misie; patroon over een dubbele maat: eerst vraag (1, 4, 6), dan antwoord met een accent vlak na de laatste tel',
+   hand=dict(cong='X..X.x..X....X..', tumba='X...x...X...x...', boH='..-...-...-..x-.', shk='x.-.x.-.x.-.x.-.'), git='..x...X...x...X.', mix={}),
+}
+AK.update({'Eb': (3, (0, 4, 7)), 'G': (7, (0, 4, 7)), 'D': (2, (0, 4, 7))})
+
+def zacht(y, ms, hz):
+    n = int(ms * SR / 1000); y = y.copy(); y[:n] *= np.linspace(0, 1, n) ** 1.5      # ronde inzet
+    F = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR); return np.fft.irfft(F / np.sqrt(1 + (f / hz) ** 4), len(y))
+
+def bouw3(naam):
+    x = R3[naam]; q = 60 / x['bpm'] / 4; rng = np.random.default_rng(7); ch = x['ch'].split(); n = 13; N = int((n * 16 * q + 1.8) * SR); st = {}
+    pan = dict(cong=-.2, tumba=0, boH=.4, boL=.35, shk=-.45, sn=.1); hz = dict(cong=2600, tumba=1200, boH=3000, boL=2200, shk=5000, sn=3200)
+    def zet(s, y, t, v, p=0.):
+        k = int(max(0, t) * SR); y = y[:N - k] * v; L = st.setdefault(s, np.zeros((2, N))); L[0, k:k + len(y)] += y * (1 - p) ** .5; L[1, k:k + len(y)] += y * (1 + p) ** .5
+    for b in range(n):
+        r, iv = AK[ch[(b - 1) % 4] if b else ch[0]]; t0 = b * 16 * q
+        for k, pa in x['hand'].items():
+            assert len(pa) == 16, (naam, k, len(pa)); basis = zacht(g.note(k, 60, .1, 1.), 5 if k != 'shk' else 8, hz[k])
+            for i, z in enumerate(pa):
+                if z != '.': zet(k, basis, t0 + i * q + rng.normal(0, .004), VOL3[z] * rng.uniform(.85, 1.08), pan[k])
+        if not b: continue                              # een maat percussie, dan alles
+        rt = next(m for m in range(31, 43) if m % 12 == r)
+        for i, iv_, d, v in ((0, 0, 3, 1), (3, 7, 1.2, .6), (4, 7, 2, .85), (6, 4, 2, .6), (8, 0, 3, 1), (11, 7, 1.2, .6), (12, 9, 2, .85), (14, 7, 2, .6)): zet('bas', zacht(g.note('bass', rt + iv_, d * q, .9), 9, 1500), t0 + i * q, v)
+        for m in [m for m in range(55, 67) if (m - r) % 12 in iv]: zet('org', zacht(g.note('organ', m + 12, 16.4 * q, .4), 60, 1800), t0, 1, -.3)   # zacht aangehouden: vult de stiltes
+        for i, z in enumerate(x['git']):
+            if z != '.':
+                for j, m in enumerate([m for m in range(58, 70) if (m - r) % 12 in iv]): zet('git', zacht(g.note('fen', m, q * 2.2, .4), 8, 2800), t0 + i * q + j * .009, .6 + .4 * (z == 'X'), .25)
+    e = n * 16 * q; r, iv = AK[ch[0]]
+    zet('bas', g.note('bass', next(m for m in range(31, 43) if m % 12 == r), q * 6, .9), e, 1); zet('cong', zacht(g.note('cong', 60, .1, 1.), 5, 2600), e, .8, -.2)
+    for j, m in enumerate([m for m in range(58, 70) if (m - r) % 12 in iv]): zet('git', zacht(g.note('fen', m, q * 6, .4), 3, 3500), e + j * .02, 1, .25)
+    doel = dict(bas=0, git=-2, org=-8, cong=-7, tumba=-4, boH=-13, boL=-12, shk=-17, sn=-15); doel.update(x['mix'])
+    W_ = np.zeros((2, N)); rms = lambda L: np.sqrt((L[:, np.abs(L).max(0) > 1e-4] ** 2).mean()); ref = rms(st['bas'])
+    for k, L in st.items(): W_ += L * ref / rms(L) * 10 ** (doel[k] / 20)
+    for dl, gn in ((.023, .14), (.041, .11), (.067, .08), (.103, .05)):
+        k = int(dl * SR); W_[0, k:] += W_[1, :-k] * gn; W_[1, k:] += W_[0, :-k] * gn
+    W_ *= .89 / abs(W_).max()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-18:TP=-2', '-ar', '44100', '-b:a', '160k', f'docs/concept/muziek/kaseko/{naam}.mp3'], input=(W_.T * 32767).astype('<i2').tobytes(), check=True)
+    print(naam, f"{N / SR:.1f}s |", x['uitleg'])
+
 PAN = dict(sn=-.12, sk=0, bek=.3, shk=-.4)
 
 def bouw(naam):
@@ -117,4 +168,4 @@ def bouw(naam):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '160k', f'docs/concept/muziek/kaseko/{naam}.mp3'], input=(W_.T * 32767).astype('<i2').tobytes(), check=True)
     print(naam, f"{N / SR:.1f}s bas vanaf {4 * 16 * q:.1f}s, gitaar vanaf {8 * 16 * q:.1f}s |", x['uitleg'])
 if __name__ == '__main__':
-    for k in sys.argv[1:] or [*P, *R2]: (bouw if k in P else bouw2)(k)
+    for k in sys.argv[1:] or [*P, *R2, *R3]: (bouw if k in P else bouw2 if k in R2 else bouw3)(k)

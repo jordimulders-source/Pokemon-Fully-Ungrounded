@@ -41,4 +41,25 @@ Gemeten: clips 5-8 hebben 8,7-9,1 aanslagen per seconde en 24-26% slagwerk in he
 Bronnen (zoekresultaten): Lieve Hugo, "King of Kaseko", is vrolijk en energiek maar ook "smooth and mellow when it calls for it" (Rate Your Music); "Swingende gezelligheid" (MusicMeter). Over hoe hard of zacht het slagwerk hoort te zijn is niets gevonden.
 Plan ronde 3: ongeveer half zoveel slagen, zachter aangeslagen, lager tempo, gitaar en bas voorop, snare hooguit als fluistering; bij voorkeur eerst meten aan mp3's van Jordi.
 
+## Gemeten aan vier nummers van Jordi (25 dec; opnames niet in de repo, geen melodieen overnemen)
+Jordi: "kijk vooral naar patronen en ritme idd". Over Trafassi: "weet niet of zij kaseko maken" (begonnen als kaseko-band, later breder: Wikipedia).
+| Nummer | bpm | slagen/s | Accenten (halve maat = 8 zestienden) |
+|---|---|---|---|
+| Lieve Hugo, Na Foe Sang Ede | 120-123 | 7,2 | 1, 4, 7 |
+| Trafassi, Wasmasjien | 131 | 6,6 | 1, 4, 7 |
+| Sabroso ft. Bigi-Poku Toppers, medley (DWDD) | 139-146, loopt op | 6,0-6,7 | 1, 4, 6 |
+| Sabakoe, Moi Misie | 118-126, loopt op | 6,3 | over 16 zestienden: 1, 4, 6, 9 en een sterk accent op 14 |
+- **Gemeenschappelijk:** lage trom op elke tel (1 en 5), een sterke slag net voor tel 2 (4), dan nog een (6 of 7); 2 en 3 bijna leeg. Meten: `tools/grounded/ritme_vouw.py`.
+- **Correctie:** "half zoveel slagen" (plan ronde 3) was te veel; de echte nummers hebben 6-7 per seconde, met zang en blazers erbij. Onze clips waren vooral te hard aangeslagen: 2,1-2,2 tegen 1,3-1,6 (sterkte van de aanslag, zelfde ruisvloer), en alles was even hard.
+
+## Ronde 3: zacht, op het gemeten ritme (25 dec, wacht op Jordi)
+Handtrommels met ronde inzet, geen voettrom, bas en gitaar voorop, heel zacht aangehouden orgel tegen droge stiltes. Aanslag nu 1,3-1,4. Niet in de ROM.
+| Clip | bpm | Idee |
+|---|---|---|
+| `9_als_hugo.mp3` | 122 | 1-4-7, bongo fluistert |
+| `10_als_trafassi.mp3` | 131 | 1-4-7, gitaar op de accenten (drukste: 9,6 slagen/s) |
+| `11_als_sabroso.mp3` | 138 | 1-4-6, snare als fluistering |
+| `12_restaurant.mp3` | 122 | minimaal: conga en maracas onder gitaar en bas |
+| `13_als_sabakoe.mp3` | 121 | dubbele maat: vraag, dan antwoord met accent op 14 |
+
 Nog nodig: een saxofoonsample (niet in de repo).

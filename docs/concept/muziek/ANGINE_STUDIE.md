@@ -11,6 +11,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - **Artikel van michaelquoc.com (8 apr 2026), geplakt door Jordi.** Het noemt zichzelf een synthese van meerdere modellen; citaten en cijfers zijn hier niet nagezocht. Hieronder staat per punt of de bladmuziek het bevestigt.
 - **Tweede artikel over Fabienk, geplakt door Jordi (24 dec; lijkt van MusicRadar):** met een interview en de apparatuur. Klopt op de nagekeken punten met de bladmuziek.
 - **Nog twee artikelen, geplakt door Jordi (24 dec):** MuseScore (24 mrt 2026, over Sarniezz) en guitar.com (interview met Khn uit Guitar World).
+- **Utzp, begin (tabulatuur, schermafbeelding via Jordi, 25 dec, "voor de database"):** loop 1 t/m 4, een gitaar. Stemming staat er niet bij; gelezen als gewone stemming. Geen opname, dus klank en rest van het nummer onbekend.
 - **Zeven opnames via Jordi (24 dec), gemeten met de computer:** Sarniezz, Fabienk, Mata Zyklek en Sherpa bij KEXP, Fabienk studio, Yor Zarad studio en live. De opnames staan niet in de repo. Gemeten: lengte van de lus, tempo, toonhoogte, timing en hoe hard laag, midden, hoog en slagwerk zijn. Wat voor instrument of effect iets is, is niet gemeten.
 - **Twee extra bladen via Jordi:** begin van Yor Zarad (7/8, kwart = 107, een blad van de 16) en een stukje tabulatuur "Section A" op 180 zonder titel. Dat laatste is zo goed als zeker **Sherpa**: tempo, lus van 4 maten en de twee hoofdtonen (een kwint uit elkaar) kloppen met de opname.
 
@@ -69,6 +70,36 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 
 - **Bedoeling volgens Khn (interview in het tweede artikel):** begonnen vanuit een Arabische kleur, daarna bewust weg van het clichébeeld; chromatische loopjes worden twee keer zo lang en bouwen zo meer spanning op.
 - **Harmonie zit in de bas, niet in akkoorden:** het tweede deel van Fabienk draait rond E, met uitstapjes naar G en kort A aan het eind van elke ronde (in de bladmuziek terug te zien).
+
+## 4b. Toonladders en akkoorden: het patroon (25 dec, op verzoek van Jordi)
+Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondtoon. Bijna alles is te lezen als een gewone, open ladder met trapjes ertussen:
+
+| Nummer | Grondtoon | Gewone tonen | Kwarttonen zitten | Akkoorden |
+|---|---|---|---|---|
+| Sarniezz, hoofdriff | E | 1, b3, 5, b7 (samen Em7), ook de grote 3 | tussen b7 en 1, en tussen b3 en 3 | een grondtoon |
+| Sarniezz, slot (maat 138-183) | E | 1, 3, 4, 5, 6, b7 | geen | open akkoorden op E en D, daarna rond G |
+| Fabienk | E | 1, 4, 5, 6, b7 (melodie met grote 6) | tussen 5 en 6, tussen 6 en b7 en tussen b7 en 1 | E als dreun; tweede deel met uitstapjes naar G en A |
+| Utzp, begin | E | 1, 2, b3, 4, 5, 6, b7 (ook kleine 6) | in de tabulatuur niet aangegeven; wel trapjes van gewone halve tonen | een grondtoon |
+| Mata Zyklek | G, later D | 1, b7 | vanaf de grondtoon in vier trapjes omhoog | zelfde idee op een andere grondtoon |
+
+- **Patroon 1: een open ladder** met b7 en vaak een grote 6; grote en kleine terts door elkaar. Dat past bij wat Jordi vond: "E-dorisch". (De akkoordenrij die daarbij stond, Em - G - Gsus2 - Gm - G#° - D - A, is niet in de bladmuziek nagezocht.)
+- **Patroon 2: kwarttonen als trap** tussen twee gewone tonen, bijna altijd naar de grondtoon of naar de grote terts toe.
+- **Patroon 3: een grondtoon als dreun,** met hooguit een uitstapje naar b3, 4 of b7. Geen akkoordenschema zoals in een popnummer.
+- **Patroon 4: de riff komt steeds thuis** (Jordi: "daar komt de melodie telkens thuis wat het zo enorm catchy maakt"). Geteld in de bladmuziek: Sarniezz landt in een lus van 4,1 s ongeveer vier keer op de grondtoon, meestal op een langere toon; in Fabienk (vanaf maat 30) is per maat van 1,6 s ongeveer vijf keer E te horen; in Mata Zyklek is ruim de helft van de tonen G. Het verschil met Doom: hier komt de lijn via een trapje aan op de grondtoon en blijft daar hangen, Doom begint op de lage noot en springt ervan weg. Onze lijn in clip 42-46 deed er tot 6,6 s over.
+- **Utzp bevestigt 1 t/m 4 grotendeels, met drie extra lessen:**
+  - Lus van 4 maten 4/4 op 129 (7,4 s), vier keer achter elkaar precies hetzelfde. Geen kleine secunde boven de grondtoon en geen tritonus.
+  - Het trapje kan ook met gewone halve tonen: de lus eindigt met een snel loopje dat omhoog klimt en precies op de eerste tel op de grondtoon landt. Daarna is het bijna een hele maat stil. **De landing is dus het moment, en de stilte erna laat hem hangen.**
+  - Het ritme is afwisselend: achtsten, zestienden, korte rusten en noten naast de tel. Korte (staccato) tonen en een glijder wisselen elkaar af. Hij komt drie keer per lus thuis, met hooguit ±4 s ertussen: minder vaak dan Sarniezz, maar elke zin eindigt wel op de grondtoon.
+- **Mata Zyklek, tweede tabulatuur (via Jordi, 25 dec; maat 18-32 en 48-53, bij de KEXP-opname):** zelfde riff als in de eerste tabulatuur, dus twee bronnen zijn het eens.
+  - In een gewone maat zijn 8 van de 11 tonen de grondtoon. De andere twee liggen er vlak naast (een hele toon eronder, anderhalve halve toon erboven): het bereik is nog geen vier halve tonen.
+  - Drie maten hetzelfde, de vierde eindigt met een trapje van vier kwarttonen omhoog. Daarna dezelfde riff een octaaf lager.
+  - In het riffdeel (maat 18-31) staat geen enkele rust, zoals Jordi al hoorde. Alleen vlak voor een nieuw deel is er een korte rust met een aanloopje.
+  - **Correctie:** een herhaalde grondtoon op zich is dus niet wat Doom maakt. Het verschil is dat de andere tonen hier vlakbij blijven; onze oude riff sprong er tot 10 halve tonen vandaan en raakte daarbij de tritonus.
+- **Kwarttonen op een gewone gitaar (video van Antoine Michaud, youtube 78uv-wJV80U; transcriptie via Jordi, 25 dec, video zelf niet bekeken):** stem de snaren per paar een kwarttoon uit elkaar, van laag naar hoog E, E half-sharp, D, D half-sharp, B, B half-sharp, en speel "in the cracks in between the notes". De eerste tabulatuur van Mata Zyklek gebruikt dezelfde truc (A naast A half-sharp, G naast G half-sharp). Mogelijk gevolg (idee van Claude, niet getest): een trapje springt dan heen en weer tussen twee snaren, waardoor de tonen in elkaar kunnen doorklinken. Op de GBA na te doen door de trapjes om en om over twee sporen te verdelen.
+- **Twee manieren om thuis te komen:** dicht bij huis blijven zonder rust (Mata Zyklek) of weglopen, landen en lucht laten (begin van Utzp).
+- **Uitzondering:** in de opnames van Yor Zarad meet ik wel veel kleine secunde boven de grondtoon (niet met bladmuziek gecontroleerd). Van Sherpa is de ladder niet vastgesteld: daar meet ik bijna alleen de grondtoon.
+- **Onze riff (v1-v3) had juist de tonen van Doom:** kleine secunde en tritonus boven een steeds herhaalde lage noot. Jordi stuurde de ontleding van E1M1: "gebruikt een pedaaltoon (een constant herhaalde lage noot) met dalende melodielijnen", met een spanning naar de tritonus.
+- **Klank, gitaar alleen (begin van Fabienk, KEXP):** de helft van de energie zit tussen 1000 en 2000 Hz en maar 12% onder 500 Hz; de tweede boventoon is sterker dan de grondtoon. In het begin van Yor Zarad is het andersom (vooral 250-500 Hz). Er is dus niet een gitaarklank.
 
 ## 5. Opbouw: stapelen in plaats van couplet en refrein
 - Riff alleen, dan drums erbij, dan de tweede partij, dan een melodie erop, dan een breuk. Sarniezz: bas en drums 9-16, gitaar erbij 17, solo erop 33, breuk 49.

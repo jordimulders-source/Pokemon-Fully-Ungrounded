@@ -128,16 +128,94 @@ ZONDER_LAAG = [0, 7, _, _, 6, _, _, 3, _, 1, 0, _, _, 7, _, _, 10, _, _, 6, _, 3
 LOPEND = [6, 7, _, 5, 6, _, 2.5, 3, _, 1, 0, _, 6, 7, _, 7, 10, _, 7, 6, 5, 3, 2.5, 1]         # een buurtoon ervoor in de plaats
 
 
+# ronde 7: op elke achtste een nieuwe toon, want een aangehouden toon klinkt in deze riff als een pauze (Jordi hoorde ze ook in
+# clips zonder volumedal). VOL_RIFF = de riff zelf met een doorgangstoon op elke lege plek; VOL_LOPEND = ook de lage noot vervangen.
+VOL_RIFF = [0, 7, 5, 0, 6, 5, 0, 3, 2.5, 1, 0, 1, 0, 7, 6, 0, 10, 7, 0, 6, 5, 3, 2.5, 1, 6, 5, 3, 2.5, 1, 2.5, 0, 0] + \
+           [0, 7, 5, 0, 6, 5, 0, 3, 2.5, 1, 0, 1, 0, 7, 6, 0, 10, 7, 0, 6, 5, 3, 2.5, 1, 6, 7, 6, 3, 1, 3, 2.5, 1]
+VOL_LOPEND = [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5, 3, 2.5, 1, 6, 5, 3, 2.5, 1, 2.5, 1, 0] + \
+             [6, 7, 6, 5, 6, 5, 2.5, 3, 2.5, 1, 0, 1, 5, 7, 6, 7, 10, 7, 5, 6, 5, 3, 2.5, 1, 6, 7, 6, 3, 1, 3, 2.5, 1]
+
+
+# ronde 8 (Jordi: "misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt"): lijn en ladder los van elkaar.
+# GOLF keert onderaan om in plaats van opnieuw te beginnen, ook bij het rondgaan; ANDERS vervangt de ladder (kleine secunde en
+# tritonus boven de grondtoon) door een met hele tonen en neutrale tertsen (kwarttonen).
+GOLF = [5, 6, 7, 6, 5, 3, 5, 6, 7, 10, 7, 6, 5, 3, 2.5, 1, 2.5, 3, 5, 6, 5, 3, 5, 6, 7, 6, 5, 3, 2.5, 1, 0, 1] + \
+       [2.5, 3, 5, 3, 5, 6, 7, 6, 7, 10, 12, 10, 7, 6, 5, 6, 7, 6, 5, 3, 2.5, 3, 5, 3, 2.5, 1, 0, 1, 2.5, 3, 2.5, 3]
+ANDERS = {0: 0, 1: 2, 2.5: 3.5, 3: 5, 5: 7, 6: 8.5, 7: 10, 10: 12, 12: 14}
+
+
+# ronde 9 (Jordi: A "toonladders, akkoordprogressie uit angine de poitrine nummers halen en kijken of er een patroon in zit",
+# B "kijken wat voor instrument we gebruiken voor de gitaar"). Patroon (ANGINE_STUDIE.md, hoofdstuk 4b): een gewone, open ladder
+# (1 2 b3/3 4 5 6 b7, zoals dorisch) met trapjes van kwarttonen van b3 naar 3 en van b7 naar 1; geen kleine secunde of tritonus.
+# De lijn is eigen werk, geen riff van de band.
+DORISCH = [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 5, 4, _, 7, 9, 10, 10.5, 11, 11.5, 12, 10, 9, 7, 5, 4, 3.5, 3, 0, _] + \
+          [7, 9, 10, 9, 7, 5, 4, 3.5, 3, 3.5, 4, 5, 7, 9, 10, _, 12, 11.5, 11, 10.5, 10, 9, 7, 9, 10, 9, 7, 5, 4, 3.5, 3, 4]
+BAS_1_3_4 = [0, _, 0, 0, _, 0, 10, 12, 0, _, 0, 0, _, 0, -2, _, 3, _, 3, 3, _, 3, 5, 3, 5, _, 5, 5, _, 3, -2, -1]     # i - III - IV
+# ronde 10 (Jordi: "ja het doom gevoel is weg, maar het ritmische nu ook", "daar komt de melodie telkens thuis"): korte figuren die op
+# de grondtoon landen en daar blijven hangen. Aankomen, niet vertrekken: Doom begint op de lage noot en springt weg.
+THUIS_OUD_RITME = [7, 5, _, 4, 3.5, _, 3, 0, _, 3, 0, _, 7, 9, _, 10, 9, _, 7, 5, _, 4, _, 0, 7, 5, 4, 3.5, 3, _, 0, _] + \
+                  [7, 5, _, 4, 3.5, _, 3, 0, _, 3, 0, _, 7, 9, _, 10, 9, _, 7, 5, _, 4, _, 0, 10, 9, 7, 5, 4, 3, 0, _]
+THUIS_KORT = ([7, 9, 7, 5, 4, 3, 0, _] * 3 + [7, 9, 10, 11, 12, _, 12, _]) * 2
+THUIS_TRAP = ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 5, 4, 3, 0, _, 0, _]) + ([0, _, 3, 3.5, 4, _, 0, _] * 3 + [7, 9, 10, 11, 12, _, 0, _])
+THUIS_ZEVEN = ([7, 5, 4, 3.5, 3, 0, _] * 4 + [7, 9, 10, 11]) + ([7, 5, 4, 3.5, 3, 0, _] * 4 + [3, 4, 0, _])   # 7 over de 4/4
+# ronde 11 (Jordi: "alle gitaren een beetje gek [...] door de melodie die je hebt gekozen die heel dissonant is"): een terts tegelijk,
+# geen halve tonen of kwarttonen achter elkaar; alleen ZUIVER_TRAP heeft een keer per vier maten een trapje, op weg naar huis.
+ZUIVER_OUD_RITME = [7, 5, _, 3, 5, _, 3, 0, _, -2, 0, _, 7, 10, _, 12, 10, _, 7, 5, _, 3, _, 0, 7, 5, 3, 5, 3, _, 0, _] + \
+                   [7, 5, _, 3, 5, _, 3, 0, _, -2, 0, _, 7, 10, _, 12, 10, _, 7, 5, _, 3, _, 0, 7, 10, 7, 5, 3, _, 0, _]
+_z = [7, 10, 7, 5, 3, 5, 0, _]
+ZUIVER_KORT = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) * 2
+ZUIVER_TRAP = (_z * 3 + [7, 10, 12, 10, 7, 10, 12, _]) + (_z * 3 + [10, 10.5, 11, 11.5, 12, _, 12, _])
+ZUIVER_LICHT = ([7, 9, 7, 5, 4, 2, 0, _] * 3 + [7, 9, 12, 9, 7, 9, 12, _]) * 2                      # grote terts
+# ronde 12: twee manieren om thuis te komen, uit tabulatuur via Jordi (eigen riffs, geen noten van de band).
+# DICHTBIJ (idee uit Mata Zyklek): geen rust, klein bereik, meer dan de helft is thuis, elke vierde keer een trapje.
+# LANDING (idee uit Utzp): wisselend ritme in zestienden, loopje naar huis, landen, even lucht (R = rust).
+R = 'R'
+DICHTBIJ = ([0, -2, 0, 0, 3, 2, 0, 0] * 3 + [0, -2, 0, 0, 2, 2.5, 3, 3.5]) * 2
+_l = [0, _, _, R, 7, _, _, 5, _, _, 7, _, 10, _, 7, _, 5, _, 3, _, _, _, 5, _, 3, _, 0, _, _, _, -2, _,
+      0, _, _, R, 7, _, _, 5, _, _, 7, _, 12, _, 10, _, 7, _, _, 5, 3, _, 0, _, R, _, _, _, 7, 5, 3, 2]
+LANDING = _l * 2
+# echte elektrische gitaar: npm pack tonejs-instrument-guitar-electric-wav (samples CC-BY 3.0, tonejs-instruments), uitgepakt in:
+GITAAR_WAV = os.environ.get('GITAAR_WAV', '')
+
+
+def echte(note, gain=1.6, mid=1500, amp=False):
+    """Opgenomen elektrische gitaar door een klein versterkertje: laag eruit, licht vervormen, bult in het midden (Fabienk KEXP,
+    gitaar alleen: helft van de energie tussen 1 en 2 kHz)."""
+    zones = {54: 'Fs3', 57: 'A3', 60: 'C4', 63: 'Ds4', 66: 'Fs4', 69: 'A4', 72: 'C5'}
+    k = min(zones, key=lambda q: abs(q - note))
+    rate, x = wavfile.read(os.path.join(GITAAR_WAV, zones[k] + '.wav'))
+    x = x.astype(float); x = x.mean(1) if x.ndim > 1 else x
+    x = x[np.argmax(np.abs(x) > .03 * np.abs(x).max()):]           # begint precies op de aanslag
+    x = resample(x, rate, SR); n = int(1.6 * SR); st = 2 ** ((note - k) / 12)
+    x = np.interp(np.arange(n) * st, np.arange(len(x)), x, right=0)
+    if amp:                                                        # stand via Jordi: gain 3.5, bas 5, midden 5, hoog 6, presence 4.5
+        x = ds.filt(x, 'highpass', 90, 1); x /= np.abs(x).max()
+        y = np.tanh(1.2 * x + .1) - np.tanh(.1)                    # lichte overdrive, alles vlak, alleen iets meer hoog
+        y = ds.piek(ds.filt(y, 'lowpass', 5000, 2), 2800, 4, .8)   # luidspreker: niets boven 5 kHz, klein bultje
+        return y / np.abs(y).max()
+    x = ds.filt(x, 'highpass', 260, 1); x /= np.abs(x).max()
+    y = np.tanh(gain * x + .15) - np.tanh(.15)
+    y = ds.piek(ds.piek(ds.filt(ds.filt(y, 'highpass', 150, 2), 'lowpass', 5200, 2), mid, 13, .8), 2800, 5, .8)
+    return y / np.abs(y).max()
+
+
+def hals(note):
+    """Ronder: jazzgitaar (halselement) uit de soundfont, licht vervormd."""
+    x = ds.filt(bron(26, note, 1.6, MS), 'highpass', 220, 1); y = np.tanh(2 * x / np.abs(x).max() + .15) - np.tanh(.15)
+    y = ds.piek(ds.filt(y, 'lowpass', 4000, 2), 1400, 10, .7)
+    return ds.tik(y, 5, .02) / np.abs(y).max()
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
 
 
-def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0):
+def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0, landen=False, stap=1):
     """Aaneengesloten lijn: elke toon duurt tot de volgende (+ `over` s uitklinken). glij = de tweede toon van een paar wordt niet
     opnieuw aangeslagen maar op dezelfde snaar gegrepen (hammer-on/slide): toonhoogte verandert, klank loopt door. Op de GBA kan
     dat met een pitch bend op een aangehouden noot."""
-    ev = lengtes(tonen, 'lang')
+    ev = [(i * stap, x, ln * stap) for i, x, ln in lengtes(tonen, 'lang') if x != 'R']
     k = 0
     while k < len(ev):
         groep = [ev[k]]
@@ -161,7 +239,7 @@ def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif
             t = np.arange(n - q) / SR; x[q:] *= 1 + .35 * np.exp(-t / .06)
         d = int(duur * SR); x[d:] *= np.exp(-np.arange(n - d) / SR / over)
         s = int((start + i0 * ACHT) * SR); x = x[:max(0, len(gm) - s)]
-        gm[s:s + len(x)] += vol * x * (1 if i0 % 3 == 0 else .9)
+        gm[s:s + len(x)] += vol * x * ((1 if groep[-1][2] > 1 else .72) if landen else (1 if i0 % 3 == 0 else .9))
 
 
 # --- de vier geluidskanalen van de GBA zelf (kosten geen samplestem): twee blokgolven, wave, noise ---
@@ -277,7 +355,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0, basvolgt=False, bas=None, landen=False, stap=1):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -287,7 +365,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif)
+            vloei(gm, lijn[int(32 / stap) * k:int(32 / stap) * (k + 1)] if lijn and len(lijn) == 64 / stap else (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif, landen=landen, stap=stap)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -309,8 +387,9 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm *= .115 / np.sqrt((gm[:int(SR * 32 * ACHT)] ** 2).mean())
     b, kick, snare, hat = uit_rom('fu_dada_bas_38'), uit_rom('fu_dada_kick'), uit_rom('fu_dada_snare'), uit_rom('fu_dembow_hat') \
         if os.path.exists(fs.OUT + 'fu_dembow_hat.wav') else None
-    for i, x, ln in lengtes(riff(1), soort):
-        leg(m, (32 + i) * ACHT, b, 38, D - 12 + x, ln * ACHT, .42)
+    for i, x, ln in lengtes(bas or lijn[int(32 / stap):] if bas or basvolgt else riff(1), soort):
+        if x != 'R':
+            leg(m, (32 + i * stap) * ACHT, b, 38, D - 12 + x, ln * stap * ACHT, .42)
     for q in range(32, 64):
         t = q * ACHT
         if q % 8 in (0, 3, 4):
@@ -337,6 +416,8 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
 W = dict(wissel=True)
 G = dict(wissel=True, vloeiend='glij')
 M = dict(wissel=True, vloeiend='los', schuif=1)
+T = dict(M, omhoog=12, basvolgt=True, landen=True)                  # bas speelt de riff mee, zoals bij de band
+A9 = dict(lijn=DORISCH, bas=BAS_1_3_4)
 PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {}), ('kort_en_lang', None, 'mix', {}),
            ('kort_en_lang_down_en_up', None, 'mix', W), ('zelfde_maar_octaaf_hoger', None, 'mix', dict(W, omhoog=12)),
            ('dun_en_helder', strat, 'mix', W), ('octaver_en_echo', octaver, 'mix', dict(W, echo=.3)),
@@ -366,7 +447,25 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('lus_naar_sarniezz', sarniezz, 'lang', dict(wissel=True, vloeiend='los')),
            # ronde 6: voiceclip van Jordi ("dit is wat ik denk te horen"): speelwijze eruit gemeten, geen noten overgenomen
            ('mond_zelfde_riff', mond, 'lang', M), ('mond_zonder_lage_noot', mond, 'lang', dict(M, lijn=ZONDER_LAAG)),
-           ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND))]
+           ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND)),
+           # ronde 7 (Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"): klank van 32, geen lege plekken meer
+           ('vol_zelfde_riff_opgevuld', sarniezz, 'lang', dict(M, lijn=VOL_RIFF)), ('vol_lopende_lijn', sarniezz, 'lang', dict(M, lijn=VOL_LOPEND)),
+           ('vol_lopende_lijn_vloeiend', mond, 'lang', dict(M, lijn=VOL_LOPEND, vloeiend='glij')),
+           ('golf_zelfde_ladder', sarniezz, 'lang', dict(M, lijn=GOLF, basvolgt=True)),
+           ('riff_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in VOL_RIFF], basvolgt=True)),
+           ('golf_andere_ladder', sarniezz, 'lang', dict(M, lijn=[ANDERS[x] for x in GOLF], basvolgt=True)),
+           ('dorisch_klank_van_32', sarniezz, 'lang', dict(M, **A9)), ('dorisch_echte_gitaar_laag', echte, 'lang', dict(M, **A9)),
+           ('dorisch_echte_gitaar', echte, 'lang', dict(M, omhoog=12, **A9)),
+           ('dorisch_echte_gitaar_overdrive', lambda n: echte(n, 6, 1300), 'lang', dict(M, omhoog=12, **A9)),
+           ('dorisch_ronde_gitaar', hals, 'lang', dict(M, omhoog=12, **A9)),
+           ('thuis_oud_ritme', echte, 'lang', dict(T, lijn=THUIS_OUD_RITME)), ('thuis_korte_zin', echte, 'lang', dict(T, lijn=THUIS_KORT)),
+           ('thuis_trapje', echte, 'lang', dict(T, lijn=THUIS_TRAP)), ('thuis_zeven_over_vier', echte, 'lang', dict(T, lijn=THUIS_ZEVEN)),
+           ('zuiver_oud_ritme', echte, 'lang', dict(T, lijn=ZUIVER_OUD_RITME)), ('zuiver_korte_zin', echte, 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('zuiver_met_een_trapje', echte, 'lang', dict(T, lijn=ZUIVER_TRAP)), ('zuiver_grote_terts', echte, 'lang', dict(T, lijn=ZUIVER_LICHT)),
+           ('zuiver_korte_zin_ronde_gitaar', hals, 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('dicht_bij_huis', echte, 'lang', dict(T, lijn=DICHTBIJ)), ('landing_met_lucht', echte, 'lang', dict(T, lijn=LANDING, stap=.5)),
+           ('versterkerstand_riff_van_52', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=ZUIVER_KORT)),
+           ('versterkerstand_riff_van_57', lambda n: echte(n, amp=True), 'lang', dict(T, lijn=LANDING, stap=.5))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

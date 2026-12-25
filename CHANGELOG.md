@@ -9218,7 +9218,33 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
 - Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.
 
-### [v.0.0.2071] - Hoenn eruit
+### [v.0.0.2071] - Bleb Florp: gitaarproefjes zonder lege plekken
+- Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"; de tips van Gemini vallen af. Drie clips waarin op elke achtste een nieuwe toon komt (`docs/concept/muziek/gitaarproef/36` t/m `38`). Niet in de ROM.
+
+### [v.0.0.2072] - Bleb Florp: gitaarproefjes over de toonladder en de "reset"
+- Vraag van Jordi na 33-35: "komt het misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt?" Drie clips die lijn en toonladder los van elkaar veranderen (`docs/concept/muziek/gitaarproef/39` t/m `41`). Niet in de ROM.
+
+### [v.0.0.2073] - Bleb Florp: toonladders van Angine de Poitrine en een echte gitaarklank
+- Toonladders en akkoorden uit de bladmuziek van Sarniezz, Fabienk en Mata Zyklek gehaald (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 4b): een gewone, open ladder met trapjes van kwarttonen, geen metaltonen.
+- Vijf clips met een eigen lijn in die ladder en vier verschillende gitaren, waaronder een opgenomen elektrische gitaar (`docs/concept/muziek/gitaarproef/42` t/m `46`). Niet in de ROM. Gitaarsamples: tonejs-instruments, CC-BY 3.0.
+
+### [v.0.0.2074] - Bleb Florp: gitaarproefjes die telkens thuiskomen
+- Jordi: het Doom-gevoel is weg, "maar het ritmische nu ook, het duurt best lang voordat die thuis komt". Vier clips met korte figuren die steeds op de grondtoon landen (`docs/concept/muziek/gitaarproef/47` t/m `50`), gitaar van 44, bas speelt mee. Niet in de ROM.
+
+### [v.0.0.2075] - Bleb Florp: gitaarproefjes met een welluidende melodie
+- Jordi: alle gitaren klinken "een beetje gek", door de melodie "die heel dissonant is". Samples nagemeten en zuiver (hooguit 3 cent ernaast), dus het zat in de noten. Vijf clips zonder botsende tonen (`docs/concept/muziek/gitaarproef/51` t/m `55`). Niet in de ROM.
+
+### [v.0.0.2076] - Angine-studie: begin van Utzp toegevoegd
+- Tabulatuur via Jordi verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md` (hoofdstuk 4b): zelfde open ladder rond E, een loopje dat op de grondtoon landt en daarna stilte. De tabulatuur zelf staat niet in de repo.
+
+### [v.0.0.2077] - Angine-studie: Mata Zyklek aangevuld, twee proefjes
+- Tweede tabulatuur van Mata Zyklek (via Jordi) verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md`; de tabulatuur zelf staat niet in de repo.
+- Twee clips met een eigen riff (`docs/concept/muziek/gitaarproef/56` en `57`): dicht bij de grondtoon zonder rust, en weglopen, landen en lucht. Niet in de ROM.
+
+### [v.0.0.2078] - Bleb Florp: gitaar met de versterkerstand voor Fabienk
+- Versterkerstanden via Jordi (gain 3.5, bass 5, mid 5, treble 6, presence 4.5, volume 5.5) nagebootst op de opgenomen gitaar (`docs/concept/muziek/gitaarproef/58` en `59`). Niet in de ROM.
+
+### [v.0.0.2079] - Hoenn eruit
 - Jordi, 25 dec: "ever grande city? wat doet die in deze game", "alle hoenn dingen kunnen eruit toch?"
 - Teksten: 5206 → 1899 tekstlabels in `data/`. De 3307 die weg zijn (trainers van Route 102-134, Battle Tents, Safari Zone, Match Call, tv en meer, ook met Ungrounded-grappen) staan nog in git en in `projectgrounded`.
 - Systemen: Battle Frontier, Tents en Trainer Hill; link, Union Room, link-minigames, Mystery Gift en Record Mixing; Contests, Pokéblocks, Berry Blender en Lilycove Lady; Secret Bases met decoraties; Safari Zone, Forces, Enamorus, Burglar, visserstoernooi en draaihekken; volger-Pokémon; het debugmenu "Battle test"; de partnerteams van Keccles, Wally en Joey; de Hoenn-ruilen; losse Hoenn-scènes (Wally, Rayquaza, loterij, fanclub, Mauville Man, getij).

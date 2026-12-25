@@ -37,4 +37,13 @@ Bouwstenen (al af):
 | 7,41 / 7,50 / 7,59 | 445 / 450 / 455 | drie snareslagen als opmaat |
 | 7,67 | 460 | de riff begint |
 
+**Nagemeten in de mp3 (25 dec):** de noot van de BLEH begint op 6,98 s, maar de stem is pas hoorbaar vanaf 7,08 s en op volle sterkte rond 7,14-7,18 s; de slotnoot dooft uit rond 6,72 s. Het hoofd dus op 7,08 s of iets later, niet op 6,98 s. In de emulator nog eens meten.
+
 De muziek kan in de game iets later starten dan het beeld: meten in de emulator, niet aannemen.
+
+## Gesprek 25 dec
+Jordi, letterlijk: "nee florp hoofd komt pas bij de bleh. Het van vorm veranderen kan, het kan ook dat er een soort van draaibeweging gaat ontstaan, zodat het hypnotisch wordt, weet niet hoe dat kan." En: "Schrijf de prompts voor alle 4 hun hoofden, houd rekening ermee dat de ogen niet naast elkaar staan".
+
+- **Schetsen op de muziek** (`schets/schets.py`, niet uit de ROM): `schets_1_scheve_ringen.mp4` (ringen net niet om hetzelfde middelpunt, het geheel draait een ruk per accent) en `schets_2_vormen.mp4` (rond, vierkant, driehoek, en draaien). Wacht op Jordi.
+- **Hoofden:** `hoofden/PROMPT_<florp>.txt` (bron `prompts.py`), bijlage `hoofden/bijlage_<florp>.png`. De bijlagen zijn de goedgekeurde fronts uit `af/`, 16x vergroot; de modellen in `r1/` hebben bij Slunk en Floyl de ogen nog andersom. Lager oog in beeld: links bij Slunk en Floyl, rechts bij Klunp en Ooump.
+- Voorstel van Claude waar Jordi nog niets over zei: neus opzij; Slunk recht van voren, Floyl en Ooump iets van boven, Klunp iets gedraaid.

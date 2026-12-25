@@ -9383,5 +9383,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2111] - Bleb Florp: idee voor het introfilmpje vastgelegd
 - Idee van Jordi (cirkels van het patroon in de kleur van de florp, bij de BLEH zijn hoofd, dan het gevecht) letterlijk in `docs/concept/intros/bleb_florp/README.md`, met de tijden en bouwstenen. Een lid van Bleb Florp heet vanaf nu een "florp".
 
-### [v.0.0.2112] - Battle! BLEB FLORP in de jukebox
+### [v.0.0.2112] - Bleb Florp: bewegende schetsen van de intro en prompts voor de vier hoofden
+- Twee schetsen op de muziek (`docs/concept/intros/bleb_florp/schets/`): scheve ringen die draaien, en ringen die van vorm veranderen en draaien. Het hoofd komt pas bij de BLEH (Jordi).
+- Gemini-prompts en bijlagen voor de grote hoofden van Slunk, Floyl, Ooump en Klunp (`hoofden/`), met scheve ogen.
+- Nagemeten: de stem van de BLEH is pas op 7,08 s hoorbaar, niet op 6,98 s. Niets in de ROM gewijzigd.
+
+### [v.0.0.2113] - Battle! BLEB FLORP in de jukebox
 - Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.

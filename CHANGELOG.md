@@ -9165,3 +9165,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Na Jordi's oordeel over v1: gitaar en bas klinken nu als opgenomen snaren die doorklinken in plaats van een korte synth; het loopje in de intro breekt niet meer af; de gitaarlijnen gaan acht maten langer door en het lege stuk duurt twee keer zo lang.
 - Nieuw eindstuk (vanaf 1:52) met de opbouw van het slot van Sarniezz en eigen noten: dun, een zware riff die blijft dreunen, iedereen dezelfde riff, roffel, landing. Het nummer duurt nu 2:45 (lus 2:33) (`docs/concept/muziek/previews/fu_vs_bleb_v2.mp3`).
 - Studie gecorrigeerd: korte losse noten gelden voor Fabienk, niet voor Yor Zarad en Sherpa (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2057] - La Caltura r5: gebouwen met karakter en deuren die opengaan
+- Nieuwe gebouwen naar de bouwstijl van La Paz (`tools/concept/kaarten/huizen.py`): koloniaal huis met pannendak en erker, baksteenhuis met buitentrap, leemhuis met strodak en oven, Pokémon Center met kerkgevel, Mart met getrapte top. Allemaal op een voet van de rots van de kloof.
+- Deuren zijn dicht en gaan in vier standen open: huizen draaien, Center, Mart en kabelstations schuiven. Voorbeeldfilm in `docs/concept/kaarten/lacaltura/r5/deuren.gif` (en `deuren_traag.gif`), gemaakt met `deurfilm.py`.
+- Tegelbudget: 931 / 981 / 1000 metatiles (grens 1024). In het midden zijn daarvoor enkele parasols, bankjes, een kar en grote keien weg. Nog niet in de ROM.

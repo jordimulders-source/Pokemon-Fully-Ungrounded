@@ -24,7 +24,8 @@ class Kwart(Arr):
         if part in self.GITAAR:                                    # elke aanslag een andere opname; zacht alleen laag en naast de tel
             t = self.__dict__.setdefault('beurt', dict(self.GITAAR))
             hard = pos % 8 == 0 or note > 60 if hard is None else hard
-            self.extra[part].append((ev[0], mido.Message('program_change', program=(88 if hard else 94) + t[part] % 4)))
+            pr = 98 + t[part] % 2 if getattr(self, 'pluk', False) else (88 if hard else 94) + t[part] % 4
+            self.extra[part].append((ev[0], mido.Message('program_change', program=pr)))
             t[part] += 1
         self.__dict__.setdefault('kw', {}).setdefault(part, []).append((ev[0], note - math.floor(note)))
 
@@ -37,7 +38,7 @@ class Kwart(Arr):
                     cur = f
             self.extra[part] += x
         oud = fu_themes.releases                                   # musiclib rekent voor keysplits met release 200 en knipt dan elke
-        fu_themes.releases = lambda vg: {**oud(vg), **{p: 50 for p in (*range(88, 92), *range(94, 98))}}   # toon kort af (v1-v3!)
+        fu_themes.releases = lambda vg: {**oud(vg), **{p: 50 for p in (*range(88, 92), *range(94, 100))}}   # toon kort af (v1-v3!)
         try:
             super().build(*a, **k)
         finally:
@@ -161,6 +162,10 @@ ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en
           'e4': (47, [], 32, 13), 'e5': (47, [], 32, 14), 'e6': (47, [], 32, 15)}
 
 
+# flarden van het hoge deuntje: (noten, eind) van vraag, antwoord en lange lijn. Jordi: "ik zie korte flarden zitten, maar dan de flarden iets langer"
+FLARD = {'flarden': ((5, 14), (5, 11), (3, 22)), 'flarden2': ((6, 18), (7, 15), (4, 32)), 'flarden3': ((8, 23), (7, 15), (5, 42))}
+
+
 def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None):
     """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
     a = Kwart(naam, 172, SPOREN)
@@ -188,9 +193,14 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None
     def speel(part, bar, st=0, shift=0, vel=100, dubbel=False):
         reeks(part, bar, riff(st), shift, vel, 2, range(0, 32, 8), dubbel)
 
+    pluk = (deun or '').startswith('pluk_')                           # het hoge deuntje met de geplukte klank (dada_samples.pluk)
+    deun = None if deun == 'pluk_heel' else deun[5:] if pluk else deun
+
     def lijn(part, bar, noten, eind, shift=0, vel=108):
+        a.pluk = pluk
         for (p, x), (q, _) in zip(noten, noten[1:] + [(eind, 0)]):
             a.q(part, bar, p, q - p, D + thuis(x) + shift, vel)
+        a.pluk = False
 
     def beat(bar, maten, niveau, hat=True):
         """0 = kick op elke tel; 1 = + snare en hihat; 2 = + extra kicks; 3 = + zestienden; 4 = + toms."""
@@ -450,9 +460,10 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None
     for k in range(2):
         speel('git', C + 4 * k, 0, G, 88); speel('bas', C + 4 * k, 0, -12, 110)
         # deun: proeven met het hoge deuntje van 0:30-0:52 (Jordi, 25 dec: "het typische deuntje waar ik me telkens aan erg"); None = zoals het is
-        if deun == 'flarden':                                      # alleen het begin van elke zin, dan rust
-            lijn('oct', C + 4 * k, (vraag2 if k else vraag)[:5], 14, 0, 112)
-            lijn('haak', C + 4 * k + 2, antw[:5], 11, 0 if k else -12, 108)
+        if deun in FLARD:                                          # alleen het begin van elke zin, dan rust
+            (n1, e1), (n2, e2), _ = FLARD[deun]
+            lijn('oct', C + 4 * k, (vraag2 if k else vraag)[:n1], e1, 0, 112)
+            lijn('haak', C + 4 * k + 2, antw[:n2], e2, 0 if k else -12, 108)
         elif deun != 'zonder':
             lijn('oct', C + 4 * k, vraag2 if k else vraag, 32, -12 if deun == 'laag' and k else 0, 96 if deun == 'laag' else 112)
             lijn('haak', C + 4 * k + 2, antw, 32, 0 if k and deun != 'laag' else -12, 96 if deun == 'laag' else 108)
@@ -465,8 +476,8 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None
     for k in range(2):
         b = C2 + 4 * k
         speel('git', b, 3 if k else 0, G, 92); speel('bas', b, 3 if k else 0, -12, 110); gaten(b, 100)
-        if deun == 'flarden':
-            lijn('oct', b, lang[k][:3], 22, 0, 108)
+        if deun in FLARD:
+            lijn('oct', b, lang[k][:FLARD[deun][2][0]], FLARD[deun][2][1], 0, 108)
         elif deun not in ('zonder', 'vraag'):
             lijn('oct', b, lang[k], 64, -12 if deun == 'laag' else 0, 92 if deun == 'laag' else 108)
     beat(C2, 4, 3, False); beat(C2 + 4, 4, 4, False); knal(C2); knal(C2 + 4)
@@ -626,7 +637,7 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun=None
 SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True, 'd1'), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
 SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})
 SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, n)) for n in ROUTES})
-SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, 'd1', n)) for n in ('zonder', 'vraag', 'flarden', 'laag')})   # intro stopt bij noot n
+SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, 'd1', n)) for n in ('zonder', 'vraag', 'laag', *FLARD, 'pluk_heel', 'pluk_flarden2', 'pluk_flarden3')})   # intro stopt bij noot n
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

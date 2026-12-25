@@ -112,3 +112,19 @@ voice_group fu_dada_z3_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_74_h1, 255, 0, 255, 50
 	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_fender_77_h1, 255, 0, 255, 50
 
+voice_group fu_dada_p0_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_67_0, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_71_0, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_74_0, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_77_0, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_80_0, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_82_0, 255, 0, 255, 60
+
+voice_group fu_dada_p1_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_67_1, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_71_1, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_74_1, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_77_1, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_80_1, 255, 0, 255, 60
+	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_pluk_82_1, 255, 0, 255, 60
+

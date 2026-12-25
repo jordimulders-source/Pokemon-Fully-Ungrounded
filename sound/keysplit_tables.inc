@@ -82,3 +82,11 @@ keysplit fu_dada7, 0
 	split 4, 72
 	split 5, 75
 	split 6, 127
+
+keysplit fu_dada6, 0
+	split 0, 68
+	split 1, 72
+	split 2, 75
+	split 3, 78
+	split 4, 81
+	split 5, 127

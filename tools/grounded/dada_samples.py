@@ -100,6 +100,24 @@ def fender(note, hard, keer):
     return x if hard else .8 * x
 
 
+PLUK = {67: 'G4_s6', 71: 'B4_s6', 74: 'D5_s6', 77: 'F5_s6', 80: 'G#5_s6', 82: 'A#5_s6'}
+PLUK_KEER = {67: (1, 3), 71: (0, 1), 74: (1, 2), 77: (1, 3), 80: (0, 3), 82: (1, 3)}   # per toon de twee aanslagen met de sterkste grondtoon
+
+
+def pluk(note, keer):
+    """Dezelfde Fender voor de hoge lijn, maar geplukt: de aanslag steekt uit en de noot sterft snel uit. Echte opnames tot A#5. Jordi (25 dec) over
+    de gewone aanslagen op die hoogte: "een doorlopende toon [...] wat niet als een gitaar klinkt"."""
+    import subprocess
+    f = os.path.join(FREEPATS, 'electric-guitar-fsbs-clean/samples/bridge', PLUK[note] + '_%02d.flac' % (keer + 1))
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float)
+    i = np.argmax(np.abs(x) > .04 * np.abs(x).max())
+    x = filt(x[max(0, i - int(.002 * SR)):][:int(.7 * SR)], 'highpass', 40, 1)
+    x = piek(x, 1850, -5, 1.0)
+    x = x / np.sqrt((x[:int(.17 * SR)] ** 2).mean())
+    return tik(verval(x, 34), 7, .03) + .25 * plectrum(len(x))
+
+
 def bas(note):
     x = echt(34, note)                                                 # basgitaar met plectrum
     y = filt(x, 'lowpass', 300)
@@ -176,6 +194,10 @@ BANK = {   # naam: (samplefrequentie, grondtoets, functie)
 for _n, (_f, _h, _z) in ZONES.items():
     for _i in range(_h + _z):
         BANK['fu_dada_fender_%d_%s%d' % (_n, 'h' if _i < _h else 'z', _i % _h)] = (fs.HELDER if _n < 64 else 16000, _n, lambda n=_n, i=_i, h=_h: fender(n, i < h, i % h))
+
+for _n in PLUK:
+    for _i in range(2):
+        BANK['fu_dada_pluk_%d_%d' % (_n, _i)] = (fs.HELDER, _n, lambda n=_n, i=_i: pluk(n, PLUK_KEER[n][i]))
 
 GOED = ('fu_dada_bas_38', 'fu_dada_kick', 'fu_dada_snare', 'fu_dada_tom', 'fu_dada_bleh', 'fu_dada_crash', 'fu_dada_ruis', *(n for n in BANK if 'fender' in n))   # goed volgens Jordi (25 dec): alleen op naam opnieuw maken
 

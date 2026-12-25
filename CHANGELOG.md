@@ -9403,3 +9403,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2117] - Bleb Florp: hoofden ronde 1 afgekeurd, prompts ronde 2
 - Jordi: "Er kijkt er maar 1 de speler aan voor mijn gevoel", "die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden". Nieuwe prompts in `docs/concept/intros/bleb_florp/hoofden/`. Niets in de ROM gewijzigd.
+
+### [v.0.0.2118] - Bleb Florp: langere flarden en een geplukte gitaar voor het hoge deuntje
+- Jordi: "ik zie korte flarden zitten, maar dan de flarden iets langer" en "ik denk dat wat me stoort is dat het 20 sec lang een doorlopende toon is wat niet als een gitaar klinkt".
+- Oorzaak: op die hoogte stak de aanslag nauwelijks uit, sloten de noten zonder gaatje aan en was alles boven F5 een opgerekte F5. Nieuw: `pluk` in `dada_samples.py` (zelfde Fender, echte opnames tot A#5, aanslag en uitklinken; programma 98-99, 177 KB).
+- Clips `docs/concept/muziek/previews/fu_vs_bleb_deun_6` t/m `10` (`fu_bleb.py flarden2|flarden3|pluk_flarden2|pluk_flarden3|pluk_heel`). Het nummer in de ROM is nog hetzelfde.

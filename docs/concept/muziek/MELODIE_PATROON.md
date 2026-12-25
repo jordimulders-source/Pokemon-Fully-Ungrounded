@@ -4,6 +4,34 @@ Vraag van Jordi: vergelijk Bleb Florp v4 versie 6 vanaf 0:51 ("1 instrument wil 
 specifieke toonladder oid, dat is eentje die eigenlijk continu gebeurt als je muziek maakt, welk genre dan ook") "met allerlein afgekeurde versies waarin ik klaag
 over dat een instrument teveel de melodie wil bepalen en kijk of daar een patroon in zit".
 
+## Wat het wél is, volgens Jordi (25 dec, na het luisteren naar de loopjes)
+"Dit is het wel, maar misschien is het nog meer dan dat, sick blik theme heeft het niet zo. Het is denk ik niet zo zeer de noten wat het probleem is, maar **1 instrument dat met weinig
+begeleiding heel veel noten achter elkaar speelt en op en neer gaat**"; "**Het is dus een patroon wat Claude doet als die muziek maakt zonder sturing**".
+
+| Nummer | Jordi | pauzes van de leider per minuut | langste stuk zonder pauze |
+|---|---|---|---|
+| Zygarde (= algemeen legendary-thema) | "heeft het echt heel erg", "meteen het hele nummer", "dat nummer heb ik amper gestuurd op"; "nu ik dit weet zou ik dat nummer niet meer goed kunnen vinden" | **0** | **211 noten, 66 s** |
+| Landorus / Tornadus | "ook zo" | 2 / 3 | 62 noten, 29 s / 69 noten, 16 s |
+| Ho-Oh | "heeft het ook" | 3 | 65 noten, 26 s |
+| Zarude | "zelfde issue, terwijl dat voor de rest echt een goed nummer is" | 8 | 62 noten, 11 s |
+| Genesect | "heeft het ook" | 16 | 65 noten, 20 s |
+| Jirachi | "ook heel erg, maar daar werkt het ook wel ok" | 2 | 135 noten, 36 s |
+| Mewtwo | "misschien ook", "de enige waar het echt goed werkt", past bij de sfeer | 6 | 73 noten, 19 s |
+| Lugia | "ook een beetje, maar daar zijn er pauzes en meer begeleiding" | 3 | 48 noten, 23 s |
+| SickBlik | "heeft het niet zo" | 14 | 46 noten, 10 s |
+
+**Klopt met de meting:** Zygarde en SickBlik staan aan de twee uitersten, en Lugia speelt van de Ungrounded-nummers op SickBlik na de kortste reeks. Over alles wat Jordi stoorde (13) tegenover wat werkt of goedgekeurd is (16):
+in willekeurige paren heeft het storende nummer in 70% minder pauzes, in 75% meer lange stukken en in 74% meer kleine stapjes (50% = geen verschil). Dat is beter dan alle eerdere kenmerken, maar geen scheidslijn.
+
+**Klopt niet of is niet te meten:**
+- Genesect heeft genoeg pauzes en valt dus buiten de meting; bij Lugia zijn het er weinig.
+- "Weinig begeleiding" is niet terug te zien: volume maal aanslag zegt niets over hoe hard een sample klinkt. Daarvoor zijn losse opnames per instrument nodig.
+- Lang doorspelen is op zichzelf niet fout: Realm Trio P ("perfect") en veel Emerald-nummers doen het ook. Emerald gebruikt wel minder kleine stapjes (63% tegen 70-82%).
+- **Sturing:** bij de 14 Ungrounded-nummers gaan meer versies samen met meer pauzes (rangcorrelatie 0,59), maar dat hangt sterk af van Genesect, waarvan niet zeker is of de eindversie v1 of v3 was. In Fully Ungrounded
+  werden de stapjes groter van eerste poging naar goedgekeurd bij Trainer, Mamallpa en Realm Trio; bij Gang wisselend. Het past dus bij wat Jordi zegt, maar bewijst het niet.
+
+Meten: `zin_check.py <song>` toont nu ook de pauzes en het langste stuk van de leider.
+
 ## Conclusie (bijgewerkt nadat Jordi vroeg om de eigen, goedgekeurde nummers uit Ungrounded mee te nemen)
 1. **Er is een vaste gewoonte:** een melodie gaat vanaf de grondtoon in stapjes omhoog en meteen terug. Die vorm zit in klachten én in goedgekeurde nummers, ook in Ungrounded
    (Tornadus/Thundurus/Landorus, Zarude, SickBlik). De melodie zelf is dus niet de oorzaak van de klacht.
@@ -12,7 +40,7 @@ over dat een instrument teveel de melodie wil bepalen en kijk of daar een patroo
 3. **Vervallen:** "een zinnetje dat thuiskomt zonder andere eigen melodie hoort vaker bij een klacht". Met Ungrounded erbij: 9 van 22 klachten en 7 van 25 goedgekeurde. Dat verschil kan toeval zijn.
 4. **Sterkste bewijs blijft Mamallpa:** de leidende melodie van v3 ("de fluit draagt de hele melodie") zit noot voor noot in v4 ("echt zoveel beter"); alleen de verdeling veranderde.
 5. **Het is geen toonladder:** klacht en goedgekeurd gebruiken hier dezelfde ladders, even vaak.
-6. **Uit de noten alleen is dus niet te voorspellen wanneer Jordi deze klacht heeft.** Of Claude het goede loopje bedoelt, controleert Jordi met `loopjes/`.
+6. **Uit de noten alleen is dus niet te voorspellen wanneer Jordi deze klacht heeft.** Jordi bevestigde de loopjes 01-07 ("Dit is het wel"), maar zie zijn betere omschrijving hierboven.
 
 De tabellen hieronder zijn van vóór die aanvulling (goedgekeurd = de 12 van Fully Ungrounded), behalve waar Ungrounded genoemd wordt.
 

@@ -9425,3 +9425,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2123] - Bleb Florp: schets 1 voor de leden, schets 2 voor Klunp
 - Verdeling van Jordi: scheve ringen (schets 1) bij Slunk, Floyl en Ooump in hun eigen kleuren; de vormen (schets 2) bij Klunp, eindigend in zijn driehoek die langer blijft hangen. Schetsen in `docs/concept/intros/bleb_florp/schets/`; niets in de ROM gewijzigd.
+
+### [v.0.0.2124] - Video met alle 137 Pokémon
+- Verzoek van Jordi: alle nieuwe Pokémon een voor een, met naam, type, cry, beide frames van de frontsprite en onderin de evolutiemethode: `docs/concept/video/alle_pokemon.mp4` (9:46, 1080p, volgorde van NAMEN.md).
+- Alles komt uit de gamedata (`tools/grounded/pokemon_video.py`); na een wijziging opnieuw draaien. Lanymph en Gnometrotter staan erin als "gepland, nog niet in de ROM". Niets in de ROM gewijzigd.

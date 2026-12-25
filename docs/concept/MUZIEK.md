@@ -67,7 +67,9 @@
   - **Oordeel over v7 (25 dec, letterlijk):** "stand 2 is beter ja, intro nog niet, dat begin stuk vanaf 00:00 zou ik wel afgemaakt willen hebben, die wordt nu op 2 sec te vroeg afgekapt en de bleh komt nu te vroeg erin, die moet pas zodra die stilvalt zoals bij de originele intri".
   - **Oordeel over intro v8 (25 dec, letterlijk):** "ok steeds beter, op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu".
   - **Oordeel over intro v9 (25 dec, letterlijk):** "vind dat stuk nu nog steeds onnatuurlijk afkappen"; "ik denk dat als je de originele intro pakt, dan gaat het me puur om de seconde tussen 4 en 5 in"; "want in de originele intro gaat die dan allerlei kanten op terwijl ik denk dat die daar zou kunnen stppen".
-  - **Intro v11 (25 dec, wacht op Jordi):** het origineel tot het accent op 4,36 s, dan 1 = grondtoon of 2 = zijn eigen noot (D), uitsterven, kreet 5,6 s. v10 (vóór die aanwijzing): A = laatste vier noten uitlopend, B = in tempo.
+  - **Oordeel over intro v11 (25 dec, letterlijk):** "nee net te vroeg"; "doe in de volgende ronde het op diverse momente stoppen"; "dan kan ik netjes aangeven waar".
+  - **Intro v12 (25 dec, wacht op Jordi):** zes stopmomenten, 4,53 t/m 5,41 s, steeds op de noot die het origineel daar speelt.
+  - **Intro v11 (25 dec):** het origineel tot het accent op 4,36 s, dan 1 = grondtoon of 2 = zijn eigen noot (D), uitsterven, kreet 5,6 s. v10 (vóór die aanwijzing): A = laatste vier noten uitlopend, B = in tempo.
   - **Intro v9 (25 dec):** de tweede gitaar (octaaf hoger, vanaf 3,5 s) is weg; trapje in drie zestienden per toon in plaats van twee, landing op de lage B.
   - **Intro v8 (25 dec):** loopje helemaal (0:00-2,8 s, noten van de lange intro), zakt door in achtsten met het trapje, landing 4,2 s, stil vanaf 5,2 s, kreet 5,6 s, riff 7,0 s.
   - **v7 (25 dec):** bas stand 1 en 2; intro 5 maten: vallend loopje in zestienden, dan achtsten, dan het trapje in kwarten met een roffel, kreet op 5,6 s samen met de landing, riff vanaf 7,0 s.

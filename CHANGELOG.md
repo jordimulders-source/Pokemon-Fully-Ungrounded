@@ -9122,3 +9122,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alleen hoofdletters zijn veranderd, geen woorden. Geschreeuw ("GAHAHA", "BALLS BALLS BALLS") en afkortingen (PC, TM, HP) blijven staan.
 - Nieuw: `tools/grounded/namen_hoofdletters.py` (vaker draaien mag; `--proef -v` toont eerst wat er verandert); `sielo_wereld.py` draait hem vanzelf, zodat de caps niet terugkomen.
 - Niet omgezet: FRLG-bestanden, de Union Room, Easy Chat en het debugmenu.
+
+### [v.0.0.2045] - Los Kjarkas: wat de zes genres kenmerkt
+- Korte uitleg per genre in `docs/concept/muziek/kjarkas/README.md`.

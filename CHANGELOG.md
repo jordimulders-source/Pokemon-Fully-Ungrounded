@@ -9406,3 +9406,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2118] - Bleb Florp: schetsen van de intro, ronde 3
 - Schets 1 beweegt nu zonder stops tot de stilte voor de BLEH; schets 2 toont alle vier de vormen twee keer (`docs/concept/intros/bleb_florp/schets/*_r3.mp4`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2119] - Bleb Florp: hoofden ronde 2, neus zonder bal gevraagd
+- Hoofden recht van voren binnen; Jordi: "moet de neustop echt een bal zijn?" Korte bijstuurtekst voor alleen de neus (`docs/concept/intros/bleb_florp/hoofden/PROMPT_neus_r3.txt`). Niets in de ROM gewijzigd.

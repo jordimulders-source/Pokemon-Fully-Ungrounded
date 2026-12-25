@@ -29,7 +29,7 @@ Spoorroute_Text_Npc1:
 	.string "to stop.$"
 
 Spoorroute_Text_Npc2:
-	.string "GROWLITHE: Raff!$"
+	.string "Growlithe: Raff!$"
 
 Spoorroute_Text_EzequielIntro:
 	.string "I am following the rails to see\n"
@@ -44,10 +44,10 @@ Spoorroute_Text_EzequielPost:
 	.string "to be surprised.$"
 
 Spoorroute_Text_Sign1:
-	.string "RIEL ROAD\n"
-	.string "North: SALTERRA$"
+	.string "Riel Road\n"
+	.string "North: Salterra$"
 
 Spoorroute_Text_Sign2:
-	.string "RIEL ROAD\n"
-	.string "South: SCHROOTHOOP$"
+	.string "Riel Road\n"
+	.string "South: Schroothoop$"
 

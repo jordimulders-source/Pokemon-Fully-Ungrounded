@@ -21,7 +21,7 @@ League_PokemonCenter_1F_EventScript_Npc::
 	end
 
 League_PokemonCenter_1F_Text_Npc:
-	.string "Last CENTER before the end. I have\n"
+	.string "Last Center before the end. I have\n"
 	.string "been resting for a month. I am\l"
 	.string "very rested.$"
 

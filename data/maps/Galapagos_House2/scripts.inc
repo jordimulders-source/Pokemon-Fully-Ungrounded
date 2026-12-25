@@ -7,7 +7,7 @@ Galapagos_House2_EventScript_Npc::
 	end
 
 Galapagos_House2_Text_Npc:
-	.string "I have been drawing one TORKOAL\n"
+	.string "I have been drawing one Torkoal\n"
 	.string "for six months. He has not moved,\l"
 	.string "but I keep getting better.$"
 

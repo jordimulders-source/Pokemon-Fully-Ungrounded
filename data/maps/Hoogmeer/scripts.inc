@@ -52,11 +52,11 @@ Hoogmeer_Text_Npc3:
 	.string "night. Nobody believes me.$"
 
 Hoogmeer_Text_Npc4:
-	.string "PSYDUCK: ...Psy?$"
+	.string "Psyduck: ...Psy?$"
 
 Hoogmeer_Text_TeodoroIntro:
 	.string "My boat is made of reeds! My rod\n"
-	.string "is made of reeds! My POKéMON are\l"
+	.string "is made of reeds! My Pokémon are\l"
 	.string "not!$"
 
 Hoogmeer_Text_TeodoroDefeat:
@@ -80,10 +80,10 @@ Hoogmeer_Text_AmparoPost:
 	.string "floors.$"
 
 Hoogmeer_Text_Sign1:
-	.string "HOOG MEER\n"
-	.string "South: ORILLA WALK$"
+	.string "Hoog Meer\n"
+	.string "South: Orilla Walk$"
 
 Hoogmeer_Text_Sign2:
-	.string "HOOG MEER\n"
-	.string "East: LAS RUINCAS$"
+	.string "Hoog Meer\n"
+	.string "East: Las Ruincas$"
 

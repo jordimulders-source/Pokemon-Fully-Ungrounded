@@ -7,7 +7,7 @@ Woestijndorp_House6_EventScript_Npc::
 	end
 
 Woestijndorp_House6_Text_Npc:
-	.string "My TORKOAL is the best heater in\n"
+	.string "My Torkoal is the best heater in\n"
 	.string "the village. Shame about where we\l"
 	.string "live.$"
 

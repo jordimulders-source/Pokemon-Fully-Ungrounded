@@ -37,6 +37,6 @@ Inkapad2_Text_LeocadioPost:
 	.string "rude rope.$"
 
 Inkapad2_Text_Sign1:
-	.string "INKAPAD\n"
-	.string "East: VERLATEN RUÏNES$"
+	.string "Inkapad\n"
+	.string "East: Verlaten RuÏNES$"
 

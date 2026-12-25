@@ -12,7 +12,7 @@ Jungleafdaling3_EventScript_Maximo::
 	end
 
 Jungleafdaling3_Text_Npc1:
-	.string "PINSIR: Tsssk!$"
+	.string "Pinsir: Tsssk!$"
 
 Jungleafdaling3_Text_MaximoIntro:
 	.string "I came down the fast way! I fell!$"

@@ -35,7 +35,7 @@ Onweersmoeras_Text_Npc1:
 	.string "have not sat since Friday.$"
 
 Onweersmoeras_Text_Npc2:
-	.string "POLITOED: Croak!$"
+	.string "Politoed: Croak!$"
 
 Onweersmoeras_Text_FilomenaIntro:
 	.string "I have an umbrella and no regrets!$"
@@ -59,10 +59,10 @@ Onweersmoeras_Text_CrispinPost:
 	.string "The hair is new. It just happened.$"
 
 Onweersmoeras_Text_Sign1:
-	.string "ONWEERSMOERAS\n"
-	.string "West: NEVELWOUD$"
+	.string "Onweersmoeras\n"
+	.string "West: Nevelwoud$"
 
 Onweersmoeras_Text_Sign2:
-	.string "ONWEERSMOERAS\n"
-	.string "East: SMELTKROES$"
+	.string "Onweersmoeras\n"
+	.string "East: Smeltkroes$"
 

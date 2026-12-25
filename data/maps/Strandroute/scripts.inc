@@ -41,7 +41,7 @@ Strandroute_Text_Npc2:
 	.string "sport.$"
 
 Strandroute_Text_Npc3:
-	.string "PELIPPER: Peeeh.$"
+	.string "Pelipper: Peeeh.$"
 
 Strandroute_Text_AnibalIntro:
 	.string "That little island is mine! I\n"
@@ -52,7 +52,7 @@ Strandroute_Text_AnibalDefeat:
 
 Strandroute_Text_AnibalPost:
 	.string "I also claimed that rock. The\n"
-	.string "PELIPPER disagrees.$"
+	.string "Pelipper disagrees.$"
 
 Strandroute_Text_CatalinaIntro:
 	.string "I am on holiday, so I am only\n"
@@ -66,10 +66,10 @@ Strandroute_Text_CatalinaPost:
 	.string "to do nothing with great care.$"
 
 Strandroute_Text_Sign1:
-	.string "MAREA COAST\n"
-	.string "West: KRIMPWERELD$"
+	.string "Marea Coast\n"
+	.string "West: Krimpwereld$"
 
 Strandroute_Text_Sign2:
-	.string "MAREA COAST\n"
-	.string "East: RIO DE SAUDADE$"
+	.string "Marea Coast\n"
+	.string "East: Rio de Saudade$"
 

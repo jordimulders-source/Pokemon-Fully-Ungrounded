@@ -24,7 +24,7 @@ Inkapad_Text_Npc1:
 	.string "whole secret, dear.$"
 
 Inkapad_Text_Npc2:
-	.string "NATU: ...$"
+	.string "Natu: ...$"
 
 Inkapad_Text_PrudencioIntro:
 	.string "Every stone here has a story! This\n"
@@ -38,6 +38,6 @@ Inkapad_Text_PrudencioPost:
 	.string "still sweeps them.$"
 
 Inkapad_Text_Sign1:
-	.string "INKAPAD\n"
-	.string "West: LAS RUINCAS$"
+	.string "Inkapad\n"
+	.string "West: Las Ruincas$"
 

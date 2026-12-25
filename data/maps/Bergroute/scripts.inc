@@ -45,11 +45,11 @@ Bergroute_Text_PalomaPost:
 	.string "how you tell.$"
 
 Bergroute_Text_Sign1:
-	.string "Uphill: HELADO HEIGHTS\p"
+	.string "Uphill: Helado Heights\p"
 	.string "Downhill: the city\p"
 	.string "Sideways: not recommended$"
 
 Bergroute_Text_Sign2:
-	.string "HELADO HEIGHTS, just ahead. Please\n"
+	.string "Helado Heights, just ahead. Please\n"
 	.string "stamp your feet before entering.$"
 

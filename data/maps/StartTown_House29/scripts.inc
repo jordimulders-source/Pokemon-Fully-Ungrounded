@@ -7,7 +7,7 @@ StartTown_House29_EventScript_Npc::
 	end
 
 StartTown_House29_Text_Npc:
-	.string "POKéMON that evolve late are often\n"
+	.string "Pokémon that evolve late are often\n"
 	.string "worth the wait. The same goes for\l"
 	.string "my research, I keep telling them.$"
 

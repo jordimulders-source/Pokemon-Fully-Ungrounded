@@ -25,5 +25,5 @@ Ruimte_Text_Npc2:
 	.string "somewhere. It is still moving.$"
 
 Ruimte_Text_Npc3:
-	.string "CLEFAIRY: Pippi!$"
+	.string "Clefairy: Pippi!$"
 

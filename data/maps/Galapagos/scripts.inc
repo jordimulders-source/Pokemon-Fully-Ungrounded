@@ -45,7 +45,7 @@ Galapagos_Text_Npc3:
 	.string "exaggerating.$"
 
 Galapagos_Text_Npc4:
-	.string "TORKOAL: ...Tooor.$"
+	.string "Torkoal: ...Tooor.$"
 
 Galapagos_Text_AmbrosioIntro:
 	.string "I was shipwrecked here! There is a\n"
@@ -67,6 +67,6 @@ Galapagos_Text_ValerioDefeat:
 	.string "One of many, then.$"
 
 Galapagos_Text_ValerioPost:
-	.string "I came to study the POKéMON. They\n"
+	.string "I came to study the Pokémon. They\n"
 	.string "came to study my lunch.$"
 

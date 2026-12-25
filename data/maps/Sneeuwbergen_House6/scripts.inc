@@ -7,6 +7,6 @@ Sneeuwbergen_House6_EventScript_Npc::
 	end
 
 Sneeuwbergen_House6_Text_Npc:
-	.string "An Ice POKéMON is lovely in\n"
+	.string "An Ice Pokémon is lovely in\n"
 	.string "summer. We do not have summer.$"
 

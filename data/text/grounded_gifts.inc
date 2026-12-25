@@ -6,23 +6,23 @@ Grounded_Text_DeoxysMeteorite::
 	.string "The meteorite hums. Your {STR_VAR_1} hums\n"
 	.string "back. You were not invited to this\l"
 	.string "conversation.\p"
-	.string "It seems DEOXYS can rearrange itself\n"
+	.string "It seems Deoxys can rearrange itself\n"
 	.string "here. Like furniture. Alien furniture.$"
 
 Grounded_Text_DeoxysWhichForm::
 	.string "Which shape should {STR_VAR_1} take?$"
 
 Grounded_Text_DeoxysOptNormal::
-	.string "NORMAL$"
+	.string "Normal$"
 
 Grounded_Text_DeoxysOptAttack::
-	.string "ATTACK$"
+	.string "Attack$"
 
 Grounded_Text_DeoxysOptDefense::
-	.string "DEFENSE$"
+	.string "Defense$"
 
 Grounded_Text_DeoxysOptSpeed::
-	.string "SPEED$"
+	.string "Speed$"
 
 Grounded_Text_DeoxysOptLeave::
 	.string "Leave it$"

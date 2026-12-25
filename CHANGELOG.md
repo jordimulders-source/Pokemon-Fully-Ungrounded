@@ -9109,3 +9109,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Klunp kan als bondgenoot meevechten; hij laat zijn bal vallen of gooit hem achterstevoren, om en om per gevecht.
 - Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
 - Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.
+
+### [v.0.0.2042] - Namen niet meer in caps
+- Jordi: "ik zie dat alle namen caps zijn, daar is pokemon ook mee gestopt, laten wij dat ook niet doen in deze game, maar dan met Bleb Florp en hun namen juist als uitzondering".
+- Trainernamen, trainerklassen, plaatsnamen, borden, Pokémon, items en termen in dialogen en menu's staan gewoon met een hoofdletter: "Fisherman Evaristo", "San Picante", "Pokémon". Alleen BLEB FLORP, KLUNP, FLOYL, SLUNK en OOUMP blijven in caps, ook in hun dialogen op de testkaart. Ook in de battle sim.
+- Alleen hoofdletters zijn veranderd, geen woorden. Geschreeuw ("GAHAHA", "BALLS BALLS BALLS") en afkortingen (PC, TM, HP) blijven staan.
+- Nieuw: `tools/grounded/namen_hoofdletters.py` (vaker draaien mag; `--proef -v` toont eerst wat er verandert); `sielo_wereld.py` draait hem vanzelf, zodat de caps niet terugkomen.
+- Niet omgezet: FRLG-bestanden, de Union Room, Easy Chat en het debugmenu.

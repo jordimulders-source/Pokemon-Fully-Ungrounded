@@ -34,11 +34,11 @@ Meerroute_Text_Npc1:
 	.string "the doors. Or they liked crawling.$"
 
 Meerroute_Text_Npc2:
-	.string "WOOLOO: Baaa.$"
+	.string "Wooloo: Baaa.$"
 
 Meerroute_Text_GracielaIntro:
 	.string "I knitted this scarf from my own\n"
-	.string "POKéMON! Come closer and feel it!\l"
+	.string "Pokémon! Come closer and feel it!\l"
 	.string "Then fight!$"
 
 Meerroute_Text_GracielaDefeat:
@@ -46,7 +46,7 @@ Meerroute_Text_GracielaDefeat:
 	.string "did.$"
 
 Meerroute_Text_GracielaPost:
-	.string "It takes two WOOLOO to make a\n"
+	.string "It takes two Wooloo to make a\n"
 	.string "coat. They are both fine. Only\l"
 	.string "cold.$"
 
@@ -63,10 +63,10 @@ Meerroute_Text_AnselmPost:
 	.string "it right? Keep the hill.$"
 
 Meerroute_Text_Sign1:
-	.string "ORILLA WALK\n"
-	.string "West: LA CALTURA$"
+	.string "Orilla Walk\n"
+	.string "West: La Caltura$"
 
 Meerroute_Text_Sign2:
-	.string "ORILLA WALK\n"
-	.string "North: HOOG MEER$"
+	.string "Orilla Walk\n"
+	.string "North: Hoog Meer$"
 

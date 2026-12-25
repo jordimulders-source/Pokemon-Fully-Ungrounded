@@ -38,7 +38,7 @@ Kleurenberg_Text_Npc1:
 	.string "moves, so I have forty paintings.$"
 
 Kleurenberg_Text_Npc2:
-	.string "SMEARGLE: Smea! Smea!$"
+	.string "Smeargle: Smea! Smea!$"
 
 Kleurenberg_Text_CandidoIntro:
 	.string "Pink, orange, blue, purple! I have\n"
@@ -66,14 +66,14 @@ Kleurenberg_Text_JoaquinPost:
 	.string "though. Odd.$"
 
 Kleurenberg_Text_Sign1:
-	.string "KLEURENBERG\n"
-	.string "West: HELADO HEIGHTS$"
+	.string "Kleurenberg\n"
+	.string "West: Helado Heights$"
 
 Kleurenberg_Text_Sign2:
-	.string "KLEURENBERG\n"
-	.string "East: LAS RUINCAS$"
+	.string "Kleurenberg\n"
+	.string "East: Las Ruincas$"
 
 Kleurenberg_Text_Sign3:
-	.string "KLEURENBERG\n"
-	.string "North: WOLKEN$"
+	.string "Kleurenberg\n"
+	.string "North: Wolken$"
 

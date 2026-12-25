@@ -41,7 +41,7 @@ Psychictempel_Text_Npc1:
 	.string "on.$"
 
 Psychictempel_Text_Npc2:
-	.string "ESPEON: ...Esp.$"
+	.string "Espeon: ...Esp.$"
 
 Psychictempel_Text_TeofiloIntro:
 	.string "You were going to say hello! I\n"
@@ -57,10 +57,10 @@ Psychictempel_Text_TeofiloPost:
 	.string "that badly.$"
 
 Psychictempel_Text_Sign1:
-	.string "PSYCHIC TEMPEL\n"
-	.string "South: LAS RUINCAS$"
+	.string "Psychic Tempel\n"
+	.string "South: Las Ruincas$"
 
 Psychictempel_Text_Sign2:
-	.string "PSYCHIC TEMPEL\n"
-	.string "East: HAVEN$"
+	.string "Psychic Tempel\n"
+	.string "East: Haven$"
 

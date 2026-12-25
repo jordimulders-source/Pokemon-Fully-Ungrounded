@@ -37,7 +37,7 @@ Wijnvallei_Text_Npc2:
 	.string "feet have been purple since March.$"
 
 Wijnvallei_Text_Npc3:
-	.string "MILTANK: Miiil.$"
+	.string "Miltank: Miiil.$"
 
 Wijnvallei_Text_OctavioIntro:
 	.string "I own all of this, as far as you\n"
@@ -54,10 +54,10 @@ Wijnvallei_Text_OctavioPost:
 	.string "discuss the middle.$"
 
 Wijnvallei_Text_Sign1:
-	.string "WIJNVALLEI\n"
-	.string "East: KLOVEN$"
+	.string "Wijnvallei\n"
+	.string "East: Kloven$"
 
 Wijnvallei_Text_Sign2:
-	.string "WIJNVALLEI\n"
-	.string "West: MEREN$"
+	.string "Wijnvallei\n"
+	.string "West: Meren$"
 

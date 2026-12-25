@@ -55,7 +55,7 @@ Watervalroute_Text_Npc2:
 	.string "the falls.$"
 
 Watervalroute_Text_Npc3:
-	.string "MAGNEMITE: ...Bzz.$"
+	.string "Magnemite: ...Bzz.$"
 
 Watervalroute_Text_DamasoIntro:
 	.string "Nobody is allowed near the plant!\n"
@@ -81,10 +81,10 @@ Watervalroute_Text_LisandroPost:
 	.string "hands after every battle.$"
 
 Watervalroute_Text_Sign1:
-	.string "WATERVALROUTE\n"
-	.string "West: HAVENSTAD$"
+	.string "Watervalroute\n"
+	.string "West: Havenstad$"
 
 Watervalroute_Text_Sign2:
-	.string "WATERVALROUTE\n"
-	.string "East: WATERVAL$"
+	.string "Watervalroute\n"
+	.string "East: Waterval$"
 

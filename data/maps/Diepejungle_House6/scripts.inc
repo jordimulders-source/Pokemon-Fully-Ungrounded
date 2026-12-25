@@ -7,7 +7,7 @@ Diepejungle_House6_EventScript_Npc::
 	end
 
 Diepejungle_House6_Text_Npc:
-	.string "The LEADER came for one night to\n"
+	.string "The Leader came for one night to\n"
 	.string "look at a comet. That was in my\l"
 	.string "mother's time.$"
 

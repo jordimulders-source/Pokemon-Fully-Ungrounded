@@ -29,11 +29,11 @@ League_EventScript_Sign1::
 League_Text_Locked:
 	.string "The gates are closed. Eight round\n"
 	.string "holes are cut in the stone, each\l"
-	.string "the size of a BADGE.\p"
+	.string "the size of a Badge.\p"
 	.string "Please do not put coins in them.$"
 
 League_Text_Npc1:
-	.string "All the great TRAINERS have\n"
+	.string "All the great Trainers have\n"
 	.string "climbed these steps. Most of them\l"
 	.string "have also come down again.$"
 
@@ -44,7 +44,7 @@ League_Text_Npc2:
 
 League_Text_Npc3:
 	.string "I have everything ready. My\n"
-	.string "POKéMON, my victory speech, my\l"
+	.string "Pokémon, my victory speech, my\l"
 	.string "other speech.$"
 
 League_Text_Npc4:
@@ -52,6 +52,6 @@ League_Text_Npc4:
 	.string "checked, very quietly.$"
 
 League_Text_Sign1:
-	.string "LEAGUE\n"
-	.string "West: INKAPAD$"
+	.string "League\n"
+	.string "West: Inkapad$"
 

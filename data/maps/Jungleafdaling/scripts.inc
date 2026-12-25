@@ -40,6 +40,6 @@ Jungleafdaling_Text_HipolitoPost:
 	.string "be ready for the beach.$"
 
 Jungleafdaling_Text_Sign1:
-	.string "BAJADA PATH\n"
-	.string "North: HELADO HEIGHTS$"
+	.string "Bajada Path\n"
+	.string "North: Helado Heights$"
 

@@ -21,7 +21,7 @@ Inkapad3_Text_Npc1:
 	.string "since this morning.$"
 
 Inkapad3_Text_Npc2:
-	.string "ABSOL: Hrrr.$"
+	.string "Absol: Hrrr.$"
 
 Inkapad3_Text_WenceslaoIntro:
 	.string "The League is at the end of this\n"

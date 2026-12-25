@@ -6,7 +6,7 @@ Gender: Male
 Music: Male
 
 === PARTNER_STEVEN ===
-Name: STEVEN
+Name: Steven
 Class: Rival
 Pic: Steven
 Gender: Male
@@ -44,7 +44,7 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Dragon Claw
 
 === PARTNER_WALLY ===
-Name: WALLY
+Name: Wally
 Class: Rival
 Pic: Wally
 Gender: Male
@@ -77,7 +77,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Draining Kiss
 
 === PARTNER_KECCLES ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -118,7 +118,7 @@ EVs: 4 HP / 252 SpA / 252 Spe
 - Protect
 
 === PARTNER_JOEY ===
-Name: JOEY
+Name: Joey
 Class: Youngster
 Pic: Joey
 Gender: Male

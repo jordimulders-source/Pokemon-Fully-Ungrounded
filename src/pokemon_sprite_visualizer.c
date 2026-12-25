@@ -187,10 +187,10 @@ const u8 gBackAnimNames[][23 + 1] =
     [BACK_ANIM_SHAKE_GLOW_RED]          = _("SHAKE GLOW RED"),
     [BACK_ANIM_SHAKE_GLOW_GREEN]        = _("SHAKE GLOW GREEN"),
     [BACK_ANIM_SHAKE_GLOW_BLUE]         = _("SHAKE GLOW BLUE"),
-    [BACK_ANIM_FU_KUNTURAY]             = _("FU KUNTURAY"),
-    [BACK_ANIM_FU_PUMAKAY]         = _("FU PUMAKAY"),
-    [BACK_ANIM_FU_YAKURAY]         = _("FU YAKURAY"),
-    [BACK_ANIM_FU_MAMALLPA]        = _("FU MAMALLPA"),
+    [BACK_ANIM_FU_KUNTURAY]             = _("FU Kunturay"),
+    [BACK_ANIM_FU_PUMAKAY]         = _("FU Pumakay"),
+    [BACK_ANIM_FU_YAKURAY]         = _("FU Yakuray"),
+    [BACK_ANIM_FU_MAMALLPA]        = _("FU Mamallpa"),
 };
 const u8 gFrontAnimNames[][34] =
 {
@@ -348,10 +348,10 @@ const u8 gFrontAnimNames[][34] =
     [ANIM_SHAKE_GLOW_BLACK_SLOW]             = _("SHAKE GLOW BLACK SLOW"),
     [ANIM_SHAKE_GLOW_WHITE_SLOW]             = _("SHAKE GLOW WHITE SLOW"),
     [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = _("SHAKE GLOW PURPLE SLOW"),
-    [ANIM_FU_KUNTURAY]                       = _("FU KUNTURAY"),
-    [ANIM_FU_PUMAKAY]                        = _("FU PUMAKAY"),
-    [ANIM_FU_YAKURAY]                        = _("FU YAKURAY"),
-    [ANIM_FU_MAMALLPA]                       = _("FU MAMALLPA"),
+    [ANIM_FU_KUNTURAY]                       = _("FU Kunturay"),
+    [ANIM_FU_PUMAKAY]                        = _("FU Pumakay"),
+    [ANIM_FU_YAKURAY]                        = _("FU Yakuray"),
+    [ANIM_FU_MAMALLPA]                       = _("FU Mamallpa"),
     [ANIM_FU_REGICOSMO]                      = _("FU REGICOSMO"),
     [ANIM_FU_SHORYUKEN]                      = _("FU SHORYUKEN"),
 };

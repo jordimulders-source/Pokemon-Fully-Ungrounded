@@ -43,6 +43,6 @@ Kratervallei_Text_AbelPost:
 	.string "water.$"
 
 Kratervallei_Text_Sign1:
-	.string "KRATERVALLEI\n"
-	.string "South: SAN PICANTE$"
+	.string "Kratervallei\n"
+	.string "South: San Picante$"
 

@@ -9325,3 +9325,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2096] - Bleb Florp v9: intro landt laag en vloeiend
 - Jordi over v8: "op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu". Dat was de tweede gitaar, die vanaf 3,5 s een octaaf hoger inviel. Die is weg; het trapje vertraagt nu en komt thuis op de lage B. Tijden gelijk: landing 4,2 s, stil 5,2 s, kreet 5,6 s, riff 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v9_intro.mp3`).
+
+### [v.0.0.2097] - Bleb Florp v11: intro stopt waar het origineel op adem komt
+- Jordi over v9: "vind dat stuk nu nog steeds onnatuurlijk afkappen". Oorzaak: v8 en v9 braken het loopje vier noten voor de grondtoon af en plakten er een ander figuurtje achter, met een roffel ertegenaan en een dichtgeknepen slotnoot.
+- Zijn aanwijzing: in de originele intro, "puur om de seconde tussen 4 en 5", daar "gaat die dan allerlei kanten op terwijl ik denk dat die daar zou kunnen stppen". Nu noot voor noot het origineel tot het accent op 4,36 s; daar stopt hij en sterft uit. Kreet 5,6 s, riff 7,0 s.
+- Twee versies: 1 stopt op de grondtoon (in de ROM), 2 op de noot die het origineel daar speelt. Daarvoor gemaakt: v10 A (laatste vier noten uitlopend) en B (in tempo). Previews `docs/concept/muziek/previews/fu_vs_bleb_v10*.mp3` en `v11*.mp3`.

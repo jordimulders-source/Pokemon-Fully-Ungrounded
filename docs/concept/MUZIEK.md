@@ -33,6 +33,7 @@
   - **Gitaarproef ronde 7 (25 dec, wacht op Jordi):** vermoeden: de pauze zit in de riff. 17 van de 64 achtsten hebben geen nieuwe toon (4,2 tonen per seconde; zijn voiceclip ±5,1). 36 = zelfde riff met een doorgangstoon op elke lege plek (klank van 32), 37 = lopende lijn zonder lege plekken (klank van 32), 38 = idem vloeiender. De noten veranderen hier: pas in het nummer na akkoord van Jordi.
   - **Over 33-35 (Jordi, letterlijk):** "nu ik 33 tm 35 geluisterd heb, komt het misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt?" Geteld per 64 achtsten: 33 landt 16 keer op de grondtoon, 34 6 keer, 35 4 keer. De ladder zelf heeft een kleine secunde en een tritonus boven de grondtoon, kenmerkend voor metal.
   - **Gitaarproef ronde 8 (25 dec, wacht op Jordi):** klank van 32, geen lege plekken. 39 = zelfde ladder, lijn keert om in plaats van opnieuw te beginnen (geen sprongen van 4 of meer); 40 = de riff met een andere ladder (hele tonen, neutrale tertsen met kwarttonen); 41 = allebei. Nieuwe noten: pas in het nummer na akkoord.
+  - **Over 40 (Jordi, letterlijk):** "die 40 dat snelle op en neer gaan voelt ook erg als doom". Een andere toonladder alleen lost het dus niet op; 40 heeft nog de sprongen van de riff (steeds laag-hoog-laag). Over 36-39 en 41 nog geen oordeel.
 
 - **Iets geïnspireerd door Los Kjarkas (Jordi, 25 dec):** "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Plek en stijl nog open; eerst bespreken, geen melodieën van hen overnemen. Voorstel: `muziek/OST_PLAN.md`.
 

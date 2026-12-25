@@ -1080,9 +1080,13 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-UNOWN_K
+SIGILYPH
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Air Slash
+- Psychic
+- Hypnosis
+- Cosmic Power
 
 BEHEEYEM
 Level: 42
@@ -1100,13 +1104,13 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Earth Power
 - Recover
 
-PROBOPASS
+GUARANGLE
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Moai Watch
-- Tri Attack
-- Discharge
-- Gravity
+- Decoy Drop
+- Shadow Claw
+- Seed Bomb
+- Sucker Punch
 
 === TRAINER_FLOYL ===
 Name: FLOYL
@@ -1117,17 +1121,29 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-UNOWN_F
+SIGILYPH
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Air Slash
+- Psychic
+- Hypnosis
+- Cosmic Power
 
-EISCUE
+CLAYDOL
 Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earth Power
+- Extrasensory
+- Cosmic Power
+- Self-Destruct
 
-SPINDA
+MR_MIME
 Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Mimic
+- Reflect
+- Sucker Punch
 
 === TRAINER_SLUNK ===
 Name: SLUNK
@@ -1138,17 +1154,29 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-UNOWN_S
+ELGYEM
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dark Pulse
+- Signal Beam
+- Ice Beam
+- Nasty Plot
 
-CASTFORM
+BLOBBLE
 Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Hydro Pump
+- Body Press
+- Stomping Tantrum
+- Slack Off
 
-PORYGON2
-Level: 41
+MR_RIME
+Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Icy Wind
+- Hypnosis
+- Sucker Punch
 
 === TRAINER_OOUMP ===
 Name: OOUMP
@@ -1159,17 +1187,29 @@ Music: Suspicious
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-UNOWN_O
-Level: 40
+BEHEEYEM
+Level: 42
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Abduction
+- Psybeam
+- Power Gem
+- Signal Beam
 
-SOLROCK
-Level: 39
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-EXPLOUD
+CAPYKART
 Level: 41
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Pole Position
+- Body Slam
+- Rollout
+- Super Fang
+
+MR_PRIME
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drain Punch
+- Zen Headbutt
+- Sucker Punch
+- Feint
 
 /* SIELO-TESTKAARTEN BEGIN (sielo_wereld.py) */
 === TRAINER_SIELO_BENITO ===

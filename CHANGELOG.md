@@ -9185,7 +9185,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over v2: "het gitaar geluid is nu echt net doom", "en dat vind ik niet kloppen". Gitaar, akkoorden en bas nagemeten tegen de opnames en bijna zonder vervorming gemaakt: sterke grondtoon, aflopende boventonen, duidelijke aanslag. Noten, opbouw en drums zijn gelijk gebleven.
 - Twee gitaren om te vergelijken: A schoon (in de ROM) en B feller met een licht randje (`docs/concept/muziek/previews/fu_vs_bleb_v3A.mp3`, `fu_vs_bleb_v3B.mp3`).
 
-### [v.0.0.2062] - La Caltura r6: kijkhoek van Emerald, passende deuren, bergen als grens
+### [v.0.0.2062] - Pokémon van Bleb Florp gekozen
+- Jordi: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". De teams van Klunp (ook als bondgenoot), Floyl, Slunk en Ooump bestaan nu alleen uit deze soorten; Unown en de rest van het eerste voorstel zijn eruit.
+- Wie welke soort heeft is een voorlopige verdeling (`docs/concept/sprites/dada_team/SPEC.md`).
+
+### [v.0.0.2063] - La Caltura r6: kijkhoek van Emerald, passende deuren, bergen als grens
 - Huizen, Pokémon Center en Mart opnieuw getekend in de kijkhoek van Emerald: daken en terrassen van bovenaf, lagere muren.
 - Deuren van huizen volgen de boog van de opening; de deuren van Center en Mart zijn ongewijzigd, de kabelstations kregen die van het Center. Het kleurverschil zat in de voorbeeldfilm (deur niet in het palet van de kaart) en is hersteld.
 - Geen lucht meer achter de stad: een besneeuwde bergketen in het noorden, bergruggen aan de zijkanten en rotsblokken op de kaartranden. Geen bomen meer op de rand.

@@ -44,23 +44,16 @@ Ook van Claude: ringen op het pak maar niet op het hoofd, pose op één been, ha
 - Ze staan nu alleen op de testkaart (`warp MAP_TEST_MAP, 31, 18`), steeds opnieuw te bevechten; daarna kan Klunp meevechten tegen Floyl en Slunk. **Nog niet in de wereld:** plekken zijn aan Jordi.
 - Muziek: nog het gewone trainernummer, tot de twee battle themes er zijn. Teksten op de testkaart zijn placeholders.
 
-## Pokémon van het team (voorstel Claude, 25 dec, wacht op Jordi)
-Types uit de repo. De teams in de ROM volgen dit voorstel.
-| Wie | Vaak | Waarom |
-|---|---|---|
-| Iedereen | Unown (Psychic), met de eerste letter van de eigen naam | Een taal waar niemand iets van maakt. De O bestaat uit ringen om elkaar heen, hun eigen patroon. Alle vier de namen hebben vijf letters |
-| Klunp (piramide) | Probopass (Rock/Electric) als ace, Claydol regional (Rock/Psychic), Beheeyem (Cosmic) | Neus, hoekig beeld en alien; Probopass heeft Moai Watch, Beheeyem heeft Abduction |
-| Floyl (kubus) | Eiscue (Ice), Spinda (Normal/Fighting) | Eiscue heeft zelf een kubus als hoofd; Spinda heeft geen gewone pas |
-| Slunk (bol) | Porygon2 (Electric/Psychic), Castform (Psychic) | Porygon2 is rond, blauw en roze; Castform is een bol |
-| Ooump (cilinder) | Exploud (Steel/Electric), Solrock (Rock/Cosmic) | Exploud is een en al keel (angine); Solrock is geel met rood |
+## Pokémon van het team (Jordi, 25 dec)
+Jordi, letterlijk: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". Over het eerdere voorstel van Claude (Unown, Probopass, Porygon2, Smeargle enz., op vorm en kleur gekozen): "hier hebben we totaal een andere visie in"; vervallen, niet opnieuw voorstellen.
 
-### Meer kandidaten (voorstel Claude, 25 dec, wacht op Jordi)
-Jordi over Unown: "vind dat ook een licht nutteloze pokemon dus dat is geen zekerheidje dat ik die erin wil houden". Daarom werkt elke rij ook zonder Unown. Alle soorten hieronder zitten in de dex; teams in de ROM zijn nog niet aangepast.
-| Wie | Extra kandidaten | Waarom |
-|---|---|---|
-| Iedereen, in plaats van Unown | **Smeargle** (Normal); anders Ditto (Normal) of Elgyem (Cosmic) | Smeargle maakt kunst die niemand uitlegt; Ditto is alles en niets; Elgyem is een alien |
-| Iedereen, muziek | Krickestro (Bug/Fairy), Hitmongroove (Fighting/Ground), Toxtricity (Electric/Poison) | Dirigent, ritme, gitaar |
-| Klunp (piramide) | Sigilyph (Cosmic/Flying), Huacasa (Ghost/Rock) | Abstract teken met een oog; levende tempel |
-| Floyl (kubus) | Garganacl (Rock), Malamar (Dark/Psychic) | Opgebouwd uit blokken; staat voor zijn evolutie op zijn kop |
-| Slunk (bol) | Jellicent (Water/Ghost), Blobble (Water) | Bestaat in blauw en in roze; een pudding |
-| Ooump (cilinder) | Alolan Exeggutor (Grass/Dragon), Hypno (Psychic/Dark) | Een lange stam met een paar hoofden; geel, met een slinger |
+**De groep:** Elgyem, Beheeyem; Mime Jr., Mr. Mime (gewoon, Galar en regional), Mr. Rime, Mr. Prime; Capykart; Baltoy en Claydol (gewoon en regional); Sigilyph; Blobble; Guarangle.
+
+Wie wat heeft koos Jordi niet; deze verdeling op de testkaart is van Claude en mag nog wijzigen:
+| Wie | Team |
+|---|---|
+| Klunp | Sigilyph, Beheeyem, Claydol (regional), Guarangle |
+| Klunp als bondgenoot | Guarangle, Sigilyph, Claydol (regional) |
+| Floyl | Sigilyph, Claydol, Mr. Mime |
+| Slunk | Elgyem, Blobble, Mr. Rime |
+| Ooump | Beheeyem, Capykart, Mr. Prime |

@@ -9092,3 +9092,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
 - Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+### [v.0.0.2038] - Muziekgesprek afgerond: lessen en geparkeerd idee
+- Lessen uit het namaken van nummers voor Ungrounded in `docs/lessen/MUZIEK.md`: noten niet inkorten (liever een bijpartij weg, Jordi), tempo op hele beelden, luister-mp3's op vast volume, metingen voorspellen het oordeel niet.
+- Geparkeerd idee voor het motief van Mamallpa onderaan `docs/concept/muziek/THEORIE.md`. Alleen documenten.

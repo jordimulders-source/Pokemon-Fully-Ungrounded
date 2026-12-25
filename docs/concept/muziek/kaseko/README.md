@@ -93,4 +93,21 @@ Oorzaak ronde 4 (deels): de Fender in de ROM is voor Bleb Florp bewerkt (1850 Hz
 
 Klonen naar `/home/user/freepats/` (of `$FREEPATS`). Voor de ROM later een beperkt aantal tonen kiezen.
 
+## Oordeel ronde 5 en ronde 6: naar het voorbeeld van Jordi (25 dec, wacht op Jordi)
+Jordi: "al wat dichter in de buurt, al vind ik de fender nog wat schel, heb hier alleen het begin van geluisterd, maar dat is imo echt de juiste gitaar sound" (bij de opname "Highlife Guitar Battle, CeeJay Guitar vs Legit Strings, Live Challenge"; staat niet in de repo, geen lijntjes overnemen).
+Gemeten, eerste minuut (hele mix, dus een schatting; ronde 5 = clip 22):
+| | Voorbeeld | Clip 22 | Clip 28 |
+|---|---|---|---|
+| Fel (1,5-4 kHz) tegen midden (250-1000 Hz) | -5 dB | +2 dB | -4 dB |
+| Noot 10 dB zachter na | 0,13-0,18 s | 0,27 s | 0,18 s |
+| Tweestemmig | 25-34% | 62% | 23% |
+| Zelfde hoogste noot herhaald | 40-57% | 35% | 50% |
+| Hoogste noot, midden (MIDI) | 67-71 | 70 | 70 |
+
+| Clip | Wat |
+|---|---|
+| `27_alleen_fender_warm.mp3` | noten van 22, alleen de klank aangepast |
+| `28_alleen_fender_warm_los.mp3` | klank en speelwijze: vooral enkele, herhaalde, korte noten, af en toe een tweeklank |
+| `29_hugo_warm_los.mp3`, `30_trafassi_warm_los.mp3` | die aanpak op clip 9 en 10 |
+
 Nog nodig: een saxofoonsample (niet in de repo).

@@ -103,6 +103,13 @@ for nm, van in (('20_alleen_gitaren_fender', '16_hugo_highlife_fender'), ('21_al
 for nm, van, kl in (('22_alleen_fender_echt', '20_alleen_gitaren_fender', 'fender'), ('23_alleen_jazzgitaar', '20_alleen_gitaren_fender', 'jazz'), ('24_alleen_spaanse_gitaar', '20_alleen_gitaren_fender', 'spaans'),
                     ('25_hugo_fender_echt', '16_hugo_highlife_fender', 'fender'), ('26_trafassi_fender_echt', '18_trafassi_highlife_fender', 'fender')):
     R3[nm] = dict(R3[van], klank=kl, uitleg='opnames van FreePats: ' + kl)
+# Ronde 6, naar het highlife-voorbeeld van Jordi: warmere klank; 'los' = vooral enkele, herhaalde noten (cijfer), letter a-h = trap 0-7 met een tweede stem. Eigen lijntjes.
+L6_H = dict(hi=['e.44e.5442.4.22.', 'e.44f.7754.4.42.', 'h.77f.5544.5.42.', 'e.44c.2210.0....'], lo=['..0.2...4.2.0...', '..0.2...4...2.0.'])
+L6_T = dict(hi=['.44e.442.44e.54.', '.44e.577.54f.44.', '.77h.755.44f.54.', '.44e.422.10c.0..'], lo=['0...4.2.0...4.2.', '0...4.2.0..2..4.'])
+R3['27_alleen_fender_warm'] = dict(R3['22_alleen_fender_echt'], warm=1, uitleg='noten van 22, klank naar het voorbeeld')
+R3['28_alleen_fender_warm_los'] = dict(R3['27_alleen_fender_warm'], los=1, hl=L6_H, uitleg='klank en speelwijze naar het voorbeeld'); R3['28_alleen_fender_warm_los']['mix'] = dict(git=-12, org=-12, hi=1, lo=-8)
+R3['29_hugo_warm_los'] = dict(R3['28_alleen_fender_warm_los'], solo=0, uitleg='28 op clip 9')
+R3['30_trafassi_warm_los'] = dict(R3['26_trafassi_fender_echt'], warm=1, los=1, hl=L6_T, mix=dict(git=-12, org=-12, hi=1, lo=-8), uitleg='zelfde aanpak op clip 10')
 AK.update({'Eb': (3, (0, 4, 7)), 'G': (7, (0, 4, 7)), 'D': (2, (0, 4, 7))})
 
 def zacht(y, ms, hz):
@@ -126,6 +133,12 @@ def opname(kl, m, sec, soft, rng):
         d = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-t', '4', '-i', os.path.join(FP, SETS[kl], f), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
         i = np.argmax(abs(d) > .04 * abs(d).max()); d = d[max(0, i - int(.002 * SR)):]; RUW[kl, f] = d / np.sqrt((d[:int(.17 * SR)] ** 2).mean()) * .2
     d = RUW[kl, f]; n = int((sec + .15) * SR); y = np.interp(np.arange(n) * 2 ** ((m - k) / 12), np.arange(len(d)), d, right=0); e = int(sec * SR); y[e:] *= np.exp(-np.arange(n - e) / (.04 * SR)); return y
+
+def warm(y, w):
+    # klank gemeten aan het highlife-voorbeeld van Jordi (25 dec): rond 1-4 kHz zachter, korter uitklinkend
+    if not w: return y
+    F = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR) + 1; dB = np.interp(np.log2(f), np.log2([300, 700, 1200, 2000, 3200, 5000]), [1.5, 1, -5, -9, -6, -4]) * w
+    return np.fft.irfft(F * 10 ** (dB / 20), len(y)) * 10 ** (-25 * np.arange(len(y)) / SR / 20)
 
 def bouw3(naam):
     x = R3[naam]; q = 60 / x['bpm'] / 4; rng = np.random.default_rng(7); ch = x['ch'].split(); n = 13; N = int((n * 16 * q + 1.8) * SR); st = {}
@@ -157,12 +170,12 @@ def bouw3(naam):
         top = AK[ch[0]][0]; lad = [m for m in range(36, 100) if (m - top) % 12 in (0, 2, 4, 5, 7, 9, 11)]
         for b in range(3, n):
             r = AK[ch[(b - 1) % 4]][0]
-            for u, laag in (('hi', 64), ('lo', 52)):
+            for u, laag in (('hi', 57 if x.get('los') else 64), ('lo', 47 if x.get('los') else 52)):
                 pa = x['hl'][u][(b - 1) % len(x['hl'][u])]; assert len(pa) == 16, pa; w = lad.index(next(m for m in range(laag, laag + 12) if m % 12 == r))
                 for i, z in enumerate(pa):
                     if z == '.': continue
-                    d = int(z); st_ = [d] if u == 'lo' else [d, d - (3 if d in (0, 7) else 2)]
-                    for j, dd in enumerate(st_): zet(u, opname(x['klank'], lad[w + dd], q * 3.2, u == 'lo' and i % 4 != 0, rng) if x['klank'] in SETS else (lambda y: zacht(y, 9, 4500) if x['klank'] == 'req' else y)(g.note(x['klank'], lad[w + dd], q * 3.2, .5)), (b * 16 + i) * q + j * .006 + rng.normal(0, .003), (1, .7)[j] * (1.05 if i in (0, 3, 6, 11) else .8), dict(hi=.35, lo=-.45)[u])
+                    d = int(z) if z.isdigit() else ord(z) - 97; st_ = [d] if u == 'lo' or (x.get('los') and z.isdigit()) else [d, d - (3 if d in (0, 7) else 2)]
+                    for j, dd in enumerate(st_): zet(u, warm(opname(x['klank'], lad[w + dd], q * (1.7 if x.get('los') else 3.2), u == 'lo' and i % 4 != 0, rng), x.get('warm')) if x['klank'] in SETS else (lambda y: zacht(y, 9, 4500) if x['klank'] == 'req' else y)(g.note(x['klank'], lad[w + dd], q * 3.2, .5)), (b * 16 + i) * q + j * .006 + rng.normal(0, .003), (1, .7)[j] * (1.05 if i in (0, 3, 6, 11) else .8), dict(hi=.35, lo=-.45)[u])
     e = n * 16 * q; r, iv = AK[ch[0]]
     zet('bas', g.note('bass', next(m for m in range(31, 43) if m % 12 == r), q * 6, .9), e, 1); zet('cong', zacht(g.note('cong', 60, .1, 1.), 5, 2600), e, .8, -.2)
     for j, m in enumerate([m for m in range(58, 70) if (m - r) % 12 in iv]): zet('git', zacht(g.note('fen', m, q * 6, .4), 3, 3500), e + j * .02, 1, .25)

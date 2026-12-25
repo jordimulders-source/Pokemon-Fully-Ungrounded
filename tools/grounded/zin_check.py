@@ -108,6 +108,30 @@ def boog(n):
     return False
 
 
+def adem(song, data=None, boom=None):
+    """Jordi's omschrijving (25 dec): een instrument dat zonder pauze heel veel noten op en neer speelt. Hele nummer, met intro; pauze = de leider
+    (per 2 maten) zwijgt 0,3 s of langer. Geeft pauzes per minuut, langste stuk (noten, seconden), % kleine stappen."""
+    N, tb, _, b, sec, fu = lees(song, data, boom)
+    P = []
+    for t in range(0, b - 4 * tb, 8 * tb):
+        d = collections.defaultdict(list)
+        for x in N:
+            if t <= x[0] < t + 8 * tb:
+                d[x[4]].append(x)
+        sc = {k: sum(x[3] * min(x[1] - x[0], tb) for x in v) * (.35 if fu and k[1] in TOKKEL else 1)
+              for k, v in d.items() if len(v) >= 3 and mean(x[2] for x in v) >= 60}
+        if sc:
+            P += [(sec(x[0]), sec(x[1]), x[2]) for x in lijn(d[max(sc, key=sc.get)])]
+    s = [[P[0]]]
+    for x in P[1:]:
+        if x[0] - max(y[1] for y in s[-1][-3:]) >= .3:
+            s.append([x])
+        else:
+            s[-1].append(x)
+    g = max(s, key=len)
+    return 60 * (len(s) - 1) / sec(b), len(g), max(y[1] for y in g) - g[0][0], 100 * mean(0 < abs(y[2] - x[2]) <= 4 for x, y in zip(P, P[1:]))
+
+
 def meet(song, data=None, stuk=None, boom=None):
     N, tb, a, b, sec, fu = lees(song, data, boom)
     W, uit = 16 * tb, []
@@ -216,6 +240,7 @@ if __name__ == '__main__':
         r = meet(s)
         print('%s: zinnetje %d%% van de frases | thuis %d%%, boog %d%%, geen andere eigen lijn %d%% | leider %d%% van de kracht | roep 1 b3 4 5 4 b3: %d keer' % (
             s, *(100 * r[q] for q in ('zinnetje', 'thuis', 'boog', 'alleen', 'deel')), r['roep']))
+        print('  leider: %.0f pauzes per minuut | langste stuk zonder pauze %d noten, %.0f s | %.0f%% kleine stappen' % adem(s))
         for x in r['frases']:
             if x:
                 print('  %d:%04.1f %-22s %3d%% %s%s | %s | andere lijnen: %s' % (*divmod(x['sec'], 60), x['klank'][:22], 100 * x['deel'], 'thuis ' if x['thuis'] else '      ',

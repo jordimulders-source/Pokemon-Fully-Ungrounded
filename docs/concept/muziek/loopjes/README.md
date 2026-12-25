@@ -1,5 +1,5 @@
 # Loopjes om te controleren (25 dec)
-Jordi: "Pak de loopjes waarvan je denkt dat ik ze bedoel eruit en zet die hier neer, dan kan ik luisteren of het klopt". Wacht op zijn oordeel. Gemaakt met `tools/grounded/loopjes.py`.
+Jordi: "Pak de loopjes waarvan je denkt dat ik ze bedoel eruit en zet die hier neer, dan kan ik luisteren of het klopt". Oordeel: "Dit is het wel, maar misschien is het nog meer dan dat" (uitwerking: `../MELODIE_PATROON.md`). Gemaakt met `tools/grounded/loopjes.py`.
 Elk bestand: eerst de melodie kaal op één geluid, dan hetzelfde stukje uit de opname (niet bij Ungrounded: daar bestaan hier geen opnames van).
 
 | Nr. | Nummer | Plek |

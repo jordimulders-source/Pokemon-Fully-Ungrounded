@@ -20,14 +20,14 @@ begeleiding heel veel noten achter elkaar speelt en op en neer gaat**"; "**Het i
 | Lugia | "ook een beetje, maar daar zijn er pauzes en meer begeleiding" | 3 | 48 noten, 23 s |
 | SickBlik | "heeft het niet zo" | 14 | 46 noten, 10 s |
 
-**Klopt met de meting:** Zygarde en SickBlik staan aan de twee uitersten, en Lugia speelt van de Ungrounded-nummers op SickBlik na de kortste reeks. Over alles wat Jordi stoorde (13) tegenover wat werkt of goedgekeurd is (16):
+**Klopt met de meting:** Zygarde speelt als enige door Jordi genoemde nummer nooit een pauze, SickBlik zit het minst in lange stukken (28% van de tijd, Zygarde 92%), en Lugia heeft een van de kortste reeksen. Over alles wat Jordi stoorde (13) tegenover wat werkt of goedgekeurd is (16):
 in willekeurige paren heeft het storende nummer in 70% minder pauzes, in 75% meer lange stukken en in 74% meer kleine stapjes (50% = geen verschil). Dat is beter dan alle eerdere kenmerken, maar geen scheidslijn.
 
 **Klopt niet of is niet te meten:**
 - Genesect heeft genoeg pauzes en valt dus buiten de meting; bij Lugia zijn het er weinig.
 - "Weinig begeleiding" is niet terug te zien: volume maal aanslag zegt niets over hoe hard een sample klinkt. Daarvoor zijn losse opnames per instrument nodig.
 - Lang doorspelen is op zichzelf niet fout: Realm Trio P ("perfect") en veel Emerald-nummers doen het ook. Emerald gebruikt wel minder kleine stapjes (63% tegen 70-82%).
-- **Sturing:** bij de 14 Ungrounded-nummers gaan meer versies samen met meer pauzes (rangcorrelatie 0,59), maar dat hangt sterk af van Genesect, waarvan niet zeker is of de eindversie v1 of v3 was. In Fully Ungrounded
+- **Sturing:** bij de 14 Ungrounded-nummers gaan meer versies samen met meer pauzes (rangcorrelatie 0,59), maar dat hangt op Genesect: v3 is daar weer vanaf v1 gebouwd, en telt hij als v1, dan blijft er 0,28 over (kan toeval zijn). In Fully Ungrounded
   werden de stapjes groter van eerste poging naar goedgekeurd bij Trainer, Mamallpa en Realm Trio; bij Gang wisselend. Het past dus bij wat Jordi zegt, maar bewijst het niet.
 
 Meten: `zin_check.py <song>` toont nu ook de pauzes en het langste stuk van de leider.

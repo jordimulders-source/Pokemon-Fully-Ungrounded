@@ -5,6 +5,8 @@ from proef7 import *
 from PIL import Image
 from markt import spiegel,paleis,woning,stal,kleed,kar,parasol,lantaarn,bak,bank,kratten,slinger,waslijn,vlagmast,banier,bloempot,perk,vaten
 markt.deuren_aan()
+def zacht_(f): return lambda *a,**k:(lambda o:(setattr(o,'merk','zacht'),o)[1])(f(*a,**k))
+bak=zacht_(bak); kratten=zacht_(kratten)
 DONKBL,DONKBR=hx('403858','482838')
 PADK=hx('f0cca0','e0b488','c49068','98603c','60382c')
 KL2=hx('e8b090','c07858','985040','683038','381c28')
@@ -116,7 +118,12 @@ def hf(W,H):
             q=[(Y+6 if Y>=66 else Y,B_) for Y,B_ in q]; b=np.interp(y,*zip(*q),left=0,right=0); b=np.where(b>.5,b+1.0*ruw(H,4),-1); b=np.where((y>92)&(y<123)&(links==1),-1,b); ex+=(x[None]<b[:,None]) if links else (x[None]>W-1-b[:,None])
     L=np.where(L>=5,L,np.minimum(5,L+ex))
     sneeuw=np.interp(x,[31,34,38,43,49,54,59],[3,12,18,17,21,18,23])+.8*ruw(W,4); sneeuw[51:58]=20.2; L=np.where((x>30)[None]&(y[:,None]<=sneeuw[None]),6,L)
-    top=np.interp(x,[0,5,9,15,21,26,29,31,36,42,47,53,59],[17,15,19,16,11,13,6,3,5,2,5,3,4])+.8*ruw(W,4); return np.where(y[:,None]<top[None],-1,L)
+    # geen lucht: een besneeuwde bergketen sluit de noordkant af, bergruggen de zijkanten (naar Mt. Pyre / Mt. Chimney)
+    n6=np.interp(x,[0,6,12,18,24,29,32],[9,8,11,7,9,6,5])+.6*ruw(W,4); L=np.where((x<=32)[None]&(y[:,None]<=n6[None]),6,L)
+    for T_,links in ((RUGL,1),(RUGR,0)):
+        b=np.interp(y,*zip(*T_),left=0,right=0); b=np.where(b>.5,b+.7*ruw(H,3),-1); L=np.where((x[None]<b[:,None]) if links else (x[None]>W-1-b[:,None]),6,L)
+    n7=np.interp(x,[0,6,12,18,24,29,33,39,42,46,48,53,55,59],[4,3,6,2,4,1,2,1,3.3,3.3,1,1,3.3,3.3]); return np.where(y[:,None]<=n7[None],7,L)
+RUGL=[(20,0),(22,3),(26,2),(27,0),(37,0),(39,3),(44,4),(50,3),(53,0)]; RUGR=[(27,0),(29,3),(34,2),(40,4),(46,3),(50,2),(53,0)]
 IJ=hx('f8f8f8','c8c8d8','8888a0','585870','282840')
 def kabel(k,pts,cab=(),bak=False):
     """draagkabels langs masttoppen en stationswielen (pixels); cab = (lengte langs de lijn 0..1, kleur)"""
@@ -167,7 +174,7 @@ VLAG=[(ROOD,18,96,2,0),(ROOD,31,96,2,0),(TURK,17,29,5,0),(TURK,37,30,5,0),(OKER,
 SLING2=[(36,28,5,5),(38,60,4,5),(20,75,3,5),(24,121,1,5),(8,34,5,5),(50,30,5,5),(14,40,5,5),(30,42,5,5),(15,56,4,5),(43,60,4,5),(44,50,4,5),(26,66,3,5),(34,79,3,5),(40,104,2,5),(24,107,2,5),(16,122,1,5),(43,116,1,5),(20,138,0,5),(12,131,0,5)]      # extra slingers over de paden: x, y, terras, breedte
 LOK=[43,41]                                                        # kraam op de lip van de rand: zichtbaar vanaf het midden
 S=dict(deel=[(0,50),(43,111),(103,154)],breed=[(0,60),(5,55),(0,60)],m=(60,155),buiten='lucht',zij=True,hf=hf,seed=5,erf=True,
- bio=['bodem','bodem','kloof','kloof','kloof','caltura','sneeuw'],wh=[2,3,4,2,3,3,3],slinger=.8,dicht=.7,gras=900,strooi=.03,brug=True,vlak=[(1,'v',7,139,3,1.6)],
+ bio=['bodem','bodem','kloof','kloof','kloof','caltura','sneeuw','sneeuw'],wh=[2,3,4,2,3,3,3,3],slinger=.8,dicht=.7,gras=900,strooi=.03,brug=True,vlak=[(1,'v',7,139,3,1.6)],
  bed=[([(0,147),(12,144),(25,148),(40,147),(48,143),(60,145)],3)],plein=[(28,33,11,4.5),(25,99,11,5),(31,141,6,2.6)])
 GROT=(20,109,1)
 VIA=[[(0,31,5),(11,31,5),(20,33,5),(29,33,5),(41,35,5),(44,30,5)],[(41,30,5),(42,15,6),(48,11,6),(59,9,6)],[(0,97,2),(10,95,2),(20,93,2),(31,94,2),(41,96,2),(51,99,2)],
@@ -213,7 +220,7 @@ def plan():
     for n,x,y in uit: d=x+(geb(n).w+15)//32; res[y+1:y+3,d-1:d+2]=True
     bez|=res; zet(MARKT,True); bez&=~res
     S['route']=lambda: S['w']
-    S['goed']=[(zoekplek(52,45,5,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER))),(zoekplek(34,134,0,2,3),-64,-40,((.24,OKER),(.7,OKER)))]
+    S['goed']=[(zoekplek(52,40,5,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER))),(zoekplek(34,134,0,2,3),-64,-40,((.24,OKER),(.7,OKER)))]
     for q in S['goed']: bez[q[0][1]-1:q[0][1]+1,q[0][0]:q[0][0]+2]=True
     huis=bez.copy()
     def punt(x,y,n):
@@ -282,7 +289,7 @@ def weg(k,x0,y0,x1,y1):
     eigen={(x,y) for f,x,y,d in S['o']}; blijf=[]
     for q in k.ob:
         cx,cy=(q[1]+4)//P,(q[2]+q[3].h-1)//P
-        if q[4]=='rond' and (cx,cy) not in eigen and q[3].h<=64 and q[1]<x1 and q[1]+q[3].w>x0 and q[2]<y1 and q[2]+q[3].h>y0: k.dicht[cy,cx:cx+max(1,q[3].w//P)]=False
+        if q[4]=='rond' and (cx,cy) not in eigen and q[3].h<=64 and q[1]<x1 and q[1]+q[3].w>x0 and q[2]<y1 and q[2]+q[3].h>y0: k.dicht[cy,cx:cx+max(1,q[3].w//P)]=False; k.bezet[cy,cx:cx+max(1,q[3].w//P)]=False
         else: blijf.append(q)
     k.ob=blijf
 def na(k):
@@ -320,7 +327,51 @@ def effen_grond(k):
         for y,x in zip(*np.nonzero(v&b)):
             if a[y,x].tobytes() in vaak: a[y,x]=basis
     k.g.a[:]=a.transpose(0,2,1,3,4).reshape(H*P,W*P,4)
-def na_(k): na(k); effen_grond(k)
+def bergrug(k):
+    """de lage ruggen aan de zijkant liggen op de hoogte van de sneeuw, maar zijn van dezelfde aarde en rots als de stad"""
+    a=k.g.a; v=(a[...,0].astype(int)<<16)|(a[...,1].astype(int)<<8)|a[...,2]; m=(k.yy>=19*P)&(k.yy<60*P)&((k.xx<8*P)|(k.xx>=50*P)&(k.yy>=26*P))
+    for A_,B_ in ((BIO['sneeuw']['G'],BIO['caltura']['G']),(BIO['sneeuw']['K'],BIO['caltura']['K'])):
+        for q,w in zip(A_,B_): a[m&(v==(int(q[0])<<16|int(q[1])<<8|int(q[2]))),:3]=w[:3]
+    for i,q in enumerate(k.ob):                                 # ook het gras en de keien die daar al staan
+        x,y=min(k.pw-1,max(0,q[1]+4)),min(k.ph-1,q[2]+q[3].h-2)
+        if not m[y,x]: continue
+        o=C(q[3].w,q[3].h); o.a=q[3].a.copy(); o.__dict__.update({p:w for p,w in q[3].__dict__.items() if p not in('a','w','h')})
+        for A_,B_ in ((BIO['sneeuw']['ro'],BIO['caltura']['ro']),(SGR,ICHU)):
+            for c,w in zip(A_,B_): o.a[(q[3].a[...,:3]==np.array(c[:3])).all(2)&(q[3].a[...,3]>0),:3]=w[:3]
+        k.ob[i]=(*q[:3],o,*q[4:])
+def grens(k):
+    """dicht zoals Emerald: rotsblokken op elke kaartrand (behalve waar een pad de kaart uit gaat) en op de terrassen waar je niet kunt komen"""
+    H,W=k.H,k.W; L=S['L']; land=S['zijc']&(L>=0); uit=(L==5)&(np.arange(H)[:,None]>=48)|(L>=7)|(L==6)&(np.arange(H)[:,None]>=26)
+    ber=k.p&~uit; vrij=~k.dicht&~uit
+    while True:
+        n=(ber|sh(ber,1,0)|sh(ber,-1,0)|sh(ber,0,1)|sh(ber,0,-1))&(vrij|ber)
+        if (n==ber).all(): break
+        ber=n
+    rand_=np.zeros((H,W),bool); g=np.random.default_rng(6); golf=[np.interp(np.arange(H),np.arange(0,H+4,4),g.uniform(1.2,4.4,H//4+2)[:len(np.arange(0,H+4,4))]) for _ in (0,1)]; xx=np.arange(W)
+    for (a,b),(c,d_) in zip(S['deel'],S['breed']):                # wisselend brede strook langs de rand van elke kaart
+        for y in range(a,b): rand_[y]|=(xx>=c)&(xx<c+golf[0][y])|(xx<d_)&(xx>=d_-golf[1][y])
+    pd=k.p.copy()
+    for d in (1,2): pd|=sh(k.p,d,0)|sh(k.p,-d,0)
+    dood=land&~ber&~k.nat[::P,::P] if k.nat.shape!=(H,W) else land&~ber&~k.nat; S['ber']=ber; zone=(dood|rand_&land)&~pd
+    for q in [q for q in k.ob if q[4]=='rond' and q[3].h<=64]:      # struiken en losse stenen daar weg, dan passen de blokken
+        cx,cy=(q[1]+4)//P,(q[2]+q[3].h-1)//P
+        if 0<=cy<H and dood[cy,cx] and (cx,cy) not in {(x,y) for f,x,y,d in S['o']}: weg(k,q[1]+4,q[2]+q[3].h-8,q[1]+8,q[2]+q[3].h-2)
+    vol=k.dicht|k.bezet|~land
+    for q in k.ob: 
+        if q[0]!=9999: vol[max(0,q[2]//P):(q[2]+q[3].h-1)//P+1,max(0,q[1]//P):(q[1]+q[3].w-1)//P+1]=True
+    r=random.Random(8); n_=0; gezet=np.zeros((H,W),bool)
+    for y in range(1,H-1):
+        for x in range(0,W-1):
+            if not zone[y,x] or vol[y,x]: continue
+            R=BIO['sneeuw' if L[y,x]>5 and y<26 and not(x<8 and y>18) else 'caltura' if L[y,x]>1 else 'bodem']['ro']
+            rnd=rand_[y,x]
+            def heel(w): z=(slice(y-w+1,y+2),slice(x,x+w+1)); return x+w<W and (land[z]&(L[z]==L[y,x])|gezet[z]).all() and not k.grascel[z].any()   # blok én schaduw op vlakke grond, anders kost het losse tegels
+            if not 41<y<112 and heel(2) and not vol[y-1:y+1,x:x+2].any() and zone[y-1:y+1,x:x+2].all() and r.random()<(.6 if rnd else .16): o,w=kei(R,0,32,32),2
+            elif heel(1) and r.random()<(.7 if rnd else .07 if 41<y<112 else .12): o,w=kei(R),1
+            else: continue
+            k.zetob(o,x,y,None,(w,1)); vol[y-(w-1):y+1,x:x+w]=True; gezet[y-(w-1):y+1,x:x+w]=True; k.dicht[y,x:x+w]=True; n_+=1
+    print('  rotsblokken op de grens',n_); print('  onbereikbaar:',[(n,x,y) for n,x,y in S['h'] if not ber[y+1,x+(geb(n).w+15)//32]],[q for q in S['it'] if not ber[q[1]-1:q[1]+2,q[0]-1:q[0]+2].any()])
+def na_(k): bergrug(k); na(k); grens(k); effen_grond(k)
 S['na']=na_
 SCH=[('rand','markt',26,33),('rand','sneeuw',42,14),('midden','rand_in_zicht',0,0),('midden','plein',0,0),('midden','grot_in_zicht',0,0),('midden','sluiproute',47,76),('bodem','stenenmarkt',30,136)]
 VOLK=['woman_1','man_3','girl_1','old_man','boy_1','fat_man','woman_2','gaucho','little_girl','woman_4','man_1','twin','expert_f','boy_2','girl_3','man_5','little_boy','woman_5']

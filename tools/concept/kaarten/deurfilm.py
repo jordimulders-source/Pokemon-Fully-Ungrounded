@@ -15,8 +15,18 @@ def paneel(n,deel,k=0):
     x,y=[(x,y) for m,x,y in uit if m==n and DEEL[deel][0][0]<y<DEEL[deel][0][1]-2][k]; im=Image.open(f'{U}/kaal_{deel}.png').convert('RGB'); o=bouw(n,0); d=x+(o.w+15)//32
     ox,oy=(d-DEEL[deel][1][0])*P-(W-P)//2,(y-DEEL[deel][0][0]+3)*P-H; ox=max(0,min(im.width-W,ox)); oy=max(0,min(im.height-H,oy)); b=im.crop((ox,oy,ox+W,oy+H)); dx,dy=(d-DEEL[deel][1][0])*P-ox,(y-DEEL[deel][0][0])*P-oy; T=[]
     for s in range(4):
-        o=l.gelijk(bouw(n,s)); c=o.w//2; t=Image.fromarray(o.a[o.h-38:o.h-5,c-8:c+8].astype('uint8'),'RGBA'); T.append(t)
-    return b,dx,dy,T
+        o=l.gelijk(bouw(n,s)); c=o.w//2; t=o.a[o.h-38:o.h-5,c-8:c+8].astype('uint8').copy(); T.append(Image.fromarray(t,'RGBA'))
+    return b,dx,dy,omzet(b,dx,dy,T,deel)
+def omzet(b,dx,dy,T,deel):
+    """de deurtegels gebruiken de paletten van de kaart zelf, net als in de game: per 8x8 tegel het best passende palet; wat gelijk blijft aan de dichte deur komt van de kaart"""
+    PA=np.array([[list(map(int,c.split(','))) for c in r.split()] for r in open(f'{U}/{deel}_rom/paletten.pal')]).astype(int); m=np.array(b)[dy-22:dy+11,dx:dx+16].astype(int); T=[np.array(t).astype(int) for t in T]; uit=[]
+    for t in T:
+        r=t.copy(); g=(t==T[0]).all(2); r[...,:3]=np.where(g[...,None],m,t[...,:3])
+        for y in range(-2,33,8):
+            for x in (0,8):
+                z=(slice(max(0,y),y+8),slice(x,x+8)); q=t[z][...,:3]; d=((q[...,None,None,:]-PA[None,None,:,1:])**2).sum(-1); i=d.min(3).sum((0,1)).argmin(); n=PA[i,1:][d[:,:,i].argmin(2)]; k=~g[z]; r[z][...,:3][k]=n[k]
+        r[...,3]=255; uit.append(Image.fromarray(r.astype('uint8'),'RGBA'))
+    return uit
 def beeld(p,stand,sp):
     b,dx,dy,T=p; v=b.copy(); t=T[stand]; v.paste(t,(dx,dy+P-38),t)
     if sp: f,oy=sp; s=pop(f); v.paste(s,(dx,int(dy+oy)-P),s)

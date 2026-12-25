@@ -9217,3 +9217,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
 - Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.
+
+### [v.0.0.2071] - Hoenn eruit
+- Jordi, 25 dec: "ever grande city? wat doet die in deze game", "alle hoenn dingen kunnen eruit toch?"
+- Teksten: 5206 → 1899 tekstlabels in `data/`. De 3307 die weg zijn (trainers van Route 102-134, Battle Tents, Safari Zone, Match Call, tv en meer, ook met Ungrounded-grappen) staan nog in git en in `projectgrounded`.
+- Systemen: Battle Frontier, Tents en Trainer Hill; link, Union Room, link-minigames, Mystery Gift en Record Mixing; Contests, Pokéblocks, Berry Blender en Lilycove Lady; Secret Bases met decoraties; Safari Zone, Forces, Enamorus, Burglar, visserstoernooi en draaihekken; volger-Pokémon; het debugmenu "Battle test"; de partnerteams van Keccles, Wally en Joey; de Hoenn-ruilen; losse Hoenn-scènes (Wally, Rayquaza, loterij, fanclub, Mauville Man, getij).
+- Namen: 197 ongebruikte plaatsen uit Hoenn, Kanto en Sevii hebben geen naam meer, de regiokaart toont alleen nog La Caltura, en de Match Call-contacten uit Hoenn zijn weg op Mom en Prof. Birch na. In de Pokédex, op de regiokaart en in de PokéNav staat nu Sielo in plaats van Hoenn.
+- 264 tabellen met wilde Pokémon van kaarten die niet bestaan (o.a. Tanoby Ruins).
+- Verdieping van de Pokémon Centers: de linkbalies zijn weg, de kamer is leeg.
+- "Verlaten RuÏNES" heet weer "Verlaten Ruïnes".
+- Gebleven: alle graphics en tilesets, de save-indeling (een bestaande save blijft werken), de kabelbaanrit (voor La Caltura), daycare, move tutors, ruilen met NPC's. Volledige lijst en open keuzes: `docs/concept/PLAN_HOENN_ERUIT.md`.
+- ROM: ±12,2 MB vrij.
+- Nieuw: `tools/grounded/ongebruikte_teksten.py` en `tools/grounded/dode_scripts.py`.

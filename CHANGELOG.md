@@ -9208,3 +9208,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2067] - Angine-studie: gaten over het hele nummer gemeten
 - Jordi had gelijk: in Mata Zyklek zitten de gaten alleen in het begin; ook Sherpa en grotendeels Sarniezz lopen door zodra de band speelt (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2068] - Bleb Florp: gitaarproefjes ronde 4 en 5
+- Drie clips met een gitaarsample met lus, zodat de toon blijft klinken zolang de noot duurt (idee van Jordi), en zeven met de eigen geluidskanalen van de GBA erbij (tips van Gemini, via Jordi): drone, ruis, detune, valse echo (`docs/concept/muziek/gitaarproef/22` t/m `31`). Melodie gelijk; niet in de ROM.

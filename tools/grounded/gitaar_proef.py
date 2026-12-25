@@ -85,6 +85,26 @@ def zang(note, gain=3.0, prog=27, sf=MS):
     return y / np.abs(y).max() + .06 * ds.plectrum(len(y))
 
 
+def lus(note, gain=3.0):
+    """Gitaar die blijft klinken zolang de noot duurt (idee van Jordi): na de aanslag loopt een stuk van een hele reeks trillingen
+    rond, zoals een geluste sample op de GBA (loop_start in de sampleheader). Het volume in de lus is vlak gemaakt."""
+    x = ds.filt(bron(27, note, sf=MS) + .15 * bron(25, note), 'highpass', 420, 1)
+    x = np.tanh(gain * x / np.abs(x).max() + .2) - np.tanh(.2)
+    x = ds.piek(ds.filt(ds.filt(x, 'highpass', 130, 2), 'lowpass', 3300, 2), 1200, 7, .7)
+    k = int(SR * .04); e = np.sqrt(np.convolve(x ** 2, np.ones(k) / k, 'same')) + 1e-5
+    vlak = np.minimum(e[int(.05 * SR)] / e, 12); vlak[:int(.05 * SR)] = 1
+    x = x * vlak
+    per = SR / (440 * 2 ** ((note - 69) / 12))
+    a, L = int(.22 * SR), int(round(round(.45 * SR / per) * per))   # lus van ±0,45 s, hele trillingen
+    # beste aansluiting zoeken binnen een halve trilling
+    w = int(per * 3)
+    L = max(range(L - int(per / 2), L + int(per / 2)), key=lambda q: np.dot(x[a:a + w], x[a + q:a + q + w]))
+    f = int(.12 * SR); r = np.linspace(0, 1, f)
+    x[a + L - f:a + L] = x[a + L - f:a + L] * np.sqrt(1 - r) + x[a - f:a] * np.sqrt(r)
+    y = np.concatenate([x[:a + L]] + [x[a:a + L]] * 6)
+    return y / np.abs(y).max() + .06 * ds.plectrum(len(y))
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
@@ -116,6 +136,66 @@ def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0):
         d = int(duur * SR); x[d:] *= np.exp(-np.arange(n - d) / SR / over)
         s = int((start + i0 * ACHT) * SR); x = x[:max(0, len(gm) - s)]
         gm[s:s + len(x)] += vol * x * (1 if i0 % 3 == 0 else .9)
+
+
+# --- de vier geluidskanalen van de GBA zelf (kosten geen samplestem): twee blokgolven, wave, noise ---
+def blok(note, duty=.25):
+    """Blokgolf, aangehouden, met de 16 volumestappen van de chip."""
+    n = int(SR * 1.3); f = 440 * 2 ** ((note - 69) / 12)
+    x = np.where((np.arange(n) * f / SR) % 1 < duty, 1.0, -1.0)
+    x -= x.mean()                                                  # zonder dit ploft elke noot
+    return ds.filt(x * np.round(np.linspace(15, 9, n)) / 15, 'lowpass', 12000, 2)
+
+
+WAVE = np.array([8, 11, 13, 15, 14, 15, 12, 13, 10, 12, 9, 11, 8, 10, 6, 8, 7, 9, 5, 6, 3, 5, 2, 3, 0, 2, 1, 4, 3, 6, 5, 7]) / 7.5 - 1; WAVE -= WAVE.mean()   # 32 x 4 bits, expres rafelig
+
+
+def drone(note, dur, vib=.18):
+    """Wavekanaal: een lange toon die nooit stopt, met traag zweven (0,7 Hz)."""
+    t = np.arange(int(SR * dur)) / SR
+    f = 440 * 2 ** ((note - 69 + vib * np.sin(2 * np.pi * .7 * t)) / 12)
+    x = WAVE[(np.cumsum(f) / SR * 32).astype(int) % 32]
+    return x * np.minimum(1, t / .15) * np.minimum(1, (dur - t) / .1)
+
+
+def ruis(dur, klok, kort=False):
+    """Noisekanaal: echte LFSR (kort = 7 bits, metalig)."""
+    r, uit = 0x7FFF, []
+    for _ in range(int(dur * klok) + 1):
+        b = (r ^ (r >> 1)) & 1; r = (r >> 1) | (b << 14)
+        if kort:
+            r = (r & ~0x40) | (b << 6)
+        uit.append(1.0 if r & 1 else -1.0)
+    n = int(SR * dur); x = np.array(uit)[(np.arange(n) * klok / SR).astype(int)]
+    return x * np.round(15 * (1 - np.arange(n) / n)) / 15
+
+
+RUIS = [(1.5, .5, 9000), (5, .25, 16000), (6.25, .9, 6000), (11.5, .25, 16000), (14, 1.4, 8000), (19.5, .5, 12000), (21, .25, 16000), (26.25, .7, 7000), (29.5, .3, 16000)]
+
+
+def chip(lagen, g, u, wortel, omhoog, laat):
+    """Stereo laag met alleen chipkanalen onder of naast de gitaar."""
+    N = int(SR * (64 * ACHT + 1.2)); uit = np.zeros((N, 2))
+    if 'drone' in lagen:
+        d = drone(D, 64 * ACHT); uit[:len(d)] += .085 * d[:, None]
+    if 'ruis' in lagen:
+        for k in range(2):
+            for i, (q, ln, klok) in enumerate(RUIS):
+                x = ruis(ln * ACHT, klok, i % 3 == 2); a = int((32 * k + q) * ACHT * SR); uit[a:a + len(x)] += .075 * x[:, None]
+    if 'detune' in lagen or 'echo' in lagen or 'lead' in lagen:
+        b = gba(blok(62), 21024)
+        def lijn(cent, wacht):
+            m = np.zeros(N)
+            for k in range(2):
+                vloei(m, riff(k), 32 * k * ACHT + wacht + laat, b, b, 62, D + 12 + cent / 100, True)
+            return m
+        if 'detune' in lagen:                                      # twee kanalen een paar cent uit elkaar, links en rechts
+            uit[:, 0] += .055 * lijn(-9, 0); uit[:, 1] += .055 * lijn(9, 0)
+        if 'echo' in lagen:                                        # valse echo: links, dan rechts, steeds zachter
+            uit[:, 0] += .055 * lijn(0, ACHT * .75); uit[:, 1] += .035 * lijn(0, ACHT * 1.5)
+        if 'lead' in lagen:
+            uit[:, 0] += .13 * lijn(-6, 0) + .05 * lijn(0, ACHT * .75); uit[:, 1] += .13 * lijn(6, 0) + .035 * lijn(0, ACHT * 1.5)
+    return uit
 
 
 TEGEN = [24, None, None, 22, None, 21.5, 24, None, None, 27, None, 25, 24, None, None, 22,
@@ -171,7 +251,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -181,7 +261,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, riff(k), 32 * k * ACHT, g, u, wortel, D + omhoog, vloeiend == 'glij', over)
+            vloei(gm, riff(k), 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -214,6 +294,8 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
         if hat:
             leg(m, t, hat, 60, 60, .1, .14)
     y = np.stack([m + gm * 1.15 + g2 * .55, m + gm * .85 + g2 * 1.3], 1) if tweede else m + gm
+    if lagen:
+        y = (m + gm * gitaar)[:, None] + chip(lagen, g, u, wortel, omhoog, laat)
     y = np.tanh(y / np.abs(y).max() * 1.1)
     f = UIT + '%d_%s' % (nr, titel)
     wavfile.write(f + '.wav', SR, (y / np.abs(y).max() * 30000).astype(np.int16))
@@ -227,6 +309,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
 
 
 W = dict(wissel=True)
+G = dict(wissel=True, vloeiend='glij')
 PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {}), ('kort_en_lang', None, 'mix', {}),
            ('kort_en_lang_down_en_up', None, 'mix', W), ('zelfde_maar_octaaf_hoger', None, 'mix', dict(W, omhoog=12)),
            ('dun_en_helder', strat, 'mix', W), ('octaver_en_echo', octaver, 'mix', dict(W, echo=.3)),
@@ -242,7 +325,16 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('aaneen_in_elkaar_klinkend', zang, 'lang', dict(W, vloeiend='glij', over=.12)),
            ('aaneen_schoner', lambda n: zang(n, 1.0), 'lang', dict(W, vloeiend='glij')),
            ('aaneen_twee_gitaren', zang, 'lang', dict(W, vloeiend='glij', tweede=zang)),
-           ('aaneen_twee_gitaren_octaver', zang_oct, 'lang', dict(W, vloeiend='glij', tweede=zang_oct))]
+           ('aaneen_twee_gitaren_octaver', zang_oct, 'lang', dict(W, vloeiend='glij', tweede=zang_oct)),
+           # ronde 4 (tips van Jordi: chiptune-achtig; wave als drone, noise-stoten, detune, valse echo, slepende lead)
+           ('chip_drone', zang, 'lang', dict(G, lagen=('drone',))), ('chip_drone_en_ruis', zang, 'lang', dict(G, lagen=('drone', 'ruis'))),
+           ('chip_detune', zang, 'lang', dict(G, lagen=('detune',))), ('chip_valse_echo', zang, 'lang', dict(G, lagen=('echo',))),
+           ('chip_alles_samen', zang, 'lang', dict(G, lagen=('drone', 'ruis', 'detune', 'echo'))),
+           ('chip_alles_slepend', zang, 'lang', dict(G, lagen=('drone', 'ruis', 'detune', 'echo'), laat=.045)),
+           ('chip_zonder_gitaar', zang, 'lang', dict(G, lagen=('drone', 'ruis', 'lead'), gitaar=False)),
+           # ronde 5 (Jordi: "samples gebruiken die de gitaren toestaan om door te blijven klinken")
+           ('lus_blijft_klinken', lus, 'lang', G), ('lus_schoner', lambda n: lus(n, 1.0), 'lang', G),
+           ('lus_met_drone_en_detune', lus, 'lang', dict(G, lagen=('drone', 'detune')))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

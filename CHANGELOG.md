@@ -9005,3 +9005,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Drie markten met zestien kramen (fruit, potten, doeken, hoeden, bloemen, grill, Poké Balls, evolutiestenen), kleden, karren, terrasjes, waslijnen, vlaggetjes, lantaarns.
 - Derde, gele kabelbaan die de kaart uit gaat als shortcut; bestemming open.
 - Alle drie de kaarten binnen het tegelbudget (781 / 956 / 900 van 960 metatiles). Niet in de ROM.
+
+### [v.0.0.2012] - La Caltura: schets r4 met vlaggen en veel meer versiering
+- Filosofie voor de hele game (Jordi): "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten"; staat nu bij de vaste regels.
+- Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
+- De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.
+- Alle drie de kaarten onder de harde grens van 1024 metatiles (936 / 996 / 993). Niet in de ROM.

@@ -9382,3 +9382,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2111] - Bleb Florp: idee voor het introfilmpje vastgelegd
 - Idee van Jordi (cirkels van het patroon in de kleur van de florp, bij de BLEH zijn hoofd, dan het gevecht) letterlijk in `docs/concept/intros/bleb_florp/README.md`, met de tijden en bouwstenen. Een lid van Bleb Florp heet vanaf nu een "florp".
+
+### [v.0.0.2112] - Battle! BLEB FLORP in de jukebox
+- Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.

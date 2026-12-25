@@ -9379,3 +9379,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2110] - Bleb Florp: intro van het grunt-nummer gekozen en in de ROM
 - Jordi: "1,05 idd" en "Deze mag in de rom". `fu_bleb.py lang` = aanloop a1 met een slotnoot van 1,05 s, dan 0,35 s stilte en de kreet op 6,98 s; riff op 7,67 s.
 - Tijden voor het beeld bij de intro: `docs/concept/intros/bleb_florp/README.md`.
+
+### [v.0.0.2111] - Bleb Florp: idee voor het introfilmpje vastgelegd
+- Idee van Jordi (cirkels van het patroon in de kleur van de florp, bij de BLEH zijn hoofd, dan het gevecht) letterlijk in `docs/concept/intros/bleb_florp/README.md`, met de tijden en bouwstenen. Een lid van Bleb Florp heet vanaf nu een "florp".

@@ -6,7 +6,23 @@ Wat Jordi zei (letterlijk):
 - "je weet dat ik ervan houd om intro's met beeld en geluid te syncen, merkte bij La Banda al dat 10 sec te lang is, het mooie zou zijn als in de intro de BLEH het teken is om naar het gevechtscherm te transitioneren"
 - Over de lengte van de slotnoot: "1,05 idd".
 
-Eerst lezen: `docs/lessen/INTROS.md`, `docs/concept/sprites/dada_team/SPEC.md`, `docs/concept/VERHAAL.md`. Voorbeeld van een gesyncte intro: La Banda (`src/data/labanda_intro.h`). Het idee voor het beeld is nog open: eerst met Jordi bespreken.
+Eerst lezen: `docs/lessen/INTROS.md`, `docs/concept/sprites/dada_team/SPEC.md`, `docs/concept/VERHAAL.md`. Voorbeeld van een gesyncte intro: La Banda (`src/data/labanda_intro.h`). 
+## Het idee van Jordi (25 dec, letterlijk)
+"ik vind de eerste seconden echt goed passen bij het typische pokemon encounter geluid, dat het scherm dan langzaam van kleur verandert. Wat ik in gedachten heb is dat er dan op die manier van die cirkels ontstaan, dus het patroon van bleb florp, die veranderen in de kleur van de specifieke florp (zo noem ik ze vanaf nu) tegen wie je vecht en en dan mogelijk nog iets, maar met de BLEH, krijg je het hoofd van de florp te zien en dan begint het gevecht"
+
+- **Florp** = een lid van Bleb Florp (Jordi: "zo noem ik ze vanaf nu").
+- **Open:** "mogelijk nog iets" tussen de cirkels en de BLEH. Vragen aan Jordi, niet zelf invullen.
+
+Bouwstenen (al af):
+- Patroon (ringen om elkaar heen): `docs/concept/sprites/dada_team/patronen.py`, `patronen_r1.png`.
+- Fronts met de hoofden: `docs/concept/sprites/dada_team/af/`, in de ROM `graphics/trainers/front_pics/{klunp,floyl,slunk,ooump}.png`.
+
+| Florp | Hoofd | Kleuren |
+|---|---|---|
+| Klunp (leider, krijgt later een eigen nummer) | piramide | zwart-wit |
+| Floyl | kubus | wit-zwart |
+| Slunk | bol | blauw-roze |
+| Ooump | cilinder | rood-geel |
 
 ## Tijden (seconden vanaf het begin van het nummer, 172 BPM, 60 beelden per seconde)
 | Tijd | Beeld nr. | Wat er klinkt |

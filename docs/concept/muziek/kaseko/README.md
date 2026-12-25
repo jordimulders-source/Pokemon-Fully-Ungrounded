@@ -36,4 +36,9 @@ Bas en gitaar van clip 4, vanaf maat 3. Zelfde script (`R2`). Niet in de ROM.
 | `7_vraag_antwoord.mp3` | 134 | bongo roept, conga antwoordt; een zachte skratji-slag per maat |
 | `8_alles_met_handen.mp3` | 150 | volste versie, korte snareroffel aan het eind van een zin |
 
+**Oordeel Jordi (letterlijk):** "het is nog te hard voor mijn gevoel, wat zeggen je onderzoeken"; daarna "heb je iets aan mp3s?" (ja; hij stuurt mogelijk voorbeelden, niet in de repo).
+Gemeten: clips 5-8 hebben 8,7-9,1 aanslagen per seconde en 24-26% slagwerk in het geluid. Ter vergelijking: titel-cumbia 5,4 en 19%, bossa nova-dorp 4,2 en 10%, taquirari 5,5 en 8%, vallenato 5,9 en 9%, kawina-clip 8,4 en 16%. Kanttekening: onze clips hebben nog geen melodie, dus het slagwerkaandeel is vanzelf hoger.
+Bronnen (zoekresultaten): Lieve Hugo, "King of Kaseko", is vrolijk en energiek maar ook "smooth and mellow when it calls for it" (Rate Your Music); "Swingende gezelligheid" (MusicMeter). Over hoe hard of zacht het slagwerk hoort te zijn is niets gevonden.
+Plan ronde 3: ongeveer half zoveel slagen, zachter aangeslagen, lager tempo, gitaar en bas voorop, snare hooguit als fluistering; bij voorkeur eerst meten aan mp3's van Jordi.
+
 Nog nodig: een saxofoonsample (niet in de repo).

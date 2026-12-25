@@ -9390,3 +9390,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2113] - Battle! BLEB FLORP in de jukebox
 - Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.
+
+### [v.0.0.2114] - Blindtest muziek: weghalen maakt het kaler
+- Jordi beluisterde acht clips blind. Bij Zygarde en Realm Trio C was het origineel het minst kaal; melodie zachter, met pauzes of zonder verdubbeling was steeds kaler. De verklaring van Claude (de dominante, verdubbelde lijn maakt het kaal) klopt dus niet.
+- Les: kaal oplossen door andere lijnen toe te voegen, niet door de melodie te verzwakken. Ook genoteerd: "de typische doom gitaar die me niet bevalt in zon nummer". Uitslag: `docs/concept/muziek/blindtest/README.md`.

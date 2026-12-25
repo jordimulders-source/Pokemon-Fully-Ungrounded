@@ -29,7 +29,14 @@ Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Vo
   - één boog omhoog en terug binnen één octaaf; herhaalde noten alsof er lettergrepen gezongen worden;
   - zes maten van 2/4, dan een maat 3/4 en een lange slotnoot (4/4): een tel extra vóór het slot;
   - toonladder: mineur-pentatonisch plus de B; geen F, geen G#.
-- **Nog onbekend:** akkoorden, tweede stem, charango, bas en opbouw; daarvoor is de opname nodig.
+- **Opname gemeten (25 dec, mp3 van Jordi, niet in de repo):**
+  - A-mineur, een kwarttoon te hoog gestemd; tempo loopt van ±96 naar ±100-103 bpm; 5:00.
+  - akkoorden: Am (4 tellen) - C (4) - Dm (4) - F en G (3 of 4) - Am (4). Vrijwel geen G#: geen E-majeur, het slot is G-Am;
+  - intro en tussenspel: vaste lus van 16 tellen (Am/Em 4 - Dm 4 - F 2 - G 2 - Am 4), intro drie keer;
+  - ritme in het tussenspel: aanslagen op 0, 30 en 70% van de tel, dus tussen zestienden (0/25/75) en triolen (0/33/67) in;
+  - vorm: 0:00 zachte intro, 0:32 lied, 2:25 tussenspel (iets zachter, introlus), 2:55 lied tot het eind; bijna geen climax.
+- **Nog onbekend:** welk instrument wat speelt en de tweede stem (niet uit de meting te halen).
+- **Zes genres als kort stukje (25 dec, wacht op Jordi):** `kjarkas/README.md`.
 - **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
 
 ## Leitmotif: het thema van Mamallpa (besloten)

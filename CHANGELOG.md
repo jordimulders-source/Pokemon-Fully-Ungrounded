@@ -9110,7 +9110,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
 - Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.
 
-### [v.0.0.2042] - Namen niet meer in caps
+### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
+- Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2043] - Los Kjarkas: zes genres als kort stukje
+- Huayno, caporal, chuntunqui, tinku, taquirari en cueca met eigen melodieën (`docs/concept/muziek/kjarkas/`). Alleen om te vergelijken; niet in de ROM.
+
+### [v.0.0.2044] - Namen niet meer in caps
 - Jordi: "ik zie dat alle namen caps zijn, daar is pokemon ook mee gestopt, laten wij dat ook niet doen in deze game, maar dan met Bleb Florp en hun namen juist als uitzondering".
 - Trainernamen, trainerklassen, plaatsnamen, borden, Pokémon, items en termen in dialogen en menu's staan gewoon met een hoofdletter: "Fisherman Evaristo", "San Picante", "Pokémon". Alleen BLEB FLORP, KLUNP, FLOYL, SLUNK en OOUMP blijven in caps, ook in hun dialogen op de testkaart. Ook in de battle sim.
 - Alleen hoofdletters zijn veranderd, geen woorden. Geschreeuw ("GAHAHA", "BALLS BALLS BALLS") en afkortingen (PC, TM, HP) blijven staan.

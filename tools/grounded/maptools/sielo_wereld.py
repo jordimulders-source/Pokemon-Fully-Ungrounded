@@ -271,7 +271,7 @@ for k,I in INHOUD.items():
             n=naam+'_PokemonCenter_1F'; gfx,t=I['pc']
             kaart(n,pc,'LAYOUT_POKEMON_CENTER_1F','MUS_POKE_CENTER',KAART[k][2],'INDOOR',[obj(GRFX('nurse'),7,2,3,f'{n}_EventScript_Nurse',lid=f'LOCALID_{ID}_NURSE'),obj(GRFX(gfx),10,6,3,f'{n}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],
               [warp(7,8,ID,tr[pc]),warp(6,8,ID,tr[pc]),dict(x=1,y=6,elevation=4,dest_map='MAP_START_TOWN_POKEMON_CENTER_2F',dest_warp_id='0')],[],
-              f'{n}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {n}_OnTransition\n\tmap_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n\t.byte 0\n\n{n}_OnTransition:\n\tsetrespawn HEAL_LOCATION_{ID}\n\tend\n\n{n}_EventScript_Nurse::\n\tsetvar VAR_0x800B, 1\n\tcall Common_EventScript_PkmnCenterNurse\n\twaitmessage\n\twaitbuttonpress\n\trelease\n\tend\n\n{n}_EventScript_Npc::\n\tmsgbox {n}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{n}_Text_Npc',t))
+              f'{n}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {n}_OnTransition\n\t.byte 0\n\n{n}_OnTransition:\n\tsetrespawn HEAL_LOCATION_{ID}\n\tend\n\n{n}_EventScript_Nurse::\n\tsetvar VAR_0x800B, 1\n\tcall Common_EventScript_PkmnCenterNurse\n\twaitmessage\n\twaitbuttonpress\n\trelease\n\tend\n\n{n}_EventScript_Npc::\n\tmsgbox {n}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{n}_Text_Npc',t))
     if ma in tr and k!='startstad':
         n=naam+'_Mart'; gfx,t=I['mart']
         kaart(n,ma,'LAYOUT_MART','MUS_POKE_MART',KAART[k][2],'INDOOR',[obj(GRFX('mart_employee'),1,3,3,f'{n}_EventScript_Clerk',mv='MOVEMENT_TYPE_FACE_RIGHT'),obj(GRFX(gfx),5,5,3,f'{n}_EventScript_Npc')],[warp(3,7,ID,tr[ma]),warp(4,7,ID,tr[ma])],[],

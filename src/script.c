@@ -2,7 +2,6 @@
 #include "script.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
-#include "mystery_gift.h"
 #include "random.h"
 #include "task.h"
 #include "trainer_see.h"
@@ -533,65 +532,6 @@ const u8 *GetRamScript(u8 localId, const u8 *script)
     }
 #else
     return script;
-#endif //FREE_MYSTERY_EVENT_BUFFERS
-}
-
-#define NO_OBJECT LOCALID_PLAYER
-
-bool32 ValidateSavedRamScript(void)
-{
-#if FREE_MYSTERY_EVENT_BUFFERS == FALSE
-    struct RamScriptData *scriptData = &gSaveBlock1Ptr->ramScript.data;
-    if (scriptData->magic != RAM_SCRIPT_MAGIC)
-        return FALSE;
-    if (scriptData->mapGroup != MAP_GROUP(MAP_UNDEFINED))
-        return FALSE;
-    if (scriptData->mapNum != MAP_NUM(MAP_UNDEFINED))
-        return FALSE;
-    if (scriptData->localId != NO_OBJECT)
-        return FALSE;
-    if (CalculateRamScriptChecksum() != gSaveBlock1Ptr->ramScript.checksum)
-        return FALSE;
-    return TRUE;
-#else
-    return FALSE;
-#endif //FREE_MYSTERY_EVENT_BUFFERS
-}
-
-u8 *GetSavedRamScriptIfValid(void)
-{
-#if FREE_MYSTERY_EVENT_BUFFERS == FALSE
-    struct RamScriptData *scriptData = &gSaveBlock1Ptr->ramScript.data;
-    if (!ValidateSavedWonderCard())
-        return NULL;
-    if (scriptData->magic != RAM_SCRIPT_MAGIC)
-        return NULL;
-    if (scriptData->mapGroup != MAP_GROUP(MAP_UNDEFINED))
-        return NULL;
-    if (scriptData->mapNum != MAP_NUM(MAP_UNDEFINED))
-        return NULL;
-    if (scriptData->localId != NO_OBJECT)
-        return NULL;
-    if (CalculateRamScriptChecksum() != gSaveBlock1Ptr->ramScript.checksum)
-    {
-        ClearRamScript();
-        return NULL;
-    }
-    else
-    {
-        return scriptData->script;
-    }
-#else
-    return NULL;
-#endif //FREE_MYSTERY_EVENT_BUFFERS
-}
-
-void InitRamScript_NoObjectEvent(u8 *script, u16 scriptSize)
-{
-#if FREE_MYSTERY_EVENT_BUFFERS == FALSE
-    if (scriptSize > sizeof(gSaveBlock1Ptr->ramScript.data.script))
-        scriptSize = sizeof(gSaveBlock1Ptr->ramScript.data.script);
-    InitRamScript(script, scriptSize, MAP_GROUP(MAP_UNDEFINED), MAP_NUM(MAP_UNDEFINED), NO_OBJECT);
 #endif //FREE_MYSTERY_EVENT_BUFFERS
 }
 

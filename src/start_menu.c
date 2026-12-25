@@ -42,7 +42,6 @@
 #include "text_window.h"
 #include "trainer_card.h"
 #include "window.h"
-#include "union_room.h"
 #include "dexnav.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
@@ -61,7 +60,6 @@ enum
     MENU_ACTION_OPTION,
     MENU_ACTION_EXIT,
     MENU_ACTION_RETIRE_SAFARI,
-    MENU_ACTION_PLAYER_LINK,
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
     MENU_ACTION_JUKEBOX, // Fully Ungrounded
@@ -103,7 +101,6 @@ static bool8 StartMenuSaveCallback(void);
 static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
 static bool8 StartMenuSafariZoneRetireCallback(void);
-static bool8 StartMenuLinkModePlayerNameCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
 
@@ -121,7 +118,6 @@ static u8 SaveDoneCallback(void);
 // Task callbacks
 static void StartMenuTask(u8 taskId);
 static void SaveGameTask(u8 taskId);
-static void Task_SaveAfterLinkBattle(u8 taskId);
 static bool8 FieldCB_ReturnToFieldStartMenu(void);
 
 static const struct WindowTemplate sWindowTemplate_SafariBalls = {
@@ -145,37 +141,9 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_OPTION]          = {COMPOUND_STRING("Options"), {.u8_void = StartMenuOptionCallback}},
     [MENU_ACTION_EXIT]            = {COMPOUND_STRING("Exit"), {.u8_void = StartMenuExitCallback}},
     [MENU_ACTION_RETIRE_SAFARI]   = {COMPOUND_STRING("Retire"), {.u8_void = StartMenuSafariZoneRetireCallback}},
-    [MENU_ACTION_PLAYER_LINK]     = {gText_MenuPlayer,  {.u8_void = StartMenuLinkModePlayerNameCallback}},
     [MENU_ACTION_DEBUG]           = {COMPOUND_STRING("Debug"), {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {COMPOUND_STRING("DexNav"), {.u8_void = StartMenuDexNavCallback}},
     [MENU_ACTION_JUKEBOX]         = {COMPOUND_STRING("Jukebox"), {.u8_void = StartMenuJukeboxCallback}},
-};
-
-static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
-{
-    {
-        .bg = 0,
-        .charBaseIndex = 2,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0
-    }
-};
-
-static const struct WindowTemplate sWindowTemplates_LinkBattleSave[] =
-{
-    {
-        .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 15,
-        .width = 26,
-        .height = 4,
-        .paletteNum = 15,
-        .baseBlock = 0x194
-    },
-    DUMMY_WIN_TEMPLATE
 };
 
 // Local functions
@@ -183,8 +151,6 @@ static void BuildStartMenuActions(void);
 static void AddStartMenuAction(u8 action);
 static void BuildNormalStartMenu(void);
 static void BuildSafariZoneStartMenu(void);
-static void BuildLinkModeStartMenu(void);
-static void BuildUnionRoomStartMenu(void);
 static void ShowSafariBallsWindow(void);
 static void RemoveExtraStartMenuWindows(void);
 static void DrawStartMenu(void);
@@ -195,9 +161,6 @@ static void InitStartMenu(void);
 static void CreateStartMenuTask(TaskFunc followupFunc);
 static void InitSave(void);
 static u8 RunSaveCallback(void);
-static void VBlankCB_LinkBattleSave(void);
-static bool32 InitSaveWindowAfterLinkBattle(u8 *par1);
-static void CB2_SaveAfterLinkBattle(void);
 static void HideStartMenuWindow(void);
 static void HideStartMenuDebug(void);
 
@@ -205,15 +168,7 @@ static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
 
-    if (IsOverworldLinkActive() == TRUE)
-    {
-        BuildLinkModeStartMenu();
-    }
-    else if (InUnionRoom() == TRUE)
-    {
-        BuildUnionRoomStartMenu();
-    }
-    else if (GetSafariZoneFlag() == TRUE)
+    if (GetSafariZoneFlag() == TRUE)
     {
         BuildSafariZoneStartMenu();
     }
@@ -256,34 +211,6 @@ static void BuildSafariZoneStartMenu(void)
     AddStartMenuAction(MENU_ACTION_POKEDEX);
     AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
-    AddStartMenuAction(MENU_ACTION_PLAYER);
-    AddStartMenuAction(MENU_ACTION_OPTION);
-}
-
-static void BuildLinkModeStartMenu(void)
-{
-    AddStartMenuAction(MENU_ACTION_POKEMON);
-    AddStartMenuAction(MENU_ACTION_BAG);
-
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
-    {
-        AddStartMenuAction(MENU_ACTION_POKENAV);
-    }
-
-    AddStartMenuAction(MENU_ACTION_PLAYER_LINK);
-    AddStartMenuAction(MENU_ACTION_OPTION);
-}
-
-static void BuildUnionRoomStartMenu(void)
-{
-    AddStartMenuAction(MENU_ACTION_POKEMON);
-    AddStartMenuAction(MENU_ACTION_BAG);
-
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
-    {
-        AddStartMenuAction(MENU_ACTION_POKENAV);
-    }
-
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_OPTION);
 }
@@ -342,7 +269,6 @@ static const u8 sStartMenuColors[][3] =
     [MENU_ACTION_OPTION]          = {104, 112, 136},
     [MENU_ACTION_EXIT]            = {72, 80, 112},
     [MENU_ACTION_RETIRE_SAFARI]   = {72, 80, 112},
-    [MENU_ACTION_PLAYER_LINK]     = {72, 120, 200},
     [MENU_ACTION_DEBUG]           = {72, 80, 112},
     [MENU_ACTION_DEXNAV]          = {144, 168, 40},
     [MENU_ACTION_JUKEBOX]         = {208, 80, 144},
@@ -497,9 +423,6 @@ void Task_ShowStartMenu(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        if (InUnionRoom() == TRUE)
-            SetUsingUnionRoomStartMenu();
-
         gMenuCallback = HandleStartMenuInput;
         task->data[0]++;
         break;
@@ -512,12 +435,9 @@ void Task_ShowStartMenu(u8 taskId)
 
 void ShowStartMenu(void)
 {
-    if (!IsOverworldLinkActive())
-    {
-        FreezeObjectEvents();
-        PlayerFreeze();
-        StopPlayerAvatar();
-    }
+    FreezeObjectEvents();
+    PlayerFreeze();
+    StopPlayerAvatar();
     CreateStartMenuTask(Task_ShowStartMenu);
     LockPlayerFieldControls();
 }
@@ -527,7 +447,7 @@ static bool8 HandleStartMenuInput(void)
     MoveStartMenuCursor();
 
     // Fully Ungrounded: het debugmenu zit achter Select
-    if (DEBUG_OVERWORLD_MENU && DEBUG_OVERWORLD_IN_MENU && JOY_NEW(SELECT_BUTTON) && !IsOverworldLinkActive() && !InUnionRoom())
+    if (DEBUG_OVERWORLD_MENU && DEBUG_OVERWORLD_IN_MENU && JOY_NEW(SELECT_BUTTON))
     {
         gMenuCallback = StartMenuDebugCallback;
         return FALSE;
@@ -637,10 +557,7 @@ static bool8 StartMenuPlayerNameCallback(void)
         RemoveExtraStartMenuWindows();
         CleanupOverworldWindowsAndTilemaps();
 
-        if (IsOverworldLinkActive() || InUnionRoom())
-            ShowPlayerTrainerCardLink(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
-        else
-            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
+        ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
 
         return TRUE;
     }
@@ -707,20 +624,6 @@ static void HideStartMenuDebug(void)
 {
     PlaySE(SE_RG_BALL_CLICK);
     ClearStartMenu();
-}
-
-static bool8 StartMenuLinkModePlayerNameCallback(void)
-{
-    if (!gPaletteFade.active)
-    {
-        PlayRainStoppingSoundEffect();
-        CleanupOverworldWindowsAndTilemaps();
-        ShowTrainerCardInLink(gLocalLinkPlayerId, CB2_ReturnToFieldWithOpenMenu);
-
-        return TRUE;
-    }
-
-    return FALSE;
 }
 
 static bool8 SaveStartCallback(void)
@@ -966,140 +869,6 @@ static u8 SaveDoneCallback(void)
         return SAVE_IN_PROGRESS;
     ClearStartMenu();
     return sSaveFailed ? SAVE_ERROR : SAVE_SUCCESS;
-}
-
-static void VBlankCB_LinkBattleSave(void)
-{
-    TransferPlttBuffer();
-}
-
-static bool32 InitSaveWindowAfterLinkBattle(u8 *state)
-{
-    switch (*state)
-    {
-    case 0:
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0);
-        SetVBlankCallback(NULL);
-        ScanlineEffect_Stop();
-        DmaClear16(3, PLTT, PLTT_SIZE);
-        DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
-        break;
-    case 1:
-        ResetSpriteData();
-        ResetTasks();
-        ResetPaletteFade();
-        ScanlineEffect_Clear();
-        break;
-    case 2:
-        ResetBgsAndClearDma3BusyFlags(0);
-        InitBgsFromTemplates(0, sBgTemplates_LinkBattleSave, ARRAY_COUNT(sBgTemplates_LinkBattleSave));
-        InitWindows(sWindowTemplates_LinkBattleSave);
-        LoadUserWindowBorderGfx_(0, 8, BG_PLTT_ID(14));
-        Menu_LoadStdPalAt(BG_PLTT_ID(15));
-        break;
-    case 3:
-        ShowBg(0);
-        BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-        SetVBlankCallback(VBlankCB_LinkBattleSave);
-        EnableInterrupts(1);
-        break;
-    case 4:
-        return TRUE;
-    }
-
-    (*state)++;
-    return FALSE;
-}
-
-void CB2_SetUpSaveAfterLinkBattle(void)
-{
-    if (InitSaveWindowAfterLinkBattle(&gMain.state))
-    {
-        CreateTask(Task_SaveAfterLinkBattle, 0x50);
-        SetMainCallback2(CB2_SaveAfterLinkBattle);
-    }
-}
-
-static void CB2_SaveAfterLinkBattle(void)
-{
-    RunTasks();
-    UpdatePaletteFade();
-}
-
-static void Task_SaveAfterLinkBattle(u8 taskId)
-{
-    s16 *state = gTasks[taskId].data;
-
-    if (!gPaletteFade.active)
-    {
-        switch (*state)
-        {
-        case 0:
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0,
-                                        FONT_NORMAL,
-                                        gText_SavingDontTurnOffPower,
-                                        TEXT_SKIP_DRAW,
-                                        NULL,
-                                        TEXT_COLOR_DARK_GRAY,
-                                        TEXT_COLOR_WHITE,
-                                        TEXT_COLOR_LIGHT_GRAY);
-            DrawTextBorderOuter(0, 8, 14);
-            PutWindowTilemap(0);
-            CopyWindowToVram(0, COPYWIN_FULL);
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-
-            if (gWirelessCommType != 0 && InUnionRoom())
-            {
-                if (Link_AnyPartnersPlayingFRLG_JP())
-                {
-                    *state = 1;
-                }
-                else
-                {
-                    *state = 5;
-                }
-            }
-            else
-            {
-                gSoftResetDisabled = TRUE;
-                *state = 1;
-            }
-            break;
-        case 1:
-            SetContinueGameWarpStatusToDynamicWarp();
-            WriteSaveBlock2();
-            *state = 2;
-            break;
-        case 2:
-            if (WriteSaveBlock1Sector())
-            {
-                ClearContinueGameWarpStatus2();
-                *state = 3;
-                gSoftResetDisabled = FALSE;
-            }
-            break;
-        case 3:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            *state = 4;
-            break;
-        case 4:
-            FreeAllWindowBuffers();
-            SetMainCallback2(gMain.savedCallback);
-            DestroyTask(taskId);
-            break;
-        case 5:
-            CreateTask(Task_LinkFullSave, 5);
-            *state = 6;
-            break;
-        case 6:
-            if (!FuncIsActiveTask(Task_LinkFullSave))
-            {
-                *state = 3;
-            }
-            break;
-        }
-    }
 }
 
 static void HideStartMenuWindow(void)

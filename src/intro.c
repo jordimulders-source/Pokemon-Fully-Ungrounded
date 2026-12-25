@@ -4,7 +4,6 @@
 #include "scanline_effect.h"
 #include "task.h"
 #include "title_screen.h"
-#include "libgcnmultiboot.h"
 #include "malloc.h"
 #include "gpu_regs.h"
 #include "link.h"
@@ -179,7 +178,6 @@ static EWRAM_DATA enum Gender sIntroCharacterGender = 0;
 static EWRAM_DATA u16 sFlygonYOffset = 0;
 
 COMMON_DATA u32 gIntroFrameCounter = 0;
-COMMON_DATA struct GcmbStruct gMultibootProgramStruct = {0};
 
 static const u16 sIntroDrops_Pal[]            = INCGFX_U16("graphics/intro/scene_1/drops.pal", ".gbapal");
 static const u16 sIntroLogo_Pal[]             = INCGFX_U16("graphics/intro/scene_1/logo.pal", ".gbapal");
@@ -1099,8 +1097,6 @@ static u8 SetUpCopyrightScreen(void)
 #else
         SetMainCallback2(CB2_InitOpening);   // Fully Ungrounded: eigen opening (src/data/fu_opening.h)
 #endif
-        GameCubeMultiBoot_Quit();
-        SetSerialCallback(SerialCB);
         return 0;
     }
 
@@ -1177,7 +1173,6 @@ static void Task_Scene1_FadeIn(u8 taskId)
     gTasks[taskId].func = Task_Scene1_WaterDrops;
     gIntroFrameCounter = 0;
     m4aSongNumStart(MUS_INTRO);
-    ResetSerial();
 }
 
 // Task data for Task_Scene1_PanUp

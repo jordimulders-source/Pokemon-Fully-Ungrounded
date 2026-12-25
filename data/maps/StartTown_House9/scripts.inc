@@ -7,7 +7,7 @@ StartTown_House9_EventScript_Npc::
 	end
 
 StartTown_House9_Text_Npc:
-	.string "Hold a POKéMON in your arms and it\n"
+	.string "Hold a Pokémon in your arms and it\n"
 	.string "calms down. I tried it with a\l"
-	.string "GEODUDE. Once.$"
+	.string "Geodude. Once.$"
 

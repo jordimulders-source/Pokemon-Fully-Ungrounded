@@ -22,6 +22,6 @@ Sneeuwbergen_PokemonCenter_1F_EventScript_Npc::
 
 Sneeuwbergen_PokemonCenter_1F_Text_Npc:
 	.string "Everybody here says they came to\n"
-	.string "heal their POKéMON. Everybody here\l"
+	.string "heal their Pokémon. Everybody here\l"
 	.string "is sitting next to the stove.$"
 

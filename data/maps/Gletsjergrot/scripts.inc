@@ -7,6 +7,6 @@ Gletsjergrot_EventScript_Sign1::
 	end
 
 Gletsjergrot_Text_Sign1:
-	.string "GLETSJERGROT\n"
-	.string "South: KUSTPAD$"
+	.string "Gletsjergrot\n"
+	.string "South: Kustpad$"
 

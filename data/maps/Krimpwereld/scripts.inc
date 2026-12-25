@@ -43,10 +43,10 @@ Krimpwereld_Text_TadeoPost:
 	.string "marks on a mushroom to prove it.$"
 
 Krimpwereld_Text_Sign1:
-	.string "KRIMPWERELD\n"
-	.string "West: WATERVAL$"
+	.string "Krimpwereld\n"
+	.string "West: Waterval$"
 
 Krimpwereld_Text_Sign2:
-	.string "KRIMPWERELD\n"
-	.string "East: MAREA COAST$"
+	.string "Krimpwereld\n"
+	.string "East: Marea Coast$"
 

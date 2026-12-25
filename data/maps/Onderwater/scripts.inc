@@ -35,8 +35,8 @@ Onderwater_EventScript_Npc2::
 	end
 
 Onderwater_Text_Npc1:
-	.string "CORSOLA: Sola!$"
+	.string "Corsola: Sola!$"
 
 Onderwater_Text_Npc2:
-	.string "LANTURN: Laaan...$"
+	.string "Lanturn: Laaan...$"
 

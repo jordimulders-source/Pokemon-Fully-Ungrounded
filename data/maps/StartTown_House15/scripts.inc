@@ -7,6 +7,6 @@ StartTown_House15_EventScript_Npc::
 	end
 
 StartTown_House15_Text_Npc:
-	.string "I am going to be a TRAINER too.\n"
+	.string "I am going to be a Trainer too.\n"
 	.string "Mum says after dinner.$"
 

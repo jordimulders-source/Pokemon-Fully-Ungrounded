@@ -27,23 +27,23 @@ TestMap_EventScript_Sign::
 	end
 
 TestMap_Text_KecclesIntro:
-	.string "KECCLES: Ah. The test map.\p"
+	.string "Keccles: Ah. The test map.\p"
 	.string "Everything here gets tested.\n"
 	.string "Including me, apparently.\p"
 	.string "Battle? For science?$"
 
 TestMap_Text_KecclesDeclined:
-	.string "KECCLES: A control group. Sensible.$"
+	.string "Keccles: A control group. Sensible.$"
 
 TestMap_Text_KecclesDefeat:
 	.string "Results inconclusive.$"
 
 TestMap_Text_KecclesPostBattle:
-	.string "KECCLES: Same time tomorrow.\n"
+	.string "Keccles: Same time tomorrow.\n"
 	.string "Or in five seconds. I'll be here.$"
 
 TestMap_Text_Sign:
-	.string "TEST MAP\n"
+	.string "Test Map\n"
 	.string "Everything new gets tried here first.$"
 
 @ Bleb Florp (docs/concept/sprites/dada_team/SPEC.md): steeds opnieuw te bevechten. Klunp vecht na zijn gevecht met je mee.
@@ -95,13 +95,13 @@ TestMap_EventScript_Ooump::
 	end
 
 TestMap_Text_KlunpIntro:
-	.string "Klunp.$"
+	.string "KLUNP.$"
 
 TestMap_Text_KlunpDefeat:
-	.string "Klunp?$"
+	.string "KLUNP?$"
 
 TestMap_Text_KlunpPostBattle:
-	.string "Klunp.$"
+	.string "KLUNP.$"
 
 TestMap_Text_FloylIntro:
 	.string "Florp. Florp florp.$"
@@ -113,13 +113,13 @@ TestMap_Text_FloylPostBattle:
 	.string "Bleb.$"
 
 TestMap_Text_SlunkIntro:
-	.string "Slunk.\p...\pSlunk!$"
+	.string "SLUNK.\p...\pSLUNK!$"
 
 TestMap_Text_SlunkDefeat:
 	.string "Snunkoople.$"
 
 TestMap_Text_SlunkPostBattle:
-	.string "...Slunk.$"
+	.string "...SLUNK.$"
 
 TestMap_Text_OoumpIntro:
 	.string "Ooooooump.$"
@@ -128,7 +128,7 @@ TestMap_Text_OoumpDefeat:
 	.string "Oomp.$"
 
 TestMap_Text_OoumpPostBattle:
-	.string "Ooump. Blep.$"
+	.string "OOUMP. Blep.$"
 
 TestMap_Text_KlunpJoins:
 	.string "KLUNP is standing next to you now.\n"

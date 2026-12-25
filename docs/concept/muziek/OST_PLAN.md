@@ -13,6 +13,8 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 - **Elk nummer wordt door iets anders gedragen** (Jordi, 22 dec: "je wil bijna altijd hetzelfde idee nummer maken"). Daarom staat de
   drager in elke tabel; twee nummers met dezelfde drager komen niet vlak na elkaar.
 - Dembow is van La Banda, salsa van Keccles.
+- **Nu bezig (Jordi, 25 dec): experimenteren met genres** "die we mogelijk ergens in de game kunnen gaan gebruiken", met korte clips: `kjarkas/README.md`. **Wat hij ziet zitten: `GENRE_SHORTLIST.md`.**
+- **Stijl hoeft niet bij de echte locatie te passen (Jordi, 25 dec):** "we hoeven niet precies alles goed te zetten hoor geabseerd op irl locatie".
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.
 
@@ -36,6 +38,11 @@ Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Vo
   - ritme in het tussenspel: aanslagen op 0, 30 en 70% van de tel, dus tussen zestienden (0/25/75) en triolen (0/33/67) in;
   - vorm: 0:00 zachte intro, 0:32 lied, 2:25 tussenspel (iets zachter, introlus), 2:55 lied tot het eind; bijna geen climax.
 - **Nog onbekend:** welk instrument wat speelt en de tweede stem (niet uit de meting te halen).
+- **Zes genres als kort stukje (25 dec):** `kjarkas/README.md`.
+- **Taquirari (Jordi, 25 dec): "geinig voor een kleine village of route, lekker vrolijk en upbeat"**; plek open. Niet de waterval: die is op Iguazú gebaseerd
+  (Jordi), taquirari komt uit het Boliviaanse laagland. Voorstel Claude: de jungle-afdaling (gaat pas laat open); bij de waterval
+  past chamamé (accordeon) of Paraguayaanse harp.
+- **Cueca (Jordi, 25 dec): "vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk"**; plek open, voorstel Claude: Wijnvallei.
 - **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
 
 ## Leitmotif: het thema van Mamallpa (besloten)

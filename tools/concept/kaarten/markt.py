@@ -210,3 +210,39 @@ def waslijn(W=80):
     for x,w,h,R in ((9,13,14,ROOD),(25,13,14,KALK),(41,13,14,TURK),(57,13,14,OKER)):
         if x+w<W-6: c.r(x-1,7,x+w,8+h,R[4]); c.r(x,8,x+w-1,7+h,R[1]); c.r(x+w-2,8,x+w-1,7+h,R[2]); c.r(x,6+h,x+w-1,7+h,R[2]); c.p(x+1,6,HOUT[1]); c.p(x+w-2,6,HOUT[1])
     return c
+def vlagmast(R=ROOD):
+    """vlaggenmast op een stenen voet; de vlag wappert naar rechts, de paal staat in de linker cel"""
+    c=C(32,72); c.r(3,64,12,70,KEI[4]); c.r(4,65,11,66,KEI[0]); c.r(4,67,11,69,KEI[1])
+    c.r(6,4,9,65,HOUT[4]); c.r(7,4,7,64,HOUT[0]); c.r(8,4,8,64,HOUT[1]); c.r(6,1,9,4,HOUT[4]); c.r(7,2,8,3,OKER[0])
+    g=[0,0,1,1,2,2,2,1,1,0,0,-1,-1,-1,0,0,1,1,1,2]              # golf in het doek: hoogte per kolom, schaduw in het dal
+    for i,d in enumerate(g):
+        x=10+i; y=8+d; c.r(x,y-1,x,y+16,R[4] if len(R)>4 else HOUT[4]); t=2 if d>=2 else 0 if d<0 else 1
+        c.r(x,y,x,y+15,R[t]); c.r(x,y+5,x,y+10,KALK[min(t,2)])
+    c.r(30,9,30,26,R[4] if len(R)>4 else HOUT[4]); return c
+def banier(R=ROOD):
+    """staande banier aan een paal met dwarshout, twee slippen onderaan"""
+    c=C(16,48); c.r(1,4,3,45,HOUT[4]); c.r(2,5,2,44,HOUT[1]); c.r(0,43,5,46,KEI[4]); c.r(1,44,4,45,KEI[1]); c.r(1,4,14,6,HOUT[4]); c.r(2,5,13,5,HOUT[0]); c.p(2,3,OKER[1])
+    for x in range(5,14):
+        e=29-(abs(x-9)<2)*4+(abs(x-9)>3); c.r(x,7,x,e+1,R[4] if len(R)>4 else HOUT[4]); c.r(x,7,x,e,R[0 if x==6 else 2 if x>11 else 1])
+        if x in(5,13): c.r(x,7,x,e+1,R[4] if len(R)>4 else HOUT[4])
+    for y in (11,20):                                           # geweven banden
+        for x in range(6,13): c.p(x,y,KALK[1]); c.p(x,y+4,KALK[1]); (x-6)%3!=1 or c.r(x-1,y+2,x+1,y+2,OKER[0])
+    return c
+def bloempot(R=ROOD):
+    c=C(16,16); c.r(3,8,12,15,DONK[2]); c.r(4,9,11,14,ROOD[2]); c.r(4,9,6,13,ROOD[1]); c.r(3,7,12,9,DONK[2]); c.r(4,8,11,8,ROOD[0])
+    for x in range(3,13): c.r(x,2+(x%3),x,6,BLAD[1+(x//2)%2])
+    for x,y in ((4,3),(8,2),(11,4)): bal(c,x,y,R,1)
+    return c
+def perk():
+    """bloemperk met stenen rand"""
+    c=C(32,16); c.r(1,4,30,15,KEI[4]); c.r(2,5,29,14,KEI[1]); c.r(2,5,29,5,KEI[0]); c.r(3,6,28,12,BLAD[2])
+    for x in range(3,29): c.p(x,6+(x*5)%6,BLAD[1]); c.p(x,3+(x%2),BLAD[1]) if x%3 else 0
+    for i,x in enumerate(range(5,29,4)): bal(c,x,5+(i%2)*4,[ROOD,GEELR][i%2],1)
+    for x in range(5,29,6): c.p(x,14,KEI[2]); c.p(x,13,KEI[2])
+    return c
+def vaten():
+    c=C(32,32)
+    for x,y in ((9,2),(1,13),(16,13)):
+        c.r(x,y+1,x+13,y+15,HOUT[4]); c.r(x+1,y+3,x+12,y+14,PLANK[1]); c.r(x+1,y+3,x+3,y+14,PLANK[0]); c.r(x+11,y+3,x+12,y+14,HOUT[2]); c.r(x+1,y+1,x+12,y+3,HOUT[1]); c.r(x+3,y+2,x+10,y+2,HOUT[3])
+        for q in (6,12): c.r(x+1,y+q,x+12,y+q,KEI[2])
+    return c

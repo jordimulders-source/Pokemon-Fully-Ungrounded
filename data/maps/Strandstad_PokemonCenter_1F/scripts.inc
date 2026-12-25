@@ -21,7 +21,7 @@ Strandstad_PokemonCenter_1F_EventScript_Npc::
 	end
 
 Strandstad_PokemonCenter_1F_Text_Npc:
-	.string "I got sunburn, my POKéMON got\n"
+	.string "I got sunburn, my Pokémon got\n"
 	.string "sunburn, and the nurse has\l"
 	.string "sunburn. A fair city.$"
 

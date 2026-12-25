@@ -49,18 +49,18 @@ StartTown_Mart_EventScript_Boy::
 
 StartTown_Mart_Text_PokeBallsAreSoldOut:
 	.string "I always used to think of\n"
-	.string "MART SMEETS when I saw MART.\p"
+	.string "Mart Smeets when I saw Mart.\p"
 	.string "Senk joe.$"
 
 StartTown_Mart_Text_ImGoingToBuyPokeBalls:
-	.string "I'm going to buy a bunch of BALLS!\p"
+	.string "I'm going to buy a bunch of Balls!\p"
 	.string "MeatBALLS, GolfBALLS, BeachBALLS,\n"
 	.string "SpeedBALLS, CueBALLS, GoofBALLS,\l"
 	.string "BALLS BALLS BALLS BALLS\l"
 	.string "BAAAAAAAAAAAAAAAAAAAAALLS!$"
 
 StartTown_Mart_Text_RestoreHPWithPotion:
-	.string "If a POKéMON gets hurt and loses\n"
+	.string "If a Pokémon gets hurt and loses\n"
 	.string "its HP, it might lose its faith…\p"
 	.string "In the hypercapitalist fake system\n"
 	.string "that this world is held together by.\p"

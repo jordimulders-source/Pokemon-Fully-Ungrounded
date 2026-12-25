@@ -44,7 +44,7 @@ Smeltkroes_EventScript_Sign3::
 
 Smeltkroes_Text_Locked:
 	.string "Roots have grown over the door. A\n"
-	.string "note says: GYM closed for now. The\l"
+	.string "note says: Gym closed for now. The\l"
 	.string "plants made the decision.$"
 
 Smeltkroes_Text_Npc1:
@@ -67,22 +67,22 @@ Smeltkroes_Text_Npc4:
 	.string "in for salt and I own a drum.$"
 
 Smeltkroes_Text_Npc5:
-	.string "The GYM LEADER waters the whole\n"
+	.string "The Gym Leader waters the whole\n"
 	.string "town. If you stand still too long,\l"
 	.string "you get done as well.$"
 
 Smeltkroes_Text_Npc6:
-	.string "LEAFEON: Leaf!$"
+	.string "Leafeon: Leaf!$"
 
 Smeltkroes_Text_Sign1:
-	.string "SMELTKROES\n"
-	.string "North: ONWEERSMOERAS$"
+	.string "Smeltkroes\n"
+	.string "North: Onweersmoeras$"
 
 Smeltkroes_Text_Sign2:
-	.string "SMELTKROES\n"
-	.string "West: TAFELBERG$"
+	.string "Smeltkroes\n"
+	.string "West: Tafelberg$"
 
 Smeltkroes_Text_Sign3:
-	.string "SMELTKROES\n"
-	.string "South: CORRIENTE WALK$"
+	.string "Smeltkroes\n"
+	.string "South: Corriente Walk$"
 

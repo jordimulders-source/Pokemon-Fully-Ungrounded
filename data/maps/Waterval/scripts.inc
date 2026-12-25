@@ -68,6 +68,6 @@ Waterval_Text_YolandaPost:
 	.string "best views.$"
 
 Waterval_Text_Sign1:
-	.string "WATERVAL\n"
-	.string "South: KRIMPWERELD$"
+	.string "Waterval\n"
+	.string "South: Krimpwereld$"
 

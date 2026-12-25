@@ -87,7 +87,7 @@ Enamorus_Movement_Heart:
 	step_end
 
 Enamorus_Text_Enamorus:
-	.string "ENAMORUS is hovering over town,\n"
+	.string "Enamorus is hovering over town,\n"
 	.string "raining pink petals on everyone.\p"
 	.string "Two strangers just got engaged.\n"
 	.string "A third is filing for divorce.\p"
@@ -100,45 +100,45 @@ Enamorus_Text_Caught:
 	.string "Turns out that was just them.$"
 
 Enamorus_Text_Defeated:
-	.string "ENAMORUS storms off, sulking.\p"
+	.string "Enamorus storms off, sulking.\p"
 	.string "It'll be back on some other day\n"
 	.string "of love. Exes always are.$"
 
 Enamorus_Text_OldaleCouple:
-	.string "OLD MAN: We've been neighbours for\n"
+	.string "Old Man: We've been neighbours for\n"
 	.string "forty years. Today I noticed her.\p"
-	.string "OLD WOMAN: He brought me flowers.\n"
+	.string "Old Woman: He brought me flowers.\n"
 	.string "From my own garden.\p"
 	.string "With the roots still on.\n"
 	.string "Nobody has ever been so thorough.$"
 
 Enamorus_Text_DewfordCouple:
-	.string "SAILOR: I've sailed every sea in\n"
-	.string "HOENN. None of them looked at me\l"
+	.string "Sailor: I've sailed every sea in\n"
+	.string "Hoenn. None of them looked at me\l"
 	.string "the way she does.\p"
-	.string "BEAUTY: He smells like a harbour.\n"
+	.string "Beauty: He smells like a harbour.\n"
 	.string "I've decided that's a personality.$"
 
 Enamorus_Text_FallarborCouple:
-	.string "HIKER: I gave her a rock.\n"
+	.string "Hiker: I gave her a rock.\n"
 	.string "My second-best rock.\p"
-	.string "PICNICKER: Nobody's ever given me a\n"
+	.string "Picnicker: Nobody's ever given me a\n"
 	.string "rock. I don't know what to do with\l"
 	.string "my hands.\p"
-	.string "HIKER: You hold the rock.\n"
+	.string "Hiker: You hold the rock.\n"
 	.string "That's what the hands are for.$"
 
 Enamorus_Text_LavaridgeCouple:
-	.string "PSYCHIC: I've seen our future.\n"
+	.string "Psychic: I've seen our future.\n"
 	.string "In nine years, she leaves me for\l"
-	.string "a CAMERUPT.\p"
-	.string "HEX MANIAC: I cursed him so he'd\n"
+	.string "a Camerupt.\p"
+	.string "Hex Maniac: I cursed him so he'd\n"
 	.string "love me forever. Ehehe...\p"
 	.string "It's going really well.\n"
 	.string "Better than the last three.$"
 
 Enamorus_Text_Birch:
-	.string "PROF. BIRCH: Shh! Not so loud,\n"
+	.string "Prof. Birch: Shh! Not so loud,\n"
 	.string "you'll embarrass her.\p"
 	.string "We met at the resort. Everybody\n"
 	.string "said she was just a turd.\p"
@@ -154,4 +154,4 @@ Enamorus_Text_Turd:
 	.string "It's the turd from the resort.\p"
 	.string "Somebody tied a little pink bow\n"
 	.string "on it. It smells of aftershave.\p"
-	.string "BIRCH's aftershave.$"
+	.string "Birch's aftershave.$"

@@ -61,7 +61,7 @@ Havenstad_EventScript_Sign3::
 
 Havenstad_Text_Locked:
 	.string "A strange purple smoke comes from\n"
-	.string "under the door. A note says: GYM\l"
+	.string "under the door. A note says: Gym\l"
 	.string "closed for now. Breathe elsewhere.$"
 
 Havenstad_Text_Npc1:
@@ -72,10 +72,10 @@ Havenstad_Text_Npc1:
 Havenstad_Text_Npc2:
 	.string "The water used to be purple on\n"
 	.string "Tuesdays. Now it is only purple\l"
-	.string "near the GYM.$"
+	.string "near the Gym.$"
 
 Havenstad_Text_Npc3:
-	.string "The tower on the POKéMON CENTER\n"
+	.string "The tower on the Pokémon Center\n"
 	.string "was meant to be a church. Then\l"
 	.string "somebody fell off the roof and\l"
 	.string "they needed a nurse.$"
@@ -95,11 +95,11 @@ Havenstad_Text_Npc6:
 	.string "one.$"
 
 Havenstad_Text_Npc7:
-	.string "WINGULL: Pyuuu!$"
+	.string "Wingull: Pyuuu!$"
 
 Havenstad_Text_Geef:
 	.string "The sea south of here goes all the\n"
-	.string "way to RIO DE SAUDADE. No bridge, no\l"
+	.string "way to Rio de Saudade. No bridge, no\l"
 	.string "road.\p"
 	.string "I am too old for it. Take my gear.\n"
 	.string "It works, I think.$"
@@ -110,14 +110,14 @@ Havenstad_Text_GeefKlaar:
 	.string "Come back up where the light is.$"
 
 Havenstad_Text_Sign1:
-	.string "HAVENSTAD\n"
-	.string "West: KUSTPAD$"
+	.string "Havenstad\n"
+	.string "West: Kustpad$"
 
 Havenstad_Text_Sign2:
-	.string "HAVENSTAD\n"
-	.string "East: WATERVALROUTE$"
+	.string "Havenstad\n"
+	.string "East: Watervalroute$"
 
 Havenstad_Text_Sign3:
-	.string "HAVENSTAD\n"
-	.string "South: AZUL STRAIT$"
+	.string "Havenstad\n"
+	.string "South: Azul Strait$"
 

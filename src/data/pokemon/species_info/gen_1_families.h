@@ -12092,7 +12092,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .weight = 350,
         .description = COMPOUND_STRING("It spreads itself over barren land and\n"
             "leaves it fertile within a single night.\n"
-            "PROF. BIRCH calls it the future of farming.\n"
+            "Prof. Birch calls it the future of farming.\n"
             "Nobody else calls it anything polite."),
         .pokemonScale = 256,
         .pokemonOffset = 2,

@@ -28,9 +28,9 @@ Zwammenrijk_Text_Npc2:
 	.string "ones pick you, dear.$"
 
 Zwammenrijk_Text_Npc3:
-	.string "MORELULL: Mooo-re.$"
+	.string "Morelull: Mooo-re.$"
 
 Zwammenrijk_Text_Sign1:
-	.string "ZWAMMENRIJK\n"
-	.string "South: BAJADA PATH$"
+	.string "Zwammenrijk\n"
+	.string "South: Bajada Path$"
 

@@ -48,7 +48,7 @@ Strandstad_EventScript_Sign3::
 
 Strandstad_Text_Locked:
 	.string "Something with many legs is moving\n"
-	.string "behind the door. A note says: GYM\l"
+	.string "behind the door. A note says: Gym\l"
 	.string "closed for now. They are fed on\l"
 	.string "Thursdays.$"
 
@@ -58,8 +58,8 @@ Strandstad_Text_Npc1:
 	.string "late. Welcome.$"
 
 Strandstad_Text_Npc2:
-	.string "The CENTER looks like a giant POKé\n"
-	.string "BALL. My uncle tried to catch it.\l"
+	.string "The Center looks like a giant POKé\n"
+	.string "Ball. My uncle tried to catch it.\l"
 	.string "With a crane.$"
 
 Strandstad_Text_Npc3:
@@ -79,22 +79,22 @@ Strandstad_Text_Npc5:
 	.string "say.$"
 
 Strandstad_Text_Npc6:
-	.string "The GYM is full of bugs. That is\n"
+	.string "The Gym is full of bugs. That is\n"
 	.string "on purpose. The one in my kitchen\l"
 	.string "is not.$"
 
 Strandstad_Text_Npc7:
-	.string "LEDYBA: Ledi!$"
+	.string "Ledyba: Ledi!$"
 
 Strandstad_Text_Sign1:
-	.string "RIO DE SAUDADE\n"
-	.string "West: MAREA COAST$"
+	.string "Rio de Saudade\n"
+	.string "West: Marea Coast$"
 
 Strandstad_Text_Sign2:
-	.string "RIO DE SAUDADE\n"
-	.string "East: GLITCH CITY$"
+	.string "Rio de Saudade\n"
+	.string "East: Glitch City$"
 
 Strandstad_Text_Sign3:
-	.string "RIO DE SAUDADE\n"
-	.string "North: BAJADA PATH$"
+	.string "Rio de Saudade\n"
+	.string "North: Bajada Path$"
 

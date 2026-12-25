@@ -8,6 +8,6 @@ Havenstad_House3_EventScript_Npc::
 
 Havenstad_House3_Text_Npc:
 	.string "You can cure poison with an\n"
-	.string "ANTIDOTE. You can also stop eating\l"
+	.string "Antidote. You can also stop eating\l"
 	.string "at the third stall.$"
 

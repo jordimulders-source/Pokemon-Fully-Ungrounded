@@ -54,30 +54,30 @@ EventScript_RunningShoesManual::
 	end
 
 PlayersHouse_1F_Text_IsntItNiceInHere:
-	.string "MOM: The A-Team will be on soon!\n"
+	.string "Mom: The A-Team will be on soon!\n"
 	.string "YOU FOOL!$"
 
 PlayersHouse_1F_Text_YouShouldRestABit:
-	.string "MOM: How are you doing, {PLAYER}?\n"
+	.string "Mom: How are you doing, {PLAYER}?\n"
 	.string "You look a little tired.\p"
 	.string "I think you should rest a bit.$"
 
 PlayersHouse_1F_Text_TakeCareHoney:
-	.string "MOM: Take care, honey!$"
+	.string "Mom: Take care, honey!$"
 
 PlayersHouse_1F_Text_IsThatAPokenav:
-	.string "MOM: What is that, honey? A POKéNAV?\n"
-	.string "Someone from DEVON gave it to you?\p"
+	.string "Mom: What is that, honey? A PokéNav?\n"
+	.string "Someone from Devon gave it to you?\p"
 	.string "Well, honey, how about registering\n"
 	.string "your mom?\p"
 	.string "… … …$"
 
 PlayersHouse_1F_Text_RegisteredMom:
-	.string "Registered MOM\n"
-	.string "in the POKéNAV.$"
+	.string "Registered Mom\n"
+	.string "in the PokéNav.$"
 
 PlayersHouse_1F_Text_RunningShoesManual:
-	.string "If you do the KONAMI CODE,\n"
+	.string "If you do the Konami Code,\n"
 	.string "you can do a moonwalk.$"
 
 

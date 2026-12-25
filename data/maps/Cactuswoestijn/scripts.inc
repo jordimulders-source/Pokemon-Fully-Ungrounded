@@ -39,7 +39,7 @@ Cactuswoestijn_Text_Npc1:
 	.string "shorts.$"
 
 Cactuswoestijn_Text_Npc2:
-	.string "MARACTUS: Mara! Tus!$"
+	.string "Maractus: Mara! Tus!$"
 
 Cactuswoestijn_Text_NestorIntro:
 	.string "I set up my tent between two\n"
@@ -66,14 +66,14 @@ Cactuswoestijn_Text_IsidroPost:
 	.string "it. Politely.$"
 
 Cactuswoestijn_Text_Sign1:
-	.string "CACTUSWOESTIJN\n"
-	.string "North: SAN PICANTE$"
+	.string "Cactuswoestijn\n"
+	.string "North: San Picante$"
 
 Cactuswoestijn_Text_Sign2:
-	.string "CACTUSWOESTIJN\n"
-	.string "South: KLOVEN$"
+	.string "Cactuswoestijn\n"
+	.string "South: Kloven$"
 
 Cactuswoestijn_Text_Sign3:
-	.string "CACTUSWOESTIJN\n"
-	.string "West: SNEEUWTOPPEN$"
+	.string "Cactuswoestijn\n"
+	.string "West: Sneeuwtoppen$"
 

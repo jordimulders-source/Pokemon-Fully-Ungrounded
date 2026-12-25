@@ -98,28 +98,28 @@ Forces_EventScript_HintLandorus::
 	end
 
 Forces_Text_Tornadus:
-	.string "TORNADUS is hovering in its own\nprivate hurricane.\pSomewhere, a weather forecaster\nquietly updates their CV.$"
+	.string "Tornadus is hovering in its own\nprivate hurricane.\pSomewhere, a weather forecaster\nquietly updates their CV.$"
 
 Forces_Text_TornadusGone:
 	.string "The wind dies down.\nA lot of hats will never come back.$"
 
 Forces_Text_Thundurus:
-	.string "THUNDURUS is lounging on a\nthundercloud, looking for something\lto electrocute.\pIt has noticed your bicycle.$"
+	.string "Thundurus is lounging on a\nthundercloud, looking for something\lto electrocute.\pIt has noticed your bicycle.$"
 
 Forces_Text_ThundurusGone:
 	.string "The thunderclouds drift apart.\nYour hair stays like that, though.$"
 
 Forces_Text_Landorus:
-	.string "LANDORUS floats above the ground\nin a cloud of sand and smugness.\pThe crops bow to it.\nNervously.$"
+	.string "Landorus floats above the ground\nin a cloud of sand and smugness.\pThe crops bow to it.\nNervously.$"
 
 Forces_Text_LandorusGone:
 	.string "The sandstorm settles.\nYou'll find sand in your shoes\luntil the credits roll.$"
 
 Forces_Text_HintTornadus:
-	.string "My laundry blew away again.\nNot down the street. To ROUTE 121.\pThey say a green genie with a\ncloud for legs flies around\lROUTES 113, 118 and 121,\lbringing its own weather.\pIt only shows up for people who\nalready beat the CHAMPION.\lThe laundry, sadly, doesn't care.$"
+	.string "My laundry blew away again.\nNot down the street. To Route 121.\pThey say a green genie with a\ncloud for legs flies around\lRoutes 113, 118 and 121,\lbringing its own weather.\pIt only shows up for people who\nalready beat the Champion.\lThe laundry, sadly, doesn't care.$"
 
 Forces_Text_HintThundurus:
-	.string "Our instruments keep detecting a\nthunderstorm with a face.\pIt shows up on ROUTE 119, 120\nor 123. Never two days in a row,\lnever where we put the sensors.\pThe big storms only started after\nsomeone became CHAMPION.\lCoincidence. Probably.\lDon't quote me.$"
+	.string "Our instruments keep detecting a\nthunderstorm with a face.\pIt shows up on Route 119, 120\nor 123. Never two days in a row,\lnever where we put the sensors.\pThe big storms only started after\nsomeone became Champion.\lCoincidence. Probably.\lDon't quote me.$"
 
 Forces_Text_HintLandorus:
-	.string "My harvest was huge this year.\nSuspiciously huge.\pA flying tiger made of sand keeps\nturning up on ROUTE 112, 114 and\l117. Wherever it floats, stuff\lgrows.\pFolks say it only bothers with\nthe CHAMPION. Fine by me.\lMore carrots for the rest of us.$"
+	.string "My harvest was huge this year.\nSuspiciously huge.\pA flying tiger made of sand keeps\nturning up on Route 112, 114 and\l117. Wherever it floats, stuff\lgrows.\pFolks say it only bothers with\nthe Champion. Fine by me.\lMore carrots for the rest of us.$"

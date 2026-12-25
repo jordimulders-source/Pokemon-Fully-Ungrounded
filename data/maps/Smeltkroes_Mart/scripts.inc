@@ -27,7 +27,7 @@ Smeltkroes_Mart_EventScript_Npc::
 	end
 
 Smeltkroes_Mart_Text_Npc:
-	.string "I came for one BALL. They only\n"
+	.string "I came for one Ball. They only\n"
 	.string "count in local units. I now have a\l"
 	.string "sack.$"
 

@@ -220,40 +220,40 @@ GabbyAndTy_Movement_JoeyLeave:
 	step_end
 
 GabbyAndTy_Text_JoeyIntroRematch:
-	.string "JOEY: Ahem. AHEM.\n"
-	.string "Did somebody say CHILD PRODIGY?\p"
+	.string "Joey: Ahem. AHEM.\n"
+	.string "Did somebody say Child Prodigy?\p"
 	.string "That's me. You're talking about me.\n"
-	.string "JOEY. Top percentage. ROUTE 116.\p"
+	.string "Joey. Top percentage. Route 116.\p"
 	.string "… … …Wait. You mean {PLAYER}?\n"
 	.string "The kid who beat me? That was a FLUKE.\l"
-	.string "My POOCHYENA had a cold.$"
+	.string "My Poochyena had a cold.$"
 
 GabbyAndTy_Text_JoeyIntroStranger:
-	.string "JOEY: Ahem. AHEM.\n"
-	.string "Did somebody say CHILD PRODIGY?\p"
+	.string "Joey: Ahem. AHEM.\n"
+	.string "Did somebody say Child Prodigy?\p"
 	.string "That's me. You're talking about me.\n"
-	.string "JOEY. Top percentage. ROUTE 116.\p"
+	.string "Joey. Top percentage. Route 116.\p"
 	.string "… … …Wait. You mean {PLAYER}?\n"
-	.string "You walked right past me on ROUTE 116.\l"
+	.string "You walked right past me on Route 116.\l"
 	.string "I had my shorts on and everything.$"
 
 GabbyAndTy_Text_JoeyJoins:
-	.string "JOEY: Fine. FINE. If I can't be\n"
+	.string "Joey: Fine. FINE. If I can't be\n"
 	.string "the story, I'll be IN the story.\p"
 	.string "{PLAYER} and me. Two against two.\n"
 	.string "Make sure you get my good side.\l"
 	.string "Both of my sides are good.$"
 
 GabbyAndTy_Text_GabbyLovesADuo:
-	.string "GABBY: A rivalry… turned… alliance.\n"
+	.string "Gabby: A rivalry… turned… alliance.\n"
 	.string "The algorithm… loves this.\p"
 	.string "Ty. Do NOT… stop… rolling.$"
 
 GabbyAndTy_Text_JoeyPostBattle:
-	.string "JOEY: We did it! I mean, I did it.\n"
+	.string "Joey: We did it! I mean, I did it.\n"
 	.string "You were also there.\p"
 	.string "…They're not filming me, are they.\p"
-	.string "Come on, POOCHYENA. We're starting\n"
+	.string "Come on, Poochyena. We're starting\n"
 	.string "our own channel. With blackjack.$"
 
 GabbyAndTy_EventScript_GabbyBattle2::

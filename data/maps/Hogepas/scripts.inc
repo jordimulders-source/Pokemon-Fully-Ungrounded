@@ -69,10 +69,10 @@ Hogepas_Text_RenataPost:
 	.string "still come and look.$"
 
 Hogepas_Text_Sign1:
-	.string "HOGE PAS\n"
-	.string "West: SAN PICANTE$"
+	.string "Hoge Pas\n"
+	.string "West: San Picante$"
 
 Hogepas_Text_Sign2:
-	.string "HOGE PAS\n"
-	.string "South: LA CALTURA$"
+	.string "Hoge Pas\n"
+	.string "South: La Caltura$"
 

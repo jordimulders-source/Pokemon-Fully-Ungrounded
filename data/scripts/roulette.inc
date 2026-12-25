@@ -27,5 +27,5 @@ MauvilleCity_GameCorner_EventScript_NoCoinCase::
 	releaseall
 	end
 MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase:
-	.string "You can't play without a COIN CASE.\p"
+	.string "You can't play without a Coin Case.\p"
 	.string "For your own good, honestly.$"

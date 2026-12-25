@@ -25,7 +25,7 @@ Feewereld_Text_Npc1:
 	.string "Is it dinner time?$"
 
 Feewereld_Text_Npc2:
-	.string "CLEFAIRY: Pippi!$"
+	.string "Clefairy: Pippi!$"
 
 Feewereld_Text_AuroraIntro:
 	.string "Take your shoes off. Think of a\n"
@@ -40,6 +40,6 @@ Feewereld_Text_AuroraPost:
 	.string "not dangerous. It is somebody's.$"
 
 Feewereld_Text_Sign1:
-	.string "FAIRY WERELD\n"
-	.string "South: NEVELWOUD$"
+	.string "Fairy Wereld\n"
+	.string "South: Nevelwoud$"
 

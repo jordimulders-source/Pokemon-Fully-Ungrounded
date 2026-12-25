@@ -53,16 +53,16 @@ Zeeroute_Text_Npc1:
 
 Zeeroute_Text_Npc2:
 	.string "I rowed here to be alone. Then a\n"
-	.string "WINGULL sat down.$"
+	.string "Wingull sat down.$"
 
 Zeeroute_Text_Npc3:
-	.string "WINGULL: Pyuuu!$"
+	.string "Wingull: Pyuuu!$"
 
 Zeeroute_Text_Sign1:
-	.string "AZUL STRAIT\n"
-	.string "West: HAVENSTAD$"
+	.string "Azul Strait\n"
+	.string "West: Havenstad$"
 
 Zeeroute_Text_Sign2:
-	.string "AZUL STRAIT\n"
-	.string "East: RIO DE SAUDADE$"
+	.string "Azul Strait\n"
+	.string "East: Rio de Saudade$"
 

@@ -9113,7 +9113,47 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
 - Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.
 
-### [v.0.0.2043] - Battle! Bleb Florp, eerste versie (gewone leden)
+### [v.0.0.2043] - Los Kjarkas: zes genres als kort stukje
+- Huayno, caporal, chuntunqui, tinku, taquirari en cueca met eigen melodieën (`docs/concept/muziek/kjarkas/`). Alleen om te vergelijken; niet in de ROM.
+
+### [v.0.0.2044] - Namen niet meer in caps
+- Jordi: "ik zie dat alle namen caps zijn, daar is pokemon ook mee gestopt, laten wij dat ook niet doen in deze game, maar dan met Bleb Florp en hun namen juist als uitzondering".
+- Trainernamen, trainerklassen, plaatsnamen, borden, Pokémon, items en termen in dialogen en menu's staan gewoon met een hoofdletter: "Fisherman Evaristo", "San Picante", "Pokémon". Alleen BLEB FLORP, KLUNP, FLOYL, SLUNK en OOUMP blijven in caps, ook in hun dialogen op de testkaart. Ook in de battle sim.
+- Alleen hoofdletters zijn veranderd, geen woorden. Geschreeuw ("GAHAHA", "BALLS BALLS BALLS") en afkortingen (PC, TM, HP) blijven staan.
+- Nieuw: `tools/grounded/namen_hoofdletters.py` (vaker draaien mag; `--proef -v` toont eerst wat er verandert); `sielo_wereld.py` draait hem vanzelf, zodat de caps niet terugkomen.
+- Niet omgezet: FRLG-bestanden, de Union Room, Easy Chat en het debugmenu.
+
+### [v.0.0.2045] - Los Kjarkas: wat de zes genres kenmerkt
+- Korte uitleg per genre in `docs/concept/muziek/kjarkas/README.md`.
+
+### [v.0.0.2046] - Los Kjarkas: taquirari voor een klein dorp of route
+- Feedback van Jordi op de genrestukjes vastgelegd (`docs/concept/muziek/kjarkas/README.md`). Plek nog open.
+
+### [v.0.0.2047] - Los Kjarkas: feedback op de cueca
+- Oordeel van Jordi vastgelegd, met de Wijnvallei als voorstel voor de plek (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
+- De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2049] - Muziekplan: stijl los van de echte locatie
+- Muziekstijlen hoeven niet precies bij de echte plek te passen (Jordi), vastgelegd in `docs/concept/muziek/OST_PLAN.md`.
+
+### [v.0.0.2050] - Locatienamen: Bajada Path nog niet goedgekeurd
+- De naam van de jungle-afdaling is een werknaam zonder akkoord van Jordi (`docs/concept/LOCATIENAMEN.md`).
+
+### [v.0.0.2051] - La Caltura: schets r4 met vlaggen en veel meer versiering
+- Filosofie voor de hele game (Jordi): "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten"; staat nu bij de vaste regels.
+- Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
+- De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.
+- Alle drie de kaarten onder de harde grens van 1024 metatiles (936 / 996 / 993). Niet in de ROM.
+
+### [v.0.0.2052] - Muziek: genres uitproberen, met chicha
+- Experiment verbreed van Los Kjarkas naar genres voor de hele game (Jordi). Eerste nieuwe clip: chicha (`docs/concept/muziek/kjarkas/7_chicha.mp3`). Niet in de ROM.
+
+### [v.0.0.2053] - Muziek: shortlist met genres
+- Genres die Jordi ziet zitten: taquirari, cueca en chicha (`docs/concept/muziek/GENRE_SHORTLIST.md`).
+
+### [v.0.0.2054] - Battle! Bleb Florp, eerste versie (gewone leden)
 - Nieuw gevechtsnummer in de stijl van Angine de Poitrine, met een zelfverzonnen riff: song 619 `MUS_FU_VS_BLEB` (`tools/grounded/fu_bleb.py`, `docs/concept/muziek/previews/fu_vs_bleb_v1.mp3`). Intro 11 s, lus 78 s: riff in groepjes van drie boven een beat in vieren, een lege plek halverwege, opbouw met roffel en een climax waarin iedereen dezelfde riff speelt. Met een korte kreet voor het begin van de lus en op de climax.
 - Eigen klanken gesynthetiseerd: tokkelgitaar, gitaar met octaver, open akkoord, bas met plectrum, droge drums en de kreet (`tools/grounded/dada_samples.py`).
 - Nog niet gekoppeld aan de trainers van Bleb Florp en niet in de jukebox; wacht op Jordi. Het nummer voor Klunp volgt.

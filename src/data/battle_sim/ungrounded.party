@@ -1,7 +1,7 @@
 /* Battle sim: Ungrounded-trainers uit de Battle Stadium-pool (gegenereerd door tools/grounded/battle_sim_teams.py) */
 
 === TRAINER_ROXANNE_5 ===
-Name: ROXANNE
+Name: Roxanne
 Class: Leader
 Pic: Leader Roxanne
 Gender: Female
@@ -62,7 +62,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pain Split
 
 === TRAINER_BRAWLY_5 ===
-Name: BRAWLY
+Name: Brawly
 Class: Leader
 Pic: Leader Brawly
 Gender: Male
@@ -124,7 +124,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sand Attack
 
 === TRAINER_WATTSON_5 ===
-Name: WATTSON
+Name: Wattson
 Class: Leader
 Pic: Leader Wattson
 Gender: Male
@@ -186,7 +186,7 @@ Ability: Transistor
 - Volt Switch
 
 === TRAINER_FLANNERY_5 ===
-Name: FLANNERY
+Name: Flannery
 Class: Leader
 Pic: Leader Flannery
 Gender: Female
@@ -251,7 +251,7 @@ Ability: Desolate Land
 - Flamethrower
 
 === TRAINER_NORMAN_5 ===
-Name: NORMAN
+Name: Norman
 Class: Leader
 Pic: Leader Norman
 Gender: Male
@@ -316,7 +316,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hammer Arm
 
 === TRAINER_WINONA_5 ===
-Name: WINONA
+Name: Winona
 Class: Leader
 Pic: Leader Winona
 Gender: Female
@@ -375,7 +375,7 @@ Ability: Fluffy
 - Cotton Guard
 
 === TRAINER_TATE_AND_LIZA_5 ===
-Name: TATE&LIZA
+Name: Tate&Liza
 Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
@@ -434,7 +434,7 @@ Ability: Levitate
 - Lunar Blessing
 
 === TRAINER_WALLACE_5 ===
-Name: WALLACE
+Name: Wallace
 Class: Leader
 Pic: Champion Wallace
 Gender: Male
@@ -499,7 +499,7 @@ Ability: Multiscale
 - Flip Turn
 
 === TRAINER_SIDNEY ===
-Name: SIDNEY
+Name: Sidney
 Class: Elite Four
 Pic: Elite Four Sidney
 Gender: Male
@@ -558,7 +558,7 @@ Ability: Serene Grace
 - Swords Dance
 
 === TRAINER_PHOEBE ===
-Name: PHOEBE
+Name: Phoebe
 Class: Elite Four
 Pic: Elite Four Phoebe
 Gender: Female
@@ -617,7 +617,7 @@ Ability: Cursed Body
 - Leech Life
 
 === TRAINER_GLACIA ===
-Name: GLACIA
+Name: Glacia
 Class: Elite Four
 Pic: Elite Four Glacia
 Gender: Female
@@ -676,7 +676,7 @@ Ability: Gorilla Tactics
 - U-turn
 
 === TRAINER_DRAKE ===
-Name: DRAKE
+Name: Drake
 Class: Elite Four
 Pic: Elite Four Drake
 Gender: Male
@@ -799,7 +799,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Head Smash
 
 === TRAINER_STEVEN ===
-Name: STEVEN
+Name: Steven
 Class: Rival
 Pic: Steven
 Gender: Male
@@ -857,7 +857,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 
 === TRAINER_WALLY_VR_5 ===
-Name: WALLY
+Name: Wally
 Class: Rival
 Pic: Wally
 Gender: Male
@@ -934,7 +934,7 @@ Nature: Jolly
 - Protect
 
 === TRAINER_BIRCH_UNDERWATER ===
-Name: BIRCH
+Name: Birch
 Class: Professor
 Pic: Birch
 Gender: Male
@@ -993,7 +993,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Recover
 
 === TRAINER_KECCLES_3 ===
-Name: KECCLES
+Name: Keccles
 Class: Rival
 Pic: Kecleon
 Gender: Male
@@ -1069,7 +1069,7 @@ Nature: Timid
 - Nasty Plot
 
 === TRAINER_ZINNIA ===
-Name: ZINNIA
+Name: Zinnia
 Class: Lorekeeper
 Pic: Zinnia
 Gender: Female
@@ -1133,7 +1133,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Earthquake
 
 === TRAINER_MIMI ===
-Name: MIMI
+Name: Mimi
 Class: Rival
 Pic: Mimikyu
 Gender: Female
@@ -1183,7 +1183,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Swords Dance
 
 === TRAINER_GABBY_AND_TY_6 ===
-Name: GABBY & TY
+Name: Gabby & Ty
 Class: Interviewer
 Pic: Interviewer
 Gender: Male
@@ -1216,7 +1216,7 @@ Level: 45
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_STADIUM_JOEY ===
-Name: JOEY
+Name: Joey
 Class: Youngster
 Pic: Youngster
 Gender: Male
@@ -1292,7 +1292,7 @@ Shiny: Yes
 - Sucker Punch
 
 === TRAINER_STADIUM_WINSTON ===
-Name: WINSTON
+Name: Winston
 Class: Rich Boy
 Pic: Rich Boy
 Gender: Male
@@ -1373,7 +1373,7 @@ Shiny: Yes
 - Trick
 
 === TRAINER_STADIUM_MUSTARD ===
-Name: MUSTARD
+Name: Mustard
 Class: Expert
 Pic: Mustard
 Gender: Male
@@ -1449,7 +1449,7 @@ Nature: Jolly
 - Aqua Jet
 
 === TRAINER_STADIUM_BROCK ===
-Name: BROCK
+Name: Brock
 Class: Leader
 Pic: Brock
 Gender: Male
@@ -1524,7 +1524,7 @@ Nature: Adamant
 - Protect
 
 === TRAINER_STADIUM_MISTY ===
-Name: MISTY
+Name: Misty
 Class: Leader
 Pic: Misty
 Gender: Female
@@ -1599,7 +1599,7 @@ Nature: Timid
 - Rapid Spin
 
 === TRAINER_STADIUM_LT_SURGE ===
-Name: LT. SURGE
+Name: Lt. Surge
 Class: Leader
 Pic: Lt Surge
 Gender: Male
@@ -1674,7 +1674,7 @@ Nature: Adamant
 - Earthquake
 
 === TRAINER_STADIUM_ERIKA ===
-Name: ERIKA
+Name: Erika
 Class: Leader
 Pic: Erika
 Gender: Female
@@ -1749,7 +1749,7 @@ Nature: Modest
 - Sleep Powder
 
 === TRAINER_STADIUM_KOGA ===
-Name: KOGA
+Name: Koga
 Class: Leader
 Pic: Koga
 Gender: Male
@@ -1824,7 +1824,7 @@ Nature: Jolly
 - Taunt
 
 === TRAINER_STADIUM_SABRINA ===
-Name: SABRINA
+Name: Sabrina
 Class: Leader
 Pic: Sabrina
 Gender: Female
@@ -1899,7 +1899,7 @@ Nature: Timid
 - Calm Mind
 
 === TRAINER_STADIUM_BLAINE ===
-Name: BLAINE
+Name: Blaine
 Class: Leader
 Pic: Blaine
 Gender: Male
@@ -1974,7 +1974,7 @@ Nature: Modest
 - Focus Blast
 
 === TRAINER_STADIUM_LORELEI ===
-Name: LORELEI
+Name: Lorelei
 Class: Elite Four
 Pic: Lorelei
 Gender: Female
@@ -2049,7 +2049,7 @@ Nature: Modest
 - Freeze-Dry
 
 === TRAINER_STADIUM_BRUNO ===
-Name: BRUNO
+Name: Bruno
 Class: Elite Four
 Pic: Bruno
 Gender: Male
@@ -2124,7 +2124,7 @@ Nature: Adamant
 - Bullet Punch
 
 === TRAINER_STADIUM_AGATHA ===
-Name: AGATHA
+Name: Agatha
 Class: Elite Four
 Pic: Agatha
 Gender: Female
@@ -2199,7 +2199,7 @@ Nature: Timid
 - Hypnosis
 
 === TRAINER_STADIUM_LANCE ===
-Name: LANCE
+Name: Lance
 Class: Elite Four
 Pic: Lance
 Gender: Male
@@ -2274,7 +2274,7 @@ Nature: Adamant
 - Earthquake
 
 === TRAINER_STADIUM_BLUE ===
-Name: BLUE
+Name: Blue
 Class: Champion
 Pic: Blue
 Gender: Male
@@ -2349,7 +2349,7 @@ Nature: Adamant
 - Wild Charge
 
 === TRAINER_STADIUM_RED ===
-Name: RED
+Name: Red
 Class: Pkmn Trainer 1
 Pic: Red
 Gender: Male
@@ -2424,7 +2424,7 @@ Nature: Timid
 - Fake Out
 
 === TRAINER_STADIUM_OAK ===
-Name: OAK
+Name: Oak
 Class: Professor
 Pic: Oak
 Gender: Male
@@ -2499,7 +2499,7 @@ Nature: Jolly
 - Zen Headbutt
 
 === TRAINER_STADIUM_ROARK ===
-Name: ROARK
+Name: Roark
 Class: Leader
 Pic: Roark
 Gender: Male
@@ -2574,7 +2574,7 @@ Nature: Jolly
 - Crunch
 
 === TRAINER_STADIUM_GARDENIA ===
-Name: GARDENIA
+Name: Gardenia
 Class: Leader
 Pic: Gardenia
 Gender: Female
@@ -2649,7 +2649,7 @@ Nature: Timid
 - Sleep Powder
 
 === TRAINER_STADIUM_MAYLENE ===
-Name: MAYLENE
+Name: Maylene
 Class: Leader
 Pic: Maylene
 Gender: Female
@@ -2724,7 +2724,7 @@ Nature: Hasty
 - Extreme Speed
 
 === TRAINER_STADIUM_WAKE ===
-Name: WAKE
+Name: Wake
 Class: Leader
 Pic: Wake
 Gender: Male
@@ -2799,7 +2799,7 @@ Nature: Adamant
 - Bounce
 
 === TRAINER_STADIUM_FANTINA ===
-Name: FANTINA
+Name: Fantina
 Class: Leader
 Pic: Fantina
 Gender: Female
@@ -2874,7 +2874,7 @@ Nature: Timid
 - Mystical Fire
 
 === TRAINER_STADIUM_BYRON ===
-Name: BYRON
+Name: Byron
 Class: Leader
 Pic: Byron
 Gender: Male
@@ -2949,7 +2949,7 @@ Nature: Brave
 - Protect
 
 === TRAINER_STADIUM_CANDICE ===
-Name: CANDICE
+Name: Candice
 Class: Leader
 Pic: Candice
 Gender: Female
@@ -3024,7 +3024,7 @@ Nature: Quiet
 - Earthquake
 
 === TRAINER_STADIUM_VOLKNER ===
-Name: VOLKNER
+Name: Volkner
 Class: Leader
 Pic: Volkner
 Gender: Male
@@ -3099,7 +3099,7 @@ Nature: Adamant
 - Earthquake
 
 === TRAINER_STADIUM_AARON ===
-Name: AARON
+Name: Aaron
 Class: Elite Four
 Pic: Aaron
 Gender: Male
@@ -3174,7 +3174,7 @@ Nature: Jolly
 - Swords Dance
 
 === TRAINER_STADIUM_BERTHA ===
-Name: BERTHA
+Name: Bertha
 Class: Elite Four
 Pic: Bertha
 Gender: Female
@@ -3249,7 +3249,7 @@ Nature: Adamant
 - Stealth Rock
 
 === TRAINER_STADIUM_FLINT ===
-Name: FLINT
+Name: Flint
 Class: Elite Four
 Pic: Flint
 Gender: Male
@@ -3324,7 +3324,7 @@ Nature: Naive
 - Mach Punch
 
 === TRAINER_STADIUM_LUCIAN ===
-Name: LUCIAN
+Name: Lucian
 Class: Elite Four
 Pic: Lucian
 Gender: Male
@@ -3399,7 +3399,7 @@ Nature: Timid
 - Calm Mind
 
 === TRAINER_STADIUM_CYNTHIA ===
-Name: CYNTHIA
+Name: Cynthia
 Class: Champion
 Pic: Cynthia
 Gender: Female
@@ -3474,7 +3474,7 @@ Nature: Jolly
 - Swords Dance
 
 === TRAINER_STADIUM_BARRY ===
-Name: BARRY
+Name: Barry
 Class: Rival
 Pic: Barry
 Gender: Male
@@ -3549,7 +3549,7 @@ Nature: Modest
 - Grass Knot
 
 === TRAINER_STADIUM_PALMER ===
-Name: PALMER
+Name: Palmer
 Class: Tower Tycoon
 Pic: Palmer
 Gender: Male
@@ -3624,7 +3624,7 @@ Nature: Adamant
 - Earthquake
 
 === TRAINER_STADIUM_THORTON ===
-Name: THORTON
+Name: Thorton
 Class: Factory Head
 Pic: Thorton
 Gender: Male
@@ -3699,7 +3699,7 @@ Nature: Modest
 - Ice Beam
 
 === TRAINER_STADIUM_ARGENTA ===
-Name: ARGENTA
+Name: Argenta
 Class: Hall Matron
 Pic: Argenta
 Gender: Female
@@ -3774,7 +3774,7 @@ Nature: Timid
 - Roost
 
 === TRAINER_STADIUM_DAHLIA ===
-Name: DAHLIA
+Name: Dahlia
 Class: Arcade Star
 Pic: Dahlia
 Gender: Female
@@ -3849,7 +3849,7 @@ Nature: Modest
 - Fake Out
 
 === TRAINER_STADIUM_RILEY ===
-Name: RILEY
+Name: Riley
 Class: Pkmn Trainer 1
 Pic: Riley
 Gender: Male
@@ -3924,7 +3924,7 @@ Nature: Hasty
 - Extreme Speed
 
 === TRAINER_STADIUM_ANABEL ===
-Name: ANABEL
+Name: Anabel
 Class: Salon Maiden
 Pic: Salon Maiden Anabel
 Gender: Female
@@ -3999,7 +3999,7 @@ Nature: Modest
 - Draco Meteor
 
 === TRAINER_STADIUM_TUCKER ===
-Name: TUCKER
+Name: Tucker
 Class: Dome Ace
 Pic: Dome Ace Tucker
 Gender: Male
@@ -4074,7 +4074,7 @@ Nature: Modest
 - Rest
 
 === TRAINER_STADIUM_SPENSER ===
-Name: SPENSER
+Name: Spenser
 Class: Palace Maven
 Pic: Palace Maven Spenser
 Gender: Male
@@ -4149,7 +4149,7 @@ Nature: Hasty
 - Calm Mind
 
 === TRAINER_STADIUM_GRETA ===
-Name: GRETA
+Name: Greta
 Class: Arena Tycoon
 Pic: Arena Tycoon Greta
 Gender: Female
@@ -4224,7 +4224,7 @@ Nature: Jolly
 - Mach Punch
 
 === TRAINER_STADIUM_NOLAND ===
-Name: NOLAND
+Name: Noland
 Class: Factory Head
 Pic: Factory Head Noland
 Gender: Male
@@ -4299,7 +4299,7 @@ Nature: Brave
 - Meteor Mash
 
 === TRAINER_STADIUM_LUCY ===
-Name: LUCY
+Name: Lucy
 Class: Pike Queen
 Pic: Pike Queen Lucy
 Gender: Female
@@ -4374,7 +4374,7 @@ Nature: Bold
 - Haze
 
 === TRAINER_STADIUM_BRANDON ===
-Name: BRANDON
+Name: Brandon
 Class: Pyramid King
 Pic: Pyramid King Brandon
 Gender: Male
@@ -4656,7 +4656,7 @@ Ability: Protean
 - Aura Sphere
 
 === TRAINER_STADIUM_WARIO ===
-Name: WARIO
+Name: Wario
 Class: Guest Star
 Pic: Guest Wario
 Gender: Male
@@ -4731,7 +4731,7 @@ Nature: Adamant
 - Bullet Punch
 
 === TRAINER_STADIUM_YOSHI ===
-Name: YOSHI
+Name: Yoshi
 Class: Guest Star
 Pic: Guest Yoshi
 Gender: Male
@@ -4806,7 +4806,7 @@ Nature: Brave
 - Ice Punch
 
 === TRAINER_STADIUM_GOLBAT ===
-Name: GOLBAT
+Name: Golbat
 Class: Guest Star
 Pic: Guest Golbat
 Gender: Male
@@ -4881,7 +4881,7 @@ Nature: Impish
 - Confuse Ray
 
 === TRAINER_STADIUM_GRIMER ===
-Name: GRIMER
+Name: Grimer
 Class: Guest Star
 Pic: Guest Grimer
 Gender: Male
@@ -4956,7 +4956,7 @@ Nature: Adamant
 - Minimize
 
 === TRAINER_STADIUM_BOO ===
-Name: BOO
+Name: Boo
 Class: Commander
 Pic: Guest Boo
 Gender: Male
@@ -5031,7 +5031,7 @@ Nature: Jolly
 - Sucker Punch
 
 === TRAINER_STADIUM_MEW ===
-Name: MEW
+Name: Mew
 Class: Guest Star
 Pic: Guest Mew
 Gender: Male
@@ -5103,7 +5103,7 @@ Nature: Timid
 - Soft-Boiled
 
 === TRAINER_STADIUM_SHY_GUY_RED ===
-Name: SHY GUY
+Name: Shy Guy
 Class: Guest Star
 Pic: Guest Shy Guy Red
 Gender: Male
@@ -5178,7 +5178,7 @@ Nature: Jolly
 - Knock Off
 
 === TRAINER_STADIUM_SHY_GUY_GREEN ===
-Name: SHYER GUY
+Name: Shyer Guy
 Class: Guest Star
 Pic: Guest Shy Guy Green
 Gender: Male
@@ -5253,7 +5253,7 @@ Nature: Jolly
 - Swords Dance
 
 === TRAINER_STADIUM_SHY_GUY_PINK ===
-Name: FLY GUY
+Name: Fly Guy
 Class: Guest Star
 Pic: Guest Shy Guy Pink
 Gender: Male
@@ -5328,7 +5328,7 @@ Nature: Jolly
 - Spiky Shield
 
 === TRAINER_STADIUM_SHY_GUY_BLACK ===
-Name: SHADY GUY
+Name: Shady Guy
 Class: Guest Star
 Pic: Guest Shy Guy Black
 Gender: Male
@@ -5403,7 +5403,7 @@ Nature: Adamant
 - Power Whip
 
 === TRAINER_STADIUM_BURGLAR ===
-Name: SIMON
+Name: Simon
 Class: Burglar
 Pic: Guest Burglar
 Gender: Male
@@ -5478,7 +5478,7 @@ Nature: Timid
 - Burning Jealousy
 
 === TRAINER_STADIUM_DITTO ===
-Name: DITTO
+Name: Ditto
 Class: Youngster
 Pic: Guest Ditto
 Gender: Male
@@ -5555,7 +5555,7 @@ Nature: Careful
 /* Project Grounded: Kubfu-dojo op Route 112 (Tower of Darkness / Tower of Waters, meester Mustard) */
 
 === TRAINER_STADIUM_DONALD ===
-Name: DONALD
+Name: Donald
 Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
@@ -5612,7 +5612,7 @@ Nature: Jolly
 - Transform
 
 === TRAINER_STADIUM_IVAN ===
-Name: IVAN
+Name: Ivan
 Class: Fisherman
 Pic: Fisherman
 Gender: Male
@@ -5688,7 +5688,7 @@ Shiny: Yes
 - Ice Fang
 
 === TRAINER_STADIUM_JOHNSON ===
-Name: JOHNSON
+Name: Johnson
 Class: Youngster
 Pic: Youngster
 Gender: Male
@@ -5745,7 +5745,7 @@ Nature: Naive
 - Metronome
 
 === TRAINER_STADIUM_LYLE ===
-Name: LYLE
+Name: Lyle
 Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
@@ -5890,7 +5890,7 @@ Nature: Timid
 - Giga Drain
 
 === TRAINER_GRIMSBY ===
-Name: GRIMSBY
+Name: Grimsby
 Class: Sailor
 Pic: Sailor
 Gender: Male
@@ -5944,7 +5944,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Earthquake
 
 === TRAINER_WICK ===
-Name: WICK
+Name: Wick
 Class: Expert
 Pic: Expert M
 Gender: Male
@@ -6000,7 +6000,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 /* --- Hoopa-quest (Mirage Bazaar): Salim, handelaar en eigenaar van de Prison Bottle --- */
 
 === TRAINER_SALIM ===
-Name: SALIM
+Name: Salim
 Class: Collector
 Pic: Collector
 Gender: Male
@@ -6073,7 +6073,7 @@ Nature: Modest
 /* --- kaart_vulling_4 (gegenereerd door tools/grounded/maptools/kaart_vulling_4.py) --- */
 
 === TRAINER_DRACONID_ELDER ===
-Name: SELENE
+Name: Selene
 Class: Expert
 Pic: Expert F
 Gender: Female
@@ -6130,7 +6130,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Nasty Plot
 
 === TRAINER_VR_REGINALD ===
-Name: REGINALD
+Name: Reginald
 Class: Expert
 Pic: Expert M
 Gender: Male
@@ -6195,7 +6195,7 @@ Ability: Truant
 - Slack Off
 
 === TRAINER_SLAB_HELIA ===
-Name: HELIA
+Name: Helia
 Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
@@ -6241,7 +6241,7 @@ Ability: Flash Fire
 - Will-O-Wisp
 
 === TRAINER_TALLOW ===
-Name: TALLOW
+Name: Tallow
 Class: Sage
 Pic: Psychic M
 Gender: Male
@@ -6295,7 +6295,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 /* --- tao_island (tools/grounded/maptools/tao_island.py) --- */
 
 === TRAINER_LAVIS ===
-Name: LAVIS
+Name: Lavis
 Class: Expert
 Pic: Expert M
 Gender: Male
@@ -6337,7 +6337,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Hydro Pump
 
 === TRAINER_BRENDAN_ROUTE_136_TREECKO ===
-Name: BRENDAN
+Name: Brendan
 Class: Rival
 Pic: Brendan
 Gender: Male
@@ -6413,7 +6413,7 @@ Nature: Adamant
 - Protect
 
 === TRAINER_MAY_ROUTE_136_TORCHIC ===
-Name: MAY
+Name: May
 Class: Rival
 Pic: May
 Gender: Female

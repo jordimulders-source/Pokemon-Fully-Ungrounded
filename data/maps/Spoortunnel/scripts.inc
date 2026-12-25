@@ -9,7 +9,7 @@ Spoortunnel_EventScript_Emilio::
 
 Spoortunnel_Text_EmilioIntro:
 	.string "Mind the gap! Mind the rails! Mind\n"
-	.string "my POKéMON!$"
+	.string "my Pokémon!$"
 
 Spoortunnel_Text_EmilioDefeat:
 	.string "I should have minded yours.$"

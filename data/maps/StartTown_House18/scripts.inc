@@ -8,6 +8,6 @@ StartTown_House18_EventScript_Npc::
 
 StartTown_House18_Text_Npc:
 	.string "I camped on the high plain. In the\n"
-	.string "morning a KISKIDDO was sitting on\l"
+	.string "morning a Kiskiddo was sitting on\l"
 	.string "my face. Best alarm I ever had.$"
 

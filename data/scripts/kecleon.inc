@@ -116,9 +116,9 @@ Kecleon_Text_SomethingUnseeable:
 
 Kecleon_Text_WantToUseDevonScope:
 	.string "Something invisible is in the way.\p"
-	.string "Use the DEVON SCOPE?$"
+	.string "Use the Devon Scope?$"
 
 Kecleon_Text_UseDevonScopeMonAttacked:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became visible!\p"
+	.string "{PLAYER} used the Devon Scope.\p"
+	.string "An invisible Pokémon became visible!\p"
 	.string "It did not like that! It attacked!$"

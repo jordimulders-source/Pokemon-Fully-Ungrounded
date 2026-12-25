@@ -41,7 +41,7 @@ Haven_Text_Npc1:
 
 Haven_Text_Npc2:
 	.string "We used to have fish here. Then\n"
-	.string "the POKéMON told the fish.$"
+	.string "the Pokémon told the fish.$"
 
 Haven_Text_Npc3:
 	.string "I wave at every boat. One waved\n"
@@ -57,13 +57,13 @@ Haven_Text_Npc5:
 	.string "somebody you know.$"
 
 Haven_Text_Npc6:
-	.string "WAILMER: Waaail.$"
+	.string "Wailmer: Waaail.$"
 
 Haven_Text_Sign1:
-	.string "HAVEN\n"
-	.string "West: PSYCHIC TEMPEL$"
+	.string "Haven\n"
+	.string "West: Psychic Tempel$"
 
 Haven_Text_Sign2:
-	.string "HAVEN\n"
-	.string "South: NEVELWOUD$"
+	.string "Haven\n"
+	.string "South: Nevelwoud$"
 

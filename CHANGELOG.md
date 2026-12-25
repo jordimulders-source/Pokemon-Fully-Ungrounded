@@ -9301,3 +9301,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2090] - Kaseko: theorie en vier ritmeproefjes
 - Voor het stadsthema van Switi Moksi City: bronnen over kaseko verzameld en vier ritmeclips zonder melodie (`docs/concept/muziek/kaseko/`, `tools/grounded/kaseko_ritme.py`). Niet in de ROM.
+
+### [v.0.0.2091] - Bleb Florp v7: bas een tikje minder Doom, intro korter
+- Bas A gekozen ("al erg goed"), B afgevallen ("gek doen"). Kleine draai: stand 1 = geen tweede tik op de lage grondtoon (in de ROM), stand 2 = ook niet terugspringen midden in de maat. Clips van alleen dat stuk: `fu_vs_bleb_v7_bas_stand1.mp3` en `stand2`.
+- Intro van 11,2 naar 7,0 seconden; de kreet valt nu op 5,6 seconde, samen met de landing, zodat hij het teken kan zijn om naar het gevecht over te gaan (`fu_vs_bleb_v7_intro.mp3`).

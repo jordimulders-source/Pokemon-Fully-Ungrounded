@@ -14,6 +14,9 @@ wisselen van instrument is niet genoeg en `melodie_check.py` toetst dit niet.** 
 tegelijk die bijna even sterk zijn, een bas met een eigen riff en delen zonder leidende melodie. Lees
 `docs/concept/muziek/LAGEN_STUDIE.md` en meet met `lagen_studie.py --tweede` vóór je iets nieuws schrijft.
 
+**Rijker geluid (Jordi, 25 dec):** "Ik houd ervan als een sound rijker is, dus een bas die niet per se hetzelfde doet als een gitaar bijvoorbeeld." Twee instrumenten op dezelfde lijn (zoals hoorn + strijkers
+unisono in het voorbeeld hieronder) tellen als één laag; zet er andere lijnen naast, met eigen ritme, ook in de bas. Controle: `python3.11 tools/grounded/dominant_check.py <song>`.
+
 **Variatie tussen nummers (Jordi, 22 dec):** met één dragende melodie "zijn zeker goede nummers [...] te bouwen", maar voor een
 hele originele OST "is variatie daarin belangrijk". Kijk vóór elk nieuw nummer in `docs/concept/MUZIEK.md` hoe de vorige nummers
 zijn opgebouwd en kies een andere opbouw.

@@ -25,12 +25,51 @@ in willekeurige paren heeft het storende nummer in 70% minder pauzes, in 75% mee
 
 **Klopt niet of is niet te meten:**
 - Genesect heeft genoeg pauzes en valt dus buiten de meting; bij Lugia zijn het er weinig.
-- "Weinig begeleiding" is niet terug te zien: volume maal aanslag zegt niets over hoe hard een sample klinkt. Daarvoor zijn losse opnames per instrument nodig.
+- "Weinig begeleiding" was uit de noten niet te zien; op het geluid zelf wel, zie hieronder.
 - Lang doorspelen is op zichzelf niet fout: Realm Trio P ("perfect") en veel Emerald-nummers doen het ook. Emerald gebruikt wel minder kleine stapjes (63% tegen 70-82%).
 - **Sturing:** bij de 14 Ungrounded-nummers gaan meer versies samen met meer pauzes (rangcorrelatie 0,59), maar dat hangt op Genesect: v3 is daar weer vanaf v1 gebouwd, en telt hij als v1, dan blijft er 0,28 over (kan toeval zijn). In Fully Ungrounded
   werden de stapjes groter van eerste poging naar goedgekeurd bij Trainer, Mamallpa en Realm Trio; bij Gang wisselend. Het past dus bij wat Jordi zegt, maar bewijst het niet.
 
 Meten: `zin_check.py <song>` toont nu ook de pauzes en het langste stuk van de leider.
+
+## Klopt het? Gemeten op het geluid zelf (25 dec)
+Jordi: "het is gewoon 1 instrument die heel dominant heel veel wil doen, waardoor er een chiptune effect ontstaat denk ik, maar dat heb je nog steeds niet kunnen bewijzen of dit wel of niet klopt".
+Daarom speelt `tools/grounded/dominant_check.py` elk nummer na met de echte samples, volumes en uitklinktijden, elke partij los (tegen tien echte opnames gecontroleerd: klankbalans meestal binnen 1-2 dB).
+**Dominant en druk** = één geluid is minstens 3 dB harder dan alle andere melodische partijen samen, én speelt minstens 2 noten per seconde.
+
+| Groep | deel van de tijd dominant en druk |
+|---|---|
+| klachten van Jordi in Fully Ungrounded (22) | 56% |
+| storend in Ungrounded (6) | 38% |
+| goedgekeurd in Fully Ungrounded (12) | 38% |
+| Emerald/FireRed (39) | 30% |
+
+- **Klachten tegen goedgekeurd of "werkt wel":** in 68% van de paren is de klacht dominanter (50% = geen verschil), p = 0,045. Zwak, maar in Fully Ungrounded en Ungrounded dezelfde kant op.
+- **Zelfde nummer, afgekeurd tegen goedgekeurd: 16 van de 19 afgekeurde versies zijn dominanter.** Trainer 6 van 6 (29-87% -> 20%), Realm Trio 7 van 8 (12-100% -> 37%), Mamallpa v3 54% -> v4 24%, Bleb 6 100% -> 55-62%,
+  Gang 1 van 2, bossa 0 van 1.
+- **"1 instrument" is vaak een blok:** in Zygarde spelen trompet, hoorn en blokgolf dezelfde lijn, in Tornadus trompet en strijkers. Los geteld is er geen verschil met goede nummers; als één geluid geteld wel.
+  Daarom hielp verdubbelen nooit.
+- **Klopt niet bij:** Landorus (3%), Ho-Oh (18%), Trio K (13%), Gang op dembow v1 (9%), bossa v1 (0%): daar is iets anders aan de hand. Andersom zijn Altiplano (76%) en Keccles (63%) heel dominant en toch goed.
+- **Eerlijk over de methode:** dit is de derde telwijze (eerst per instrument: geen verschil; daarna gelijk ritme samen; daarna ook verdeelde lijnen samen). De p-waarde is dus te gunstig. Alle uitkomsten zijn hier vermeld.
+- **Het chiptune-effect zelf is nog niet bewezen:** dat hoort een meting niet. Daarvoor ligt `blindtest/` klaar.
+
+## Het grote punt volgens Jordi: het klinkt kaal (25 dec)
+Over de uitleg dat trompet, hoorn en blokgolf in Zygarde dezelfde lijn spelen: "**Dit is het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet
+per se hetzelfde doet als een gitaar bijvoorbeeld. Ik luister bijv ook niet vaak naar akoestische muziek**".
+
+Nagemeten per 4 seconden (partijen binnen 12 dB van de sterkste; zelfde ritme = één lijn):
+
+| | hoorbare partijen | verschillende lijnen | partijen per lijn | bas met eigen ritme | bas hoorbaar |
+|---|---|---|---|---|---|
+| klachten Fully Ungrounded (22) | 4,3 | 3,0 | 1,6 | 41% | 64% |
+| goedgekeurd Fully Ungrounded (12) | 4,2 | 3,0 | 1,6 | 41% | 69% |
+| Emerald/FireRed (39) | **5,5** | **3,6** | 1,7 | 49% | **89%** |
+
+- **Kaal klopt:** onze nummers hebben minder hoorbare partijen en minder verschillende lijnen dan Emerald, en de bas valt vaker weg. Dat geldt ook voor de goedgekeurde.
+- **De bas klopt ook, binnen hetzelfde nummer:** bij 16 van de 19 afgekeurde versies had de bas minder een eigen ritme dan in de goedgekeurde versie (Trainer 28-66% -> 72%, Mamallpa v3 21% -> v4 46%). Tussen
+  verschillende nummers is er geen verschil. Er zijn zes kenmerken bekeken, dus dit kan deels toeval zijn.
+- **Verdubbelen op zich is niet fout (correctie):** Emerald verdubbelt evenveel (1,7 partijen per lijn). Het verschil is dat daar meer ándere lijnen naast staan. Bij Zygarde zelf zijn het 3,8 lijnen, evenveel als
+  Emerald gemiddeld: dat nummer is dus niet kaal in aantal lijnen, wel is één lijn er 44% van de tijd de baas.
 
 ## Conclusie (bijgewerkt nadat Jordi vroeg om de eigen, goedgekeurde nummers uit Ungrounded mee te nemen)
 1. **Er is een vaste gewoonte:** een melodie gaat vanaf de grondtoon in stapjes omhoog en meteen terug. Die vorm zit in klachten én in goedgekeurde nummers, ook in Ungrounded

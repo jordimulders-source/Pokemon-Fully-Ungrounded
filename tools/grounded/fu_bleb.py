@@ -143,7 +143,7 @@ def lang_drums(a, d, roffel):
         x[1] = min(x[1], y[0])
 
 
-def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
+def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
     """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
     a = Kwart(naam, 172, SPOREN)
     a.strict = True
@@ -319,7 +319,7 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
         for b in range(2):
             a.q('bas', b, 0, 12, D - 12, 114); drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)], KICK)
         knal(0)
-        kp = 0                                                     # plaats van de kreet in maat 4
+        L, kb, kp = 5, 4, 0                                            # plaats van de kreet in maat 4
         if slot in ('thuis', 'eigen') or isinstance(slot, int):                             # v11 (Jordi: in de originele intro "gaat die dan allerlei kanten op
             stop = slot if isinstance(slot, int) else 41           # v12 (Jordi: "net te vroeg", "op diverse momente stoppen"): 42-47
             for i in range(32, stop):                                # terwijl ik denk dat die daar zou kunnen stoppen", tussen 4 en 5 s):
@@ -330,13 +330,15 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
             drums(a, 'kick', 2, [(0, 114), (6, 88), (12, 96)], KICK); drums(a, 'tom', 2, [(3, 70), (9, 82)], TOML)
             a.q('bas', 2, 0, 16, D - 12, 114)
             hb, hp, hl = 3, 2, 10
-            if stop > 41:
-                w = (stop - 32) * 2                                # plaats van de stop in zestienden vanaf maat 2
-                a.q('bas', 3, 0, w - 16, D - 12, 114)
-                drums(a, 'kick', 3, [x for x in ((0, 114), (6, 88), (12, 96)) if x[0] < w - 17], KICK)
-                drums(a, 'tom', 3, [x for x in ((3, 70), (9, 82)) if x[0] < w - 17], TOML)
-                kp = min(w + 12, 40) - 32                          # kreet een maat na de stop, riff blijft op 7,0 s
-                hb, hp, hl = 3, w - 16, 32 + kp - w - 2
+            if stop > 41:                                          # posities in zestienden vanaf maat 2, zoals in de lange intro
+                w = (stop - 32) * 2
+                for m in range(16, w, 16):
+                    a.q('bas', 2, m, min(16, w - m), D - 12, 114)
+                    drums(a, 'kick', 2, [(m + p, v) for p, v in ((0, 114), (6, 88), (12, 96)) if m + p < w - 1], KICK)
+                    drums(a, 'tom', 2, [(m + p, v) for p, v in ((3, 70), (9, 82)) + (((14, 92),) if m > 16 else ()) if m + p < w - 1], TOML)
+                kr = w + 12 if stop != 47 else 40                  # kreet na het uitsterven; de riff op de eerste halve maat daarna
+                L = 2 + -(-(kr + 7) // 8) * .5
+                kb, kp, hb, hp, hl = 2, kr, 2, w, kr - w - 2
         else:                                                      # v10: zijn laatste vier noten uitlopend (A) of in tempo (B)
             tempo = slot == 'tempo'
             drums(a, 'tom', 1, [(11, 78), (14, 90)], TOML)
@@ -354,13 +356,13 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
             eind = [('git', val[stop] + 12 * (val[stop] < 10)), ('bas', -12)] + ([('haak', 12 + val[stop])] if stop % 3 == 2 else [])
         for part, sh in eind:
             a.q(part, hb, hp, hl, D + sh, 114)
-            van, duur = (hp, hl) if hb == 3 else (0, 12)           # uitsterven in plaats van dichtknijpen
+            van, duur = (hp + 16 * (hb - 3), hl) if hl < 12 else (0, 12)         # uitsterven in plaats van dichtknijpen
             for k in range(duur):
                 a.cc(part, a.t(3, 0) + (a.t(3, 1) - a.t(3, 0)) * (van + k), 7, round(VOL[part] * (1 - k / duur) ** .7) if k else VOL[part])
-            a.cc(part, a.t(4, 14), 7, VOL[part])
+            a.cc(part, a.t(L, 0) - (a.t(3, 1) - a.t(3, 0)) * 2, 7, VOL[part])
         a.n('kick', hb, hp, .75, KICK, 118); knal(hb, hp, 100)
-        a.n('kreet', 4, kp, 7, 60, 127); a.n('kreet2', 4, kp, 7, 56, 127)
-        drums(a, 'snare', 4, [(13, 90), (14, 104), (15, 120)], SNARE)
+        a.n('kreet', kb, kp, 7, 60, 127); a.n('kreet2', kb, kp, 7, 56, 127)
+        drums(a, 'snare', L - 1, [(13, 90), (14, 104), (15, 120)], SNARE)
     else:
         knal(0)
         val = [thuis(24 - g + k) for g in range(32) for k in (0, 7, 5)]
@@ -383,6 +385,9 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
         a.n('kreet', 7, 4, 7, 60, 127); a.n('kreet2', 7, 4, 7, 56, 127)              # twee stemmen, een grote terts uit elkaar
         drums(a, 'snare', 7, [(13, 90), (14, 104), (15, 120)], SNARE)
 
+    schuif = L - 5 if kort else 0                                  # langere korte intro: het hele nummer erna schuift als een blok op
+    bak = lambda: [d for d in (a.parts, a.ccs, a.extra, a.kw)]
+    voor = [{p: len(v) for p, v in d.items()} for d in bak()]
     L = 5 if kort else 8
     # ---- A: de riff alleen met bas en kick, na vier maten de hele beat
     for k in range(2):
@@ -568,11 +573,19 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=44):
     print('  tijden:', ' '.join('%s %d:%04.1f' % ((n,) + divmod(b * m, 60)) for n, b in zip(
         'intro riff gaten lijn lijn2 leeg opbouw top1 afbreken dun dronen unisono landing slot einde'.split(),
         (0, L, B, C, C2, E, F, T, H, I, J, K, M, N, END))))
+    if schuif:
+        dt = a.t(schuif, 0)
+        for d, n0 in zip(bak(), voor):
+            for p, v in d.items():
+                for i in range(n0.get(p, 0), len(v)):
+                    e = v[i]
+                    v[i] = [e[0] + dt, e[1] + dt, *e[2:]] if d is a.parts else (e[0] + dt, *e[1:])
+        L, END = L + schuif, END + schuif
     a.build(L, END, VOLGORDE)
 
 
 SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
-SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 48)})   # intro stopt bij noot n
+SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})   # intro stopt bij noot n
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

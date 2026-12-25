@@ -9351,3 +9351,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "1 instrument die heel dominant heel veel wil doen, waardoor er een chiptune effect ontstaat denk ik", nog niet bewezen. Nieuw: `tools/grounded/dominant_check.py` speelt nummers na zoals de GBA en meet hoe hard elk geluid echt klinkt.
 - Uitkomst: 16 van de 19 afgekeurde versies zijn dominanter dan de goedgekeurde versie van hetzelfde nummer; over alle nummers samen is het verschil zwak en er zijn uitzonderingen (`docs/concept/muziek/MELODIE_PATROON.md`).
 - Blindtest van acht clips (Zygarde en Realm Trio C) in `docs/concept/muziek/blindtest/`, wacht op Jordi. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2104] - Bleb Florp: intro met stop op 5,41 s, plus zes latere stops
+- Jordi: "behoud 5,41 en probeer nog een paar noten later". Stop op 5,41 s staat nu in de ROM (`fu_bleb.py lang`).
+- Nieuw: stops op 5,58 / 5,76 / 5,93 / 6,10 / 6,28 / 6,45 s (`fu_bleb.py s48` t/m `s53`, `docs/concept/muziek/previews/fu_vs_bleb_v12_07` t/m `12`). Kreet 1,05 s na de stop; de riff schuift mee naar 7,7 s (eerste drie) of 8,4 s (laatste drie). De rest van het nummer is noot voor noot gelijk.

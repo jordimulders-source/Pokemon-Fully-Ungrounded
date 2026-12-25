@@ -9109,3 +9109,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Klunp kan als bondgenoot meevechten; hij laat zijn bal vallen of gooit hem achterstevoren, om en om per gevecht.
 - Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
 - Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.
+
+### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
+- Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.

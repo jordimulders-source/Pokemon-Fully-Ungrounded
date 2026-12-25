@@ -36,7 +36,8 @@ Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Vo
   - ritme in het tussenspel: aanslagen op 0, 30 en 70% van de tel, dus tussen zestienden (0/25/75) en triolen (0/33/67) in;
   - vorm: 0:00 zachte intro, 0:32 lied, 2:25 tussenspel (iets zachter, introlus), 2:55 lied tot het eind; bijna geen climax.
 - **Nog onbekend:** welk instrument wat speelt en de tweede stem (niet uit de meting te halen).
-- **Zes genres als kort stukje (25 dec, wacht op Jordi):** `kjarkas/README.md`.
+- **Zes genres als kort stukje (25 dec):** `kjarkas/README.md`.
+- **Taquirari (Jordi, 25 dec): "geinig voor een kleine village of route, lekker vrolijk en upbeat"**; plek open.
 - **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
 
 ## Leitmotif: het thema van Mamallpa (besloten)

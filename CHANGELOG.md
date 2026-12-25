@@ -9125,3 +9125,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2045] - Los Kjarkas: wat de zes genres kenmerkt
 - Korte uitleg per genre in `docs/concept/muziek/kjarkas/README.md`.
+
+### [v.0.0.2046] - Los Kjarkas: taquirari voor een klein dorp of route
+- Feedback van Jordi op de genrestukjes vastgelegd (`docs/concept/muziek/kjarkas/README.md`). Plek nog open.

@@ -20,3 +20,7 @@ Eigen melodieën, eigen instrumentenset (`tools/grounded/kjarkas_genres.py`), di
 - **Tinku:** even zware klap op elke tel, geslagen charango, kort herhaald motief; komt van een ritueel gevecht in Potosí.
 - **Taquirari:** majeur, accenten naast de tel, zwierig; uit het warme laagland (Santa Cruz, Beni).
 - **Cueca:** telt tegelijk in tweeën en drieën (6/8 tegen 3/4); paardans met zakdoeken en een vaste vorm.
+
+## Feedback Jordi (25 dec)
+- **Tinku:** "tinku lijkt een beetje op realm trio intro". Klopt: zelfde charangoritme en trom met rand. Voorstel Claude: laten afvallen.
+- **Taquirari:** "die taquirari ritme klinkt geinig voor een kleine village of route, lekker vrolijk en upbeat". Plek nog open.

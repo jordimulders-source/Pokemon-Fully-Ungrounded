@@ -1,4 +1,4 @@
-# Dadaïstisch team (naam open)
+# Bleb Florp (dadaïstisch team; werknaam, Jordi, 25 dec: "doe voor nu maar Bleb Florp")
 Verhaal, gedrag en muziek: `../../VERHAAL.md` → Tegenstanders, `../../MUZIEK.md`.
 
 ## Besluiten van Jordi (24 dec, letterlijk)

@@ -1,11 +1,11 @@
 """Bewegende schets van de ringen op de muziek (niet voor de ROM). Alles volgt uit de tijd t.
-python3 schets.py <1|2> uit.mp4 [slunk|floyl|ooump]   1 = scheve ringen die vloeiend draaien, 2 = de vorm verandert en draait"""
+python3 schets.py <1|2> uit.mp4 [slunk|floyl|ooump|klunp]   1 = scheve ringen die vloeiend draaien, 2 = de vorm verandert en draait"""
 import sys, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 V, UIT = int(sys.argv[1]), sys.argv[2]
 MP3 = 'docs/concept/muziek/previews/fu_vs_bleb_v15_4_slotnoot_1.05s.mp3'
 FLORP = sys.argv[3] if len(sys.argv) > 3 else 'slunk'
-ROZE, BLAUW = map(np.array, dict(slunk=((248,152,176),(64,112,184)), floyl=((40,40,40),(240,240,240)), ooump=((248,216,80),(208,40,48)))[FLORP])   # hoofdkleur, neuskleur
+ROZE, BLAUW = map(np.array, dict(slunk=((248,152,176),(64,112,184)), floyl=((40,40,40),(240,240,240)), ooump=((248,216,80),(208,40,48)), klunp=((248,248,248),(24,24,24)))[FLORP])   # hoofdkleur, neuskleur
 KAART = np.array((112,168,112))
 HOOFD = Image.open(f'docs/concept/intros/bleb_florp/hoofden/r3/{FLORP}_64.png'); HOOFD = HOOFD.crop(HOOFD.getbbox())
 KICK = [i * 60 / 172 for i in range(8)]
@@ -50,9 +50,22 @@ def ringen1(t):
         f = th + n * .55
         im[np.hypot(X - A * krimp * np.cos(f), Y - A * krimp * np.sin(f)) < R] = BLAUW if n % 2 else ROZE
     return im
+def driehoek(t):
+    """Slot van schets 2 bij Klunp: de piramide draait rechtop, sluit zich tot precies de omtrek van zijn hoofd (2x) en blijft hangen tot de BLEH."""
+    q = np.clip((t - SLOT) / .95, 0, 1); g = glad(q)
+    th = sum(np.pi * uit((t - a) / .5) for a in WISSEL) + 7 * np.pi / 6 * uit(q)      # eindigt met de punt omhoog
+    y0 = 18 * g; f = th
+    x, y = X * np.cos(f) + (Y - y0) * np.sin(f), (Y - y0) * np.cos(f) - X * np.sin(f)
+    d = straal(x, y, 3, .8 + .2 * g)
+    front = 88 + 300 * (1 - g) ** 1.5
+    n = np.ceil(d / (S * (1 - .15 * g)) + 5 * max(t - SLOT, 0) * g)    # de ringen blijven naar binnen lopen, ook als hij hangt
+    im = np.empty((H, B, 3)); im[:] = ROZE; im[n % 2 == 1] = BLAUW
+    im[d > front - 9] = ROZE; im[d > front] = BLAUW
+    return im
 def beeld(t):
     im = np.empty((H, B, 3)); im[:] = KAART if t < KICK[-1] + .2 else ROZE
     if V == 1: im = ringen1(t)
+    elif FLORP == 'klunp' and SLOT <= t < BLEH: im = driehoek(t)
     elif t >= STIL: im[:] = ROZE
     else:
         dicht = 1 - (1 - np.clip((t - SLOT) / (STIL - SLOT), 0, 1)) ** 1.3    # de laatste piramide krimpt de hele slotnoot lang
@@ -91,7 +104,7 @@ def beeld(t):
 pr = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x480','-r','60','-i','-','-i',MP3,
     '-t','8.6','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',UIT], stdin=subprocess.PIPE)
 vel = Image.new('RGB', (720 * 4 // 2, 480 * 4 // 2))
-toon = [.2, 1.1, 2.4, 2.55, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.56, 5.65, 5.9, 6.3, 7.3]
+toon = [.2, 1.1, 2.4, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.62, 5.8, 6.1, 6.5, 7.0, 7.3] if FLORP == 'klunp' else [.2, 1.1, 2.4, 2.55, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.56, 5.65, 5.9, 6.3, 7.3]
 for i in range(int(8.6 * 60)):
     b = beeld(i / 60); pr.stdin.write(b.tobytes())
     for j, q in enumerate(toon):

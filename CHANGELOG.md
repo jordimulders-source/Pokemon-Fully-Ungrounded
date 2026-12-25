@@ -9422,3 +9422,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2122] - Bleb Florp: muziek van de grunts definitief
 - Jordi over de clips van het hoge deuntje: "7, maak het nummer definitief complet". Van 0:30 tot 0:52 nu langere flarden met rust ertussen in plaats van een doorlopende lijn, met de bestaande gitaarklank. In de ROM (song 619, `fu_bleb.py lang`) en daarmee ook in de jukebox.
 - Hele nummer opnieuw opgenomen: `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`. De geplukte gitaar (`fu_dada_pluk_*`, programma 98-99) is afgevallen en er weer uit.
+
+### [v.0.0.2123] - Bleb Florp: schets 1 voor de leden, schets 2 voor Klunp
+- Verdeling van Jordi: scheve ringen (schets 1) bij Slunk, Floyl en Ooump in hun eigen kleuren; de vormen (schets 2) bij Klunp, eindigend in zijn driehoek die langer blijft hangen. Schetsen in `docs/concept/intros/bleb_florp/schets/`; niets in de ROM gewijzigd.

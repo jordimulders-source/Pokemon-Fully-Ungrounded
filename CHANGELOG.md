@@ -9205,3 +9205,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2066] - Bleb Florp: gitaarproefjes ronde 3, zonder pauzes
 - Jordi over ronde 2: "er zitten telkens pauzes tussen de tonen en dat is bij angine de poitrine echt nooit". Zes nieuwe clips waarin elke toon doorloopt tot de volgende (`docs/concept/muziek/gitaarproef/16` t/m `21`), vijf daarvan met tonen die zonder nieuwe aanslag in elkaar glijden. Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2067] - Angine-studie: gaten over het hele nummer gemeten
+- Jordi had gelijk: in Mata Zyklek zitten de gaten alleen in het begin; ook Sherpa en grotendeels Sarniezz lopen door zodra de band speelt (`docs/concept/muziek/ANGINE_STUDIE.md`).

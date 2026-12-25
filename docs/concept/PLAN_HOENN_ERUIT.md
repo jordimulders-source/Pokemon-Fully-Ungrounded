@@ -3,7 +3,38 @@
 Opgesteld 22 okt, na het opruimen van de intro's. Doel: alleen het skelet blijft over, en na elke stap bouwt het
 (`make -j4 2>&1 | grep -i error` leeg) en start een nieuw spel.
 
-## Stand (23 okt): stap 7 gedaan, stap 8 wacht op Jordi
+## Stand (25 dec): stap 8 gedaan op `main`
+Jordi, 25 dec: "ever grande city? wat doet die in deze game", "alle hoenn dingen kunnen eruit toch?". Eén commit per
+systeem (`git log --grep "Hoenn eruit"`), overgenomen van de oude branch (v0.0.1015-1021) en aangepast aan de nieuwe
+schermen. Tekstlabels in `data/`: 5206 → 1899 (3307 weg, met Ungrounded-grappen; terug te vinden in git en in
+`projectgrounded`). ROM: `__rom_end` 0x09500730 (begin van de dag) → 0x093D1574, na het binnenhalen van nieuwe muziek
+en kaarten: ±12,2 MB vrij.
+
+**Weg:** Battle Frontier, Tents, Trainer Hill, BP-winkels, Apprentice; link, Union Room, Cable Club, link-minigames,
+Mystery Gift/e-Reader, Record Mixing (`src/link.c` is een stub zonder verbinding); Contests, Pokéblocks, Berry Blender,
+Lilycove Lady, Secret Bases, decoraties; Wally-tutorial, orb- en Rayquaza-scènes, loterij, fanclub, Mauville Man,
+Gabby & Ty-scripts, Walda, getij, drijvende markt en andere losse Hoenn-resten; debugmenu "Battle test"; Forces,
+Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken; volger-Pokémon; partnerteams Keccles/Wally/Joey; de
+Hoenn-ruilen; Match Call-contacten en -profielen uit Hoenn; PokéNieuws; landmarks; namen van 197 ongebruikte
+plaatsen (het nummer blijft, de naam is leeg); 264 wilde tabellen van kaarten die niet bestaan.
+
+**Bewust gebleven**
+- Alle graphics en tilesets (Jordi, 22 okt), ook die van de verdwenen schermen; ze kosten geen ROM zonder verwijzing.
+- Save-indeling (gelijk aan daarvoor, gemeten met `offsetof`), flags, vars, opcodes en trainernummers.
+- `trainers.party` niet aangeraakt: Gabby & Ty, Burglar en SickBlik dev hebben daar nog een team zonder script.
+- De kabelbaanrit (`src/cable_car.c`), met het oog op de kabelkar van La Caltura.
+- Generiek en nog zonder plek: daycare (labels `Route117_*`), move tutors, tv-programma's (de tv staat uit zolang
+  `FLAG_SYS_TV_START` niet gezet is), dexbeoordeling, roulette, apricornbomen, ruilen met NPC's, NPC-volgers.
+- FRLG-code en -scripts van upstream, en 17 algemene teksten (Cut, bessen, Surf) die door de QoL stil liggen.
+
+**Wacht op Jordi:** wat er op de verdieping van de Pokémon Centers komt (nu leeg); regiokaart (tekent nog Hoenn; alleen
+La Caltura heeft een naam); professor (Birch doet de intro en Match Call); tekst van Mom aan de telefoon (vader,
+Petalburg Gym); Condition en Ribbons in de PokéNav; tv-programma's; Key Items uit Hoenn; namen in de jukebox.
+
+**Hulpjes:** `tools/grounded/ongebruikte_teksten.py` (teksten zonder verwijzing) en `tools/grounded/dode_scripts.py`
+(scripts en teksten die vanaf geen kaart of C-code te bereiken zijn).
+
+## Stand (23 okt): stap 7 gedaan
 Uitgevoerd door de stap 7-agent, één commit per systeem (`git log --grep "Stap 7"`). De overgangslaag kromp van
 233 kaarten / 21 layouts / 23 heal locations / 76 local ids / 651 stubs naar **64 / 16 / 0 / 35 / 592**, en alles wat
 er nog in staat hoort bij stap 8 (zie de inventaris hieronder). ROM: vóór 18,55 MB vrij (`__rom_end` 0x08D71FE4), na
@@ -73,7 +104,7 @@ PC (menu, uitzetten). `audit.py`: 0 fouten in warps/kaarten/scripts/flags/wild/i
   `InitBirchState`, Lilycove-SS Tidal-menu (`script_menu.c`). Lijst: `specials.py`-aanpak (specials zonder scriptaanroep).
 - `TRAINER_SICKBLIK_DEV` en Gabby & Ty 2–6 staan nog in `trainers.party` voor scripts die slapen of weg zijn.
 
-## Stap 8: inventaris (wacht op Jordi)
+## Stap 8: inventaris (van vóór 25 dec; uitgevoerd)
 Code die alleen nog via de compat-header bouwt. Grootte = ROM van de objectbestanden (`.text`/`.rodata`/`.data`) uit
 `pokeemerald.map`; scripts, teksten en graphics in `event_scripts.o`/`graphics.o` komen er nog bij.
 

@@ -78,6 +78,8 @@ Stap 3, deel 1: Spacetime, Yoshi's Island en Ultra Space zijn eruit. Het bouwt (
   - ROM-ruimte: vóór 11,47 MB vrij (`__rom_end` 0x09488034), na 18,55 MB vrij (0x08D71FE4), dus 7,09 MB erbij
     (kreten −4,68 MB, `pokemon.o` −2,41 MB).
 
+- **Hoenn eruit, stap 8: afgerond (25 dec).** Zie `PLAN_HOENN_ERUIT.md` bovenaan. De overgangslaag heeft geen stubs en local ids meer; de laatste kaartnamen maakt mapjson zelf.
+
 ## Stap 4 (expansion 1.14.4 → 1.17.1): gemerged (merge-agent, 23 okt)
 Merge van tag `expansion/1.17.1` (bb1093a7c7) in onze lijn (b05a9f20c7); merge-commit bbd3bb217a met tussenstanden erna.
 Bouwt zonder fouten. In de emulator getest: nieuw spel, healen, Mart, wild gevecht (actiemenu, Move Info, L-info),

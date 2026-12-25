@@ -9202,3 +9202,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2065] - Bleb Florp: gitaarproefjes ronde 2
 - Zes clips met een middenrijke overdrive en losse lijnen in plaats van powerchords, waarvan twee met twee gitaren die in elkaar haken (`docs/concept/muziek/gitaarproef/10` t/m `15`). Melodie gelijk; niet in de ROM. Het hele nummer wacht op Jordi's keuze.
+
+### [v.0.0.2066] - Bleb Florp: gitaarproefjes ronde 3, zonder pauzes
+- Jordi over ronde 2: "er zitten telkens pauzes tussen de tonen en dat is bij angine de poitrine echt nooit". Zes nieuwe clips waarin elke toon doorloopt tot de volgende (`docs/concept/muziek/gitaarproef/16` t/m `21`), vijf daarvan met tonen die zonder nieuwe aanslag in elkaar glijden. Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2067] - Angine-studie: gaten over het hele nummer gemeten
+- Jordi had gelijk: in Mata Zyklek zitten de gaten alleen in het begin; ook Sherpa en grotendeels Sarniezz lopen door zodra de band speelt (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2068] - Bleb Florp: gitaarproefjes ronde 4 en 5
+- Drie clips met een gitaarsample met lus, zodat de toon blijft klinken zolang de noot duurt (idee van Jordi), en zeven met de eigen geluidskanalen van de GBA erbij (tips van Gemini, via Jordi): drone, ruis, detune, valse echo (`docs/concept/muziek/gitaarproef/22` t/m `31`). Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2069] - Bleb Florp: gitaarproefje afgesteld op Sarniezz
+- Clip 32 (`docs/concept/muziek/gitaarproef/`): geluste gitaar met de aanslag en het doorklinken van Sarniezz vanaf 0:30, het voorbeeld dat Jordi noemde. Niet in de ROM.
+
+### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
+- Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.

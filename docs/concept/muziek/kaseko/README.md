@@ -62,4 +62,11 @@ Handtrommels met ronde inzet, geen voettrom, bas en gitaar voorop, heel zacht aa
 | `12_restaurant.mp3` | 122 | minimaal: conga en maracas onder gitaar en bas |
 | `13_als_sabakoe.mp3` | 121 | dubbele maat: vraag, dan antwoord met accent op 14 |
 
+## Idee van Jordi: West-Afrikaanse gitaar (25 dec)
+Letterlijk: "ik herken ook vaak een gitaar die ik ook in west afrikaanse muziek tegenkom, die moet er sws in, weet je dan wat ik bedoel". Lezing van Claude (te bevestigen): de heldere, getokkelde highlife-gitaar. **De gitaar zelf moet er sowieso in.** Proefjes met eigen lijntjes, niet in de ROM:
+| Clip | Idee |
+|---|---|
+| `14_highlife_een_gitaar.mp3` | clip 13 met een getokkelde gitaar |
+| `15_highlife_twee_gitaren.mp3` | clip 9 met twee gitaren die in elkaar grijpen (hoog rechts, laag links) |
+
 Nog nodig: een saxofoonsample (niet in de repo).

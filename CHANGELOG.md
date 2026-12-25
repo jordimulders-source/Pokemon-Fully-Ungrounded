@@ -9083,3 +9083,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2034] - Dadaïstisch team heet voorlopig Bleb Florp
 - Werknaam van Jordi: "doe voor nu maar Bleb Florp". Alleen in de documenten, nog niets in de ROM.
+
+### [v.0.0.2035] - Bleb Florp: namen van de vier
+- Klunp (leider, piramide), Floyl (kubus), Slunk (bol) en Ooump (cilinder), bedacht door Jordi. Alleen in de documenten.

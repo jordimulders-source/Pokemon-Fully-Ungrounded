@@ -1,4 +1,12 @@
 # Bleb Florp (dadaïstisch team; werknaam, Jordi, 25 dec: "doe voor nu maar Bleb Florp")
+**Namen (Jordi, 25 dec: "roze blauw heet slunk, geel rood heet Ooump, vierkant heet Floyl en de leider Klunp, met een hele lichte verwijzing naar angine"):**
+| Naam | Hoofd | Bestanden |
+|---|---|---|
+| **Klunp** (leider) | piramide | `zwartwit` |
+| **Floyl** | kubus | `witzwart` |
+| **Slunk** | bol | `blauwroze` |
+| **Ooump** | cilinder | `roodgeel` |
+
 Verhaal, gedrag en muziek: `../../VERHAAL.md` → Tegenstanders, `../../MUZIEK.md`.
 
 ## Besluiten van Jordi (24 dec, letterlijk)

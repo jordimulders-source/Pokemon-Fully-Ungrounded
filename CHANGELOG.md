@@ -9092,3 +9092,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
 - Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+
+### [v.0.0.2038] - Soundtrack: iets geïnspireerd door Los Kjarkas
+- Wens van Jordi vastgelegd, met een voorstel voor de plek (La Caltura of Las Ruincas) in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.
+
+### [v.0.0.2039] - Muziekgesprek afgerond: lessen en geparkeerd idee
+- Lessen uit het namaken van nummers voor Ungrounded in `docs/lessen/MUZIEK.md`: noten niet inkorten (liever een bijpartij weg, Jordi), tempo op hele beelden, luister-mp3's op vast volume, metingen voorspellen het oordeel niet.
+- Geparkeerd idee voor het motief van Mamallpa onderaan `docs/concept/muziek/THEORIE.md`. Alleen documenten.
+
+### [v.0.0.2040] - Los Kjarkas: Wayayay als maatstaf
+- Favoriet van Jordi; lessen over ritme, melodie en maatwisseling staan in `docs/concept/muziek/OST_PLAN.md`. Nog niets gecomponeerd.
+
+### [v.0.0.2041] - Bleb Florp in de game
+- Trainerklasse BLEB FLORP met Klunp, Floyl, Slunk en Ooump: foto's, loopsprites en een team (lv 39-43) per persoon.
+- Klunp kan als bondgenoot meevechten; hij laat zijn bal vallen of gooit hem achterstevoren, om en om per gevecht.
+- Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
+- Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.
+
+### [v.0.0.2042] - Los Kjarkas: opname van Wayayay ontleed
+- Akkoorden, ritme, tempo en vorm gemeten (`docs/concept/muziek/OST_PLAN.md`). Alleen lessen; opname en blad staan niet in de repo. Nog niets gecomponeerd.
+
+### [v.0.0.2043] - Battle! Bleb Florp, eerste versie (gewone leden)
+- Nieuw gevechtsnummer in de stijl van Angine de Poitrine, met een zelfverzonnen riff: song 619 `MUS_FU_VS_BLEB` (`tools/grounded/fu_bleb.py`, `docs/concept/muziek/previews/fu_vs_bleb_v1.mp3`). Intro 11 s, lus 78 s: riff in groepjes van drie boven een beat in vieren, een lege plek halverwege, opbouw met roffel en een climax waarin iedereen dezelfde riff speelt. Met een korte kreet voor het begin van de lus en op de climax.
+- Eigen klanken gesynthetiseerd: tokkelgitaar, gitaar met octaver, open akkoord, bas met plectrum, droge drums en de kreet (`tools/grounded/dada_samples.py`).
+- Nog niet gekoppeld aan de trainers van Bleb Florp en niet in de jukebox; wacht op Jordi. Het nummer voor Klunp volgt.

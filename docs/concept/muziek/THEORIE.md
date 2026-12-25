@@ -91,4 +91,5 @@ Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bp
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.
 
 ## Kan hierna
+- **Idee voor Mamallpa, geparkeerd (24 dec):** uit het gesprek over Team Star en Giratina; Jordi over wat daar werkt: "ja ik denk vooral het veranderen van de melodie en het blijven klimmen". Voorstel van Claude, nog niet gekozen of gemaakt: de negen noten twee keer gewoon laten horen en de derde keer laten doorklimmen. Ook nog open: waar het motief in de game voor het eerst klinkt.
 - Een Pokemon-nummer dat Jordi goed kent samen ontleden met deze begrippen.

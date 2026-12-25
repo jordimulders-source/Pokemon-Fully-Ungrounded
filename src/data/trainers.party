@@ -1070,6 +1070,107 @@ Ability: Protean
 - Moonblast
 - Aura Sphere
 
+/* Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team/SPEC.md); teams zijn een voorstel */
+=== TRAINER_KLUNP ===
+Name: KLUNP
+Class: Bleb Florp
+Pic: Klunp
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_K
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+BEHEEYEM
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Abduction
+- Psybeam
+- Power Gem
+- Signal Beam
+
+CLAYDOL_REGIONAL
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Petrify
+- Extrasensory
+- Earth Power
+- Recover
+
+PROBOPASS
+Level: 43
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Moai Watch
+- Tri Attack
+- Discharge
+- Gravity
+
+=== TRAINER_FLOYL ===
+Name: FLOYL
+Class: Bleb Florp
+Pic: Floyl
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_F
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+EISCUE
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SPINDA
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== TRAINER_SLUNK ===
+Name: SLUNK
+Class: Bleb Florp
+Pic: Slunk
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_S
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+CASTFORM
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+PORYGON2
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== TRAINER_OOUMP ===
+Name: OOUMP
+Class: Bleb Florp
+Pic: Ooump
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+UNOWN_O
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+SOLROCK
+Level: 39
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+EXPLOUD
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
 /* SIELO-TESTKAARTEN BEGIN (sielo_wereld.py) */
 === TRAINER_SIELO_BENITO ===
 Name: BENITO

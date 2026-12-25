@@ -45,3 +45,91 @@ TestMap_Text_KecclesPostBattle:
 TestMap_Text_Sign:
 	.string "TEST MAP\n"
 	.string "Everything new gets tried here first.$"
+
+@ Bleb Florp (docs/concept/sprites/dada_team/SPEC.md): steeds opnieuw te bevechten. Klunp vecht na zijn gevecht met je mee.
+TestMap_EventScript_Klunp::
+	lock
+	faceplayer
+	msgbox TestMap_Text_KlunpIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat
+	cleartrainerflag TRAINER_KLUNP
+	msgbox TestMap_Text_KlunpPostBattle, MSGBOX_DEFAULT
+	msgbox TestMap_Text_KlunpJoins, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TestMap_EventScript_KlunpEnd
+	closemessage
+	multi_fixed_2_vs_2 TRAINER_FLOYL, TestMap_Text_FloylDefeat, TRAINER_SLUNK, TestMap_Text_SlunkDefeat, PARTNER_KLUNP
+	cleartrainerflag TRAINER_FLOYL
+	cleartrainerflag TRAINER_SLUNK
+TestMap_EventScript_KlunpEnd::
+	release
+	end
+
+TestMap_EventScript_Floyl::
+	lock
+	faceplayer
+	msgbox TestMap_Text_FloylIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_FLOYL, TestMap_Text_FloylDefeat
+	cleartrainerflag TRAINER_FLOYL
+	msgbox TestMap_Text_FloylPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+TestMap_EventScript_Slunk::
+	lock
+	faceplayer
+	msgbox TestMap_Text_SlunkIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SLUNK, TestMap_Text_SlunkDefeat
+	cleartrainerflag TRAINER_SLUNK
+	msgbox TestMap_Text_SlunkPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+TestMap_EventScript_Ooump::
+	lock
+	faceplayer
+	msgbox TestMap_Text_OoumpIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_OOUMP, TestMap_Text_OoumpDefeat
+	cleartrainerflag TRAINER_OOUMP
+	msgbox TestMap_Text_OoumpPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+TestMap_Text_KlunpIntro:
+	.string "Klunp.$"
+
+TestMap_Text_KlunpDefeat:
+	.string "Klunp?$"
+
+TestMap_Text_KlunpPostBattle:
+	.string "Klunp.$"
+
+TestMap_Text_FloylIntro:
+	.string "Florp. Florp florp.$"
+
+TestMap_Text_FloylDefeat:
+	.string "Blep.$"
+
+TestMap_Text_FloylPostBattle:
+	.string "Bleb.$"
+
+TestMap_Text_SlunkIntro:
+	.string "Slunk.\p...\pSlunk!$"
+
+TestMap_Text_SlunkDefeat:
+	.string "Snunkoople.$"
+
+TestMap_Text_SlunkPostBattle:
+	.string "...Slunk.$"
+
+TestMap_Text_OoumpIntro:
+	.string "Ooooooump.$"
+
+TestMap_Text_OoumpDefeat:
+	.string "Oomp.$"
+
+TestMap_Text_OoumpPostBattle:
+	.string "Ooump. Blep.$"
+
+TestMap_Text_KlunpJoins:
+	.string "KLUNP is standing next to you now.\n"
+	.string "Is that all right?$"

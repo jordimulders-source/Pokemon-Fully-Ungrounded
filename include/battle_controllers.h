@@ -368,6 +368,12 @@ void BtlController_Complete(enum BattlerId battler); // Can be used for all the 
 void BtlController_Empty(enum BattlerId battler); // Empty command, does nothing, only completes the execution.
 void BtlController_TerminatorNop(enum BattlerId battler); // Dummy function at the end of the table.
 void BattleControllerDummy(enum BattlerId battler);
+// Fully Ungrounded: de worp van Klunp als bondgenoot (laten vallen of achterstevoren, om en om per gevecht)
+#define KLUNP_BAL_LOS    22 // tick waarop de bal loskomt (derde beeld van de worp)
+#define KLUNP_LOOPT_WEG  30 // pas daarna schuift hij weg
+enum KlunpWorp { KLUNP_WORP_GEEN, KLUNP_WORP_VALT, KLUNP_WORP_ACHTERSTEVOREN };
+enum KlunpWorp GetEnClearKlunpWorp(enum BattlerId battler);
+
 void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 dontClearSubstituteBit, bool32 doSlideIn);
 void Controller_WaitForString(enum BattlerId battler);
 void Controller_WaitForHealthBar(enum BattlerId battler);

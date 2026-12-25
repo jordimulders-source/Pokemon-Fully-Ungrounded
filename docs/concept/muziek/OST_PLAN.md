@@ -16,6 +16,28 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.
 
+## Los Kjarkas (wens van Jordi, 25 dec; plek open)
+Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Voorstel Claude, niet besloten:
+- **La Caltura** als caporal/saya in plaats van de rustige morenada. Melodie in twee stemmen (tertsen) op een warm, zangerig
+  instrument; charango/ronroco als motor; fluiten alleen als antwoord tussen de zinnen, dus niet als drager.
+- **Andere optie:** Las Ruincas, als langzaam, weemoedig nummer.
+- Geen melodie van hen overnemen, ook niet *Llorando se fue* of *Wayayay*.
+- **Maatstaf: *Wayayay*** (Jordi, 25 dec: "wayayay vind ik hun beste nummer"). Lessen uit een zampoñablad van Jordi (alleen de
+  melodie, 100 bpm, A-mineur; blad niet in de repo):
+  - springerig ritme: kort-lang-kort, lang-kort (Altiplano begint met lang-kort-kort);
+  - het openingsidee (kwart omhoog) komt meteen terug in hetzelfde ritme, een kleine terts hoger;
+  - één boog omhoog en terug binnen één octaaf; herhaalde noten alsof er lettergrepen gezongen worden;
+  - zes maten van 2/4, dan een maat 3/4 en een lange slotnoot (4/4): een tel extra vóór het slot;
+  - toonladder: mineur-pentatonisch plus de B; geen F, geen G#.
+- **Opname gemeten (25 dec, mp3 van Jordi, niet in de repo):**
+  - A-mineur, een kwarttoon te hoog gestemd; tempo loopt van ±96 naar ±100-103 bpm; 5:00.
+  - akkoorden: Am (4 tellen) - C (4) - Dm (4) - F en G (3 of 4) - Am (4). Vrijwel geen G#: geen E-majeur, het slot is G-Am;
+  - intro en tussenspel: vaste lus van 16 tellen (Am/Em 4 - Dm 4 - F 2 - G 2 - Am 4), intro drie keer;
+  - ritme in het tussenspel: aanslagen op 0, 30 en 70% van de tel, dus tussen zestienden (0/25/75) en triolen (0/33/67) in;
+  - vorm: 0:00 zachte intro, 0:32 lied, 2:25 tussenspel (iets zachter, introlus), 2:55 lied tot het eind; bijna geen climax.
+- **Nog onbekend:** welk instrument wat speelt en de tweede stem (niet uit de meting te halen).
+- **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
+
 ## Leitmotif: het thema van Mamallpa (besloten)
 Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken".
 - **Het motief** (uit `tools/grounded/mamallpa_theme.py`, `M_I` maat 1): **B E G B**, drie korte noten omhoog en een lange. In majeur is het

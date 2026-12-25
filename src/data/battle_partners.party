@@ -148,3 +148,31 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 - Poison Fang
 - Howl
+
+=== PARTNER_KLUNP ===
+Name: KLUNP
+Class: Bleb Florp
+Pic: Klunp
+Gender: Male
+Music: Suspicious
+AI: Check Bad Move / Try To Faint / Check Viability
+
+PROBOPASS
+Level: 43
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Moai Watch
+- Tri Attack
+- Discharge
+- Bug Buzz
+
+UNOWN_K
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+CLAYDOL_REGIONAL
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Petrify
+- Extrasensory
+- Earth Power
+- Recover

@@ -37,3 +37,19 @@ Ook van Claude: ringen op het pak maar niet op het hoofd, pose op één been, ha
 - **Overworld r2:** `PROMPT_overworld_zwartwit_r2.txt` (lijf van Man 1 vastgezet, twee vlakken, onderrand als ondiepe V, minder ringen), model binnen (24 dec): 21 px hoog, 14 breed, vel `ow/vel_r2.png`. A = Gemini, B = oog 1 px lager (`ow/r2_b.png`). **B gekozen** (Jordi: "als jij zegt dat die goed is en past dan vind ik dat ook [...] kloppen de voeten en hoe die loopt? want die zijn wel een beetje smal he"). Voeten waren te smal (8 px tegen 10 bij Emerald, opzij 4 tegen 6): `ow/loop.py` zet de beenvorm en de zes pasjes van Man 1 onder het lijf. **Af:** `af/zwartwit_overworld.png` (144×32, 9 frames), vel `ow/vel_loop.png`, gif `ow/loop.gif`. Nog niet in de emulator getest.
 - **Overworld andere drie:** `PROMPT_overworld_<witzwart|blauwroze|roodgeel>.txt`, bijlagen `bijlage_1_emerald_overworld.png` en `bijlage_2_<naam>_front.png`. Modellen binnen (24 dec, `ow/gemini_<naam>_r1.png`) en omgezet met `ow/bouw3.py`: hoofd van het model, lijf en pasjes van de zwart-witte (dus alle vier hetzelfde lijf in eigen kleuren), 20-21 px hoog. De cilinder was 26 px; vijf rijen eruit. Af: `af/<naam>_overworld.png`; vel `ow/vel_vier.png`, gif `ow/loop_vier.gif`. **Goedgekeurd** (Jordi, 24 dec: "overworlds akkoord"); nog niet in de emulator getest.
 - Nog niets in de ROM.
+
+## In de game (25 dec, Jordi: "zet maar erin")
+- Klasse `TRAINER_CLASS_BLEB_FLORP` ("BLEB FLORP"), trainers `TRAINER_KLUNP`, `TRAINER_FLOYL`, `TRAINER_SLUNK`, `TRAINER_OOUMP` (nummers 2-5, oude Aqua-grunts), foto's `TRAINER_PIC_*`, overworlds `OBJ_EVENT_GFX_*`. Sprites opnieuw zetten: `python3 docs/concept/sprites/dada_team/in_rom.py`.
+- Klunp als bondgenoot: `PARTNER_KLUNP`. Worpen om en om per gevecht (laten vallen, achterstevoren; na opnieuw opstarten begint hij met laten vallen). De bal komt uit zijn hand, hij blijft staan tot de bal los is. Code: `KlunpWorp` in `src/battle_controllers.c`, `SpriteCB_KlunpBalValt` in `src/pokeball.c`. Opname: `rug/in_gevecht.gif`.
+- Ze staan nu alleen op de testkaart (`warp MAP_TEST_MAP, 31, 18`), steeds opnieuw te bevechten; daarna kan Klunp meevechten tegen Floyl en Slunk. **Nog niet in de wereld:** plekken zijn aan Jordi.
+- Muziek: nog het gewone trainernummer, tot de twee battle themes er zijn. Teksten op de testkaart zijn placeholders.
+
+## Pokémon van het team (voorstel Claude, 25 dec, wacht op Jordi)
+Types uit de repo. De teams in de ROM volgen dit voorstel.
+| Wie | Vaak | Waarom |
+|---|---|---|
+| Iedereen | Unown (Psychic), met de eerste letter van de eigen naam | Een taal waar niemand iets van maakt. De O bestaat uit ringen om elkaar heen, hun eigen patroon. Alle vier de namen hebben vijf letters |
+| Klunp (piramide) | Probopass (Rock/Electric) als ace, Claydol regional (Rock/Psychic), Beheeyem (Cosmic) | Neus, hoekig beeld en alien; Probopass heeft Moai Watch, Beheeyem heeft Abduction |
+| Floyl (kubus) | Eiscue (Ice), Spinda (Normal/Fighting) | Eiscue heeft zelf een kubus als hoofd; Spinda heeft geen gewone pas |
+| Slunk (bol) | Porygon2 (Electric/Psychic), Castform (Psychic) | Porygon2 is rond, blauw en roze; Castform is een bol |
+| Ooump (cilinder) | Exploud (Steel/Electric), Solrock (Rock/Cosmic) | Exploud is een en al keel (angine); Solrock is geel met rood |

@@ -9131,3 +9131,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2047] - Los Kjarkas: feedback op de cueca
 - Oordeel van Jordi vastgelegd, met de Wijnvallei als voorstel voor de plek (`docs/concept/muziek/OST_PLAN.md`).
+
+### [v.0.0.2048] - Muziekplan: taquirari niet bij de waterval
+- De waterval is op Iguazú gebaseerd (Jordi); voorstel verplaatst naar Bajada Path (`docs/concept/muziek/OST_PLAN.md`).

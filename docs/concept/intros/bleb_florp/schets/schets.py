@@ -1,10 +1,13 @@
 """Bewegende schets van de ringen op de muziek (niet voor de ROM). Alles volgt uit de tijd t.
-python3 schets.py <1|2> uit.mp4   1 = scheve ringen die vloeiend draaien, 2 = de vorm verandert en draait"""
+python3 schets.py <1|2> uit.mp4 [slunk|floyl|ooump]   1 = scheve ringen die vloeiend draaien, 2 = de vorm verandert en draait"""
 import sys, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 V, UIT = int(sys.argv[1]), sys.argv[2]
 MP3 = 'docs/concept/muziek/previews/fu_vs_bleb_v15_4_slotnoot_1.05s.mp3'
-ROZE, BLAUW, DONKER, KAART = map(np.array, ((248,152,176),(64,112,184),(32,48,96),(112,168,112)))
+FLORP = sys.argv[3] if len(sys.argv) > 3 else 'slunk'
+ROZE, BLAUW = map(np.array, dict(slunk=((248,152,176),(64,112,184)), floyl=((40,40,40),(240,240,240)), ooump=((248,216,80),(208,40,48)))[FLORP])   # hoofdkleur, neuskleur
+KAART = np.array((112,168,112))
+HOOFD = Image.open(f'docs/concept/intros/bleb_florp/hoofden/r3/{FLORP}_64.png'); HOOFD = HOOFD.crop(HOOFD.getbbox())
 KICK = [i * 60 / 172 for i in range(8)]
 ACC = [2.79, 3.31, 3.84, 4.36, 4.88, 5.41]
 WISSEL = [KICK[-1]] + ACC      # schets 2: laatste kick + zes accenten
@@ -33,15 +36,17 @@ def ringen1(t):
     de draaiing heeft een vaste snelheid, de accenten zijn een zachte zwelling en de slotnoot trekt alles in 1,1 s naar binnen."""
     im = np.empty((H, B, 3)); im[:] = KAART
     if t >= STIL: im[:] = ROZE; return im
-    front = S * (t / (60 / 172) + .35)
+    front = S * (t / (60 / 172) + 1)    # op de laatste kick (2,44) is het beeld vol
+    dij = .8 + .2 * min(t / KICK[-1], 1)    # de rechte cirkels dijen zacht uit, zodat er tot de draai niets stilvalt
+    front *= dij
     if front > 170: im[:] = ROZE
     th = np.pi * t / (60 / 172 * 1.5)
-    A = 6 + 9 * glad(t / 5.4)
+    A = 15 * (1 - np.exp(-max(t - KICK[-1], 0) / .7))    # pas spiralen als alle cirkels er zijn
     p = np.clip((t - SLOT) / (STIL - SLOT), 0, 1); krimp = (1 - p) ** 1.3
     zwel = 1 + .16 * sum(np.exp(-(t - a) / .16) * (1 - np.exp(-(t - a) / .02)) for a in ACC + [SLOT] if t >= a)
     for n in range(N, 0, -1):
-        R = min(S * n * zwel, front) * krimp
-        if front < S * (n - 1) or R < 1: continue
+        R = min(S * n * dij * zwel, front) * krimp
+        if front < S * dij * (n - 1) or R < 1: continue
         f = th + n * .55
         im[np.hypot(X - A * krimp * np.cos(f), Y - A * krimp * np.sin(f)) < R] = BLAUW if n % 2 else ROZE
     return im
@@ -76,15 +81,17 @@ def beeld(t):
     p = Image.fromarray(im.astype('uint8'))
     if t >= BLEH:
         d = ImageDraw.Draw(p)
-        z = 1 + .35 * sum(t >= s for s in SNARE)
-        if t - BLEH < .034: d.rectangle((0, 0, 240, 160), fill=tuple(DONKER))
-        if t < RIFF: d.text((120, 80), 'HOOFD', font=ImageFont.load_default(int(44 * z)), fill=tuple(DONKER), anchor='mm')
+        # BLEH: achtergrond klapt om naar de neuskleur, het hoofd veert op en springt per snareslag dichterbij
+        z = 2 + .45 * sum(t >= q for q in SNARE) + .5 * np.exp(-(t - BLEH) / .05)
+        if t < RIFF:
+            d.rectangle((0, 0, 240, 160), fill=tuple(int(v) for v in BLAUW))
+            h = HOOFD.resize((round(HOOFD.width * z), round(HOOFD.height * z)), 0); p.paste(h, (120 - h.width // 2, 80 - h.height // 2), h)
         else: d.rectangle((0, 0, 240, 160), fill='white'); d.text((120, 80), 'gevecht', font=ImageFont.load_default(24), fill='black', anchor='mm')
     return p.resize((720, 480), 0)
 pr = subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','720x480','-r','60','-i','-','-i',MP3,
     '-t','8.6','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',UIT], stdin=subprocess.PIPE)
 vel = Image.new('RGB', (720 * 4 // 2, 480 * 4 // 2))
-toon = [.2, 1.1, 2.3, 2.49, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.56, 5.65, 5.9, 6.3, 7.2]
+toon = [.2, 1.1, 2.4, 2.55, 2.72, 3.1, 3.7, 4.2, 4.7, 5.2, 5.5, 5.56, 5.65, 5.9, 6.3, 7.3]
 for i in range(int(8.6 * 60)):
     b = beeld(i / 60); pr.stdin.write(b.tobytes())
     for j, q in enumerate(toon):

@@ -65,3 +65,9 @@ Jordi over ronde 2, letterlijk: "de eerste stopt nu alsnog meermaals, de tweede 
 
 ## Hoofden ronde 2 (25 dec)
 Modellen `hoofden/r2/gemini_<florp>.png`: recht van voren. Jordi, letterlijk: "moet de neustop echt een bal zijn?" De bal kwam uit de prompt van Claude ("round tip", "a little wider"); op de fronts zijn de neuzen dun, zonder bal. Bijstuurtekst voor alle vier, in hetzelfde Gemini-gesprek: `hoofden/PROMPT_neus_r3.txt`.
+
+## Hoofden ronde 3 en schetsen met hoofd (25 dec)
+Jordi over de vier hoofden zonder bal, letterlijk: "allemaal juiste ontwerp, passen ze/". Modellen `hoofden/r3/gemini_<florp>.png`, op hun eigen raster van 64x64 `hoofden/r3/<florp>_64.png` (7-10 kleuren, `omzet.py`), vel in het scherm `hoofden/r3/vel_in_het_scherm.png`. Ze passen in een palet en op 2x vergroot in beeld (92-116 px van de 160).
+- **BLEH in de schetsen:** achtergrond klapt om van de hoofdkleur naar de neuskleur, het hoofd staat op 2x en springt per snareslag dichterbij (2,45 / 2,9 / 3,35x). Idee van Claude, wacht op Jordi.
+- **Schets 1, ronde 4** (`schets_1_r4_slunk.mp4`). Jordi, letterlijk: "1 moet het spiralen pas beginnen zodra alle cirkels er zijn". De cirkels komen recht binnen, een per kick, en dijen zacht uit; op de laatste kick (2,44) is het beeld vol en begint de draai.
+- Schets 2 met hoofd: `schets_2_r3_hoofd_slunk.mp4`, `schets_2_r3_hoofd_floyl.mp4`.

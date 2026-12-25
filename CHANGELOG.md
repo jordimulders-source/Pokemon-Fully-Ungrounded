@@ -9414,3 +9414,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "ik zie korte flarden zitten, maar dan de flarden iets langer" en "ik denk dat wat me stoort is dat het 20 sec lang een doorlopende toon is wat niet als een gitaar klinkt".
 - Oorzaak: op die hoogte stak de aanslag nauwelijks uit, sloten de noten zonder gaatje aan en was alles boven F5 een opgerekte F5. Nieuw: `pluk` in `dada_samples.py` (zelfde Fender, echte opnames tot A#5, aanslag en uitklinken; programma 98-99, 177 KB).
 - Clips `docs/concept/muziek/previews/fu_vs_bleb_deun_6` t/m `10` (`fu_bleb.py flarden2|flarden3|pluk_flarden2|pluk_flarden3|pluk_heel`). Het nummer in de ROM is nog hetzelfde.
+
+### [v.0.0.2121] - Bleb Florp: grote hoofden binnen en in de schetsen gezet
+- De vier hoofden zonder bal op de neus (Jordi: "allemaal juiste ontwerp") omgezet naar hun eigen raster en in de schetsen op de BLEH gezet (`docs/concept/intros/bleb_florp/hoofden/r3/`).
+- Schets 1: het spiralen begint pas zodra alle cirkels er zijn (Jordi). Niets in de ROM gewijzigd.

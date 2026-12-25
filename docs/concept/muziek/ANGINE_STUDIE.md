@@ -1,10 +1,10 @@
 # Angine de Poitrine: hoe hun muziek in elkaar zit (24 dec)
 
-Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`). Alleen lessen: geen bladmuziek, geen uitgeschreven riffs of melodieën (deze repo is openbaar). Nog niets gecomponeerd; Jordi en Claude bespreken dit eerst.
+Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`). Alleen lessen: geen bladmuziek, geen uitgeschreven riffs of melodieën (deze repo is openbaar). Nog niets gecomponeerd; Jordi en Claude bespreken dit eerst.
 
 **Doel (Jordi, 24 dec, letterlijk):** "het idee is niet dat we een angine de poitrine nummer gaan maken, maar we maken een battle theme in angine de poitrine stijl, volgens hun filosofie van muziek maken". "elk nummer dat ze maken is namelijk echt anders, maar telkens volgens hetzelfde idee".
 
-**Twee battle themes (Jordi, 24 dec):** "ik neig naar 2 battle themes"; "1 grunt en 1 voor de driehoek, wat de leider is".
+**Twee battle themes (Jordi, 24 dec):** "ik neig naar 2 battle themes"; "1 grunt en 1 voor de driehoek, wat de leider is" (Klunp).
 
 ## Bronnen en hoe zeker ze zijn
 - **Bladmuziek via Jordi (24 dec, "alle sheet music die ik kan vinden"):** Sarniezz (22 bladen, maat 1-183, compleet), Fabienk (11 bladen, compleet, volgens de maker een "attempted transcription"), Mata Zyklek (4 bladen tabulatuur voor een gewone gitaar met twee verstemde snaren; geen bas en drums). Alles van fans, gelezen van schermafbeeldingen.
@@ -76,12 +76,13 @@ Voor de battle theme van het dadaïstische team (`../VERHAAL.md`, `../MUZIEK.md`
 - **Stemmen (Jordi, 24 dec, letterlijk):** "er zitten geen vocalen in hun nummers, behalve af een toe een YO, of BLEH achtig geluid, op fabienk na waar ze met een gekke hoge stem Fabien, Sebastien zingen". In de bladmuziek van Fabienk staan die namen bij de overgangen. **Wens voor ons nummer (Jordi):** "in de battle theme zou ik wel een kort iets willen, een BLEH oofz". Welke kreet en waar: open.
 
 ## 5b. Dronen en de climax: wat Jordi er zo lekker aan vindt
-**Jordi (24-25 dec, letterlijk):** "typisch angine vind ik dat sommige echte lekkere stukken best vaak herhalen terwijl de drums vervolgens steeds harder en sneller gaan spelen, of wordt de gitaar ook steeds sneller?"; "ongeveer yor zarad komt er rond 4:30 minuut een climax"; "dat vind ik wat de muziek echt lekker maakt en vond ik iets wat black midi bijv ook goed deed"; "het herhalen van een lekker ritme en daarop doorbouwen gebeurt in sarniezz vrijwel meteen en dat herhalende, dronende vind ik erg tof"; "maar lastig te zeggen waarom dat precies is"; "en in sarniezz gaat in 2 min het tempo omhoog vgm".
+**Jordi (24-25 dec, letterlijk):** "typisch angine vind ik dat sommige echte lekkere stukken best vaak herhalen terwijl de drums vervolgens steeds harder en sneller gaan spelen, of wordt de gitaar ook steeds sneller?"; "ongeveer yor zarad komt er rond 4:30 minuut een climax"; "dat vind ik wat de muziek echt lekker maakt en vond ik iets wat black midi bijv ook goed deed"; "het herhalen van een lekker ritme en daarop doorbouwen gebeurt in sarniezz vrijwel meteen en dat herhalende, dronende vind ik erg tof"; "maar lastig te zeggen waarom dat precies is"; "en in sarniezz gaat in 2 min het tempo omhoog vgm"; "climax rond 4 min" (nummer niet genoemd; Claude leest het als Sarniezz).
 
 **Gemeten: de klok versnelt nergens.** In alle vijf de nummers blijft de lus even lang, ook in de climaxen. Het gevoel van sneller en harder komt van vier trucs (de slagen per seconde zijn een ruwe telling; bas en kick zijn daarin niet te scheiden):
 1. **De tel wordt korter, de noten niet (Sarniezz, rond 1:48-2:21).** Van 12/8 naar 4/4: je tikt eerst elke 3 achtsten mee (116 per minuut), daarna elke 2 (174 per minuut). De achtsten blijven even snel, maar je voet gaat anderhalf keer zo snel. Dat verklaart waarschijnlijk wat Jordi hoort. (Tijden: bladmuziek naast de opname gelegd; ze passen op de luidheid.)
 2. **Steeds meer slagen op dezelfde riff (Yor Zarad studio, 2:37-3:40).** Bijna stil, dan in een minuut van 1 naar 11 lage slagen per seconde, en elke lus luider (samen bijna 30 dB). De gitaar gaat veel minder mee: van 3 naar 8.
 3. **Eerst gaten, dan de klap (Yor Zarad, 4:20-4:24, studio en live op dezelfde plek).** Twee maten (4 seconden) die voor een derde tot de helft leeg zijn, daarna valt alles tegelijk in. Dit is de climax van 4:30. Hij is niet drukker of harder dan eerdere volle stukken; de gaten maken hem groot.
+   **Sarniezz doet rond 4 minuten iets soortgelijks:** van 3:48 tot 3:54 wordt het lager en kaler (de bas zakt ongeveer 6 dB), en daarna komt een nieuwe riff. Het stuk erna is niet harder dan dat ervoor. De bladmuziek zet dit drumstuk op 137, maar in de opname loopt de 174 gewoon door.
 4. **Feller in plaats van harder.** In de studioversie heeft Yor Zarad rond 4:20-4:50 de helderste klank van het nummer: ruim anderhalf keer zo hoog als in de eerste volle stukken. Fabienk doet na 3:30 hetzelfde: het volume stijgt weinig, de klank wordt per laag helderder.
 
 **Het dronen (Sarniezz, 0:50-1:47):** een minuut lang vrijwel hetzelfde volume en dezelfde lus, en om en om een donkere en een lichte ronde. Dat past bij het slot van de riff dat om en om laag en hoog ligt. Hij herhaalt dus, maar staat nooit helemaal stil. Of dat het lekkere verklaart, is een vermoeden van Claude.

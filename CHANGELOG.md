@@ -9199,3 +9199,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2064] - Bleb Florp: op zoek naar de gitaarklank
 - Jordi over v3: "de gitaren klinken nog steeds als doom, we moeten naar een gitaarsound op zoek". Gemeten per toon: bij Angine de Poitrine zijn de meeste tonen kort en klinken er enkele lang door, bij ons waren ze vrijwel allemaal even lang en steeds met dezelfde aanslag.
 - Negen proefjes met dezelfde riff in `docs/concept/muziek/gitaarproef/` (`tools/grounded/gitaar_proef.py`): nootlengte, down- en upstrokes, klank. Niet in de ROM; het nummer zelf is niet gewijzigd.
+
+### [v.0.0.2065] - Bleb Florp: gitaarproefjes ronde 2
+- Zes clips met een middenrijke overdrive en losse lijnen in plaats van powerchords, waarvan twee met twee gitaren die in elkaar haken (`docs/concept/muziek/gitaarproef/10` t/m `15`). Melodie gelijk; niet in de ROM. Het hele nummer wacht op Jordi's keuze.

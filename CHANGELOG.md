@@ -9317,3 +9317,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2094] - Bleb Florp v8: bas stand 2, intro afgemaakt
 - Bas stand 2 gekozen ("stand 2 is beter ja"), in de ROM.
 - Intro: het vallende loopje speelt weer helemaal uit en komt thuis op 4,2 s; daarna valt het stil en pas dan komt de kreet, op 5,6 s. Riff vanaf 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v8_intro.mp3`).
+
+### [v.0.0.2095] - Bleb Florp v9: intro landt laag en vloeiend
+- Jordi over v8: "op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu". Dat was de tweede gitaar, die vanaf 3,5 s een octaaf hoger inviel. Die is weg; het trapje vertraagt nu en komt thuis op de lage B. Tijden gelijk: landing 4,2 s, stil 5,2 s, kreet 5,6 s, riff 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v9_intro.mp3`).

@@ -207,6 +207,10 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_SCIENTIST,
     TRAINER_PIC_JOEY, // alleen achterkant (partner)
     TRAINER_PIC_GAUCHO, // Fully Ungrounded (docs/concept/sprites/trainers_sielo/gaucho)
+    TRAINER_PIC_KLUNP, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+    TRAINER_PIC_FLOYL, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+    TRAINER_PIC_SLUNK, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+    TRAINER_PIC_OOUMP, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
     TRAINER_PIC_COUNT,
 };
 
@@ -573,6 +577,7 @@ enum TrainerClassID
     TRAINER_CLASS_LA_BANDA, // Fully Ungrounded: de gang, eigen intro en muziek
     TRAINER_CLASS_GNOME, // Fully Ungrounded: kabouter, altijd iemand uit de Gnomini-lijn in het team (tools/grounded/klasse_check.py)
     TRAINER_CLASS_GAUCHO, // Fully Ungrounded
+    TRAINER_CLASS_BLEB_FLORP, // Fully Ungrounded: het dadateam (Klunp, Floyl, Slunk, Ooump)
 
     TRAINER_CLASS_COUNT,
 };

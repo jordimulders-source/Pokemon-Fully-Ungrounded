@@ -9092,3 +9092,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2037] - Studie Angine de Poitrine: de absolute climax van Sarniezz
 - Jordi's climax (4:45 in de KEXP-versie) gevonden in opname en bladmuziek: iedereen speelt dezelfde riff, de drums roffelen twee keer zo snel van zacht naar hard en dan landen ze samen (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 5b).
+
+### [v.0.0.2041] - Bleb Florp in de game
+- Trainerklasse BLEB FLORP met Klunp, Floyl, Slunk en Ooump: foto's, loopsprites en een team (lv 39-43) per persoon.
+- Klunp kan als bondgenoot meevechten; hij laat zijn bal vallen of gooit hem achterstevoren, om en om per gevecht.
+- Ze staan op de testkaart, nog niet in de wereld. Muziek is nog het gewone trainernummer.
+- Voorstel voor hun Pokémon in `docs/concept/sprites/dada_team/SPEC.md`: iedereen een Unown met zijn eigen letter, en per persoon soorten die bij de vorm passen. Wacht op Jordi.

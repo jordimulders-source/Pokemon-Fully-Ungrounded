@@ -31,6 +31,7 @@
 #include "trainer.h"
 #include "util.h"
 #include "wild_encounter.h"
+#include "constants/battle_partner.h"
 #include "constants/abilities.h"
 #include "constants/item_effects.h"
 #include "constants/songs.h"
@@ -2881,6 +2882,37 @@ bool32 TwoOpponentIntroMons(enum BattlerId battler) // Double battle with both o
 // Sprite data for SpriteCB_FreePlayerSpriteLoadMonSprite
 #define sBattlerId data[5]
 
+static EWRAM_DATA enum KlunpWorp sKlunpWorp = KLUNP_WORP_GEEN; // de worp die nu loopt, tot de bal er is
+static EWRAM_DATA bool8 sKlunpAchterstevoren = FALSE; // wat hij de volgende keer doet
+
+static bool32 IsKlunpPartner(enum BattlerId battler)
+{
+    return (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT
+        && gPartnerTrainerId == TRAINER_PARTNER(PARTNER_KLUNP);
+}
+
+// Geeft de lopende worp een keer terug; latere Pokémon komen gewoon uit de bal.
+enum KlunpWorp GetEnClearKlunpWorp(enum BattlerId battler)
+{
+    enum KlunpWorp worp = sKlunpWorp;
+
+    if (worp == KLUNP_WORP_GEEN || !IsKlunpPartner(battler))
+        return KLUNP_WORP_GEEN;
+    sKlunpWorp = KLUNP_WORP_GEEN;
+    return worp;
+}
+
+// Klunp blijft staan tot de bal los is en loopt dan pas uit beeld.
+static void SpriteCB_KlunpStaat(struct Sprite *sprite)
+{
+    if (++sprite->data[1] > KLUNP_LOOPT_WEG)
+    {
+        sprite->data[1] = 0;
+        sprite->callback = StartAnimLinearTranslation;
+    }
+}
+
 void BtlController_HandleIntroTrainerBallThrow(enum BattlerId battler, u16 tagTrainerPal, const u16 *trainerPal, s16 framesToWait, void (*controllerCallback)(enum BattlerId battler))
 {
     u8 taskId;
@@ -2906,6 +2938,17 @@ void BtlController_HandleIntroTrainerBallThrow(enum BattlerId battler, u16 tagTr
     {
         StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
         StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], ShouldDoSlideInAnim(battler) ? 2 : 1);
+        if (IsKlunpPartner(battler)) // Fully Ungrounded
+        {
+            struct Sprite *klunp = &gSprites[gBattleStruct->trainerSlideSpriteIds[battler]];
+
+            sKlunpWorp = sKlunpAchterstevoren ? KLUNP_WORP_ACHTERSTEVOREN : KLUNP_WORP_VALT;
+            sKlunpAchterstevoren ^= TRUE;
+            StartSpriteAnim(klunp, sKlunpWorp); // 1 = laten vallen, 2 = achterstevoren (sBackAnims_Klunp)
+            klunp->data[1] = 0;
+            klunp->callback = SpriteCB_KlunpStaat;
+            framesToWait = KLUNP_BAL_LOS;
+        }
     }
     else
     {

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_controllers.h"
 #include "decompress.h"
 #include "graphics.h"
 #include "main.h"
@@ -23,6 +24,7 @@ static inline void *GetOpponentMonSendOutCallback(void);
 static inline bool32 IsBattlerPlayer(enum BattlerId battler);
 static void SpriteCB_MonSendOut_1(struct Sprite *sprite);
 static void SpriteCB_MonSendOut_2(struct Sprite *sprite);
+static void SpriteCB_KlunpBalValt(struct Sprite *sprite);
 static void SpriteCB_OpponentMonSendOut(struct Sprite *sprite);
 static void SpriteCB_BallThrow(struct Sprite *sprite);
 static void SpriteCB_BallThrow_ReachMon(struct Sprite *sprite);
@@ -434,6 +436,21 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
         gSprites[ballSpriteId].x = 24;
         gSprites[ballSpriteId].y = 68;
         gSprites[ballSpriteId].callback = SpriteCB_MonSendOut_1;
+        switch (GetEnClearKlunpWorp(battler)) // Fully Ungrounded: Klunp
+        {
+        case KLUNP_WORP_VALT: // recht naar beneden uit zijn hand
+            gSprites[ballSpriteId].x = 118;
+            gSprites[ballSpriteId].y = 93;
+            gSprites[ballSpriteId].data[0] = 0;
+            gSprites[ballSpriteId].callback = SpriteCB_KlunpBalValt;
+            break;
+        case KLUNP_WORP_ACHTERSTEVOREN: // over zijn schouder
+            gSprites[ballSpriteId].x = 116;
+            gSprites[ballSpriteId].y = 76;
+            break;
+        default:
+            break;
+        }
         DoPokeballSendOutSoundEffect(battler);
         break;
     case POKEBALL_OPPONENT_SENDOUT:
@@ -1005,6 +1022,26 @@ static void SpriteCB_MonSendOut_1(struct Sprite *sprite)
 }
 
 #define HIBYTE(x) (((x) >> 8) & 0xFF)
+
+// Fully Ungrounded: Klunp laat de bal vallen. Hij stuitert en gaat dan pas open.
+static void SpriteCB_KlunpBalValt(struct Sprite *sprite)
+{
+    static const s8 sHoogte[] = {0, 1, 3, 5, 8, 12, 8, 6, 4, 3, 3, 4, 6, 8, 12, 10, 9, 10, 12}; // 0 = zijn hand, 12 = de grond (lager valt achter het tekstvak)
+    enum BattlerId battler = sprite->sBattler;
+
+    sprite->y2 = sHoogte[sprite->data[0]];
+    if (sprite->y2 == 12)
+        PlaySE(SE_BALL_BOUNCE_1);
+    if (++sprite->data[0] >= ARRAY_COUNT(sHoogte))
+    {
+        sprite->y += sprite->y2;
+        sprite->y2 = 0;
+        sprite->data[0] = 0;
+        sprite->sBattler = battler;
+        StartSpriteAffineAnim(sprite, 0);
+        sprite->callback = SpriteCB_ReleaseMon2FromBall;
+    }
+}
 
 static void SpriteCB_MonSendOut_2(struct Sprite *sprite)
 {

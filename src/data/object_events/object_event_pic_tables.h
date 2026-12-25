@@ -240,6 +240,18 @@ static const struct SpriteFrameImage sPicTable_Sailor[] = {
 static const struct SpriteFrameImage sPicTable_Gaucho[] = {
     overworld_ascending_frames(gObjectEventPic_Gaucho, 2, 4),
 };
+static const struct SpriteFrameImage sPicTable_Klunp[] = {
+    overworld_ascending_frames(gObjectEventPic_Klunp, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_Floyl[] = {
+    overworld_ascending_frames(gObjectEventPic_Floyl, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_Slunk[] = {
+    overworld_ascending_frames(gObjectEventPic_Slunk, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_Ooump[] = {
+    overworld_ascending_frames(gObjectEventPic_Ooump, 2, 4),
+};
 static const struct SpriteFrameImage sPicTable_Fisherman[] = {
     overworld_ascending_frames(gObjectEventPic_Fisherman, 2, 4),
 };

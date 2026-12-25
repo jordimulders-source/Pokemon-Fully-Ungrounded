@@ -88,3 +88,46 @@ _a = 'B4:2 A4:2 G#4:2 B4:2 E4:4 G#4:2 B4:2 | F4:2 G#4:2 F4:2 E4:2 F4:8 | B4:2 A4
 G['25_surfrock'] = dict(S=16, Q=4, bpm=164, ch='E F E E Am E F E', intro=2, bas=('bass', 28, [(0, 0, 2), (2, 0, 2), (4, 0, 2), (6, 0, 2), (8, 7, 2), (10, 7, 2), (12, 0, 2), (14, 0, 2)], 1.0),
   dr=dict(kick='X.....x.X.......', snare='....X.......X.X.', hat='x.x.x.x.x.x.x.x.', tumba='..............xx'), comp=[('twang', 52, 'x..x..x.x..x..x.', 1, .22)],
   delen=[[('surf', _a, .8, M, 0)], [('surf', _a, .8, M, 12), ('organ', _a, .3, B, 0)]], db=1.5, galm=2)
+
+# === Ronde 3 (25 dec): opnieuw na het oordeel van Jordi ===
+
+
+def trem(s):
+    """'A4:4 C5:4' -> elke noot in zestienden herhaald (dubbel aangeslagen surfgitaar)."""
+    return ' '.join(' '.join([w.split(':')[0] + ':1'] * int(w.split(':')[1])) if w != '|' else '|' for w in s.split())
+
+
+_a = 'C#5:1 E5:1 A5:2 r:1 A5:1 G#5:1 A5:1 F#5:2 E5:2 C#5:2 E5:2 | B4:1 E5:1 G#5:2 r:1 G#5:1 F#5:1 G#5:1 E5:2 B4:2 D5:2 B4:2 | A4:1 C#5:1 F#5:2 r:1 F#5:1 E5:1 F#5:1 C#5:2 A4:2 C#5:2 F#5:2 | D5:1 F#5:1 A5:2 r:1 A5:1 B5:1 A5:1 F#5:2 E5:2 D5:2 E5:2 | C#5:1 E5:1 A5:2 r:1 A5:1 G#5:1 A5:1 F#5:2 E5:2 C#5:2 E5:2 | B4:1 E5:1 G#5:2 r:1 G#5:1 F#5:1 G#5:1 E5:2 B4:2 D5:2 B4:2 | F#5:2 F#5:1 E5:1 D5:2 F#5:2 A5:2 F#5:2 E5:2 D5:2 | E5:2 E5:1 F#5:1 G#5:2 B5:4 r:2 E5:1 G#5:1 B5:2'
+G['26_sertanejo2'] = dict(S=16, Q=4, bpm=98, ch='A E F#m D A E D E', intro=1, slot='A', bas=('bass', 28, [(0, 0, 3), (3, 0, 3), (6, 7, 2), (8, 0, 3), (11, 0, 3), (14, 7, 2)], 1.1),
+  dr=dict(kick='X..x..X.X..x..X.', snare='....X.......X..x', hat='x.X.x.X.x.X.x.X.', tambourine='..x...x...x...x.', cong='...x..xx...x..xx'), comp=[('nylon', 57, 'x.X.x.X.x.X.x.X.', .9, .30)],
+  delen=[[('accv', _a, .7, DU, 0), ('acc', _a, .35, B, 0)], [('accv', _a, .7, DU, 0), ('acc', _a, .4, B, 12), ('trumpet', 'A4:2 r:4 A4:2 r:8 | G#4:2 r:4 G#4:2 r:8 | A4:2 r:4 A4:2 r:8 | A4:2 r:4 A4:2 r:8', .3, B, 0)]], db=3)
+_a = 'r:2 E5:1 A5:1 C6:2 B5:1 A5:1 E5:2 A5:1 E5:1 C5:2 E5:2 | r:2 C5:1 F5:1 A5:2 G5:1 F5:1 C5:2 F5:1 C5:1 A4:2 C5:2 | r:2 G5:1 G5:1 E5:2 G5:1 E5:1 C5:2 E5:1 C5:1 G4:2 C5:2 | r:2 D5:1 G5:1 B5:2 A5:1 G5:1 D5:2 G5:1 D5:1 B4:2 D5:2 | A5:1 A5:1 A5:2 G5:1 A5:1 C6:2 A5:2 E5:2 C5:2 E5:2 | A5:1 A5:1 A5:2 G5:1 F5:1 A5:2 F5:2 C5:2 A4:2 C5:2 | G#5:1 B5:1 D6:2 B5:1 G#5:1 E5:2 G#5:1 B5:1 G#5:1 E5:1 D5:2 B4:2 | E5:1 F5:1 E5:1 D5:1 B4:2 G#4:2 B4:1 D5:1 E5:2 G#5:4'
+G['27_bachata2'] = dict(S=16, Q=4, bpm=126, ch='Am F C G Am F E7 E7', intro=2, slot='Am', bas=('bass', 28, [(0, 0, 5), (6, 7, 2), (8, 7, 4), (12, 0, 4)], 1.1),
+  dr=dict(boH='X-x-X-x-X-x-X-..', boL='..............X.', cong='............X...', gui='X-xxX-xxX-xxX-xx', kick='............x...'), comp=[('nylon', 57, 'X.x.X.xxX.x.X.xx', .9, .26)],
+  delen=[[('req', _a, .8, M, 0)], [('req', _a, .8, DU, 0)]], db=3)
+_a = 'G4:2 B4:2 E5:2 | G5:4 F#5:2 | F#5:3 E5:1 D#5:2 | B4:6 | A4:2 B4:2 D#5:2 | F#5:4 A5:2 | G5:3 F#5:1 E5:2 | B4:6 | E5:2 G#5:2 B5:2 | D6:4 B5:2 | C6:3 B5:1 A5:2 | E5:6 | G5:3 F#5:1 E5:2 | D#5:2 F#5:2 B4:2 | E5:6 | E5:2 r:4'
+G['28_chamame2'] = dict(S=6, Q=2, bpm=148, ch='Em Em B7 B7 B7 B7 Em Em E7 E7 Am Am Em B7 Em Em', intro=2, bas=('nylon', 40, [[(0, 0, 2), (2, 7, 2), (4, 7, 2)], [(0, 0, 3), (3, 7, 3)]], .9),
+  dr=dict(shk='-.-.-.'), arp=[('nylon', 55, '012321', 1.5, .42)], delen=[[('solo', _a, .8, M, 0)], [('accv', _a, .6, DU, 0), ('solo', _a, .3, B, 0)]], db=1.5, galm=1.4)
+_w = G['18_western_film']; _m1 = _w['delen'][0][0][1]
+_b = 'r:12 E3:1 G3:1 A3:2 | r:16 | r:12 E3:1 G3:1 A3:2 | r:12 B3:1 A3:1 G3:2 | r:12 E3:1 G3:1 A3:2 | r:16 | r:16 | E3:2 G3:2 A3:2 B3:2 E4:8'
+_bl = ('bell', 'E4:16 | r:16 | r:16 | r:16', .4, B, 0)
+G['29_western_film2'] = dict(_w, bas=('bass', 28, [(0, 0, 6), (8, 7, 6)], .8), delen=[[('whistle', _m1, .5, M, 12), ('solo', _b, .7, B, 0), _bl], [('ver', _m1, .45, M, 0), ('strings', _m1, .45, B, 0), ('strings', 'E4:16 | F#4:16 | E4:16 | E4:16', .3, B, 0), ('solo', _b, .7, B, 0), _bl]], db=1, galm=2.6)
+_e = G['19_western_eenzaam']; _m2 = _e['delen'][0][0][1]
+G['30_western_eenzaam2'] = dict(_e, bas=('bass', 28, [(0, 0, 14)], .7), delen=[[('nylon', _m2, .9, M, 0)], [('nylon', _m2, .9, M, 0), ('strings', 'E4:16 | E4:8 G4:8 | G4:16 | E4:16 | F4:16 | E4:16 | D4:8 E4:8 | E4:16', .35, B, -12)]], db=2, galm=2.6)
+_v = G['20_vallenato']; _m3 = _v['delen'][0][0][1]
+G['31_vallenato2'] = dict(_v, delen=[[('accv', _m3, .7, M, 0)], [('accv', _m3, .7, DU, 0)]])
+_a = trem('E4:4 A4:4 C5:4 B4:4 | A4:4 E4:4 A4:8 | D4:4 G4:4 B4:4 A4:4 | G4:4 D4:4 G4:8 | C5:4 A4:4 F4:4 A4:4 | C5:4 E5:4 F5:8 | E5:4 D5:4 C5:4 B4:4 | G#4:4 B4:4 E5:8')
+_b = 'A5:6 G5:2 E5:8 | C5:2 D5:2 E5:4 A4:8 | G5:6 E5:2 D5:8 | B4:2 C5:2 D5:4 G4:8 | F5:6 E5:2 C5:8 | A4:2 C5:2 F5:4 A5:8 | G#5:6 F5:2 E5:8 | B4:2 D5:2 E5:4 G#5:8'
+G['32_surfrock2'] = dict(S=16, Q=4, bpm=168, ch='Am Am G G F F E E7', intro=2, slot='Am', bas=('bass', 28, [(0, 0, 2), (2, 0, 2), (4, 0, 2), (6, 7, 2), (8, 0, 2), (10, 0, 2), (12, 7, 2), (14, 0, 2)], 1.0),
+  dr=dict(kick='X.......X..x....', snare='....X.X.....X...', hat='x.x.x.x.x.x.x.x.', tumba=['x..x..x.x..x..x.', 'x..x..x.x.x.xxxx'], crash=['X...............'] + ['................'] * 7), comp=[('surf', 52, 'X.....x.X.....x.', 1.6, .20)],
+  delen=[[('surf', _a, .8, M, 0)], [('surf', _b, .9, M, 0), ('surf', _a, .35, B, 0)]], db=2, galm=2.8)
+_a = 'D5:1 A4:1 F4:1 A4:1 D5:1 A4:1 F5:2 E5:1 D5:1 A4:2 C#5:2 D5:2 | D5:1 A4:1 F4:1 A4:1 D5:1 F5:1 A5:2 G5:1 F5:1 E5:2 D5:2 A4:2 | D5:1 Bb4:1 F4:1 Bb4:1 D5:1 Bb4:1 F5:2 E5:1 D5:1 Bb4:2 C5:2 D5:2 | C#5:1 A4:1 E4:1 A4:1 C#5:1 E5:1 G5:2 F5:1 E5:1 C#5:2 Bb4:2 A4:2'
+_b = 'D3:2 r:4 D3:2 r:2 F3:2 E3:2 D3:2 | D3:2 r:4 D3:2 r:2 A3:2 G#3:2 G3:2 | Bb3:2 r:4 Bb3:2 r:2 F3:2 G3:2 Bb3:2 | A3:2 r:4 A3:2 r:2 E3:2 G3:2 C#3:2'
+G['33_champeta_evil'] = dict(S=16, Q=4, bpm=106, ch='Dm Dm Bb A7 Dm Dm Bb A7', intro=2, slot='Dm', bas=('sbas', 28, [(0, 0, 2), (3, 0, 2), (6, 0, 2), (10, 7, 1), (12, 0, 3)], 1.1),
+  dr=dict(kick='X..X..X.X..X..X.', snare='......X.....X...', hat='x-x-x-x-x-x-x-x-', cong='..x..xX...x..xX.', tumba='X.......X.x.....', cow='X...x...X...x...'),
+  delen=[[('req', _a, .7, M, 0)], [('req', _a, .7, M, 0), ('tromb', _b, .7, B, 0)], [('req', _a, .7, DU, 0), ('tromb', _b, .7, B, 0), ('organ', 'D5:16 | F5:16 | D5:16 | C#5:16', .22, B, 0)]], db=1)
+_a = 'r:4 D5:2 D5:1 B4:3 D5:2 E5:4 | D5:3 B4:3 G4:4 r:6 | r:4 C5:2 C5:1 A4:3 C5:2 D5:4 | C5:3 A4:3 F#4:4 r:6 | r:4 D5:2 E5:1 G5:3 E5:2 D5:4 | B4:3 D5:3 E5:4 r:6 | r:4 C5:2 B4:1 A4:3 G4:2 E4:4 | F#4:3 A4:3 D5:4 r:6'
+_b = 'r:16 | r:10 D5:1 E5:1 G5:2 E5:2 | r:16 | r:10 A4:1 C5:1 D5:2 C5:2'
+G['34_sambarock'] = dict(S=16, Q=4, bpm=118, ch='G Em7 Am7 D7 G Em7 Am7 D7', intro=4, slot='G', bas=('bass', 28, [(0, 0, 3), (3, 7, 1), (4, 7, 3), (7, 0, 1), (8, 0, 3), (11, 7, 1), (12, 7, 3), (15, 0, 1)], .9),
+  dr=dict(surdo='-...X...-...X..x', shk='X-xXX-xXX-xXX-xX', tamb='x.x.xx.x.x.xx.x.', ago='X..X......X.....', agoL='.....X..X....X..', cuica=['..........x.....', '....x.........x.'], tambourine='-xX--xX--xX--xX-'),
+  comp=[('solo', 55, 'X.xX.xX.X.xX.xXx', .7, .55), ('steel', 60, 'X.-X.-X.X.-X.-X-', .5, .18)], delen=[[('tromb', _a, .55, M, 0)], [('tromb', _a, .55, DU, 0), ('solo', _b, .6, B, 0)]], db=-2)

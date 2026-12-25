@@ -1,4 +1,4 @@
-# Genreclips ronde 2 (25 dec, wacht op Jordi)
+# Genreclips ronde 2 (25 dec, beoordeeld)
 Luisterpagina: https://claude.ai/artifact/AGXNBpdYjAqSS3cWC96trR (knop "Kopieer mijn oordeel"; slug 4b0d1e25-a8ab-47eb-847e-dc1b686a2746).
 Bij opnieuw plaatsen ook `kjarkas/1_huayno.mp3`, `2_caporal.mp3` en `3_chuntunqui.mp3` meesturen (niet dubbel in deze map).
 Eigen melodieën, niet in de ROM, geen GBA-opname. Maken: `tools/grounded/genre_clips.py` (noten in `genre_clips_data.py`). Ritmes uit kennis van Claude, niet nagemeten.
@@ -19,3 +19,5 @@ dat zou wel een out of the box battle theme kunnen worden"; "gooi er nog maar wa
 | Eigen keuze Claude | joropo, landó, surfrock |
 
 Niet erbij: samba (eerdere poging afgekeurd; eerst alleen het slagwerk laten goedkeuren), salsa (Keccles) en cumbia (titelthema).
+
+**Ronde 3 (26-34, wacht op Jordi):** nieuwe versies naar zijn oordeel (`FEEDBACK.md`), bovenaan dezelfde luisterpagina.

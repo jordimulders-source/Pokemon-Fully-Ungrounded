@@ -9214,3 +9214,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2069] - Bleb Florp: gitaarproefje afgesteld op Sarniezz
 - Clip 32 (`docs/concept/muziek/gitaarproef/`): geluste gitaar met de aanslag en het doorklinken van Sarniezz vanaf 0:30, het voorbeeld dat Jordi noemde. Niet in de ROM.
+
+### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
+- Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.

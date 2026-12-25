@@ -114,12 +114,26 @@ def sarniezz(note):
     return x / np.abs(x).max() + .05 * ds.plectrum(len(x))
 
 
+def mond(note):
+    """Als sarniezz(), maar gespeeld zoals Jordi het voorzong (25 dec): zachtere aanslag, de toon blijft voller staan."""
+    x = ds.piek(ds.piek(ds.piek(lus(note, 1.5), 330, 14, .6), 1350, -9, .9), 3200, 9, .7)
+    t = np.arange(len(x)) / SR
+    x = x * (.42 + .58 * np.exp(-t / .06)) * 10 ** (-5 * t / 20)
+    return x / np.abs(x).max() + .04 * ds.plectrum(len(x))
+
+
+_ = None
+# zelfde ritme en dezelfde melodietonen als CEL/STAART in fu_bleb.py, maar niet steeds terug naar de lage grondtoon:
+ZONDER_LAAG = [0, 7, _, _, 6, _, _, 3, _, 1, 0, _, _, 7, _, _, 10, _, _, 6, _, 3, _, 1]        # vorige toon klinkt door
+LOPEND = [6, 7, _, 5, 6, _, 2.5, 3, _, 1, 0, _, 6, 7, _, 7, 10, _, 7, 6, 5, 3, 2.5, 1]         # een buurtoon ervoor in de plaats
+
+
 def zang_oct(note):
     a, b = zang(note), zang(note + 12, 2)
     return a / np.abs(a).max() + .7 * b / np.abs(b).max()
 
 
-def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0):
+def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0, schuif=0):
     """Aaneengesloten lijn: elke toon duurt tot de volgende (+ `over` s uitklinken). glij = de tweede toon van een paar wordt niet
     opnieuw aangeslagen maar op dezelfde snaar gegrepen (hammer-on/slide): toonhoogte verandert, klank loopt door. Op de GBA kan
     dat met een pitch bend op een aangehouden noot."""
@@ -138,6 +152,9 @@ def vloei(gm, tonen, start, g, u, wortel, basis, glij, over=.03, vol=1.0):
         if len(groep) > 1:
             q = int(ACHT * SR); m = int(.018 * SR)                 # 18 ms schuiven
             toon[q:] = basis + groep[1][1]; toon[q - m:q] = np.linspace(basis + groep[0][1], basis + groep[1][1], m)
+        if schuif and k > len(groep):                              # schuift in 25 ms vanaf de vorige toon, hooguit een hele toon
+            q0 = int(.025 * SR); van = np.clip(ev[k - len(groep) - 1][1] - groep[0][1], -2, 2) * schuif
+            toon[:q0] += np.linspace(van, 0, q0)
         pos = np.cumsum(2 ** ((toon - wortel) / 12) * rate / SR)
         x = np.interp(pos, np.arange(len(a)), a, right=0)
         if len(groep) > 1:                                         # de vinger geeft een klein zetje
@@ -260,7 +277,7 @@ def uit_rom(naam):
     return (a.astype(float) - 128) / 127, r
 
 
-def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True):
+def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, tweede=None, vloeiend=None, over=.03, lagen=(), laat=0, gitaar=True, lijn=None, schuif=0):
     wortel = 56 + omhoog
     g = uit_rom('fu_dada_gtr_50' if not omhoog else 'fu_dada_gtr_62') if klank is None else gba(klank(wortel), rate)
     if klank is None:
@@ -270,7 +287,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
     gm = np.zeros_like(m)
     if vloeiend:
         for k in range(2):
-            vloei(gm, riff(k), 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over)
+            vloei(gm, (lijn or riff(k)[:24]) + riff(k)[24:], 32 * k * ACHT + laat, g, u, wortel, D + omhoog, vloeiend == 'glij', over, schuif=schuif)
     for k in range(0 if vloeiend else 2):
         for i, x, ln in lengtes(riff(k), soort):
             v = 1.0 if i % 3 == 0 and i < 24 else .8
@@ -319,6 +336,7 @@ def proef(nr, titel, klank, soort, omhoog=0, rate=21024, echo=0, wissel=False, t
 
 W = dict(wissel=True)
 G = dict(wissel=True, vloeiend='glij')
+M = dict(wissel=True, vloeiend='los', schuif=1)
 PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {}), ('kort_en_lang', None, 'mix', {}),
            ('kort_en_lang_down_en_up', None, 'mix', W), ('zelfde_maar_octaaf_hoger', None, 'mix', dict(W, omhoog=12)),
            ('dun_en_helder', strat, 'mix', W), ('octaver_en_echo', octaver, 'mix', dict(W, echo=.3)),
@@ -345,7 +363,10 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('lus_blijft_klinken', lus, 'lang', G), ('lus_schoner', lambda n: lus(n, 1.0), 'lang', G),
            ('lus_met_drone_en_detune', lus, 'lang', dict(G, lagen=('drone', 'detune'))),
            # afgesteld op de plek die Jordi noemde ("sarniezz bijv vanaf 30 sec")
-           ('lus_naar_sarniezz', sarniezz, 'lang', dict(wissel=True, vloeiend='los'))]
+           ('lus_naar_sarniezz', sarniezz, 'lang', dict(wissel=True, vloeiend='los')),
+           # ronde 6: voiceclip van Jordi ("dit is wat ik denk te horen"): speelwijze eruit gemeten, geen noten overgenomen
+           ('mond_zelfde_riff', mond, 'lang', M), ('mond_zonder_lage_noot', mond, 'lang', dict(M, lijn=ZONDER_LAAG)),
+           ('mond_lopende_lijn', mond, 'lang', dict(M, lijn=LOPEND))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

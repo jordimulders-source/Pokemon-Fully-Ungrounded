@@ -1,9 +1,3 @@
-BerryBlender_Text_BlendWithTheBlendMaster:
-	.string "Blend Master: Indeed I am!\n"
-	.string "The Blend Master am I!\p"
-	.string "Blend with me, and you shall witness\n"
-	.string "the mastery I bring to blending!$"
-
 BerryBlender_Text_SeeMyMasteryInAction:
 	.string "Blend Master: Hmmm! So, you wish to\n"
 	.string "see my mastery in action?$"
@@ -55,31 +49,3 @@ BerryBlender_Text_BlendMasterPokeblockCaseFull:
 	.string "Your {POKEBLOCK} Case appears to be full!\p"
 	.string "I shall be here all day!\n"
 	.string "Use some {POKEBLOCK}S and hurry back!$"
-
-BerryBlender_Text_WhoaAwesome:
-	.string "Whoa!\n"
-	.string "Awesome!$"
-
-BerryBlender_Text_WickedlyFast:
-	.string "Wickedly fast!$"
-
-BerryBlender_Text_WhatAnExpert:
-	.string "What an expert!$"
-
-BerryBlender_Text_MadeAmazingPokeblocksWithMaster:
-	.string "When I blended with the Master,\n"
-	.string "we made amazing {POKEBLOCK}S!$"
-
-BerryBlender_Text_QualitiesOfBlendMaster:
-	.string "Eyes that track the arrow with\n"
-	.string "machinelike intensity…\p"
-	.string "A hand that taps the A Button\n"
-	.string "with clockwork-like precision…\p"
-	.string "Possessing these qualities makes\n"
-	.string "the Blend Master truly great.$"
-
-BerryBlender_Text_MasterWorksOnSkillsInMountains:
-	.string "The Blend Master's supposed to work\n"
-	.string "on his skills deep in the mountains.\p"
-	.string "Sometimes, he comes to Lilycove\n"
-	.string "to blend Berries all day long.$"

@@ -1895,35 +1895,6 @@ MatchCall_Text_OldChampion::
 	.string "What is a rare stone anyway? All I can\n"
 	.string "think of is a wine cork…$"
 
-MatchCall_Text_MayRayquazaCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "May: Hi, {PLAYER}{KUN}!\p"
-	.string "I was just in Pacifidlog a little\n"
-	.string "while ago.\p"
-	.string "I saw a giant green Pokémon\n"
-	.string "flying high in the sky.\p"
-	.string "I…\n"
-	.string "I've never seen anything like it.\p"
-	.string "I wonder what it was.\n"
-	.string "Is this maybe a major discovery?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
-
-MatchCall_Text_BrendanRayquazaCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "Brendan: Hey, {PLAYER}!\n"
-	.string "I was in Pacifidlog just now.\p"
-	.string "I saw this huge green Pokémon\n"
-	.string "flying across the sky.\p"
-	.string "I've never seen anything that\n"
-	.string "amazing before.\p"
-	.string "I wish you could've seen it,\n"
-	.string "{PLAYER}.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
-
 MatchCall_Text_May1::
 	.string "May: Hi, {PLAYER}{KUN}!\p"
 	.string "Mr. Briney retired as a Sailor,\n"
@@ -2365,11 +2336,6 @@ MatchCall_Text_BirchRegisterCall:
 MatchCall_Text_RegisteredBirch:
 	.string "Registered Prof. Birch\n"
 	.string "in the PokéNav.$"
-
-MatchCall_Text_UnusedProfBirch:
-	.string "Prof. Birch: When one has both\n"
-	.string "the Pokédex and PokéNav, studying\l"
-	.string "Pokémon becomes more fun, eh?$"
 
 MatchCall_Text_MrStone1::
 	.string "Mr. Stone: Oh? Uh… {PLAYER}{KUN}? The\n"

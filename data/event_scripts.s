@@ -346,41 +346,15 @@ gText_PokemonCenterSign::
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "Pokémon Center$"
 
-gText_MomOrDadMightLikeThisProgram::
-	.string "{STR_VAR_1} might like this program.\n"
-	.string "… … … … … … … … … … … … … … … …\p"
-	.string "Better get going!$"
-
-gText_WhichFloorWouldYouLike::
-	.string "Welcome to Lilycove Department Store.\p"
-	.string "Which floor would you like?$"
-
-gText_SandstormIsVicious::
-	.string "The sandstorm is vicious.\n"
-	.string "It's impossible to keep going.$"
-
 gText_SelectWithoutRegisteredItem::
 	.string "An item in the Bag can be\n"
 	.string "registered to SELECT for easy use.$"
-
-gText_PokemonTrainerSchoolEmail::
-	.string "There's an e-mail from Pokémon Trainer\n"
-	.string "School.\p"
-	.string "… … … … … …\p"
-	.string "A Pokémon may learn up to four moves.\p"
-	.string "A Trainer's expertise is tested on the\n"
-	.string "move sets chosen for Pokémon.\p"
-	.string "… … … … … …$"
 
 gText_PlayerHouseBootPC::
 	.string "{PLAYER} booted up the PC.$"
 
 gText_PokeblockLinkCanceled::
 	.string "The link was canceled.$"
-
-gText_UnusedNicknameReceivedPokemon::
-	.string "Want to give a nickname to\n"
-	.string "the {STR_VAR_2} you received?$"
 
 gText_PlayerWhitedOut::
 	.string "{PLAYER} is out of usable\n"
@@ -432,15 +406,6 @@ gText_RegisteredTrainerinPokeNav::
 	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
 	.string "in the PokéNav.$"
 
-gText_ComeBackWithSecretPower::
-	.string "Do you know the TM Secret Power?\p"
-	.string "Our group, we love the TM Secret\n"
-	.string "Power.\p"
-	.string "One of our members will give it to you.\n"
-	.string "Come back and show me if you get it.\p"
-	.string "We'll accept you as a member and sell\n"
-	.string "you good stuff in secrecy.$"
-
 gText_PokerusExplanation::
 	.string "Your Pokémon may be infected with\n"
 	.string "Pokérus.\p"
@@ -450,13 +415,6 @@ gText_PokerusExplanation::
 	.string "well. Don't tell the ministry.$"
 
 	.include "data/text/surf.inc"
-
-gText_DoorOpenedFarAway::
-	.string "It sounded as if a door opened\n"
-	.string "somewhere far away.$"
-
-gText_BigHoleInTheWall::
-	.string "There is a big hole in the wall.$"
 
 gText_SorryWirelessClubAdjustments::
 	.string "I'm terribly sorry, this room is\n"
@@ -468,16 +426,6 @@ gText_SorryWirelessClubAdjustments::
 gText_UndergoingAdjustments::
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
-
-@ Unused
-gText_SorryTradeCenterInspections::
-	.string "I'm terribly sorry. The Trade Center\n"
-	.string "is undergoing inspections.$"
-
-@ Unused
-gText_SorryRecordCornerPreparation::
-	.string "I'm terribly sorry. The Record Corner\n"
-	.string "is under preparation.$"
 
 gText_PlayerHandedOverTheItem::
 	.string "{PLAYER} handed over the\n"
@@ -495,16 +443,8 @@ gText_PlayerFoundTMHMs::
 	.string "{PLAYER} found {STR_VAR_3} {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
-gText_Sudowoodo_Attacked::
-	.string "The weird tree doesn't like the\n"
-	.string "Wailmer Pail!\p"
-	.string "The weird tree attacked!$"
-
 gText_LegendaryFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
-
-gText_WantWhichFloor::
-	.string "Which floor do you want?$"
 
 	.include "data/text/pc_transfer.inc"
 	.include "data/text/questionnaire.inc"
@@ -633,9 +573,6 @@ Text_MonFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
 
 @ Call for legendary bird trio
-Text_Gyaoo::
-	.string "Gyaoo!$"
-
 EventScript_BrailleCursorWaitButton::
 	special BrailleCursorToggle
 	waitbuttonpress
@@ -699,7 +636,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/apprentice.inc"
 	.include "data/scripts/battle_pike.inc"
 	.include "data/text/blend_master.inc"
-	.include "data/text/battle_tent.inc"
 	.include "data/text/move_tutors.inc"
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/trainer_hill.inc"

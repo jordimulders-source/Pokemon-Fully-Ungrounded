@@ -1376,12 +1376,6 @@ LilycoveCity_ContestLobby_Text_ContestReception:
 	.string "This is the reception counter for\n"
 	.string "Pokémon Contests.$"
 
-@ Unused
-LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests:
-	.string "Hello!\p"
-	.string "This reception counter is only\n"
-	.string "for 4-player Pokémon Contests.$"
-
 LilycoveCity_ContestLobby_Text_EnterContest1:
 	.string "Would you like to enter your Pokémon\n"
 	.string "in our Contests?$"
@@ -1470,10 +1464,6 @@ LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4:
 	.string "in this Contest.\p"
 	.string "Your Pokémon is Entry No. 4.\n"
 	.string "The Contest will begin shortly.$"
-
-LilycoveCity_ContestLobby_Text_ComeThroughHere:
-	.string "Please come in through here.\n"
-	.string "Good luck!$"
 
 LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize:
 	.string "Congratulations! Your Pokémon is the\n"
@@ -1573,179 +1563,15 @@ ContestHall_Text_PickUpPrizeAtCounterLater:
 	.string "the reception counter later.\l"
 	.string "Please do compete again!$"
 
-@ Unused
-ContestHall_Text_OnlyRegister4Players:
-	.string "I only register four players for\n"
-	.string "Pokémon Contests.\p"
-	.string "If three other players link up, all\n"
-	.string "four may enter the same Contest.\p"
-	.string "Would you like to take part?$"
-
-LilycoveCity_ContestLobby_Text_ProgressWillBeSaved:
-	.string "Before entering a Contest, your\n"
-	.string "progress will be saved.$"
-
 LilycoveCity_ContestLobby_Text_ParticipateAnotherTime:
 	.string "We hope you will participate another\n"
 	.string "time.$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_EnterContest2:
-	.string "Would you like to enter a Contest?$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_Explain4PlayerContest:
-	.string "When four players are ready, connect\n"
-	.string "over a Game Link cable, and register\l"
-	.string "with me, please.\p"
-	.string "Please choose the same Contest\n"
-	.string "as your fellow contestants.\p"
-	.string "The Contest begins as soon as all\n"
-	.string "players register their entry.\p"
-	.string "After that, the usual Contest rules\n"
-	.string "apply.$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_EnterWhichContest2:
-	.string "Which Contest would you like to enter?$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_EnterWhichPokemon2:
-	.string "Which Pokémon would you like to enter?$"
-
-LilycoveCity_ContestLobby_Text_Transmitting:
-	.string "Transmitting…$"
-
-LilycoveCity_ContestLobby_Text_TransmissionError:
-	.string "Transmission error…$"
-
-LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest:
-	.string "You may have chosen a different\n"
-	.string "Contest than another player.$"
-
-LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice:
-	.string "You may have made a different\n"
-	.string "choice than another player.$"
-
-LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel:
-	.string "Please wait.\n"
-	.string "… … B Button: Cancel$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_ParticipateAnotherTime2:
-	.string "We hope you will participate another\n"
-	.string "time.$"
-
-@ Unused
-LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain:
-	.string "Transmission error.\n"
-	.string "Please try again.$"
-
-LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX:
-	.string "Your Pokémon will be entered in\n"
-	.string "the Contest.\p"
-	.string "Your Pokémon is Entry No. {STR_VAR_2}.$"
-
-LilycoveCity_ContestLobby_Text_ContestBeginShortly:
-	.string "The Contest will begin shortly.$"
-
-LilycoveCity_ContestLobby_Text_LinkContestReception:
-	.string "Welcome! This is the Pokémon Contest\n"
-	.string "link reception counter.\p"
-	.string "You may enter Contests together with\n"
-	.string "one or more friends.$"
-
-LilycoveCity_ContestLobby_Text_WhichTopic2:
-	.string "Which topic would you like?$"
-
-LilycoveCity_ContestLobby_Text_EnterContest3:
-	.string "Would you like to enter a Contest?$"
-
-LilycoveCity_ContestLobby_Text_EnterWhichContest3:
-	.string "Which Contest would you like to enter?$"
-
-LilycoveCity_ContestLobby_Text_MonInNoCondition2:
-	.string "Your Pokémon appears to be in no\n"
-	.string "condition to take part in a Contest…$"
-
-LilycoveCity_ContestLobby_Text_EggCannotTakePart2:
-	.string "I'm sorry, but an Egg cannot take part\n"
-	.string "in a Pokémon Contest.$"
-
-LilycoveCity_ContestLobby_Text_EnterWhichPokemon3:
-	.string "Which Pokémon would you like to enter?$"
 
 LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader:
 	.string "Please decide which of you will\n"
 	.string "become the Group Leader.\p"
 	.string "The other players must then choose\n"
 	.string "“Join Group.”$"
-
-LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode:
-	.string "At least one player has entered using\n"
-	.string "the 4-player reception counter.\p"
-	.string "There must be four players connected\n"
-	.string "using a GBA Game Link cable.\p"
-	.string "When the four players are ready,\n"
-	.string "select G-Mode (Global Mode),\l"
-	.string "then register to enter again, please.$"
-
-LilycoveCity_ContestLobby_Text_ExplainLinkContest:
-	.string "This is a Contest for two to four\n"
-	.string "players linked using a Wireless\l"
-	.string "Adapter or a GBA Game Link cable.\p"
-	.string "Participants are first asked to choose\n"
-	.string "the mode they wish to enter.\p"
-	.string "There are two different modes.\p"
-	.string "E-Mode (Emerald Mode) is for\n"
-	.string "two to four players, each with a\l"
-	.string "Pokémon Emerald Game Pak.\p"
-	.string "G-Mode (Global Mode) is only for\n"
-	.string "four players, each with a Pokémon\l"
-	.string "Emerald, Ruby, or Sapphire Game Pak.\p"
-	.string "The players should discuss which mode\n"
-	.string "they want, then choose the same mode.\p"
-	.string "Once all the players have chosen\n"
-	.string "the same Contest in the same mode,\l"
-	.string "the entry registration is complete.\p"
-	.string "After that, a Contest will start in\n"
-	.string "the usual manner.$"
-
-LilycoveCity_ContestLobby_Text_ExplainEMode:
-	.string "In E-Mode (Emerald Mode),\n"
-	.string "a Link Contest can be held with\l"
-	.string "two to four players. Each player must\l"
-	.string "have a Pokémon Emerald Game Pak.\p"
-	.string "The players must be linked with each\n"
-	.string "other using Wireless Adapters or\l"
-	.string "GBA Game Link cables.\p"
-	.string "If there are fewer than four players,\n"
-	.string "Trainers in the hall will join to fill\l"
-	.string "the 4-player Contest lineup.\p"
-	.string "Please be aware that E-Mode is not\n"
-	.string "available in Pokémon Ruby or Sapphire.$"
-
-LilycoveCity_ContestLobby_Text_ExplainGMode:
-	.string "G-Mode (Global Mode) is specifically\n"
-	.string "for four players who are linked using\l"
-	.string "GBA Game Link cables.\p"
-	.string "Each player must have a Pokémon\n"
-	.string "Emerald, Ruby, or Sapphire Game Pak.\p"
-	.string "The Contest starts after all players\n"
-	.string "choose G-Mode (Pokémon Emerald) or\l"
-	.string "enter through the 4-player reception\l"
-	.string "counter (Pokémon Ruby or Sapphire).$"
-
-LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode:
-	.string "I'm terribly sorry.\p"
-	.string "G-Mode does not function\n"
-	.string "with Wireless Adapters.\p"
-	.string "Please select E-Mode or try\n"
-	.string "again using a GBA Game Link cable.$"
-
-LilycoveCity_ContestLobby_Text_WhichContestMode:
-	.string "Which Contest Mode would you like\n"
-	.string "to enter?$"
 
 ContestHall_Text_GettingStartedWireless:
 	.string "MC: Hello! We're just getting started\n"

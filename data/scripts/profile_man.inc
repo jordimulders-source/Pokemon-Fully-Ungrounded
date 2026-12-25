@@ -160,10 +160,3 @@ ProfileMan_Text_YourCutOfTheProfits:
 	.string "Here. Your cut of the profits.\p"
 	.string "Don't tell the others. They get paid\n"
 	.string "in exposure.$"
-
-@ Unused
-ProfileMan_Text_YouKnowSecretSaying:
-	.string "Oh?\n"
-	.string "You know the secret saying!\p"
-	.string "That means you're now a fellow member\n"
-	.string "of the Mystery Event Club!$"

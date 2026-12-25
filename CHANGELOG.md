@@ -9288,3 +9288,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over v5: bekkens en drums "nu goed", maar de bas vanaf 0:56 "doet nu weer het doom ding" en de gitaar in de tweede climax "wordt ook afgekapt".
 - Oorzaak: niet te veel instrumenten (0 noten weg), maar te kort geschreven noten: 59% en 56% van de tijd geluid, tegen 87-91% waar het goed was. Nu 85-89%. In de tweede climax spelen alleen de drums nog dubbel zo snel.
 - Twee versies van de bas: A dezelfde noten maar langer (song 619 in de ROM), B lopend, zonder steeds terug te springen naar de lage grondtoon (`fu_vs_bleb_v6A_bas_langer.mp3`, `v6B_bas_loopt.mp3`).
+
+### [v.0.0.2088] - Onderzoek: zit er een patroon in de afgekeurde melodieën?
+- Op verzoek van Jordi: Bleb Florp versie 6 (0:51) vergeleken met 21 andere versies waarbij hij klaagde dat één instrument de melodie bepaalt, 12 goedgekeurde versies en 39 originele nummers.
+- Uitkomst: deels. Er is een vaste gewoonte (vanaf de grondtoon omhoog en terug, vaak E G A B A G: 33 van onze 60 versies, 2 van 39 originele), maar die zit ook in de goedgekeurde nummers. Mamallpa v3 (afgekeurd) en v4 (goed) hebben dezelfde melodie. Geen aparte toonladder.
+- Nieuw: `docs/concept/muziek/MELODIE_PATROON.md` en `tools/grounded/zin_check.py` (vindt 9 van 22 klachten, 1 vals alarm bij 12 goedgekeurde, 0 bij 39 originele; dus geen keuring). Les in `docs/lessen/MUZIEK.md` gecorrigeerd.
+- Geen muziek, samples of ROM gewijzigd.

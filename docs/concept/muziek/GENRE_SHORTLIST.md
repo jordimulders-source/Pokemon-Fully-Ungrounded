@@ -22,7 +22,7 @@ Clips en uitleg per genre: `kjarkas/README.md`.
 | **Surfrock** | battle theme | "is echt een battle theme ja" (nieuw nummer gemaakt) | `genres/32_surfrock2.mp3` |
 
 ## Nog niet goed genoeg, nieuwe versie wacht op Jordi
-Sertanejo (36) en bachata (35), eerdere versies totaal niet herkenbaar (Jordi); chamamé (28), samba in de stijl van Jorge Ben (34).
+Sertanejo (36, "al veel herkenbaarder"), bachata (35, nog geen oordeel); chamamé (28), samba in de stijl van Jorge Ben (34).
 
 ## Open of afgevallen
 Caporal (geen plek), chuntunqui (flashback, onzeker), huayno (is Altiplano). Af: choro, landó in deze vorm. Alle woorden: `genres/FEEDBACK.md`.

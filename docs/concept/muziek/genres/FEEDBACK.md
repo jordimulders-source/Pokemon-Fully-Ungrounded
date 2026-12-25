@@ -3,7 +3,7 @@
 |---|---|---|
 | Kaseko | "moet sowieso het Moksi stadje worden waar ik nog niet definitief op een naam had gereageerd, al mag het nog iets meer een surinaams achtig nummer klinken zoals je in een restaurant hoort, maar daar doe ik wel onderzoek naar nog" | **Smeltkroes**; wacht op zijn onderzoek |
 | Kawina | "de kawina percussie is echt subliem en schreeuwt jungle" | shortlist: jungle; percussie niet wijzigen |
-| Sertanejo | "doet me nog niet voldoende aan echte sertanejo denken waar al die hits in waren [...] chora me liga, balada boa, le le le, ai se eu te pego, wat meer zo'n accordion die er hard overheen gaat" | versie 2: "sertanejo en bachata herken ik totaal niet in je clips namelijk"; versie 3 (36) |
+| Sertanejo | "doet me nog niet voldoende aan echte sertanejo denken waar al die hits in waren [...] chora me liga, balada boa, le le le, ai se eu te pego, wat meer zo'n accordion die er hard overheen gaat" | versie 2: "sertanejo en bachata herken ik totaal niet in je clips namelijk"; versie 3 (36): "ja sertanejo is al veel herkenbaarder" |
 | Forró | "ook een potentieel route nummer of markt of gebouw ofzo" | shortlist |
 | Choro | "onderscheidt zich net niet genoeg" | valt af |
 | Maracatu | "lijkt echt op themes die in een jrpg zouden kunnen zitten" | shortlist |
@@ -28,5 +28,5 @@
 - **Bachata:** requinto acht achtsten per maat, laag-midden-hoog-laag-midden-hoog-laag-hoog; slaggitaar op alle acht met basnoten op 1, 3 en 4; bongo acht slagen met een lage op 4.
   Drie delen: derecho (couplet, alles op achtsten), majao (refrein, bongo en güira alleen op de tel), mambo (güira 1, 2-en, 3, 4-en). Mineur, i-iv-V7, 120-140 bpm.
   Bronnen: Ubisoft "Breaking Down Bachata" en iASO "Bachata Breakdown" (alleen via zoekresultaten gelezen). Versie 2 speelde zestienden: twee keer te snel.
-- **Sertanejo:** mengt o.a. arrocha en vanerão; *Ai se eu te pego*: 96 bpm, I-V-vi-IV (Hooktheory, LaCuerda). Precieze drumpatronen en wat de accordeon speelt niet gevonden; versie 3 is daar een gok.
+- **Sertanejo:** mengt o.a. arrocha en vanerão; *Ai se eu te pego*: 96 bpm, I-V-vi-IV (Hooktheory, LaCuerda). Precieze drumpatronen en wat de accordeon speelt niet gevonden; versie 3 was daar een gok, maar Jordi vindt hem "al veel herkenbaarder": meezinghook met herhaalde noten in volle accordeonakkoorden, kick op elke tel, verschoven handgeklap, kaal couplet ertussen.
 - Over de gitaar van Antony Santos zelf is niets concreets gevonden.

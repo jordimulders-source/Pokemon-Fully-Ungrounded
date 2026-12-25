@@ -9178,6 +9178,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
 - Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.
 
-### [v.0.0.2060] - Pokémon van Bleb Florp gekozen
+### [v.0.0.2060] - Muziek: sertanejo versie 3 herkenbaarder
+- Oordeel van Jordi vastgelegd, met wat er in deze versie werkt (`docs/concept/muziek/genres/FEEDBACK.md`).
+
+### [v.0.0.2061] - Battle! Bleb Florp, versie 3: schone gitaar
+- Jordi over v2: "het gitaar geluid is nu echt net doom", "en dat vind ik niet kloppen". Gitaar, akkoorden en bas nagemeten tegen de opnames en bijna zonder vervorming gemaakt: sterke grondtoon, aflopende boventonen, duidelijke aanslag. Noten, opbouw en drums zijn gelijk gebleven.
+- Twee gitaren om te vergelijken: A schoon (in de ROM) en B feller met een licht randje (`docs/concept/muziek/previews/fu_vs_bleb_v3A.mp3`, `fu_vs_bleb_v3B.mp3`).
+
+### [v.0.0.2062] - Pokémon van Bleb Florp gekozen
 - Jordi: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". De teams van Klunp (ook als bondgenoot), Floyl, Slunk en Ooump bestaan nu alleen uit deze soorten; Unown en de rest van het eerste voorstel zijn eruit.
 - Wie welke soort heeft is een voorlopige verdeling (`docs/concept/sprites/dada_team/SPEC.md`).

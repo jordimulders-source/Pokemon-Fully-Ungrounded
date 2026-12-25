@@ -9137,3 +9137,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2049] - Muziekplan: stijl los van de echte locatie
 - Muziekstijlen hoeven niet precies bij de echte plek te passen (Jordi), vastgelegd in `docs/concept/muziek/OST_PLAN.md`.
+
+### [v.0.0.2050] - Locatienamen: Bajada Path nog niet goedgekeurd
+- De naam van de jungle-afdaling is een werknaam zonder akkoord van Jordi (`docs/concept/LOCATIENAMEN.md`).

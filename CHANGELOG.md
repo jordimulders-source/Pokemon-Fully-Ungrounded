@@ -9265,3 +9265,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2082] - Bleb Florp: gitaarproefjes met effecten
 - Naar een tekst over de gear van Angine de Poitrine (via Jordi): de schone Fender met chorus, een klein randje, een ringmodulator, en chorus met de ringmodulator alleen in het trapje (`docs/concept/muziek/gitaarproef/69` t/m `72`). Niet in de ROM.
+
+### [v.0.0.2083] - Bleb Florp: gitaar afgestemd op Fabienk
+- Jordi wees de gitaar aan in Fabienk (studio) vanaf 1:31. Hoogte en boventonen gemeten en de schone Fender daarop afgestemd (`docs/concept/muziek/gitaarproef/73`, en `74` met chorus). De opname zelf staat niet in de repo. Niet in de ROM.

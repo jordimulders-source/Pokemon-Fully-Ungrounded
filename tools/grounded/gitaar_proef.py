@@ -250,6 +250,8 @@ def effecten(x, welke, grond):
     """Ronde 16, naar gear-tekst via Jordi. chorus = tweede, licht zwevende kopie (Jazz Chorus; GBA: tweede stem met detune);
     rand = heel lichte overdrive; ring = maal een sinus op de grondtoon (GBA: in de sample gebakken); ring_trap = alleen in het trapje."""
     n = np.arange(len(x)); t = n / SR
+    if 'fabienk' in welke:                                         # boventonen naar Fabienk (studio) vanaf 1:31: sterk midden, zacht hoog
+        x = ds.piek(ds.filt(ds.filt(x, 'lowpass', 1600, 2), 'lowpass', 1650, 4), 1000, 5, 1.0)
     if 'rand' in welke:
         v = np.abs(x).max(); y = np.tanh(2.2 * x / v + .1) - np.tanh(.1); x = y / np.abs(y).max() * v
     if 'ring' in welke or 'ring_trap' in welke:
@@ -553,7 +555,10 @@ PROEVEN = [('nu_alles_lang', None, 'lang', {}), ('alles_kort', None, 'kort', {})
            ('schoon_chorus', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('chorus',))),
            ('schoon_klein_randje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('rand',))),
            ('schoon_ringmodulator', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring',))),
-           ('chorus_ring_alleen_trapje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring_trap', 'chorus')))]
+           ('chorus_ring_alleen_trapje', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-5, effect=('ring_trap', 'chorus'))),
+           # ronde 17 (Jordi: "fabienk studio vanaf 1:31")
+           ('klank_fabienk', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('fabienk',))),
+           ('klank_fabienk_chorus', None, 'lang', dict(T, lijn=DICHTBIJ, spel=dict(clean=1), toets=-3, effect=('fabienk', 'chorus')))]
 if __name__ == '__main__':
     for nr, p in enumerate(PROEVEN, 1):
         if len(sys.argv) < 2 or str(nr) in sys.argv[1:]:

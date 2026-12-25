@@ -26,13 +26,13 @@ TON = dict(acc=([FU + 'accordion_60', FU + 'accordion_72'], 66), nylon=([FU + 'n
            charango=([FU + 'charango_64', FU + 'charango_76'], 70), tromb=([FU + 'trombone_55', FU + 'trombone_67'], 61), marimba=([FU + 'marimba'], 0),
            trumpet=([V + 'trumpet_60', V + 'trumpet_72'], 70), strings=([V + 'string_ensemble_60', V + 'string_ensemble_72'], 68),
            piano=([V + 'piano1_48', V + 'piano1_60', V + 'piano1_72'], 56), harp=([V + 'harp'], 0), bass=([V + 'fingered_bass'], 0), tuba=([V + 'tuba_39', V + 'tuba_51'], 45),
-           bell=([V + 'tubular_bell'], 0), organ=([V + 'organ2'], 0), whistle=(['sd90_classical_whistle'], 0), drive=(['sd90_classical_overdrive_guitar'], 0))
+           bell=([V + 'tubular_bell'], 0), accv=([V + 'accordion'], 0), ver=([V + 'trumpet_60', V + 'trumpet_72'], 70), sbas=([V + 'synth_bass'], 0), organ=([V + 'organ2'], 0), whistle=(['sd90_classical_whistle'], 0), drive=(['sd90_classical_overdrive_guitar'], 0))
 PLUK = 'nylon solo charango marimba piano harp bass bell'.split()
 SL = dict(kick=(V + 'rnd_kick', .8), snare=(V + 'rnd_snare', .5), osnare=(V + 'orchestra_snare', .5), caixa=(FU + 'caixa', .45), hat=(FU + 'dembow_hat', .3), crash=(V + 'orchestra_cymbal_crash', .35),
           cow=('sd90_cowbell', .25), tri=('sd90_open_triangle', .28), shk=(FU + 'shaker', .4), guiL=(FU + 'guiro_long', .35), gui=(FU + 'guiro_short', .32), claves=(FU + 'claves', .28),
           cong=(FU + 'conga_open', .45), slap=(FU + 'conga_slap', .4), tumba=(FU + 'tumba', .5), boH=(FU + 'bongo_hi', .4), boL=(FU + 'bongo_lo', .45), bombo=(FU + 'schoon_bombo', .65), aro=(FU + 'schoon_bombo_aro', .4),
           cajB=(FU + 'cajon_bass', .7), cajS=(FU + 'cajon_slap', .45), surdo=(FU + 'surdo', .7), tamb=(FU + 'tamborim', .35), ago=(FU + 'agogo_hi', .25), agoL=(FU + 'agogo_lo', .28), taiko=(V + 'taiko', .7), timp=(V + 'timpani', .6),
-          tambourine=(V + 'tambourine', .3))
+          tambourine=(V + 'tambourine', .3), clap=(V + 'tr909_hand_clap', .4), cuica=(FU + 'cuica', .3))
 C = {}; K = {}
 
 
@@ -56,7 +56,7 @@ def smp(f):
 def snaar(m, sec, hel=.5, trem=0):
     """Karplus-Strong: stalen snaar; hel < .5 = feller, trem = tremolo (surf)."""
     f = 440 * 2 ** ((m - 69) / 12); per = SR / f; n = int((sec + .2) * SR); P = int(per - hel); fr = per - hel - P
-    b = np.random.default_rng(m).uniform(-1, 1, P + 2); b = b - np.roll(b, P // 5); y = np.zeros(n + P + 2); y[:P + 2] = b
+    b = np.random.default_rng(int(m * 100)).uniform(-1, 1, P + 2); b = b - np.roll(b, P // 5); y = np.zeros(n + P + 2); y[:P + 2] = b
     c0, c1, c2 = (1 - hel) * (1 - fr), (1 - hel) * fr + hel * (1 - fr), hel * fr
     i = P + 2
     while i < len(y):                                   # per periode in een keer
@@ -77,7 +77,9 @@ def note(ins, m, sec, vol):
         return CA['d', f] * vol * g
     q = (ins, m, round(sec, 3))
     if q not in CA:
-        if ins in ('steel', 'surf', 'twang'):
+        if ins == 'req':                                # requinto met chorus: drie licht ontstemde snaren
+            CA[q] = (snaar(m, sec, .33) + .6 * snaar(m + .07, sec, .33) + .6 * snaar(m - .07, sec, .33)) * .6
+        elif ins in ('steel', 'surf', 'twang'):
             CA[q] = snaar(m, sec, .5 if ins == 'steel' else .4, dict(steel=0, surf=.35, twang=.12)[ins])
         else:
             fs, sp = TON[ins]; f = fs[0] if len(fs) == 1 or m < sp else (fs[2] if len(fs) > 2 and m >= sp + 12 else fs[1])
@@ -87,7 +89,10 @@ def note(ins, m, sec, vol):
             y = np.interp(x, np.arange(len(d)), d, right=0); e = np.ones(n); k = int(sec * SR); e[k:] = np.exp(-np.arange(n - k) / (rel * SR / 4))
             u = 48 if ins != 'strings' else 900; e[:u] *= np.linspace(0, 1, u)
             if lp and ins in PLUK: e *= np.exp(-np.arange(n) / SR * 1.6)
-            CA[q] = y * e * g
+            y = y * e * g
+            if ins == 'ver':                            # trompet in de verte: zachte inzet, hoog eraf
+                u = min(n, 2600); y[:u] *= np.linspace(0, 1, u); w = np.hanning(33); y = np.convolve(y, w / w.sum(), 'same')
+            CA[q] = y
     return CA[q] * vol
 
 

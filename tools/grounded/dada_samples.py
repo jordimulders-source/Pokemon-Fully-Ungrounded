@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Klanken voor de battle themes van Bleb Florp (stijl: Angine de Poitrine; meetwaarden in docs/concept/muziek/ANGINE_STUDIE.md).
 Gitaar, bas en drums uit FluidR3 door een eigen versterker; de kreet is gesynthetiseerd; niets uit opnames van de band.
-  fu_dada_gtr_50/62/74   gitaar met lichte overdrive die doorklinkt (v1 was een kort snaarmodel: "meer een synth", Jordi)
+  fu_dada_gtr_50/62/74   schone elektrische gitaar die doorklinkt (v1 kort snaarmodel: "meer een synth"; v2 vervormd: "echt net doom", Jordi)
   fu_dada_oct_62/74      dezelfde gitaar met een octaaf erboven (octaver)
   fu_dada_akk_50         open akkoord (grondtoon, kwint, octaaf) in een sample: een stem, dus als geheel een kwarttoon te schuiven
   fu_dada_bas_38         bas met plectrum en overdrive
@@ -60,30 +60,56 @@ def plectrum(n):
     return filt(k, 'bandpass', [1800, 4500])
 
 
+GRUIS = float(os.environ.get('DADA_GRUIS', 0.6))   # 0.6 = vrijwel schoon, 1.6 = randje; v2 (2.4 + middenpiek) klonk "echt net doom" (Jordi)
+
+
+def schoon(x, note):
+    """Enkelspoels-elektrisch, vrijwel zonder vervorming: de grondtoon blijft de sterkste, boventonen lopen af (gemeten:
+    ongeveer 0, -9, -11, -14, -16 dB), en de aanslag springt boven de naklank uit."""
+    f0 = 440 * 2 ** ((note - 69) / 12)
+    y = np.tanh(GRUIS * x + .06) - np.tanh(.06)
+    y = filt(filt(y, 'highpass', 70, 1), 'lowpass', 5000, 2)
+    F = np.fft.rfft(y); f = np.fft.rfftfreq(len(y), 1 / SR)            # boventonen naar het gemeten verloop trekken
+    doel = np.array([0, -9, -11, -14, -16, -19, -21, -23, -25, -26]) + np.arange(10) * (GRUIS - .6) * .8
+    P = np.abs(np.fft.rfft(y[:SR // 3] * np.hanning(SR // 3), len(y)))
+    piekh = np.array([P[(f > f0 * (k - .3)) & (f < f0 * (k + .3))].max() for k in range(1, 11)])
+    g = np.clip(doel - 20 * np.log10(piekh / piekh[0]), -18, 14)
+    F *= 10 ** (np.interp(f, f0 * np.arange(1, 11), g) / 20)
+    y = np.fft.irfft(F, len(y))
+    return piek(y, 2200, 6 + 5 * (GRUIS - .6), .6)                       # glans van een enkelspoels: anders is de mix dof (gemeten)
+
+
+def tik(y, db=7, tau=.035):
+    return y * (1 + (10 ** (db / 20) - 1) * np.exp(-np.arange(len(y)) / SR / tau))
+
+
 def gitaar(note, octaaf=0.0):
-    x = echt(27, note) + .5 * echt(25, note)                          # elektrisch + staalsnaren voor de aanslag
+    x = echt(27, note) + .6 * echt(25, note)                          # elektrisch schoon + staalsnaren voor de aanslag
+    y = schoon(x / np.abs(x).max(), note)
+    y = y / np.abs(y).max()
     if octaaf:
-        x = x + octaaf * echt(27, note + 12)
-    y = buizen(x / np.abs(x).max(), 3.0 if octaaf else 2.4)
-    y = piek(y, 1500 if note < 56 else 700, 9 if note < 56 else 3, .7)
-    y = verval(y, 26)
-    return y / np.abs(y).max() + .25 * plectrum(len(y))
+        h = echt(27, note + 12); h = schoon(h, note + 12)
+        y = y + octaaf * h / np.abs(h).max()
+    y = tik(verval(y, 26))
+    return y / np.abs(y).max() + .22 * plectrum(len(y))
 
 
 def akkoord(note):
     n = int(SR * DUUR)
     y = np.zeros(n)
-    for i, (iv, g) in enumerate(((0, 1), (7, .8), (12, .8))):  # elke snaar eigen vervorming: geen gerommel
-        s = int(SR * .009 * i)
-        y[s:] += g * buizen(echt(27, note + iv) + .4 * echt(25, note + iv), 3)[:n - s]
-    y = verval(y, 20)
-    return y / np.abs(y).max() + .2 * plectrum(n)
+    for i, (iv, g) in enumerate(((0, 1), (7, .8), (12, .8))):  # elke snaar los, een duidelijke haal
+        s = int(SR * .012 * i)
+        h = schoon(echt(27, note + iv) + .6 * echt(25, note + iv), note + iv)
+        y[s:] += g * (h / np.abs(h).max())[:n - s]
+    y = tik(verval(y, 22), 5)
+    return y / np.abs(y).max() + .22 * plectrum(n)
 
 
 def bas(note):
     x = echt(34, note)                                                 # basgitaar met plectrum
     y = filt(x, 'lowpass', 300)
-    return verval(1.2 * y / np.abs(y).max() + .9 * piek(buizen(x, 4, 90, 2600), 900, 6), 16) + .2 * plectrum(len(x))
+    y = piek(y, 440 * 2 ** ((note - 69) / 12), 9, 1.2)                     # stevige grondtoon, geen grom
+    return tik(verval(1.2 * y / np.abs(y).max() + .6 * buizen(x, 1.2, 90, 2600), 16), 4) + .15 * plectrum(len(x))
 
 
 def bleh():

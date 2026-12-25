@@ -9170,3 +9170,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe gebouwen naar de bouwstijl van La Paz (`tools/concept/kaarten/huizen.py`): koloniaal huis met pannendak en erker, baksteenhuis met buitentrap, leemhuis met strodak en oven, Pokémon Center met kerkgevel, Mart met getrapte top. Allemaal op een voet van de rots van de kloof.
 - Deuren zijn dicht en gaan in vier standen open: huizen draaien, Center, Mart en kabelstations schuiven. Voorbeeldfilm in `docs/concept/kaarten/lacaltura/r5/deuren.gif` (en `deuren_traag.gif`), gemaakt met `deurfilm.py`.
 - Tegelbudget: 931 / 981 / 1000 metatiles (grens 1024). In het midden zijn daarvoor enkele parasols, bankjes, een kar en grote keien weg. Nog niet in de ROM.
+
+### [v.0.0.2058] - Muziek: oordeel over de genres, negen nieuwe clips
+- Shortlist telt nu zestien genres; kaseko wordt Smeltkroes, tango nuevo is een optie voor el presidente, kawina hoort bij de jungle (`docs/concept/muziek/GENRE_SHORTLIST.md`, letterlijk in `genres/FEEDBACK.md`).
+- Nieuwe versies van sertanejo, bachata, chamamé, beide westerns, vallenato en surfrock, plus een kwaadaardige champeta en sambarock. Niet in de ROM.
+
+### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
+- Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.
+
+### [v.0.0.2060] - Muziek: sertanejo versie 3 herkenbaarder
+- Oordeel van Jordi vastgelegd, met wat er in deze versie werkt (`docs/concept/muziek/genres/FEEDBACK.md`).
+
+### [v.0.0.2061] - Battle! Bleb Florp, versie 3: schone gitaar
+- Jordi over v2: "het gitaar geluid is nu echt net doom", "en dat vind ik niet kloppen". Gitaar, akkoorden en bas nagemeten tegen de opnames en bijna zonder vervorming gemaakt: sterke grondtoon, aflopende boventonen, duidelijke aanslag. Noten, opbouw en drums zijn gelijk gebleven.
+- Twee gitaren om te vergelijken: A schoon (in de ROM) en B feller met een licht randje (`docs/concept/muziek/previews/fu_vs_bleb_v3A.mp3`, `fu_vs_bleb_v3B.mp3`).

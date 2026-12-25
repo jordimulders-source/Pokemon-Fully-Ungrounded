@@ -16,6 +16,13 @@ gym leader nog open) · La Banda (655) · Realm Trio (650) · Mamallpa (618) · 
 - **Nergens een fluit als drager**; elektrische gitaar alleen in korte, droge riffs.
 - **Eén nummer per landschap**, niet per kaart.
 
+## Los Kjarkas (wens van Jordi, 25 dec; plek open)
+Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Voorstel Claude, niet besloten:
+- **La Caltura** als caporal/saya in plaats van de rustige morenada. Melodie in twee stemmen (tertsen) op een warm, zangerig
+  instrument; charango/ronroco als motor; fluiten alleen als antwoord tussen de zinnen, dus niet als drager.
+- **Andere optie:** Las Ruincas, als langzaam, weemoedig nummer.
+- Geen melodie van hen overnemen, ook niet *Llorando se fue*.
+
 ## Leitmotif: het thema van Mamallpa (besloten)
 Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer een subliem idee", "op bepaalde plekken".
 - **Het motief** (uit `tools/grounded/mamallpa_theme.py`, `M_I` maat 1): **B E G B**, drie korte noten omhoog en een lange. In majeur is het

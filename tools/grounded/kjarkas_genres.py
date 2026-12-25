@@ -44,7 +44,8 @@ def render(ev,bpm,end,out):
     s=(W.T*32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','160k',out],input=s,check=True)
     return W.shape[1]/SR
-import os
+import os,sys
+KIES=sys.argv[1:]          # bv. 'chicha' of '1_huayno'; leeg = alles
 os.makedirs("genres",exist_ok=True)
 MIN=lambda r:[r,r+3,r+7];MAJ=lambda r:[r,r+4,r+7]
 def chord(c):
@@ -79,6 +80,7 @@ G['6_cueca']=dict(bpm=200,bl=3,ch='G G D D D D G G'.split(),mel='''D5:.5 B4:.5 G
  per=3,st=[(0,.6),(.5,.4),(1,.9),(1.5,.4),(2,.9),(2.5,.4)],dr=[(0,'aro',.5),(1,'bombo',.9),(2,'bombo',.8),(1.5,'aro',.5)],bas=[(0,0,.9),(1.5,7,.9)])
 DR=dict(bombo=('schoon_bombo',.55),aro=('schoon_bombo_aro',.45),bel=('shaker',.45),shk=('shaker',.35))
 for name,x in G.items():
+    if KIES and name not in KIES:continue
     bl=x['bl'];n=len(x['ch']);T=bl*n;m,tt=mel(x['mel']);assert abs(tt-T)<1e-6,(name,tt,T)
     off=[(nm,x['ch'][int(t//bl)]) for t,d,k in m for nm in [k] if d>=1 and k%12 not in {c%12 for c in chord(x['ch'][int(t//bl)])[1]}]
     ev=[];rep=x.get('rep',2);lead=T/n*(2 if bl<4 else 1)
@@ -123,3 +125,50 @@ for name,x in G.items():
     LD=[e for e in ev if e[2]==x['a'] and e[4]>=V[x['a']]*.6 and e[5] in (-.1,.25,-.3,.3)]
     print('  melodie t.o.v. rest dB',round(rms(LD)-rms([e for e in ev if e not in LD]),1))
     s=render(ev,x['bpm'],end+1,f'genres/{name}.mp3');print(name,round(s,1),'s; lange tonen buiten akkoord:',[k for k in off])
+
+
+def surf(m,sec):
+    """Surfgitaar: gestemde snaar (Karplus-Strong), helder, met tremolo. Nog geen GBA-sample."""
+    f=440*2**((m-69)/12);per=SR/f;n=int((sec+.25)*SR);P=int(per);fr=per-.5-P
+    if fr<0:P-=1;fr+=1
+    rng=np.random.default_rng(m);b=rng.uniform(-1,1,P+2);b=b-np.roll(b,P//5);y=np.zeros(n+P+2);y[:P+2]=b
+    for i in range(P+2,n+P+2):
+        a_=(1-fr)*y[i-P]+fr*y[i-P-1];c_=(1-fr)*y[i-P-1]+fr*y[i-P-2] if i>P+2 else a_
+        y[i]=.9965*(.5*a_+.5*c_)
+    y=y[P+2:][:n];t=np.arange(n)/SR;e=np.ones(n);k=int(sec*SR);e[k:]=np.exp(-np.arange(n-k)/(.05*SR))
+    return y*e*(1-.35*(.5+.5*np.sin(2*np.pi*7*t)))*.16/max(y[:SR//4].std(),1e-6)
+
+
+def chicha():
+    INS['surf']=None;INS['orgel']=(['orgel']*2,0,.05)
+    global R
+    oud=R;R='sound/direct_sound_samples/sc88pro_';d,sr,_,lp=load('organ2');C['orgel']=(d,sr,48,lp);R=oud    # sample klinkt een octaaf lager dan zijn sleutel
+    basis=note
+    def nt(ins,m,sec,vol):
+        return surf(m,sec)*vol if ins=='surf' else basis(ins,m,sec,vol)
+    globals()['note']=nt
+    ch='Dm Dm C C Bb C Dm Dm'.split()
+    m,tt=mel('''A4:.5 D5:.5 C5:.5 D5:.5 F5:.75 D5:.25 r:1 C5:.5 E5:.5 D5:.5 C5:.5 G4:1 r:1
+ D5:.5 F5:.5 D5:.5 Bb4:.5 C5:.75 A4:.25 G4:1 A4:.5 F4:.5 G4:.5 E4:.5 D4:1 r:1''');assert tt==16,tt
+    ant={3:'A5:.25 G5:.25 F5:.25 D5:.25',7:'G5:.25 E5:.25 D5:.25 C5:.25',15:'D5:.25 F5:.25 A5:.5'}
+    ev=[];end=4+3*16
+    for b in range(0,end,2):
+        c=ch[((b-4)//2)%8] if b>=4 else 'Dm';r,t3=chord(c);lo=r if r>=40 else r+12
+        for q in (0,1):
+            ev+=[(b+q,.1,'guiro_long',60,.30,.35),(b+q+.5,.1,'guiro_short',60,.26,.35),(b+q+.75,.1,'guiro_short',60,.20,.35),(b+q,.1,'cowbell',60,.10,-.4)]
+            for k in t3:ev.append((b+q+.5,.22,'orgel',k+24 if k+24<=74 else k+12,.10,-.3))
+        ev+=[(b,.1,'tumba',60,.45,-.1),(b+.5,.1,'conga_slap',60,.3,-.2),(b+1.5,.1,'conga_open',60,.35,-.2),(b+1.75,.1,'conga_open',60,.28,-.2)]
+        ev+=[(b,.8,'nylon',lo,.75,0),(b+1,.4,'nylon',lo+7 if lo+7<52 else lo-5,.65,0),(b+1.5,.4,'nylon',lo,.65,0)]
+    for k,(lead,v,re_,rv) in enumerate((('orgel',.34,'surf',.75),('surf',1.0,'orgel',.26),('orgel',.34,'surf',.75))):
+        t0=4+16*k
+        for t,d,q in m:ev.append((t0+t,d*.9,lead,q,v,-.1))
+        if k==2:
+            for t,d,q in tweede(m,ch,2):ev.append((t0+t,d*.9,'surf',q,.6,.25))
+        for b,s_ in ant.items():
+            for t,d,q in mel(s_)[0]:ev.append((t0+b+t,d*.9,re_,q,rv,.25))
+    for i,q in enumerate(('D4','F4','A4','C5','D5','C5','A4','F4')):ev.append((2+i*.25,.22,'surf',p(q),.5,.2))
+    r,t3=chord('Dm');ev+=[(end,1.5,'orgel',k+24,.16,-.2) for k in t3]+[(end,1.5,'surf',p('D5'),.5,.2),(end,1.5,'nylon',50,.8,0),(end,.1,'tumba',60,.5,0)]
+    print('7_chicha',round(render(ev,98,end+1,'genres/7_chicha.mp3'),1),'s')
+
+
+if not KIES or 'chicha' in KIES:chicha()

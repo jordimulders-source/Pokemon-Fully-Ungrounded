@@ -9146,3 +9146,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Vlaggenmasten, meer slingers met vlaggetjes, banier, bloempotten naast de deuren, bloemperken, vaten, extra lantaarns en kratten op alle drie de kaarten.
 - De drie kabelstations delen hun onderbouw; alleen het dak heeft de kleur van de lijn.
 - Alle drie de kaarten onder de harde grens van 1024 metatiles (936 / 996 / 993). Niet in de ROM.
+
+### [v.0.0.2052] - Muziek: genres uitproberen, met chicha
+- Experiment verbreed van Los Kjarkas naar genres voor de hele game (Jordi). Eerste nieuwe clip: chicha (`docs/concept/muziek/kjarkas/7_chicha.mp3`). Niet in de ROM.
+
+### [v.0.0.2053] - Muziek: shortlist met genres
+- Genres die Jordi ziet zitten: taquirari, cueca en chicha (`docs/concept/muziek/GENRE_SHORTLIST.md`).
+
+### [v.0.0.2054] - Battle! Bleb Florp, eerste versie (gewone leden)
+- Nieuw gevechtsnummer in de stijl van Angine de Poitrine, met een zelfverzonnen riff: song 619 `MUS_FU_VS_BLEB` (`tools/grounded/fu_bleb.py`, `docs/concept/muziek/previews/fu_vs_bleb_v1.mp3`). Intro 11 s, lus 78 s: riff in groepjes van drie boven een beat in vieren, een lege plek halverwege, opbouw met roffel en een climax waarin iedereen dezelfde riff speelt. Met een korte kreet voor het begin van de lus en op de climax.
+- Eigen klanken gesynthetiseerd: tokkelgitaar, gitaar met octaver, open akkoord, bas met plectrum, droge drums en de kreet (`tools/grounded/dada_samples.py`).
+- Nog niet gekoppeld aan de trainers van Bleb Florp en niet in de jukebox; wacht op Jordi. Het nummer voor Klunp volgt.
+
+### [v.0.0.2055] - Muziek: achttien nieuwe genreclips
+- Suriname, Brazilië, bachata, Argentinië, western, Colombia en een paar extra, met luisterpagina (`docs/concept/muziek/genres/README.md`). Niet in de ROM.
+
+### [v.0.0.2056] - Battle! Bleb Florp, versie 2
+- Na Jordi's oordeel over v1: gitaar en bas klinken nu als opgenomen snaren die doorklinken in plaats van een korte synth; het loopje in de intro breekt niet meer af; de gitaarlijnen gaan acht maten langer door en het lege stuk duurt twee keer zo lang.
+- Nieuw eindstuk (vanaf 1:52) met de opbouw van het slot van Sarniezz en eigen noten: dun, een zware riff die blijft dreunen, iedereen dezelfde riff, roffel, landing. Het nummer duurt nu 2:45 (lus 2:33) (`docs/concept/muziek/previews/fu_vs_bleb_v2.mp3`).
+- Studie gecorrigeerd: korte losse noten gelden voor Fabienk, niet voor Yor Zarad en Sherpa (`docs/concept/muziek/ANGINE_STUDIE.md`).

@@ -47,7 +47,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - De drums houden een herkenbare beat (hihat gelijkmatig, kick en snare op vaste plekken); de rare telling zit in de lengte van de riff. Daarom kun je blijven knikken.
 - Breuken worden aangekondigd met samen gespeelde klappen of een roffel, daarna landt iedereen op de eerste tel.
 - Sarniezz maat 49-72: bas en drums spelen alleen losse gezamenlijke stoten, de gitaar loopt alleen door. Daarna komt de volle groove terug.
-- Bijna alles staat in korte, losse noten met rusten ertussen (Fabienk: vrijwel overal staccato). De rusten horen bij de riff.
+- **Nootlengte verschilt per nummer (gecorrigeerd 25 dec):** hier stond eerst dat bijna alles kort en los is; dat was te algemeen. Fabienk is echt staccato (vlak voor de volgende noot is de gitaar ±40 dB weggezakt), maar in Yor Zarad en Sherpa klinken gitaar en bas door tot de volgende noot (hooguit ±7 dB zachter, uitsterven ±15-30 dB per seconde). Jordi hoorde dit: "Hun gitaren en bassen klinken worden wat langer aangeslagen voor mijn gevoel." (Meting in de volle mix, dus ruw.)
 
 ## 3. Riffs
 - Kort, weinig tonen, veel herhaling. Bas en gitaar spelen de hoofdriff samen, in octaven.

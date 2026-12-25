@@ -65,3 +65,11 @@ keysplit fu_s71, 0
 keysplit fu_s59, 0
 	split 0, 59
 	split 1, 127
+
+keysplit fu_s56, 0
+	split 0, 56
+	split 1, 127
+
+keysplit fu_s68, 0
+	split 0, 68
+	split 1, 127

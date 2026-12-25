@@ -19,11 +19,11 @@ class Kwart(Arr):
 
     GITAAR = {'git': 0, 'haak': 1, 'oct': 2, 'akk': 3}               # begint elk bij een andere aanslag: samen spelen blijft levend
 
-    def q(self, part, bar, pos, ln, note, vel):
+    def q(self, part, bar, pos, ln, note, vel, hard=None):
         ev = self.n(part, bar, pos, ln, math.floor(note), vel)
         if part in self.GITAAR:                                    # elke aanslag een andere opname; zacht alleen laag en naast de tel
             t = self.__dict__.setdefault('beurt', dict(self.GITAAR))
-            hard = pos % 8 == 0 or note > 60
+            hard = pos % 8 == 0 or note > 60 if hard is None else hard
             self.extra[part].append((ev[0], mido.Message('program_change', program=(88 if hard else 94) + t[part] % 4)))
             t[part] += 1
         self.__dict__.setdefault('kw', {}).setdefault(part, []).append((ev[0], note - math.floor(note)))
@@ -141,6 +141,16 @@ def lang_drums(a, d, roffel):
     a.parts['crash'].sort()
     for x, y in zip(a.parts['crash'], a.parts['crash'][1:]):
         x[1] = min(x[1], y[0])
+
+
+# v13 (Jordi: "het is of 5,41 of 5,58. de laatste noot voor de bleh moet hetzelfde zijn als in de originele intro en daar moet die zo
+# natuurlijk mogelijk en kort mogelijk naar toe werken"): (laatste noot van het origineel, [(plaats, lengte, toon)], plaats van de slotnoot)
+ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en meteen B
+          'a2': (46, [(30, 4, 14)], 34),                           # C# twee keer zo lang, dan B: zo eindigt ook de lange intro
+          'a3': (46, [(30, 1, 15.5), (31, 1, 15), (32, 1, 14.5), (33, 1, 14)], 34),  # het trapje van de lange intro, vier keer zo snel
+          'b1': (48, [], 34),                                      # 5,58: G# en meteen B
+          'b2': (48, [(34, 2, 17)], 36),                           # G# E B: zo zakt het loopje zelf ook (3,1-3,5 s)
+          'b3': (48, [(34, 4, 14)], 38)}                           # G#, lange C#, B
 
 
 def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
@@ -320,23 +330,28 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
             a.q('bas', b, 0, 12, D - 12, 114); drums(a, 'kick', b, [(0, 116), (4, 96), (8, 110), (12, 96)], KICK)
         knal(0)
         L, kb, kp = 5, 4, 0                                            # plaats van de kreet in maat 4
-        if slot in ('thuis', 'eigen') or isinstance(slot, int):                             # v11 (Jordi: in de originele intro "gaat die dan allerlei kanten op
-            stop = slot if isinstance(slot, int) else 41           # v12 (Jordi: "net te vroeg", "op diverse momente stoppen"): 42-47
+        route = ROUTES.get(slot)
+        if slot in ('thuis', 'eigen') or isinstance(slot, int) or route:                             # v11 (Jordi: in de originele intro "gaat die dan allerlei kanten op
+            stop = slot if isinstance(slot, int) else route[0] + 1 if route else 41           # v12 (Jordi: "net te vroeg", "op diverse momente stoppen"): 42-47
             for i in range(32, stop):                                # terwijl ik denk dat die daar zou kunnen stoppen", tussen 4 en 5 s):
                 b, p = 2 + (i - 32) // 8, (i - 32) % 8 * 2         # noot voor noot het origineel, tot het accent op 4,36 s
                 a.q('git', b, p, 2, D + val[i] + 12 * (val[i] < 10), 112 if i % 3 == 2 else 92)
                 if i % 3 == 2:
-                    a.q('haak', b, p, 5, D + 12 + val[i], 92)
+                    a.q('haak', b, p, 5 if not route else min(5, route[2] - (i - 32) * 2), D + 12 + val[i], 92)
             drums(a, 'kick', 2, [(0, 114), (6, 88), (12, 96)], KICK); drums(a, 'tom', 2, [(3, 70), (9, 82)], TOML)
             a.q('bas', 2, 0, 16, D - 12, 114)
             hb, hp, hl = 3, 2, 10
             if stop > 41:                                          # posities in zestienden vanaf maat 2, zoals in de lange intro
-                w = (stop - 32) * 2
+                w = route[2] if route else (stop - 32) * 2
+                for p, ln, x in route[1] if route else ():
+                    a.q('git', 2, p, ln, D + x, 108, True)
+                    if p == 30 and ln == 4:                                 # het accent op 5,41 s houdt de tweede gitaar
+                        a.q('haak', 2, p, w - p, D + 12 + val[47], 92)
                 for m in range(16, w, 16):
                     a.q('bas', 2, m, min(16, w - m), D - 12, 114)
                     drums(a, 'kick', 2, [(m + p, v) for p, v in ((0, 114), (6, 88), (12, 96)) if m + p < w - 1], KICK)
                     drums(a, 'tom', 2, [(m + p, v) for p, v in ((3, 70), (9, 82)) + (((14, 92),) if m > 16 else ()) if m + p < w - 1], TOML)
-                kr = w + 12 if stop != 47 else 40                  # kreet na het uitsterven; de riff op de eerste halve maat daarna
+                kr = w + 10 if route or stop == 47 else w + 12                  # kreet na het uitsterven; de riff op de eerste halve maat daarna
                 L = 2 + -(-(kr + 7) // 8) * .5
                 kb, kp, hb, hp, hl = 2, kr, 2, w, kr - w - 2
         else:                                                      # v10: zijn laatste vier noten uitlopend (A) of in tempo (B)
@@ -355,7 +370,7 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
         if slot == 'eigen' or isinstance(slot, int):               # stoppen op de noot die het origineel daar speelt
             eind = [('git', val[stop] + 12 * (val[stop] < 10)), ('bas', -12)] + ([('haak', 12 + val[stop])] if stop % 3 == 2 else [])
         for part, sh in eind:
-            a.q(part, hb, hp, hl, D + sh, 114)
+            a.q(part, hb, hp, hl, D + sh, 114, True if route else None)
             van, duur = (hp + 16 * (hb - 3), hl) if hl < 12 else (0, 12)         # uitsterven in plaats van dichtknijpen
             for k in range(duur):
                 a.cc(part, a.t(3, 0) + (a.t(3, 1) - a.t(3, 0)) * (van + k), 7, round(VOL[part] * (1 - k / duur) ** .7) if k else VOL[part])
@@ -585,7 +600,8 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47):
 
 
 SONGS = {'lang': lambda: grunt('vs_bleb', 'lang', 2, True), 'tempo': lambda: grunt('bleb_tempo', 'lang', 2, True, 'tempo'), 'uitloop': lambda: grunt('bleb_uitloop', 'lang', 2, True, 'uitloop'), 'thuis': lambda: grunt('bleb_thuis', 'lang', 2, True, 'thuis'), 'eigen': lambda: grunt('bleb_eigen', 'lang', 2, True, 'eigen'), 'lang_b': lambda: grunt('bleb_lang_b', 'lang_b'), 'basis': lambda: grunt('bleb_basis'), 'funk': lambda: grunt('bleb_funk', 'funk'), 'extra': lambda: grunt('bleb_extra', 'extra')}
-SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})   # intro stopt bij noot n
+SONGS.update({f's{n}': (lambda n=n: grunt(f'bleb_s{n}', 'lang', 2, True, n)) for n in range(42, 54)})
+SONGS.update({n: (lambda n=n: grunt(f'bleb_{n}', 'lang', 2, True, n)) for n in ROUTES})   # intro stopt bij noot n
 if __name__ == '__main__':
     for n in sys.argv[1:] or SONGS:
         SONGS[n]()

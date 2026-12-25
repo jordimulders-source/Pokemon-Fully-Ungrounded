@@ -68,7 +68,8 @@
   - **Oordeel over intro v8 (25 dec, letterlijk):** "ok steeds beter, op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu".
   - **Oordeel over intro v9 (25 dec, letterlijk):** "vind dat stuk nu nog steeds onnatuurlijk afkappen"; "ik denk dat als je de originele intro pakt, dan gaat het me puur om de seconde tussen 4 en 5 in"; "want in de originele intro gaat die dan allerlei kanten op terwijl ik denk dat die daar zou kunnen stppen".
   - **Oordeel over intro v11 (25 dec, letterlijk):** "nee net te vroeg"; "doe in de volgende ronde het op diverse momente stoppen"; "dan kan ik netjes aangeven waar".
-  - **Oordeel over de reeks (25 dec, letterlijk):** "behoud 5,41 en probeer nog een paar noten later". Daarna nr. 7-12: 5,58 t/m 6,45 s, wachten op Jordi.
+  - **Oordeel over de reeks (25 dec, letterlijk):** "behoud 5,41 en probeer nog een paar noten later". Daarna nr. 7-12: 5,58 t/m 6,45 s.
+  - **Oordeel over nr. 7-12 (25 dec, letterlijk):** "het is of 5,41 of 5,58. de laatste noot voor de bleh moet hetzelfde zijn als in de originele intro en daar moet die zo natuurlijk mogelijk en kort mogelijk naar toe werken, probeer een paar variaties". **v13, zes routes (wacht op Jordi):** a1 C# B; a2 lange C# B; a3 het kwarttoontrapje van het origineel, versneld; b1 G# B; b2 G# E B; b3 G# lange C# B (`ROUTES` in `fu_bleb.py`).
   - **Intro v12 (25 dec):** zes stopmomenten, 4,53 t/m 5,41 s, steeds op de noot die het origineel daar speelt.
   - **Intro v11 (25 dec):** het origineel tot het accent op 4,36 s, dan 1 = grondtoon of 2 = zijn eigen noot (D), uitsterven, kreet 5,6 s. v10 (vóór die aanwijzing): A = laatste vier noten uitlopend, B = in tempo.
   - **Intro v9 (25 dec):** de tweede gitaar (octaaf hoger, vanaf 3,5 s) is weg; trapje in drie zestienden per toon in plaats van twee, landing op de lage B.

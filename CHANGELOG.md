@@ -9177,3 +9177,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2059] - Muziek: bachata en sertanejo opnieuw vanuit de theorie
 - Vorige versies waren totaal niet herkenbaar (Jordi). Bachata nu op het vaste tokkelpatroon met derecho, majao en mambo; sertanejo met een meezinghook. Theorie en bronnen in `docs/concept/muziek/genres/FEEDBACK.md`. MPB bevestigd.
+
+### [v.0.0.2060] - Pokémon van Bleb Florp gekozen
+- Jordi: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". De teams van Klunp (ook als bondgenoot), Floyl, Slunk en Ooump bestaan nu alleen uit deze soorten; Unown en de rest van het eerste voorstel zijn eruit.
+- Wie welke soort heeft is een voorlopige verdeling (`docs/concept/sprites/dada_team/SPEC.md`).

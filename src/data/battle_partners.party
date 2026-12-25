@@ -157,17 +157,21 @@ Gender: Male
 Music: Suspicious
 AI: Check Bad Move / Try To Faint / Check Viability
 
-PROBOPASS
+GUARANGLE
 Level: 43
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Moai Watch
-- Tri Attack
-- Discharge
-- Bug Buzz
+- Decoy Drop
+- Shadow Claw
+- Seed Bomb
+- Sucker Punch
 
-UNOWN_K
+SIGILYPH
 Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Air Slash
+- Psychic
+- Hypnosis
+- Cosmic Power
 
 CLAYDOL_REGIONAL
 Level: 42

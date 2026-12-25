@@ -53,6 +53,13 @@ Daarom speelt `tools/grounded/dominant_check.py` elk nummer na met de echte samp
 - **Eerlijk over de methode:** dit is de derde telwijze (eerst per instrument: geen verschil; daarna gelijk ritme samen; daarna ook verdeelde lijnen samen). De p-waarde is dus te gunstig. Alle uitkomsten zijn hier vermeld.
 - **Het chiptune-effect zelf is nog niet bewezen:** dat hoort een meting niet. Daarvoor ligt `blindtest/` klaar.
 
+## Uitslag blindtest (25 dec): weghalen maakt het kaler
+In Zygarde en Realm Trio C vond Jordi het **origineel het minst kaal**; zachter, met pauzes en zonder verdubbeling waren allemaal kaler (`blindtest/README.md`). Dus:
+- De verklaring "de dominante of verdubbelde lijn maakt het kaal" klopt niet. Verdubbeling geeft juist volheid: zonder was Zygarde "al helemaal" kaal.
+- Pauzes in de leidende lijn helpen alleen als een andere partij ze vult. Het eerdere regelvoorstel ("echte pauzes voor de leider") vervalt in die vorm.
+- Wat overblijft is Jordi's eigen punt: er moet meer náást de melodie gebeuren. Dat is nog niet getest met een versie waar lijnen bij komen.
+- Los hiervan: "de typische doom gitaar die me niet bevalt in zon nummer" (Realm Trio C, hoorbaar zodra de melodie zachter staat).
+
 ## Het grote punt volgens Jordi: het klinkt kaal (25 dec)
 Over de uitleg dat trompet, hoorn en blokgolf in Zygarde dezelfde lijn spelen: "**Dit is het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet
 per se hetzelfde doet als een gitaar bijvoorbeeld. Ik luister bijv ook niet vaak naar akoestische muziek**".

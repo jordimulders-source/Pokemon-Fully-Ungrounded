@@ -32,6 +32,7 @@ def discogrot():
     json.dump(dict(discogrot=dict(W=W,H=H,groep='discogrot',deuren=[],items=[],borden=[],npc=[],uit=dict(zuid=[(x,H-1) for x in u]),start=(u[0],H-3),off=(0,0),mens=[],gebouwen=[])),open(w+'/discogrot.json','w'))
 discogrot()
 GROEPEN+=['grotten2','ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
+import gymzalen; GYMSETS=gymzalen.tegels(w)                     # binnenkanten van de gyms
 Q={}
 for g in GROEPEN: Q.update(json.load(open(f'{w}/{g}.json')))
 ascii_=lambda t:unicodedata.normalize('NFD',t).encode('ascii','ignore').decode()
@@ -89,7 +90,7 @@ def rest(p,rx,hoog,laag):                                     # vrije nummers bu
 # ---- tegelsets
 LEV={g:json.load(open(f'{w}/{g}/levend.json')) for g in GROEPEN if os.path.exists(f'{w}/{g}/levend.json')}      # stromend water en lichtjes: paletwissels
 D=Q; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
-for g in GROEPEN:
+for g in GROEPEN+GYMSETS:
     d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
     P=np.zeros((16,16),'<u2')
     for i,l in enumerate(open(d+'paletten.pal')): P[i]=[(int(r)>>3)|(int(q)>>3)<<5|(int(b)>>3)<<10 for r,q,b in (z.split(',') for z in l.split())]
@@ -201,6 +202,10 @@ for k,(naam,ID,*_) in KAART.items():
     e=dict(id=f'LAYOUT_{ID}',name=f'{naam}_Layout',width=q['W'],height=q['H'],primary_tileset=f"gTileset_Sielo_{q['groep']}0",secondary_tileset=f"gTileset_Sielo_{q['groep']}1",border_filepath=o+'border.bin',blockdata_filepath=o+'map.bin',layout_version='emerald')
     if e['id'] in lay: lay[e['id']].clear(); lay[e['id']].update(e)
     else: L['layouts'].append(e); lay[e['id']]=e
+for k in gymzalen.GYM:
+    e=gymzalen.layouts(KAART[k][0],KAART[k][1],k)
+    if e['id'] in lay: lay[e['id']].clear(); lay[e['id']].update(e)
+    else: L['layouts'].append(e); lay[e['id']]=e
 wr('data/layouts/layouts.json',json.dumps(L,indent=2,ensure_ascii=False)+'\n')
 # ---- hulp voor kaarten
 def cellen(l):
@@ -264,6 +269,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
         v=vast.get(c); i=len(wa)
+        if isinstance(v,str) and v.startswith('dicht:') and k in gymzalen.GYM: v=ID+'_GYM'
         if isinstance(v,str) and v.startswith('dicht:'): bg.append(sign(*c,f'{naam}_EventScript_Locked','NORTH')); mm=np.fromfile(R+f'data/layouts/{naam}/map.bin','<u2'); mm[c[1]*q['W']+c[0]]|=0x400; mm.tofile(R+f'data/layouts/{naam}/map.bin'); d,el,mt=cellen(lay['LAYOUT_'+ID]); scr+=f'{naam}_EventScript_Locked::\n\tmsgbox {naam}_Text_Locked, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Locked',v[6:]); continue
         if isinstance(v,str): wa.append(warp(*c,v,0)); I.setdefault('terug',{})[v]=i; continue
         if v is None: soort,gfx,t=I['huizen'][huis]; huis+=1; hn=f'{naam}_House{huis}'; hid=f'{ID}_HOUSE{huis}'
@@ -315,6 +321,10 @@ for k,I in INHOUD.items():                                      # nu alle nummer
         c=q.pop('cel',None)
         if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
+# ---- binnenkant van de gyms
+for k,(n_,fn) in gymzalen.GYM.items():
+    naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst)); FL+=vl_
+    kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):
     p=f'data/maps/{naam}/map.json'; j=json.loads(rd(p)); fn(j); wr(p,json.dumps(j,indent=2,ensure_ascii=False)+'\n')

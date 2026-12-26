@@ -1,0 +1,46 @@
+"""Zet de binnenkanten van de gyms in de ROM. Wordt aangeroepen door sielo_wereld.py; de tekening en de puzzel staan in tools/concept/kaarten/ (bijv. zandloper.py).
+GYM: plek -> (mapnaam van de tekening, functie die objecten, warps, borden en scripts maakt). Wie hier staat, krijgt vanzelf een open deur in de stad."""
+import json,os,shutil,re
+R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; D=R+'docs/concept/kaarten/gyms/zalen/'
+def zaal(naam): return json.load(open(f'{D}{naam}/data/zaal.json'))
+def zandloper(Z,N,ID,h):
+    """De Zandloper. Vlag per stop; bij binnenkomst zet OnLoad het zand goed, een hendel laat het zakken en de camera kijkt even een ring lager."""
+    obj,warp,sign,tekst=h['obj'],h['warp'],h['sign'],h['tekst']; ob=[];wa=[];bg=[];t='';s=''; F=lambda i:f'FLAG_ZANDLOPER_STOP{i+1}'; KL='FLAG_ZANDLOPER_KLAAR'
+    vl=[F(i) for i in range(len(Z['stoppen']))]+[KL]; ox=Z['ladders'][0][1][0]-Z['ladders'][0][0][0]
+    wa.append(('stad',*Z['mat']))
+    for a,b in Z['ladders']: i=len(wa); wa+=[warp(*a,ID,i+1),warp(*b,ID,i)]
+    s+=f'{N}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_LOAD, {N}_OnLoad\n\t.byte 0\n\n{N}_OnLoad:\n'+''.join(f'\tcall_if_set {F(i)}, {N}_Zand{i}_2\n' for i in range(len(vl)-1))+'\tend\n\n'
+    for i,q in enumerate(Z['stoppen']):
+        w=Z['wissels'][str(q['n'])]; bv=[c for c in w if c[0]<ox-4]; on=[c for c in w if c[0]>=ox-4]
+        for st in (1,2):
+            for nm,cs in (('B',bv),('O',on)):
+                s+=f'{N}_Zand{i}{nm}_{st}:\n'+''.join(f'\tsetmetatile {x}, {y}, {m[st][0]}, {("FALSE","TRUE")[m[st][1]]}\n' for x,y,m in cs)+'\treturn\n\n'
+        s+=f'{N}_Zand{i}_2:\n\tcall {N}_Zand{i}B_2\n\tcall {N}_Zand{i}O_2\n\treturn\n\n'
+        # camera: van de speler naar dezelfde plek beneden en terug
+        s+=(f'{N}_EventScript_Stop{i}::\n\tlockall\n\tgoto_if_set {F(i)}, {N}_EventScript_Leeg\n\tplayse SE_SWITCH\n\tcall {N}_Zand{i}B_1\n\tspecial DrawWholeMapView\n\tplayse SE_M_SAND_ATTACK\n\tdelay 14\n\tcall {N}_Zand{i}B_2\n\tspecial DrawWholeMapView\n\tdelay 18\n'
+            f'\tspecial SpawnCameraObject\n\tapplymovement LOCALID_CAMERA, {N}_Movement_Heen\n\twaitmovement 0\n\tplayse SE_M_SAND_TOMB\n\tcall {N}_Zand{i}O_1\n\tspecial DrawWholeMapView\n\tdelay 14\n\tcall {N}_Zand{i}O_2\n\tspecial DrawWholeMapView\n\tdelay 34\n'
+            f'\tapplymovement LOCALID_CAMERA, {N}_Movement_Terug\n\twaitmovement 0\n\tspecial RemoveCameraObject\n\tsetflag {F(i)}\n\treleaseall\n\tend\n\n')
+        bg.append(sign(*q['hendel'],f'{N}_EventScript_Stop{i}'))
+    for nm,ri in (('Heen','right'),('Terug','left')): s+=f'{N}_Movement_{nm}:\n'+f'\twalk_fastest_{ri}\n'*ox+'\tstep_end\n\n'
+    s+=f'{N}_EventScript_Leeg::\n\tmsgbox {N}_Text_Leeg, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_Leeg','The plug is out. All of the sand went down.')
+    for j,l in enumerate(Z['liften']):
+        z=l['zaal']; vs=[F(i) for i,q in enumerate(Z['stoppen']) if q['zaal']==z]; x,y=Z['start'][z]
+        if f'{N}_EventScript_Lift{z}::' not in s: s+=f'{N}_EventScript_Lift{z}::\n\tlockall\n\tmsgbox {N}_Text_Lift, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {N}_EventScript_Niet\n\tplayse SE_ELEVATOR\n'+''.join(f'\tclearflag {v}\n' for v in vs)+f'\twarp MAP_{ID}, {x}, {y}\n\twaitstate\n\treleaseall\n\tend\n\n'
+        bg.append(sign(*l['plek'],f'{N}_EventScript_Lift{z}'))
+    s+=f'{N}_EventScript_Niet::\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_Lift','A sand lift. It carries all of the sand in this room back up, and you to the start of the room.|Use it?')
+    (ix,iy),(ux,uy)=Z['lift_in'],Z['lift_uit']
+    s+=f'{N}_EventScript_LiftIn::\n\tlockall\n\tgoto_if_unset {KL}, {N}_EventScript_Vast\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ux-1}, {uy+1}\n\twaitstate\n\treleaseall\n\tend\n\n{N}_EventScript_Vast::\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
+    s+=f'{N}_EventScript_LiftUit::\n\tlockall\n\tsetflag {KL}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ix+1}, {iy}\n\twaitstate\n\treleaseall\n\tend\n\n'
+    bg+=[sign(ix,iy,f'{N}_EventScript_LiftIn'),sign(ux,uy,f'{N}_EventScript_LiftUit')]; t+=tekst(f'{N}_Text_Vast','A lift to the very bottom. There is no sand down there to pull it up. Not yet.')
+    for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1): ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,f'{N}_EventScript_Npc{i}',mv='MOVEMENT_TYPE_LOOK_AROUND')); s+=f'{N}_EventScript_Npc{i}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)
+    lx,ly=Z['leader']; bg.append(sign(lx,ly-1,f'{N}_EventScript_Podium')); s+=f'{N}_EventScript_Podium::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=tekst(f'{N}_Text_Podium','Reserved for the Gym Leader. There is a thin layer of salt on it.')
+    return ob,wa,bg,s+t,vl
+GYM=dict(zoutvlakte=('zandloper',zandloper))
+def tegels(w):
+    """kopieert de tegelsets naar de werkmap, zodat sielo_wereld.py ze omzet als alle andere"""
+    uit=[]
+    for k,(n,_) in GYM.items(): shutil.copytree(f'{D}{n}/data',f'{w}/gym_{n}',dirs_exist_ok=True); uit.append('gym_'+n)
+    return uit
+def layouts(naam,ID,k):
+    n=GYM[k][0]; Z=zaal(n); o=f'data/layouts/{naam}_Gym/'; os.makedirs(R+o,exist_ok=True); shutil.copy(f'{D}{n}/data/zaal.bin',R+o+'map.bin'); import numpy as np; np.full(4,Z['rand']|0xC00,'<u2').tofile(R+o+'border.bin')
+    return dict(id=f'LAYOUT_{ID}_GYM',name=f'{naam}_Gym_Layout',width=Z['W'],height=Z['H'],primary_tileset=f'gTileset_Sielo_gym_{n}0',secondary_tileset=f'gTileset_Sielo_gym_{n}1',border_filepath=o+'border.bin',blockdata_filepath=o+'map.bin',layout_version='emerald')

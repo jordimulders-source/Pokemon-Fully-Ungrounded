@@ -12,6 +12,7 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
+#include "gym_stoet.h"
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
@@ -1168,6 +1169,7 @@ void PlayerSetAnimId(u8 movementActionId, enum CopyMovement copyableMovement)
     {
         PlayerSetCopyableMovement(copyableMovement);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], movementActionId);
+        Stoet_SpelerBeweegt(movementActionId); // gym 6: de stoet loopt mee
     }
 }
 

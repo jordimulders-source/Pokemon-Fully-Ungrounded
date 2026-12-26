@@ -858,6 +858,17 @@
       "border_filepath": "data/layouts/Zoutvlakte_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Zoutvlakte_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRANDSTAD_GYM",
+      "name": "Strandstad_Gym_Layout",
+      "width": 38,
+      "height": 36,
+      "primary_tileset": "gTileset_Sielo_gym_stoet0",
+      "secondary_tileset": "gTileset_Sielo_gym_stoet1",
+      "border_filepath": "data/layouts/Strandstad_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Strandstad_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

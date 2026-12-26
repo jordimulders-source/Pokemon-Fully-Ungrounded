@@ -6,7 +6,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing uitgespeeld) |
 | 3 Fire, De Lont | San Picante | nog te bouwen |
-| 6 Bug, De Stoet | Rio de Saudade | nog te bouwen |
+| 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | nog te bouwen |
 | 8 Cosmic, De Planeten | Astrazonas | nog te bouwen |
 
@@ -15,6 +15,13 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - Een stop eruit: het zand zakt naar dezelfde plek beneden. Boven bult → vlak → kuil, beneden kuil → vlak → bult; alleen vlak is begaanbaar. De camera kijkt eerst naar de bak en dan een ring lager.
 - De zandlift zet één zaal terug. De lift in de leaderzaal gaat naar de ingang en blijft daarna open, dus de puzzel hoeft maar één keer.
 - `zandloper.py` bewijst bij elke bouw dat je nooit vast kunt lopen (alle 5744 standen).
+
+## De Stoet
+- Vier zalen op één kaart. Wie je aanspreekt, sluit direct achter je aan (vooraan in de rij); de rest loopt precies jouw pad na. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
+- Zaal 1 (twee dansers): drie trommels op een rij, hoe het werkt. Zaal 2 (vier): de volgorde waarin je ze ophaalt bepaalt of je er nog uit komt. Zaal 3 (zes): halverwege een hek met drie trommels, daarna vier trommels in een ruit; dan worden ze Metapod en Butterfree en vliegen ze weg.
+- Vast of opnieuw beginnen: praat met iemand uit de rij of met het bordje naast de mat. Een gehaalde zaal blijft open. Na zaal 3 is de deur achterom bij de ingang open.
+- `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 28, 68 en 130 stappen.
+- Gevechten: één plek, `HIER KOMT HET GEVECHT` in `tools/grounded/maptools/gymzaal_stoet.py`. Spelregels in de ROM: `src/gym_stoet.c`; decor: `stoet_decor.py`; test: `zaaltest_stoet.py`.
 
 ## Een gym bouwen of wijzigen
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).

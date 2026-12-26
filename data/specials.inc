@@ -313,3 +313,7 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special Stoet_InStoet
+	def_special Stoet_SluitAan
+	def_special Stoet_Cocons
+	def_special Stoet_Vlinder

@@ -2,10 +2,6 @@
 Strandstad_MapScripts::
 	.byte 0
 
-Strandstad_EventScript_Locked::
-	msgbox Strandstad_Text_Locked, MSGBOX_SIGN
-	end
-
 Strandstad_EventScript_Npc1::
 	msgbox Strandstad_Text_Npc1, MSGBOX_NPC
 	end
@@ -45,12 +41,6 @@ Strandstad_EventScript_Sign2::
 Strandstad_EventScript_Sign3::
 	msgbox Strandstad_Text_Sign3, MSGBOX_SIGN
 	end
-
-Strandstad_Text_Locked:
-	.string "Something with many legs is moving\n"
-	.string "behind the door. A note says: Gym\l"
-	.string "closed for now. They are fed on\l"
-	.string "Thursdays.$"
 
 Strandstad_Text_Npc1:
 	.string "In this city you walk slowly, you\n"

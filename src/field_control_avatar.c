@@ -6,6 +6,7 @@
 #include "debug.h"
 #include "dexnav.h"
 #include "follower_npc.h"
+#include "gym_stoet.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -603,6 +604,8 @@ static bool32 TrySetupDiveEmergeScript(void)
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+    if (Stoet_NaStap()) // gym 6: trommels
+        return TRUE;
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)

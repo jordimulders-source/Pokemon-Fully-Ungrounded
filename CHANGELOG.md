@@ -9497,3 +9497,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2145] - Proefclip: Zygarde met een eigen bas en een tweede melodie
 - Op verzoek van Jordi ("Maak de proefclip"): 12 seconden in drie versies, om te horen of lijnen toevoegen het rijker maakt (`docs/concept/muziek/rijkerproef/`, `tools/grounded/rijker_proef.py`). De melodie is ongewijzigd. Niet in de ROM.
+
+### [v.0.0.2146] - Battle! Trainer: intro ronde 3, alleen het loopje twee maten
+- Jordi: "het gaat echt alleen om het eerste stuk, dus voordat de drums erin komen". Vier proeven waarin alleen het loopje twee maten duurt (`docs/concept/muziek/trainer_intro/`). Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.

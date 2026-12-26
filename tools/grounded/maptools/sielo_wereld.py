@@ -47,8 +47,6 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
     **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
-def niveaus(l,lo,hi,vis=False):
-    m=(lo+hi+1)//2; return [(s,*((lo,m) if i<4 and not vis else (m,hi))) for i,s in enumerate(l.split())]
 for k,q in REGIO.items():
     ID=k.upper(); naam=''.join(t.capitalize() for t in k.split('_')); Z=Q[k]; ox,oy=Z['off']; KAART[k]=(naam,ID,'MAPSEC_'+re.sub(r'[^A-Z]+','_',ascii_(q['scherm'])),q['mus'],q['typ'],q.get('weer','WEATHER_NONE' if q['typ']=='UNDERGROUND' else 'WEATHER_SUNNY'))
     I=dict(uit={},items=q.get('i','').split()); INHOUD[k]=I; deur={}; d=q.get('d',{})
@@ -79,8 +77,6 @@ for k,q in REGIO.items():
     elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
-    if 'w' in q: WILD[k]=dict(land=niveaus(q['w'],*q['lv']),kans=q.get('kans',16),**(dict(vis=niveaus(q['vis'],*q['lv'],True)) if 'vis' in q else {}))
-    if 'surf' in q: WILD.setdefault(k,{})['surf']=niveaus(q['surf'],*q['lv'])
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
@@ -308,21 +304,11 @@ nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,100
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
 blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
-j=json.loads(rd('src/data/wild_encounters.json')); E_=j['wild_encounter_groups'][0]['encounters']; E_[:]=[e for e in E_ if not e['base_label'].startswith('gSielo')]
-def mons(l,n,vol):
-    uit=[]                                                      # l: (soort, laagste, hoogste) op volgorde van zeldzaamheid
-    for i in range(n): s,a,b=l[vol[i]%len(l)] if vol else l[i%len(l)]; uit.append(dict(min_level=a,max_level=b,species='SPECIES_'+s))
-    return uit
-for k,W in WILD.items():
-    e=dict(map='MAP_'+KAART[k][1],base_label='gSielo'+KAART[k][0])
-    if 'land' in W: e['land_mons']=dict(encounter_rate=W.get('kans',18),mons=mons(W['land'],12,None))
-    if 'surf' in W: e['water_mons']=dict(encounter_rate=6,mons=mons(W['surf'],5,None))
-    if 'vis' in W: e['fishing_mons']=dict(encounter_rate=30,mons=mons(W['vis'],10,(0,1,0,1,2,0,1,2,2,2)))
-    E_.append(e)
-wr('src/data/wild_encounters.json',json.dumps(j,indent=2,ensure_ascii=False)+'\n')
 print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershuis-warp',st)
 # ---- met de hand gemaakte aanpassingen uit de kaartenwerkbank blijven staan
 sys.path.insert(0,R+'tools/concept/kaarten/werkbank'); import handwerk
 for r in handwerk.alles(): print('LET OP (handwerk)',r)
 # ---- namen gewoon met een hoofdletter, alleen Bleb Florp in caps (Jordi, 25 dec)
 import subprocess; subprocess.run([sys.executable,R+'tools/grounded/namen_hoofdletters.py'],check=True)
+# ---- wilde Pokémon: verdeeld over de plekken (soorten.txt en plekken.txt)
+subprocess.run([sys.executable,R+'tools/grounded/vindplaatsen/vindplaatsen.py'],check=True)

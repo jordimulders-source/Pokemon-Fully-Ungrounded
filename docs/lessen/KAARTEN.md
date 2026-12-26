@@ -164,6 +164,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Oranje vlekken in grijze rots** komen van tegels samenvoegen op licht alleen; `gba.TINT=.8` laat kleurverschil meetellen (standaard uit).
 - **Items en mensen altijd als echte sprite uit de game** (`graphics/object_events/`), nooit zelf tekenen of in de tegels zetten.
 - **Hoog gras niet op cellen met klifpixels** (`grasveld()` in `lacaltura.py`, masker `k.rots`). Links en rechts spiegelen (`spiegel`) halveert de tegels van grote gebouwen.
+- **Grote gebouwen (26 dec):** teken ze als vorm met `ruimtelijk.py` (`Toneel`: doos, cilinder, bol, kabel); licht, schaduw en contour kloppen dan vanzelf. Ronde vormen in de diepte ±0,55 platter. Controleer dat geen pixel de rand van het canvas raakt (afgekapt) en vergelijk een Pokémon als gebouw steeds naast een echte foto: van voren, en alleen het hoofd werkt beter dan het hele lijf.
+- **`spel.py` altijd rechtstreeks naar de map schrijven waaruit `sielo_wereld.py` leest:** elke plek heeft ook een submap met tegels; alleen de losse bestanden kopiëren geeft een verhaspelde kaart in de game.
+- **Tegels op?** Eerst minder huistypen (en die in de stijl van het grote gebouw), dan pas versiering schrappen (Jordi: de gym gaat voor).
+- **Pokémon in een idee of puzzel (26 dec):** eerst `include/config/species_enabled.h` nakijken; Gulpin zit bijvoorbeeld niet in de dex.
 - **Grote ronde of organische gebouwen (26 dec):** bouw ze als 3D-volumes met `beeldhouw.py` (sdf, kijkhoek van Emerald, vaste tinten per materiaal) in plaats van plat te tekenen; kijkhoek, schaduw en contour kloppen dan vanzelf. Gezichten, patronen en kleine lijnen daarna per pixel erop. Alle zestien samen kosten ±7 s: meerdere tegelijk met `xargs -P4`.
 - **Bovenvlak en voorkant van een sokkel of trede altijd een tint laten verschillen** (`plint()`, `trede()`), anders lijkt een beeld op de achterrand te staan.
 - **Gebouw naar een Pokémon:** alleen als de voorkant echt af te leiden is uit sprite en model (Jordi, 26 dec); anders eerst een vooraanzicht.
@@ -178,6 +182,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
 - **Trainernummers zijn op** (63 vrije gebruikt), maar er zijn 1120 nummers gedefinieerd en ±114 in gebruik: eerst oude opruimen.
 - **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.
+- **Puzzelzalen (26 dec):** teken elke stand van de zaal onder elkaar en compileer ze samen (`gymzaal.py`); de verschillen worden vanzelf `setmetatile`-lijsten. Laat een zoeker over alle standen bewijzen dat je nooit vastloopt, en speel de gevonden oplossing na in de emulator (`zaaltest.py`). Verandert er iets buiten beeld, laat de camera er dan eerst heen gaan.
 
 ## Dungeons met een puzzel (26 dec)
 - **Jordi over de eerste versie:** "maak alles ook onregelmatiger, elk 'eilandje' heeft dezelfde grootte". Geef elk eiland een eigen maat en vorm, leg ze niet op rijen en kolommen, en zet er losse brokken tussen. Een brug heeft alleen een gedeelde rij of kolom nodig, niet hetzelfde midden.

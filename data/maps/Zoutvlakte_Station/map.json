@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
-      "x": 6,
-      "y": 2,
+      "x": 7,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
-      "dest_warp_id": "11"
+      "dest_warp_id": "12"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
-      "dest_warp_id": "11"
+      "dest_warp_id": "12"
     }
   ],
   "coord_events": [],

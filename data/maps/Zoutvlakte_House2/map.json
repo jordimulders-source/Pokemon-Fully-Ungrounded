@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
-      "x": 5,
-      "y": 3,
+      "x": 2,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
-      "dest_warp_id": "9"
+      "dest_warp_id": "10"
     },
     {
       "x": 4,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
-      "dest_warp_id": "9"
+      "dest_warp_id": "10"
     }
   ],
   "coord_events": [],

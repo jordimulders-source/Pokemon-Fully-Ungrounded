@@ -68,3 +68,5 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **Emulator op een verse machine (26 dec):** `apt-get install libmgba0.10t64`, `python3.11 -m pip install mgba numpy`, en Pillow apart met `--target <map>` + `PYTHONPATH` (de Pillow van apt is voor een andere Python).
 - **Wilde Pokémon uit zonder bouwen:** zet `sWildEncountersDisabled` op 1 in het geheugen; adressen van statische variabelen komen uit `arm-none-eabi-nm pokeemerald.elf`.
 - **Knoppen na een stap pas indrukken als de speler stilstaat** (16 frames), anders valt de druk weg en lijkt de code stuk.
+- **Bugjacht (26 dec):** `sweep.py <map> warps|scripts|wild|aap 0/4` (vier delen tegelijk) loopt alle warps, scripts en wilde gevechten na; `aap` drukt willekeurige knoppen (SEED, SEC) en vond de crash die gerichte tests misten. Eerst `audit.py`, daarna `sweep.py`.
+- **Soort als beginwaarde in code of debugmenu:** nooit Bulbasaur of een andere vaste soort zonder te kijken of hij nog aanstaat; een uitgezette soort geeft een blauw scherm.

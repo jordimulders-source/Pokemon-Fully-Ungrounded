@@ -3214,5 +3214,12 @@
 #define FLAG_ITEM_RUIMTE_COMET_SHARD                   FLAG_GROUNDED(1832)
 #define FLAG_ITEM_RUIMTE_METEORITE                     FLAG_GROUNDED(1831)
 #define FLAG_ITEM_RUIMTE_STAR_PIECE                    FLAG_GROUNDED(1830)
+#define FLAG_ZANDLOPER_STOP1                           FLAG_GROUNDED(1829)
+#define FLAG_ZANDLOPER_STOP2                           FLAG_GROUNDED(1828)
+#define FLAG_ZANDLOPER_STOP3                           FLAG_GROUNDED(1827)
+#define FLAG_ZANDLOPER_STOP4                           FLAG_GROUNDED(1826)
+#define FLAG_ZANDLOPER_STOP5                           FLAG_GROUNDED(1825)
+#define FLAG_ZANDLOPER_STOP6                           FLAG_GROUNDED(1824)
+#define FLAG_ZANDLOPER_KLAAR                           FLAG_GROUNDED(1823)
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_CONSTANTS_FLAGS_H

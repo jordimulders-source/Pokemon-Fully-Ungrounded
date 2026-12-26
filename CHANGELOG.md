@@ -9482,3 +9482,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2140] - Battle! Klunp: hypnose favoriet
 - Oordeel van Jordi over ronde 2 vastgelegd in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2141] - Battle! Trainer: proefintro's
+- Op verzoek van Jordi onderzocht of de intro beter kan, met Johto en FireRed (zijn favorieten) als maatstaf: vier proefversies naast de huidige, `docs/concept/muziek/trainer_intro/`. Het goedgekeurde nummer is ongewijzigd en de proeven staan niet in de ROM. Wacht op Jordi.

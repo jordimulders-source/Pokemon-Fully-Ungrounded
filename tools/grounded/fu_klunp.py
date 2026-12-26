@@ -5,8 +5,11 @@ Ronde 2 (26 dec), richtingen die Jordi "prima opties" vond; een ronde is 24 acht
   k  kantelaar: basriff voorop, noten blijven gelijk, alleen de drums gaan van drieen naar tweeen
   h  hypnose: een figuurtje van zes achtsten stopt nooit, elke ronde komt er een andere laag bij
   c  allebei: het figuurtje stopt nooit, de basriff eronder, de drums kantelen
+ronde 3 (Jordi: "of is de kantelaar ook nog het overwegen waard als die wat minder rustig begint?"):
+  k2 kantelaar die er meteen vol in vliegt, dan log wordt en terugklapt
+  hk hypnose waarin het log worden de aanloop is en het terugkantelen de klap
 (ronde 1, vier riffs in 7/8, viel af: "teveel hetzelfde nummer"; staat in git, v0.0.2133)
-Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
+Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c|k2|hk ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_bleb import grunt, D, KICK, SNARE, TOMH, TOML, HAT, OPEN, CRASH2, RUIS, VOLGORDE
@@ -36,7 +39,7 @@ def clip(x):
                 i = j
 
         # na de intro (die blijft gelijk): bas naar voren, het figuurtje eronder; zonder dit was de bas in de opname 0-19% van de tijd te horen
-        for part, v in (('bas', 108), ('git', 92 if x == 'k' else 70), ('haak', 92), ('oct', 88)):
+        for part, v in (('bas', 108), ('git', 92 if x[0] == 'k' else 70), ('haak', 92), ('oct', 88)):
             a.cc(part, a.t(L, 0), 7, v)
 
         def slag(part, t, ps, noot):
@@ -96,6 +99,35 @@ def clip(x):
                 if k:
                     bekken(t, 84 + 6 * k)
             omslag(4 * N)
+        elif x in ('k2', 'hk'):
+            hyp = x == 'hk'
+            for k in range(6):
+                t = k * N
+                log = k in ((3,) if hyp else (2, 3))
+                gat = 4 if k == 3 else 0                            # vlak voor de klap valt alles weg behalve de gitaar
+                kort = lambda rij: rij[:N - gat] + [R] * gat
+                speel('git', t, FIG * 4 if hyp else GIT, 12, 104 if k == 0 or gat else 96, 3 if log else 2)
+                if k or not hyp:
+                    speel('bas', t, kort(BAS), -12, 120, 3 if log else 2)
+                bekken(t, 112 if k in (0, 4) else 96)
+                if log:
+                    drie(t, 1)
+                elif hyp and k == 0:
+                    slag('kick', t, [(p, 120) for p in range(0, N, 2)], KICK)
+                else:
+                    twee(t, 2 if k > 3 else 1 if k or not hyp else 0)
+                if k > 3:
+                    ruis(t, 2)
+                if gat:                                            # drums stil in het gat, dan een korte roffel
+                    for d in ('kick', 'snare', 'hat', 'tom'):
+                        a.parts[d] = [e for e in a.parts[d] if not a.t(L, 2 * (t + N - gat)) <= e[0] < a.t(L, 2 * (t + N))]
+                    for i in range(4):
+                        a.n('snare', L, 2 * (t + N - 2) + i, .75, SNARE, 80 + 14 * i)
+                    speel('oct', t, [12 + i / 2 for i in range(N - gat)], 12, 92, 4)
+                elif k > 3:
+                    speel('oct', t, FIG * 4 if hyp else BAS, 24, 96, 2)
+                if k in (1, 2, 4, 5):
+                    speel('haak', t, HAAK * 3, 12, 92, 8)
         else:
             for k in range(6):
                 t = k * N
@@ -123,5 +155,5 @@ def clip(x):
 
 
 if __name__ == '__main__':
-    for x in sys.argv[1:] or 'khc':
+    for x in sys.argv[1:] or ('k', 'h', 'c', 'k2', 'hk'):
         clip(x)

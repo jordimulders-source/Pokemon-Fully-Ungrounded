@@ -9555,3 +9555,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2160] - Battle! Klunp in de game
 - Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
 - Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
+
+### [v.0.0.2161] - Muziekdocumentatie samengevat
+- Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.

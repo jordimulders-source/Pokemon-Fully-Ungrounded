@@ -182,3 +182,4 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Twee nummers met dezelfde intro (26 dec): deel de code, kopieer niet, en vergelijk de MIDI's** (`klunp_intro_check.py`). Bij de grunts veranderden latere stappen de intro nog (echt bekken, zachtere opmaat); dat hoor je bijna niet en zie je in de code over het hoofd.
 - **Noteer wie een idee had (26 dec):** "7/8 tegen 2/4" stond in de repo als wens van Jordi, maar was een voorstel van Claude met "prima" als antwoord. Een akkoord is geen eigen wens.
 - **Losse `mus_fu_*.mid` in `sound/songs/midi` zonder regel in `midi.cfg` breken `make`:** proefjes na het opnemen weghalen.
+- **Korte clips die op de eerste noot beginnen (26 dec):** `batchrec.py` neemt het menupiepje van het debugmenu mee in de eerste ±0,15 s, over de eerste noot heen. Vervang in een kopie `playbgm %s, FALSE` door `fadeoutbgm 0; delay 90; playbgm %s, FALSE` en knip vanaf de stilte (na ±1,65 s).

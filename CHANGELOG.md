@@ -9462,5 +9462,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Het gesprek over het nummer van de grunts helemaal nagelezen; wat ontbrak of niet klopte in de documenten is bijgewerkt. Alles voor dit nummer staat in `docs/concept/muziek/klunp/README.md`.
 - Vier korte clips (`previews/fu_vs_klunp_r1_a` t/m `d`): zelfde intro als de grunts, daarna een riff in 7/8 met een loopje in 2/4 erboven. Nog niet in de ROM. Generator `tools/grounded/fu_klunp.py`, controle van de intro `klunp_intro_check.py`.
 
-### [v.0.0.2134] - Battle! Klunp: ander nummer dan de grunts
+### [v.0.0.2134] - Frame 2: werkblad voor de houdingen
+- Pagina voor de zijbalk waar Jordi per Pokémon typt wat hij in frame 2 wil zien; bewaart vanzelf en is door Claude uit te lezen. Uitleg: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`.
+
+### [v.0.0.2135] - Luisterclips van de gevechtsintro's
+- Jordi wilde de intro's horen: clips van Emerald, FireRed en onze Battle! Trainer (in lagen en naast elkaar, met de rivaal en de Elite Four) in de chat gestuurd. Niets in de ROM; de clips staan niet in de repo. Les over het menupiepje in `docs/lessen/MUZIEK.md`.
+
+### [v.0.0.2136] - Frame 2: houdingen van Jordi vastgelegd
+- Voor alle 89 frame 2's die over moeten staat nu letterlijk wat Jordi wil zien: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/HOUDINGEN.md`.
+
+### [v.0.0.2137] - Muziektheorie: een of twee maten aanloop
+- Aanloop van de trainergevechten van gen 1 t/m 9 vergeleken met onze Battle! Trainer, met een advies voor Jordi: `docs/concept/muziek/THEORIE.md`. Zeven trainernummers van Jordi (Diamond/Pearl t/m Scarlet/Violet) in de muziekbibliotheek gezet. Niets in de ROM.
+
+### [v.0.0.2138] - Battle! Klunp: ander nummer dan de grunts
 - Jordi: intro prima, maar de vier riffclips lijken "teveel hetzelfde nummer"; Klunp krijgt een eigen nummer in dezelfde stijl, zoals Guzma tegenover Team Skull. Vastgelegd in `docs/concept/muziek/klunp/README.md`.

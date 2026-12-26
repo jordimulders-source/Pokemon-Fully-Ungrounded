@@ -49,7 +49,7 @@ BATTLE_ONLY_EXTRA = {'SPECIES_MIMIKYU_BUSTED', 'SPECIES_EISCUE_NOICE', 'SPECIES_
                      'SPECIES_ZYGARDE_COMPLETE', 'SPECIES_PALAFIN_HERO', 'SPECIES_CRAMORANT_GULPING', 'SPECIES_CRAMORANT_GORGING'}
 BATTLE_FLAGS = ('isMegaEvolution', 'isPrimalReversion', 'isUltraBurst', 'isGigantamax', 'isTeraForm', 'isTotem')
 REGIONAL = {'isAlolanForm': 'Alola', 'isGalarianForm': 'Galar', 'isHisuianForm': 'Hisui', 'isPaldeanForm': 'Paldea'}
-TAGS = [('isLegendary', 'legendary'), ('isMythical', 'mythical'), ('isUltraBeast', 'UB'), ('isParadox', 'paradox')]
+TAGS = [('isRestrictedLegendary', 'legendary'), ('isSubLegendary', 'legendary'), ('isMythical', 'mythical'), ('isUltraBeast', 'UB'), ('isParadox', 'paradox')]
 
 
 def read(p):
@@ -62,7 +62,20 @@ def defines(path, prefix):
     raw = {}
     for m in re.finditer(r'^#define\s+(%s\w+)\s+(.+?)\s*(?://.*)?$' % prefix, read(path), re.M):
         raw[m.group(1)] = m.group(2)
+    # sinds expansion 1.17 staan soorten, items en eigroepen in een enum: 'NAAM,' of 'NAAM = waarde,'
+    kaal = re.sub(r'/\*.*?\*/|//[^\n]*', '', read(path), flags=re.S)
+    for blok in re.findall(r'\benum\b[^{;]*\{(.*?)\}', kaal, re.S):
+        vorig = None
+        for deel in re.sub(r'^\s*#.*$', '', blok, flags=re.M).split(','):
+            m = re.match(r'\s*(\w+)\s*(?:=\s*(.+?))?\s*$', deel, re.S)
+            if not m:
+                continue
+            naam, waarde = m.groups()
+            if naam.startswith(prefix):
+                raw.setdefault(naam, waarde or ('%s + 1' % vorig if vorig else '0'))
+            vorig = naam
     val = {}
+    sys.setrecursionlimit(20000)
 
     def ev(n, depth=0):
         if n in val:
@@ -114,8 +127,7 @@ def main():
     for n, v in sp_val.items():  # voorkeur: de naam met een letterlijk getal (geen alias)
         if n in ('SPECIES_EGG', 'NUM_SPECIES', 'SPECIES_NONE'):
             continue
-        lit = re.search(r'^#define\s+%s\s+\d+' % n, read('include/constants/species.h'), re.M) if v not in canon else None
-        if v not in canon or lit:
+        if v not in canon:  # de echte naam staat altijd vóór zijn alias
             canon[v] = n
     item_name = {}
     for n, v in it_val.items():
@@ -123,6 +135,8 @@ def main():
     egg_name = {v: n for n, v in eg_val.items()}
 
     pre = preprocess()
+    nummers = {**sp_val, **it_val, **eg_val}   # enumnamen -> getallen, want de rest hieronder leest getallen
+    pre = re.sub(r'\b(?:SPECIES|ITEM|EGG_GROUP)_\w+', lambda m: str(nummers.get(m.group(0), m.group(0))), pre)
     i = pre.index('const struct SpeciesInfo gSpeciesInfo[] =')
     j = pre.index('{', i)
     # einde: eerste '};' op regelbegin na j
@@ -197,16 +211,18 @@ def main():
         if grp.get('label') != 'gWildMonHeaders':
             continue
         for enc in grp['encounters']:
+            if enc['map'] == 'MAP_TEST_MAP':   # alleen via debug te bereiken
+                continue
             mp = enc.get('base_label', enc['map'])[1:]
             for kind in ('land_mons', 'water_mons', 'fishing_mons', 'rock_smash_mons', 'hidden_mons'):
                 for mon in enc.get(kind, {}).get('mons', []):
                     s = mon['species']
                     src[s].append(('wild', '%s:%s' % (mp, kind.replace('_mons', ''))))
-    scr_files = []
+    scr_files = []   # debugscripts tellen niet als vindplaats
     for root in ('data/maps', 'data/scripts'):
         for dp, _, fs in os.walk(os.path.join(REPO, root)):
             for fn in fs:
-                if fn.endswith('.inc'):
+                if fn.endswith('.inc') and 'debug' not in fn:
                     scr_files.append(os.path.join(dp, fn))
     pat = re.compile(r'^\s*(setwildbattle|seteventmon|givemon|giveegg|setvar\s+(VAR_0x8004|VAR_TEMP_1|VAR_TEMP_TRANSFERRED_SPECIES)\s*,)\s*(SPECIES_\w+)')
     for p in scr_files:

@@ -3238,5 +3238,12 @@
 #define FLAG_LONT_DEUR2                                FLAG_GROUNDED(1808)
 #define FLAG_LONT_DEUR3                                FLAG_GROUNDED(1807)
 #define FLAG_LONT_KLAAR                                FLAG_GROUNDED(1806)
+#define FLAG_DAKRAAM_ZAAL1_LUIK2                       FLAG_GROUNDED(1805)
+#define FLAG_DAKRAAM_ZAAL2_LUIK2                       FLAG_GROUNDED(1804)
+#define FLAG_DAKRAAM_ZAAL2_LUIK3                       FLAG_GROUNDED(1803)
+#define FLAG_DAKRAAM_ZAAL3_LUIK2                       FLAG_GROUNDED(1802)
+#define FLAG_DAKRAAM_ZAAL3_LUIK3                       FLAG_GROUNDED(1801)
+#define FLAG_DAKRAAM_ZAAL3_LUIK4                       FLAG_GROUNDED(1799)
+#define FLAG_DAKRAAM_KLAAR                             FLAG_GROUNDED(1798)
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_CONSTANTS_FLAGS_H

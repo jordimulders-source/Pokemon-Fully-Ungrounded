@@ -9622,3 +9622,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **De Lont (San Picante):** je loopt zelf een spoor kruit en steekt het aan. Alles naast het spoor vat vlam: korven openen de deur als ze allemaal in één ronde branden, touwen laten een brug zakken of een hek omhoogspringen. Drie zalen; een emmer zet de zaal terug.
 - **De Stoet (Rio de Saudade):** wie je aanspreekt, danst achter je aan en loopt precies jouw pad na. Bezet alle trommels van een kleur tegelijk, maar loop jezelf niet vast in je eigen rij. Aan het eind worden de dansers Butterfree. De dansers vechten nog niet: de trainernummers zijn op.
 - Beide hebben een lege leaderzaal en een korte weg terug naar de ingang. Oplossingen en randgevallen zijn in de emulator uitgespeeld, samen met De Zandloper. Films: `docs/concept/kaarten/gyms/zalen/`.
+
+### [v.0.0.2172] - Gym van binnen: Het Dakraam
+- **Switi Moksi City:** een schemerige kas met luiken in het dak, waarvan er per zaal altijd één open staat. Waar het licht valt, groeit alles: ranken worden een ladder, een blad een brug of een lift, een haag verspert de weg. Elke zaal is de moestuin van een andere familie. Een bel zet de zaal terug; via een holle wortel ben je na afloop zo weer bij de ingang.
+- Nagerekend (7504 standen, altijd een uitweg, eventueel via de bel) en in de emulator uitgespeeld. Film: `docs/concept/kaarten/gyms/zalen/dakraam/dakraam.mp4`.

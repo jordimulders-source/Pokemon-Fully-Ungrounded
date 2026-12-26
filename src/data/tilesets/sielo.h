@@ -1835,3 +1835,30 @@ const struct Tileset gTileset_Sielo_gym_lont1 = {
     .metatileAttributes = sAttributes_Sielo_gym_lont1,
     .callback = NULL,
 };
+
+static const u32 sTiles_Sielo_gym_dakraam0[] = INCGFX_U32("data/tilesets/sielo/gym_dakraam/tiles0.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_dakraam0[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatiles0.bin");
+static const u16 sAttributes_Sielo_gym_dakraam0[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatile_attributes0.bin");
+
+static const u32 sTiles_Sielo_gym_dakraam1[] = INCGFX_U32("data/tilesets/sielo/gym_dakraam/tiles1.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_dakraam1[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatiles1.bin");
+static const u16 sAttributes_Sielo_gym_dakraam1[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatile_attributes1.bin");
+static const u16 ALIGNED(4) sPalettes_Sielo_gym_dakraam[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/palettes.bin");
+const struct Tileset gTileset_Sielo_gym_dakraam0 = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = sTiles_Sielo_gym_dakraam0,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_dakraam,
+    .metatiles = sMetatiles_Sielo_gym_dakraam0,
+    .metatileAttributes = sAttributes_Sielo_gym_dakraam0,
+    .callback = NULL,
+};
+const struct Tileset gTileset_Sielo_gym_dakraam1 = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_Sielo_gym_dakraam1,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_dakraam,
+    .metatiles = sMetatiles_Sielo_gym_dakraam1,
+    .metatileAttributes = sAttributes_Sielo_gym_dakraam1,
+    .callback = NULL,
+};

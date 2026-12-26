@@ -9567,3 +9567,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2163] - Battle! Huacasa ronde 1: drie ondergronden
 - Op verzoek van Jordi ("laten we een theme voor huacasa maken"): drie korte proeven van alleen de motor, met aan het eind de negen noten van Mamallpa er langzaam overheen (`docs/concept/muziek/huacasa/`, `tools/grounded/fu_huacasa.py`). Nog geen melodie en niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2164] - Gebouwen in de vorm van onze Pokémon, en standbeelden
+- Naar het idee van de Battle Pike (Jordi): acht grote gebouwen waar je zelf in loopt, van Gengas, Sipmate, Salticonda, DJ Rotom, Ludicolo, Blobble, Starmie en Glyptitan. Alleen soorten waarvan de voorkant goed in te schatten is.
+- Standbeelden van de regional Baltoy en Claydol, elk klein en groot, schoon en begroeid met mos.
+- Alles past los binnen het tegelbudget (280-396 tegels per gebouw). Nog niet in de ROM en nog geen plek; wacht op Jordi. Beelden: `docs/concept/kaarten/pokegebouwen/`.

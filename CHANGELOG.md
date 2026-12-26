@@ -9631,3 +9631,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Een agent heeft alle voorwerpen in de vier gymzalen nagekeken op vlekjes, platte vormen en onaffe stukken (regel van Jordi). In De Zandloper en De Lont zijn vrijwel alle vlekjes weg; in De Stoet en Het Dakraam blijven tintverschillen van enkele pixels over.
 - Onder meer: de zandhoop is een echte kegel, de grote zandloper en het kruitvat zijn niet meer afgekapt, bloemen in De Stoet hebben weer verschillende kleuren, de confetti op de vloer is weg, en de bel in Het Dakraam hangt in het licht.
 - De puzzels zijn niet veranderd; alle vier opnieuw uitgespeeld in de emulator. Nieuw: `zaal_vel.py` (controlevel per zaal).
+
+### [v.0.0.2174] - Gym van binnen: De Planeten
+- **Astrazonas:** de ruimte staat stil tot jij een stap zet; dan schuift elke planeet een plek op langs zijn baan, sommige tegen de richting in. Op een planeet loop je op de plaats en neemt de bol je mee. Ligt er iets recht voor je, dan verschijnt een pijl en spring je met A. De uitgang van elke zaal is het zwarte gat.
+- Mis je, dan zweef je terug naar je planeet; vaart je planeet door puin, dan zweef je terug naar het plateau. Drie zalen van 2, 3 en 5 sprongen, nergens vast te lopen (alle standen nagerekend).
+- In de emulator uitgespeeld, ook missen, puin, opslaan op een planeet en de stadsdeur; de andere vier gyms opnieuw getest. Film: `docs/concept/kaarten/gyms/zalen/planeten/planeten.mp4`.

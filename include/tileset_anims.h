@@ -43,5 +43,7 @@ void InitTilesetAnim_MtEmber(void);
 
 // SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
 void InitTilesetAnim_Disco(void);
+void InitTilesetAnim_Levend_kruinwoud(void);
+void InitTilesetAnim_Levend_kruinen(void);
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_TILESET_ANIMS_H

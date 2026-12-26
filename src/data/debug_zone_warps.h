@@ -135,6 +135,8 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_0[] =
 
 static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
 {
+    { COMPOUND_STRING("Kruinwoud"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KRUINWOUD },
+    { COMPOUND_STRING("Kruinen"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KRUINEN },
     { COMPOUND_STRING("Diepejungle"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DIEPEJUNGLE },
     { COMPOUND_STRING("Jungleafdaling"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING },
     { COMPOUND_STRING("Jungleafdaling2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING2 },

@@ -8,6 +8,7 @@ static const struct JukeboxSong sSongs_Sielo[] =
     {MUS_FU_VS_GANG_FINALE, 0, COMPOUND_STRING("Battle! Gang")},
     {MUS_FU_VS_TRAINER_A, 0, COMPOUND_STRING("Battle! Trainer")},
     {MUS_FU_VS_BLEB, 0, COMPOUND_STRING("Battle! BLEB FLORP")},
+    {MUS_FU_VS_KLUNP, 0, COMPOUND_STRING("Battle! KLUNP")},
     {MUS_FU_VS_TRIO_P, 0, COMPOUND_STRING("Battle! Realm Trio")},
     {MUS_FU_VS_MAMALLPA_SIKURI_B, 0, COMPOUND_STRING("Battle! Mamallpa")},
     {MUS_GROUNDED_VS_KECCLES, 0, COMPOUND_STRING("Battle! Keccles")},

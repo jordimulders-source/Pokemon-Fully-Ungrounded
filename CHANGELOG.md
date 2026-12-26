@@ -9552,6 +9552,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2159] - Battle! Klunp v4
 - Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.
 
+### [v.0.0.2160] - Battle! Klunp in de game
+- Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
+- Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
+
 ### [v.0.0.2161] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
 - **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
 - Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.

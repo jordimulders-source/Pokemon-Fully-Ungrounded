@@ -3003,6 +3003,7 @@
 #endif // TESTING
 
 
+#define FLAG_KLUNP_EIGEN_THEMA                         FLAG_GROUNDED(1004) // Klunp vecht op zijn eigen nummer; aanzetten in het script vlak voor het derde gevecht. Buiten het gegenereerde blok houden
 // SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
 #define FLAG_ITEM_HOOGVLAKTE_POTION                    FLAG_GROUNDED(1900)
 #define FLAG_ITEM_HOOGVLAKTE_POKE_BALL                 FLAG_GROUNDED(1901)

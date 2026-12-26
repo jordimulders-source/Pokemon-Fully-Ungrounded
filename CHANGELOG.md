@@ -9488,3 +9488,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2142] - Battle! Klunp ronde 3
 - Twee korte clips (`previews/fu_vs_klunp_r3_*.mp3`): de kantelaar die meteen vol begint, en de hypnose met de kanteling als klap. Nog niet in de ROM.
+
+### [v.0.0.2143] - Battle! Klunp ronde 4: 5/4 tegenover 7/8
+- Twee korte clips van de hypnose (`previews/fu_vs_klunp_r4_*.mp3`), climax in 4/4. Gitaren lager en met opgedrukte snaren, omdat de hoge tonen als piano/synth klonken (Jordi). Nog niet in de ROM.

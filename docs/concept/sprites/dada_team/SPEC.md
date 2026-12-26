@@ -51,7 +51,7 @@ Jordi, letterlijk: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, 
 
 **De groep:** Elgyem, Beheeyem; Mime Jr., Mr. Mime (gewoon, Galar en regional), Mr. Rime, Mr. Prime; Capykart; Baltoy en Claydol (gewoon en regional); Sigilyph; Blobble; Guarangle.
 
-Wie wat heeft koos Jordi niet; deze verdeling op de testkaart is van Claude en mag nog wijzigen:
+Verdeling van Claude, akkoord van Jordi (26 dec: "Verdeling is goed"):
 | Wie | Team |
 |---|---|
 | Klunp | Sigilyph, Beheeyem, Claydol (regional), Guarangle |

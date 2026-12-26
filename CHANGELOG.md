@@ -9533,3 +9533,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Kabels en cabines van de kabelbaan hangen boven mensen en gebouwen; wie achter een kraam of fontein staat, wordt bedekt.
 - Items op de kaart zijn de echte Poké Ball uit de game; geen hoog gras meer over klifranden.
 - `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.
+
+### [v.0.0.2155] - Bleb Florp: verdeling van de Pokémon akkoord
+- Jordi: "Verdeling is goed". De teams van Klunp, Floyl, Slunk en Ooump blijven zoals ze in de ROM staan (alleen documenten bijgewerkt).

@@ -189,3 +189,6 @@ nummers waarop hij getoetst is, dus bij nieuwe nummers zal hij het eerder slecht
   titelthema, niet van ons); de algemene opmerking van 23 okt "niet elk nummer moet een fluitje de melodie laten spelen" (over dezelfde vijf schetsen). In de documenten van
   Ungrounded is deze klacht bij zoeken op trefwoorden niet gevonden; wat er het dichtst bij komt ging over een storend geluid (sneeuwnummer: "instrument vanaf 7 sec, dominant, heel
   irritant", dat waren de sleebellen; Magikarp: "het eerste dominante deuntje te hoog") en telt dus niet mee.
+
+## Na de proefclip (26 dec)
+Jordi over Zygarde met een eigen bas en een tweede melodie: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is". Begeleiding toevoegen is dus niet genoeg; het aantal noten van het deuntje zelf telt ook. Ronde 2 (`rijkerproef/README.md`) test minder noten en een octaaf lager.

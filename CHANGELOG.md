@@ -9580,7 +9580,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `dex_check.py` werkt weer (gaf 0 soorten sinds expansion 1.17.1) en telt de testkaart en debugscripts niet meer mee.
 - Getest in de emulator op Altiplano Trail, IJsgrot, Kruinwoud en Onderwater.
 
-### [v.0.0.2166] - Bugjacht
+### [v.0.0.2166] - Gyms ronde 2: groter, met volume, en Heracross
+- Jordi: de gebouwen waren te klein voor hun detail en niet allemaal even goed 3D. Alle acht opnieuw getekend als ruimtelijke vorm, nu 11 tot 13 cellen breed. De poort met het motief is gelijk gebleven.
+- Rio de Saudade: de vlinder is vervangen door het hoofd van Heracross, recht van voren, met de poort als mond.
+- De gyms van Rio de Saudade en Switi Moksi City staan op een andere plek met meer ruimte. In Havenstad, Rio de Saudade en Switi Moksi City staan minder soorten huizen, in de stijl van de gym.
+- Alle acht de deuren opnieuw bereikt in de emulator; game en battle sim bouwen.
+- `docs/concept/GYMS.md`: oordelen van Jordi verwerkt, voorbeeldzalen voor De Ontdooiers en De Slapende Draak, en De Veelvraat als nieuw voorstel voor Poison.
+
+### [v.0.0.2167] - De eerste gym van binnen: De Zandloper
+- De gym van Salterra is open (nog zonder gym leader). Twee ringen onder elkaar, zes stoppen: trek je er een uit, dan zakt het zand naar dezelfde plek een ring lager. Een kuil loopt vol, een pad raakt bedolven. De camera laat zien waar het zand vandaan komt en waar het valt.
+- Met de zandlift zet je één zaal terug; na afloop is er een lift rechtstreeks naar de ingang.
+- Gecontroleerd: je kunt nergens vastlopen (alle 5744 standen), en de hele oplossing, de zandlift, de lift en de deur zijn in de emulator nagelopen. Film: `docs/concept/kaarten/gyms/zalen/zandloper/zandloper.mp4`.
+- Gereedschap voor de volgende gyms: `gymzaal.py` (zaal tekenen), `gymzalen.py` (in de ROM zetten), `zaaltest.py` (oplossing uitspelen in de emulator).
+
+### [v.0.0.2168] - Bugjacht
 - **Blauw scherm vanuit het statusscherm:** Select opende de spritekijker op Bulbasaur, die niet meer in de ROM zit. Hij begint nu bij Palpaca.
 - **Debugmenu:** "Give Pokémon" en "Force encounter" begonnen ook bij Bulbasaur en gaven bij elke uitgezette soort een blauw scherm; ze slaan die soorten nu over, net als het vullen van de boxen. "Cheat start" gaf Treecko, Torchic en Mudkip en geeft nu Palpaca, Bandolingo en Nocticue. Het debuggevecht gebruikt Moonkey en Palpaca.
 - **Legendary-gevechten in het debugmenu:** 78 gevechten met verwijderde Pokémon zijn eruit; Kunturay, Pumakay, Yakuray en Mamallpa zijn erbij.

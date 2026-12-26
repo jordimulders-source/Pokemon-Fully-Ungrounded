@@ -93,7 +93,7 @@ def zetob(s,o,cx,cy,schaduw='gebouw',dicht=None,dx=0,dy=0,deur=None,voor=None):
     if getattr(o,'soort','')=='item': s.items.append((cx,cy)); s.bezet[cy,cx]=True; return      # items zijn in de game losse objecten: echte Poké Ball, zie poppen()
     o=gelijk(o)
     if o.w<=32 and o.h<=32 and np.isin(o.a[...,0][o.a[...,3]>0],[int(q[0]) for q in BIO['sneeuw']['ro']]).mean()>.95: o=bescherm(o)      # grijze keien blijven grijs
-    if o.w in(96,176) and o.h>70 or 'fruit' in str(getattr(o,'merk','')): o=bescherm(o)      # grote gebouwen en fruit niet laten verkleuren
+    if o.w in(96,176) and o.h>70 and getattr(o,'merk','')!='gym' or 'fruit' in str(getattr(o,'merk','')): o=bescherm(o)      # grote gebouwen en fruit niet laten verkleuren
     if getattr(o,'merk','')=='zacht':
         q=o.a.copy(); q[...,:3]&=0xF8; q[q[...,3]==0]=0
         for y in range(0,o.h//8*8,8):

@@ -9519,3 +9519,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
 - Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.
+
+### [v.0.0.2153] - La Caltura r7: diepte in daken, tenten en fontein, kabels bovenop
+- Jordi: de deuren zijn goed en de bergen blijven als grens.
+- Daken van golfplaat, stro en de Mart opnieuw, met nok en een lichte en donkere kant; markttenten met echt volume; hele keien langs de voet van de huizen.
+- Nieuwe fontein in één kijkhoek, met diepte, lichtlijnen, rimpels en schuim in het water.
+- Kabels en cabines van de kabelbaan hangen boven mensen en gebouwen; wie achter een kraam of fontein staat, wordt bedekt.
+- Items op de kaart zijn de echte Poké Ball uit de game; geen hoog gras meer over klifranden.
+- `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.

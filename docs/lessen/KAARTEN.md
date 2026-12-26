@@ -153,3 +153,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Losse plaatjes op een kaartbeeld eerst naar de paletten van die kaart omzetten** (`omzet()` in `deurfilm.py`), anders lijkt de kleur af te wijken.
 - **Grenzen van een bergkaart (Jordi, 25 dec):** geen lucht achter een gebergte; Emerald sluit af met bergruggen achter elkaar (Mt. Pyre, Mt. Chimney) en lucht hooguit in een hoek boven de top. Zie `hf()` en `grens()` in `lacaltura.py`: rotsen in wisselende breedte (geen rechte rij) en zonder losse schaduw, dat scheelt ±35 metatiles.
 - **Plaatsnamen (25 dec):** ongebruikte MAPSEC's in `region_map_sections.json` hebben geen naam meer (nummer en plek blijven, vanwege saves). Een nieuwe plek: naam invullen bij een vrij MAPSEC, en op de regiokaart in `region_map_layout.h` zetten.
+- **Daken en zeilen hebben altijd een nok plus een lichte en een donkere zijkant** (Jordi, 26 dec: "te 2d"): `schild()` en `stro()` in `huizen.py`, `tent()` in `markt.py`. Een rechthoek met strepen leest als een plat vlak.
+- **Wat hoger is dan één cel moet minstens een halve cel over de cel erachter vallen**, anders lijkt de speler erop te staan. Schermbeelden: figuren onder de bovenlaag plakken (`poppen(..., boven)`), zoals de game doet.
+- **Kabels boven alles:** op die cellen gaat het gebouw naar de onderste laag en de kabel naar de laag over de speler (`leg()` in `lacaltura.py`).
+- **Oranje vlekken in grijze rots** komen van tegels samenvoegen op licht alleen; `gba.TINT=.8` laat kleurverschil meetellen (standaard uit).
+- **Items en mensen altijd als echte sprite uit de game** (`graphics/object_events/`), nooit zelf tekenen of in de tegels zetten.
+- **Hoog gras niet op cellen met klifpixels** (`grasveld()` in `lacaltura.py`, masker `k.rots`). Links en rechts spiegelen (`spiegel`) halveert de tegels van grote gebouwen.

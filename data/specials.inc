@@ -313,3 +313,9 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special LontLaden
+	def_special LontHervat
+	def_special LontVat
+	def_special LontIetsVerbrand
+	def_special LontZaalTerug
+	def_special LontAansteken

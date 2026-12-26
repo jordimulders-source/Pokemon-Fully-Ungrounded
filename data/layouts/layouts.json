@@ -858,6 +858,17 @@
       "border_filepath": "data/layouts/Zoutvlakte_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Zoutvlakte_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WOESTIJNDORP_GYM",
+      "name": "Woestijndorp_Gym_Layout",
+      "width": 19,
+      "height": 50,
+      "primary_tileset": "gTileset_Sielo_gym_lont0",
+      "secondary_tileset": "gTileset_Sielo_gym_lont1",
+      "border_filepath": "data/layouts/Woestijndorp_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Woestijndorp_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

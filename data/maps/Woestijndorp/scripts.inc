@@ -2,10 +2,6 @@
 Woestijndorp_MapScripts::
 	.byte 0
 
-Woestijndorp_EventScript_Locked::
-	msgbox Woestijndorp_Text_Locked, MSGBOX_SIGN
-	end
-
 Woestijndorp_EventScript_Npc1::
 	msgbox Woestijndorp_Text_Npc1, MSGBOX_NPC
 	end
@@ -41,12 +37,6 @@ Woestijndorp_EventScript_Sign3::
 Woestijndorp_EventScript_Sign4::
 	msgbox Woestijndorp_Text_Sign4, MSGBOX_SIGN
 	end
-
-Woestijndorp_Text_Locked:
-	.string "The door handle is far too hot to\n"
-	.string "touch. A note says: Gym closed for\l"
-	.string "now. Do try the handle if you do\l"
-	.string "not believe us.$"
 
 Woestijndorp_Text_Npc1:
 	.string "The big hole up north was made by\n"

@@ -48,6 +48,7 @@
 #include "palette.h"
 #include "play_time.h"
 #include "random.h"
+#include "region_map.h"
 #include "roamer.h"
 #include "rtc.h"
 #include "save.h"
@@ -742,6 +743,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     ApplyCurrentWarp();
     LoadCurrentMapData();
+    SetCityVisitedFlag(gMapHeader.regionMapSectionId);
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
@@ -793,6 +795,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isIndoors;
 
     LoadCurrentMapData();
+    SetCityVisitedFlag(gMapHeader.regionMapSectionId);
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
         LoadObjEventTemplatesFromHeader();

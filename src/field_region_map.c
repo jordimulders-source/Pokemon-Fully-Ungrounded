@@ -85,7 +85,7 @@ static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
     },
     [WIN_TITLE] = {
         .bg = 0,
-        .tilemapLeft = 22,
+        .tilemapLeft = 1, // Fully Ungrounded: linksboven, rechtsboven ligt een eiland van Sielo
         .tilemapTop = 1,
         .width = 7,
         .height = 2,

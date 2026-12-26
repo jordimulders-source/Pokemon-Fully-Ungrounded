@@ -511,7 +511,7 @@ for (x0, y0), (x1, y1) in zip(RAIL, RAIL[1:]):
                 img[y, x] = TIEC
 
 # ---------- stadsiconen uit de Hoenn-kaart ----------
-d = 'graphics/pokenav/region_map/'
+d = 'tools/concept/hoenn_regiokaart/'
 til = Image.open(d + 'map.png').convert('RGB')
 tm = open(d + 'map.bin', 'rb').read()
 def cell_img(x, y):

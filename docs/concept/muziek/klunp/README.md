@@ -59,6 +59,15 @@ Gemeten: 0 noten vallen weg; intro gelijk (278 gebeurtenissen); de kanteling is 
 "ik vind de hypnose wel heel tof, de kantelaar is ook niet slecht, maar daar gaat het tempo wat meer omlaag, klopt wat je zegt over guzma trouwens aan het begin, maar die klapt er daarna voor het gevoel wel harder in"; "Maar ging er niet om dat die nummers nagemaakt moesten worden, meer dat die verschillend zijn maar toch duidelijk hetzelfde team".
 - Hypnose is dus de favoriet. Hij vroeg naar BPM en maat; antwoord: 172 en drums in 4/4, figuurtje van drie tellen (zes achtsten), tweede gitaar van vier tellen, samen weer gelijk na drie maten (4,2 s).
 
+## Ronde 3 (26 dec, wacht op Jordi)
+Vraag van Jordi: "of is de kantelaar ook nog het overwegen waard als die wat minder rustig begint?" Daarna: "niet alle angine nummers zijn dezelfde bpm en maat toch?" Klopt; een andere maat of tempo na de BLEH ligt dus open. `../previews/fu_vs_klunp_r3_*.mp3`, 34 s, beide op 172:
+| Clip | Vanaf 0:08 | Log (tel in drieen) | Klap |
+|---|---|---|---|
+| 1 kantelaar, vol begin (`k2`) | meteen iedereen | 0:16-0:24 | 0:24 |
+| 2 hypnose met kantelklap (`hk`) | figuurtje, dan bas en drums | 0:20-0:24 | 0:24 |
+
+Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen), bas 81% en 69% van de tijd hoorbaar.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

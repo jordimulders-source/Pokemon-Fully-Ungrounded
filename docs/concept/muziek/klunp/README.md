@@ -113,6 +113,34 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 - **De basis ligt vast: gitaarfiguurtje en drumritme niet meer veranderen.** Open: past het bij dit gevecht, en clip 1 of 2.
 - Nagekeken: clip 2 heeft geen extra partijen; hij verschilt in de drums (vijf tellen), de baslijn en het figuurtje (zes noten: B F# A B D A; clip 1 heeft er een E achter). In 3 valt er elke maat een halve tel weg, dus de puls hapert; in 4 loopt de puls door, maar komen de laatste twee snareslagen dichter op elkaar.
 
+### Clip 1 onder een echt gevecht (26 dec: "ja echt een prima basis")
+`gevecht_r5_clip1.mp4` (71 s, uit de game, `tools/grounded/klunp_gevecht.py`): intro, KLUNP met een Beheeyem (Dimensional Warp) tegen een Singulord. Het eerste keuzemenu komt pas op 0:23, dus het rustige begin valt onder het binnenkomen; de drums gaan los rond de eerste beurt en de klap van 0:35 valt bij het begin van beurt 2. Op 0:47 begint de proefclip opnieuw.
+
+## Het hele nummer
+**Opdracht (Jordi, 26 dec, letterlijk):** "ja en maak er echt een angine de poitrine achtig nummer van, dus de hypnose is de basis, maar niet het hele nummer".
+- **v1** (`../previews/fu_vs_klunp_v1.mp3`, 2:16): gemaakt voor deze opdracht binnenkwam; het figuurtje loopt vrijwel het hele nummer door. Ingehaald door v2.
+- **v2**: niet opgenomen; na het lege stuk zette de bas een gewone nieuwe riff neer en liepen riff en figuurtje in de climax tegelijk tot het eind. Vervangen na de volgende opdracht.
+
+**Opbouw volgens Jordi (26 dec, letterlijk):** "wat ik in gedachten heb is, het begin is prima zo, dan bouwt de hypnose helemaal op todat de drums helemaal te keer gaan, dan houd je dat even vol en dan valt die stil, dan komt er een extreem funky baslijn in, daar wordt weer op doorgebouwd totdat alles weer losgaat en dan transitioneert die in de climax weer terug naar de hypnose". En: "ja die moet niet in 1 maat opeens terugkomen, maar heel slim transitioneren", "dus het is belangrijk dat het funky bass ritme en alles wat daarbovenop komt het ook toelaat".
+- **v3, wacht op Jordi** (`../previews/fu_vs_klunp_v3.mp3`, `fu_klunp.py heel`, 2:22 tot de lus):
+
+| Tijd | Wat |
+|---|---|
+| 0:08 | hypnose, begin ongewijzigd: figuurtje, bas en kick, 0:13 beat, 0:22 open hihat |
+| 0:27 | dubbel zo snel, 0:37 piramide |
+| 0:42 | drums los, 20 s volgehouden |
+| 1:01 | een klap, dan stil |
+| 1:02 | funky bas alleen, na vier maten kick en hihat |
+| 1:12 | snare erbij, gitaar prikt in de gaten |
+| 1:22 | open hihat, hoge gitaarlijn |
+| 1:32 | drums weer los; van het figuurtje klinkt zacht 1 van de 7 noten |
+| 1:42 | climax: 2, dan 3, dan 5 van de 7 noten |
+| 1:51 | hele figuurtje; de bas speelt om de maat weer zijn hypnosepatroon |
+| 2:01 | alles is weer hypnose, met toms |
+| 2:21 | landing, daarna terug naar het begin van de hypnose (niet naar de intro) |
+
+Waarom het past: bas en figuurtje delen hun toonladder, de bas is een zin van zeven maten (dan komen ze samen uit) en de gitaren van het funkstuk blijven boven de hoogte van het figuurtje.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

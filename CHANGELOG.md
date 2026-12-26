@@ -9513,3 +9513,34 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2150] - Proefclip Zygarde ronde 2: het deuntje minder druk
 - Jordi over ronde 1: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is". Drie nieuwe versies met dezelfde begeleiding: deuntje een octaaf lager, met 16 in plaats van 39 noten, en allebei (`docs/concept/muziek/rijkerproef/`). Niet in de ROM.
+
+### [v.0.0.2151] - Dimensional Warp noemt de juiste Pokémon
+- Bij het binnenkomen van Beheeyem stond er "Singulord twisted the dimensions!"; de tekst noemt nu wie de ability heeft. Daarna wordt de aanvaller teruggezet, zodat bijvoorbeeld Life Orb na Dragon Tail blijft werken. Test: `test/battle/grounded/fu_dimensional_warp.c`.
+
+### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
+- Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.
+
+### [v.0.0.2153] - Regiokaart van Sielo (v5) in de game
+- De regiokaart v5 vervangt die van Hoenn in de Town Map, bij Fly, in de PokéNav en op het gebiedsscherm van de Pokédex, met de plaatsnamen van Sielo en je eigen icoon op de goede plek (`tools/grounded/regiokaart_rom.py`, beeld `docs/concept/kaarten/regiokaart/in_de_game.png`).
+- Fly werkt naar alle elf steden zodra je er geweest bent; onbezochte steden zijn grijs. Hoenn-steden, Ashfrost en Battle Frontier zijn van de kaart.
+- Town Map: titelvakje linksboven, want rechtsboven liggen de Galápagos. In de PokéNav (hele kaart) bedekt de titel die nog; ingezoomd zijn ze wel te zien.
+- Opgelost: donkere tekstvakken op het Fly-scherm als je het via het teamscherm opent.
+
+### [v.0.0.2154] - La Caltura r7: diepte in daken, tenten en fontein, kabels bovenop
+- Jordi: de deuren zijn goed en de bergen blijven als grens.
+- Daken van golfplaat, stro en de Mart opnieuw, met nok en een lichte en donkere kant; markttenten met echt volume; hele keien langs de voet van de huizen.
+- Nieuwe fontein in één kijkhoek, met diepte, lichtlijnen, rimpels en schuim in het water.
+- Kabels en cabines van de kabelbaan hangen boven mensen en gebouwen; wie achter een kraam of fontein staat, wordt bedekt.
+- Items op de kaart zijn de echte Poké Ball uit de game; geen hoog gras meer over klifranden.
+- `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.
+
+### [v.0.0.2155] - Battle! Klunp: het hele nummer, v3
+- Naar de opbouw van Jordi: hypnose tot de drums losgaan, stil, een funky bas die weer wordt opgebouwd, en een overgang waarin het figuurtje noot voor noot terugkomt (1, 2, 3, 5 en dan 7 van de 7 noten). Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v3.mp3`, uitleg in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2156] - Bleb Florp: verdeling van de Pokémon akkoord
+- Jordi: "Verdeling is goed", "maar dat wordt later nog meer". De teams van Klunp, Floyl, Slunk en Ooump blijven voor nu zoals ze in de ROM staan (alleen documenten bijgewerkt).
+
+### [v.0.0.2157] - Acht eigen gymgebouwen en acht voorstellen voor gympuzzels
+- Elke gymstad heeft een eigen gebouw naar type en plek (Jordi): aardheuvel in Salterra, ijskristalhut in Helado Heights, ovens in San Picante, drakenhal in Las Ruincas, stokerij met vaten in Havenstad, vlinderhal in Rio de Saudade, boomhuis in Switi Moksi City, sterrenwacht in Astrazonas. Motief overal gelijk: poort met rond typeschild, geweven band, dubbele deur en twee zuilen met een Poké Ball. In de emulator naar alle acht de deuren gelopen; de deuren zijn nog dicht. Tekenwerk: `tools/concept/kaarten/gyms.py`, beelden `docs/concept/kaarten/gyms/`.
+- De weg in Switi Moksi City ligt één cel lager, zodat de boom past.
+- `docs/concept/GYMS.md`: per gym een puzzel (De Zandloper, De Ontdooiers, De Lont, De Slapende Draak, De Stank, De Stoet, Het Dakraam, De Planeten). Voorstel van Claude, wacht op Jordi.

@@ -9579,3 +9579,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle tabellen van de beta-wereld zijn vervangen. Pecklith (fossiel) zit niet meer in het wild. Levels zijn overgenomen, de levelcurve komt later.
 - `dex_check.py` werkt weer (gaf 0 soorten sinds expansion 1.17.1) en telt de testkaart en debugscripts niet meer mee.
 - Getest in de emulator op Altiplano Trail, IJsgrot, Kruinwoud en Onderwater.
+
+### [v.0.0.2166] - Bugjacht
+- **Blauw scherm vanuit het statusscherm:** Select opende de spritekijker op Bulbasaur, die niet meer in de ROM zit. Hij begint nu bij Palpaca.
+- **Debugmenu:** "Give Pokémon" en "Force encounter" begonnen ook bij Bulbasaur en gaven bij elke uitgezette soort een blauw scherm; ze slaan die soorten nu over, net als het vullen van de boxen. "Cheat start" gaf Treecko, Torchic en Mudkip en geeft nu Palpaca, Bandolingo en Nocticue. Het debuggevecht gebruikt Moonkey en Palpaca.
+- **Legendary-gevechten in het debugmenu:** 78 gevechten met verwijderde Pokémon zijn eruit; Kunturay, Pumakay, Yakuray en Mamallpa zijn erbij.
+- **Uitbraken:** de oude uitbraken uit Hoenn (Seedot e.d., op kaarten die niet meer bestaan) starten niet meer.
+- **Hoofdletters:** zes namen in caps in Kruinwoud en Kruinen aangepast.
+- `audit.py` kent de tegels en soorten van Sielo weer (gaf honderden valse meldingen) en meldt trainers met een uitgezette soort. Nieuw: `tools/grounded/maptools/sweep.py` speelt alle warps, scripts en wilde gevechten na en drukt willekeurig op knoppen tot er iets vastloopt.

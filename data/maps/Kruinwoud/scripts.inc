@@ -65,13 +65,13 @@ Kruinwoud_Text_Npc3:
 	.string "walked it eleven times.$"
 
 Kruinwoud_Text_Npc4:
-	.string "SLAKOTH: ...Slaaa.$"
+	.string "Slakoth: ...Slaaa.$"
 
 Kruinwoud_Text_Sign1:
-	.string "KRUINWOUD\n"
-	.string "South: VERDRONKEN WOUD$"
+	.string "Kruinwoud\n"
+	.string "South: Verdronken Woud$"
 
 Kruinwoud_Text_Sign2:
-	.string "KRUINWOUD\n"
-	.string "North: TAFELBERG$"
+	.string "Kruinwoud\n"
+	.string "North: Tafelberg$"
 

@@ -26,5 +26,5 @@ Kruinen_Text_Npc2:
 	.string "educational.$"
 
 Kruinen_Text_Npc3:
-	.string "AIPOM: Kikiki!$"
+	.string "Aipom: Kikiki!$"
 

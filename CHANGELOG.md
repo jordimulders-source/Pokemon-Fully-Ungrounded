@@ -9470,3 +9470,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2136] - Frame 2: houdingen van Jordi vastgelegd
 - Voor alle 89 frame 2's die over moeten staat nu letterlijk wat Jordi wil zien: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/HOUDINGEN.md`.
+
+### [v.0.0.2137] - Muziektheorie: een of twee maten aanloop
+- Aanloop van de trainergevechten van gen 1 t/m 9 vergeleken met onze Battle! Trainer, met een advies voor Jordi: `docs/concept/muziek/THEORIE.md`. Zeven trainernummers van Jordi (Diamond/Pearl t/m Scarlet/Violet) in de muziekbibliotheek gezet. Niets in de ROM.

@@ -880,6 +880,17 @@
       "border_filepath": "data/layouts/Woestijndorp_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Woestijndorp_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SMELTKROES_GYM",
+      "name": "Smeltkroes_Gym_Layout",
+      "width": 18,
+      "height": 65,
+      "primary_tileset": "gTileset_Sielo_gym_dakraam0",
+      "secondary_tileset": "gTileset_Sielo_gym_dakraam1",
+      "border_filepath": "data/layouts/Smeltkroes_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Smeltkroes_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

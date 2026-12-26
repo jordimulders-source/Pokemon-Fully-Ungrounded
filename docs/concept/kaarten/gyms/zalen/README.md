@@ -7,7 +7,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing uitgespeeld) |
 | 3 Fire, De Lont | San Picante | speelbaar in de ROM, wacht op Jordi: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
-| 7 Grass, Het Dakraam | Switi Moksi City | nog te bouwen |
+| 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
 | 8 Cosmic, De Planeten | Astrazonas | nog te bouwen |
 
 ## De Zandloper
@@ -31,7 +31,19 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - De standen wisselen alleen terwijl je bij de oven staat, met de emmer ernaast: vastlopen kan dus niet.
 - Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad [film.mp4]`.
 
+## Het Dakraam
+- Drie moestuinen in een schemerige kas, elk met terrassen boven elkaar; per zaal staat er steeds één dakluik open (zaal 1 twee luiken, zaal 2 drie, zaal 3 vier). Elk luik schijnt op een vast vlak van 6x6 cellen; op de hoeken ligt hetzelfde teken (kleur en vorm) als op het bordje aan het touw.
+- In het licht: rank = ladder, reuzenblad op het water = brug, heg = dicht, taroblad = lift. Staat de speler op het taroblad en trekt hij aan het touw ernaast, dan gaat hij mee omhoog (zaal 2 en 3) of juist omlaag (zaal 3).
+- Oplossing: 4, 6 en 8 keer trekken. Een bel aan het begin en eind van elke zaal zet die zaal terug. De holle wortel in de leaderzaal gaat naar de ingang en blijft daarna open.
+- `dakraam.py` bewijst bij elke bouw op de echte cellen dat je uit elke stand zowel het podium als de uitgang haalt, met de bel als mogelijke zet. Los gemeten zonder bel (26 dec): het podium blijft uit elke stand haalbaar; teruglopen naar de uitgang kan vanaf een hoger terras meestal alleen via de bel. Nieuwe zalen zoeken: `dakraam_zoek.py`.
+- Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. `ZAAD` (verdeling van de potten) bepaalt ook welke cellen dicht zijn: niet wijzigen. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet.
+- ROM: `tools/grounded/maptools/gymzaal_dakraam.py`; test: `python3.11 tools/grounded/maptools/dakraamtest.py <uitmap> pad|extra [film.mp4]`.
+
 ## Een gym bouwen of wijzigen
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).
 2. In de ROM: functie per gym in `tools/grounded/maptools/gymzalen.py` (staat een plek in `GYM`, dan gaat de deur in de stad vanzelf open), dan `sielo_wereld.py <w>` en `debug_zone_warps.py`.
 3. Uitspelen in de emulator volgens de oplosser: `python3.11 tools/grounded/maptools/zaaltest.py <uitmap> zandloper 1 [film.mp4]` (script 1 van `testrom.py` = `warp MAP_ZOUTVLAKTE_GYM, 7, 44; waitstate`).
+
+## Keuren
+- `python3 -B tools/concept/kaarten/zaal_vel.py <zandloper|lont|stoet|dakraam> <uitmap>` maakt per zaal een vel met elk voorwerp (links getekend, rechts zoals op de GBA), een verschilbeeld en de telling van samengevoegde tegels en vlekken.
+- De paletten worden gezocht in `gymzaal.py` (`kleuren_delen`, `palet_zoeken`): bijna gelijke tinten worden in de hele zaal één kleur, daarna krijgt elke tegel het palet met de kleinste zichtbare sprong. Kleuren die bewust gelijk moeten zijn, staan per zaal in `K.gelijk`.

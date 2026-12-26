@@ -199,6 +199,13 @@
       "dest_warp_id": "0"
     },
     {
+      "x": 17,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_GYM",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 34,
       "y": 37,
       "elevation": 0,
@@ -243,14 +250,6 @@
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 17,
-      "y": 37,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_EventScript_Locked"
-    },
     {
       "type": "sign",
       "x": 27,

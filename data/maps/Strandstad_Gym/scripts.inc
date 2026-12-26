@@ -34,11 +34,11 @@ Strandstad_Gym_OnLoad:
 	end
 
 Strandstad_Gym_Poort0_Open:
-	setmetatile 7, 22, 460, TRUE
-	setmetatile 7, 23, 461, FALSE
-	setmetatile 7, 24, 462, FALSE
-	setmetatile 7, 25, 463, FALSE
-	setmetatile 7, 26, 463, FALSE
+	setmetatile 7, 22, 425, TRUE
+	setmetatile 7, 23, 426, FALSE
+	setmetatile 7, 24, 427, FALSE
+	setmetatile 7, 25, 428, FALSE
+	setmetatile 7, 26, 429, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort0::
@@ -47,19 +47,19 @@ Strandstad_Gym_EventScript_Poort0::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 7, 22, 460, TRUE
-	setmetatile 7, 23, 461, FALSE
+	setmetatile 7, 22, 425, TRUE
+	setmetatile 7, 23, 426, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort1_Open:
-	setmetatile 9, 1, 450, TRUE
-	setmetatile 9, 2, 452, FALSE
-	setmetatile 12, 6, 455, FALSE
-	setmetatile 11, 7, 455, FALSE
-	setmetatile 10, 8, 455, FALSE
+	setmetatile 9, 1, 411, TRUE
+	setmetatile 9, 2, 413, FALSE
+	setmetatile 12, 6, 416, FALSE
+	setmetatile 11, 7, 419, FALSE
+	setmetatile 10, 8, 421, FALSE
 	return
 
 Strandstad_Gym_Movement_Kijk1:
@@ -83,8 +83,8 @@ Strandstad_Gym_EventScript_Poort1::
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Kijk1
 	waitmovement 0
 	playse SE_UNLOCK
-	setmetatile 9, 1, 450, TRUE
-	setmetatile 9, 2, 452, FALSE
+	setmetatile 9, 1, 411, TRUE
+	setmetatile 9, 2, 413, FALSE
 	special DrawWholeMapView
 	delay 30
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Terug1
@@ -94,11 +94,11 @@ Strandstad_Gym_EventScript_Poort1::
 	end
 
 Strandstad_Gym_Poort2_Open:
-	setmetatile 26, 7, 126, FALSE
-	setmetatile 26, 8, 108, FALSE
-	setmetatile 24, 9, 458, FALSE
-	setmetatile 26, 9, 458, FALSE
-	setmetatile 25, 10, 459, FALSE
+	setmetatile 26, 7, 116, FALSE
+	setmetatile 26, 8, 422, FALSE
+	setmetatile 24, 9, 423, FALSE
+	setmetatile 26, 9, 423, FALSE
+	setmetatile 25, 10, 424, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort2::
@@ -107,20 +107,20 @@ Strandstad_Gym_EventScript_Poort2::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 26, 7, 126, FALSE
-	setmetatile 26, 8, 108, FALSE
+	setmetatile 26, 7, 116, FALSE
+	setmetatile 26, 8, 422, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort3_Open:
-	setmetatile 31, 1, 451, TRUE
-	setmetatile 31, 2, 453, FALSE
-	setmetatile 35, 5, 454, FALSE
-	setmetatile 34, 6, 456, FALSE
-	setmetatile 36, 6, 456, FALSE
-	setmetatile 35, 7, 457, FALSE
+	setmetatile 31, 1, 412, TRUE
+	setmetatile 31, 2, 414, FALSE
+	setmetatile 35, 5, 415, FALSE
+	setmetatile 34, 6, 417, FALSE
+	setmetatile 36, 6, 418, FALSE
+	setmetatile 35, 7, 420, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort3::
@@ -129,8 +129,8 @@ Strandstad_Gym_EventScript_Poort3::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 31, 1, 451, TRUE
-	setmetatile 31, 2, 453, FALSE
+	setmetatile 31, 1, 412, TRUE
+	setmetatile 31, 2, 414, FALSE
 	special DrawWholeMapView
 	delay 30
 	goto Strandstad_Gym_EventScript_Vlinders

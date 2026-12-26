@@ -32,8 +32,8 @@ def wandtex():
     return t,z
 WT,WZ=wandtex(); _z=pircatex(32,32,8,12); ZOUTT=np.array([0,0,1,1,2])[_z]
 def bult(h):
-    """zandhoop van twee cellen breed"""
-    T=Toneel(32,48,40); T.zet(bol(16,33,0,15.5,13,h),lambda q:np.where((I(q.z*1.3+np.sin(q.x/3)*1.2)%5==0),.8,0),ZAND_,z=(0,h+1)); return T.teken()
+    """zandhoop van twee cellen breed: brede voet, schuine zijkanten, ronde top"""
+    T=Toneel(32,48,40); T.zet(draai(16,34,lambda z:15.4*np.clip(1-(np.maximum(z,0)/h)**1.25,0,1)**.62,0,h,.8),lambda q:np.where((I(q.z*1.1+np.sin(q.x/3)*1.2)%6==0)&(q.z>2),.8,0),ZAND_,z=(0,h+1)); return T.teken()
 def teken_(c,x,y,p):
     """herkenningsplaatje 7x7: kleur én vorm van de stop"""
     R,v=VORM[p]
@@ -41,14 +41,15 @@ def teken_(c,x,y,p):
         for i in range(-1,8): c.p(x+i,y+j,R[4])
     for j in range(7):
         for i in range(7):
-            a=abs(i-3); q=dict(driehoek=a<=j/2 and j<6,rond=math.hypot(i-3,j-3)<2.9,blok=1<=i<=5 and 1<=j<=5)[v]; c.p(x+i,y+j,WIT if q else R[1 if j<4 else 2])
+            a=abs(i-3); q=dict(driehoek=a<=(j+1)/2 and j<6,rond=math.hypot(i-3,j-3)<3.2,blok=1<=i<=5 and 1<=j<=5)[v]; c.p(x+i,y+j,WIT if q else R[1 if j<4 else 2])
 def lier(p,om):
     """houten lier met touw: zo trek je de stop los"""
     c=C(16,30); H_=HOUT
     c.r(1,8,3,27,H_[4]); c.r(12,8,14,27,H_[4]); c.r(2,9,2,26,H_[1]); c.r(13,9,13,26,H_[1]); c.r(1,10,14,16,H_[4]); c.r(2,11,13,15,H_[2]); c.r(2,11,13,11,H_[0])
     for x in range(4,12): c.r(x,10,x,16,[ZAND_[0],ZAND_[1],ZAND_[2],ZAND_[3]][(x+om)%4] if not om else H_[1 if x%3 else 2])
     if om: c.r(7,16,8,24,ZAND_[3]); c.r(5,23,10,28,H_[4]); c.r(6,24,9,27,H_[1])                        # stop hangt los
-    else: c.r(7,16,8,28,ZAND_[3])
+    else:                                                       # stop zit nog in de vloer
+        c.r(7,16,8,24,ZAND_[3]); c.r(4,25,11,28,H_[4]); c.r(5,24,10,24,H_[4]); c.r(5,25,10,27,H_[1]); c.r(5,25,10,25,H_[0]); c.r(5,29,10,29,ZWART)
     if om: c.r(14,13,15,20,STEEN[4]); c.r(14,14,14,19,STEEN[1])
     else: c.r(14,5,15,13,STEEN[4]); c.r(14,6,14,12,STEEN[1])
     teken_(c,5,1,p); return c
@@ -80,17 +81,25 @@ def zuil():
     c=C(16,34); c.r(2,14,13,32,STEEN[4]); c.r(3,15,12,31,STEEN[1]); c.r(3,15,4,31,STEEN[0]); c.r(10,15,12,31,STEEN[2]); c.r(1,12,14,17,STEEN[4]); c.r(2,13,13,16,STEEN[0]); c.r(1,29,14,33,STEEN[4]); c.r(2,30,13,32,STEEN[1]); c.r(3,22,12,24,AARDE[1]); c.r(3,22,12,22,AARDE[0]); kogel(c,8,12,6); return c
 def zandloper_():
     """groot uurglas achter het podium"""
-    T=Toneel(64,80,80); cx,cy=32,66; G_=hx('f8ffff','d0f0f8','a0d0e0','6898b8','305070')
-    for z0,z1 in ((0,6),(54,60)): T.zet(cil(cx,cy,24,11,z0,z1),planken,HOUT,z=(z0,z1))
-    r=lambda z:np.where(z<30,3+17*np.sqrt(np.clip(1-((z-12)/19.)**2,0,1)),3+17*np.sqrt(np.clip(1-((z-48)/19.)**2,0,1)))
-    def glas(q): on=np.where(q.z<30,q.z<18-abs(q.x-cx)*.35,(q.z<45+abs(q.x-cx)*.2)|(abs(q.x-cx)<3)); g_=(I(q.x)==cx-11)|(I(q.x)==cx-10); return np.where(g_,-1,0),[G_,ZAND_],np.where(on&~g_,1,0)
-    T.zet(draai(cx,cy,r,6,54,.5),glas,G_,z=(6,54))
-    for x in (cx-22,cx+22): T.zet(cil(x,cy+3,2.4,2,6,54),None,HOUT,x=(x-4,x+4),z=(6,54))
-    return T.teken()
+    T=Toneel(64,80,80); cx,cy=32,66; G_=hx('f8ffff','d0f0f8','a0d0e0','6898b8','305070'); t0,t1=48,53
+    for z0,z1 in ((0,6),(t0,t1)): T.zet(cil(cx,cy,24,11,z0,z1),planken,HOUT,z=(z0,z1))
+    m=(6+t0)/2; r=lambda z:3+16.5*np.sqrt(np.clip(1-((abs(z-m)-11.5)/11.)**2,0,1))
+    def glas(q):
+        i=q.x-cx; on=np.where(q.z<m,(q.z<17-abs(i)*.45)|(abs(i)<1.6),q.z<m+13-abs(i)*.25); g_=(abs(q.z-m)>4)&(abs(i+11-abs(abs(q.z-m)-11)*.35)<1.1)&(abs(abs(q.z-m)-11)<6)
+        return np.where(g_,-3,np.where(on,0,.55)),[G_,ZAND_],np.where(on&~g_,1,0)
+    T.zet(draai(cx,cy,r,6,t0,.5),glas,G_,z=(6,t0)); T.zet(cil(cx,cy,4.6,2.8,m-1.6,m+1.6),None,HOUT,z=(m-3,m+3))
+    for x in (cx-22,cx+22): T.zet(cil(x,cy+3,2.4,2,6,t0),None,HOUT,x=(x-4,x+4),z=(6,t0))
+    c=T.teken(); c.outline(HOUT[4]); return c
 def krist_(o): o.outline(ZOUTB[4]); return o
 def vat():
-    c=C(16,24); T=Toneel(16,24,24); T.zet(cil(8,17,6.6,4,0,16),lambda q:np.where((I(q.z)==3)|(I(q.z)==12),1.2,np.where(I(q.x)%4==0,.6,0))*(q.nz<.6),HOUT); T.zet(cil(8,17,5,2.8,15.5,17),None,ZAND_); return T.teken()
-def kist(): T=Toneel(16,24,24); T.zet(doos(1,15,13,22,0,12),lambda q:np.where((I(q.z)%4==0)&(q.nz<.6)|(I(q.x)%13==1),1,0),HOUT); c=T.teken(); c.outline(HOUT[4]); return c
+    """ton vol zand"""
+    T=Toneel(16,26,26); T.zet(cil(8,20,6.6,4,0,15),lambda q:(np.where((I(q.z)==3)|(I(q.z)==11),1.2,np.where(I(q.x)%4==0,.6,0))*(q.nz<.6)),HOUT); T.zet(cil(8,20,5,2.8,14.5,16),None,ZAND_); c=T.teken(); c.outline(HOUT[4]); return c
+def kist():
+    """krat: licht deksel met een lijst, voorkant met hoekposten en een schuine lat"""
+    c=C(16,24); H_=HOUT; c.r(0,3,15,23,H_[4]); c.r(1,4,14,12,H_[0]); c.r(3,6,12,10,H_[1]); c.r(3,6,12,6,H_[2]); c.r(7,6,8,10,H_[2]); c.r(1,13,14,13,H_[3]); c.r(1,14,14,22,H_[2]); c.r(1,14,14,15,H_[1]); c.r(1,21,14,22,H_[1])
+    for i in range(6): c.r(4+i,20-i,6+i,20-i,H_[1])
+    for x in (1,12): c.r(x,14,x+2,22,H_[1]); c.r(x,14,x,22,H_[0]); c.p(x+1,15,H_[4]); c.p(x+1,21,H_[4])
+    c.r(4,16,4,20,H_[3]); return c
 def banier():
     c=C(12,24); c.r(0,0,11,2,HOUT[4]); c.r(1,1,10,1,HOUT[1]); c.r(1,3,10,20,AARDE[4]); c.r(2,3,9,19,ROOD[1]); c.r(2,3,2,19,ROOD[0]); c.r(9,3,9,19,ROOD[2]); c.r(2,17,9,17,GOUD[1])
     for j in range(5): c.r(5-j,6+j,6+j,6+j,GOUD[1] if j<4 else GOUD[2])
@@ -99,10 +108,11 @@ def banier():
 def lamp_():
     c=C(12,20); c.r(5,0,6,3,HOUT[4]); c.r(2,3,9,5,HOUT[4]); c.r(3,4,8,4,HOUT[1]); c.r(2,6,9,15,HOUT[4]); c.r(3,6,8,14,GLOED[1]); c.r(4,7,7,13,GLOED[0]); c.r(5,9,6,13,GLOED[2]); c.r(2,15,9,17,HOUT[4]); c.r(3,16,8,16,HOUT[1]); return c
 def val_(h):
-    """zandstraal van boven"""
-    c=C(16,h)
-    for y in range(h):
-        for x in range(4,12): c.p(x,y,ZAND_[[2,1,0,1,1,0,1,2][x-4] if (y*3+x*5)%11 else 2])
+    """zandstraal uit een houten goot in de wand; onderaan waaiert hij uit over de hoop"""
+    c=C(16,h); c.r(1,0,14,6,HOUT[4]); c.r(2,1,13,5,HOUT[1]); c.r(2,1,13,1,HOUT[0]); c.r(2,5,13,5,HOUT[2]); c.r(3,3,12,5,ZAND_[3])
+    for y in range(4,h):
+        w=4 if y<h-7 else (4,5,5,6,6,4,2)[y-h+7]
+        for x in range(8-w,8+w): u=(y+(0,3,1,4,4,1,3,0)[x%8]*2)%13; c.p(x,y,ZAND_[2 if x in(8-w,7+w) else 0 if u<6 else 1])
     return c
 def poortcellen(z,v,i):
     a,b=POORT[i]; x,y=VX(v)+KX(a),KY(z,a); return (x+3,y+1,x+4,y+2) if i<4 else (x,y+3,x+1,y+4)
@@ -201,7 +211,7 @@ def teken():
     for k in range(3):
         c=K.g[k]; X,Y=(cx-2)*P,(y0+5)*P; c.r(X-4,Y,X+83,Y+39,STEEN[4]); c.r(X-3,Y+1,X+82,Y+32,STEEN[1]); c.r(X-3,Y+1,X+82,Y+2,STEEN[0]); c.r(X-3,Y+33,X+82,Y+38,STEEN[2]); c.r(X-3,Y+33,X+82,Y+33,STEEN[0])
         c.r(X+2,Y+5,X+77,Y+29,ROOD[4]); c.r(X+3,Y+6,X+76,Y+28,AARDE[1]); weave(c,X+4,Y+7,72,ROOD); weave(c,X+4,Y+24,72,ROOD); gymschild(c,X+40,Y+17,AARDE,t_berg,9)
-        for x in (cx-5,cx+5): K.ding(k,val_(60),x,y0+3); K.g[k].at(bult(14),x*P-8,(y0+2)*P-8)
+        for x in (cx-5,cx+5): K.ding(k,val_(58),x,y0+3,0,-2); K.g[k].at(bult(14),x*P-8,(y0+2)*P-8)
         K.ding(k,zandloper_(),cx,y0+4,0,0)
         for x in (cx-3,cx+3): K.ding(k,zuil(),x,y0+5); K.dicht[k][y0+5,x]=True
         K.ding(k,zandlift(),cx+5,y0+7); K.dicht[k][y0+7,cx+5]=True
@@ -211,7 +221,7 @@ def teken():
         # ingang: mat, zuilen en de lift naar boven
         X,Y=ix*P,iy*P; c.r(X-0,Y+16,X+15,Y+31,ROOD[4]); c.r(X+1,Y+17,X+14,Y+30,ROOD[1]); weave(c,X,Y+20,16,ROOD)
         for x in (ix-1,ix+1): K.ding(k,zuil(),x,iy-1); K.dicht[k][iy-1,x]=True
-        for x,y,g in ((VX(1)+4,OY(1)+6,1),(VX(1)+9,OY(1)+6,0),(VX(0)+5,OY(1)+6,0),(VX(1)+4,OY(0)+6,0),(VX(1)+10,OY(0)+6,1),(VX(0)+4,OY(0)+6,1),(VX(0)+10,OY(0)+6,0),(VX(1)+5,OY(2)+6,1),(VX(0)+9,OY(2)+6,1),(VX(0)+4,OY(2)+6,0)): K.ding(k,krist(g),x,y,0,-10)
+        for x,y,g in ((VX(1)+4,OY(1)+8,1),(VX(1)+9,OY(1)+6,0),(VX(0)+5,OY(1)+6,0),(VX(1)+4,OY(0)+6,0),(VX(1)+10,OY(0)+6,1),(VX(0)+4,OY(0)+6,1),(VX(0)+10,OY(0)+6,0),(VX(1)+5,OY(2)+6,1),(VX(0)+9,OY(2)+6,1),(VX(0)+4,OY(2)+6,0)): K.ding(k,krist(g),x,y,0,-10)
     lx,ly=VX(1)+KX(3),OY(0)+7
     for k in range(3): K.ding(k,zandlift(),lx,ly); K.dicht[k][ly,lx]=True
     D.update(lift_in=(lx,ly),lift_uit=(cx+5,y0+7),leader=(cx,y0+6)); K.gedrag[iy+1,ix]=MBN['MB_SOUTH_ARROW_WARP']; K.gedrag[[c[1] for c in ()],[c[0] for c in ()]]=0
@@ -238,12 +248,14 @@ def aankleden(K,D,ok):
                     elif n==1: K.g[k].at(lamp_(),x*P+2,y*P+9)
                     else: K.g[k].at(fossiel(),x*P-1,y*P+12)
 def fossiel():
-    """ammoniet in de wand"""
-    c=C(18,16)
-    for y in range(16):
+    """ammoniet in de wand: een opgerolde schelp met ribben"""
+    c=C(18,18); tau=2*math.pi
+    for y in range(18):
         for x in range(18):
-            i,j=x-8.5,(y-7.5)*1.05; d=math.hypot(i,j)
-            if d<7.6: a=math.atan2(j,i); s_=(d-a*1.15)%7.2; c.p(x,y,AARDE[4] if d>6.7 or s_<1.1 else ZOUTB[2] if s_<3 else ZOUTB[1] if (i-j)<2 else ZOUTB[3])
+            i,j=x-8.5,y-8.5; d=math.hypot(i,j); a=(math.atan2(j,i)+math.pi)/tau; R=8.4-a*1.4
+            if d>R: continue
+            lijn=min(abs(d-(7.0-a*1.4-n*3.3)) for n in range(-1,3))<.62 and d>1.4; rib=int(a*tau*5.2+.3*d)%4==0 and d>3.6
+            c.p(x,y,AARDE[4] if d>R-1.2 else ZOUTB[3] if lijn else ZOUTB[2] if rib or i+j>6 else ZOUTB[0] if i+j<-3 else ZOUTB[1])
     return c
 def controle(K,D):
     """loopt alle standen na op de echte cellen: van elke bereikbare stand is het einde haalbaar"""

@@ -134,7 +134,8 @@ class Kaart:
         u=top.copy(); dep=np.zeros((s.ph,s.pw),int)
         for d in range(1,h+1): q=sh(top,d,0); nw=q&~u; dep[nw]=d; u|=q
         w=u&~top; s.donker((sh(u,0,4)|sh(u,3,2)|sh(u,3,3)|sh(u,2,0)|sh(u,4,0))&~u,1)
-        th,tw=tex.shape; t=tex[(dep-1)%th,s.xx%tw].copy(); t[(dep>=h-5)&(t<4)]+=1; t[(dep<=(9 if deksteen else 3))&(dep>(5 if deksteen else 0))&(t<4)]+=1
+        th,tw=tex.shape; t=(tex[s.yy%th,s.xx%tw] if getattr(s,'vastrots',False) else tex[(dep-1)%th,s.xx%tw]).copy();   # vastrots: stenen vast op het raster, alleen de randen kosten nog eigen tegels
+        t[(dep>=h-5)&(t<4)]+=1; t[(dep<=(9 if deksteen else 3))&(dep>(5 if deksteen else 0))&(t<4)]+=1
         for i in range(5): s.zet(w&(t==i),R[i])
         s.zet(w&(sh(~u,0,1)|sh(~u,0,-1)|sh(~u,-1,0)),R[4])
         if deksteen:                                         # ongelijke lichte dekstenen
@@ -142,8 +143,8 @@ class Kaart:
             for i,c_ in ((1,0),(2,0),(3,1),(4,2),(5,4)): s.zet(w&(dep==i),R[c_])
             s.zet(w&(dep<5)&b,R[3])
         if gras:
-            hang=np.array([3,5,7,6,4,3,5,8,9,6,4,3,4,6,5,3])[s.xx%16]-(3 if deksteen else 0); pl=np.ones_like(w) if not deksteen else np.isin(s.xx//16%5,(1,3))
-            s.zet(w&pl&(dep<hang),G[2]); s.zet(w&pl&(dep<hang-2)&(s.xx%3==0),G[1]); s.zet(w&pl&(dep==hang),G[4]); foot=w&(dep>=h-2)&(((s.xx*5+s.yy)%getattr(s,'voet',7))<4); s.zet(foot,G[3])
+            hang=np.array([3,5,7,5,4,6,8,6,6,8,6,4,5,7,5,3] if getattr(s,'vastrots',False) else [3,5,7,6,4,3,5,8,9,6,4,3,4,6,5,3])[s.xx%16]-(3 if deksteen else 0); pl=np.ones_like(w) if not deksteen else np.isin(s.xx//16%5,(1,3))
+            s.zet(w&pl&(dep<hang),G[2]); s.zet(w&pl&(dep<hang-2)&((s.xx%8%7==2) if getattr(s,'vastrots',False) else (s.xx%3==0)),G[1]); s.zet(w&pl&(dep==hang),G[4]); foot=w&(dep>=h-2)&((np.minimum(s.xx%16,15-s.xx%16)//2%2==0) if getattr(s,'vastrots',False) else (((s.xx*5+s.yy)%getattr(s,'voet',7))<4)); s.zet(foot,G[3])
         if rand:
             r1=top&edge(top,1); s.zet(top&edge(top,3)&~s.vrij(),G[0]); out=~u&(sh(top,0,1)|sh(top,0,-1)|sh(top,-1,0)|sh(top,1,0)); s.zet(out,G[4])
         kk=np.zeros_like(k);
@@ -186,8 +187,15 @@ class Kaart:
             al=o.a[...,3]>0; m=np.zeros((s.ph+64,s.pw+64),bool); ys=np.flatnonzero(al.any(1)); on=ys[-1]
             def plak(q,dy,dx):
                 Y,X=y+dy+32,x+dx+32; h,w=q.shape; a,b=max(0,-Y),max(0,-X); r=m[Y+a:Y+h,X+b:X+w]; r|=q[a:a+r.shape[0],b:b+r.shape[1]]
+            if sc=='palen':                                     # twee losse palen (slinger): alleen naast elke paal een schaduw
+                for x1 in (x+7,x+o.w-1): O=(y+on+4)//8*8+4; E=(x1+6)//4*4; m[32+O-28:32+O,32+x1+1:32+E]=True
+                s.donker(m[32:-32,32:-32],1); continue
             if sc=='gebouw':                                    # vaste schaduwvorm: weinig verschillende tegels
                 xs=np.flatnonzero(al[max(0,on-20):on+1].any(0)); x0,x1=x+xs[0],x+xs[-1]; yb=y+on
+                if getattr(s,'vastrots',False):                 # schaduw op het 8px-raster: elk voorwerp gebruikt dezelfde paar tegels
+                    E=(x1+6)//4*4; O=(yb+4)//8*8+4; T_=O-28; A=(x0+11)//8*8
+                    for q in range(A,E): m[32+(T_+max(0,q-E+5) if q>x1 else O-12):32+O-(q>=E-2)-(q>=E-1),32+q]=True
+                    s.donker(m[32:-32,32:-32],1); continue
                 for d in range(1,7): m[32+yb-22+d:32+yb+4-(d>4),32+x1+d]=True
                 m[32+yb-6:32+yb+4,32+x0+6:32+x1+1]=True
             elif sc=='rond':

@@ -7,6 +7,7 @@ from markt import spiegel
 import centers2 as K2
 RIET=K2.RIET
 DONK=hx('483858','382848','281c38'); WARM=hx('fff0d8','f0d8b0','d8b080','a87860','604048')
+import kleurset
 def hsh(x,y,s=1): x,y,s=x%8,y%8,1; return ((x*73856093)^(y*19349663)^(s*83492791))%101
 # ---- bouwstenen; alle patronen herhalen per 8 of 16 px, anders kost elk huis honderd losse tegels
 def roof(c,x,y,w,h,R,inset=8):
@@ -183,11 +184,11 @@ def vloer(c,x0,y0,x1,y1,R=KEI,rug=4):
 def houtbalkon(c,x,y,w,L=TURK):
     """dicht houten balkon zoals in de Calle Jaén: ruitjes, paneeltjes, eigen dakje, klossen eronder"""
     for i in range(-3,w+3):
-        q=i%4; [c.p(x+i,y-6+j,TEJA[min(4,(1 if q in(1,2) else 2)+(j>3))]) for j in range(6)]; c.p(x+i,y-7,TEJA[4]); c.p(x+i,y,TEJA[4])
+        q=i%4; [c.p(x+i,y-6+j,HOUT[min(4,(1 if q in(1,2) else 2)+(j>3))]) for j in range(6)]; c.p(x+i,y-7,HOUT[4]); c.p(x+i,y,HOUT[4])
     c.r(x-1,y+1,x+w,y+21,HOUT[4]); c.r(x,y+1,x+w-1,y+20,HOUT[1]); c.r(x,y+1,x+w-1,y+2,HOUT[3])
     n=w//8
     for i in range(n):
-        a=x+i*8+(w-n*8)//2; c.r(a+1,y+4,a+6,y+11,L[4]); c.r(a+2,y+4,a+5,y+10,GLAS[2]); c.r(a+2,y+8,a+3,y+10,GLAS[1]); c.r(a+2,y+7,a+5,y+7,L[2]); c.r(a+1,y+14,a+6,y+18,HOUT[3]); c.r(a+2,y+15,a+5,y+17,HOUT[0]); c.r(a+3,y+16,a+4,y+16,HOUT[2])
+        a=x+i*8+(w-n*8)//2; c.r(a+1,y+4,a+6,y+11,HOUT[4]); c.r(a+2,y+4,a+5,y+10,GLAS[2]); c.r(a+2,y+8,a+3,y+10,GLAS[1]); c.r(a+2,y+7,a+5,y+7,HOUT[0]); c.r(a+1,y+14,a+6,y+18,HOUT[3]); c.r(a+2,y+15,a+5,y+17,HOUT[0]); c.r(a+3,y+16,a+4,y+16,HOUT[2])
     c.r(x,y+12,x+w-1,y+12,HOUT[0]); c.r(x+w-2,y+1,x+w-1,y+20,HOUT[2])
     for a in range(x+2,x+w-3,8): c.r(a,y+22,a+3,y+24,HOUT[4]); c.r(a,y+22,a+1,y+23,HOUT[2])
 def helling(d,s): return (d+2)//16*2
@@ -213,32 +214,40 @@ def trapje(c,x,y0,y1,w=11,links=True):
 def schoorsteen(c,x,y,h=12): c.r(x,y,x+9,y+h,WARM[4]); c.r(x+1,y+1,x+8,y+5,WARM[0]); c.r(x+3,y+2,x+6,y+4,DONK[2]); c.r(x+1,y+6,x+8,y+h-1,WARM[1]); c.r(x+7,y+6,x+8,y+h-1,WARM[2])
 def jaen(M=OKER,L=TURK,stand=0,verd=2):
     """huis uit de oude straat: schilddak van pannen, houten balkon, lage aanbouw met afdak, ommuurd tuintje"""
-    H=112 if verd==2 else 92; c=C(80,H); b=H-6
+    H=112 if verd==2 else 88; c=C(80,H); b=H-6
     muur(c,3,18,b-20,b-1,M,3); y=lessenaar(c,2,b-42,18,18,TEJA); schaduw(c,3,18,y,3)          # aanbouw, iets naar achteren
     c.r(4,b-13,11,b-5,HOUT[4]); c.r(5,b-12,10,b-6,GLAS[2]); c.r(5,b-12,10,b-11,GLAS[3]); c.r(7,b-12,7,b-6,HOUT[1])
     muur(c,14,67,50,b,M,5); y=schild(c,10,10,62,17,21,TEJA,13); schaduw(c,14,67,y,4)
     schoorsteen(c,53,4,14)
     if verd==2: houtbalkon(c,24,y+7,33,L); schaduw(c,24,59,y+32,3)
-    vloer(c,69,b-26,78,b-10,WARM,2); c.r(69,b-9,78,b,WARM[1]); c.r(77,b-9,78,b,WARM[2]); c.r(68,b-9,68,b,WARM[4]); c.r(79,b-9,79,b,WARM[4])
-    for i in range(8): h_=6+hsh(i,2)%6; c.r(70+i,b-14-h_,70+i,b-14,BLAD[1+(i%3>0)]); c.p(70+i,b-15-h_,BLAD[4]); i%3==1 and c.r(70+i,b-13-h_,71+i,b-12-h_,MAGR[1])
-    raam(c,17,b-20,L,False,True,8,10); raam(c,55,b-20,L,False,True,8,10)
-    deur(c,40,b,L,stand); rotsvoet(c,4,78,b,4,6,(27,52)); drempel(c,40,b); return c
+    c.r(68,b-27,79,b,WARM[4]); c.r(69,b-26,78,b-10,WARM[0]); c.r(71,b-24,76,b-13,HOUT[4]); c.r(69,b-9,78,b,WARM[2]); c.r(69,b-9,78,b-9,WARM[1]); c.r(73,b-5,73,b,WARM[3])      # stenen plantenbak: rand van boven, donkerder voorkant
+    
+    for cy,q in ((b-22,0),(b-16,1)):
+        for j in range(-5,6):
+            for i in range(-5,6):
+                d=math.hypot(i,j)
+                if d<5 and 69<=73+q+i<=78: c.p(73+q+i,cy+j,BLAD[4] if d>4.5 else BLAD[0] if i+j<-3 else BLAD[1] if i+j<2 else BLAD[2])      # twee bolle struikjes
+        for i,j in ((-2,-2),(1,0),(-1,2)): c.r(73+q+i,cy+j,74+q+i,cy+j,MAGR[1])
+    raam(c,17,b-20,L,False,False,8,10); raam(c,55,b-20,L,False,False,8,10)
+    deur(c,40,b,L,stand); rotsvoet(c,4,78,b,4,6,(27,52)); drempel(c,40,b)
+    kleurset.zet(c,'183840>482838 f080c0>f06050 c84898>d03848 c8f078>f8e8a0'); kleurset.pertegel(c,('80d058','f8f0d8>f8f8f8 f0d8b0>f8e8a0 403858>482838 e0a048>e8b070 b07048>905840 f8a8a8>f8a088')); kleurset.zet(c,'f8c8a0>f8f0d8 e89870>f0d8b0 c06858>c08050 884850>905840 98a048>482838 687838>482838 e0c878>f0d8b0',b-9); return c      # steentjes langs de muur in de kleuren van de muur
 def gestapeld(M=ROZE,L=BLW,stand=0):
     """zelf opgebouwd huis: beneden baksteen met een dakterras, daarop een geverfde kamer met golfplaat, trap langs de zijkant"""
-    H=116; c=C(80,H); b=H-6; yt=b-30
+    H=120; c=C(80,H); b=H-6; yt=b-30
     steenmuur(c,13,74,yt,b); vloer(c,12,yt-34,75,yt,KEI,3); schaduw(c,13,74,yt+2,3)
     for x,w,R in ((15,5,ROOD),(21,5,OKER)): c.r(x-1,yt-24,x+w,yt-13,R[4]); c.r(x,yt-23,x+w-1,yt-14,R[1]); c.r(x+w-1,yt-23,x+w-1,yt-14,R[2]); c.r(x,yt-10,x+w,yt-9,KEI[2])
     c.r(13,yt-25,28,yt-25,KALK[4]); c.r(13,yt-25,13,yt-8,HOUT[3])
     muur(c,30,71,yt-32,yt-9,M,9); c.shade(31,yt-8,73,yt-6,[KEI])
     y=schild(c,25,10,52,15,22,TEJA,9,True); schaduw(c,30,71,y,4)                                    # golfplaten dak met nok en zijvlakken
     for x,q in ((37,15),(58,13),(42,34),(61,37)): c.shade(x+1,q+4,x+7,q+6,[TEJA]); c.r(x-1,q-1,x+5,q+4,KLEI[4]); c.r(x,q,x+4,q+3,KLEI[1]); c.r(x,q,x+3,q+1,KLEI[0])
-    raam(c,38,yt-24,L,False,True,8,9); raam(c,55,yt-24,L,False,True,8,9)
-    raam(c,56,b-21,L,False,True,10,11)
-    for i in range(6): y=b+1-i*6; c.r(0,y-6,12,y,KLEI[4]); c.r(1,y-5,11,y-3,WARM[0]); c.r(1,y-2,11,y-1,WARM[2])       # trap van boven
+    raam(c,38,yt-24,L,False,False,8,9); raam(c,55,yt-24,L,False,False,8,9)
+    raam(c,56,b-21,L,False,False,10,11)
+    for i in range(6): y=b+1-i*6; c.r(1,y-6,12,y-3,WARM[0]); c.r(1,y-3,12,y-3,WARM[1]); c.r(1,y-2,12,y,WARM[2]); c.r(1,y,12,y,WARM[3])       # trap van boven
+    for x in (0,10): c.r(x,b-36,x+3,b+1,KLEI[4]); c.r(x+1,b-35,x+2,b-4,WARM[0 if x==0 else 1]); c.r(x+1,b-3,x+2,b,WARM[2])      # wangen met een bovenkant en een kop
     deur(c,40,b,L,stand); rotsvoet(c,15,75,b,8,6,(27,52)); drempel(c,40,b); return c
 def leem(M=WARM,L=ROOD,stand=0):
     """laag leemhuis: dik strodak van boven met een gebonden nok, ronde broodoven ernaast"""
-    H=92; c=C(80,H); b=H-6; T=PLANK; nok=24
+    H=96; c=C(80,H); b=H-6; T=PLANK; nok=24
     muur(c,10,65,50,b,M,11,3)
     stro(c,4,5,68,17,30,T)
     schaduw(c,11,65,54,5)
@@ -247,7 +256,7 @@ def leem(M=WARM,L=ROOD,stand=0):
             d=math.hypot((x-69.5)/10,(y-b+11)/12.5)
             if d<=1 and y<b-1 or y>=b-1 and abs(x-69.5)<8: l=(x-66)+(y-b+17); c.p(x,y,BAKS[4] if d>.9 else TEJA[0 if l<3 else 1 if l<12 else 2])
     c.r(67,b-20,72,b-16,BAKS[4]); c.r(68,b-19,71,b-17,DONK[2]); c.r(65,b-7,74,b-1,BAKS[4]); c.r(66,b-9,73,b-2,DONK[2]); c.r(66,b-4,73,b-2,ROOD[1]); c.r(68,b-3,71,b-2,OKER[0])
-    raam(c,15,b-21,L,False,True,9,10); deur(c,40,b,L,stand); rotsvoet(c,11,58,b,12,6,(27,52)); drempel(c,40,b); return c
+    raam(c,15,b-21,L,False,False,9,10); deur(c,40,b,L,stand); rotsvoet(c,11,58,b,12,6,(27,52)); drempel(c,40,b); return c
 # ---- Pokémon Center en Mart
 def bol(c,cx,cy,r):
     for y in range(-r-2,r+3):

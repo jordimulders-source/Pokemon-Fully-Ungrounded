@@ -58,29 +58,26 @@ def boogopen(c,cx,yb,w,h,K=KALK,licht=True):
 def paleis():
     """groot gebouw aan het plein: galerij met bogen, balkon, klokkentoren (11 x 9 cellen)"""
     W,H=176,150; c=C(W,H); cx=88
-    y=dak(c,6,38,W-12,10,16,TURK,8); romp(c,8,y,W-16,141-y,OKER,7)
+    y=dak(c,6,36,W-12,10,16,TURK,8); romp(c,8,y,W-16,141-y,OKER,7)
     for a in (8,W-40): dak(c,a,28,32,8,14,TURK,8); romp(c,a+2,54,28,88,OKER,5)                                           # hoekpaviljoens
-    for a in (24,W-24): venster(c,a-5,64,10,16,TURK,True)
+    for a in (24,W-24): venster(c,a-5,72,10,14,TURK,False)
     c.r(4,92,W-5,99,KALK[4]); c.r(5,93,W-6,94,KALK[0]); c.r(5,95,W-6,96,KALK[1]); c.r(5,97,W-6,98,KALK[2]); slag(c,9,100,W-10,102)
-    for x in (47,63,112,128): venster(c,x-5,72,10,14,TURK,False)
-    for x in (24,47,63,112,128,W-24): boogopen(c,x,137,10,28)
-    for x in (39,55,120,136): c.r(x-2,100,x+2,140,KALK[4]); c.r(x-1,100,x+1,139,KALK[1]); c.r(x-1,100,x-1,139,KALK[0]); c.r(x+1,100,x+1,139,KALK[2])
+    for x in (48,64,112,128): venster(c,x-5,72,10,14,TURK,False)
+    for x in (24,48,64,112,128,W-24): boogopen(c,x,137,10,28)
+    for x in (40,56,120,136): c.r(x-2,100,x+2,140,KALK[4]); c.r(x-1,100,x+1,139,KALK[1]); c.r(x-1,100,x-1,139,KALK[0]); c.r(x+1,100,x+1,139,KALK[2])
     # middenstuk met klokkentoren
-    romp(c,cx-17,26,34,116,KALK,5); yy=dak(c,cx-20,4,40,8,10,TURK,8); slag(c,cx-16,yy,cx+15,yy+2)
+    romp(c,cx-17,26,34,116,KALK,5); yy=dak(c,cx-20,4,40,8,14,TURK,8); slag(c,cx-16,yy,cx+15,yy+2)
     for j in range(-9,10):
         for i in range(-9,10):
             d=math.hypot(i,j)
-            if d<9.4: c.p(cx+i,40+j,OKER[4] if d>8.4 else OKER[1 if i+j<0 else 2] if d>6.6 else WIT if i+j<3 else KALK[1])
-    c.r(cx,35,cx,40,HOUT[4]); c.r(cx,40,cx+3,40,HOUT[4]); weave(c,cx-15,54,30,ROOD)
-    boogopen(c,cx,86,12,22,KALK,False); c.r(cx-16,82,cx+16,91,HOUT[4]); c.r(cx-15,83,cx+15,84,HOUT[0]); c.r(cx-15,89,cx+15,90,HOUT[2])
+            if d<9.4: c.p(cx+i,43+j,OKER[4] if d>8.4 else OKER[1 if i+j<0 else 2] if d>6.6 else WIT if i+j<3 else KALK[1])
+    c.r(cx,38,cx,43,HOUT[4]); c.r(cx,43,cx+3,43,HOUT[4]); weave(c,cx-15,56,30,ROOD)
+    boogopen(c,cx,86,12,20,KALK,False); c.r(cx-16,82,cx+16,91,HOUT[4]); c.r(cx-15,83,cx+15,84,HOUT[0]); c.r(cx-15,89,cx+15,90,HOUT[2])
     for x in range(cx-14,cx+15,4): c.r(x,85,x+1,88,HOUT[1])
     boogopen(c,cx,141,22,38); 
-    for x in (52,117):                                                                                             # vaandels
-        for j in range(26): c.r(x,62+j,x+6,62+j,[ROOD,OKER,TURK][(j//4)%3][1]); c.p(x+6,62+j,[ROOD,OKER,TURK][(j//4)%3][2])
-        c.r(x-1,60,x+7,61,HOUT[4])
     for i,(a,q) in enumerate(((18,142),(20,145))): c.r(cx-a,q,cx+a,q+1,KEI[0]); c.r(cx-a,q+2,cx+a,q+2,KEI[2+i]); 
     c.r(cx-21,148,cx+21,148,KEI[4]); c.r(cx-21,142,cx-21,148,KEI[4]); c.r(cx+21,142,cx+21,148,KEI[4])
-    return spiegel(c,houd=((78,30,98,50),))
+    return spiegel(c,8,((78,32,98,54),))
 # ---- markt
 def bal(c,x,y,R,r=2):
     for j in range(-r,r+1):

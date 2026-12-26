@@ -183,17 +183,17 @@ def cholet():
     """feestpaleis van de bovenstad: kleurige gevel met ronde ramen en een huisje op het dak"""
     W,H=96,136; c=C(W,H); A,B,D=TURK,OKER,MAGR
     romp(c,5,52,86,78,A); platdak(c,3,24,90,29,KALK,KEI); slag(c,6,53,89,57)
-    y=dak(c,30,3,36,8,9,D,6); romp(c,32,y,32,46-y,B,4,False); venster(c,43,y+6,9,8,BLW,False)
+    y=dak(c,30,3,36,8,9,D,8); romp(c,32,y,32,46-y,B,4,False); venster(c,43,y+6,9,8,BLW,False)
     for a in (8,W-13): c.r(a-1,53,a+5,123,KALK[4]); c.r(a,54,a+4,122,B[1]); c.r(a,54,a+1,122,B[0]); c.r(a+4,54,a+4,122,B[2])
     for yy in (76,101): c.r(3,yy,W-4,yy+5,KALK[4]); c.r(4,yy+1,W-5,yy+2,B[0]); c.r(4,yy+3,W-5,yy+4,D[2])
     for i in range(6,W-10,8): c.r(i,103,i+3,104,D[0])
-    for x in (27,48,69):                                            # zeshoekige ramen in een zonnerand
+    for x in (24,48,72):                                            # zeshoekige ramen in een zonnerand
         for j in range(-10,11):
             for i in range(-9,10):
                 d=max(abs(i)*1.0+abs(j)*.45,abs(j)*.95)
                 if d<=9: c.p(x+i,65+j,D[4] if d>8 else (D[1] if i+j<0 else D[2]) if d>6 else GLAS[4] if d>5 else GLAS[0] if (i-j)%11 in(2,3) else GLAS[1] if i+j<2 else GLAS[2])
-    for x in (20,38,57,75): venster(c,x-4,84,9,13,D,False)
-    for x in (21,75): boog(c,x,123,8,17); c.r(x-7,113,x+7,123,D[2]); c.r(x-7,113,x+7,113,D[4]); [c.r(x-7,q,x+7,q,D[3]) for q in (116,119,122)]
+    for x in (24,40,56,72): venster(c,x-4,84,9,13,D,False)
+    for x in (24,72): boog(c,x,123,8,17); c.r(x-7,113,x+7,123,D[2]); c.r(x-7,113,x+7,113,D[4]); [c.r(x-7,q,x+7,q,D[3]) for q in (116,119,122)]
     scherm(c,35,61,104,5,4); ingang(c,48,129,10,18); return c
 MAGR=hx('ffc8e8','f080c0','c84898','883078','482050')
 def kabelstation(K=ROOD):
@@ -202,7 +202,7 @@ def kabelstation(K=ROOD):
     for i in range(108):                                            # gebogen dak van boven
         n=(i-53.5)/54; top=9+int(5*abs(n)**3)
         for y in range(top,54):
-            v=(y-top)/(53-top); t=1 if v<.12 else 0 if v<.34 else 1 if v<.62 else 2 if v<.86 else 3
+            v=(y-9)/44; t=1 if v<.12 else 0 if v<.34 else 1 if v<.62 else 2 if v<.86 else 3
             if i%16 in(0,1): t=min(3,t+1)
             c.p(2+i,y,K[t])
         c.p(2+i,top-1,K[4]); c.r(2+i,51,2+i,52,K[0]); c.r(2+i,53,2+i,54,K[4])
@@ -212,15 +212,11 @@ def kabelstation(K=ROOD):
         for x in range(-16,17):
             d=math.hypot(x/16,y/11)
             if d<=1: c.p(56+x,22+y,IJZER[0 if d>.86 and x+y<0 else 1] if d>.76 else IJZER[2] if abs(x)<2 or abs(y)<2 or d<.25 else IJZER[4])
-    c.r(24,58,87,91,KALK[4])
-    for x in (25,87-19): 
-        c.r(x,60,x+18,90,GLAS[2]); c.r(x,60,x+18,63,GLAS[4]); 
-        for j in range(4,30):
-            for i in range(19):
-                if (i+j)%17 in(3,4,5): c.p(x+i,60+j,GLAS[0])
-                elif i+j<22: c.p(x+i,60+j,GLAS[1])
-        c.r(x+9,60,x+9,90,K[3]); c.r(x,76,x+18,76,K[2])
-    for x in (10,95): c.r(x,64,x+6,84,GLAS[4]); c.r(x+1,66,x+5,83,GLAS[2]); c.r(x+1,66,x+3,74,GLAS[1])
+    for x in (13,29,73,89):                                        # vier gelijke hoge ramen op het raster
+        c.r(x,62,x+11,86,KALK[4]); c.r(x+1,63,x+10,85,HOUT[0]); c.r(x+2,64,x+9,84,GLAS[2]); c.r(x+2,64,x+9,66,GLAS[3])
+        for j in range(18):
+            for i in range(8): (i+j)%16 in(5,6,7) and c.p(x+2+i,67+j,GLAS[0])
+        c.r(x+2,74,x+9,74,HOUT[1]); c.r(x-1,87,x+12,88,KALK[0]); c.r(x-1,89,x+12,89,KALK[4])
     weave(c,24,57,64,K); ingang(c,56,97,11,25); return c
 def cabine(K=ROOD):
     """gondel"""

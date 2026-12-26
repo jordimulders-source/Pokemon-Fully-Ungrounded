@@ -133,3 +133,6 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Multi battles uit scripts** gebruiken `asm/macros/multi_battle.inc` (`SaveMultiBattlePartyOrder`/`SaveMultiBattleParty` in `battle_setup.c`); naam en klasse van een partner: `GetBattlePartnerName`/`GetBattlePartnerTrainerClass`.
 - **Specials schrappen:** `def_special`-regels kunnen argumenten hebben (`def_special X, waitstate=1`).
 - **Switch-in-ability die `gBattlerAttacker` zet (26 dec, Dimensional Warp):** altijd `SaveBattlerAttacker(gBattlerAttacker)` ervoor en `restoreattacker` aan het eind van het script, anders ziet de rest van de beurt de verkeerde aanvaller (na Dragon Tail kreeg de aanvaller geen Life Orb-schade).
+- **Eigen sprite met `images` (TAG_NONE) heeft een animatie met `ANIMCMD_FRAME` nodig**; met `gDummySpriteAnimTable` wordt er nooit iets ingeladen en zie je een zwarte vlek (26 dec, mijnkar).
+- **Camera loslaten van de speler:** onzichtbare sprite + `CameraObjectSetFollowedSpriteId`. `gSaveBlock1Ptr->pos` is dan de camera, niet de speler: corrigeren bij het laden, en na een menu de sprite opnieuw maken (`src/fu_dungeons.c`).
+- **Een los object (`SpawnSpecialObjectEventParameterized`) gaat mee in de save**: bij ON_LOAD weghalen.

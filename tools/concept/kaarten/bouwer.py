@@ -4,7 +4,7 @@ Beschrijving (dict): m=(breed,hoog) b=biome w=[wegen als puntenlijst] k=[kliflij
 Trappen komen waar een verticale weg een klif kruist, vlonders waar een weg water kruist, deuren krijgen een pad naar de dichtstbijzijnde weg.
 Coördinaten in cellen van 16px. Overzicht van alle plekken: wereld.py."""
 from sneeuwdorp import *
-import terras,jungle,ruine,zout,centers2,centers3
+import terras,jungle,ruine,zout,centers2,centers3,gyms
 from collections import deque
 from functools import lru_cache
 ZAND=hx('fff0c8','f8dca0','e0b880','a88058','684838'); ZPAD=hx('fff8e0','f8e8c0','e0c090','b09068','705040'); RAND_=hx('ffc090','e88860','b85848','803848','402038')
@@ -57,25 +57,6 @@ def schroot(s=0):
             d=math.hypot(i,j)
             if d<=5.3: c.p(x+i,24+j,IJZER[4] if d>4.4 or d<1.4 else IJZER[1] if d>3 else IJZER[3])
     return c
-def gymhal(R,M,E,F,vorm='rond'):
-    """gym: brede hal met uitstekende gevel, zuilen en een schild met een teken. R dak, M muur, E schild, F teken (lijst punten of functie)"""
-    W,H=112,88; c=C(W,H); cx=56; y=dak(c,4,8,W-8,14,18,R,8); romp(c,6,y,W-12,82-y,M)
-    for x in (18,W-27): venster(c,x,58,9,12,R,False)
-    for x in (10,30,W-36,W-16): c.r(x-1,y+1,x+6,81,KALK[4]); c.r(x,y+2,x+5,80,KALK[1]); c.r(x,y+2,x+1,80,KALK[0]); c.r(x+4,y+2,x+5,80,KALK[2]); c.r(x-2,77,x+7,81,KALK[4]); c.r(x-1,78,x+6,80,KALK[1])
-    gevel(c,cx,[7,11,14,16,17,18,19,19,20,20,21],14,82,12,KALK,R,E)
-    for j in range(-13,14):
-        for i in range(-13,14):
-            d=math.hypot(i,j)
-            if d<=13: c.p(cx+i,35+j,E[4] if d>12 else E[0 if i+j<0 else 2] if d>10 else F(i,j) or E[3])
-    weave(c,cx-18,50,37); c.r(cx-11,57,cx+11,82,HOUT[4]); c.r(cx-10,58,cx-1,81,HOUT[1]); c.r(cx+1,58,cx+10,81,HOUT[1]); c.r(cx-10,58,cx+10,60,HOUT[3])
-    ball(c,cx,70,5); c.r(cx-15,82,cx+15,83,STEEN[0]); c.r(cx-15,84,cx+15,85,STEEN[2]); c.r(cx-16,86,cx+16,86,STEEN[4]); return c
-def t_vuur(i,j):
-    w=6*math.sin(min(1,max(0,(j+9)/13))*2.4)**1 if -9<=j<=7 else -1; i2=i+1.6*math.sin(j*.7)
-    return None if abs(i2)>w else OKER[0] if abs(i2)<w*.45 and j>0 else OKER[1] if abs(i2)<w*.7 and j>-3 else ROOD[1]
-def t_gif(i,j): d=math.hypot(i,j+1); return (WIT if math.hypot(i+2,j+3)<1.6 else MAGR[1]) if d<5 else MAGR[2] if d<6.2 or math.hypot(i-5,j-6)<2.4 or math.hypot(i+6,j-5)<1.8 else None
-def t_blad(i,j): a=i+j; b=i-j; return BLAD[0] if abs(a)<1 and abs(b)<14 else BLAD[1] if (b/12)**2+(a/7)**2<1 and a<0 else BLAD[2] if (b/12)**2+(a/7)**2<1 else None
-def t_kever(i,j): return HOUT[4] if (abs(i)<1 and j>-4) or (abs(j+4)<1 and abs(i)<6) else (ROOD[1] if (i%5!=2 or j%5!=1) else HOUT[4]) if (i/7)**2+((j-1)/7)**2<1 and j>-4 else HOUT[3] if math.hypot(i,j+5)<4 else None
-def t_ster(i,j): t=math.atan2(j,i); d=math.hypot(i,j); return GEEL if d<3.2+4.8*abs(math.cos(2*t))**6 else WIT if (i*7+j*13)%37==0 else None
 def boot(R=ROOD):
     """veerboot met loopplank; onderkant = de plank"""
     c=C(96,96)
@@ -189,7 +170,7 @@ GEB=dict(
  adobe=lambda:bergwoning(ADOBE_,TURK,dak_='luik'),adobe2=lambda:bergwoning(ADOBE_,ROOD,2,dak_='was'),adobe3=lambda:bergwoning(KALK,BLW),flat=lambda:bergwoning(KALK,TURK,2,dak_='was'),flat2=lambda:bergwoning(ROZE,BLW,2,dak_='luik'),flat3=lambda:bergwoning(OKER,ROOD,2),
  hut=lambda:jungle.hut(BLAD,jungle.LICHT,ROOD),hut2=lambda:jungle.hut(RIET,HUTG,TURK),maloca=lambda:jungle.maloca(),
  chalet=lambda:chalet(TURK),chalet2=lambda:chalet(ROOD),wagon=lambda:zout.zijwagon(BLW,W=112,L=OKER,seed=3),kop=lambda:zout.kopwagon(OKER,TURK),station=lambda:zout.station(),
- g_vuur=lambda:gymhal(TEJA,ADOBE_,OKER,t_vuur),g_gif=lambda:gymhal(MAGR,STEEN,MAGR,t_gif),g_kever=lambda:gymhal(BLAD,OKER,BLAD,t_kever),g_blad=lambda:gymhal(TURK,KALK,TURK,t_blad),g_ster=lambda:gymhal(IJZER,KROTS,BLW,t_ster),g_draak=lambda:terras.drakengym(),
+ **{n:(lambda n=n:gyms.gym(n)) for n in gyms.GYMS},**gyms.HUIZEN,
  boot=lambda:boot(),fabriek=lambda:fabriek(),tempel=lambda:tempel(),league=lambda:leaguepoort(),huacasa=lambda:ruine.huacasa())
 ADOBE_=hx('ffd8b0','e8a878','c88060','905048','502c38')
 _G={}
@@ -320,7 +301,7 @@ def plek(S,naam):
     for n,(x,y) in grot.items(): k.zetob(grotmond(B['K'] if S['b']!='sneeuw' else BROTS),x-1,y,None,(3,2)); k.dicht[y,x]=False
     k.grot2=grot; k.gebouwen=[]
     for n,o,X,Y,w,h in huizen:
-        dpt=min(5,max(3,(o.h-24)//16)); k.zetob(o,X,Y,'gebouw' if n not in('boot','pc_paal') and not n.startswith('hut') and n!='mart_hut' else None,(w,dpt) if n!='boot' else (w,5),deur=X+w//2,dx=0); k.gebouwen.append((n,X+w//2,Y))
+        dpt=6 if n in gyms.GYMS else min(5,max(3,(o.h-24)//16)); k.zetob(o,X,Y,'gebouw' if n not in('boot','pc_paal') and not n.startswith('hut') and n!='mart_hut' else None,(w,dpt) if n!='boot' else (w,5),deur=X+w//2,dx=0); k.gebouwen.append((n,X+w//2,Y))
     for o,X,Y,d in ob:
         k.zetob(o,X,Y,'rond' if o.w<=64 else 'gebouw',d if d[0] else None)
     for x0,y0,x1,y1,s_ in S.get('akker',()):

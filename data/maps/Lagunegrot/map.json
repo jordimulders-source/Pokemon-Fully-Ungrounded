@@ -16,9 +16,35 @@
   "connections": null,
   "object_events": [
     {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 22,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Lagunegrot_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 33,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Lagunegrot_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 15,
-      "y": 7,
+      "x": 7,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -30,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 28,
-      "y": 18,
+      "x": 8,
+      "y": 36,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -43,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 31,
-      "y": 10,
+      "x": 56,
+      "y": 29,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -53,29 +79,69 @@
       "trainer_sight_or_berry_tree_id": "ITEM_RARE_CANDY",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_LAGUNEGROT_RARE_CANDY"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 51,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_CHARCOAL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_LAGUNEGROT_CHARCOAL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 57,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_HEAT_ROCK",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_LAGUNEGROT_HEAT_ROCK"
     }
   ],
   "warp_events": [
     {
+      "x": 25,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_RODE_LAGUNE",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 26,
-      "y": 35,
+      "y": 59,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
       "dest_warp_id": "0"
     },
     {
       "x": 27,
-      "y": 35,
+      "y": 59,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
       "dest_warp_id": "0"
     },
     {
-      "x": 28,
-      "y": 35,
+      "x": 27,
+      "y": 0,
       "elevation": 0,
-      "dest_map": "MAP_RODE_LAGUNE",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 28,
+      "y": 0,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "4"
     }
   ],
   "coord_events": [],

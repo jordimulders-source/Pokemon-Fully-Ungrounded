@@ -74,6 +74,7 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_FullyUngrounded_1[] =
     { COMPOUND_STRING("Spoortunnel"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SPOORTUNNEL },
     { COMPOUND_STRING("Ijsgrot"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_IJSGROT },
     { COMPOUND_STRING("Lagunegrot"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_LAGUNEGROT },
+    { COMPOUND_STRING("Zoutvlakte_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZOUTVLAKTE_GYM },
     { COMPOUND_STRING("Zoutvlakte_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZOUTVLAKTE_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Zoutvlakte_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZOUTVLAKTE_MART },
     { COMPOUND_STRING("Sneeuwbergen_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SNEEUWBERGEN_POKEMON_CENTER_1F },
@@ -135,6 +136,8 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_0[] =
 
 static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
 {
+    { COMPOUND_STRING("Kruinwoud"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KRUINWOUD },
+    { COMPOUND_STRING("Kruinen"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KRUINEN },
     { COMPOUND_STRING("Diepejungle"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DIEPEJUNGLE },
     { COMPOUND_STRING("Jungleafdaling"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING },
     { COMPOUND_STRING("Jungleafdaling2"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_JUNGLEAFDALING2 },

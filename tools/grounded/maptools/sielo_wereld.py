@@ -31,9 +31,29 @@ def discogrot():
     m.astype('<u2').tofile(o+'metatiles.bin'); la.tofile(o+'lagen.bin'); g.tofile(o+'gedrag.bin'); (mp|bo<<10|3<<12).astype('<u2').tofile(w+'/discogrot.map'); np.full(4,np.bincount(mp[:6].ravel()).argmax()|0xC00,'<u2').tofile(w+'/discogrot.border')
     json.dump(dict(discogrot=dict(W=W,H=H,groep='discogrot',deuren=[],items=[],borden=[],npc=[],uit=dict(zuid=[(x,H-1) for x in u]),start=(u[0],H-3),off=(0,0),mens=[],gebouwen=[])),open(w+'/discogrot.json','w'))
 discogrot()
-GROEPEN+=['grotten2','ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
+GROEPEN+=['ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
+import gymzalen; GYMSETS=gymzalen.tegels(w)                     # binnenkanten van de gyms
 Q={}
 for g in GROEPEN: Q.update(json.load(open(f'{w}/{g}.json')))
+DUN=['spoortunnel','ijsgrot','lagunegrot','kratergrot','spooktunnel','gletsjergrot','zwammenrijk']   # volgorde = plek in de save (fuDungeons), dus niet omgooien
+def dungeons():
+    """tabellen voor src/fu_dungeons.c en de alt-kaarten; ontwerp en bewijs staan in tools/concept/kaarten/dungeons.py"""
+    C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py uit tools/concept/kaarten/dungeons.py; niet met de hand wijzigen.\n'; T=''; v=lambda l:'{'+', '.join(map(str,l))+'}'
+    for k in DUN:
+        g=Q[k]['dungeon']; naam,ID=KAART[k][:2]; soort=dict(spoortunnel='SPOOR',ijsgrot='IJS',lagunegrot='LAGUNE',kratergrot='KRATER',spooktunnel='SPOOK',gletsjergrot='GLETSJER',zwammenrijk='ZWAM')[k]; o=f'data/layouts/{naam}/'; os.makedirs(R+o,exist_ok=True)
+        C+=f'\n// ---- {naam}\n'+g['tabellen']+f'static const struct FuPatch sPatches_{naam}[] =\n{{\n'+''.join(f'    {v(q)},\n' for q in g['patches'])+f'}};\nstatic const struct FuPunt sPunten_{naam}[] =\n{{\n'+''.join(f'    {v(q)},\n' for q in g['punten'] or [(255,255,0)])+'};\n'
+        for i in range(g['nalt']): shutil.copy(f'{w}/{k}_alt{i}.map',R+o+f'alt{i}.bin'); C+=f'static const u16 sAlt_{naam}{i}[] = INCBIN_U16("{o}alt{i}.bin");\n'
+        T+=f'''    {{
+        .map = MAP_{ID}, .soort = FU_{soort},
+        .aantalPatches = ARRAY_COUNT(sPatches_{naam}), .aantalPunten = ARRAY_COUNT(sPunten_{naam}),
+        .beginX = {g['begin'][0]}, .beginY = {g['begin'][1]}, .verX = {g['ver'][0]}, .verY = {g['ver'][1]},
+        .start = 0x{g['start']:X}, .opgelost = 0x{g['opgelost']:X}, .blijft = 0x{g['blijft']:X},
+        .patches = sPatches_{naam}, .punten = sPunten_{naam},
+        .alt = {{{', '.join(f'sAlt_{naam}{i}' for i in range(g['nalt']))}}},
+    }},
+'''
+        I=INHOUD.setdefault(k,{}); I['script']=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {naam}_OnTransition\n\tmap_script MAP_SCRIPT_ON_LOAD, {naam}_OnLoad\n'+(f'\tmap_script MAP_SCRIPT_ON_RESUME, {naam}_OnResume\n' if k=='ijsgrot' else '')+f'\t.byte 0\n\n{naam}_OnTransition:\n\tspecial FuDungeon_Enter\n\tend\n\n{naam}_OnLoad:\n\tspecial FuDungeon_Load\n\tend\n\n'+(f'{naam}_OnResume:\n\tsetstepcallback STEP_CB_FU_DUNGEON\n\tend\n\n' if k=='ijsgrot' else '')
+    wr('src/data/fu_dungeons.h',C+'\nstatic const struct FuDungeon sDungeons[] =\n{\n'+T+'};\n')
 ascii_=lambda t:unicodedata.normalize('NFD',t).encode('ascii','ignore').decode()
 VER={}                                                        # (plek, uitgang) -> (plek, uitgang)
 for k,q in REGIO.items():
@@ -47,8 +67,6 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
     **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
-def niveaus(l,lo,hi,vis=False):
-    m=(lo+hi+1)//2; return [(s,*((lo,m) if i<4 and not vis else (m,hi))) for i,s in enumerate(l.split())]
 for k,q in REGIO.items():
     ID=k.upper(); naam=''.join(t.capitalize() for t in k.split('_')); Z=Q[k]; ox,oy=Z['off']; KAART[k]=(naam,ID,'MAPSEC_'+re.sub(r'[^A-Z]+','_',ascii_(q['scherm'])),q['mus'],q['typ'],q.get('weer','WEATHER_NONE' if q['typ']=='UNDERGROUND' else 'WEATHER_SUNNY'))
     I=dict(uit={},items=q.get('i','').split()); INHOUD[k]=I; deur={}; d=q.get('d',{})
@@ -70,6 +88,7 @@ for k,q in REGIO.items():
         gfx,cls,pic,mu,sx=KL[kl]; I['trainers'].append((gfx,*pl[i%len(pl)],cls,nm,sx,mu,[(a.split()[0],int(a.split()[1])) for a in team.split(',')],*t)); PIC[nm]=pic; i+=1
     for gfx,t,*xy in q.get('n',()): I['npc'].append((gfx,*(xy or pl[i%len(pl)]),t)); i+=1
     if 'geef' in q: gfx,x,y,f,*g=q['geef']; I['npc'].append((gfx,x,y,'',dict(script=f'{naam}_EventScript_Geef'))); I['geef']=(f,*g)
+    if 'wild' in q: I['wild']=q['wild']
     if 'dive' in q:                                           # duiken en bovenkomen: per strook een vaste plek op de andere kaart
         s=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_DIVE_WARP, {naam}_OnDive\n\t.byte 0\n\n{naam}_OnDive:\n\tgetplayerxy VAR_TEMP_0, VAR_TEMP_1\n'; e=''
         for i,(g,doel,x,y) in enumerate(q['dive']): s+=f'\tgoto_if_lt VAR_TEMP_0, {g}, {naam}_OnDive{i}\n' if i<len(q['dive'])-1 else f'\tgoto {naam}_OnDive{i}\n'; e+=f'\n{naam}_OnDive{i}:\n\tsetdivewarp MAP_{doel.upper()}, {x}, {y}\n\tend\n'
@@ -79,15 +98,15 @@ for k,q in REGIO.items():
     elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
-    if 'w' in q: WILD[k]=dict(land=niveaus(q['w'],*q['lv']),kans=q.get('kans',16),**(dict(vis=niveaus(q['vis'],*q['lv'],True)) if 'vis' in q else {}))
-    if 'surf' in q: WILD.setdefault(k,{})['surf']=niveaus(q['surf'],*q['lv'])
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
+dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
     t=rd(p); a='// SIELO-TESTKAARTEN BEGIN'; t=t[:t.index(a)]+t[t.index('// SIELO-TESTKAARTEN EIND'):]; u={int(z) for z in re.findall(rx,t)}; return [n for n in range(laag,hoog) if n not in u]
 # ---- tegelsets
+LEV={g:json.load(open(f'{w}/{g}/levend.json')) for g in GROEPEN if os.path.exists(f'{w}/{g}/levend.json')}      # stromend water en lichtjes: paletwissels
 D=Q; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
-for g in GROEPEN:
+for g in GROEPEN+GYMSETS:
     d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
     P=np.zeros((16,16),'<u2')
     for i,l in enumerate(open(d+'paletten.pal')): P[i]=[(int(r)>>3)|(int(q)>>3)<<5|(int(b)>>3)<<10 for r,q,b in (z.split(',') for z in l.split())]
@@ -110,9 +129,60 @@ static const u16 sAttributes_{N}[] = INCBIN_U16("{o}metatile_attributes{s}.bin")
     .palettes = (const u16 (*)[16])sPalettes_Sielo_{g},
     .metatiles = sMetatiles_{N},
     .metatileAttributes = sAttributes_{N},
-    .callback = {'InitTilesetAnim_Disco' if g=='discogrot' and s else 'NULL'},
+    .callback = {'InitTilesetAnim_Disco' if g=='discogrot' and s else 'InitTilesetAnim_Levend_'+g if g in LEV and s else 'NULL'},
 }};
 '''
+def levend_c():
+    """code voor stromend water en lichtjes: elke stap krijgen een paar paletplekken een andere kleur; er bewegen geen tegels"""
+    if not LEV: return ''
+    rgb=lambda c:c[0]>>3|c[1]>>3<<5|c[2]>>3<<10
+    s="""
+#define LEVEND_STAPPEN 16
+#define LEVEND_FRAMES 7
+
+struct LevendeKleur
+{
+    u8 palet;
+    u8 plek;
+    u16 kleuren[LEVEND_STAPPEN];
+};
+
+// Sielo: stromend water, glinstering en vuurvliegjes zijn paletwissels
+static void UpdateLevendeKleuren(const struct LevendeKleur *lijst, u32 aantal, u16 timer)
+{
+    u32 i, stap = timer / LEVEND_FRAMES, paletten = 0;
+
+    if (timer % LEVEND_FRAMES != 0)
+        return;
+    for (i = 0; i < aantal; i++)
+    {
+        gPlttBufferUnfaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        paletten |= 1 << lijst[i].palet;
+    }
+    if (!gPaletteFade.active && FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+    {
+        for (i = 0; i < aantal; i++)
+            gPlttBufferFaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        UpdatePalettesWithTime(paletten);
+    }
+}
+"""
+    for g,L_ in LEV.items():
+        s+=f"\nstatic const struct LevendeKleur sLevend_{g}[] =\n{{\n"+''.join('    {%d, %d, {%s}},\n'%(p,i,', '.join('0x%04X'%rgb(c) for c in cs)) for p,i,cs in L_)+f"""}};
+
+static void TilesetAnim_Levend_{g}(u16 timer)
+{{
+    UpdateLevendeKleuren(sLevend_{g}, ARRAY_COUNT(sLevend_{g}), timer);
+}}
+
+void InitTilesetAnim_Levend_{g}(void)
+{{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = LEVEND_STAPPEN * LEVEND_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Levend_{g};
+}}
+"""
+    return s
 a=json.load(open(R+'docs/concept/kaarten/disco/data/discogrot/palanim.json')); n=len(a['paletten']); shutil.copy(R+'docs/concept/kaarten/disco/data/discogrot/palanim.bin',R+'data/tilesets/sielo/discogrot/palanim.bin')
 blok('src/tileset_anims.c',f"""static const u16 sDiscoPals[] = INCBIN_U16("data/tilesets/sielo/discogrot/palanim.bin");
 static const u8 sDiscoPalNums[{n}] = {{ {', '.join(map(str,a['paletten']))} }};
@@ -138,7 +208,7 @@ void InitTilesetAnim_Disco(void)
     sSecondaryTilesetAnimCounterMax = {a['stappen']*a['frames']};
     sSecondaryTilesetAnimCallback = TilesetAnim_Disco;
 }}
-"""); blok('include/tileset_anims.h','void InitTilesetAnim_Disco(void);\n','#endif')
+"""+levend_c()); blok('include/tileset_anims.h','void InitTilesetAnim_Disco(void);\n'+''.join(f'void InitTilesetAnim_Levend_{g}(void);\n' for g in LEV),'#endif')
 wr('src/data/tilesets/sielo.h',C); blok('src/tilesets.c','#include "data/tilesets/sielo.h"'); blok('include/tilesets.h',H,'#endif')
 # ---- layouts
 L=json.loads(rd('data/layouts/layouts.json')); lay={l['id']:l for l in L['layouts'] if 'id' in l}
@@ -148,12 +218,16 @@ for k,(naam,ID,*_) in KAART.items():
     e=dict(id=f'LAYOUT_{ID}',name=f'{naam}_Layout',width=q['W'],height=q['H'],primary_tileset=f"gTileset_Sielo_{q['groep']}0",secondary_tileset=f"gTileset_Sielo_{q['groep']}1",border_filepath=o+'border.bin',blockdata_filepath=o+'map.bin',layout_version='emerald')
     if e['id'] in lay: lay[e['id']].clear(); lay[e['id']].update(e)
     else: L['layouts'].append(e); lay[e['id']]=e
+for k in gymzalen.GYM:
+    e=gymzalen.layouts(KAART[k][0],KAART[k][1],k)
+    if e['id'] in lay: lay[e['id']].clear(); lay[e['id']].update(e)
+    else: L['layouts'].append(e); lay[e['id']]=e
 wr('data/layouts/layouts.json',json.dumps(L,indent=2,ensure_ascii=False)+'\n')
 # ---- hulp voor kaarten
 def cellen(l):
     m=np.fromfile(R+l['blockdata_filepath'],'<u2').reshape(l['height'],l['width']); return m>>10&3,m>>12,m&1023
 def bereik(d,el,s,water=False):
-    z={s:0}; q=[s]
+    s=s if isinstance(s,list) else [s]; z={c:0 for c in s}; q=list(s)
     for c in q:
         for a,b in ((0,1),(0,-1),(1,0),(-1,0)):
             n=(c[0]+a,c[1]+b)
@@ -211,6 +285,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
         v=vast.get(c); i=len(wa)
+        if isinstance(v,str) and v.startswith('dicht:') and k in gymzalen.GYM: v=ID+'_GYM'
         if isinstance(v,str) and v.startswith('dicht:'): bg.append(sign(*c,f'{naam}_EventScript_Locked','NORTH')); mm=np.fromfile(R+f'data/layouts/{naam}/map.bin','<u2'); mm[c[1]*q['W']+c[0]]|=0x400; mm.tofile(R+f'data/layouts/{naam}/map.bin'); d,el,mt=cellen(lay['LAYOUT_'+ID]); scr+=f'{naam}_EventScript_Locked::\n\tmsgbox {naam}_Text_Locked, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Locked',v[6:]); continue
         if isinstance(v,str): wa.append(warp(*c,v,0)); I.setdefault('terug',{})[v]=i; continue
         if v is None: soort,gfx,t=I['huizen'][huis]; huis+=1; hn=f'{naam}_House{huis}'; hid=f'{ID}_HOUSE{huis}'
@@ -218,15 +293,20 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         wa.append(warp(*c,hid,0)); p,e=standplaats(soort,huis+i); s=f'{hn}_EventScript_Npc::\n\tmsgbox {hn}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{hn}_Text_Npc',t)
         kaart(hn,hid,BIN[soort],I.get('binnenmuziek',muziek),sec,'INDOOR',[obj(GRFX(gfx),*p,e,f'{hn}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],[warp(*m,ID,i) for m in MAT[soort]],[],s)
     assert huis==len(I.get('huizen',())),(k,'huizen',huis,len(I.get('huizen',())))
-    nat='richt' in q; los=bereik(d,el,tuple(q['start']),nat); bezet=set()
+    nat='richt' in q; start=[tuple(c) for c in (q['start'],*q.get('ook',()))]; los=bereik(d,el,start,nat); bezet=set()
     def plek(x,y,gras=False):
         """dichtstbijzijnde bereikbare plek (kaartcoördinaat van de tekening) die geen doorgang afsluit"""
-        X,Y=T(x,y)
-        for c in sorted(los,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
+        X,Y=T(x,y); los_=los; st_=start
+        if 'dungeon' in q:                                      # het eiland waar deze plek op ligt; van de puzzel af
+            G=q['dungeon']; st_=[min((tuple(c) for c in q['alles'] if not d[c[1],c[0]] and el[c[1],c[0]] not in(0,1)),key=lambda c:abs(c[0]-X)+abs(c[1]-Y))]; los_=bereik(d,el,st_,nat)
+            los_={c:v for c,v in los_.items() if not any(a[2]-1<=c[0]<=a[2]+a[4] and a[3]-1<=c[1]<=a[3]+a[5] for a in G['patches']) and not any(abs(c[0]-a[0])+abs(c[1]-a[1])<2 for a in G['punten'])}; n0=len(bereik(d,el,st_,nat))
+        else: n0=len(los)
+        for c in sorted(los_,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
             if c in bezet or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
+            if 'dungeon' not in q and any(abs(c[0]-a['x'])+abs(c[1]-a['y'])<6 for a in wa if a['dest_map'] in {'MAP_'+KAART[z][1] for z in DUN}): continue      # niemand staat je op te wachten voor een grotmond
             d2=d.copy(); d2[c[1],c[0]]=1
             for b in bezet: d2[b[1],b[0]]=1
-            if len(bereik(d2,el,tuple(q['start']),nat))>=len(los)-1-len(bezet): bezet.add(c); return c
+            if len(bereik(d2,el,st_,nat))>=n0-1-len(bezet): bezet.add(c); return c
         raise SystemExit(f'geen plek {k} {x},{y}')
     for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
         if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
@@ -238,6 +318,9 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     if 'geef' in I:
         f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')
         scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\tgoto_if_set FLAG_SIELO_{f}, {n_}Klaar\n\tmsgbox {naam}_Text_Geef, MSGBOX_DEFAULT\n'+''.join(f'\tgiveitem ITEM_{i}\n' for i in its.split())+f'\tsetflag FLAG_SIELO_{f}\n{n_}Klaar:\n\tmsgbox {naam}_Text_GeefKlaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Geef',t1)+tekst(f'{naam}_Text_GeefKlaar',t2)
+    if 'wild' in I:                                             # Pokémon die op één plek staat te wachten: blijft terugkomen tot hij gevangen is
+        so,lvl,x,y,f=I['wild']; c=plek(x,y); f='FLAG_SIELO_'+f; FL.append(f); n_=f'{naam}_EventScript_Wild'; ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({so})',*c,E(*c),n_,f,mv='MOVEMENT_TYPE_LOOK_AROUND'))
+        scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{so}, CRY_MODE_ENCOUNTER\n\tdelay 40\n\twaitmoncry\n\tsetwildbattle SPECIES_{so}, {lvl}\n\tdowildbattle\n\tspecialvar VAR_RESULT, GetBattleOutcome\n\tgoto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, {n_}Klaar\n\tsetflag {f}\n\tremoveobject VAR_LAST_TALKED\n{n_}Klaar:\n\trelease\n\tend\n\n'
     if k=='discogrot': ob+=[obj(f'OBJ_EVENT_GFX_SPECIES({s})',x,y,3,'0x0',mv='MOVEMENT_TYPE_'+t) for s,x,y,t in DANSERS]; bezet|={(x,y) for s,x,y,t in DANSERS}
     for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
         c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
@@ -245,7 +328,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         for a,t in zip(('Intro','Defeat','Post'),(t1,t2,t3)): txt+=tekst(f'{naam}_Text_{nm}{a}',t)
     assert len(q['items'])==len(I.get('items',())),(k,'items',q['items'])
     for (x,y),it in zip(q['items'],I.get('items',())):
-        f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los,(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
+        f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los or [x,y] in q.get('alles',()),(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
     assert len(q['borden'])==len(I.get('borden',())),(k,'borden',q['borden'])
     for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t,True)
     for lb,t in I.get('teksten',{}).items(): txt+=tekst(lb,t)
@@ -259,6 +342,10 @@ for k,I in INHOUD.items():                                      # nu alle nummer
         c=q.pop('cel',None)
         if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
+# ---- binnenkant van de gyms
+for k,(n_,fn) in gymzalen.GYM.items():
+    naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst)); FL+=vl_
+    kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):
     p=f'data/maps/{naam}/map.json'; j=json.loads(rd(p)); fn(j); wr(p,json.dumps(j,indent=2,ensure_ascii=False)+'\n')
@@ -308,21 +395,11 @@ nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,100
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
 blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
-j=json.loads(rd('src/data/wild_encounters.json')); E_=j['wild_encounter_groups'][0]['encounters']; E_[:]=[e for e in E_ if not e['base_label'].startswith('gSielo')]
-def mons(l,n,vol):
-    uit=[]                                                      # l: (soort, laagste, hoogste) op volgorde van zeldzaamheid
-    for i in range(n): s,a,b=l[vol[i]%len(l)] if vol else l[i%len(l)]; uit.append(dict(min_level=a,max_level=b,species='SPECIES_'+s))
-    return uit
-for k,W in WILD.items():
-    e=dict(map='MAP_'+KAART[k][1],base_label='gSielo'+KAART[k][0])
-    if 'land' in W: e['land_mons']=dict(encounter_rate=W.get('kans',18),mons=mons(W['land'],12,None))
-    if 'surf' in W: e['water_mons']=dict(encounter_rate=6,mons=mons(W['surf'],5,None))
-    if 'vis' in W: e['fishing_mons']=dict(encounter_rate=30,mons=mons(W['vis'],10,(0,1,0,1,2,0,1,2,2,2)))
-    E_.append(e)
-wr('src/data/wild_encounters.json',json.dumps(j,indent=2,ensure_ascii=False)+'\n')
 print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershuis-warp',st)
 # ---- met de hand gemaakte aanpassingen uit de kaartenwerkbank blijven staan
 sys.path.insert(0,R+'tools/concept/kaarten/werkbank'); import handwerk
 for r in handwerk.alles(): print('LET OP (handwerk)',r)
 # ---- namen gewoon met een hoofdletter, alleen Bleb Florp in caps (Jordi, 25 dec)
 import subprocess; subprocess.run([sys.executable,R+'tools/grounded/namen_hoofdletters.py'],check=True)
+# ---- wilde Pokémon: verdeeld over de plekken (soorten.txt en plekken.txt)
+subprocess.run([sys.executable,R+'tools/grounded/vindplaatsen/vindplaatsen.py'],check=True)

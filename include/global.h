@@ -1208,6 +1208,7 @@ struct SaveBlock1
     u8 variantDexSeen[NUM_SPECIES];   // Pokédex-kleurenpagina: bit 0 normaal, 1..6 varianten, 7 shiny
     u8 variantDexCaught[NUM_SPECIES];
     struct ItemSlot bagTMsHMs[BAG_TMHM_COUNT]; // TM/HM-pocket (was bag.TMsHMs met 64 plekken; TM60-TM100 erbij, 108 plekken)
+    u32 fuDungeons[8]; // stand van de dungeons van Sielo, zie src/fu_dungeons.c
 #if FREE_TRAINER_TOWER == FALSE && IS_FRLG
     u32 towerChallengeId;
     struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];

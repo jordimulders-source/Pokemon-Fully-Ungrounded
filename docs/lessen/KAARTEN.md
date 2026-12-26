@@ -152,7 +152,11 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Deur en opening uit één masker:** `deur()`/`kozijn()` in `huizen.py` gebruiken dezelfde boog; een rechte deur in een boog past nooit. Controle: bij een dichte deur mag geen donkere binnenkant zichtbaar zijn.
 - **Losse plaatjes op een kaartbeeld eerst naar de paletten van die kaart omzetten** (`omzet()` in `deurfilm.py`), anders lijkt de kleur af te wijken.
 - **Grenzen van een bergkaart (Jordi, 25 dec):** geen lucht achter een gebergte; Emerald sluit af met bergruggen achter elkaar (Mt. Pyre, Mt. Chimney) en lucht hooguit in een hoek boven de top. Zie `hf()` en `grens()` in `lacaltura.py`: rotsen in wisselende breedte (geen rechte rij) en zonder losse schaduw, dat scheelt ±35 metatiles.
+- **Plaatsnamen (25 dec):** ongebruikte MAPSEC's in `region_map_sections.json` hebben geen naam meer (nummer en plek blijven, vanwege saves). Een nieuwe plek: naam invullen bij een vrij MAPSEC, en op de regiokaart in `region_map_layout.h` zetten.
+- **Gyms (26 dec):** alle gebouwen in `tools/concept/kaarten/gyms.py`; het gedeelde motief zit alleen in `gympoort()`, dus een wijziging daar geldt voor alle acht. Een typeteken op 16 px leest pas goed als pixelplaatje (`tek()`), niet uit losse vormen.
+- **`sielo_wereld.py` overschrijft met de hand verbeterde teksten** in `data/maps/Laguneroute/scripts.inc` en `data/maps/Havenstad/scripts.inc`: na het draaien `git diff data/maps/*/scripts.inc` bekijken en terugzetten.
 - **Plaatsnamen (25 dec):** ongebruikte MAPSEC's in `region_map_sections.json` hebben geen naam meer (nummer en plek blijven, vanwege saves). Een nieuwe plek: naam invullen bij een vrij MAPSEC, en op de regiokaart zetten via `PLEK` in `tools/grounded/regiokaart_rom.py` (die schrijft `region_map_layout.h`; niet met de hand).
+- **Regiokaart, kleuren (26 dec):** v5 is veel lichter dan die van Hoenn; op de kaart in de game geldt de donkere tabel. De gloed in de Pokédex telde kaart en gloed op tot boven 16/16 en bleekte uit: samen altijd 16 houden, en een kleur kiezen die op de kaart niet voorkomt.
 - **Regiokaart (26 dec):** max. 256 tegels zonder spiegelen (affine, 8bpp); dezelfde tegels werken voor de Pokédex. Vensters rechtsboven dekken de Galápagos af (Town Map: titel nu linksboven). De icoontegels voor `regiokaart*.py` staan in `tools/concept/hoenn_regiokaart/`. Een scherm dat vanuit het teamscherm opent moet zelf `Menu_LoadStdPalAt` doen, anders donkere tekstvakken.
 - **Daken en zeilen hebben altijd een nok plus een lichte en een donkere zijkant** (Jordi, 26 dec: "te 2d"): `schild()` en `stro()` in `huizen.py`, `tent()` in `markt.py`. Een rechthoek met strepen leest als een plat vlak.
 - **Wat hoger is dan één cel moet minstens een halve cel over de cel erachter vallen**, anders lijkt de speler erop te staan. Schermbeelden: figuren onder de bovenlaag plakken (`poppen(..., boven)`), zoals de game doet.
@@ -165,3 +169,29 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Vaste paletten vooraf (`kleurset.py`)** in plaats van ze laten zoeken: elk zeil en elke muur heeft dezelfde opbouw, dus dezelfde vorm in een andere kleur kost geen tegels. Waar twee kleurgroepen in één tegel botsen: `kleurset.pertegel()`.
 - **Volume in kleine spullen:** elk voorwerp een bovenkant (licht) én een voorkant (donkerder), rondom een rand, waar óp een blad in plaats van erin geschilderd. Strepen op een puntdak lopen op alle vlakken naar de punt; horizontale banen op de zijkant maken er een doos van. Groen fruit niet op groen gras.
 - **Kabels:** beginnen aan de zijkant van een mast op een eigen balk; de grond onder een kabel vrijhouden van spullen (`bez` in `plan()`), en een muur onder een kabel houdt zijn eigen kleuren (`s.onder`).
+- **Grote gebouwen (26 dec):** teken ze als vorm met `ruimtelijk.py` (`Toneel`: doos, cilinder, bol, kabel); licht, schaduw en contour kloppen dan vanzelf. Ronde vormen in de diepte ±0,55 platter. Controleer dat geen pixel de rand van het canvas raakt (afgekapt) en vergelijk een Pokémon als gebouw steeds naast een echte foto: van voren, en alleen het hoofd werkt beter dan het hele lijf.
+- **`spel.py` altijd rechtstreeks naar de map schrijven waaruit `sielo_wereld.py` leest:** elke plek heeft ook een submap met tegels; alleen de losse bestanden kopiëren geeft een verhaspelde kaart in de game.
+- **Tegels op?** Eerst minder huistypen (en die in de stijl van het grote gebouw), dan pas versiering schrappen (Jordi: de gym gaat voor).
+- **Pokémon in een idee of puzzel (26 dec):** eerst `include/config/species_enabled.h` nakijken; Gulpin zit bijvoorbeeld niet in de dex.
+- **Grote ronde of organische gebouwen (26 dec):** bouw ze als 3D-volumes met `beeldhouw.py` (sdf, kijkhoek van Emerald, vaste tinten per materiaal) in plaats van plat te tekenen; kijkhoek, schaduw en contour kloppen dan vanzelf. Gezichten, patronen en kleine lijnen daarna per pixel erop. Alle zestien samen kosten ±7 s: meerdere tegelijk met `xargs -P4`.
+- **Bovenvlak en voorkant van een sokkel of trede altijd een tint laten verschillen** (`plint()`, `trede()`), anders lijkt een beeld op de achterrand te staan.
+- **Gebouw naar een Pokémon:** alleen als de voorkant echt af te leiden is uit sprite en model (Jordi, 26 dec); anders eerst een vooraanzicht.
+
+## Grote natuurkaarten (Kruinwoud, 26 dec)
+- **Een kaart met eigen tegels kost ±53 KB, geen 5–15** (dat was Ungrounded, met gedeelde tegels). Begroting: `docs/concept/RUIMTEBEGROTING.md`, meten met `tools/grounded/ruimte.py`.
+- **Twee lagen die precies boven elkaar liggen:** even grote kaarten, elk gat is een warp naar dezelfde cel eronder. Reken op de kaartdata na dat de losse delen beneden niet verbonden zijn, anders is het gat geen geheim.
+- **Kleuren die bewegen (`gba.LEEFKLEUR`)** moeten uniek zijn: lijken ze op een gewone kleur, dan voegt de paletreductie ze samen of gaat iets anders meebewegen.
+- **Bruine of groene vlekken in grote kruinen** komen van het samenvoegen van tegels: meer proeven (`PROEF`) en een gewicht op die tegels (`ZACHT`) lost het op.
+- **Een uitzicht moet op het scherm passen:** 15×10 tegels. Wat verder dan 5 rijen boven de speler ligt, ziet hij niet; laat hem erheen lopen (landtong).
+- **Beloningen controleren op bereikbaarheid zonder Surf**, tenzij Surf de bedoeling is.
+- **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
+- **Trainernummers zijn op** (63 vrije gebruikt), maar er zijn 1120 nummers gedefinieerd en ±114 in gebruik: eerst oude opruimen.
+- **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.
+- **Puzzelzalen (26 dec):** teken elke stand van de zaal onder elkaar en compileer ze samen (`gymzaal.py`); de verschillen worden vanzelf `setmetatile`-lijsten. Laat een zoeker over alle standen bewijzen dat je nooit vastloopt, en speel de gevonden oplossing na in de emulator (`zaaltest.py`). Verandert er iets buiten beeld, laat de camera er dan eerst heen gaan.
+
+## Dungeons met een puzzel (26 dec)
+- **Jordi over de eerste versie:** "maak alles ook onregelmatiger, elk 'eilandje' heeft dezelfde grootte". Geef elk eiland een eigen maat en vorm, leg ze niet op rijen en kolommen, en zet er losse brokken tussen. Een brug heeft alleen een gedeelde rij of kolom nodig, niet hetzelfde midden.
+- **Eerst de oplosser, dan de kaart:** loop alle standen af en eis dat het doel vanuit elke stand haalbaar blijft. Van de eerste ontwerpen liepen er drie vast; dat zie je niet op een plaatje.
+- **Basis + alt-tekeningen in één tegelset** kost per dungeon ±25 KB extra en maakt bruggen, poorten en karren zonder losse tegelcode.
+- **Een wand eet de onderste twee rijen vloer erboven op** ('rots'-buiten): controleer uitgangen aan de zijkant op de echte botsing (de Gletsjergrot had een uitgang half in de muur).
+- **Mensen niet binnen 6 cellen van een grotmond** (zit in `sielo_wereld.py`), anders springt een trainer je bij elke uitgang op de nek.

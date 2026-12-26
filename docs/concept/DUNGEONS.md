@@ -1,5 +1,7 @@
 # Originele dungeons
 
+**In de ROM (26 dec):** zeven dungeons met elk een eigen puzzel (mijnkar, spiegelbeeld, geisers, sterrenbeelden, seinlicht, schotsen, sporen): `kaarten/dungeons/README.md`. Hieronder staan de ideeën die nog open liggen.
+
 Wens van Jordi (22 okt): dungeons die nog nooit in Pokémon zijn voorgekomen, met de originaliteit van Chargestone Cave (een uniek natuurverschijnsel met een eigen mechaniek). **Voorstellen van Claude; niets besloten.** Steeds: het echte verschijnsel, en de mechaniek die eruit volgt. Regel uit de QoL: een mechaniek mag verrassen, maar niet de tijd van de speler verspillen (geen saaie herhaling, geen geluk).
 
 ## Sterkste kandidaten

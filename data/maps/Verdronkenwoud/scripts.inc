@@ -28,6 +28,10 @@ Verdronkenwoud_EventScript_Sign2::
 	msgbox Verdronkenwoud_Text_Sign2, MSGBOX_SIGN
 	end
 
+Verdronkenwoud_EventScript_Sign3::
+	msgbox Verdronkenwoud_Text_Sign3, MSGBOX_SIGN
+	end
+
 Verdronkenwoud_Text_Npc1:
 	.string "I tied my boat to a treetop. In\n"
 	.string "summer I will need a very long\l"
@@ -69,4 +73,8 @@ Verdronkenwoud_Text_Sign1:
 Verdronkenwoud_Text_Sign2:
 	.string "Verdronken Woud\n"
 	.string "West: Astrazonas$"
+
+Verdronkenwoud_Text_Sign3:
+	.string "Verdronken Woud\n"
+	.string "North: Kruinwoud$"
 

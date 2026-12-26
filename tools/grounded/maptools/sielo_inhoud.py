@@ -1,6 +1,6 @@
 """Inhoud van de testkaarten van Sielo: teksten, trainers, items, wilde Pokémon. Coördinaten = die van de tekening (tools/concept/kaarten/).
 Werknamen en teksten zijn van Claude en voorlopig. In teksten: '|' = nieuwe alinea; afbreken gaat vanzelf."""
-GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagune','grotten']
+GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagune','spoortunnel','ijsgrot','lagunegrot']
 #        kaartnaam, id, naam op het scherm, muziek, soort, weer
 KAART=dict(
  startstad=('StartTown','START_TOWN','MAPSEC_START_TOWN','MUS_LITTLEROOT','TOWN','WEATHER_SUNNY'),
@@ -233,20 +233,17 @@ INHOUD=dict(
   trainers=[('fisherman',14,38,'Fisherman','Anselmo','Male','Male',[('MAGIKARP',12),('BARBOACH',14)],"A red pond, a red face and no fish! Battle me!","Still no fish.","Maybe they only bite for people they like."),
    ('youngster',26,8,'Youngster','Bruno','Male','Male',[('GLIGAR',14),('VULPIX',14)],"I ran all the way from the salt flat! I am not even tired!","Fine. I am tired.","The lagoon is just north of here. It is really red. I am not exaggerating.")],
   items=['SUPER_REPEL','GREAT_BALL','HARD_STONE','REVIVE'],
-  borden=["East: SALTERRA North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
+  borden=["East: SALTERRA|North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
  spoortunnel=dict(uit=dict(west=('HOOGVLAKTE','grot'),oost=('ZOUTVLAKTE','tunnel')),
-  trainers=[('worker_m',20,21,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
-  items=['SUPER_POTION','GREAT_BALL','METAL_COAT']),
+  npc=[('worker_m',10,41,"The cart goes where the switches send it, and I do not mean me.|Pull a lever, see which rail turns, then step into the cart.")],
+  trainers=[('worker_m',12,14,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
+  items=['SUPER_POTION','GREAT_BALL','METAL_COAT','ESCAPE_ROPE','THUNDER_STONE']),
  ijsgrot=dict(uit=dict(west=('BERGROUTE','grot'),oost=('SNEEUWBERGEN','grot')),
-  trainers=[('black_belt',28,17,'Black Belt','Ramon','Male','Intense',[('SNEASEL',12),('SWINUB',12)],"I train in the cold because it hurts! Come and hurt with me!","That did hurt. Thank you.","Now I will go and stand in it some more.")],
-  items=['ICE_STONE','HYPER_POTION','ETHER']),
- lagunegrot=dict(uit=dict(zuid=('RODE_LAGUNE','grot')),items=['FIRE_STONE','MAX_REPEL','RARE_CANDY']))
-def P(s): return [tuple(int(z) if z.isdigit() else z for z in q.split()) for q in s.split(',')]
-WILD=dict(  # soort laagste hoogste, van gewoon naar zeldzaam (12 plekken: 20 20 10 10 10 10 5 5 4 4 1 1)
- hoogvlakte=dict(land=P('TILLEGS 3 4,KISKIDDO 3 4,MINCCINO 3 5,CUYBY 3 5,NICKIT 3 5,MUDBRAY 4 5,NATU 4 5,SANDSHREW 4 6,ZAPACHA 4 5,GEODUDE 4 6,ZAPACHA 5 6,CUYBY 6 6'),vis=P('MAGIKARP 5 8,BARBOACH 5 8,POLIWAG 8 10')),
- spoortunnel=dict(kans=8,land=P('GEODUDE 6 7,DRILBUR 6 7,ROLYCOLY 6 7,MAGNEMITE 6 8,ARON 6 8,GEODUDE 7 8,SCRAPSTACK 7 8,DRILBUR 8 8,SCRAPSTACK 8 8,ARON 8 8,MAGNEMITE 8 8,ROLYCOLY 8 8')),
- bergroute=dict(land=P('WOOLOO 8 9,SWABLU_REGIONAL 8 10,NATU 8 9,RUFFLET_REGIONAL 8 10,SWINUB 9 11,SNOVER 9 11,SNOM 9 10,VULPIX_ALOLA 9 11,SNEASEL 10 12,ABSOL 10 12,SANDSHREW_ALOLA 11 12,ABSOL 12 12'),vis=P('MAGIKARP 7 10,BARBOACH 8 11,POLIWAG 10 12')),
- ijsgrot=dict(kans=8,land=P('SWINUB 11 12,SNOM 11 12,BERGMITE 11 12,GLOBSNAIL 11 12,SNEASEL 11 13,CRYOGONAL 11 13,SANDSHREW_ALOLA 12 13,GLOBSNAIL 12 13,VULPIX_ALOLA 12 13,CRYOGONAL 13 13,BERGMITE 13 13,SNEASEL 13 13')),
- laguneroute=dict(land=P('SILICOBRA_REGIONAL 12 13,NACLI 12 13,VULPIX 12 14,GLIGAR 12 14,SLUGMA 13 14,BALTOY_REGIONAL 13 14,FLAMIGO 13 15,DUSTLY 13 15,TORKOAL 14 15,CASTFORM 14 15,DUSTLY 15 15,CASTFORM 15 15'),vis=P('MAGIKARP 10 13,POLIWAG_REGIONAL 12 14,GUMFISH 13 15')),
- rode_lagune=dict(land=P('FLAMIGO 14 15,NACLI 14 15,SLUGMA 14 16,VULPIX 14 16,GLIGAR 14 16,SILICOBRA_REGIONAL 15 16,BALTOY_REGIONAL 15 17,DUSTLY 15 17,TORKOAL 16 17,CASTFORM 16 17,DUSTLY 17 17,TORKOAL 17 17'),vis=P('MAGIKARP 12 15,POLIWAG_REGIONAL 14 16,GUMFISH 15 17')),
- lagunegrot=dict(kans=8,land=P('SLUGMA 16 17,NACLI 16 17,ROLYCOLY 16 17,BALTOY_REGIONAL 16 17,DUSTLY 16 18,TORKOAL 16 18,GLIGAR 17 18,SLUGMA 17 18,DUSTLY 18 18,TORKOAL 18 18,BALTOY_REGIONAL 18 18,NACLI 18 18')))
+  npc=[('lass',12,56,"Your reflection in there has a mind of its own. Well, no. It has yours. It walks when you walk.|But it bumps into its own rocks, not into yours. That is how you get it where you want it.|If it goes wrong, just walk out and in again.")],
+  trainers=[('black_belt',39,48,'Black Belt','Ramon','Male','Intense',[('SNEASEL',12),('SWINUB',12)],"I train in the cold because it hurts! Come and hurt with me!","That did hurt. Thank you.","Now I will go and stand in it some more.")],
+  items=['ICE_STONE','HYPER_POTION','ETHER','ICE_HEAL','REVIVE']),
+ lagunegrot=dict(uit=dict(zuid=('RODE_LAGUNE','grot'),noord=('WOESTIJNROUTE','grot')),
+  npc=[('hiker',22,50,"Four big holes, one big pressure. With all of them open you get a warm foot and nothing else.|Put a lid on one, and the others start to throw. Put a lid on three, and the last one throws you across the room."),
+   ('gentleman',33,12,"I came in by the desert. The small hole over there blows you back to the start. It blew my hat back an hour ago.")],
+  items=['FIRE_STONE','MAX_REPEL','RARE_CANDY','CHARCOAL','HEAT_ROCK']))
+# Wilde Pokémon: tools/grounded/vindplaatsen/ (soorten.txt en plekken.txt)

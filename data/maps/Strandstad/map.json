@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
-      "x": 31,
+      "x": 58,
       "y": 31,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 61,
-      "y": 19,
+      "x": 17,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 53,
-      "y": 46,
+      "x": 29,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TUBER_M",
-      "x": 14,
-      "y": 48,
+      "x": 46,
+      "y": 50,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -69,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 38,
-      "y": 54,
-      "elevation": 3,
+      "x": 47,
+      "y": 12,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -82,9 +82,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
-      "x": 47,
-      "y": 12,
-      "elevation": 5,
+      "x": 33,
+      "y": 43,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LEDYBA)",
-      "x": 15,
-      "y": 26,
+      "x": 14,
+      "y": 30,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -108,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 62,
-      "y": 50,
+      "x": 39,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -198,15 +198,15 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 44,
-      "y": 40,
+      "x": 27,
+      "y": 41,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 52,
-      "y": 40,
+      "x": 33,
+      "y": 41,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD_HOUSE3",
       "dest_warp_id": "0"
@@ -227,7 +227,7 @@
     },
     {
       "x": 61,
-      "y": 33,
+      "y": 32,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD_HOUSE6",
       "dest_warp_id": "0"
@@ -265,8 +265,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 29,
-      "y": 41,
+      "x": 46,
+      "y": 45,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Strandstad_EventScript_Locked"

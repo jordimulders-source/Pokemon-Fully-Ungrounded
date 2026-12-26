@@ -203,9 +203,9 @@
       "id": "LAYOUT_SPOORTUNNEL",
       "name": "Spoortunnel_Layout",
       "width": 62,
-      "height": 40,
-      "primary_tileset": "gTileset_Sielo_grotten0",
-      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "height": 52,
+      "primary_tileset": "gTileset_Sielo_spoortunnel0",
+      "secondary_tileset": "gTileset_Sielo_spoortunnel1",
       "border_filepath": "data/layouts/Spoortunnel/border.bin",
       "blockdata_filepath": "data/layouts/Spoortunnel/map.bin",
       "layout_version": "emerald"
@@ -213,10 +213,10 @@
     {
       "id": "LAYOUT_IJSGROT",
       "name": "Ijsgrot_Layout",
-      "width": 60,
-      "height": 44,
-      "primary_tileset": "gTileset_Sielo_grotten0",
-      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "width": 64,
+      "height": 66,
+      "primary_tileset": "gTileset_Sielo_ijsgrot0",
+      "secondary_tileset": "gTileset_Sielo_ijsgrot1",
       "border_filepath": "data/layouts/Ijsgrot/border.bin",
       "blockdata_filepath": "data/layouts/Ijsgrot/map.bin",
       "layout_version": "emerald"
@@ -224,10 +224,10 @@
     {
       "id": "LAYOUT_LAGUNEGROT",
       "name": "Lagunegrot_Layout",
-      "width": 56,
-      "height": 42,
-      "primary_tileset": "gTileset_Sielo_grotten0",
-      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "width": 64,
+      "height": 60,
+      "primary_tileset": "gTileset_Sielo_lagunegrot0",
+      "secondary_tileset": "gTileset_Sielo_lagunegrot1",
       "border_filepath": "data/layouts/Lagunegrot/border.bin",
       "blockdata_filepath": "data/layouts/Lagunegrot/map.bin",
       "layout_version": "emerald"
@@ -268,10 +268,10 @@
     {
       "id": "LAYOUT_KRATERGROT",
       "name": "Kratergrot_Layout",
-      "width": 60,
-      "height": 44,
-      "primary_tileset": "gTileset_Sielo_grotten20",
-      "secondary_tileset": "gTileset_Sielo_grotten21",
+      "width": 62,
+      "height": 61,
+      "primary_tileset": "gTileset_Sielo_kratergrot0",
+      "secondary_tileset": "gTileset_Sielo_kratergrot1",
       "border_filepath": "data/layouts/Kratergrot/border.bin",
       "blockdata_filepath": "data/layouts/Kratergrot/map.bin",
       "layout_version": "emerald"
@@ -367,8 +367,8 @@
     {
       "id": "LAYOUT_GLETSJERGROT",
       "name": "Gletsjergrot_Layout",
-      "width": 92,
-      "height": 81,
+      "width": 64,
+      "height": 60,
       "primary_tileset": "gTileset_Sielo_gletsjergrot0",
       "secondary_tileset": "gTileset_Sielo_gletsjergrot1",
       "border_filepath": "data/layouts/Gletsjergrot/border.bin",
@@ -489,9 +489,9 @@
       "id": "LAYOUT_SPOOKTUNNEL",
       "name": "Spooktunnel_Layout",
       "width": 64,
-      "height": 54,
-      "primary_tileset": "gTileset_Sielo_grotten20",
-      "secondary_tileset": "gTileset_Sielo_grotten21",
+      "height": 60,
+      "primary_tileset": "gTileset_Sielo_spooktunnel0",
+      "secondary_tileset": "gTileset_Sielo_spooktunnel1",
       "border_filepath": "data/layouts/Spooktunnel/border.bin",
       "blockdata_filepath": "data/layouts/Spooktunnel/map.bin",
       "layout_version": "emerald"
@@ -785,8 +785,8 @@
     {
       "id": "LAYOUT_ZWAMMENRIJK",
       "name": "Zwammenrijk_Layout",
-      "width": 84,
-      "height": 78,
+      "width": 64,
+      "height": 60,
       "primary_tileset": "gTileset_Sielo_zwammenrijk0",
       "secondary_tileset": "gTileset_Sielo_zwammenrijk1",
       "border_filepath": "data/layouts/Zwammenrijk/border.bin",
@@ -824,6 +824,39 @@
       "secondary_tileset": "gTileset_Sielo_ruimte1",
       "border_filepath": "data/layouts/Ruimte/border.bin",
       "blockdata_filepath": "data/layouts/Ruimte/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KRUINWOUD",
+      "name": "Kruinwoud_Layout",
+      "width": 88,
+      "height": 80,
+      "primary_tileset": "gTileset_Sielo_kruinwoud0",
+      "secondary_tileset": "gTileset_Sielo_kruinwoud1",
+      "border_filepath": "data/layouts/Kruinwoud/border.bin",
+      "blockdata_filepath": "data/layouts/Kruinwoud/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KRUINEN",
+      "name": "Kruinen_Layout",
+      "width": 88,
+      "height": 80,
+      "primary_tileset": "gTileset_Sielo_kruinen0",
+      "secondary_tileset": "gTileset_Sielo_kruinen1",
+      "border_filepath": "data/layouts/Kruinen/border.bin",
+      "blockdata_filepath": "data/layouts/Kruinen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ZOUTVLAKTE_GYM",
+      "name": "Zoutvlakte_Gym_Layout",
+      "width": 38,
+      "height": 47,
+      "primary_tileset": "gTileset_Sielo_gym_zandloper0",
+      "secondary_tileset": "gTileset_Sielo_gym_zandloper1",
+      "border_filepath": "data/layouts/Zoutvlakte_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Zoutvlakte_Gym/map.bin",
       "layout_version": "emerald"
     }
   ]

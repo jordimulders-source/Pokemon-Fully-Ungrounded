@@ -5,6 +5,7 @@ import numpy as np, os, math
 from PIL import Image
 BESCHERM=set()                          # tegels die niet met een lijkende tegel mogen samengaan (letters, cabines); zie sielo.bescherm
 ZACHT={}                                 # tegel -> gewicht: liever niet samenvoegen, maar ook niet ten koste van alles
+LEEFKLEUR=set()                          # kleuren die in de game bewegen (paletwissels): blijven exact en gaan nooit samen met een gewone kleur
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
 TINT=0                                  # >0: tegels van een andere kleur (grijze en rode rots) niet samenvoegen, hoe gelijk ze in licht ook zijn
 VASTPAL={}                               # kaartnaam -> paletten die vaststaan bij paletzoek
@@ -16,7 +17,7 @@ def reduce15(cols,wt,n=15):
     """kleurenlijst met gewichten -> hooguit n kleuren; voegt steeds het goedkoopste paar samen, de zwaarste blijft exact"""
     o=np.argsort(-wt); cols=cols[o].astype(float); wt=wt[o].astype(float)
     if len(cols)>90: cols,wt=cols[:90],wt[:90]
-    D=_d(cols,cols); np.fill_diagonal(D,np.inf); leef=np.ones(len(cols),bool)
+    D=_d(cols,cols); lk=np.array([tuple(int(v) for v in c) in LEEFKLEUR for c in cols],bool); wt=np.where(lk,wt*50+1e4,wt); D[lk[:,None]!=lk[None]]+=1e6; np.fill_diagonal(D,np.inf); leef=np.ones(len(cols),bool)
     while leef.sum()>n:
         K=D*np.minimum(wt[:,None],wt[None]); K[~leef]=np.inf; K[:,~leef]=np.inf
         i,j=np.unravel_index(np.argmin(K),K.shape); i,j=(i,j) if wt[i]>=wt[j] else (j,i)

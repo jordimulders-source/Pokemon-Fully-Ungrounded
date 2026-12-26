@@ -17,8 +17,21 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
-      "x": 28,
-      "y": 21,
+      "x": 10,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Spoortunnel_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 12,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 49,
-      "y": 10,
+      "x": 9,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -44,7 +57,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 30,
-      "y": 27,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -56,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 20,
-      "y": 8,
+      "x": 57,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -66,47 +79,73 @@
       "trainer_sight_or_berry_tree_id": "ITEM_METAL_COAT",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SPOORTUNNEL_METAL_COAT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 7,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ESCAPE_ROPE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SPOORTUNNEL_ESCAPE_ROPE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 8,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_THUNDER_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SPOORTUNNEL_THUNDER_STONE"
     }
   ],
   "warp_events": [
     {
-      "x": 14,
-      "y": 33,
+      "x": 6,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_HOOGVLAKTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 15,
-      "y": 33,
+      "x": 7,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_HOOGVLAKTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 16,
-      "y": 33,
+      "x": 8,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_HOOGVLAKTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 44,
-      "y": 33,
+      "x": 54,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
       "dest_warp_id": "5"
     },
     {
-      "x": 45,
-      "y": 33,
+      "x": 55,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
       "dest_warp_id": "5"
     },
     {
-      "x": 46,
-      "y": 33,
+      "x": 56,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE",
       "dest_warp_id": "5"

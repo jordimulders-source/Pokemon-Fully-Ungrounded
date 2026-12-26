@@ -43,6 +43,8 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
+#define START_SPECIES SPECIES_PALPACA // Fully Ungrounded: Bulbasaur zit niet in de ROM (foutscherm)
+
 extern const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT];
 extern const struct CompressedSpriteSheet gSpriteSheet_EnemyShadow;
 extern const struct CompressedSpriteSheet gSpriteSheet_EnemyShadowsSized;
@@ -1265,7 +1267,7 @@ void CB2_Pokemon_Sprite_Visualizer(void)
         AllocateMonSpritesGfx();
 
         LoadPalette(sBgColor, BG_PLTT_ID(0), 2);
-        LoadMonIconPalette(SPECIES_BULBASAUR);
+        LoadMonIconPalette(START_SPECIES);
 
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
         ShowBg(0);
@@ -1279,7 +1281,7 @@ void CB2_Pokemon_Sprite_Visualizer(void)
         data = AllocZeroed(sizeof(struct PokemonSpriteVisualizer));
         SetStructPtr(taskId, data);
 
-        data->currentmonId = SPECIES_BULBASAUR;
+        data->currentmonId = START_SPECIES;
         species = IsSpeciesEnabled(data->currentmonId) ? SanitizeSpeciesId(data->currentmonId) : SPECIES_NONE;
 
         //Print instructions

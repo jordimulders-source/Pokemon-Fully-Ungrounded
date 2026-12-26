@@ -16,10 +16,36 @@
   "connections": null,
   "object_events": [
     {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 20,
+      "y": 55,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Gletsjergrot_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 24,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Gletsjergrot_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 8,
-      "y": 13,
-      "elevation": 5,
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -30,9 +56,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 81,
-      "y": 18,
-      "elevation": 7,
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -43,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 58,
-      "y": 11,
-      "elevation": 9,
+      "x": 50,
+      "y": 54,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -56,8 +82,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 10,
-      "y": 34,
+      "x": 52,
+      "y": 42,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -69,9 +95,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 30,
-      "y": 15,
-      "elevation": 5,
+      "x": 24,
+      "y": 24,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -82,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 72,
-      "y": 72,
+      "x": 38,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -96,43 +122,41 @@
   ],
   "warp_events": [
     {
-      "x": 12,
-      "y": 80,
+      "x": 16,
+      "y": 59,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
-      "x": 13,
-      "y": 80,
+      "x": 17,
+      "y": 59,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
-      "x": 78,
-      "y": 80,
+      "x": 18,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJER",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 63,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "1"
     },
     {
-      "x": 79,
-      "y": 80,
+      "x": 63,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 80,
-      "y": 77,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Gletsjergrot_EventScript_Sign1"
-    }
-  ]
+  "bg_events": []
 }

@@ -23,7 +23,7 @@ _lant=lantaarn
 def lantaarn(): return kleurset.zet(_lant(),'d8d0d8>f8f0d8 98a0b8>b8b0c0 888098>b8b0c0 585880>482838')
 def paleis_():
     """ramen met witte roeden: glas, okermuur en kozijn passen dan samen in één palet"""
-    o=kleurset.pertegel(kleurset.zet(paleis(),'183840>403858 585880>403858'),kleurset.LINT,('48a0a0 b07048','48a0a0>403858 387088>403858'),('387088 b07048','387088>403858')); a=o.a
+    o=kleurset.pertegel(kleurset.zet(paleis(),'183840>403858 585880>403858'),kleurset.LINT); a=o.a
     for y in range(0,o.h,8):
         for x in range(0,o.w,8):
             t=a[y:y+8,x:x+8]; v=(t[...,0].astype(int)<<16)|(t[...,1].astype(int)<<8)|t[...,2]
@@ -122,7 +122,7 @@ def zetob(s,o,cx,cy,schaduw='gebouw',dicht=None,dx=0,dy=0,deur=None,voor=None):
     if getattr(o,'soort','')=='item': s.items.append((cx,cy)); s.bezet[cy,cx]=True; return      # items zijn in de game losse objecten: echte Poké Ball, zie poppen()
     o=gelijk(o)
     if o.w<=32 and o.h<=32 and np.isin(o.a[...,0][o.a[...,3]>0],[int(q[0]) for q in BIO['sneeuw']['ro']]).mean()>.95: o=bescherm(o)      # grijze keien blijven grijs
-    if o.w in(96,176) and o.h>70 or 'fruit' in str(getattr(o,'merk','')): o=bescherm(o)      # grote gebouwen en fruit niet laten verkleuren
+    if o.w in(96,176) and o.h>70 and getattr(o,'merk','')!='gym' or 'fruit' in str(getattr(o,'merk','')): o=bescherm(o)      # grote gebouwen en fruit niet laten verkleuren
     if getattr(o,'merk','')=='zacht':
         q=o.a.copy(); q[...,:3]&=0xF8; q[q[...,3]==0]=0
         for y in range(0,o.h//8*8,8):
@@ -226,7 +226,7 @@ gba.TINT=.8; gba.ZOEK=18
 import kleurset; gba.VASTPAL=dict(rand=kleurset.vaste('stad','plein','sneeuw','rood','oker','blauw','turk','tuin','m_roze','m_oker','cholet'),midden=kleurset.vaste('stad','plein','rood','oker','blauw','turk','tuin','m_roze','m_oker'),bodem=kleurset.vaste('stad','plein','mos','rood','oker','blauw','turk','tuin','m_roze'))
 _leg=veld.Kaart.leg
 def leg(s):
-    leg_(s); import kleurset; og=np.kron(s.onder,np.ones((8,8),bool)); vg=s.g.a.copy(); kleurset.vast(vg,True); s.g.a[og]=vg[og]      # een muur onder een kabel houdt zijn muurkleuren
+    leg_(s); import kleurset; og=np.kron(s.onder,np.ones((8,8),bool)); vg=s.g.a.copy(); kleurset.vast(vg,True); kleurset.pertegel(type('V',(),dict(a=vg,h=s.ph,w=s.pw))(),('a0d070 c08050','c08050>c09068 e8b070>e0b088')) if og.any() else 0; s.g.a[og]=vg[og]      # een muur onder een kabel houdt zijn muurkleuren
     kleurset.vast(s.g.a); gq=s.g.a; gq[(gq[...,:3]==(0xf0,0xd8,0xb0)).all(2)&~og,:3]=(0xf8,0xc8,0xa0); kleurset.vast(s.b.a,True); donkergras(s.b.a); gd=s.g.a; gd[(gd[...,:3]==(0x18,0x38,0x40)).all(2)&~s.nat,:3]=(0x40,0x38,0x58); bewaak(s);
 def donkergras(a):
     """de donkere rand van hoog gras op aarde: dezelfde tint als de aarde eromheen"""

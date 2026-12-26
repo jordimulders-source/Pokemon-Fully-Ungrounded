@@ -6,6 +6,7 @@
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "field_tasks.h"
+#include "fu_dungeons.h"
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
@@ -64,7 +65,8 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_TRUCK]             = DummyPerStepCallback, // Fully Ungrounded: geen truck-intro meer
     [STEP_CB_SECRET_BASE]       = DummyPerStepCallback, // Fully Ungrounded: secret bases eruit
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
-    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback
+    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback,
+    [STEP_CB_FU_DUNGEON]        = FuDungeon_PerStepCallback, // Fully Ungrounded: het spiegelbeeld in de ijsgrot
 };
 
 // The positions of each map space with crackable ice in Icefall Cave.

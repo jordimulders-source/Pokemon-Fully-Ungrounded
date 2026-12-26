@@ -731,6 +731,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Tafelberg/scripts.inc"
 	.include "data/maps/Rivierroute/scripts.inc"
 	.include "data/maps/Verdronkenwoud/scripts.inc"
+	.include "data/maps/Kruinwoud/scripts.inc"
+	.include "data/maps/Kruinen/scripts.inc"
 	.include "data/maps/Diepejungle/scripts.inc"
 	.include "data/maps/Jungleafdaling/scripts.inc"
 	.include "data/maps/Jungleafdaling2/scripts.inc"
@@ -740,6 +742,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Zeeroute/scripts.inc"
 	.include "data/maps/Onderwater/scripts.inc"
 	.include "data/maps/Ruimte/scripts.inc"
+	.include "data/maps/Zoutvlakte_Gym/scripts.inc"
 	.include "data/maps/Zoutvlakte_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/Zoutvlakte_Mart/scripts.inc"
 	.include "data/maps/Sneeuwbergen_PokemonCenter_1F/scripts.inc"
@@ -766,4 +769,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/StartTown_PlayersHouse_2F/scripts.inc"
 @ SIELO-TESTKAARTEN EIND
 	.include "data/maps/TestMap/scripts.inc"
+	.include "data/scripts/fu_dungeons.inc"
 	.include "data/scripts/wild_encounter.inc"

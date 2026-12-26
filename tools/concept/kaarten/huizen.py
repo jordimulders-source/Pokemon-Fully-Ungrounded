@@ -226,7 +226,7 @@ def jaen(M=OKER,L=TURK,stand=0,verd=2):
         for j in range(-5,6):
             for i in range(-5,6):
                 d=math.hypot(i,j)
-                if d<5 and 69<=73+q+i<=78: c.p(73+q+i,cy+j,BLAD[4] if d>4.5 else BLAD[0] if i+j<-3 else BLAD[1] if i+j<2 else BLAD[2])      # twee bolle struikjes
+                if d<4.9: c.p(73+q+i,cy+j,BLAD[4] if d>3.9 else BLAD[0] if i+j<-3 else BLAD[1] if i+j<2 else BLAD[2])      # twee bolle struikjes
         for i,j in ((-2,-2),(1,0),(-1,2)): c.r(73+q+i,cy+j,74+q+i,cy+j,MAGR[1])
     raam(c,17,b-20,L,False,False,8,10); raam(c,55,b-20,L,False,False,8,10)
     deur(c,40,b,L,stand); rotsvoet(c,4,78,b,4,6,(27,52)); drempel(c,40,b)

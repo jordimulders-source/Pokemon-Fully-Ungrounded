@@ -16,9 +16,22 @@
   "connections": null,
   "object_events": [
     {
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 12,
+      "y": 56,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ijsgrot_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 36,
-      "y": 17,
+      "x": 39,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 18,
-      "y": 7,
+      "x": 16,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -43,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 46,
-      "y": 7,
+      "x": 31,
+      "y": 57,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -56,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 31,
-      "y": 27,
+      "x": 60,
+      "y": 41,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -66,47 +79,73 @@
       "trainer_sight_or_berry_tree_id": "ITEM_ETHER",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_IJSGROT_ETHER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ICE_HEAL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_IJSGROT_ICE_HEAL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 50,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_REVIVE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_IJSGROT_REVIVE"
     }
   ],
   "warp_events": [
     {
-      "x": 14,
-      "y": 37,
+      "x": 7,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_BERGROUTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 15,
-      "y": 37,
+      "x": 8,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_BERGROUTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 16,
-      "y": 37,
+      "x": 9,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_BERGROUTE",
       "dest_warp_id": "4"
     },
     {
-      "x": 44,
-      "y": 37,
+      "x": 53,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
       "dest_warp_id": "2"
     },
     {
-      "x": 45,
-      "y": 37,
+      "x": 54,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
       "dest_warp_id": "2"
     },
     {
-      "x": 46,
-      "y": 37,
+      "x": 55,
+      "y": 65,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
       "dest_warp_id": "2"

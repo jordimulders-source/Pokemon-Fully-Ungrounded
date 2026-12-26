@@ -106,6 +106,8 @@ Jordi: "probeer met 4/4, 5/4 en 7/8", "of 7/4 wil je ook toch". `../previews/fu_
 | 3: 7/8 | 0:08 | 0:10 | 0:13 | 0:17 | 0:25 | 0:32 | 0:37 |
 | 4: 7/4 | 0:08 | 0:10 | 0:15 | 0:20 | 0:25 | 0:30 | 0:34 |
 
+Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorbare gebeurtenissen; 0,05 dB of minder verschil met ronde 4), bas 81-83% van de tijd hoorbaar. De climax is niet luider dan het stuk ervoor (-21 dB allebei), alleen drukker en helderder.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

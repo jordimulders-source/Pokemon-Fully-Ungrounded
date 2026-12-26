@@ -113,8 +113,33 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 - **De basis ligt vast: gitaarfiguurtje en drumritme niet meer veranderen.** Open: past het bij dit gevecht, en clip 1 of 2.
 - Nagekeken: clip 2 heeft geen extra partijen; hij verschilt in de drums (vijf tellen), de baslijn en het figuurtje (zes noten: B F# A B D A; clip 1 heeft er een E achter). In 3 valt er elke maat een halve tel weg, dus de puls hapert; in 4 loopt de puls door, maar komen de laatste twee snareslagen dichter op elkaar.
 
-### Clip 1 onder een echt gevecht (26 dec, wacht op Jordi)
+### Clip 1 onder een echt gevecht (26 dec: "ja echt een prima basis")
 `gevecht_r5_clip1.mp4` (71 s, uit de game, `tools/grounded/klunp_gevecht.py`): intro, KLUNP met een Beheeyem (Dimensional Warp) tegen een Singulord. Het eerste keuzemenu komt pas op 0:23, dus het rustige begin valt onder het binnenkomen; de drums gaan los rond de eerste beurt en de klap van 0:35 valt bij het begin van beurt 2. Op 0:47 begint de proefclip opnieuw.
+
+## Het hele nummer
+**Opdracht (Jordi, 26 dec, letterlijk):** "ja en maak er echt een angine de poitrine achtig nummer van, dus de hypnose is de basis, maar niet het hele nummer".
+- **v1** (`../previews/fu_vs_klunp_v1.mp3`, 2:16): gemaakt voor deze opdracht binnenkwam; het figuurtje loopt vrijwel het hele nummer door. Ingehaald door v2.
+- **v2, wacht op Jordi** (`../previews/fu_vs_klunp_v2.mp3`, `fu_klunp.py heel`, 2:05). Basis = clip 1 van ronde 5, begin ongewijzigd:
+
+| Tijd | Wat |
+|---|---|
+| 0:08 | deel 1, hypnose: figuurtje, dan bas en kick |
+| 0:13 | gewone beat |
+| 0:22 | open hihat, tweede gitaar |
+| 0:27 | dubbel zo snel, bekken, derde gitaar |
+| 0:37 | piramide (8-7-6-5) |
+| 0:42 | climax 1 |
+| 0:51 | leeg: alleen het figuurtje |
+| 0:54 | deel 2: de bas zet alleen een nieuwe riff neer |
+| 1:00 | gitaar neemt de riff over, bas gaat eromheen, beat |
+| 1:11 | open hihat, tweede stem |
+| 1:22 | dubbel zo snel |
+| 1:33 | gaten: iedereen samen op losse slagen, het figuurtje komt zacht terug |
+| 1:39 | piramide 2 (8-7-6-5-4) |
+| 1:44 | climax 2: iedereen de riff, met het figuurtje van zeven erdoorheen |
+| 2:04 | landing, daarna terug naar het figuurtje (niet naar de intro) |
+
+Van Angine: werkwijze, geen noten (nieuwe basriff na een leeg stuk, eerst gaten dan de klap, twee tellingen tegelijk; `../ANGINE_STUDIE.md`).
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

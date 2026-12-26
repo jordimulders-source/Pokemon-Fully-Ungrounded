@@ -42,6 +42,7 @@
 // één kaartgroep, dus het kaarttype beslist: buiten (stad, route, zee) = glow, binnen/onder de grond = marker.
 
 #define AREA_SCREEN_WIDTH 32
+#define AREA_GLOW_MAX 11 // Fully Ungrounded: hoe dekkend de gloed op zijn hoogtepunt is (0-16)
 #define AREA_SCREEN_HEIGHT 20
 
 #define GLOW_FULL      0xFFFF
@@ -562,7 +563,9 @@ static void DoAreaGlow(void)
                 sPokedexAreaScreen->areaShadeBldArgHi = (sPokedexAreaScreen->areaShadeBldArgHi + 4) & 0x7f;
 
             x = gSineTable[sPokedexAreaScreen->areaShadeBldArgLo] >> 4;
-            y = gSineTable[sPokedexAreaScreen->areaShadeBldArgHi] >> 4;
+            // Fully Ungrounded: gloed en kaart samen altijd 16 (was tot 22: lichte routes en zand bleekten uit)
+            x = x * AREA_GLOW_MAX / 16;
+            y = 16 - x;
             SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(x, y));
             sPokedexAreaScreen->markerTimer = 0;
             if (sPokedexAreaScreen->glowTimer == 64)

@@ -56,15 +56,8 @@ enum {
 // Window IDs for the fly map
 enum {
     WIN_MAPSEC_NAME,
-    WIN_MAPSEC_NAME_TALL, // For fly destinations with subtitles (just Ever Grande)
+    WIN_MAPSEC_NAME_TALL, // Fully Ungrounded: ongebruikt (was de ondertitel bij Ever Grande)
     WIN_FLY_TO_WHERE,
-};
-
-struct MultiNameFlyDest
-{
-    const u8 *const *name;
-    mapsec_u16_t mapSecId;
-    u16 flag;
 };
 
 static EWRAM_DATA struct RegionMap *sRegionMap = NULL;
@@ -92,7 +85,6 @@ static void InitMapBasedOnPlayerLocation(void);
 static u8 GetMapsecType(mapsec_u16_t mapSecId);
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId);
 static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void);
-static void GetMarineCaveCoords(u16 *x, u16 *y);
 static bool32 IsPlayerInAquaHideout(mapsec_u8_t mapSecId);
 static void GetPositionOfCursorWithinMapSec(void);
 static bool8 RegionMap_IsMapSecIdInNextRow(u16 y);
@@ -109,7 +101,6 @@ static void SetFlyMapCallback(void callback(void));
 static void DrawFlyDestTextWindow(void);
 static void LoadFlyDestIcons(void);
 static void CreateFlyDestIcons(void);
-static void TryCreateRedOutlineFlyDestIcons(void);
 static void SpriteCB_FlyDestIcon(struct Sprite *sprite);
 static void CB_FadeInFlyMap(void);
 static void CB_HandleFlyMapInput(void);
@@ -119,7 +110,7 @@ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
+static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
@@ -137,41 +128,12 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_entries.h"
 
+// Fully Ungrounded: plekken zonder eigen vak op de kaart van Sielo tonen de naam van de plek waar je naar binnen gaat
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
 {
-    {MAPSEC_UNDERWATER_105,             MAPSEC_ROUTE_105},
-    {MAPSEC_UNDERWATER_124,             MAPSEC_ROUTE_124},
-    #ifdef BUGFIX
-    {MAPSEC_UNDERWATER_125,             MAPSEC_ROUTE_125},
-    #else
-    {MAPSEC_UNDERWATER_125,             MAPSEC_ROUTE_129}, // BUG: Map will incorrectly display the name of Route 129 when diving on Route 125 (for Marine Cave only)
-    #endif
-    {MAPSEC_UNDERWATER_126,             MAPSEC_ROUTE_126},
-    {MAPSEC_UNDERWATER_127,             MAPSEC_ROUTE_127},
-    {MAPSEC_UNDERWATER_128,             MAPSEC_ROUTE_128},
-    {MAPSEC_UNDERWATER_129,             MAPSEC_ROUTE_129},
-    {MAPSEC_UNDERWATER_SOOTOPOLIS,      MAPSEC_SOOTOPOLIS_CITY},
-    {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_ROUTE_128},
-    {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},
-    {MAPSEC_AQUA_HIDEOUT_OLD,           MAPSEC_LILYCOVE_CITY},
-    {MAPSEC_MAGMA_HIDEOUT,              MAPSEC_ROUTE_112},
-    {MAPSEC_UNDERWATER_SEALED_CHAMBER,  MAPSEC_ROUTE_134},
-    {MAPSEC_PETALBURG_WOODS,            MAPSEC_ROUTE_104},
-    {MAPSEC_JAGGED_PASS,                MAPSEC_ROUTE_112},
-    {MAPSEC_MT_PYRE,                    MAPSEC_ROUTE_122},
-    {MAPSEC_SKY_PILLAR,                 MAPSEC_ROUTE_131},
-    {MAPSEC_MIRAGE_TOWER,               MAPSEC_ROUTE_111},
-    {MAPSEC_TRAINER_HILL,               MAPSEC_ROUTE_111},
-    {MAPSEC_ZWAMMENRIJK,               MAPSEC_ROUTE_115}, // Project Grounded
-    {MAPSEC_JUNGLE_AFDALING,              MAPSEC_ROUTE_136}, // Project Grounded
-    {MAPSEC_ZEEROUTE,               MAPSEC_ROUTE_136}, // Project Grounded: Calyrex-quest
-    {MAPSEC_DIEPE_JUNGLE,              MAPSEC_ROUTE_105}, // Project Grounded: Keldeo-eiland, "ergens op zee"
-    {MAPSEC_RUIMTE,                 MAPSEC_MOSSDEEP_CITY}, // Project Grounded: boven Mossdeep, ongeveer
-    {MAPSEC_DESERT_UNDERPASS,           MAPSEC_ROUTE_114},
-    {MAPSEC_ALTERING_CAVE,              MAPSEC_ROUTE_103},
-    {MAPSEC_ARTISAN_CAVE,               MAPSEC_ROUTE_103},
-    {MAPSEC_ABANDONED_SHIP,             MAPSEC_ROUTE_108},
-    {MAPSEC_NONE,                       MAPSEC_NONE}
+    {MAPSEC_ZWAMMENRIJK, MAPSEC_JUNGLE_AFDALING},
+    {MAPSEC_RUIMTE,      MAPSEC_WOLKEN},
+    {MAPSEC_NONE,        MAPSEC_NONE}
 };
 
 static const mapsec_u16_t sMarineCaveMapSecIds[] =
@@ -199,20 +161,6 @@ static const mapsec_u16_t sTerraOrMarineCaveMapSecIds[ABNORMAL_WEATHER_LOCATIONS
     [ABNORMAL_WEATHER_ROUTE_127_SOUTH - 1] = MAPSEC_ROUTE_127,
     [ABNORMAL_WEATHER_ROUTE_129_WEST  - 1] = MAPSEC_ROUTE_129,
     [ABNORMAL_WEATHER_ROUTE_129_EAST  - 1] = MAPSEC_ROUTE_129
-};
-
-#define MARINE_CAVE_COORD(location) (ABNORMAL_WEATHER_##location - MARINE_CAVE_LOCATIONS_START)
-
-static const struct UCoords16 sMarineCaveLocationCoords[MARINE_CAVE_LOCATIONS] =
-{
-    [MARINE_CAVE_COORD(ROUTE_105_NORTH)] = {0, 10},
-    [MARINE_CAVE_COORD(ROUTE_105_SOUTH)] = {0, 12},
-    [MARINE_CAVE_COORD(ROUTE_125_WEST)]  = {24, 3},
-    [MARINE_CAVE_COORD(ROUTE_125_EAST)]  = {25, 4},
-    [MARINE_CAVE_COORD(ROUTE_127_NORTH)] = {25, 6},
-    [MARINE_CAVE_COORD(ROUTE_127_SOUTH)] = {25, 7},
-    [MARINE_CAVE_COORD(ROUTE_129_WEST)]  = {24, 10},
-    [MARINE_CAVE_COORD(ROUTE_129_EAST)]  = {24, 10}
 };
 
 static const mapsec_u8_t sMapSecAquaHideoutOld[] =
@@ -297,7 +245,7 @@ static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
 
 static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/region_map.pal", ".gbapal");
-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 232 -Wnum_tiles");
+static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol");
 static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map.bin", ".smolTM");
 
 static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
@@ -382,11 +330,20 @@ const struct RegionMapInfo gRegionMapInfos[] =
     },
 };
 
-// Fully Ungrounded: per mapsec de kaart en heal location waar Fly heen gaat. Alleen de plaatshouder-startstad;
-// nieuwe steden hier toevoegen (met hun HEAL_LOCATION_*) zodra ze bestaan.
+// Fully Ungrounded: per mapsec de kaart en heal location waar Fly heen gaat. Een nieuwe stad ook in sFlyLocations zetten.
 static const u8 sMapHealLocations[][3] =
 {
     [MAPSEC_START_TOWN] = {MAP_GROUP(MAP_START_TOWN), MAP_NUM(MAP_START_TOWN), HEAL_LOCATION_START_TOWN},
+    [MAPSEC_ZOUTVLAKTE] = {MAP_GROUP(MAP_ZOUTVLAKTE), MAP_NUM(MAP_ZOUTVLAKTE), HEAL_LOCATION_ZOUTVLAKTE},
+    [MAPSEC_SNEEUWBERGEN] = {MAP_GROUP(MAP_SNEEUWBERGEN), MAP_NUM(MAP_SNEEUWBERGEN), HEAL_LOCATION_SNEEUWBERGEN},
+    [MAPSEC_WOESTIJNDORP] = {MAP_GROUP(MAP_WOESTIJNDORP), MAP_NUM(MAP_WOESTIJNDORP), HEAL_LOCATION_WOESTIJNDORP},
+    [MAPSEC_RUINESTAD] = {MAP_GROUP(MAP_RUINESTAD), MAP_NUM(MAP_RUINESTAD), HEAL_LOCATION_RUINESTAD},
+    [MAPSEC_LEAGUE] = {MAP_GROUP(MAP_LEAGUE), MAP_NUM(MAP_LEAGUE), HEAL_LOCATION_LEAGUE},
+    [MAPSEC_HAVENSTAD] = {MAP_GROUP(MAP_HAVENSTAD), MAP_NUM(MAP_HAVENSTAD), HEAL_LOCATION_HAVENSTAD},
+    [MAPSEC_STRANDSTAD] = {MAP_GROUP(MAP_STRANDSTAD), MAP_NUM(MAP_STRANDSTAD), HEAL_LOCATION_STRANDSTAD},
+    [MAPSEC_HAVEN] = {MAP_GROUP(MAP_HAVEN), MAP_NUM(MAP_HAVEN), HEAL_LOCATION_HAVEN},
+    [MAPSEC_SMELTKROES] = {MAP_GROUP(MAP_SMELTKROES), MAP_NUM(MAP_SMELTKROES), HEAL_LOCATION_SMELTKROES},
+    [MAPSEC_DIEPE_JUNGLE] = {MAP_GROUP(MAP_DIEPEJUNGLE), MAP_NUM(MAP_DIEPEJUNGLE), HEAL_LOCATION_DIEPEJUNGLE},
     [MAPSEC_ROUTE_1] = {MAP_GROUP(MAP_ROUTE1), MAP_NUM(MAP_ROUTE1), HEAL_LOCATION_NONE},
     [MAPSEC_ROUTE_2] = {MAP_GROUP(MAP_ROUTE2), MAP_NUM(MAP_ROUTE2), HEAL_LOCATION_NONE},
     [MAPSEC_ROUTE_3] = {MAP_GROUP(MAP_ROUTE3), MAP_NUM(MAP_ROUTE3), HEAL_LOCATION_NONE},
@@ -473,21 +430,6 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_EMBER_SPA] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
 };
 
-static const u8 *const sEverGrandeCityNames[] =
-{
-    gText_PokemonLeague,
-    gText_PokemonCenter
-};
-
-static const struct MultiNameFlyDest sMultiNameFlyDestinations[] =
-{
-    {
-        .name = sEverGrandeCityNames,
-        .mapSecId = MAPSEC_EVER_GRANDE_CITY,
-        .flag = FLAG_LANDMARK_POKEMON_LEAGUE
-    }
-};
-
 static const struct BgTemplate sFlyMapBgTemplates[] =
 {
     {
@@ -552,18 +494,6 @@ static const struct SpritePalette sFlyTargetIconsSpritePalette =
 {
     .data = sFlyTargetIcons_Pal,
     .tag = TAG_FLY_ICON
-};
-
-static const mapsec_u16_t sRedOutlineFlyDestinations[][2] =
-{
-    {
-        FLAG_LANDMARK_BATTLE_FRONTIER,
-        MAPSEC_BATTLE_FRONTIER
-    },
-    {
-        -1,
-        MAPSEC_NONE
-    }
 };
 
 static const struct OamData sFlyDestIcon_OamData =
@@ -1157,7 +1087,6 @@ static void InitMapBasedOnPlayerLocation(void)
     u16 x;
     u16 y;
     u16 dimensionScale;
-    u16 xOnMap;
     struct WarpData *warp;
 
     switch (GetMapTypeByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
@@ -1234,8 +1163,6 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     }
 
-    xOnMap = x;
-
     dimensionScale = mapWidth / gRegionMapEntries[sRegionMap->mapSecId].width;
     if (dimensionScale == 0)
     {
@@ -1258,74 +1185,208 @@ static void InitMapBasedOnPlayerLocation(void)
         y = gRegionMapEntries[sRegionMap->mapSecId].height - 1;
     }
 
-    switch (sRegionMap->mapSecId)
-    {
-    case MAPSEC_ROUTE_114:
-        if (y != 0)
-            x = 0;
-        break;
-    case MAPSEC_ROUTE_126:
-    case MAPSEC_UNDERWATER_126:
-        x = 0;
-        if (gSaveBlock1Ptr->pos.x > 32)
-            x++;
-        if (gSaveBlock1Ptr->pos.x > 51)
-            x++;
-
-        y = 0;
-        if (gSaveBlock1Ptr->pos.y > 37)
-            y++;
-        if (gSaveBlock1Ptr->pos.y > 56)
-            y++;
-        break;
-    case MAPSEC_ROUTE_121:
-        x = 0;
-        if (xOnMap > 14)
-            x++;
-        if (xOnMap > 28)
-            x++;
-        if (xOnMap > 54)
-            x++;
-        break;
-    case MAPSEC_UNDERWATER_MARINE_CAVE:
-        GetMarineCaveCoords(&sRegionMap->cursorPosX, &sRegionMap->cursorPosY);
-        return;
-    }
     sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
+struct FlyLocation
+{
+    enum RegionMapType regionMapType;
+    u16 flag;
+    u16 mapsec;
+};
+
+static const struct FlyLocation sFlyLocations[] =
+{
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_START_TOWN,
+        .flag = FLAG_VISITED_START_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_ZOUTVLAKTE,
+        .flag = FLAG_VISITED_ZOUTVLAKTE,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_SNEEUWBERGEN,
+        .flag = FLAG_VISITED_SNEEUWBERGEN,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_WOESTIJNDORP,
+        .flag = FLAG_VISITED_WOESTIJNDORP,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_RUINESTAD,
+        .flag = FLAG_VISITED_RUINESTAD,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_LEAGUE,
+        .flag = FLAG_VISITED_LEAGUE,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_HAVENSTAD,
+        .flag = FLAG_VISITED_HAVENSTAD,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_STRANDSTAD,
+        .flag = FLAG_VISITED_STRANDSTAD,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_HAVEN,
+        .flag = FLAG_VISITED_HAVEN,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_SMELTKROES,
+        .flag = FLAG_VISITED_SMELTKROES,
+    },
+    {
+        .regionMapType = REGION_MAP_HOENN,
+        .mapsec = MAPSEC_DIEPE_JUNGLE,
+        .flag = FLAG_VISITED_DIEPE_JUNGLE,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_PALLET_TOWN,
+        .flag = FLAG_WORLD_MAP_PALLET_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_VIRIDIAN_CITY,
+        .flag = FLAG_WORLD_MAP_VIRIDIAN_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_PEWTER_CITY,
+        .flag = FLAG_WORLD_MAP_PEWTER_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_CERULEAN_CITY,
+        .flag = FLAG_WORLD_MAP_CERULEAN_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_LAVENDER_TOWN,
+        .flag = FLAG_WORLD_MAP_LAVENDER_TOWN,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_VERMILION_CITY,
+        .flag = FLAG_WORLD_MAP_VERMILION_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_CELADON_CITY,
+        .flag = FLAG_WORLD_MAP_CELADON_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_FUCHSIA_CITY,
+        .flag = FLAG_WORLD_MAP_FUCHSIA_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_CINNABAR_ISLAND,
+        .flag = FLAG_WORLD_MAP_CINNABAR_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_INDIGO_PLATEAU,
+        .flag = FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_SAFFRON_CITY,
+        .flag = FLAG_WORLD_MAP_SAFFRON_CITY,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII123,
+        .mapsec = MAPSEC_ONE_ISLAND,
+        .flag = FLAG_WORLD_MAP_ONE_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII123,
+        .mapsec = MAPSEC_TWO_ISLAND,
+        .flag = FLAG_WORLD_MAP_TWO_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII123,
+        .mapsec = MAPSEC_THREE_ISLAND,
+        .flag = FLAG_WORLD_MAP_THREE_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII45,
+        .mapsec = MAPSEC_FOUR_ISLAND,
+        .flag = FLAG_WORLD_MAP_FOUR_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII45,
+        .mapsec = MAPSEC_FIVE_ISLAND,
+        .flag = FLAG_WORLD_MAP_FIVE_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII67,
+        .mapsec = MAPSEC_SEVEN_ISLAND,
+        .flag = FLAG_WORLD_MAP_SEVEN_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII67,
+        .mapsec = MAPSEC_SIX_ISLAND,
+        .flag = FLAG_WORLD_MAP_SIX_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_ROUTE_4_POKECENTER,
+        .flag = FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F,
+    },
+    {
+        .regionMapType = REGION_MAP_KANTO,
+        .mapsec = MAPSEC_ROUTE_10_POKECENTER,
+        .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
+    },
+};
+
+static const struct FlyLocation *GetSieloCity(mapsec_u16_t mapSecId)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].regionMapType == REGION_MAP_HOENN && sFlyLocations[i].mapsec == mapSecId)
+            return &sFlyLocations[i];
+    }
+    return NULL;
+}
+
+// Fully Ungrounded: een stad telt als bezocht (en is met Fly te bereiken) zodra je er een kaart van binnenkomt (overworld.c)
+void SetCityVisitedFlag(mapsec_u16_t mapSecId)
+{
+    const struct FlyLocation *city = GetSieloCity(mapSecId);
+
+    if (city != NULL)
+        FlagSet(city->flag);
+}
+
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
+    const struct FlyLocation *city = GetSieloCity(mapSecId);
+
+    if (city != NULL)
+        return FlagGet(city->flag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+
     switch (mapSecId)
     {
     case MAPSEC_NONE:
         return MAPSECTYPE_NONE;
-    case MAPSEC_START_TOWN: // Fully Ungrounded: plaatshouder, altijd te bereiken
-        return MAPSECTYPE_CITY_CANFLY;
-    // Fully Ungrounded: de Hoenn-steden blijven als plaatshouder op de kaart staan, maar zijn geen bestemming meer
-    case MAPSEC_LITTLEROOT_TOWN:
-    case MAPSEC_OLDALE_TOWN:
-    case MAPSEC_DEWFORD_TOWN:
-    case MAPSEC_LAVARIDGE_TOWN:
-    case MAPSEC_FALLARBOR_TOWN:
-    case MAPSEC_VERDANTURF_TOWN:
-    case MAPSEC_PACIFIDLOG_TOWN:
-    case MAPSEC_PETALBURG_CITY:
-    case MAPSEC_SLATEPORT_CITY:
-    case MAPSEC_MAUVILLE_CITY:
-    case MAPSEC_RUSTBORO_CITY:
-    case MAPSEC_FORTREE_CITY:
-    case MAPSEC_LILYCOVE_CITY:
-    case MAPSEC_MOSSDEEP_CITY:
-    case MAPSEC_SOOTOPOLIS_CITY:
-    case MAPSEC_EVER_GRANDE_CITY:
-    case MAPSEC_ASHFROST_TOWN:
-        return MAPSECTYPE_CITY_CANTFLY;
-    case MAPSEC_BATTLE_FRONTIER:
-        return FlagGet(FLAG_LANDMARK_BATTLE_FRONTIER) ? MAPSECTYPE_BATTLE_FRONTIER : MAPSECTYPE_NONE;
-    case MAPSEC_SOUTHERN_ISLAND:
-        return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? MAPSECTYPE_ROUTE : MAPSECTYPE_NONE;
     case MAPSEC_PALLET_TOWN:
         return FlagGet(FLAG_WORLD_MAP_PALLET_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_VIRIDIAN_CITY:
@@ -1407,21 +1468,6 @@ static mapsec_u16_t GetTerraOrMarineCaveMapSecId(void)
         idx = 0;
 
     return sTerraOrMarineCaveMapSecIds[idx];
-}
-
-static void GetMarineCaveCoords(u16 *x, u16 *y)
-{
-    u16 idx;
-
-    idx = VarGet(VAR_ABNORMAL_WEATHER_LOCATION);
-    if (idx < MARINE_CAVE_LOCATIONS_START || idx > ABNORMAL_WEATHER_LOCATIONS)
-    {
-        idx = MARINE_CAVE_LOCATIONS_START;
-    }
-    idx -= MARINE_CAVE_LOCATIONS_START;
-
-    *x = sMarineCaveLocationCoords[idx].x + MAPCURSOR_X_MIN;
-    *y = sMarineCaveLocationCoords[idx].y + MAPCURSOR_Y_MIN;
 }
 
 // Probably meant to be an "IsPlayerInIndoorDungeon" function, but in practice it only has the one mapsec
@@ -1841,6 +1887,7 @@ void CB2_OpenFlyMap(void)
         break;
     case 3:
         LoadUserWindowBorderGfx(0, 0x65, BG_PLTT_ID(13));
+        Menu_LoadStdPalAt(BG_PLTT_ID(15)); // Fully Ungrounded: het nieuwe teamscherm laat hier zijn eigen tekstkleuren achter
         ClearScheduledBgCopiesToVram();
         gMain.state++;
         break;
@@ -1915,48 +1962,21 @@ static void SetFlyMapCallback(void callback(void))
 
 static void DrawFlyDestTextWindow(void)
 {
-    u16 i;
-    bool32 namePrinted;
-    const u8 *name;
-
     if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
     {
-        namePrinted = FALSE;
-        for (i = 0; i < ARRAY_COUNT(sMultiNameFlyDestinations); i++)
+        if (sDrawFlyDestTextWindow == TRUE)
         {
-            if (sFlyMap->regionMap.mapSecId == sMultiNameFlyDestinations[i].mapSecId)
-            {
-                if (FlagGet(sMultiNameFlyDestinations[i].flag))
-                {
-                    StringLength(sMultiNameFlyDestinations[i].name[sFlyMap->regionMap.posWithinMapSec]);
-                    namePrinted = TRUE;
-                    ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME, FALSE);
-                    DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME_TALL, FALSE, 101, 13);
-                    AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
-                    name = sMultiNameFlyDestinations[i].name[sFlyMap->regionMap.posWithinMapSec];
-                    AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, name, GetStringRightAlignXOffset(FONT_NORMAL, name, 96), 17, 0, NULL);
-                    ScheduleBgCopyTilemapToVram(0);
-                    sDrawFlyDestTextWindow = TRUE;
-                }
-                break;
-            }
+            ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME_TALL, FALSE);
+            DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 101, 13);
         }
-        if (!namePrinted)
+        else
         {
-            if (sDrawFlyDestTextWindow == TRUE)
-            {
-                ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME_TALL, FALSE);
-                DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 101, 13);
-            }
-            else
-            {
-                // Window is already drawn, just empty it
-                FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-            }
-            AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
-            ScheduleBgCopyTilemapToVram(0);
-            sDrawFlyDestTextWindow = FALSE;
+            // Window is already drawn, just empty it
+            FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
         }
+        AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
+        ScheduleBgCopyTilemapToVram(0);
+        sDrawFlyDestTextWindow = FALSE;
     }
     else
     {
@@ -1985,199 +2005,8 @@ static void LoadFlyDestIcons(void)
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&sFlyTargetIconsSpritePalette);
     CreateFlyDestIcons();
-    TryCreateRedOutlineFlyDestIcons();
 }
 
-struct FlyLocation
-{
-    enum RegionMapType regionMapType;
-    u16 flag;
-    u16 mapsec;
-};
-
-static const struct FlyLocation sFlyLocations[] =
-{
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LITTLEROOT_TOWN,
-        .flag = FLAG_VISITED_LITTLEROOT_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_OLDALE_TOWN,
-        .flag = FLAG_VISITED_OLDALE_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_DEWFORD_TOWN,
-        .flag = FLAG_VISITED_DEWFORD_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LAVARIDGE_TOWN,
-        .flag = FLAG_VISITED_LAVARIDGE_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_FALLARBOR_TOWN,
-        .flag = FLAG_VISITED_FALLARBOR_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_VERDANTURF_TOWN,
-        .flag = FLAG_VISITED_VERDANTURF_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_PACIFIDLOG_TOWN,
-        .flag = FLAG_VISITED_PACIFIDLOG_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_PETALBURG_CITY,
-        .flag = FLAG_VISITED_PETALBURG_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_SLATEPORT_CITY,
-        .flag = FLAG_VISITED_SLATEPORT_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_MAUVILLE_CITY,
-        .flag = FLAG_VISITED_MAUVILLE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_RUSTBORO_CITY,
-        .flag = FLAG_VISITED_RUSTBORO_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_FORTREE_CITY,
-        .flag = FLAG_VISITED_FORTREE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LILYCOVE_CITY,
-        .flag = FLAG_VISITED_LILYCOVE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_MOSSDEEP_CITY,
-        .flag = FLAG_VISITED_MOSSDEEP_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_SOOTOPOLIS_CITY,
-        .flag = FLAG_VISITED_SOOTOPOLIS_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_EVER_GRANDE_CITY,
-        .flag = FLAG_VISITED_EVER_GRANDE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_PALLET_TOWN,
-        .flag = FLAG_WORLD_MAP_PALLET_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_VIRIDIAN_CITY,
-        .flag = FLAG_WORLD_MAP_VIRIDIAN_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_PEWTER_CITY,
-        .flag = FLAG_WORLD_MAP_PEWTER_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_CERULEAN_CITY,
-        .flag = FLAG_WORLD_MAP_CERULEAN_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_LAVENDER_TOWN,
-        .flag = FLAG_WORLD_MAP_LAVENDER_TOWN,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_VERMILION_CITY,
-        .flag = FLAG_WORLD_MAP_VERMILION_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_CELADON_CITY,
-        .flag = FLAG_WORLD_MAP_CELADON_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_FUCHSIA_CITY,
-        .flag = FLAG_WORLD_MAP_FUCHSIA_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_CINNABAR_ISLAND,
-        .flag = FLAG_WORLD_MAP_CINNABAR_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_INDIGO_PLATEAU,
-        .flag = FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_SAFFRON_CITY,
-        .flag = FLAG_WORLD_MAP_SAFFRON_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII123,
-        .mapsec = MAPSEC_ONE_ISLAND,
-        .flag = FLAG_WORLD_MAP_ONE_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII123,
-        .mapsec = MAPSEC_TWO_ISLAND,
-        .flag = FLAG_WORLD_MAP_TWO_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII123,
-        .mapsec = MAPSEC_THREE_ISLAND,
-        .flag = FLAG_WORLD_MAP_THREE_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII45,
-        .mapsec = MAPSEC_FOUR_ISLAND,
-        .flag = FLAG_WORLD_MAP_FOUR_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII45,
-        .mapsec = MAPSEC_FIVE_ISLAND,
-        .flag = FLAG_WORLD_MAP_FIVE_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII67,
-        .mapsec = MAPSEC_SEVEN_ISLAND,
-        .flag = FLAG_WORLD_MAP_SEVEN_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_SEVII67,
-        .mapsec = MAPSEC_SIX_ISLAND,
-        .flag = FLAG_WORLD_MAP_SIX_ISLAND,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_ROUTE_4_POKECENTER,
-        .flag = FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F,
-    },
-    {
-        .regionMapType = REGION_MAP_KANTO,
-        .mapsec = MAPSEC_ROUTE_10_POKECENTER,
-        .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
-    },
-};
 
 
 // Sprite data for SpriteCB_FlyDestIcon
@@ -2226,54 +2055,6 @@ static void CreateFlyDestIcons(void)
         }
     }
 
-    // Project Grounded: Ashfrost Town (heeft geen FLAG_VISITED_* in de vaste reeks)
-    GetMapSecDimensions(MAPSEC_ASHFROST_TOWN, &x, &y, &width, &height);
-    x = (x + MAPCURSOR_X_MIN) * 8 + 4;
-    y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
-    spriteId = CreateSprite(&sFlyDestIconSpriteTemplate, x, y, 10);
-    if (spriteId != MAX_SPRITES)
-    {
-        gSprites[spriteId].oam.shape = SPRITE_SHAPE(8x8);
-        shape = SPRITE_SHAPE(8x8);
-        if (FlagGet(FLAG_VISITED_ASHFROST_TOWN))
-            gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
-        else
-            shape += 3;
-        StartSpriteAnim(&gSprites[spriteId], shape);
-        gSprites[spriteId].sIconMapSec = MAPSEC_ASHFROST_TOWN;
-    }
-}
-
-// Draw a red outline box on the mapsec if its corresponding flag has been set
-// Only used for Battle Frontier, but set up to handle more
-static void TryCreateRedOutlineFlyDestIcons(void)
-{
-    u16 i;
-    u16 x;
-    u16 y;
-    u16 width;
-    u16 height;
-    mapsec_u16_t mapSecId;
-    u8 spriteId;
-
-    for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; i++)
-    {
-        if (FlagGet(sRedOutlineFlyDestinations[i][0]))
-        {
-            mapSecId = sRedOutlineFlyDestinations[i][1];
-            GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
-            x = (x + MAPCURSOR_X_MIN) * 8;
-            y = (y + MAPCURSOR_Y_MIN) * 8;
-            spriteId = CreateSpriteUnchecked(&sFlyDestIconSpriteTemplate, x, y, 10);
-            if (spriteId != MAX_SPRITES)
-            {
-                gSprites[spriteId].oam.size = SPRITE_SIZE(16x16);
-                gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
-                StartSpriteAnim(&gSprites[spriteId], FLYDESTICON_RED_OUTLINE);
-                gSprites[spriteId].sIconMapSec = mapSecId;
-            }
-        }
-    }
 }
 
 // Flickers fly destination icon color (by hiding the fly icon sprite) if the cursor is currently on it

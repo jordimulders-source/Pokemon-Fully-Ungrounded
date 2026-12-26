@@ -1377,6 +1377,19 @@
 #define FLAG_VISITED_MOSSDEEP_CITY                  (SYSTEM_FLAGS + 0x1C)
 #define FLAG_VISITED_SOOTOPOLIS_CITY                (SYSTEM_FLAGS + 0x1D)
 #define FLAG_VISITED_EVER_GRANDE_CITY               (SYSTEM_FLAGS + 0x1E)
+// Fully Ungrounded: de steden van Sielo gebruiken de Hoenn-nummers (zo verschuift er niets in saves); LAVARIDGE en FORTREE
+// telt vs_seeker.c mee. Ze gaan vanzelf aan bij binnenkomst (SetCityVisitedFlag).
+#define FLAG_VISITED_START_TOWN                  FLAG_VISITED_LITTLEROOT_TOWN
+#define FLAG_VISITED_ZOUTVLAKTE                  FLAG_VISITED_OLDALE_TOWN
+#define FLAG_VISITED_SNEEUWBERGEN                FLAG_VISITED_DEWFORD_TOWN
+#define FLAG_VISITED_WOESTIJNDORP                FLAG_VISITED_FALLARBOR_TOWN
+#define FLAG_VISITED_RUINESTAD                   FLAG_VISITED_VERDANTURF_TOWN
+#define FLAG_VISITED_LEAGUE                      FLAG_VISITED_PACIFIDLOG_TOWN
+#define FLAG_VISITED_HAVENSTAD                   FLAG_VISITED_PETALBURG_CITY
+#define FLAG_VISITED_STRANDSTAD                  FLAG_VISITED_SLATEPORT_CITY
+#define FLAG_VISITED_HAVEN                       FLAG_VISITED_MAUVILLE_CITY
+#define FLAG_VISITED_SMELTKROES                  FLAG_VISITED_RUSTBORO_CITY
+#define FLAG_VISITED_DIEPE_JUNGLE                FLAG_VISITED_LILYCOVE_CITY
 
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)

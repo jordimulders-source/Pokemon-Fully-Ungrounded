@@ -140,7 +140,7 @@ def bouw():
     ys=[ty[0]]+[ty[i] for i in range(1,len(ty)) if ty[i]!=ty[i-1]+1]
     for y in ys: k.stairs(22,y,2,IN)
     # gebouwen
-    k.zetob(drakengym(),17,9,'gebouw',(11,5),dx=-8,deur=22)
+    import gyms; k.zetob(gyms.gym('g_draak'),17,9,'gebouw',(11,5),dx=-8,deur=22)
     k.zetob(hoogland(),5,40,'gebouw',(6,4),dx=-4 if 0 else 0,deur=7); k.zetob(steenhuis(BLW,mart=True),35,40,'gebouw',(5,3),deur=37)
     for x,y,L in ((2,23,TURK),(39,23,ROOD),(2,35,OKER),(39,35,TURK),(3,9,ROOD),(38,9,BLW),(12,47,ROOD),(30,47,OKER),(1,47,BLW)):
         k.zetob(steenhuis(L),x,y,'gebouw',(5,3),dx=-4 if 0 else 0,deur=x+2)

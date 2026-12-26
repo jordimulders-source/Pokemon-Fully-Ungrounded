@@ -15,7 +15,7 @@ def bouw():
     for x,y in ((13,28),(35,28),(41,13)): trapop(k,x,y,BROTS)
     # gletsjertong met grot
     y=next(q for q in range(2,20) if k.dicht[q,6]); k.zetob(grotmond(IJS),4,y+1,None,(3,2)); k.dicht[y+1,5]=False; GR=(5,y+1)
-    k.zetob(ijsgym(),21,20,'gebouw',(8,5),deur=25); k.zetob(afwerk(sneeuw()),16,41,'gebouw',(7,4),dy=0,deur=19) if 0 else k.zetob(afwerk(sneeuw()),5,41,'gebouw',(7,4),deur=8)
+    import gyms; k.zetob(gyms.gym('g_ijs'),21,20,'gebouw',(8,5),deur=25); k.zetob(afwerk(sneeuw()),16,41,'gebouw',(7,4),dy=0,deur=19) if 0 else k.zetob(afwerk(sneeuw()),5,41,'gebouw',(7,4),deur=8)
     k.zetob(chalet(BLW,True),36,40,'gebouw',(5,3),deur=38)
     for L,x,y in ((TURK,1,52),(OKER,17,51),(ROOD,29,51),(BLW,44,50) if 0 else (TURK,40,50),(ROOD,38,22) if 0 else (OKER,45,20),(BLW,7,22),(ROOD,45,36)): k.zetob(chalet(L),x,y,'gebouw',(5,3),deur=x+2)
     BM=[den(1),den(1)]; d=den(1)

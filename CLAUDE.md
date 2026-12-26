@@ -77,7 +77,8 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 | **Overworldsprites bouwen (verplicht volgen)** | **`docs/lessen/OVERWORLD_WERKWIJZE.md`** (Gemini-route) |
 | C-code: gevechten, UI, eigen schermen, scripts | `docs/lessen/CODE.md` |
 | Transities, klasse-intro's, films | `docs/lessen/INTROS.md` |
-| Muziek en samples | `docs/lessen/MUZIEK.md` (+ `tools/grounded/MUZIEK.md`); **bovenaan de terugkerende fout: nooit 1 geluid de hele melodie laten bepalen (Jordi, 18 dec); instructie die werkte: `docs/lessen/MUZIEK_MELODIE.md` (verplicht, ook meegeven aan muziekagents)** |
+| **Een nummer maken (ALTIJD EERST)** | **`docs/lessen/MUZIEK_KERN.md`** (één pagina: volgorde, wat werkt, wat Jordi's woorden betekenen, controles; ook meegeven aan muziekagents) |
+| Muziek en samples (naslag) | `docs/lessen/MUZIEK.md` (+ `tools/grounded/MUZIEK.md`); **bovenaan de terugkerende fout: nooit 1 geluid de hele melodie laten bepalen (Jordi, 18 dec); instructie die werkte: `docs/lessen/MUZIEK_MELODIE.md` (verplicht, ook meegeven aan muziekagents)** |
 | Cries van eigen soorten | `docs/lessen/CRIES.md` (goedgekeurde aanpak: synth-motiefje, geen stem, niet knippen uit bestaande cries) |
 | Emulatortests, saves | `docs/lessen/TESTEN.md` |
 | Agents, git, merges | `docs/lessen/AGENTS.md` |

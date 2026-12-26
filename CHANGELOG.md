@@ -9556,7 +9556,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
 - Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
 
-### [v.0.0.2161] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
+### [v.0.0.2161] - Muziekdocumentatie samengevat
+- Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.
+
+### [v.0.0.2162] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
 - **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
 - Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.
 - **`WERELDPLAN.md`** (voorstel): van 13 naar 27 lussen, van 12 naar 6 doodlopende plekken, jungle van 4 naar 12 plekken, Cactuswoestijn vervalt; per plek de vondst en de beloning. Schets `regiokaart6_namen.png`.

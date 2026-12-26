@@ -3211,5 +3211,12 @@
 #define FLAG_ZANDLOPER_STOP5                           FLAG_GROUNDED(1835)
 #define FLAG_ZANDLOPER_STOP6                           FLAG_GROUNDED(1834)
 #define FLAG_ZANDLOPER_KLAAR                           FLAG_GROUNDED(1833)
+#define FLAG_DAKRAAM_ZAAL1_LUIK2                       FLAG_GROUNDED(1832)
+#define FLAG_DAKRAAM_ZAAL2_LUIK2                       FLAG_GROUNDED(1831)
+#define FLAG_DAKRAAM_ZAAL2_LUIK3                       FLAG_GROUNDED(1830)
+#define FLAG_DAKRAAM_ZAAL3_LUIK2                       FLAG_GROUNDED(1829)
+#define FLAG_DAKRAAM_ZAAL3_LUIK3                       FLAG_GROUNDED(1828)
+#define FLAG_DAKRAAM_ZAAL3_LUIK4                       FLAG_GROUNDED(1827)
+#define FLAG_DAKRAAM_KLAAR                             FLAG_GROUNDED(1826)
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_CONSTANTS_FLAGS_H

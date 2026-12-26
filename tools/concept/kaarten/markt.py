@@ -122,8 +122,37 @@ def waar(c,x0,x1,y,s):
         for i,x in enumerate(range(x0,x1-6,8)):
             R=[BLW,TURK,OKER,ROOD][i%4]
             for j in range(13): Q=R if j%6<4 else GEELR; c.r(x,y+j,x+6,y+j,Q[1]); c.p(x,y+j,Q[0]); c.p(x+6,y+j,Q[2]) 
-def stal(K=ROOD,s='fruit',W=48,vorm='luifel'):
-    """marktkraam met zeil, stokken, toonbank en kratten; elk soort waar anders"""
+def tent(o,s,W,K,vorm,hoog):
+    """zeil met volume (Jordi: 'te 2d'): nok, licht achtervlak en linkervlak, donker rechtervlak, voorvlak en een hangende geschulpte rand met schaduw"""
+    c=C(W,56+hoog); c.a[hoog:]=o.a; T=4; R=T+hoog+17; A=T+11; ins=11; m=W/2      # R = voorrand, A = hoogte van de achterhoeken
+    wit=[KALK[0],KALK[0],KALK[1],KALK[2],KALK[2]]; kl=[K[0],K[0],K[1],K[2],K[2]]      # drie tinten per kleur: meer past niet in het palet van de kaart
+    def verf(x,y,streep,t): c.p(x,y,(kl if streep or vorm=='zeil' else wit)[max(0,min(4,t))])
+    for y in range(T,R+1):
+        for x in range(W):
+            u=x+.5-m
+            if vorm=='punt':
+                rand=m*min(1,(y-T+1.5)/(A-T)); f=m*(y-T+1)/(R-T+1)
+                if abs(u)>rand: continue
+                if abs(u)<=f: verf(x,y,int((u/f+1)*2.5)%2==0,2+(y>R-4))          # voorvlak: banen lopen naar de punt
+                else: verf(x,y,(y-T)*2//(R-T)%2==(1 if u<0 else 1),1 if u<0 else 4)
+                if abs(abs(u)-f)<.8: c.p(x,y,K[0] if u<0 else HOUT[4])
+            else:
+                nok=T+9; hip=ins*(y-T+1)/(nok-T) if y<nok else ins*(R-y)/(R-nok); e=max(0,3-(y-T))
+                if not e<=x<W-e: continue
+                st=(x//8)%2==0
+                if x<hip-1: verf(x,y,(y//6)%2==0,1)
+                elif x>W-hip: verf(x,y,(y//6)%2==0,4)
+                else: verf(x,y,st,0 if y<nok-1 else 2 if y<R-4 else 3)
+                if y in(nok-1,nok) and ins-2<=x<W-ins+2: c.p(x,y,KALK[0] if y==nok-1 else K[2])
+                elif abs(x-hip+.5)<.8: c.p(x,y,KALK[0])
+                elif abs(x-(W-hip)-.5)<.8: c.p(x,y,HOUT[4])
+    for x in range(W):                                          # hangende rand
+        n=(5,6,7,7,7,7,6,5)[x%8]; c.p(x,R,HOUT[4])
+        for j in range(1,n): verf(x,R+j,(x//8)%2==0,1 if j<3 else 2 if j<5 else 3)
+    if vorm=='punt': c.r(int(m)-1,1,int(m),T+1,HOUT[1]); c.r(int(m)-1,1,int(m),2,K[1])
+    c.outline(HOUT[4]); slag(c,6,R+8,W-7,R+11); c.merk=s; return c
+def stal(K=ROOD,s='fruit',W=48,vorm='luifel',hoog=0):
+    """marktkraam met zeil, stokken, toonbank en kratten; elk soort waar anders; hoog = extra diepte van het zeil (achterkant van bovenaf), zodat wie erachter staat bedekt wordt"""
     c=C(W,56)
     for x in (4,W-7): c.r(x-1,22,x+2,50,HOUT[4]); c.r(x,22,x+1,49,HOUT[1])
     c.r(6,24,W-7,34,DONK[1])
@@ -131,6 +160,7 @@ def stal(K=ROOD,s='fruit',W=48,vorm='luifel'):
     c.r(2,33,W-3,54,HOUT[4]); c.r(3,34,W-4,47,HOUT[2]); c.r(3,34,W-4,34,HOUT[0]); waar(c,4,W-5,34,s)
     c.r(3,48,W-4,53,PLANK[2]); c.r(3,48,W-4,48,PLANK[0]); c.r(3,53,W-4,53,PLANK[3])
     for x in range(8,W-6,16): c.r(x,49,x,53,PLANK[3])
+    if hoog: return tent(c,s,W,K,vorm,hoog)
     H=22
     for j in range(H):
         for x in range(W):

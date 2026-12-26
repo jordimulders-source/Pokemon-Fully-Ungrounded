@@ -9520,5 +9520,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
 - Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.
 
-### [v.0.0.2153] - Battle! Klunp: het hele nummer, v3
+### [v.0.0.2153] - Regiokaart van Sielo (v5) in de game
+- De regiokaart v5 vervangt die van Hoenn in de Town Map, bij Fly, in de PokéNav en op het gebiedsscherm van de Pokédex, met de plaatsnamen van Sielo en je eigen icoon op de goede plek (`tools/grounded/regiokaart_rom.py`, beeld `docs/concept/kaarten/regiokaart/in_de_game.png`).
+- Fly werkt naar alle elf steden zodra je er geweest bent; onbezochte steden zijn grijs. Hoenn-steden, Ashfrost en Battle Frontier zijn van de kaart.
+- Town Map: titelvakje linksboven, want rechtsboven liggen de Galápagos. In de PokéNav (hele kaart) bedekt de titel die nog; ingezoomd zijn ze wel te zien.
+- Opgelost: donkere tekstvakken op het Fly-scherm als je het via het teamscherm opent.
+
+### [v.0.0.2154] - La Caltura r7: diepte in daken, tenten en fontein, kabels bovenop
+- Jordi: de deuren zijn goed en de bergen blijven als grens.
+- Daken van golfplaat, stro en de Mart opnieuw, met nok en een lichte en donkere kant; markttenten met echt volume; hele keien langs de voet van de huizen.
+- Nieuwe fontein in één kijkhoek, met diepte, lichtlijnen, rimpels en schuim in het water.
+- Kabels en cabines van de kabelbaan hangen boven mensen en gebouwen; wie achter een kraam of fontein staat, wordt bedekt.
+- Items op de kaart zijn de echte Poké Ball uit de game; geen hoog gras meer over klifranden.
+- `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.
+
+### [v.0.0.2155] - Battle! Klunp: het hele nummer, v3
 - Naar de opbouw van Jordi: hypnose tot de drums losgaan, stil, een funky bas die weer wordt opgebouwd, en een overgang waarin het figuurtje noot voor noot terugkomt (1, 2, 3, 5 en dan 7 van de 7 noten). Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v3.mp3`, uitleg in `docs/concept/muziek/klunp/README.md`.

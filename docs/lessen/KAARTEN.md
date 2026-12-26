@@ -164,3 +164,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Oranje vlekken in grijze rots** komen van tegels samenvoegen op licht alleen; `gba.TINT=.8` laat kleurverschil meetellen (standaard uit).
 - **Items en mensen altijd als echte sprite uit de game** (`graphics/object_events/`), nooit zelf tekenen of in de tegels zetten.
 - **Hoog gras niet op cellen met klifpixels** (`grasveld()` in `lacaltura.py`, masker `k.rots`). Links en rechts spiegelen (`spiegel`) halveert de tegels van grote gebouwen.
+- **Grote gebouwen (26 dec):** teken ze als vorm met `ruimtelijk.py` (`Toneel`: doos, cilinder, bol, kabel); licht, schaduw en contour kloppen dan vanzelf. Ronde vormen in de diepte ±0,55 platter. Controleer dat geen pixel de rand van het canvas raakt (afgekapt) en vergelijk een Pokémon als gebouw steeds naast een echte foto: van voren, en alleen het hoofd werkt beter dan het hele lijf.
+- **`spel.py` altijd rechtstreeks naar de map schrijven waaruit `sielo_wereld.py` leest:** elke plek heeft ook een submap met tegels; alleen de losse bestanden kopiëren geeft een verhaspelde kaart in de game.
+- **Tegels op?** Eerst minder huistypen (en die in de stijl van het grote gebouw), dan pas versiering schrappen (Jordi: de gym gaat voor).
+- **Pokémon in een idee of puzzel (26 dec):** eerst `include/config/species_enabled.h` nakijken; Gulpin zit bijvoorbeeld niet in de dex.

@@ -9558,3 +9558,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2161] - Muziekdocumentatie samengevat
 - Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.
+
+### [v.0.0.2162] - Gyms ronde 2: groter, met volume, en Heracross
+- Jordi: de gebouwen waren te klein voor hun detail en niet allemaal even goed 3D. Alle acht opnieuw getekend als ruimtelijke vorm, nu 11 tot 13 cellen breed. De poort met het motief is gelijk gebleven.
+- Rio de Saudade: de vlinder is vervangen door het hoofd van Heracross, recht van voren, met de poort als mond.
+- De gyms van Rio de Saudade en Switi Moksi City staan op een andere plek met meer ruimte. In Havenstad, Rio de Saudade en Switi Moksi City staan minder soorten huizen, in de stijl van de gym.
+- Alle acht de deuren opnieuw bereikt in de emulator; game en battle sim bouwen.
+- `docs/concept/GYMS.md`: oordelen van Jordi verwerkt, voorbeeldzalen voor De Ontdooiers en De Slapende Draak, en De Veelvraat als nieuw voorstel voor Poison.

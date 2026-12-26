@@ -76,6 +76,8 @@ Jordi over de vier hoofden zonder bal, letterlijk: "allemaal juiste ontwerp, pas
 - **Schets 2, ronde 4** (`schets_2_r4_klunp.mp4`): zwart-wit; de laatste piramide draait op de slotnoot rechtop, sluit zich tot de omtrek van Klunps hoofd en blijft hangen tot de BLEH (5,41-7,08 s; de andere vormen +-0,5 s); dan verschijnt zijn gezicht in die driehoek.
 
 ## In de ROM, ronde 1 (25 dec)
+**Goedgekeurd door Jordi (26 dec: "Intro's goedgekeurd").** Niet meer wijzigen, behalve de tijden als de BLEH verschuift.
+
 Jordi op de vraag of de schetsen goed zijn en Claude kan bouwen: "Ja". Opnames uit de emulator: `r1/<florp>.mp4`.
 - Code `src/data/bleb_intro.h` (`B_TRANSITION_BLEB_FLORP`), tabellen uit `tools/grounded/bleb_intro.py`. Nummer en intro hangen aan `TRAINER_CLASS_BLEB_FLORP` (`src/battle_setup.c`, `src/pokemon.c`): elke trainer van die klasse krijgt ze vanzelf; kleuren en hoofd volgen de trainerfoto. Bij twee tegenstanders telt de eerste.
 - Klunp speelt nu ook `MUS_FU_VS_BLEB`; zijn eigen nummer komt later en moet met dezelfde muziekintro beginnen.

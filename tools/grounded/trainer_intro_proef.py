@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Proefintro's voor Battle! Trainer (26 dec, op verzoek van Jordi: "probeer te onderzoeken of het nog beter kan"). Het goedgekeurde
 nummer (song 624) blijft ongewijzigd: maten die blijven worden noot voor noot uit zijn MIDI gehaald.
-Uitgangspunt: wat Johto en FireRed (Jordi: "persoonlijk de lekkerste") delen: een vaste hoge noot, daaronder een zakkende lijn en
-een tweede partij met een eigen lijn. De vaste noot staat hier op 3-3-2, net als de stoot 0-3-6 van ons eigen nummer.
+Ronde 2: loopje + motief (maten 1-2) herhalen, letterlijk of met een ander toonpatroon (Jordi). Geen extra lagen: ronde 1
+(extra lijnen, zaagtand) klonk "warrig omdat er opeens geluiden over elkaar heen gaan".
 Gebruik (hoofdmap): python3.11 tools/grounded/trainer_intro_proef.py [werkmap om op te nemen]"""
 import os, re, subprocess, sys, glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, 'tools/grounded')
 import mido
-from fu_themes import Arr, p, drums, BAR, S, KICK, SNARE, CRASH, MID
-from fu_trainer_battle import TRACKS, ORDER, RUN
+from fu_themes import Arr, p, BAR, S, MID
+from fu_trainer_battle import TRACKS, ORDER
 BRON = MID + 'mus_fu_vs_trainer_a.mid'
 
 
@@ -30,89 +30,44 @@ def lees():
 OUD = lees()
 
 
-def maat(a, doel, bron, zonder=()):
-    """kopieert maat `bron` van het goedgekeurde nummer naar maat `doel`."""
+def maat(a, doel, bron, noten=None):
+    """kopieert maat `bron` van het goedgekeurde nummer naar maat `doel`; noten = {positie in 16en: noot} op de hoogte van de
+    strijkers (loopje) of de trompet (motief): alleen de toonhoogte verandert, elk instrument houdt zijn eigen octaaf."""
+    ref = {(s % BAR) // S: n for s, e, n, v in OUD['str' if bron == 0 else 'tpt'] if s // BAR == bron}
     for part, ev in OUD.items():
-        if part not in zonder:
-            a.parts[part] += [[s + (doel - bron) * BAR, e + (doel - bron) * BAR, n, v] for s, e, n, v in ev if s // BAR == bron]
+        for s, e, n, v in ev:
+            if s // BAR != bron:
+                continue
+            if noten and part in ('str', 'organ', 'tpt', 'horn'):
+                q = (s % BAR) // S
+                n += noten[q] - ref[q]
+            a.parts[part].append([s + (doel - bron) * BAR, e + (doel - bron) * BAR, n, v])
 
 
-def val(a, maten):
-    """vaste hoge C#6 op 3-3-2 met een chromatisch zakkende lijn ertussen (begint op C6)."""
-    n = 84
-    for b in range(maten):
-        for q in range(16):
-            if q in (0, 3, 6, 8, 11, 14):
-                a.n('str', b, q, 0.9, p('C#6'), 116); a.n('sqA', b, q, 0.9, p('C#5'), 118)   # blokgolf kost geen stem
-            else:
-                a.n('str', b, q, 0.9, n, 106); a.n('sqA', b, q, 0.9, n - 12, 92); n -= 1
+def rij(tekst, plekken):
+    return dict(zip(plekken, [p(x) for x in tekst.split()]))
 
 
-def zaag(a, van, tellen, vel=106):
-    """lage partij: zaagtand in halve tonen vanaf D4 (trombone); de laatste tel klimt naar de D (A B C# Eb)."""
-    for t in range(tellen):
-        nn = [45, 47, 49, 51] if t == tellen - 1 else [62 - 2 * t - i for i in range(4)]
-        if t == tellen - 1 and tellen <= 4:
-            nn = [x + 12 for x in nn]
-        for i, x in enumerate(nn):
-            a.n('trb', van, t * 4 + i, 0.9, x, vel + (10 if i == 0 else 0) + t)
-            a.n('sqB', van, t * 4 + i, 0.9, x, 116)
+Z, M = range(16), (0, 2, 4, 8, 10, 11, 12)                      # plekken van het loopje en van het motief
+LOOP_TERTS = rij('F6 E6 D6 C#6 Bb5 A5 G5 F5 E5 F5 G5 A5 Bb5 C#6 D6 E6', Z)      # hetzelfde loopje een terts hoger
+LOOP_OMHOOG = rij('Bb3 C#4 D4 E4 F4 G4 A4 Bb4 C#5 D5 E5 F5 G5 A5 Bb5 C#6', Z)   # een lange klim tot dezelfde C#
+MOTIEF_TERTS = rij('F5 F5 F5 A5 G5 F#5 F5', M)
+MOTIEF_VRAAG = rij('D5 D5 D5 F5 G5 G#5 A5', M)                  # staart gespiegeld: eindigt open op A
+# ronde 2: maten 1-2 (loopje + motief) nog een keer; per versie (loopje 1, motief 1, loopje 2, motief 2), None = zoals het is
+V = {'tr_zelfde': (None, None, None, None), 'tr_terts': (None, None, LOOP_TERTS, MOTIEF_TERTS),
+     'tr_vraag': (None, MOTIEF_VRAAG, None, None), 'tr_omhoog': (None, None, LOOP_OMHOOG, None)}
 
 
-def pauk(a, maten):
-    N = maten * 16 - 1
-    for j in range(0, N, 2):                                  # achtsten: zestienden kosten te veel stemmen
-        if j >= 16 and j - 16 not in (2, 4, 10):              # maat 2: de bas speelt de A al
-            continue
-        a.n('timp', 0, j, 0.9, p('A1'), 84 + j * 36 // N)
-    a.parts['kit'] = [e for e in a.parts['kit'] if e[0] >= BAR or e[2] != CRASH]
-    a.n('kit', 0, 0, 2, CRASH, 100)
-
-
-def klim(a, b):
-    """maat 2: hoorn klimt in achtsten tegen de val in, bas valt in, roffel."""
-    for j in range(8):
-        a.n('horn', b, j * 2, 1.6, 66 + j, 84 + 3 * j)
-        a.n('bass', b, j * 2, 1.5, p('A1') if j < 7 else p('Eb2'), 96 + 2 * j)
-    for q in (8, 10, 12, 13, 14, 15):
-        a.n('kit', b, q, 0.75, SNARE, 56 + 4 * q - 24)
-
-
-def motief2(a, b):
-    """het motief, tweede keer: een terts hoger als antwoord."""
-    for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
-        a.line(part, b, 'F5:2 F5:2 F5:2 r:2 A5:2 G5:1 F#5:1 F5:4', vel=v, shift=sh, legato=0.7)
-    for pos in (0, 2, 4, 12):
-        a.n('timp', b, pos, 1, p('D2'), 112)
-    drums(a, 'kit', b, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
-    a.n('tom', b, 6, 0.9, 53, 104); a.n('tom', b, 7, 0.9, 50, 108)
-
-
-def motief_op_groove(a, b):
-    maat(a, b, 2, zonder=('tpt', 'horn', 'organ'))            # groove zonder de opmaat Bb-C: daar klinkt nu het motief
-    maat(a, b, 1, zonder=('kit', 'timp', 'str'))
-
-
-def bouw(naam, soort):
+def bouw(naam, noten):
     a = Arr('motief_' + naam, 188, TRACKS); a.strict = True
-    if soort == 'lijn':                                       # 6 maten, ons loopje + een tweede partij
-        maat(a, 0, 0, zonder=('organ', 'timp')); pauk(a, 1); zaag(a, 0, 4); v = 1;   # trombone in plaats van orgel (stemmen)
-        rest = [1, 2, 3, 4, 5]
-    elif soort == 'val6':                                     # 6 maten: 2 val, motief over het begin van de groove
-        val(a, 2); zaag(a, 0, 8); pauk(a, 2); klim(a, 1); motief_op_groove(a, 2); v = 3; rest = [3, 4, 5]
-    elif soort == 'val8':                                     # 8 maten: 2 val, motief + antwoord, groove 4
-        val(a, 2); zaag(a, 0, 8); pauk(a, 2); klim(a, 1); maat(a, 2, 1); motief2(a, 3); v = 4; rest = [2, 3, 4, 5]
-    elif soort == 'mix8':                                     # 8 maten: 1 val + ons loopje, motief + antwoord, groove 4
-        val(a, 1); zaag(a, 0, 8); pauk(a, 2)
-        maat(a, 1, 0, zonder=('timp', 'kit', 'organ')); klim(a, 1); maat(a, 2, 1); motief2(a, 3); v = 4; rest = [2, 3, 4, 5]
-    for i, b in enumerate(rest + list(range(6, 14))):
-        maat(a, v + i, b)
-    begin = v + len(rest)
-    a.ccs['tpt'] += [(begin * BAR - 1, 7, 122)]
-    a.build(begin, begin + 8, ORDER)
+    for i, x in enumerate(noten):
+        maat(a, i, i % 2, x)
+    for b in range(2, 14):
+        maat(a, b + 2, b)
+    a.ccs['tpt'] += [(8 * BAR - 1, 7, 122)]
+    a.build(8, 16, ORDER)
 
 
-V = {'tr_lijn': 'lijn', 'tr_val6': 'val6', 'tr_val8': 'val8', 'tr_mix8': 'mix8'}
 if __name__ == '__main__':
     B = ['include/constants/songs.h', 'sound/song_table.inc', MID + 'midi.cfg']
     oud = {f: open(f).read() for f in B}

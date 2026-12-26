@@ -72,7 +72,7 @@ Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen), bas 81% en 69% v
 "ik neig ernaar om naar een onregelmatige maat te gaan voor Klunp, maar vertel me vanuit de muziektheorie waarom ik dat wel of niet zou moeten doen en welke passen bij een wat epischer gevecht". Nog geen besluit.
 - Advies van Claude: 5/4 (3+3+2+2 achtsten), met 7/8 als tweede keus, en op de climax naar 4/4. Let op: de afgevallen riffs van ronde 1 waren al 7/8, dus een andere maat maakt het op zich nog geen ander nummer.
 
-## Ronde 4: 5/4 tegenover 7/8 (26 dec, wacht op Jordi)
+## Ronde 4: 5/4 tegenover 7/8 (26 dec, afgevallen)
 Jordi: "zet ze eens tegenover elkaar met het hypnose idee, wel aantekening daar dat de hoge tonen meer als piano/synth klinken dan als gitaar". `../previews/fu_vs_klunp_r4_*.mp3` (`fu_klunp.py v5 v7`), 172, zelfde figuurtje; in 7/8 is er een hap uit.
 
 | | figuurtje alleen | bas en kick | snare en tweede gitaar | trap, dan gat | climax in 4/4 | terug in de maat |
@@ -82,6 +82,14 @@ Jordi: "zet ze eens tegenover elkaar met het hypnose idee, wel aantekening daar 
 
 **Hoge tonen:** de gitaaropnames gaan tot noot 77 (F5); in ronde 2 en 3 ging de tweede en derde gitaar tot 86, dus opgerekt. Nu nooit boven 71, geen gebroken akkoorden, tweede gitaar drukt snaren een hele toon op, de trap is dubbel aangeslagen. Of dat genoeg is, bepaalt Jordi.
 Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen).
+
+### Oordeel over ronde 4 (Jordi, 26 dec, letterlijk)
+"5/4 vind ik niet mooi, maar dat komt grotendeels denk ik door de instrumentkeuzes en dat sommige noten te snel afgekapt worden, daarnaast twijfel ik over het ritme idd, in 7/8 gebeurt hetzelfde met een soort jankend geluid vanaf 15 sec dat telkens herhaalt, zijn er nog complexere ritmes die je overweegt?"
+- Het jankende geluid = de tweede gitaar met opgedrukte snaren (`druk()`, toevoeging van Claude): niet meer gebruiken.
+- Maat nog niet gekozen; eerst de instrumenten goed, anders is de maat niet te beoordelen.
+
+- Gemeten in de noten: de klimmende trap slaat elke toon dubbel aan (58 ms per aanslag), de tweede gitaar stopt na elke toon met een gat, het figuurtje houdt per toon 145 ms aan met 29 ms stilte.
+- Voorstel van Claude, nog geen akkoord: drums in 4/4 en het figuurtje in 7 achtsten eroverheen (weer samen na 7 maten, 9,8 s); aanloop naar de klap met krimpende maten 8-7-6-5 ("piramide"). Uitgangspunt is de hypnose van ronde 2, met lagere gitaren.
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

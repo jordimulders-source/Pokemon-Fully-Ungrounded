@@ -366,90 +366,16 @@ extern const u8 Debug_EventScript_EWRAMCounters[];
 extern const u8 Debug_Follower_NPC_Event_Script[];
 extern const u8 Debug_Follower_NPC_Not_Enabled[];
 extern const u8 Debug_EventScript_Legend_G_ArceusNormal[];
-extern const u8 Debug_EventScript_Legend_G_Dialga[];
-extern const u8 Debug_EventScript_Legend_G_Palkia[];
-extern const u8 Debug_EventScript_Legend_G_GiratinaAltered[];
-extern const u8 Debug_EventScript_Legend_G_Celebi[];
-extern const u8 Debug_EventScript_Legend_G_Uxie[];
-extern const u8 Debug_EventScript_Legend_G_Mesprit[];
-extern const u8 Debug_EventScript_Legend_G_Azelf[];
-extern const u8 Debug_EventScript_Legend_G_Cresselia[];
-extern const u8 Debug_EventScript_Legend_G_MeloettaAria[];
-extern const u8 Debug_EventScript_Legend_G_Zeraora[];
-extern const u8 Debug_EventScript_Legend_G_Zygarde50[];
-extern const u8 Debug_EventScript_Legend_G_Necrozma[];
-extern const u8 Debug_EventScript_Legend_G_Eternatus[];
-extern const u8 Debug_EventScript_Legend_G_Calyrex[];
-extern const u8 Debug_EventScript_Legend_G_Glastrier[];
-extern const u8 Debug_EventScript_Legend_G_Spectrier[];
-extern const u8 Debug_EventScript_Legend_G_Cobalion[];
-extern const u8 Debug_EventScript_Legend_G_Terrakion[];
-extern const u8 Debug_EventScript_Legend_G_Virizion[];
-extern const u8 Debug_EventScript_Legend_G_KeldeoOrdinary[];
-extern const u8 Debug_EventScript_Legend_G_Pecharunt[];
-extern const u8 Debug_EventScript_Legend_G_Xerneas[];
-extern const u8 Debug_EventScript_Legend_G_Yveltal[];
-extern const u8 Debug_EventScript_Legend_G_ZacianHero[];
-extern const u8 Debug_EventScript_Legend_G_ZamazentaHero[];
-extern const u8 Debug_EventScript_Legend_G_Articuno[];
-extern const u8 Debug_EventScript_Legend_G_Zapdos[];
-extern const u8 Debug_EventScript_Legend_G_Moltres[];
-extern const u8 Debug_EventScript_Legend_G_ArticunoGalar[];
-extern const u8 Debug_EventScript_Legend_G_ZapdosGalar[];
-extern const u8 Debug_EventScript_Legend_G_MoltresGalar[];
-extern const u8 Debug_EventScript_Legend_G_Victini[];
-extern const u8 Debug_EventScript_Legend_G_ShayminLand[];
-extern const u8 Debug_EventScript_Legend_G_Manaphy[];
-extern const u8 Debug_EventScript_Legend_G_Volcanion[];
-extern const u8 Debug_EventScript_Legend_G_HoopaConfined[];
-extern const u8 Debug_EventScript_Legend_G_TornadusIncarnate[];
-extern const u8 Debug_EventScript_Legend_G_ThundurusIncarnate[];
-extern const u8 Debug_EventScript_Legend_G_LandorusIncarnate[];
 extern const u8 Debug_EventScript_Legend_G_Zarude[];
-extern const u8 Debug_EventScript_Legend_G_WoChien[];
-extern const u8 Debug_EventScript_Legend_G_ChienPao[];
-extern const u8 Debug_EventScript_Legend_G_TingLu[];
-extern const u8 Debug_EventScript_Legend_G_ChiYu[];
-extern const u8 Debug_EventScript_Legend_G_OgerponTeal[];
-extern const u8 Debug_EventScript_Legend_G_TapuKoko[];
-extern const u8 Debug_EventScript_Legend_G_Nihilego[];
-extern const u8 Debug_EventScript_Legend_G_Buzzwole[];
-extern const u8 Debug_EventScript_Legend_G_Pheromosa[];
-extern const u8 Debug_EventScript_Legend_G_Kartana[];
-extern const u8 Debug_EventScript_Legend_G_Koraidon[];
-extern const u8 Debug_EventScript_Legend_G_Miraidon[];
-extern const u8 Debug_EventScript_Legend_G_TerapagosNormal[];
-extern const u8 Debug_EventScript_Legend_G_GreatTusk[];
-extern const u8 Debug_EventScript_Legend_G_IronValiant[];
-extern const u8 Debug_EventScript_Legend_G_Reshiram[];
-extern const u8 Debug_EventScript_Legend_G_Zekrom[];
-extern const u8 Debug_EventScript_Legend_G_Kyurem[];
-extern const u8 Debug_EventScript_Legend_G_Marshadow[];
-extern const u8 Debug_EventScript_Legend_Regirock[];
-extern const u8 Debug_EventScript_Legend_Regice[];
-extern const u8 Debug_EventScript_Legend_Registeel[];
 extern const u8 Debug_EventScript_Legend_Regiaqua[];
+extern const u8 Debug_EventScript_Legend_Kunturay[];
+extern const u8 Debug_EventScript_Legend_Pumakay[];
+extern const u8 Debug_EventScript_Legend_Yakuray[];
+extern const u8 Debug_EventScript_Legend_Mamallpa[];
 extern const u8 Debug_EventScript_Legend_Regicosmo[];
-extern const u8 Debug_EventScript_Legend_Regidrago[];
-extern const u8 Debug_EventScript_Legend_Regieleki[];
-extern const u8 Debug_EventScript_Legend_Regigigas[];
-extern const u8 Debug_EventScript_Legend_Suicune[];
-extern const u8 Debug_EventScript_Legend_Raikou[];
-extern const u8 Debug_EventScript_Legend_Entei[];
-extern const u8 Debug_EventScript_Legend_Groudon[];
-extern const u8 Debug_EventScript_Legend_Kyogre[];
-extern const u8 Debug_EventScript_Legend_Rayquaza[];
 extern const u8 Debug_EventScript_Legend_DeoxysNormal[];
 extern const u8 Debug_EventScript_Legend_Mew[];
-extern const u8 Debug_EventScript_Legend_Latias[];
-extern const u8 Debug_EventScript_Legend_Latios[];
-extern const u8 Debug_EventScript_Legend_Lugia[];
-extern const u8 Debug_EventScript_Legend_HoOh[];
-extern const u8 Debug_EventScript_Legend_Heatran[];
-extern const u8 Debug_EventScript_Legend_Genesect[];
 extern const u8 Debug_EventScript_Legend_Mewtwo[];
-extern const u8 Debug_EventScript_Legend_Jirachi[];
-extern const u8 Debug_EventScript_Legend_Darkrai[];
 extern const u8 Debug_EventScript_WildFromMap[];
 extern const u8 Debug_EventScript_ForcedEncounterSet[];
 extern const u8 Debug_EventScript_ForcedEncounterOff[];
@@ -614,91 +540,17 @@ static const struct DebugMenuOption sDebugMenu_Actions_FollowerNPCMenu[] =
 // Project Grounded: legendary-gevechten forceren (thema's en transities testen)
 static const struct DebugMenuOption sDebugMenu_Actions_Legendary[] =
 {
-    { COMPOUND_STRING("Regirock"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regirock },
-    { COMPOUND_STRING("Regice"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regice },
-    { COMPOUND_STRING("Registeel"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Registeel },
+    { COMPOUND_STRING("Kunturay"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Kunturay },
+    { COMPOUND_STRING("Pumakay"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Pumakay },
+    { COMPOUND_STRING("Yakuray"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Yakuray },
+    { COMPOUND_STRING("Mamallpa"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Mamallpa },
     { COMPOUND_STRING("Regiaqua"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regiaqua },
     { COMPOUND_STRING("Regicosmo"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regicosmo },
-    { COMPOUND_STRING("Regidrago"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regidrago },
-    { COMPOUND_STRING("Regieleki"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regieleki },
-    { COMPOUND_STRING("Regigigas"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regigigas },
-    { COMPOUND_STRING("Suicune"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Suicune },
-    { COMPOUND_STRING("Raikou"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Raikou },
-    { COMPOUND_STRING("Entei"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Entei },
-    { COMPOUND_STRING("Groudon"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Groudon },
-    { COMPOUND_STRING("Kyogre"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Kyogre },
-    { COMPOUND_STRING("Rayquaza"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Rayquaza },
     { COMPOUND_STRING("Deoxys"), DebugAction_ExecuteScript, Debug_EventScript_Legend_DeoxysNormal },
     { COMPOUND_STRING("Mew"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Mew },
-    { COMPOUND_STRING("Latias"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Latias },
-    { COMPOUND_STRING("Latios"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Latios },
-    { COMPOUND_STRING("Lugia"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Lugia },
-    { COMPOUND_STRING("Ho-Oh"), DebugAction_ExecuteScript, Debug_EventScript_Legend_HoOh },
-    { COMPOUND_STRING("Heatran"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Heatran },
-    { COMPOUND_STRING("Genesect"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Genesect },
     { COMPOUND_STRING("Mewtwo"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Mewtwo },
-    { COMPOUND_STRING("Jirachi"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Jirachi },
-    { COMPOUND_STRING("Darkrai"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Darkrai },
     { COMPOUND_STRING("Arceus"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ArceusNormal },
-    { COMPOUND_STRING("Dialga"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Dialga },
-    { COMPOUND_STRING("Palkia"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Palkia },
-    { COMPOUND_STRING("Giratina"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_GiratinaAltered },
-    { COMPOUND_STRING("Celebi"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Celebi },
-    { COMPOUND_STRING("Uxie"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Uxie },
-    { COMPOUND_STRING("Mesprit"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Mesprit },
-    { COMPOUND_STRING("Azelf"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Azelf },
-    { COMPOUND_STRING("Cresselia"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Cresselia },
-    { COMPOUND_STRING("Meloetta"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_MeloettaAria },
-    { COMPOUND_STRING("Zeraora"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Zeraora },
-    { COMPOUND_STRING("Zygarde"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Zygarde50 },
-    { COMPOUND_STRING("Necrozma"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Necrozma },
-    { COMPOUND_STRING("Eternatus"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Eternatus },
-    { COMPOUND_STRING("Calyrex"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Calyrex },
-    { COMPOUND_STRING("Glastrier"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Glastrier },
-    { COMPOUND_STRING("Spectrier"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Spectrier },
-    { COMPOUND_STRING("Cobalion"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Cobalion },
-    { COMPOUND_STRING("Terrakion"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Terrakion },
-    { COMPOUND_STRING("Virizion"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Virizion },
-    { COMPOUND_STRING("Keldeo"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_KeldeoOrdinary },
-    { COMPOUND_STRING("Pecharunt"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Pecharunt },
-    { COMPOUND_STRING("Xerneas"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Xerneas },
-    { COMPOUND_STRING("Yveltal"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Yveltal },
-    { COMPOUND_STRING("Zacian"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ZacianHero },
-    { COMPOUND_STRING("Zamazenta"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ZamazentaHero },
-    { COMPOUND_STRING("Articuno"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Articuno },
-    { COMPOUND_STRING("Zapdos"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Zapdos },
-    { COMPOUND_STRING("Moltres"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Moltres },
-    { COMPOUND_STRING("Articuno (Galar)"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ArticunoGalar },
-    { COMPOUND_STRING("Zapdos (Galar)"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ZapdosGalar },
-    { COMPOUND_STRING("Moltres (Galar)"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_MoltresGalar },
-    { COMPOUND_STRING("Victini"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Victini },
-    { COMPOUND_STRING("Shaymin"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ShayminLand },
-    { COMPOUND_STRING("Manaphy"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Manaphy },
-    { COMPOUND_STRING("Volcanion"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Volcanion },
-    { COMPOUND_STRING("Hoopa"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_HoopaConfined },
-    { COMPOUND_STRING("Tornadus"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_TornadusIncarnate },
-    { COMPOUND_STRING("Thundurus"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ThundurusIncarnate },
-    { COMPOUND_STRING("Landorus"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_LandorusIncarnate },
     { COMPOUND_STRING("Zarude"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Zarude },
-    { COMPOUND_STRING("Wo-Chien"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_WoChien },
-    { COMPOUND_STRING("Chien-Pao"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ChienPao },
-    { COMPOUND_STRING("Ting-Lu"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_TingLu },
-    { COMPOUND_STRING("Chi-Yu"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_ChiYu },
-    { COMPOUND_STRING("Ogerpon"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_OgerponTeal },
-    { COMPOUND_STRING("Tapu Koko"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_TapuKoko },
-    { COMPOUND_STRING("Nihilego"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Nihilego },
-    { COMPOUND_STRING("Buzzwole"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Buzzwole },
-    { COMPOUND_STRING("Pheromosa"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Pheromosa },
-    { COMPOUND_STRING("Kartana"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Kartana },
-    { COMPOUND_STRING("Koraidon"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Koraidon },
-    { COMPOUND_STRING("Miraidon"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Miraidon },
-    { COMPOUND_STRING("Terapagos"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_TerapagosNormal },
-    { COMPOUND_STRING("Great Tusk"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_GreatTusk },
-    { COMPOUND_STRING("Iron Valiant"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_IronValiant },
-    { COMPOUND_STRING("Reshiram"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Reshiram },
-    { COMPOUND_STRING("Zekrom"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Zekrom },
-    { COMPOUND_STRING("Kyurem"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Kyurem },
-    { COMPOUND_STRING("Marshadow"), DebugAction_ExecuteScript, Debug_EventScript_Legend_G_Marshadow },
     { NULL }
 };
 
@@ -2375,7 +2227,7 @@ static void DebugAction_Give_Item_SelectQuantity(u8 taskId)
 //Pokemon
 static void ResetMonDataStruct(struct DebugMonData *sDebugMonData)
 {
-    sDebugMonData->species          = 1;
+    sDebugMonData->species          = SPECIES_PALPACA; // nr. 1 (Bulbasaur) zit niet in de ROM
     sDebugMonData->level            = MIN_LEVEL;
     sDebugMonData->isShiny          = FALSE;
     sDebugMonData->nature           = 0;
@@ -2495,7 +2347,7 @@ static void DebugAction_Give_PokemonComplex(u8 taskId)
 
     gTasks[taskId].func = DebugAction_Give_Pokemon_SelectId;
     gTasks[taskId].tSubWindowId = windowId;
-    gTasks[taskId].tInput = 1;
+    gTasks[taskId].tInput = sDebugMonData->species;
     gTasks[taskId].tDigit = 0;
     gTasks[taskId].tIsComplex = TRUE;
 
@@ -2515,12 +2367,27 @@ static void Debug_Display_Level(u32 level, u32 digit, u8 windowId)
     AddTextPrinterParameterized(windowId, DEBUG_MENU_FONT, gStringVar4, 0, 0, 0, NULL);
 }
 
+// Fully Ungrounded: soorten die uit de ROM zijn overslaan (anders een foutscherm), in de richting waarin gebladerd wordt.
+static u32 Debug_GetEnabledSpecies(u32 species, s32 step)
+{
+    while (species == SPECIES_NONE || species >= NUM_SPECIES || !IsSpeciesEnabled(species))
+    {
+        if (step > 0)
+            species = (species >= NUM_SPECIES - 1) ? 1 : species + 1;
+        else
+            species = (species <= 1 || species >= NUM_SPECIES) ? NUM_SPECIES - 1 : species - 1;
+    }
+    return species;
+}
+
 static void DebugAction_Give_Pokemon_SelectId(u8 taskId)
 {
     if (JOY_NEW(DPAD_ANY))
     {
         PlaySE(SE_RG_BALL_CLICK);
+        s32 previous = gTasks[taskId].tInput;
         Debug_HandleInput_Numeric(taskId, 1, NUM_SPECIES - 1, DEBUG_NUMBER_DIGITS_ITEMS);
+        gTasks[taskId].tInput = Debug_GetEnabledSpecies(gTasks[taskId].tInput, gTasks[taskId].tInput >= previous ? 1 : -1);
         Debug_Display_SpeciesInfo(gTasks[taskId].tInput, gTasks[taskId].tDigit, gTasks[taskId].tSubWindowId);
         FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].tSpriteId]);
         FreeMonIconPalettes();
@@ -3245,7 +3112,7 @@ static void DebugAction_PCBag_Fill_PCBoxes_Fast(u8 taskId) //Credit: Sierraffini
     int boxId, boxPosition;
     u32 personality;
     struct BoxPokemon boxMon;
-    u16 species = SPECIES_BULBASAUR;
+    u16 species = Debug_GetEnabledSpecies(SPECIES_BULBASAUR, 1);
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
 
     personality = Random32();
@@ -3254,7 +3121,7 @@ static void DebugAction_PCBag_Fill_PCBoxes_Fast(u8 taskId) //Credit: Sierraffini
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
     {
-        for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++, species++)
+        for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++, species = Debug_GetEnabledSpecies(species + 1, 1))
         {
             if (!GetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], MON_DATA_SANITY_HAS_SPECIES))
             {
@@ -3277,7 +3144,7 @@ static void DebugAction_PCBag_Fill_PCBoxes_Slow(u8 taskId)
 {
     int boxId, boxPosition;
     struct BoxPokemon boxMon;
-    u32 species = SPECIES_BULBASAUR;
+    u32 species = Debug_GetEnabledSpecies(SPECIES_BULBASAUR, 1);
     bool8 spaceAvailable = FALSE;
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
@@ -3290,7 +3157,7 @@ static void DebugAction_PCBag_Fill_PCBoxes_Slow(u8 taskId)
                     PlayBGM(MUS_RG_MYSTERY_GIFT);
                 CreateBoxMon(&boxMon, species, 100, Random32(), OTID_STRUCT_PLAYER_ID);
                 gPokemonStoragePtr->boxes[boxId][boxPosition] = boxMon;
-                species = (species < NUM_SPECIES - 1) ? species + 1 : 1;
+                species = Debug_GetEnabledSpecies(species + 1, 1);
                 spaceAvailable = TRUE;
             }
         }

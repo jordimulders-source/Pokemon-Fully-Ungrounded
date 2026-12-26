@@ -781,6 +781,8 @@ static void TryStartRandomMassOutbreak(void)
 {
     if (!FlagGet(FLAG_SYS_GAME_CLEAR))
         return;
+    if (!IsSpeciesEnabled(SPECIES_SEEDOT)) // Fully Ungrounded: de lijst in mass_outbreak.c gaat over Hoenn-routes en -soorten die niet meer bestaan
+        return;
 
     for (u32 i = 0; i < LAST_TVSHOW_IDX; i++)
     {

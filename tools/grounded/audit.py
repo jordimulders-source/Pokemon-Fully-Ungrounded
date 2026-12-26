@@ -168,7 +168,7 @@ def evaluator(defs):
     return ev
 
 
-_EXTRA_DEFS = load_defines(read('include/constants/opponents.h') + '\n' + read('include/constants/global.h'))
+_EXTRA_DEFS = load_defines(read('include/constants/opponents_frlg.h') + '\n' + read('include/constants/opponents.h') + '\n' + read('include/constants/global.h'))
 FLAG_DEFS = load_defines(read('include/constants/flags.h'))
 FLAG = evaluator(dict(_EXTRA_DEFS, **FLAG_DEFS))
 VAR_DEFS = load_defines(read('include/constants/vars.h'))
@@ -213,7 +213,15 @@ _MT = read('src/data/tilesets/metatiles.h')
 _ATTR = {}
 
 
+_SIELO = read('src/data/tilesets/sielo.h')
+
+
 def tileset_attrs(sym):
+    if sym not in _ATTR and 'Sielo_' in sym:   # eigen tegelsets van Sielo staan in een eigen bestand (sielo.h)
+        body = re.search(r'const struct Tileset ' + sym + r' =\s*\{(.*?)\};', _SIELO, re.S).group(1)
+        a = re.search(r'\.metatileAttributes = (\w+)', body).group(1)
+        b = open(re.search(a + r'\[\] = INCBIN_U16\("([^"]+)"', _SIELO).group(1), 'rb').read()
+        _ATTR[sym] = [struct.unpack_from('<H', b, i * 2)[0] for i in range(len(b) // 2)]
     if sym not in _ATTR:
         try:
             body = re.search(r'const struct Tileset ' + sym + r' =(?:\s*//[^\n]*)?\s*\{(.*?)\};', _HDR, re.S).group(1)
@@ -340,6 +348,7 @@ def sev_for(name, sev='FOUT'):
 # ------------------------------------------------------------------ scripts inlezen
 SCRIPT_FILES = sorted(set(glob.glob('data/maps/*/scripts.inc') + glob.glob('data/scripts/**/*.inc', recursive=True)
                           + glob.glob('data/text/*.inc') + glob.glob('data/*.s') + glob.glob('data/**/*.inc', recursive=True)))
+SCRIPT_FILES = [f for f in SCRIPT_FILES if '_frlg' not in f]   # FireRed-scripts zitten niet in deze ROM
 LABELS = {}        # label -> (bestand, regelindex)
 FILELINES = {}
 for f in SCRIPT_FILES:
@@ -1417,6 +1426,18 @@ def parse_party():
     return trainers
 
 
+def enabled_species():
+    """Soorten die echt in de ROM zitten (species_enabled.h), via de preprocessor; leeg als er nog niet gebouwd is."""
+    r = subprocess.run(['arm-none-eabi-cpp', '-I', 'include', '-iquote', 'include', '-I', 'tools/agbcc/include', '-iquote', 'src',
+                        '-Wno-trigraphs', '-DMODERN=1', '-DTESTING=0', '-DEMERALD', '-std=gnu17', '-P', 'src/pokemon.c'],
+                       capture_output=True, text=True)
+    if r.returncode or 'gSpeciesInfo[]' not in r.stdout:
+        return set()
+    aan = set(re.findall(r'\n\s*\[(SPECIES_\w+)\]\s*=', r.stdout[r.stdout.index('gSpeciesInfo[]'):]))
+    alias = dict(re.findall(r'\b(SPECIES_\w+)\s*=\s*(SPECIES_\w+)', read('include/constants/species.h')))
+    return aan | {a for a, b in alias.items() if b in aan}
+
+
 def species_abilities():
     defs = {}
     for f in glob.glob('src/data/pokemon/species_info/*.h') + ['src/data/pokemon/species_info.h']:
@@ -1551,7 +1572,8 @@ def check_trainers():
     trainers = parse_party()
     check_trainer_fit(trainers)
     species_h = read('include/constants/species.h')
-    species = set(re.findall(r'#define\s+(SPECIES_\w+)', species_h))
+    species = set(re.findall(r'^\s*(?:#define\s+)?(SPECIES_\w+)', species_h, re.M))   # sinds 1.17 een enum
+    aan = enabled_species()
     ab, unknown_ab = species_abilities()
     nmons = 0
     for tr, mons in trainers.items():
@@ -1560,6 +1582,8 @@ def check_trainers():
             sp = mon['species']
             if sp not in species:
                 add('trainers', 'FOUT', 'species:%s:%d' % (tr, i), '%s: soort %s (%s) bestaat niet' % (tr, sp, mon['raw']))
+            elif aan and sp not in aan:
+                add('trainers', 'FOUT', 'uit:%s:%d' % (tr, i), '%s: %s staat uit in de ROM (blauw foutscherm)' % (tr, sp))
             lv = mon.get('lvl')
             if lv is None or not re.fullmatch(r'\d+', lv) or not 1 <= int(lv) <= 100:
                 if lv is None or re.fullmatch(r'\d+', lv or ''):

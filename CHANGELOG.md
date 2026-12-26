@@ -9519,3 +9519,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
 - Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.
+
+### [v.0.0.2153] - Battle! Klunp: het hele nummer, v3
+- Naar de opbouw van Jordi: hypnose tot de drums losgaan, stil, een funky bas die weer wordt opgebouwd, en een overgang waarin het figuurtje noot voor noot terugkomt (1, 2, 3, 5 en dan 7 van de 7 noten). Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v3.mp3`, uitleg in `docs/concept/muziek/klunp/README.md`.

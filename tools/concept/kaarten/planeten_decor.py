@@ -1,7 +1,7 @@
 """Decor van gym 8 (Cosmic, Astrazonas): de ruimte met sterren en nevels, een zwart gat, brokken puin en alles uit de sterrenwacht. Vel: python3 planeten_decor.py uit.png"""
 from gyms import *
 import gba,sys
-RUIMTE=hx('f8f8ff','a8a0f0','383078','281858','180c38'); NEVEL=hx('502080','401c70','301858','241048','180c38'); NEVELK=hx('8838a8','782c98','682890','582488','502080'); NEVEL2=hx('205088','1c4078','1c3060','181c48','180c38')
+RUIMTE=hx('f8f8ff','a8a0f0','383078','281858','180c38'); NEVEL=hx('502080','401c70','301858','241048','180c38'); NEVELK=hx('8838a8','782c98','682890','582488','502080'); NEVEL2=hx('205088','1c4880','1c3060','181c48','180c38')
 VLOER8=hx('fff8f0','f0e0e0','d8c0d8','a890c0','605088'); KOPER=GOUD; PUIN=hx('ffd0a8','d89880','a06068','683c50','301c30')
 IJZ=hx('d8e0f0','98a8c8','6070a0','404878','201c48')
 MOS=BLAD
@@ -33,8 +33,8 @@ def ruis16(n=16):
 RUIS=ruis16()
 def nevel(a,b,c,d,R):
     """a b / c d: hoeken met nevel (1) of leeg (0)"""
-    q=(np.arange(16)+.5)/16; X,Y=np.meshgrid(q,q); s=lambda v:v*v*(3-2*v); X,Y=s(X),s(Y); v=(a*(1-X)+b*X)*(1-Y)+(c*(1-X)+d*X)*Y; w=v+(RUIS-.5)*.62*np.minimum(1,v*3)
-    t=np.where(w<.30,4,np.where(w<.50,3,np.where(w<.70,2,np.where(w<.88,1,0)))); o=C(16,16); o.a[...,:3]=np.array(R,np.uint8)[t]; o.a[...,3]=255; return o
+    q=(np.arange(16)+.5)/16; X,Y=np.meshgrid(q,q); v=(a*(1-X)+b*X)*(1-Y)+(c*(1-X)+d*X)*Y; w=v+(RUIS-.5)*np.where(v>.9,.62,.5)*np.minimum(1,v*3)
+    t=np.where(w<.30,4,np.where(w<.44,3,np.where(w<.58,2,np.where(w<.74,1,0)))); o=C(16,16); o.a[...,:3]=np.array(R,np.uint8)[t]; o.a[...,3]=255; return o
 def ster(n):
     """losse sterren, doorzichtig, 8x8 of 16x16"""
     c=C(16,16) if n>9 else C(8,8); Q=RUIMTE
@@ -112,7 +112,8 @@ def kijker():
 def orrery():
     """planetenmodel op een tafel: draai je eraan, dan staat de zaal weer als in het begin. Voet 2x1"""
     T=Toneel(40,64,54); X,y=20,48
-    T.zet(cil(X,y,15,8,0,3),None,HOUT,z=(0,3)); T.zet(cil(X,y,5,3,3,12),None,HOUT,z=(3,12)); T.zet(cil(X,y,17,9.5,12,16),lambda q:np.where((q.nz>.6)&(np.hypot((q.x-X)/17,(q.y-y)/9.5)>.86),-.6,.3),HOUT,z=(12,16)); T.zet(cil(X,y,1.4,1.2,16,32),None,GOUD,x=(17,23),z=(16,32))
+    for i,j in ((-9,-3),(9,-3),(-10,4),(10,4)): bui(T,[(X+i*.75,y+j*.6,12),(X+i,y+j,0)],1.5,HOUT)
+    T.zet(cil(X,y,4,3,5,12),None,GOUD,z=(5,12)); T.zet(cil(X,y,16,8.6,12,16),lambda q:np.where(q.nz>.6,np.where(np.abs(np.hypot((q.x-X)/16,(q.y-y)/8.6)-.68)<.07,-.9,.4),np.where(I(q.z)==14,.6,0)),NACHT,z=(12,16)); T.zet(cil(X,y,1.4,1.2,16,32),None,GOUD,x=(17,23),z=(16,32))
     T.zet(bol(X,y,30,5,4.4,5),None,GLOED,x=(14,26),z=(24,36),schaduw=False)
     for a,b,h,r,R in ((-13,2,24,3.1,HERA),(12,4,21,3.6,ROOD),(7,-5,27,2.5,TURK)): bui(T,[(X,y,h),(X+a,y+b,h)],.75,GOUD); T.zet(bol(X+a,y+b,h+1.5,r,r*.9,r),None,R,x=(X+a-r-1,X+a+r+1),z=(h-3,h+6))
     return af(T)

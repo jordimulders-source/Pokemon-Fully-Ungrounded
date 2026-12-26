@@ -4,7 +4,7 @@ Regels (dezelfde in src/gym_planeten.c): ligt er precies twee cellen verderop (r
 Vaart je planeet door puin, dan zweef je terug naar het plateau van die zaal. Vanaf de binnenste baan spring je recht het zwarte gat in: de uitgang.
 controle() bewijst op alle standen (klok + plek) dat elke zaal op te lossen is en dat je nooit vast zit. Zalen zoeken: planeten_zoek.cpp. Decor: planeten_decor.py. In de ROM: tools/grounded/maptools/gymzaal_planeten.py."""
 import sys,os,json
-from collections import deque
+from collections import deque,Counter
 from gymzaal import *
 from planeten_decor import *
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/planeten/'
@@ -39,7 +39,15 @@ def teken():
         for x in range(W+1):
             stil=any(abs(x-CX-.5)<5.6 and abs(y-q['y']-.75)<4 for q in ZALEN) or abs(x-CX-.5)<6.5 and y<LD['y0']+1
             for k in (0,1): ho[k,y,x]=ruw(k,x,y)>(.60,.66)[k] and not stil
-    dik=lambda m,n=1:np.max([np.roll(np.roll(m,dy,0),dx,1) for dy in range(-n,n+1) for dx in range(-n,n+1)],0); ho[1]&=1-dik(ho[0])                  # twee nevels raken elkaar nooit in één cel
+    def ruim(m):
+        """alleen wolken van minstens 2x3 hoeken: geen dunne armen en kruisjes"""
+        o=np.zeros_like(m)
+        for h,w in ((2,3),(3,2)):
+            for y in range(H+2-h):
+                for x in range(W+2-w):
+                    if m[y:y+h,x:x+w].all(): o[y:y+h,x:x+w]=1
+        return o
+    ho=np.stack([ruim(m) for m in ho]); dik=lambda m,n=1:np.max([np.roll(np.roll(m,dy,0),dx,1) for dy in range(-n,n+1) for dx in range(-n,n+1)],0); ho[1]=ruim(ho[1]&(1-dik(ho[0])))                  # twee nevels raken elkaar nooit in één cel
     kern=np.array([[ruw(0,x,y)>.74 for x in range(W+1)] for y in range(H+1)]).astype(int)&(1-dik(1-ho[0]))              # lichte kern, een cel binnen de rand
     K.donker=np.zeros((H,W),bool); STER=[ster(i) for i in range(11)]
     for y in range(H):
@@ -55,7 +63,7 @@ def teken():
         veld.append(o)
     for y in range(H):
         for x in range(W):
-            if leeg[y,x] and not rust(x,y) and (K.donker[y,x] or all(ho[0][y+j,x+i]-kern[y+j,x+i]>0 for j in (0,1) for i in (0,1))) and r.random()<.72: g.at(veld[r.randrange(26 if K.donker[y,x] else 5)],x*P,y*P)
+            if leeg[y,x] and not rust(x,y) and (K.donker[y,x] or any(all(m[y+j,x+i]>0 for j in (0,1) for i in (0,1)) for m in (ho[0]-kern,ho[1]))) and r.random()<.72: g.at(veld[r.randrange(26 if K.donker[y,x] else 5)],x*P,y*P)
     vrij=lambda x,y,w,h: x+w<=W and y+h<=H and all(K.donker[j,i] and leeg[j,i] and not rust(i,j) for j in range(y,y+h) for i in range(x,x+w)); n=0
     for _ in range(4000):                                         # fonkelsterren en een paar melkwegen, met afstand
         soort=n%6==5; x,y=r.randrange(W),r.randrange(H); w=2 if soort else 1
@@ -91,12 +99,12 @@ def teken():
         if not onder: return
         g.r(X0,Y1-2,X1,Y1-2,GOUD[3]); g.r(X0,Y1-1,X1,Y1,GOUD[1]); g.r(X0,Y1-1,X1,Y1-1,GOUD[0]); g.r(X0,Y1+1,X1,Y1+14,NACHT[4]); g.r(X0+1,Y1+1,X1-1,Y1+13,NACHT[2]); g.r(X0+1,Y1+1,X1-1,Y1+3,NACHT[3]); g.r(X0+1,Y1+11,X1-1,Y1+12,GOUD[2]); g.r(X0+1,Y1+13,X1-1,Y1+13,GOUD[3])
         for x in range(x0,x1+1): X=x*P; g.r(X+5,Y1+5,X+10,Y1+9,NACHT[4]); g.r(X+6,Y1+6,X+9,Y1+8,GLOED[1] if (x-CX)%2==0 else HERA[1]); g.r(X+6,Y1+6,X+7,Y1+6,GLOED[0] if (x-CX)%2==0 else HERA[0]); g.r(X+15,Y1+4,X+15,Y1+10,NACHT[1]); g.r(X,Y1+4,X,Y1+10,NACHT[3])
-        L_=(13,8,15,10); br=(9,7,10,6)                              # rots eronder: vier punten per 32, elk met een lichte en een donkere kant
-        for x in range(X0+2,X1-1):
-            u=(x-X0)%32; k=0
-            while u>=br[k]: u-=br[k]; k+=1
-            v=(u+.5)/br[k]; d=min(x-X0,X1-x); h=min(int(L_[k]*(1-abs(v*2-1))**.8)+4,3+d)
-            for j in range(h): q=4 if j==h-1 else 3 if j<2 else (1 if v<.34 else 2 if v<.66 else 3); q=min(4,q+(j>h-4)) if v>.3 else q; g.p(x,Y1+15+j,PUIN[q])
+        for L_,bb,m_,t in ((9,13,3,1),(15,19,0,0),(12,13,19,0)):          # rots eronder: stompe brokken, per 32 drie, elk met een lichte, een gewone en een donkere kant
+            for x in range(X0+2,X1-1):
+                u=(x-X0-m_)%32
+                if u>=bb: continue
+                v=(u+.5)/bb; d=min(x-X0,X1-x); h=min(int(L_*(1-abs(v*2-1)**2.4)**.7)+4,4+d)
+                for j in range(h): q=4 if j==h-1 or u in(0,bb-1) and j>4 else min(3,(1 if v+j*.022<.36 else 2 if v+j*.03<.80 else 3)+t+(j<2)); q=min(3,q+1) if q<4 and j>h-4 and v>.25 else q; g.p(x,Y1+15+j,PUIN[q])
     for z,q in enumerate(ZALEN): rand(CX-PL_B,q['py'],CX+PL_B,q['py']+3,z>0)
     rand(CX-7,LD['y0'],CX+7,LD['y1'])
     q=ZALEN[0]; Y=(q['py']+4)*P
@@ -155,12 +163,21 @@ def eenpalet(K):
     for c in (K.g[0],K.b[0]):
         a=c.a; a[...,:3]&=0xF8; o=a.copy()
         for k,q in M.items(): m=(o[...,:3]==np.array(k,np.uint8)).all(-1)&(o[...,3]>0); m[:LD['y0']*P+4]=False; a[m,:3]=q
+def paletten(K,G,B):
+    """de schijf van het zwarte gat krijgt een eigen palet (die kleuren draaien in de game), de rest wordt verdeeld door gymzaal.py"""
+    vast=SCHIJF+SCHIJF2+LICHT+[(0,0,0),RUIMTE[4]]; vast=np.array([[int(v)&0xF8 for v in c[:3]] for c in vast],np.uint8); G[...,:3]&=0xF8; B[...,:3]&=0xF8; T=G.reshape(H*2,8,W*2,8,4).transpose(0,2,1,3,4)
+    m=(T[:,:,:,:,None,:3]==vast[[*range(12),13]]).all(-1).any((2,3,4)); n=np.zeros((H*2,W*2),bool)
+    for q in ZALEN: n[(q['y']-3)*2:(q['y']+4)*2,(CX-4)*2:(CX+5)*2]=True
+    m=np.kron(m&n,np.ones((8,8),bool)); G[m&~(G[:,:,None,:3]==vast).all(-1).any(-1)]=(*vast[14],255); K.schijf=m&(B[...,3]==0)     # een ster achter de schijf valt weg
+    K.getekend=(G.copy(),B.copy()); g,b=G.copy(),B.copy(); g[m]=(0,0,0,255); kleuren_delen(g,b,'planeten',n=gba.MAXP-1)
+    if 'planeten' not in gba.KLAARPAL: gba.KLAARPAL['planeten']=palet_zoeken(g,b,gba.MAXP-1,1000)
+    g[m]=G[m]; gba.KLAARPAL['planeten']=[*gba.KLAARPAL['planeten'],vast]; return g,b
 def bouw(K,uit,log=print):
     for v,x,y,o in sorted(K.ob[0],key=lambda t:t[0]): K.b[0].at(o,x,y)
-    eenpalet(K); gba.LEEFKLEUR.clear(); gba.LEEFKLEUR.update(tuple(c)[:3] for c in SCHIJF+SCHIJF2); gba.ZOEK=ZT; gba.VASTPAL['planeten']=(SCHIJF+SCHIJF2+LICHT+[RUIMTE[4],(0,0,0)],); G,B=K.g[0].a,K.b[0].a; d=K.dicht[0]
+    eenpalet(K); gba.LEEFKLEUR.clear(); gba.LEEFKLEUR.update(tuple(c)[:3] for c in SCHIJF+SCHIJF2); G0,B0=K.g[0].a,K.b[0].a; G,B=paletten(K,G0,B0); d=K.dicht[0]; gba.PROEF=400
     over=(B[...,3]>0).reshape(H,P,W,P).any((1,3))&(~d|K.over); r=gba.compileer(G,B,uit,'planeten',over,log,K.gedrag); K.beeld,_=gba.render(uit); mp=np.fromfile(uit+'/map.bin','<u2').reshape(H,W)
     (mp|d.astype('<u2')<<10|3<<12).astype('<u2').tofile(uit+'/zaal.bin'); K.uit=dict(W=W,H=H,rand=int(mp[2,1]),wissels={})
-    echt=np.where(B[...,3:]>0,B,G)[...,:3]&0xF8; v=np.abs(echt.astype(int)-(K.beeld&0xF8)).max(-1); K.verschil=v; print('pixels anders dan getekend',int((v>0).sum()),'waarvan duidelijk',int((v>24).sum())); K.echt=echt; return r
+    echt=np.where(B0[...,3:]>0,B0,G0)[...,:3]&0xF8; v=np.abs(echt.astype(int)-(K.beeld&0xF8)).max(-1); K.verschil=v; print('pixels anders dan getekend',int((v>0).sum()),'waarvan duidelijk',int((v>24).sum())); K.echt=echt; return r
 def schijf(uit,K):
     """waar de twaalf kleuren van de schijf in de paletten staan: (palet, kleur). Niets anders op de kaart mag ze gebruiken, want ze draaien mee."""
     PA=[[tuple(int(v)&0xF8 for v in c.split(',')) for c in l.split()] for l in open(uit+'/paletten.pal')]; K_=[tuple(c)[:3] for c in SCHIJF+SCHIJF2]; p=[i for i,q in enumerate(PA) if all(k in q for k in K_)]; assert len(p)==1,p
@@ -171,7 +188,7 @@ def schijf(uit,K):
         for x in range(W):
             if any(abs(y-q['y'])<=3 and abs(x-CX)<=4 for q in ZALEN): continue
             for e in mt[mp[y,x]]: fout+=e>>12==p[0] and bool(ix&set(np.unique(t[e&1023]).tolist()))
-    assert not fout,('schijfkleuren elders gebruikt',fout); m=[np.abs(K.echt-(K.beeld&0xF8).astype(int)).max(-1)[(q['y']-2)*P:(q['y']+3)*P,(CX-3)*P:(CX+4)*P].max() for q in ZALEN]; print('zwart gat: grootste kleurverschil',m); return [(p[0],PA[p[0]].index(k)) for k in K_]
+    assert not fout,('schijfkleuren elders gebruikt',fout); v=K.verschil[K.schijf].max(); print('zwart gat: grootste kleurverschil',v); assert v==0; return [(p[0],PA[p[0]].index(k)) for k in K_]
 # ---- bewijs op alle standen
 def sprongen(q,t,s,puin):
     """s: planeetnummer of 'P' (plateau, op elke x van de voorste rij). Geeft [(doel)] of 'GAT'"""

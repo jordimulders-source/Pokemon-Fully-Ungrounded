@@ -119,27 +119,27 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 ## Het hele nummer
 **Opdracht (Jordi, 26 dec, letterlijk):** "ja en maak er echt een angine de poitrine achtig nummer van, dus de hypnose is de basis, maar niet het hele nummer".
 - **v1** (`../previews/fu_vs_klunp_v1.mp3`, 2:16): gemaakt voor deze opdracht binnenkwam; het figuurtje loopt vrijwel het hele nummer door. Ingehaald door v2.
-- **v2, wacht op Jordi** (`../previews/fu_vs_klunp_v2.mp3`, `fu_klunp.py heel`, 2:05). Basis = clip 1 van ronde 5, begin ongewijzigd:
+- **v2**: niet opgenomen; na het lege stuk zette de bas een gewone nieuwe riff neer en liepen riff en figuurtje in de climax tegelijk tot het eind. Vervangen na de volgende opdracht.
+
+**Opbouw volgens Jordi (26 dec, letterlijk):** "wat ik in gedachten heb is, het begin is prima zo, dan bouwt de hypnose helemaal op todat de drums helemaal te keer gaan, dan houd je dat even vol en dan valt die stil, dan komt er een extreem funky baslijn in, daar wordt weer op doorgebouwd totdat alles weer losgaat en dan transitioneert die in de climax weer terug naar de hypnose". En: "ja die moet niet in 1 maat opeens terugkomen, maar heel slim transitioneren", "dus het is belangrijk dat het funky bass ritme en alles wat daarbovenop komt het ook toelaat".
+- **v3, wacht op Jordi** (`../previews/fu_vs_klunp_v3.mp3`, `fu_klunp.py heel`, 2:22 tot de lus):
 
 | Tijd | Wat |
 |---|---|
-| 0:08 | deel 1, hypnose: figuurtje, dan bas en kick |
-| 0:13 | gewone beat |
-| 0:22 | open hihat, tweede gitaar |
-| 0:27 | dubbel zo snel, bekken, derde gitaar |
-| 0:37 | piramide (8-7-6-5) |
-| 0:42 | climax 1 |
-| 0:51 | leeg: alleen het figuurtje |
-| 0:54 | deel 2: de bas zet alleen een nieuwe riff neer |
-| 1:00 | gitaar neemt de riff over, bas gaat eromheen, beat |
-| 1:11 | open hihat, tweede stem |
-| 1:22 | dubbel zo snel |
-| 1:33 | gaten: iedereen samen op losse slagen, het figuurtje komt zacht terug |
-| 1:39 | piramide 2 (8-7-6-5-4) |
-| 1:44 | climax 2: iedereen de riff, met het figuurtje van zeven erdoorheen |
-| 2:04 | landing, daarna terug naar het figuurtje (niet naar de intro) |
+| 0:08 | hypnose, begin ongewijzigd: figuurtje, bas en kick, 0:13 beat, 0:22 open hihat |
+| 0:27 | dubbel zo snel, 0:37 piramide |
+| 0:42 | drums los, 20 s volgehouden |
+| 1:01 | een klap, dan stil |
+| 1:02 | funky bas alleen, na vier maten kick en hihat |
+| 1:12 | snare erbij, gitaar prikt in de gaten |
+| 1:22 | open hihat, hoge gitaarlijn |
+| 1:32 | drums weer los; van het figuurtje klinkt zacht 1 van de 7 noten |
+| 1:42 | climax: 2, dan 3, dan 5 van de 7 noten |
+| 1:51 | hele figuurtje; de bas speelt om de maat weer zijn hypnosepatroon |
+| 2:01 | alles is weer hypnose, met toms |
+| 2:21 | landing, daarna terug naar het begin van de hypnose (niet naar de intro) |
 
-Van Angine: werkwijze, geen noten (nieuwe basriff na een leeg stuk, eerst gaten dan de klap, twee tellingen tegelijk; `../ANGINE_STUDIE.md`).
+Waarom het past: bas en figuurtje delen hun toonladder, de bas is een zin van zeven maten (dan komen ze samen uit) en de gitaren van het funkstuk blijven boven de hoogte van het figuurtje.
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

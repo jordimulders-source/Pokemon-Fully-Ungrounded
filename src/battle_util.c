@@ -2,9 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
-#include "battle_arena.h"
 #include "battle_environment.h"
-#include "battle_pyramid.h"
 #include "battle_util.h"
 #include "caps.h"
 #include "battle_controllers.h"
@@ -24,7 +22,6 @@
 #include "battle_scripts.h"
 #include "random.h"
 #include "text.h"
-#include "safari_zone.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -87,7 +84,6 @@ ARM_FUNC NOINLINE static uq4_12_t PercentToUQ4_12_Floored(u32 percent);
 
 extern const u8 *const gBattlescriptsForRunningByItem[];
 extern const u8 *const gBattlescriptsForUsingItem[];
-extern const u8 *const gBattlescriptsForSafariActions[];
 
 enum BattlerId GetBattlerAtPosition(enum BattlerPosition position)
 {
@@ -146,32 +142,6 @@ enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget
         return GetBattlerLeftFoe(battler);
     }
 }
-
-static const u8 sPkblToEscapeFactor[][3] = {
-    {
-        [B_MSG_MON_CURIOUS]    = 0,
-        [B_MSG_MON_ENTHRALLED] = 0,
-        [B_MSG_MON_IGNORED]    = 0
-    },{
-        [B_MSG_MON_CURIOUS]    = 3,
-        [B_MSG_MON_ENTHRALLED] = 5,
-        [B_MSG_MON_IGNORED]    = 0
-    },{
-        [B_MSG_MON_CURIOUS]    = 2,
-        [B_MSG_MON_ENTHRALLED] = 3,
-        [B_MSG_MON_IGNORED]    = 0
-    },{
-        [B_MSG_MON_CURIOUS]    = 1,
-        [B_MSG_MON_ENTHRALLED] = 2,
-        [B_MSG_MON_IGNORED]    = 0
-    },{
-        [B_MSG_MON_CURIOUS]    = 1,
-        [B_MSG_MON_ENTHRALLED] = 1,
-        [B_MSG_MON_IGNORED]    = 0
-    }
-};
-static const u8 sGoNearCounterToCatchFactor[] = {4, 3, 2, 1};
-static const u8 sGoNearCounterToEscapeFactor[] = {4, 4, 4, 4};
 
 const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
     [BATTLE_WEATHER_RAIN] =
@@ -626,9 +596,6 @@ void HandleAction_UseMove(void)
         gBattlescriptCurrInstr = GetMoveBattleScript(gCurrentMove);
     }
 
-    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
-        BattleArena_AddMindPoints(gBattlerAttacker);
-
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
         gBattleStruct->battlerState[battler].wasAboveHalfHp = gBattleMons[battler].hp > gBattleMons[battler].maxHP / 2;
@@ -691,7 +658,6 @@ bool32 TryRunFromBattle(enum BattlerId battler)
 {
     bool32 effect = FALSE;
     u8 holdEffect;
-    u8 pyramidMultiplier;
     u8 speedVar;
 
     // If this flag is set, running will never be successful under any circumstances.
@@ -718,24 +684,9 @@ bool32 TryRunFromBattle(enum BattlerId battler)
     }
     else if (GetBattlerAbility(battler) == ABILITY_RUN_AWAY)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-        {
-            gBattleStruct->runTries++;
-            pyramidMultiplier = GetPyramidRunMultiplier();
-            speedVar = (gBattleMons[battler].speed * pyramidMultiplier) / (gBattleMons[GetOppositeBattler(battler)].speed) + (gBattleStruct->runTries * 30);
-            if (speedVar > (Random() & 0xFF))
-            {
-                gLastUsedAbility = ABILITY_RUN_AWAY;
-                gProtectStructs[battler].fleeType = FLEE_ABILITY;
-                effect = TRUE;
-            }
-        }
-        else
-        {
-            gLastUsedAbility = ABILITY_RUN_AWAY;
-            gProtectStructs[battler].fleeType = FLEE_ABILITY;
-            effect = TRUE;
-        }
+        gLastUsedAbility = ABILITY_RUN_AWAY;
+        gProtectStructs[battler].fleeType = FLEE_ABILITY;
+        effect = TRUE;
     }
     else if (IsGhostBattleWithoutScope())
     {
@@ -756,14 +707,7 @@ bool32 TryRunFromBattle(enum BattlerId battler)
         if (!IsBattlerAlive(runningFromBattler))
             runningFromBattler |= BIT_FLANK;
 
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-        {
-            pyramidMultiplier = GetPyramidRunMultiplier();
-            speedVar = (gBattleMons[battler].speed * pyramidMultiplier) / (gBattleMons[runningFromBattler].speed) + (gBattleStruct->runTries * 30);
-            if (speedVar > (Random() & 0xFF))
-                effect = TRUE;
-        }
-        else if (gBattleMons[battler].speed < gBattleMons[runningFromBattler].speed)
+        if (gBattleMons[battler].speed < gBattleMons[runningFromBattler].speed)
         {
             speedVar = (gBattleMons[battler].speed * 128) / (gBattleMons[runningFromBattler].speed) + (gBattleStruct->runTries * 30);
             if (speedVar > (Random() & 0xFF))
@@ -879,24 +823,13 @@ void HandleAction_WatchesCarefully(void)
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MON_WATCHING;
             }
         }
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[0];
+        gBattlescriptCurrInstr = BattleScript_ActionWatchesCarefully;
     }
     else
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MON_WATCHING;
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[0];
+        gBattlescriptCurrInstr = BattleScript_ActionWatchesCarefully;
     }
-    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
-}
-
-void HandleAction_SafariZoneBallThrow(void)
-{
-    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
-    gBattle_BG0_X = 0;
-    gBattle_BG0_Y = 0;
-    gNumSafariBalls--;
-    gLastUsedItem = ITEM_SAFARI_BALL;
-    gBattlescriptCurrInstr = BattleScript_SafariBallThrow;
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
@@ -912,113 +845,8 @@ void HandleAction_ThrowBall(void)
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
-void HandleAction_ThrowPokeblock(void)
-{
-    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
-    gBattle_BG0_X = 0;
-    gBattle_BG0_Y = 0;
-
-    if (IS_FRLG)
-    {
-        // throw bait
-        gBattleStruct->safariBaitThrowCounter += Random() % 5 + 2;
-        if (gBattleStruct->safariBaitThrowCounter > 6)
-            gBattleStruct->safariBaitThrowCounter = 6;
-
-        gBattleStruct->safariRockThrowCounter = 0;
-        gBattleStruct->safariCatchFactor >>= 1;
-
-        if (gBattleStruct->safariCatchFactor <= 2)
-            gBattleStruct->safariCatchFactor = 3;
-
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[5];
-    }
-    else
-    {
-        // throw pokeblock
-        gBattleCommunication[MULTISTRING_CHOOSER] = gBattleResources->bufferB[gBattlerAttacker][1] - 1;
-        gLastUsedItem = gBattleResources->bufferB[gBattlerAttacker][2];
-
-        if (gBattleResults.pokeblockThrows < 255)
-            gBattleResults.pokeblockThrows++;
-        if (gBattleStruct->safariPkblThrowCounter < 3)
-            gBattleStruct->safariPkblThrowCounter++;
-        if (gBattleStruct->safariEscapeFactor > 1)
-        {
-            // BUG: safariEscapeFactor can become 0 below. This causes the pokeblock throw glitch.
-            #ifdef BUGFIX
-            if (gBattleStruct->safariEscapeFactor <= sPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]])
-            #else
-            if (gBattleStruct->safariEscapeFactor < sPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]])
-            #endif
-                gBattleStruct->safariEscapeFactor = 1;
-            else
-                gBattleStruct->safariEscapeFactor -= sPkblToEscapeFactor[gBattleStruct->safariPkblThrowCounter][gBattleCommunication[MULTISTRING_CHOOSER]];
-        }
-
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[2];
-    }
-
-    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
-}
-
-void HandleAction_GoNear(void)
-{
-    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
-    gBattle_BG0_X = 0;
-    gBattle_BG0_Y = 0;
-
-    if (IS_FRLG)
-    {
-        // throw rock
-        gBattleStruct->safariRockThrowCounter += Random() % 5 + 2;
-        if (gBattleStruct->safariRockThrowCounter > 6)
-            gBattleStruct->safariRockThrowCounter = 6;
-
-        gBattleStruct->safariBaitThrowCounter = 0;
-        gBattleStruct->safariCatchFactor <<= 1;
-
-        if (gBattleStruct->safariCatchFactor > 20)
-            gBattleStruct->safariCatchFactor = 20;
-
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[4];
-    }
-    else
-    {
-        // go near
-        gBattleStruct->safariCatchFactor += sGoNearCounterToCatchFactor[gBattleStruct->safariGoNearCounter];
-        if (gBattleStruct->safariCatchFactor > 20)
-            gBattleStruct->safariCatchFactor = 20;
-
-        gBattleStruct->safariEscapeFactor += sGoNearCounterToEscapeFactor[gBattleStruct->safariGoNearCounter];
-        if (gBattleStruct->safariEscapeFactor > 20)
-            gBattleStruct->safariEscapeFactor = 20;
-
-        if (gBattleStruct->safariGoNearCounter < 3)
-        {
-            gBattleStruct->safariGoNearCounter++;
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CREPT_CLOSER;
-        }
-        else
-        {
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_GET_CLOSER;
-        }
-        gBattlescriptCurrInstr = gBattlescriptsForSafariActions[1];
-    }
-
-    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
-}
-
 #undef safariBaitThrowCounter
 #undef safariRockThrowCounter
-
-void HandleAction_SafariZoneRun(void)
-{
-    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
-    PlaySE(SE_FLEE);
-    gCurrentTurnActionNumber = gBattlersCount;
-    gBattleOutcome = B_OUTCOME_RAN;
-}
 
 void HandleAction_WallyBallThrow(void)
 {
@@ -1028,7 +856,7 @@ void HandleAction_WallyBallThrow(void)
 
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gBattlerAttacker, gBattlerPartyIndexes[gBattlerAttacker])
 
-    gBattlescriptCurrInstr = gBattlescriptsForSafariActions[3];
+    gBattlescriptCurrInstr = BattleScript_ActionWallyThrow;
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
     gActionsByTurnOrder[1] = B_ACTION_FINISHED;
 }
@@ -3797,6 +3625,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             {
                 gFieldStatuses |= STATUS_FIELD_TRICK_ROOM;
                 gFieldTimers.trickRoomTimer = 5;
+                SaveBattlerAttacker(gBattlerAttacker);
+                gBattlerAttacker = battler; // anders noemt de tekst de laatste aanvaller ("Singulord twisted the dimensions!")
                 BattleScriptCall(BattleScript_DimensionalWarpActivates);
                 effect++;
             }
@@ -6080,8 +5910,6 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(gBattlerAttacker) == B_POSITION_PLAYER_RIGHT)
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
-        return OBEYS;
-    if (gDebugBattleTest) // Project Grounded: testteam van debugmenu "Battle test"
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;

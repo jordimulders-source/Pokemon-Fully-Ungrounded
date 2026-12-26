@@ -11,10 +11,11 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **San Picante** | Woestijndorp (gym 3 Fire) | *picante* = pittig, met San zoals San Pedro |
 | **Las Ruincas** | Ruïnestad (gym 4 Dragon) | *ruinas* + Inca; "Las" van Jordi |
 | **Astrazonas** | Diepe jungle (gym 8 Cosmic) | *astra* (sterren) + Amazonas |
+| **Switi Moksi City** (met City, Jordi 25 dec) | Smeltkroes (gym 7 Grass, inspiratie Paramaribo) | Sranantongo: *switi* (fijn, lekker) + *moksi* (gemengd) |
 | **Locro Lagoon** (naam van Jordi) | Rode lagune | *locro* = oranjerode stoofpot uit de Andes |
 
 - Jordi (23 dec) wilde bij de beginstad "een verwijzing naar de hoogte doen en laten starten met La", "wel pokemon stijl houden", met "woord grappen met alt of altura"; op La Caltura: "is wel vet ja".
-- **Zonder City/Town achter de naam** (Jordi, 23 dec): "Ik merk dat sinds gen 8 er geen city of town meer wordt gebruikt", "Maar alles daarvoor wel", "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben".
+- **Zonder City/Town achter de naam** (Jordi, 23 dec): "Ik merk dat sinds gen 8 er geen city of town meer wordt gebruikt", "Maar alles daarvoor wel", "Ja het kan dus zonder. Zoals irl ook veel steden dat niet hebben". Uitzondering: Switi Moksi City (Jordi, 25 dec).
 - **Werknamen** (Jordi, 23 dec): "het zijn in eerste instantie werknamen. Als het niet bevalt kan het altijd veranderd worden".
 - **Routes krijgen ook een naam, geen nummer** (Jordi, 23 dec: "Ik wil routes ook namen gaan geven en niet route 301 oid").
 - No-go's voor locatienamen (voorstel Claude, nog niet bevestigd): echte plaatsnamen; een kaal woordenboekwoord; een grap die alleen met uitleg werkt; lang of lastig uit te spreken; volken, geloof, politiek, drugs of schuttingtaal; lijkt te veel op een Pokémon, move of bestaande plaats; overal dezelfde truc (niet elke stad "La ...").
@@ -59,7 +60,7 @@ Ronde 2 (Claude, 23 dec, wacht op Jordi), in de stijl van Jordi's eigen Rocoto R
 
 ## Gymsteden: stand 23 dec
 - Jordi: "Salterra, Helado Heights, San Picante, Las Ruincas, Astrazonas vind ik goed."
-- **Smeltkroes (gym 7 Grass):** "Moksi maar iets erbij". Voorstellen Claude, open: Nieuw Moksi (zoals Nieuw Nickerie en Nieuw Amsterdam in Suriname), Moksiana (Moksi + Guiana), Moksi Foto (*foto* = stad in het Sranantongo). *Moksi* = gemengd.
+- **Smeltkroes (gym 7 Grass) = Switi Moksi City (Jordi, 25 dec).** Uitgangspunt was "Moksi maar iets erbij". Betekenis, letterlijk: "Het moet vooral een teken in de game zijn voor een melting pot die goed werkt ondanks dat dit irl in suriname mogelijk anders is politiek, zijn de mensen daar goed van elkaar". *Moksi patu* = "melting pot", ook gezegd van een gemengde gemeenschap (Google, via Jordi). Afgevallen: Moksi Wiri ("Wiri is slang voor wiet haha"), Paramoksi, Moksi Alesi, Moksi Patu, Nieuw Moksi, Moksiana, Moksi Foto.
 - **Havenstad (gym 5 Poison): Malos Aires nog niet zeker:** "is wel grappig, maar dan moeten we er wel echt een smerige stad van maken en daar ben ik nog niet 100% zeker van". Nog niet in de game.
 - **Alliteratie:** "Daarnaast hoeven niet alles alliteratie".
 

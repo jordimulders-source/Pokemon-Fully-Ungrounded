@@ -624,21 +624,22 @@ PROGRAMS.update({
     46: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150',   # droge pauk voor doorlopende ritmes (47 klinkt lang na en kost 2-3 stemmen)
 })
 
-# Bleb Florp (25 dec, klanken uit dada_samples.py): 88 gitaar, 89 gitaar hoog, 90 gitaar met octaver,
-# 91 open akkoord, 92 bas met plectrum, 93 kreet "bleh"
+# Bleb Florp (25 dec, klanken uit dada_samples.py): 88-91 gitaar, vier harde aanslagen; 94-97 vier zachte (het nummer wisselt per noot van
+# programma, zodat geen twee aanslagen na elkaar gelijk zijn); 92 bas met plectrum, 93 kreet "bleh"
 PROGRAMS.update({
-    88: '\tvoice_keysplit voicegroup_fu_dada_gtr_keysplit, keysplit_fu_s56',
-    89: '\tvoice_keysplit voicegroup_fu_dada_hoog_keysplit, keysplit_fu_s68',
-    90: '\tvoice_keysplit voicegroup_fu_dada_oct_keysplit, keysplit_fu_s68',
-    91: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_akk_50, 255, 0, 255, 90',
     92: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_bas_38, 255, 0, 255, 25',
     93: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_dada_bleh, 255, 0, 255, 120',
 })
-KEYSPLITS.update({'dada_gtr': ('fu_s56', [('fu_dada_gtr_50', 25), ('fu_dada_gtr_62', 25)]),
-                  'dada_hoog': ('fu_s68', [('fu_dada_gtr_62', 25), ('fu_dada_gtr_74', 25)]),
-                  'dada_oct': ('fu_s68', [('fu_dada_oct_62', 25), ('fu_dada_oct_74', 25)])})
-DRUMKIT += [('fu_dada_kick', 60, 64, 0), ('fu_dada_snare', 60, 64, 0), ('fu_dada_tom', 64, 80, 0), ('fu_dada_tom', 57, 48, 0)]   # 76-79
-DRUM_NAMES += '\n@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag'
+DADA_ZONES = ((59, 60), (61, 62), (64, 65), (67, 69), (71, 72), (74, 75), (77, 127))      # (grondtoets, t/m toets)
+TABELLEN = {'fu_dada7': [t for _, t in DADA_ZONES]}                   # keysplittabellen met meer dan twee delen
+for _k in range(4):
+    for _p, _s in ((88, 'h'), (94, 'z')):
+        PROGRAMS[_p + _k] = '\tvoice_keysplit voicegroup_fu_dada_%s%d_keysplit, keysplit_fu_dada7' % (_s, _k)
+        KEYSPLITS['dada_%s%d' % (_s, _k)] = ('fu_dada7', [('fu_dada_fender_%d_%s%d' % (
+            z, _s if z == 59 else 'h', _k if z < 64 else _k % 2), 50) for z, _ in DADA_ZONES])
+DRUMKIT += [('fu_dada_kick', 60, 64, 0), ('fu_dada_snare', 60, 64, 0), ('fu_dada_tom', 64, 80, 0), ('fu_dada_tom', 57, 48, 0),   # 76-79
+            ('fu_dada_crash', 60, 40, 200), ('fu_dada_ruis', 60, 92, 200)]                                                              # 80-81
+DRUM_NAMES += '\n@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag, 80 lange crash, 81 crash-ride (ruis)'
 
 
 def write_voicegroup():
@@ -670,7 +671,8 @@ def write_voicegroup():
     tables = open('sound/keysplit_tables.inc').read()
     for table, _ in KEYSPLITS.values():
         if 'keysplit %s,' % table not in tables:
-            tables = tables.rstrip('\n') + '\n\nkeysplit %s, 0\n\tsplit 0, %d\n\tsplit 1, 127\n' % (table, int(table[-2:]))
+            grens = TABELLEN.get(table) or [int(table[-2:]), 127]
+            tables = tables.rstrip('\n') + '\n\nkeysplit %s, 0\n' % table + ''.join('\tsplit %d, %d\n' % g for g in enumerate(grens))
     open('sound/keysplit_tables.inc', 'w').write(tables)
     # Geen DPCM: compressie gaf ruis bij gitaar en fluit en scheelde maar 71 KB (Jordi, 22 dec).
     vgi = open('sound/voice_groups.inc').read()

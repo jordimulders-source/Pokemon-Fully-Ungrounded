@@ -2,13 +2,9 @@
 #include "data.h"
 #include "main.h"
 #include "battle.h"
-#include "battle_frontier.h"
-#include "battle_pike.h"
-#include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_partner.h"
-#include "battle_tower.h"
 #include "battle_transition.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -34,17 +30,15 @@
 #include "malloc.h"
 #include "metatile_behavior.h"
 #include "palette.h"
+#include "party_menu.h"
 #include "random.h"
-#include "safari_zone.h"
 #include "script.h"
 #include "script_pokemon_util.h"
-#include "secret_base.h"
 #include "sound.h"
 #include "starter_choose.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
-#include "trainer_hill.h"
 #include "trainer_pools.h"
 #include "trainer_see.h"
 #include "trainer_util.h"
@@ -61,7 +55,6 @@
 #include "constants/songs.h"
 #include "constants/trainers.h"
 #include "field_specials.h"
-#include "constants/trainer_hill.h"
 #include "constants/weather.h"
 
 enum TransitionType
@@ -73,8 +66,6 @@ enum TransitionType
 };
 
 // this file's functions
-static void DoBattlePikeWildBattle(void);
-static void DoSafariBattle(void);
 static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
@@ -119,38 +110,6 @@ static const u8 sBattleTransitionTable_Trainer[][2] =
     [TRANSITION_TYPE_CAVE]   = {B_TRANSITION_SHUFFLE,         B_TRANSITION_BIG_POKEBALL},
     [TRANSITION_TYPE_FLASH]  = {B_TRANSITION_BLUR,            B_TRANSITION_GRID_SQUARES},
     [TRANSITION_TYPE_WATER]  = {B_TRANSITION_SWIRL,           B_TRANSITION_RIPPLE},
-};
-
-// Battle Frontier (excluding Pyramid and Dome, which have their own tables below)
-static const u8 sBattleTransitionTable_BattleFrontier[] =
-{
-    B_TRANSITION_FRONTIER_LOGO_WIGGLE,
-    B_TRANSITION_FRONTIER_LOGO_WAVE,
-    B_TRANSITION_FRONTIER_SQUARES,
-    B_TRANSITION_FRONTIER_SQUARES_SCROLL,
-    B_TRANSITION_FRONTIER_CIRCLES_MEET,
-    B_TRANSITION_FRONTIER_CIRCLES_CROSS,
-    B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL,
-    B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL,
-    B_TRANSITION_FRONTIER_CIRCLES_MEET_IN_SEQ,
-    B_TRANSITION_FRONTIER_CIRCLES_CROSS_IN_SEQ,
-    B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ,
-    B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ
-};
-
-static const u8 sBattleTransitionTable_BattlePyramid[] =
-{
-    B_TRANSITION_FRONTIER_SQUARES,
-    B_TRANSITION_FRONTIER_SQUARES_SCROLL,
-    B_TRANSITION_FRONTIER_SQUARES_SPIRAL
-};
-
-static const u8 sBattleTransitionTable_BattleDome[] =
-{
-    B_TRANSITION_FRONTIER_LOGO_WIGGLE,
-    B_TRANSITION_FRONTIER_SQUARES,
-    B_TRANSITION_FRONTIER_SQUARES_SCROLL,
-    B_TRANSITION_FRONTIER_SQUARES_SPIRAL
 };
 
 #define REMATCH(trainer1, trainer2, trainer3, trainer4, trainer5, map)  \
@@ -262,9 +221,7 @@ static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
 
 void BattleSetup_StartWildBattle(void)
 {
-    if (GetSafariZoneFlag())
-        DoSafariBattle();
-    else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+    if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         DoGhostBattle();
     else
         DoStandardWildBattle(FALSE);
@@ -273,6 +230,24 @@ void BattleSetup_StartWildBattle(void)
 void BattleSetup_StartDoubleWildBattle(void)
 {
     DoStandardWildBattle(TRUE);
+}
+
+// Fully Ungrounded: stonden in frontier_util.c (CallFrontierUtilFunc met FRONTIER_DATA_SELECTED_MON_ORDER en
+// FRONTIER_UTIL_FUNC_SAVE_PARTY); gebruikt door de multi-macro's (asm/macros/multi_battle.inc) en NPC-volgers.
+void SaveMultiBattlePartyOrder(void)
+{
+    for (u32 i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
+        gSaveBlock2Ptr->frontier.selectedPartyMons[i] = gSelectedOrderFromParty[i];
+}
+
+void SaveMultiBattleParty(void)
+{
+    for (u32 i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
+    {
+        u32 monId = gSaveBlock2Ptr->frontier.selectedPartyMons[i] - 1;
+        if (monId < PARTY_SIZE)
+            SavePlayerPartyMon(monId, &gParties[B_TRAINER_PLAYER][i]);
+    }
 }
 
 void BattleSetup_StartMultiBattle(void)
@@ -313,11 +288,6 @@ void BattleSetup_StartMultiBattle(void)
 }
 
 
-void BattleSetup_StartBattlePikeWildBattle(void)
-{
-    DoBattlePikeWildBattle();
-}
-
 static void DoStandardWildBattle(bool32 isDouble)
 {
     LockPlayerFieldControls();
@@ -331,11 +301,6 @@ static void DoStandardWildBattle(bool32 isDouble)
     }
     else if (isDouble)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        VarSet(VAR_TEMP_E, 0);
-        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
-    }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -350,11 +315,6 @@ void DoStandardWildBattle_Debug(void)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = 0;
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
-        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
-    }
     CreateBattleStartTask_Debug(GetWildBattleTransition(), 0);
     //IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     //IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -376,16 +336,6 @@ void BattleSetup_StartRoamerBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
-static void DoSafariBattle(void)
-{
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndSafariBattle;
-    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
-}
-
 static void DoGhostBattle(void)
 {
     LockPlayerFieldControls();
@@ -399,20 +349,6 @@ static void DoGhostBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
 
-static void DoBattlePikeWildBattle(void)
-{
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_PIKE;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
-    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    IncrementGameStat(GAME_STAT_WILD_BATTLES);
-    IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
-}
-
 static void DoTrainerBattle(void)
 {
     CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_A][0], TRAINER_BATTLE_PARAM.opponentA);
@@ -422,28 +358,6 @@ static void DoTrainerBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
     TryUpdateGymLeaderRematchFromTrainer();
-}
-
-static void DoBattlePyramidTrainerHillBattle(void)
-{
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-        CreateBattleStartTask(GetSpecialBattleTransition(B_TRANSITION_GROUP_B_PYRAMID), 0);
-    else
-        CreateBattleStartTask(GetSpecialBattleTransition(B_TRANSITION_GROUP_TRAINER_HILL), 0);
-
-    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
-    TryUpdateGymLeaderRematchFromTrainer();
-}
-
-// Initiates battle where Wally catches Ralts
-void StartWallyTutorialBattle(void)
-{
-    CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_RALTS, 5);
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
-    gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
-    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
 void StartOldManTutorialBattle(void)
@@ -510,27 +424,6 @@ void BattleSetup_StartLatiBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
-// Project Grounded: debugmenu "Battle test…": een trainergevecht met dezelfde transitie en muziek als in de game,
-// maar zonder trainerflags, Match Call of white-out (het eindcallback komt uit debug.c). Met een tweede trainer
-// wordt het een dubbel tegen twee trainers (zoals Archie + Maxie in Sootopolis).
-void BattleSetup_StartBattleTestTrainer(u16 trainerA, u16 trainerB, void (*endCallback)(void))
-{
-    memset(gTrainerBattleParameter.data, 0, sizeof(TrainerBattleParameter));
-    sTrainerBattleEndScript = NULL;
-    TRAINER_BATTLE_PARAM.opponentA = trainerA;
-    TRAINER_BATTLE_PARAM.opponentB = trainerB;
-    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
-    if (trainerB != TRAINER_NONE)
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS;
-    sNoOfPossibleTrainerRetScripts = 0;
-    gNoOfApproachingTrainers = 0;
-    sShouldCheckTrainerBScript = FALSE;
-    gWhichTrainerToFaceAfterBattle = 0;
-    gMain.savedCallback = endCallback;
-    LockPlayerFieldControls();
-    CreateBattleStartTask(GetTrainerBattleTransition(), 0);
-}
-
 // Fully Ungrounded: alle eigen legendary-intro's zijn weg; vanilla-transities, vanilla-muziek
 void BattleSetup_StartLegendaryBattle(void)
 {
@@ -588,23 +481,6 @@ void BattleSetup_StartLegendaryBattle(void)
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_C_VS_LEGEND_BEAST);
         break;
     }
-
-    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    IncrementGameStat(GAME_STAT_WILD_BATTLES);
-    IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
-}
-
-void StartGroudonKyogreBattle(void)
-{
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-
-    if (gGameVersion == VERSION_RUBY)
-        CreateBattleStartTask(B_TRANSITION_ANGLED_WIPES, MUS_VS_KYOGRE_GROUDON); // GROUDON
-    else
-        CreateBattleStartTask(B_TRANSITION_RIPPLE, MUS_VS_KYOGRE_GROUDON); // KYOGRE
 
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -678,7 +554,7 @@ static void CB2_EndWildBattle(void)
             HealPlayerParty();
     }
 
-    if (IsPlayerDefeated(gBattleOutcome) == TRUE && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InBattlePike())
+    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
         SetMainCallback2(CB2_WhiteOut);
     }
@@ -697,10 +573,7 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        else
-            SetMainCallback2(CB2_WhiteOut);
+        SetMainCallback2(CB2_WhiteOut);
     }
     else
     {
@@ -876,19 +749,9 @@ enum BattleTransition GetWildBattleTransition(void)
         return routeTransition;
 
     if (enemyLevel < playerLevel)
-    {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-            return B_TRANSITION_BLUR;
-        else
-            return sBattleTransitionTable_Wild[transitionType][0];
-    }
+        return sBattleTransitionTable_Wild[transitionType][0];
     else
-    {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-            return B_TRANSITION_GRID_SQUARES;
-        else
-            return sBattleTransitionTable_Wild[transitionType][1];
-    }
+        return sBattleTransitionTable_Wild[transitionType][1];
 }
 
 enum BattleTransition GetTrainerBattleTransition(void)
@@ -910,6 +773,9 @@ enum BattleTransition GetTrainerBattleTransition(void)
 
     if (trainerClass == TRAINER_CLASS_LA_BANDA) // Fully Ungrounded
         return B_TRANSITION_LA_BANDA;
+
+    if (trainerClass == TRAINER_CLASS_BLEB_FLORP) // Fully Ungrounded
+        return B_TRANSITION_BLEB_FLORP;
 
     if (trainerClass == TRAINER_CLASS_TEAM_MAGMA
         || trainerClass == TRAINER_CLASS_MAGMA_LEADER
@@ -945,56 +811,16 @@ enum BattleTransition GetTrainerBattleTransition(void)
         return sBattleTransitionTable_Trainer[transitionType][1];
 }
 
-#define RANDOM_TRANSITION(table) (table[Random() % ARRAY_COUNT(table)])
 enum BattleTransition GetSpecialBattleTransition(enum BattleTransitionGroup id)
 {
-    u16 var;
+    // Fully Ungrounded: Frontier en Trainer Hill zijn weg; alleen Secret Base en e-Reader gebruiken dit nog
     u8 enemyLevel = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL);
     u8 playerLevel = GetSumOfPlayerPartyLevel(1);
 
     if (enemyLevel < playerLevel)
-    {
-        switch (id)
-        {
-        case B_TRANSITION_GROUP_TRAINER_HILL:
-        case B_TRANSITION_GROUP_SECRET_BASE:
-        case B_TRANSITION_GROUP_E_READER:
-            return B_TRANSITION_POKEBALLS_TRAIL;
-        case B_TRANSITION_GROUP_B_PYRAMID:
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattlePyramid);
-        case B_TRANSITION_GROUP_B_DOME:
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattleDome);
-        default:
-            break;
-        }
-
-        if (VarGet(VAR_FRONTIER_BATTLE_MODE) != FRONTIER_MODE_LINK_MULTIS)
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattleFrontier);
-    }
+        return B_TRANSITION_POKEBALLS_TRAIL;
     else
-    {
-        switch (id)
-        {
-        case B_TRANSITION_GROUP_TRAINER_HILL:
-        case B_TRANSITION_GROUP_SECRET_BASE:
-        case B_TRANSITION_GROUP_E_READER:
-            return B_TRANSITION_BIG_POKEBALL;
-        case B_TRANSITION_GROUP_B_PYRAMID:
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattlePyramid);
-        case B_TRANSITION_GROUP_B_DOME:
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattleDome);
-        default:
-            break;
-        }
-
-        if (VarGet(VAR_FRONTIER_BATTLE_MODE) != FRONTIER_MODE_LINK_MULTIS)
-            return RANDOM_TRANSITION(sBattleTransitionTable_BattleFrontier);
-    }
-
-    var = gSaveBlock2Ptr->frontier.trainerIds[gSaveBlock2Ptr->frontier.curChallengeBattleNum * 2 + 0]
-        + gSaveBlock2Ptr->frontier.trainerIds[gSaveBlock2Ptr->frontier.curChallengeBattleNum * 2 + 1];
-
-    return sBattleTransitionTable_BattleFrontier[var % ARRAY_COUNT(sBattleTransitionTable_BattleFrontier)];
+        return B_TRANSITION_BIG_POKEBALL;
 }
 
 void ChooseStarter(void)
@@ -1116,51 +942,6 @@ else                \
     PUSH(alt)       \
 }                   \
 
-static void BattleSetup_ConfigureApproachingFacilityTrainerBattle(TrainerBattleParameter *battleParams, struct ScriptStack *scrStack)
-{
-    SetMapVarsToTrainerA();
-
-    PUSH(EventSnippet_StartTrainerApproach)
-    PUSH(EventSnippet_PlayTrainerEncounterMusic)
-    PUSH(EventSnippet_TrainerApproach)
-    PUSH(EventSnippet_ShowTrainerIntroMsg)
-
-    if (gNoOfApproachingTrainers > 1) 
-    {
-        SetMapVarsToTrainerB();
-
-        PUSH(EventSnippet_PrepareSecondTrainerApproach)
-        PUSH(EventSnippet_PlayTrainerEncounterMusic)
-        PUSH(EventSnippet_TrainerApproach)
-        PUSH(EventSnippet_ShowTrainerIntroMsg)
-    }
-
-    PUSH(EventSnippet_DoTrainerBattle)
-    PUSH(EventSnippet_EndTrainerBattle)
-}
-
-static void BattleSetup_ConfigureFacilityTrainerBattle(TrainerBattleParameter *battleParams, struct ScriptStack *scrStack)
-{
-    SetMapVarsToTrainerA();
-
-    PUSH(EventSnippet_Lock)
-    PUSH(EventSnippet_FacePlayer)
-    PUSH(EventSnippet_RevealTrainer)
-
-    if (GetTrainerFlag()) {
-        PUSH(EventSnippet_GotoPostBattleScript)
-        return;
-    }
-
-    PUSH(EventSnippet_PlayTrainerEncounterMusic)
-    PUSH(EventSnippet_SetTrainerFacingDirection)
-    PUSH(EventSnippet_ShowTrainerIntroMsg)
-    PUSH(EventSnippet_DoTrainerBattle)
-    PUSH(EventSnippet_EndTrainerBattle)
-
-    return;
-}
-
 static void BattleSetup_ConfigureApproachingTrainerBattle(TrainerBattleParameter *battleParams, struct ScriptStack *scrStack)
 {
     SetMapVarsToTrainerA();
@@ -1264,81 +1045,6 @@ void ConfigureApproachingTrainerBattle(struct ApproachingTrainer *approachingTra
     ScriptContext_Enable();
 }
 
-static void SetFacilityOpponent(u8 facility, u8 localId, bool8 isTrainerA)
-{
-    u16 trainerId = TRAINER_NONE;
-
-    switch (facility) {
-        case FACILITY_BATTLE_PYRAMID:
-            trainerId = LocalIdToPyramidTrainerId(localId);
-            break;
-        case FACILITY_BATTLE_TRAINER_HILL:
-            trainerId = LocalIdToHillTrainerId(localId);
-            break;
-        default:
-            errorf("Invalid facility: %d", facility);
-    } 
-
-    if (isTrainerA) {
-        TRAINER_BATTLE_PARAM.opponentA = trainerId;
-        TRAINER_BATTLE_PARAM.objEventLocalIdA = localId;
-    } else {
-        TRAINER_BATTLE_PARAM.opponentB = trainerId;
-        TRAINER_BATTLE_PARAM.objEventLocalIdB = localId;
-    }
-   
-}
-
-void ConfigureFacilityTrainerBattle(u8 facility, const u8* scriptEndPtr)
-{
-    InitTrainerBattleParameter();
-
-    struct ScriptStack trainerBattleScriptStack;
-    InitScriptStack(&trainerBattleScriptStack);
-
-    SetFacilityOpponent(facility, gSpecialVar_LastTalked, TRUE);
-
-    sTrainerBattleEndScript = (u8*)scriptEndPtr;
-
-    BattleSetup_ConfigureFacilityTrainerBattle(&gTrainerBattleParameter, &trainerBattleScriptStack);
-    ScriptContext_SetupGlobalContextFromStack(&trainerBattleScriptStack);
-    ScriptContext_Enable();
-}
-
-void ConfigureApproachingFacilityTrainerBattle(struct ApproachingTrainer *approachingTrainer)
-{
-    u8 facility, localId;
-    const u8 *scriptEndPtr;
-
-    InitTrainerBattleParameter();
-
-    struct ScriptStack trainerBattleScriptStack;
-    InitScriptStack(&trainerBattleScriptStack);
-
-    facility = *(approachingTrainer[0].trainerScriptPtr + FACILITYBATTLE_OPCODE_OFFSET);
-    localId = gObjectEvents[approachingTrainer[0].objectEventId].localId;
-    scriptEndPtr = approachingTrainer[0].trainerScriptPtr + FACILITYBATTLE_OPCODE_OFFSET + 1; 
-
-    SetFacilityOpponent(facility, localId, TRUE);
-    
-    if (gNoOfApproachingTrainers > 1)
-    {
-        gApproachingTrainerId++;
-        facility = *(approachingTrainer[1].trainerScriptPtr + FACILITYBATTLE_OPCODE_OFFSET);
-        localId = gObjectEvents[approachingTrainer[1].objectEventId].localId;
-        scriptEndPtr = approachingTrainer[1].trainerScriptPtr + FACILITYBATTLE_OPCODE_OFFSET + 1; 
-
-        SetFacilityOpponent(facility, localId, FALSE);
-    }
-
-    sTrainerBattleEndScript = (u8*)scriptEndPtr;
-    gApproachingTrainerId = 0;
-
-    BattleSetup_ConfigureApproachingFacilityTrainerBattle(&gTrainerBattleParameter, &trainerBattleScriptStack);
-    ScriptContext_SetupGlobalContextFromStack(&trainerBattleScriptStack);
-    ScriptContext_Enable();
-}
-
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data)
 {
     TrainerBattleParameter *temp = (TrainerBattleParameter*)(data + TRAINERBATTLE_OPCODE_OFFSET);
@@ -1375,12 +1081,7 @@ u8 GetRivalBattleFlags(void)
 
 bool8 GetTrainerFlag(void)
 {
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-        return GetBattlePyramidTrainerFlag(gSelectedObjectEvent);
-    else if (InTrainerHill())
-        return GetHillTrainerFlag(gSelectedObjectEvent);
-    else
-        return FlagGet(GetTrainerAFlag());
+    return FlagGet(GetTrainerAFlag());
 }
 
 static void SetBattledTrainersFlags(void)
@@ -1421,7 +1122,6 @@ static void TrySetInverseBattleFlag(void)
 
 void BattleSetup_StartTrainerBattle(void)
 {
-    Grounded_KubfuTowerBattleStart(TRAINER_BATTLE_PARAM.opponentA); // Project Grounded: Kubfu-torens, alleen Kubfu vecht
     if (gNoOfApproachingTrainers == 2)
     {
         if (FollowerNPCIsBattlePartner())
@@ -1445,40 +1145,7 @@ void BattleSetup_StartTrainerBattle(void)
     if (TRAINER_BATTLE_PARAM.earlyRival && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL)
         gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
 
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
-        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
-
-        if (gNoOfApproachingTrainers == 2)
-        {
-            FillFrontierTrainersParties(1);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][2]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_B][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_B][2]);
-        }
-        else
-        {
-            FillFrontierTrainerParty(1);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][1]);
-            ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][2]);
-        }
-
-        MarkApproachingPyramidTrainersAsBattled();
-    }
-    else if (InTrainerHillChallenge())
-    {
-        gBattleTypeFlags |= BATTLE_TYPE_TRAINER_HILL;
-
-        if (gNoOfApproachingTrainers == 2)
-            FillHillTrainersParties();
-        else
-            FillHillTrainerParty();
-
-        SetHillTrainerFlag();
-    }
-    else if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+    if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
     {
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
@@ -1489,15 +1156,8 @@ void BattleSetup_StartTrainerBattle(void)
     gWhichTrainerToFaceAfterBattle = 0;
     gMain.savedCallback = CB2_EndTrainerBattle;
 
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
-    {
-        DoBattlePyramidTrainerHillBattle();
-    }
-    else
-    {
-        TrySetInverseBattleFlag();
-        DoTrainerBattle();
-    }
+    TrySetInverseBattleFlag();
+    DoTrainerBattle();
 
     ScriptContext_Stop();
 }
@@ -1555,7 +1215,6 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
-    Grounded_KubfuTowerBattleEnd(); // Project Grounded: team terug na een Kubfu-torengevecht (ook bij verlies: geen white-out)
     HandleBattleVariantEndParty();
     FlagClear(B_FLAG_INVERSE_BATTLE);
 
@@ -1599,7 +1258,7 @@ static void CB2_EndTrainerBattle(void)
     }
     else if (IsPlayerDefeated(gBattleOutcome))
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge() || FlagGet(B_FLAG_NO_WHITEOUT))
+        if (FlagGet(B_FLAG_NO_WHITEOUT))
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);
@@ -1608,11 +1267,8 @@ static void CB2_EndTrainerBattle(void)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         DowngradeBadPoison();
-        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && !InTrainerHillChallenge())
-        {
-            RegisterTrainerInMatchCall();
-            SetBattledTrainersFlags();
-        }
+        RegisterTrainerInMatchCall();
+        SetBattledTrainersFlags();
     }
 }
 
@@ -1652,28 +1308,7 @@ void BattleSetup_StartRematchBattle(void)
 
 void ShowTrainerIntroSpeech(void)
 {
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        if (gNoOfApproachingTrainers == 0 || gNoOfApproachingTrainers == 1)
-            CopyPyramidTrainerSpeechBefore(LocalIdToPyramidTrainerId(gSpecialVar_LastTalked));
-        else
-            CopyPyramidTrainerSpeechBefore(LocalIdToPyramidTrainerId(gObjectEvents[gApproachingTrainers[gApproachingTrainerId].objectEventId].localId));
-
-        ShowFieldMessageFromBuffer();
-    }
-    else if (InTrainerHillChallenge())
-    {
-        if (gNoOfApproachingTrainers == 0 || gNoOfApproachingTrainers == 1)
-            CopyTrainerHillTrainerText(TRAINER_HILL_TEXT_INTRO, LocalIdToHillTrainerId(gSpecialVar_LastTalked));
-        else
-            CopyTrainerHillTrainerText(TRAINER_HILL_TEXT_INTRO, LocalIdToHillTrainerId(gObjectEvents[gApproachingTrainers[gApproachingTrainerId].objectEventId].localId));
-
-        ShowFieldMessageFromBuffer();
-    }
-    else
-    {
-        ShowFieldMessage(GetIntroSpeechOfApproachingTrainer());
-    }
+    ShowFieldMessage(GetIntroSpeechOfApproachingTrainer());
 }
 
 const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
@@ -1803,10 +1438,7 @@ const u8 *GetTrainerALoseText(void)
 {
     const u8 *string;
 
-    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
-        string = GetSecretBaseTrainerLoseText();
-    else
-        string = TRAINER_BATTLE_PARAM.defeatTextA;
+    string = TRAINER_BATTLE_PARAM.defeatTextA;
 
     StringExpandPlaceholders(gStringVar4, ReturnEmptyStringIfNull(string));
     return gStringVar4;
@@ -2251,24 +1883,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
-// Project Grounded (Jordi 12 okt): Wally vecht in Petalburg meteen met zijn net gevangen Ralts.
-// Hergebruikt TRAINER_WALLY_MAUVILLE (naam, foto, mugshot, thema); alle trainer-id's zijn bezet.
-EWRAM_DATA bool8 gWallyRaltsBattle = FALSE;
-
-void Grounded_StartWallyRaltsBattle(void)
-{
-    gWallyRaltsBattle = TRUE;
-}
-
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
-    if (gWallyRaltsBattle && trainerNum == TRAINER_WALLY_MAUVILLE)
-    {
-        gWallyRaltsBattle = FALSE;
-        ZeroEnemyPartyMons();
-        CreateMaleMon(&party[0], SPECIES_RALTS, 5);
-        return;
-    }
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));

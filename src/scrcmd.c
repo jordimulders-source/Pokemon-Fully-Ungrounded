@@ -1,17 +1,11 @@
 #include "global.h"
-#include "frontier_util.h"
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "berry.h"
 #include "clock.h"
 #include "coins.h"
-#include "contest.h"
-#include "contest_util.h"
-#include "contest_painting.h"
 #include "data.h"
 #include "decompress.h"
-#include "decoration.h"
-#include "decoration_inventory.h"
 #include "event_data.h"
 #include "field_door.h"
 #include "field_effect.h"
@@ -31,14 +25,12 @@
 #include "follower_npc.h"
 #include "gpu_regs.h"
 #include "item.h"
-#include "lilycove_lady.h"
 #include "main.h"
 #include "map_preview_screen.h"
 #include "menu.h"
 #include "money.h"
 #include "move.h"
 #include "move_relearner.h"
-#include "mystery_event_script.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
@@ -119,7 +111,6 @@ bool8 ScrCmd_end(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1);
 
-    FlagClear(FLAG_SAFE_FOLLOWER_MOVEMENT);
     StopScript(ctx);
     return FALSE;
 }
@@ -355,7 +346,6 @@ bool8 ScrCmd_endram(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
-    FlagClear(FLAG_SAFE_FOLLOWER_MOVEMENT);
     ClearRamScript();
     StopScript(ctx);
     return TRUE;
@@ -363,11 +353,10 @@ bool8 ScrCmd_endram(struct ScriptContext *ctx)
 
 bool8 ScrCmd_setmysteryeventstatus(struct ScriptContext *ctx)
 {
-    u8 status = ScriptReadByte(ctx);
+    // Fully Ungrounded: Mystery Event is weg; het commando blijft (vaste nummering) maar doet niets.
+    ScriptReadByte(ctx);
 
     Script_RequestEffects(SCREFF_V1);
-
-    SetMysteryEventScriptStatus(status);
     return FALSE;
 }
 
@@ -688,46 +677,6 @@ bool8 ScrCmd_checkpcitem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = CheckPCHasItem(itemId, quantity);
-    return FALSE;
-}
-
-bool8 ScrCmd_adddecoration(struct ScriptContext *ctx)
-{
-    u32 decorId = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
-
-    gSpecialVar_Result = DecorationAdd(decorId);
-    return FALSE;
-}
-
-bool8 ScrCmd_removedecoration(struct ScriptContext *ctx)
-{
-    u32 decorId = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
-
-    gSpecialVar_Result = DecorationRemove(decorId);
-    return FALSE;
-}
-
-bool8 ScrCmd_checkdecorspace(struct ScriptContext *ctx)
-{
-    u32 decorId = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1);
-
-    gSpecialVar_Result = DecorationCheckSpace(decorId);
-    return FALSE;
-}
-
-bool8 ScrCmd_checkdecor(struct ScriptContext *ctx)
-{
-    u32 decorId = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1);
-
-    gSpecialVar_Result = CheckHasDecoration(decorId);
     return FALSE;
 }
 
@@ -1259,21 +1208,6 @@ bool8 ScrCmd_fadeinbgm(struct ScriptContext *ctx)
     return FALSE;
 }
 
-struct ObjectEvent *ScriptHideFollower(void)
-{
-    struct ObjectEvent *obj = GetFollowerObject();
-
-    if (obj == NULL || obj->invisible)
-        return NULL;
-
-    ClearObjectEventMovement(obj, &gSprites[obj->spriteId]);
-    gSprites[obj->spriteId].animCmdIndex = 0; // Reset start frame of animation
-    // Note: ScriptMovement_ returns TRUE on error
-    if (ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapGroup, obj->mapNum, EnterPokeballMovement))
-        return NULL;
-    return obj;
-}
-
 bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
 {
     u16 localId = VarGet(ScriptReadHalfword(ctx));
@@ -1282,9 +1216,8 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
-    // When applying script movements to follower, it may have frozen animation that must be cleared
-    if ((localId == OBJ_EVENT_ID_FOLLOWER && (objEvent = GetFollowerObject()) && objEvent->frozen)
-            || ((objEvent = &gObjectEvents[GetObjectEventIdByLocalId(localId)]) && IS_OW_MON_OBJ(objEvent)))
+    // Overworld Pokémon may have a frozen animation that must be cleared
+    if ((objEvent = &gObjectEvents[GetObjectEventIdByLocalId(localId)]) && IS_OW_MON_OBJ(objEvent))
     {
         ClearObjectEventMovement(objEvent, &gSprites[objEvent->spriteId]);
         gSprites[objEvent->spriteId].animCmdIndex = 0; // Reset start frame of animation
@@ -1293,12 +1226,6 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
     gObjectEvents[GetObjectEventIdByLocalId(localId)].directionOverwrite = DIR_NONE;
     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
     sMovingNpcId = localId;
-    if (localId != OBJ_EVENT_ID_FOLLOWER
-     && !FlagGet(FLAG_SAFE_FOLLOWER_MOVEMENT)
-     && (movementScript < Common_Movement_FollowerSafeStart || movementScript > Common_Movement_FollowerSafeEnd))
-    {
-        ScriptHideFollower();
-    }
     return FALSE;
 }
 
@@ -1319,16 +1246,7 @@ bool8 ScrCmd_applymovementat(struct ScriptContext *ctx)
 
 static bool8 WaitForMovementFinish(void)
 {
-    if (ScriptMovement_IsObjectMovementFinished(sMovingNpcId, sMovingNpcMapNum, sMovingNpcMapGroup))
-    {
-        struct ObjectEvent *objEvent = GetFollowerObject();
-        // If the follower is still entering the pokeball, wait for it to finish too
-        // This prevents a `release` after this script command from getting the follower stuck in an intermediate state
-        if (sMovingNpcId != OBJ_EVENT_ID_FOLLOWER && objEvent && ObjectEventGetHeldMovementActionId(objEvent) == MOVEMENT_ACTION_ENTER_POKEBALL)
-            return ScriptMovement_IsObjectMovementFinished(objEvent->localId, objEvent->mapNum, objEvent->mapGroup);
-        return TRUE;
-    }
-    return FALSE;
+    return ScriptMovement_IsObjectMovementFinished(sMovingNpcId, sMovingNpcMapNum, sMovingNpcMapGroup);
 }
 
 bool8 ScrCmd_waitmovement(struct ScriptContext *ctx)
@@ -1599,16 +1517,13 @@ bool8 ScrCmd_lockall(struct ScriptContext *ctx)
     }
     else
     {
-        struct ObjectEvent *followerObj = GetFollowerObject();
         FreezeObjects_WaitForPlayer();
         SetupNativeScript(ctx, IsFreezePlayerFinished);
-        if (FlagGet(FLAG_SAFE_FOLLOWER_MOVEMENT) && followerObj) // Unfreeze follower object (conditionally)
-            UnfreezeObjectEvent(followerObj);
         return TRUE;
     }
 }
 
-// lock freezes all object events except the player, follower, and the selected object immediately.
+// lock freezes all object events except the player and the selected object immediately.
 // The player and selected object are frozen after waiting for their current movement to finish.
 bool8 ScrCmd_lock(struct ScriptContext *ctx)
 {
@@ -1620,22 +1535,16 @@ bool8 ScrCmd_lock(struct ScriptContext *ctx)
     }
     else
     {
-        struct ObjectEvent *followerObj = GetFollowerObject();
         if (gObjectEvents[gSelectedObjectEvent].active)
         {
             FreezeObjects_WaitForPlayerAndSelected();
             SetupNativeScript(ctx, IsFreezeSelectedObjectAndPlayerFinished);
-            // follower is being talked to; keep it frozen
-            if (gObjectEvents[gSelectedObjectEvent].localId == OBJ_EVENT_ID_FOLLOWER)
-                followerObj = NULL;
         }
         else
         {
             FreezeObjects_WaitForPlayer();
             SetupNativeScript(ctx, IsFreezePlayerFinished);
         }
-        if (followerObj) // Unfreeze follower object
-            UnfreezeObjectEvent(followerObj);
         return TRUE;
     }
 }
@@ -1645,10 +1554,6 @@ bool8 ScrCmd_releaseall(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
     u8 playerObjectId;
-    struct ObjectEvent *followerObject = GetFollowerObject();
-    // Release follower from movement iff it exists and is in the shadowing state
-    if (followerObject && gSprites[followerObject->spriteId].data[1] == 0)
-        ClearObjectEventMovement(followerObject, &gSprites[followerObject->spriteId]);
 
     HideFieldMessageBox();
     playerObjectId = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0);
@@ -1664,10 +1569,6 @@ bool8 ScrCmd_release(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
     u8 playerObjectId;
-    struct ObjectEvent *followerObject = GetFollowerObject();
-    // Release follower from movement iff it exists and is in the shadowing state
-    if (followerObject && gSprites[followerObject->spriteId].data[1] == 0)
-        ClearObjectEventMovement(followerObject, &gSprites[followerObject->spriteId]);
 
     HideFieldMessageBox();
     if (gObjectEvents[gSelectedObjectEvent].active)
@@ -2009,21 +1910,6 @@ bool8 ScrCmd_hidemonpic(struct ScriptContext *ctx)
     return TRUE;
 }
 
-bool8 ScrCmd_showcontestpainting(struct ScriptContext *ctx)
-{
-    u8 contestWinnerId = ScriptReadByte(ctx);
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    // Artist's painting is temporary and already has its data loaded
-    if (contestWinnerId != CONTEST_WINNER_ARTIST)
-        SetContestWinnerForPainting(contestWinnerId);
-
-    ShowContestPainting();
-    ScriptContext_Stop();
-    return TRUE;
-}
-
 bool8 ScrCmd_braillemessage(struct ScriptContext *ctx)
 {
     u8 *ptr = (u8 *)ScriptReadWord(ctx);
@@ -2168,17 +2054,6 @@ bool8 ScrCmd_bufferitemnameplural(struct ScriptContext *ctx)
     return FALSE;
 }
 
-bool8 ScrCmd_bufferdecorationname(struct ScriptContext *ctx)
-{
-    u8 stringVarIndex = ScriptReadByte(ctx);
-    u16 decorId = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1);
-
-    StringCopy(GetStringVar(stringVarIndex), gDecorations[decorId].name);
-    return FALSE;
-}
-
 bool8 ScrCmd_buffermovename(struct ScriptContext *ctx)
 {
     u8 stringVarIndex = ScriptReadByte(ctx);
@@ -2210,17 +2085,6 @@ bool8 ScrCmd_bufferstdstring(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
 
     StringCopy(GetStringVar(stringVarIndex), gStdStrings[index]);
-    return FALSE;
-}
-
-bool8 ScrCmd_buffercontestname(struct ScriptContext *ctx)
-{
-    u8 stringVarIndex = ScriptReadByte(ctx);
-    u16 category = VarGet(ScriptReadHalfword(ctx));
-
-    Script_RequestEffects(SCREFF_V1);
-
-    BufferContestName(GetStringVar(stringVarIndex), category);
     return FALSE;
 }
 
@@ -2534,29 +2398,6 @@ bool8 ScrCmd_pokemart(struct ScriptContext *ctx)
     return TRUE;
 }
 
-bool8 ScrCmd_pokemartdecoration(struct ScriptContext *ctx)
-{
-    const void *ptr = (void *)ScriptReadWord(ctx);
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    CreateDecorationShop1Menu(ptr);
-    ScriptContext_Stop();
-    return TRUE;
-}
-
-// Changes clerk dialogue slightly from above. See MART_TYPE_DECOR2
-bool8 ScrCmd_pokemartdecoration2(struct ScriptContext *ctx)
-{
-    const void *ptr = (void *)ScriptReadWord(ctx);
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    CreateDecorationShop2Menu(ptr);
-    ScriptContext_Stop();
-    return TRUE;
-}
-
 bool8 ScrCmd_playslotmachine(struct ScriptContext *ctx)
 {
     u8 machineId = VarGet(ScriptReadHalfword(ctx));
@@ -2590,42 +2431,6 @@ bool8 ScrCmd_getpokenewsactive(struct ScriptContext *ctx)
     return FALSE;
 }
 
-bool8 ScrCmd_choosecontestmon(struct ScriptContext *ctx)
-{
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    ChooseContestMon();
-    ScriptContext_Stop();
-    return TRUE;
-}
-
-
-bool8 ScrCmd_startcontest(struct ScriptContext *ctx)
-{
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    StartContest();
-    ScriptContext_Stop();
-    return TRUE;
-}
-
-bool8 ScrCmd_showcontestresults(struct ScriptContext *ctx)
-{
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    ShowContestResults();
-    ScriptContext_Stop();
-    return TRUE;
-}
-
-bool8 ScrCmd_contestlinktransfer(struct ScriptContext *ctx)
-{
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    ContestLinkTransfer(gSpecialVar_ContestCategory);
-    ScriptContext_Stop();
-    return TRUE;
-}
 
 bool8 ScrCmd_dofieldeffect(struct ScriptContext *ctx)
 {
@@ -2977,17 +2782,9 @@ bool8 ScrCmd_checkmodernfatefulencounter(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Fully Ungrounded: Wonder Cards zijn weg; het commando blijft (vaste nummering) maar doet niets.
 bool8 ScrCmd_trywondercardscript(struct ScriptContext *ctx)
 {
-    const u8 *script = GetSavedRamScriptIfValid();
-
-    if (script)
-    {
-        Script_RequestEffects(SCREFF_V1);
-
-        gRamScriptRetAddr = ctx->scriptPtr;
-        ScriptJump(ctx, script);
-    }
     return FALSE;
 }
 
@@ -3178,30 +2975,6 @@ bool8 Scrcmd_getobjectfacingdirection(struct ScriptContext *ctx)
     *varPointer = gObjectEvents[GetObjectEventIdByLocalId(objectId)].facingDirection;
 
     return FALSE;
-}
-
-bool8 ScrCmd_hidefollower(struct ScriptContext *ctx)
-{
-    bool16 wait = VarGet(ScriptReadHalfword(ctx));
-    struct ObjectEvent *obj;
-
-    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
-
-    if ((obj = ScriptHideFollower()) != NULL && wait)
-    {
-        sMovingNpcId = obj->localId;
-        sMovingNpcMapGroup = obj->mapGroup;
-        sMovingNpcMapNum = obj->mapNum;
-        SetupNativeScript(ctx, WaitForMovementFinish);
-    }
-
-    // Just in case, prevent `applymovement`
-    // from hiding the follower again
-    if (obj)
-        FlagSet(FLAG_SAFE_FOLLOWER_MOVEMENT);
-
-    // execute next script command with no delay
-    return TRUE;
 }
 
 bool8 ScrCmd_addtime(struct ScriptContext *ctx)

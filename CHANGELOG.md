@@ -9195,3 +9195,327 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Geen lucht meer achter de stad: een besneeuwde bergketen in het noorden, bergruggen aan de zijkanten en rotsblokken op de kaartranden. Geen bomen meer op de rand.
 - `veld.py`: schaduwen worden alleen rond het object zelf berekend (renders veel sneller bij veel objecten).
 - Tegelbudget: 1002 / 1002 / 993 metatiles (grens 1024). Beelden in `docs/concept/kaarten/lacaltura/r6/`. Nog niet in de ROM.
+
+### [v.0.0.2064] - Bleb Florp: op zoek naar de gitaarklank
+- Jordi over v3: "de gitaren klinken nog steeds als doom, we moeten naar een gitaarsound op zoek". Gemeten per toon: bij Angine de Poitrine zijn de meeste tonen kort en klinken er enkele lang door, bij ons waren ze vrijwel allemaal even lang en steeds met dezelfde aanslag.
+- Negen proefjes met dezelfde riff in `docs/concept/muziek/gitaarproef/` (`tools/grounded/gitaar_proef.py`): nootlengte, down- en upstrokes, klank. Niet in de ROM; het nummer zelf is niet gewijzigd.
+
+### [v.0.0.2065] - Bleb Florp: gitaarproefjes ronde 2
+- Zes clips met een middenrijke overdrive en losse lijnen in plaats van powerchords, waarvan twee met twee gitaren die in elkaar haken (`docs/concept/muziek/gitaarproef/10` t/m `15`). Melodie gelijk; niet in de ROM. Het hele nummer wacht op Jordi's keuze.
+
+### [v.0.0.2066] - Bleb Florp: gitaarproefjes ronde 3, zonder pauzes
+- Jordi over ronde 2: "er zitten telkens pauzes tussen de tonen en dat is bij angine de poitrine echt nooit". Zes nieuwe clips waarin elke toon doorloopt tot de volgende (`docs/concept/muziek/gitaarproef/16` t/m `21`), vijf daarvan met tonen die zonder nieuwe aanslag in elkaar glijden. Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2067] - Angine-studie: gaten over het hele nummer gemeten
+- Jordi had gelijk: in Mata Zyklek zitten de gaten alleen in het begin; ook Sherpa en grotendeels Sarniezz lopen door zodra de band speelt (`docs/concept/muziek/ANGINE_STUDIE.md`).
+
+### [v.0.0.2068] - Bleb Florp: gitaarproefjes ronde 4 en 5
+- Drie clips met een gitaarsample met lus, zodat de toon blijft klinken zolang de noot duurt (idee van Jordi), en zeven met de eigen geluidskanalen van de GBA erbij (tips van Gemini, via Jordi): drone, ruis, detune, valse echo (`docs/concept/muziek/gitaarproef/22` t/m `31`). Melodie gelijk; niet in de ROM.
+
+### [v.0.0.2069] - Bleb Florp: gitaarproefje afgesteld op Sarniezz
+- Clip 32 (`docs/concept/muziek/gitaarproef/`): geluste gitaar met de aanslag en het doorklinken van Sarniezz vanaf 0:30, het voorbeeld dat Jordi noemde. Niet in de ROM.
+
+### [v.0.0.2070] - Bleb Florp: gitaarproefjes naar de voiceclip van Jordi
+- Voiceclip nagemeten: zelfde tempo als onze riff, geen pauzes, en de lijn loopt stap voor stap; onze riff springt 34% van de tijd terug naar dezelfde lage noot. Drie clips (`docs/concept/muziek/gitaarproef/33` t/m `35`): zelfde riff met de speelwijze uit de clip, zonder de lage noot, en als lopende lijn. Geen noten uit de clip overgenomen; niet in de ROM.
+
+### [v.0.0.2071] - Bleb Florp: gitaarproefjes zonder lege plekken
+- Jordi: "op 32 na is het allemaal slecht", "overal zitten er pauzes in"; de tips van Gemini vallen af. Drie clips waarin op elke achtste een nieuwe toon komt (`docs/concept/muziek/gitaarproef/36` t/m `38`). Niet in de ROM.
+
+### [v.0.0.2072] - Bleb Florp: gitaarproefjes over de toonladder en de "reset"
+- Vraag van Jordi na 33-35: "komt het misschien ook door de toonladder die eigenlijk een soort reset veroorzaakt?" Drie clips die lijn en toonladder los van elkaar veranderen (`docs/concept/muziek/gitaarproef/39` t/m `41`). Niet in de ROM.
+
+### [v.0.0.2073] - Bleb Florp: toonladders van Angine de Poitrine en een echte gitaarklank
+- Toonladders en akkoorden uit de bladmuziek van Sarniezz, Fabienk en Mata Zyklek gehaald (`docs/concept/muziek/ANGINE_STUDIE.md`, hoofdstuk 4b): een gewone, open ladder met trapjes van kwarttonen, geen metaltonen.
+- Vijf clips met een eigen lijn in die ladder en vier verschillende gitaren, waaronder een opgenomen elektrische gitaar (`docs/concept/muziek/gitaarproef/42` t/m `46`). Niet in de ROM. Gitaarsamples: tonejs-instruments, CC-BY 3.0.
+
+### [v.0.0.2074] - Bleb Florp: gitaarproefjes die telkens thuiskomen
+- Jordi: het Doom-gevoel is weg, "maar het ritmische nu ook, het duurt best lang voordat die thuis komt". Vier clips met korte figuren die steeds op de grondtoon landen (`docs/concept/muziek/gitaarproef/47` t/m `50`), gitaar van 44, bas speelt mee. Niet in de ROM.
+
+### [v.0.0.2075] - Bleb Florp: gitaarproefjes met een welluidende melodie
+- Jordi: alle gitaren klinken "een beetje gek", door de melodie "die heel dissonant is". Samples nagemeten en zuiver (hooguit 3 cent ernaast), dus het zat in de noten. Vijf clips zonder botsende tonen (`docs/concept/muziek/gitaarproef/51` t/m `55`). Niet in de ROM.
+
+### [v.0.0.2076] - Angine-studie: begin van Utzp toegevoegd
+- Tabulatuur via Jordi verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md` (hoofdstuk 4b): zelfde open ladder rond E, een loopje dat op de grondtoon landt en daarna stilte. De tabulatuur zelf staat niet in de repo.
+
+### [v.0.0.2077] - Angine-studie: Mata Zyklek aangevuld, twee proefjes
+- Tweede tabulatuur van Mata Zyklek (via Jordi) verwerkt in `docs/concept/muziek/ANGINE_STUDIE.md`; de tabulatuur zelf staat niet in de repo.
+- Twee clips met een eigen riff (`docs/concept/muziek/gitaarproef/56` en `57`): dicht bij de grondtoon zonder rust, en weglopen, landen en lucht. Niet in de ROM.
+
+### [v.0.0.2078] - Bleb Florp: gitaar met de versterkerstand voor Fabienk
+- Versterkerstanden via Jordi (gain 3.5, bass 5, mid 5, treble 6, presence 4.5, volume 5.5) nagebootst op de opgenomen gitaar (`docs/concept/muziek/gitaarproef/58` en `59`). Niet in de ROM.
+
+### [v.0.0.2079] - Hoenn eruit
+- Jordi, 25 dec: "ever grande city? wat doet die in deze game", "alle hoenn dingen kunnen eruit toch?"
+- Teksten: 5206 → 1899 tekstlabels in `data/`. De 3307 die weg zijn (trainers van Route 102-134, Battle Tents, Safari Zone, Match Call, tv en meer, ook met Ungrounded-grappen) staan nog in git en in `projectgrounded`.
+- Systemen: Battle Frontier, Tents en Trainer Hill; link, Union Room, link-minigames, Mystery Gift en Record Mixing; Contests, Pokéblocks, Berry Blender en Lilycove Lady; Secret Bases met decoraties; Safari Zone, Forces, Enamorus, Burglar, visserstoernooi en draaihekken; volger-Pokémon; het debugmenu "Battle test"; de partnerteams van Keccles, Wally en Joey; de Hoenn-ruilen; losse Hoenn-scènes (Wally, Rayquaza, loterij, fanclub, Mauville Man, getij).
+- Namen: 197 ongebruikte plaatsen uit Hoenn, Kanto en Sevii hebben geen naam meer, de regiokaart toont alleen nog La Caltura, en de Match Call-contacten uit Hoenn zijn weg op Mom en Prof. Birch na. In de Pokédex, op de regiokaart en in de PokéNav staat nu Sielo in plaats van Hoenn.
+- 264 tabellen met wilde Pokémon van kaarten die niet bestaan (o.a. Tanoby Ruins).
+- Verdieping van de Pokémon Centers: de linkbalies zijn weg, de kamer is leeg.
+- "Verlaten RuÏNES" heet weer "Verlaten Ruïnes".
+- Gebleven: alle graphics en tilesets, de save-indeling (een bestaande save blijft werken), de kabelbaanrit (voor La Caltura), daycare, move tutors, ruilen met NPC's. Volledige lijst en open keuzes: `docs/concept/PLAN_HOENN_ERUIT.md`.
+- ROM: ±12,2 MB vrij.
+- Nieuw: `tools/grounded/ongebruikte_teksten.py` en `tools/grounded/dode_scripts.py`.
+
+### [v.0.0.2080] - Bleb Florp: riff gekozen, gitaar echt ingespeeld
+- Jordi koos de riff van proefclip 56 ("ja 56 klopt!"), met het kwarttoontrapje aan het eind van de vierde maat. De gitaarklank nog niet: "teveel als een synth".
+- Vijf clips met dezelfde riff en een echt ingespeelde Fender (FreePats, CC0), elke aanslag een andere opname (`docs/concept/muziek/gitaarproef/60` t/m `64`). Niet in de ROM.
+
+### [v.0.0.2081] - Bleb Florp: schone gitaar gekozen, lagere proefjes
+- Jordi: "60 is de beste" (schone Fender, geen versterker), "maar ik vind deze net iets te hoog". Vier clips: 3, 5 en 7 halve tonen lager, en dezelfde hoogte met minder hoog in de klank (`docs/concept/muziek/gitaarproef/65` t/m `68`). Niet in de ROM.
+
+### [v.0.0.2082] - Bleb Florp: gitaarproefjes met effecten
+- Naar een tekst over de gear van Angine de Poitrine (via Jordi): de schone Fender met chorus, een klein randje, een ringmodulator, en chorus met de ringmodulator alleen in het trapje (`docs/concept/muziek/gitaarproef/69` t/m `72`). Niet in de ROM.
+
+### [v.0.0.2083] - Bleb Florp: gitaar afgestemd op Fabienk
+- Jordi wees de gitaar aan in Fabienk (studio) vanaf 1:31. Hoogte en boventonen gemeten en de schone Fender daarop afgestemd (`docs/concept/muziek/gitaarproef/73`, en `74` met chorus). De opname zelf staat niet in de repo. Niet in de ROM.
+
+### [v.0.0.2084] - Bleb Florp: gitaar zonder scherpe randjes
+- Jordi: 73 en 74 "kloppen maar zijn te dof", 65 is ok "maar heeft die scherpe randjes teveel". Drie clips ertussenin (`docs/concept/muziek/gitaarproef/75` t/m `77`). Niet in de ROM.
+
+### [v.0.0.2085] - Bleb Florp: gitaar gekozen, zes versies van het gevecht
+- Jordi koos gitaar 76 ("ga maar met 76 bouwen", "het beste [...] wat we met een gba sound kunnen bereiken"): schone Fender (FreePats, CC0), 22 samples in de ROM, elke aanslag een andere opname. De oude gitaarsamples zijn eruit.
+- Zes versies, allemaal opgenomen uit de game (`docs/concept/muziek/previews/fu_vs_bleb_v4_*.mp3`): 1 de eerste opbouw met riff 56 (song 619 in de ROM), 2 met een break en een funky bas, 3 met een tweede climax over de eerste heen, 4 puur uit de lessen over Angine de Poitrine, 5 rondetafel van drie agents (`docs/concept/muziek/rondetafel/`), 6 vrije versie: vier vormen met lussen van 3, 4, 5 en 7. Versie 2-6 staan niet in de ROM.
+- Fout gevonden: in v1-v3 knipte de omzetting elke gitaartoon in de game kort af. Dat waren (mede) de "pauzes tussen de tonen". Hersteld.
+- Nieuw: `tools/grounded/fu_bleb_vrij.py`, `tools/grounded/bleb_opnemen.py`.
+
+### [v.0.0.2086] - Bleb Florp v5: de lange versie, drums met echte bekkens
+- Jordi over v4: 1 t/m 3 "alle drie subliem", 5 en 6 "werken niet". Versie 1, 2 en 3 zijn samengevoegd tot een lang nummer (3:35 tot de lus): funky bas én dubbele climax. Nu song 619 in de ROM (`docs/concept/muziek/previews/fu_vs_bleb_v5_lang.mp3`).
+- Drums klimmen terwijl de riff herhaalt: gewone beat, open hihat, dubbel zo snel, zestienden, met doorlopend bekken. Vroeg in het nummer slaan ze zachter.
+- Twee nieuwe samples: lange crash en crash-ride (55 KB). Het oude bekken duurde maar 0,2 seconde.
+- Gemeten bij Angine de Poitrine (`ANGINE_STUDIE.md` 5c): in volle stukken valt het bekkengeruis bijna nooit stil, terwijl het totale volume vrijwel gelijk blijft.
+
+### [v.0.0.2087] - Bleb Florp v6: bas en gitaar niet meer afgekapt
+- Jordi over v5: bekkens en drums "nu goed", maar de bas vanaf 0:56 "doet nu weer het doom ding" en de gitaar in de tweede climax "wordt ook afgekapt".
+- Oorzaak: niet te veel instrumenten (0 noten weg), maar te kort geschreven noten: 59% en 56% van de tijd geluid, tegen 87-91% waar het goed was. Nu 85-89%. In de tweede climax spelen alleen de drums nog dubbel zo snel.
+- Twee versies van de bas: A dezelfde noten maar langer (song 619 in de ROM), B lopend, zonder steeds terug te springen naar de lage grondtoon (`fu_vs_bleb_v6A_bas_langer.mp3`, `v6B_bas_loopt.mp3`).
+
+### [v.0.0.2088] - Onderzoek: zit er een patroon in de afgekeurde melodieën?
+- Op verzoek van Jordi: Bleb Florp versie 6 (0:51) vergeleken met 21 andere versies waarbij hij klaagde dat één instrument de melodie bepaalt, 12 goedgekeurde versies en 39 originele nummers.
+- Uitkomst: deels. Er is een vaste gewoonte (vanaf de grondtoon omhoog en terug, vaak E G A B A G: 33 van onze 60 versies, 2 van 39 originele), maar die zit ook in de goedgekeurde nummers. Mamallpa v3 (afgekeurd) en v4 (goed) hebben dezelfde melodie. Geen aparte toonladder.
+- Nieuw: `docs/concept/muziek/MELODIE_PATROON.md` en `tools/grounded/zin_check.py` (vindt 9 van 22 klachten, 1 vals alarm bij 12 goedgekeurde, 0 bij 39 originele; dus geen keuring). Les in `docs/lessen/MUZIEK.md` gecorrigeerd.
+- Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2089] - Smeltkroes heet Switi Moksi City
+- Naam gekozen door Jordi: *switi* (fijn, lekker) + *moksi* (gemengd), Sranantongo; "een teken in de game [...] voor een melting pot die goed werkt". Als enige stad met City erachter.
+- Aangepast op de regiokaart, de borden in de stad en op de drie plekken eromheen (Onweersmoeras, Tafelberg, Corriente Walk). Codenamen blijven Smeltkroes.
+
+### [v.0.0.2090] - Kaseko: theorie en vier ritmeproefjes
+- Voor het stadsthema van Switi Moksi City: bronnen over kaseko verzameld en vier ritmeclips zonder melodie (`docs/concept/muziek/kaseko/`, `tools/grounded/kaseko_ritme.py`). Niet in de ROM.
+
+### [v.0.0.2091] - Bleb Florp v7: bas een tikje minder Doom, intro korter
+- Bas A gekozen ("al erg goed"), B afgevallen ("gek doen"). Kleine draai: stand 1 = geen tweede tik op de lage grondtoon (in de ROM), stand 2 = ook niet terugspringen midden in de maat. Clips van alleen dat stuk: `fu_vs_bleb_v7_bas_stand1.mp3` en `stand2`.
+- Intro van 11,2 naar 7,0 seconden; de kreet valt nu op 5,6 seconde, samen met de landing, zodat hij het teken kan zijn om naar het gevecht over te gaan (`fu_vs_bleb_v7_intro.mp3`).
+
+### [v.0.0.2092] - Kaseko ronde 2: handpercussie
+- Jordi over ronde 1: de percussie van clip 4 is "vet", maar "Motorhead achtig", te veel drumstel en te weinig handen. Vier nieuwe clips met conga, bongo en claves, zonder zware voettrom (`docs/concept/muziek/kaseko/5` t/m `8`). Niet in de ROM.
+
+### [v.0.0.2093] - Melodieonderzoek: Ungrounded erbij, loopjes om te beluisteren
+- Op verzoek van Jordi zijn 13 eigen, goedgekeurde Ungrounded-nummers meegemeten. Daardoor vervalt een deel van de vorige conclusie: het zinnetje dat thuiskomt zit in 9 van 22 klachten en in 7 van 25 goedgekeurde nummers.
+- Vijftien loopjes los en kaal, plus een bestand met alles achter elkaar in dezelfde toonsoort: `docs/concept/muziek/loopjes/` (`tools/grounded/loopjes.py`). Wacht op Jordi.
+- `zin_check.py --toets` neemt Ungrounded mee. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2094] - Bleb Florp v8: bas stand 2, intro afgemaakt
+- Bas stand 2 gekozen ("stand 2 is beter ja"), in de ROM.
+- Intro: het vallende loopje speelt weer helemaal uit en komt thuis op 4,2 s; daarna valt het stil en pas dan komt de kreet, op 5,6 s. Riff vanaf 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v8_intro.mp3`).
+
+### [v.0.0.2095] - Melodieonderzoek: Jordi's omschrijving van het patroon
+- Jordi na de loopjes: het probleem zijn niet de noten, maar "1 instrument dat met weinig begeleiding heel veel noten achter elkaar speelt en op en neer gaat", "een patroon wat Claude doet als die muziek maakt zonder sturing". Zijn oordeel per Ungrounded-nummer staat in `docs/concept/muziek/MELODIE_PATROON.md`.
+- Nagemeten: Zygarde (algemeen legendary-thema) speelt 211 noten in 66 seconden zonder pauze; SickBlik heeft de meeste adem, op Genesect na. Het past beter dan de eerdere kenmerken, maar is geen scheidslijn.
+- `zin_check.py` toont nu ook pauzes, langste stuk en kleine stappen van de leider. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2096] - Bleb Florp v9: intro landt laag en vloeiend
+- Jordi over v8: "op 4 sec wordt die wel iets te abrupt afgekapt naar ene hogere noot nu". Dat was de tweede gitaar, die vanaf 3,5 s een octaaf hoger inviel. Die is weg; het trapje vertraagt nu en komt thuis op de lage B. Tijden gelijk: landing 4,2 s, stil 5,2 s, kreet 5,6 s, riff 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v9_intro.mp3`).
+
+### [v.0.0.2097] - Kaseko ronde 3: zachter, op gemeten ritme
+- Ritme gemeten aan vier nummers van Jordi (Lieve Hugo, Trafassi, Sabroso, Sabakoe) en vijf zachtere clips daarop gebouwd (`docs/concept/muziek/kaseko/9` t/m `13`). Nieuw: `tools/grounded/ritme_vouw.py`. Niet in de ROM.
+
+### [v.0.0.2098] - Bleb Florp v11: intro stopt waar het origineel op adem komt
+- Jordi over v9: "vind dat stuk nu nog steeds onnatuurlijk afkappen". Oorzaak: v8 en v9 braken het loopje vier noten voor de grondtoon af en plakten er een ander figuurtje achter, met een roffel ertegenaan en een dichtgeknepen slotnoot.
+- Zijn aanwijzing: in de originele intro, "puur om de seconde tussen 4 en 5", daar "gaat die dan allerlei kanten op terwijl ik denk dat die daar zou kunnen stppen". Nu noot voor noot het origineel tot het accent op 4,36 s; daar stopt hij en sterft uit. Kreet 5,6 s, riff 7,0 s.
+- Twee versies: 1 stopt op de grondtoon (in de ROM), 2 op de noot die het origineel daar speelt. Daarvoor gemaakt: v10 A (laatste vier noten uitlopend) en B (in tempo). Previews `docs/concept/muziek/previews/fu_vs_bleb_v10*.mp3` en `v11*.mp3`.
+
+### [v.0.0.2099] - Kaseko: West-Afrikaanse gitaar
+- Idee van Jordi: een gitaar zoals in West-Afrikaanse muziek "moet er sws in". Twee proefjes met een getokkelde highlife-gitaar (`docs/concept/muziek/kaseko/14` en `15`). Niet in de ROM.
+
+### [v.0.0.2100] - Bleb Florp v12: intro op zes stopmomenten
+- Jordi over v11: "nee net te vroeg", "doe in de volgende ronde het op diverse momente stoppen", "dan kan ik netjes aangeven waar". Zes clips, steeds één noot later: 4,53 / 4,71 / 4,88 / 5,06 / 5,23 / 5,41 s. Tot de stop noot voor noot de originele intro; de kreet schuift mee, de riff blijft op 7,0 s (`docs/concept/muziek/previews/fu_vs_bleb_v12_*.mp3`, `fu_bleb.py s42` t/m `s47`).
+- In de ROM staat voorlopig nr. 3 (4,88 s).
+
+### [v.0.0.2101] - Kaseko ronde 4: highlife-gitaar opnieuw
+- Clip 9 (Lieve Hugo) en 10 (Trafassi) zijn de basis (Jordi). Highlife-gitaar opnieuw gemaakt met twee gitaren, in twee klanken (`docs/concept/muziek/kaseko/16` t/m `21`). Niet in de ROM.
+
+### [v.0.0.2102] - Kaseko ronde 5: vrije gitaaropnames
+- Highlife-gitaar met echte, vrije opnames van FreePats (CC0): Fender, jazzgitaar en Spaanse gitaar (`docs/concept/muziek/kaseko/22` t/m `26`). Niet in de ROM.
+
+### [v.0.0.2103] - Melodieonderzoek: dominantie gemeten op het geluid, blindtest
+- Jordi: "1 instrument die heel dominant heel veel wil doen, waardoor er een chiptune effect ontstaat denk ik", nog niet bewezen. Nieuw: `tools/grounded/dominant_check.py` speelt nummers na zoals de GBA en meet hoe hard elk geluid echt klinkt.
+- Uitkomst: 16 van de 19 afgekeurde versies zijn dominanter dan de goedgekeurde versie van hetzelfde nummer; over alle nummers samen is het verschil zwak en er zijn uitzonderingen (`docs/concept/muziek/MELODIE_PATROON.md`).
+- Blindtest van acht clips (Zygarde en Realm Trio C) in `docs/concept/muziek/blindtest/`, wacht op Jordi. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2104] - Bleb Florp: intro met stop op 5,41 s, plus zes latere stops
+- Jordi: "behoud 5,41 en probeer nog een paar noten later". Stop op 5,41 s staat nu in de ROM (`fu_bleb.py lang`).
+- Nieuw: stops op 5,58 / 5,76 / 5,93 / 6,10 / 6,28 / 6,45 s (`fu_bleb.py s48` t/m `s53`, `docs/concept/muziek/previews/fu_vs_bleb_v12_07` t/m `12`). Kreet 1,05 s na de stop; de riff schuift mee naar 7,7 s (eerste drie) of 8,4 s (laatste drie). De rest van het nummer is noot voor noot gelijk.
+
+### [v.0.0.2105] - Bleb Florp: zes korte routes naar de slotnoot van de originele intro
+- Jordi: "het is of 5,41 of 5,58. de laatste noot voor de bleh moet hetzelfde zijn als in de originele intro en daar moet die zo natuurlijk mogelijk en kort mogelijk naar toe werken, probeer een paar variaties".
+- `fu_bleb.py a1`-`a3` (vanaf 5,41) en `b1`-`b3` (vanaf 5,58); slotnoot = de lage B van het origineel, met dezelfde bas. Slot op 5,58 / 5,76 / 5,76 en 5,76 / 5,93 / 6,10 s. Clips `docs/concept/muziek/previews/fu_vs_bleb_v13_*`. In de ROM nog de versie met de stop op 5,41 s.
+
+### [v.0.0.2106] - Muziek: rijker geluid in plaats van kaal
+- Jordi: instrumenten die samen dezelfde lijn spelen zijn "het grote issue denk ik, daardoor klinkt het nummer kaal. Ik houd ervan als een sound rijker is, dus een bas die niet per se hetzelfde doet als een gitaar bijvoorbeeld". Vastgelegd in `docs/lessen/MUZIEK.md` en `MUZIEK_MELODIE.md`.
+- Nagemeten: Fully Ungrounded heeft gemiddeld 3,0 verschillende lijnen en 4,2 hoorbare partijen, Emerald 3,6 en 5,5. Correctie: verdubbelen op zich is niet fout, Emerald doet het evenveel.
+- `dominant_check.py` toont nu ook het aantal lijnen en wat de bas doet. Geen muziek, samples of ROM gewijzigd.
+
+### [v.0.0.2107] - Bleb Florp: langer slot voor de intro, en het gaatje in a2 gedicht
+- Jordi: a1 "zit het dichtste bij"; over a2: "daar zit net een stilte voor de lage b die wat gek klinkt, daarom koos ik daar niet voor"; over het halflange en het volle slot: "Graag beide proberen".
+- `fu_bleb.py d1`/`d2`: a1 met een slotnoot van 1,05 of 1,4 s op volle sterkte, dan 0,35 s stilte. `c1`-`c3`: a2 met doorlopende bas (het gaatje kwam van een bas en kick midden in de lange noot), met het korte, halflange en volle slot. Clips `docs/concept/muziek/previews/fu_vs_bleb_v14_*`. In de ROM nog de stop op 5,41 s.
+
+### [v.0.0.2108] - Kaseko ronde 6: warmere highlife-gitaar
+- Klank en speelwijze van de highlife-gitaar gemeten aan een voorbeeld van Jordi: minder schel, korter, lager en vooral enkele, herhaalde noten (`docs/concept/muziek/kaseko/27` t/m `30`). Niet in de ROM.
+
+### [v.0.0.2109] - Bleb Florp: intro met zeven lengtes van de slotnoot
+- Jordi over v14: "dat de noot voor de bleh langer blijft hangen, iets te lang", "bij 2" (a1 met een slotnoot van 1,4 s).
+- `fu_bleb.py e1`-`e6` en `d1`: zelfde aanloop (a1), slotnoot 0,52 / 0,70 / 0,87 / 1,05 / 1,13 / 1,22 / 1,31 s, daarna steeds 0,35 s stilte en de kreet. Clips `docs/concept/muziek/previews/fu_vs_bleb_v15_*`. In de ROM nog de stop op 5,41 s.
+
+### [v.0.0.2110] - Bleb Florp: intro van het grunt-nummer gekozen en in de ROM
+- Jordi: "1,05 idd" en "Deze mag in de rom". `fu_bleb.py lang` = aanloop a1 met een slotnoot van 1,05 s, dan 0,35 s stilte en de kreet op 6,98 s; riff op 7,67 s.
+- Tijden voor het beeld bij de intro: `docs/concept/intros/bleb_florp/README.md`.
+
+### [v.0.0.2111] - Bleb Florp: idee voor het introfilmpje vastgelegd
+- Idee van Jordi (cirkels van het patroon in de kleur van de florp, bij de BLEH zijn hoofd, dan het gevecht) letterlijk in `docs/concept/intros/bleb_florp/README.md`, met de tijden en bouwstenen. Een lid van Bleb Florp heet vanaf nu een "florp".
+
+### [v.0.0.2112] - Bleb Florp: bewegende schetsen van de intro en prompts voor de vier hoofden
+- Twee schetsen op de muziek (`docs/concept/intros/bleb_florp/schets/`): scheve ringen die draaien, en ringen die van vorm veranderen en draaien. Het hoofd komt pas bij de BLEH (Jordi).
+- Gemini-prompts en bijlagen voor de grote hoofden van Slunk, Floyl, Ooump en Klunp (`hoofden/`), met scheve ogen.
+- Nagemeten: de stem van de BLEH is pas op 7,08 s hoorbaar, niet op 6,98 s. Niets in de ROM gewijzigd.
+
+### [v.0.0.2113] - Battle! BLEB FLORP in de jukebox
+- Op verzoek van Jordi: `MUS_FU_VS_BLEB` staat in de jukebox onder Sielo ("Battle! BLEB FLORP"). Het hele nummer (lus op 3:31): `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`.
+
+### [v.0.0.2114] - Blindtest muziek: weghalen maakt het kaler
+- Jordi beluisterde acht clips blind. Bij Zygarde en Realm Trio C was het origineel het minst kaal; melodie zachter, met pauzes of zonder verdubbeling was steeds kaler. De verklaring van Claude (de dominante, verdubbelde lijn maakt het kaal) klopt dus niet.
+- Les: kaal oplossen door andere lijnen toe te voegen, niet door de melodie te verzwakken. Ook genoteerd: "de typische doom gitaar die me niet bevalt in zon nummer". Uitslag: `docs/concept/muziek/blindtest/README.md`.
+
+### [v.0.0.2115] - Bleb Florp: schetsen van de intro, ronde 2
+- Schets 1 draait nu in één vloeiende beweging; schets 2 heeft alle vier de hoofdvormen, nu ook de cilinder (`docs/concept/intros/bleb_florp/schets/*_r2.mp4`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2116] - Bleb Florp: proeven met het hoge deuntje van 0:30-0:52
+- Jordi: "het enige waar ik nog een klein beetje over twijfel is het hoge deuntje [...] vanaf 30 tot 52 sec". Vier varianten (`fu_bleb.py zonder|vraag|flarden|laag`), clips `docs/concept/muziek/previews/fu_vs_bleb_deun_*`. De ROM is niet gewijzigd.
+
+### [v.0.0.2117] - Bleb Florp: hoofden ronde 1 afgekeurd, prompts ronde 2
+- Jordi: "Er kijkt er maar 1 de speler aan voor mijn gevoel", "die neus moet redelijk vooruit zijn, dus een klein beetje naar beneden". Nieuwe prompts in `docs/concept/intros/bleb_florp/hoofden/`. Niets in de ROM gewijzigd.
+
+### [v.0.0.2118] - Bleb Florp: schetsen van de intro, ronde 3
+- Schets 1 beweegt nu zonder stops tot de stilte voor de BLEH; schets 2 toont alle vier de vormen twee keer (`docs/concept/intros/bleb_florp/schets/*_r3.mp4`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2119] - Bleb Florp: hoofden ronde 2, neus zonder bal gevraagd
+- Hoofden recht van voren binnen; Jordi: "moet de neustop echt een bal zijn?" Korte bijstuurtekst voor alleen de neus (`docs/concept/intros/bleb_florp/hoofden/PROMPT_neus_r3.txt`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2120] - Bleb Florp: langere flarden en een geplukte gitaar voor het hoge deuntje
+- Jordi: "ik zie korte flarden zitten, maar dan de flarden iets langer" en "ik denk dat wat me stoort is dat het 20 sec lang een doorlopende toon is wat niet als een gitaar klinkt".
+- Oorzaak: op die hoogte stak de aanslag nauwelijks uit, sloten de noten zonder gaatje aan en was alles boven F5 een opgerekte F5. Nieuw: `pluk` in `dada_samples.py` (zelfde Fender, echte opnames tot A#5, aanslag en uitklinken; programma 98-99, 177 KB).
+- Clips `docs/concept/muziek/previews/fu_vs_bleb_deun_6` t/m `10` (`fu_bleb.py flarden2|flarden3|pluk_flarden2|pluk_flarden3|pluk_heel`). Het nummer in de ROM is nog hetzelfde.
+
+### [v.0.0.2121] - Bleb Florp: grote hoofden binnen en in de schetsen gezet
+- De vier hoofden zonder bal op de neus (Jordi: "allemaal juiste ontwerp") omgezet naar hun eigen raster en in de schetsen op de BLEH gezet (`docs/concept/intros/bleb_florp/hoofden/r3/`).
+- Schets 1: het spiralen begint pas zodra alle cirkels er zijn (Jordi). Niets in de ROM gewijzigd.
+
+### [v.0.0.2122] - Bleb Florp: muziek van de grunts definitief
+- Jordi over de clips van het hoge deuntje: "7, maak het nummer definitief complet". Van 0:30 tot 0:52 nu langere flarden met rust ertussen in plaats van een doorlopende lijn, met de bestaande gitaarklank. In de ROM (song 619, `fu_bleb.py lang`) en daarmee ook in de jukebox.
+- Hele nummer opnieuw opgenomen: `docs/concept/muziek/previews/fu_vs_bleb_af.mp3`. De geplukte gitaar (`fu_dada_pluk_*`, programma 98-99) is afgevallen en er weer uit.
+
+### [v.0.0.2123] - Bleb Florp: schets 1 voor de leden, schets 2 voor Klunp
+- Verdeling van Jordi: scheve ringen (schets 1) bij Slunk, Floyl en Ooump in hun eigen kleuren; de vormen (schets 2) bij Klunp, eindigend in zijn driehoek die langer blijft hangen. Schetsen in `docs/concept/intros/bleb_florp/schets/`; niets in de ROM gewijzigd.
+
+### [v.0.0.2124] - Video met alle 137 Pokémon
+- Verzoek van Jordi: alle nieuwe Pokémon een voor een, met naam, type, cry, beide frames van de frontsprite en onderin de evolutiemethode: `docs/concept/video/alle_pokemon.mp4` (9:46, 1080p, volgorde van NAMEN.md).
+- Alles komt uit de gamedata (`tools/grounded/pokemon_video.py`); na een wijziging opnieuw draaien. Lanymph en Gnometrotter staan erin als "gepland, nog niet in de ROM". Niets in de ROM gewijzigd.
+
+### [v.0.0.2125] - Video met alle Pokémon: Engels en korter
+- Jordi: "Tekst in het Engels aub" en "hij mag korter. Zodra de cry klaar is naar de volgende". Alle tekst in beeld is nu Engels en elke Pokémon blijft precies zo lang staan als zijn cry duurt: 4:30 in plaats van 9:46 (`docs/concept/video/alle_pokemon.mp4`, `tools/grounded/pokemon_video.py`). Niets in de ROM gewijzigd.
+
+### [v.0.0.2126] - Gevechtsintro van BLEB FLORP in de game
+- De cirkels van het patroon komen op de maat over de kaart in de kleuren van de florp, gaan spiralen zodra ze er allemaal zijn, trekken weg op de slotnoot en bij de BLEH staat zijn hoofd er, dat op elke snareslag dichterbij springt. SLUNK, FLOYL en OOUMP elk in hun eigen kleuren.
+- KLUNP: bol, kubus, cilinder en piramide komen twee keer langs; zijn piramide draait rechtop, blijft hangen en krijgt bij de BLEH zijn gezicht.
+- Battle! Bleb Florp en de intro hangen aan de klasse BLEB FLORP: elke trainer van die klasse krijgt ze vanzelf. KLUNP krijgt later een eigen nummer.
+- 60 beelden per seconde; slagen en beeld vallen hooguit twee beelden uit elkaar. Opnames: `docs/concept/intros/bleb_florp/r1/`. ROM: 11,7 MB vrij.
+
+### [v.0.0.2127] - Gevechtsintro's BLEB FLORP goedgekeurd
+- Jordi: "Intro's goedgekeurd" (alle vier). Alleen documenten bijgewerkt.
+
+### [v.0.0.2128] - Frame 2: tweede keuring
+- Jordi vindt na de video "heel veel frame 2's niet goed": te weinig beweging, een lijn die weggeknipt wordt, witte vlakken aan de binnenkant, niet consistent (Mr. Prime). Keuringspagina met alle 137 gemaakt; feedback en meting in `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`. Niets in de ROM gewijzigd.
+- Regicosmo's manen draaien in de game wel rond; de video liet de animaties uit de code weg.
+
+### [v.0.0.2129] - Frame 2: Jordi bepaalt de houdingen
+- Jordi bepaalt per Pokémon zelf wat frame 2 doet; Claude bedenkt geen houdingen (eerder kreeg iedereen dezelfde poot en mond). Notitieveld op de keuringspagina is nu het veld voor de houding.
+
+### [v.0.0.2130] - Frame 2 op de takenlijst
+- Frame 2 opnieuw staat in `TODO.md`: in delen (Gemini-limieten), pas beginnen als Jordi het zegt.
+
+### [v.0.0.2131] - Muziektheorie: de intro van gevechtsnummers
+- Op vraag van Jordi de intro's van dertien gevechtsnummers uit Emerald en FireRed ontleed (zaagtand van halve tonen, vaste toon met zakkende lijn, landing van een halve toon ernaast) en vergeleken met onze Battle! Trainer: `docs/concept/muziek/THEORIE.md`. Niets in de ROM.
+
+### [v.0.0.2132] - Frame 2: oordeel van Jordi vastgelegd
+- Alle 137 gekeurd: 89 moeten over, 48 zijn goed. Lijst met redenen: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/OORDEEL.md`.
+
+### [v.0.0.2133] - Battle! Klunp gestart: lessen verzameld en riffproef ronde 1
+- Het gesprek over het nummer van de grunts helemaal nagelezen; wat ontbrak of niet klopte in de documenten is bijgewerkt. Alles voor dit nummer staat in `docs/concept/muziek/klunp/README.md`.
+- Vier korte clips (`previews/fu_vs_klunp_r1_a` t/m `d`): zelfde intro als de grunts, daarna een riff in 7/8 met een loopje in 2/4 erboven. Nog niet in de ROM. Generator `tools/grounded/fu_klunp.py`, controle van de intro `klunp_intro_check.py`.
+
+### [v.0.0.2134] - Frame 2: werkblad voor de houdingen
+- Pagina voor de zijbalk waar Jordi per Pokémon typt wat hij in frame 2 wil zien; bewaart vanzelf en is door Claude uit te lezen. Uitleg: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`.
+
+### [v.0.0.2135] - Luisterclips van de gevechtsintro's
+- Jordi wilde de intro's horen: clips van Emerald, FireRed en onze Battle! Trainer (in lagen en naast elkaar, met de rivaal en de Elite Four) in de chat gestuurd. Niets in de ROM; de clips staan niet in de repo. Les over het menupiepje in `docs/lessen/MUZIEK.md`.
+
+### [v.0.0.2136] - Frame 2: houdingen van Jordi vastgelegd
+- Voor alle 89 frame 2's die over moeten staat nu letterlijk wat Jordi wil zien: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/HOUDINGEN.md`.
+
+### [v.0.0.2137] - Muziektheorie: een of twee maten aanloop
+- Aanloop van de trainergevechten van gen 1 t/m 9 vergeleken met onze Battle! Trainer, met een advies voor Jordi: `docs/concept/muziek/THEORIE.md`. Zeven trainernummers van Jordi (Diamond/Pearl t/m Scarlet/Violet) in de muziekbibliotheek gezet. Niets in de ROM.
+
+### [v.0.0.2138] - Battle! Klunp: ander nummer dan de grunts
+- Jordi: intro prima, maar de vier riffclips lijken "teveel hetzelfde nummer"; Klunp krijgt een eigen nummer in dezelfde stijl, zoals Guzma tegenover Team Skull. Vastgelegd in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2139] - Battle! Klunp ronde 2: kantelaar, hypnose en allebei
+- Drie korte clips met de intro van de grunts en daarna een eigen nummer (`previews/fu_vs_klunp_r2_*.mp3`). De drie Skull-nummers van Jordi gemeten: Guzma heeft een veel tragere tel bij evenveel aanslagen. Klunp krijgt de eerste twee gevechten het grunt-nummer en pas daarna zijn eigen (Jordi). Nog niet in de ROM.
+
+### [v.0.0.2140] - Battle! Klunp: hypnose favoriet
+- Oordeel van Jordi over ronde 2 vastgelegd in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2141] - Battle! Trainer: proefintro's
+- Op verzoek van Jordi onderzocht of de intro beter kan, met Johto en FireRed (zijn favorieten) als maatstaf: vier proefversies naast de huidige, `docs/concept/muziek/trainer_intro/`. Het goedgekeurde nummer is ongewijzigd en de proeven staan niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2142] - Battle! Klunp ronde 3
+- Twee korte clips (`previews/fu_vs_klunp_r3_*.mp3`): de kantelaar die meteen vol begint, en de hypnose met de kanteling als klap. Nog niet in de ROM.
+
+### [v.0.0.2143] - Battle! Klunp ronde 4: 5/4 tegenover 7/8
+- Twee korte clips van de hypnose (`previews/fu_vs_klunp_r4_*.mp3`), climax in 4/4. Gitaren lager en met opgedrukte snaren, omdat de hoge tonen als piano/synth klonken (Jordi). Nog niet in de ROM.
+
+### [v.0.0.2144] - Battle! Trainer: intro ronde 2, eerste twee maten herhalen
+- Ronde 1 afgevallen (Jordi: "warrig omdat er opeens geluiden over elkaar heen gaan"). Vier nieuwe proeven zonder extra lagen: loopje en motief twee keer, letterlijk of met een ander toonpatroon (`docs/concept/muziek/trainer_intro/`). Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.
+
+### [v.0.0.2145] - Proefclip: Zygarde met een eigen bas en een tweede melodie
+- Op verzoek van Jordi ("Maak de proefclip"): 12 seconden in drie versies, om te horen of lijnen toevoegen het rijker maakt (`docs/concept/muziek/rijkerproef/`, `tools/grounded/rijker_proef.py`). De melodie is ongewijzigd. Niet in de ROM.
+
+### [v.0.0.2146] - Battle! Trainer: intro ronde 3, alleen het loopje twee maten
+- Jordi: "het gaat echt alleen om het eerste stuk, dus voordat de drums erin komen". Vier proeven waarin alleen het loopje twee maten duurt (`docs/concept/muziek/trainer_intro/`). Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.
+
+### [v.0.0.2147] - Battle! Klunp ronde 5: vier maten
+- Vijf clips van de hypnose (`previews/fu_vs_klunp_r5_*.mp3`): 4/4 (twee keer), 5/4, 7/8 en 7/4. Steeds een instrument erbij, daarna gaan de drums en bekkens los (Jordi); krimpende maten als aanloop. Snaren klinken door. Nog niet in de ROM.
+- Werkafspraak in `CLAUDE.md`: verbeteren, niet meepraten (Jordi).
+
+### [v.0.0.2148] - Battle! Klunp: basis gekozen
+- Ronde 5 is de basis voor het nummer (Jordi); oordeel in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2149] - Battle! Trainer: intro ronde 4, zaagtand
+- Op verzoek van Jordi een clip met de zaagtand van Emerald als enig loopje (`docs/concept/muziek/trainer_intro/`, clip E). Van ronde 3 klonk alleen D "ok". Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.
+
+### [v.0.0.2150] - Proefclip Zygarde ronde 2: het deuntje minder druk
+- Jordi over ronde 1: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is". Drie nieuwe versies met dezelfde begeleiding: deuntje een octaaf lager, met 16 in plaats van 39 noten, en allebei (`docs/concept/muziek/rijkerproef/`). Niet in de ROM.
+
+### [v.0.0.2151] - Dimensional Warp noemt de juiste Pokémon
+- Bij het binnenkomen van Beheeyem stond er "Singulord twisted the dimensions!"; de tekst noemt nu wie de ability heeft. Daarna wordt de aanvaller teruggezet, zodat bijvoorbeeld Life Orb na Dragon Tail blijft werken. Test: `test/battle/grounded/fu_dimensional_warp.c`.
+
+### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
+- Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.

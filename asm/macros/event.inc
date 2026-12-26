@@ -614,31 +614,6 @@
 	.2byte \quantity
 	.endm
 
-	@ Adds a decoration to the player's PC.
-	.macro adddecoration decoration:req
-	.byte SCR_OP_ADDDECORATION
-	.2byte \decoration
-	.endm
-
-	@ Removes a decoration from the player's PC.
-	.macro removedecoration decoration:req
-	.byte SCR_OP_REMOVEDECORATION
-	.2byte \decoration
-	.endm
-
-	@ Checks for decoration in the player's PC.
-	.macro checkdecor decoration:req
-	.byte SCR_OP_CHECKDECOR
-	.2byte \decoration
-	.endm
-
-	@ Checks if the player has enough space in their PC to hold the decoration.
-	@ Sets VAR_RESULT to TRUE if there is room, or FALSE is there is no room.
-	.macro checkdecorspace decoration:req
-	.byte SCR_OP_CHECKDECORSPACE
-	.2byte \decoration
-	.endm
-
 	@ Applies the movement data at movements to the specified (localId) object. If no map is specified, then the current map is used.
 	.macro applymovement localId:req, movements:req, map
 		.ifb \map
@@ -1021,12 +996,6 @@
 	.byte SCR_OP_HIDEMONPIC
 	.endm
 
-	@ Draws an image of the winner of the contest. winnerId is any CONTEST_WINNER_* constant.
-	.macro showcontestpainting winnerId:req
-	.byte SCR_OP_SHOWCONTESTPAINTING
-	.byte \winnerId
-	.endm
-
 	@ Displays the given string as braille text in a standard message box. The string should use the .braille directive
 	@ to convert text to braille, and be preceded by brailleformat. The brailleformat data is skipped over (in RS, these
 	@ bytes determined the box's size and position, but in Emerald these are calculated automatically).
@@ -1264,13 +1233,6 @@
 	.2byte \item
 	.endm
 
-	@ Writes the name of the specified decoration to the specified buffer.
-	.macro bufferdecorationname stringVarId:req, decoration:req
-	.byte SCR_OP_BUFFERDECORATIONNAME
-	stringvar \stringVarId
-	.2byte \decoration
-	.endm
-
 	@ Writes the name of the specified move to the specified buffer.
 	.macro buffermovename stringVarId:req, move:req
 	.byte SCR_OP_BUFFERMOVENAME
@@ -1321,19 +1283,6 @@
 	end
 	.endm
 
-	@ Opens the Pokemart system and treats the list of items as decorations.
-	@ Products should be a list of .2byte decoration values preceded by an .align 2
-	.macro pokemartdecoration products:req
-	.byte SCR_OP_POKEMARTDECORATION
-	.4byte \products
-	.endm
-
-	@ Identical to pokemartdecoration, but with slight changes to the clerk dialogue. See uses of MART_TYPE_DECOR2.
-	.macro pokemartdecoration2 products:req
-	.byte SCR_OP_POKEMARTDECORATION2
-	.4byte \products
-	.endm
-
 	@ Starts up the slot machine minigame. id is a SLOT_MACHINE_* value that influences probabilities of certain reel outcomes.
 	.macro playslotmachine id:req
 	.byte SCR_OP_PLAYSLOTMACHINE
@@ -1350,26 +1299,6 @@
 	.byte \treeId
 	.byte \berryId
 	.byte \growthStage
-	.endm
-
-	@ Opens the party menu to select a Pokemon for a contest.
-	.macro choosecontestmon
-	.byte SCR_OP_CHOOSECONTESTMON
-	.endm
-
-	@ Starts the appeals round of a contest.
-	.macro startcontest
-	.byte SCR_OP_STARTCONTEST
-	.endm
-
-	@ Shows the results screen of a contest.
-	.macro showcontestresults
-	.byte SCR_OP_SHOWCONTESTRESULTS
-	.endm
-
-	@ Starts communication to initialize a link contest.
-	.macro contestlinktransfer
-	.byte SCR_OP_CONTESTLINKTRANSFER
 	.endm
 
 	@ Stores a random integer between 0 and limit (exclusive of limit) in VAR_RESULT.
@@ -1930,14 +1859,6 @@
 	formatwarp \map, \a, \b, \c
 	.endm
 
-	@ Buffers the name of the contest category to the buffer.
-	@ For example a category of CONTEST_CATEGORY_COOL will buffer the string "COOLNESS CONTEST".
-	.macro buffercontestname stringVarId:req, category:req
-	.byte SCR_OP_BUFFERCONTESTNAME
-	stringvar \stringVarId
-	.2byte \category
-	.endm
-
 	@ Writes the name of the specified item to the specified buffer. If 'item' is a Berry or ITEM_POKE_BALL
 	@ and if the quantity is 2 or more, the buffered string will be pluralized ("IES" or "S" appended).
 	@ If the specified item is >= ITEMS_COUNT then the name of ITEM_NONE ("????????") is buffered instead.
@@ -2171,12 +2092,6 @@
 	callstd STD_PUT_ITEM_AWAY
 	.endm
 
-	@ Equivalent to giveitem but for a single decoration.
-	.macro givedecoration decoration:req
-	setorcopyvar VAR_0x8000, \decoration
-	callstd STD_OBTAIN_DECORATION
-	.endm
-
 	@ Registers the specified trainer in Match Call and plays a fanfare with a notification message.
 	.macro register_matchcall trainer:req
 	setvar VAR_0x8004, \trainer
@@ -2394,17 +2309,6 @@
 	stringvar \stringVarId
 	.endm
 
-	@ Executes Follower actions
-	.macro getfolloweraction
-	callnative GetFollowerAction
-	.endm
-
-	@ Checks if Field move is being used by the current follower.
-	.macro isfollowerfieldmoveuser var:req
-	callnative IsFollowerFieldMoveUser, requests_effects=1
-	.2byte \var
-	.endm
-
 	@ Saves the direction from where source object event would need to turn to to face the target into the specified var.
 	.macro getdirectiontoface var:req, sourceId:req, targetId:req
 	callnative GetDirectionToFaceScript, requests_effects=1
@@ -2590,12 +2494,6 @@
 	.2byte \dest
 	.endm
 
-	@ Hides any follower Pokémon if present, putting them into their Poké Ball; by default waits for their movement to finish.
-	.macro hidefollower wait=1
-	.byte SCR_OP_HIDEFOLLOWER
-	.2byte \wait
-	.endm
-
 	.macro increasedifficulty
 	callnative Script_IncreaseDifficulty, requests_effects=1
 	.endm
@@ -2775,8 +2673,6 @@
 		checkfollowernpc
 		compare VAR_RESULT, FALSE
 		goto_if_ne 1f
-		hidefollower
-		waitmovement OBJ_EVENT_ID_FOLLOWER
 		callnative ScriptSetFollowerNPC
 		.if \script == 0
 			.set setScript, FALSE
@@ -2788,7 +2684,6 @@
 		.byte setScript
 		.2byte \battlePartner
 		.4byte \script
-		updatefollowingmon
 		1:
 	.else
 		.error "setfollowernpc unavailable with FNPC_ENABLE_NPC_FOLLOWERS defined as FALSE"
@@ -2838,11 +2733,6 @@
 	@ Checks if you have a follower NPC. Returns the result to VAR_RESULT.
 	.macro checkfollowernpc
 	callnative ScriptCheckFollowerNPC
-	.endm
-
-	@ Updates Pokemon follower.
-	.macro updatefollowingmon
-	callnative ScriptUpdateFollowingMon
 	.endm
 
 	@ Changes the battle partner of the existing follower NPC.

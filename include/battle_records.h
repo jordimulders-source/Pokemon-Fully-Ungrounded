@@ -3,9 +3,6 @@
 
 extern u8 gRecordsWindowId;
 
-void ClearPlayerLinkBattleRecords(void);
-void UpdatePlayerLinkBattleRecords(s32 battler);
-void ShowLinkBattleRecords(void);
 void RemoveRecordsWindow(void);
 void ShowTrainerHillRecords(void);
 

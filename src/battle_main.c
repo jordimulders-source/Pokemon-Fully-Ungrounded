@@ -1,10 +1,8 @@
 #include "global.h"
-#include "forces.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
-#include "battle_arena.h"
 #include "battle_controllers.h"
 #include "battle_end_turn.h"
 #include "battle_hold_effects.h"
@@ -12,10 +10,8 @@
 #include "battle_main.h"
 #include "mon_variants.h"
 #include "battle_message.h"
-#include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "berry.h"
@@ -28,7 +24,6 @@
 #include "event_data.h"
 #include "overworld.h"
 #include "evolution_scene.h"
-#include "frontier_util.h"
 #include "field_weather.h"
 #include "follower_npc.h"
 #include "graphics.h"
@@ -36,7 +31,6 @@
 #include "international_string_util.h"
 #include "item.h"
 #include "link.h"
-#include "link_rfu.h"
 #include "load_save.h"
 #include "main.h"
 #include "malloc.h"
@@ -50,7 +44,6 @@
 #include "random.h"
 #include "recorded_battle.h"
 #include "roamer.h"
-#include "safari_zone.h"
 #include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
@@ -80,7 +73,6 @@
 #include "constants/trainer_slide.h"
 #include "constants/trainers.h"
 #include "constants/weather.h"
-#include "cable_club.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -449,10 +441,6 @@ static void (*const sTurnActionsFuncsTable[])(void) =
     [B_ACTION_SWITCH]                 = HandleAction_Switch,
     [B_ACTION_RUN]                    = HandleAction_Run,
     [B_ACTION_SAFARI_WATCH_CAREFULLY] = HandleAction_WatchesCarefully,
-    [B_ACTION_SAFARI_BALL]            = HandleAction_SafariZoneBallThrow,
-    [B_ACTION_SAFARI_POKEBLOCK]       = HandleAction_ThrowPokeblock,
-    [B_ACTION_SAFARI_GO_NEAR]         = HandleAction_GoNear,
-    [B_ACTION_SAFARI_RUN]             = HandleAction_SafariZoneRun,
     [B_ACTION_WALLY_THROW]            = HandleAction_WallyBallThrow,
     [B_ACTION_EXEC_SCRIPT]            = HandleAction_RunBattleScript,
     [B_ACTION_TRY_FINISH]             = HandleAction_TryFinish,
@@ -914,8 +902,6 @@ static void CB2_HandleStartBattle(void)
             FillAroundBattleWindows();
             gBattleCommunication[MULTIUSE_STATE] = 1;
         }
-        if (gWirelessCommType)
-            LoadWirelessStatusIndicatorSpriteGfx();
         break;
     case 1:
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -939,8 +925,6 @@ static void CB2_HandleStartBattle(void)
                     SendBlock(BitmaskAllOtherLinkPlayers(), &gBattleStruct->multiBuffer.linkBattlerHeader, sizeof(gBattleStruct->multiBuffer.linkBattlerHeader));
                     gBattleCommunication[MULTIUSE_STATE] = 2;
                 }
-                if (gWirelessCommType)
-                    CreateWirelessStatusIndicatorSprite(0, 0);
             }
         }
         else
@@ -1115,26 +1099,16 @@ static void CB2_HandleStartMultiPartnerBattle(void)
             FillAroundBattleWindows();
             gBattleCommunication[MULTIUSE_STATE] = 1;
         }
-        if (gWirelessCommType)
-            LoadWirelessStatusIndicatorSpriteGfx();
         // fall through
     case 1:
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         {
             if (gReceivedRemoteLinkPlayers)
             {
-                u8 language;
-
                 gLinkPlayers[0].id = 0;
                 gLinkPlayers[1].id = 2;
                 gLinkPlayers[2].id = 1;
                 gLinkPlayers[3].id = 3;
-                GetFrontierTrainerName(gLinkPlayers[2].name, TRAINER_BATTLE_PARAM.opponentA);
-                GetFrontierTrainerName(gLinkPlayers[3].name, TRAINER_BATTLE_PARAM.opponentB);
-                GetBattleTowerTrainerLanguage(&language, TRAINER_BATTLE_PARAM.opponentA);
-                gLinkPlayers[2].language = language;
-                GetBattleTowerTrainerLanguage(&language, TRAINER_BATTLE_PARAM.opponentB);
-                gLinkPlayers[3].language = language;
 
                 if (IsLinkTaskFinished())
                 {
@@ -1147,8 +1121,6 @@ static void CB2_HandleStartMultiPartnerBattle(void)
                     gBattleCommunication[MULTIUSE_STATE] = 2;
                 }
 
-                if (gWirelessCommType)
-                    CreateWirelessStatusIndicatorSprite(0, 0);
             }
         }
         else
@@ -1362,7 +1334,6 @@ static void CB2_HandleStartMultiPartnerBattle(void)
         // Finish, start battle
         if (BattleInitAllSprites(&gBattleCommunication[SPRITES_INIT_STATE1], &gBattleCommunication[SPRITES_INIT_STATE2]))
         {
-            TrySetLinkBattleTowerEnemyPartyLevel();
             gPreBattleCallback1 = gMain.callback1;
             gMain.callback1 = BattleMainCB1;
             SetMainCallback2(BattleMainCB2);
@@ -1469,17 +1440,7 @@ static void CB2_PreInitMultiBattle(void)
         }
         break;
     case 3:
-        if (gWirelessCommType)
-        {
-            if (IsLinkRfuTaskFinished())
-            {
-                gBattleTypeFlags = *savedBattleTypeFlags;
-                gMain.savedCallback = *savedCallback;
-                SetMainCallback2(CB2_InitBattleInternal);
-                FREE_AND_SET_NULL(gMultiPartnerParty);
-            }
-        }
-        else if (!gReceivedRemoteLinkPlayers)
+        if (!gReceivedRemoteLinkPlayers)
         {
             gBattleTypeFlags = *savedBattleTypeFlags;
             gMain.savedCallback = *savedCallback;
@@ -1555,8 +1516,6 @@ static void CB2_HandleStartMultiBattle(void)
             FillAroundBattleWindows();
             gBattleCommunication[MULTIUSE_STATE] = 1;
         }
-        if (gWirelessCommType)
-            LoadWirelessStatusIndicatorSpriteGfx();
         break;
     case 1:
         if (gBattleTypeFlags & BATTLE_TYPE_LINK)
@@ -1574,8 +1533,6 @@ static void CB2_HandleStartMultiBattle(void)
                     SendBlock(BitmaskAllOtherLinkPlayers(), &gBattleStruct->multiBuffer.linkBattlerHeader, sizeof(gBattleStruct->multiBuffer.linkBattlerHeader));
                     gBattleCommunication[MULTIUSE_STATE]++;
                 }
-                if (gWirelessCommType)
-                    CreateWirelessStatusIndicatorSprite(0, 0);
             }
         }
         else
@@ -2052,7 +2009,6 @@ static void EndLinkBattleInSteps(void)
                 {
                     // Player can't record battle but
                     // another player can, reconnect with them
-                    CreateTask(Task_ReconnectWithLinkPlayers, 5);
                     gBattleCommunication[MULTIUSE_STATE]++;
                 }
                 else
@@ -2083,8 +2039,7 @@ static void EndLinkBattleInSteps(void)
             gBattleCommunication[MULTIUSE_STATE]++;
         break;
     case 5:
-        if (!FuncIsActiveTask(Task_ReconnectWithLinkPlayers))
-            gBattleCommunication[MULTIUSE_STATE]++;
+        gBattleCommunication[MULTIUSE_STATE]++;
         break;
     case 6:
         if (IsLinkTaskFinished() == TRUE)
@@ -2221,13 +2176,10 @@ static void AskRecordBattle(void)
         gBattleCommunication[MULTIUSE_STATE]++;
         break;
     case STATE_LINK:
-        if (gMain.anyLinkBattlerHasFrontierPass && !gReceivedRemoteLinkPlayers)
-            CreateTask(Task_ReconnectWithLinkPlayers, 5);
         gBattleCommunication[MULTIUSE_STATE]++;
         break;
     case STATE_WAIT_LINK:
-        if (!FuncIsActiveTask(Task_ReconnectWithLinkPlayers))
-            gBattleCommunication[MULTIUSE_STATE]++;
+        gBattleCommunication[MULTIUSE_STATE]++;
         break;
     case STATE_ASK_RECORD:
         if (!gPaletteFade.active)
@@ -2337,7 +2289,7 @@ static void AskRecordBattle(void)
         }
         else
         {
-            BattleStringExpandPlaceholdersToDisplayedString(BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved);
+            BattleStringExpandPlaceholdersToDisplayedString(COMPOUND_STRING("There was an error of some sort.\nYour record could not be saved."));
             BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
             gBattleCommunication[1] = 128; // Delay
             gBattleCommunication[MULTIUSE_STATE]++;
@@ -3236,9 +3188,6 @@ static void DoBattleIntro(void)
             default:
                 break;
             }
-
-            if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
-                BattleArena_InitPoints();
         }
 
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -3445,11 +3394,6 @@ static void DoBattleIntro(void)
                 if (TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
                     statusesOpponentB = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentB);
             }
-            if (gForcesStartingStatus) // Project Grounded: Forces op routes (Tornadus: Tailwind)
-            {
-                gStartingStatuses.tailwindOpponentTemporary = TRUE;
-                gForcesStartingStatus = 0;
-            }
             STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;
         }
@@ -3598,12 +3542,6 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleScripting.moveendState = 0;
         gBattleStruct->eventState.faintedAction = 0;
         gBattleStruct->eventState.endTurn = 0;
-
-        if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
-        {
-            StopCryAndClearCrySongs();
-            BattleScriptExecute(BattleScript_ArenaTurnBeginning);
-        }
 
         gBattleStruct->eventState.beforeFirstTurn = 0;
         break;
@@ -4013,23 +3951,6 @@ static void HandleTurnActionSelectionState(void)
                     }
                     MarkBattlerForControllerExec(battler);
                     break;
-                case B_ACTION_SAFARI_BALL:
-                    if (IsPlayerPartyAndPokemonStorageFull())
-                    {
-                        gSelectionBattleScripts[battler] = BattleScript_PrintFullBox;
-                        gBattleCommunication[battler] = STATE_SELECTION_SCRIPT;
-                        gBattleStruct->battlerState[battler].selectionScriptFinished = FALSE;
-                        gBattleStruct->stateIdAfterSelScript[battler] = STATE_BEFORE_ACTION_CHOSEN;
-                        return;
-                    }
-                    break;
-                case B_ACTION_SAFARI_POKEBLOCK:
-                    if (!IS_FRLG)
-                    {
-                        BtlController_EmitChooseItem(battler, B_COMM_TO_CONTROLLER, gBattleStruct->battlerPartyOrders[battler]);
-                        MarkBattlerForControllerExec(battler);
-                    }
-                    break;
                 case B_ACTION_CANCEL_PARTNER:
                     gBattleCommunication[battler] = STATE_WAIT_SET_BEFORE_ACTION;
                     gBattleCommunication[GetPartnerBattler(battler)] = STATE_BEFORE_ACTION_CHOSEN;
@@ -4228,31 +4149,8 @@ static void HandleTurnActionSelectionState(void)
                 case B_ACTION_SAFARI_WATCH_CAREFULLY:
                     gBattleCommunication[battler]++;
                     break;
-                case B_ACTION_SAFARI_BALL:
-                    gBattleCommunication[battler]++;
-                    break;
                 case B_ACTION_THROW_BALL:
                     gBattleStruct->throwingPokeBall = TRUE;
-                    gBattleCommunication[battler]++;
-                    break;
-                case B_ACTION_SAFARI_POKEBLOCK:
-                    if (IS_FRLG)
-                    {
-                        gBattleCommunication[battler]++;
-                    }
-                    else
-                    {
-                        if ((gBattleResources->bufferB[battler][1] | (gBattleResources->bufferB[battler][2] << 8)) != 0)
-                            gBattleCommunication[battler]++;
-                        else
-                            gBattleCommunication[battler] = STATE_BEFORE_ACTION_CHOSEN;
-                    }
-                    break;
-                case B_ACTION_SAFARI_GO_NEAR:
-                    gBattleCommunication[battler]++;
-                    break;
-                case B_ACTION_SAFARI_RUN:
-                    gHitMarker |= HITMARKER_RUN;
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_WALLY_THROW:

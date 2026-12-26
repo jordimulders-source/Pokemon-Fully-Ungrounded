@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame 2 keuren</title>
+<meta name="claude:search" content="Keuringspagina voor 137 Pokémon-sprites: per sprite wisselen frame 1 en frame 2 en tik je aan wat er mis is. Met filters, notities en een knop die het oordeel als tekst kopieert.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3c64b,#2b2440);--ink:light-dark(#241a33,#f6ecd2);--card:light-dark(#fff8e3,#3a3155);--veld:light-dark(#8fb6a3,#55786c);--ros:light-dark(#b8324a,#ff8a8f);--ros-t:light-dark(#fff,#2b1420);--ok:light-dark(#2c6a4c,#8ed8a8);--ok-t:light-dark(#fff,#10291c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans","Trebuchet MS",sans-serif;font-family:"Nunito Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:auto;padding:20px 16px}
+h1{font-size:36px;line-height:1.05;margin:0 0 8px}header p{max-width:65ch;margin:0}
+.balk{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg)}
+.balk>div{max-width:1240px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:inherit;padding:6px 12px;cursor:pointer}
+input{width:100%;cursor:text}option{color:#241a33;background:#fff8e3}
+.balk button,.balk select{border-color:var(--bg)}#kopie{background:var(--bg);color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--ros);outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,328px),1fr));gap:16px}
+article{background:var(--card);border-radius:12px;padding:12px;content-visibility:auto;contain-intrinsic-size:auto 480px}
+article[hidden]{display:none}
+h2{font-size:20px;line-height:1.2;margin:0}.kop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}.kop span{font-size:14px;white-space:nowrap}
+.beeld{display:flex;justify-content:center;align-items:end;gap:4px;background:var(--veld);border-radius:8px;overflow:hidden}
+.beeld figure{margin:0;font-size:13px;text-align:center;color:#10291c}
+:root[data-theme=dark] .beeld figure{color:#fff}
+.s{--z:1.5;width:calc(64px*var(--z));height:calc(64px*var(--z));background:url(atlas.png) calc(var(--x)*-64px*var(--z)) calc((var(--y)*128px + var(--f)*64px)*-1*var(--z))/calc(1280px*var(--z)) calc(896px*var(--z));image-rendering:pixelated}
+.s.w{--z:3;--f:var(--nu)}
+.knop{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.knop button{padding:4px 10px;font-size:15px}
+.knop [aria-pressed=true]{background:var(--ros);color:var(--ros-t);border-color:var(--ros)}.knop .g[aria-pressed=true]{background:var(--ok);color:var(--ok-t);border-color:var(--ok)}
+details{margin-top:8px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}details img{width:100%;max-width:300px;image-rendering:pixelated;border-radius:8px}
+.eigen{font-size:14px;margin:8px 0 0}
+#tekst{width:100%;height:180px;font:14px/1.4 monospace}
+@media(max-width:600px){.balk{position:static}h1{font-size:32px}}
+</style></head><body>
+<header><h1>Welke frame 2's moeten over?</h1><p>Links wisselen de frames zoals in de video, rechts staan ze los. Tik aan wat er mis is; meer redenen tegelijk mag. Wat je leeg laat, geldt als nog niet bekeken. Klaar? Kopieer je oordeel en plak het in de chat.</p></header>
+<div class="balk"><div><b id="tel"></b>
+<select id="toon" aria-label="Welke tonen"><option value="alle">Alle tonen</option><option value="leeg">Nog niet bekeken</option><option value="fout">Moet over</option><option value="goed">Goed</option></select>
+<select id="volg" aria-label="Volgorde"><option value="lijst">Volgorde van de lijst</option><option value="min">Minste beweging eerst</option></select>
+<button id="pauze">Pauze</button><button id="kopie">Kopieer mijn oordeel</button></div></div>
+<main id="lijst"></main>
+<div id="uit" hidden style="max-width:1240px;margin:auto;padding:0 16px 24px"><p>Kopiëren lukte niet vanzelf. Selecteer deze tekst en kopieer hem:</p><textarea id="tekst" readonly></textarea></div>
+<script>{
+const D=[["palpaca","Palpaca",34,"",0],["llamauler","Llamauler",16,"",0],["cholucha","Cholucha",14,"",0],["bandolingo","Bandolingo",33,"",0],["coathief","Coathief",31,"",0],["vigiloot","Vigiloot",86,"",0],["nocticue","Nocticue",20,"",0],["moonkey","Moonkey",12,"",0],["curiqui","Curiqui",64,"",0],["cuyby","Cuyby",1,"",0],["cuychu","Cuychu",7,"",0],["tillegs","Tillegs",29,"",0],["harvestilt","Harvestilt",31,"",0],["kiskiddo","Kiskiddo",76,"",0],["princadee","Princadee",51,"",0],["sunperor","Sunperor",3,"",0],["zapacha","Zapacha",37,"",0],["hummlet","Hummlet",39,"",0],["soulibri","Soulibri",87,"",0],["picapau","Picapau",9,"",0],["picaraio","Picaraio",2,"",0],["pupoodle","Pupoodle",17,"",0],["purrpillar","Purrpillar",35,"",0],["lanymph","Lanymph",23,"",0],["bootoo","Bootoo",40,"",0],["globsnail","Globsnail",8,"",0],["clionice","Clionice",9,"",0],["cryomet","Cryomet",27,"",0],["chiselcub","Chiselcub",14,"",0],["mosaguar","Mosaguar",18,"",0],["gumfish","Gumfish",27,"",0],["blobble","Blobble",8,"",0],["scrapstack","Scrapstack",37,"",0],["wagogogon","Wagogogon",3,"",0],["hexpress","Hexpress",19,"",0],["pitaling","Pitaling",16,"",0],["pitaleap","Pitaleap",31,"",0],["pitarex","Pitarex",10,"",0],["axolaunch","Axolaunch",11,"",0],["pyrowyrm","Pyrowyrm",35,"",0],["sipmate","Sipmate",13,"",0],["rowmate","Rowmate",9,"",0],["flytron","Flytron",19,"",0],["buzzquito","Buzzquito",37,"",0],["impyre","Impyre",63,"",0],["blasphlamous","Blasphlamous",77,"",0],["gnomini","Gnomini",3,"",0],["gnomad","Gnomad",2,"",0],["gnometrotter_rock","Gnometrotter (rock)",16,"",0],["gnometrotter_ice","Gnometrotter (ice)",18,"",0],["gnometrotter_grass","Gnometrotter (grass)",15,"",0],["sputnot","Sputnot",15,"",0],["orbiwatch","Orbiwatch",18,"",0],["cosmodome","Cosmodome",25,"",0],["stellet","Stellet",8,"",0],["supernyx","Supernyx",25,"",0],["singulord","Singulord",20,"",0],["capybarrel","Capybarrel",9,"",0],["capykart","Capykart",22,"",0],["huacasa","Huacasa",30,"",0],["hornlet","Hornlet",11,"",0],["impalar","Impalar",11,"",0],["kudoro","Kudoro",10,"",0],["missingraph","Missingraph.",18,"",0],["errorlog","Errorlog",20,"",0],["malhydra","Malhydra",20,"",0],["guaraneye","Guaraneye",28,"",0],["guarangle","Guarangle",50,"",0],["sloshie","Sloshie",33,"",0],["saunowman","Saunowman",19,"",0],["yetitowel","Yetitowel",28,"",0],["stinkling","Stinkling",28,"",0],["hoatoxin","Hoatoxin",22,"",0],["grainglass","Grainglass",14,"",0],["brainglass","Brainglass",27,"",0],["mainglass","Mainglass",21,"",0],["pecklith","Pecklith",14,"",0],["terroraxe","Terroraxe",22,"",0],["glyptot","Glyptot",26,"",0],["glyptitan","Glyptitan",25,"",0],["hitmongroove","Hitmongroove",31,"",0],["krassault","Krassault",28,"",0],["shuppetto","Shuppetto",22,"",0],["skinguin","Skinguin",18,"",0],["dundragoon","Dundragoon",17,"",0],["alphyena","Alphyena",15,"",0],["bibuilder","Bibuilder",54,"",0],["sunova","Sunova",64,"",0],["krickestro","Krickestro",67,"",0],["solclipse","Solclipse",53,"",0],["lunacrim","Lunacrim",17,"",0],["volugo","Volugo",70,"",0],["batango","Batango",52,"",0],["ledinaut","Ledinaut",70,"",0],["silicobra_regional","Silicobra (regional)",37,"",0],["salticonda","Salticonda",17,"",0],["abra_regional","Abra (regional)",58,"",0],["kadabra_regional","Kadabra (regional)",46,"",0],["alakazam_regional","Alakazam (regional)",39,"",0],["dustly","Dustly",43,"",0],["hauntflare","Hauntflare",67,"",0],["gengas","Gengas",23,"",0],["rufflet_regional","Rufflet (regional)",66,"",0],["harpiary","Harpiary",54,"",0],["oddish_regional","Oddish (regional)",31,"",0],["gloom_regional","Gloom (regional)",16,"",0],["vileplume_regional","Vileplume (regional)",53,"",0],["baltoy_regional","Baltoy (regional)",20,"",0],["claydol_regional","Claydol (regional)",24,"",0],["swablu_regional","Swablu (regional)",27,"",0],["altaria_regional","Altaria (regional)",30,"",0],["oricorio_cumbia","Oricorio (cumbia)",22,"",0],["oricorio_tango","Oricorio (tango)",78,"",0],["oricorio_samba","Oricorio (samba)",47,"",0],["pincurchin_regional","Pincurchin (regional)",15,"",0],["staryu_regional","Staryu (regional)",76,"",0],["starmie_regional","Starmie (regional)",77,"",0],["lotad_gaucho","Lotad (regional)",24,"",0],["lombre_gaucho","Lombre (regional)",21,"",0],["ludicolo_gaucho","Ludicolo (regional)",15,"",0],["mr_mime_regional","Mr. Mime (regional)",64,"",0],["mr_prime","Mr. Prime",23,"",0],["jynx_regional","Jynx (regional)",24,"",0],["poliwag_regional","Poliwag (regional)",36,"",0],["poliwhirl_regional","Poliwhirl (regional)",28,"",0],["poliwrath_regional","Poliwrath (regional)",25,"",0],["grimer/hoenn","Grimer (regional)",17,"",0],["muk/hoenn","Muk (regional)",34,"",0],["hitmonlee_regional","Hitmonlee (regional)",20,"",0],["hitmonchan_regional","Hitmonchan (regional)",82,"",1],["dj_rotom","DJ Rotom (rotom)",14,"",0],["regiaqua","Regiaqua",34,"",0],["regicosmo","Regicosmo",49,"regicosmo_baan",1],["kunturay","Kunturay",53,"",1],["pumakay","Pumakay",9,"pumakay_legend",1],["yakuray","Yakuray",21,"yakuray_legend",1],["mamallpa","Mamallpa",20,"mamallpa_legend",1]];
+const R=['Beweegt te weinig','Lijn weggeknipt','Wit vlak erin','Niet consistent'];
+const K='fu-frame2-keuze-r2',$=i=>document.getElementById(i);
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const h=self.claude?.hot;
+const bewaar=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+h?.snapshot?.(()=>st);
+const soort=k=>{const s=st[k];return !s?'leeg':s.g?'goed':(s.r?.length||s.n)?'fout':'leeg'};
+$('lijst').innerHTML=D.map(([k,n,b,gif,e],i)=>`<article data-k="${k}" data-i="${i}" data-b="${b}" style="--x:${i%20};--y:${Math.floor(i/20)}"><div class="kop"><h2>${n}</h2><span>nr. ${i+1}, ${b}% verandert</span></div>
+<div class="beeld"><div class="s w" role="img" aria-label="${n}, wisselend"></div><div><figure><div class="s" style="--f:0"></div>frame 1</figure><figure><div class="s" style="--f:1"></div>frame 2</figure></div></div>
+<div class="knop"><button class="g" data-g>Goed</button>${R.map((r,j)=>`<button data-r="${j}">${r}</button>`).join('')}</div>
+<input id="n-${k}" aria-label="Wat doet ${n} in frame 2?" placeholder="Wat doet hij in frame 2?">
+${gif?`<details><summary>Animatie uit de game</summary><img loading="lazy" src="${gif}.gif" alt="${n} met zijn eigen animatie"></details>`:e?'<p class="eigen">Heeft in de game ook een eigen animatie.</p>':''}</article>`).join('');
+const kaarten=[...document.querySelectorAll('article')];
+const teken=a=>{const s=st[a.dataset.k]||{};a.querySelector('[data-g]').setAttribute('aria-pressed',!!s.g);a.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',!!s.r?.includes(+b.dataset.r)))};
+const tel=()=>{const f=kaarten.filter(a=>soort(a.dataset.k)=='fout').length,g=kaarten.filter(a=>soort(a.dataset.k)=='goed').length;$('tel').textContent=`${f+g} van ${D.length} bekeken, ${f} moet over`};
+const filter=()=>kaarten.forEach(a=>a.hidden=$('toon').value!='alle'&&soort(a.dataset.k)!=$('toon').value);
+const alles=()=>{kaarten.forEach(a=>{teken(a);a.querySelector('input').value=st[a.dataset.k]?.n||''});tel()};
+$('lijst').addEventListener('click',e=>{const b=e.target.closest('.knop button');if(!b)return;const a=b.closest('article'),k=a.dataset.k,s=st[k]??={};
+if('g' in b.dataset){s.g=!s.g;if(s.g)s.r=[]}else{const r=+b.dataset.r;s.g=false;s.r=(s.r||[]).includes(r)?s.r.filter(x=>x!=r):[...(s.r||[]),r].sort()}
+teken(a);bewaar();tel()});
+$('lijst').addEventListener('input',e=>{const a=e.target.closest('article');(st[a.dataset.k]??={}).n=e.target.value;bewaar();tel()});
+$('toon').onchange=filter;
+$('volg').onchange=()=>{const q=$('volg').value=='min'?(a,b)=>a.dataset.b-b.dataset.b:(a,b)=>a.dataset.i-b.dataset.i;$('lijst').append(...[...kaarten].sort(q))};
+let nu=0,loop=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement;root.style.setProperty('--nu',0);
+const p=()=>$('pauze').textContent=loop?'Pauze':'Speel af';p();
+$('pauze').onclick=()=>{loop=!loop;p()};
+setInterval(()=>{if(loop)root.style.setProperty('--nu',nu^=1)},500);
+$('kopie').onclick=async()=>{const reg=D.filter(d=>soort(d[0])=='fout').map(d=>{const s=st[d[0]];return `- ${d[1]}: ${[...(s.r||[]).map(r=>R[r].toLowerCase()),s.n].filter(Boolean).join('; ')}`});
+const goed=D.filter(d=>soort(d[0])=='goed').map(d=>d[1]+(st[d[0]].n?` (${st[d[0]].n})`:'')),leeg=D.filter(d=>soort(d[0])=='leeg').length;
+const t=`Oordeel frame 2 (ronde 2)\nMoet over (${reg.length}):\n${reg.join('\n')}\nGoed (${goed.length}): ${goed.join(', ')}\nNiet bekeken: ${leeg}`;
+try{await navigator.clipboard.writeText(t);$('kopie').textContent='Gekopieerd';setTimeout(()=>$('kopie').textContent='Kopieer mijn oordeel',2000)}catch{$('uit').hidden=false;$('tekst').value=t;$('tekst').focus();$('tekst').select()}};
+alles();
+h?.ready?.(d=>{if(d&&Object.keys(d).length&&!Object.keys(st).length){st=d;alles()}});
+}</script></body></html>

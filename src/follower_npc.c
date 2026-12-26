@@ -4,7 +4,6 @@
 #include "battle.h"
 #include "battle_partner.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "bike.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -18,7 +17,6 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "fldeff_misc.h"
-#include "frontier_util.h"
 #include "item.h"
 #include "load_save.h"
 #include "map_name_popup.h"
@@ -33,7 +31,6 @@
 #include "trig.h"
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
-#include "constants/frontier_util.h"
 #include "constants/map_types.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/songs.h"
@@ -872,7 +869,6 @@ void DestroyFollowerNPC(void)
 
     RemoveObjectEvent(&gObjectEvents[GetFollowerNPCData(FNPC_DATA_OBJ_ID)]);
     ClearFollowerNPCData();
-    UpdateFollowingPokemon();
 }
 
 #define RETURN_STATE(state, dir) return newState == MOVEMENT_INVALID ? state + (dir - 1) : ReturnFollowerNPCDelayedState(dir - 1);
@@ -1689,9 +1685,7 @@ void PrepareForFollowerNPCBattle(void)
             SavePlayerParty();
             ChooseFirstThreeEligibleMons();
             ReducePlayerPartyToSelectedMons();
-            VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
-            VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
-            CallFrontierUtilFunc();
+            SaveMultiBattlePartyOrder(); // Fully Ungrounded: was CallFrontierUtilFunc
         }
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
         FillPartnerParty(gPartnerTrainerId);
@@ -1702,8 +1696,7 @@ void RestorePartyAfterFollowerNPCBattle(void)
 {
     if (!AreMultiPartiesFullTeams())
     {
-        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
-        CallFrontierUtilFunc();
+        SaveMultiBattleParty(); // Fully Ungrounded: was CallFrontierUtilFunc
         LoadPlayerParty();
     }
 }
@@ -1862,11 +1855,6 @@ void ScriptHideNPCFollower(struct ScriptContext *ctx)
 void ScriptCheckFollowerNPC(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = PlayerHasFollowerNPC();
-}
-
-void ScriptUpdateFollowingMon(struct ScriptContext *ctx)
-{
-    UpdateFollowingPokemon();
 }
 
 void ScriptChangeFollowerNPCBattlePartner(struct ScriptContext *ctx)

@@ -1,7 +1,6 @@
 #ifndef GUARD_POKEMON_H
 #define GUARD_POKEMON_H
 
-#include "contest_effect.h"
 #include "sprite.h"
 #include "wild_encounter_ow.h"
 #include "constants/battle.h"
@@ -16,7 +15,6 @@
 #include "constants/map_groups.h"
 #include "constants/battle.h"
 #include "constants/abilities.h"
-#include "contest_effect.h"
 #include "constants/trainers.h"
 
 #define GET_BASE_SPECIES_ID(speciesId) (GetFormSpeciesId(speciesId, 0))
@@ -635,7 +633,6 @@ struct NatureInfo
     u8 battlePalacePercents[4];
     u8 battlePalaceFlavorText;
     u8 battlePalaceSmokescreen;
-    const u8 *natureGirlMessage;
 };
 
 struct LevelUpMove
@@ -782,8 +779,6 @@ void SetBoxMonPerfectIVs(struct BoxPokemon *mon, u32 numPerfect);
 void CreateMaleMon(struct Pokemon *mon, enum Species species, u8 level);
 void CreateMonWithIVsPersonality(struct Pokemon *mon, enum Species species, u8 level, u32 ivs, u32 personality);
 void CreateBattleTowerMon(struct Pokemon *mon, struct BattleTowerPokemon *src);
-void CreateBattleTowerMon_HandleLevel(struct Pokemon *mon, struct BattleTowerPokemon *src, bool8 lvl50);
-void CreateApprenticeMon(struct Pokemon *mon, const struct Apprentice *src, u8 monId);
 void ConvertPokemonToBattleTowerPokemon(struct Pokemon *mon, struct BattleTowerPokemon *dest);
 enum TrainerPicID GetUnionRoomTrainerPic(void);
 enum TrainerClassID GetUnionRoomTrainerClass(void);

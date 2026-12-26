@@ -62,3 +62,4 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **Uit de ROM gehaalde soorten:** gebruik `IsSpeciesEnabled` op evolutiedoelen; `SanitizeSpeciesId` op een uitgezette soort geeft een foutscherm.
 
 - **Balans meten met het toernooi:** voor een cijfer per Pokémon altijd tegen alle 621 soorten; een steekproef van 150 tegenstanders zat er bij Hitmontop 9 punten naast. Een steekproef is alleen goed voor gemiddelden over veel soorten. Gewicht van typing/ability meten: bytes in de toernooi-ROM patchen, zelfde seeds.
+- **Veel testbestanden tegelijk (25 dec):** bouw één keer met `make check`, kopieer dan per bestand `pokeemerald-test-headless.elf`, zet het pad erin (`tools/patchelf/patchelf x.elf gTestRunnerArgv "test/....c\0"`) en draai `mgba-rom-test-hydra` met `xargs -P4`: 121 bestanden in minder dan twee minuten. Een map als `TESTS=` geeft "No tests found".

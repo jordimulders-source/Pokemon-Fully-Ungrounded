@@ -5,7 +5,7 @@
 @ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro,
 @ 67 dembow-tum, 68 dembow-pa (snare), 69 dembow-tak (timbale),
 @ 70 klaplaag rechts, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag, 75 klaplaag links
-@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag
+@ 76 droge kick, 77 droge snare, 78/79 droge tom hoog/laag, 80 lange crash, 81 crash-ride (ruis)
 voice_group fu_drumset, 36
 	voice_directsound 60, 64, DirectSoundWaveData_fu_kick, 255, 0, 255, 0
 	voice_directsound 60, 64, DirectSoundWaveData_fu_snare_rg, 255, 0, 255, 60
@@ -51,4 +51,6 @@ voice_group fu_drumset, 36
 	voice_directsound 60, 64, DirectSoundWaveData_fu_dada_snare, 255, 0, 255, 0
 	voice_directsound 64, 80, DirectSoundWaveData_fu_dada_tom, 255, 0, 255, 0
 	voice_directsound 57, 48, DirectSoundWaveData_fu_dada_tom, 255, 0, 255, 0
+	voice_directsound 60, 40, DirectSoundWaveData_fu_dada_crash, 255, 0, 255, 200
+	voice_directsound 60, 92, DirectSoundWaveData_fu_dada_ruis, 255, 0, 255, 200
 

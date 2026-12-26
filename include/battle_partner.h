@@ -5,5 +5,7 @@
 #include "constants/battle_partner.h"
 
 void FillPartnerParty(u16 trainerId);
+void GetBattlePartnerName(u8 *dst, u16 trainerId);
+enum TrainerClassID GetBattlePartnerTrainerClass(u16 trainerId);
 
 #endif // BATTLE_PARTNER_H

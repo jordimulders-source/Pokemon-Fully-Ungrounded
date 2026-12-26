@@ -10,7 +10,6 @@
 #define REMATCHES_COUNT 5
 
 #define TRAINERBATTLE_OPCODE_OFFSET 1  // 1 byte trainerbattle opcode
-#define FACILITYBATTLE_OPCODE_OFFSET 5 // 1 byte callnative opcode, 4 bytes func ptr
 
 struct RematchTrainer
 {
@@ -83,15 +82,13 @@ extern u16 gPartnerTrainerId;
 
 void BattleSetup_StartWildBattle(void);
 void BattleSetup_StartDoubleWildBattle(void);
-void BattleSetup_StartBattlePikeWildBattle(void);
+void SaveMultiBattlePartyOrder(void);
+void SaveMultiBattleParty(void);
 void BattleSetup_StartRoamerBattle(void);
-void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
 void BattleSetup_StartScriptedDoubleWildBattle(void);
 void BattleSetup_StartLatiBattle(void);
 void BattleSetup_StartLegendaryBattle(void);
-void BattleSetup_StartBattleTestTrainer(u16 trainerA, u16 trainerB, void (*endCallback)(void)); // Project Grounded: debugmenu
-void StartGroudonKyogreBattle(void);
 void StartRegiBattle(void);
 enum BattleEnvironments BattleSetup_GetEnvironmentId(void);
 enum BattleTransition GetWildBattleTransition(void);
@@ -101,9 +98,7 @@ void ChooseStarter(void);
 void SetMapVarsToTrainerA(void);
 void SetMapVarsToTrainerB(void);
 void ConfigureTrainerBattle(struct ScriptContext *ctx);
-void ConfigureFacilityTrainerBattle(u8 facility, const u8 *scriptEndPtr);
 void ConfigureApproachingTrainerBattle(struct ApproachingTrainer *approachingTrainer);
-void ConfigureApproachingFacilityTrainerBattle(struct ApproachingTrainer *ApproachingTrainer);
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data);
 bool32 GetRematchFromScriptPointer(const u8 *data);
 void SetTrainerFacingDirection(void);
@@ -144,5 +139,7 @@ u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBa
 u8 GetRivalBattleFlags(void);
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
+
+void BattleSetup_StartBattleTestTrainer(u16 trainerA, u16 trainerB, void (*endCallback)(void)); // Project Grounded: debugmenu
 
 #endif // GUARD_BATTLE_SETUP_H

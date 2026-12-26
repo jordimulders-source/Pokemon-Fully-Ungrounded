@@ -4,19 +4,16 @@
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
-#include "battle_arena.h"
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
-#include "cable_club.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "item.h"
 #include "link.h"
-#include "link_rfu.h"
 #include "m4a.h"
 #include "overworld.h"
 #include "palette.h"
@@ -111,7 +108,6 @@ bool32 BattlerHasAi(enum BattlerId battlerId)
     {
     case BATTLE_CONTROLLER_OPPONENT:
     case BATTLE_CONTROLLER_PLAYER_PARTNER:
-    case BATTLE_CONTROLLER_SAFARI:
     case BATTLE_CONTROLLER_WALLY:
         return TRUE;
     default:
@@ -136,11 +132,7 @@ void HandleLinkBattleSetup(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
-        if (gWirelessCommType)
-            SetWirelessCommType1();
-        if (!gReceivedRemoteLinkPlayers)
-            OpenLink();
-        CreateTask(Task_WaitForLinkPlayerConnection, 0);
+        // Fully Ungrounded: geen link-gevechten meer; alleen de buffertaken blijven (inert).
         CreateTasksForSendRecvLinkBuffers();
     }
 }
@@ -293,8 +285,6 @@ static void InitBtlControllersInternal(void)
             // Player 1
             if (isRecorded)
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPlayer);
-            else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToSafari);
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
             else if (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
@@ -480,11 +470,6 @@ static inline bool32 IsControllerLinkOpponent(enum BattlerId battler)
 static inline bool32 IsControllerLinkPartner(enum BattlerId battler)
 {
     return (gBattlerControllerEndFuncs[battler] == LinkPartnerBufferExecCompleted);
-}
-
-static inline bool32 IsControllerSafari(enum BattlerId battler)
-{
-    return (gBattlerControllerEndFuncs[battler] == SafariBufferExecCompleted);
 }
 
 bool32 ShouldUpdateTvData(enum BattlerId battler)
@@ -766,7 +751,6 @@ void TryReceiveLinkBattleData(void)
 
     if (gReceivedRemoteLinkPlayers && (gBattleTypeFlags & BATTLE_TYPE_LINK_IN_BATTLE))
     {
-        DestroyTask_RfuIdle();
         for (i = 0; i < GetLinkPlayerCount(); i++)
         {
             if (GetBlockReceivedStatus() & (1 << (i)))
@@ -2004,26 +1988,6 @@ static void SetBattlerMonData(enum BattlerId battler, struct Pokemon *party, u32
         HandleLowHpMusicChange(&party[gBattlerPartyIndexes[battler]], battler);
 }
 
-// In normal singles, if follower Pokémon exists, and the Pokémon following is being sent out, have it slide in instead of being thrown
-static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
-{
-    struct ObjectEvent *followerObj = GetFollowerObject();
-    if (!followerObj || followerObj->invisible)
-        return FALSE;
-
-    if (gBattleTypeFlags & (
-        BATTLE_TYPE_LINK | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_FIRST_BATTLE |
-        BATTLE_TYPE_SAFARI | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TWO_OPPONENTS |
-        BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_RECORDED | BATTLE_TYPE_TRAINER_HILL)
-    )
-        return FALSE;
-
-    if (GetFirstLiveMon() != GetBattlerMon(battler))
-        return FALSE;
-
-    return TRUE;
-}
-
 void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 dontClearSubstituteBit, bool32 doSlideIn)
 {
     enum Species species;
@@ -2502,8 +2466,6 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
                                                              xPos,
                                                              yPos,
                                                              subpriority);
-            if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
-                gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
 
             // Sets sprite priority to 1 so mons don't remain in foreground
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
@@ -2530,8 +2492,6 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
                                                          80,
                                                          (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80,
                                                          30);
-        if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
-            gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
         // Sets sprite priority to 1 so mons don't remain in foreground
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
@@ -2634,7 +2594,7 @@ void BtlController_HandleBallThrowAnim(enum BattlerId battler)
         allowCriticalCapture = TRUE;
         target = gBattlerTarget;
     }
-    else if (IsControllerSafari(battler) || IsControllerWally(battler) || IsControllerOakOldMan(battler))
+    else if (IsControllerWally(battler) || IsControllerOakOldMan(battler))
     {
         animId = B_ANIM_BALL_THROW_WITH_TRAINER;
     }
@@ -2705,9 +2665,6 @@ void BtlController_HandlePrintString(enum BattlerId battler)
     gBattlerControllerFuncs[battler] = Controller_WaitForString;
     if (ShouldUpdateTvData(battler))
         BattleTv_SetDataBasedOnString(*stringId);
-    if (IsControllerPlayer(battler)
-     || IsControllerOpponent(battler))
-        BattleArena_DeductSkillPoints(battler, *stringId);
 }
 
 void BtlController_HandlePrintStringPlayerOnly(enum BattlerId battler)
@@ -2755,19 +2712,11 @@ void BtlController_HandleStatusIconUpdate(enum BattlerId battler)
     {
         struct Pokemon *mon = GetBattlerMon(battler);
 
-        if (IsControllerSafari(battler))
-        {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_SAFARI_BALLS_TEXT);
-            BtlController_Complete(battler);
-        }
-        else
-        {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
-            gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
-            gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
-            if (gTestRunnerEnabled && BattlerIsRecorded(battler))
-                TestRunner_Battle_RecordStatus1(battler, GetMonData(GetBattlerMon(battler), MON_DATA_STATUS));
-        }
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
+        gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
+        gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
+        if (gTestRunnerEnabled && BattlerIsRecorded(battler))
+            TestRunner_Battle_RecordStatus1(battler, GetMonData(GetBattlerMon(battler), MON_DATA_STATUS));
     }
 }
 
@@ -2937,7 +2886,7 @@ void BtlController_HandleIntroTrainerBallThrow(enum BattlerId battler, u16 tagTr
     if (side == B_SIDE_PLAYER)
     {
         StoreSpriteCallbackInData6(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
-        StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], ShouldDoSlideInAnim(battler) ? 2 : 1);
+        StartSpriteAnim(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]], 1);
         if (IsKlunpPartner(battler)) // Fully Ungrounded
         {
             struct Sprite *klunp = &gSprites[gBattleStruct->trainerSlideSpriteIds[battler]];
@@ -3003,17 +2952,17 @@ static void Task_StartSendOutAnim(u8 taskId)
         if (TwoMonsAtSendOut(battler))
         {
             gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
-            StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));
+            StartSendOutAnim(battler, FALSE, FALSE, FALSE);
 
             battlerPartner = battler ^ BIT_FLANK;
             gBattleResources->bufferA[battlerPartner][1] = gBattlerPartyIndexes[battlerPartner];
             BattleLoadMonSpriteGfx(GetBattlerMon(battlerPartner), battlerPartner);
-            StartSendOutAnim(battlerPartner, FALSE, FALSE, ShouldDoSlideInAnim(battler));
+            StartSendOutAnim(battlerPartner, FALSE, FALSE, FALSE);
         }
         else
         {
             gBattleResources->bufferA[battler][1] = gBattlerPartyIndexes[battler];
-            StartSendOutAnim(battler, FALSE, FALSE, ShouldDoSlideInAnim(battler));
+            StartSendOutAnim(battler, FALSE, FALSE, FALSE);
         }
         gBattlerControllerFuncs[battler] = (void*)(GetWordTaskArg(taskId, tControllerFunc_1));
         DestroyTask(taskId);

@@ -3,25 +3,14 @@
 
 #include "constants/species.h"
 
-extern bool8 gBikeCyclingChallenge;
-extern u8 gBikeCollisions;
 extern u16 gScrollableMultichoice_ScrollOffset;
 
 u8 GetLeadMonIndex(void);
 bool8 IsDestinationBoxFull(void);
 u16 GetPCBoxToSendMon(void);
-bool8 InMultiPartnerRoom(void);
-void UpdateTrainerFansAfterLinkBattle(void);
 void ShowScrollableMultichoice(void);
-void FrontierGamblerSetWonOrLost(bool8 won);
-u8 TryGainNewFanFromCounter(u8 incrementId);
 bool8 InPokemonCenter(void);
-void SetShoalItemFlag(u16 unused);
-void UpdateFrontierManiac(u16 daysSince);
-void UpdateFrontierGambler(u16 daysSince);
-void ResetCyclingRoadChallengeData(void);
 bool8 UsedPokemonCenterWarp(void);
-void ResetFanClub(void);
 bool8 ShouldShowBoxWasFullMessage(void);
 void SetPCBoxToSendMon(u8 boxId);
 void PreparePartyForSkyBattle(void);
@@ -32,7 +21,5 @@ bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 bool8 IsNightTime(void); // Project Grounded
 
-void Grounded_KubfuTowerBattleStart(u16 trainerId);
-void Grounded_KubfuTowerBattleEnd(void);
 
 #endif // GUARD_FIELD_SPECIALS_H

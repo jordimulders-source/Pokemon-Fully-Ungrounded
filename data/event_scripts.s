@@ -2,10 +2,8 @@
 #include "config/battle.h"
 #include "config/item.h"
 #include "constants/global.h"
-#include "constants/apprentice.h"
 #include "constants/apricorn_tree.h"
 #include "constants/battle.h"
-#include "constants/battle_arena.h"
 #include "constants/battle_dome.h"
 #include "constants/battle_factory.h"
 #include "constants/battle_frontier.h"
@@ -13,15 +11,10 @@
 #include "constants/battle_pike.h"
 #include "constants/battle_pyramid.h"
 #include "constants/battle_special.h"
-#include "constants/battle_tent.h"
-#include "constants/battle_tower.h"
 #include "constants/berry.h"
-#include "constants/cable_club.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
-#include "constants/contest.h"
 #include "constants/daycare.h"
-#include "constants/decorations.h"
 #include "constants/difficulty.h"
 #include "constants/easy_chat.h"
 #include "constants/event_objects.h"
@@ -35,13 +28,11 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/follower_npc.h"
-#include "constants/frontier_util.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/heal_locations.h"
 #include "constants/layouts.h"
-#include "constants/lilycove_lady.h"
 #include "constants/map_scripts.h"
 #include "constants/maps.h"
 #include "constants/mass_outbreak.h"
@@ -49,7 +40,6 @@
 #include "constants/metatile_labels.h"
 #include "constants/move_relearner.h"
 #include "constants/moves.h"
-#include "constants/mystery_gift.h"
 #include "constants/party_menu.h"
 #include "constants/pokeball.h"
 #include "constants/pokedex.h"
@@ -60,7 +50,6 @@
 #include "constants/roulette.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
-#include "constants/secret_bases.h"
 #include "constants/siirtc.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -102,8 +91,8 @@ gSpecialVars::
 	.4byte gSpecialVar_Result
 	.4byte gSpecialVar_ItemId
 	.4byte gSpecialVar_LastTalked
-	.4byte gSpecialVar_ContestRank
-	.4byte gSpecialVar_ContestCategory
+	.4byte gSpecialVar_Unused_0x8010 @ Fully Ungrounded: was ContestRank
+	.4byte gSpecialVar_Unused_0x8011 @ Fully Ungrounded: was ContestCategory
 	.4byte gSpecialVar_MonBoxId
 	.4byte gSpecialVar_MonBoxPos
 	.4byte gSpecialVar_Unused_0x8014
@@ -121,15 +110,13 @@ gStdScripts::
 	.4byte Std_MsgboxDefault           @ MSGBOX_DEFAULT
 	.4byte Std_MsgboxYesNo             @ MSGBOX_YESNO
 	.4byte Std_MsgboxAutoclose         @ MSGBOX_AUTOCLOSE
-	.4byte Std_ObtainDecoration        @ STD_OBTAIN_DECORATION
+	.4byte Std_ObtainItem              @ STD_OBTAIN_DECORATION (Fully Ungrounded: decoraties eruit)
 	.4byte Std_RegisteredInMatchCall   @ STD_REGISTER_MATCH_CALL
 	.4byte Std_MsgboxGetPoints         @ MSGBOX_GETPOINTS
 	.4byte Std_MsgboxPokenav           @ MSGBOX_POKENAV
 	.4byte Std_PutItemAway             @ STD_PUT_ITEM_AWAY
 	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
 gStdScripts_End::
-
-	.include "data/scripts/shared_secret_base.inc"
 
 .if IS_FRLG
 
@@ -141,10 +128,8 @@ gStdScripts_End::
 	.include "data/scripts/item_ball_scripts_frlg.inc"
 	.include "data/scripts/silphco_doors.inc"
 	.include "data/scripts/move_tutors_frlg.inc"
-	.include "data/scripts/cable_club_frlg.inc"
 	.include "data/scripts/trainer_card_frlg.inc"
 	.include "data/text/trainer_card_frlg.inc"
-	.include "data/scripts/mystery_event_club.inc"
 	.include "data/scripts/day_care_frlg.inc"
 	.include "data/text/day_care_frlg.inc"
 	.include "data/scripts/seagallop.inc"
@@ -165,16 +150,12 @@ gStdScripts_End::
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
 	.include "data/scripts/new_game.inc"
-	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/grounded_debug.inc"
-	.include "data/scripts/burglar.inc"
 	.include "data/scripts/grounded_gifts.inc"
-	.include "data/scripts/forces.inc"
-	.include "data/scripts/enamorus.inc"
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
@@ -222,7 +203,6 @@ EverGrandeCity_HallOfFame_EventScript_ResetEliteFour::
 
 	.include "data/scripts/pkmn_center_nurse.inc"
 	.include "data/scripts/obtain_item.inc"
-	.include "data/scripts/record_mix.inc"
 	.include "data/scripts/pc.inc"
 	.include "data/scripts/move_relearner.inc"
 
@@ -241,19 +221,7 @@ Common_ShowEasyChatScreen::
 	fadescreen FADE_FROM_BLACK
 	return
 
-Common_EventScript_ReadyPetalburgGymForBattle::
-	clearflag FLAG_HIDE_PETALBURG_GYM_GREETER
-	setflag FLAG_PETALBURG_MART_EXPANDED_ITEMS
-	return
-
-Common_EventScript_BufferTrendyPhrase::
-	dotimebasedevents
-	setvar VAR_0x8004, 0
-	special BufferTrendyPhraseString
-	return
-
 	.include "data/scripts/surf.inc"
-
 EventScript_CancelMessageBox::
 	special UseBlankMessageToCancelPokemonPic
 	release
@@ -274,15 +242,6 @@ EventScript_BagIsFull::
 	release
 	end
 
-Common_EventScript_ShowNoRoomForDecor::
-	msgbox gText_NoRoomLeftForAnother, MSGBOX_DEFAULT
-	release
-	end
-
-Common_EventScript_NoRoomForDecor::
-	msgbox gText_NoRoomLeftForAnother, MSGBOX_DEFAULT
-	return
-
 Common_EventScript_PlayGymBadgeFanfare::
 	playfanfare MUS_OBTAIN_BADGE
 	waitfanfare
@@ -293,7 +252,6 @@ Common_EventScript_OutOfCenterPartyHeal::
 	playfanfare MUS_HEAL
 	waitfanfare
 	special HealPlayerParty
-	callnative UpdateFollowingPokemon
 	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
@@ -312,7 +270,6 @@ EventScript_RegionMap::
 
 	.include "data/scripts/prof_birch.inc"
 
-	.include "data/scripts/kecleon.inc"
 
 Common_EventScript_NameReceivedPartyMon::
 	fadescreen FADE_TO_BLACK
@@ -331,7 +288,6 @@ Common_EventScript_PlayerHandedOverTheItem::
 	.include "data/scripts/movement.inc"
 	.include "data/scripts/check_furniture.inc"
 	.include "data/scripts/mart_clerk.inc"
-	.include "data/text/record_mix.inc"
 	.include "data/text/pc.inc"
 	.include "data/text/pkmn_center_nurse.inc"
 	.include "data/text/obtain_item.inc"
@@ -346,41 +302,12 @@ gText_PokemonCenterSign::
 	.string "“Rejuvenate your tired partners!”\n"
 	.string "Pokémon Center$"
 
-gText_MomOrDadMightLikeThisProgram::
-	.string "{STR_VAR_1} might like this program.\n"
-	.string "… … … … … … … … … … … … … … … …\p"
-	.string "Better get going!$"
-
-gText_WhichFloorWouldYouLike::
-	.string "Welcome to Lilycove Department Store.\p"
-	.string "Which floor would you like?$"
-
-gText_SandstormIsVicious::
-	.string "The sandstorm is vicious.\n"
-	.string "It's impossible to keep going.$"
-
 gText_SelectWithoutRegisteredItem::
 	.string "An item in the Bag can be\n"
 	.string "registered to SELECT for easy use.$"
 
-gText_PokemonTrainerSchoolEmail::
-	.string "There's an e-mail from Pokémon Trainer\n"
-	.string "School.\p"
-	.string "… … … … … …\p"
-	.string "A Pokémon may learn up to four moves.\p"
-	.string "A Trainer's expertise is tested on the\n"
-	.string "move sets chosen for Pokémon.\p"
-	.string "… … … … … …$"
-
 gText_PlayerHouseBootPC::
 	.string "{PLAYER} booted up the PC.$"
-
-gText_PokeblockLinkCanceled::
-	.string "The link was canceled.$"
-
-gText_UnusedNicknameReceivedPokemon::
-	.string "Want to give a nickname to\n"
-	.string "the {STR_VAR_2} you received?$"
 
 gText_PlayerWhitedOut::
 	.string "{PLAYER} is out of usable\n"
@@ -432,15 +359,6 @@ gText_RegisteredTrainerinPokeNav::
 	.string "Registered {STR_VAR_1} {STR_VAR_2}\n"
 	.string "in the PokéNav.$"
 
-gText_ComeBackWithSecretPower::
-	.string "Do you know the TM Secret Power?\p"
-	.string "Our group, we love the TM Secret\n"
-	.string "Power.\p"
-	.string "One of our members will give it to you.\n"
-	.string "Come back and show me if you get it.\p"
-	.string "We'll accept you as a member and sell\n"
-	.string "you good stuff in secrecy.$"
-
 gText_PokerusExplanation::
 	.string "Your Pokémon may be infected with\n"
 	.string "Pokérus.\p"
@@ -451,41 +369,13 @@ gText_PokerusExplanation::
 
 	.include "data/text/surf.inc"
 
-gText_DoorOpenedFarAway::
-	.string "It sounded as if a door opened\n"
-	.string "somewhere far away.$"
-
-gText_BigHoleInTheWall::
-	.string "There is a big hole in the wall.$"
-
-gText_SorryWirelessClubAdjustments::
-	.string "I'm terribly sorry, this room is\n"
-	.string "completely useless.\p"
-	.string "This game has never supported\n"
-	.string "online play and link cables are\l"
-	.string "out of fashion.$"
-
-gText_UndergoingAdjustments::
-	.string "It appears to be undergoing\n"
-	.string "adjustments…$"
-
-@ Unused
-gText_SorryTradeCenterInspections::
-	.string "I'm terribly sorry. The Trade Center\n"
-	.string "is undergoing inspections.$"
-
-@ Unused
-gText_SorryRecordCornerPreparation::
-	.string "I'm terribly sorry. The Record Corner\n"
-	.string "is under preparation.$"
+@ Fully Ungrounded: stond in een Battle Tower-kaartscript; de gevechtscode (link) gebruikt hem nog
+gText_LinkStandby3::
+	.string "Link standby…$"
 
 gText_PlayerHandedOverTheItem::
 	.string "{PLAYER} handed over the\n"
 	.string "{STR_VAR_1}.$"
-
-gText_ThankYouForAccessingMysteryGift::
-	.string "Thank you for accessing the\n"
-	.string "Mystery Gift System.$"
 
 gText_PlayerFoundOneTMHM::
 	.string "{PLAYER} found one {STR_VAR_1}\n"
@@ -495,16 +385,8 @@ gText_PlayerFoundTMHMs::
 	.string "{PLAYER} found {STR_VAR_3} {STR_VAR_1}\n"
 	.string "{STR_VAR_2}!$"
 
-gText_Sudowoodo_Attacked::
-	.string "The weird tree doesn't like the\n"
-	.string "Wailmer Pail!\p"
-	.string "The weird tree attacked!$"
-
 gText_LegendaryFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
-
-gText_WantWhichFloor::
-	.string "Which floor do you want?$"
 
 	.include "data/text/pc_transfer.inc"
 	.include "data/text/questionnaire.inc"
@@ -551,39 +433,6 @@ EventScript_SetResultFalse::
 EventScript_GetElevatorFloor::
 	special GetElevatorFloor
 	return
-
-@ Unused
-EventScript_CableClub_SetVarResult1::
-	setvar VAR_RESULT, 1
-	return
-
-EventScript_CableClub_SetVarResult0::
-	setvar VAR_RESULT, 0
-	return
-
-Common_EventScript_UnionRoomAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_UnionRoomAttendant_Frlg
-#else
-	call CableClub_EventScript_UnionRoomAttendant
-#endif
-	end
-
-Common_EventScript_WirelessClubAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_WirelessClubAttendant_Frlg
-#else
-	call CableClub_EventScript_WirelessClubAttendant
-#endif
-	end
-
-Common_EventScript_DirectCornerAttendant::
-#if IS_FRLG
-	call CableClub_EventScript_DirectCornerAttendant_Frlg
-#else
-	call CableClub_EventScript_DirectCornerAttendant
-#endif
-	end
 
 Common_EventScript_RemoveStaticPokemon::
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -633,9 +482,6 @@ Text_MonFlewAway::
 	.string "The {STR_VAR_1} flew away!$"
 
 @ Call for legendary bird trio
-Text_Gyaoo::
-	.string "Gyaoo!$"
-
 EventScript_BrailleCursorWaitButton::
 	special BrailleCursorToggle
 	waitbuttonpress
@@ -662,57 +508,33 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	releaseall
 	end
 
-
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/questionnaire.inc"
 	.include "data/scripts/trainer_script.inc"
 	.include "data/scripts/berry_tree.inc"
-	.include "data/scripts/secret_base.inc"
-	.include "data/scripts/cable_club.inc"
-	.include "data/text/cable_club.inc"
-	.include "data/scripts/contest_hall.inc"
 	.include "data/scripts/tv.inc"
 	.include "data/text/tv.inc"
-	.include "data/scripts/interview.inc"
-	.include "data/scripts/gabby_and_ty.inc"
-	.include "data/text/pokemon_news.inc"
-	.include "data/scripts/mauville_man.inc"
 	.include "data/scripts/field_move_scripts.inc"
 	.include "data/scripts/item_ball_scripts.inc"
-	.include "data/scripts/profile_man.inc"
 	.include "data/scripts/day_care.inc"
 	.include "data/scripts/flash.inc"
 	.include "data/scripts/players_house.inc"
-	.include "data/scripts/berry_blender.inc"
-	.include "data/text/mauville_man.inc"
 	.include "data/text/trainers.inc"
 	.include "data/scripts/repel.inc"
-	.include "data/scripts/safari_zone.inc"
 	.include "data/scripts/roulette.inc"
 	.include "data/scripts/pokedex_rating.inc"
 	.include "data/text/pokedex_rating.inc"
 	.include "data/text/check_furniture.inc"
 	.include "data/scripts/cave_hole.inc"
-	.include "data/scripts/lilycove_lady.inc"
 	.include "data/text/match_call.inc"
-	.include "data/scripts/apprentice.inc"
-	.include "data/text/apprentice.inc"
-	.include "data/scripts/battle_pike.inc"
-	.include "data/text/blend_master.inc"
-	.include "data/text/battle_tent.inc"
 	.include "data/text/move_tutors.inc"
 	.include "data/scripts/move_tutors.inc"
-	.include "data/scripts/trainer_hill.inc"
 	.include "data/scripts/test_signpost.inc"
-	.include "data/scripts/follower.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
-	.include "data/text/burglar.inc"
 	.include "data/text/grounded_gifts.inc"
 	.include "data/scripts/dexnav.inc"
-	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
-	.include "data/scripts/map_compat_stubs.inc" @ Fully Ungrounded: stubs voor labels uit verdwenen kaarten (map_compat.py)
 	.include "data/maps/StartTown/scripts.inc"
 	.include "data/maps/StartTown_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/StartTown_PokemonCenter_2F/scripts.inc"

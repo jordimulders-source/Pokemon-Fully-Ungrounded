@@ -9,7 +9,6 @@
 #include "main_menu.h"
 #include "menu.h"
 #include "menu_helpers.h"
-#include "mystery_gift_menu.h"
 #include "option_menu.h"
 #include "overworld.h"
 #include "palette.h"
@@ -35,7 +34,7 @@
 // Zonder save staat het logo op de plek van de kaart. Alles staat op één venster (BG0).
 
 enum { WIN = FU_ITEM_WIN };
-enum { ACTION_CONTINUE, ACTION_NEW_GAME, ACTION_MYSTERY_GIFT, ACTION_OPTIONS, ACTION_TITLE };
+enum { ACTION_CONTINUE, ACTION_NEW_GAME, ACTION_OPTIONS, ACTION_TITLE };
 
 // kleuren naast die van fu_item_screen.h
 #define C_BLUE 12
@@ -63,7 +62,7 @@ static const struct WindowTemplate sWindowTemplates[] =
     DUMMY_WIN_TEMPLATE
 };
 
-enum { MSG_ERASED, MSG_CORRUPTED, MSG_NO_FLASH, MSG_BATTERY, MSG_WIRELESS };
+enum { MSG_ERASED, MSG_CORRUPTED, MSG_NO_FLASH, MSG_BATTERY };
 
 static const u8 *const sMessages[] =
 {
@@ -71,14 +70,12 @@ static const u8 *const sMessages[] =
     [MSG_CORRUPTED] = COMPOUND_STRING("The save file is corrupted. The\nprevious save file will be loaded."),
     [MSG_NO_FLASH] = COMPOUND_STRING("No save memory was found.\nThe game can't be saved."),
     [MSG_BATTERY] = COMPOUND_STRING("The internal battery has run dry.\nThe game can be played, but events\nbased on the clock won't occur."),
-    [MSG_WIRELESS] = COMPOUND_STRING("The Wireless Adapter is not\nconnected."),
 };
 
 static const u8 *const sLabels[] =
 {
     [ACTION_CONTINUE] = COMPOUND_STRING("Continue"),
     [ACTION_NEW_GAME] = COMPOUND_STRING("New Game"),
-    [ACTION_MYSTERY_GIFT] = COMPOUND_STRING("Mystery Gift"),
     [ACTION_OPTIONS] = COMPOUND_STRING("Options"),
 };
 
@@ -237,7 +234,6 @@ static void Task_Leave(u8 taskId)
     {
         [ACTION_CONTINUE] = CB2_ContinueSavedGame,
         [ACTION_NEW_GAME] = CB2_NewGameFromMainMenu,
-        [ACTION_MYSTERY_GIFT] = CB2_InitMysteryGift,
         [ACTION_OPTIONS] = CB2_InitOptionMenu,
         [ACTION_TITLE] = CB2_InitTitleScreen,
     };
@@ -284,13 +280,6 @@ static void Task_Menu(u8 taskId)
     }
     else if (JOY_NEW(A_BUTTON | START_BUTTON))
     {
-        if (sMenu.items[sMenu.cursor] == ACTION_MYSTERY_GIFT && !IsWirelessAdapterConnected())
-        {
-            PlaySE(SE_FAILURE);
-            sMenu.messages[0] = MSG_WIRELESS;
-            DrawMenu();
-            return;
-        }
         Leave(taskId, sMenu.items[sMenu.cursor]);
     }
     else if (JOY_NEW(B_BUTTON))
@@ -319,8 +308,6 @@ static void SetUpItems(void)
     if (sMenu.hasSave)
         sMenu.items[sMenu.count++] = ACTION_CONTINUE;
     sMenu.items[sMenu.count++] = ACTION_NEW_GAME;
-    if (sMenu.hasSave && IsMysteryGiftEnabled())
-        sMenu.items[sMenu.count++] = ACTION_MYSTERY_GIFT;
     sMenu.items[sMenu.count++] = ACTION_OPTIONS;
 
     if (sFromOptions)

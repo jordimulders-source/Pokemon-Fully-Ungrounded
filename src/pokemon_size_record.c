@@ -96,19 +96,6 @@ static u32 GetMonSize(enum Species species, u16 b)
     return height * unk0 / 10;
 }
 
-// Project Grounded: groottefactor van een Pokémon in promille (290-1800, gemiddeld ±1000), met dezelfde
-// hash en tabel als de Lotad/Seedot-meter. Gebruikt door het visserstoernooi (fishing_tournament.c).
-u32 GetMonSizePermille(struct Pokemon *mon)
-{
-    u32 b = (u16)GetBoxMonSizeHash(&mon->box);
-    u32 idx = TranslateBigMonSizeTableIndex(b);
-    u32 base = sBigMonSizeTable[idx].unk4;
-
-    if (b < base) // vanilla-gat bij de laatste tabelregel: niet laten overlopen
-        return sBigMonSizeTable[idx].unk0;
-    return sBigMonSizeTable[idx].unk0 + (b - base) / sBigMonSizeTable[idx].unk2;
-}
-
 static void FormatMonSizeRecord(u8 *string, u32 size)
 {
     size = (f64)(size / 100);
@@ -180,44 +167,6 @@ static void GetMonSizeRecordInfo(enum Species species, u16 *sizeRecord)
         StringCopy(gStringVar2, gText_Marco);
     else
         StringCopy(gStringVar2, gSaveBlock2Ptr->playerName);
-}
-
-void InitSeedotSizeRecord(void)
-{
-    VarSet(VAR_SEEDOT_SIZE_RECORD, DEFAULT_MAX_SIZE);
-}
-
-void GetSeedotSizeRecordInfo(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
-
-    GetMonSizeRecordInfo(SPECIES_SEEDOT, sizeRecord);
-}
-
-void CompareSeedotSize(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_SEEDOT_SIZE_RECORD);
-
-    gSpecialVar_Result = CompareMonSize(SPECIES_SEEDOT, sizeRecord);
-}
-
-void InitLotadSizeRecord(void)
-{
-    VarSet(VAR_LOTAD_SIZE_RECORD, DEFAULT_MAX_SIZE);
-}
-
-void GetLotadSizeRecordInfo(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
-
-    GetMonSizeRecordInfo(SPECIES_LOTAD, sizeRecord);
-}
-
-void CompareLotadSize(void)
-{
-    u16 *sizeRecord = GetVarPointer(VAR_LOTAD_SIZE_RECORD);
-
-    gSpecialVar_Result = CompareMonSize(SPECIES_LOTAD, sizeRecord);
 }
 
 void GetHeracrossSizeRecordInfo(void)

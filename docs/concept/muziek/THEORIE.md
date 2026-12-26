@@ -86,6 +86,36 @@ Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bp
 - **Opbouw:** 1-4 strijkers (E-B, dan F#-C#), 5-12 hamer, 13-16 trommels, 17-20 groove, 21-36 en 37-52 de twee thema's, 53-56 hoge marimba, 57-60 vibrafoon, 61-65 slot.
 - **Ungrounded v8:** vrijwel alles behalve bas en drums is opname (±447 KB). De bas uit noten klopt in de nagekeken maten tot 52 grotendeels; van 53 tot 64 wijkt hij duidelijk af (bladmuziek: strakke achtsten op B, E en G#). Dat valt samen met 1:23-1:43, waar v7 volgens Jordi niet lekker liep. Of het in v8 nog hoorbaar stoort is niet nagegaan.
 
+## De intro van gevechtsnummers (26 dec, op vraag van Jordi)
+Jordi: "Pokemon trainer themes beginnen altijd met een bepaald soort intro [...] waar de noten een beetje op en neer bewegen". Klopt voor de trainergevechten; niet voor elk gevecht. Bron: MIDI's van Emerald en FireRed (exact; andere games niet nagemeten).
+- **Zaagtand (Emerald, trainer, 198 bpm):** C B Bb A / Bb A Ab G / Ab G F# F ... Drie halve tonen omlaag, een omhoog: netto een hele toon lager per tel. Acht tellen, 2,4 s.
+- **Vaste toon + zakkende lijn (FireRed, trainer, 172 bpm):** D C# C B / D Bb B Bb / D A Bb A ... Elke tel begint op dezelfde hoge D, de rest zakt; een instrument klinkt als twee. 2,8 s.
+- **Er tegenin:** een tweede partij klimt chromatisch (schaar). **Eroverheen (Emerald):** trillertje G F# G op de vijfde toon, staat stil.
+- **Landing:** bas komt van een halve toon ernaast (Emerald: C# naar C; FireRed: D, Eb, dan E). Daarna lange noten en een vaste basriff.
+- **Zelfde soort loop:** wild (beide), gym (beide), champion (beide; FireRed omlaag in gebroken sprongen, met een klimmende lijn ernaast). Frontier Brain: na slagwerk een zakkende bas in tritonussprongen.
+- **Anders:** rivaal (F C E, blijft staan) en Aqua/Magma (golfje Bb F Bb B C# C# B Ab): wel beweging, geen val. Leider Aqua/Magma (basloopje) en Elite Four (lange stoten, tritonus A-Eb): geen loop.
+- **Onze Battle! Trainer:** een grote golf in een maat (D C# Bb A G F E D, dan C# omhoog tot C#), D harmonisch mineur in plaats van chromatisch; daarna een unisono motief.
+
+## Een of twee maten aanloop, gen 1 t/m 9 (26 dec, op vraag van Jordi)
+Jordi: "denk je dat het goed is om hetzelfde te doen als wat emerald en fire red doen, dus twee maten ipv 1, benader dit volledig volgens muziektheorie". Bron: gen 3 exact (MIDI), de rest gemeten uit de mp3's in het archief (benaderd).
+| Trainergevecht | Tempo | Landing | Aanloop |
+|---|---|---|---|
+| Gen 1 | 170 | 2 maten | zaagtand omlaag (past op 30 van 32 noten) |
+| Gen 2 Johto | 188 | 2 maten | zelfde zaagtand vanaf E (de eerste 26 noten passen) |
+| Gen 2 Kanto | 170 | 2 maten | dalende lijnen, bas zakt elke halve maat een halve toon |
+| Gen 3 (beide) | 198 / 172 | 2 maten | zie hierboven |
+| Diamond/Pearl | 184 | 2 maten | zakt; maat 1 dun, in maat 2 valt alles in en klimt de bas ertegenin |
+| Black/White | 176 | 2 maten | hoge lijn zakt boven een vaste lage E |
+| X/Y | 180 | **1 maat** | gebroken akkoord, dan een veeg **omhoog** |
+| Sun/Moon, Ultra | 178 / 167 | 2 maten | geen loopje: lange tonen die zich opstapelen |
+| Sword/Shield | 172 | geen | meteen de groove |
+| Scarlet/Violet | 167 | 4 maten | riff vooraf, geen loopje |
+
+- **Waarom twee maten bij de zaagtand:** elke tel begint een hele toon lager (C Bb Ab F# E D C). Zes hele tonen = precies een octaaf, dus zes tellen; de laatste twee tellen draaien naar de landing. Samen acht. De hele-toonsladder heeft geen grondtoon, vandaar het zweven.
+- **Waarom de onze in een maat past:** D C# Bb A G F E D is een octaaf in acht noten van D harmonisch mineur, en C# omhoog is de leidtoon boven pauken op A (dominant). Dat is een afgeronde zin met een duidelijke V-i, geen zweven. Twee keer spelen voegt geen richting toe, alleen herhaling (en komt dicht bij het afgekeurde patroon "heel veel noten achter elkaar", `MELODIE_PATROON.md`).
+- **Maatgroepen:** de onze is 1 (loop) + 1 (motief) + 4 (groove) = 6; de groove begint dus ook al na twee maten. Loop verdubbelen zonder meer geeft 7, dat hinkt.
+- **Advies van Claude (niet besloten):** niet de bestaande loop oprekken; als het langer moet, een zaagtandmaat ervoor en ons loopje als afsluiting. A: motief over het begin van de groove, blijft 6 maten; B: motief twee keer, wordt 8 maten. Battle! Trainer zelf ongewijzigd tot Jordi kiest.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

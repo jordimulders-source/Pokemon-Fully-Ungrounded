@@ -9,8 +9,6 @@
 #include "daycare.h"
 #include "debug.h"
 #include "battle_sim.h"
-#include "decoration.h"
-#include "decoration_inventory.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -55,7 +53,6 @@
 #include "constants/battle_ai.h"
 #include "constants/battle_frontier.h"
 #include "constants/coins.h"
-#include "constants/decorations.h"
 #include "constants/event_objects.h"
 #include "constants/expansion.h"
 #include "constants/flags.h"
@@ -95,7 +92,6 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_LOCATIONS,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BADGES_ALL,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR,
-    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
@@ -177,7 +173,7 @@ enum DebugBattleEnvironment
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 160 // Project Grounded: was 20, daarna 50; "Battle test…" heeft er >100 (alles boven het maximum viel stil weg)
+#define DEBUG_MAX_MENU_ITEMS 160 // Project Grounded: was 20, daarna 50 (lange lijsten zoals "Legendary battle…"; alles boven het maximum valt stil weg)
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 // *******************************
@@ -288,7 +284,6 @@ static void DebugAction_FlagsVars_SwitchMatchCall(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFlyFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
-static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
@@ -303,8 +298,6 @@ static void DebugAction_Give_PokemonSimple(u8 taskId);
 static void DebugAction_Give_PokemonComplex(u8 taskId);
 static void DebugAction_Give_Pokemon_SelectId(u8 taskId);
 static void DebugAction_Util_ForceEncounter(u8 taskId);
-struct BattleTest;
-static void DebugAction_Util_BattleTest(u8 taskId, const struct BattleTest *test);
 static void DebugAction_Util_ZoneWarp(u8 taskId, const void *mapId); // Project Grounded
 static void DebugAction_Util_ForceEncounter_SelectId(u8 taskId);
 static void DebugAction_Give_Pokemon_SelectLevel(u8 taskId);
@@ -318,11 +311,8 @@ static void DebugAction_Give_Pokemon_SelectIVs(u8 taskId);
 static void DebugAction_Give_Pokemon_SelectEVs(u8 taskId);
 static void DebugAction_Give_Pokemon_ComplexCreateMon(u8 taskId);
 static void DebugAction_Give_Pokemon_Move(u8 taskId);
-static void DebugAction_Give_Decoration(u8 taskId);
-static void DebugAction_Give_Decoration_SelectId(u8 taskId);
 static void DebugAction_Give_MaxMoney(u8 taskId);
 static void DebugAction_Give_MaxCoins(u8 taskId);
-static void DebugAction_Give_MaxBattlePoints(u8 taskId);
 static void DebugAction_Give_DayCareEgg(u8 taskId);
 
 static void DebugAction_Sound_SE(u8 taskId);
@@ -461,8 +451,6 @@ extern const u8 Debug_EventScript_Legend_Mewtwo[];
 extern const u8 Debug_EventScript_Legend_Jirachi[];
 extern const u8 Debug_EventScript_Legend_Darkrai[];
 extern const u8 Debug_EventScript_WildFromMap[];
-extern const u8 Debug_EventScript_BattleTest[];
-extern const u8 Debug_EventScript_BurglarForce[];
 extern const u8 Debug_EventScript_ForcedEncounterSet[];
 extern const u8 Debug_EventScript_ForcedEncounterOff[];
 extern const u8 Debug_EventScript_PrintTimeOfDay[];
@@ -714,189 +702,6 @@ static const struct DebugMenuOption sDebugMenu_Actions_Legendary[] =
     { NULL }
 };
 
-// Project Grounded: debugmenu Utilities > "Battle test…": één gevecht per eigen gevechtsthema en per eigen transitie.
-// Wilde legendaries gaan via dezelfde special als het echte event (BattleSetup_StartLegendaryBattle/StartRegiBattle),
-// wilde soorten met een eigen transitie via een gewoon gescript wild gevecht, trainers via hun echte trainer-id.
-// Route-transities hangen van de kaart af: test die met "Wild battle (map)" op de route zelf.
-enum
-{
-    BATTLE_TEST_LEGEND,  // BattleSetup_StartLegendaryBattle
-    BATTLE_TEST_REGI,    // StartRegiBattle
-    BATTLE_TEST_LATI,    // BattleSetup_StartLatiBattle (eigen Lati-intro)
-    BATTLE_TEST_WILD,    // BattleSetup_StartScriptedWildBattle (transitie per soort)
-    BATTLE_TEST_TRAINER, // trainergevecht (id2 = tweede trainer voor een dubbel, anders TRAINER_NONE)
-};
-
-struct BattleTest
-{
-    u8 kind;
-    u8 level;
-    u16 id;
-    u16 id2;
-};
-
-#define BT_LEGEND(species, lvl) &(const struct BattleTest){ BATTLE_TEST_LEGEND, lvl, species, 0 }
-#define BT_REGI(species)        &(const struct BattleTest){ BATTLE_TEST_REGI, 50, species, 0 }
-#define BT_LATI(species)        &(const struct BattleTest){ BATTLE_TEST_LATI, 50, species, 0 }
-#define BT_WILD(species)        &(const struct BattleTest){ BATTLE_TEST_WILD, 5, species, 0 }
-#define BT_TRAINER(a, b)        &(const struct BattleTest){ BATTLE_TEST_TRAINER, 0, a, b }
-
-static const struct DebugMenuOption sDebugMenu_Actions_BattleTest[] =
-{
-    // Trainers: eigen thema's en transities
-    { COMPOUND_STRING("Wally 1 - Mauville"),     DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLY_MAUVILLE, TRAINER_NONE) },
-    { COMPOUND_STRING("Wally 2 - Meteor Falls"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLY_METEOR_FALLS, TRAINER_NONE) },
-    { COMPOUND_STRING("Wally 3 - Mt. Pyre"),     DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLY_MT_PYRE, TRAINER_NONE) },
-    { COMPOUND_STRING("Wally 4 - Mossdeep"),     DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLY_MOSSDEEP, TRAINER_NONE) },
-    { COMPOUND_STRING("Wally 5 - Victory Rd"),   DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLY_VR_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Birch (Macarena)"),       DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_BIRCH, TRAINER_NONE) },
-    { COMPOUND_STRING("Prof. Oak"),              DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_PROF_OAK, TRAINER_NONE) },
-    { COMPOUND_STRING("Brock (Kanto Gym)"),      DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_BROCK, TRAINER_NONE) },
-    { COMPOUND_STRING("Colress"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_COLRESS_MAUVILLE, TRAINER_NONE) },
-    { COMPOUND_STRING("Zinnia"),                 DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ZINNIA, TRAINER_NONE) },
-    { COMPOUND_STRING("Ghetsis"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_TAO_GHETSIS, TRAINER_NONE) },
-    { COMPOUND_STRING("Neo Plasma grunt"),       DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_PLASMA_ISLE_GUARD, TRAINER_NONE) },
-    { COMPOUND_STRING("Rocket grunt"),           DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ROCKET_GUARD, TRAINER_NONE) },
-    { COMPOUND_STRING("Petrel (Rocket exec)"),   DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_PETREL, TRAINER_NONE) },
-    { COMPOUND_STRING("Archie + Maxie"),         DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ARCHIE_SOOTOPOLIS, TRAINER_MAXIE_SOOTOPOLIS) },
-    { COMPOUND_STRING("Gabby & Ty"),             DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_GABBY_AND_TY_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Joey (Poochyena)"),       DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_JOEY, TRAINER_NONE) },
-    { COMPOUND_STRING("Keccles (rival)"),        DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_KECCLES_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Mustard (mugshot)"),      DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MUSTARD, TRAINER_NONE) },
-    { COMPOUND_STRING("Dave (Freed From Desire)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_DAVE, TRAINER_NONE) },
-    { COMPOUND_STRING("Roxanne"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ROXANNE_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Brawly"),                 DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_BRAWLY_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Wattson"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WATTSON_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Flannery"),               DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_FLANNERY_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Norman"),                 DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_NORMAN_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Winona"),                 DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WINONA_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Tate & Liza"),            DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_TATE_AND_LIZA_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Wallace"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_WALLACE_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Steven (champion)"),      DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_CHAMPION_STEVEN, TRAINER_NONE) },
-    { COMPOUND_STRING("Mitch"),                  DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MITCH, TRAINER_NONE) },
-    { COMPOUND_STRING("SickBlik (hotpot)"),      DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_SICKBLIK, TRAINER_NONE) },
-    { COMPOUND_STRING("Mimi"),                   DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MIMI, TRAINER_NONE) },
-    { COMPOUND_STRING("Burglar"),                DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_BURGLAR_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 1 Route 103"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_ROUTE_103_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 2 Rustboro"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_RUSTBORO_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 3 Route 110"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_ROUTE_110_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 4 Route 119"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_ROUTE_119_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 5 Lilycove"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_LILYCOVE_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Rival 6 Route 136"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MAY_ROUTE_136_MUDKIP, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Sea (Swimmer)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_DECLAN, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Mountain (Hiker)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_SAWYER_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Nature (Bug Catcher)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_DAVIS, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Mystic (Hex Maniac)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_LEAH, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Chic (Beauty)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MELISSA, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Rock (Guitarist)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_KIRK, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Elite (Ace Trainer)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MARCEL, TRAINER_NONE) },
-    { COMPOUND_STRING("Class: Kids (Youngster)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_CALVIN_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Bug Catcher"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_DAVIS, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Pokefan"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MIGUEL_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Aroma Lady"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_DAISY, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Parasol Lady"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_MADELINE_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Fisherman"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ANDREW, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Guitarist"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_KIRK, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Ninja Boy"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_YASU, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Collector"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_EDWIN_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Hiker"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_SAWYER_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Psychic"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_EDWARD, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Bird Keeper"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_PERRY, TRAINER_NONE) },
-    { COMPOUND_STRING("Class intro: Battle Girl"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_CYNDY_1, TRAINER_NONE) },
-    { COMPOUND_STRING("Archie + Maxie (werkstraf)"), DebugAction_Util_BattleTest, BT_TRAINER(TRAINER_ARCHIE_SERVICE_1, TRAINER_MAXIE_SERVICE_1) },
-    // Wilde legendaries: transitie + thema uit het echte event
-    { COMPOUND_STRING("Zarude"),                 DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ZARUDE, 50) },
-    { COMPOUND_STRING("Okidogi (Loyal 3)"),      DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_OKIDOGI, 65) },
-    { COMPOUND_STRING("Suicune"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_SUICUNE, 50) },
-    { COMPOUND_STRING("Raikou"),                 DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_RAIKOU, 50) },
-    { COMPOUND_STRING("Entei"),                  DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ENTEI, 50) },
-    { COMPOUND_STRING("Deoxys"),                 DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_DEOXYS_NORMAL, 50) },
-    { COMPOUND_STRING("Mewtwo"),                 DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MEWTWO, 70) },
-    { COMPOUND_STRING("Giratina"),               DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_GIRATINA_ALTERED, 70) },
-    { COMPOUND_STRING("Darkrai"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_DARKRAI, 70) },
-    { COMPOUND_STRING("Cresselia"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_CRESSELIA, 60) },
-    { COMPOUND_STRING("Tapu Koko"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TAPU_KOKO, 70) },
-    { COMPOUND_STRING("Tapu Lele"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TAPU_LELE, 70) },
-    { COMPOUND_STRING("Tapu Bulu"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TAPU_BULU, 70) },
-    { COMPOUND_STRING("Tapu Fini"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TAPU_FINI, 70) },
-    { COMPOUND_STRING("Jirachi"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_JIRACHI, 70) },
-    { COMPOUND_STRING("Victini"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_VICTINI, 70) },
-    { COMPOUND_STRING("Shaymin"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_SHAYMIN_LAND, 70) },
-    { COMPOUND_STRING("Heatran"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_HEATRAN, 70) },
-    { COMPOUND_STRING("Genesect"),               DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_GENESECT, 70) },
-    { COMPOUND_STRING("Mew"),                    DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MEW, 50) },
-    { COMPOUND_STRING("Arceus"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ARCEUS_NORMAL, 80) },
-    { COMPOUND_STRING("Dialga"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_DIALGA, 80) },
-    { COMPOUND_STRING("Palkia"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_PALKIA, 80) },
-    { COMPOUND_STRING("Celebi"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_CELEBI, 70) },
-    { COMPOUND_STRING("Uxie"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_UXIE, 70) },
-    { COMPOUND_STRING("Mesprit"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MESPRIT, 70) },
-    { COMPOUND_STRING("Azelf"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_AZELF, 70) },
-    { COMPOUND_STRING("Meloetta"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MELOETTA_ARIA, 70) },
-    { COMPOUND_STRING("Zeraora"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ZERAORA, 70) },
-    { COMPOUND_STRING("Zygarde"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ZYGARDE_50, 80) },
-    { COMPOUND_STRING("Necrozma"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_NECROZMA, 80) },
-    { COMPOUND_STRING("Eternatus"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ETERNATUS, 80) },
-    { COMPOUND_STRING("Calyrex"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_CALYREX, 80) },
-    { COMPOUND_STRING("Glastrier"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_GLASTRIER, 80) },
-    { COMPOUND_STRING("Spectrier"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_SPECTRIER, 80) },
-    { COMPOUND_STRING("Cobalion"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_COBALION, 70) },
-    { COMPOUND_STRING("Keldeo"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_KELDEO_ORDINARY, 70) },
-    { COMPOUND_STRING("Pecharunt"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_PECHARUNT, 70) },
-    { COMPOUND_STRING("Xerneas"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_XERNEAS, 80) },
-    { COMPOUND_STRING("Yveltal"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_YVELTAL, 80) },
-    { COMPOUND_STRING("Zacian"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ZACIAN_HERO, 80) },
-    { COMPOUND_STRING("Articuno (Galar)"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ARTICUNO_GALAR, 70) },
-    { COMPOUND_STRING("Zapdos (Galar)"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_ZAPDOS_GALAR, 70) },
-    { COMPOUND_STRING("Moltres (Galar)"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MOLTRES_GALAR, 70) },
-    { COMPOUND_STRING("UB: Nihilego"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_NIHILEGO, 70) },
-    { COMPOUND_STRING("Paradox: Great Tusk"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_GREAT_TUSK, 70) },
-    { COMPOUND_STRING("Paradox: Iron Valiant"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_IRON_VALIANT, 70) },
-    { COMPOUND_STRING("Koraidon"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_KORAIDON, 80) },
-    { COMPOUND_STRING("Miraidon"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MIRAIDON, 80) },
-    { COMPOUND_STRING("Terapagos"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TERAPAGOS_NORMAL, 80) },
-    { COMPOUND_STRING("Wo-Chien (Ruin)"), DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_WO_CHIEN, 70) },
-    { COMPOUND_STRING("Latias"), DebugAction_Util_BattleTest, BT_LATI(SPECIES_LATIAS) },
-    { COMPOUND_STRING("Latios"), DebugAction_Util_BattleTest, BT_LATI(SPECIES_LATIOS) },
-    { COMPOUND_STRING("Groudon"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_GROUDON, 70) },
-    { COMPOUND_STRING("Kyogre"),                 DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_KYOGRE, 70) },
-    { COMPOUND_STRING("Rayquaza"),               DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_RAYQUAZA, 70) },
-    { COMPOUND_STRING("Lugia"),                  DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_LUGIA, 70) },
-    { COMPOUND_STRING("Ho-Oh"),                  DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_HO_OH, 70) },
-    { COMPOUND_STRING("Manaphy"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MANAPHY, 50) },
-    { COMPOUND_STRING("Volcanion"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_VOLCANION, 70) },
-    { COMPOUND_STRING("Hoopa"),                  DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_HOOPA_CONFINED, 70) },
-    { COMPOUND_STRING("Hoopa Unbound"),          DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_HOOPA_UNBOUND, 70) },
-    { COMPOUND_STRING("Tornadus"),               DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_TORNADUS_INCARNATE, 70) },
-    { COMPOUND_STRING("Thundurus"),              DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_THUNDURUS_INCARNATE, 70) },
-    { COMPOUND_STRING("Landorus"),               DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_LANDORUS_INCARNATE, 70) },
-    { COMPOUND_STRING("Landorus-T"),             DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_LANDORUS_THERIAN, 70) },
-    { COMPOUND_STRING("Munkidori (Loyal 3)"),    DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_MUNKIDORI, 65) },
-    { COMPOUND_STRING("Fezandipiti (Loyal 3)"),  DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_FEZANDIPITI, 65) },
-    { COMPOUND_STRING("Ogerpon"),                DebugAction_Util_BattleTest, BT_LEGEND(SPECIES_OGERPON_TEAL, 50) },
-    { COMPOUND_STRING("Regirock"),               DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIROCK) },
-    { COMPOUND_STRING("Regice"),                 DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGICE) },
-    { COMPOUND_STRING("Registeel"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGISTEEL) },
-    { COMPOUND_STRING("Regiaqua"),               DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIAQUA) },
-    { COMPOUND_STRING("Regicosmo"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGICOSMO) },
-    { COMPOUND_STRING("Regidrago"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIDRAGO) },
-    { COMPOUND_STRING("Regieleki"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIELEKI) },
-    { COMPOUND_STRING("Regigigas"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIGIGAS) },
-    // Wilde soorten met een eigen transitie (muziek = keuze bij WILD MUSIC in het optiemenu)
-    { COMPOUND_STRING("Wild: Pikachu"),          DebugAction_Util_BattleTest, BT_WILD(SPECIES_PIKACHU) },
-    { COMPOUND_STRING("Wild: Magikarp"),         DebugAction_Util_BattleTest, BT_WILD(SPECIES_MAGIKARP) },
-    { COMPOUND_STRING("Wild: Psyduck"),          DebugAction_Util_BattleTest, BT_WILD(SPECIES_PSYDUCK) },
-    { COMPOUND_STRING("Wild: Koffing"),          DebugAction_Util_BattleTest, BT_WILD(SPECIES_KOFFING) },
-    { COMPOUND_STRING("Wild: Zangoose"),         DebugAction_Util_BattleTest, BT_WILD(SPECIES_ZANGOOSE) },
-    { COMPOUND_STRING("Wild: Seviper"),          DebugAction_Util_BattleTest, BT_WILD(SPECIES_SEVIPER) },
-    { NULL }
-};
-
-#undef BT_LEGEND
-#undef BT_REGI
-#undef BT_LATI
-#undef BT_WILD
-#undef BT_TRAINER
 
 #include "data/debug_zone_warps.h" // Project Grounded: Utilities > "Zone warp…" (tools/grounded/debug_zone_warps.py)
 
@@ -914,9 +719,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
     { COMPOUND_STRING("EWRAM Counters…"),   DebugAction_ExecuteScript, Debug_EventScript_EWRAMCounters },
     { COMPOUND_STRING("Follower NPC…"),     DebugAction_OpenSubMenu, sDebugMenu_Actions_FollowerNPCMenu },
     { COMPOUND_STRING("Legendary battle…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_Legendary },
-    { COMPOUND_STRING("Battle test…"),      DebugAction_OpenSubMenu, sDebugMenu_Actions_BattleTest },
     { COMPOUND_STRING("Wild battle (map)"), DebugAction_ExecuteScript, Debug_EventScript_WildFromMap },
-    { COMPOUND_STRING("Burglar: force"),    DebugAction_ExecuteScript, Debug_EventScript_BurglarForce },
     { COMPOUND_STRING("Force encounter…"),  DebugAction_Util_ForceEncounter },
     { COMPOUND_STRING("Force encounter: off"), DebugAction_ExecuteScript, Debug_EventScript_ForcedEncounterOff },
     { NULL }
@@ -966,10 +769,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Give[] =
     { COMPOUND_STRING("Give item XYZ…"),    DebugAction_Give_Item },
     { COMPOUND_STRING("Pokémon (Basic)"),   DebugAction_Give_PokemonSimple },
     { COMPOUND_STRING("Pokémon (Complex)"), DebugAction_Give_PokemonComplex },
-    { COMPOUND_STRING("Give Decoration…"),  DebugAction_Give_Decoration },
     { COMPOUND_STRING("Max Money"),         DebugAction_Give_MaxMoney },
     { COMPOUND_STRING("Max Coins"),         DebugAction_Give_MaxCoins },
-    { COMPOUND_STRING("Max Battle Points"), DebugAction_Give_MaxBattlePoints },
     { COMPOUND_STRING("Daycare Egg"),       DebugAction_Give_DayCareEgg },
     { NULL }
 };
@@ -1024,7 +825,6 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_LOCATIONS]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Fly Flags"),       DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFlyFlags },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BADGES_ALL]    = { COMPOUND_STRING("Toggle {STR_VAR_1}All badges"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleBadgeFlags },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Game clear"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleGameClear },
-    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier Pass"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierPass },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Collision OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_CollisionOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Encounter OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_EncounterOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
@@ -1409,9 +1209,6 @@ static u8 Debug_CheckToggleFlags(u8 id)
         case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR:
             result = FlagGet(FLAG_SYS_GAME_CLEAR);
             break;
-        case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS:
-            result = FlagGet(FLAG_SYS_FRONTIER_PASS);
-            break;
     #if OW_FLAG_NO_COLLISION != 0
         case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION:
             result = FlagGet(OW_FLAG_NO_COLLISION);
@@ -1531,10 +1328,6 @@ static void DebugTask_HandleMenuInput_General(u8 taskId)
             else if (option.action == DebugAction_ExecuteScript)
             {
                 Debug_DestroyMenu_Full_Script(taskId, (const u8 *)option.actionParams);
-            }
-            else if (option.action == DebugAction_Util_BattleTest)
-            {
-                DebugAction_Util_BattleTest(taskId, (const struct BattleTest *)option.actionParams);
             }
             else if (option.action == DebugAction_Util_ZoneWarp)
             {
@@ -2383,16 +2176,6 @@ static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId)
     FlagToggle(FLAG_SYS_GAME_CLEAR);
 }
 
-static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId)
-{
-    // Sound effect
-    if (FlagGet(FLAG_SYS_FRONTIER_PASS))
-        PlaySE(SE_PC_OFF);
-    else
-        PlaySE(SE_PC_LOGIN);
-    FlagToggle(FLAG_SYS_FRONTIER_PASS);
-}
-
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)
 {
 #if OW_FLAG_NO_COLLISION == 0
@@ -2655,109 +2438,6 @@ static void DebugAction_Give_PokemonSimple(u8 taskId)
     LoadMonIconPalettePersonality(gTasks[taskId].tInput, 0);
     gTasks[taskId].tSpriteId = CreateMonIcon(gTasks[taskId].tInput, SpriteCB_MonIcon, DEBUG_NUMBER_ICON_X, DEBUG_NUMBER_ICON_Y, 4, 0);
     gSprites[gTasks[taskId].tSpriteId].oam.priority = 0;
-}
-
-// Project Grounded: "Battle test…" (zie sDebugMenu_Actions_BattleTest). Tijdens het gevecht vecht een testteam
-// (2x Arceus lv 100); party, geld, Pokédex-vlaggen en spelstatistieken worden vooraf bewaard en na afloop teruggezet.
-// Er worden geen trainer- of eventflags gezet en verliezen geeft geen white-out. Een gevangen Pokémon verdwijnt weer met het testteam.
-EWRAM_DATA bool8 gDebugBattleTest = FALSE;
-static EWRAM_DATA const struct BattleTest *sBattleTestCurrent = NULL;
-static EWRAM_DATA struct Pokemon sBattleTestParty[PARTY_SIZE] = {0};
-static EWRAM_DATA u8 sBattleTestPartyCount = 0;
-static EWRAM_DATA u32 sBattleTestMoney = 0;
-static EWRAM_DATA u8 sBattleTestDexSeen[NUM_DEX_FLAG_BYTES] = {0};
-static EWRAM_DATA u8 sBattleTestDexCaught[NUM_DEX_FLAG_BYTES] = {0};
-static EWRAM_DATA u32 sBattleTestGameStats[NUM_GAME_STATS] = {0};
-static EWRAM_DATA u16 sBattleTestDailyWilds = 0;
-
-static void DebugAction_Util_BattleTest(u8 taskId, const struct BattleTest *test)
-{
-    sBattleTestCurrent = test;
-    Debug_DestroyMenu_Full_Script(taskId, Debug_EventScript_BattleTest);
-}
-
-static void BattleTest_Restore(void)
-{
-    u32 i;
-
-    memcpy(gPlayerParty, sBattleTestParty, sizeof(gPlayerParty));
-    gPlayerPartyCount = sBattleTestPartyCount;
-    SetMoney(&gSaveBlock1Ptr->money, sBattleTestMoney);
-    memcpy(gSaveBlock1Ptr->dexSeen, sBattleTestDexSeen, NUM_DEX_FLAG_BYTES);
-    memcpy(gSaveBlock1Ptr->dexCaught, sBattleTestDexCaught, NUM_DEX_FLAG_BYTES);
-    for (i = 0; i < NUM_GAME_STATS; i++)
-        SetGameStat(i, sBattleTestGameStats[i]);
-    VarSet(VAR_DAILY_WILDS, sBattleTestDailyWilds);
-    gDebugBattleTest = FALSE;
-}
-
-static void CB2_EndBattleTest(void)
-{
-    BattleTest_Restore();
-    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
-    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-}
-
-static void BattleTest_CreateTestMon(struct Pokemon *mon)
-{
-    static const u16 moves[MAX_MON_MOVES] = { MOVE_DARK_PULSE, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_ICE_BEAM };
-    u32 i;
-
-    CreateMonWithIVs(mon, SPECIES_MEWTWO, 100, 0, OTID_STRUCT_PLAYER_ID, MAX_PER_STAT_IVS); // Fully Ungrounded: Arceus zit niet meer in de ROM
-    for (i = 0; i < MAX_MON_MOVES; i++)
-        SetMonMoveSlot(mon, moves[i], i);
-}
-
-void Debug_BattleTest_Start(void)
-{
-    const struct BattleTest *test = sBattleTestCurrent;
-    u32 i;
-
-    if (test == NULL)
-        return;
-
-    // bewaren
-    memcpy(sBattleTestParty, gPlayerParty, sizeof(gPlayerParty));
-    sBattleTestPartyCount = gPlayerPartyCount;
-    sBattleTestMoney = GetMoney(&gSaveBlock1Ptr->money);
-    memcpy(sBattleTestDexSeen, gSaveBlock1Ptr->dexSeen, NUM_DEX_FLAG_BYTES);
-    memcpy(sBattleTestDexCaught, gSaveBlock1Ptr->dexCaught, NUM_DEX_FLAG_BYTES);
-    for (i = 0; i < NUM_GAME_STATS; i++)
-        sBattleTestGameStats[i] = GetGameStat(i);
-    sBattleTestDailyWilds = VarGet(VAR_DAILY_WILDS);
-
-    // testteam (twee, ook voor dubbelgevechten)
-    ZeroPlayerPartyMons();
-    BattleTest_CreateTestMon(&gPlayerParty[0]);
-    BattleTest_CreateTestMon(&gPlayerParty[1]);
-    gPlayerPartyCount = 2;
-    gDebugBattleTest = TRUE;
-
-    switch (test->kind)
-    {
-    case BATTLE_TEST_LEGEND:
-        CreateScriptedWildMon(test->id, test->level, ITEM_NONE);
-        BattleSetup_StartLegendaryBattle();
-        break;
-    case BATTLE_TEST_REGI:
-        CreateScriptedWildMon(test->id, test->level, ITEM_NONE);
-        StartRegiBattle();
-        break;
-    case BATTLE_TEST_LATI:
-        CreateScriptedWildMon(test->id, test->level, ITEM_NONE);
-        BattleSetup_StartLatiBattle();
-        break;
-    case BATTLE_TEST_WILD:
-        CreateScriptedWildMon(test->id, test->level, ITEM_NONE);
-        BattleSetup_StartScriptedWildBattle();
-        break;
-    case BATTLE_TEST_TRAINER:
-    default:
-        BattleSetup_StartBattleTestTrainer(test->id, test->id2, CB2_EndBattleTest);
-        break;
-    }
-    gMain.savedCallback = CB2_EndBattleTest;
 }
 
 // Project Grounded: "Force encounter": kies een soort; alle wilde encounters (ook vissen, rock smash en
@@ -3491,82 +3171,6 @@ static void DebugAction_Give_Pokemon_ComplexCreateMon(u8 taskId) //https://githu
 #undef tSpriteId
 #undef tIterator
 
-//Decoration
-#define tSpriteId  data[6]
-
-static void Debug_Display_DecorationInfo(u32 itemId, u32 digit, u8 windowId)
-{
-    StringCopy(gStringVar2, gText_DigitIndicator[digit]);
-    u8* end = StringCopy(gStringVar1, gDecorations[itemId].name);
-    WrapFontIdToFit(gStringVar1, end, DEBUG_MENU_FONT, WindowWidthPx(windowId));
-    StringCopyPadded(gStringVar1, gStringVar1, CHAR_SPACE, 15);
-    ConvertIntToDecimalStringN(gStringVar3, itemId, STR_CONV_MODE_LEADING_ZEROS, DEBUG_NUMBER_DIGITS_ITEMS);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Decor ID: {STR_VAR_3}\n{STR_VAR_1}{CLEAR_TO 90}\n\n{STR_VAR_2}"));
-    AddTextPrinterParameterized(windowId, DEBUG_MENU_FONT, gStringVar4, 0, 0, 0, NULL);
-}
-
-static void DebugAction_Give_Decoration(u8 taskId)
-{
-    u8 windowId;
-
-    ClearStdWindowAndFrame(gTasks[taskId].tWindowId, TRUE);
-    RemoveWindow(gTasks[taskId].tWindowId);
-
-    HideMapNamePopUpWindow();
-    LoadMessageBoxAndBorderGfx();
-    windowId = AddWindow(&sDebugMenuWindowTemplateExtra);
-    DrawStdWindowFrame(windowId, FALSE);
-
-    CopyWindowToVram(windowId, COPYWIN_FULL);
-
-    // Display initial decoration
-    Debug_Display_DecorationInfo(1, 0, windowId);
-
-    gTasks[taskId].func = DebugAction_Give_Decoration_SelectId;
-    gTasks[taskId].tSubWindowId = windowId;
-    gTasks[taskId].tInput = 1;
-    gTasks[taskId].tDigit = 0;
-    gTasks[taskId].tSpriteId = AddDecorationIconObject(gTasks[taskId].tInput, DEBUG_NUMBER_ICON_X+8, DEBUG_NUMBER_ICON_Y+10, 0, ITEM_TAG, ITEM_TAG);
-}
-
-static void DestroyDecorationIcon(u8 taskId)
-{
-    FreeSpriteTilesByTag(ITEM_TAG);
-    FreeSpritePaletteByTag(ITEM_TAG);
-    FreeSpriteOamMatrix(&gSprites[gTasks[taskId].tSpriteId]);
-    DestroySprite(&gSprites[gTasks[taskId].tSpriteId]);
-}
-
-static void DebugAction_Give_Decoration_SelectId(u8 taskId)
-{
-    if (JOY_NEW(DPAD_ANY))
-    {
-        PlaySE(SE_RG_BALL_CLICK);
-        Debug_HandleInput_Numeric(taskId, 1, NUM_DECORATIONS, DEBUG_NUMBER_DIGITS_ITEMS);
-        Debug_Display_DecorationInfo(gTasks[taskId].tInput, gTasks[taskId].tDigit, gTasks[taskId].tSubWindowId);
-        DestroyDecorationIcon(taskId);
-        gTasks[taskId].tSpriteId = AddDecorationIconObject(gTasks[taskId].tInput, DEBUG_NUMBER_ICON_X+8, DEBUG_NUMBER_ICON_Y+10, 0, ITEM_TAG, ITEM_TAG);
-    }
-
-    if (JOY_NEW(A_BUTTON))
-    {
-        DestroyItemIcon(taskId);
-
-        PlaySE(MUS_LEVEL_UP);
-        DecorationAdd(gTasks[taskId].tInput);
-        DebugAction_DestroyExtraWindow(taskId);
-    }
-    else if (JOY_NEW(B_BUTTON))
-    {
-        DestroyDecorationIcon(taskId);
-
-        PlaySE(SE_RG_BALL_CLICK);
-        DebugAction_DestroyExtraWindow(taskId);
-    }
-}
-
-#undef tSpriteId
-
 static void DebugAction_Give_MaxMoney(u8 taskId)
 {
     SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
@@ -3578,11 +3182,6 @@ static void DebugAction_Give_MaxCoins(u8 taskId)
 
     if (!CheckBagHasItem(ITEM_COIN_CASE, 1))
         AddBagItem(ITEM_COIN_CASE, 1);
-}
-
-static void DebugAction_Give_MaxBattlePoints(u8 taskId)
-{
-    gSaveBlock2Ptr->frontier.battlePoints = MAX_BATTLE_FRONTIER_POINTS;
 }
 
 static void DebugAction_Give_DayCareEgg(u8 taskId)

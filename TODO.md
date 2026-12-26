@@ -36,9 +36,8 @@ Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
 3. (deels gedaan in v0.0.3: kaarten/code van Spacetime en Ultra Space; muziek nog, zie docs/concept/STAND_TECHNIEK.md) Overige Ungrounded-content eruit (**behalve Keccles**: transitie, thema, trainer; hij keert terug): Spacetime (+ Area Zero-muziek), Yoshi's Island, Rainbow Road/Bowser Castle, Ultra Space, legendary-/gym-/klasse-intro's en films (tools blijven), overgenomen muziek uit andere games, Battle Frontier/Tents/Trick House.
 4. Expansion bijwerken: 1.14.4 → 1.17.1 (proefmerge 22 okt: 192 bestanden met conflicten, waarvan veel in `src/data/graphics/pokemon.h`/`cry_tables.inc` door onze Mega/Gmax-verwijzingen; die kant van upstream nemen en opnieuw toepassen).
 5. Nieuwe start: nieuw spel begint in een plaatshouder-startstad (La Paz-achtig) in een eigen kaartgroep; titel "Pokémon Fully Ungrounded".
-6. Hele Hoenn-wereld eruit: kaarten, trainers, teams, dialogen, scripts, Battle Frontier/Tents/Trick House (805 `MAP_*`-verwijzingen in de C-code). **Blijven (Jordi, 22 okt):** tilesets en alle assets; Pokémon Center en Mart precies zoals ze zijn (layouts + scripts); een set stock-gebouwen (generieke huis-interieurs, gebouwen in verschillende maten) als bouwstenen; een minimale startkaart + testkaart zodat het opstart.
+6. Hoenn eruit: **gedaan** (stap 1-8, 25 dec). Open keuzes voor Jordi: `docs/concept/PLAN_HOENN_ERUIT.md` bovenaan.
 7. Dex halveren (±400–500 soorten + Zuid-Amerikaanse lijnen, zie `docs/concept/IDEEEN.md`); families uitzetten via de expansion-config.
-8. Vanilla-systemen die niet bij de QoL-filosofie passen: contests/Pokéblocks, Berry Blender en andere minigames, secret bases, Mystery Gift/e-Reader, Record Mixing/Union Room (eerst aan Jordi voorleggen).
 
 ## Battle sim (af, 22 dec; `docs/battle_sim/BATTLE_SIM.md`)
 - Volgende stappen staan in BATTLE_SIM.md → "Nog niet" (link-gevechten, formats/clausules, team preview, zoeken in de bouwer, slimmere random sets, statistieken, eigen titel).
@@ -61,6 +60,10 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 
 ## Sprites opknappen (Jordi, 24 nov)
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
+
+## Frame 2 opnieuw (Jordi, 26 dec)
+- **Pas beginnen als Jordi het zegt**, in een nieuw gesprek ("we gaan ermee aan de slag in een nieuw gesprek zodra ik dat zeg"). In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)
 - **Jukebox, platen (later, Jordi 22 dec):** "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar". Techniek ligt klaar (flag per nummer, `tools/grounded/jukebox.py`).

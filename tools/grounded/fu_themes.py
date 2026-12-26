@@ -161,13 +161,13 @@ class Arr:
         song.tempo(0, getattr(self, 'start_bpm', self.bpm) / 120)   # start_bpm: intro in een ander tempo dan de loop
         for bar_, bpm_ in getattr(self, 'tempo_changes', []):
             song.tempo(bar_ * BAR, bpm_ / 120)
-        song.loop = (loop * BAR, end * BAR)
+        song.loop = (int(loop * BAR), int(end * BAR))
         assert len(self.tracks) <= 16
         for ch, (name, prog, vol, pan, kind) in enumerate(self.tracks):
             ccs = sorted(self.ccs[name], key=lambda c: (c[0], str(c[1])))
             song.add(self.parts[name], prog, vol, ch, pan, extra=self.extra[name], ccs=ccs)
         path = MID + 'mus_fu_%s.mid' % self.name
-        song.save(path, end * BAR)
+        song.save(path, int(end * BAR))
         print('  ->', path)
 
 

@@ -7,6 +7,8 @@
 | **Slunk** | bol | `blauwroze` |
 | **Ooump** | cilinder | `roodgeel` |
 
+**Een lid heet een "florp"** (Jordi, 25 dec: "zo noem ik ze vanaf nu").
+
 Verhaal, gedrag en muziek: `../../VERHAAL.md` → Tegenstanders, `../../MUZIEK.md`.
 
 ## Besluiten van Jordi (24 dec, letterlijk)

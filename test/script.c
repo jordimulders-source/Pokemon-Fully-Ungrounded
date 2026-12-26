@@ -2,7 +2,6 @@
 #include "test/test.h"
 #include "test/overworld_script.h"
 #include "script.h"
-#include "constants/decorations.h"
 #include "constants/field_move.h"
 #include "constants/moves.h"
 
@@ -45,8 +44,6 @@ TEST("Script_HasNoEffect variables")
         checkitem ITEM_POTION, 1;
         checkitemtype ITEM_POTION;
         checkpcitem ITEM_POTION, 1;
-        checkdecorspace DECOR_SNORLAX_DOLL;
-        checkdecor DECOR_SNORLAX_DOLL;
         checkfieldmove 0, TRUE; // doesn't work with enums currently
         random 2;
         checkmoney 5000;

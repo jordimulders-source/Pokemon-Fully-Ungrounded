@@ -51,6 +51,28 @@ enum { WIN = FU_ITEM_WIN, WIN_PIC };
 #define CARD_HALF 65 // regels 18 t/m 146
 #define FLIP_STEPS 8
 
+u32 CountPlayerTrainerStars(void)
+{
+    u8 stars = 0;
+
+    if (GetGameStat(GAME_STAT_ENTERED_HOF))
+        stars++;
+    if (HasAllRegionalMons())
+        stars++;
+
+    if (IS_FRLG)
+    {
+        if (HasAllMons())
+            stars++;
+#if FREE_POKEMON_JUMP == FALSE
+        if (gSaveBlock2Ptr->berryPick.berriesPicked >= 200 && gSaveBlock2Ptr->pokeJump.jumpsInRow >= 200)
+            stars++;
+#endif // FREE_POKEMON_JUMP
+    }
+
+    return stars;
+}
+
 static const u8 sCardColors[][3] = // 0 t/m 4 sterren
 {
     {72, 128, 216}, {184, 112, 64}, {208, 96, 88}, {144, 156, 180}, {216, 164, 40},
@@ -134,7 +156,7 @@ static void DrawFront(void)
     DrawStars(VALUE_RIGHT - stars * 10, 25, stars);
     FuPx(WIN, C_LINE, TEXT_X, 37, VALUE_RIGHT - TEXT_X, 1);
 
-    FuItem_Price(text, GetMoney(&gSaveBlock1Ptr->money), FALSE);
+    FuItem_Price(text, GetMoney(&gSaveBlock1Ptr->money));
     PrintRow(TEXT_X, 41, COMPOUND_STRING("Money"), text);
     FuPrint(WIN, FONT_NORMAL, TEXT_X, TIME_Y, C_LABEL, C_DARK, COMPOUND_STRING("Play time"));
     DrawTime(TRUE, FALSE);

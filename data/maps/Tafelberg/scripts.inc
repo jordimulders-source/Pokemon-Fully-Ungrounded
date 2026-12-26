@@ -50,5 +50,5 @@ Tafelberg_Text_Sign1:
 
 Tafelberg_Text_Sign2:
 	.string "Tafelberg\n"
-	.string "East: Smeltkroes$"
+	.string "East: Switi Moksi City$"
 

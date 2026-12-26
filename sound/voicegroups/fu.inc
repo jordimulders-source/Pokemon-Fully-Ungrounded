@@ -91,16 +91,16 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 85
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 86
 	voice_directsound 60, 0, DirectSoundWaveData_fu_synthpluck, 255, 0, 255, 150  @ 87
-	voice_keysplit voicegroup_fu_dada_gtr_keysplit, keysplit_fu_s56  @ 88
-	voice_keysplit voicegroup_fu_dada_hoog_keysplit, keysplit_fu_s68  @ 89
-	voice_keysplit voicegroup_fu_dada_oct_keysplit, keysplit_fu_s68  @ 90
-	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_akk_50, 255, 0, 255, 90  @ 91
+	voice_keysplit voicegroup_fu_dada_h0_keysplit, keysplit_fu_dada7  @ 88
+	voice_keysplit voicegroup_fu_dada_h1_keysplit, keysplit_fu_dada7  @ 89
+	voice_keysplit voicegroup_fu_dada_h2_keysplit, keysplit_fu_dada7  @ 90
+	voice_keysplit voicegroup_fu_dada_h3_keysplit, keysplit_fu_dada7  @ 91
 	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_bas_38, 255, 0, 255, 25  @ 92
 	voice_directsound 60, 0, DirectSoundWaveData_fu_dada_bleh, 255, 0, 255, 120  @ 93
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 94
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 95
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 96
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 97
+	voice_keysplit voicegroup_fu_dada_z0_keysplit, keysplit_fu_dada7  @ 94
+	voice_keysplit voicegroup_fu_dada_z1_keysplit, keysplit_fu_dada7  @ 95
+	voice_keysplit voicegroup_fu_dada_z2_keysplit, keysplit_fu_dada7  @ 96
+	voice_keysplit voicegroup_fu_dada_z3_keysplit, keysplit_fu_dada7  @ 97
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 98
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 99
 	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_l0, 255, 0, 255, 0  @ 100

@@ -16,7 +16,6 @@
 #include "palette.h"
 #include "random.h"
 #include "reset_rtc_screen.h"
-#include "berry_fix_program.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
@@ -54,7 +53,6 @@ static const u32 sTitlePetalGfx[] = INCGFX_U32("graphics/battle_transitions/mama
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
-#define BERRY_UPDATE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON)
 #define A_B_START_SELECT (A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON)
 
 enum
@@ -118,7 +116,6 @@ static void Task_TitleScreenPhase3(u8);
 static void CB2_GoToMainMenu(void);
 static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
-static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
 
 // Oplopende blend; de intro gebruikt hem voor het Game Freak-logo
@@ -819,11 +816,6 @@ static void Task_TitleScreenPhase3(u8 taskId)
         FadeOutBGM(4);
         LeaveTitleScreen(CB2_GoToResetRtcScreen, RGB_BLACK);
     }
-    else if (JOY_HELD(BERRY_UPDATE_BUTTON_COMBO) == BERRY_UPDATE_BUTTON_COMBO)
-    {
-        FadeOutBGM(4);
-        LeaveTitleScreen(CB2_GoToBerryFixScreen, RGB_BLACK);
-    }
     else
     {
         sTitle.day++;
@@ -858,11 +850,3 @@ static void CB2_GoToResetRtcScreen(void)
         SetMainCallback2(CB2_InitResetRtcScreen);
 }
 
-static void CB2_GoToBerryFixScreen(void)
-{
-    if (!UpdatePaletteFade())
-    {
-        m4aMPlayAllStop();
-        SetMainCallback2(CB2_InitBerryFixProgram);
-    }
-}

@@ -18,9 +18,9 @@ void FuItem_PrintLines(u32 font, u32 x, u32 color, const u8 *str);
 void FuItem_PrintName(const u8 *name);
 void FuItem_PrintMoveInfo(enum Item item);
 void FuItem_Note(const u8 *str);
-void FuItem_DrawQuantity(const u8 *name, s32 owned, u32 count, u32 total, u32 after, bool32 bp, const u8 *action);
+void FuItem_DrawQuantity(const u8 *name, s32 owned, u32 count, u32 total, u32 after, const u8 *action);
 u8 *FuItem_Number(u8 *dst, const u8 *label, u32 value);
-u8 *FuItem_Price(u8 *dst, u32 amount, bool32 bp);
+u8 *FuItem_Price(u8 *dst, u32 amount);
 void FuItem_CopyIconToSprite(const u32 *icon, u32 objTile);
 
 #endif // GUARD_FU_ITEM_SCREEN_H

@@ -7,7 +7,6 @@
 #include "malloc.h"
 #include "random.h"
 #include "task.h"
-#include "union_room_chat.h"
 #include "constants/characters.h"
 #include "test_runner.h"
 #include "test/test.h"
@@ -997,7 +996,7 @@ static s32 MgbaVPrintf_(const char *fmt, va_list va)
                     u8 c = *pokeS++;
                     if (CHAR_a <= c && c <= CHAR_z)
                     {
-                        i = MgbaPutchar_(i, mini_pchar_decode(gCaseToggleTable[c]));
+                        i = MgbaPutchar_(i, mini_pchar_decode(c - CHAR_a + CHAR_A));
                         wasUnderscore = FALSE;
                     }
                     else if (CHAR_A <= c && c <= CHAR_Z)

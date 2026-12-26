@@ -11,6 +11,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - **Artikel van michaelquoc.com (8 apr 2026), geplakt door Jordi.** Het noemt zichzelf een synthese van meerdere modellen; citaten en cijfers zijn hier niet nagezocht. Hieronder staat per punt of de bladmuziek het bevestigt.
 - **Tweede artikel over Fabienk, geplakt door Jordi (24 dec; lijkt van MusicRadar):** met een interview en de apparatuur. Klopt op de nagekeken punten met de bladmuziek.
 - **Nog twee artikelen, geplakt door Jordi (24 dec):** MuseScore (24 mrt 2026, over Sarniezz) en guitar.com (interview met Khn uit Guitar World).
+- **Utzp, begin (tabulatuur, schermafbeelding via Jordi, 25 dec, "voor de database"):** loop 1 t/m 4, een gitaar. Stemming staat er niet bij; gelezen als gewone stemming. Geen opname, dus klank en rest van het nummer onbekend.
 - **Zeven opnames via Jordi (24 dec), gemeten met de computer:** Sarniezz, Fabienk, Mata Zyklek en Sherpa bij KEXP, Fabienk studio, Yor Zarad studio en live. De opnames staan niet in de repo. Gemeten: lengte van de lus, tempo, toonhoogte, timing en hoe hard laag, midden, hoog en slagwerk zijn. Wat voor instrument of effect iets is, is niet gemeten.
 - **Twee extra bladen via Jordi:** begin van Yor Zarad (7/8, kwart = 107, een blad van de 16) en een stukje tabulatuur "Section A" op 180 zonder titel. Dat laatste is zo goed als zeker **Sherpa**: tempo, lus van 4 maten en de twee hoofdtonen (een kwint uit elkaar) kloppen met de opname.
 
@@ -48,6 +49,10 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - Breuken worden aangekondigd met samen gespeelde klappen of een roffel, daarna landt iedereen op de eerste tel.
 - Sarniezz maat 49-72: bas en drums spelen alleen losse gezamenlijke stoten, de gitaar loopt alleen door. Daarna komt de volle groove terug.
 - **Nootlengte verschilt per nummer (gecorrigeerd 25 dec):** hier stond eerst dat bijna alles kort en los is; dat was te algemeen. Fabienk is echt staccato (vlak voor de volgende noot is de gitaar ±40 dB weggezakt), maar in Yor Zarad en Sherpa klinken gitaar en bas door tot de volgende noot (hooguit ±7 dB zachter, uitsterven ±15-30 dB per seconde). Jordi hoorde dit: "Hun gitaren en bassen klinken worden wat langer aangeslagen voor mijn gevoel." (Meting in de volle mix, dus ruw.)
+- **Per toon nagemeten (25 dec, preciezer dan hierboven):** in alle zeven opnames is de helft van de tonen binnen ±15-130 ms 12 dB weggezakt (Yor Zarad, Sarniezz en Mata Zyklek rond 55-75 ms, Sherpa het langst), en een klein deel klinkt veel langer door (de langste 10%: ±90-590 ms). Een toon die snel zachter wordt is alleen nog geen stilte: de clips met korte tonen die hierop gebaseerd waren, keurde Jordi af ("er zitten telkens pauzes tussen de tonen").
+- **Gaten gemeten (25 dec):** deel van de tijd dat het geluid (250-3500 Hz, hele mix) meer dan 20 dB onder de luidste toon binnen 0,2 s zit: Yor Zarad 0-2%, Sherpa 12%, Mata Zyklek 17%, Sarniezz 33%, Fabienk ±50% (steeds het begin van de opname; daar kunnen ook rusten en losse geluiden in zitten). Jordi hoort het als aaneengesloten; dat is de maatstaf, met Yor Zarad als voorbeeld.
+- **Verbeterd na Jordi ("het begin in mata zyklek heeft gaten, maar zodra ze beginnen te spelen zitten er geen gaten meer"):** heel het nummer gemeten, per 10 s. Mata Zyklek: gaten tot ±0:40, daarna vrijwel 0% tot een open stuk rond 4:20-5:20. Sherpa: 0% van ±0:20 tot 5:30. Sarniezz: gaten tot ±0:50, een open stuk rond 1:50-2:30, verder 0-8%. Fabienk is de uitzondering: ook verderop nog vaak 5-25%. De percentages hierboven gelden dus alleen voor de intro's. (Hele mix: zodra alle lagen spelen kan een andere laag een gat van de gitaar vullen.)
+- **Voorbeeld voor onze gitaar: Sarniezz (KEXP) 0:30-1:50 (Jordi).** Gemeten 0:30-1:00, hele mix: na de aanslag zakt het geluid meestal 10-13 dB terug en klinkt dan door (diepste dalen ±-22 tot -26 dB); de helft van de energie boven 250 Hz zit tussen 250 en 500 Hz. Onze clips 16-31 lagen juist bijna vlak (-2 tot -3 dB): geen gaten, maar ook geen aanslag.
 
 ## 3. Riffs
 - Kort, weinig tonen, veel herhaling. Bas en gitaar spelen de hoofdriff samen, in octaven.
@@ -65,6 +70,36 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 
 - **Bedoeling volgens Khn (interview in het tweede artikel):** begonnen vanuit een Arabische kleur, daarna bewust weg van het clichébeeld; chromatische loopjes worden twee keer zo lang en bouwen zo meer spanning op.
 - **Harmonie zit in de bas, niet in akkoorden:** het tweede deel van Fabienk draait rond E, met uitstapjes naar G en kort A aan het eind van elke ronde (in de bladmuziek terug te zien).
+
+## 4b. Toonladders en akkoorden: het patroon (25 dec, op verzoek van Jordi)
+Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondtoon. Bijna alles is te lezen als een gewone, open ladder met trapjes ertussen:
+
+| Nummer | Grondtoon | Gewone tonen | Kwarttonen zitten | Akkoorden |
+|---|---|---|---|---|
+| Sarniezz, hoofdriff | E | 1, b3, 5, b7 (samen Em7), ook de grote 3 | tussen b7 en 1, en tussen b3 en 3 | een grondtoon |
+| Sarniezz, slot (maat 138-183) | E | 1, 3, 4, 5, 6, b7 | geen | open akkoorden op E en D, daarna rond G |
+| Fabienk | E | 1, 4, 5, 6, b7 (melodie met grote 6) | tussen 5 en 6, tussen 6 en b7 en tussen b7 en 1 | E als dreun; tweede deel met uitstapjes naar G en A |
+| Utzp, begin | E | 1, 2, b3, 4, 5, 6, b7 (ook kleine 6) | in de tabulatuur niet aangegeven; wel trapjes van gewone halve tonen | een grondtoon |
+| Mata Zyklek | G, later D | 1, b7 | vanaf de grondtoon in vier trapjes omhoog | zelfde idee op een andere grondtoon |
+
+- **Patroon 1: een open ladder** met b7 en vaak een grote 6; grote en kleine terts door elkaar. Dat past bij wat Jordi vond: "E-dorisch". (De akkoordenrij die daarbij stond, Em - G - Gsus2 - Gm - G#° - D - A, is niet in de bladmuziek nagezocht.)
+- **Patroon 2: kwarttonen als trap** tussen twee gewone tonen, bijna altijd naar de grondtoon of naar de grote terts toe.
+- **Patroon 3: een grondtoon als dreun,** met hooguit een uitstapje naar b3, 4 of b7. Geen akkoordenschema zoals in een popnummer.
+- **Patroon 4: de riff komt steeds thuis** (Jordi: "daar komt de melodie telkens thuis wat het zo enorm catchy maakt"). Geteld in de bladmuziek: Sarniezz landt in een lus van 4,1 s ongeveer vier keer op de grondtoon, meestal op een langere toon; in Fabienk (vanaf maat 30) is per maat van 1,6 s ongeveer vijf keer E te horen; in Mata Zyklek is ruim de helft van de tonen G. Het verschil met Doom: hier komt de lijn via een trapje aan op de grondtoon en blijft daar hangen, Doom begint op de lage noot en springt ervan weg. Onze lijn in clip 42-46 deed er tot 6,6 s over.
+- **Utzp bevestigt 1 t/m 4 grotendeels, met drie extra lessen:**
+  - Lus van 4 maten 4/4 op 129 (7,4 s), vier keer achter elkaar precies hetzelfde. Geen kleine secunde boven de grondtoon en geen tritonus.
+  - Het trapje kan ook met gewone halve tonen: de lus eindigt met een snel loopje dat omhoog klimt en precies op de eerste tel op de grondtoon landt. Daarna is het bijna een hele maat stil. **De landing is dus het moment, en de stilte erna laat hem hangen.**
+  - Het ritme is afwisselend: achtsten, zestienden, korte rusten en noten naast de tel. Korte (staccato) tonen en een glijder wisselen elkaar af. Hij komt drie keer per lus thuis, met hooguit ±4 s ertussen: minder vaak dan Sarniezz, maar elke zin eindigt wel op de grondtoon.
+- **Mata Zyklek, tweede tabulatuur (via Jordi, 25 dec; maat 18-32 en 48-53, bij de KEXP-opname):** zelfde riff als in de eerste tabulatuur, dus twee bronnen zijn het eens.
+  - In een gewone maat zijn 8 van de 11 tonen de grondtoon. De andere twee liggen er vlak naast (een hele toon eronder, anderhalve halve toon erboven): het bereik is nog geen vier halve tonen.
+  - Drie maten hetzelfde, de vierde eindigt met een trapje van vier kwarttonen omhoog. Daarna dezelfde riff een octaaf lager.
+  - In het riffdeel (maat 18-31) staat geen enkele rust, zoals Jordi al hoorde. Alleen vlak voor een nieuw deel is er een korte rust met een aanloopje.
+  - **Correctie:** een herhaalde grondtoon op zich is dus niet wat Doom maakt. Het verschil is dat de andere tonen hier vlakbij blijven; onze oude riff sprong er tot 10 halve tonen vandaan en raakte daarbij de tritonus.
+- **Kwarttonen op een gewone gitaar (video van Antoine Michaud, youtube 78uv-wJV80U; transcriptie via Jordi, 25 dec, video zelf niet bekeken):** stem de snaren per paar een kwarttoon uit elkaar, van laag naar hoog E, E half-sharp, D, D half-sharp, B, B half-sharp, en speel "in the cracks in between the notes". De eerste tabulatuur van Mata Zyklek gebruikt dezelfde truc (A naast A half-sharp, G naast G half-sharp). Mogelijk gevolg (idee van Claude, niet getest): een trapje springt dan heen en weer tussen twee snaren, waardoor de tonen in elkaar kunnen doorklinken. Op de GBA na te doen door de trapjes om en om over twee sporen te verdelen.
+- **Twee manieren om thuis te komen:** dicht bij huis blijven zonder rust (Mata Zyklek) of weglopen, landen en lucht laten (begin van Utzp).
+- **Uitzondering:** in de opnames van Yor Zarad meet ik wel veel kleine secunde boven de grondtoon (niet met bladmuziek gecontroleerd). Van Sherpa is de ladder niet vastgesteld: daar meet ik bijna alleen de grondtoon.
+- **Onze riff (v1-v3) had juist de tonen van Doom:** kleine secunde en tritonus boven een steeds herhaalde lage noot. Jordi stuurde de ontleding van E1M1: "gebruikt een pedaaltoon (een constant herhaalde lage noot) met dalende melodielijnen", met een spanning naar de tritonus.
+- **Klank, gitaar alleen (begin van Fabienk, KEXP):** de helft van de energie zit tussen 1000 en 2000 Hz en maar 12% onder 500 Hz; de tweede boventoon is sterker dan de grondtoon. In het begin van Yor Zarad is het andersom (vooral 250-500 Hz). Er is dus niet een gitaarklank.
 
 ## 5. Opbouw: stapelen in plaats van couplet en refrein
 - Riff alleen, dan drums erbij, dan de tweede partij, dan een melodie erop, dan een breuk. Sarniezz: bas en drums 9-16, gitaar erbij 17, solo erop 33, breuk 49.
@@ -92,6 +127,11 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 
 **Antwoord op Jordi's vraag:** hier worden dus alleen de drums sneller en harder; de gitaar blijft gelijk. Juist doordat de rest niet beweegt, valt de roffel zo op (dat laatste is uitleg van Claude).
 
+**5c. Bekkens (gemeten 25 dec, op Jordi's vraag of de drums "sneller en voor het gehoor harder" spelen "met veel bekkens"):** klopt. Hoog = 5,5-10,5 kHz (automatisch gemeten in de mix, dus ook een beetje gitaar en snare):
+- In volle stukken valt het hoog bijna nooit stil: de zachtste momenten liggen maar 2-5 dB onder het gemiddelde (Yor Zarad 4:24-4:54, Sarniezz 4:00-4:54, Mata Zyklek 1:08 en 2:20). In kale stukken is dat 10 dB of veel meer. Dat past bij een bekken dat blijft ruisen.
+- Het totale volume verandert daarbij nauwelijks. Fabienk van 2:27 naar 2:38: totaal +0,4 dB, het hoog +2,4 dB en de bodem van het hoog +8 dB. Daardoor klinkt het harder zonder dat het veel harder is.
+- Op de GBA kan dat met een lang bekken-sample dat steeds opnieuw wordt aangeslagen; dat kost een stem.
+
 **Het dronen (Sarniezz, 0:50-1:47):** een minuut lang vrijwel hetzelfde volume en dezelfde lus, en om en om een donkere en een lichte ronde. Dat past bij het slot van de riff dat om en om laag en hoog ligt. Hij herhaalt dus, maar staat nooit helemaal stil. Of dat het lekkere verklaart, is een vermoeden van Claude.
 
 **Black midi is niet gemeten:** daar zijn geen opnames van.
@@ -104,7 +144,7 @@ Voor de battle themes van Bleb Florp, het dadaïstische team (`../VERHAAL.md`, `
 - Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. **Nagemeten 25 dec:** die overdrive is licht: in vijf van de zeven opnames is de grondtoon (vrijwel) de sterkste toon en in alle zeven steekt de aanslag 6-19 dB boven de naklank uit. (Automatische meting in de mix, in Yor Zarad op weinig noten.) Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
-- **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest.
+- **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest. (26 dec: 7/8 tegen 2/4 bij Klunp is een voorstel van Claude, Jordi zei "prima"; `klunp/README.md`.)
 - **Lengte:** hun nummers duren 5 tot 7 minuten en wachten soms anderhalve minuut met de drums. In een gevecht kan dat niet; het stapelen moet dan per lus gaan in plaats van per minuut.
 - **Climax op de GBA:** alle vijf de trucs kunnen zonder tempowissel en kosten vooral drumslagen. Een lus kan zo eindigen: dronen, alle partijen samen op dezelfde riff, een roffel van zacht naar hard, landen, en terug naar het begin.
 - Een riff van 24 achtsten die eerst als 12/8 en daarna als 4/4 klinkt, past goed bij een lus op de GBA: de noten blijven, alleen de drums veranderen.

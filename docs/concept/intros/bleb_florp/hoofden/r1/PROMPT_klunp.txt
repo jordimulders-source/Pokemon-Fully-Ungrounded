@@ -1,0 +1,15 @@
+The attached image is a finished pixel art character for a Game Boy Advance game. Draw a completely NEW picture: a large close-up of ONLY ITS HEAD, looking straight at the viewer. It fills the screen for a moment just before a battle starts. It must clearly be the same character, drawn by the same artist.
+
+MOOD: a strange, silent creature in a homemade mask, or maybe an alien. It stares at you with total seriousness. It is funny because it is so solemn.
+
+1. HEAD: one large PYRAMID with a sharp point at the top and a wide base, like a mask made by hand. Plain white, with light grey shading.
+2. ANGLE: the large front side faces the viewer as a wide triangle, and both eyes and the nose are on it. The head is turned just a little, so a second side is visible on the right as a narrow light grey plane. The two sides meet in one clear edge from the point to the base, and the bottom edge is a very shallow V.
+3. EYES, very important: exactly two round, solid black holes, both fully visible. They are NOT side by side. The eye on the RIGHT side of the picture is clearly LOWER, the eye on the LEFT side of the picture is clearly HIGHER. The height difference is about one eighth of the height of the head, so you see it immediately. The head itself stands upright and is not tilted; only the eyes are uneven. No pupils, no eyelids, no eyebrows.
+4. NOSE: very long, thin and solid black, with only the last bit of the tip drooping slightly. It starts in the middle of the face, below both eyes, and sticks out sideways to the LEFT of the picture, far past the edge of the head. The part outside the head is about one third as long as the head is wide. It does not cover the eyes.
+5. NOTHING ELSE: no mouth, no ears, no hair, no neck, no body, no hands. No rings or other pattern on the head. The complete underside of the head is visible.
+
+COLORS: only white and light greys for the head and black with dark grey for the nose and eyes, as in the attachment, plus black for the outline. At most 15 flat colors in total.
+
+GRAPHICS: real Game Boy Advance pixel art on a 128×128 pixel grid, enlarged so every pixel is a clear square of the same size. The head is about 100 pixels tall. Head and nose fit completely inside the picture, with a small margin on every side. Use the extra pixels for smooth shapes and clear shading, not for new details. Light from the upper left. Thin outline, black on the shadow side. No gradients, no anti-aliasing. Plain light green background, no ground, no shadow, no text.
+
+AVOID: eyes at the same height, a tilted head, a three-quarter portrait, a mouth, a smile, a human face, a clown, a robot, a body, a pattern on the head, a nose pointing down, a nose pointing to the right, extra details, mixed pixel sizes, modern HD pixel art.

@@ -8,7 +8,6 @@
 #include "battle_ai_main.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
-#include "battle_factory.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "data.h"

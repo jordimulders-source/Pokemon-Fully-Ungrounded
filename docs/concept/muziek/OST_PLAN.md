@@ -98,7 +98,7 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
 | **Las Ruincas** | huayno uit Cuzco | Andesharp met viool | tussen stad en mystiek |
 | **Havenstad** | milonga (voorloper van de tango) | bandoneon en contrabas | nachtelijke haven; familie van het thema van el presidente |
 | **Rio de Saudade** | **af: bossa nova** | | |
-| **Smeltkroes** | kaseko (Suriname) | snaredrum en blazers | het drukste en vrolijkste stadsthema |
+| **Switi Moksi City** (Smeltkroes) | kaseko (Suriname) | snaredrum en blazers | het drukste en vrolijkste stadsthema |
 | **Astrazonas** | **af: regenwoud (615)** | |  |
 
 ## Waar het Latijnse blijft (voorstel)

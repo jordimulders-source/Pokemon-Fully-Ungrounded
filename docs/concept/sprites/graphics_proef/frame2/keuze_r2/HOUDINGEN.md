@@ -1,0 +1,93 @@
+# Frame 2: wat Jordi per Pokémon wil zien (26 dec)
+Letterlijk overgenomen, ook met typefouten; alle 89. Neem zijn woorden over in de prompts en voeg zelf geen beweging toe. Pas beginnen als hij het zegt, in een nieuw gesprek en in delen (Gemini-limieten). Past hij later iets aan in het werkblad, dan gaat dat voor (uitlezen: README).
+
+- Llamauler: Het is te statisch, alleen mond en voorpoot bewegen, misschien ietsje lichaam beweging en het hoofd dat licht buigt
+- Cholucha: Licht omhoog met de voorpoten naar achter, borst vooruit, kop naar achter, laten zien hoe sterk ze is
+- Bandolingo: Mond gesloten houden, beide poten iets omhoog, alsof die iets wil snatchen
+- Moonkey: Iets frontaler en de ogen die een gloed geven, zodat er focus is op hoe mysterieus moonkey is
+- Cuychu: het idee is oke, maar te weinig, alsof de hele pokemon een beetje verwaaid en niet alleen 4 haren
+- Tillegs: Hele lichaa, andere positie, waardoor het lijkt dat die zweeft, 1 vleugel bewegen ziet er echt raar uit
+- Princadee: witte vlak naast snavel klopt niet, daarnaast zijn de poten en de kuif anders, hier kunnen we zelfs overwegen om beide frams aan te laten passen, omdat de poten in frame 2 mooier zijn, al is de kuif in frame 1 beter
+- Sunperor: Bij voorkeur iets met de kuif doen, de positie en de vleugel een beweging laten maken, poten misschien ook iets anders, dit is een sprite die sowieso nog wat slordig is maar waarvan ik twijfel of gemini die goed kan fixen. Mond open is prima
+- Hummlet: Vleugel is opeens anders
+- Picaraio: Liefste de gen 1 raichu pose, dus wat meer naar achter leunend en de buik groter
+- Lanymph: andere pose voor het hele lichaam, voelsprieten iets hoger, vleugels wat groter
+- Bootoo: Hoeft niet veel te bewegen, maar iig wel het hele lichaam en niet pixels wegknippen. Misschien wat vooroverleunen
+- Globsnail: Sneeuw in de sneeuwbal is anders en hij kruipt wat naar voren
+- Clionice: sneeuw in de sneeuwbol net iets anders en hij kruipt naar voren
+- Cryomet: iets handigs doen waardoor het lijkt dat die naar voren vliegt
+- Chiselcub: op zich gaat deze wel, maar iets natuurlijker beweging in de rest van het lichaam
+- Mosaguar: iets actievere pose, wat meer omhoog springend
+- Gumfish: nog meer indrukken
+- Blobble: helemaal een flubby pudding effect
+- Scrapstack: het wiel moet natuurlijker draaien, nu alleen de bovenste helft, verder prima
+- Wagogogon: zwaai is goed, maar de wagon moet een beetje een sprongetje maken, zoals in dkc wanneer het spoor ophoudt
+- Pitaleap: meerdere poten bewegen, iets andere pose
+- Pitarex: pitahaya kleur in de mond is weg, hij mag wat meer intimiderend bewegen
+- Axolaunch: beetje op en neer waggelend zoals een vuurpijl die net afgestoken wordt
+- Pyrowyrm: soort bewegend door de lucht als een vuurpijl die rondjes draait
+- Sipmate: voorover waggelend en bijna omvallend
+- Rowmate: echt actief met beide armen aan het roeien en lijkend alsof de boot echt vaart, en niet een stuk uit de boot weghakken
+- Flytron: actievere vliegbeweging
+- Buzzquito: actievere vliegbeweging, misschien half in de aanval
+- Blasphlamous: wit valak bij een vnan de hoorns en in de staart en naast het hoofd links
+- Gnomini: veel meer een loopbeweging met beide voeten en handen
+- Gnomad: loopbeweging met beide voeten en handen, vrolijke hand wandel houding
+- Sputnot: andere pose, wat meer naar beneden kijkend
+- Orbiwatch: de panelen draaiend
+- Stellet: wat meer duikvlucht
+- Supernyx: wat meer duikvlucht
+- Singulord: het lichaam ook meebewegend zodat het zwarte gat duidelijk beweegt
+- Capybarrel: onhandig lopend
+- Capykart: wielen in beweging, alsof die aan het racen is, blokken ook alsof ze bijna vallen, voorkant kart iets naar boven
+- Huacasa: deze is bij nader inzien prima, maar het moet meer een andere pose zijn dan weggeknipte pixels
+- Hornlet: beide poten mogen bewegen en het lichaam een iets andere pose
+- Impalar: oog heeft opeens een andere kleur, mag wat meer zoals een impala bewegen
+- Kudoro: mag in beweging zijn met het hele lichaam
+- Missingraph.: dit is te weinig, het moet een echt glitch idee zijn, niet 3 lijnen die veranderen, dus meer in de sprite moet anders zijn
+- Errorlog: dit is te weinig, het moet een echt glitch idee zijn, niet 3 lijnen die veranderen, dus meer in de sprite moet anders zijn, de lach mag ook groter in frame 2
+- Malhydra: dit is te weinig, het moet een echt glitch idee zijn, niet 3 lijnen die veranderen, dus meer in de sprite moet anders zijn, de lachen
+ mag ook groter in frame 2
+- Sloshie: frame 2 zit die
+- Saunowman: frame 2 zit die, alsof die op staat
+- Hoatoxin: vleugels flapperen en andere sta pose
+- Grainglass: hij mag een rondje draaien en de handen mogen flink van positie veranderen, de blik mag ook anders
+- Brainglass: vraagteken en uitroepeteken mogen iets anders, andere pose ook voor de zandloper en andere blik in de ogen
+- Mainglass: armen niet over elkaar, meer in de lucht en een beweging voor et hele lichaam incl zandloper
+- Pecklith: alsof die voorover buigt met de mond open
+- Terroraxe: alsof die aan het sprinten is met zijn muil open
+- Glyptot: beetje teruggetrokken in zijn schild
+- Glyptitan: alsof die wil aanvallen met zijn stekel
+- Krassault: kanonnen klaar zettend om af te vuren
+- Shuppetto: alsof die met d epoppen aan het spelen is
+- Skinguin: wat meer  voorover bukken om sneller te skieën
+- Dundragoon: beetje op en neer zwevend met het hele lichaam
+- Bibuilder: alles is kleiner in frame 2, de pet is ook half weg, idee is verder goed
+- Sunova: frame 2 lijkt een beetje onafgemaakt, mist ook pixels, verdre prima dat die een beetje op en neer beweegt
+- Krickestro: wit vlak tussen voelsprieten, verder goed
+- Volugo: mag meer een flappende beweging maken, alsof die echt vliegt
+- Ledinaut: handne andere pose, voeten ook, alsof die als een echte tokusatsu wegvliegt
+- Salticonda: wat meer in elkaar gekrompen met het hele lichaam
+- Abra (regional): de staart is opeens ene mewtwo staart
+- Dustly: mond open en wat groter, en iets frontalere blik
+- Hauntflare: de handen andere positie, mond verder open en de kring wat lager, andere pose
+- Gengas: toch nog meer beweging in de manen en de bol ook
+- Harpiary: veer weggeknipt bij de kop links
+- Oddish (regional): soort wandelpas
+- Gloom (regional): alsof die vooruit kruipt en lava uit de mond valt
+- Vileplume (regional): alsof die met een van zijn voeten een enorme stap gaat zetten en zijn hoed vasthoudt met 1 hand
+- Baltoy (regional): alsof die rondzweeft, hele lichaam andere pose
+- Claydol (regional): alsof die rondzweeft, hele lichaam andere pose
+- Swablu (regional): alsof die als lakitu weg vliegt op zn wolk
+- Altaria (regional): andere lichaamspose, meer voorover gebogen
+- Lotad (regional): alsof die naar voren loopt
+- Mr. Prime: de ogen zijn anders
+- Jynx (regional): meer actievere houding, meer beweging, alsof ze de lucht in springt
+- Poliwag (regional): vergelijkbaar met de originele poliwag
+- Grimer (regional): alsof die naar voren kruipt
+- Muk (regional): alsof die met zijn hand naar voren grijpt
+- Hitmonlee (regional): zodat die in zijn beweging echt een omhaal maakt
+- DJ Rotom (rotom): wat meer frontaal zodat de boxen net wat meer gelijk zijn qua lengte, verder idd die volume balken laten varieren
+- Pumakay: beweging in het hele lichaam, andere pose
+- Yakuray: de koppen meer beweging, andere pose
+- Mamallpa: handen allebei wat hoger en het hoofd iets meer ingezoomd, zodat de ogen wat mooier kunnen

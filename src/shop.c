@@ -2,8 +2,6 @@
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
-#include "decoration.h"
-#include "decoration_inventory.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fu_item_screen.h"
@@ -31,7 +29,6 @@
 #include "text_window.h"
 #include "tv.h"
 #include "shop_criteria.h"
-#include "constants/decorations.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -61,7 +58,6 @@ struct MartInfo
     u16 itemCount;
     u16 fullCount;
     u8 martType;
-    bool8 bpShop; // Grounded: prijzen in Battle Points (Battle Frontier), alleen kopen
 };
 
 struct ShopData
@@ -139,7 +135,7 @@ static const enum Item sShopItemsListDummy[] = { ITEM_NONE };
 
 static bool32 CanSell(void)
 {
-    return sMartInfo.martType == MART_TYPE_NORMAL && !sMartInfo.bpShop;
+    return sMartInfo.martType == MART_TYPE_NORMAL;
 }
 
 static void DrawShopButton(u32 win, u32 action, bool32 selected)
@@ -203,27 +199,14 @@ static u32 ShopBuyPrice(u16 itemId)
     return GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
 }
 
-// Grounded: BP-winkels (Battle Frontier) betalen met Battle Points i.p.v. geld
 static u32 ShopFunds(void)
 {
-    if (sMartInfo.bpShop)
-        return gSaveBlock2Ptr->frontier.battlePoints;
     return GetMoney(&gSaveBlock1Ptr->money);
 }
 
 static void ShopRemoveFunds(u32 cost)
 {
-    if (sMartInfo.bpShop)
-    {
-        if (gSaveBlock2Ptr->frontier.battlePoints < cost)
-            gSaveBlock2Ptr->frontier.battlePoints = 0;
-        else
-            gSaveBlock2Ptr->frontier.battlePoints -= cost;
-    }
-    else
-    {
-        RemoveMoney(&gSaveBlock1Ptr->money, cost);
-    }
+    RemoveMoney(&gSaveBlock1Ptr->money, cost);
 }
 
 static void SetShopMenuCallback(void (*callback)(void))
@@ -246,7 +229,7 @@ static void SetShopItemsForSale(const u16 *items)
         return;
     }
 
-    // Read items until ITEM_NONE / DECOR_NONE is reached
+    // Read items until ITEM_NONE is reached
     while (sMartInfo.itemList[i])
     {
         sMartInfo.itemCount++;
@@ -362,37 +345,25 @@ static enum Item CurrentItem(void)
 
 static u32 PriceOf(enum Item item)
 {
-    return sMartInfo.martType == MART_TYPE_NORMAL ? ShopBuyPrice(item) : gDecorations[item].price;
+    return ShopBuyPrice(item);
 }
 
 // belangrijke items (ook TM's) koop je maar één keer: daarna zijn ze weg uit het assortiment (Jordi)
 static bool32 IsOwned(enum Item item)
 {
-    return sMartInfo.martType == MART_TYPE_NORMAL && GetItemImportance(item) && (CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1));
+    return GetItemImportance(item) && (CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1));
 }
 
 static bool32 IsTechnical(enum Item item)
 {
-    return sMartInfo.martType == MART_TYPE_NORMAL && GetItemPocket(item) == POCKET_TM_HM;
+    return GetItemPocket(item) == POCKET_TM_HM;
 }
 
 static const u8 *NameOf(enum Item item)
 {
-    if (sMartInfo.martType != MART_TYPE_NORMAL)
-        return gDecorations[item].name;
     if (IsTechnical(item))
         return GetMoveName(ItemIdToBattleMoveId(item));
     return GetItemName(item);
-}
-
-static void RemoveDecorationIcon(u32 i)
-{
-    if (sShopData->spriteIds[i] == SPRITE_NONE)
-        return;
-    FreeSpriteTilesByTag(TAG_ICONS + i);
-    FreeSpritePaletteByTag(TAG_ICONS + i);
-    DestroySprite(&gSprites[sShopData->spriteIds[i]]);
-    sShopData->spriteIds[i] = SPRITE_NONE;
 }
 
 static void CreateIconSprites(void)
@@ -401,18 +372,12 @@ static void CreateIconSprites(void)
     struct SpriteTemplate template = gDummySpriteTemplate;
 
     template.oam = &sOam_Icon;
-    if (sMartInfo.martType == MART_TYPE_NORMAL)
-    {
-        sShopData->objTile = AllocSpriteTiles(SHOP_SHOWN * 16);
-        CpuFastFill(0, (void *)(OBJ_VRAM0 + sShopData->objTile * TILE_SIZE_4BPP), SHOP_SHOWN * 16 * TILE_SIZE_4BPP);
-    }
+    sShopData->objTile = AllocSpriteTiles(SHOP_SHOWN * 16);
+    CpuFastFill(0, (void *)(OBJ_VRAM0 + sShopData->objTile * TILE_SIZE_4BPP), SHOP_SHOWN * 16 * TILE_SIZE_4BPP);
     for (u32 i = 0; i < SHOP_SHOWN; i++)
     {
         struct Sprite *sprite;
 
-        sShopData->spriteIds[i] = SPRITE_NONE;
-        if (sMartInfo.martType != MART_TYPE_NORMAL)
-            continue; // decoraties hebben elk hun eigen soort sprite
         sShopData->spriteIds[i] = CreateSprite(&template, FU_CELL_X(i % SHOP_COLS) + 6 + 16, SHOP_CELL_Y(i) + 4 + 16, 1);
         sprite = &gSprites[sShopData->spriteIds[i]];
         sprite->oam.tileNum = sShopData->objTile + i * 16;
@@ -431,18 +396,6 @@ static void LoadIcons(void)
         if (item == sShopData->iconItems[i])
             continue;
         sShopData->iconItems[i] = item;
-        if (sMartInfo.martType != MART_TYPE_NORMAL)
-        {
-            RemoveDecorationIcon(i);
-            if (item != ITEM_NONE)
-            {
-                u32 spriteId = AddDecorationIconObject(item, FU_CELL_X(i % SHOP_COLS) + 18, SHOP_CELL_Y(i) + 16, 1, TAG_ICONS + i, TAG_ICONS + i);
-
-                if (spriteId != MAX_SPRITES)
-                    sShopData->spriteIds[i] = spriteId;
-            }
-            continue;
-        }
         gSprites[sShopData->spriteIds[i]].invisible = (item == ITEM_NONE);
         if (item != ITEM_NONE)
         {
@@ -490,7 +443,7 @@ static void DrawCell(u32 i)
     if (price == 0)
         StringCopy(text, COMPOUND_STRING("Free"));
     else
-        FuItem_Price(text, price, sMartInfo.bpShop);
+        FuItem_Price(text, price);
     FuPrint(FU_ITEM_WIN, FONT_SMALL_NARROWER, x + (FU_CELL_W + 1 - GetStringWidth(FONT_SMALL_NARROWER, text, 0)) / 2, y + 31, color, active ? C_SHADE : C_DARK, text);
 }
 
@@ -532,18 +485,17 @@ static void DrawFooter(void)
         ConvertIntToDecimalStringN(StringCopy(text, COMPOUND_STRING("In bag ")), CountTotalItemQuantityInBag(item), STR_CONV_MODE_LEFT_ALIGN, 3);
         FuPrint(FU_ITEM_WIN, FONT_SMALL, 8, FU_FOOTER_Y + 15, C_LABEL, C_DARK, text);
     }
-    FuItem_PrintLines(FONT_NARROW, 92, C_WHITE, sMartInfo.martType == MART_TYPE_NORMAL ? GetItemDescription(item) : gDecorations[item].description);
+    FuItem_PrintLines(FONT_NARROW, 92, C_WHITE, GetItemDescription(item));
     CopyWindowToVram(FU_ITEM_WIN, COPYWIN_GFX);
 }
 
 static void DrawBuyMenu(void)
 {
-    static const u8 *const sTitles[] = {COMPOUND_STRING("Shop"), COMPOUND_STRING("Decorations"), COMPOUND_STRING("Decorations")};
     u8 text[20];
 
     FuStripes(FU_ITEM_WIN, C_NAVY, C_STRIPE, 0, FU_HEADER_H, 30, FU_FOOTER_Y - 1 - FU_HEADER_H);
-    FuHeader(FU_ITEM_WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, sMartInfo.bpShop ? COMPOUND_STRING("BP shop") : sTitles[sMartInfo.martType]);
-    FuItem_Price(text, ShopFunds(), sMartInfo.bpShop);
+    FuHeader(FU_ITEM_WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, COMPOUND_STRING("Shop"));
+    FuItem_Price(text, ShopFunds());
     FuPrintRight(FU_ITEM_WIN, FONT_NORMAL, 234, 1, C_WHITE, C_SHADE, text);
     DrawCells();
 }
@@ -637,9 +589,8 @@ static void DrawBuyFooter(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u32 total = PriceOf(tItemId) * tItemCount;
-    s32 owned = sMartInfo.martType == MART_TYPE_NORMAL ? CountTotalItemQuantityInBag(tItemId) : -1;
 
-    FuItem_DrawQuantity(NameOf(tItemId), owned, tItemCount, total, ShopFunds() - total, sMartInfo.bpShop, COMPOUND_STRING("A Buy   B Back"));
+    FuItem_DrawQuantity(NameOf(tItemId), CountTotalItemQuantityInBag(tItemId), tItemCount, total, ShopFunds() - total, COMPOUND_STRING("A Buy   B Back"));
 }
 
 static void TryChooseItem(u8 taskId)
@@ -653,13 +604,13 @@ static void TryChooseItem(u8 taskId)
         return;
     price = PriceOf(item);
     sShopData->maxQuantity = 1;
-    if (sMartInfo.martType == MART_TYPE_NORMAL && !GetItemImportance(item))
+    if (!GetItemImportance(item))
         sShopData->maxQuantity = min(GetFreeSpaceForItemInBag(item), MAX_BAG_ITEM_CAPACITY);
     if (price != 0)
         sShopData->maxQuantity = min(sShopData->maxQuantity, ShopFunds() / price);
 
     if (ShopFunds() < price)
-        problem = sMartInfo.bpShop ? COMPOUND_STRING("You don't have\nenough BP.") : COMPOUND_STRING("You don't have\nenough money.");
+        problem = COMPOUND_STRING("You don't have\nenough money.");
     else if (sShopData->maxQuantity == 0)
         problem = COMPOUND_STRING("No more room for this.");
     if (problem != NULL)
@@ -740,7 +691,7 @@ static void BuyItem(u8 taskId)
     u8 text[60], *end;
 
     gTasks[taskId].func = Task_BuyMenu;
-    if (sMartInfo.martType == MART_TYPE_NORMAL ? !AddBagItem(tItemId, tItemCount) : !DecorationAdd(tItemId))
+    if (!AddBagItem(tItemId, tItemCount))
     {
         PlaySE(SE_FAILURE);
         DrawFooter();
@@ -750,23 +701,16 @@ static void BuyItem(u8 taskId)
     PlaySE(SE_SHOP);
     IncrementGameStat(GAME_STAT_SHOPPED);
     ShopRemoveFunds(total);
-    if (sMartInfo.martType == MART_TYPE_NORMAL)
+    GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
+    RecordItemPurchase(taskId);
+    premierBalls = AddPremierBalls(tItemId, tItemCount);
+    end = StringCopy(text, COMPOUND_STRING("Here you go!"));
+    if (IsOwned(tItemId))
     {
-        GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
-        RecordItemPurchase(taskId);
-        premierBalls = AddPremierBalls(tItemId, tItemCount);
-        end = StringCopy(text, COMPOUND_STRING("Here you go!"));
-        if (IsOwned(tItemId))
-        {
-            // de cursor staat straks op een ander item, dus de naam erbij
-            end = StringCopy(StringCopy(text, COMPOUND_STRING("You got\n")), NameOf(tItemId));
-            StringCopy(end, COMPOUND_STRING("!"));
-            RemoveOwnedItems();
-        }
-    }
-    else
-    {
-        end = StringCopy(text, COMPOUND_STRING("Thank you! I'll send\nit to your home PC."));
+        // de cursor staat straks op een ander item, dus de naam erbij
+        end = StringCopy(StringCopy(text, COMPOUND_STRING("You got\n")), NameOf(tItemId));
+        StringCopy(end, COMPOUND_STRING("!"));
+        RemoveOwnedItems();
     }
     if (premierBalls != 0)
     {
@@ -849,7 +793,6 @@ static void RecordItemPurchase(u8 taskId)
 
 void CreatePokemartMenu(const u16 *itemsForSale)
 {
-    sMartInfo.bpShop = FALSE;
     CreateShopMenu(MART_TYPE_NORMAL);
     SetShopItemsForSale(itemsForSale);
     ClearItemPurchases();
@@ -862,29 +805,3 @@ void CreatePokemartMenuWithPrices(const u16 *itemsForSale, const u16 *prices)
     sMartInfo.priceList = prices;
 }
 
-// Grounded: winkel met prijzen in Battle Points (src/bp_shop.c); alleen kopen
-void CreateBpMartMenu(const u16 *itemsForSale, const u16 *prices)
-{
-    sMartInfo.bpShop = TRUE;
-    CreateShopMenu(MART_TYPE_NORMAL);
-    SetShopItemsForSale(itemsForSale);
-    sMartInfo.priceList = prices;
-    ClearItemPurchases();
-    SetShopMenuCallback(ScriptContext_Enable);
-}
-
-void CreateDecorationShop1Menu(const u16 *itemsForSale)
-{
-    sMartInfo.bpShop = FALSE;
-    CreateShopMenu(MART_TYPE_DECOR);
-    SetShopItemsForSale(itemsForSale);
-    SetShopMenuCallback(ScriptContext_Enable);
-}
-
-void CreateDecorationShop2Menu(const u16 *itemsForSale)
-{
-    sMartInfo.bpShop = FALSE;
-    CreateShopMenu(MART_TYPE_DECOR2);
-    SetShopItemsForSale(itemsForSale);
-    SetShopMenuCallback(ScriptContext_Enable);
-}

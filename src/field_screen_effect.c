@@ -1,5 +1,4 @@
 #include "global.h"
-#include "cable_club.h"
 #include "event_data.h"
 #include "fieldmap.h"
 #include "field_camera.h"
@@ -16,7 +15,6 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "link.h"
-#include "link_rfu.h"
 #include "load_save.h"
 #include "main.h"
 #include "map_preview_screen.h"
@@ -38,13 +36,11 @@
 #include "constants/heal_locations.h"
 #include "constants/songs.h"
 #include "constants/rgb.h"
-#include "trainer_hill.h"
 #include "fldeff.h"
 #include "battle.h"
 
 static void Task_ExitNonAnimDoor(u8);
 static void Task_ExitNonDoor(u8);
-static void Task_DoContestHallWarp(u8);
 static void FillPalBufferWhite(void);
 static void Task_ExitDoor(u8);
 static bool32 WaitForWeatherFadeIn(void);
@@ -172,105 +168,6 @@ void FieldCB_ContinueScript(void)
     CreateTask(Task_WaitForFadeAndEnableScriptCtx, 10);
 }
 
-static void Task_ReturnToFieldCableLink(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case 0:
-        task->data[1] = CreateTask_ReestablishCableClubLink();
-        task->tState++;
-        break;
-    case 1:
-        if (gTasks[task->data[1]].isActive != TRUE)
-        {
-            WarpFadeInScreen();
-            task->tState++;
-        }
-        break;
-    case 2:
-        if (WaitForWeatherFadeIn() == TRUE)
-        {
-            UnlockPlayerFieldControls();
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
-void FieldCB_ReturnToFieldCableLink(void)
-{
-    LockPlayerFieldControls();
-    Overworld_PlaySpecialMapMusic();
-    FillPalBufferBlack();
-    CreateTask(Task_ReturnToFieldCableLink, 10);
-}
-
-static void Task_ReturnToFieldWirelessLink(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case 0:
-        SetLinkStandbyCallback();
-        task->tState++;
-        break;
-    case 1:
-        if (!IsLinkTaskFinished())
-        {
-            if (++task->data[1] > 1800)
-                RfuSetErrorParams(F_RFU_ERROR_6 | F_RFU_ERROR_7);
-        }
-        else
-        {
-            WarpFadeInScreen();
-            task->tState++;
-        }
-        break;
-    case 2:
-        if (WaitForWeatherFadeIn() == TRUE)
-        {
-            StartSendingKeysToLink();
-            UnlockPlayerFieldControls();
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
-void Task_ReturnToFieldRecordMixing(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case 0:
-        SetLinkStandbyCallback();
-        task->tState++;
-        break;
-    case 1:
-        if (IsLinkTaskFinished())
-            task->tState++;
-        break;
-    case 2:
-        StartSendingKeysToLink();
-        ResetAllMultiplayerState();
-        UnlockPlayerFieldControls();
-        DestroyTask(taskId);
-        break;
-    }
-}
-
-void FieldCB_ReturnToFieldWirelessLink(void)
-{
-    LockPlayerFieldControls();
-    Overworld_PlaySpecialMapMusic();
-    FillPalBufferBlack();
-    CreateTask(Task_ReturnToFieldWirelessLink, 10);
-}
-
 static void SetUpWarpExitTask(void)
 {
     s16 x, y;
@@ -311,8 +208,7 @@ void FieldCB_WarpExitFadeFromWhite(void)
 
 void FieldCB_WarpExitFadeFromBlack(void)
 {
-    if (!OnTrainerHillEReaderChallengeFloor()) // always false
-        Overworld_PlaySpecialMapMusic();
+    Overworld_PlaySpecialMapMusic();
     FadeInFromBlack();
     SetUpWarpExitTask();
     LockPlayerFieldControls();
@@ -614,73 +510,6 @@ void DoMossdeepGymWarp(void)
     gFieldCallback = FieldCB_MossdeepGymWarpExit;
 }
 
-static void Task_DoCableClubWarp(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case 0:
-        LockPlayerFieldControls();
-        task->tState++;
-        break;
-    case 1:
-        if (!PaletteFadeActive() && BGMusicStopped())
-            task->tState++;
-        break;
-    case 2:
-        WarpIntoMap();
-        SetMainCallback2(CB2_ReturnToFieldCableClub);
-        DestroyTask(taskId);
-        break;
-    }
-}
-
-void DoCableClubWarp(void)
-{
-    LockPlayerFieldControls();
-    TryFadeOutOldMapMusic();
-    WarpFadeOutScreen();
-    PlaySE(SE_EXIT);
-    CreateTask(Task_DoCableClubWarp, 10);
-}
-
-static void Task_ReturnToWorldFromLinkRoom(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        ClearLinkCallback_2();
-        FadeScreen(FADE_TO_BLACK, 0);
-        TryFadeOutOldMapMusic();
-        PlaySE(SE_EXIT);
-        tState++;
-        break;
-    case 1:
-        if (!PaletteFadeActive() && BGMusicStopped())
-        {
-            SetCloseLinkCallback();
-            tState++;
-        }
-        break;
-    case 2:
-        if (!gReceivedRemoteLinkPlayers)
-        {
-            WarpIntoMap();
-            SetMainCallback2(CB2_LoadMap);
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
-void ReturnFromLinkRoom(void)
-{
-    CreateTask(Task_ReturnToWorldFromLinkRoom, 10);
-}
-
 void Task_WarpAndLoadMap(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -730,7 +559,6 @@ void Task_DoDoorWarp(u8 taskId)
     s16 *y = &task->data[3];
     u8 playerObjId = gPlayerAvatar.objectEventId;
     u8 followerObjId = GetFollowerNPCObjectId();
-    struct ObjectEvent *followerObject = GetFollowerObject();
 
     switch (task->tState)
     {
@@ -744,12 +572,6 @@ void Task_DoDoorWarp(u8 taskId)
         FreezeObjectEvents();
         PlayerGetDestCoords(x, y);
         PlaySE(GetDoorSoundEffect(*x, *y - 1));
-        if (followerObject)
-        {
-            // Put follower into pokeball
-            ClearObjectEventMovement(followerObject, &gSprites[followerObject->spriteId]);
-            ObjectEventSetHeldMovement(followerObject, MOVEMENT_ACTION_ENTER_POKEBALL);
-        }
         task->tDoorTask = FieldAnimateDoorOpen(*x, *y - 1);
         EndORASDowsing();
         task->tState = DOORWARP_START_WALK_UP;
@@ -803,42 +625,6 @@ void Task_DoDoorWarp(u8 taskId)
     }
 }
 
-static void Task_DoContestHallWarp(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case 0:
-        FreezeObjectEvents();
-        LockPlayerFieldControls();
-        task->tState++;
-        break;
-    case 1:
-        if (!PaletteFadeActive() && BGMusicStopped())
-        {
-            task->tState++;
-        }
-        break;
-    case 2:
-        WarpIntoMap();
-        SetMainCallback2(CB2_ReturnToFieldContestHall);
-        DestroyTask(taskId);
-        break;
-    }
-}
-
-void DoContestHallWarp(void)
-{
-    LockPlayerFieldControls();
-    TryFadeOutOldMapMusic();
-    WarpFadeOutScreen();
-    PlayRainStoppingSoundEffect();
-    PlaySE(SE_EXIT);
-    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    CreateTask(Task_DoContestHallWarp, 10);
-}
-
 static void SetFlashScanlineEffectWindowBoundary(u16 *dest, u32 y, s32 left, s32 right)
 {
     if (y <= 160)
@@ -866,43 +652,6 @@ static void SetFlashScanlineEffectWindowBoundaries(u16 *dest, s32 centerX, s32 c
         SetFlashScanlineEffectWindowBoundary(dest, centerY + v3, centerX - r, centerX + r);
         SetFlashScanlineEffectWindowBoundary(dest, centerY - r, centerX - v3, centerX + v3);
         SetFlashScanlineEffectWindowBoundary(dest, centerY + r, centerX - v3, centerX + v3);
-        v2 -= (v3 * 2) - 1;
-        v3++;
-        if (v2 < 0)
-        {
-            v2 += 2 * (r - 1);
-            r--;
-        }
-    }
-}
-
-static void SetOrbFlashScanlineEffectWindowBoundary(u16 *dest, u32 y, s32 left, s32 right)
-{
-    if (y <= 160)
-    {
-        if (left < 0)
-            left = 0;
-        if (left > 240)
-            left = 240;
-        if (right < 0)
-            right = 0;
-        if (right > 240)
-            right = 240;
-        dest[y] = (left << 8) | right;
-    }
-}
-
-static void SetOrbFlashScanlineEffectWindowBoundaries(u16 *dest, s32 centerX, s32 centerY, s32 radius)
-{
-    s32 r = radius;
-    s32 v2 = radius;
-    s32 v3 = 0;
-    while (r >= v3)
-    {
-        SetOrbFlashScanlineEffectWindowBoundary(dest, centerY - v3, centerX - r, centerX + r);
-        SetOrbFlashScanlineEffectWindowBoundary(dest, centerY + v3, centerX - r, centerX + r);
-        SetOrbFlashScanlineEffectWindowBoundary(dest, centerY - r, centerX - v3, centerX + v3);
-        SetOrbFlashScanlineEffectWindowBoundary(dest, centerY + r, centerX - v3, centerX + v3);
         v2 -= (v3 * 2) - 1;
         v3++;
         if (v2 < 0)
@@ -954,40 +703,6 @@ static void UpdateFlashLevelEffect(u8 taskId)
     }
 }
 
-static void UpdateOrbFlashEffect(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        SetOrbFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer], tFlashCenterX, tFlashCenterY, tCurFlashRadius);
-        tState = 1;
-        break;
-    case 1:
-        SetOrbFlashScanlineEffectWindowBoundaries(gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer], tFlashCenterX, tFlashCenterY, tCurFlashRadius);
-        tState = 0;
-        tCurFlashRadius += tFlashRadiusDelta;
-        if (tCurFlashRadius > tDestFlashRadius)
-        {
-            if (tClearScanlineEffect == 1)
-            {
-                ScanlineEffect_Stop();
-                tState = 2;
-            }
-            else
-            {
-                DestroyTask(taskId);
-            }
-        }
-        break;
-    case 2:
-        ScanlineEffect_Clear();
-        DestroyTask(taskId);
-        break;
-    }
-}
-
 static void Task_WaitForFlashUpdate(u8 taskId)
 {
     if (!FuncIsActiveTask(UpdateFlashLevelEffect))
@@ -1006,25 +721,6 @@ static void StartWaitForFlashUpdate(void)
 static u8 StartUpdateFlashLevelEffect(s32 centerX, s32 centerY, s32 initialFlashRadius, s32 destFlashRadius, s32 clearScanlineEffect, u8 delta)
 {
     u8 taskId = CreateTask(UpdateFlashLevelEffect, 80);
-    s16 *data = gTasks[taskId].data;
-
-    tCurFlashRadius = initialFlashRadius;
-    tDestFlashRadius = destFlashRadius;
-    tFlashCenterX = centerX;
-    tFlashCenterY = centerY;
-    tClearScanlineEffect = clearScanlineEffect;
-
-    if (initialFlashRadius < destFlashRadius)
-        tFlashRadiusDelta = delta;
-    else
-        tFlashRadiusDelta = -delta;
-
-    return taskId;
-}
-
-static u8 StartUpdateOrbFlashEffect(s32 centerX, s32 centerY, s32 initialFlashRadius, s32 destFlashRadius, s32 clearScanlineEffect, u8 delta)
-{
-    u8 taskId = CreateTask(UpdateOrbFlashEffect, 80);
     s16 *data = gTasks[taskId].data;
 
     tCurFlashRadius = initialFlashRadius;
@@ -1144,193 +840,6 @@ void DoSpinExitWarp(void)
     gFieldCallback = FieldCB_DefaultWarpExit;
     CreateTask(Task_SpinExitWarp, 10);
 }
-
-static void LoadOrbEffectPalette(bool8 blueOrb)
-{
-    int i;
-    u16 color[1];
-
-    if (!blueOrb)
-        color[0] = RGB_RED;
-    else
-        color[0] = RGB_BLUE;
-
-    for (i = 0; i < 16; i++)
-        LoadPalette(color, BG_PLTT_ID(15) + i, PLTT_SIZEOF(1));
-}
-
-static bool8 UpdateOrbEffectBlend(u16 shakeDir)
-{
-    u8 lo = REG_BLDALPHA & 0xFF;
-    u8 hi = REG_BLDALPHA >> 8;
-
-    if (shakeDir != 0)
-    {
-        if (lo)
-            lo--;
-    }
-    else
-    {
-        if (hi < 16)
-            hi++;
-    }
-
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(lo, hi));
-
-    if (lo == 0 && hi == 16)
-        return TRUE;
-    else
-        return FALSE;
-}
-
-#define tBlueOrb     data[1]
-#define tCenterX     data[2]
-#define tCenterY     data[3]
-#define tShakeDelay  data[4]
-#define tShakeDir    data[5]
-#define tDispCnt     data[6]
-#define tBldCnt      data[7]
-#define tBldAlpha    data[8]
-#define tWinIn       data[9]
-#define tWinOut      data[10]
-
-static void Task_OrbEffect(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        tDispCnt = REG_DISPCNT;
-        tBldCnt = REG_BLDCNT;
-        tBldAlpha = REG_BLDALPHA;
-        tWinIn = REG_WININ;
-        tWinOut = REG_WINOUT;
-        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
-        SetGpuRegBits(REG_OFFSET_BLDCNT, gOrbEffectBackgroundLayerFlags[0]);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(12, 7));
-        UpdateShadowColor(RGB(9, 8, 8));
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ);
-        SetBgTilemapPalette(0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT, 0xF);
-        ScheduleBgCopyTilemapToVram(0);
-        SetOrbFlashScanlineEffectWindowBoundaries(&gScanlineEffectRegBuffers[0][0], tCenterX, tCenterY, 1);
-        CpuFastSet(&gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 480);
-        ScanlineEffect_SetParams(sFlashEffectParams);
-        tState = 1;
-        break;
-    case 1:
-        BgDmaFill(0, PIXEL_FILL(1), 0, 1);
-        LoadOrbEffectPalette(tBlueOrb);
-        StartUpdateOrbFlashEffect(tCenterX, tCenterY, 1, 160, 1, 2);
-        tState = 2;
-        break;
-    case 2:
-        if (!FuncIsActiveTask(UpdateOrbFlashEffect))
-        {
-            ScriptContext_Enable();
-            tState = 3;
-        }
-        break;
-    case 3:
-        InstallCameraPanAheadCallback();
-        SetCameraPanningCallback(NULL);
-        tShakeDir = 0;
-        tShakeDelay = 4;
-        tState = 4;
-        break;
-    case 4:
-        // If the caller script is delayed after starting the orb effect, a `waitstate` might be reached *after*
-        // we enable the ScriptContext in case 2; enabling it here as well avoids softlocks in this scenario
-        ScriptContext_Enable();
-        if (--tShakeDelay == 0)
-        {
-            s32 panning;
-            tShakeDelay = 4;
-            tShakeDir ^= 1;
-            if (tShakeDir)
-                panning = 4;
-            else
-                panning = -4;
-            SetCameraPanning(0, panning);
-        }
-        break;
-    case 6:
-        InstallCameraPanAheadCallback();
-        tShakeDelay = 8;
-        tState = 7;
-        break;
-    case 7:
-        if (--tShakeDelay == 0)
-        {
-            tShakeDelay = 8;
-            tShakeDir ^= 1;
-            if (UpdateOrbEffectBlend(tShakeDir) == TRUE)
-            {
-                tState = 5;
-                BgDmaFill(0, PIXEL_FILL(0), 0, 1);
-            }
-        }
-        break;
-    case 5:
-        SetGpuReg(REG_OFFSET_WIN0H, 255);
-        SetGpuReg(REG_OFFSET_DISPCNT, tDispCnt);
-        SetGpuReg(REG_OFFSET_BLDCNT, tBldCnt);
-        SetGpuReg(REG_OFFSET_BLDALPHA, tBldAlpha);
-        UpdateShadowColor(RGB_BLACK);
-        SetGpuReg(REG_OFFSET_WININ, tWinIn);
-        SetGpuReg(REG_OFFSET_WINOUT, tWinOut);
-        ScriptContext_Enable();
-        DestroyTask(taskId);
-        break;
-    }
-}
-
-void DoOrbEffect(void)
-{
-    u8 taskId = CreateTask(Task_OrbEffect, 80);
-    s16 *data = gTasks[taskId].data;
-
-    if (gSpecialVar_Result == 0)
-    {
-        tBlueOrb = FALSE;
-        tCenterX = 104;
-    }
-    else if (gSpecialVar_Result == 1)
-    {
-        tBlueOrb = TRUE;
-        tCenterX = 136;
-    }
-    else if (gSpecialVar_Result == 2)
-    {
-        tBlueOrb = FALSE;
-        tCenterX = 120;
-    }
-    else
-    {
-        tBlueOrb = TRUE;
-        tCenterX = 120;
-    }
-
-    tCenterY = 80;
-}
-
-void FadeOutOrbEffect(void)
-{
-    u8 taskId = FindTaskIdByFunc(Task_OrbEffect);
-    gTasks[taskId].tState = 6;
-}
-
-#undef tBlueOrb
-#undef tCenterX
-#undef tCenterY
-#undef tShakeDelay
-#undef tShakeDir
-#undef tDispCnt
-#undef tBldCnt
-#undef tBldAlpha
-#undef tWinIn
-#undef tWinOut
 
 void Script_FadeOutMapMusic(void)
 {
@@ -1641,7 +1150,6 @@ static void Task_StairWarp(u8 taskId)
         LockPlayerFieldControls();
         FreezeObjectEvents();
         CameraObjectFreeze();
-        HideFollowerForFieldEffect();
         tState++;
         break;
     case 1:

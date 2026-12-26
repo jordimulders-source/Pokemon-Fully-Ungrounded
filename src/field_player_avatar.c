@@ -18,7 +18,6 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "random.h"
-#include "rotating_gate.h"
 #include "rtc.h"
 #include "script.h"
 #include "sound.h"
@@ -38,7 +37,7 @@
 #include "constants/songs.h"
 #include "constants/trainer_types.h"
 
-#define NUM_FORCED_MOVEMENTS 22
+#define NUM_FORCED_MOVEMENTS 20
 #define NUM_ACRO_BIKE_COLLISIONS 5
 
 enum SpinDirection
@@ -89,8 +88,6 @@ static bool8 ForcedMovement_SlideSouth(void);
 static bool8 ForcedMovement_SlideNorth(void);
 static bool8 ForcedMovement_SlideWest(void);
 static bool8 ForcedMovement_SlideEast(void);
-static bool8 ForcedMovement_MatJump(void);
-static bool8 ForcedMovement_MatSpin(void);
 static bool8 ForcedMovement_MuddySlope(void);
 static bool8 ForcedMovement_SpinRight(void);
 static bool8 ForcedMovement_SpinLeft(void);
@@ -143,17 +140,6 @@ static bool8 PushBoulder_Start(struct Task *, struct ObjectEvent *, struct Objec
 static bool8 PushBoulder_Move(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
 static bool8 PushBoulder_End(struct Task *, struct ObjectEvent *, struct ObjectEvent *);
 
-static void DoPlayerMatJump(void);
-static void DoPlayerAvatarSecretBaseMatJump(u8);
-static u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *, struct ObjectEvent *);
-
-static void DoPlayerMatSpin(void);
-static void PlayerAvatar_DoSecretBaseMatSpin(u8);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *, struct ObjectEvent *);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *, struct ObjectEvent *);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *, struct ObjectEvent *);
-static bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *, struct ObjectEvent *);
-
 static void CreateStopSurfingTask(enum Direction);
 static void Task_StopSurfingInit(u8);
 static void Task_WaitStopSurfing(u8);
@@ -177,8 +163,6 @@ static bool8 (*const sForcedMovementTestFuncs[NUM_FORCED_MOVEMENTS])(u8) =
     MetatileBehavior_IsSlideWest,
     MetatileBehavior_IsSlideEast,
     MetatileBehavior_IsWaterfall,
-    MetatileBehavior_IsSecretBaseJumpMat,
-    MetatileBehavior_IsSecretBaseSpinMat,
     MetatileBehavior_IsMuddySlope,
     MetatileBehavior_IsSpinRight,
     MetatileBehavior_IsSpinLeft,
@@ -205,8 +189,6 @@ static bool8 (*const sForcedMovementFuncs[NUM_FORCED_MOVEMENTS + 1])(void) =
     ForcedMovement_SlideWest,
     ForcedMovement_SlideEast,
     ForcedMovement_PushedSouthByCurrent,
-    ForcedMovement_MatJump,
-    ForcedMovement_MatSpin,
     ForcedMovement_MuddySlope,
     ForcedMovement_SpinRight,
     ForcedMovement_SpinLeft,
@@ -333,19 +315,6 @@ static bool8 (*const sPushBoulderFuncs[])(struct Task *, struct ObjectEvent *, s
     PushBoulder_Start,
     PushBoulder_Move,
     PushBoulder_End,
-};
-
-static bool8 (*const sPlayerAvatarSecretBaseMatJump[])(struct Task *, struct ObjectEvent *) =
-{
-    PlayerAvatar_DoSecretBaseMatJump,
-};
-
-static bool8 (*const sPlayerAvatarSecretBaseMatSpin[])(struct Task *, struct ObjectEvent *) =
-{
-    PlayerAvatar_SecretBaseMatSpinStep0,
-    PlayerAvatar_SecretBaseMatSpinStep1,
-    PlayerAvatar_SecretBaseMatSpinStep2,
-    PlayerAvatar_SecretBaseMatSpinStep3,
 };
 
 void MovementType_Player(struct Sprite *sprite)
@@ -653,18 +622,6 @@ static bool8 ForcedMovement_SlideWest(void)
 static bool8 ForcedMovement_SlideEast(void)
 {
     return ForcedMovement_Slide(DIR_EAST, PlayerWalkFast);
-}
-
-static bool8 ForcedMovement_MatJump(void)
-{
-    DoPlayerMatJump();
-    return TRUE;
-}
-
-static bool8 ForcedMovement_MatSpin(void)
-{
-    DoPlayerMatSpin();
-    return TRUE;
 }
 
 static bool8 ForcedMovement_MuddySlope(void)
@@ -980,11 +937,7 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
         return COLLISION_PUSHED_BOULDER;
 
     if (collision == COLLISION_NONE)
-    {
-        if (CheckForRotatingGatePuzzleCollision(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
-    }
 
     return collision;
 }
@@ -994,11 +947,7 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *obj
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
     if (collision == COLLISION_NONE)
-    {
-        if (CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
-    }
     return collision;
 }
 
@@ -1828,111 +1777,6 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
 #undef tBoulderObjId
 #undef tDirection
 
-/* Some field effect */
-
-static void DoPlayerMatJump(void)
-{
-    DoPlayerAvatarSecretBaseMatJump(CreateTask(DoPlayerAvatarSecretBaseMatJump, 0xFF));
-}
-
-static void DoPlayerAvatarSecretBaseMatJump(u8 taskId)
-{
-    while (sPlayerAvatarSecretBaseMatJump[gTasks[taskId].data[0]](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]))
-        ;
-}
-
-// because data[0] is used to call this, it can be inferred that there may have been multiple mat jump functions at one point, so the name for these groups of functions is appropriate in assuming the sole use of mat jump.
-static u8 PlayerAvatar_DoSecretBaseMatJump(struct Task *task, struct ObjectEvent *objectEvent)
-{
-    gPlayerAvatar.preventStep = TRUE;
-    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
-    {
-        PlaySE(SE_LEDGE);
-        ObjectEventSetHeldMovement(objectEvent, GetJumpInPlaceMovementAction(objectEvent->facingDirection));
-        task->data[1]++;
-        if (task->data[1] > 1)
-        {
-            gPlayerAvatar.preventStep = FALSE;
-            gPlayerAvatar.transitionFlags |= PLAYER_AVATAR_FLAG_CONTROLLABLE;
-            DestroyTask(FindTaskIdByFunc(DoPlayerAvatarSecretBaseMatJump));
-        }
-    }
-    return FALSE;
-}
-
-/* Some field effect */
-
-static void DoPlayerMatSpin(void)
-{
-    u8 taskId = CreateTask(PlayerAvatar_DoSecretBaseMatSpin, 0xFF);
-
-    PlayerAvatar_DoSecretBaseMatSpin(taskId);
-}
-
-static void PlayerAvatar_DoSecretBaseMatSpin(u8 taskId)
-{
-    while (sPlayerAvatarSecretBaseMatSpin[gTasks[taskId].data[0]](&gTasks[taskId], &gObjectEvents[gPlayerAvatar.objectEventId]))
-        ;
-}
-
-static bool8 PlayerAvatar_SecretBaseMatSpinStep0(struct Task *task, struct ObjectEvent *objectEvent)
-{
-    task->data[0]++;
-    task->data[1] = objectEvent->movementDirection;
-    gPlayerAvatar.preventStep = TRUE;
-    LockPlayerFieldControls();
-    PlaySE(SE_WARP_IN);
-    return TRUE;
-}
-
-static bool8 PlayerAvatar_SecretBaseMatSpinStep1(struct Task *task, struct ObjectEvent *objectEvent)
-{
-    enum Direction directions[] = {DIR_WEST, DIR_EAST, DIR_NORTH, DIR_SOUTH};
-
-    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
-    {
-        enum Direction direction;
-
-        ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(direction = directions[objectEvent->movementDirection - 1]));
-        if (direction == (u8)task->data[1])
-            task->data[2]++;
-        task->data[0]++;
-        if (task->data[2] > 3 && direction == GetOppositeDirection(task->data[1]))
-            task->data[0]++;
-    }
-    return FALSE;
-}
-
-static bool8 PlayerAvatar_SecretBaseMatSpinStep2(struct Task *task, struct ObjectEvent *objectEvent)
-{
-    const u8 actions[] = {
-        MOVEMENT_ACTION_DELAY_1,
-        MOVEMENT_ACTION_DELAY_1,
-        MOVEMENT_ACTION_DELAY_2,
-        MOVEMENT_ACTION_DELAY_4,
-        MOVEMENT_ACTION_DELAY_8,
-    };
-
-    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
-    {
-        ObjectEventSetHeldMovement(objectEvent, actions[task->data[2]]);
-        task->data[0] = 1;
-    }
-    return FALSE;
-}
-
-static bool8 PlayerAvatar_SecretBaseMatSpinStep3(struct Task *task, struct ObjectEvent *objectEvent)
-{
-    if (ObjectEventClearHeldMovementIfFinished(objectEvent))
-    {
-        ObjectEventSetHeldMovement(objectEvent, GetWalkSlowMovementAction(GetOppositeDirection(task->data[1])));
-        UnlockPlayerFieldControls();
-        gPlayerAvatar.preventStep = FALSE;
-        DestroyTask(FindTaskIdByFunc(PlayerAvatar_DoSecretBaseMatSpin));
-    }
-    return FALSE;
-}
-
 void SeafoamIslandsB4F_CurrentDumpsPlayerOnLand(void)
 {
     CreateStopSurfingTask(DIR_NORTH);
@@ -2188,9 +2032,6 @@ bool8 ObjectMovingOnRockStairs(struct ObjectEvent *objectEvent, enum Direction d
     #if SLOW_MOVEMENT_ON_STAIRS == TRUE
         s16 x = objectEvent->currentCoords.x;
         s16 y = objectEvent->currentCoords.y;
-
-        if (IsFollowerVisible() && GetFollowerObject() != NULL && (objectEvent->isPlayer || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER))
-            return FALSE;
 
         switch (direction)
         {

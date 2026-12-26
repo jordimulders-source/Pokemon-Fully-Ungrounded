@@ -16,7 +16,6 @@
 #include "main_menu.h"
 #include "menu.h"
 #include "list_menu.h"
-#include "mystery_event_menu.h"
 #include "naming_screen.h"
 #include "oak_speech.h"
 #include "option_menu.h"
@@ -39,7 +38,6 @@
 #include "text_window.h"
 #include "title_screen.h"
 #include "window.h"
-#include "mystery_gift_menu.h"
 #include "battle_sim.h"
 
 /*
@@ -62,8 +60,6 @@
  * - If there was an error loading the save file, advance to
  * Task_WaitForSaveFileErrorWindow.
  * - If there were no errors, advance to Task_MainMenuCheckBattery.
- * - Note that the check to enable Mystery Events would normally happen
- * here, but this version of Emerald has them disabled.
  *
  * Task_WaitForSaveFileErrorWindow
  * - Wait for the text to finish printing and then for the A button
@@ -78,9 +74,7 @@
  * to be pressed.
  *
  * Task_DisplayMainWindow
- * - Display the buttons to the user. If the menu is in HAS_MYSTERY_EVENTS
- * mode, there are too many buttons for one screen and a scrollbar is added,
- * and the scrollbar task is spawned (Task_ScrollIndicatorArrowPairOnMainMenu).
+ * - Display the buttons to the user.
  *
  * Task_HighlightSelectedMainMenuItem
  * - Update the UI to match the currently selected item.
@@ -88,26 +82,16 @@
  * Task_HandleMainMenuInput
  * - If A is pressed, advance to Task_HandleMainMenuAPressed.
  * - If B is pressed, return to the title screen via CB2_InitTitleScreen.
- * - If Up or Down is pressed, handle scrolling if there is a scroll bar, change
- * the selection, then go back to Task_HighlightSelectedMainMenuItem.
+ * - If Up or Down is pressed, change the selection, then go back to
+ * Task_HighlightSelectedMainMenuItem.
  *
  * Task_HandleMainMenuAPressed
  * - If the user selected New Game, advance to Task_NewGameBirchSpeech_Init.
  * - If the user selected Continue, advance to CB2_ContinueSavedGame.
  * - If the user selected the Options menu, advance to CB2_InitOptionMenu.
- * - If the user selected Mystery Gift, advance to CB2_InitMysteryGift. However,
- * if the wireless adapter was removed, instead advance to
- * Task_DisplayMainMenuInvalidActionError.
- * - Code to start a Mystery Event is present here, but is unreachable in this
- * version.
  *
  * Task_HandleMainMenuBPressed
  * - Clean up the main menu and go back to CB2_InitTitleScreen.
- *
- * Task_DisplayMainMenuInvalidActionError
- * - Print one of three different error messages, wait for the text to stop
- * printing, and then wait for A or B to be pressed.
- * - Then advance to Task_HandleMainMenuBPressed.
  *
  * Task_NewGameBirchSpeech_Init
  * - Load the sprites for the intro speech, start playing music
@@ -371,8 +355,6 @@ enum
 {
     HAS_NO_SAVED_GAME,  //NEW GAME, OPTION
     HAS_SAVED_GAME,     //CONTINUE, NEW GAME, OPTION
-    HAS_MYSTERY_GIFT,   //CONTINUE, NEW GAME, MYSTERY GIFT, OPTION
-    HAS_MYSTERY_EVENTS, //CONTINUE, NEW GAME, MYSTERY GIFT, MYSTERY EVENTS, OPTION
 };
 
 enum
@@ -380,10 +362,6 @@ enum
     ACTION_NEW_GAME,
     ACTION_CONTINUE,
     ACTION_OPTION,
-    ACTION_MYSTERY_GIFT,
-    ACTION_MYSTERY_EVENTS,
-    ACTION_EREADER,
-    ACTION_INVALID
 };
 
 #define MAIN_MENU_BORDER_TILE   0x1D5

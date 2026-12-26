@@ -63,7 +63,7 @@ Rivierroute_Text_SantiagoPost:
 
 Rivierroute_Text_Sign1:
 	.string "Corriente Walk\n"
-	.string "North: Smeltkroes$"
+	.string "North: Switi Moksi City$"
 
 Rivierroute_Text_Sign2:
 	.string "Corriente Walk\n"

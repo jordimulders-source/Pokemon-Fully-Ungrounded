@@ -1,0 +1,5 @@
+Keep this picture exactly as it is: the same head, the same eyes in the same places, the same colors, the same pixel size and the same background. Change ONLY the nose.
+
+The nose must not end in a ball. Remove the round ball at the tip and the line above it. Draw one single long, thin, pointed nose, like a thin cone, in the same color as now. It points toward the viewer and a little bit downward. It starts at the same place as now, where it is about 8 pixels wide, and gets evenly narrower until it ends in a small tip of about 2 pixels wide. In the picture it is about 14 pixels long, exactly on the vertical middle line. The left side is lighter, the right side is darker, and there is a thin highlight along the left side. Keep a small shadow on the face just below the tip, not touching it, so you see that the nose sticks out.
+
+AVOID: a ball, a bulb, a drop shape, a nose that gets wider toward the tip, a nose made of two parts, a clown nose, a nose pointing to the side, any change to the head or the eyes.

@@ -58,6 +58,10 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 - **Brainstorm:** evoluties voor Shuckle, Ninjask, Sableye, Mawile, Manectric, Absol, Glalie; regionale Tropius; nog een Mr. Mime-vorm.
 - Geschrapt (Jordi, 23 nov): vicuña → guanaco, carnavalspauw; Fire/Water-Pokémon is gedaan (onderwater-Oddish-lijn). Geschrapt (Jordi, 20 nov): regionale vogel die eindigt als condor, Lanturn-evolutie, brandweerhond-Growlithe, opossum (verwerkt in Abra).
 
+## Wereld minder lineair (Jordi, 26 dec)
+- Wacht op Jordi: oordeel over Kruinwoud, regiokaart v6 en de plekken in `docs/concept/WERELDPLAN.md`.
+- Daarvóór mag al: ongebruikte trainernummers opruimen (1120 gedefinieerd, ±114 in gebruik), zodat nieuwe kaarten trainers kunnen krijgen.
+
 ## Sprites opknappen (Jordi, 24 nov)
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
 

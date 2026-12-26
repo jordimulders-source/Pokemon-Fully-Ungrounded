@@ -1437,10 +1437,11 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_135",
-      "x": 1,
-      "y": 3,
-      "width": 2,
+      "id": "MAPSEC_KRUINWOUD",
+      "name": "Kruinwoud",
+      "x": 23,
+      "y": 9,
+      "width": 1,
       "height": 1
     },
     {

@@ -1,5 +1,11 @@
 # Battle! Klunp (leider van Bleb Florp)
 
+## Samenvatting (26 dec, af en goedgekeurd)
+Eigen nummer van Klunp, bedoeld voor het derde gevecht; de eerste twee keer krijgt hij dat van de grunts. Intro gelijk aan de grunts, 172 BPM, 4/4, in B, 2:22 tot de lus.
+**Idee:** een gitaarfiguurtje van zeven noten draait over een gewone 4/4, zodat gitaar en drums pas na zeven maten weer samen beginnen. Dat is de hypnose.
+**Opbouw (Jordi):** hypnose groeit tot de drums losgaan, stil, een funky bas groeit tot alles weer losgaat, en het figuurtje komt noot voor noot terug tot alles weer hypnose is.
+**Geleerd:** zie `docs/lessen/MUZIEK_KERN.md`. Alles hieronder is het logboek.
+
 Enige bron voor dit nummer. Gestart 26 dec. Lessen uit het gesprek over het grunt-nummer (24-26 dec, helemaal nagelezen); volledige oordelen in `../../MUZIEK.md`, over de band in `../ANGINE_STUDIE.md`.
 
 ## Vast (Jordi, letterlijk)
@@ -142,11 +148,15 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 Waarom het past: bas en figuurtje delen hun toonladder, de bas is een zin van zeven maten (dan komen ze samen uit) en de gitaren van het funkstuk blijven boven de hoogte van het figuurtje.
 
 **Jordi over v3 (26 dec, letterlijk):** "net voor 42 sec lijkt de gitaar net een toon of 2 max te vroeg afgekapt, kan dat? Zit een lichte stilte." / "De funky bas heeft weer het doom probleem, dat de noten te kort zijn. de prikkende gitaar vanaf 1:12 speelt ook net te kort noten voor mijn gevoel en de climax voelt net wat minder als een climax omdat er te weinig gitaar is en de bas niet meer hoorbaar is, zijn beide climaxen precies hetzelfde?" / "verder is het helemaal goed, de ideeën kloppen, de ritmes ook".
-- **v4, wacht op Jordi** (`../previews/fu_vs_klunp_v4.mp3`). Opbouw, tonen en ritmes van v3, alleen:
+- **v4, GOEDGEKEURD (26 dec: "ja hij is vet hoor"); niet meer wijzigen** (`../previews/fu_vs_klunp_v4.mp3`). Opbouw, tonen en ritmes van v3, alleen:
   - 0:41: bas, kick en bekken spelen door in de laatste korte maat; daar viel alles behalve de gitaren weg.
   - Funky bas: elke toon klinkt door tot de volgende, gedempte tikken eruit. Prikkende gitaar: twee tot drie keer zo lang.
   - Climaxen waren in v3 noot voor noot gelijk (alleen toms en bekkens erbij). Nu climax 1 (0:42): gitaar speelt de bas een octaaf hoger mee. Climax 2 (2:01): ook het figuurtje een octaaf hoger, doorklinkend, met toms. Bas in allebei harder.
   - Grens: een zesde gitaar erbij past niet op de GBA (dan vallen bekkens weg).
+
+**In de ROM (26 dec):** song 660 `MUS_FU_VS_KLUNP` (`fu_klunp.py heel`), in de jukebox als "Battle! KLUNP". `TRAINER_KLUNP` speelt hem alleen als `FLAG_KLUNP_EIGEN_THEMA` aanstaat; anders het nummer van de grunts. Script van het derde gevecht: `setflag` vlak voor `trainerbattle`. Op de testkaart staat een extra Klunp die dat doet (`warp MAP_TEST_MAP, 29, 18`, Jordi: "gewoon een extra klunp neerzetten"). Bestand `../previews/fu_vs_klunp_af.mp3`.
+
+**Wat werkte (dezelfde dag van eerste proef tot af):** eerst losse, korte clips tegenover elkaar; Jordi koos op gevoel een basis en beschreef daarna zelf de opbouw in één zin; eerst onder een echt gevecht geluisterd en daarna pas het hele nummer; de lessen van de grunts (samples, drumtrappen, "doom") lagen er al.
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

@@ -9552,5 +9552,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2159] - Battle! Klunp v4
 - Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.
 
-### [v.0.0.2160] - Battle! Huacasa ronde 1: drie ondergronden
+### [v.0.0.2160] - Battle! Klunp in de game
+- Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
+- Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
+
+### [v.0.0.2161] - Muziekdocumentatie samengevat
+- Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.
+
+### [v.0.0.2162] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
+- **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
+- Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.
+- **`WERELDPLAN.md`** (voorstel): van 13 naar 27 lussen, van 12 naar 6 doodlopende plekken, jungle van 4 naar 12 plekken, Cactuswoestijn vervalt; per plek de vondst en de beloning. Schets `regiokaart6_namen.png`.
+- **`RUIMTEBEGROTING.md`**: 11,56 MB vrij, waarvan 4 MB vast voor muziek; rekening gehouden met 40 tot 60 nieuwe Pokémon. Correctie: een grote kaart kost ±53 KB, niet 5–15. Meten: `tools/grounded/ruimte.py`.
+
+### [v.0.0.2163] - Battle! Huacasa ronde 1: drie ondergronden
 - Op verzoek van Jordi ("laten we een theme voor huacasa maken"): drie korte proeven van alleen de motor, met aan het eind de negen noten van Mamallpa er langzaam overheen (`docs/concept/muziek/huacasa/`, `tools/grounded/fu_huacasa.py`). Nog geen melodie en niet in de ROM. Wacht op Jordi.

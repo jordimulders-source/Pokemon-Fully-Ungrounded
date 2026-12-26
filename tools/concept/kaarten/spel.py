@@ -119,7 +119,20 @@ def bereik(k):
             if 1 in(a,b) or a and b and a!=b or (a==0)!=(b==0) and q[1]==y: continue
             zien.add(q); st.append(q)
     return zien
+def levend(naam,uit):
+    """paletwissels van kruinwoud.LEVEND: zoekt de kleuren terug en schrijft per stap de nieuwe kleur (sielo_wereld.py maakt er code van)"""
+    from kruinwoud import LEVEND,UIT7
+    if naam not in UIT7: return                                  # alleen kaarten die ermee getekend zijn
+    P_=[[tuple(map(int,c.split(','))) for c in l.split()] for l in open(f'{uit}/{naam}/paletten.pal')]; TRAAG=dict(val=1,glins=4,vlieg=8); L=[]; mis=[]
+    for n,F in LEVEND.items():
+        F=[tuple(v&0xF8 for v in c) for c in F]
+        for f,c in enumerate(F):
+            w=[(p,i) for p,q in enumerate(P_) for i,z in enumerate(q) if i and z==c]; w or mis.append((n,f))
+            for p,i in w: L.append((p,i,[F[(f-s//TRAAG[n])%len(F)] for s in range(16)]))
+    if not L: return
+    print('  levende kleuren',len(L),'ontbreekt',mis or 'niets'); json.dump(L,open(f'{uit}/{naam}/levend.json','w'),default=int)
 def groep(naam,leden,uit,defs,ks=None):
+    import kruinwoud; gba.LEEFKLEUR.clear(); naam in kruinwoud.UIT7 and gba.LEEFKLEUR.update(kruinwoud.leefkleuren()); gba.PROEF=kruinwoud.PROEF.get(naam,0); gba.ZACHT.clear(); naam in kruinwoud.PROEF and kruinwoud.zacht(gba)
     ks=ks or [maak(n,defs[n]) for n in leden]; W=max(k.W for k in ks); H=sum(k.H for k in ks); g=np.zeros((H*P,W*P,4),np.uint8); b=g.copy(); ov=np.zeros((H,W),bool); ge=np.zeros((H,W),int); y=0
     for k in ks:
         g[y*P:(y+k.H)*P,:k.pw]=k.g.a; b[y*P:(y+k.H)*P,:k.pw]=k.b.a; ov[y:y+k.H,:k.W]=k.over; ge[y:y+k.H,:k.W]=k.geb[0]; k.y0=y
@@ -132,9 +145,9 @@ def groep(naam,leden,uit,defs,ks=None):
         rc=getattr(k,'randc',None)
         if rc: ry=int(np.clip(rc[1]-k.a0,0,k.H-2))//2*2; rx=rc[0]//2*2; rand=[int(m[ry+i//2,rx+i%2])&1023 for i in range(4)]
         (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k) if not hasattr(k,'nr7') else {(x,y) for x in range(k.W) for y in range(k.H)}; L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
-        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,gebouwen=k.gebouwen,**(dict(richt=k.richt,naar=k.naar,bordnaar=k.bordnaar) if hasattr(k,'nr7') else {})); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
+        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,gebouwen=k.gebouwen,**(dict(richt=k.richt,naar=k.naar,bordnaar=k.bordnaar,ook=k.ook) if hasattr(k,'nr7') else {})); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
         im=Image.fromarray(beeld[k.y0*P:(k.y0+k.H)*P,:k.pw]); im.save(f'{uit}/{n}.png')
-    json.dump(info,open(f'{uit}/{naam}.json','w'),default=int); return r
+    levend(naam,uit); json.dump(info,open(f'{uit}/{naam}.json','w'),default=int); return r
 if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
     import nieuw7; al=set()

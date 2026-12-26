@@ -1,5 +1,7 @@
 ## Gemeenschappelijke werkafspraken (muziekagent, Project Grounded)
 
+**Lees eerst `docs/lessen/MUZIEK_KERN.md`.**
+
 Project Grounded is een Pokémon Emerald-romhack (pokeemerald-expansion). Eigenaar Jordi spreekt Nederlands: schrijf je eindrapport in het Nederlands.
 
 **Start:** `git fetch origin claude/youthful-bohr-mvgsdk 2>/dev/null; git reset --hard claude/youthful-bohr-mvgsdk` in je worktree (worktrees starten soms op een oude commit). Raak CHANGELOG.md, CLAUDE.md, TODO.md en data/scripts/debug.inc NIET aan (debug.inc nooit committen). Tijdelijke bestanden alleen in je eigen submap van `<scratchpad>/<jouw-naam>/` (de scratchpad wordt gedeeld met andere agents die tegelijk werken). Commit in je worktree-branch; niet pushen. Er draaien andere agents tegelijk op 4 cores: gebruik `make -j2`. Schijfruimte is krap: ruim grote tijdelijke wav/gba-bestanden in je submap op als je klaar bent.

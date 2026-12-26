@@ -9,16 +9,16 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MT = os.path.abspath('tools/grounded/maptools'); sys.path.insert(0, MT)
 werk, naam, sec = os.path.abspath(sys.argv[1]), sys.argv[2], float(sys.argv[3])
 os.makedirs(werk, exist_ok=True)
-SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; givemon SPECIES_SINGULORD, 50, move1=MOVE_EVENT_HORIZON, move2=MOVE_DRAGON_PULSE, move3=MOVE_DARK_PULSE, move4=MOVE_COSMIC_POWER; '
+SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; givemon SPECIES_SINGULORD, 50, move1=MOVE_COSMIC_POWER, move2=MOVE_DARK_PULSE, move3=MOVE_DRAGON_PULSE, move4=MOVE_EVENT_HORIZON; '
           'trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat')
 TEAM = """BEHEEYEM
-Level: 52
+Level: 62
 Ability: Dimensional Warp
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Abduction
 - Psybeam
-- Power Gem
 - Signal Beam
+- Hypnosis
 
 """
 if len(sys.argv) < 5:

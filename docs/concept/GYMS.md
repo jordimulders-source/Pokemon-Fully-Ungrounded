@@ -34,6 +34,7 @@ Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Techniek:** laag tot middel. Een vast loopscript per figuur; één grafisch ijsblok over een gewone sprite.
 
 ## 3. Fire: De Lont
+Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** je pakt een zak kruit en waar je loopt, blijft een spoor liggen. Terug bij het vuur steek je het aan en rent de vlam jouw route na. Hij steekt vuurkorven aan en brandt touwen door, waardoor bruggen zakken.
 - **De denkstap:** jij tekent de oplossing. Kruist je spoor zichzelf, dan neemt de vlam de kortste weg en slaat hij een stuk over.
 - **Trainers:** ze doen een dutje naast de route. Komt de vlam langs, dan zijn ze wakker en boos. Je kiest dus zelf wie je bevecht; er is altijd een route langs iedereen voor wie EXP wil.
@@ -56,6 +57,7 @@ Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Techniek:** middel. Eén object met drie maten en een lijst van hooguit twee ingeslikte dingen.
 
 ## 6. Bug: De Stoet
+Speelbaar in de ROM (26 dec), de gevechten volgen later: `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** het is carnaval. Elke trainer die je verslaat, sluit met de handen op de schouders bij je aan, tot je samen een lange rups bent. De stoet loopt precies jouw pad na.
 - **Waarom het een puzzel is:** het werkt als Snake. Te kort en je haalt niet alle schakelaars tegelijk, te lang en je sluit jezelf in.
 - **De denkstap:** de lengte is je gereedschap. Vier schakelaars tegelijk indrukken kan alleen met vier man op de goede plek. Maar je kunt niet door je eigen staart, dus in nauwe zalen telt je route.

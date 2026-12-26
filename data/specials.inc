@@ -320,3 +320,9 @@ gSpecials::
 	def_special Stoet_SluitAan
 	def_special Stoet_Cocons
 	def_special Stoet_Vlinder
+	def_special LontLaden
+	def_special LontHervat
+	def_special LontVat
+	def_special LontIetsVerbrand
+	def_special LontZaalTerug
+	def_special LontAansteken

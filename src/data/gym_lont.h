@@ -1,0 +1,208 @@
+// Gemaakt door tools/grounded/maptools/gymzaal_lont.py; niet met de hand wijzigen.
+#define LONT_OVEN_X 9
+#define LONT_LEIDER_OVEN_Y 5
+
+static const struct LontWissel sWissels0[] =
+{
+    {16, 38, {0x10F, 0x95}},
+    {6, 39, {0x4A5, 0x541}},
+    {16, 39, {0x4BA, 0x14B}},
+    {6, 40, {0x515, 0x558}},
+    {16, 40, {0x519, 0x14E}},
+    {16, 41, {0x51C, 0x153}},
+};
+static const struct LontWissel sWissels1[] =
+{
+    {4, 28, {0x4A5, 0x541}},
+    {4, 29, {0x4AB, 0x544}},
+    {3, 32, {0x4EF, 0x556}},
+    {4, 32, {0x4C5, 0x550}},
+    {3, 33, {0x4AE, 0x4D5}},
+    {4, 33, {0x4AF, 0x546}},
+    {5, 33, {0x4B0, 0x546}},
+    {3, 34, {0xD7, 0x154}},
+    {4, 34, {0x4FE, 0x148}},
+    {5, 34, {0x4FF, 0x149}},
+    {6, 34, {0xDA, 0x155}},
+};
+static const struct LontWissel sWissels2[] =
+{
+    {9, 28, {0x4A1, 0x540}},
+    {9, 29, {0x4AD, 0x545}},
+    {2, 30, {0xB2, 0x52}},
+    {2, 31, {0x4BA, 0x14B}},
+    {2, 32, {0x4EE, 0x14E}},
+    {2, 33, {0x4F8, 0x153}},
+};
+static const struct LontWissel sWissels3[] =
+{
+    {14, 28, {0x4CE, 0x552}},
+    {14, 29, {0x4AB, 0x544}},
+    {11, 31, {0x5D, 0x14C}},
+    {11, 32, {0xF2, 0x557}},
+};
+static const struct LontWissel sWissels4[] =
+{
+    {9, 16, {0x4A5, 0x541}},
+    {9, 17, {0x4AD, 0x545}},
+    {3, 20, {0x4C4, 0x54F}},
+    {4, 20, {0x4C5, 0x550}},
+    {3, 21, {0x4AE, 0x4D5}},
+    {4, 21, {0x4AF, 0x546}},
+    {5, 21, {0x4B0, 0x546}},
+    {3, 22, {0xD7, 0x154}},
+    {4, 22, {0x4D8, 0x148}},
+    {5, 22, {0x4D9, 0x149}},
+    {6, 22, {0xDA, 0x155}},
+};
+static const struct LontWissel sWissels5[] =
+{
+    {4, 16, {0x4A1, 0x540}},
+    {12, 16, {0x4A7, 0x4E6}},
+    {13, 16, {0x4A8, 0x542}},
+    {4, 17, {0x4AB, 0x544}},
+    {12, 17, {0x4AE, 0x4D5}},
+    {13, 17, {0x4AF, 0x546}},
+    {14, 17, {0x4B0, 0x546}},
+    {12, 18, {0xB6, 0x147}},
+    {13, 18, {0x4B7, 0x148}},
+    {14, 18, {0x4B8, 0x149}},
+    {15, 18, {0xB9, 0x14A}},
+};
+static const struct LontWissel sWissels6[] =
+{
+    {7, 19, {0x5D, 0x14C}},
+    {7, 20, {0xC8, 0x551}},
+    {14, 20, {0x4CE, 0x552}},
+    {14, 21, {0x4AB, 0x544}},
+};
+static const struct LontWissel sWissels7[] =
+{
+    {15, 15, {0x49E, 0x53E}},
+    {15, 16, {0x4AA, 0x543}},
+    {2, 18, {0xB2, 0x52}},
+    {2, 19, {0x4BA, 0x14B}},
+    {2, 20, {0x4C3, 0x14E}},
+    {2, 21, {0x4CF, 0x153}},
+};
+static const struct LontWissel sWissels8[] =
+{
+    {2, 15, {0x5C, 0x13D}},
+    {2, 16, {0x9F, 0x53F}},
+    {15, 19, {0x4C2, 0x54D}},
+    {15, 20, {0x4AA, 0x543}},
+};
+static const struct LontWissel sWissels9[] =
+{
+    {9, 36, {0x48D, 0x13C}},
+    {9, 37, {0x494, 0x84}},
+};
+static const struct LontWissel sWissels10[] =
+{
+    {9, 24, {0x48D, 0x13C}},
+    {9, 25, {0x494, 0x84}},
+};
+static const struct LontWissel sWissels11[] =
+{
+    {9, 12, {0x48D, 0x13C}},
+    {9, 13, {0x494, 0x84}},
+};
+
+static const struct LontGroep sGroepen[] =
+{
+    {sWissels0, ARRAY_COUNT(sWissels0), FLAG_LONT_TOUW1, 16, 40},
+    {sWissels1, ARRAY_COUNT(sWissels1), FLAG_LONT_TOUW2, 5, 34},
+    {sWissels2, ARRAY_COUNT(sWissels2), FLAG_LONT_TOUW3, 2, 32},
+    {sWissels3, ARRAY_COUNT(sWissels3), FLAG_LONT_TOUW4, 11, 32},
+    {sWissels4, ARRAY_COUNT(sWissels4), FLAG_LONT_TOUW5, 5, 22},
+    {sWissels5, ARRAY_COUNT(sWissels5), FLAG_LONT_TOUW6, 14, 18},
+    {sWissels6, ARRAY_COUNT(sWissels6), FLAG_LONT_TOUW7, 7, 20},
+    {sWissels7, ARRAY_COUNT(sWissels7), FLAG_LONT_TOUW8, 2, 20},
+    {sWissels8, ARRAY_COUNT(sWissels8), FLAG_LONT_TOUW9, 2, 16},
+    {sWissels9, ARRAY_COUNT(sWissels9), FLAG_LONT_DEUR1, 9, 37},
+    {sWissels10, ARRAY_COUNT(sWissels10), FLAG_LONT_DEUR2, 9, 25},
+    {sWissels11, ARRAY_COUNT(sWissels11), FLAG_LONT_DEUR3, 9, 13},
+};
+
+static const struct LontZaal sZalen[] =
+{
+    {
+        .y0 = 38, .y1 = 42, .aantalKorven = 2, .aantalTouwen = 1,
+        .korven = {{4, 41}, {14, 37}},
+        .touwen = {{6, 40}},
+        .groepen = {0}, .deur = 9,
+    },
+    {
+        .y0 = 26, .y1 = 34, .aantalKorven = 2, .aantalTouwen = 3,
+        .korven = {{4, 25}, {6, 28}},
+        .touwen = {{4, 29}, {9, 29}, {14, 29}},
+        .groepen = {1, 2, 3}, .deur = 10,
+    },
+    {
+        .y0 = 14, .y1 = 22, .aantalKorven = 3, .aantalTouwen = 5,
+        .korven = {{14, 13}, {4, 13}, {12, 16}},
+        .touwen = {{9, 17}, {4, 17}, {14, 21}, {15, 16}, {15, 20}},
+        .groepen = {4, 5, 6, 7, 8}, .deur = 11,
+    },
+};
+
+static const u8 sLeiderKorven[][2] = {{4, 7}, {14, 7}};
+
+// soort (kruit, as, roet) x verbindingen (1 noord, 2 zuid, 4 west, 8 oost) x vier tegels
+static const u16 sSpoorTegels[3][16][4] =
+{
+    {
+        {0x731E, 0x731F, 0x732A, 0x732B},
+        {0x7320, 0x7321, 0x732A, 0x732B},
+        {0x731E, 0x731F, 0x732C, 0x732D},
+        {0x7320, 0x7321, 0x732C, 0x732D},
+        {0x7322, 0x731F, 0x732E, 0x732B},
+        {0x7323, 0x7321, 0x732E, 0x732B},
+        {0x7322, 0x731F, 0x732F, 0x732D},
+        {0x7323, 0x7321, 0x732F, 0x732D},
+        {0x731E, 0x7324, 0x732A, 0x7330},
+        {0x7320, 0x7325, 0x732A, 0x7330},
+        {0x731E, 0x7324, 0x732C, 0x7331},
+        {0x7320, 0x7325, 0x732C, 0x7331},
+        {0x7322, 0x7324, 0x732E, 0x7330},
+        {0x7323, 0x7325, 0x732E, 0x7330},
+        {0x7322, 0x7324, 0x732F, 0x7331},
+        {0x7323, 0x7325, 0x732F, 0x7331},
+    },
+    {
+        {0xC326, 0xC327, 0xC332, 0xC333},
+        {0xC328, 0xC329, 0xC332, 0xC333},
+        {0xC326, 0xC327, 0xC334, 0xC335},
+        {0xC328, 0xC329, 0xC334, 0xC335},
+        {0xC336, 0xC327, 0xC340, 0xC333},
+        {0xC337, 0xC329, 0xC340, 0xC333},
+        {0xC336, 0xC327, 0xC341, 0xC335},
+        {0xC337, 0xC329, 0xC341, 0xC335},
+        {0xC326, 0xC338, 0xC332, 0xC342},
+        {0xC328, 0xC339, 0xC332, 0xC342},
+        {0xC326, 0xC338, 0xC334, 0xC343},
+        {0xC328, 0xC339, 0xC334, 0xC343},
+        {0xC336, 0xC338, 0xC340, 0xC342},
+        {0xC337, 0xC339, 0xC340, 0xC342},
+        {0xC336, 0xC338, 0xC341, 0xC343},
+        {0xC337, 0xC339, 0xC341, 0xC343},
+    },
+    {
+        {0x233A, 0x233B, 0x2344, 0x2345},
+        {0x233C, 0x233D, 0x2344, 0x2345},
+        {0x233A, 0x233B, 0x2346, 0x2347},
+        {0x233C, 0x233D, 0x2346, 0x2347},
+        {0x233E, 0x233B, 0x2348, 0x2345},
+        {0x233F, 0x233D, 0x2348, 0x2345},
+        {0x233E, 0x233B, 0x234B, 0x2347},
+        {0x233F, 0x233D, 0x234B, 0x2347},
+        {0x233A, 0x2349, 0x2344, 0x234C},
+        {0x233C, 0x234A, 0x2344, 0x234C},
+        {0x233A, 0x2349, 0x2346, 0x234D},
+        {0x233C, 0x234A, 0x2346, 0x234D},
+        {0x233E, 0x2349, 0x2348, 0x234C},
+        {0x233F, 0x234A, 0x2348, 0x234C},
+        {0x233E, 0x2349, 0x234B, 0x234D},
+        {0x233F, 0x234A, 0x234B, 0x234D},
+    },
+};

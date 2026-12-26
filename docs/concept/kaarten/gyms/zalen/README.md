@@ -5,7 +5,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing uitgespeeld) |
-| 3 Fire, De Lont | San Picante | nog te bouwen |
+| 3 Fire, De Lont | San Picante | speelbaar in de ROM, wacht op Jordi: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | nog te bouwen |
 | 8 Cosmic, De Planeten | Astrazonas | nog te bouwen |
@@ -22,6 +22,14 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - Vast of opnieuw beginnen: praat met iemand uit de rij of met het bordje naast de mat. Een gehaalde zaal blijft open. Na zaal 3 is de deur achterom bij de ingang open.
 - `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 28, 68 en 130 stappen.
 - Gevechten: één plek, `HIER KOMT HET GEVECHT` in `tools/grounded/maptools/gymzaal_stoet.py`. Spelregels in de ROM: `src/gym_stoet.c`; decor: `stoet_decor.py`; test: `zaaltest_stoet.py`.
+
+## De Lont
+- In elke zaal staan bij de oven een kruitvat, de vuurmond en een emmer. Pak een zak, loop een ronde en steek het spoor bij de vuurmond aan: de vlam rent je route na, met de camera erachteraan.
+- Alles wat recht naast het spoor staat, vat vlam. Alle korven van een zaal moeten in één keer branden (dan gaat de deur open), anders doven ze. Een touw blijft door: het laat een brug zakken of een hek omhoogspringen; het teken op de paal staat ook bij de brug of het hek.
+- Kom je op je eigen spoor, dan vervalt de lus ertussen (die blijft als losse korrels liggen); recht teruglopen veegt het spoor op. De emmer zet de zaal terug.
+- Zaal 1: twee keer aansteken, zaal 2: drie keer, zaal 3: vier keer; elk met precies één winnende ronde. `lont.py` rekent dat bij elke bouw na. Zalen zoeken: `lont_zoek.py`.
+- De standen wisselen alleen terwijl je bij de oven staat, met de emmer ernaast: vastlopen kan dus niet.
+- Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad [film.mp4]`.
 
 ## Een gym bouwen of wijzigen
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).

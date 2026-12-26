@@ -136,3 +136,6 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Eigen sprite met `images` (TAG_NONE) heeft een animatie met `ANIMCMD_FRAME` nodig**; met `gDummySpriteAnimTable` wordt er nooit iets ingeladen en zie je een zwarte vlek (26 dec, mijnkar).
 - **Camera loslaten van de speler:** onzichtbare sprite + `CameraObjectSetFollowedSpriteId`. `gSaveBlock1Ptr->pos` is dan de camera, niet de speler: corrigeren bij het laden, en na een menu de sprite opnieuw maken (`src/fu_dungeons.c`).
 - **Een los object (`SpawnSpecialObjectEventParameterized`) gaat mee in de save**: bij ON_LOAD weghalen.
+- **NPC in een Pokémon veranderen (26 dec):** `ObjectEventSetGraphicsId` gaf kapotte beelden; `RemoveObjectEvent` plus `SpawnSpecialObjectEventParameterized` met hetzelfde local id werkt.
+- **Tijdelijke puzzelstand van NPC's:** `trainerRange_berryTreeId` overleeft menu's en opslaan en is weg na een warp (`src/gym_stoet.c`).
+- **Spoor of vlek op de vloer zonder extra metatiles:** in `DrawMetatileAt` over BG2 leggen (`src/gym_lont.c`). Sprites op kaartcoördinaten niet in OnResume maken maar in het eerste beeldje van een taak, anders geldt nog de camera van de vorige kaart.

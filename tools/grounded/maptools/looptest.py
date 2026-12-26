@@ -1,6 +1,6 @@
 """Loopt zelf over kaarten in de emulator (zoekt de weg met de echte botsing en hoogtes) en controleert warps.
 python3.11 looptest.py <map met test.gba en intro.bin> <naam> stap stap ...
-Stappen: s3 = debug-script 3; x,y = daarheen lopen; =MAP_X = controle dat je op die kaart bent; shot:naam; A3 = 3x A; UP/DOWN/LEFT/RIGHT[xN]; w60 = wachten"""
+Stappen: s3 = debug-script 3 (DBG=2 in de omgeving telt er 2 bij op, zodat meer tests één ROM delen); x,y = daarheen lopen; =MAP_X = controle dat je op die kaart bent; shot:naam; A3 = 3x A; UP/DOWN/LEFT/RIGHT[xN]; w60 = wachten"""
 import sys,os,re,json,numpy as np
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; sys.path.insert(0,R+'tools/grounded/maptools')
 from emu import *
@@ -51,7 +51,7 @@ class Loper:
         return False
     def zeg(s,t): print(f'[{s.naam}] {t}',flush=True)
     def stap(s,t):
-        if t[0]=='s' and t[1:].isdigit(): debug_script(s.e,int(t[1:])); s.e.run(60)
+        if t[0]=='s' and t[1:].isdigit(): debug_script(s.e,int(t[1:])+int(os.environ.get('DBG',0))); s.e.run(60)
         elif re.fullmatch(r'-?\d+,-?\d+',t):
             z=tuple(map(int,t.split(','))); s.loop(z); s.e.run(90)
             j,b=info(s.plek()[0]); 

@@ -3,6 +3,7 @@
 #include "bike.h"
 #include "field_camera.h"
 #include "field_player_avatar.h"
+#include "gym_lont.h"
 #include "fieldmap.h"
 #include "event_object_movement.h"
 #include "gpu_regs.h"
@@ -239,6 +240,7 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
     DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    LontTekenSpoor(offset, x, y, MapGridGetMetatileLayerTypeAt(x, y));
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)

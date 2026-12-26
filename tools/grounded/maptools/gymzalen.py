@@ -40,6 +40,7 @@ def zandloper(Z,N,ID,h):
 from gymzaal_stoet import stoet
 GYM=dict(zoutvlakte=('zandloper',zandloper),
          strandstad=('stoet',stoet))
+import gymzaal_lont; GYM['woestijndorp']=('lont',gymzaal_lont.lont)            # gym 3, San Picante
 def tegels(w):
     """kopieert de tegelsets naar de werkmap, zodat sielo_wereld.py ze omzet als alle andere"""
     uit=[]

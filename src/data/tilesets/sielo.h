@@ -1808,3 +1808,30 @@ const struct Tileset gTileset_Sielo_gym_stoet1 = {
     .metatileAttributes = sAttributes_Sielo_gym_stoet1,
     .callback = NULL,
 };
+
+static const u32 sTiles_Sielo_gym_lont0[] = INCGFX_U32("data/tilesets/sielo/gym_lont/tiles0.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_lont0[] = INCBIN_U16("data/tilesets/sielo/gym_lont/metatiles0.bin");
+static const u16 sAttributes_Sielo_gym_lont0[] = INCBIN_U16("data/tilesets/sielo/gym_lont/metatile_attributes0.bin");
+
+static const u32 sTiles_Sielo_gym_lont1[] = INCGFX_U32("data/tilesets/sielo/gym_lont/tiles1.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_lont1[] = INCBIN_U16("data/tilesets/sielo/gym_lont/metatiles1.bin");
+static const u16 sAttributes_Sielo_gym_lont1[] = INCBIN_U16("data/tilesets/sielo/gym_lont/metatile_attributes1.bin");
+static const u16 ALIGNED(4) sPalettes_Sielo_gym_lont[] = INCBIN_U16("data/tilesets/sielo/gym_lont/palettes.bin");
+const struct Tileset gTileset_Sielo_gym_lont0 = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = sTiles_Sielo_gym_lont0,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_lont,
+    .metatiles = sMetatiles_Sielo_gym_lont0,
+    .metatileAttributes = sAttributes_Sielo_gym_lont0,
+    .callback = NULL,
+};
+const struct Tileset gTileset_Sielo_gym_lont1 = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_Sielo_gym_lont1,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_lont,
+    .metatiles = sMetatiles_Sielo_gym_lont1,
+    .metatileAttributes = sAttributes_Sielo_gym_lont1,
+    .callback = NULL,
+};

@@ -9609,3 +9609,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw: `src/fu_dungeons.c`, `tools/concept/kaarten/dungeons.py` (ontwerp en oplosser), `dungeontest.py` (speelt de oplossingen na in de emulator). Stand per dungeon in de save: **oude saves werken niet meer**.
 - Zwammenrijk: minder wilde Pokémon (16 naar 8), zoals de andere grotten. Trainers en voorbijgangers staan niet meer vlak voor een grotmond. Ruimte: nog ±11,9 MB vrij.
 - Uitleg, beelden en opnames: `docs/concept/kaarten/dungeons/README.md`.
+
+### [v.0.0.2170] - Twee gyms van binnen: De Lont en De Stoet
+- **De Lont (San Picante):** je loopt zelf een spoor kruit en steekt het aan. Alles naast het spoor vat vlam: korven openen de deur als ze allemaal in één ronde branden, touwen laten een brug zakken of een hek omhoogspringen. Drie zalen; een emmer zet de zaal terug.
+- **De Stoet (Rio de Saudade):** wie je aanspreekt, danst achter je aan en loopt precies jouw pad na. Bezet alle trommels van een kleur tegelijk, maar loop jezelf niet vast in je eigen rij. Aan het eind worden de dansers Butterfree. De dansers vechten nog niet: de trainernummers zijn op.
+- Beide hebben een lege leaderzaal en een korte weg terug naar de ingang. Oplossingen en randgevallen zijn in de emulator uitgespeeld, samen met De Zandloper. Films: `docs/concept/kaarten/gyms/zalen/`.

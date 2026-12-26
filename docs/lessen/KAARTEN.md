@@ -164,3 +164,6 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Oranje vlekken in grijze rots** komen van tegels samenvoegen op licht alleen; `gba.TINT=.8` laat kleurverschil meetellen (standaard uit).
 - **Items en mensen altijd als echte sprite uit de game** (`graphics/object_events/`), nooit zelf tekenen of in de tegels zetten.
 - **Hoog gras niet op cellen met klifpixels** (`grasveld()` in `lacaltura.py`, masker `k.rots`). Links en rechts spiegelen (`spiegel`) halveert de tegels van grote gebouwen.
+- **Grote ronde of organische gebouwen (26 dec):** bouw ze als 3D-volumes met `beeldhouw.py` (sdf, kijkhoek van Emerald, vaste tinten per materiaal) in plaats van plat te tekenen; kijkhoek, schaduw en contour kloppen dan vanzelf. Gezichten, patronen en kleine lijnen daarna per pixel erop. Alle zestien samen kosten ±7 s: meerdere tegelijk met `xargs -P4`.
+- **Bovenvlak en voorkant van een sokkel of trede altijd een tint laten verschillen** (`plint()`, `trede()`), anders lijkt een beeld op de achterrand te staan.
+- **Gebouw naar een Pokémon:** alleen als de voorkant echt af te leiden is uit sprite en model (Jordi, 26 dec); anders eerst een vooraanzicht.

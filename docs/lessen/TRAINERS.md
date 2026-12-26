@@ -29,6 +29,8 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - Elke entry heeft `min_level` én `max_level` (ontbrekende `max_level` gaf eerder lv 100-encounters).
 - Schuif je slots door, behoud dan de zeldzaamheidsvolgorde (wie het zeldzaamst was, blijft dat).
 - Houd rekening met evolutielevels (bijv. Deino evolueert op 32, Zweilous op 53).
+- **Niet met de hand wijzigen (26 dec):** de tabellen van Sielo komen uit `tools/grounded/vindplaatsen/` (`soorten.txt` × `plekken.txt`); nieuwe soort of plek = regel erbij en `vindplaatsen.py` draaien. Hij stopt met een fout als een soort nergens te krijgen is of onder zijn evolutielevel staat.
+- Eén warp beëindigt een debugscript: wild gevecht testen = script 1 warpt, script 5 doet `lockall; special Debug_StartMapWildBattle; waitstate; releaseall`.
 - **Uitzondering: steden met gras** (Ashfrost, à la Icirrus): mogen afwijken van de 12-unieke-soorten-regel. Alleen tamme, ongevaarlijke soorten die niet schuw zijn voor mensen, op lage levels (jonge Pokémon).
 
 

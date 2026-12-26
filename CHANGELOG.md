@@ -9572,3 +9572,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Naar het idee van de Battle Pike (Jordi): acht grote gebouwen waar je zelf in loopt, van Gengas, Sipmate, Salticonda, DJ Rotom, Ludicolo, Blobble, Starmie en Glyptitan. Alleen soorten waarvan de voorkant goed in te schatten is.
 - Standbeelden van de regional Baltoy en Claydol, elk klein en groot, schoon en begroeid met mos.
 - Alles past los binnen het tegelbudget (280-396 tegels per gebouw). Nog niet in de ROM en nog geen plek; wacht op Jordi. Beelden: `docs/concept/kaarten/pokegebouwen/`.
+
+### [v.0.0.2165] - Vindplaatsen: elke Pokémon heeft een plek in Sielo
+- 567 dexnummers, 601 soorten met regional forms: 441 in het wild, de rest via evolutie, plus 21 op een aparte lijst (starters, fossielen, Huacasa, legendaries, Lanymph, Gnometrotter). Hiervoor waren 135 soorten nergens te krijgen.
+- Los van de kaart: `soorten.txt` (leefgebied, vanaf welke gym, kans) en `plekken.txt` (één regel per plek) in `tools/grounded/vindplaatsen/`; `vindplaatsen.py` maakt de wilde tabellen en `docs/concept/VINDPLAATSEN.md`. Kruinwoud staat er ook in.
+- Alle tabellen van de beta-wereld zijn vervangen. Pecklith (fossiel) zit niet meer in het wild. Levels zijn overgenomen, de levelcurve komt later.
+- `dex_check.py` werkt weer (gaf 0 soorten sinds expansion 1.17.1) en telt de testkaart en debugscripts niet meer mee.
+- Getest in de emulator op Altiplano Trail, IJsgrot, Kruinwoud en Onderwater.

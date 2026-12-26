@@ -9508,5 +9508,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2148] - Battle! Klunp: basis gekozen
 - Ronde 5 is de basis voor het nummer (Jordi); oordeel in `docs/concept/muziek/klunp/README.md`.
 
-### [v.0.0.2149] - Proefclip Zygarde ronde 2: het deuntje minder druk
+### [v.0.0.2149] - Battle! Trainer: intro ronde 4, zaagtand
+- Op verzoek van Jordi een clip met de zaagtand van Emerald als enig loopje (`docs/concept/muziek/trainer_intro/`, clip E). Van ronde 3 klonk alleen D "ok". Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.
+
+### [v.0.0.2150] - Proefclip Zygarde ronde 2: het deuntje minder druk
 - Jordi over ronde 1: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is". Drie nieuwe versies met dezelfde begeleiding: deuntje een octaaf lager, met 16 in plaats van 39 noten, en allebei (`docs/concept/muziek/rijkerproef/`). Niet in de ROM.

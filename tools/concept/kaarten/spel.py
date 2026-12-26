@@ -54,7 +54,7 @@ def gedrag(k,extra,hoger=0):
 def boom(): return [tree(1,None,R=QUE),tree(2,None,R=QUE)]
 def rots(R): return [kei(R,0,32,32),kei(R,1,32,32)]
 def kaarten():
-    import terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,grotten,zout
+    import terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,zout
     global D_; W_,E_,S_,D_='MB_WEST_ARROW_WARP','MB_EAST_ARROW_WARP','MB_SOUTH_ARROW_WARP','MB_NON_ANIMATED_DOOR'
     D0={
      'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)],pas=[(0,20,W_),(0,21,W_)],meer=[(55,17,E_),(55,18,E_)],jungle=[(27,59,S_),(28,59,S_)]),start=(28,53)),
@@ -64,12 +64,6 @@ def kaarten():
      'sneeuwbergen':dict(f=sneeuwdorp.bouw,m=(8,8,0,6),obj=[den(1)],uit=dict(west=[(0,43,W_),(0,44,W_)],grot=[(5,None,D_)],oost=[(51,22,E_),(51,23,E_)],zuid=[(25,53,S_),(26,53,S_)]),start=(25,47)),
      'rode_lagune':dict(hoger=1,f=lagune.bouw,m=(8,8,0,0),obj=rots(VULK),uit=dict(grot=[(33,None,D_)],west=[(0,24,W_),(0,25,W_)]),blok=[(57,31),(57,32)],start=(11,25)),
      'laguneroute':dict(f=laguneroute.bouw,m=(8,8,0,6),obj=rots(VULK),uit=dict(oost=[(57,36,E_),(57,37,E_)]),start=(30,33)),
-     'spoortunnel':dict(f=grotten.tunnel,m=(8,8,0,6),uit=dict(west=[(x,33,S_) for x in (6,7,8)],oost=[(x,33,S_) for x in (36,37,38)]),start=(7,32)),
-     'ijsgrot':dict(f=grotten.ijsgrot,m=(8,8,0,6),uit=dict(west=[(x,37,S_) for x in (6,7,8)],oost=[(x,37,S_) for x in (36,37,38)]),start=(7,35)),
-     'lagunegrot':dict(f=grotten.lagunegrot,m=(8,8,0,6),uit=dict(zuid=[(x,35,S_) for x in (18,19,20)]),start=(19,33)),
-     'kratergrot':dict(f=grotten.kratergrot,m=(8,8,0,6),uit=dict(zuid=[(x,37,S_) for x in (22,23,24)]),start=(23,35)),
-     'gletsjergrot':dict(f=grotten.gletsjergrot,m=(8,8,0,6),uit=dict(west=[(x,43,S_) for x in (8,9,10)],oost=[(x,43,S_) for x in (38,39,40)]),start=(9,41)),
-     'spooktunnel':dict(f=grotten.spooktrein,m=(8,8,0,6),uit=dict(west=[(x,47,S_) for x in (8,9,10)],oost=[(x,47,S_) for x in (40,41,42)]),start=(9,45)),
      'ruinestad':dict(f=terras.bouw,m=(8,8,6,6),obj=boom(),uit=dict(west=[(0,24,W_),(0,25,W_)],oost=[(45,24,E_),(45,25,E_)],noord=[(45,10,E_),(45,11,E_)],zuid=[(22,49,S_),(23,49,S_)]),start=(22,44)),
      'verlaten_ruines':dict(f=ruine.bouw,m=(8,8,6,6),obj=[tree(5,None,R=ruine.NB),tree(6,None,R=ruine.NB)],uit=dict(zuid=[(21,47,S_),(22,47,S_)]),start=(21,45)),
     }
@@ -77,11 +71,13 @@ def kaarten():
     for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
     D0['strandstad']['extra']=dict(zee=([(30,46),(31,46)],S_))    # aanlegplaats van de zeeroute
     return D0
-GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'],grotten2=['kratergrot','spooktunnel'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
 from wereld import PLEK
 GROEP.update({n:[n] for n in PLEK})
 from nieuw7 import NAMEN,PLEKVAN
 GROEP.update({n:[n] for n in PLEKVAN})
+DUNGEON=('spoortunnel','ijsgrot','lagunegrot','kratergrot','spooktunnel','gletsjergrot','zwammenrijk')   # dungeons.py: basis + alt-tekeningen in één tegelset
+GROEP.update({n:[n] for n in DUNGEON})
 def wereld_start(n): return PLEK[n]['start']
 def maak(naam,d):
     k0=d['f'](); l,r,b,o=d['m']; uit={}
@@ -139,6 +135,9 @@ if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
     import nieuw7; al=set()
     for g in sys.argv[2:] or GROEP:
+        if g in DUNGEON:
+            import dungeons; d=getattr(dungeons,g)().bouw(); ks=d.kaarten(); assert not dungeons.keur(d),g
+            groep(g,[g]+[f'{g}_alt{i}' for i in range(len(ks)-1)],U,D,ks); j=json.load(open(f'{U}/{g}.json')); j={g:j[g]|dict(alles=sorted(d.alles),dungeon=dungeons.gegevens(d))}; json.dump(j,open(f'{U}/{g}.json','w'),default=int); continue
         if g not in PLEKVAN: groep(g,GROEP[g],U,D); continue
         p=PLEKVAN[g][0]                                         # alle delen van één plek tegelijk
         if p in al: continue

@@ -6,7 +6,7 @@ import veld; veld.SPEL=True
 from proef7 import *
 PIJL=dict(N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
 NAMEN=dict(inkaklim=['inkapad','inkapad2','inkapad3'],jungleafdaling=['jungleafdaling','jungleafdaling2','jungleafdaling3','jungleafdaling4'],havenstad=['havenstad','havenstad2'],
- wolken=['wolken'],waterval=['waterval'],gletsjergrot=['gletsjergrot'],zwammenrijk=['zwammenrijk'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'])
+ wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'])
 PLEKVAN={n:(p,i) for p,l in NAMEN.items() for i,n in enumerate(l)}
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
 UIT=dict(
@@ -15,12 +15,10 @@ UIT=dict(
  havenstad=dict(west=(R2(0,42),'W'),oost=(R2(91,43),'O'),zee=(R2(60,66,'h'),'Z')),
  wolken=dict(zuid=(R2(33,79,'h'),'Z'),ruimte=([(61,12)],'D')),
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
- gletsjergrot=dict(west=(R2(12,80,'h'),'Z'),oost=(R2(78,80,'h'),'Z')),
- zwammenrijk=dict(zuid=(R2(40,77,'h'),'Z')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
-RAND=dict(waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),gletsjergrot=(2,2),zwammenrijk=(2,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
-GROT={'gletsjergrot','ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
+RAND=dict(waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+GROT={'ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""
     from spel import MBN

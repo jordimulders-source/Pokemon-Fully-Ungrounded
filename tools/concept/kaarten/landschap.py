@@ -10,6 +10,7 @@ def steen_(b): R=BIO[b]['ro']; return [kei(R,0,32,32),kei(R,1,32,32)]
 import heapq
 MIST=hx('ffffff','e8f0f8','d0e0f0','b0c8e0','90a8d0'); STERR=hx('f8f8ff','a8a0f0','382870','201848','100828'); DIEPZ=hx('a8f0f0','58c0d8','3888b8','285890','183060')
 BUITEN={'mist':MIST,'zee':WV,'lucht':LUCHTB,'sterren':STERR,'diep':DIEPZ}
+ZWEEFMIST={'mist'}                                            # achtergronden die als mistbanken getekend worden (dungeons.py voegt eigen kleuren toe)
 def neer(m,n):
     o=m.copy()
     for d in range(1,n+1): o|=sh(m,d,0)
@@ -24,6 +25,7 @@ def hoogtes(S):
         n,s=q[0],q[1]; m=vlek(W,H,*q[2:6],seed=len(L)+int(q[2]*3+q[3]),ruw=.2) if s=='v' else rechthoek(W,H,*q[2:6]) if s=='r' else weg(W,H,q[2],b=q[3])
         L[m]=np.maximum(L[m],n)
     for x,b,y0,y1 in [*S.get('stroom',()),*S.get('recht',())]: c=L[:,x+b//2].copy(); L[max(0,y0):y1+1,x-1:x+b+1]=c[max(0,y0):y1+1,None]
+    if 'weg' in S: L[S['weg'](W,H)]=-1                            # daar komt geen vloer (dungeons.py: rand van de kaart)
     if 'hf' in S: L=np.maximum(L,S['hf'](W,H))                    # eigen hoogtefunctie (contouren), zie lacaltura.py
     N=L.max(); T=[None]*(N+1); boven=np.zeros((H,W),bool); WH=wanden(S,N+1)
     for n in range(N,-1,-1):                                    # onder elk vlak is plaats voor zijn wand en een richel
@@ -82,7 +84,7 @@ def wolkland(k,T,d=26):
 WOLKR=hx('ffffff','fff4f8','f8d8f0','d8b0e8','a088d0'); NEVELP=hx('783090','c04890','c04890','c04890','c04890')
 def achtergrond(k,soort,seed=3):
     R=BUITEN[soort]; v=np.ones((k.ph,k.pw),bool); t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
-    if soort=='mist':
+    if soort in ZWEEFMIST:
         for px,py,L_ in ((0,5,20),(16,14,18),(4,25,16)):
             u=(xx-px)%32; b=(yy-py)%32; h=(4*np.sin(np.clip(u/L_,0,1)*3.14)).astype(int); t[(u<L_)&(b<=h+1)&(b>=0)]=1; t[(u<L_)&((py+0-yy)%32<h)]=0; t[(u<L_)&(b==h+2)&(h>0)]=3
         k.textuur(v,t,R,2)
@@ -124,6 +126,7 @@ def gebied(S,naam):
     nat=leegm.copy()
     for q in S.get('z',()): nat|=vlek(W,H,*q[:4],seed=int(q[0]),ruw=.22)
     for q in S.get('bed',()): nat|=weg(W,H,q[0],b=q[1])
+    if 'natf' in S: nat|=S['natf'](W,H)&(L>=0)
     nw=wd.copy(); nw|=sh(wd,1,0)|sh(wd,-1,0); nat=schoon(nat&land&~nw); str_=leegm.copy()
     for x,b,y0,y1 in S.get('stroom',()): str_[max(0,y0):y1+1,x:x+b]=True
     str_&=L>=0; nat|=str_&land; val=str_&wd
@@ -205,7 +208,7 @@ def gebied(S,naam):
     k.houd=list(S.get('it',())); 
     for x,y in k.houd: k.zetob(item(),x,y,None,(1,1))
     # begroeiing per hoogte
-    verb=p|nat|(L<0)|wd|bez; k.p=p; k.trappen=trap
+    verb=p|nat|(L<0)|wd|bez|(S['vrij'](W,H) if 'vrij' in S else leegm); k.p=p; k.trappen=trap
     c_=k.a[...,:3].reshape(H,16,W,16,3).transpose(0,2,1,3,4); k.rein=(c_==c_[:,:,:1,:1]).all((-1,-2,-3))    # effen cellen: daar mag een boom staan
     for n in range(N):
         B=BIO[bio[n]]; hier=(L==n); anders=verb|~hier; BM=B['bm'](); area=hier.sum(); f=S.get('dicht',1)*B['dicht']

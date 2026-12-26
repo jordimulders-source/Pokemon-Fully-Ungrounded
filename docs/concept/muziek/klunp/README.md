@@ -68,6 +68,10 @@ Vraag van Jordi: "of is de kantelaar ook nog het overwegen waard als die wat min
 
 Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen), bas 81% en 69% van de tijd hoorbaar.
 
+### Maat (Jordi, 26 dec, letterlijk)
+"ik neig ernaar om naar een onregelmatige maat te gaan voor Klunp, maar vertel me vanuit de muziektheorie waarom ik dat wel of niet zou moeten doen en welke passen bij een wat epischer gevecht". Nog geen besluit.
+- Advies van Claude: 5/4 (3+3+2+2 achtsten), met 7/8 als tweede keus, en op de climax naar 4/4. Let op: de afgevallen riffs van ronde 1 waren al 7/8, dus een andere maat maakt het op zich nog geen ander nummer.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

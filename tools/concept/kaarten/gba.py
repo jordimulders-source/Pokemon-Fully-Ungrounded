@@ -6,6 +6,7 @@ from PIL import Image
 BESCHERM=set()                          # tegels die niet met een lijkende tegel mogen samengaan (letters, cabines); zie sielo.bescherm
 ZACHT={}                                 # tegel -> gewicht: liever niet samenvoegen, maar ook niet ten koste van alles
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
+TINT=0                                  # >0: tegels van een andere kleur (grijze en rode rots) niet samenvoegen, hoe gelijk ze in licht ook zijn
 PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
 W3=np.array([.30,.59,.11])**.5
 def _d(a,b): return (((a[:,None]-b[None])*W3)**2).sum(-1)
@@ -121,7 +122,7 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
         weg=echt-MAXT; nodes=sorted({(u,int(a[i])) for i,(u,f) in enumerate(ref)}); geb={n:0 for n in nodes}
         for i,(u,f) in enumerate(ref): geb[u,int(a[i])]+=cnt[i]*(1000 if T[i].tobytes() in BESCHERM else ZACHT.get(T[i].tobytes(),1))
         per={}; [per.setdefault(u,[]).append(p) for u,p in nodes]          # een tegel mag alleen weg als hij in één palet voorkomt
-        Q=np.stack([np.where((U[u]>0)[...,None],P[p][U[u]],[255,0,255]) for u,p in nodes]).astype(np.float32)*W3.astype(np.float32); nr={n:k for k,n in enumerate(nodes)}; par=[]; plat=[np.stack([fn(q) for q in Q]).reshape(len(Q),-1) for _,fn in flips]; kw=(plat[0]**2).sum(1)
+        Q=np.stack([np.where((U[u]>0)[...,None],P[p][U[u]],[255,0,255]) for u,p in nodes]).astype(np.float32); Q=np.concatenate([Q*W3.astype(np.float32),(Q[...,:1]-Q[...,1:2])*TINT,(Q[...,1:2]-Q[...,2:])*TINT],-1) if TINT else Q*W3.astype(np.float32); nr={n:k for k,n in enumerate(nodes)}; par=[]; plat=[np.stack([fn(q) for q in Q]).reshape(len(Q),-1) for _,fn in flips]; kw=(plat[0]**2).sum(1)
         for f in range(4):
             E=kw[:,None]+kw[None]-2*(plat[0]@plat[f].T); np.fill_diagonal(E,1e18)
             for k,(u,p) in enumerate(nodes):

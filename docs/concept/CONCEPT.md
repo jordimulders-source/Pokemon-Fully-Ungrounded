@@ -16,6 +16,7 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `ROUTEPLAN.md` | verdeling van plekken, dungeons en legendes over de gymsegmenten (concept) |
 | `MAPPING.md` | mappingfase: stand van de planning, tilesets per gebied, voorstellen samensmelten en extra locaties |
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
+| `GYMS.md` | gympuzzels: acht voorstellen van Claude, wacht op Jordi; gebouwen in `kaarten/gyms/` |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën |
 | `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |

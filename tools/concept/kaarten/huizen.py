@@ -47,22 +47,26 @@ def steenmuur(c,x0,x1,y0,y1):
     baksteen(c,x0,x1,y0,y1)
     for y in range(y0,y1+1): c.p(x0,y,BAKS[0]); c.p(x1,y,BAKS[3]); c.p(x1-1,y,BAKS[2]); c.p(x1-2,y,BAKS[2]); c.p(x0-1,y,BAKS[4]); c.p(x1+1,y,BAKS[4])
     c.r(x0,y0-1,x1,y0-1,BAKS[4])
+KEIEN={8:('..xxxx..','.xxxxxx.','xxxxxxxx','xxxxxxxx','xxxxxxxx','.xxxxxx.'),10:('...xxxx...','.xxxxxxxx.','xxxxxxxxxx','xxxxxxxxxx','xxxxxxxxxx','xxxxxxxxxx','xxxxxxxxxx','.xxxxxxxx.'),6:('.xxxx.','xxxxxx','xxxxxx','xxxxxx','.xxxx.')}
+def kei_(c,x,yb,w):
+    """één hele, afgeronde kei met eigen rand, licht linksboven en schaduw rechtsonder"""
+    M=KEIEN[w]; h=len(M); y0=yb-h+1; op=lambda i,j: 0<=j<h and 0<=i<w and M[j][i]=='x'
+    for j in range(h):
+        for i in range(w):
+            if not op(i,j): continue
+            r=not(op(i-1,j) and op(i+1,j) and op(i,j-1) and op(i,j+1)); d=i/w+j/h
+            c.p(x+i,y0+j,KLEI[4] if r else KLEI[0] if d<.75 else KLEI[2] if d>1.2 else KLEI[1])
 def rotsvoet(c,x0,x1,yb,seed=1,h=8,vrij=None):
-    """voet van losse rotsblokken in de kleur van de kloof, ongelijk hoog, met plukjes gras ertussen: het huis groeit uit de grond"""
-    r=random.Random(seed); x=x0-2
-    while x<=x1+1:
-        w=r.choice((6,7,8,9,10)); w=min(w,x1+3-x); hh=h+r.choice((-3,-2,0,1,2)); 
-        if w<4: w=4
-        if not(vrij and x+w>vrij[0] and x<vrij[1]):
-            for i in range(w):
-                k=1 if i in(0,w-1) else 0
-                for y in range(yb-hh+k*2,yb+1-(k if r.random()<.5 else 0)):
-                    d=y-(yb-hh); c.p(x+i,y,KLEI[4] if i==w-1 or y==yb or d<=0 else KLEI[0] if d<=2 and i<w-2 else KLEI[2] if d>hh-3 or i>=w-3 else KLEI[1])
-        x+=w-1
-    for i in range(x0-2,x1+2,7):
-        if vrij and vrij[0]-3<i<vrij[1]+1: continue
-        q=i+r.randrange(4); 
-        for dx,hh in ((0,3),(1,5),(2,2),(3,4)): c.r(q+dx,yb-hh+1,q+dx,yb,ICHU[1 if dx%2 else 2]); c.p(q+dx,yb-hh+1,ICHU[0])
+    """rij hele keien langs de voet van het huis, nooit afgesneden bij deur of hoek; wat overblijft wordt een graspol"""
+    r=random.Random(seed)
+    for a,b in (((x0-2,vrij[0]-1),(vrij[1],x1+2)) if vrij else ((x0-2,x1+2),)):
+        x=a
+        while x<=b:
+            w=r.choice((8,10,6,8)); w=w if x+w-1<=b else next((q for q in (8,6) if x+q-1<=b),0)
+            if w and r.random()<.86: kei_(c,x,yb,w); x+=w; continue
+            for dx,hh in ((0,3),(1,5),(2,4),(3,2)):
+                if x+dx<=b: c.r(x+dx,yb-hh+1,x+dx,yb,ICHU[1 if dx%2 else 2]); c.p(x+dx,yb-hh+1,ICHU[0])
+            x+=4
 def schaduw(c,x0,x1,y,n=3): c.shade(x0,y,x1,y+n-1,[TEJA,ROOD,BLW,KALK,OKER,TURK,ROZE,STEEN,HOUT,KLEI,BAKS,WARM,GLAS])
 def raam(c,x,y,L=TURK,luik=True,bak=True,w=10,h=12):
     """raam met boogje, houten luiken en een bloembak"""
@@ -122,9 +126,9 @@ def poort(c,cx,yb,h=23,K=WARM):
     c.r(cx-3,yb-h-9,cx+2,yb-h-2,K[4]); c.r(cx-2,yb-h-8,cx+1,yb-h-3,K[0]); c.r(cx,yb-h-8,cx+1,yb-h-3,K[1])
 def drempel(c,cx,yb,w=12): c.r(cx-w,yb+1,cx+w-1,yb+3,KEI[0]); c.r(cx-w,yb+4,cx+w-1,yb+4,KEI[2]); c.r(cx-w,yb+5,cx+w-1,yb+5,KEI[4])
 # ---- daken en vloeren van bovenaf (kijkhoek van Emerald: dak minstens zo hoog als de muur, muur +-28 px)
-def schild(c,x,y,w,ha,hv,R,ins=12):
+def schild(c,x,y,w,ha,hv,R,ins=12,golf=False):
     """schilddak van boven: achtervlak (licht), twee zijvlakken, nok met hoekkepers, voorvlak, dikke dakrand. Geeft de y onder de rand."""
-    H=ha+hv; P_=[3,2,1,0,0,1,1,2]
+    H=ha+hv; P_=[1,0,1,3]*2 if golf else [3,2,1,0,0,1,1,2]      # golf = golfplaat met smalle ribbels
     for j in range(H):
         hip=ins*(j+1)/ha if j<ha else ins*(H-j)/hv; e=max(0,4-j) if j<ha else 0; Y=y+j
         for i in range(e,w-e):
@@ -145,6 +149,27 @@ def rand_(c,x,y,w,R):
     for i in range(w): q=(x+i)%8; c.p(x+i,y,R[0] if q in(2,3,4,5) else R[2]); c.p(x+i,y+1,R[1] if q in(2,3,4,5) else R[3]); c.p(x+i,y+2,R[2] if q in(3,4) else R[4]); c.p(x+i,y+3,R[4])
     for a in (x-1,x+w): c.r(a,y,a,y+2,R[4])
     return y+4
+def stro(c,x,y,w,ha,hv,T,ins=17):
+    """schilddak van stro: dezelfde vlakken als schild(), maar zacht afgerond, met halmen, lagen en een dikke afgesneden rand"""
+    H=ha+hv; n=y+ha
+    for j in range(H+6):
+        Y=y+j; e=(9,6,4,3,2,1,1)[j] if j<7 else 0; e=e if j<H+3 else (1,2,4)[j-H-3]; hip=ins*(j+1)/ha if j<ha else ins*(H-j)/hv
+        for i in range(e,w-e):
+            X=x+i; h=((X*5)%8+(X//8%2)*3)%8; r=i==e or i==w-e-1 or j==0 or j==H+5
+            if r: c.p(X,Y,T[4]); continue
+            if j>=H: c.p(X,Y,T[4] if j==H else T[min(3,(0 if X%4 in(1,2) else 1)+(i>w-10)+(j==H+4))]); continue                 # snijkant van het stro
+            laag=(j-ha)%10 if j>=ha else (ha-j)%9
+            if i<hip-1: t=(0,0,1,0,1,0,0,1)[(i+Y*3)%8]
+            elif i>w-hip: t=(2,3,2,3,3,2,3,3)[(i+Y*3)%8]
+            elif j<ha: t=(0,0,1,0,0,1,0,0)[h]
+            else: t=(1,1,2,1,0,1,2,1)[h]+(laag==9 or laag==8 and h%3==0)-(laag in(0,1) and h in(1,4,6)); t=max(0,t)
+            if j>=ha and abs(i-hip)<.8: t=0
+            if j>=ha and abs(i-(w-hip))<.8: t=3
+            c.p(X,Y,T[min(3,t)])
+    for i in range(ins-4,w-ins+4):                                # nokbundel, om de 8 px gebonden
+        k=i in(ins-4,w-ins+3)
+        for q in range(-3,4): c.p(x+i,n+q,T[4] if q in(-3,3) or k else T[3] if (i+q)%8==0 else T[0 if q<0 else 1 if q<2 else 2])
+        if not k: c.p(x+i,n+4,T[2]) 
 def lessenaar(c,x,y,w,h,R):
     """afdakje dat naar voren afloopt, van boven"""
     for j in range(h):
@@ -205,12 +230,8 @@ def gestapeld(M=ROZE,L=BLW,stand=0):
     for x,w,R in ((15,5,ROOD),(21,5,OKER)): c.r(x-1,yt-24,x+w,yt-13,R[4]); c.r(x,yt-23,x+w-1,yt-14,R[1]); c.r(x+w-1,yt-23,x+w-1,yt-14,R[2]); c.r(x,yt-10,x+w,yt-9,KEI[2])
     c.r(13,yt-25,28,yt-25,KALK[4]); c.r(13,yt-25,13,yt-8,HOUT[3])
     muur(c,30,71,yt-32,yt-9,M,9); c.shade(31,yt-8,73,yt-6,[KEI])
-    x0,x1,y0,y1=26,75,15,yt-31                                   # golfplaat van boven, ribbels lopen naar voren
-    for x in range(x0,x1+1):
-        s_=(x-x0)//17
-        for y in range(y0+s_,y1+s_+1): q=x%4; t=(1,0,1,2)[q]+(y>y1+s_-9); c.p(x,y,TEJA[4] if y in(y0+s_,y1+s_) or x in(x0,x1) else TEJA[3] if (y-y0-s_)==(y1-y0)//2 else TEJA[min(3,t)])
-        c.shade(x,y1+s_+1,x,y1+s_+3,[M])
-    for x,y in ((33,21),(62,24),(48,36),(68,38)): c.r(x-1,y-1,x+5,y+4,KLEI[4]); c.r(x,y,x+4,y+3,KLEI[1]); c.r(x,y,x+3,y+1,KLEI[0])
+    y=schild(c,25,10,52,15,22,TEJA,9,True); schaduw(c,30,71,y,4)                                    # golfplaten dak met nok en zijvlakken
+    for x,q in ((37,15),(58,13),(42,34),(61,37)): c.shade(x+1,q+4,x+7,q+6,[TEJA]); c.r(x-1,q-1,x+5,q+4,KLEI[4]); c.r(x,q,x+4,q+3,KLEI[1]); c.r(x,q,x+3,q+1,KLEI[0])
     raam(c,38,yt-24,L,False,True,8,9); raam(c,55,yt-24,L,False,True,8,9)
     raam(c,56,b-21,L,False,True,10,11)
     for i in range(6): y=b+1-i*6; c.r(0,y-6,12,y,KLEI[4]); c.r(1,y-5,11,y-3,WARM[0]); c.r(1,y-2,11,y-1,WARM[2])       # trap van boven
@@ -219,17 +240,7 @@ def leem(M=WARM,L=ROOD,stand=0):
     """laag leemhuis: dik strodak van boven met een gebonden nok, ronde broodoven ernaast"""
     H=92; c=C(80,H); b=H-6; T=PLANK; nok=24
     muur(c,10,65,50,b,M,11,3)
-    for y in range(5,58):
-        for i in range(36):
-            u=(i+.5)/35.5; bov=5+int(10*max(0,u-.45)**2/.3); rnd=52+hsh(i,3)%4-int(u*u*4)
-            if not bov<=y<=rnd or u>1: continue
-            for X,z in ((38-i-1,0),(38+i,1)):
-                if y<nok: v=(y-5)*8//19; t=(0,1,0,0,1,0,1,0)[(X+v//4*3)%8]+((y+(X*3)%5)%8>6)
-                else: t=(1,2,1,0,2,1,1,2)[(X+(y//8%2)*2)%8]+((y+(X*3)%5)%8>5)
-                t+=(i>31)*z; c.p(X,y,T[4] if y in(bov,rnd) or i==35 else T[min(3,t)])
-    for x in range(8,68):                                       # nok: dikke rol stro, om de 16 px gebonden
-        for j in range(-2,4): c.p(x,nok+j,T[4] if j in(-2,3) else ROOD[1] if x%16 in(6,7) else T[(0,0,1,2)[j+1]])
-    c.r(7,nok-1,7,nok+2,T[4]); c.r(68,nok-1,68,nok+2,T[4]); [c.p(x,nok+4,T[3]) for x in range(8,68)]
+    stro(c,4,5,68,17,30,T)
     schaduw(c,11,65,54,5)
     for y in range(b-24,b+1):                                   # oven: koepel van boven
         for x in range(60,80):
@@ -275,11 +286,7 @@ def mart(stand=0):
     W,H=80,104; c=C(W,H); b=H-6; cx=40; yt=42
     muur(c,6,73,60,b,WARM,13); tr=[(16,yt),(23,yt+5),(30,yt+10),(35,yt+15)]; m=np.zeros((H,W),bool)
     for w,y in tr: m[y:66,cx-w:cx+w]=True
-    v=C(W,H); vloer(v,cx-35,9,cx+34,yt+14,KEI,5); c.at(v,0,0)      # plat dak met rand
-    c.r(cx-4,20,cx+5,34,BLW[4]); c.r(cx-3,21,cx+4,26,BLW[0]); c.r(cx-1,22,cx+2,24,BLW[2]); c.r(cx-3,27,cx+4,33,BLW[1])       # watertank
-    for i in range(cx-31,cx+31):
-        if abs(i-cx)>17: h_=2+hsh(i,1)%4; c.r(i,40-h_,i,42,BLAD[1+i%2]); c.p(i,39-h_,[MAGR[1],BLAD[4],GEEL,BLAD[4]][i%4])
-    for a in (cx-27,cx+13): c.r(a,20,a+13,30,BLW[4]); c.r(a+1,21,a+12,29,GLAS[2]); c.r(a+1,21,a+12,22,GLAS[1]); c.r(a+6,21,a+7,29,BLW[4])    # daklichten
+    v=C(W,H); y_=schild(v,6,8,68,18,30,BLW,14); c.at(v,0,0)          # blauw schilddak achter de geschilderde gevel
     g=C(W,H)
     for y,x in zip(*np.nonzero(m)): g.p(x,y,BLW[1])
     for w,y in tr: g.r(cx-w,y,cx+w-1,y+2,BLW[0]); g.r(cx-w,y+3,cx+w-1,y+3,OKER[1])

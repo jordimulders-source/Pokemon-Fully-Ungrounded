@@ -6706,6 +6706,7 @@ BattleScript_DimensionalWarpActivates::
     printstring  STRINGID_PKMNTWISTEDDIMENSIONS
     waitmessage B_WAIT_TIME_LONG
     playanimation BS_BATTLER_0, B_ANIM_TRICK_ROOM
+    restoreattacker
 	return
 
 @ Project Grounded: Weather Report (Castform). Zet het weer waar het doelwit het zwakst tegen is en slaat dan toe.

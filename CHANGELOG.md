@@ -9539,3 +9539,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2156] - Bleb Florp: verdeling van de Pokémon akkoord
 - Jordi: "Verdeling is goed", "maar dat wordt later nog meer". De teams van Klunp, Floyl, Slunk en Ooump blijven voor nu zoals ze in de ROM staan (alleen documenten bijgewerkt).
+
+### [v.0.0.2157] - Acht eigen gymgebouwen en acht voorstellen voor gympuzzels
+- Elke gymstad heeft een eigen gebouw naar type en plek (Jordi): aardheuvel in Salterra, ijskristalhut in Helado Heights, ovens in San Picante, drakenhal in Las Ruincas, stokerij met vaten in Havenstad, vlinderhal in Rio de Saudade, boomhuis in Switi Moksi City, sterrenwacht in Astrazonas. Motief overal gelijk: poort met rond typeschild, geweven band, dubbele deur en twee zuilen met een Poké Ball. In de emulator naar alle acht de deuren gelopen; de deuren zijn nog dicht. Tekenwerk: `tools/concept/kaarten/gyms.py`, beelden `docs/concept/kaarten/gyms/`.
+- De weg in Switi Moksi City ligt één cel lager, zodat de boom past.
+- `docs/concept/GYMS.md`: per gym een puzzel (De Zandloper, De Ontdooiers, De Lont, De Slapende Draak, De Stank, De Stoet, Het Dakraam, De Planeten). Voorstel van Claude, wacht op Jordi.

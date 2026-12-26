@@ -325,7 +325,7 @@ def bouw():
     k.zetob(zijwagon(ROOD,W=112,soort='center'),21,15,'gebouw',(7,4),deur=24); k.zetob(martwagon(),29,15,'gebouw',(7,4),deur=32)
     k.zetob(kopwagon(OKER,TURK),3,30,'gebouw',(3,5),deur=4); k.zetob(kopwagon(TURK,ROOD),7,29,'gebouw',(3,5),deur=8)
     k.zetob(zijwagon(BLW,W=112,L=OKER,seed=3),11,27,'gebouw',(7,3),deur=14)
-    k.zetob(zoutgym(),23,30,'gebouw',(9,5),deur=27)
+    import gyms; k.zetob(gyms.gym('g_grond'),23,30,'gebouw',(9,5),deur=27)
     k.zetob(locwrak(),20,39,'gebouw',(8,3)); k.zetob(kopwagon(ROEST,ROEST,ROEST),29,38,'gebouw',(3,5)); k.zetob(kopwagon(ROEST,ROEST,ROEST),32,40,'gebouw',(3,5))
     k.zetob(watertoren(),37,18,'gebouw',(3,1)); k.zetob(buffer(),20,15,None,(1,1))
     for x,y in ((1,31),(17,34),(15,36),(36,36),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))

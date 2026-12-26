@@ -9451,3 +9451,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2130] - Frame 2 op de takenlijst
 - Frame 2 opnieuw staat in `TODO.md`: in delen (Gemini-limieten), pas beginnen als Jordi het zegt.
+
+### [v.0.0.2131] - Muziektheorie: de intro van gevechtsnummers
+- Op vraag van Jordi de intro's van dertien gevechtsnummers uit Emerald en FireRed ontleed (zaagtand van halve tonen, vaste toon met zakkende lijn, landing van een halve toon ernaast) en vergeleken met onze Battle! Trainer: `docs/concept/muziek/THEORIE.md`. Niets in de ROM.

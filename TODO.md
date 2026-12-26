@@ -63,7 +63,7 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Pas beginnen als Jordi het zegt**, in een nieuw gesprek ("we gaan ermee aan de slag in een nieuw gesprek zodra ik dat zeg"). In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
-- Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen typt hij in het werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
+- Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)
 - **Jukebox, platen (later, Jordi 22 dec):** "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar". Techniek ligt klaar (flag per nummer, `tools/grounded/jukebox.py`).

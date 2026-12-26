@@ -9467,3 +9467,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2135] - Luisterclips van de gevechtsintro's
 - Jordi wilde de intro's horen: clips van Emerald, FireRed en onze Battle! Trainer (in lagen en naast elkaar, met de rivaal en de Elite Four) in de chat gestuurd. Niets in de ROM; de clips staan niet in de repo. Les over het menupiepje in `docs/lessen/MUZIEK.md`.
+
+### [v.0.0.2136] - Frame 2: houdingen van Jordi vastgelegd
+- Voor alle 89 frame 2's die over moeten staat nu letterlijk wat Jordi wil zien: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/HOUDINGEN.md`.

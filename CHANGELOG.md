@@ -9457,3 +9457,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2132] - Frame 2: oordeel van Jordi vastgelegd
 - Alle 137 gekeurd: 89 moeten over, 48 zijn goed. Lijst met redenen: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/OORDEEL.md`.
+
+### [v.0.0.2133] - Battle! Klunp gestart: lessen verzameld en riffproef ronde 1
+- Het gesprek over het nummer van de grunts helemaal nagelezen; wat ontbrak of niet klopte in de documenten is bijgewerkt. Alles voor dit nummer staat in `docs/concept/muziek/klunp/README.md`.
+- Vier korte clips (`previews/fu_vs_klunp_r1_a` t/m `d`): zelfde intro als de grunts, daarna een riff in 7/8 met een loopje in 2/4 erboven. Nog niet in de ROM. Generator `tools/grounded/fu_klunp.py`, controle van de intro `klunp_intro_check.py`.

@@ -81,5 +81,5 @@ Jordi over de vier hoofden zonder bal, letterlijk: "allemaal juiste ontwerp, pas
 Jordi op de vraag of de schetsen goed zijn en Claude kan bouwen: "Ja". Opnames uit de emulator: `r1/<florp>.mp4`.
 - Code `src/data/bleb_intro.h` (`B_TRANSITION_BLEB_FLORP`), tabellen uit `tools/grounded/bleb_intro.py`. Nummer en intro hangen aan `TRAINER_CLASS_BLEB_FLORP` (`src/battle_setup.c`, `src/pokemon.c`): elke trainer van die klasse krijgt ze vanzelf; kleuren en hoofd volgen de trainerfoto. Bij twee tegenstanders telt de eerste.
 - Klunp speelt nu ook `MUS_FU_VS_BLEB`; zijn eigen nummer komt later en moet met dezelfde muziekintro beginnen.
-- **Verschuift de BLEH** (Jordi past hem bij het nummer zelf aan): `BLEH`, `SNARE` en `RIFF` bovenaan `bleb_intro.py` wijzigen, script draaien, bouwen, meten met `bleb_introsync.py <opname.mp4>`.
+- **Verschuift de BLEH toch** (niet de bedoeling: Jordi laat hem zoals hij is, 26 dec: "prima, akkoord!"): `BLEH`, `SNARE` en `RIFF` bovenaan `bleb_intro.py` wijzigen, script draaien, bouwen, meten met `bleb_introsync.py <opname.mp4>`.
 - Gemeten: 60 beelden per seconde; kicks, accenten, BLEH en snares vallen hooguit twee beelden naast het geluid. Klein verschil met schets 2: heel dunne ringen in Klunps driehoek (smaller dan een pixel) zijn weggelaten, dat werden stippellijnen.

@@ -144,7 +144,7 @@ Uit de bladmuziek (een deel van de bladen nagelezen), in stappen vanaf de grondt
 - Gitaar met overdrive, octaver/harmonizer en delay; begin met tremolo. **Nagemeten 25 dec:** die overdrive is licht: in vijf van de zeven opnames is de grondtoon (vrijwel) de sterkste toon en in alle zeven steekt de aanslag 6-19 dB boven de naklank uit. (Automatische meting in de mix, in Yor Zarad op weinig noten.) Drums sterk gedempt en van dichtbij opgenomen, zoals bij funk. Bas en gitaar komen van een Precision- en een Stratocaster-type.
 
 ## Wat dit betekent voor ons nummer (voorstellen Claude, nog te bespreken)
-- **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest.
+- **Twee nummers, een idee:** grunt en leider krijgen elk een eigen truc met de telling, maar volgen allebei dezelfde vijf punten uit hoofdstuk 0. Welke truc bij wie: Jordi kiest. (26 dec: 7/8 tegen 2/4 bij Klunp is een voorstel van Claude, Jordi zei "prima"; `klunp/README.md`.)
 - **Lengte:** hun nummers duren 5 tot 7 minuten en wachten soms anderhalve minuut met de drums. In een gevecht kan dat niet; het stapelen moet dan per lus gaan in plaats van per minuut.
 - **Climax op de GBA:** alle vijf de trucs kunnen zonder tempowissel en kosten vooral drumslagen. Een lus kan zo eindigen: dronen, alle partijen samen op dezelfde riff, een roffel van zacht naar hard, landen, en terug naar het begin.
 - Een riff van 24 achtsten die eerst als 12/8 en daarna als 4/4 klinkt, past goed bij een lus op de GBA: de noten blijven, alleen de drums veranderen.

@@ -66,6 +66,7 @@ Speelbaar in de ROM (26 dec), de gevechten volgen later: `docs/concept/kaarten/g
 - **Techniek:** middel. Een staart van hooguit zes objecten die elkaars vorige stap nemen; de oude volgers zijn uit de ROM, dit wordt een klein eigen systeem.
 
 ## 7. Grass: Het Dakraam
+Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** de zaal is schemerig en in het dak zitten luiken. Met touwen langs de muur zet je er steeds één open. Waar het licht valt, schiet alles omhoog: ranken worden een ladder, een blad een brug, maar een struik ook een haag. Sluit je het luik, dan krimpt het weer.
 - **De denkstap:** licht helpt en hindert tegelijk. Soms sta je op een blad terwijl je het volgende raam opent, en brengt de plant je omhoog.
 - **De stad erin:** elke zaal is de moestuin van een andere familie uit de smeltkroes.

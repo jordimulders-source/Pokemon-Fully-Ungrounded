@@ -2,10 +2,6 @@
 Smeltkroes_MapScripts::
 	.byte 0
 
-Smeltkroes_EventScript_Locked::
-	msgbox Smeltkroes_Text_Locked, MSGBOX_SIGN
-	end
-
 Smeltkroes_EventScript_Npc1::
 	msgbox Smeltkroes_Text_Npc1, MSGBOX_NPC
 	end
@@ -41,11 +37,6 @@ Smeltkroes_EventScript_Sign2::
 Smeltkroes_EventScript_Sign3::
 	msgbox Smeltkroes_Text_Sign3, MSGBOX_SIGN
 	end
-
-Smeltkroes_Text_Locked:
-	.string "Roots have grown over the door. A\n"
-	.string "note says: Gym closed for now. The\l"
-	.string "plants made the decision.$"
 
 Smeltkroes_Text_Npc1:
 	.string "Seven kinds of houses, nine kinds\n"

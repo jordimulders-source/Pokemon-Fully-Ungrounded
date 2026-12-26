@@ -195,3 +195,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Basis + alt-tekeningen in één tegelset** kost per dungeon ±25 KB extra en maakt bruggen, poorten en karren zonder losse tegelcode.
 - **Een wand eet de onderste twee rijen vloer erboven op** ('rots'-buiten): controleer uitgangen aan de zijkant op de echte botsing (de Gletsjergrot had een uitgang half in de muur).
 - **Mensen niet binnen 6 cellen van een grotmond** (zit in `sielo_wereld.py`), anders springt een trainer je bij elke uitgang op de nek.
+- **Licht en schemer (26 dec):** teken alles in volle kleur op zes paletten en maak daar zes donkere van; een donkere tegel is dezelfde tegel met een ander palet. Textuur periodiek en voorwerpen op 8 px uitlijnen scheelde ±700 tegels. Laat de controle ook eisen dat elk bord, elke bel en elke doorgang bereikbaar blijft na het versieren (`dakraam.py`).

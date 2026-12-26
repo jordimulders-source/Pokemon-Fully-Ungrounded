@@ -246,12 +246,4 @@ INHOUD=dict(
   npc=[('hiker',22,50,"Four big holes, one big pressure. With all of them open you get a warm foot and nothing else.|Put a lid on one, and the others start to throw. Put a lid on three, and the last one throws you across the room."),
    ('gentleman',33,12,"I came in by the desert. The small hole over there blows you back to the start. It blew my hat back an hour ago.")],
   items=['FIRE_STONE','MAX_REPEL','RARE_CANDY','CHARCOAL','HEAT_ROCK']))
-def P(s): return [tuple(int(z) if z.isdigit() else z for z in q.split()) for q in s.split(',')]
-WILD=dict(  # soort laagste hoogste, van gewoon naar zeldzaam (12 plekken: 20 20 10 10 10 10 5 5 4 4 1 1)
- hoogvlakte=dict(land=P('TILLEGS 3 4,KISKIDDO 3 4,MINCCINO 3 5,CUYBY 3 5,NICKIT 3 5,MUDBRAY 4 5,NATU 4 5,SANDSHREW 4 6,ZAPACHA 4 5,GEODUDE 4 6,ZAPACHA 5 6,CUYBY 6 6'),vis=P('MAGIKARP 5 8,BARBOACH 5 8,POLIWAG 8 10')),
- spoortunnel=dict(kans=8,land=P('GEODUDE 6 7,DRILBUR 6 7,ROLYCOLY 6 7,MAGNEMITE 6 8,ARON 6 8,GEODUDE 7 8,SCRAPSTACK 7 8,DRILBUR 8 8,SCRAPSTACK 8 8,ARON 8 8,MAGNEMITE 8 8,ROLYCOLY 8 8')),
- bergroute=dict(land=P('WOOLOO 8 9,SWABLU_REGIONAL 8 10,NATU 8 9,RUFFLET_REGIONAL 8 10,SWINUB 9 11,SNOVER 9 11,SNOM 9 10,VULPIX_ALOLA 9 11,SNEASEL 10 12,ABSOL 10 12,SANDSHREW_ALOLA 11 12,ABSOL 12 12'),vis=P('MAGIKARP 7 10,BARBOACH 8 11,POLIWAG 10 12')),
- ijsgrot=dict(kans=8,land=P('SWINUB 11 12,SNOM 11 12,BERGMITE 11 12,GLOBSNAIL 11 12,SNEASEL 11 13,CRYOGONAL 11 13,SANDSHREW_ALOLA 12 13,GLOBSNAIL 12 13,VULPIX_ALOLA 12 13,CRYOGONAL 13 13,BERGMITE 13 13,SNEASEL 13 13')),
- laguneroute=dict(land=P('SILICOBRA_REGIONAL 12 13,NACLI 12 13,VULPIX 12 14,GLIGAR 12 14,SLUGMA 13 14,BALTOY_REGIONAL 13 14,FLAMIGO 13 15,DUSTLY 13 15,TORKOAL 14 15,CASTFORM 14 15,DUSTLY 15 15,CASTFORM 15 15'),vis=P('MAGIKARP 10 13,POLIWAG_REGIONAL 12 14,GUMFISH 13 15')),
- rode_lagune=dict(land=P('FLAMIGO 14 15,NACLI 14 15,SLUGMA 14 16,VULPIX 14 16,GLIGAR 14 16,SILICOBRA_REGIONAL 15 16,BALTOY_REGIONAL 15 17,DUSTLY 15 17,TORKOAL 16 17,CASTFORM 16 17,DUSTLY 17 17,TORKOAL 17 17'),vis=P('MAGIKARP 12 15,POLIWAG_REGIONAL 14 16,GUMFISH 15 17')),
- lagunegrot=dict(kans=8,land=P('SLUGMA 16 17,NACLI 16 17,ROLYCOLY 16 17,BALTOY_REGIONAL 16 17,DUSTLY 16 18,TORKOAL 16 18,GLIGAR 17 18,SLUGMA 17 18,DUSTLY 18 18,TORKOAL 18 18,BALTOY_REGIONAL 18 18,NACLI 18 18')))
+# Wilde Pokémon: tools/grounded/vindplaatsen/ (soorten.txt en plekken.txt)

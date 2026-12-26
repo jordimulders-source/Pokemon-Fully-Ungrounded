@@ -23,6 +23,10 @@ Tafelberg_EventScript_Sign2::
 	msgbox Tafelberg_Text_Sign2, MSGBOX_SIGN
 	end
 
+Tafelberg_EventScript_Sign3::
+	msgbox Tafelberg_Text_Sign3, MSGBOX_SIGN
+	end
+
 Tafelberg_Text_Npc1:
 	.string "The top is flat. I climbed for two\n"
 	.string "days to stand on something flat.\l"
@@ -51,4 +55,8 @@ Tafelberg_Text_Sign1:
 Tafelberg_Text_Sign2:
 	.string "Tafelberg\n"
 	.string "East: Switi Moksi City$"
+
+Tafelberg_Text_Sign3:
+	.string "Tafelberg\n"
+	.string "South: Kruinwoud$"
 

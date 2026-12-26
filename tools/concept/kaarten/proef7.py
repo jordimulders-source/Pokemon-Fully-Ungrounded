@@ -300,6 +300,7 @@ G7['havenstad']=dict(deel=[(28,72),(0,46)],m=(92,72),buiten='zee',seed=2,strand=
  h=[('pc_stad',34,45),('mart',46,45),('g_gif',68,43),('k_rood',6,40),('k_geel',12,40),('k_roze',20,42),('k_turk',8,27),('k_roze',14,27),('k_geel',20,27),('k_geel',36,28),('k_roze',56,28),('k_geel',44,28),('k_turk',66,28),('k_roze',72,28),('k_geel',78,28),('flat',16,15),('flat2',28,15),('flat2',34,15),('k_roze',58,16),('flat',70,16),('k_turk',76,16)],
  o=[(container,72,48,(4,2)),(lambda:container(BLW),76,50,(4,2)),(lambda:container(OKER),70,51,(4,2)),(kraan,76,56,(0,0)),(kraan,66,57,(0,0)),(vuurtoren,16,66,(3,2)),(vrachtschip,70,65,(0,0),None),(bouwer_boot,22,62,(0,0),None),(bouwer_boot,8,64,(0,0),None),(bouwer_boot,48,66,(0,0),None),(fontein,40,54,(4,2))],it=[(16,63),(61,65),(74,7)])
 if __name__=='__main__':
+    import kruinwoud; G7.update(kruinwoud.G7)
     U=sys.argv[1]; os.makedirs(U,exist_ok=True)
     for n in [a for a in sys.argv[2:] if a!='rom'] or G7:
         k=gebied(G7[n],n)

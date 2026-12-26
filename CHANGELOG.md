@@ -9551,3 +9551,40 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2159] - Battle! Klunp v4
 - Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.
+
+### [v.0.0.2160] - Battle! Klunp in de game
+- Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
+- Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
+
+### [v.0.0.2161] - Muziekdocumentatie samengevat
+- Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.
+
+### [v.0.0.2162] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
+- **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
+- Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.
+- **`WERELDPLAN.md`** (voorstel): van 13 naar 27 lussen, van 12 naar 6 doodlopende plekken, jungle van 4 naar 12 plekken, Cactuswoestijn vervalt; per plek de vondst en de beloning. Schets `regiokaart6_namen.png`.
+- **`RUIMTEBEGROTING.md`**: 11,56 MB vrij, waarvan 4 MB vast voor muziek; rekening gehouden met 40 tot 60 nieuwe Pokémon. Correctie: een grote kaart kost ±53 KB, niet 5–15. Meten: `tools/grounded/ruimte.py`.
+
+### [v.0.0.2163] - Battle! Huacasa ronde 1: drie ondergronden
+- Op verzoek van Jordi ("laten we een theme voor huacasa maken"): drie korte proeven van alleen de motor, met aan het eind de negen noten van Mamallpa er langzaam overheen (`docs/concept/muziek/huacasa/`, `tools/grounded/fu_huacasa.py`). Nog geen melodie en niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2164] - Gebouwen in de vorm van onze Pokémon, en standbeelden
+- Naar het idee van de Battle Pike (Jordi): acht grote gebouwen waar je zelf in loopt, van Gengas, Sipmate, Salticonda, DJ Rotom, Ludicolo, Blobble, Starmie en Glyptitan. Alleen soorten waarvan de voorkant goed in te schatten is.
+- Standbeelden van de regional Baltoy en Claydol, elk klein en groot, schoon en begroeid met mos.
+- Alles past los binnen het tegelbudget (280-396 tegels per gebouw). Nog niet in de ROM en nog geen plek; wacht op Jordi. Beelden: `docs/concept/kaarten/pokegebouwen/`.
+
+### [v.0.0.2165] - Vindplaatsen: elke Pokémon heeft een plek in Sielo
+- 567 dexnummers, 601 soorten met regional forms: 441 in het wild, de rest via evolutie, plus 21 op een aparte lijst (starters, fossielen, Huacasa, legendaries, Lanymph, Gnometrotter). Hiervoor waren 135 soorten nergens te krijgen.
+- Los van de kaart: `soorten.txt` (leefgebied, vanaf welke gym, kans) en `plekken.txt` (één regel per plek) in `tools/grounded/vindplaatsen/`; `vindplaatsen.py` maakt de wilde tabellen en `docs/concept/VINDPLAATSEN.md`. Kruinwoud staat er ook in.
+- Alle tabellen van de beta-wereld zijn vervangen. Pecklith (fossiel) zit niet meer in het wild. Levels zijn overgenomen, de levelcurve komt later.
+- `dex_check.py` werkt weer (gaf 0 soorten sinds expansion 1.17.1) en telt de testkaart en debugscripts niet meer mee.
+- Getest in de emulator op Altiplano Trail, IJsgrot, Kruinwoud en Onderwater.
+
+### [v.0.0.2166] - Zeven echte dungeons met elk een eigen puzzel
+- De zeven grotten waren bijna allemaal rechte gangen (Jordi) en zijn helemaal opnieuw gemaakt: **Spoortunnel** (mijnkar en wissels), **IJsgrot** (je spiegelbeeld loopt gespiegeld mee), **Lagunegrot** (vier geisers op één druk), **Kratergrot** (lichtbruggen tussen sterren, hooguit vier tegelijk), **Spooktunnel** (seinlicht: de planken van nu of de trein van toen), **Gletsjergrot** (ijsblokken drijven weg en worden bruggen) en **Zwammenrijk** (weinig sporen, veel plekken om een paddenstoelbrug te planten). Geen Strength.
+- Drie doodlopende grotten hebben een tweede uitgang: Lagunegrot naar de Woestijnroute, Kratergrot naar de Hoge pas, Zwammenrijk naar het Verdronken woud.
+- Onregelmatiger na feedback van Jordi: elk eiland een eigen maat en vorm, niet meer op rijen en kolommen, losse brokken ertussen en bochten in de gletsjerrivier.
+- Je kunt nergens vastzitten (alle standen nagerekend) en wat je één keer hebt opgelost, staat de volgende keer klaar. Zijpaden met items, drie schatkamers, bij elke ingang iemand die de regel kort uitlegt.
+- Nieuw: `src/fu_dungeons.c`, `tools/concept/kaarten/dungeons.py` (ontwerp en oplosser), `dungeontest.py` (speelt de oplossingen na in de emulator). Stand per dungeon in de save: **oude saves werken niet meer**.
+- Zwammenrijk: minder wilde Pokémon (16 naar 8), zoals de andere grotten. Trainers en voorbijgangers staan niet meer vlak voor een grotmond. Ruimte: nog ±11,9 MB vrij.
+- Uitleg, beelden en opnames: `docs/concept/kaarten/dungeons/README.md`.

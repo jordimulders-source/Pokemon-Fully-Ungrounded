@@ -825,6 +825,28 @@
       "border_filepath": "data/layouts/Ruimte/border.bin",
       "blockdata_filepath": "data/layouts/Ruimte/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KRUINWOUD",
+      "name": "Kruinwoud_Layout",
+      "width": 88,
+      "height": 80,
+      "primary_tileset": "gTileset_Sielo_kruinwoud0",
+      "secondary_tileset": "gTileset_Sielo_kruinwoud1",
+      "border_filepath": "data/layouts/Kruinwoud/border.bin",
+      "blockdata_filepath": "data/layouts/Kruinwoud/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KRUINEN",
+      "name": "Kruinen_Layout",
+      "width": 88,
+      "height": 80,
+      "primary_tileset": "gTileset_Sielo_kruinen0",
+      "secondary_tileset": "gTileset_Sielo_kruinen1",
+      "border_filepath": "data/layouts/Kruinen/border.bin",
+      "blockdata_filepath": "data/layouts/Kruinen/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

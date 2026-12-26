@@ -731,6 +731,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Tafelberg/scripts.inc"
 	.include "data/maps/Rivierroute/scripts.inc"
 	.include "data/maps/Verdronkenwoud/scripts.inc"
+	.include "data/maps/Kruinwoud/scripts.inc"
+	.include "data/maps/Kruinen/scripts.inc"
 	.include "data/maps/Diepejungle/scripts.inc"
 	.include "data/maps/Jungleafdaling/scripts.inc"
 	.include "data/maps/Jungleafdaling2/scripts.inc"

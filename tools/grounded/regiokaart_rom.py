@@ -77,6 +77,7 @@ PLEK = {
  'ONWEERSMOERAS': (rij(23,2,24,2) + rij(24,3,25,3) + rij(26,3,26,5), (24,3,2,1)),
  'SMELTKROES': (rij(26,6,27,6), (26,6,2,1)),
  'TAFELBERG': ([(24,7)], (24,7,1,1)),
+ 'KRUINWOUD': ([(23,9)], (23,9,1,1)),                                 # voorstel, nog zonder icoon op de kaart
  'RIVIERROUTE': (rij(25,6,25,9) + rij(22,10,25,10), (22,10,4,1)),
  'VERDRONKEN_WOUD': (rij(19,10,21,10), (19,10,3,1)),
  # geen eigen vak: het spelericoon staat op de plek waar je naar binnen gaat (sRegionMap_SpecialPlaceLocations geeft de naam)

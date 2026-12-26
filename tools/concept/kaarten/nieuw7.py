@@ -4,9 +4,11 @@ Een plek met delen wordt opgeknipt; je wisselt op een trap die in beide delen st
 from types import SimpleNamespace as NS
 import veld; veld.SPEL=True
 from proef7 import *
-PIJL=dict(N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
+import kruinwoud; G7.update(kruinwoud.G7)
+PIJL=dict(G='MB_MT_PYRE_HOLE',V='MB_NORMAL',N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
 NAMEN=dict(inkaklim=['inkapad','inkapad2','inkapad3'],jungleafdaling=['jungleafdaling','jungleafdaling2','jungleafdaling3','jungleafdaling4'],havenstad=['havenstad','havenstad2'],
  wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'])
+NAMEN.update({n:[n] for n in kruinwoud.UIT7})
 PLEKVAN={n:(p,i) for p,l in NAMEN.items() for i,n in enumerate(l)}
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
 UIT=dict(
@@ -17,8 +19,9 @@ UIT=dict(
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
-RAND=dict(waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
-GROT={'ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
+UIT.update(kruinwoud.UIT7)
+RAND=dict(kruinwoud=(2,38),kruinen=(2,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+GROT={'kruinen','ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""
     from spel import MBN
@@ -40,6 +43,7 @@ def dicht7(k,S,n):
     if n in GROT: g[land]=MBN['MB_CAVE']
     q=k.grascel&land; g[q]=MBN['MB_TALL_GRASS']|k.grassoort[q]<<8
     if bt=='diep': g[land]=MBN['MB_NO_SURFACING']; g[q]=MBN['MB_SEAWEED_NO_SURFACING']; g[k.boven&land]=0
+    for x,y in getattr(k,'sprong',()): g[y,x]=MBN['MB_JUMP_SOUTH']; d[y,x]=True
     g[k.trap]=0; k.over|=w&(k.b.a[...,3].reshape(H,P,W,P).any((1,3))); return g,d,el
 def loop(g,d,el,a,water=False):
     z={a}; st=[a]; H,W=d.shape
@@ -58,14 +62,14 @@ def delen(n):
     from spel import MBN
     S=G7[n]; k=gebied(S,n); uit=UIT[n]; bord=[]
     for u,(cs,r) in uit.items():                                # wegwijzer naast elke uitgang
-        if r=='D' or n in('onderwater','ruimte'): continue
+        if r in 'DGV' or n in('onderwater','ruimte'): continue
         x,y=cs[0]; dx,dy=dict(N=(0,1),Z=(0,-1),W=(1,0),O=(-1,0))[r]
         c=[(x+dx*i+q*(dy!=0),y+dy*i+q*(dx!=0)) for i in (3,2,4,5,6) for q in (-1,2)]; c=[(a,b) for a,b in c if 0<=a<k.W and 0<=b<k.H and not(k.bezet|k.dicht|k.p|k.trap)[b,a] and k.L[b,a]>=0]
         if c: k.zetob(bordje(),*c[0],None,(1,1)); bord.append((c[0],u))
         else: print('  geen plek voor bord',n,u)
     k.leg(); g,d,el=dicht7(k,S,n)
     for u,(cs,r) in uit.items():
-        for x,y in cs: g[y,x]=MBN[PIJL[r]]; d[y,x]=False; el[y,x]=el[y,x] if el[y,x]!=1 else 3; r=='D' and k.over.__setitem__((y,x),False)
+        for x,y in cs: g[y,x]=MBN[PIJL[r]]; d[y,x]=False; el[y,x]=el[y,x] if el[y,x]!=1 else 3; r in 'DG' and k.over.__setitem__((y,x),False)
     deur=[(x,y-1) for x,y in k.deuren]
     for x,y in deur: g[y,x]=MBN['MB_NON_ANIMATED_DOOR']; d[y,x]=False
     D=S.get('deel',[(0,k.H)]); ks=[]
@@ -92,7 +96,11 @@ def delen(n):
             w=next(u for u in q.uit if u in q.naar); st=q.uit[w][0]; z_=loop(*q.geb,st)
             for u in [u for u,cs in q.uit.items() if cs[0] not in z_]:
                 for x,y in q.uit.pop(u): q.geb[1][y,x]=True
-        q.start=tuple(map(int,st)); los=loop(*q.geb,q.start); nat=loop(*q.geb,q.start,True); lokaal=lambda c:(int(c[0]),int(c[1]-q.a0)); bin_=lambda c:q.a0<=c[1]<q.b0
+        q.start=tuple(map(int,st)); los=loop(*q.geb,q.start); nat=loop(*q.geb,q.start,True); q.ook=[(int(x),int(y-q.a0)) for x,y in S.get('ook',()) if q.a0<=y<q.b0]
+        for c in q.ook:
+            if c in nat: print('  LET OP: dichte plek is gewoon te bereiken',c)
+            los|=loop(*q.geb,c); nat|=loop(*q.geb,c,True)
+        lokaal=lambda c:(int(c[0]),int(c[1]-q.a0)); bin_=lambda c:q.a0<=c[1]<q.b0
         fout={u:[c for c in cs if c not in los] for u,cs in q.uit.items()}; fout={u:c for u,c in fout.items() if c}
         q.items=[lokaal(c) for c in k.items if bin_(c) and c not in vol and lokaal(c) in nat]; vol|={(x,y+q.a0) for x,y in q.items}
         q.deuren=[(x,y+1-q.a0) for x,y in deur if bin_((x,y)) and (x,y+1-q.a0) in los]; dd={(x,y-1) for x,y in q.deuren}
@@ -114,6 +122,7 @@ if __name__=='__main__':
     ks=delen(sys.argv[2]); L=[]
     for q in ks:
         a=q.g.a.copy(); m=q.b.a[...,3]>0; a[m]=q.b.a[m]; a=a[...,:3].astype(float); z=loop(*q.geb,q.start); zw=loop(*q.geb,q.start,True)
+        for c in q.ook: zw|=loop(*q.geb,c,True)
         for y in range(q.H):
             for x in range(q.W):
                 s_=(slice(y*P,y*P+P),slice(x*P,x*P+P)); c=(0,255,0) if (x,y) in z else (0,0,255) if (x,y) in zw else (255,0,0) if not q.geb[1][y,x] else None

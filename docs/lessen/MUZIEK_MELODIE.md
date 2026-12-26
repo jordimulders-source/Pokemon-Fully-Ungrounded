@@ -1,5 +1,7 @@
 # Instructie: de melodie verdelen (verplicht voor elk nieuw nummer)
 
+Eerst `MUZIEK_KERN.md` lezen (volgorde en controles); dit gaat dieper in op nummers die op een melodie rusten.
+
 Jordi (19 dec, over Battle! Mamallpa v4): "Dit is echt zoveel beter dan wat je hiervoor deed"; "leg me uit hoe je nu
 tot deze doorbraak bent gekomen dat niet meer 1 instrument toontje telkens de melodie speelt, want andere gesprekken
 komen daar niet uit [...] ik wil dat je daar namelijk een instructie over schrijft, zodat ik niet telkens dezelfde

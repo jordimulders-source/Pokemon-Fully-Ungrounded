@@ -1,0 +1,32 @@
+# Ruimtebegroting (26 dec)
+
+**Jordi:** "houd er rekening mee qua budget met wat er nog ook moet komen, qua schatting, plus dat we qua muziek ook echt nog heel veel vets en origineels gaan maken"; "qua pokemon zullen er maar max 40 nog bij komen nieuwe"; "40 is geen harde grens hoor, maar dat is wat ik denk".
+
+ROM 32 MB. **Gebruikt 20,44 MB, vrij 11,56 MB** (met het Kruinwoud erin). Opnieuw meten: `make -j8`, dan `python3 tools/grounded/ruimte.py`.
+
+## Verdeling van wat vrij is
+| Pot | MB | Waar het voor is | Hoe geschat |
+|---|---|---|---|
+| **Muziek (vast)** | **4,0** | ±60 nieuwe nummers met veel eigen instrumenten | 60 × ±10 KB = 0,6 MB aan noten; 3,4 MB aan samples, meer dan alle samples van nu samen (2,4 MB) |
+| Kaarten: nieuw | 1,1 | ±20 grote kaarten (jungle en optionele plekken) | gemeten: ±53 KB per grote kaart |
+| Kaarten: bestaande verbeteren | 1,8 | de beta-kaarten naar het niveau van Kruinwoud, plus binnenruimtes | nu 2,5 MB voor 77 kaarten; naar ±53 KB per kaart, plus ruimte voor interieurs |
+| Pokémon | 1,2 | 40 nieuwe, met speling tot ±60 | gemeten: ±17 KB per stuk (cry 13,7; graphics 2,7; data ±1); 40 = 0,7 MB. Extra voor overworlds en eigen move-animaties |
+| Gevechtsintro's en films | 1,2 | ±6 grote (League, el presidente, grote momenten) | 180–220 KB per film-intro; een intro van vormen en paletten kost veel minder |
+| Trainers, verhaal, achtergronden, menu's | 0,9 | sprites, dialogen, scripts, gevechtsachtergronden | schatting, niet gemeten |
+| **Niet ingedeeld** | **1,36** | tegenvallers; hiervan blijft 0,5 MB altijd leeg (doel van Jordi: minstens 512 KB vrij bij de 1.0) | |
+| **Totaal** | **11,56** | | |
+
+## Regels
+- De muziekpot is vast: kaarten, intro's en Pokémon mogen er niet uit eten. Andersom mag muziek wel uit "niet ingedeeld".
+- Loopt een pot leeg, dan eerst melden en schuiven, niet stil doorgaan.
+- Per nieuw nummer geldt niet het aantal noten maar het aantal nieuwe samples als kosten: noten 2–14 KB, een sample 25–115 KB. Samples die meer nummers delen zijn het beste koopje.
+
+## Correctie
+Claude zei eerder dat een kaart 5–15 KB kost. **Dat klopt niet voor deze kaarten:** het getal komt uit Ungrounded, waar kaarten dezelfde tegels deelden. Een grote kaart met eigen tegels kost ±53 KB (tegels ±20, metatiles 16, indeling 14, rest 3).
+
+## Waar het nu in zit
+Cries 4,6 MB · samples 2,4 · tegels van kaarten 2,0 · muzieknoten 1,4 · frontsprites 0,75 · iconen 0,73 · kaartindeling 0,59 · overworlds 0,51 · ruggen 0,43 · de rest is code, tekst, animaties en overige graphics.
+
+## Extra ruimte als het nodig is
+- Afgevallen versies van nummers die nog in de ROM staan (Realm Trio A–O, oude gang- en titelversies) en hun losse samples: alleen de zes grote Trio-samples zijn al 0,69 MB, maar **eerst nagaan welke de goedgekeurde versie P gebruikt**.
+- De grastegels van de opening: 0,4 MB, kan zuiniger.

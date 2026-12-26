@@ -203,7 +203,7 @@ class Dungeon:
         """basis en alt-tekeningen als kaarten voor spel.groep()"""
         import json; o=[]
         for q in [s,*s.A]:
-            n=NS(W=s.k.W,H=s.k.H,pw=s.k.pw,g=q.g,b=q.b,over=q.over,geb=(q.ge,q.d,q.el),uit={u:[tuple(map(int,c)) for c in cs] for u,(cs,r) in s.uit.items()},richt={u:r for u,(cs,r) in s.uit.items()},naar={},start=s.begin,items=s.items,deuren=[],gebouwen=[],borden=[],bordnaar=[],npc=[],off=(0,0),mens=s.mens,randc=s.rand,a0=0,b0=s.k.H,nr7=True); o.append(n)
+            n=NS(W=s.k.W,H=s.k.H,pw=s.k.pw,g=q.g,b=q.b,over=q.over,geb=(q.ge,q.d,q.el),uit={u:[tuple(map(int,c)) for c in cs] for u,(cs,r) in s.uit.items()},richt={u:r for u,(cs,r) in s.uit.items()},naar={},start=s.begin,items=s.items,deuren=[],gebouwen=[],borden=[],ook=(),bordnaar=[],npc=[],off=(0,0),mens=s.mens,randc=s.rand,a0=0,b0=s.k.H,nr7=True); o.append(n)
         return o
     def vrijzet(s,q,x0,y0,x1,y1,dicht=False):
         q.d[y0:y1+1,x0:x1+1]=dicht; q.ge[y0:y1+1,x0:x1+1]=0; q.el[y0:y1+1,x0:x1+1]=3; q.over[y0:y1+1,x0:x1+1]=False; q.b.a[y0*P:(y1+1)*P,x0*P:(x1+1)*P]=0

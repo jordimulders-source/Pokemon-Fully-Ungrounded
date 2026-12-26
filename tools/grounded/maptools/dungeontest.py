@@ -1,6 +1,7 @@
 """Speelt de dungeons van Sielo na in de emulator: voert de reeks van de oplosser (tools/concept/kaarten/dungeons.py) echt uit, met knoppen.
 python3.11 dungeontest.py <map met test.gba en intro.bin> <werkmap van spel.py> <plek> [doel]
-De test-ROM: testrom.py <map> "$(python3 dungeontest.py script)". Beelden komen in <map>/<plek>_<stap>.png; eindigt met OK of FOUT."""
+De test-ROM: testrom.py <map> "$(python3 dungeontest.py script)". Beelden komen in <map>/<plek>_<stap>.png; eindigt met OK of FOUT.
+Met GIF=1,2 in de omgeving komen de stappen 1 en 2 als <map>/<plek>.gif (15 fps)."""
 import sys,os,re,json
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 DUN=['spoortunnel','ijsgrot','lagunegrot','kratergrot','spooktunnel','gletsjergrot','zwammenrijk']
@@ -75,8 +76,15 @@ def bij(pt):
     kijk(best[2]); return True
 LOCK=sym('sLockFieldControls'); info_n=''.join(t.capitalize() for t in K.split('_')); OBS=dichtbij(); P_=G_['punten']; st=[tuple(c) for c in G_['stap']]; STAP=set(st)
 m=s.mem(); m.u16[sym('gSpecialVar_0x8004')]=DUN.index(K); debug_script(s.e,1); s.e.run(200); m.u8[sym('sWildEncountersDisabled')]=1; rust(); s.zeg(f'begin {s.plek()} speler {speler()}'); s.e.shot(f'{MAP}/{K}_00.png'); fout=0
+OPN=[int(q) for q in os.environ.get('GIF','').split(',') if q]; BEELD=[]; _run=s.e.run; stapnr=0
+def _opname(n):
+    for _ in range(n):
+        _run(1); _opname.t+=1
+        if stapnr in OPN and _opname.t%4==0: BEELD.append(s.e.img.to_pil().convert('RGB'))
+_opname.t=0
+if OPN: s.e.run=_opname
 for i,a in enumerate(G_['reeksen'][DOEL],1):
-    ok=True; k=re.match(r'wissel|dicht|open|kalf|sluis|sein|plant|oogst|spoor|kar|laag|hoog|terug|spiegelkamer',a); k=k[0] if k else 'ster'; n=re.findall(r'\d+',a)
+    stapnr=i; ok=True; k=re.match(r'wissel|dicht|open|kalf|sluis|sein|plant|oogst|spoor|kar|laag|hoog|terug|spiegelkamer',a); k=k[0] if k else 'ster'; n=re.findall(r'\d+',a)
     if k in('wissel','dicht','open'): ok=bij([tuple(p[:2]) for p in P_ if p[2]==int(n[0])-1]); a_()
     elif k=='kalf': ok=bij([tuple(p[:2]) for p in P_ if p[2]==int(n[0])-1]); a_()
     elif k=='sluis': ok=bij([tuple(p[:2]) for p in P_ if p[2]==128]); a_()
@@ -94,4 +102,10 @@ for i,a in enumerate(G_['reeksen'][DOEL],1):
     rust(); s.e.shot(f'{MAP}/{K}_{i:02}.png'); s.zeg(f'{i} {a} -> {speler()} {"" if ok else "FOUT"}'); fout+=not ok
     if not ok: break
 z=tuple(G_['doelen'][DOEL]); ok=not fout and loop_(z,STAP-{z}); s.e.shot(f'{MAP}/{K}_eind.png'); s.zeg(('OK' if ok else 'FOUT')+f' doel {DOEL} {z}, speler {speler()}')
+if BEELD:                                                       # stilstaande beelden inkorten
+    uit=[]; vast=0
+    for b in BEELD:
+        vast=vast+1 if uit and b.tobytes()==uit[-1].tobytes() else 0
+        if vast<8: uit.append(b)
+    uit=[b.resize((480,320),0).quantize(64,dither=0) for b in uit]; uit[0].save(f'{MAP}/{K}.gif',save_all=True,append_images=uit[1:],duration=67,loop=0,optimize=True)
 if __name__=='__main__': sys.exit(not ok)

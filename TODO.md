@@ -9,6 +9,12 @@
 - **Cries:** alle af (Jordi, 19 dec: "alle cries af"); nog in de ROM zetten zodra Jordi dat zegt.
 - Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
 
+## Vindplaatsen (26 dec): open punten
+- Jordi bekijkt de verdeling (`docs/concept/VINDPLAATSEN.md`); de aparte lijst staat onderaan dat document.
+- Acht evolutie-items liggen nog nergens (zelfde document); twee andere starters zijn na de keuze niet te krijgen.
+- Vóór gym 1 (Ground) is er geen enkele Grass- of Ice-Pokémon te vangen, Water alleen met een hengel.
+- Levelcurve per plek zodra de kaart vaststaat; Inkapad en Verlaten ruïnes zijn dan veel te laag (lv 34–38).
+
 ## Soorten in de game zetten: taakverdeling (Jordi, 20 dec)
 Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
 - **Claude zelf:** soortnummers (`SPECIES_*`, National Dex na Pecharunt, `species_enabled.h`); evoluties in de code (ook bij de bestaande soort voor de 14 Evolutions of existing Pokémon); catch rate, EXP-opbrengst, EV-opbrengst, groeisnelheid, vriendschap ("gebaseerd op andere pokemon"); egg groups, broedtijd en dergelijke; front, frame 2, rug, icoon en cry in de ROM; plaatsing in gevecht (hoogte/zweven) en Pokédex-schaal (volgt uit de lengte).
@@ -57,6 +63,10 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 - **Dragon (Jordi, 27 nov):** "eigenlijk blijft alleen dragon echt achter, dus dat is nog huiswerk voor mij, maar dat ga ik pas doen als ik een goed idee heb" (telling per lijn in `docs/concept/DEX_IN_ROM.md`). Early route insect: "komt misschien nog later".
 - **Brainstorm:** evoluties voor Shuckle, Ninjask, Sableye, Mawile, Manectric, Absol, Glalie; regionale Tropius; nog een Mr. Mime-vorm.
 - Geschrapt (Jordi, 23 nov): vicuña → guanaco, carnavalspauw; Fire/Water-Pokémon is gedaan (onderwater-Oddish-lijn). Geschrapt (Jordi, 20 nov): regionale vogel die eindigt als condor, Lanturn-evolutie, brandweerhond-Growlithe, opossum (verwerkt in Abra).
+
+## Wereld minder lineair (Jordi, 26 dec)
+- Wacht op Jordi: oordeel over Kruinwoud, regiokaart v6 en de plekken in `docs/concept/WERELDPLAN.md`.
+- Daarvóór mag al: ongebruikte trainernummers opruimen (1120 gedefinieerd, ±114 in gebruik), zodat nieuwe kaarten trainers kunnen krijgen.
 
 ## Sprites opknappen (Jordi, 24 nov)
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).

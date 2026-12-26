@@ -9544,3 +9544,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Elke gymstad heeft een eigen gebouw naar type en plek (Jordi): aardheuvel in Salterra, ijskristalhut in Helado Heights, ovens in San Picante, drakenhal in Las Ruincas, stokerij met vaten in Havenstad, vlinderhal in Rio de Saudade, boomhuis in Switi Moksi City, sterrenwacht in Astrazonas. Motief overal gelijk: poort met rond typeschild, geweven band, dubbele deur en twee zuilen met een Poké Ball. In de emulator naar alle acht de deuren gelopen; de deuren zijn nog dicht. Tekenwerk: `tools/concept/kaarten/gyms.py`, beelden `docs/concept/kaarten/gyms/`.
 - De weg in Switi Moksi City ligt één cel lager, zodat de boom past.
 - `docs/concept/GYMS.md`: per gym een puzzel (De Zandloper, De Ontdooiers, De Lont, De Slapende Draak, De Stank, De Stoet, Het Dakraam, De Planeten). Voorstel van Claude, wacht op Jordi.
+
+### [v.0.0.2158] - Regiokaart donkerder
+- De regiokaart was op plekken overbelicht (Jordi): de hele kaart is een tint donkerder, vooral de lichtgele routes, het zand en het wit. De iconen op de kaart zijn gelijk gebleven.
+- Pokédex-gebied: de lichtgele gloed die alles uitbleekte is nu paars en steekt overal af. Bezochte steden op het Fly-scherm zijn lichtrood in plaats van bleekroze. Oud en nieuw: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+
+### [v.0.0.2159] - Battle! Klunp v4
+- Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.
+
+### [v.0.0.2160] - Battle! Klunp in de game
+- Goedgekeurd door Jordi ("ja hij is vet hoor"): song 660 `MUS_FU_VS_KLUNP`, ook in de jukebox. Klunp speelt hem als `FLAG_KLUNP_EIGEN_THEMA` aanstaat (bedoeld voor het derde gevecht); anders houdt hij het nummer van de grunts.
+- Extra Klunp op de testkaart, naast de gewone, die meteen op zijn eigen nummer vecht.
+
+### [v.0.0.2161] - Muziekdocumentatie samengevat
+- Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.

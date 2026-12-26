@@ -10,6 +10,20 @@ from PIL import Image
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 k5 = runpy.run_path('tools/concept/regiokaart5.py')
 img, W, H = k5['img'], k5['W'], k5['H']
+# Kleuren in de game (Jordi, 26 dec: "overbelicht", "dan kan de kaart toch ook donkerder"): elke kleur van v5 een tint donkerder;
+# de iconen en de rails houden hun kleur. Routes hebben een eigen tabel, zodat ze afsteken tegen het zand.
+hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+TINT = {'9cd5ff': '73ace6', 'a4b4ff': '7b9cde', '4a9ce6': '297bc5', '2983e6': '1862b4',                         # zee, zeeroutes
+        '007300': '005a10', '39ac08': '318b10', '62d500': '52ac18', 'acee31': '83c531', 'd5ff7b': 'acd55a',       # groen
+        'eee6ac': 'cdbd83', 'cdcd94': 'b4a46a', 'f6eec5': 'd5c594', 'ffffff': 'e6eef6', 'cdcdcd': 'acb4c5', 'fff6de': 'f6eecd'}
+ROUTE = {'e6a400': 'c57b10', 'eebd39': 'cd8b20', 'f6d552': 'd5a431', 'eee673': 'd5b44a', 'eee6ac': 'dec56a'}
+oud, inroute = img.copy(), np.kron(k5['route'] | k5['sea_route'], np.ones((8, 8), bool))
+icoon = np.zeros(img.shape[:2], bool)
+for naam, x, y, soort, *_ in k5['PLACES']:
+    b, h = (16 if soort == 'cityh' else 8), (16 if soort == 'cityv' else 8)
+    icoon[y*8:y*8+h, x*8:x*8+b] = [[tuple(int(v) for v in p) in k5['ICONCOL'] for p in r] for r in img[y*8:y*8+h, x*8:x*8+b]]
+for tabel, waar in ((TINT, ~icoon), (ROUTE, inroute & ~icoon)):
+    for a, b in tabel.items(): img[(oud == hx(a)).all(2) & waar] = hx(b)
 MAXT, EERSTE = 256, 113        # kleuren vanaf 113 (paletten 7-9; 112 blijft vrij)
 
 def rij(x0, y0, x1, y1): return [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
@@ -97,7 +111,7 @@ kl = sorted({tuple(int(v) for v in c) for c in img.reshape(-1, 3)}, key=sum); as
 idx = {c: i + EERSTE for i, c in enumerate(kl)}
 beeld = np.array([[idx[tuple(int(v) for v in c)] for c in r] for r in img], np.uint8)
 RGB = np.zeros((256, 3)); RGB[EERSTE:EERSTE + len(kl)] = kl
-zee = [idx[tuple(int(v) for v in c)] for c in k5['SEA']]
+zee = [idx[hx(TINT['%02x%02x%02x' % tuple(int(v) for v in c)])] for c in k5['SEA']]
 zeet = np.array([[zee[y % 2]] * 8 for y in range(8)], np.uint8)
 T = [zeet.tobytes()]; vast = {0}; kaart = np.zeros((H, W), int); lijst = {T[0]: 0}
 for y in range(H):

@@ -43,6 +43,7 @@ Ook van Claude: ringen op het pak maar niet op het hoofd, pose op één been, ha
 ## In de game (25 dec, Jordi: "zet maar erin")
 - Klasse `TRAINER_CLASS_BLEB_FLORP` ("BLEB FLORP"), trainers `TRAINER_KLUNP`, `TRAINER_FLOYL`, `TRAINER_SLUNK`, `TRAINER_OOUMP` (nummers 2-5, oude Aqua-grunts), foto's `TRAINER_PIC_*`, overworlds `OBJ_EVENT_GFX_*`. Sprites opnieuw zetten: `python3 docs/concept/sprites/dada_team/in_rom.py`.
 - Klunp als bondgenoot: `PARTNER_KLUNP`. Worpen om en om per gevecht (laten vallen, achterstevoren; na opnieuw opstarten begint hij met laten vallen). De bal komt uit zijn hand, hij blijft staan tot de bal los is. Code: `KlunpWorp` in `src/battle_controllers.c`, `SpriteCB_KlunpBalValt` in `src/pokeball.c`. Opname: `rug/in_gevecht.gif`.
+- Een tweede Klunp op de testkaart (29, 16) vecht op zijn eigen nummer (`FLAG_KLUNP_EIGEN_THEMA`).
 - Ze staan nu alleen op de testkaart (`warp MAP_TEST_MAP, 31, 18`), steeds opnieuw te bevechten; daarna kan Klunp meevechten tegen Floyl en Slunk. **Nog niet in de wereld:** plekken zijn aan Jordi.
 - Muziek: nog het gewone trainernummer, tot de twee battle themes er zijn. Teksten op de testkaart zijn placeholders.
 

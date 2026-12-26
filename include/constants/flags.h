@@ -3192,5 +3192,6 @@
 #define FLAG_ITEM_RUIMTE_COMET_SHARD                   FLAG_GROUNDED(1862)
 #define FLAG_ITEM_RUIMTE_METEORITE                     FLAG_GROUNDED(1861)
 #define FLAG_ITEM_RUIMTE_STAR_PIECE                    FLAG_GROUNDED(1860)
+#define FLAG_KLUNP_EIGEN_THEMA                         FLAG_GROUNDED(1859) // Klunp vecht op zijn eigen nummer; aanzetten in het script vlak voor het derde gevecht
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_CONSTANTS_FLAGS_H

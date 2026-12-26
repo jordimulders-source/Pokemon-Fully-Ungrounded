@@ -9,16 +9,16 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MT = os.path.abspath('tools/grounded/maptools'); sys.path.insert(0, MT)
 werk, naam, sec = os.path.abspath(sys.argv[1]), sys.argv[2], float(sys.argv[3])
 os.makedirs(werk, exist_ok=True)
-SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; givemon SPECIES_SINGULORD, 50, move1=MOVE_COSMIC_POWER, move2=MOVE_DARK_PULSE, move3=MOVE_DRAGON_PULSE, move4=MOVE_EVENT_HORIZON; '
+SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; givemon SPECIES_SINGULORD, 63, move1=MOVE_COSMIC_POWER, move2=MOVE_DARK_PULSE, move3=MOVE_DRAGON_PULSE, move4=MOVE_EVENT_HORIZON; '
           'trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat')
 TEAM = """BEHEEYEM
 Level: 62
 Ability: Dimensional Warp
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-- Abduction
-- Psybeam
+- Shadow Ball
 - Signal Beam
-- Hypnosis
+- Thunderbolt
+- Recover
 
 """
 if len(sys.argv) < 5:
@@ -74,9 +74,12 @@ ctrl = lambda: mem.u32[sym['gBattlerControllerFuncs']] & ~1
 while n[0] < N and not mem.u8[sym['gBattleOutcome']]:
     if ctrl() in keuze:
         e.run(35)                                                   # even nadenken, zoals een speler
-        mem.u8[sym['gMoveSelectionCursor']] = (0, 1, 2, 3)[beurt % 4]
         print('beurt %d op %.1f s, HP %d tegen %d' % (beurt + 1, n[0] / 59.7275, mem.u16[sym['gBattleMons'] + 42], mem.u16[sym['gBattleMons'] + 152 + 42]))
-        e.press('A', after=40); e.press('A', after=20); beurt += 1
+        e.press('A', after=40)
+        doel = beurt % 4                                            # cursor staat op de vorige move: met de knoppen erheen
+        if mem.u8[sym['gMoveSelectionCursor']] % 2 != doel % 2: e.press('RIGHT' if doel % 2 else 'LEFT', after=15)
+        if mem.u8[sym['gMoveSelectionCursor']] // 2 != doel // 2: e.press('DOWN' if doel // 2 else 'UP', after=15)
+        e.press('A', after=20); beurt += 1
     elif wacht > 150:                                               # tekst die op een knop wacht
         e.press('A', after=0); wacht = 0
     else:
@@ -84,7 +87,12 @@ while n[0] < N and not mem.u8[sym['gBattleOutcome']]:
 print('uitslag', mem.u8[sym['gBattleOutcome']], 'op %.1f s' % (n[0] / 59.7275))
 if mem.u8[sym['gBattleOutcome']]: e.run(min(120, max(0, N - n[0])))
 p.stdin.close(); p.wait()
-a = np.array(rec, dtype=np.int16).reshape(-1, 2)
+a = np.array(rec, dtype=np.int16).reshape(-1, 2).astype(float)
+for c in (0, 1):                                                    # losse tikken van mGBA overbruggen, zoals in movevideo.py
+    x = a[:, c]
+    for i in np.where(abs(np.diff(x)) > 12000)[0]:
+        lo, hi = max(0, i - 16), min(len(x) - 1, i + 17); x[lo:hi + 1] = np.linspace(x[lo], x[hi], hi + 1 - lo)
+a = a.astype(np.int16)
 w = wave.open(werk + '/g.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(a.tobytes()); w.close()
 d = n[0] / 59.7275
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', werk + '/g.wav', '-c:v', 'copy', '-af', 'volume=2dB,afade=t=out:st=%.2f:d=1.5' % (d - 1.5),

@@ -113,6 +113,9 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 - **De basis ligt vast: gitaarfiguurtje en drumritme niet meer veranderen.** Open: past het bij dit gevecht, en clip 1 of 2.
 - Nagekeken: clip 2 heeft geen extra partijen; hij verschilt in de drums (vijf tellen), de baslijn en het figuurtje (zes noten: B F# A B D A; clip 1 heeft er een E achter). In 3 valt er elke maat een halve tel weg, dus de puls hapert; in 4 loopt de puls door, maar komen de laatste twee snareslagen dichter op elkaar.
 
+### Clip 1 onder een echt gevecht (26 dec, wacht op Jordi)
+`gevecht_r5_clip1.mp4` (71 s, uit de game, `tools/grounded/klunp_gevecht.py`): intro, KLUNP met een Beheeyem (Dimensional Warp) tegen een Singulord. Het eerste keuzemenu komt pas op 0:23, dus het rustige begin valt onder het binnenkomen; de drums gaan los rond de eerste beurt en de klap van 0:35 valt bij het begin van beurt 2. Op 0:47 begint de proefclip opnieuw.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

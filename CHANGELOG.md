@@ -9451,3 +9451,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2130] - Frame 2 op de takenlijst
 - Frame 2 opnieuw staat in `TODO.md`: in delen (Gemini-limieten), pas beginnen als Jordi het zegt.
+
+### [v.0.0.2131] - Frame 2: oordeel van Jordi vastgelegd
+- Alle 137 gekeurd: 89 moeten over, 48 zijn goed. Lijst met redenen: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/OORDEEL.md`.

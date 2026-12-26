@@ -9626,3 +9626,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2172] - Gym van binnen: Het Dakraam
 - **Switi Moksi City:** een schemerige kas met luiken in het dak, waarvan er per zaal altijd één open staat. Waar het licht valt, groeit alles: ranken worden een ladder, een blad een brug of een lift, een haag verspert de weg. Elke zaal is de moestuin van een andere familie. Een bel zet de zaal terug; via een holle wortel ben je na afloop zo weer bij de ingang.
 - Nagerekend (7504 standen, altijd een uitweg, eventueel via de bel) en in de emulator uitgespeeld. Film: `docs/concept/kaarten/gyms/zalen/dakraam/dakraam.mp4`.
+
+### [v.0.0.2173] - Gymzalen gekeurd en opgeknapt
+- Een agent heeft alle voorwerpen in de vier gymzalen nagekeken op vlekjes, platte vormen en onaffe stukken (regel van Jordi). In De Zandloper en De Lont zijn vrijwel alle vlekjes weg; in De Stoet en Het Dakraam blijven tintverschillen van enkele pixels over.
+- Onder meer: de zandhoop is een echte kegel, de grote zandloper en het kruitvat zijn niet meer afgekapt, bloemen in De Stoet hebben weer verschillende kleuren, de confetti op de vloer is weg, en de bel in Het Dakraam hangt in het licht.
+- De puzzels zijn niet veranderd; alle vier opnieuw uitgespeeld in de emulator. Nieuw: `zaal_vel.py` (controlevel per zaal).

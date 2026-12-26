@@ -9504,3 +9504,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2147] - Battle! Klunp ronde 5: vier maten
 - Vijf clips van de hypnose (`previews/fu_vs_klunp_r5_*.mp3`): 4/4 (twee keer), 5/4, 7/8 en 7/4. Steeds een instrument erbij, daarna gaan de drums en bekkens los (Jordi); krimpende maten als aanloop. Snaren klinken door. Nog niet in de ROM.
 - Werkafspraak in `CLAUDE.md`: verbeteren, niet meepraten (Jordi).
+
+### [v.0.0.2148] - Battle! Klunp: basis gekozen
+- Ronde 5 is de basis voor het nummer (Jordi); oordeel in `docs/concept/muziek/klunp/README.md`.

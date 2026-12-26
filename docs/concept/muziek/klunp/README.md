@@ -96,7 +96,7 @@ Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen).
 - "want dat maakt hun muziek zo vet, het is een soort avontuur waar khn bas en gitaarlijnen opbouwt, opslaat door met zijn voeten het paneel te beheren en zodra je gewend raakt gaat klek helemaal los op de drums"
 - Over de piramide (krimpende maten 8-7-6-5): "de piramide ook geinig".
 
-## Ronde 5: vier maten (26 dec, wacht op Jordi)
+## Ronde 5: vier maten (26 dec, basis gekozen)
 Jordi: "probeer met 4/4, 5/4 en 7/8", "of 7/4 wil je ook toch". `../previews/fu_vs_klunp_r5_*.mp3` (`fu_klunp.py p47 p5 p7 p74 p4`), 172. Tonen van de hypnose van ronde 2, een octaaf lager, om en om op twee sporen zodat elke snaar over de volgende heen doorklinkt. Geen opgedrukte snaren, geen dubbele aanslagen. Clip 1 heeft een figuurtje van zeven achtsten, de andere van zes; clip 5 is clip 1 met zes, ter vergelijking.
 
 | Clip | figuurtje | + bas, kick | + gewone beat | + open hihat, gitaar 2 | + dubbel zo snel, bekken, gitaar 3 | piramide | klap |
@@ -107,6 +107,11 @@ Jordi: "probeer met 4/4, 5/4 en 7/8", "of 7/4 wil je ook toch". `../previews/fu_
 | 4: 7/4 | 0:08 | 0:10 | 0:15 | 0:20 | 0:25 | 0:30 | 0:34 |
 
 Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorbare gebeurtenissen; 0,05 dB of minder verschil met ronde 4), bas 81-83% van de tijd hoorbaar. De climax is niet luider dan het stuk ervoor (-21 dB allebei), alleen drukker en helderder.
+
+### Oordeel over ronde 5 (Jordi, 26 dec, letterlijk)
+"allereerst, ik ben ontzettend fan van het drumritme vanaf 14 sec, het gitaar ritme is super super hypnotiserend. Ik vind het echt geweldig klinken, alleen weet ik nog niet of dit voor dit specifieke gevecht werkt"; "Lastig om echt het verschil tussen 1 en 2 te horen, 2 lijkt vooral iets meer extra tonen op de achtergornd te hebben voor mijn gevoel, 3 is net wat minder hypnotisch, wel lekker dissonant, maar het onderbreekt voor mijn gevoel een beetje de hypnose, zou dat kunnen? Dat heeft 4 ook"; "Het figuurtje van 6 herken ik niet precies wat dat is"; "Als basis hebben we nu wel het nummer dnek ik".
+- **De basis ligt vast: gitaarfiguurtje en drumritme niet meer veranderen.** Open: past het bij dit gevecht, en clip 1 of 2.
+- Nagekeken: clip 2 heeft geen extra partijen; hij verschilt in de drums (vijf tellen), de baslijn en het figuurtje (zes noten: B F# A B D A; clip 1 heeft er een E achter). In 3 valt er elke maat een halve tel weg, dus de puls hapert; in 4 loopt de puls door, maar komen de laatste twee snareslagen dichter op elkaar.
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

@@ -9485,3 +9485,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2141] - Battle! Trainer: proefintro's
 - Op verzoek van Jordi onderzocht of de intro beter kan, met Johto en FireRed (zijn favorieten) als maatstaf: vier proefversies naast de huidige, `docs/concept/muziek/trainer_intro/`. Het goedgekeurde nummer is ongewijzigd en de proeven staan niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2142] - Battle! Klunp ronde 3
+- Twee korte clips (`previews/fu_vs_klunp_r3_*.mp3`): de kantelaar die meteen vol begint, en de hypnose met de kanteling als klap. Nog niet in de ROM.
+
+### [v.0.0.2143] - Battle! Klunp ronde 4: 5/4 tegenover 7/8
+- Twee korte clips van de hypnose (`previews/fu_vs_klunp_r4_*.mp3`), climax in 4/4. Gitaren lager en met opgedrukte snaren, omdat de hoge tonen als piano/synth klonken (Jordi). Nog niet in de ROM.
+
+### [v.0.0.2144] - Battle! Trainer: intro ronde 2, eerste twee maten herhalen
+- Ronde 1 afgevallen (Jordi: "warrig omdat er opeens geluiden over elkaar heen gaan"). Vier nieuwe proeven zonder extra lagen: loopje en motief twee keer, letterlijk of met een ander toonpatroon (`docs/concept/muziek/trainer_intro/`). Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.

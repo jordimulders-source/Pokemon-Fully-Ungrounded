@@ -9559,7 +9559,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2161] - Muziekdocumentatie samengevat
 - Nieuw: `docs/lessen/MUZIEK_KERN.md`, één pagina over het maken van een nummer (volgorde, wat werkt, wat klachten betekenen, controles, in de game zetten). `MUZIEK.md` blijft als naslag. Klunp-README heeft nu een samenvatting bovenaan.
 
-### [v.0.0.2162] - Gyms ronde 2: groter, met volume, en Heracross
+### [v.0.0.2162] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
+- **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
+- Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.
+- **`WERELDPLAN.md`** (voorstel): van 13 naar 27 lussen, van 12 naar 6 doodlopende plekken, jungle van 4 naar 12 plekken, Cactuswoestijn vervalt; per plek de vondst en de beloning. Schets `regiokaart6_namen.png`.
+- **`RUIMTEBEGROTING.md`**: 11,56 MB vrij, waarvan 4 MB vast voor muziek; rekening gehouden met 40 tot 60 nieuwe Pokémon. Correctie: een grote kaart kost ±53 KB, niet 5–15. Meten: `tools/grounded/ruimte.py`.
+
+### [v.0.0.2163] - Battle! Huacasa ronde 1: drie ondergronden
+- Op verzoek van Jordi ("laten we een theme voor huacasa maken"): drie korte proeven van alleen de motor, met aan het eind de negen noten van Mamallpa er langzaam overheen (`docs/concept/muziek/huacasa/`, `tools/grounded/fu_huacasa.py`). Nog geen melodie en niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2164] - Gyms ronde 2: groter, met volume, en Heracross
 - Jordi: de gebouwen waren te klein voor hun detail en niet allemaal even goed 3D. Alle acht opnieuw getekend als ruimtelijke vorm, nu 11 tot 13 cellen breed. De poort met het motief is gelijk gebleven.
 - Rio de Saudade: de vlinder is vervangen door het hoofd van Heracross, recht van voren, met de poort als mond.
 - De gyms van Rio de Saudade en Switi Moksi City staan op een andere plek met meer ruimte. In Havenstad, Rio de Saudade en Switi Moksi City staan minder soorten huizen, in de stijl van de gym.

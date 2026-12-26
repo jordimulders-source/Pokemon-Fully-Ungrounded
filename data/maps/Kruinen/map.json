@@ -1,0 +1,268 @@
+{
+  "id": "MAP_KRUINEN",
+  "name": "Kruinen",
+  "layout": "LAYOUT_KRUINEN",
+  "music": "MUS_FU_RAINFOREST",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_KRUINWOUD",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 77,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Kruinen_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "x": 47,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Kruinen_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(AIPOM)",
+      "x": 62,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Kruinen_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 61,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KRUINEN_ULTRA_BALL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 43,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_MUSHROOM",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KRUINEN_BIG_MUSHROOM"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 26,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAX_ELIXIR",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KRUINEN_MAX_ELIXIR"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 83,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MIRACLE_SEED",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_KRUINEN_MIRACLE_SEED"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 44,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 80,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 26,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 27,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 26,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 27,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 77,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 78,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 77,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 78,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 9,
+      "y": 54,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 10,
+      "y": 54,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 9,
+      "y": 55,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 10,
+      "y": 55,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 28,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 29,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 28,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 29,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 60,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 61,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 60,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 61,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_KRUINWOUD",
+      "dest_warp_id": "10"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

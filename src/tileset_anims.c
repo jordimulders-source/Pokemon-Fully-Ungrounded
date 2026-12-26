@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "overworld.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -1474,5 +1475,76 @@ void InitTilesetAnim_Disco(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 384;
     sSecondaryTilesetAnimCallback = TilesetAnim_Disco;
+}
+
+#define LEVEND_STAPPEN 16
+#define LEVEND_FRAMES 7
+
+struct LevendeKleur
+{
+    u8 palet;
+    u8 plek;
+    u16 kleuren[LEVEND_STAPPEN];
+};
+
+// Sielo: stromend water, glinstering en vuurvliegjes zijn paletwissels
+static void UpdateLevendeKleuren(const struct LevendeKleur *lijst, u32 aantal, u16 timer)
+{
+    u32 i, stap = timer / LEVEND_FRAMES, paletten = 0;
+
+    if (timer % LEVEND_FRAMES != 0)
+        return;
+    for (i = 0; i < aantal; i++)
+    {
+        gPlttBufferUnfaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        paletten |= 1 << lijst[i].palet;
+    }
+    if (!gPaletteFade.active && FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+    {
+        for (i = 0; i < aantal; i++)
+            gPlttBufferFaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        UpdatePalettesWithTime(paletten);
+    }
+}
+
+static const struct LevendeKleur sLevend_kruinwoud[] =
+{
+    {5, 2, {0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5}},
+    {5, 5, {0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B}},
+    {5, 8, {0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686}},
+    {5, 7, {0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC, 0x6686, 0x734B, 0x7BD5, 0x7FFC}},
+    {5, 13, {0x73F6, 0x73F6, 0x73F6, 0x73F6, 0x676F, 0x676F, 0x676F, 0x676F, 0x73F6, 0x73F6, 0x73F6, 0x73F6, 0x676F, 0x676F, 0x676F, 0x676F}},
+    {5, 14, {0x676F, 0x676F, 0x676F, 0x676F, 0x73F6, 0x73F6, 0x73F6, 0x73F6, 0x676F, 0x676F, 0x676F, 0x676F, 0x73F6, 0x73F6, 0x73F6, 0x73F6}},
+    {12, 2, {0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA}},
+    {12, 13, {0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x21EA, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE, 0x2BFE}},
+};
+
+static void TilesetAnim_Levend_kruinwoud(u16 timer)
+{
+    UpdateLevendeKleuren(sLevend_kruinwoud, ARRAY_COUNT(sLevend_kruinwoud), timer);
+}
+
+void InitTilesetAnim_Levend_kruinwoud(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = LEVEND_STAPPEN * LEVEND_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Levend_kruinwoud;
+}
+
+static const struct LevendeKleur sLevend_kruinen[] =
+{
+    {0, 9, {0x676F, 0x676F, 0x676F, 0x676F, 0x73F6, 0x73F6, 0x73F6, 0x73F6, 0x676F, 0x676F, 0x676F, 0x676F, 0x73F6, 0x73F6, 0x73F6, 0x73F6}},
+};
+
+static void TilesetAnim_Levend_kruinen(u16 timer)
+{
+    UpdateLevendeKleuren(sLevend_kruinen, ARRAY_COUNT(sLevend_kruinen), timer);
+}
+
+void InitTilesetAnim_Levend_kruinen(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = LEVEND_STAPPEN * LEVEND_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Levend_kruinen;
 }
 // SIELO-TESTKAARTEN EIND

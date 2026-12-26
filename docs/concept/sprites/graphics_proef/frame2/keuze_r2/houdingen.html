@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame 2 houdingen</title>
+<meta name="claude:search" content="Werkblad voor pixelart-sprites: per Pokémon zie je de twee frames wisselen en typ je wat er in het tweede frame moet gebeuren. Smal ontwerp voor een zijbalk, met miniaturen om te bladeren, zoeken, voortgang en automatisch opslaan.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3c64b,#2b2440);--ink:light-dark(#241a33,#f6ecd2);--card:light-dark(#fff8e3,#3a3155);--veld:light-dark(#8fb6a3,#55786c);--veld-t:light-dark(#10291c,#fff);--ros:light-dark(#b8324a,#ff8a8f);--ok:light-dark(#2c6a4c,#8ed8a8);--z:3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:14px 16px 32px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin-bottom:10px}
+h1{font-size:18px;margin:0}h2{font-size:32px;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:inherit;padding:6px 12px}
+button{cursor:pointer}option{color:#241a33;background:#fff8e3}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ros);outline-offset:2px}
+.kaart{background:var(--card);border-radius:12px;padding:12px}
+.beeld{display:flex;justify-content:center;align-items:end;gap:10px;background:var(--veld);color:var(--veld-t);border-radius:8px;padding:6px;overflow:hidden;margin:8px 0}
+figure{margin:0;font-size:13px;text-align:center}
+.s{width:calc(64px*var(--z));height:calc(64px*var(--z));background:url(atlas.png) calc(var(--x)*-64px*var(--z)) calc((var(--y)*128px + var(--f)*64px)*-1*var(--z))/calc(1280px*var(--z)) calc(896px*var(--z));image-rendering:pixelated}
+.klein{--z:1.5}.w{--f:var(--nu)}
+#reden{margin:0 0 8px}#reden.fout{color:var(--ros);font-weight:700}
+label{font-weight:700}textarea{display:block;width:100%;min-height:112px;margin:4px 0;resize:vertical;line-height:1.4}
+#status{min-height:23px;margin:0 0 8px;font-size:14px}#status.fout{color:var(--ros);font-weight:700}
+.rij{display:flex;gap:8px}.rij>*{flex:1}#volgende{background:var(--ink);color:var(--card);font-weight:700}
+.kies{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}
+#lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+#lijst button{--z:1;--f:0;background:var(--card);border-color:transparent;padding:4px 2px 6px;font-size:13px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px;overflow-wrap:anywhere}
+#lijst .in{border-color:var(--ok)}#lijst .in b{color:var(--ok)}#lijst [aria-current=true]{border-color:var(--ink)}
+#lijst b{font-size:13px}#uit{margin-top:16px}#uit textarea{height:200px}
+@media(min-width:620px){.beeld{--z:3.5}.klein{--z:2}}
+</style></head><body><main>
+<header><h1>Wat doen ze in frame 2?</h1><b id="tel"></b></header>
+<section class="kaart"><h2 id="naam"></h2>
+<div class="beeld"><figure><div class="s w" id="groot" role="img"></div>wisselend, zoals nu</figure><div class="klein"><figure><div class="s" style="--f:0"></div>frame 1</figure><figure><div class="s" style="--f:1"></div>frame 2 nu</figure></div></div>
+<p id="reden"></p>
+<label for="tekst">Wat wil je in frame 2 zien?</label><textarea id="tekst" disabled></textarea>
+<p id="status" role="status">Je teksten worden geladen…</p>
+<div class="rij"><button id="vorige">Vorige</button><button id="pauze">Pauze</button><button id="volgende">Volgende</button></div></section>
+<div class="kies"><select id="toon" aria-label="Welke Pokémon tonen"><option value="over">Moet over (89)</option><option value="leeg">Nog in te vullen</option><option value="in">Ingevuld</option><option value="alle">Alle 137</option></select><input id="zoek" type="search" placeholder="Zoek op naam" aria-label="Zoek op naam"></div>
+<div id="lijst"></div><p id="niets" hidden>Geen Pokémon in deze lijst.</p>
+<div id="uit"><button id="kopie">Kopieer alles als tekst</button><textarea id="alles" readonly hidden aria-label="Alle ingevulde teksten"></textarea></div>
+</main>
+<script>{
+const D=[["palpaca","Palpaca",""],["llamauler","Llamauler","beweegt te weinig"],["cholucha","Cholucha","beweegt te weinig"],["bandolingo","Bandolingo","beweegt te weinig"],["coathief","Coathief",""],["vigiloot","Vigiloot",""],["nocticue","Nocticue",""],["moonkey","Moonkey","beweegt te weinig"],["curiqui","Curiqui",""],["cuyby","Cuyby",""],["cuychu","Cuychu","beweegt te weinig"],["tillegs","Tillegs","beweegt te weinig"],["harvestilt","Harvestilt",""],["kiskiddo","Kiskiddo",""],["princadee","Princadee","wit vlak erin; niet consistent"],["sunperor","Sunperor","beweegt te weinig"],["zapacha","Zapacha",""],["hummlet","Hummlet","niet consistent"],["soulibri","Soulibri",""],["picapau","Picapau",""],["picaraio","Picaraio","beweegt te weinig"],["pupoodle","Pupoodle",""],["purrpillar","Purrpillar",""],["lanymph","Lanymph","beweegt te weinig"],["bootoo","Bootoo","lijn weggeknipt"],["globsnail","Globsnail","lijn weggeknipt"],["clionice","Clionice","beweegt te weinig"],["cryomet","Cryomet","beweegt te weinig"],["chiselcub","Chiselcub","beweegt te weinig"],["mosaguar","Mosaguar","beweegt te weinig"],["gumfish","Gumfish","beweegt te weinig"],["blobble","Blobble","beweegt te weinig"],["scrapstack","Scrapstack","niet consistent"],["wagogogon","Wagogogon","beweegt te weinig"],["hexpress","Hexpress",""],["pitaling","Pitaling",""],["pitaleap","Pitaleap","beweegt te weinig"],["pitarex","Pitarex","niet consistent"],["axolaunch","Axolaunch","beweegt te weinig"],["pyrowyrm","Pyrowyrm","lijn weggeknipt"],["sipmate","Sipmate","lijn weggeknipt"],["rowmate","Rowmate","beweegt te weinig"],["flytron","Flytron","beweegt te weinig"],["buzzquito","Buzzquito","beweegt te weinig"],["impyre","Impyre",""],["blasphlamous","Blasphlamous","wit vlak erin"],["gnomini","Gnomini","beweegt te weinig"],["gnomad","Gnomad","beweegt te weinig"],["gnometrotter_rock","Gnometrotter (rock)",""],["gnometrotter_ice","Gnometrotter (ice)",""],["gnometrotter_grass","Gnometrotter (grass)",""],["sputnot","Sputnot","lijn weggeknipt"],["orbiwatch","Orbiwatch","beweegt te weinig; lijn weggeknipt"],["cosmodome","Cosmodome",""],["stellet","Stellet","beweegt te weinig"],["supernyx","Supernyx","niet consistent"],["singulord","Singulord","beweegt te weinig"],["capybarrel","Capybarrel","beweegt te weinig"],["capykart","Capykart","beweegt te weinig; lijn weggeknipt"],["huacasa","Huacasa","beweegt te weinig; lijn weggeknipt"],["hornlet","Hornlet","beweegt te weinig"],["impalar","Impalar","beweegt te weinig; wit vlak erin; niet consistent"],["kudoro","Kudoro","beweegt te weinig; wit vlak erin"],["missingraph","Missingraph.","lijn weggeknipt"],["errorlog","Errorlog","beweegt te weinig; lijn weggeknipt"],["malhydra","Malhydra","beweegt te weinig; lijn weggeknipt"],["guaraneye","Guaraneye",""],["guarangle","Guarangle",""],["sloshie","Sloshie","niet consistent"],["saunowman","Saunowman","lijn weggeknipt; niet consistent"],["yetitowel","Yetitowel",""],["stinkling","Stinkling",""],["hoatoxin","Hoatoxin","beweegt te weinig"],["grainglass","Grainglass","beweegt te weinig"],["brainglass","Brainglass","beweegt te weinig; lijn weggeknipt"],["mainglass","Mainglass","beweegt te weinig; lijn weggeknipt; niet consistent"],["pecklith","Pecklith","beweegt te weinig; lijn weggeknipt"],["terroraxe","Terroraxe","beweegt te weinig; lijn weggeknipt"],["glyptot","Glyptot","beweegt te weinig; lijn weggeknipt"],["glyptitan","Glyptitan","beweegt te weinig; lijn weggeknipt"],["hitmongroove","Hitmongroove",""],["krassault","Krassault","beweegt te weinig; lijn weggeknipt"],["shuppetto","Shuppetto","beweegt te weinig; lijn weggeknipt"],["skinguin","Skinguin","beweegt te weinig"],["dundragoon","Dundragoon","beweegt te weinig"],["alphyena","Alphyena",""],["bibuilder","Bibuilder","niet consistent"],["sunova","Sunova","lijn weggeknipt; niet consistent"],["krickestro","Krickestro","wit vlak erin"],["solclipse","Solclipse",""],["lunacrim","Lunacrim",""],["volugo","Volugo","beweegt te weinig"],["batango","Batango",""],["ledinaut","Ledinaut","beweegt te weinig"],["silicobra_regional","Silicobra (regional)",""],["salticonda","Salticonda","beweegt te weinig"],["abra_regional","Abra (regional)","niet consistent"],["kadabra_regional","Kadabra (regional)",""],["alakazam_regional","Alakazam (regional)",""],["dustly","Dustly","beweegt te weinig"],["hauntflare","Hauntflare","beweegt te weinig"],["gengas","Gengas","beweegt te weinig"],["rufflet_regional","Rufflet (regional)",""],["harpiary","Harpiary","niet consistent"],["oddish_regional","Oddish (regional)","beweegt te weinig; lijn weggeknipt"],["gloom_regional","Gloom (regional)","beweegt te weinig; lijn weggeknipt"],["vileplume_regional","Vileplume (regional)","niet consistent"],["baltoy_regional","Baltoy (regional)","beweegt te weinig"],["claydol_regional","Claydol (regional)","beweegt te weinig"],["swablu_regional","Swablu (regional)","beweegt te weinig; lijn weggeknipt"],["altaria_regional","Altaria (regional)","beweegt te weinig; lijn weggeknipt"],["oricorio_cumbia","Oricorio (cumbia)",""],["oricorio_tango","Oricorio (tango)",""],["oricorio_samba","Oricorio (samba)",""],["pincurchin_regional","Pincurchin (regional)",""],["staryu_regional","Staryu (regional)",""],["starmie_regional","Starmie (regional)",""],["lotad_gaucho","Lotad (regional)","beweegt te weinig"],["lombre_gaucho","Lombre (regional)",""],["ludicolo_gaucho","Ludicolo (regional)",""],["mr_mime_regional","Mr. Mime (regional)",""],["mr_prime","Mr. Prime","niet consistent"],["jynx_regional","Jynx (regional)","beweegt te weinig"],["poliwag_regional","Poliwag (regional)","lijn weggeknipt"],["poliwhirl_regional","Poliwhirl (regional)",""],["poliwrath_regional","Poliwrath (regional)",""],["grimer-hoenn","Grimer (regional)","beweegt te weinig; lijn weggeknipt"],["muk-hoenn","Muk (regional)","beweegt te weinig; lijn weggeknipt; niet consistent"],["hitmonlee_regional","Hitmonlee (regional)","beweegt te weinig"],["hitmonchan_regional","Hitmonchan (regional)",""],["dj_rotom","DJ Rotom (rotom)","beweegt te weinig"],["regiaqua","Regiaqua",""],["regicosmo","Regicosmo",""],["kunturay","Kunturay",""],["pumakay","Pumakay","beweegt te weinig"],["yakuray","Yakuray","beweegt te weinig"],["mamallpa","Mamallpa","beweegt te weinig; lijn weggeknipt"]];
+const $=i=>document.getElementById(i),K='fu-frame2-houdingen',root=document.documentElement;
+let st={cur:D.findIndex(d=>d[2]),toon:'over',vuil:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)))}catch{}
+const T={...st.vuil};let col=null,geladen=false;const bezig={},klok={};
+const h=self.claude?.hot;h?.snapshot?.(()=>st);
+const onthoud=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const vol=i=>!!T[D[i][0]]?.trim();
+const meld=(t,f)=>{$('status').textContent=t;$('status').className=f?'fout':''};
+$('lijst').innerHTML=D.map((d,i)=>`<button data-i="${i}" style="--x:${i%20};--y:${Math.floor(i/20)}"><span class="s"></span>${d[1]}<b></b></button>`).join('');
+const knop=[...$('lijst').children];
+const past=i=>{const z=$('zoek').value.trim().toLowerCase(),f=st.toon;return (!z||D[i][1].toLowerCase().includes(z))&&(f=='alle'||f=='in'&&vol(i)||f=='over'&&!!D[i][2]||f=='leeg'&&!!D[i][2]&&!vol(i))};
+const merk=i=>{const v=vol(i);knop[i].classList.toggle('in',v);knop[i].lastChild.textContent=v?'ingevuld':''};
+const tel=()=>{const n=D.filter((d,i)=>d[2]&&vol(i)).length;$('tel').textContent=`${n} van 89 ingevuld`};
+const lijst=()=>{let n=0;knop.forEach((b,i)=>{b.hidden=!past(i);b.style.display=b.hidden?'none':'';n+=!b.hidden;b.setAttribute('aria-current',i==st.cur)});$('niets').hidden=n>0};
+const buur=s=>{for(let i=st.cur+s;i>=0&&i<D.length;i+=s)if(past(i))return i;return -1};
+const pijl=()=>{$('vorige').disabled=buur(-1)<0;$('volgende').disabled=buur(1)<0};
+const toon=i=>{st.cur=i;onthoud();const d=D[i];$('naam').textContent=d[1];$('groot').setAttribute('aria-label',d[1]+', wisselend');
+document.querySelectorAll('.beeld .s').forEach(e=>{e.style.setProperty('--x',i%20);e.style.setProperty('--y',Math.floor(i/20))});
+$('reden').textContent=d[2]?'Jouw oordeel: '+d[2]:'Jouw oordeel: goed';$('reden').className=d[2]?'fout':'';
+$('tekst').value=T[d[0]]||'';if(geladen)meld(st.vuil[d[0]]===undefined?(vol(i)?'Opgeslagen':''):'Opslaan…');lijst();pijl()};
+const bewaar=async k=>{clearTimeout(klok[k]);if(!col||!geladen||bezig[k]||st.vuil[k]===undefined)return;
+bezig[k]=1;const t=st.vuil[k];let ok=0;
+try{await col.doc(k).set({naam:D.find(d=>d[0]==k)[1],tekst:t});ok=1;if(st.vuil[k]===t)delete st.vuil[k];onthoud()}catch{}
+bezig[k]=0;const hier=D[st.cur][0]==k;
+if(!ok){if(hier)meld('Nog niet opgeslagen. Ik probeer het zo opnieuw; je tekst staat op dit apparaat.',1);klok[k]=setTimeout(()=>bewaar(k),5000)}
+else if(st.vuil[k]!==undefined)bewaar(k);else if(hier)meld('Opgeslagen')};
+$('tekst').oninput=()=>{const i=st.cur,k=D[i][0];T[k]=st.vuil[k]=$('tekst').value;onthoud();merk(i);tel();pijl();
+meld(col&&geladen?'Opslaan…':'Staat alleen op dit apparaat. Gebruik onderaan "Kopieer alles als tekst".',!(col&&geladen));clearTimeout(klok[k]);klok[k]=setTimeout(()=>bewaar(k),700)};
+$('tekst').onblur=()=>bewaar(D[st.cur][0]);
+const ga=i=>{if(i<0)return;bewaar(D[st.cur][0]);toon(i)};
+$('vorige').onclick=()=>ga(buur(-1));$('volgende').onclick=()=>ga(buur(1));
+$('lijst').onclick=e=>{const b=e.target.closest('button');if(b){ga(+b.dataset.i);scrollTo({top:0})}};
+$('toon').onchange=()=>{st.toon=$('toon').value;onthoud();lijst();pijl()};$('zoek').oninput=()=>{lijst();pijl()};
+let nu=0,loop=!matchMedia('(prefers-reduced-motion:reduce)').matches;root.style.setProperty('--nu',0);
+const p=()=>$('pauze').textContent=loop?'Pauze':'Speel af';p();$('pauze').onclick=()=>{loop=!loop;p()};
+setInterval(()=>{if(loop)root.style.setProperty('--nu',nu^=1)},500);
+$('kopie').onclick=async()=>{const t='Frame 2 houdingen\n'+D.filter((d,i)=>vol(i)).map(d=>`- ${d[1]}: ${T[d[0]].trim()}`).join('\n');
+try{await navigator.clipboard.writeText(t);$('kopie').textContent='Gekopieerd';setTimeout(()=>$('kopie').textContent='Kopieer alles als tekst',2000)}catch{$('alles').hidden=false;$('alles').value=t;$('alles').select()}};
+const start=()=>{if(!D[st.cur])st.cur=0;$('toon').value=st.toon;D.forEach((d,i)=>merk(i));tel();toon(st.cur)};start();
+h?.ready?.(d=>{if(d?.vuil&&!Object.keys(st.vuil).length){st={...st,...d};Object.assign(T,st.vuil);start()}});
+const los=()=>{if(geladen)return;$('tekst').disabled=false;meld('Laden lukt nu niet. Wat je typt, blijft op dit apparaat tot de verbinding er is.',1)};
+const wacht=setTimeout(los,10000);
+(async()=>{try{const db=await self.claude?.use?.('db');if(!db){clearTimeout(wacht);los();return}
+col=db.collection('houdingen');col.onSnapshot(s=>{
+if(!geladen&&s.metadata?.fromCache)return;const eerst=!geladen;
+s.docs.forEach(x=>{const i=D.findIndex(d=>d[0]==x.id),t=String(x.data().tekst??'');if(i<0)return;
+if(st.vuil[x.id]===undefined)T[x.id]=t;else if(eerst&&!$('tekst').disabled&&t.trim()&&!st.vuil[x.id].includes(t))T[x.id]=st.vuil[x.id]=t+'\n'+st.vuil[x.id];merk(i)});
+geladen=true;clearTimeout(wacht);$('tekst').disabled=false;tel();
+const k=D[st.cur][0],e=$('tekst');if(e.value!==(T[k]||''))e.value=T[k]||'';
+if(eerst){toon(st.cur);Object.keys(st.vuil).forEach(bewaar)}},()=>{clearTimeout(wacht);los()})}catch{clearTimeout(wacht);los()}})();
+}</script></body></html>

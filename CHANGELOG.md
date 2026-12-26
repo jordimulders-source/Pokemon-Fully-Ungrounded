@@ -9455,5 +9455,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2131] - Muziektheorie: de intro van gevechtsnummers
 - Op vraag van Jordi de intro's van dertien gevechtsnummers uit Emerald en FireRed ontleed (zaagtand van halve tonen, vaste toon met zakkende lijn, landing van een halve toon ernaast) en vergeleken met onze Battle! Trainer: `docs/concept/muziek/THEORIE.md`. Niets in de ROM.
 
-### [v.0.0.2132] - Luisterclips van de gevechtsintro's
+### [v.0.0.2132] - Frame 2: oordeel van Jordi vastgelegd
+- Alle 137 gekeurd: 89 moeten over, 48 zijn goed. Lijst met redenen: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/OORDEEL.md`.
+
+### [v.0.0.2133] - Battle! Klunp gestart: lessen verzameld en riffproef ronde 1
+- Het gesprek over het nummer van de grunts helemaal nagelezen; wat ontbrak of niet klopte in de documenten is bijgewerkt. Alles voor dit nummer staat in `docs/concept/muziek/klunp/README.md`.
+- Vier korte clips (`previews/fu_vs_klunp_r1_a` t/m `d`): zelfde intro als de grunts, daarna een riff in 7/8 met een loopje in 2/4 erboven. Nog niet in de ROM. Generator `tools/grounded/fu_klunp.py`, controle van de intro `klunp_intro_check.py`.
+
+### [v.0.0.2134] - Frame 2: werkblad voor de houdingen
+- Pagina voor de zijbalk waar Jordi per Pokémon typt wat hij in frame 2 wil zien; bewaart vanzelf en is door Claude uit te lezen. Uitleg: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`.
+
+### [v.0.0.2135] - Luisterclips van de gevechtsintro's
 - Jordi wilde de intro's horen: clips van Emerald, FireRed en onze Battle! Trainer (in lagen en naast elkaar, met de rivaal en de Elite Four) in de chat gestuurd. Niets in de ROM; de clips staan niet in de repo. Les over het menupiepje in `docs/lessen/MUZIEK.md`.

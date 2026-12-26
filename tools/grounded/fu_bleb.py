@@ -165,8 +165,9 @@ ROUTES = {'a1': (47, [], 32),                                      # 5,41: C# en
 FLARD = {'flarden': ((5, 14), (5, 11), (3, 22)), 'flarden2': ((6, 18), (7, 15), (4, 32)), 'flarden3': ((8, 23), (7, 15), (5, 42))}
 
 
-def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun='flarden3'):
-    """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen."""
+def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun='flarden3', na=None):
+    """versie: basis; funk = break en daarna een funky bas in plaats van het lege stuk; extra = na de landing nog een climax eroverheen.
+    na: functie(a, L) die het nummer na de intro overneemt (fu_klunp.py); zo blijft de intro van het hele team dezelfde code."""
     a = Kwart(naam, 172, SPOREN)
     a.strict = True
 
@@ -420,6 +421,14 @@ def grunt(naam='vs_bleb', versie='basis', knop=0, kort=False, slot=47, deun='fla
         a.n('kreet', 7, 4, 7, 60, 127); a.n('kreet2', 7, 4, 7, 56, 127)              # twee stemmen, een grote terts uit elkaar
         drums(a, 'snare', 7, [(13, 90), (14, 104), (15, 120)], SNARE)
 
+    if na:
+        for k in ('kick', 'snare', 'hat', 'tom'):                  # wat lang_drums achteraf met de intro doet: opmaat zachter, echt bekken
+            for x in a.parts[k]:
+                if x[0] >= a.t(5, 0):
+                    x[3] = int(x[3] * .8)
+        for x in a.parts['crash']:
+            x[1:3] = x[0] + a.t(0, 10), CRASH2
+        return na(a, L)
     schuif = L - 5 if kort else 0                                  # langere korte intro: het hele nummer erna schuift als een blok op
     bak = lambda: [d for d in (a.parts, a.ccs, a.extra, a.kw)]
     voor = [{p: len(v) for p, v in d.items()} for d in bak()]

@@ -8,3 +8,7 @@ Jordi, na de video met alle Pokémon, letterlijk: "goede test ook om te zien dat
 ## Houdingen: Jordi bepaalt ze zelf
 Jordi (26 dec): "het gros [is] slecht [...], waarschijnlijk door het script. Ik zal waarschijnlijk handmatig per pokemon moeten gaan bepalen hoe hun frame 2 eruit moet zien". Op het voorstel dat Claude de houdingen bedenkt: "nee want dat hebben we eerder gedaan en deed iedereen opeens 1 poot bewegen en de mond".
 - Claude bedenkt geen houdingen en stelt ze niet voor; Jordi's beschrijving gaat letterlijk in de prompt, zonder extra beweging (geen poot of mond erbij als hij die niet noemt).
+
+## Werkblad met houdingen (zijbalk)
+https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo (bron `houdingen.html` + `atlas.png`): Jordi typt per Pokémon wat hij in frame 2 wil zien; het bewaart vanzelf in de database van de pagina.
+- **Uitlezen:** `db_list` van de claude-artifacts-server, slug `fc0d14c2-7244-43f3-9b27-4dbe442aeaa8`, collectie `houdingen`, limit 200; velden `naam` en `tekst`. Leeg = nog niets bedacht. Neem de teksten letterlijk over in de prompts en zet ze ook in de repo. Niet zelf in deze database schrijven.

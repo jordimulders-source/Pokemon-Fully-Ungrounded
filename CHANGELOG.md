@@ -9534,5 +9534,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Items op de kaart zijn de echte Poké Ball uit de game; geen hoog gras meer over klifranden.
 - `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.
 
-### [v.0.0.2155] - Bleb Florp: verdeling van de Pokémon akkoord
+### [v.0.0.2155] - Battle! Klunp: het hele nummer, v3
+- Naar de opbouw van Jordi: hypnose tot de drums losgaan, stil, een funky bas die weer wordt opgebouwd, en een overgang waarin het figuurtje noot voor noot terugkomt (1, 2, 3, 5 en dan 7 van de 7 noten). Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v3.mp3`, uitleg in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2156] - Bleb Florp: verdeling van de Pokémon akkoord
 - Jordi: "Verdeling is goed", "maar dat wordt later nog meer". De teams van Klunp, Floyl, Slunk en Ooump blijven voor nu zoals ze in de ROM staan (alleen documenten bijgewerkt).

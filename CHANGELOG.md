@@ -9520,7 +9520,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2152] - Battle! Klunp: proefclip onder een echt gevecht
 - Video met clip 1 van ronde 5 onder een gevecht tegen Klunp (Beheeyem met Dimensional Warp tegen Singulord): `docs/concept/muziek/klunp/gevecht_r5_clip1.mp4`, gemaakt met `tools/grounded/klunp_gevecht.py`.
 
-### [v.0.0.2153] - La Caltura r7: diepte in daken, tenten en fontein, kabels bovenop
+### [v.0.0.2153] - Regiokaart van Sielo (v5) in de game
+- De regiokaart v5 vervangt die van Hoenn in de Town Map, bij Fly, in de PokéNav en op het gebiedsscherm van de Pokédex, met de plaatsnamen van Sielo en je eigen icoon op de goede plek (`tools/grounded/regiokaart_rom.py`, beeld `docs/concept/kaarten/regiokaart/in_de_game.png`).
+- Fly werkt naar alle elf steden zodra je er geweest bent; onbezochte steden zijn grijs. Hoenn-steden, Ashfrost en Battle Frontier zijn van de kaart.
+- Town Map: titelvakje linksboven, want rechtsboven liggen de Galápagos. In de PokéNav (hele kaart) bedekt de titel die nog; ingezoomd zijn ze wel te zien.
+- Opgelost: donkere tekstvakken op het Fly-scherm als je het via het teamscherm opent.
+
+### [v.0.0.2154] - La Caltura r7: diepte in daken, tenten en fontein, kabels bovenop
 - Jordi: de deuren zijn goed en de bergen blijven als grens.
 - Daken van golfplaat, stro en de Mart opnieuw, met nok en een lichte en donkere kant; markttenten met echt volume; hele keien langs de voet van de huizen.
 - Nieuwe fontein in één kijkhoek, met diepte, lichtlijnen, rimpels en schuim in het water.

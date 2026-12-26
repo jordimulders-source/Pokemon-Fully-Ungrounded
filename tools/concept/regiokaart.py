@@ -439,7 +439,7 @@ paint(smask & ~cwater & land, ROUTE, pl)
 paint(smask & (cwater | ~land), SEAROUTE, stripes)
 
 # ---------- stadsiconen uit de Hoenn-kaart ----------
-d = 'graphics/pokenav/region_map/'
+d = 'tools/concept/hoenn_regiokaart/'
 til = Image.open(d + 'map.png').convert('RGB')
 tm = open(d + 'map.bin', 'rb').read()
 def cell_img(x, y):

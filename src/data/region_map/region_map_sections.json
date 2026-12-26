@@ -388,9 +388,9 @@
     {
       "id": "MAPSEC_WOESTIJNROUTE",
       "name": "Woestijnroute",
-      "x": 1,
-      "y": 13,
-      "width": 1,
+      "x": 8,
+      "y": 4,
+      "width": 2,
       "height": 1
     },
     {
@@ -424,9 +424,9 @@
     {
       "id": "MAPSEC_WOESTIJNDORP",
       "name": "San Picante",
-      "x": 2,
-      "y": 5,
-      "width": 1,
+      "x": 6,
+      "y": 4,
+      "width": 2,
       "height": 1
     },
     {
@@ -439,26 +439,26 @@
     {
       "id": "MAPSEC_KRATERVALLEI",
       "name": "Kratervallei",
-      "x": 8,
-      "y": 7,
+      "x": 7,
+      "y": 3,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_HOGE_PAS",
       "name": "Hoge Pas",
-      "x": 0,
-      "y": 3,
-      "width": 1,
+      "x": 10,
+      "y": 2,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_CACTUSWOESTIJN",
       "name": "Cactuswoestijn",
-      "x": 1,
-      "y": 2,
+      "x": 7,
+      "y": 5,
       "width": 1,
-      "height": 1
+      "height": 5
     },
     {
       "id": "MAPSEC_MT_PYRE",
@@ -477,8 +477,8 @@
     {
       "id": "MAPSEC_SNEEUWTOPPEN",
       "name": "Sneeuwtoppen",
-      "x": 24,
-      "y": 4,
+      "x": 4,
+      "y": 7,
       "width": 1,
       "height": 1
     },
@@ -506,16 +506,16 @@
     {
       "id": "MAPSEC_KLOVEN",
       "name": "Kloven",
-      "x": 17,
+      "x": 6,
       "y": 10,
-      "width": 1,
+      "width": 4,
       "height": 1
     },
     {
       "id": "MAPSEC_WIJNVALLEI",
       "name": "Wijnvallei",
-      "x": 21,
-      "y": 7,
+      "x": 5,
+      "y": 9,
       "width": 1,
       "height": 1
     },
@@ -529,17 +529,17 @@
     {
       "id": "MAPSEC_MEREN",
       "name": "Meren",
-      "x": 6,
-      "y": 3,
-      "width": 1,
+      "x": 3,
+      "y": 10,
+      "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_GLETSJER",
       "name": "Gletsjer",
-      "x": 7,
-      "y": 3,
-      "width": 1,
+      "x": 1,
+      "y": 10,
+      "width": 2,
       "height": 1
     },
     {
@@ -552,17 +552,17 @@
     {
       "id": "MAPSEC_GLETSJERGROT",
       "name": "Gletsjergrot",
-      "x": 7,
-      "y": 2,
+      "x": 4,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_KUSTPAD",
       "name": "Kustpad",
-      "x": 11,
-      "y": 10,
-      "width": 1,
+      "x": 1,
+      "y": 11,
+      "width": 4,
       "height": 1
     },
     {
@@ -575,33 +575,33 @@
     {
       "id": "MAPSEC_HAVENSTAD",
       "name": "Havenstad",
-      "x": 13,
-      "y": 0,
-      "width": 1,
+      "x": 6,
+      "y": 12,
+      "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_WATERVALROUTE",
       "name": "Watervalroute",
-      "x": 0,
-      "y": 10,
-      "width": 1,
+      "x": 8,
+      "y": 12,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_WATERVAL",
       "name": "Waterval",
-      "x": 8,
-      "y": 3,
+      "x": 11,
+      "y": 12,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_KRIMPWERELD",
       "name": "Krimpwereld",
-      "x": 13,
-      "y": 2,
-      "width": 1,
+      "x": 11,
+      "y": 13,
+      "width": 2,
       "height": 1
     },
     {
@@ -1430,7 +1430,11 @@
     },
     {
       "id": "MAPSEC_ZWAMMENRIJK",
-      "name": "Zwammenrijk"
+      "name": "Zwammenrijk",
+      "x": 15,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_135",
@@ -1455,19 +1459,35 @@
     },
     {
       "id": "MAPSEC_JUNGLE_AFDALING",
-      "name": "Bajada Path"
+      "name": "Bajada Path",
+      "x": 14,
+      "y": 9,
+      "width": 3,
+      "height": 1
     },
     {
       "id": "MAPSEC_RUIMTE",
-      "name": "Ruimte"
+      "name": "Ruimte",
+      "x": 15,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRANDROUTE",
-      "name": "Marea Coast"
+      "name": "Marea Coast",
+      "x": 13,
+      "y": 13,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRANDSTAD",
-      "name": "Rio de Saudade"
+      "name": "Rio de Saudade",
+      "x": 15,
+      "y": 12,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_FORTREE_JUNGLE",
@@ -1479,33 +1499,33 @@
     {
       "id": "MAPSEC_GLITCH_CITY",
       "name": "Glitch City",
-      "x": 0,
-      "y": 8,
-      "width": 1,
+      "x": 16,
+      "y": 13,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_TAFELBERG",
       "name": "Tafelberg",
-      "x": 16,
-      "y": 2,
+      "x": 24,
+      "y": 7,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_RIVIERROUTE",
       "name": "Corriente Walk",
-      "x": 16,
-      "y": 2,
-      "width": 1,
+      "x": 22,
+      "y": 10,
+      "width": 4,
       "height": 1
     },
     {
       "id": "MAPSEC_VERDRONKEN_WOUD",
       "name": "Verdronken Woud",
-      "x": 16,
-      "y": 2,
-      "width": 1,
+      "x": 19,
+      "y": 10,
+      "width": 3,
       "height": 1
     },
     {
@@ -1518,10 +1538,10 @@
     {
       "id": "MAPSEC_SPOORROUTE",
       "name": "Riel Road",
-      "x": 0,
-      "y": 10,
+      "x": 10,
+      "y": 9,
       "width": 1,
-      "height": 1
+      "height": 2
     },
     {
       "id": "MAPSEC_SHIPWRECK_SHOALS",
@@ -1533,158 +1553,210 @@
     {
       "id": "MAPSEC_SCHROOTHOOP",
       "name": "Schroothoop",
-      "x": 18,
-      "y": 12,
+      "x": 11,
+      "y": 10,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_SPOOKTUNNEL",
       "name": "Spooktunnel",
-      "x": 13,
-      "y": 9,
-      "width": 1,
+      "x": 11,
+      "y": 11,
+      "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_MEERROUTE",
       "name": "Orilla Walk",
-      "x": 24,
-      "y": 10,
-      "width": 1,
+      "x": 14,
+      "y": 6,
+      "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_HOOG_MEER",
       "name": "Hoog Meer",
-      "x": 20,
-      "y": 9,
-      "width": 1,
+      "x": 15,
+      "y": 5,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_KLEURENBERG",
       "name": "Kleurenberg",
-      "x": 24,
-      "y": 11,
+      "x": 17,
+      "y": 6,
       "width": 1,
-      "height": 1
+      "height": 2
     },
     {
       "id": "MAPSEC_WOLKEN",
       "name": "Wolken",
-      "x": 21,
-      "y": 3,
+      "x": 15,
+      "y": 10,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_RUINESTAD",
       "name": "Las Ruincas",
-      "x": 15,
-      "y": 8,
-      "width": 2,
+      "x": 18,
+      "y": 4,
+      "width": 1,
       "height": 2
     },
     {
       "id": "MAPSEC_INKAPAD",
       "name": "Inkapad",
-      "x": 1,
-      "y": 11,
-      "width": 2,
-      "height": 2
+      "x": 19,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_VERLATEN_RUINES",
       "name": "Verlaten Ruïnes",
-      "x": 14,
-      "y": 11,
+      "x": 20,
+      "y": 3,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_LEAGUE",
       "name": "League",
-      "x": 26,
-      "y": 10,
+      "x": 20,
+      "y": 4,
       "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_PSYCHIC_TEMPEL",
       "name": "Psychic Tempel",
-      "x": 26,
-      "y": 4,
-      "width": 1,
+      "x": 18,
+      "y": 2,
+      "width": 3,
       "height": 1
     },
     {
       "id": "MAPSEC_HAVEN",
       "name": "Haven",
-      "x": 26,
-      "y": 4,
+      "x": 21,
+      "y": 2,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_GALAPAGOS",
-      "name": "Galápagos"
+      "name": "Galápagos",
+      "x": 20,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_NEVELWOUD",
-      "name": "Nevelwoud"
+      "name": "Nevelwoud",
+      "x": 22,
+      "y": 4,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_DIEPE_JUNGLE",
-      "name": "Astrazonas"
-    },
-    {
-      "id": "MAPSEC_FAIRY_WERELD",
-      "name": "Fairy Wereld"
-    },
-    {
-      "id": "MAPSEC_ONWEERSMOERAS",
-      "name": "Onweersmoeras"
-    },
-    {
-      "id": "MAPSEC_SMELTKROES",
-      "name": "Switi Moksi City"
-    },
-    {
-      "id": "MAPSEC_START_TOWN",
-      "name": "La Caltura",
-      "x": 4,
+      "name": "Astrazonas",
+      "x": 18,
       "y": 11,
       "width": 1,
       "height": 1
     },
     {
+      "id": "MAPSEC_FAIRY_WERELD",
+      "name": "Fairy Wereld",
+      "x": 23,
+      "y": 5,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_ONWEERSMOERAS",
+      "name": "Onweersmoeras",
+      "x": 24,
+      "y": 3,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_SMELTKROES",
+      "name": "Switi Moksi City",
+      "x": 26,
+      "y": 6,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_START_TOWN",
+      "name": "La Caltura",
+      "x": 13,
+      "y": 7,
+      "width": 2,
+      "height": 1
+    },
+    {
       "id": "MAPSEC_HOOGVLAKTE",
-      "name": "Altiplano Trail"
+      "name": "Altiplano Trail",
+      "x": 11,
+      "y": 7,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_ZOUTVLAKTE",
-      "name": "Salterra"
+      "name": "Salterra",
+      "x": 9,
+      "y": 8,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_RODE_LAGUNE",
-      "name": "Locro Lagoon"
+      "name": "Locro Lagoon",
+      "x": 9,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_SNEEUWBERGEN",
-      "name": "Helado Heights"
+      "name": "Helado Heights",
+      "x": 16,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_BERGROUTE",
-      "name": "Nevado Pass"
+      "name": "Nevado Pass",
+      "x": 15,
+      "y": 7,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_ZEEROUTE",
-      "name": "Azul Strait"
+      "name": "Azul Strait",
+      "x": 8,
+      "y": 14,
+      "width": 7,
+      "height": 1
     },
     {
       "id": "MAPSEC_LAGUNEROUTE",
-      "name": "Rocoto Road"
+      "name": "Rocoto Road",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "height": 1
     }
   ]
 }

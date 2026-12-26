@@ -27,8 +27,7 @@ plaatsen (het nummer blijft, de naam is leeg); 264 wilde tabellen van kaarten di
   `FLAG_SYS_TV_START` niet gezet is), dexbeoordeling, roulette, apricornbomen, ruilen met NPC's, NPC-volgers.
 - FRLG-code en -scripts van upstream, en 17 algemene teksten (Cut, bessen, Surf) die door de QoL stil liggen.
 
-**Wacht op Jordi:** wat er op de verdieping van de Pokémon Centers komt (nu leeg); regiokaart (tekent nog Hoenn; alleen
-La Caltura heeft een naam); professor (Birch doet de intro en Match Call); tekst van Mom aan de telefoon (vader,
+**Wacht op Jordi:** wat er op de verdieping van de Pokémon Centers komt (nu leeg); professor (Birch doet de intro en Match Call); tekst van Mom aan de telefoon (vader,
 Petalburg Gym); Condition en Ribbons in de PokéNav; tv-programma's; Key Items uit Hoenn; namen in de jukebox.
 
 **Hulpjes:** `tools/grounded/ongebruikte_teksten.py` (teksten zonder verwijzing) en `tools/grounded/dode_scripts.py`

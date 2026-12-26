@@ -9500,3 +9500,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2146] - Battle! Trainer: intro ronde 3, alleen het loopje twee maten
 - Jordi: "het gaat echt alleen om het eerste stuk, dus voordat de drums erin komen". Vier proeven waarin alleen het loopje twee maten duurt (`docs/concept/muziek/trainer_intro/`). Wacht op Jordi; het goedgekeurde nummer is ongewijzigd.
+
+### [v.0.0.2147] - Battle! Klunp ronde 5: vier maten
+- Vijf clips van de hypnose (`previews/fu_vs_klunp_r5_*.mp3`): 4/4 (twee keer), 5/4, 7/8 en 7/4. Steeds een instrument erbij, daarna gaan de drums en bekkens los (Jordi); krimpende maten als aanloop. Snaren klinken door. Nog niet in de ROM.
+- Werkafspraak in `CLAUDE.md`: verbeteren, niet meepraten (Jordi).

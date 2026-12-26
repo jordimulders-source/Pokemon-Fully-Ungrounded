@@ -9438,3 +9438,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - KLUNP: bol, kubus, cilinder en piramide komen twee keer langs; zijn piramide draait rechtop, blijft hangen en krijgt bij de BLEH zijn gezicht.
 - Battle! Bleb Florp en de intro hangen aan de klasse BLEB FLORP: elke trainer van die klasse krijgt ze vanzelf. KLUNP krijgt later een eigen nummer.
 - 60 beelden per seconde; slagen en beeld vallen hooguit twee beelden uit elkaar. Opnames: `docs/concept/intros/bleb_florp/r1/`. ROM: 11,7 MB vrij.
+
+### [v.0.0.2127] - Frame 2: tweede keuring
+- Jordi vindt na de video "heel veel frame 2's niet goed": te weinig beweging, een lijn die weggeknipt wordt, witte vlakken aan de binnenkant, niet consistent (Mr. Prime). Keuringspagina met alle 137 gemaakt; feedback en meting in `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`. Niets in de ROM gewijzigd.
+- Regicosmo's manen draaien in de game wel rond; de video liet de animaties uit de code weg.

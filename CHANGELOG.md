@@ -9536,3 +9536,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2155] - Battle! Klunp: het hele nummer, v3
 - Naar de opbouw van Jordi: hypnose tot de drums losgaan, stil, een funky bas die weer wordt opgebouwd, en een overgang waarin het figuurtje noot voor noot terugkomt (1, 2, 3, 5 en dan 7 van de 7 noten). Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v3.mp3`, uitleg in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2156] - Bleb Florp: verdeling van de Pokémon akkoord
+- Jordi: "Verdeling is goed", "maar dat wordt later nog meer". De teams van Klunp, Floyl, Slunk en Ooump blijven voor nu zoals ze in de ROM staan (alleen documenten bijgewerkt).
+
+### [v.0.0.2157] - Acht eigen gymgebouwen en acht voorstellen voor gympuzzels
+- Elke gymstad heeft een eigen gebouw naar type en plek (Jordi): aardheuvel in Salterra, ijskristalhut in Helado Heights, ovens in San Picante, drakenhal in Las Ruincas, stokerij met vaten in Havenstad, vlinderhal in Rio de Saudade, boomhuis in Switi Moksi City, sterrenwacht in Astrazonas. Motief overal gelijk: poort met rond typeschild, geweven band, dubbele deur en twee zuilen met een Poké Ball. In de emulator naar alle acht de deuren gelopen; de deuren zijn nog dicht. Tekenwerk: `tools/concept/kaarten/gyms.py`, beelden `docs/concept/kaarten/gyms/`.
+- De weg in Switi Moksi City ligt één cel lager, zodat de boom past.
+- `docs/concept/GYMS.md`: per gym een puzzel (De Zandloper, De Ontdooiers, De Lont, De Slapende Draak, De Stank, De Stoet, Het Dakraam, De Planeten). Voorstel van Claude, wacht op Jordi.
+
+### [v.0.0.2158] - Regiokaart donkerder
+- De regiokaart was op plekken overbelicht (Jordi): de hele kaart is een tint donkerder, vooral de lichtgele routes, het zand en het wit. De iconen op de kaart zijn gelijk gebleven.
+- Pokédex-gebied: de lichtgele gloed die alles uitbleekte is nu paars en steekt overal af. Bezochte steden op het Fly-scherm zijn lichtrood in plaats van bleekroze. Oud en nieuw: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.

@@ -9548,3 +9548,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2158] - Regiokaart donkerder
 - De regiokaart was op plekken overbelicht (Jordi): de hele kaart is een tint donkerder, vooral de lichtgele routes, het zand en het wit. De iconen op de kaart zijn gelijk gebleven.
 - Pokédex-gebied: de lichtgele gloed die alles uitbleekte is nu paars en steekt overal af. Bezochte steden op het Fly-scherm zijn lichtrood in plaats van bleekroze. Oud en nieuw: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+
+### [v.0.0.2159] - Battle! Klunp v4
+- Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.

@@ -1,0 +1,234 @@
+"""Gym 8 (Cosmic, Astrazonas): De Planeten. python3 -B tools/concept/kaarten/planeten.py   -> docs/concept/kaarten/gyms/zalen/planeten/
+De ruimte staat stil tot jij een stap zet: dan schuift elke planeet één plek op langs zijn baan (tik). Lopen op je eigen planeet is dus de klok vooruitzetten.
+Regels (dezelfde in src/gym_planeten.c): ligt er precies twee cellen verderop (recht) een planeet of het plateau, dan spring je met A; springen kost geen tik.
+Vaart je planeet door puin, dan zweef je terug naar het plateau van die zaal. Vanaf de binnenste baan spring je recht het zwarte gat in: de uitgang.
+controle() bewijst op alle standen (klok + plek) dat elke zaal op te lossen is en dat je nooit vast zit. Zalen zoeken: planeten_zoek.cpp. Decor: planeten_decor.py. In de ROM: tools/grounded/maptools/gymzaal_planeten.py."""
+import sys,os,json
+from collections import deque
+from gymzaal import *
+from planeten_decor import *
+UIT=REPO+'docs/concept/kaarten/gyms/zalen/planeten/'
+def baan(r,s):
+    """gesloten baan rond (0,0), met de klok mee vanaf rechts: rechte stukken en schuine hoeken, elke stap naar een buurcel"""
+    k=[(r,y) for y in range(-s,s)]+[(r-i,s+i) for i in range(r-s)]; u=[]
+    for q in range(4):
+        for p in k:
+            for _ in range(q): p=(-p[1],p[0])
+            u.append(p)
+    return u
+BANEN=[baan(3,1),baan(5,1),baan(7,3)]; KLOK=math.lcm(*map(len,BANEN)); BREED=(1,1,3)
+W,H,CX=31,97,15
+# per zaal: midden van het gat, buitenste baan, richting per baan, planeten (baan, beginplek, gezicht, bewoner), puin (baan, plek)
+ZALEN=[dict(y=75,buiten=1,dir=(1,-1,1),p=[(0,7,'zand'),(1,17,'aarde')],puin=[],hop=2),
+       dict(y=52,buiten=2,dir=(-1,1,1),p=[(0,12,'lava'),(1,10,'gas'),(1,2,'snoep'),(2,4,'ijs'),(2,24,'aarde')],puin=[(2,35),(2,6)],hop=3),
+       dict(y=27,buiten=2,dir=(1,-1,-1),p=[(0,1,'lava'),(0,9,'goud'),(1,21,'gas'),(1,15,'jungle'),(1,1,'snoep'),(2,26,'ijs'),(2,22,'stad','m'),(2,13,'aarde')],puin=[(0,1),(0,7),(1,3),(0,5),(0,13)],hop=5)]
+for q in ZALEN: q['py']=q['y']+(7 if q['buiten']==1 else 9)       # voorste rij van het plateau
+LD=dict(y0=8,y1=14); HAL=dict(wand=87,y0=89,y1=92)
+PL_B=5                                                            # plateau: CX-5 .. CX+5, vier rijen
+def plek(q,i,t): b,f=q['p'][i][:2]; n=len(BANEN[b]); return (f+q['dir'][b]*t)%n
+# ---- tekenen
+def teken():
+    K=Zaal(W,H,1,'planeten'); g,b=K.g[0],K.b[0]; vl=np.zeros((H,W),bool); r=random.Random(12); D={}
+    for z,q in enumerate(ZALEN): vl[q['py']:q['py']+4,CX-PL_B:CX+PL_B+1]=True
+    vl[LD['y0']:LD['y1']+1,CX-7:CX+8]=True; hal=np.zeros((H,W),bool); hal[HAL['y0']:HAL['y1']+1,CX-5:CX+6]=True; hal[HAL['wand']-1:HAL['y0'],CX]=True; mat=(CX,HAL['y1']+1); hal[mat[1],mat[0]]=True; vl|=hal
+    gebouw=np.zeros((H,W),bool); gebouw[HAL['wand']-1:HAL['y1']+2,CX-6:CX+7]=True; wand=np.zeros((H,W),bool); wand[HAL['wand']:HAL['y0'],CX-5:CX+6]=True; wand&=~vl
+    # ruimte: nevels op een raster van celhoeken; rond het gat, de banen en de grote planeet blijft het donker
+    leeg=~vl&~gebouw; ho=np.zeros((2,H+1,W+1),int); f=[np.random.RandomState(s).rand(H//4+3,W//4+3) for s in (3,9)]
+    def ruw(k,x,y): x/=4; y/=4; i,j=int(x),int(y); a,c=x-i,y-j; q=f[k]; return (q[j,i]*(1-a)+q[j,i+1]*a)*(1-c)+(q[j+1,i]*(1-a)+q[j+1,i+1]*a)*c
+    for y in range(H+1):
+        for x in range(W+1):
+            stil=any(abs(x-CX-.5)<5.6 and abs(y-q['y']-.75)<4 for q in ZALEN) or abs(x-CX-.5)<6.5 and y<LD['y0']+1
+            for k in (0,1): ho[k,y,x]=ruw(k,x,y)>(.60,.66)[k] and not stil
+    dik=lambda m,n=1:np.max([np.roll(np.roll(m,dy,0),dx,1) for dy in range(-n,n+1) for dx in range(-n,n+1)],0); ho[1]&=1-dik(ho[0])                  # twee nevels raken elkaar nooit in één cel
+    kern=np.array([[ruw(0,x,y)>.74 for x in range(W+1)] for y in range(H+1)]).astype(int)&(1-dik(1-ho[0]))              # lichte kern, een cel binnen de rand
+    K.donker=np.zeros((H,W),bool); STER=[ster(i) for i in range(11)]
+    for y in range(H):
+        for x in range(W):
+            X,Y=x*P,y*P; e=[ho[k,y+j,x+i] for k in (0,1) for j in (0,1) for i in (0,1)]
+            g.at(nevel(*(e[4:] if any(e[4:]) else e[:4]),NEVEL2 if any(e[4:]) else NEVEL),X,Y); K.donker[y,x]=not any(e); n_=[kern[y+j,x+i] for j in (0,1) for i in (0,1)]; any(n_) and g.at(nevel(*n_,NEVELK),X,Y)
+    def rust(x,y): return any(abs(x-CX)<5 and abs(y-q['y'])<3 for q in ZALEN) or abs(x-CX)<6 and y<LD['y0']
+    veld=[]                                                       # vaste set van sterrencellen, anders kost elke cel een eigen metatile
+    for i in range(26):
+        o=C(16,16)
+        for k in range(4):
+            if r.random()<(.45 if i<20 else .15): o.at(STER[r.choice((0,1,2,3,0,1,2,3,4,5,4,6,7,8,9))],k%2*8,k//2*8)
+        veld.append(o)
+    for y in range(H):
+        for x in range(W):
+            if leeg[y,x] and not rust(x,y) and (K.donker[y,x] or all(ho[0][y+j,x+i]-kern[y+j,x+i]>0 for j in (0,1) for i in (0,1))) and r.random()<.72: g.at(veld[r.randrange(26 if K.donker[y,x] else 5)],x*P,y*P)
+    vrij=lambda x,y,w,h: x+w<=W and y+h<=H and all(K.donker[j,i] and leeg[j,i] and not rust(i,j) for j in range(y,y+h) for i in range(x,x+w)); n=0
+    for _ in range(4000):                                         # fonkelsterren en een paar melkwegen, met afstand
+        soort=n%6==5; x,y=r.randrange(W),r.randrange(H); w=2 if soort else 1
+        if n<44 and vrij(x,y,w,1) and not(any(math.hypot(x-CX,y-q['y'])<9 for q in ZALEN)) and all(abs(x-a)+abs(y-c)>5+4*soort for a,c in D.setdefault('_',[])): g.r(x*P,y*P,x*P+w*16-1,y*P+15,RUIMTE[4]); g.at(melkweg() if soort else STER[10],x*P,y*P); D['_'].append((x,y)); n+=1
+    del D['_']
+    # per zaal: gat, banen, puin
+    G_=gat(); PN=puin(); K.over=np.zeros((H,W),bool); K.puin=C(W*P,H*P); D['gat']=[]
+    for z,q in enumerate(ZALEN):
+        mx,my=CX*P+8,q['y']*P+12; g.at(G_,mx-G_.w//2,my-G_.h//2)
+        for b_ in range(q['buiten']+1):
+            B=BANEN[b_]; n=len(B); R=((GOUD[2],GOUD[1]),(TURK[2],TURK[1]),(ROZE[2],ROZE[1]))[b_]
+            for i,(x,y) in enumerate(B):
+                X,Y=mx+x*P,my+y*P; v=B[(i+q['dir'][b_])%n]; dx,dy=v[0]-x,v[1]-y
+                for t in (5,8,11): b.p(X+dx*t,Y+dy*t,R[0])
+                if i%4==1: pijl(b,X,Y,dx,dy,R[1],None)
+                else: b.p(X,Y,WIT); [b.p(X+a,Y+c,R[1]) for a,c in ((1,0),(-1,0),(0,1),(0,-1))]
+        for b_,i in q['puin']: x,y=BANEN[b_][i]; K.puin.at(PN,mx+x*P-PN.w//2,my+y*P-PN.h//2-1)
+    m=(K.puin.a[...,3]>0).reshape(H,P,W,P).any((1,3)); K.over|=m; b.at(K.puin,0,0)
+    # vloer van de sterrenwacht
+    VT=np.ones((32,32),int); VT[15::16]=2; VT[:,15::16]=2; VT[0::16]=0; VT[:,0::16]=0
+    for y in range(32):
+        for x in range(32):
+            d=abs(x-15.5)+abs(y-15.5)
+            if d<6: VT[y,x]=4 if d>4.5 else 5
+    m=np.kron(vl,np.ones((P,P),bool)); K.tex(0,m,VT,VLOER8+[HERA[1]]); a=g.a; K.dicht[0]=~vl
+    def rand(x0,y0,x1,y1,onder=True):
+        """vloer als zwevend dek: gouden rand, aan de voorkant een blauwe zijkant met lampjes en rots eronder"""
+        X0,Y0,X1,Y1=x0*P,y0*P,x1*P+15,y1*P+15; g.r(X0,Y0,X1,Y0,NACHT[4]); g.r(X0,Y0+1,X1,Y0+2,GOUD[1]); g.r(X0,Y0+3,X1,Y0+3,GOUD[3]); g.r(X0+1,Y0+1,X1-1,Y0+1,GOUD[0])
+        for X,s in ((X0,1),(X1,-1)):
+            for d,k in ((0,NACHT[4]),(1,GOUD[1]),(2,GOUD[2]),(3,GOUD[3])): g.r(min(X+s*d,X+s*d),Y0+(1 if d else 0),X+s*d,Y1,k)
+        for x in range(x0,x1+1):                                   # klinknagels
+            g.r(x*P+7,Y0+1,x*P+8,Y0+2,GOUD[0]); 
+        if not onder: return
+        g.r(X0,Y1-2,X1,Y1-2,GOUD[3]); g.r(X0,Y1-1,X1,Y1,GOUD[1]); g.r(X0,Y1-1,X1,Y1-1,GOUD[0]); g.r(X0,Y1+1,X1,Y1+14,NACHT[4]); g.r(X0+1,Y1+1,X1-1,Y1+13,NACHT[2]); g.r(X0+1,Y1+1,X1-1,Y1+3,NACHT[3]); g.r(X0+1,Y1+11,X1-1,Y1+12,GOUD[2]); g.r(X0+1,Y1+13,X1-1,Y1+13,GOUD[3])
+        for x in range(x0,x1+1): X=x*P; g.r(X+5,Y1+5,X+10,Y1+9,NACHT[4]); g.r(X+6,Y1+6,X+9,Y1+8,GLOED[1] if (x-CX)%2==0 else HERA[1]); g.r(X+6,Y1+6,X+7,Y1+6,GLOED[0] if (x-CX)%2==0 else HERA[0]); g.r(X+15,Y1+4,X+15,Y1+10,NACHT[1]); g.r(X,Y1+4,X,Y1+10,NACHT[3])
+        L_=(13,8,15,10); br=(9,7,10,6)                              # rots eronder: vier punten per 32, elk met een lichte en een donkere kant
+        for x in range(X0+2,X1-1):
+            u=(x-X0)%32; k=0
+            while u>=br[k]: u-=br[k]; k+=1
+            v=(u+.5)/br[k]; d=min(x-X0,X1-x); h=min(int(L_[k]*(1-abs(v*2-1))**.8)+4,3+d)
+            for j in range(h): q=4 if j==h-1 else 3 if j<2 else (1 if v<.34 else 2 if v<.66 else 3); q=min(4,q+(j>h-4)) if v>.3 else q; g.p(x,Y1+15+j,PUIN[q])
+    for z,q in enumerate(ZALEN): rand(CX-PL_B,q['py'],CX+PL_B,q['py']+3,z>0)
+    rand(CX-7,LD['y0'],CX+7,LD['y1'])
+    q=ZALEN[0]; Y=(q['py']+4)*P
+    # hal: dak, wand, vloer
+    dak=gebouw&~vl&~wand; DT=np.ones((16,16),int); DT[0]=0; DT[7]=2; DT[8]=0; DT[15]=2; DT[1:7,3]=2; DT[9:15,11]=2; dm=np.kron(dak,np.ones((P,P),bool)); K.tex(0,dm,DT,NACHT); vm=np.kron(gebouw,np.ones((P,P),bool))
+    e=dm&~(np.roll(dm,1,0)&np.roll(dm,-1,0)&np.roll(dm,1,1)&np.roll(dm,-1,1)); a[e,:3]=NACHT[4]
+    y0=HAL['wand']*P
+    for x in range((CX-5)*P,(CX+6)*P):
+        if CX*P<=x<CX*P+16: continue
+        u=x%16
+        for j in range(32):
+            k=NACHT[4] if j==0 else GOUD[0] if j==1 else GOUD[1] if j==2 else GOUD[3] if j==3 else HERA[2] if j<21 and u not in (0,15) else HERA[3] if j<20 and u==15 else HERA[1] if j<20 else GOUD[1] if j==20 else GOUD[3] if j==21 else HOUT[1] if u%8 not in (7,0) else HOUT[2] if u%8==7 else HOUT[0]
+            if j==31: k=HOUT[4]
+            if 4<=j<6: k=HERA[3]
+            g.p(x,y0+j,k)
+    for x in (CX*P-1,CX*P+16): g.r(x,y0-16,x,y0+31,NACHT[4])
+    for dy in range(5):                                            # schaduw onder de wand
+        for x in range((CX-5)*P,(CX+6)*P):
+            if CX*P<=x<CX*P+16: continue
+            q_=tuple(int(v) for v in a[y0+32+dy,x,:3])
+            if q_ in VLOER8[:3]: g.p(x,y0+32+dy,VLOER8[min(3,VLOER8.index(q_)+1)])
+    X,Y=mat[0]*P,mat[1]*P; g.r(X,Y,X+15,Y+15,ROOD[4]); g.r(X+1,Y+1,X+14,Y+14,ROOD[1]); weave(g,X,Y+4,16,ROOD)
+    D.update(mat=mat); K.gedrag[mat[1],mat[0]]=MBN['MB_SOUTH_ARROW_WARP']; K.vl=vl; return K,D
+def aankleden(K,D):
+    def zet(o,x,y,b=1,dx=0,dy=0):
+        """voorwerp met een voet van b cellen breed vanaf x, achterste vaste rij y"""
+        K.ding(0,o,x,y,dx+(b-1)*8,dy); K.dicht[0,y,x:x+b]=True
+    g=K.g[0]; D['poort']=[]; D['model']=[]; D['kijker']=[]; D['aankomst']=[]
+    for z,q in enumerate(ZALEN):
+        y=q['py']+3
+        zet(poortring(),CX-4,y,2,0,-1); D['poort'].append((CX-4,y)); zet(orrery(),CX+3,y,2,0,0); D['model'].append((CX+3,y)); D['aankomst'].append((CX,q['py']+2))
+        for x in (CX-5,CX+5): zet(lamp8(),x,q['py']+1,1,0,-2)
+        if z: zet(kijker(),CX-2,y,2,0,0); D['kijker'].append((CX-2,y)); zet(tafel(),CX+1,y,2,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1)
+        else: zet(varen(),CX-2,y,1,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1); zet(kijker(),CX+1,y,1,0,0); D['kijker'].append((CX+1,y))
+    # leader
+    y0=LD['y0']; R_=reus(); g.at(R_,CX*P+8-R_.w//2,y0*P-R_.h+4); X,Y=(CX-2)*P,(y0+1)*P
+    for q in range(4,int((LD['y1']-y0-2)*P)): pass
+    Yl=(y0+3)*P; g.r(CX*P-4,Yl,CX*P+19,(LD['y1']+1)*P-3,ROOD[4]); g.r(CX*P-3,Yl,CX*P+18,(LD['y1']+1)*P-3,NACHT[1]); g.r(CX*P-1,Yl,CX*P+16,(LD['y1']+1)*P-3,NACHT[2])
+    for q in range(Yl,(LD['y1']+1)*P-10,16):
+        for d in range(4): g.r(CX*P+7-d,q+d,CX*P+8+d,q+d,GOUD[1]); g.r(CX*P+4+d,q+d+4,CX*P+11-d,q+d+4,GOUD[2])
+    g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
+    for x in (CX-3,CX+3): zet(zuil8(),x,y0+1,1,0,0)
+    for x in (CX-6,CX+5): zet(kast(x>CX),x,y0+1,2,0,-6)
+    zet(poortring(),CX+4,y0+3,2,0,-1); D['poort'].append((CX+4,y0+3)); zet(orrery(),CX-5,y0+4,2); zet(tafel(),CX-6,LD['y1'],2,0,-3); zet(maan(),CX+5,LD['y1'],1,4,-3)
+    for x in (CX-7,CX+7): zet(lamp8(),x,y0+3,1,0,-2); zet(varen(),x,LD['y1'],1,0,-4)
+    D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
+    # hal
+    y=HAL['y0']; zet(poortring(),CX+2,y,2,2,-1); D['poort_hal']=(CX+2,y); zet(kast(0),CX-5,y,2,0,-2); zet(kast(1),CX-3,y,2,0,-2); zet(varen(),CX-5,HAL['y1'],1,0,-1); zet(varen(),CX+5,HAL['y1'],1,0,-1); zet(maan(PUIN),CX+4,HAL['y1'],1,-1,0); zet(tafel(),CX-4,HAL['y1'],2,0,-1); zet(varen(),CX+5,y,1,1,-1)
+    for x in (CX-1,CX+1): zet(zuil8(),x,y,1,0,0)
+    yw=HAL['wand']*P+4
+    for x,o in ((CX-5,wandkaart()),(CX-3,wandkaart(1)),(CX+4,raam8(0))): g.at(o,x*P+2,yw+(1 if o.h<24 else -1))
+def eenpalet(K):
+    """kleuren die bijna gelijk zijn echt gelijk maken: dan past alles in 13 paletten zonder dat er iets verkleurt"""
+    M={HERA[0]:NACHT[0],HERA[2]:NACHT[1],HERA[3]:NACHT[2],HERA[4]:NACHT[4],GLOED[0]:GOUD[0],GLOED[1]:GOUD[1],GOUD[4]:NACHT[4],GOUD[3]:HOUT[2],HOUT[4]:NACHT[4],HOUT[3]:HOUT[2],ROOD[4]:NACHT[4],STEEN[4]:NACHT[4],PUIN[4]:NACHT[4],KALK[0]:VLOER8[0],KALK[1]:VLOER8[0],KALK[2]:VLOER8[1],KALK[3]:VLOER8[3],KALK[4]:NACHT[4],STEEN[0]:VLOER8[1],STEEN[1]:VLOER8[2],RUIMTE[0]:VLOER8[0],WIT:VLOER8[0],PAARS[4]:NACHT[4],PAARS[0]:PAARS[0],BLAD[4]:NACHT[4],VLOER8[4]:NACHT[2],RUIMTE[3]:NACHT[3],RUIMTE[2]:NACHT[3]}
+    M={tuple(int(v)&0xF8 for v in k[:3]):tuple(int(v)&0xF8 for v in q[:3]) for k,q in M.items()}
+    for c in (K.g[0],K.b[0]):
+        a=c.a; a[...,:3]&=0xF8; o=a.copy()
+        for k,q in M.items(): m=(o[...,:3]==np.array(k,np.uint8)).all(-1)&(o[...,3]>0); m[:LD['y0']*P+4]=False; a[m,:3]=q
+def bouw(K,uit,log=print):
+    for v,x,y,o in sorted(K.ob[0],key=lambda t:t[0]): K.b[0].at(o,x,y)
+    eenpalet(K); gba.LEEFKLEUR.clear(); gba.LEEFKLEUR.update(tuple(c)[:3] for c in SCHIJF+SCHIJF2); gba.ZOEK=ZT; gba.VASTPAL['planeten']=(SCHIJF+SCHIJF2+LICHT+[RUIMTE[4],(0,0,0)],); G,B=K.g[0].a,K.b[0].a; d=K.dicht[0]
+    over=(B[...,3]>0).reshape(H,P,W,P).any((1,3))&(~d|K.over); r=gba.compileer(G,B,uit,'planeten',over,log,K.gedrag); K.beeld,_=gba.render(uit); mp=np.fromfile(uit+'/map.bin','<u2').reshape(H,W)
+    (mp|d.astype('<u2')<<10|3<<12).astype('<u2').tofile(uit+'/zaal.bin'); K.uit=dict(W=W,H=H,rand=int(mp[2,1]),wissels={})
+    echt=np.where(B[...,3:]>0,B,G)[...,:3]&0xF8; v=np.abs(echt.astype(int)-(K.beeld&0xF8)).max(-1); K.verschil=v; print('pixels anders dan getekend',int((v>0).sum()),'waarvan duidelijk',int((v>24).sum())); K.echt=echt; return r
+def schijf(uit,K):
+    """waar de twaalf kleuren van de schijf in de paletten staan: (palet, kleur). Niets anders op de kaart mag ze gebruiken, want ze draaien mee."""
+    PA=[[tuple(int(v)&0xF8 for v in c.split(',')) for c in l.split()] for l in open(uit+'/paletten.pal')]; K_=[tuple(c)[:3] for c in SCHIJF+SCHIJF2]; p=[i for i,q in enumerate(PA) if all(k in q for k in K_)]; assert len(p)==1,p
+    m=(K.beeld[:,:,None]==np.array(K_,np.uint8)).all(-1).any(-1); yy,xx=np.nonzero(m); ok=np.zeros(len(yy),bool)
+    for q in ZALEN: ok|=(abs(yy-q['y']*P-12)<=40)&(abs(xx-CX*P-8)<=64)
+    t=np.array(Image.open(uit+'/tiles.png')).reshape(64,8,16,8).transpose(0,2,1,3).reshape(-1,8,8); mt=np.fromfile(uit+'/metatiles.bin','<u2').reshape(-1,8); mp=np.fromfile(uit+'/map.bin','<u2').reshape(H,W); ix={PA[p[0]].index(k) for k in K_}; fout=0
+    for y in range(H):
+        for x in range(W):
+            if any(abs(y-q['y'])<=3 and abs(x-CX)<=4 for q in ZALEN): continue
+            for e in mt[mp[y,x]]: fout+=e>>12==p[0] and bool(ix&set(np.unique(t[e&1023]).tolist()))
+    assert not fout,('schijfkleuren elders gebruikt',fout); m=[np.abs(K.echt-(K.beeld&0xF8).astype(int)).max(-1)[(q['y']-2)*P:(q['y']+3)*P,(CX-3)*P:(CX+4)*P].max() for q in ZALEN]; print('zwart gat: grootste kleurverschil',m); return [(p[0],PA[p[0]].index(k)) for k in K_]
+# ---- bewijs op alle standen
+def sprongen(q,t,s,puin):
+    """s: planeetnummer of 'P' (plateau, op elke x van de voorste rij). Geeft [(doel)] of 'GAT'"""
+    b=q['buiten']; r=(3,5,7)[b]; pos=lambda i:BANEN[q['p'][i][0]][plek(q,i,t)]; ok=lambda j:len(q['p'][j])<4 and (q['p'][j][0],plek(q,j,t)) not in puin      # niemand landt in het puin
+    aan=lambda x,y:y==r and abs(x)<=PL_B
+    if s=='P': return [j for j in range(len(q['p'])) if ok(j) and aan(*pos(j))]
+    x,y=pos(s); u=[j for j in range(len(q['p'])) if j!=s and ok(j) and sorted((abs(pos(j)[0]-x),abs(pos(j)[1]-y)))==[0,2]]
+    if aan(x,y): u.append('P')
+    if q['p'][s][0]==0 and 0 in (x,y): u.append('GAT')
+    return u
+def controle(D):
+    D['oplossing']=[]
+    for z,q in enumerate(ZALEN):
+        puin=set(q['puin']); n=len(q['p']); tik=lambda t,s:((t+1)%KLOK,'P' if s!='P' and (q['p'][s][0],plek(q,s,(t+1)%KLOK)) in puin else s); vol=lambda t,s:[(t,j) for j in sprongen(q,t,s,puin)]
+        # planeten raken elkaar nooit en varen nooit over het plateau
+        for t in range(KLOK):
+            ps=[BANEN[q['p'][i][0]][plek(q,i,t)] for i in range(n)]
+            assert all((ps[i][0]-ps[j][0])**2+(ps[i][1]-ps[j][1])**2>=4 for i in range(n) for j in range(i)),('botsing',z,t); assert all(y<=(3,5,7)[q['buiten']] for _,y in ps)
+        # vanaf het plateau, elke klokstand; elke bereikbare stand moet zowel het gat als het plateau kunnen halen
+        st={(t,'P') for t in range(KLOK)}; qu=deque(st); terug={}
+        while qu:
+            s=qu.popleft()
+            for m in [tik(*s)]+vol(*s):
+                terug.setdefault(m,set()).add(s)
+                if m[1]!='GAT' and m not in st: st.add(m); qu.append(m)
+        def kan(doel):
+            o=set(doel); k=deque(o)
+            while k:
+                for v in terug.get(k.popleft(),()):
+                    if v not in o: o.add(v); k.append(v)
+            return o
+        uit=kan([(t,'GAT') for t in range(KLOK)]); pl=kan([(t,'P') for t in range(KLOK)]); assert st<=uit,('vast',z,len(st-uit)); assert st<=pl|uit
+        # kortste oplossing: eerst zo min mogelijk sprongen, dan zo min mogelijk stappen, vanaf klok 0
+        import heapq
+        d={(0,'P'):(0,0)}; vo={}; h=[((0,0),0,(0,'P'))]; c=0; eind=None
+        while h:
+            w,_,s=heapq.heappop(h)
+            if s[1]=='GAT': eind=s; break
+            if w>d[s]: continue
+            for m,k in [(tik(*s),(0,1))]+[(m,(1,0)) for m in vol(*s)]:
+                nw=(w[0]+k[0],w[1]+k[1])
+                if nw<d.get(m,(99,0)): d[m]=nw; vo[m]=s; c+=1; heapq.heappush(h,(nw,c,m))
+        weg=[eind]
+        while weg[-1] in vo: weg.append(vo[weg[-1]])
+        weg=weg[::-1]; D['oplossing'].append(weg); w=d[eind]; opstap=[(t,j) for t in range(KLOK) for j in sprongen(q,t,'P',puin)]; plan=0
+        for s in opstap:                                          # van hoeveel opstapmomenten kom je er zonder terug te zweven?
+            gez={s}; k=[s]
+            for a_ in k:
+                if a_[1]=='GAT': plan+=1; break
+                for m in [tik(*a_)]+vol(*a_):
+                    if m[1]!='P' and m not in gez: gez.add(m); k.append(m)
+        print(f'zaal {z+1}: {len(st)} standen, allemaal met uitweg; minst {w[0]-1} planeten/overstappen + het gat, {w[1]} stappen; goede opstapmomenten {plan} van {len(opstap)}'); assert w[0]-1==q['hop'],w
+MENSEN=[('gym_guy',CX-2,HAL['y0']+2,"Welcome to the Gym at the end of the jungle! It's bigger on the inside. We stopped asking.|Out there nothing moves until you do. Every step you take, every planet moves up one spot on its orbit.|Stand still and the universe waits for you. Take all the time you need. Then use it."),
+        ('scientist_1',CX+3,ZALEN[0]['py']+1,"Is a planet right in front of you? Face it and press A to hop on.|Then just keep walking. You go around your planet, and your planet goes around the hole.|The exit? In the middle. Management says it's perfectly safe. Management has never used it."),
+        ('psychic_m',CX+3,ZALEN[1]['py']+1,"See the rocks on the outer orbit? A planet sails right through. A person does not.|You'd float back here, unharmed and slightly embarrassed. So hop off in time.|I knew you were going to ask that."),
+        ('hex_maniac',CX+3,ZALEN[2]['py']+1,"Three of the four ways in are full of rocks. So where is the open side, and who is going there?|Sometimes the way in goes back out for a bit.|I've been standing here since spring. It is still spring, as long as I don't move.")]
+BEWONER=dict(z=2,i=6,gfx='expert_m',tekst="Get your own planet!|...Sorry. It's one room, it's rent-free, and the view changes every step you take. I'm not sharing it.")
+if __name__=='__main__':
+    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); controle(D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
+    json.dump(dict(K.uit,**D),open(U+'zaal.json','w')); Image.fromarray(K.beeld).resize((W*P*2,H*P*2),0).save(sys.argv[1] if len(sys.argv)>1 else UIT+'zaal.png')

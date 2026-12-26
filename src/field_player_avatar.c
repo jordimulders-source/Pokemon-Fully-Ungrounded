@@ -12,6 +12,7 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
+#include "gym_planeten.h"
 #include "gym_stoet.h"
 #include "menu.h"
 #include "metatile_behavior.h"
@@ -340,7 +341,8 @@ void PlayerStep(enum Direction direction, u16 newKeys, u16 heldKeys)
         {
             npc_clear_strange_bits(playerObjEvent);
             DoPlayerAvatarTransition();
-            if (TryDoMetatileBehaviorForcedMovement() == 0)
+            if (TryDoMetatileBehaviorForcedMovement() == 0
+             && !Planeten_Stap(direction, newKeys, heldKeys)) // gym 8: op een planeet loop je op de plaats
             {
                 if (GetFollowerNPCData(FNPC_DATA_FORCED_MOVEMENT) != FNPC_FORCED_NONE)
                 {
@@ -1114,6 +1116,8 @@ void UpdatePlayerAvatarTransitionState(void)
                 gPlayerAvatar.tileTransitionState = T_TILE_CENTER;
         }
     }
+    if (Planeten_Bezig()) // gym 8: geen menu tijdens een tik of sprong
+        gPlayerAvatar.tileTransitionState = T_TILE_TRANSITION;
 }
 
 static bool8 PlayerAnimIsMultiFrameStationary(void)
@@ -1170,6 +1174,7 @@ void PlayerSetAnimId(u8 movementActionId, enum CopyMovement copyableMovement)
         PlayerSetCopyableMovement(copyableMovement);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], movementActionId);
         Stoet_SpelerBeweegt(movementActionId); // gym 6: de stoet loopt mee
+        Planeten_SpelerBeweegt(movementActionId); // gym 8: elke stap zet de klok vooruit
     }
 }
 

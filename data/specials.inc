@@ -326,3 +326,4 @@ gSpecials::
 	def_special LontIetsVerbrand
 	def_special LontZaalTerug
 	def_special LontAansteken
+	def_special PlanetenHervat

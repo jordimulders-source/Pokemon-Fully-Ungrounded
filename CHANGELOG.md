@@ -9636,3 +9636,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Astrazonas:** de ruimte staat stil tot jij een stap zet; dan schuift elke planeet een plek op langs zijn baan, sommige tegen de richting in. Op een planeet loop je op de plaats en neemt de bol je mee. Ligt er iets recht voor je, dan verschijnt een pijl en spring je met A. De uitgang van elke zaal is het zwarte gat.
 - Mis je, dan zweef je terug naar je planeet; vaart je planeet door puin, dan zweef je terug naar het plateau. Drie zalen van 2, 3 en 5 sprongen, nergens vast te lopen (alle standen nagerekend).
 - In de emulator uitgespeeld, ook missen, puin, opslaan op een planeet en de stadsdeur; de andere vier gyms opnieuw getest. Film: `docs/concept/kaarten/gyms/zalen/planeten/planeten.mp4`.
+
+### [v.0.0.2175] - De Planeten gekeurd en opgeknapt
+- Assets door een aparte agent gekeurd, daarna hersteld: kijker kleiner (hij stond voor de plek waar je opstapt), maanstenen en planetenmodel rond in plaats van eivormig, nevels zonder rechte hoeken en zonder stippenraster, alleen hele vloerruiten, kaartrollen in de kasten opnieuw getekend, pijlen van de banen niet meer onder het puin, spullen verder uit elkaar.
+- Puzzel ongewijzigd; oplossing, missen, rand en stadsdeur opnieuw in de emulator: 0 fouten.

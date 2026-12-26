@@ -1,7 +1,7 @@
 """Decor van gym 8 (Cosmic, Astrazonas): de ruimte met sterren en nevels, een zwart gat, brokken puin en alles uit de sterrenwacht. Vel: python3 planeten_decor.py uit.png"""
 from gyms import *
 import gba,sys
-RUIMTE=hx('f8f8ff','a8a0f0','383078','281858','180c38'); NEVEL=hx('502080','401c70','301858','241048','180c38'); NEVELK=hx('8838a8','782c98','682890','582488','502080'); NEVEL2=hx('205088','1c4880','1c3060','181c48','180c38')
+RUIMTE=hx('f8f8ff','a8a0f0','383078','281858','180c38'); NEVEL=hx('502080','401c70','301858','241048','180c38'); NEVELK=hx('8838a8','782c98','682890','582488','502080'); NEVEL2=hx('205088','1c4880','1c3060','181c48','180c38'); NEVELK2=hx('3880b0','3070a0','286098','205890','205088')
 VLOER8=hx('fff8f0','f0e0e0','d8c0d8','a890c0','605088'); KOPER=GOUD; PUIN=hx('ffd0a8','d89880','a06068','683c50','301c30')
 IJZ=hx('d8e0f0','98a8c8','6070a0','404878','201c48')
 MOS=BLAD
@@ -33,7 +33,7 @@ def ruis16(n=16):
 RUIS=ruis16()
 def nevel(a,b,c,d,R):
     """a b / c d: hoeken met nevel (1) of leeg (0)"""
-    q=(np.arange(16)+.5)/16; X,Y=np.meshgrid(q,q); v=(a*(1-X)+b*X)*(1-Y)+(c*(1-X)+d*X)*Y; w=v+(RUIS-.5)*np.where(v>.9,.62,.5)*np.minimum(1,v*3)
+    q=(np.arange(16)+.5)/16; X,Y=np.meshgrid(q,q); v=(a*(1-X)+b*X)*(1-Y)+(c*(1-X)+d*X)*Y; w=v+(RUIS-.5)*np.where(v>.9,.48,.5)*np.minimum(1,v*3)
     t=np.where(w<.30,4,np.where(w<.44,3,np.where(w<.58,2,np.where(w<.74,1,0)))); o=C(16,16); o.a[...,:3]=np.array(R,np.uint8)[t]; o.a[...,3]=255; return o
 def ster(n):
     """losse sterren, doorzichtig, 8x8 of 16x16"""
@@ -70,7 +70,7 @@ def gat(W=128,H=80,R=19):
             elif R+3<=r<boog: b=band(a,r); k=(SCHIJF if r<boog-2.2 else SCHIJF2)[b]
             if e<62 and e>R+4.5 and (j>-1.5 or r>R+1.6):
                 b=band(g,e); d=(e-R)/(62-R); n=RUIS[y%16,x%16]
-                if not (d>.72 and n<(d-.72)*3): k=(SCHIJF if d<.52 else SCHIJF2)[b]
+                if not (d>.72 and n<(d-.72)*3 and (abs(j)>2.5 or d>.94)): k=(SCHIJF if d<.52 else SCHIJF2)[b]
                 elif k is None: k=None
             if k is not None: c.p(x,y,k)
     return c
@@ -105,17 +105,17 @@ def zuil8(h=26):
 def _snij(c,yy): u=C(c.w,yy[-1]-yy[0]+1); u.a[:]=c.a[yy[0]:yy[-1]+1]; return u
 def kijker():
     """grote koperen kijker op een houten driepoot, voet 2x1"""
-    T=Toneel(52,104,80); y=88
-    for a,b in ((-11,6),(11,6),(0,-9)): bui(T,[(22,y,30),(22+a,y+b,0)],1.7,HOUT)
-    T.zet(cil(22,y,5,3.4,27,32),None,IJZ,x=(14,30),z=(26,33)); bui(T,[(12,y+7,27,3.4),(22,y,35,4.6),(38,y-10,50,6)],4,NACHT); bui(T,[(36.5,y-9,48.5,7),(40,y-11.5,52,7)],7,GOUD); bui(T,[(20,y+1.4,33.6,5.6),(23.5,y-1,36.4,5.8)],5,GOUD); bui(T,[(8.5,y+9.5,24,2.6),(11,y+8,26,2.8)],2.4,GOUD)
+    T=Toneel(44,72,54); y=58
+    for a,b in ((-9,5),(9,5),(0,-6)): bui(T,[(20,y,17),(20+a,y+b,0)],1.6,HOUT)
+    T.zet(cil(20,y,4,3,15,19),None,IJZ,x=(14,26),z=(14,20)); bui(T,[(11,y+4,16,3),(20,y,21,4),(29,y-4,27.5,4.8)],4,NACHT); bui(T,[(29,y-4,27.5,6),(32,y-5,29.5,6)],6,GOUD); bui(T,[(18,y+1,20,4.8),(21,y-.5,21.8,5)],5,GOUD); bui(T,[(8.5,y+5.5,14.5,2.4),(10.5,y+4.5,15.6,2.6)],2.4,GOUD)
     return af(T)
 def orrery():
     """planetenmodel op een tafel: draai je eraan, dan staat de zaal weer als in het begin. Voet 2x1"""
     T=Toneel(40,64,54); X,y=20,48
     for i,j in ((-9,-3),(9,-3),(-10,4),(10,4)): bui(T,[(X+i*.75,y+j*.6,12),(X+i,y+j,0)],1.5,HOUT)
     T.zet(cil(X,y,4,3,5,12),None,GOUD,z=(5,12)); T.zet(cil(X,y,16,8.6,12,16),lambda q:np.where(q.nz>.6,np.where(np.abs(np.hypot((q.x-X)/16,(q.y-y)/8.6)-.68)<.07,-.9,.4),np.where(I(q.z)==14,.6,0)),NACHT,z=(12,16)); T.zet(cil(X,y,1.4,1.2,16,32),None,GOUD,x=(17,23),z=(16,32))
-    T.zet(bol(X,y,30,5,4.4,5),None,GLOED,x=(14,26),z=(24,36),schaduw=False)
-    for a,b,h,r,R in ((-13,2,24,3.1,HERA),(12,4,21,3.6,ROOD),(7,-5,27,2.5,TURK)): bui(T,[(X,y,h),(X+a,y+b,h)],.75,GOUD); T.zet(bol(X+a,y+b,h+1.5,r,r*.9,r),None,R,x=(X+a-r-1,X+a+r+1),z=(h-3,h+6))
+    T.zet(bol(X,y,30,5,3,4.2),None,GLOED,x=(14,26),z=(24,36),schaduw=False)
+    for a,b,h,r,R in ((-13,2,24,3.1,HERA),(12,4,21,3.6,ROOD),(7,-5,27,2.5,TURK)): bui(T,[(X,y,h),(X+a,y+b,h)],.75,GOUD); T.zet(bol(X+a,y+b,h+1.5,r,r*.6,r*.84),None,R,x=(X+a-r-1,X+a+r+1),z=(h-3,h+6))
     return af(T)
 def poortring(aan=True):
     """staande koperen ring met een draaikolk van sterren: de weg terug. Voet 2x1"""
@@ -137,8 +137,10 @@ def kast(n=0):
             q=r.randrange(5)
             if q<3: R=(ROOD,TURK,HERA,GOUD,PAARS)[r.randrange(5)]; h=r.choice((6,7,7)); c.r(x,y+9-h,x+2,y+8,R[1]); c.r(x,y+9-h,x,y+8,R[0]); c.r(x+2,y+9-h,x+2,y+8,R[3]); c.p(x+1,y+11-h,GOUD[0]); x+=3
             elif q==3: 
-                for k in range(3): c.r(x+k*2,y+7-(k%2)*3,x+k*2+1,y+8-(k%2)*3,KALK[0]); c.p(x+k*2+1,y+8-(k%2)*3,KALK[3])
-                x+=7
+                if x>19: x+=2; continue
+                for u,v in ((0,5),(4,5),(2,1)):                    # opgerolde kaarten, op de kop gezien
+                    c.r(x+u,y+v,x+u+3,y+v+3,KALK[1]); c.r(x+u,y+v,x+u+2,y+v,KALK[0]); c.r(x+u+1,y+v+1,x+u+2,y+v+2,HOUT[2]); c.r(x+u+3,y+v+1,x+u+3,y+v+3,KALK[3]); c.r(x+u,y+v+3,x+u+3,y+v+3,KALK[3])
+                x+=9
             else: c.r(x,y+3,x+5,y+8,HERA[2]); c.r(x+1,y+2,x+4,y+8,HERA[1]); c.p(x+1,y+4,WIT); c.r(x+2,y+5,x+3,y+6,GOUD[1]); x+=7
     c.r(0,0,0,41,H_[4]); c.r(1,1,1,40,H_[1]); c.r(30,1,30,40,H_[2]); c.r(31,0,31,41,H_[4]); return c
 def tafel():
@@ -174,7 +176,7 @@ def maan(R=STEEN,r=12):
         d=np.zeros(len(q.x))
         for a,b,g in kr: h=np.hypot(q.x-X-a,q.z-Z-b); d=np.where(h<g,1.0,np.where(h<g+1,-.7,d))
         return d
-    T.zet(bol(X,Y,Z,r,r*.6,r),st,R,z=(9,42)); return af(T)
+    T.zet(bol(X,Y,Z-2,r,r*.6,r*.80),st,R,z=(9,42)); return af(T)
 def wandkaart(n=0):
     """ingelijste sterrenkaart"""
     c=C(28,22); c.r(0,0,27,21,NACHT[4]); c.r(1,1,26,20,GOUD[1]); c.r(1,1,26,1,GOUD[0]); c.r(2,20,26,20,GOUD[2]); c.r(3,3,24,18,NACHT[4]); c.r(4,4,23,17,NACHT[2])
@@ -200,7 +202,7 @@ def reus(r=46):
             for x in range(W):
                 i,j=x-cx,(y-cy)-(x-cx)*-.13; e=math.hypot(i,j*4.2)/(r+34)
                 if .69<e<1 and (j>0)==voor and not(.86<e<.885): c.p(x,y,G5[0] if .74<e<.79 or .93<e<.96 else G5[2] if e>.96 or .82<e<.86 else G5[1])
-                elif (.675<e<=.69 or 1<=e<1.018 or .86<e<.885) and (j>0)==voor: c.p(x,y,G5[3] if e<.95 and e>.7 else NACHT[4])
+                elif (.675<e<=.69 and not voor or 1<=e<1.018 or .86<e<.885) and (j>0)==voor: c.p(x,y,G5[3] if e<.95 and e>.7 else NACHT[4])
     ring(False)
     for y in range(H):
         for x in range(W):

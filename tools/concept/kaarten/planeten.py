@@ -47,13 +47,17 @@ def teken():
                 for x in range(W+2-w):
                     if m[y:y+h,x:x+w].all(): o[y:y+h,x:x+w]=1
         return o
-    ho=np.stack([ruim(m) for m in ho]); dik=lambda m,n=1:np.max([np.roll(np.roll(m,dy,0),dx,1) for dy in range(-n,n+1) for dx in range(-n,n+1)],0); ho[1]=ruim(ho[1]&(1-dik(ho[0])))                  # twee nevels raken elkaar nooit in één cel
+    ho=np.stack([ruim(m) for m in ho]); ruim2=lambda m:np.max([np.roll(np.roll(e_,j,0),i,1) for j in range(4) for i in range(4) for e_ in [np.array([[m[y:y+4,x:x+4].all() and y+4<=H+1 and x+4<=W+1 for x in range(W+1)] for y in range(H+1)]).astype(int)]],0); dik=lambda m,n=1:np.max([np.roll(np.roll(m,dy,0),dx,1) for dy in range(-n,n+1) for dx in range(-n,n+1)],0); ho[1]=ruim2(ruim(ho[1]&(1-dik(ho[0]))))                  # twee nevels raken elkaar nooit in één cel
+    def rond(m):
+        """rechte hoeken van een wolk eraf: dan zie je het celraster niet"""
+        p=np.pad(m,1,mode='edge'); return m&~(((p[:-2,1:-1]+p[2:,1:-1])<2)&((p[1:-1,:-2]+p[1:-1,2:])<2)&(m>0)).astype(int)
+    ho=np.stack([rond(m) for m in ho])
     kern=np.array([[ruw(0,x,y)>.74 for x in range(W+1)] for y in range(H+1)]).astype(int)&(1-dik(1-ho[0]))              # lichte kern, een cel binnen de rand
-    K.donker=np.zeros((H,W),bool); STER=[ster(i) for i in range(11)]
+    kern2=ruim(np.array([[ruw(1,x,y)>.76 for x in range(W+1)] for y in range(H+1)]).astype(int)&(1-dik(1-ho[1]))); K.donker=np.zeros((H,W),bool); STER=[ster(i) for i in range(11)]
     for y in range(H):
         for x in range(W):
             X,Y=x*P,y*P; e=[ho[k,y+j,x+i] for k in (0,1) for j in (0,1) for i in (0,1)]
-            g.at(nevel(*(e[4:] if any(e[4:]) else e[:4]),NEVEL2 if any(e[4:]) else NEVEL),X,Y); K.donker[y,x]=not any(e); n_=[kern[y+j,x+i] for j in (0,1) for i in (0,1)]; any(n_) and g.at(nevel(*n_,NEVELK),X,Y)
+            g.at(nevel(*(e[4:] if any(e[4:]) else e[:4]),NEVEL2 if any(e[4:]) else NEVEL),X,Y); K.donker[y,x]=not any(e); n_=[kern[y+j,x+i] for j in (0,1) for i in (0,1)]; any(n_) and g.at(nevel(*n_,NEVELK),X,Y); n_=[kern2[y+j,x+i] for j in (0,1) for i in (0,1)]; any(n_) and g.at(nevel(*n_,NEVELK2),X,Y)
     def rust(x,y): return any(abs(x-CX)<5 and abs(y-q['y'])<3 for q in ZALEN) or abs(x-CX)<6 and y<LD['y0']
     veld=[]                                                       # vaste set van sterrencellen, anders kost elke cel een eigen metatile
     for i in range(26):
@@ -63,7 +67,7 @@ def teken():
         veld.append(o)
     for y in range(H):
         for x in range(W):
-            if leeg[y,x] and not rust(x,y) and (K.donker[y,x] or any(all(m[y+j,x+i]>0 for j in (0,1) for i in (0,1)) for m in (ho[0]-kern,ho[1]))) and r.random()<.72: g.at(veld[r.randrange(26 if K.donker[y,x] else 5)],x*P,y*P)
+            if leeg[y,x] and not rust(x,y) and (K.donker[y,x] or any(all(m[y+j,x+i]>0 for j in (0,1) for i in (0,1)) for m in (ho[0]-kern,ho[1]-kern2))) and r.random()<.72: g.at(veld[r.randrange(26 if K.donker[y,x] else 5)],x*P,y*P)
     vrij=lambda x,y,w,h: x+w<=W and y+h<=H and all(K.donker[j,i] and leeg[j,i] and not rust(i,j) for j in range(y,y+h) for i in range(x,x+w)); n=0
     for _ in range(4000):                                         # fonkelsterren en een paar melkwegen, met afstand
         soort=n%6==5; x,y=r.randrange(W),r.randrange(H); w=2 if soort else 1
@@ -78,7 +82,8 @@ def teken():
             for i,(x,y) in enumerate(B):
                 X,Y=mx+x*P,my+y*P; v=B[(i+q['dir'][b_])%n]; dx,dy=v[0]-x,v[1]-y
                 for t in (5,8,11): b.p(X+dx*t,Y+dy*t,R[0])
-                if i%4==1: pijl(b,X,Y,dx,dy,R[1],None)
+                blok=lambda i:(b_,i%n) in q['puin'] or b_==0 and B[i%n][1]==0      # pijl niet onder puin of op de schijf
+                if i%4==1 and not blok(i) or i%4==3 and blok(i-2) and not blok(i): pijl(b,X,Y,dx,dy,R[1],None)
                 else: b.p(X,Y,WIT); [b.p(X+a,Y+c,R[1]) for a,c in ((1,0),(-1,0),(0,1),(0,-1))]
         for k,(b_,i) in enumerate(q['puin']): x,y=BANEN[b_][i]; K.puin.at((PN,PS)[k%2],mx+x*P-PN.w//2,my+y*P-PN.h//2-1)
     m=(K.puin.a[...,3]>0).reshape(H,P,W,P).any((1,3)); K.over|=m; b.at(K.puin,0,0)
@@ -88,7 +93,13 @@ def teken():
         for x in range(32):
             d=abs(x-15.5)+abs(y-15.5)
             if d<6: VT[y,x]=4 if d>4.5 else 5
-    m=np.kron(vl,np.ones((P,P),bool)); K.tex(0,m,VT,VLOER8+[HERA[1]]); a=g.a; K.dicht[0]=~vl
+    m=np.kron(vl,np.ones((P,P),bool)); K.tex(0,m,VT,VLOER8+[HERA[1]])
+    for y in range(0,H,2):                                        # alleen hele ruiten: aan de rand en onder de loper geen halve
+        for x in range(0,W-1,2):
+            v_=vl[y:y+2,x:x+2]
+            if v_.any() and (not v_.all() or LD['y0']<=y<=LD['y1'] and abs(x-CX)<=2):
+                X,Y=x*P,y*P; t_=VT.copy(); t_[t_>3]=1; t_[8:24,8:24]=np.where(VT[8:24,8:24]>3,1,VT[8:24,8:24]); t_[15,8:24]=t_[8:24,15]=2; t_[16,8:24]=t_[8:24,16]=0; n_=C(W*P,H*P); u_=np.zeros_like(m); u_[Y:Y+32,X:X+32]=True; K.tex(0,m&u_,t_,VLOER8+[HERA[1]])
+    a=g.a; K.dicht[0]=~vl
     def rand(x0,y0,x1,y1,onder=True):
         """vloer als zwevend dek: gouden rand, aan de voorkant een blauwe zijkant met lampjes en rots eronder"""
         X0,Y0,X1,Y1=x0*P,y0*P,x1*P+15,y1*P+15; g.r(X0,Y0,X1,Y0,NACHT[4]); g.r(X0,Y0+1,X1,Y0+2,GOUD[1]); g.r(X0,Y0+3,X1,Y0+3,GOUD[3]); g.r(X0+1,Y0+1,X1-1,Y0+1,GOUD[0])
@@ -137,7 +148,7 @@ def aankleden(K,D):
         y=q['py']+3
         zet(poortring(),CX-4,y,2,0,-1,True); D['poort'].append((CX-4,y)); zet(orrery(),CX+3,y,2,0,0,True); D['model'].append((CX+3,y)); D['aankomst'].append((CX,q['py']+2))
         for x in (CX-5,CX+5): zet(lamp8(),x,q['py']+1,1,0,-2)
-        if z: zet(kijker(),CX-2,y,2,0,0,True); D['kijker'].append((CX-2,y)); zet(tafel(),CX+1,y,2,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1)
+        if z: zet(kijker(),CX-2,y,2,0,0,True); D['kijker'].append((CX-2,y)); zet(tafel(),CX+1,y,2,-3,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1)
         else: zet(varen(),CX-2,y,1,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1); zet(kijker(),CX+1,y,1,0,0,True); D['kijker'].append((CX+1,y))
     # leader
     y0=LD['y0']; R_=reus(); g.at(R_,CX*P+8-R_.w//2,y0*P-R_.h+4); X,Y=(CX-2)*P,(y0+1)*P
@@ -152,10 +163,10 @@ def aankleden(K,D):
     for x in (CX-7,CX+7): zet(lamp8(),x,y0+3,1,0,-2); zet(varen(),x,LD['y1'],1,0,-4)
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
-    y=HAL['y0']; zet(poortring(),CX+2,y,2,2,-1); D['poort_hal']=(CX+2,y); zet(kast(0),CX-5,y,2,0,-2); zet(kast(1),CX-3,y,2,0,-2); zet(varen(),CX-5,HAL['y1'],1,0,-1); zet(varen(),CX+5,HAL['y1'],1,0,-1); zet(maan(PUIN),CX+4,HAL['y1'],1,-1,0,True); zet(tafel(),CX-4,HAL['y1'],2,0,-1); zet(varen(),CX+5,y,1,1,-1)
+    y=HAL['y0']; zet(poortring(),CX+2,y,2,2,-1); D['poort_hal']=(CX+2,y); zet(kast(0),CX-5,y,2,0,-2); zet(kast(1),CX-3,y,2,0,-2); zet(varen(),CX-5,HAL['y1'],1,0,-1); zet(maan(PUIN),CX+4,HAL['y1'],1,-1,0,True); zet(tafel(),CX-4,HAL['y1'],2,0,-1)
     for x in (CX-1,CX+1): zet(zuil8(),x,y,1,0,0)
     yw=HAL['wand']*P+4
-    for x,o in ((CX-5,wandkaart()),(CX-3,wandkaart(1)),(CX+4,raam8(0))): g.at(o,x*P+2,yw+(1 if o.h<24 else -1))
+    for x,o in ((CX+4,raam8(0)),): g.at(o,x*P+2,yw+(1 if o.h<24 else -1))
 def eenpalet(K):
     """kleuren die bijna gelijk zijn echt gelijk maken: dan past alles in 13 paletten zonder dat er iets verkleurt"""
     M={HERA[0]:NACHT[0],HERA[2]:NACHT[1],HERA[3]:NACHT[2],HERA[4]:NACHT[4],GLOED[0]:GOUD[0],GLOED[1]:GOUD[1],GOUD[4]:NACHT[4],GOUD[3]:HOUT[2],HOUT[4]:NACHT[4],HOUT[3]:HOUT[2],ROOD[4]:NACHT[4],STEEN[4]:NACHT[4],PUIN[4]:NACHT[4],KALK[0]:VLOER8[0],KALK[1]:VLOER8[0],KALK[2]:VLOER8[1],KALK[3]:VLOER8[3],KALK[4]:NACHT[4],STEEN[0]:VLOER8[1],STEEN[1]:VLOER8[2],RUIMTE[0]:VLOER8[0],WIT:VLOER8[0],PAARS[4]:NACHT[4],PAARS[0]:PAARS[0],BLAD[4]:NACHT[4],VLOER8[4]:NACHT[2],RUIMTE[3]:NACHT[3],RUIMTE[2]:NACHT[3]}

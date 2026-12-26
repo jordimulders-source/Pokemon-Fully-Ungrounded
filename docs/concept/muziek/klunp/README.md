@@ -122,7 +122,7 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 - **v2**: niet opgenomen; na het lege stuk zette de bas een gewone nieuwe riff neer en liepen riff en figuurtje in de climax tegelijk tot het eind. Vervangen na de volgende opdracht.
 
 **Opbouw volgens Jordi (26 dec, letterlijk):** "wat ik in gedachten heb is, het begin is prima zo, dan bouwt de hypnose helemaal op todat de drums helemaal te keer gaan, dan houd je dat even vol en dan valt die stil, dan komt er een extreem funky baslijn in, daar wordt weer op doorgebouwd totdat alles weer losgaat en dan transitioneert die in de climax weer terug naar de hypnose". En: "ja die moet niet in 1 maat opeens terugkomen, maar heel slim transitioneren", "dus het is belangrijk dat het funky bass ritme en alles wat daarbovenop komt het ook toelaat".
-- **v3, wacht op Jordi** (`../previews/fu_vs_klunp_v3.mp3`, `fu_klunp.py heel`, 2:22 tot de lus):
+- **v3** (`../previews/fu_vs_klunp_v3.mp3`, `fu_klunp.py heel`, 2:22 tot de lus):
 
 | Tijd | Wat |
 |---|---|
@@ -140,6 +140,13 @@ Gemeten in de opnames: 0 noten vallen weg, geen stiltes, intro gelijk (261 hoorb
 | 2:21 | landing, daarna terug naar het begin van de hypnose (niet naar de intro) |
 
 Waarom het past: bas en figuurtje delen hun toonladder, de bas is een zin van zeven maten (dan komen ze samen uit) en de gitaren van het funkstuk blijven boven de hoogte van het figuurtje.
+
+**Jordi over v3 (26 dec, letterlijk):** "net voor 42 sec lijkt de gitaar net een toon of 2 max te vroeg afgekapt, kan dat? Zit een lichte stilte." / "De funky bas heeft weer het doom probleem, dat de noten te kort zijn. de prikkende gitaar vanaf 1:12 speelt ook net te kort noten voor mijn gevoel en de climax voelt net wat minder als een climax omdat er te weinig gitaar is en de bas niet meer hoorbaar is, zijn beide climaxen precies hetzelfde?" / "verder is het helemaal goed, de ideeën kloppen, de ritmes ook".
+- **v4, wacht op Jordi** (`../previews/fu_vs_klunp_v4.mp3`). Opbouw, tonen en ritmes van v3, alleen:
+  - 0:41: bas, kick en bekken spelen door in de laatste korte maat; daar viel alles behalve de gitaren weg.
+  - Funky bas: elke toon klinkt door tot de volgende, gedempte tikken eruit. Prikkende gitaar: twee tot drie keer zo lang.
+  - Climaxen waren in v3 noot voor noot gelijk (alleen toms en bekkens erbij). Nu climax 1 (0:42): gitaar speelt de bas een octaaf hoger mee. Climax 2 (2:01): ook het figuurtje een octaaf hoger, doorklinkend, met toms. Bas in allebei harder.
+  - Grens: een zesde gitaar erbij past niet op de GBA (dan vallen bekkens weg).
 
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.

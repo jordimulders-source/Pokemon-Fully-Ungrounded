@@ -56,7 +56,7 @@ FUNK_A = [(0, 0, 3), (5, 7, 1), (6, 10, 2), (9, 7, 1), (10, 12, 3), (14, 10, 1),
 FUNK_B = [(0, 5, 2), (3, 5.5, 1), (4, 7, 2), (7, 3, 2), (10, 3, 1), (11, 0, 2), (14, -2, 2)]
 FUNK_C = [(0, 5, 2), (3, 5.5, 1), (4, 7, 2), (6, 10, 1), (7, 12, 2), (10, 15, 1), (11, 12, 1), (12, 10, 1), (13, 7, 1), (14, 5, 1), (15, 3, 1)]
 FUNK = (FUNK_A, FUNK_B, FUNK_A, FUNK_C, FUNK_A, FUNK_B, FUNK_C)     # zeven maten: komt samen uit met het figuurtje
-TIK = {id(FUNK_A): (3, 13), id(FUNK_B): (9, 13), id(FUNK_C): (9,)}   # gedempte tikken tussendoor
+KLINK = lambda pat: [q - p for (p, *_), q in zip(pat, [x[0] for x in pat[1:]] + [16])]   # Jordi over v3: "weer het doom probleem, dat de noten te kort zijn"
 PRIK = [[(3, 22), (8, 24), (12, 19)], [(6, 22), (9, 24), (13, 26)]]  # gitaar prikt in de gaten, boven de hoogte van het figuurtje
 ZANG = [24, V, V, 22, V, 24, V, V, 27, V, 24, V, 22, V, 19, V]
 
@@ -70,15 +70,18 @@ def heel(a, L, fig, klink, drum, speel, slag, bekken, loop):
     lijn = lambda part, t, r, m, v, sh=12: speel(part, t, (r * m * n)[:m * n], sh, v, len(r))
     gt = lambda t, m, v: klink(('git', 'akk'), t, (fig * (m * n))[:m * n], 0, v, len(fig))
     STIL = [V] * n
+    BAS = PMAAT['heel']['bas']
+    a.beurt.update(kreet=1)
+    a.GITAAR = {**a.GITAAR, 'kreet': 1}                              # na de intro is het kreetspoor vrij: een gitaar erbij (twee past niet op de GBA)
+    a.cc('kreet', a.t(L, 0), 7, 84); a.cc('kreet', a.t(L, 0), 10, 24)
+    bas = lambda t, v: a.cc('bas', a.t(L, 2 * t), 7, v)              # in de climaxen de bas naar voren
     d = {}
 
     def funk(t, maten, v=118):                                       # maten = welke van de zeven de funky bas speelt
         for b in maten:
             pat = FUNK[b % 7]
-            for p, y, ln in pat:
+            for (p, y, _), ln in zip(pat, KLINK(pat)):                # v4: elke toon klinkt door tot de volgende
                 a.q('bas', L, 2 * (t + b * n) + p, ln, D - 12 + y, min(127, v + (8 if p == 0 else 0)))
-            for p in TIK[id(pat)]:
-                a.q('bas', L, 2 * (t + b * n) + p, 1, D - 12 + 7, 46)
 
     def groef(t, m, k):                                              # drums van het funkstuk: 0 kick en hihat, 1 snare, 2 zachte tikjes en open hihat
         for b in range(m):
@@ -92,8 +95,8 @@ def heel(a, L, fig, klink, drum, speel, slag, bekken, loop):
 
     def prik(t, m, v):
         for b in range(m):
-            for p, y in PRIK[b % 2]:
-                a.q('haak', L, 2 * (t + b * n) + p, 1, D + y, v)
+            for (p, y), ln in zip(PRIK[b % 2], KLINK(PRIK[b % 2])):    # v4: was een zestiende, "net te kort"
+                a.q('haak', L, 2 * (t + b * n) + p, min(3, ln), D + y, v)
 
     def terug(t, m, wie, v):                                         # alleen deze noten van het figuurtje, op hun eigen plek
         for i in range(m * n):
@@ -105,13 +108,14 @@ def heel(a, L, fig, klink, drum, speel, slag, bekken, loop):
     d['beat'] = t = 4 * n; drum(t, 6, 1); bekken(t, 96)
     d['open hihat'] = t = 10 * n; drum(t, 4, 2); bekken(t, 104); lijn('haak', t, HOOG, 4, 94)
     d['dubbel'] = t = 14 * n; drum(t, 7, 3); bekken(t, 110); lijn('haak', t, HOOG, 7, 96); lijn('oct', t, LAAG2, 7, 92)
-    t = 21 * n; d['piramide'] = t; t = loop(t, (8, 7, 6, 5)); d['climax 1'] = t
+    t = 21 * n; d['piramide'] = t; t = loop(t, (8, 7, 6, 5), True); d['climax 1'] = t
     gt(t, 14, 106); drum(t, 14, 4); lijn('haak', t, HOOG, 14, 100); lijn('oct', t, LAAG2, 14, 98)
+    bas(t, 127); lijn('kreet', t, BAS, 14, 100, 0)   # gitaar speelt de bas een octaaf hoger mee
     for b in range(0, 14, 2):
         bekken(t + b * n, 116)
     t += 14 * n; d['stil'] = t                                        # een klap en dan niets
     slag('kick', t, [(0, 124)], KICK); slag('snare', t, [(0, 114)], SNARE); bekken(t, 112)
-    a.q('bas', L, 2 * t, 3, D - 12, 120); a.q('git', L, 2 * t, 3, D + 12, 112)
+    bas(t, 108); a.q('bas', L, 2 * t, 3, D - 12, 120); a.q('git', L, 2 * t, 3, D + 12, 112)
     t += n; d['funky bas alleen'] = t                                 # deel 2
     funk(t, range(7), 122); groef(t + 4 * n, 3, 0)
     t += 7 * n; d['funk, beat'] = t; bekken(t, 100)
@@ -121,6 +125,7 @@ def heel(a, L, fig, klink, drum, speel, slag, bekken, loop):
     t += 7 * n; d['funk los, 1 van 7'] = t; bekken(t, 114)
     funk(t, range(7)); drum(t, 7, 3, STIL); prik(t, 7, 100); lijn('oct', t, ZANG, 7, 96, 0); terug(t, 7, (0,), 84)
     t += 7 * n; d['overgang, 2 en 3 van 7'] = t                       # climax: figuurtje groeit, bas geeft zijn maten een voor een terug
+    bas(t, 127)
     drum(t, 7, 4, STIL); funk(t, (0, 1, 2, 3, 4, 5, 6)); prik(t, 7, 100); terug(t, 3, (0, 3), 90)
     for i in range(24, 56):                                          # 24 achtsten verder: het figuurtje telt gewoon door
         if i % 7 in ((0, 3, 5) if i < 40 else (0, 2, 3, 5, 6)):
@@ -131,10 +136,13 @@ def heel(a, L, fig, klink, drum, speel, slag, bekken, loop):
     for b in (1, 3, 5, 6):
         speel('bas', t + b * n, (PMAAT['heel']['bas'] * 7)[b * n:(b + 1) * n], -12, 120, n)
     lijn('oct', t + 2 * n, LAAG2, 5, 92); prik(t, 3, 92); lijn('haak', t + 4 * n, HOOG, 3, 94)
+    lijn('kreet', t, LAAG2, 7, 90, 24)
     t += 7 * n; d['weer hypnose'] = t
-    gt(t, 14, 110); drum(t, 14, 4); lijn('haak', t, HOOG, 14, 102); lijn('oct', t, LAAG2, 14, 100)
+    gt(t, 14, 110); drum(t, 14, 4); lijn('oct', t, BAS, 14, 104, 0)
+    klink(('kreet', 'haak'), t, (fig * 16)[:14 * n], 12, 100, len(fig))   # grootste moment: het figuurtje ook een octaaf hoger, doorklinkend
     for b in range(-14, 14):
-        bekken(t + b * n, 118 if b % 2 == 0 else 98)
+        if b < 0 or b % 2 == 0:                                      # elke maat past hier niet meer: een klank te veel op de GBA
+            a.n('crash', L, 2 * (t + b * n), 10 if b < 0 else 5, CRASH2, 118 if b % 2 == 0 else 98)
         if b >= 0:
             slag('tom', t + b * n, [(3, 92), (3.5, 84), (6, 100)] if b % 2 else [(5, 92), (6, 100), (7, 106)], TOMH if b % 4 < 2 else TOML)
     t += 14 * n; d['landing'] = t; d['lus'] = t + n
@@ -177,7 +185,7 @@ def piramide(a, L, M, speel, slag, bekken, x):
                     a.n('ruis', L, 2 * (u + p), 2, RUIS, 122 if p == 0 else 112 if p % 2 == 0 else 94)
         speel('bas', t, ((bas or M['bas']) * m)[:m * n], -12, 120, n)
 
-    def loop(t, rijtje):                                              # piramide: elke maat een hap korter; het figuurtje begint steeds opnieuw
+    def loop(t, rijtje, vul=False):                                              # piramide: elke maat een hap korter; het figuurtje begint steeds opnieuw
         i = 0
         for m in rijtje:
             klink(('git', 'akk'), t, (fig * 2)[:m], 0, 104, len(fig))
@@ -185,6 +193,9 @@ def piramide(a, L, M, speel, slag, bekken, x):
             if m != rijtje[-1]:
                 bekken(t, 104); slag('kick', t, [(p, 122 if p == 0 else 104) for p in range(0, m, 2)], KICK)
                 slag('snare', t, [(p, 100 + 2 * p) for p in range(1, m, 2)], SNARE); speel('bas', t, [0] + [V] * (m - 3) + [-2, V], -12, 122, m)
+            elif vul:                                                    # v4 (Jordi: "lichte stilte" net voor de climax): bas en trap klinken door
+                speel('bas', t, [0] + [V] * (m - 3) + [-2, V], -12, 124, m); bekken(t, 104)
+                slag('snare', t + m - 2, [(j / 2, 80 + 14 * j) for j in range(4)], SNARE); slag('kick', t, [(0, 122), (2, 110)], KICK)
             else:                                                        # het gat: alleen gitaren, dan een korte roffel
                 for j in range(4):
                     a.n('snare', L, 2 * (t + m - 2) + j, .75, SNARE, 80 + 14 * j)

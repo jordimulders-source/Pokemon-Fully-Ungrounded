@@ -26,7 +26,11 @@ Enige bron voor dit nummer. Gestart 26 dec. Lessen uit het gesprek over het grun
 ## Voorstellen van Claude, nog niet besproken
 - De grote climax eerder dan 2:25: veel gevechten zijn dan al voorbij.
 
-## Riffproef ronde 1 (26 dec, wacht op Jordi)
+## Richting (Jordi, 26 dec, letterlijk)
+"intro prima, ik ben een beetje zoekende wat ik met het nummer wil, ik denk dat ik er wel een ander nummer van wil maken, een beetje zoals guzma anders is dan de team skull nummers"; "Het moet nog steeds dezelfde Angine stijl zijn, maar dan anders, dit lijkt teveel hetzelfde nummer".
+- Intro is goedgekeurd. Alles na de intro begint opnieuw; eerst samen de richting kiezen, dan pas nieuwe clips.
+
+## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 
 | Clip | Riff |

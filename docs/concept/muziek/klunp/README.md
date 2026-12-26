@@ -30,6 +30,31 @@ Enige bron voor dit nummer. Gestart 26 dec. Lessen uit het gesprek over het grun
 "intro prima, ik ben een beetje zoekende wat ik met het nummer wil, ik denk dat ik er wel een ander nummer van wil maken, een beetje zoals guzma anders is dan de team skull nummers"; "Het moet nog steeds dezelfde Angine stijl zijn, maar dan anders, dit lijkt teveel hetzelfde nummer".
 - Intro is goedgekeurd. Alles na de intro begint opnieuw; eerst samen de richting kiezen, dan pas nieuwe clips.
 
+- **Wanneer (Jordi, 26 dec):** "Het idee is dat Klunp de eerste 2 keer ook de normale theme krijgt en dan pas later zijn eigen theme, als je een beter beeld hebt bij wie hij is, beetje zoals bij N in Black/White". Techniek, nog te doen: nu hangt het nummer aan de klasse; het derde gevecht krijgt een eigen trainernummer (`src/pokemon.c`).
+- **Gekozen richtingen (Jordi):** "Ik vind de kantelaar en hypnose prima opties" (uit drie voorstellen van Claude; "zwaar en log" noemde hij niet).
+
+## De Skull-nummers, gemeten (26 dec; mp3's van Jordi, eerste 112 s, niet in de repo)
+| | Tempo | Aanslagen per seconde | Grondtoon |
+|---|---|---|---|
+| Team Skull | 165 | 5,4 | A |
+| Plumeria | 155 | 5,4 | A |
+| Guzma | **100** | 5,8 | A |
+| Grunts van Bleb Florp | 172 (in de game 171,2) | 6,3 | B |
+
+- Zelfde grondtoon en ongeveer dezelfde klankverdeling, maar Guzma heeft een veel tragere tel terwijl er even veel gebeurt. Guzma zakt ook dieper weg halverwege (rond 0:40-1:00 valt het laag weg).
+- Automatisch gemeten: het tempo van Guzma kan ook als 200 geteld worden, en de aanslagen zijn een ruwe telling. Melodie en akkoorden zijn niet uitgezocht.
+
+## Ronde 2 (26 dec, wacht op Jordi)
+`../previews/fu_vs_klunp_r2_*.mp3`, 34 s, opgenomen uit de game, zelfde intro. Een ronde is 24 achtsten (4,2 s): te tellen als 8 x 3 of 12 x 2. De achtsten blijven even snel als bij de grunts.
+
+| Clip | 0:08 | 0:12 | 0:16 | 0:20 | 0:24 | 0:29 |
+|---|---|---|---|---|---|---|
+| 1 kantelaar | basriff alleen | logge drums, tel in drieen | gitaar met eigen lange tonen | **kantelt naar tweeen** | voller, bekkens | terug naar log, iedereen |
+| 2 hypnose | figuurtje van zes | bas en kick | tweede gitaar, toms | snare, hihat | trap in kwarttonen omhoog | landing |
+| 3 allebei | figuurtje | basriff, tel in drieen | tweede gitaar | **kantelt** | voller | terug naar log |
+
+Gemeten: 0 noten vallen weg; intro gelijk (278 gebeurtenissen); de kanteling is in de opname terug te vinden (tel van drie 7-19 keer zo sterk als die van twee, na de kanteling omgekeerd); bas 69-88% van de tijd hoorbaar.
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 
@@ -43,4 +68,4 @@ Enige bron voor dit nummer. Gestart 26 dec. Lessen uit het gesprek over het grun
 Gemeten: 0 noten vallen weg, geen vervorming, met bas erbij 0-1% stilte, intro gelijk (278 gebeurtenissen; opname gemiddeld 0,1 dB verschil).
 
 ## Maken
-`python3.11 tools/grounded/fu_klunp.py`, `klunp_intro_check.py fu_klunp_a ...`, `bleb_opnemen.py <werkmap> klunp_a:36 ...`. Haal daarna `sound/songs/midi/mus_fu_klunp_*.mid` weg: een midi zonder regel in `midi.cfg` breekt `make`.
+`python3.11 tools/grounded/fu_klunp.py`, `klunp_intro_check.py fu_klunp_k ...`, `bleb_opnemen.py <werkmap> klunp_k:36 ...`. Haal daarna `sound/songs/midi/mus_fu_klunp_*.mid` weg: een midi zonder regel in `midi.cfg` breekt `make`.

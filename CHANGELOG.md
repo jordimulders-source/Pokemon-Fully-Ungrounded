@@ -9476,3 +9476,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2138] - Battle! Klunp: ander nummer dan de grunts
 - Jordi: intro prima, maar de vier riffclips lijken "teveel hetzelfde nummer"; Klunp krijgt een eigen nummer in dezelfde stijl, zoals Guzma tegenover Team Skull. Vastgelegd in `docs/concept/muziek/klunp/README.md`.
+
+### [v.0.0.2139] - Battle! Klunp ronde 2: kantelaar, hypnose en allebei
+- Drie korte clips met de intro van de grunts en daarna een eigen nummer (`previews/fu_vs_klunp_r2_*.mp3`). De drie Skull-nummers van Jordi gemeten: Guzma heeft een veel tragere tel bij evenveel aanslagen. Klunp krijgt de eerste twee gevechten het grunt-nummer en pas daarna zijn eigen (Jordi). Nog niet in de ROM.

@@ -176,7 +176,10 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 ## 10. Regiokaart v5: maat van de game (15 dec)
 - Kan v4 zo naar de game? Nee: de regiokaart in de game toont 28×15 vakken van 8×8 px (`src/region_map.c`, `MAP_WIDTH`/`MAP_HEIGHT`); v4 is 48×28 en past niet op het GBA-scherm (240×160). Keuze tussen krimpen of scrollen; Jordi: "liever krimpen voor het overzicht".
 - `regiokaart5.png` / `regiokaart5_namen.png` (`tools/concept/regiokaart5.py`): v4 gekrompen naar 28×15. Niet gelijkmatig: de hoogvlakte (het begin) houdt meer ruimte, zee en randen krimpen meer (`VXP/NXP`, `VYP/NYP` in het script). Zelfde plekken, routes en hoofdpad als v4; plaatsen met de hand op het kleine raster gezet; Galápagos-eilanden vergroot zodat ze blijven bestaan.
-- Nog te doen voor de game (later, als de eerste kaarten gebouwd worden): land/kust/routes uit tegels van 8×8 opbouwen (max. 256 verschillende) en `map.bin` laten wegschrijven; `region_map_layout.h` (plek per vak) en `region_map_sections.json` (namen, Fly-punten).
+- **In de game (26 dec, Jordi: "Zet kaart v5 erin"):** `tools/grounded/regiokaart_rom.py` zet v5 om; beeld uit de game: `kaarten/regiokaart/in_de_game.png`. Van 313 naar 256 tegels (de grens van de GBA): 1,9% van de pixels wijkt af, iconen niet. De kaart zit in de Town Map, Fly, de PokéNav en het gebiedsscherm van de Pokédex.
+- **Fly:** de elf steden; een stad telt als bezocht zodra je er binnenkomt (`SetCityVisitedFlag`), onbezochte steden zijn grijs.
+- **Voorlopig geplaatst door Claude (geen icoon op v5):** Verlaten Ruïnes op (20,3) naast de League, Azul Strait op zee tussen Havenstad en Rio de Saudade (8-14,14), Inkapad op (19,5). De ruimte en het zwammenrijk hebben geen eigen vak (naam van de wolken en van Bajada Path). Grotten van v5 = de gletsjergrot. De Facility heeft nog geen kaart: dat vak hoort bij de watervalroute. De post-game kustroute (16-26,14) heeft nog geen naam.
+- Een plek verplaatsen of toevoegen: tabel `PLEK` in `regiokaart_rom.py`; een nieuwe Fly-stad ook in `sFlyLocations` en `sMapHealLocations` (`src/region_map.c`).
 
 ## Speelbare testkaarten (22 dec)
 **De hele regiokaart v5 staat nu als snelle schets in de ROM** (54 plekken, verbonden): `kaarten/proto6/README.md`, overzicht `kaarten/proto6/wereld.png`.

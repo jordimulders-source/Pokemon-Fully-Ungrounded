@@ -65,7 +65,8 @@ def wandtex(h):
     t[:5]=1; k[:5]=1; t[0]=0; t[4]=3; t[5:8]=2
     l=h-13; k[l:]=2; t[l]=0; t[l+1]=1; t[l+2]=3; t[l+3:]=1; t[l+3:,7::8]=2; t[l+3:,0::8]=0; t[h-2]=3; t[h-1]=4; return t,k
 def teken():
-    K=Zaal(W,H,2,'stoet'); vl=np.zeros((H,W),int); rand=np.zeros((H,W),bool); wh=np.zeros((H,W),int); D=dict(dansers=[],trommels=[],poorten=[],deuren=[],matten=[],bellen=[],borden=[]); r=random.Random(5)
+    K=Zaal(W,H,2,'stoet'); K.gelijk=dict(f8f0d8='f8f8e8',f8f8f8='f8f8e8',f0f0e8='f8f8e8',e8e0d8='f8f8e8',c0b8b8='b8a0a0',a088a0='887898')      # één wit, anders verspringen planken en trommelvellen per tegel
+    K.gelijk['9890a0']='887898'; vl=np.zeros((H,W),int); rand=np.zeros((H,W),bool); wh=np.zeros((H,W),int); D=dict(dansers=[],trommels=[],poorten=[],deuren=[],matten=[],bellen=[],borden=[]); r=random.Random(5)
     for z,q in enumerate(ZALEN):
         x0,y0=q['x'],q['y']; rand[y0:y0+q['h'],x0:x0+B+2]=True; vl[y0+3:y0+q['h']-1,x0+1:x0+B+1]=1; wh[y0+1:y0+3,x0+1:x0+B+1]=2
     x0,y0=HAL['x'],HAL['y']; rand[y0:y0+HAL['h'],x0:x0+B+2]=True; vl[y0+4:y0+HAL['h']-1,x0+1:x0+B+1]=2; wh[y0+1:y0+4,x0+1:x0+B+1]=3; mats=[(q['x']+1+6,q['y']+q['h']-1) for q in ZALEN]+[(x0+7,y0+HAL['h']-1)]
@@ -173,15 +174,6 @@ def wandversiering(K,D):
             if achter(o,X): X+=2; continue
             i+=1; [K.g[k].at(o,X,y1) for k in (0,1)]; X+=34
         [K.g[k].at(s,x0,y0+(0 if n==2 else 3)) for k in (0,1)]
-def strooisel(K,D):
-    """confetti alleen naast de tonnen waar hij uit komt; overal strooien leest als vlekjes en kost een tegel per snipper"""
-    tr={tuple(t['plek']) for t in D['trommels']}; ton=confettiton().a.tobytes(); V=confetti(2,7)
-    for _,X,Y,o in list(K.ob[0]):
-        if o.a.tobytes()!=ton: continue
-        x,y=X//P,(Y+o.h)//P-1
-        for a in (x+1,x-1):
-            if K.dicht[1,y,a] or K.gedrag[y,a] or (a,y) in tr: continue
-            [K.g[k].at(V,a*P,y*P) for k in (0,1)]; break
 def feest(K,D):
     """zaal gehaald: de dansers vieren het op een plek waar alles bereikbaar blijft (weg terug voor de speler)"""
     for z in (0,1):
@@ -222,4 +214,4 @@ def plaatje(im,D):
         s=Image.open(REPO+f'graphics/object_events/pics/people/{n}.png'); w=16; a=np.array(s.crop((0,0,w,s.height))); q=np.array(s.getpalette()[:48]).reshape(-1,3).astype(np.uint8); o=np.zeros((*a.shape,4),np.uint8); o[...,:3]=q[a%16]; o[...,3]=(a>0)*255; o=Image.fromarray(o); im.paste(o,(x*P,y*P+P-s.height),o)
     return im.convert('RGB').resize((W*P*2,H*P*2),0)
 if __name__=='__main__':
-    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); wandversiering(K,D); strooisel(K,D); pad=controle(K,D); feest(K,D); K.bouw(U); D['mensen']=MENSEN; im=K.klaar(U,**D,pad=pad); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')
+    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); wandversiering(K,D); pad=controle(K,D); feest(K,D); K.bouw(U); D['mensen']=MENSEN; im=K.klaar(U,**D,pad=pad); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')

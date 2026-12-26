@@ -1,6 +1,6 @@
 """Controlevel van een gymzaal: elk verschillend voorwerp links zoals getekend, rechts zoals het na de GBA-omzetting in de zaal staat, plus een verschilbeeld van alle standen.
 Gebruik: python3 -B zaal_vel.py <zandloper|lont|stoet> <uitmap>   ->  assets_1.png .., assets.txt, verschil.png (getekend | omgezet | afwijking) en de aantallen.
-VLEK = tegel waarin minstens 3 pixels zichtbaar (afstand > 30) een andere kleur kregen."""
+VLEK = tegel waarin minstens 3 pixels zichtbaar (afstand > 30, licht en tint samen) een andere kleur kregen."""
 import sys,os,runpy
 import numpy as np
 from PIL import Image,ImageDraw
@@ -14,14 +14,17 @@ def at(s,o,x,y):
         for k in range(Z[0].n):
             if s is Z[0].g[k] or s is Z[0].b[k]: L.append((k,x,y,o,s is Z[0].b[k]))
     _at(s,o,x,y)
-def comp(g,b,uit,*a,**k): VANG['uit']=uit; VANG['r']=r=_c(g,b,uit,*a,**k); return r
-_k=gymzaal.kleuren_delen
+def comp(g,b,uit,*a,**k):
+    if 'g' not in VANG: g_,b_=getattr(Z[0],'getekend',(g,b)); VANG.update(g=g_.copy(),b=b_.copy())
+    VANG['uit']=uit; VANG['r']=r=_c(g,b,uit,*a,**k); return r
+_k=getattr(gymzaal,'kleuren_delen',None)
 def delen(g,b,*a,**k): VANG.update(g=g.copy(),b=b.copy()); r=_k(g,b,*a,**k); VANG.update(g2=g.copy(),b2=b.copy()); print('  gedeeld:',' '.join(sorted(r))); return r
 gymzaal.Zaal.__init__=init; C.at=at; gba.compileer=comp; gymzaal.kleuren_delen=delen; gymzaal.Zaal.bouw.__globals__['kleuren_delen']=delen
 runpy.run_path(f'{hier}/{naam}.py',run_name='__main__')
 K=Z[0]; HP=K.H*16; g,b=VANG['g'],VANG['b']; op=K.beeld                     # beeld = zoals de hardware het toont
-van=np.where(b[...,3:]>0,b[...,:3],g[...,:3])[:op.shape[0]]; W3=np.array([.30,.59,.11])
-d=np.sqrt((((van&0xF8).astype(float)-(op&0xF8).astype(float))**2*W3).sum(-1)); t=(d>30).reshape(d.shape[0]//8,8,-1,8).sum((1,3)); vl=np.argwhere(t>=3)
+van=np.where(b[...,3:]>0,b[...,:3],g[...,:3])[:op.shape[0]]; 
+V=lambda A:np.concatenate([A*gba.W3,(A[...,:1]-A[...,1:2])*.55,(A[...,1:2]-A[...,2:])*.42],-1); x1,x2=(van&0xF8).astype(float),(op&0xF8).astype(float); lm=lambda A:A@np.array([.30,.59,.11])<66
+d=np.sqrt(((V(x1)-V(x2))**2).sum(-1)); d[lm(x1)&lm(x2)]*=.75; t=(d>30).reshape(d.shape[0]//8,8,-1,8).sum((1,3)); vl=np.argwhere(t>=3)
 print(f'{naam}: tegels {VANG["r"]["tegels"]} (getekend {VANG["r"]["tegels_getekend"]}), samengevoegd {VANG["r"]["samengevoegd"]}, pixels anders {int((d>0).sum())}, zichtbaar anders {int((d>30).sum())}, VLEKKEN {len(vl)}, ergste (n,stand,x,y)',sorted(((int(t[y,x]),int(y*8//HP),int(x//2),int(y*8%HP//16)) for y,x in vl),reverse=True)[:8])
 heat=(van*.35).astype(np.uint8); heat[d>0]=np.stack([np.clip(90+d*3,0,255),np.clip(200-d*3,0,255),0*d+40],-1)[d>0].astype(np.uint8)
 n=K.n; Image.fromarray(np.hstack([np.vstack([a[k*HP:(k+1)*HP] for k in range(n)]) for a in (van,op,heat)])).save(UIT+'/verschil.png')

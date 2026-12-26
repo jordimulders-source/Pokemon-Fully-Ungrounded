@@ -36,7 +36,7 @@ WT=hx('ffffff','f0f0e0','c8d0c8','8890a0','404860'); PT=hx('f8b080','d87850','a8
 VORM=[(RD,'driehoek'),(BL,'rond'),(GL,'ruit'),(RZ,'blok')]
 def donker(a):
     """hetzelfde beeld in de schemer"""
-    q=a.astype(float); q[...,0]=q[...,0]*.42+12; q[...,1]=q[...,1]*.52+16; q[...,2]=q[...,2]*.60+44; return np.clip(q,0,255).astype(np.uint8)
+    q=a.astype(float); q[...,0]=q[...,0]*.46+4; q[...,1]=q[...,1]*.58+8; q[...,2]=q[...,2]*.64+34; return np.clip(q,0,255).astype(np.uint8)
 # ---- texturen (indextegels)
 def vloertex():
     """plavuizen van 16 breed in halfsteens verband, met hier en daar een sleetse plek"""
@@ -67,6 +67,10 @@ def dichtblad(w,h,seed,R=GR,rand=True):
     c=C(w,h); r=random.Random(seed)
     for y in range(3,h+2,4):
         for x in range(-1+(y//4%2)*3,w+2,6): clump(c,x+r.randrange(-1,2),y,r.choice((4,5)),R if y<h*.45 else [R[1],R[2],R[2],R[3],R[4]] if y<h*.75 else [R[2],R[3],R[3],R[4],R[4]],r)
+    if w<=14:                                                     # losse planten zijn rond, geen blokje
+        for y in range(h):
+            for x in range(w):
+                if abs((x+.5-w/2)/(w/2))**2.6+abs((y+.5-h/2)/(h/2))**2.6>1: c.a[y,x]=0
     return c
 # ---- planten: g = grootte 0 klein, 1 halverwege, 2 vol
 def pijl(o,m): c=C(o.w,o.h); c.a=o.a[:,::-1].copy(); return c if m else o
@@ -108,7 +112,9 @@ def victoria(g):
     else: blad(9,11,5,4,1); blad(22,20,6,4,1); bloem(c,16,27,0)
     return c
 def bloem(c,x,y,g=2):
-    if g==0: c.r(x-1,y-3,x+1,y+1,RZ[4]); c.r(x,y-3,x,y,RZ[1]); return
+    if g==0:                                                      # knop: roze punt in een groen kelkje
+        for j,k in ((-4,0),(-3,1),(-2,1),(-1,2),(0,2),(1,1)): c.r(x-k,y+j,x+k,y+j,RZ[1] if j<-1 else GR[2]); k and c.p(x+k,y+j,RZ[2] if j<-1 else GR[3])
+        c.p(x,y-3,RZ[0]); return
     r=g+1
     for i in range(-r-1,r+2):
         for j in range(-r,r+1):
@@ -124,6 +130,8 @@ def haag(g):
             for x in range(4,30,6): c.r(x,y,x,y+5,GR[1]); c.p(x+1,y+5,GR[3]); bladje(c,x+1,y,GR,1); bladje(c,x-1,y,GR,-1)
         return c
     h=(0,30,44)[g]; c=C(32,h+2); b=dichtblad(30,h-2,7,DG); c.at(b,1,1); r=random.Random(9)
+    for y in range(3):                                            # afgeronde bovenhoeken
+        for x in range(3-y): c.a[1+y,1+x]=0; c.a[1+y,30-x]=0
     c.a[:, 0,3]=0; c.outline(DG[4])
     for i in range(5*g):
         x,y=r.randrange(4,28),r.randrange(4,h-6); 
@@ -167,9 +175,15 @@ def touw(p,open_,h=48):
     if open_: c.r(3,yy+10,12,yy+12,AA[4]); c.r(4,yy+11,11,yy+11,GL[1])
     return c
 def bel():
-    c=C(16,30); c.r(2,3,4,28,AA[4]); c.r(3,4,3,27,AA[0]); c.r(2,3,13,5,AA[4]); c.r(3,4,12,4,AA[0])
-    for y in range(8): k=(1,2,3,3,3,4,4,5)[y]; c.r(9-k,7+y,8+k,7+y,GL[4]); c.r(10-k,7+y,7+k,7+y,GL[1]); c.r(10-k,7+y,10-k+1,7+y,GL[0]); c.p(7+k,7+y,GL[2])
-    c.r(4,15,13,15,GL[4]); c.r(8,16,9,17,GL[4]); c.r(8,18,8,23,RD[2]); c.r(7,23,9,25,RD[1]); c.r(1,27,6,29,AA[4]); c.r(2,28,5,28,AA[1]); return c
+    """grote koperen bel onder een rood afdakje; hangt altijd in het licht"""
+    c=C(16,32)
+    for x in (1,12): c.r(x,7,x+2,29,AA[4]); c.r(x+1,8,x+1,28,AA[0])
+    for y,k in enumerate((3,5,6,7,7,7)): c.r(8-k-1,1+y,7+k+1,1+y,RD[4]); c.r(8-k,1+y,7+k,1+y,RD[0] if y<2 else RD[1] if y<4 else RD[2])
+    c.r(3,0,12,0,RD[4]); c.r(0,7,15,7,RD[4])
+    for y in range(12):
+        k=(1,2,3,3,3,4,4,4,4,5,5,5)[y]; c.r(8-k-(k<5),9+y,7+k+(k<5),9+y,GL[4]); c.r(9-k,9+y,6+k,9+y,GL[1]); c.r(9-k,9+y,9-k+(k>2),9+y,GL[0]); c.r(5+k,9+y,6+k,9+y,GL[2])
+    c.r(4,19,11,19,GL[2]); c.r(3,21,12,21,GL[4]); c.r(7,8,8,9,GL[4]); c.r(6,22,9,24,GL[4]); c.r(7,22,8,23,GL[2])
+    c.r(0,28,4,31,AA[4]); c.r(11,28,15,31,AA[4]); c.r(1,29,3,30,AA[1]); c.r(12,29,14,30,AA[1]); return c
 def wortel():
     """holle wortel: de korte weg tussen podium en ingang"""
     c=C(32,40); T=Toneel(32,40,40); T.zet(plus(cil(16,31,13,7,0,22),bol(16,31,21,13,7,9)),lambda q:np.where((I(q.x+np.sin(q.z/4)*2)%5==0),1,0),HOUT,z=(0,34)); c=T.teken()
@@ -218,7 +232,7 @@ def staken(st):
     c=C(16,34)
     for x0,x1 in ((1,7),(14,8)):
         for y in range(2,33): X=int(x0+(x1-x0)*(32-y)/32); c.r(X-1,y,X+1,y,AA[4]); c.p(X,y,GL[2])
-    b=dichtblad(12,20,11+st,GR); c.at(b,2,6)
+    b=dichtblad(12,20,11+st,GR); q=C(14,22); q.at(b,1,1); q.outline(GR[4]); c.at(q,1,5)
     for i,(x,y) in enumerate(((3,9),(8,7),(11,13),(5,17),(9,20),(12,21))):
         if st==0: c.r(x,y,x+2,y+2,RD[4]); c.r(x,y,x+1,y+1,RD[1]); c.p(x,y,RD[0])
         else: c.r(x,y,x+1,y+8,GR[4]); c.r(x,y,x,y+7,GR[0])
@@ -339,7 +353,7 @@ def kasdak():
     for i in range(5): c.p(5+i,9-i,DG[1]); c.p(6+i,9-i,DG[1]); c.p(9+i//2,12-i//2,DG[2])
     return c
 class Dak(Zaal):
-    def __init__(s): super().__init__(W,H,STANDEN,'dakraam')
+    def __init__(s): super().__init__(W,H,STANDEN,'dakraam'); s.deel=False
     def aan(s,k,x,y):
         """is het in stand k licht op cel (x,y)?"""
         if y<HL: return True
@@ -364,9 +378,12 @@ class Dak(Zaal):
             for z in range(3):
                 u,_=licht(z,k); lg[k,OY[z]*2:OY[z]*2+6,DR[z]*2:DR[z]*2+2]=True
                 if u>=0: x,y=plek(z,u); lg[k,y*2:y*2+12,x*2:x*2+12]=True
-        A=np.stack([G,B]); A[...,:3]&=0xF8; A[A[...,3]==0]=0; T=A.reshape(2,n,h,8,w,8,4).transpose(0,1,2,4,3,5,6); vorm=T.shape; T=T.reshape(-1,8,8,4); un,ix,cnt=np.unique(T.reshape(len(T),-1),axis=0,return_inverse=True,return_counts=True); un=un.reshape(-1,8,8,4); ix=ix.ravel()
-        vol=[i for i in range(len(un)) if un[i][...,3].any()]; Pl,ke=gba.paletten([un[i] for i in vol],np.minimum(cnt[vol],6),n=LP,log=log)
-        for i,p in zip(vol,ke): t=un[i]; m=t[...,3]>0; pp=Pl[p]; t[m,:3]=pp[gba._d(t[m][:,:3].astype(float),pp.astype(float)).argmin(1)]
+        A=np.stack([G,B]); A[...,:3]&=0xF8; A[A[...,3]==0]=0; T=A.reshape(2,n,h,8,w,8,4).transpose(0,1,2,4,3,5,6); vorm=T.shape; T=T.reshape(-1,8,8,4); T0=T.reshape(vorm); l=np.stack([lg,lb])[...,None,None,None]; s.getekend=np.where(l,T0,np.concatenate([donker(T0[...,:3]),T0[...,3:]],-1)).transpose(0,1,2,4,3,5,6).reshape(2,n*H*P,W*P,4); un,ix,cnt=np.unique(T.reshape(len(T),-1),axis=0,return_inverse=True,return_counts=True); un=un.reshape(-1,8,8,4); ix=ix.ravel()
+        vol=[i for i in range(len(un)) if un[i][...,3].any()]
+        # zes paletten zoeken op alle verschillende tegels; elke tegel komt meteen in zijn palet
+        q=np.stack([un[i] for i in vol]); G2=np.zeros((-(-len(q)//64)*64,8,8,4),np.uint8); G2[:len(q)]=q; vl2=lambda a:a.reshape(-1,64,8,8,4).transpose(0,2,1,3,4).reshape(-1,512,4).copy(); G2=vl2(G2); leeg=np.zeros_like(G2)
+        Pl=palet_zoeken(G2,leeg,LP,200000,log,np.maximum(1,cnt[vol]//n)); q2=G2.reshape(-1,8,64,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4)[:len(q)]; ke=[]
+        for i,t in zip(vol,q2): un[i]=t; m=t[...,3]>0; ke.append(int(np.argmin([gba._d(t[m][:,:3].astype(float),p.astype(float)).min(1).sum() for p in Pl])))
         # schemerkleur per paletkleur, zonder dubbelen (anders is de donkere tegel een andere tekening)
         pk=np.zeros(len(un),int); pk[vol]=ke; DK=[]
         for p in Pl:
@@ -551,7 +568,7 @@ def controle(K,D,extra=()):
 def aankleden(K,D,vast,muurdeco,TW):
     """mensen, bellen, bedden, potten en spullen aan de muur; wat een doorgang kan blokkeren, wordt door controle() geweigerd"""
     r=random.Random(ZAAD); bz=bezet_cellen(); O=[]                  # O: vaste voorwerpen (o,x,y,dx,dy)
-    for z,v,p in BELLEN: D['bellen'].append(dict(zaal=z,plek=cel(z,v,p))); O.append((bel(),*cel(z,v,p),0,0))
+    for z,v,p in BELLEN: D['bellen'].append(dict(zaal=z,plek=cel(z,v,p))); O.append((bel(),*cel(z,v,p),0,0,True))
     D['borden']=[(*cel(*b[:3]),b[3]) for b in BORDEN]; O+=[(bord(),*cel(*b[:3]),0,0) for b in BORDEN]
     D['mensen']=[(m[0],*cel(m[1],m[2],m[3]),m[4],m[5]) for m in MENSEN]; D['wortels']=WORTELS
     for x,y in WORTELS: O.append((wortel(),x,y,-8,0)); bz[x,y]='wortel'
@@ -611,8 +628,8 @@ def aankleden(K,D,vast,muurdeco,TW):
                 for a in range(4):
                     x=X0(c)+a
                     if x not in tx: n+=1; O.append(((varen(),gereed(n%4))[n%3==1],x,y-1,0,-8 if n%3!=1 else -4))
-    for o,x,y,dx,dy in O:
-        for k in range(STANDEN): K.zet(k,o,x,y,dx,dy)
+    for o,x,y,dx,dy,*a in O:                                      # a: altijd in het licht (de bel moet je ook in de schemer meteen zien)
+        for k in range(STANDEN): K.zet(k,o,x,y,dx,dy,*(a or [None]))
 def latei():
     c=C(16,16); c.r(0,2,15,12,AA[4]); c.r(0,3,15,11,AA[1]); c.r(0,3,15,4,AA[0]); c.r(0,9,15,11,AA[2])
     for x,y,s in ((2,3,1),(8,5,1),(14,3,1),(5,9,1),(12,10,1),(14,8,-1)): bladje(c,x,y,GR,s)

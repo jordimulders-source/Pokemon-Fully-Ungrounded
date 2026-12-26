@@ -14,15 +14,15 @@ Smeltkroes_Gym_OnLoad:
 
 Smeltkroes_Gym_Dicht0_0:
 	setmetatile 3, 51, 124, TRUE
-	setmetatile 3, 52, 529, TRUE
-	setmetatile 10, 54, 281, FALSE
-	setmetatile 13, 54, 398, FALSE
-	setmetatile 9, 55, 513, FALSE
-	setmetatile 10, 55, 559, TRUE
+	setmetatile 3, 52, 538, TRUE
+	setmetatile 10, 54, 283, FALSE
+	setmetatile 13, 54, 400, FALSE
+	setmetatile 9, 55, 518, FALSE
+	setmetatile 10, 55, 569, TRUE
 	setmetatile 11, 55, 190, TRUE
 	setmetatile 12, 55, 191, TRUE
-	setmetatile 13, 55, 560, TRUE
-	setmetatile 14, 55, 513, FALSE
+	setmetatile 13, 55, 570, TRUE
+	setmetatile 14, 55, 518, FALSE
 	setmetatile 9, 56, 166, FALSE
 	setmetatile 10, 56, 165, TRUE
 	setmetatile 11, 56, 190, TRUE
@@ -35,96 +35,96 @@ Smeltkroes_Gym_Dicht0_0:
 	setmetatile 10, 57, 200, TRUE
 	setmetatile 11, 57, 201, TRUE
 	setmetatile 12, 57, 202, TRUE
-	setmetatile 13, 57, 336, TRUE
-	setmetatile 14, 57, 374, TRUE
-	setmetatile 3, 58, 500, TRUE
-	setmetatile 8, 58, 522, TRUE
-	setmetatile 9, 58, 565, TRUE
+	setmetatile 13, 57, 338, TRUE
+	setmetatile 14, 57, 376, TRUE
+	setmetatile 3, 58, 505, TRUE
+	setmetatile 8, 58, 530, TRUE
+	setmetatile 9, 58, 575, TRUE
 	setmetatile 10, 58, 212, TRUE
 	setmetatile 11, 58, 213, TRUE
 	setmetatile 12, 58, 214, TRUE
-	setmetatile 13, 58, 341, TRUE
-	setmetatile 14, 58, 566, TRUE
-	setmetatile 9, 59, 567, TRUE
+	setmetatile 13, 58, 343, TRUE
+	setmetatile 14, 58, 576, TRUE
+	setmetatile 9, 59, 577, TRUE
 	setmetatile 10, 59, 153, FALSE
 	setmetatile 11, 59, 224, TRUE
 	setmetatile 12, 59, 225, TRUE
 	setmetatile 13, 59, 227, FALSE
-	setmetatile 14, 59, 568, TRUE
-	setmetatile 9, 60, 513, FALSE
-	setmetatile 10, 60, 573, FALSE
+	setmetatile 14, 59, 578, TRUE
+	setmetatile 9, 60, 518, FALSE
+	setmetatile 10, 60, 583, FALSE
 	setmetatile 11, 60, 231, TRUE
 	setmetatile 12, 60, 232, TRUE
 	setmetatile 13, 60, 166, FALSE
-	setmetatile 14, 60, 513, FALSE
+	setmetatile 14, 60, 518, FALSE
 	return
 
 Smeltkroes_Gym_Half0_0:
 	setmetatile 3, 51, 129, TRUE
-	setmetatile 3, 52, 309, TRUE
-	setmetatile 10, 54, 436, FALSE
-	setmetatile 13, 54, 437, FALSE
+	setmetatile 3, 52, 311, TRUE
+	setmetatile 10, 54, 438, FALSE
+	setmetatile 13, 54, 439, FALSE
 	setmetatile 9, 55, 239, FALSE
-	setmetatile 10, 55, 441, TRUE
-	setmetatile 11, 55, 442, TRUE
-	setmetatile 12, 55, 443, TRUE
-	setmetatile 13, 55, 444, TRUE
+	setmetatile 10, 55, 443, TRUE
+	setmetatile 11, 55, 444, TRUE
+	setmetatile 12, 55, 445, TRUE
+	setmetatile 13, 55, 446, TRUE
 	setmetatile 14, 55, 244, FALSE
-	setmetatile 9, 56, 280, FALSE
-	setmetatile 10, 56, 446, TRUE
-	setmetatile 11, 56, 442, TRUE
-	setmetatile 12, 56, 443, TRUE
-	setmetatile 13, 56, 280, FALSE
-	setmetatile 14, 56, 248, FALSE
+	setmetatile 9, 56, 282, FALSE
+	setmetatile 10, 56, 448, TRUE
+	setmetatile 11, 56, 444, TRUE
+	setmetatile 12, 56, 445, TRUE
+	setmetatile 13, 56, 282, FALSE
+	setmetatile 14, 56, 250, FALSE
 	setmetatile 3, 57, 199, TRUE
-	setmetatile 8, 57, 249, TRUE
-	setmetatile 9, 57, 450, TRUE
-	setmetatile 10, 57, 251, TRUE
-	setmetatile 11, 57, 451, TRUE
-	setmetatile 12, 57, 452, TRUE
-	setmetatile 13, 57, 626, FALSE
-	setmetatile 14, 57, 453, TRUE
+	setmetatile 8, 57, 251, TRUE
+	setmetatile 9, 57, 452, TRUE
+	setmetatile 10, 57, 253, TRUE
+	setmetatile 11, 57, 453, TRUE
+	setmetatile 12, 57, 454, TRUE
+	setmetatile 13, 57, 634, FALSE
+	setmetatile 14, 57, 455, TRUE
 	setmetatile 3, 58, 211, TRUE
-	setmetatile 8, 58, 259, TRUE
-	setmetatile 9, 58, 458, TRUE
-	setmetatile 10, 58, 261, TRUE
-	setmetatile 11, 58, 459, TRUE
-	setmetatile 12, 58, 460, TRUE
-	setmetatile 13, 58, 628, FALSE
-	setmetatile 14, 58, 461, TRUE
-	setmetatile 9, 59, 465, TRUE
-	setmetatile 10, 59, 270, FALSE
-	setmetatile 11, 59, 635, FALSE
-	setmetatile 12, 59, 636, FALSE
-	setmetatile 13, 59, 637, FALSE
-	setmetatile 14, 59, 469, TRUE
+	setmetatile 8, 58, 261, TRUE
+	setmetatile 9, 58, 460, TRUE
+	setmetatile 10, 58, 263, TRUE
+	setmetatile 11, 58, 461, TRUE
+	setmetatile 12, 58, 462, TRUE
+	setmetatile 13, 58, 636, FALSE
+	setmetatile 14, 58, 463, TRUE
+	setmetatile 9, 59, 467, TRUE
+	setmetatile 10, 59, 272, FALSE
+	setmetatile 11, 59, 643, FALSE
+	setmetatile 12, 59, 644, FALSE
+	setmetatile 13, 59, 645, FALSE
+	setmetatile 14, 59, 471, TRUE
 	setmetatile 9, 60, 244, FALSE
-	setmetatile 10, 60, 474, FALSE
-	setmetatile 11, 60, 638, FALSE
-	setmetatile 12, 60, 639, FALSE
-	setmetatile 13, 60, 280, FALSE
+	setmetatile 10, 60, 476, FALSE
+	setmetatile 11, 60, 646, FALSE
+	setmetatile 12, 60, 647, FALSE
+	setmetatile 13, 60, 282, FALSE
 	setmetatile 14, 60, 239, FALSE
 	return
 
 Smeltkroes_Gym_Vol0_0:
-	setmetatile 13, 56, 447, FALSE
-	setmetatile 13, 57, 376, FALSE
-	setmetatile 13, 58, 382, FALSE
-	setmetatile 11, 59, 466, FALSE
-	setmetatile 12, 59, 467, FALSE
-	setmetatile 13, 59, 468, FALSE
-	setmetatile 11, 60, 475, FALSE
-	setmetatile 12, 60, 476, FALSE
+	setmetatile 13, 56, 449, FALSE
+	setmetatile 13, 57, 378, FALSE
+	setmetatile 13, 58, 384, FALSE
+	setmetatile 11, 59, 468, FALSE
+	setmetatile 12, 59, 469, FALSE
+	setmetatile 13, 59, 470, FALSE
+	setmetatile 11, 60, 477, FALSE
+	setmetatile 12, 60, 478, FALSE
 	return
 
 Smeltkroes_Gym_Dicht0_1:
 	setmetatile 9, 51, 124, TRUE
 	setmetatile 14, 51, 124, TRUE
 	setmetatile 9, 52, 138, TRUE
-	setmetatile 14, 52, 423, TRUE
-	setmetatile 5, 54, 434, TRUE
-	setmetatile 6, 54, 435, TRUE
-	setmetatile 3, 55, 440, FALSE
+	setmetatile 14, 52, 425, TRUE
+	setmetatile 5, 54, 436, TRUE
+	setmetatile 6, 54, 437, TRUE
+	setmetatile 3, 55, 442, FALSE
 	setmetatile 4, 55, 174, FALSE
 	setmetatile 5, 55, 181, FALSE
 	setmetatile 6, 55, 182, FALSE
@@ -141,287 +141,287 @@ Smeltkroes_Gym_Dicht0_1:
 	setmetatile 4, 57, 204, TRUE
 	setmetatile 5, 57, 205, TRUE
 	setmetatile 6, 57, 206, TRUE
-	setmetatile 7, 57, 336, TRUE
+	setmetatile 7, 57, 338, TRUE
 	setmetatile 8, 57, 198, TRUE
 	setmetatile 2, 58, 221, TRUE
-	setmetatile 3, 58, 500, TRUE
+	setmetatile 3, 58, 505, TRUE
 	setmetatile 4, 58, 217, TRUE
-	setmetatile 5, 58, 456, TRUE
-	setmetatile 6, 58, 457, TRUE
-	setmetatile 7, 58, 341, TRUE
-	setmetatile 8, 58, 522, TRUE
+	setmetatile 5, 58, 458, TRUE
+	setmetatile 6, 58, 459, TRUE
+	setmetatile 7, 58, 343, TRUE
+	setmetatile 8, 58, 530, TRUE
 	setmetatile 3, 59, 154, TRUE
 	setmetatile 4, 59, 227, FALSE
-	setmetatile 5, 59, 427, TRUE
-	setmetatile 6, 59, 428, TRUE
+	setmetatile 5, 59, 429, TRUE
+	setmetatile 6, 59, 430, TRUE
 	setmetatile 7, 59, 227, FALSE
 	setmetatile 8, 59, 159, TRUE
-	setmetatile 3, 60, 440, FALSE
-	setmetatile 4, 60, 281, FALSE
-	setmetatile 5, 60, 472, TRUE
-	setmetatile 6, 60, 473, TRUE
+	setmetatile 3, 60, 442, FALSE
+	setmetatile 4, 60, 283, FALSE
+	setmetatile 5, 60, 474, TRUE
+	setmetatile 6, 60, 475, TRUE
 	setmetatile 7, 60, 166, FALSE
 	setmetatile 8, 60, 184, FALSE
 	return
 
 Smeltkroes_Gym_Half0_1:
-	setmetatile 9, 51, 485, TRUE
-	setmetatile 14, 51, 485, TRUE
-	setmetatile 9, 52, 309, TRUE
-	setmetatile 14, 52, 143, TRUE
-	setmetatile 3, 55, 558, FALSE
-	setmetatile 4, 55, 490, FALSE
-	setmetatile 5, 55, 640, TRUE
-	setmetatile 6, 55, 641, TRUE
-	setmetatile 7, 55, 366, FALSE
-	setmetatile 8, 55, 491, FALSE
-	setmetatile 3, 56, 561, TRUE
-	setmetatile 4, 56, 248, FALSE
-	setmetatile 5, 56, 642, TRUE
-	setmetatile 6, 56, 643, TRUE
-	setmetatile 7, 56, 280, FALSE
-	setmetatile 8, 56, 248, FALSE
-	setmetatile 2, 57, 519, TRUE
-	setmetatile 3, 57, 250, TRUE
-	setmetatile 4, 57, 625, FALSE
-	setmetatile 5, 57, 252, TRUE
-	setmetatile 6, 57, 253, TRUE
-	setmetatile 7, 57, 626, FALSE
-	setmetatile 8, 57, 255, TRUE
-	setmetatile 2, 58, 259, TRUE
-	setmetatile 3, 58, 501, TRUE
-	setmetatile 4, 58, 627, FALSE
-	setmetatile 5, 58, 562, TRUE
-	setmetatile 6, 58, 563, TRUE
-	setmetatile 7, 58, 628, FALSE
-	setmetatile 8, 58, 564, TRUE
-	setmetatile 3, 59, 269, TRUE
-	setmetatile 4, 59, 649, FALSE
+	setmetatile 9, 51, 489, TRUE
+	setmetatile 14, 51, 489, TRUE
+	setmetatile 9, 52, 490, TRUE
+	setmetatile 14, 52, 565, TRUE
+	setmetatile 3, 55, 568, FALSE
+	setmetatile 4, 55, 495, FALSE
+	setmetatile 5, 55, 648, TRUE
+	setmetatile 6, 55, 649, TRUE
+	setmetatile 7, 55, 368, FALSE
+	setmetatile 8, 55, 496, FALSE
+	setmetatile 3, 56, 571, TRUE
+	setmetatile 4, 56, 250, FALSE
+	setmetatile 5, 56, 650, TRUE
+	setmetatile 6, 56, 651, TRUE
+	setmetatile 7, 56, 282, FALSE
+	setmetatile 8, 56, 250, FALSE
+	setmetatile 2, 57, 526, TRUE
+	setmetatile 3, 57, 252, TRUE
+	setmetatile 4, 57, 633, FALSE
+	setmetatile 5, 57, 254, TRUE
+	setmetatile 6, 57, 255, TRUE
+	setmetatile 7, 57, 634, FALSE
+	setmetatile 8, 57, 257, TRUE
+	setmetatile 2, 58, 529, TRUE
+	setmetatile 3, 58, 506, TRUE
+	setmetatile 4, 58, 635, FALSE
+	setmetatile 5, 58, 572, TRUE
+	setmetatile 6, 58, 573, TRUE
+	setmetatile 7, 58, 636, FALSE
+	setmetatile 8, 58, 574, TRUE
+	setmetatile 3, 59, 271, TRUE
+	setmetatile 4, 59, 657, FALSE
 	setmetatile 5, 59, 98, TRUE
 	setmetatile 6, 59, 99, TRUE
-	setmetatile 7, 59, 637, FALSE
-	setmetatile 8, 59, 274, TRUE
-	setmetatile 3, 60, 569, FALSE
-	setmetatile 4, 60, 570, FALSE
-	setmetatile 5, 60, 571, TRUE
-	setmetatile 6, 60, 572, TRUE
-	setmetatile 7, 60, 280, FALSE
-	setmetatile 8, 60, 512, FALSE
+	setmetatile 7, 59, 645, FALSE
+	setmetatile 8, 59, 276, TRUE
+	setmetatile 3, 60, 579, FALSE
+	setmetatile 4, 60, 580, FALSE
+	setmetatile 5, 60, 581, TRUE
+	setmetatile 6, 60, 582, TRUE
+	setmetatile 7, 60, 282, FALSE
+	setmetatile 8, 60, 517, FALSE
 	return
 
 Smeltkroes_Gym_Vol0_1:
-	setmetatile 5, 54, 556, TRUE
-	setmetatile 6, 54, 557, TRUE
-	setmetatile 5, 55, 271, TRUE
-	setmetatile 6, 55, 272, TRUE
-	setmetatile 4, 56, 493, FALSE
-	setmetatile 5, 56, 494, TRUE
-	setmetatile 6, 56, 495, TRUE
-	setmetatile 7, 56, 447, FALSE
-	setmetatile 4, 57, 375, FALSE
-	setmetatile 7, 57, 376, FALSE
-	setmetatile 4, 58, 381, FALSE
-	setmetatile 7, 58, 382, FALSE
-	setmetatile 4, 59, 506, FALSE
-	setmetatile 7, 59, 468, FALSE
+	setmetatile 5, 54, 566, TRUE
+	setmetatile 6, 54, 567, TRUE
+	setmetatile 5, 55, 273, TRUE
+	setmetatile 6, 55, 274, TRUE
+	setmetatile 4, 56, 498, FALSE
+	setmetatile 5, 56, 499, TRUE
+	setmetatile 6, 56, 500, TRUE
+	setmetatile 7, 56, 449, FALSE
+	setmetatile 4, 57, 377, FALSE
+	setmetatile 7, 57, 378, FALSE
+	setmetatile 4, 58, 383, FALSE
+	setmetatile 7, 58, 384, FALSE
+	setmetatile 4, 59, 511, FALSE
+	setmetatile 7, 59, 470, FALSE
 	return
 
 Smeltkroes_Gym_Laad0_1:
 	setmetatile 3, 51, 124, TRUE
-	setmetatile 9, 51, 485, TRUE
-	setmetatile 14, 51, 485, TRUE
-	setmetatile 3, 52, 529, TRUE
-	setmetatile 9, 52, 309, TRUE
-	setmetatile 14, 52, 143, TRUE
-	setmetatile 5, 54, 556, TRUE
-	setmetatile 6, 54, 557, TRUE
-	setmetatile 10, 54, 281, FALSE
-	setmetatile 13, 54, 398, FALSE
-	setmetatile 3, 55, 558, FALSE
-	setmetatile 4, 55, 490, FALSE
-	setmetatile 5, 55, 271, TRUE
-	setmetatile 6, 55, 272, TRUE
-	setmetatile 7, 55, 366, FALSE
-	setmetatile 8, 55, 491, FALSE
-	setmetatile 9, 55, 513, FALSE
-	setmetatile 10, 55, 559, TRUE
+	setmetatile 9, 51, 489, TRUE
+	setmetatile 14, 51, 489, TRUE
+	setmetatile 3, 52, 538, TRUE
+	setmetatile 9, 52, 490, TRUE
+	setmetatile 14, 52, 565, TRUE
+	setmetatile 5, 54, 566, TRUE
+	setmetatile 6, 54, 567, TRUE
+	setmetatile 10, 54, 283, FALSE
+	setmetatile 13, 54, 400, FALSE
+	setmetatile 3, 55, 568, FALSE
+	setmetatile 4, 55, 495, FALSE
+	setmetatile 5, 55, 273, TRUE
+	setmetatile 6, 55, 274, TRUE
+	setmetatile 7, 55, 368, FALSE
+	setmetatile 8, 55, 496, FALSE
+	setmetatile 9, 55, 518, FALSE
+	setmetatile 10, 55, 569, TRUE
 	setmetatile 11, 55, 190, TRUE
 	setmetatile 12, 55, 191, TRUE
-	setmetatile 13, 55, 560, TRUE
-	setmetatile 14, 55, 513, FALSE
-	setmetatile 3, 56, 561, TRUE
-	setmetatile 4, 56, 493, FALSE
-	setmetatile 5, 56, 494, TRUE
-	setmetatile 6, 56, 495, TRUE
-	setmetatile 7, 56, 447, FALSE
-	setmetatile 8, 56, 248, FALSE
+	setmetatile 13, 55, 570, TRUE
+	setmetatile 14, 55, 518, FALSE
+	setmetatile 3, 56, 571, TRUE
+	setmetatile 4, 56, 498, FALSE
+	setmetatile 5, 56, 499, TRUE
+	setmetatile 6, 56, 500, TRUE
+	setmetatile 7, 56, 449, FALSE
+	setmetatile 8, 56, 250, FALSE
 	setmetatile 9, 56, 166, FALSE
 	setmetatile 10, 56, 165, TRUE
 	setmetatile 11, 56, 190, TRUE
 	setmetatile 12, 56, 191, TRUE
 	setmetatile 13, 56, 166, FALSE
 	setmetatile 14, 56, 166, FALSE
-	setmetatile 2, 57, 519, TRUE
-	setmetatile 3, 57, 250, TRUE
-	setmetatile 4, 57, 375, FALSE
-	setmetatile 5, 57, 252, TRUE
-	setmetatile 6, 57, 253, TRUE
-	setmetatile 7, 57, 376, FALSE
-	setmetatile 8, 57, 255, TRUE
+	setmetatile 2, 57, 526, TRUE
+	setmetatile 3, 57, 252, TRUE
+	setmetatile 4, 57, 377, FALSE
+	setmetatile 5, 57, 254, TRUE
+	setmetatile 6, 57, 255, TRUE
+	setmetatile 7, 57, 378, FALSE
+	setmetatile 8, 57, 257, TRUE
 	setmetatile 9, 57, 197, TRUE
 	setmetatile 10, 57, 200, TRUE
 	setmetatile 11, 57, 201, TRUE
 	setmetatile 12, 57, 202, TRUE
-	setmetatile 13, 57, 336, TRUE
-	setmetatile 14, 57, 374, TRUE
-	setmetatile 2, 58, 259, TRUE
-	setmetatile 3, 58, 501, TRUE
-	setmetatile 4, 58, 381, FALSE
-	setmetatile 5, 58, 562, TRUE
-	setmetatile 6, 58, 563, TRUE
-	setmetatile 7, 58, 382, FALSE
-	setmetatile 8, 58, 564, TRUE
-	setmetatile 9, 58, 565, TRUE
+	setmetatile 13, 57, 338, TRUE
+	setmetatile 14, 57, 376, TRUE
+	setmetatile 2, 58, 529, TRUE
+	setmetatile 3, 58, 506, TRUE
+	setmetatile 4, 58, 383, FALSE
+	setmetatile 5, 58, 572, TRUE
+	setmetatile 6, 58, 573, TRUE
+	setmetatile 7, 58, 384, FALSE
+	setmetatile 8, 58, 574, TRUE
+	setmetatile 9, 58, 575, TRUE
 	setmetatile 10, 58, 212, TRUE
 	setmetatile 11, 58, 213, TRUE
 	setmetatile 12, 58, 214, TRUE
-	setmetatile 13, 58, 341, TRUE
-	setmetatile 14, 58, 566, TRUE
-	setmetatile 3, 59, 269, TRUE
-	setmetatile 4, 59, 506, FALSE
+	setmetatile 13, 58, 343, TRUE
+	setmetatile 14, 58, 576, TRUE
+	setmetatile 3, 59, 271, TRUE
+	setmetatile 4, 59, 511, FALSE
 	setmetatile 5, 59, 98, TRUE
 	setmetatile 6, 59, 99, TRUE
-	setmetatile 7, 59, 468, FALSE
-	setmetatile 8, 59, 274, TRUE
-	setmetatile 9, 59, 567, TRUE
+	setmetatile 7, 59, 470, FALSE
+	setmetatile 8, 59, 276, TRUE
+	setmetatile 9, 59, 577, TRUE
 	setmetatile 10, 59, 153, FALSE
 	setmetatile 11, 59, 224, TRUE
 	setmetatile 12, 59, 225, TRUE
 	setmetatile 13, 59, 227, FALSE
-	setmetatile 14, 59, 568, TRUE
-	setmetatile 3, 60, 569, FALSE
-	setmetatile 4, 60, 570, FALSE
-	setmetatile 5, 60, 571, TRUE
-	setmetatile 6, 60, 572, TRUE
-	setmetatile 7, 60, 280, FALSE
-	setmetatile 8, 60, 512, FALSE
-	setmetatile 9, 60, 513, FALSE
-	setmetatile 10, 60, 573, FALSE
+	setmetatile 14, 59, 578, TRUE
+	setmetatile 3, 60, 579, FALSE
+	setmetatile 4, 60, 580, FALSE
+	setmetatile 5, 60, 581, TRUE
+	setmetatile 6, 60, 582, TRUE
+	setmetatile 7, 60, 282, FALSE
+	setmetatile 8, 60, 517, FALSE
+	setmetatile 9, 60, 518, FALSE
+	setmetatile 10, 60, 583, FALSE
 	setmetatile 11, 60, 231, TRUE
 	setmetatile 12, 60, 232, TRUE
 	setmetatile 13, 60, 166, FALSE
-	setmetatile 14, 60, 513, FALSE
+	setmetatile 14, 60, 518, FALSE
 	return
 
 Smeltkroes_Gym_Dicht1_0:
 	setmetatile 15, 32, 124, TRUE
-	setmetatile 15, 33, 529, TRUE
-	setmetatile 11, 41, 406, TRUE
-	setmetatile 12, 41, 407, TRUE
-	setmetatile 9, 42, 513, FALSE
+	setmetatile 15, 33, 538, TRUE
+	setmetatile 11, 41, 408, TRUE
+	setmetatile 12, 41, 409, TRUE
+	setmetatile 9, 42, 518, FALSE
 	setmetatile 10, 42, 166, FALSE
 	setmetatile 11, 42, 194, FALSE
 	setmetatile 12, 42, 195, FALSE
 	setmetatile 13, 42, 166, FALSE
-	setmetatile 14, 42, 548, FALSE
+	setmetatile 14, 42, 557, FALSE
 	setmetatile 9, 43, 183, FALSE
 	setmetatile 10, 43, 174, FALSE
 	setmetatile 11, 43, 181, FALSE
 	setmetatile 12, 43, 182, FALSE
 	setmetatile 13, 43, 183, FALSE
-	setmetatile 14, 43, 283, TRUE
+	setmetatile 14, 43, 285, TRUE
 	setmetatile 8, 44, 198, TRUE
 	setmetatile 9, 44, 208, TRUE
 	setmetatile 10, 44, 204, TRUE
 	setmetatile 11, 44, 205, TRUE
 	setmetatile 12, 44, 206, TRUE
-	setmetatile 13, 44, 336, TRUE
+	setmetatile 13, 44, 338, TRUE
 	setmetatile 14, 44, 198, TRUE
-	setmetatile 8, 45, 522, TRUE
-	setmetatile 9, 45, 587, TRUE
+	setmetatile 8, 45, 530, TRUE
+	setmetatile 9, 45, 595, TRUE
 	setmetatile 10, 45, 217, TRUE
 	setmetatile 11, 45, 215, TRUE
-	setmetatile 12, 45, 523, TRUE
-	setmetatile 13, 45, 341, TRUE
+	setmetatile 12, 45, 532, TRUE
+	setmetatile 13, 45, 343, TRUE
 	setmetatile 14, 45, 216, TRUE
-	setmetatile 9, 46, 313, TRUE
-	setmetatile 10, 46, 349, FALSE
-	setmetatile 11, 46, 549, FALSE
-	setmetatile 12, 46, 550, FALSE
-	setmetatile 13, 46, 349, FALSE
-	setmetatile 14, 46, 313, TRUE
-	setmetatile 9, 47, 513, FALSE
-	setmetatile 10, 47, 551, FALSE
-	setmetatile 11, 47, 552, FALSE
-	setmetatile 12, 47, 553, FALSE
-	setmetatile 13, 47, 554, FALSE
-	setmetatile 14, 47, 555, FALSE
+	setmetatile 9, 46, 315, TRUE
+	setmetatile 10, 46, 351, FALSE
+	setmetatile 11, 46, 558, FALSE
+	setmetatile 12, 46, 559, FALSE
+	setmetatile 13, 46, 351, FALSE
+	setmetatile 14, 46, 315, TRUE
+	setmetatile 9, 47, 518, FALSE
+	setmetatile 10, 47, 560, FALSE
+	setmetatile 11, 47, 561, FALSE
+	setmetatile 12, 47, 562, FALSE
+	setmetatile 13, 47, 563, FALSE
+	setmetatile 14, 47, 564, FALSE
 	return
 
 Smeltkroes_Gym_Half1_0:
 	setmetatile 15, 32, 129, TRUE
-	setmetatile 15, 33, 309, TRUE
+	setmetatile 15, 33, 311, TRUE
 	setmetatile 9, 42, 244, FALSE
-	setmetatile 10, 42, 248, FALSE
-	setmetatile 11, 42, 621, TRUE
-	setmetatile 12, 42, 622, TRUE
-	setmetatile 13, 42, 280, FALSE
-	setmetatile 14, 42, 361, FALSE
-	setmetatile 9, 43, 366, FALSE
-	setmetatile 10, 43, 490, FALSE
-	setmetatile 11, 43, 623, TRUE
-	setmetatile 12, 43, 624, TRUE
-	setmetatile 13, 43, 366, FALSE
-	setmetatile 14, 43, 371, TRUE
-	setmetatile 8, 44, 249, TRUE
-	setmetatile 9, 44, 250, TRUE
-	setmetatile 10, 44, 625, FALSE
-	setmetatile 11, 44, 252, TRUE
-	setmetatile 12, 44, 253, TRUE
-	setmetatile 13, 44, 626, FALSE
-	setmetatile 14, 44, 255, TRUE
-	setmetatile 8, 45, 259, TRUE
-	setmetatile 9, 45, 260, TRUE
-	setmetatile 10, 45, 627, FALSE
-	setmetatile 11, 45, 615, TRUE
-	setmetatile 12, 45, 616, TRUE
-	setmetatile 13, 45, 628, FALSE
-	setmetatile 14, 45, 265, TRUE
-	setmetatile 9, 46, 387, TRUE
-	setmetatile 10, 46, 629, FALSE
-	setmetatile 11, 46, 630, TRUE
-	setmetatile 12, 46, 631, TRUE
-	setmetatile 13, 46, 632, FALSE
-	setmetatile 14, 46, 390, TRUE
+	setmetatile 10, 42, 250, FALSE
+	setmetatile 11, 42, 629, TRUE
+	setmetatile 12, 42, 630, TRUE
+	setmetatile 13, 42, 282, FALSE
+	setmetatile 14, 42, 363, FALSE
+	setmetatile 9, 43, 368, FALSE
+	setmetatile 10, 43, 495, FALSE
+	setmetatile 11, 43, 631, TRUE
+	setmetatile 12, 43, 632, TRUE
+	setmetatile 13, 43, 368, FALSE
+	setmetatile 14, 43, 373, TRUE
+	setmetatile 8, 44, 251, TRUE
+	setmetatile 9, 44, 252, TRUE
+	setmetatile 10, 44, 633, FALSE
+	setmetatile 11, 44, 254, TRUE
+	setmetatile 12, 44, 255, TRUE
+	setmetatile 13, 44, 634, FALSE
+	setmetatile 14, 44, 257, TRUE
+	setmetatile 8, 45, 261, TRUE
+	setmetatile 9, 45, 262, TRUE
+	setmetatile 10, 45, 635, FALSE
+	setmetatile 11, 45, 623, TRUE
+	setmetatile 12, 45, 624, TRUE
+	setmetatile 13, 45, 636, FALSE
+	setmetatile 14, 45, 267, TRUE
+	setmetatile 9, 46, 389, TRUE
+	setmetatile 10, 46, 637, FALSE
+	setmetatile 11, 46, 638, TRUE
+	setmetatile 12, 46, 639, TRUE
+	setmetatile 13, 46, 640, FALSE
+	setmetatile 14, 46, 392, TRUE
 	setmetatile 9, 47, 239, FALSE
-	setmetatile 10, 47, 393, FALSE
-	setmetatile 11, 47, 633, TRUE
-	setmetatile 12, 47, 634, TRUE
-	setmetatile 13, 47, 396, FALSE
-	setmetatile 14, 47, 397, FALSE
+	setmetatile 10, 47, 395, FALSE
+	setmetatile 11, 47, 641, TRUE
+	setmetatile 12, 47, 642, TRUE
+	setmetatile 13, 47, 398, FALSE
+	setmetatile 14, 47, 399, FALSE
 	return
 
 Smeltkroes_Gym_Vol1_0:
-	setmetatile 11, 41, 357, TRUE
-	setmetatile 12, 41, 358, TRUE
-	setmetatile 11, 42, 271, TRUE
-	setmetatile 12, 42, 272, TRUE
-	setmetatile 10, 43, 367, FALSE
-	setmetatile 11, 43, 368, TRUE
-	setmetatile 12, 43, 369, TRUE
-	setmetatile 13, 43, 370, FALSE
-	setmetatile 10, 44, 375, FALSE
-	setmetatile 13, 44, 376, FALSE
-	setmetatile 10, 45, 381, FALSE
-	setmetatile 11, 45, 262, TRUE
-	setmetatile 12, 45, 263, TRUE
-	setmetatile 13, 45, 382, FALSE
-	setmetatile 10, 46, 388, FALSE
-	setmetatile 11, 46, 271, TRUE
-	setmetatile 12, 46, 272, TRUE
-	setmetatile 13, 46, 389, FALSE
-	setmetatile 11, 47, 394, TRUE
-	setmetatile 12, 47, 395, TRUE
+	setmetatile 11, 41, 359, TRUE
+	setmetatile 12, 41, 360, TRUE
+	setmetatile 11, 42, 273, TRUE
+	setmetatile 12, 42, 274, TRUE
+	setmetatile 10, 43, 369, FALSE
+	setmetatile 11, 43, 370, TRUE
+	setmetatile 12, 43, 371, TRUE
+	setmetatile 13, 43, 372, FALSE
+	setmetatile 10, 44, 377, FALSE
+	setmetatile 13, 44, 378, FALSE
+	setmetatile 10, 45, 383, FALSE
+	setmetatile 11, 45, 264, TRUE
+	setmetatile 12, 45, 265, TRUE
+	setmetatile 13, 45, 384, FALSE
+	setmetatile 10, 46, 390, FALSE
+	setmetatile 11, 46, 273, TRUE
+	setmetatile 12, 46, 274, TRUE
+	setmetatile 13, 46, 391, FALSE
+	setmetatile 11, 47, 396, TRUE
+	setmetatile 12, 47, 397, TRUE
 	return
 
 Smeltkroes_Gym_Dicht1_1:
@@ -429,196 +429,196 @@ Smeltkroes_Gym_Dicht1_1:
 	setmetatile 3, 33, 138, TRUE
 	setmetatile 9, 36, 184, FALSE
 	setmetatile 10, 36, 166, FALSE
-	setmetatile 11, 36, 327, FALSE
-	setmetatile 12, 36, 328, FALSE
+	setmetatile 11, 36, 329, FALSE
+	setmetatile 12, 36, 330, FALSE
 	setmetatile 13, 36, 166, FALSE
 	setmetatile 14, 36, 184, FALSE
-	setmetatile 9, 37, 331, TRUE
-	setmetatile 10, 37, 324, TRUE
-	setmetatile 11, 37, 332, TRUE
-	setmetatile 12, 37, 333, TRUE
+	setmetatile 9, 37, 333, TRUE
+	setmetatile 10, 37, 326, TRUE
+	setmetatile 11, 37, 334, TRUE
+	setmetatile 12, 37, 335, TRUE
 	setmetatile 13, 37, 183, FALSE
 	setmetatile 14, 37, 174, FALSE
 	setmetatile 2, 38, 198, TRUE
 	setmetatile 8, 38, 198, TRUE
 	setmetatile 9, 38, 197, TRUE
-	setmetatile 10, 38, 337, TRUE
+	setmetatile 10, 38, 339, TRUE
 	setmetatile 11, 38, 205, TRUE
 	setmetatile 12, 38, 206, TRUE
-	setmetatile 13, 38, 336, TRUE
+	setmetatile 13, 38, 338, TRUE
 	setmetatile 14, 38, 200, TRUE
 	setmetatile 2, 39, 221, TRUE
 	setmetatile 8, 39, 221, TRUE
-	setmetatile 9, 39, 342, TRUE
-	setmetatile 10, 39, 343, TRUE
-	setmetatile 11, 39, 344, TRUE
-	setmetatile 12, 39, 345, TRUE
-	setmetatile 13, 39, 341, TRUE
+	setmetatile 9, 39, 344, TRUE
+	setmetatile 10, 39, 345, TRUE
+	setmetatile 11, 39, 346, TRUE
+	setmetatile 12, 39, 347, TRUE
+	setmetatile 13, 39, 343, TRUE
 	setmetatile 14, 39, 212, TRUE
-	setmetatile 9, 40, 323, TRUE
-	setmetatile 10, 40, 350, TRUE
-	setmetatile 11, 40, 351, TRUE
-	setmetatile 12, 40, 352, TRUE
-	setmetatile 13, 40, 349, FALSE
-	setmetatile 14, 40, 312, FALSE
+	setmetatile 9, 40, 325, TRUE
+	setmetatile 10, 40, 352, TRUE
+	setmetatile 11, 40, 353, TRUE
+	setmetatile 12, 40, 354, TRUE
+	setmetatile 13, 40, 351, FALSE
+	setmetatile 14, 40, 314, FALSE
 	setmetatile 9, 41, 184, FALSE
 	setmetatile 10, 41, 174, FALSE
-	setmetatile 11, 41, 406, TRUE
-	setmetatile 12, 41, 407, TRUE
+	setmetatile 11, 41, 408, TRUE
+	setmetatile 12, 41, 409, TRUE
 	setmetatile 13, 41, 183, FALSE
 	setmetatile 14, 41, 184, FALSE
 	setmetatile 9, 44, 208, TRUE
-	setmetatile 9, 45, 587, TRUE
+	setmetatile 9, 45, 595, TRUE
 	return
 
 Smeltkroes_Gym_Half1_1:
-	setmetatile 3, 32, 485, TRUE
-	setmetatile 3, 33, 309, TRUE
-	setmetatile 9, 36, 491, FALSE
-	setmetatile 10, 36, 248, FALSE
-	setmetatile 11, 36, 530, FALSE
-	setmetatile 12, 36, 531, FALSE
-	setmetatile 13, 36, 280, FALSE
-	setmetatile 14, 36, 512, FALSE
-	setmetatile 9, 37, 532, TRUE
-	setmetatile 10, 37, 533, TRUE
-	setmetatile 11, 37, 534, TRUE
-	setmetatile 12, 37, 535, TRUE
-	setmetatile 13, 37, 366, FALSE
-	setmetatile 14, 37, 490, FALSE
-	setmetatile 2, 38, 519, TRUE
-	setmetatile 8, 38, 519, TRUE
-	setmetatile 9, 38, 450, TRUE
-	setmetatile 10, 38, 536, TRUE
-	setmetatile 11, 38, 252, TRUE
-	setmetatile 12, 38, 253, TRUE
-	setmetatile 13, 38, 626, FALSE
-	setmetatile 14, 38, 251, TRUE
-	setmetatile 2, 39, 259, TRUE
-	setmetatile 8, 39, 259, TRUE
-	setmetatile 9, 39, 537, TRUE
-	setmetatile 10, 39, 538, TRUE
-	setmetatile 11, 39, 539, TRUE
-	setmetatile 12, 39, 540, TRUE
-	setmetatile 13, 39, 628, FALSE
-	setmetatile 14, 39, 261, TRUE
-	setmetatile 9, 40, 541, TRUE
-	setmetatile 10, 40, 542, TRUE
-	setmetatile 11, 40, 543, TRUE
-	setmetatile 12, 40, 544, TRUE
-	setmetatile 13, 40, 632, FALSE
-	setmetatile 14, 40, 545, FALSE
-	setmetatile 9, 41, 512, FALSE
-	setmetatile 10, 41, 490, FALSE
-	setmetatile 11, 41, 546, TRUE
-	setmetatile 12, 41, 547, TRUE
-	setmetatile 13, 41, 366, FALSE
-	setmetatile 14, 41, 491, FALSE
-	setmetatile 9, 44, 520, TRUE
-	setmetatile 9, 45, 211, TRUE
+	setmetatile 3, 32, 489, TRUE
+	setmetatile 3, 33, 490, TRUE
+	setmetatile 9, 36, 496, FALSE
+	setmetatile 10, 36, 250, FALSE
+	setmetatile 11, 36, 539, FALSE
+	setmetatile 12, 36, 540, FALSE
+	setmetatile 13, 36, 282, FALSE
+	setmetatile 14, 36, 517, FALSE
+	setmetatile 9, 37, 541, TRUE
+	setmetatile 10, 37, 542, TRUE
+	setmetatile 11, 37, 543, TRUE
+	setmetatile 12, 37, 544, TRUE
+	setmetatile 13, 37, 368, FALSE
+	setmetatile 14, 37, 495, FALSE
+	setmetatile 2, 38, 526, TRUE
+	setmetatile 8, 38, 526, TRUE
+	setmetatile 9, 38, 452, TRUE
+	setmetatile 10, 38, 545, TRUE
+	setmetatile 11, 38, 254, TRUE
+	setmetatile 12, 38, 255, TRUE
+	setmetatile 13, 38, 634, FALSE
+	setmetatile 14, 38, 253, TRUE
+	setmetatile 2, 39, 529, TRUE
+	setmetatile 8, 39, 529, TRUE
+	setmetatile 9, 39, 546, TRUE
+	setmetatile 10, 39, 547, TRUE
+	setmetatile 11, 39, 548, TRUE
+	setmetatile 12, 39, 549, TRUE
+	setmetatile 13, 39, 636, FALSE
+	setmetatile 14, 39, 263, TRUE
+	setmetatile 9, 40, 550, TRUE
+	setmetatile 10, 40, 551, TRUE
+	setmetatile 11, 40, 552, TRUE
+	setmetatile 12, 40, 553, TRUE
+	setmetatile 13, 40, 640, FALSE
+	setmetatile 14, 40, 554, FALSE
+	setmetatile 9, 41, 517, FALSE
+	setmetatile 10, 41, 495, FALSE
+	setmetatile 11, 41, 555, TRUE
+	setmetatile 12, 41, 556, TRUE
+	setmetatile 13, 41, 368, FALSE
+	setmetatile 14, 41, 496, FALSE
+	setmetatile 9, 44, 527, TRUE
+	setmetatile 9, 45, 531, TRUE
 	return
 
 Smeltkroes_Gym_Vol1_1:
-	setmetatile 13, 37, 370, FALSE
-	setmetatile 13, 38, 376, FALSE
-	setmetatile 13, 39, 382, FALSE
-	setmetatile 13, 40, 389, FALSE
+	setmetatile 13, 37, 372, FALSE
+	setmetatile 13, 38, 378, FALSE
+	setmetatile 13, 39, 384, FALSE
+	setmetatile 13, 40, 391, FALSE
 	return
 
 Smeltkroes_Gym_Laad1_1:
-	setmetatile 3, 32, 485, TRUE
+	setmetatile 3, 32, 489, TRUE
 	setmetatile 15, 32, 124, TRUE
-	setmetatile 3, 33, 309, TRUE
-	setmetatile 15, 33, 529, TRUE
-	setmetatile 9, 36, 491, FALSE
-	setmetatile 10, 36, 248, FALSE
-	setmetatile 11, 36, 530, FALSE
-	setmetatile 12, 36, 531, FALSE
-	setmetatile 13, 36, 280, FALSE
-	setmetatile 14, 36, 512, FALSE
-	setmetatile 9, 37, 532, TRUE
-	setmetatile 10, 37, 533, TRUE
-	setmetatile 11, 37, 534, TRUE
-	setmetatile 12, 37, 535, TRUE
-	setmetatile 13, 37, 370, FALSE
-	setmetatile 14, 37, 490, FALSE
-	setmetatile 2, 38, 519, TRUE
-	setmetatile 8, 38, 519, TRUE
-	setmetatile 9, 38, 450, TRUE
-	setmetatile 10, 38, 536, TRUE
-	setmetatile 11, 38, 252, TRUE
-	setmetatile 12, 38, 253, TRUE
-	setmetatile 13, 38, 376, FALSE
-	setmetatile 14, 38, 251, TRUE
-	setmetatile 2, 39, 259, TRUE
-	setmetatile 8, 39, 259, TRUE
-	setmetatile 9, 39, 537, TRUE
-	setmetatile 10, 39, 538, TRUE
-	setmetatile 11, 39, 539, TRUE
-	setmetatile 12, 39, 540, TRUE
-	setmetatile 13, 39, 382, FALSE
-	setmetatile 14, 39, 261, TRUE
-	setmetatile 9, 40, 541, TRUE
-	setmetatile 10, 40, 542, TRUE
-	setmetatile 11, 40, 543, TRUE
-	setmetatile 12, 40, 544, TRUE
-	setmetatile 13, 40, 389, FALSE
-	setmetatile 14, 40, 545, FALSE
-	setmetatile 9, 41, 512, FALSE
-	setmetatile 10, 41, 490, FALSE
-	setmetatile 11, 41, 546, TRUE
-	setmetatile 12, 41, 547, TRUE
-	setmetatile 13, 41, 366, FALSE
-	setmetatile 14, 41, 491, FALSE
-	setmetatile 9, 42, 513, FALSE
+	setmetatile 3, 33, 490, TRUE
+	setmetatile 15, 33, 538, TRUE
+	setmetatile 9, 36, 496, FALSE
+	setmetatile 10, 36, 250, FALSE
+	setmetatile 11, 36, 539, FALSE
+	setmetatile 12, 36, 540, FALSE
+	setmetatile 13, 36, 282, FALSE
+	setmetatile 14, 36, 517, FALSE
+	setmetatile 9, 37, 541, TRUE
+	setmetatile 10, 37, 542, TRUE
+	setmetatile 11, 37, 543, TRUE
+	setmetatile 12, 37, 544, TRUE
+	setmetatile 13, 37, 372, FALSE
+	setmetatile 14, 37, 495, FALSE
+	setmetatile 2, 38, 526, TRUE
+	setmetatile 8, 38, 526, TRUE
+	setmetatile 9, 38, 452, TRUE
+	setmetatile 10, 38, 545, TRUE
+	setmetatile 11, 38, 254, TRUE
+	setmetatile 12, 38, 255, TRUE
+	setmetatile 13, 38, 378, FALSE
+	setmetatile 14, 38, 253, TRUE
+	setmetatile 2, 39, 529, TRUE
+	setmetatile 8, 39, 529, TRUE
+	setmetatile 9, 39, 546, TRUE
+	setmetatile 10, 39, 547, TRUE
+	setmetatile 11, 39, 548, TRUE
+	setmetatile 12, 39, 549, TRUE
+	setmetatile 13, 39, 384, FALSE
+	setmetatile 14, 39, 263, TRUE
+	setmetatile 9, 40, 550, TRUE
+	setmetatile 10, 40, 551, TRUE
+	setmetatile 11, 40, 552, TRUE
+	setmetatile 12, 40, 553, TRUE
+	setmetatile 13, 40, 391, FALSE
+	setmetatile 14, 40, 554, FALSE
+	setmetatile 9, 41, 517, FALSE
+	setmetatile 10, 41, 495, FALSE
+	setmetatile 11, 41, 555, TRUE
+	setmetatile 12, 41, 556, TRUE
+	setmetatile 13, 41, 368, FALSE
+	setmetatile 14, 41, 496, FALSE
+	setmetatile 9, 42, 518, FALSE
 	setmetatile 10, 42, 166, FALSE
 	setmetatile 11, 42, 194, FALSE
 	setmetatile 12, 42, 195, FALSE
 	setmetatile 13, 42, 166, FALSE
-	setmetatile 14, 42, 548, FALSE
+	setmetatile 14, 42, 557, FALSE
 	setmetatile 9, 43, 183, FALSE
 	setmetatile 10, 43, 174, FALSE
 	setmetatile 11, 43, 181, FALSE
 	setmetatile 12, 43, 182, FALSE
 	setmetatile 13, 43, 183, FALSE
-	setmetatile 14, 43, 283, TRUE
+	setmetatile 14, 43, 285, TRUE
 	setmetatile 8, 44, 198, TRUE
-	setmetatile 9, 44, 520, TRUE
+	setmetatile 9, 44, 527, TRUE
 	setmetatile 10, 44, 204, TRUE
 	setmetatile 11, 44, 205, TRUE
 	setmetatile 12, 44, 206, TRUE
-	setmetatile 13, 44, 336, TRUE
+	setmetatile 13, 44, 338, TRUE
 	setmetatile 14, 44, 198, TRUE
-	setmetatile 8, 45, 522, TRUE
-	setmetatile 9, 45, 211, TRUE
+	setmetatile 8, 45, 530, TRUE
+	setmetatile 9, 45, 531, TRUE
 	setmetatile 10, 45, 217, TRUE
 	setmetatile 11, 45, 215, TRUE
-	setmetatile 12, 45, 523, TRUE
-	setmetatile 13, 45, 341, TRUE
+	setmetatile 12, 45, 532, TRUE
+	setmetatile 13, 45, 343, TRUE
 	setmetatile 14, 45, 216, TRUE
-	setmetatile 9, 46, 313, TRUE
-	setmetatile 10, 46, 349, FALSE
-	setmetatile 11, 46, 549, FALSE
-	setmetatile 12, 46, 550, FALSE
-	setmetatile 13, 46, 349, FALSE
-	setmetatile 14, 46, 313, TRUE
-	setmetatile 9, 47, 513, FALSE
-	setmetatile 10, 47, 551, FALSE
-	setmetatile 11, 47, 552, FALSE
-	setmetatile 12, 47, 553, FALSE
-	setmetatile 13, 47, 554, FALSE
-	setmetatile 14, 47, 555, FALSE
+	setmetatile 9, 46, 315, TRUE
+	setmetatile 10, 46, 351, FALSE
+	setmetatile 11, 46, 558, FALSE
+	setmetatile 12, 46, 559, FALSE
+	setmetatile 13, 46, 351, FALSE
+	setmetatile 14, 46, 315, TRUE
+	setmetatile 9, 47, 518, FALSE
+	setmetatile 10, 47, 560, FALSE
+	setmetatile 11, 47, 561, FALSE
+	setmetatile 12, 47, 562, FALSE
+	setmetatile 13, 47, 563, FALSE
+	setmetatile 14, 47, 564, FALSE
 	return
 
 Smeltkroes_Gym_Dicht1_2:
 	setmetatile 9, 32, 124, TRUE
 	setmetatile 9, 33, 144, TRUE
-	setmetatile 3, 36, 276, FALSE
+	setmetatile 3, 36, 278, FALSE
 	setmetatile 4, 36, 166, FALSE
 	setmetatile 5, 36, 190, TRUE
 	setmetatile 6, 36, 191, TRUE
 	setmetatile 7, 36, 166, FALSE
-	setmetatile 8, 36, 276, FALSE
+	setmetatile 8, 36, 278, FALSE
 	setmetatile 3, 37, 183, FALSE
 	setmetatile 4, 37, 174, FALSE
 	setmetatile 5, 37, 190, TRUE
@@ -626,228 +626,228 @@ Smeltkroes_Gym_Dicht1_2:
 	setmetatile 7, 37, 183, FALSE
 	setmetatile 8, 37, 174, FALSE
 	setmetatile 3, 38, 208, TRUE
-	setmetatile 4, 38, 335, TRUE
+	setmetatile 4, 38, 337, TRUE
 	setmetatile 5, 38, 201, TRUE
 	setmetatile 6, 38, 202, TRUE
-	setmetatile 7, 38, 336, TRUE
+	setmetatile 7, 38, 338, TRUE
 	setmetatile 8, 38, 198, TRUE
-	setmetatile 3, 39, 258, TRUE
-	setmetatile 4, 39, 340, TRUE
+	setmetatile 3, 39, 260, TRUE
+	setmetatile 4, 39, 342, TRUE
 	setmetatile 5, 39, 213, TRUE
 	setmetatile 6, 39, 214, TRUE
-	setmetatile 7, 39, 341, TRUE
+	setmetatile 7, 39, 343, TRUE
 	setmetatile 8, 39, 221, TRUE
-	setmetatile 3, 40, 313, TRUE
-	setmetatile 4, 40, 348, FALSE
+	setmetatile 3, 40, 315, TRUE
+	setmetatile 4, 40, 350, FALSE
 	setmetatile 5, 40, 224, TRUE
 	setmetatile 6, 40, 225, TRUE
-	setmetatile 7, 40, 349, FALSE
-	setmetatile 8, 40, 313, TRUE
-	setmetatile 3, 41, 276, FALSE
-	setmetatile 4, 41, 355, FALSE
+	setmetatile 7, 40, 351, FALSE
+	setmetatile 8, 40, 315, TRUE
+	setmetatile 3, 41, 278, FALSE
+	setmetatile 4, 41, 357, FALSE
 	setmetatile 5, 41, 231, TRUE
 	setmetatile 6, 41, 232, TRUE
-	setmetatile 7, 41, 356, FALSE
-	setmetatile 8, 41, 276, FALSE
+	setmetatile 7, 41, 358, FALSE
+	setmetatile 8, 41, 278, FALSE
 	setmetatile 14, 44, 198, TRUE
 	setmetatile 14, 45, 216, TRUE
 	return
 
 Smeltkroes_Gym_Half1_2:
-	setmetatile 9, 32, 574, TRUE
-	setmetatile 9, 33, 575, TRUE
-	setmetatile 3, 36, 590, FALSE
-	setmetatile 4, 36, 248, FALSE
-	setmetatile 5, 36, 442, TRUE
-	setmetatile 6, 36, 443, TRUE
-	setmetatile 7, 36, 280, FALSE
-	setmetatile 8, 36, 592, FALSE
-	setmetatile 3, 37, 366, FALSE
-	setmetatile 4, 37, 490, FALSE
-	setmetatile 5, 37, 442, TRUE
-	setmetatile 6, 37, 443, TRUE
-	setmetatile 7, 37, 366, FALSE
-	setmetatile 8, 37, 490, FALSE
-	setmetatile 3, 38, 583, TRUE
-	setmetatile 4, 38, 652, FALSE
-	setmetatile 5, 38, 451, TRUE
-	setmetatile 6, 38, 452, TRUE
-	setmetatile 7, 38, 626, FALSE
-	setmetatile 8, 38, 255, TRUE
-	setmetatile 3, 39, 653, TRUE
-	setmetatile 4, 39, 654, TRUE
-	setmetatile 5, 39, 655, TRUE
-	setmetatile 6, 39, 460, TRUE
-	setmetatile 7, 39, 628, FALSE
-	setmetatile 8, 39, 598, TRUE
-	setmetatile 3, 40, 387, TRUE
-	setmetatile 4, 40, 599, TRUE
-	setmetatile 5, 40, 635, FALSE
-	setmetatile 6, 40, 636, FALSE
-	setmetatile 7, 40, 632, FALSE
-	setmetatile 8, 40, 390, TRUE
-	setmetatile 3, 41, 592, FALSE
-	setmetatile 4, 41, 600, FALSE
-	setmetatile 5, 41, 638, FALSE
-	setmetatile 6, 41, 639, FALSE
-	setmetatile 7, 41, 601, FALSE
-	setmetatile 8, 41, 590, FALSE
-	setmetatile 14, 44, 576, TRUE
-	setmetatile 14, 45, 577, TRUE
+	setmetatile 9, 32, 584, TRUE
+	setmetatile 9, 33, 311, TRUE
+	setmetatile 3, 36, 598, FALSE
+	setmetatile 4, 36, 250, FALSE
+	setmetatile 5, 36, 444, TRUE
+	setmetatile 6, 36, 445, TRUE
+	setmetatile 7, 36, 282, FALSE
+	setmetatile 8, 36, 600, FALSE
+	setmetatile 3, 37, 368, FALSE
+	setmetatile 4, 37, 495, FALSE
+	setmetatile 5, 37, 444, TRUE
+	setmetatile 6, 37, 445, TRUE
+	setmetatile 7, 37, 368, FALSE
+	setmetatile 8, 37, 495, FALSE
+	setmetatile 3, 38, 591, TRUE
+	setmetatile 4, 38, 660, FALSE
+	setmetatile 5, 38, 453, TRUE
+	setmetatile 6, 38, 454, TRUE
+	setmetatile 7, 38, 634, FALSE
+	setmetatile 8, 38, 257, TRUE
+	setmetatile 3, 39, 661, TRUE
+	setmetatile 4, 39, 662, TRUE
+	setmetatile 5, 39, 663, TRUE
+	setmetatile 6, 39, 462, TRUE
+	setmetatile 7, 39, 636, FALSE
+	setmetatile 8, 39, 606, TRUE
+	setmetatile 3, 40, 389, TRUE
+	setmetatile 4, 40, 607, TRUE
+	setmetatile 5, 40, 643, FALSE
+	setmetatile 6, 40, 644, FALSE
+	setmetatile 7, 40, 640, FALSE
+	setmetatile 8, 40, 392, TRUE
+	setmetatile 3, 41, 600, FALSE
+	setmetatile 4, 41, 608, FALSE
+	setmetatile 5, 41, 646, FALSE
+	setmetatile 6, 41, 647, FALSE
+	setmetatile 7, 41, 609, FALSE
+	setmetatile 8, 41, 598, FALSE
+	setmetatile 14, 44, 585, TRUE
+	setmetatile 14, 45, 261, TRUE
 	return
 
 Smeltkroes_Gym_Vol1_2:
-	setmetatile 4, 37, 593, FALSE
-	setmetatile 7, 37, 370, FALSE
-	setmetatile 3, 38, 594, TRUE
-	setmetatile 4, 38, 595, FALSE
-	setmetatile 5, 38, 596, TRUE
-	setmetatile 7, 38, 376, FALSE
-	setmetatile 3, 39, 586, TRUE
-	setmetatile 4, 39, 597, TRUE
-	setmetatile 5, 39, 459, TRUE
-	setmetatile 7, 39, 382, FALSE
-	setmetatile 5, 40, 466, FALSE
-	setmetatile 6, 40, 467, FALSE
-	setmetatile 7, 40, 389, FALSE
-	setmetatile 5, 41, 475, FALSE
-	setmetatile 6, 41, 476, FALSE
+	setmetatile 4, 37, 601, FALSE
+	setmetatile 7, 37, 372, FALSE
+	setmetatile 3, 38, 602, TRUE
+	setmetatile 4, 38, 603, FALSE
+	setmetatile 5, 38, 604, TRUE
+	setmetatile 7, 38, 378, FALSE
+	setmetatile 3, 39, 594, TRUE
+	setmetatile 4, 39, 605, TRUE
+	setmetatile 5, 39, 461, TRUE
+	setmetatile 7, 39, 384, FALSE
+	setmetatile 5, 40, 468, FALSE
+	setmetatile 6, 40, 469, FALSE
+	setmetatile 7, 40, 391, FALSE
+	setmetatile 5, 41, 477, FALSE
+	setmetatile 6, 41, 478, FALSE
 	return
 
 Smeltkroes_Gym_Laad1_2:
-	setmetatile 9, 32, 574, TRUE
+	setmetatile 9, 32, 584, TRUE
 	setmetatile 15, 32, 124, TRUE
-	setmetatile 9, 33, 575, TRUE
-	setmetatile 15, 33, 529, TRUE
-	setmetatile 3, 36, 590, FALSE
-	setmetatile 4, 36, 248, FALSE
-	setmetatile 5, 36, 442, TRUE
-	setmetatile 6, 36, 443, TRUE
-	setmetatile 7, 36, 280, FALSE
-	setmetatile 8, 36, 592, FALSE
-	setmetatile 3, 37, 366, FALSE
-	setmetatile 4, 37, 593, FALSE
-	setmetatile 5, 37, 442, TRUE
-	setmetatile 6, 37, 443, TRUE
-	setmetatile 7, 37, 370, FALSE
-	setmetatile 8, 37, 490, FALSE
-	setmetatile 3, 38, 594, TRUE
-	setmetatile 4, 38, 595, FALSE
-	setmetatile 5, 38, 596, TRUE
-	setmetatile 6, 38, 452, TRUE
-	setmetatile 7, 38, 376, FALSE
-	setmetatile 8, 38, 255, TRUE
-	setmetatile 3, 39, 586, TRUE
-	setmetatile 4, 39, 597, TRUE
-	setmetatile 5, 39, 459, TRUE
-	setmetatile 6, 39, 460, TRUE
-	setmetatile 7, 39, 382, FALSE
-	setmetatile 8, 39, 598, TRUE
-	setmetatile 3, 40, 387, TRUE
-	setmetatile 4, 40, 599, TRUE
-	setmetatile 5, 40, 466, FALSE
-	setmetatile 6, 40, 467, FALSE
-	setmetatile 7, 40, 389, FALSE
-	setmetatile 8, 40, 390, TRUE
-	setmetatile 3, 41, 592, FALSE
-	setmetatile 4, 41, 600, FALSE
-	setmetatile 5, 41, 475, FALSE
-	setmetatile 6, 41, 476, FALSE
-	setmetatile 7, 41, 601, FALSE
-	setmetatile 8, 41, 590, FALSE
-	setmetatile 11, 41, 406, TRUE
-	setmetatile 12, 41, 407, TRUE
-	setmetatile 9, 42, 513, FALSE
+	setmetatile 9, 33, 311, TRUE
+	setmetatile 15, 33, 538, TRUE
+	setmetatile 3, 36, 598, FALSE
+	setmetatile 4, 36, 250, FALSE
+	setmetatile 5, 36, 444, TRUE
+	setmetatile 6, 36, 445, TRUE
+	setmetatile 7, 36, 282, FALSE
+	setmetatile 8, 36, 600, FALSE
+	setmetatile 3, 37, 368, FALSE
+	setmetatile 4, 37, 601, FALSE
+	setmetatile 5, 37, 444, TRUE
+	setmetatile 6, 37, 445, TRUE
+	setmetatile 7, 37, 372, FALSE
+	setmetatile 8, 37, 495, FALSE
+	setmetatile 3, 38, 602, TRUE
+	setmetatile 4, 38, 603, FALSE
+	setmetatile 5, 38, 604, TRUE
+	setmetatile 6, 38, 454, TRUE
+	setmetatile 7, 38, 378, FALSE
+	setmetatile 8, 38, 257, TRUE
+	setmetatile 3, 39, 594, TRUE
+	setmetatile 4, 39, 605, TRUE
+	setmetatile 5, 39, 461, TRUE
+	setmetatile 6, 39, 462, TRUE
+	setmetatile 7, 39, 384, FALSE
+	setmetatile 8, 39, 606, TRUE
+	setmetatile 3, 40, 389, TRUE
+	setmetatile 4, 40, 607, TRUE
+	setmetatile 5, 40, 468, FALSE
+	setmetatile 6, 40, 469, FALSE
+	setmetatile 7, 40, 391, FALSE
+	setmetatile 8, 40, 392, TRUE
+	setmetatile 3, 41, 600, FALSE
+	setmetatile 4, 41, 608, FALSE
+	setmetatile 5, 41, 477, FALSE
+	setmetatile 6, 41, 478, FALSE
+	setmetatile 7, 41, 609, FALSE
+	setmetatile 8, 41, 598, FALSE
+	setmetatile 11, 41, 408, TRUE
+	setmetatile 12, 41, 409, TRUE
+	setmetatile 9, 42, 518, FALSE
 	setmetatile 10, 42, 166, FALSE
 	setmetatile 11, 42, 194, FALSE
 	setmetatile 12, 42, 195, FALSE
 	setmetatile 13, 42, 166, FALSE
-	setmetatile 14, 42, 548, FALSE
+	setmetatile 14, 42, 557, FALSE
 	setmetatile 9, 43, 183, FALSE
 	setmetatile 10, 43, 174, FALSE
 	setmetatile 11, 43, 181, FALSE
 	setmetatile 12, 43, 182, FALSE
 	setmetatile 13, 43, 183, FALSE
-	setmetatile 14, 43, 283, TRUE
+	setmetatile 14, 43, 285, TRUE
 	setmetatile 8, 44, 198, TRUE
 	setmetatile 9, 44, 208, TRUE
 	setmetatile 10, 44, 204, TRUE
 	setmetatile 11, 44, 205, TRUE
 	setmetatile 12, 44, 206, TRUE
-	setmetatile 13, 44, 336, TRUE
-	setmetatile 14, 44, 576, TRUE
-	setmetatile 8, 45, 522, TRUE
-	setmetatile 9, 45, 587, TRUE
+	setmetatile 13, 44, 338, TRUE
+	setmetatile 14, 44, 585, TRUE
+	setmetatile 8, 45, 530, TRUE
+	setmetatile 9, 45, 595, TRUE
 	setmetatile 10, 45, 217, TRUE
 	setmetatile 11, 45, 215, TRUE
-	setmetatile 12, 45, 523, TRUE
-	setmetatile 13, 45, 341, TRUE
-	setmetatile 14, 45, 577, TRUE
-	setmetatile 9, 46, 313, TRUE
-	setmetatile 10, 46, 349, FALSE
-	setmetatile 11, 46, 549, FALSE
-	setmetatile 12, 46, 550, FALSE
-	setmetatile 13, 46, 349, FALSE
-	setmetatile 14, 46, 313, TRUE
-	setmetatile 9, 47, 513, FALSE
-	setmetatile 10, 47, 551, FALSE
-	setmetatile 11, 47, 552, FALSE
-	setmetatile 12, 47, 553, FALSE
-	setmetatile 13, 47, 554, FALSE
-	setmetatile 14, 47, 555, FALSE
+	setmetatile 12, 45, 532, TRUE
+	setmetatile 13, 45, 343, TRUE
+	setmetatile 14, 45, 261, TRUE
+	setmetatile 9, 46, 315, TRUE
+	setmetatile 10, 46, 351, FALSE
+	setmetatile 11, 46, 558, FALSE
+	setmetatile 12, 46, 559, FALSE
+	setmetatile 13, 46, 351, FALSE
+	setmetatile 14, 46, 315, TRUE
+	setmetatile 9, 47, 518, FALSE
+	setmetatile 10, 47, 560, FALSE
+	setmetatile 11, 47, 561, FALSE
+	setmetatile 12, 47, 562, FALSE
+	setmetatile 13, 47, 563, FALSE
+	setmetatile 14, 47, 564, FALSE
 	return
 
 Smeltkroes_Gym_Dicht2_0:
 	setmetatile 8, 13, 124, TRUE
-	setmetatile 8, 14, 486, TRUE
+	setmetatile 8, 14, 491, TRUE
 	setmetatile 3, 19, 208, TRUE
 	setmetatile 9, 19, 208, TRUE
-	setmetatile 3, 20, 500, TRUE
-	setmetatile 9, 20, 500, TRUE
-	setmetatile 10, 22, 277, FALSE
-	setmetatile 11, 22, 578, TRUE
-	setmetatile 12, 22, 579, TRUE
-	setmetatile 13, 22, 362, FALSE
-	setmetatile 9, 23, 513, FALSE
-	setmetatile 10, 23, 514, TRUE
-	setmetatile 11, 23, 515, TRUE
-	setmetatile 12, 23, 516, TRUE
-	setmetatile 13, 23, 517, TRUE
-	setmetatile 14, 23, 513, FALSE
+	setmetatile 3, 20, 505, TRUE
+	setmetatile 9, 20, 505, TRUE
+	setmetatile 10, 22, 279, FALSE
+	setmetatile 11, 22, 586, TRUE
+	setmetatile 12, 22, 587, TRUE
+	setmetatile 13, 22, 364, FALSE
+	setmetatile 9, 23, 518, FALSE
+	setmetatile 10, 23, 519, TRUE
+	setmetatile 11, 23, 520, TRUE
+	setmetatile 12, 23, 521, TRUE
+	setmetatile 13, 23, 522, TRUE
+	setmetatile 14, 23, 518, FALSE
 	setmetatile 9, 24, 188, TRUE
 	setmetatile 10, 24, 196, TRUE
-	setmetatile 11, 24, 171, TRUE
-	setmetatile 12, 24, 172, TRUE
-	setmetatile 13, 24, 518, TRUE
+	setmetatile 11, 24, 523, TRUE
+	setmetatile 12, 24, 524, TRUE
+	setmetatile 13, 24, 525, TRUE
 	setmetatile 14, 24, 166, FALSE
 	setmetatile 8, 25, 198, TRUE
 	setmetatile 9, 25, 208, TRUE
 	setmetatile 10, 25, 200, TRUE
 	setmetatile 11, 25, 205, TRUE
 	setmetatile 12, 25, 206, TRUE
-	setmetatile 13, 25, 521, TRUE
+	setmetatile 13, 25, 528, TRUE
 	setmetatile 14, 25, 198, TRUE
 	setmetatile 15, 25, 208, TRUE
-	setmetatile 8, 26, 522, TRUE
-	setmetatile 9, 26, 587, TRUE
+	setmetatile 8, 26, 530, TRUE
+	setmetatile 9, 26, 595, TRUE
 	setmetatile 10, 26, 212, TRUE
 	setmetatile 11, 26, 215, TRUE
-	setmetatile 12, 26, 523, TRUE
-	setmetatile 13, 26, 524, TRUE
+	setmetatile 12, 26, 532, TRUE
+	setmetatile 13, 26, 533, TRUE
 	setmetatile 14, 26, 216, TRUE
-	setmetatile 15, 26, 500, TRUE
+	setmetatile 15, 26, 505, TRUE
 	setmetatile 9, 27, 154, TRUE
 	setmetatile 10, 27, 153, FALSE
-	setmetatile 11, 27, 525, FALSE
-	setmetatile 12, 27, 526, FALSE
+	setmetatile 11, 27, 534, FALSE
+	setmetatile 12, 27, 535, FALSE
 	setmetatile 13, 27, 226, FALSE
 	setmetatile 14, 27, 159, TRUE
-	setmetatile 9, 28, 513, FALSE
+	setmetatile 9, 28, 518, FALSE
 	setmetatile 10, 28, 166, FALSE
-	setmetatile 11, 28, 527, FALSE
-	setmetatile 12, 28, 528, FALSE
+	setmetatile 11, 28, 536, FALSE
+	setmetatile 12, 28, 537, FALSE
 	setmetatile 13, 28, 166, FALSE
-	setmetatile 14, 28, 513, FALSE
+	setmetatile 14, 28, 518, FALSE
 	return
 
 Smeltkroes_Gym_Half2_0:
@@ -869,47 +869,47 @@ Smeltkroes_Gym_Half2_0:
 	setmetatile 14, 23, 244, FALSE
 	setmetatile 9, 24, 245, TRUE
 	setmetatile 10, 24, 246, TRUE
-	setmetatile 11, 24, 109, TRUE
-	setmetatile 12, 24, 110, TRUE
-	setmetatile 13, 24, 247, TRUE
-	setmetatile 14, 24, 248, FALSE
-	setmetatile 8, 25, 249, TRUE
-	setmetatile 9, 25, 250, TRUE
-	setmetatile 10, 25, 251, TRUE
-	setmetatile 11, 25, 252, TRUE
-	setmetatile 12, 25, 253, TRUE
-	setmetatile 13, 25, 254, TRUE
-	setmetatile 14, 25, 255, TRUE
+	setmetatile 11, 24, 247, TRUE
+	setmetatile 12, 24, 248, TRUE
+	setmetatile 13, 24, 249, TRUE
+	setmetatile 14, 24, 250, FALSE
+	setmetatile 8, 25, 251, TRUE
+	setmetatile 9, 25, 252, TRUE
+	setmetatile 10, 25, 253, TRUE
+	setmetatile 11, 25, 254, TRUE
+	setmetatile 12, 25, 255, TRUE
+	setmetatile 13, 25, 256, TRUE
+	setmetatile 14, 25, 257, TRUE
 	setmetatile 15, 25, 199, TRUE
-	setmetatile 8, 26, 259, TRUE
-	setmetatile 9, 26, 260, TRUE
-	setmetatile 10, 26, 261, TRUE
-	setmetatile 11, 26, 615, TRUE
-	setmetatile 12, 26, 616, TRUE
-	setmetatile 13, 26, 264, TRUE
-	setmetatile 14, 26, 265, TRUE
+	setmetatile 8, 26, 261, TRUE
+	setmetatile 9, 26, 262, TRUE
+	setmetatile 10, 26, 263, TRUE
+	setmetatile 11, 26, 623, TRUE
+	setmetatile 12, 26, 624, TRUE
+	setmetatile 13, 26, 266, TRUE
+	setmetatile 14, 26, 267, TRUE
 	setmetatile 15, 26, 211, TRUE
-	setmetatile 9, 27, 269, TRUE
-	setmetatile 10, 27, 270, FALSE
-	setmetatile 11, 27, 617, TRUE
-	setmetatile 12, 27, 618, TRUE
-	setmetatile 13, 27, 273, FALSE
-	setmetatile 14, 27, 274, TRUE
+	setmetatile 9, 27, 271, TRUE
+	setmetatile 10, 27, 272, FALSE
+	setmetatile 11, 27, 625, TRUE
+	setmetatile 12, 27, 626, TRUE
+	setmetatile 13, 27, 275, FALSE
+	setmetatile 14, 27, 276, TRUE
 	setmetatile 9, 28, 244, FALSE
-	setmetatile 10, 28, 248, FALSE
-	setmetatile 11, 28, 619, TRUE
-	setmetatile 12, 28, 620, TRUE
-	setmetatile 13, 28, 280, FALSE
+	setmetatile 10, 28, 250, FALSE
+	setmetatile 11, 28, 627, TRUE
+	setmetatile 12, 28, 628, TRUE
+	setmetatile 13, 28, 282, FALSE
 	setmetatile 14, 28, 239, FALSE
 	return
 
 Smeltkroes_Gym_Vol2_0:
-	setmetatile 11, 26, 262, TRUE
-	setmetatile 12, 26, 263, TRUE
-	setmetatile 11, 27, 271, TRUE
-	setmetatile 12, 27, 272, TRUE
-	setmetatile 11, 28, 278, TRUE
-	setmetatile 12, 28, 279, TRUE
+	setmetatile 11, 26, 264, TRUE
+	setmetatile 12, 26, 265, TRUE
+	setmetatile 11, 27, 273, TRUE
+	setmetatile 12, 27, 274, TRUE
+	setmetatile 11, 28, 280, TRUE
+	setmetatile 12, 28, 281, TRUE
 	return
 
 Smeltkroes_Gym_Dicht2_1:
@@ -935,7 +935,7 @@ Smeltkroes_Gym_Dicht2_1:
 	setmetatile 12, 19, 206, TRUE
 	setmetatile 13, 19, 207, TRUE
 	setmetatile 14, 19, 198, TRUE
-	setmetatile 9, 20, 500, TRUE
+	setmetatile 9, 20, 505, TRUE
 	setmetatile 10, 20, 217, TRUE
 	setmetatile 11, 20, 218, TRUE
 	setmetatile 12, 20, 219, TRUE
@@ -948,169 +948,169 @@ Smeltkroes_Gym_Dicht2_1:
 	setmetatile 13, 21, 228, FALSE
 	setmetatile 14, 21, 159, TRUE
 	setmetatile 9, 22, 184, FALSE
-	setmetatile 10, 22, 277, FALSE
-	setmetatile 11, 22, 578, TRUE
-	setmetatile 12, 22, 579, TRUE
-	setmetatile 13, 22, 362, FALSE
+	setmetatile 10, 22, 279, FALSE
+	setmetatile 11, 22, 586, TRUE
+	setmetatile 12, 22, 587, TRUE
+	setmetatile 13, 22, 364, FALSE
 	setmetatile 14, 22, 184, FALSE
 	setmetatile 2, 25, 198, TRUE
 	setmetatile 9, 25, 208, TRUE
 	setmetatile 2, 26, 221, TRUE
-	setmetatile 9, 26, 587, TRUE
+	setmetatile 9, 26, 595, TRUE
 	return
 
 Smeltkroes_Gym_Half2_1:
-	setmetatile 3, 13, 485, TRUE
-	setmetatile 3, 14, 309, TRUE
-	setmetatile 9, 17, 489, FALSE
-	setmetatile 10, 17, 490, FALSE
-	setmetatile 11, 17, 640, TRUE
-	setmetatile 12, 17, 641, TRUE
-	setmetatile 13, 17, 366, FALSE
-	setmetatile 14, 17, 491, FALSE
-	setmetatile 9, 18, 492, TRUE
-	setmetatile 10, 18, 248, FALSE
-	setmetatile 11, 18, 642, TRUE
-	setmetatile 12, 18, 643, TRUE
-	setmetatile 13, 18, 280, FALSE
-	setmetatile 14, 18, 248, FALSE
-	setmetatile 9, 19, 250, TRUE
-	setmetatile 10, 19, 625, FALSE
-	setmetatile 11, 19, 252, TRUE
-	setmetatile 12, 19, 253, TRUE
-	setmetatile 13, 19, 644, FALSE
-	setmetatile 14, 19, 645, TRUE
-	setmetatile 9, 20, 501, TRUE
-	setmetatile 10, 20, 627, FALSE
-	setmetatile 11, 20, 502, TRUE
-	setmetatile 12, 20, 646, TRUE
-	setmetatile 13, 20, 647, TRUE
-	setmetatile 14, 20, 648, TRUE
-	setmetatile 9, 21, 269, TRUE
-	setmetatile 10, 21, 649, FALSE
+	setmetatile 3, 13, 489, TRUE
+	setmetatile 3, 14, 490, TRUE
+	setmetatile 9, 17, 494, FALSE
+	setmetatile 10, 17, 495, FALSE
+	setmetatile 11, 17, 648, TRUE
+	setmetatile 12, 17, 649, TRUE
+	setmetatile 13, 17, 368, FALSE
+	setmetatile 14, 17, 496, FALSE
+	setmetatile 9, 18, 497, TRUE
+	setmetatile 10, 18, 250, FALSE
+	setmetatile 11, 18, 650, TRUE
+	setmetatile 12, 18, 651, TRUE
+	setmetatile 13, 18, 282, FALSE
+	setmetatile 14, 18, 250, FALSE
+	setmetatile 9, 19, 252, TRUE
+	setmetatile 10, 19, 633, FALSE
+	setmetatile 11, 19, 254, TRUE
+	setmetatile 12, 19, 255, TRUE
+	setmetatile 13, 19, 652, FALSE
+	setmetatile 14, 19, 653, TRUE
+	setmetatile 9, 20, 506, TRUE
+	setmetatile 10, 20, 635, FALSE
+	setmetatile 11, 20, 507, TRUE
+	setmetatile 12, 20, 654, TRUE
+	setmetatile 13, 20, 655, TRUE
+	setmetatile 14, 20, 656, TRUE
+	setmetatile 9, 21, 271, TRUE
+	setmetatile 10, 21, 657, FALSE
 	setmetatile 11, 21, 100, TRUE
 	setmetatile 12, 21, 101, TRUE
-	setmetatile 13, 21, 507, TRUE
-	setmetatile 14, 21, 274, TRUE
-	setmetatile 9, 22, 491, FALSE
-	setmetatile 10, 22, 508, FALSE
-	setmetatile 11, 22, 509, TRUE
-	setmetatile 12, 22, 510, TRUE
-	setmetatile 13, 22, 511, FALSE
-	setmetatile 14, 22, 512, FALSE
-	setmetatile 2, 25, 519, TRUE
-	setmetatile 9, 25, 520, TRUE
-	setmetatile 2, 26, 259, TRUE
-	setmetatile 9, 26, 211, TRUE
+	setmetatile 13, 21, 512, TRUE
+	setmetatile 14, 21, 276, TRUE
+	setmetatile 9, 22, 496, FALSE
+	setmetatile 10, 22, 513, FALSE
+	setmetatile 11, 22, 514, TRUE
+	setmetatile 12, 22, 515, TRUE
+	setmetatile 13, 22, 516, FALSE
+	setmetatile 14, 22, 517, FALSE
+	setmetatile 2, 25, 526, TRUE
+	setmetatile 9, 25, 527, TRUE
+	setmetatile 2, 26, 529, TRUE
+	setmetatile 9, 26, 531, TRUE
 	return
 
 Smeltkroes_Gym_Vol2_1:
-	setmetatile 11, 16, 487, TRUE
-	setmetatile 12, 16, 488, TRUE
-	setmetatile 11, 17, 271, TRUE
-	setmetatile 12, 17, 272, TRUE
-	setmetatile 10, 18, 493, FALSE
-	setmetatile 11, 18, 494, TRUE
-	setmetatile 12, 18, 495, TRUE
-	setmetatile 13, 18, 496, FALSE
-	setmetatile 10, 19, 375, FALSE
-	setmetatile 12, 19, 497, TRUE
-	setmetatile 13, 19, 498, FALSE
-	setmetatile 14, 19, 499, TRUE
-	setmetatile 10, 20, 381, FALSE
-	setmetatile 12, 20, 503, TRUE
-	setmetatile 13, 20, 504, TRUE
-	setmetatile 14, 20, 505, TRUE
-	setmetatile 10, 21, 506, FALSE
+	setmetatile 11, 16, 492, TRUE
+	setmetatile 12, 16, 493, TRUE
+	setmetatile 11, 17, 273, TRUE
+	setmetatile 12, 17, 274, TRUE
+	setmetatile 10, 18, 498, FALSE
+	setmetatile 11, 18, 499, TRUE
+	setmetatile 12, 18, 500, TRUE
+	setmetatile 13, 18, 501, FALSE
+	setmetatile 10, 19, 377, FALSE
+	setmetatile 12, 19, 502, TRUE
+	setmetatile 13, 19, 503, FALSE
+	setmetatile 14, 19, 504, TRUE
+	setmetatile 10, 20, 383, FALSE
+	setmetatile 12, 20, 508, TRUE
+	setmetatile 13, 20, 509, TRUE
+	setmetatile 14, 20, 510, TRUE
+	setmetatile 10, 21, 511, FALSE
 	return
 
 Smeltkroes_Gym_Laad2_1:
-	setmetatile 3, 13, 485, TRUE
+	setmetatile 3, 13, 489, TRUE
 	setmetatile 8, 13, 124, TRUE
-	setmetatile 3, 14, 309, TRUE
-	setmetatile 8, 14, 486, TRUE
-	setmetatile 11, 16, 487, TRUE
-	setmetatile 12, 16, 488, TRUE
-	setmetatile 9, 17, 489, FALSE
-	setmetatile 10, 17, 490, FALSE
-	setmetatile 11, 17, 271, TRUE
-	setmetatile 12, 17, 272, TRUE
-	setmetatile 13, 17, 366, FALSE
-	setmetatile 14, 17, 491, FALSE
-	setmetatile 9, 18, 492, TRUE
-	setmetatile 10, 18, 493, FALSE
-	setmetatile 11, 18, 494, TRUE
-	setmetatile 12, 18, 495, TRUE
-	setmetatile 13, 18, 496, FALSE
-	setmetatile 14, 18, 248, FALSE
+	setmetatile 3, 14, 490, TRUE
+	setmetatile 8, 14, 491, TRUE
+	setmetatile 11, 16, 492, TRUE
+	setmetatile 12, 16, 493, TRUE
+	setmetatile 9, 17, 494, FALSE
+	setmetatile 10, 17, 495, FALSE
+	setmetatile 11, 17, 273, TRUE
+	setmetatile 12, 17, 274, TRUE
+	setmetatile 13, 17, 368, FALSE
+	setmetatile 14, 17, 496, FALSE
+	setmetatile 9, 18, 497, TRUE
+	setmetatile 10, 18, 498, FALSE
+	setmetatile 11, 18, 499, TRUE
+	setmetatile 12, 18, 500, TRUE
+	setmetatile 13, 18, 501, FALSE
+	setmetatile 14, 18, 250, FALSE
 	setmetatile 3, 19, 208, TRUE
-	setmetatile 9, 19, 250, TRUE
-	setmetatile 10, 19, 375, FALSE
-	setmetatile 11, 19, 252, TRUE
-	setmetatile 12, 19, 497, TRUE
-	setmetatile 13, 19, 498, FALSE
-	setmetatile 14, 19, 499, TRUE
-	setmetatile 3, 20, 500, TRUE
-	setmetatile 9, 20, 501, TRUE
-	setmetatile 10, 20, 381, FALSE
-	setmetatile 11, 20, 502, TRUE
-	setmetatile 12, 20, 503, TRUE
-	setmetatile 13, 20, 504, TRUE
-	setmetatile 14, 20, 505, TRUE
-	setmetatile 9, 21, 269, TRUE
-	setmetatile 10, 21, 506, FALSE
+	setmetatile 9, 19, 252, TRUE
+	setmetatile 10, 19, 377, FALSE
+	setmetatile 11, 19, 254, TRUE
+	setmetatile 12, 19, 502, TRUE
+	setmetatile 13, 19, 503, FALSE
+	setmetatile 14, 19, 504, TRUE
+	setmetatile 3, 20, 505, TRUE
+	setmetatile 9, 20, 506, TRUE
+	setmetatile 10, 20, 383, FALSE
+	setmetatile 11, 20, 507, TRUE
+	setmetatile 12, 20, 508, TRUE
+	setmetatile 13, 20, 509, TRUE
+	setmetatile 14, 20, 510, TRUE
+	setmetatile 9, 21, 271, TRUE
+	setmetatile 10, 21, 511, FALSE
 	setmetatile 11, 21, 100, TRUE
 	setmetatile 12, 21, 101, TRUE
-	setmetatile 13, 21, 507, TRUE
-	setmetatile 14, 21, 274, TRUE
-	setmetatile 9, 22, 491, FALSE
-	setmetatile 10, 22, 508, FALSE
-	setmetatile 11, 22, 509, TRUE
-	setmetatile 12, 22, 510, TRUE
-	setmetatile 13, 22, 511, FALSE
-	setmetatile 14, 22, 512, FALSE
-	setmetatile 9, 23, 513, FALSE
-	setmetatile 10, 23, 514, TRUE
-	setmetatile 11, 23, 515, TRUE
-	setmetatile 12, 23, 516, TRUE
-	setmetatile 13, 23, 517, TRUE
-	setmetatile 14, 23, 513, FALSE
+	setmetatile 13, 21, 512, TRUE
+	setmetatile 14, 21, 276, TRUE
+	setmetatile 9, 22, 496, FALSE
+	setmetatile 10, 22, 513, FALSE
+	setmetatile 11, 22, 514, TRUE
+	setmetatile 12, 22, 515, TRUE
+	setmetatile 13, 22, 516, FALSE
+	setmetatile 14, 22, 517, FALSE
+	setmetatile 9, 23, 518, FALSE
+	setmetatile 10, 23, 519, TRUE
+	setmetatile 11, 23, 520, TRUE
+	setmetatile 12, 23, 521, TRUE
+	setmetatile 13, 23, 522, TRUE
+	setmetatile 14, 23, 518, FALSE
 	setmetatile 9, 24, 188, TRUE
 	setmetatile 10, 24, 196, TRUE
-	setmetatile 11, 24, 171, TRUE
-	setmetatile 12, 24, 172, TRUE
-	setmetatile 13, 24, 518, TRUE
+	setmetatile 11, 24, 523, TRUE
+	setmetatile 12, 24, 524, TRUE
+	setmetatile 13, 24, 525, TRUE
 	setmetatile 14, 24, 166, FALSE
-	setmetatile 2, 25, 519, TRUE
+	setmetatile 2, 25, 526, TRUE
 	setmetatile 8, 25, 198, TRUE
-	setmetatile 9, 25, 520, TRUE
+	setmetatile 9, 25, 527, TRUE
 	setmetatile 10, 25, 200, TRUE
 	setmetatile 11, 25, 205, TRUE
 	setmetatile 12, 25, 206, TRUE
-	setmetatile 13, 25, 521, TRUE
+	setmetatile 13, 25, 528, TRUE
 	setmetatile 14, 25, 198, TRUE
 	setmetatile 15, 25, 208, TRUE
-	setmetatile 2, 26, 259, TRUE
-	setmetatile 8, 26, 522, TRUE
-	setmetatile 9, 26, 211, TRUE
+	setmetatile 2, 26, 529, TRUE
+	setmetatile 8, 26, 530, TRUE
+	setmetatile 9, 26, 531, TRUE
 	setmetatile 10, 26, 212, TRUE
 	setmetatile 11, 26, 215, TRUE
-	setmetatile 12, 26, 523, TRUE
-	setmetatile 13, 26, 524, TRUE
+	setmetatile 12, 26, 532, TRUE
+	setmetatile 13, 26, 533, TRUE
 	setmetatile 14, 26, 216, TRUE
-	setmetatile 15, 26, 500, TRUE
+	setmetatile 15, 26, 505, TRUE
 	setmetatile 9, 27, 154, TRUE
 	setmetatile 10, 27, 153, FALSE
-	setmetatile 11, 27, 525, FALSE
-	setmetatile 12, 27, 526, FALSE
+	setmetatile 11, 27, 534, FALSE
+	setmetatile 12, 27, 535, FALSE
 	setmetatile 13, 27, 226, FALSE
 	setmetatile 14, 27, 159, TRUE
-	setmetatile 9, 28, 513, FALSE
+	setmetatile 9, 28, 518, FALSE
 	setmetatile 10, 28, 166, FALSE
-	setmetatile 11, 28, 527, FALSE
-	setmetatile 12, 28, 528, FALSE
+	setmetatile 11, 28, 536, FALSE
+	setmetatile 12, 28, 537, FALSE
 	setmetatile 13, 28, 166, FALSE
-	setmetatile 14, 28, 513, FALSE
+	setmetatile 14, 28, 518, FALSE
 	return
 
 Smeltkroes_Gym_Dicht2_2:
@@ -1137,175 +1137,175 @@ Smeltkroes_Gym_Dicht2_2:
 	setmetatile 7, 25, 207, TRUE
 	setmetatile 8, 25, 198, TRUE
 	setmetatile 14, 25, 198, TRUE
-	setmetatile 3, 26, 258, TRUE
+	setmetatile 3, 26, 260, TRUE
 	setmetatile 4, 26, 217, TRUE
 	setmetatile 5, 26, 213, TRUE
 	setmetatile 6, 26, 214, TRUE
 	setmetatile 7, 26, 220, TRUE
-	setmetatile 8, 26, 522, TRUE
+	setmetatile 8, 26, 530, TRUE
 	setmetatile 14, 26, 216, TRUE
 	setmetatile 3, 27, 154, TRUE
 	setmetatile 4, 27, 227, FALSE
-	setmetatile 5, 27, 268, TRUE
+	setmetatile 5, 27, 270, TRUE
 	setmetatile 6, 27, 225, TRUE
 	setmetatile 7, 27, 228, FALSE
 	setmetatile 8, 27, 159, TRUE
-	setmetatile 3, 28, 276, FALSE
-	setmetatile 4, 28, 277, FALSE
+	setmetatile 3, 28, 278, FALSE
+	setmetatile 4, 28, 279, FALSE
 	setmetatile 5, 28, 190, TRUE
 	setmetatile 6, 28, 191, TRUE
-	setmetatile 7, 28, 277, FALSE
-	setmetatile 8, 28, 276, FALSE
+	setmetatile 7, 28, 279, FALSE
+	setmetatile 8, 28, 278, FALSE
 	return
 
 Smeltkroes_Gym_Half2_2:
-	setmetatile 9, 13, 574, TRUE
-	setmetatile 9, 14, 575, TRUE
-	setmetatile 8, 19, 576, TRUE
-	setmetatile 8, 20, 577, TRUE
-	setmetatile 3, 23, 580, FALSE
-	setmetatile 4, 23, 490, FALSE
-	setmetatile 5, 23, 442, TRUE
-	setmetatile 6, 23, 443, TRUE
-	setmetatile 7, 23, 366, FALSE
-	setmetatile 8, 23, 581, FALSE
-	setmetatile 3, 24, 492, TRUE
-	setmetatile 4, 24, 248, FALSE
-	setmetatile 5, 24, 442, TRUE
-	setmetatile 6, 24, 443, TRUE
-	setmetatile 7, 24, 280, FALSE
-	setmetatile 8, 24, 582, TRUE
-	setmetatile 3, 25, 583, TRUE
-	setmetatile 4, 25, 625, FALSE
-	setmetatile 5, 25, 451, TRUE
-	setmetatile 6, 25, 452, TRUE
-	setmetatile 7, 25, 644, FALSE
-	setmetatile 8, 25, 255, TRUE
-	setmetatile 14, 25, 576, TRUE
-	setmetatile 3, 26, 586, TRUE
-	setmetatile 4, 26, 627, FALSE
-	setmetatile 5, 26, 459, TRUE
-	setmetatile 6, 26, 650, TRUE
-	setmetatile 7, 26, 647, TRUE
-	setmetatile 8, 26, 651, TRUE
-	setmetatile 14, 26, 577, TRUE
-	setmetatile 3, 27, 269, TRUE
-	setmetatile 4, 27, 649, FALSE
-	setmetatile 5, 27, 588, TRUE
-	setmetatile 6, 27, 589, TRUE
-	setmetatile 7, 27, 507, TRUE
-	setmetatile 8, 27, 274, TRUE
-	setmetatile 3, 28, 590, FALSE
-	setmetatile 4, 28, 508, FALSE
-	setmetatile 5, 28, 442, TRUE
-	setmetatile 6, 28, 443, TRUE
-	setmetatile 7, 28, 591, FALSE
-	setmetatile 8, 28, 592, FALSE
+	setmetatile 9, 13, 584, TRUE
+	setmetatile 9, 14, 311, TRUE
+	setmetatile 8, 19, 585, TRUE
+	setmetatile 8, 20, 261, TRUE
+	setmetatile 3, 23, 588, FALSE
+	setmetatile 4, 23, 495, FALSE
+	setmetatile 5, 23, 444, TRUE
+	setmetatile 6, 23, 445, TRUE
+	setmetatile 7, 23, 368, FALSE
+	setmetatile 8, 23, 589, FALSE
+	setmetatile 3, 24, 497, TRUE
+	setmetatile 4, 24, 250, FALSE
+	setmetatile 5, 24, 444, TRUE
+	setmetatile 6, 24, 445, TRUE
+	setmetatile 7, 24, 282, FALSE
+	setmetatile 8, 24, 590, TRUE
+	setmetatile 3, 25, 591, TRUE
+	setmetatile 4, 25, 633, FALSE
+	setmetatile 5, 25, 453, TRUE
+	setmetatile 6, 25, 454, TRUE
+	setmetatile 7, 25, 652, FALSE
+	setmetatile 8, 25, 257, TRUE
+	setmetatile 14, 25, 585, TRUE
+	setmetatile 3, 26, 594, TRUE
+	setmetatile 4, 26, 635, FALSE
+	setmetatile 5, 26, 461, TRUE
+	setmetatile 6, 26, 658, TRUE
+	setmetatile 7, 26, 655, TRUE
+	setmetatile 8, 26, 659, TRUE
+	setmetatile 14, 26, 261, TRUE
+	setmetatile 3, 27, 271, TRUE
+	setmetatile 4, 27, 657, FALSE
+	setmetatile 5, 27, 596, TRUE
+	setmetatile 6, 27, 597, TRUE
+	setmetatile 7, 27, 512, TRUE
+	setmetatile 8, 27, 276, TRUE
+	setmetatile 3, 28, 598, FALSE
+	setmetatile 4, 28, 513, FALSE
+	setmetatile 5, 28, 444, TRUE
+	setmetatile 6, 28, 445, TRUE
+	setmetatile 7, 28, 599, FALSE
+	setmetatile 8, 28, 600, FALSE
 	return
 
 Smeltkroes_Gym_Vol2_2:
-	setmetatile 4, 24, 493, FALSE
-	setmetatile 7, 24, 496, FALSE
-	setmetatile 4, 25, 375, FALSE
-	setmetatile 6, 25, 584, TRUE
-	setmetatile 7, 25, 498, FALSE
-	setmetatile 8, 25, 585, TRUE
-	setmetatile 4, 26, 381, FALSE
-	setmetatile 6, 26, 460, TRUE
-	setmetatile 7, 26, 504, TRUE
-	setmetatile 8, 26, 564, TRUE
-	setmetatile 4, 27, 506, FALSE
+	setmetatile 4, 24, 498, FALSE
+	setmetatile 7, 24, 501, FALSE
+	setmetatile 4, 25, 377, FALSE
+	setmetatile 6, 25, 592, TRUE
+	setmetatile 7, 25, 503, FALSE
+	setmetatile 8, 25, 593, TRUE
+	setmetatile 4, 26, 383, FALSE
+	setmetatile 6, 26, 462, TRUE
+	setmetatile 7, 26, 509, TRUE
+	setmetatile 8, 26, 574, TRUE
+	setmetatile 4, 27, 511, FALSE
 	return
 
 Smeltkroes_Gym_Laad2_2:
 	setmetatile 8, 13, 124, TRUE
-	setmetatile 9, 13, 574, TRUE
-	setmetatile 8, 14, 486, TRUE
-	setmetatile 9, 14, 575, TRUE
+	setmetatile 9, 13, 584, TRUE
+	setmetatile 8, 14, 491, TRUE
+	setmetatile 9, 14, 311, TRUE
 	setmetatile 3, 19, 208, TRUE
-	setmetatile 8, 19, 576, TRUE
+	setmetatile 8, 19, 585, TRUE
 	setmetatile 9, 19, 208, TRUE
-	setmetatile 3, 20, 500, TRUE
-	setmetatile 8, 20, 577, TRUE
-	setmetatile 9, 20, 500, TRUE
-	setmetatile 10, 22, 277, FALSE
-	setmetatile 11, 22, 578, TRUE
-	setmetatile 12, 22, 579, TRUE
-	setmetatile 13, 22, 362, FALSE
-	setmetatile 3, 23, 580, FALSE
-	setmetatile 4, 23, 490, FALSE
-	setmetatile 5, 23, 442, TRUE
-	setmetatile 6, 23, 443, TRUE
-	setmetatile 7, 23, 366, FALSE
-	setmetatile 8, 23, 581, FALSE
-	setmetatile 9, 23, 513, FALSE
-	setmetatile 10, 23, 514, TRUE
-	setmetatile 11, 23, 515, TRUE
-	setmetatile 12, 23, 516, TRUE
-	setmetatile 13, 23, 517, TRUE
-	setmetatile 14, 23, 513, FALSE
-	setmetatile 3, 24, 492, TRUE
-	setmetatile 4, 24, 493, FALSE
-	setmetatile 5, 24, 442, TRUE
-	setmetatile 6, 24, 443, TRUE
-	setmetatile 7, 24, 496, FALSE
-	setmetatile 8, 24, 582, TRUE
+	setmetatile 3, 20, 505, TRUE
+	setmetatile 8, 20, 261, TRUE
+	setmetatile 9, 20, 505, TRUE
+	setmetatile 10, 22, 279, FALSE
+	setmetatile 11, 22, 586, TRUE
+	setmetatile 12, 22, 587, TRUE
+	setmetatile 13, 22, 364, FALSE
+	setmetatile 3, 23, 588, FALSE
+	setmetatile 4, 23, 495, FALSE
+	setmetatile 5, 23, 444, TRUE
+	setmetatile 6, 23, 445, TRUE
+	setmetatile 7, 23, 368, FALSE
+	setmetatile 8, 23, 589, FALSE
+	setmetatile 9, 23, 518, FALSE
+	setmetatile 10, 23, 519, TRUE
+	setmetatile 11, 23, 520, TRUE
+	setmetatile 12, 23, 521, TRUE
+	setmetatile 13, 23, 522, TRUE
+	setmetatile 14, 23, 518, FALSE
+	setmetatile 3, 24, 497, TRUE
+	setmetatile 4, 24, 498, FALSE
+	setmetatile 5, 24, 444, TRUE
+	setmetatile 6, 24, 445, TRUE
+	setmetatile 7, 24, 501, FALSE
+	setmetatile 8, 24, 590, TRUE
 	setmetatile 9, 24, 188, TRUE
 	setmetatile 10, 24, 196, TRUE
-	setmetatile 11, 24, 171, TRUE
-	setmetatile 12, 24, 172, TRUE
-	setmetatile 13, 24, 518, TRUE
+	setmetatile 11, 24, 523, TRUE
+	setmetatile 12, 24, 524, TRUE
+	setmetatile 13, 24, 525, TRUE
 	setmetatile 14, 24, 166, FALSE
-	setmetatile 3, 25, 583, TRUE
-	setmetatile 4, 25, 375, FALSE
-	setmetatile 5, 25, 451, TRUE
-	setmetatile 6, 25, 584, TRUE
-	setmetatile 7, 25, 498, FALSE
-	setmetatile 8, 25, 585, TRUE
+	setmetatile 3, 25, 591, TRUE
+	setmetatile 4, 25, 377, FALSE
+	setmetatile 5, 25, 453, TRUE
+	setmetatile 6, 25, 592, TRUE
+	setmetatile 7, 25, 503, FALSE
+	setmetatile 8, 25, 593, TRUE
 	setmetatile 9, 25, 208, TRUE
 	setmetatile 10, 25, 200, TRUE
 	setmetatile 11, 25, 205, TRUE
 	setmetatile 12, 25, 206, TRUE
-	setmetatile 13, 25, 521, TRUE
-	setmetatile 14, 25, 576, TRUE
+	setmetatile 13, 25, 528, TRUE
+	setmetatile 14, 25, 585, TRUE
 	setmetatile 15, 25, 208, TRUE
-	setmetatile 3, 26, 586, TRUE
-	setmetatile 4, 26, 381, FALSE
-	setmetatile 5, 26, 459, TRUE
-	setmetatile 6, 26, 460, TRUE
-	setmetatile 7, 26, 504, TRUE
-	setmetatile 8, 26, 564, TRUE
-	setmetatile 9, 26, 587, TRUE
+	setmetatile 3, 26, 594, TRUE
+	setmetatile 4, 26, 383, FALSE
+	setmetatile 5, 26, 461, TRUE
+	setmetatile 6, 26, 462, TRUE
+	setmetatile 7, 26, 509, TRUE
+	setmetatile 8, 26, 574, TRUE
+	setmetatile 9, 26, 595, TRUE
 	setmetatile 10, 26, 212, TRUE
 	setmetatile 11, 26, 215, TRUE
-	setmetatile 12, 26, 523, TRUE
-	setmetatile 13, 26, 524, TRUE
-	setmetatile 14, 26, 577, TRUE
-	setmetatile 15, 26, 500, TRUE
-	setmetatile 3, 27, 269, TRUE
-	setmetatile 4, 27, 506, FALSE
-	setmetatile 5, 27, 588, TRUE
-	setmetatile 6, 27, 589, TRUE
-	setmetatile 7, 27, 507, TRUE
-	setmetatile 8, 27, 274, TRUE
+	setmetatile 12, 26, 532, TRUE
+	setmetatile 13, 26, 533, TRUE
+	setmetatile 14, 26, 261, TRUE
+	setmetatile 15, 26, 505, TRUE
+	setmetatile 3, 27, 271, TRUE
+	setmetatile 4, 27, 511, FALSE
+	setmetatile 5, 27, 596, TRUE
+	setmetatile 6, 27, 597, TRUE
+	setmetatile 7, 27, 512, TRUE
+	setmetatile 8, 27, 276, TRUE
 	setmetatile 9, 27, 154, TRUE
 	setmetatile 10, 27, 153, FALSE
-	setmetatile 11, 27, 525, FALSE
-	setmetatile 12, 27, 526, FALSE
+	setmetatile 11, 27, 534, FALSE
+	setmetatile 12, 27, 535, FALSE
 	setmetatile 13, 27, 226, FALSE
 	setmetatile 14, 27, 159, TRUE
-	setmetatile 3, 28, 590, FALSE
-	setmetatile 4, 28, 508, FALSE
-	setmetatile 5, 28, 442, TRUE
-	setmetatile 6, 28, 443, TRUE
-	setmetatile 7, 28, 591, FALSE
-	setmetatile 8, 28, 592, FALSE
-	setmetatile 9, 28, 513, FALSE
+	setmetatile 3, 28, 598, FALSE
+	setmetatile 4, 28, 513, FALSE
+	setmetatile 5, 28, 444, TRUE
+	setmetatile 6, 28, 445, TRUE
+	setmetatile 7, 28, 599, FALSE
+	setmetatile 8, 28, 600, FALSE
+	setmetatile 9, 28, 518, FALSE
 	setmetatile 10, 28, 166, FALSE
-	setmetatile 11, 28, 527, FALSE
-	setmetatile 12, 28, 528, FALSE
+	setmetatile 11, 28, 536, FALSE
+	setmetatile 12, 28, 537, FALSE
 	setmetatile 13, 28, 166, FALSE
-	setmetatile 14, 28, 513, FALSE
+	setmetatile 14, 28, 518, FALSE
 	return
 
 Smeltkroes_Gym_Dicht2_3:
@@ -1332,7 +1332,7 @@ Smeltkroes_Gym_Dicht2_3:
 	setmetatile 8, 19, 198, TRUE
 	setmetatile 15, 19, 208, TRUE
 	setmetatile 2, 20, 210, TRUE
-	setmetatile 3, 20, 500, TRUE
+	setmetatile 3, 20, 505, TRUE
 	setmetatile 4, 20, 212, TRUE
 	setmetatile 5, 20, 213, TRUE
 	setmetatile 6, 20, 214, TRUE
@@ -1354,148 +1354,148 @@ Smeltkroes_Gym_Dicht2_3:
 	return
 
 Smeltkroes_Gym_Half2_3:
-	setmetatile 15, 13, 602, TRUE
-	setmetatile 15, 14, 309, TRUE
-	setmetatile 3, 17, 603, FALSE
-	setmetatile 4, 17, 604, FALSE
-	setmetatile 5, 17, 605, FALSE
-	setmetatile 6, 17, 605, FALSE
-	setmetatile 7, 17, 606, FALSE
-	setmetatile 8, 17, 607, FALSE
+	setmetatile 15, 13, 610, TRUE
+	setmetatile 15, 14, 311, TRUE
+	setmetatile 3, 17, 611, FALSE
+	setmetatile 4, 17, 612, FALSE
+	setmetatile 5, 17, 613, FALSE
+	setmetatile 6, 17, 613, FALSE
+	setmetatile 7, 17, 614, FALSE
+	setmetatile 8, 17, 615, FALSE
 	setmetatile 3, 18, 245, TRUE
-	setmetatile 4, 18, 608, TRUE
-	setmetatile 5, 18, 442, TRUE
-	setmetatile 6, 18, 443, TRUE
+	setmetatile 4, 18, 616, TRUE
+	setmetatile 5, 18, 444, TRUE
+	setmetatile 6, 18, 445, TRUE
 	setmetatile 7, 18, 245, TRUE
-	setmetatile 8, 18, 609, TRUE
-	setmetatile 2, 19, 610, TRUE
-	setmetatile 3, 19, 250, TRUE
-	setmetatile 4, 19, 251, TRUE
-	setmetatile 5, 19, 451, TRUE
-	setmetatile 6, 19, 452, TRUE
-	setmetatile 7, 19, 611, TRUE
-	setmetatile 8, 19, 255, TRUE
-	setmetatile 15, 19, 612, TRUE
-	setmetatile 2, 20, 259, TRUE
-	setmetatile 3, 20, 501, TRUE
-	setmetatile 4, 20, 261, TRUE
-	setmetatile 5, 20, 459, TRUE
-	setmetatile 6, 20, 460, TRUE
-	setmetatile 7, 20, 613, TRUE
-	setmetatile 8, 20, 265, TRUE
+	setmetatile 8, 18, 617, TRUE
+	setmetatile 2, 19, 618, TRUE
+	setmetatile 3, 19, 252, TRUE
+	setmetatile 4, 19, 253, TRUE
+	setmetatile 5, 19, 453, TRUE
+	setmetatile 6, 19, 454, TRUE
+	setmetatile 7, 19, 619, TRUE
+	setmetatile 8, 19, 257, TRUE
+	setmetatile 15, 19, 620, TRUE
+	setmetatile 2, 20, 261, TRUE
+	setmetatile 3, 20, 506, TRUE
+	setmetatile 4, 20, 263, TRUE
+	setmetatile 5, 20, 461, TRUE
+	setmetatile 6, 20, 462, TRUE
+	setmetatile 7, 20, 621, TRUE
+	setmetatile 8, 20, 267, TRUE
 	setmetatile 15, 20, 211, TRUE
-	setmetatile 3, 21, 269, TRUE
-	setmetatile 4, 21, 270, FALSE
-	setmetatile 5, 21, 635, FALSE
-	setmetatile 6, 21, 636, FALSE
-	setmetatile 7, 21, 273, FALSE
-	setmetatile 8, 21, 274, TRUE
-	setmetatile 3, 22, 614, FALSE
-	setmetatile 4, 22, 248, FALSE
-	setmetatile 5, 22, 638, FALSE
-	setmetatile 6, 22, 639, FALSE
-	setmetatile 7, 22, 280, FALSE
-	setmetatile 8, 22, 603, FALSE
+	setmetatile 3, 21, 271, TRUE
+	setmetatile 4, 21, 272, FALSE
+	setmetatile 5, 21, 643, FALSE
+	setmetatile 6, 21, 644, FALSE
+	setmetatile 7, 21, 275, FALSE
+	setmetatile 8, 21, 276, TRUE
+	setmetatile 3, 22, 622, FALSE
+	setmetatile 4, 22, 250, FALSE
+	setmetatile 5, 22, 646, FALSE
+	setmetatile 6, 22, 647, FALSE
+	setmetatile 7, 22, 282, FALSE
+	setmetatile 8, 22, 611, FALSE
 	return
 
 Smeltkroes_Gym_Vol2_3:
-	setmetatile 5, 21, 466, FALSE
-	setmetatile 6, 21, 467, FALSE
-	setmetatile 5, 22, 475, FALSE
-	setmetatile 6, 22, 476, FALSE
+	setmetatile 5, 21, 468, FALSE
+	setmetatile 6, 21, 469, FALSE
+	setmetatile 5, 22, 477, FALSE
+	setmetatile 6, 22, 478, FALSE
 	return
 
 Smeltkroes_Gym_Laad2_3:
 	setmetatile 8, 13, 124, TRUE
-	setmetatile 15, 13, 602, TRUE
-	setmetatile 8, 14, 486, TRUE
-	setmetatile 15, 14, 309, TRUE
-	setmetatile 3, 17, 603, FALSE
-	setmetatile 4, 17, 604, FALSE
-	setmetatile 5, 17, 605, FALSE
-	setmetatile 6, 17, 605, FALSE
-	setmetatile 7, 17, 606, FALSE
-	setmetatile 8, 17, 607, FALSE
+	setmetatile 15, 13, 610, TRUE
+	setmetatile 8, 14, 491, TRUE
+	setmetatile 15, 14, 311, TRUE
+	setmetatile 3, 17, 611, FALSE
+	setmetatile 4, 17, 612, FALSE
+	setmetatile 5, 17, 613, FALSE
+	setmetatile 6, 17, 613, FALSE
+	setmetatile 7, 17, 614, FALSE
+	setmetatile 8, 17, 615, FALSE
 	setmetatile 3, 18, 245, TRUE
-	setmetatile 4, 18, 608, TRUE
-	setmetatile 5, 18, 442, TRUE
-	setmetatile 6, 18, 443, TRUE
+	setmetatile 4, 18, 616, TRUE
+	setmetatile 5, 18, 444, TRUE
+	setmetatile 6, 18, 445, TRUE
 	setmetatile 7, 18, 245, TRUE
-	setmetatile 8, 18, 609, TRUE
-	setmetatile 2, 19, 610, TRUE
-	setmetatile 3, 19, 250, TRUE
-	setmetatile 4, 19, 251, TRUE
-	setmetatile 5, 19, 451, TRUE
-	setmetatile 6, 19, 452, TRUE
-	setmetatile 7, 19, 611, TRUE
-	setmetatile 8, 19, 255, TRUE
+	setmetatile 8, 18, 617, TRUE
+	setmetatile 2, 19, 618, TRUE
+	setmetatile 3, 19, 252, TRUE
+	setmetatile 4, 19, 253, TRUE
+	setmetatile 5, 19, 453, TRUE
+	setmetatile 6, 19, 454, TRUE
+	setmetatile 7, 19, 619, TRUE
+	setmetatile 8, 19, 257, TRUE
 	setmetatile 9, 19, 208, TRUE
-	setmetatile 15, 19, 612, TRUE
-	setmetatile 2, 20, 259, TRUE
-	setmetatile 3, 20, 501, TRUE
-	setmetatile 4, 20, 261, TRUE
-	setmetatile 5, 20, 459, TRUE
-	setmetatile 6, 20, 460, TRUE
-	setmetatile 7, 20, 613, TRUE
-	setmetatile 8, 20, 265, TRUE
-	setmetatile 9, 20, 500, TRUE
+	setmetatile 15, 19, 620, TRUE
+	setmetatile 2, 20, 261, TRUE
+	setmetatile 3, 20, 506, TRUE
+	setmetatile 4, 20, 263, TRUE
+	setmetatile 5, 20, 461, TRUE
+	setmetatile 6, 20, 462, TRUE
+	setmetatile 7, 20, 621, TRUE
+	setmetatile 8, 20, 267, TRUE
+	setmetatile 9, 20, 505, TRUE
 	setmetatile 15, 20, 211, TRUE
-	setmetatile 3, 21, 269, TRUE
-	setmetatile 4, 21, 270, FALSE
-	setmetatile 5, 21, 466, FALSE
-	setmetatile 6, 21, 467, FALSE
-	setmetatile 7, 21, 273, FALSE
-	setmetatile 8, 21, 274, TRUE
-	setmetatile 3, 22, 614, FALSE
-	setmetatile 4, 22, 248, FALSE
-	setmetatile 5, 22, 475, FALSE
-	setmetatile 6, 22, 476, FALSE
-	setmetatile 7, 22, 280, FALSE
-	setmetatile 8, 22, 603, FALSE
-	setmetatile 10, 22, 277, FALSE
-	setmetatile 11, 22, 578, TRUE
-	setmetatile 12, 22, 579, TRUE
-	setmetatile 13, 22, 362, FALSE
-	setmetatile 9, 23, 513, FALSE
-	setmetatile 10, 23, 514, TRUE
-	setmetatile 11, 23, 515, TRUE
-	setmetatile 12, 23, 516, TRUE
-	setmetatile 13, 23, 517, TRUE
-	setmetatile 14, 23, 513, FALSE
+	setmetatile 3, 21, 271, TRUE
+	setmetatile 4, 21, 272, FALSE
+	setmetatile 5, 21, 468, FALSE
+	setmetatile 6, 21, 469, FALSE
+	setmetatile 7, 21, 275, FALSE
+	setmetatile 8, 21, 276, TRUE
+	setmetatile 3, 22, 622, FALSE
+	setmetatile 4, 22, 250, FALSE
+	setmetatile 5, 22, 477, FALSE
+	setmetatile 6, 22, 478, FALSE
+	setmetatile 7, 22, 282, FALSE
+	setmetatile 8, 22, 611, FALSE
+	setmetatile 10, 22, 279, FALSE
+	setmetatile 11, 22, 586, TRUE
+	setmetatile 12, 22, 587, TRUE
+	setmetatile 13, 22, 364, FALSE
+	setmetatile 9, 23, 518, FALSE
+	setmetatile 10, 23, 519, TRUE
+	setmetatile 11, 23, 520, TRUE
+	setmetatile 12, 23, 521, TRUE
+	setmetatile 13, 23, 522, TRUE
+	setmetatile 14, 23, 518, FALSE
 	setmetatile 9, 24, 188, TRUE
 	setmetatile 10, 24, 196, TRUE
-	setmetatile 11, 24, 171, TRUE
-	setmetatile 12, 24, 172, TRUE
-	setmetatile 13, 24, 518, TRUE
+	setmetatile 11, 24, 523, TRUE
+	setmetatile 12, 24, 524, TRUE
+	setmetatile 13, 24, 525, TRUE
 	setmetatile 14, 24, 166, FALSE
 	setmetatile 8, 25, 198, TRUE
 	setmetatile 9, 25, 208, TRUE
 	setmetatile 10, 25, 200, TRUE
 	setmetatile 11, 25, 205, TRUE
 	setmetatile 12, 25, 206, TRUE
-	setmetatile 13, 25, 521, TRUE
+	setmetatile 13, 25, 528, TRUE
 	setmetatile 14, 25, 198, TRUE
 	setmetatile 15, 25, 208, TRUE
-	setmetatile 8, 26, 522, TRUE
-	setmetatile 9, 26, 587, TRUE
+	setmetatile 8, 26, 530, TRUE
+	setmetatile 9, 26, 595, TRUE
 	setmetatile 10, 26, 212, TRUE
 	setmetatile 11, 26, 215, TRUE
-	setmetatile 12, 26, 523, TRUE
-	setmetatile 13, 26, 524, TRUE
+	setmetatile 12, 26, 532, TRUE
+	setmetatile 13, 26, 533, TRUE
 	setmetatile 14, 26, 216, TRUE
-	setmetatile 15, 26, 500, TRUE
+	setmetatile 15, 26, 505, TRUE
 	setmetatile 9, 27, 154, TRUE
 	setmetatile 10, 27, 153, FALSE
-	setmetatile 11, 27, 525, FALSE
-	setmetatile 12, 27, 526, FALSE
+	setmetatile 11, 27, 534, FALSE
+	setmetatile 12, 27, 535, FALSE
 	setmetatile 13, 27, 226, FALSE
 	setmetatile 14, 27, 159, TRUE
-	setmetatile 9, 28, 513, FALSE
+	setmetatile 9, 28, 518, FALSE
 	setmetatile 10, 28, 166, FALSE
-	setmetatile 11, 28, 527, FALSE
-	setmetatile 12, 28, 528, FALSE
+	setmetatile 11, 28, 536, FALSE
+	setmetatile 12, 28, 537, FALSE
 	setmetatile 13, 28, 166, FALSE
-	setmetatile 14, 28, 513, FALSE
+	setmetatile 14, 28, 518, FALSE
 	return
 
 Smeltkroes_Gym_Sluit0:

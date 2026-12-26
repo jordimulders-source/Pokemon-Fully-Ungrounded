@@ -68,6 +68,7 @@ for k,q in REGIO.items():
         gfx,cls,pic,mu,sx=KL[kl]; I['trainers'].append((gfx,*pl[i%len(pl)],cls,nm,sx,mu,[(a.split()[0],int(a.split()[1])) for a in team.split(',')],*t)); PIC[nm]=pic; i+=1
     for gfx,t,*xy in q.get('n',()): I['npc'].append((gfx,*(xy or pl[i%len(pl)]),t)); i+=1
     if 'geef' in q: gfx,x,y,f,*g=q['geef']; I['npc'].append((gfx,x,y,'',dict(script=f'{naam}_EventScript_Geef'))); I['geef']=(f,*g)
+    if 'wild' in q: I['wild']=q['wild']
     if 'dive' in q:                                           # duiken en bovenkomen: per strook een vaste plek op de andere kaart
         s=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_DIVE_WARP, {naam}_OnDive\n\t.byte 0\n\n{naam}_OnDive:\n\tgetplayerxy VAR_TEMP_0, VAR_TEMP_1\n'; e=''
         for i,(g,doel,x,y) in enumerate(q['dive']): s+=f'\tgoto_if_lt VAR_TEMP_0, {g}, {naam}_OnDive{i}\n' if i<len(q['dive'])-1 else f'\tgoto {naam}_OnDive{i}\n'; e+=f'\n{naam}_OnDive{i}:\n\tsetdivewarp MAP_{doel.upper()}, {x}, {y}\n\tend\n'
@@ -82,6 +83,7 @@ DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
     t=rd(p); a='// SIELO-TESTKAARTEN BEGIN'; t=t[:t.index(a)]+t[t.index('// SIELO-TESTKAARTEN EIND'):]; u={int(z) for z in re.findall(rx,t)}; return [n for n in range(laag,hoog) if n not in u]
 # ---- tegelsets
+LEV={g:json.load(open(f'{w}/{g}/levend.json')) for g in GROEPEN if os.path.exists(f'{w}/{g}/levend.json')}      # stromend water en lichtjes: paletwissels
 D=Q; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
 for g in GROEPEN:
     d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
@@ -106,9 +108,60 @@ static const u16 sAttributes_{N}[] = INCBIN_U16("{o}metatile_attributes{s}.bin")
     .palettes = (const u16 (*)[16])sPalettes_Sielo_{g},
     .metatiles = sMetatiles_{N},
     .metatileAttributes = sAttributes_{N},
-    .callback = {'InitTilesetAnim_Disco' if g=='discogrot' and s else 'NULL'},
+    .callback = {'InitTilesetAnim_Disco' if g=='discogrot' and s else 'InitTilesetAnim_Levend_'+g if g in LEV and s else 'NULL'},
 }};
 '''
+def levend_c():
+    """code voor stromend water en lichtjes: elke stap krijgen een paar paletplekken een andere kleur; er bewegen geen tegels"""
+    if not LEV: return ''
+    rgb=lambda c:c[0]>>3|c[1]>>3<<5|c[2]>>3<<10
+    s="""
+#define LEVEND_STAPPEN 16
+#define LEVEND_FRAMES 7
+
+struct LevendeKleur
+{
+    u8 palet;
+    u8 plek;
+    u16 kleuren[LEVEND_STAPPEN];
+};
+
+// Sielo: stromend water, glinstering en vuurvliegjes zijn paletwissels
+static void UpdateLevendeKleuren(const struct LevendeKleur *lijst, u32 aantal, u16 timer)
+{
+    u32 i, stap = timer / LEVEND_FRAMES, paletten = 0;
+
+    if (timer % LEVEND_FRAMES != 0)
+        return;
+    for (i = 0; i < aantal; i++)
+    {
+        gPlttBufferUnfaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        paletten |= 1 << lijst[i].palet;
+    }
+    if (!gPaletteFade.active && FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+    {
+        for (i = 0; i < aantal; i++)
+            gPlttBufferFaded[BG_PLTT_ID(lijst[i].palet) + lijst[i].plek] = lijst[i].kleuren[stap];
+        UpdatePalettesWithTime(paletten);
+    }
+}
+"""
+    for g,L_ in LEV.items():
+        s+=f"\nstatic const struct LevendeKleur sLevend_{g}[] =\n{{\n"+''.join('    {%d, %d, {%s}},\n'%(p,i,', '.join('0x%04X'%rgb(c) for c in cs)) for p,i,cs in L_)+f"""}};
+
+static void TilesetAnim_Levend_{g}(u16 timer)
+{{
+    UpdateLevendeKleuren(sLevend_{g}, ARRAY_COUNT(sLevend_{g}), timer);
+}}
+
+void InitTilesetAnim_Levend_{g}(void)
+{{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = LEVEND_STAPPEN * LEVEND_FRAMES;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Levend_{g};
+}}
+"""
+    return s
 a=json.load(open(R+'docs/concept/kaarten/disco/data/discogrot/palanim.json')); n=len(a['paletten']); shutil.copy(R+'docs/concept/kaarten/disco/data/discogrot/palanim.bin',R+'data/tilesets/sielo/discogrot/palanim.bin')
 blok('src/tileset_anims.c',f"""static const u16 sDiscoPals[] = INCBIN_U16("data/tilesets/sielo/discogrot/palanim.bin");
 static const u8 sDiscoPalNums[{n}] = {{ {', '.join(map(str,a['paletten']))} }};
@@ -134,7 +187,7 @@ void InitTilesetAnim_Disco(void)
     sSecondaryTilesetAnimCounterMax = {a['stappen']*a['frames']};
     sSecondaryTilesetAnimCallback = TilesetAnim_Disco;
 }}
-"""); blok('include/tileset_anims.h','void InitTilesetAnim_Disco(void);\n','#endif')
+"""+levend_c()); blok('include/tileset_anims.h','void InitTilesetAnim_Disco(void);\n'+''.join(f'void InitTilesetAnim_Levend_{g}(void);\n' for g in LEV),'#endif')
 wr('src/data/tilesets/sielo.h',C); blok('src/tilesets.c','#include "data/tilesets/sielo.h"'); blok('include/tilesets.h',H,'#endif')
 # ---- layouts
 L=json.loads(rd('data/layouts/layouts.json')); lay={l['id']:l for l in L['layouts'] if 'id' in l}
@@ -149,7 +202,7 @@ wr('data/layouts/layouts.json',json.dumps(L,indent=2,ensure_ascii=False)+'\n')
 def cellen(l):
     m=np.fromfile(R+l['blockdata_filepath'],'<u2').reshape(l['height'],l['width']); return m>>10&3,m>>12,m&1023
 def bereik(d,el,s,water=False):
-    z={s:0}; q=[s]
+    s=s if isinstance(s,list) else [s]; z={c:0 for c in s}; q=list(s)
     for c in q:
         for a,b in ((0,1),(0,-1),(1,0),(-1,0)):
             n=(c[0]+a,c[1]+b)
@@ -214,7 +267,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         wa.append(warp(*c,hid,0)); p,e=standplaats(soort,huis+i); s=f'{hn}_EventScript_Npc::\n\tmsgbox {hn}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{hn}_Text_Npc',t)
         kaart(hn,hid,BIN[soort],I.get('binnenmuziek',muziek),sec,'INDOOR',[obj(GRFX(gfx),*p,e,f'{hn}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],[warp(*m,ID,i) for m in MAT[soort]],[],s)
     assert huis==len(I.get('huizen',())),(k,'huizen',huis,len(I.get('huizen',())))
-    nat='richt' in q; los=bereik(d,el,tuple(q['start']),nat); bezet=set()
+    nat='richt' in q; start=[tuple(c) for c in (q['start'],*q.get('ook',()))]; los=bereik(d,el,start,nat); bezet=set()
     def plek(x,y,gras=False):
         """dichtstbijzijnde bereikbare plek (kaartcoördinaat van de tekening) die geen doorgang afsluit"""
         X,Y=T(x,y)
@@ -222,7 +275,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
             if c in bezet or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
             d2=d.copy(); d2[c[1],c[0]]=1
             for b in bezet: d2[b[1],b[0]]=1
-            if len(bereik(d2,el,tuple(q['start']),nat))>=len(los)-1-len(bezet): bezet.add(c); return c
+            if len(bereik(d2,el,start,nat))>=len(los)-1-len(bezet): bezet.add(c); return c
         raise SystemExit(f'geen plek {k} {x},{y}')
     for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
         if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
@@ -234,6 +287,9 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     if 'geef' in I:
         f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')
         scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\tgoto_if_set FLAG_SIELO_{f}, {n_}Klaar\n\tmsgbox {naam}_Text_Geef, MSGBOX_DEFAULT\n'+''.join(f'\tgiveitem ITEM_{i}\n' for i in its.split())+f'\tsetflag FLAG_SIELO_{f}\n{n_}Klaar:\n\tmsgbox {naam}_Text_GeefKlaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Geef',t1)+tekst(f'{naam}_Text_GeefKlaar',t2)
+    if 'wild' in I:                                             # Pokémon die op één plek staat te wachten: blijft terugkomen tot hij gevangen is
+        so,lvl,x,y,f=I['wild']; c=plek(x,y); f='FLAG_SIELO_'+f; FL.append(f); n_=f'{naam}_EventScript_Wild'; ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({so})',*c,E(*c),n_,f,mv='MOVEMENT_TYPE_LOOK_AROUND'))
+        scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{so}, CRY_MODE_ENCOUNTER\n\tdelay 40\n\twaitmoncry\n\tsetwildbattle SPECIES_{so}, {lvl}\n\tdowildbattle\n\tspecialvar VAR_RESULT, GetBattleOutcome\n\tgoto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, {n_}Klaar\n\tsetflag {f}\n\tremoveobject VAR_LAST_TALKED\n{n_}Klaar:\n\trelease\n\tend\n\n'
     if k=='discogrot': ob+=[obj(f'OBJ_EVENT_GFX_SPECIES({s})',x,y,3,'0x0',mv='MOVEMENT_TYPE_'+t) for s,x,y,t in DANSERS]; bezet|={(x,y) for s,x,y,t in DANSERS}
     for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
         c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'

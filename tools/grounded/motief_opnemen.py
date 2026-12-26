@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Neemt de motiefproefjes van motief_genres.py op uit de echte game (stereo) zonder ze in de repo aan de ROM toe te voegen:
-songs.h, song_table.inc en midi.cfg worden tijdelijk aangevuld (nummers 660 en verder) en daarna precies teruggezet.
+songs.h, song_table.inc en midi.cfg worden tijdelijk aangevuld (nummers 661 en verder) en daarna precies teruggezet.
 Gebruik (hoofdmap): python3.11 tools/grounded/motief_opnemen.py <werkmap> [naam ...]
 Uitvoer: docs/concept/muziek/motief/<naam>.mp3. Daarna `make` voor een schone ROM."""
 import glob, json, os, re, shutil, subprocess, sys
@@ -8,6 +8,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 if os.environ.get('MOTIEF') == '2':                                  # ronde 2: motief_genres2.py -> motief/r2/
     import motief_genres2 as mg
+    UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'huacasa':                          # Battle! Huacasa: fu_huacasa.py -> muziek/huacasa/
+    import fu_huacasa as mg
     UIT = mg.MAP
 else:
     import motief_genres as mg
@@ -21,9 +24,9 @@ for n in namen:
 B = ['include/constants/songs.h', 'sound/song_table.inc', MID + 'midi.cfg']
 oud = {f: open(f).read() for f in B}
 try:
-    s = oud[B[0]]; anker = re.search(r'#define MUS_FU_TITLE_CUMBIA.*\n', s)
-    open(B[0], 'w').write(s[:anker.end()] + ''.join('#define MUS_MOTIEF_%s %d\n' % (n.upper(), 660 + i) for i, n in enumerate(namen)) + s[anker.end():])
-    s = oud[B[1]]; r = '\tsong mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659\n'; assert r in s
+    s = oud[B[0]]; anker = re.search(r'#define MUS_FU_VS_KLUNP.*\n', s)
+    open(B[0], 'w').write(s[:anker.end()] + ''.join('#define MUS_MOTIEF_%s %d\n' % (n.upper(), 661 + i) for i, n in enumerate(namen)) + s[anker.end():])
+    s = oud[B[1]]; r = '\tsong mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660\n'; assert r in s
     open(B[1], 'w').write(s.replace(r, r + ''.join('\tsong mus_fu_motief_%s, MUSIC_PLAYER_BGM, 0\n' % n for n in namen)))
     open(B[2], 'w').write(oud[B[2]].rstrip('\n') + '\n' + ''.join('mus_fu_motief_%s.mid: -E -R50 -G_fu -V%03d\n' % (n, VOL.get(n, 100)) for n in namen))
     for n in namen:

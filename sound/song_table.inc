@@ -666,6 +666,7 @@ gSongTable::
 	song mus_fu_title_huayno, MUSIC_PLAYER_BGM, 0 @ 657
 	song mus_fu_title_samba, MUSIC_PLAYER_BGM, 0 @ 658
 	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659
+	song mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660
 
 	.align 2
 dummy_song_header:

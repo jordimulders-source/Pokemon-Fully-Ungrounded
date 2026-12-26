@@ -52,6 +52,8 @@ ONWEERSMOERAS | Onweersmoeras | moeras | 7 | 58-61 | 16 | 6 | 30
 
 TAFELBERG | Tafelberg | tafelberg, nevelwoud, ~zoetwater | 8 | 62-66 | 16 | 6 | 30
 RIVIERROUTE | Rivierroute | jungle, zoetwater | 8 | 63-66 | 16 | 6 | 30
+KRUINWOUD | Kruinwoud | jungle, nevelwoud, ~zoetwater | 8 | 63-66 | 16 | 6 | 30
+KRUINEN | Kruinwoud, in de kruinen | nevelwoud, jungle | 8 | 63-66 | 8 | - | -
 VERDRONKENWOUD | Verdronken woud | moeras, jungle | 8 | 65-68 | 16 | 6 | 30
 DIEPEJUNGLE | Diepe jungle | jungle | 8 | 68-70 | 16 | - | -
 JUNGLEAFDALING | Jungle-afdaling 1 | sneeuw, berg, nevelwoud | 8 | 66-68 | 16 | - | -

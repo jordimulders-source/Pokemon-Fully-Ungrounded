@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Een nummer onder een echt gevecht met Klunp (Jordi, 26 dec: "geef Klunp een Beheeyem met Dimensional Warp [...] wij vechten met een
-Singulord, moves mogen random, is puur voor het idee"). Bouwt tijdelijk een test-ROM (nummer op 660, team en muziek van Klunp aangepast),
+Singulord, moves mogen random, is puur voor het idee"). Bouwt tijdelijk een test-ROM (nummer op 661, team en muziek van Klunp aangepast),
 zet alle bestanden precies terug en neemt op vanaf de gevechtsintro, met geluid. HP wordt nergens aangepast: het is een echt gevecht.
 Gebruik (hoofdmap): python3.11 tools/grounded/klunp_gevecht.py <werkmap> <naam zonder mus_fu_> <seconden> [neem]   (neem = niet opnieuw bouwen)
 Vooraf de midi maken (fu_klunp.py). Daarna `make -j4` voor een schone ROM. Uitvoer: <werkmap>/<naam>.mp4 en <naam>_vel.png"""
@@ -9,7 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MT = os.path.abspath('tools/grounded/maptools'); sys.path.insert(0, MT)
 werk, naam, sec = os.path.abspath(sys.argv[1]), sys.argv[2], float(sys.argv[3])
 os.makedirs(werk, exist_ok=True)
-SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; givemon SPECIES_SINGULORD, 63, move1=MOVE_COSMIC_POWER, move2=MOVE_DARK_PULSE, move3=MOVE_DRAGON_PULSE, move4=MOVE_EVENT_HORIZON; '
+SCRIPT = ('setflag FLAG_SYS_POKEMON_GET; ' + ('setflag FLAG_KLUNP_EIGEN_THEMA;' if naam == 'vs_klunp' else '') + ' givemon SPECIES_SINGULORD, 63, move1=MOVE_COSMIC_POWER, move2=MOVE_DARK_PULSE, move3=MOVE_DRAGON_PULSE, move4=MOVE_EVENT_HORIZON; '
           'trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat')
 TEAM = """BEHEEYEM
 Level: 62
@@ -27,10 +27,11 @@ if len(sys.argv) < 5:
     def zet(f, a, b):
         s = open(f).read(); assert s.count(a) == 1, (f, a, s.count(a)); open(f, 'w').write(s.replace(a, b))
     try:
-        m = re.search(r'#define MUS_FU_TITLE_CUMBIA.*\n', oud[B[0]]).group(0); zet(B[0], m, m + '#define MUS_FU_%s 660\n' % naam.upper())
-        r = '\tsong mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659\n'; zet(B[1], r, r + '\tsong mus_fu_%s, MUSIC_PLAYER_BGM, 0\n' % naam)
-        open(B[2], 'a').write('mus_fu_%s.mid: -E -R50 -G_fu -V120\n' % naam)
-        zet(B[3], 'return MUS_FU_VS_BLEB;', 'return MUS_FU_%s;' % naam.upper())
+        if naam not in ('vs_klunp', 'vs_bleb'):                     # die twee zitten al in de game
+          m = re.search(r'#define MUS_FU_VS_KLUNP.*\n', oud[B[0]]).group(0); zet(B[0], m, m + '#define MUS_FU_%s 661\n' % naam.upper())
+          r = '\tsong mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660\n'; zet(B[1], r, r + '\tsong mus_fu_%s, MUSIC_PLAYER_BGM, 0\n' % naam)
+          open(B[2], 'a').write('mus_fu_%s.mid: -E -R50 -G_fu -V120\n' % naam)
+          zet(B[3], 'return MUS_FU_VS_BLEB;', 'return MUS_FU_%s;' % naam.upper())
         s = oud[B[4]]; i = s.index('SIGILYPH', s.index('=== TRAINER_KLUNP ===')); j = s.index('=== TRAINER_FLOYL ===', i)
         open(B[4], 'w').write(s[:i] + TEAM + s[j:])
         r = subprocess.run([sys.executable, MT + '/testrom.py', werk, SCRIPT], capture_output=True, text=True)
@@ -84,6 +85,7 @@ while n[0] < N and not mem.u8[sym['gBattleOutcome']]:
         e.press('A', after=0); wacht = 0
     else:
         e.run(1); wacht += 1
+h = mem.u32[sym['gMPlayInfo_BGM']]; print('nummer:', [k for k, v in sym.items() if v == h and k.startswith('mus_')])
 print('uitslag', mem.u8[sym['gBattleOutcome']], 'op %.1f s' % (n[0] / 59.7275))
 if mem.u8[sym['gBattleOutcome']]: e.run(min(120, max(0, N - n[0])))
 p.stdin.close(); p.wait()

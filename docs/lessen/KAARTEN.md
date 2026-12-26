@@ -164,3 +164,14 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Oranje vlekken in grijze rots** komen van tegels samenvoegen op licht alleen; `gba.TINT=.8` laat kleurverschil meetellen (standaard uit).
 - **Items en mensen altijd als echte sprite uit de game** (`graphics/object_events/`), nooit zelf tekenen of in de tegels zetten.
 - **Hoog gras niet op cellen met klifpixels** (`grasveld()` in `lacaltura.py`, masker `k.rots`). Links en rechts spiegelen (`spiegel`) halveert de tegels van grote gebouwen.
+
+## Grote natuurkaarten (Kruinwoud, 26 dec)
+- **Een kaart met eigen tegels kost ±53 KB, geen 5–15** (dat was Ungrounded, met gedeelde tegels). Begroting: `docs/concept/RUIMTEBEGROTING.md`, meten met `tools/grounded/ruimte.py`.
+- **Twee lagen die precies boven elkaar liggen:** even grote kaarten, elk gat is een warp naar dezelfde cel eronder. Reken op de kaartdata na dat de losse delen beneden niet verbonden zijn, anders is het gat geen geheim.
+- **Kleuren die bewegen (`gba.LEEFKLEUR`)** moeten uniek zijn: lijken ze op een gewone kleur, dan voegt de paletreductie ze samen of gaat iets anders meebewegen.
+- **Bruine of groene vlekken in grote kruinen** komen van het samenvoegen van tegels: meer proeven (`PROEF`) en een gewicht op die tegels (`ZACHT`) lost het op.
+- **Een uitzicht moet op het scherm passen:** 15×10 tegels. Wat verder dan 5 rijen boven de speler ligt, ziet hij niet; laat hem erheen lopen (landtong).
+- **Beloningen controleren op bereikbaarheid zonder Surf**, tenzij Surf de bedoeling is.
+- **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
+- **Trainernummers zijn op** (63 vrije gebruikt), maar er zijn 1120 nummers gedefinieerd en ±114 in gebruik: eerst oude opruimen.
+- **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.

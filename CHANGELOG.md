@@ -9551,3 +9551,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2159] - Battle! Klunp v4
 - Na feedback van Jordi: geen stilte meer vlak voor de eerste climax, de noten van de funky bas en de prikkende gitaar klinken door, en in beide climaxen een gitaar erbij en de bas harder. De climaxen waren vrijwel gelijk en verschillen nu. Nog niet in de ROM: `docs/concept/muziek/previews/fu_vs_klunp_v4.mp3`.
+
+### [v.0.0.2161] - Kruinwoud: jungle in twee lagen, wereldplan en ruimtebegroting
+- **Kruinwoud (werktitel) in de ROM**, tussen Tafelberg en Verdronken woud: bosbodem en kruinen (elk 88×80) liggen precies boven elkaar. Klimmen via lianen, vallen door gaten; door het goede gat kom je in een verborgen bloesemdal met Dragonair en watervallen. Bewegend water, regenboog en vuurvliegjes via paletten. TM Energy Ball te vinden. Beelden: `docs/concept/kaarten/proto8/`.
+- Nieuw in de generator: Pokémon die op de kaart blijft staan tot je hem vangt (`wild=`), bewegende paletkleuren per kaart, losse delen per kaart.
+- **`WERELDPLAN.md`** (voorstel): van 13 naar 27 lussen, van 12 naar 6 doodlopende plekken, jungle van 4 naar 12 plekken, Cactuswoestijn vervalt; per plek de vondst en de beloning. Schets `regiokaart6_namen.png`.
+- **`RUIMTEBEGROTING.md`**: 11,56 MB vrij, waarvan 4 MB vast voor muziek; rekening gehouden met 40 tot 60 nieuwe Pokémon. Correctie: een grote kaart kost ±53 KB, niet 5–15. Meten: `tools/grounded/ruimte.py`.

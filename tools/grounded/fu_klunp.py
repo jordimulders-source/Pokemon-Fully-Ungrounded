@@ -8,8 +8,11 @@ Ronde 2 (26 dec), richtingen die Jordi "prima opties" vond; een ronde is 24 acht
 ronde 3 (Jordi: "of is de kantelaar ook nog het overwegen waard als die wat minder rustig begint?"):
   k2 kantelaar die er meteen vol in vliegt, dan log wordt en terugklapt
   hk hypnose waarin het log worden de aanloop is en het terugkantelen de klap
+ronde 4 (Jordi: "zet ze eens tegenover elkaar met het hypnose idee, wel aantekening daar dat de hoge tonen meer als piano/synth klinken dan als gitaar"):
+  v5 hypnose in 5/4 (3+3+2+2 achtsten)     v7 hypnose in 7/8 (3+2+2); verder zo gelijk mogelijk, climax in 4/4, daarna terug
+  gitaren nooit boven HOOGST (de opnames gaan tot 77; daarboven worden ze opgerekt), geen gebroken akkoorden, opgedrukte snaren
 (ronde 1, vier riffs in 7/8, viel af: "teveel hetzelfde nummer"; staat in git, v0.0.2133)
-Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c|k2|hk ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
+Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c|k2|hk|v5|v7 ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_bleb import grunt, D, KICK, SNARE, TOMH, TOML, HAT, OPEN, CRASH2, RUIS, VOLGORDE
@@ -26,6 +29,91 @@ HAAK = [19, V, V, V, 17, V, V, V]                                   # acht achts
 LAAG = [0, V, V, 0, V, V, 3, V, 5, V, V, 3, 0, V, V, 0, V, 7, 5, V, 3, V, -2, V]  # hypnose: de bas wandelt in lang-kort onder het figuurtje
 
 
+HOOGST = 71
+# figuurtje: kleine stappen, een keer omhoog en via het kwarttoontrapje thuis (steeds terugspringen naar de lage noot klonk als doom, Jordi); 7/8 is hetzelfde figuurtje met een hap eruit
+MAAT = {'v5': dict(n=10, fig=[0, 3, 5, 7, V, 5, 3, 2.5, 2, 0], kick=(0, 2, 4, 6, 8), snare=(3, 8), acc=(0, 3, 6, 8),
+                   bas=[0, V, 0, V, V, -2, 0, V, 3, V, 0, V, 0, V, V, 5, 3, V, -2, V], deel=(2, 2, 2, 2, 5, 2)),
+        'v7': dict(n=7, fig=[0, 3, 5, 3, 2.5, 2, 0], kick=(0, 2, 5), snare=(3, 6), acc=(0, 3, 5),
+                   bas=[0, V, 0, V, V, -2, V, 0, V, 0, 3, V, -2, V], deel=(2, 4, 4, 2, 4, 4))}
+FIG4 = [0, 3, 5, 7, 5, 3, 2.5, 2]                                    # climax: hetzelfde figuurtje recht in 4/4
+
+
+def oneven(a, L, M, speel, slag, bekken, hoogst):
+    n, fig = M['n'], M['fig']
+    t = 0
+    acc = lambda i: 12 if i % n in M['acc'] else 0
+
+    def druk(t, lengte, stap=4):                                    # tweede gitaar: snaar een hele toon opgedrukt, patroon van vier achtsten
+        for p in range(0, lengte, stap):
+            if p + 3 > lengte:
+                break
+            laag = (p // stap) % 2
+            a.q('haak', L, 2 * (t + p + 1), 5, D + 12 + (10 if not laag else 5), 98)
+            b = a.t(L, 2 * (t + p + 1))
+            a.kw['haak'] += [(b + a.t(0, 1) // 2 * i, v) for i, v in ((1, .7), (2, 1.4), (3, 1.99))]
+
+    def maten(t, m, k):
+        for b in range(m):
+            u = t + b * n
+            for i, y in enumerate(fig):
+                if y is not V:
+                    a.q('git', L, 2 * (u + i), 4 if fig[(i + 1) % n] is V else 2, D + 12 + y, 96 + acc(i))
+            if k:
+                slag('kick', u, [(p, 122 if p == 0 else 108) for p in M['kick']], KICK)
+            if k > 1:
+                slag('snare', u, [(p, 120) for p in M['snare']] + ([(n - 1.5, 66), (n - .5, 74)] if k > 2 else []), SNARE)
+                slag('hat', u, [(p, 92 if p in M['acc'] else 64) for p in range(n)], HAT)
+            elif k:
+                slag('tom', u, [(p, 92) for p in M['acc'][1:]], TOML)
+        if k:
+            for b in range(0, m, 2):
+                speel('bas', t + b * n, M['bas'], -12, 120, n)
+
+    A, B, C, T, K, F = M['deel']
+    maten(t, A, 0); t += A * n
+    maten(t, B, 1); bekken(t, 96); t += B * n
+    maten(t, C, 2); bekken(t, 104); druk(t, C * n); t += C * n
+    maten(t, T, 3); bekken(t, 104)                                  # trap in kwarttonen, dubbel aangeslagen, en dan het gat
+    e, gat = T * n, 4
+    for i in range(e - gat):
+        y = round(24 * i / (e - gat - 1)) / 2
+        for j in (0, 1):
+            a.q('oct', L, 2 * (t + i) + j, 1, D + 12 + y, 96 - 12 * j)
+    van, tot = a.t(L, 2 * (t + e - gat)), a.t(L, 2 * (t + e))
+    for d in ('kick', 'snare', 'hat', 'tom', 'bas'):
+        a.parts[d] = [z for z in a.parts[d] if not van <= z[0] < tot]
+    a.kw['bas'] = [z for z in a.kw['bas'] if not van <= z[0] < tot]
+    for z in a.parts['bas']:
+        if z[0] < van < z[1]:
+            z[1] = van
+    for i in range(4):
+        a.n('snare', L, 2 * (t + e - 2) + i, .75, SNARE, 80 + 14 * i)
+    t += e
+    for b in range(K):                                               # climax: recht en breed, de bas loopt eronder weg
+        u = t + 8 * b
+        for part, v in (('git', 104), ('oct', 92)):
+            for i, y in enumerate(FIG4):
+                a.q(part, L, 2 * (u + i), 2, D + 12 + y, v + (12 if i in (0, 3, 6) else 0))
+        r = (0, 3, 5, -2, 0)[b]
+        speel('bas', u, [r, V, r, r, V, r, r, r], -12, 120, 8)
+        slag('kick', u, [(0, 124), (3, 100), (4, 118), (7, 96)], KICK); slag('snare', u, [(2, 120), (6, 126)] + ([(4.5, 60), (7.5, 70)] if b > 1 else []), SNARE)
+        for p in range(0, 8, 2 if b < 2 else 1):
+            a.n('ruis', L, 2 * (u + p), 4 if b < 2 else 2, RUIS, 118 if p % 4 == 0 else 98)
+        if b % 2 == 0:
+            bekken(u, 112)
+    druk(t, 8 * K, 8); t += 8 * K
+    maten(t, F, 3); bekken(t, 112); druk(t, F * n)
+    for i in range(F * n):                                           # en terug in de oneven maat, iedereen op het figuurtje
+        if fig[i % n] is not V:
+            a.q('oct', L, 2 * (t + i), 4 if fig[(i + 1) % n] is V else 2, D + 12 + fig[i % n], 92 + acc(i))
+        if i % n in M['acc']:
+            a.n('ruis', L, 2 * (t + i), 4, RUIS, 112)
+    t += F * n
+    top = max(z[2] + (2 if p == 'haak' else 1) for p in ('git', 'haak', 'oct') for z in a.parts[p] if z[0] >= a.t(L, 0))
+    assert top - 1 <= hoogst, top
+    return t
+
+
 def clip(x):
     def na(a, L):
         def speel(part, t, rij, sh, vel, acc=6):
@@ -39,7 +127,7 @@ def clip(x):
                 i = j
 
         # na de intro (die blijft gelijk): bas naar voren, het figuurtje eronder; zonder dit was de bas in de opname 0-19% van de tijd te horen
-        for part, v in (('bas', 108), ('git', 92 if x[0] == 'k' else 70), ('haak', 92), ('oct', 88)):
+        for part, v in (('bas', 108), ('git', 92 if x[0] == 'k' else 84 if x in MAAT else 70), ('haak', 92), ('oct', 88)):
             a.cc(part, a.t(L, 0), 7, v)
 
         def slag(part, t, ps, noot):
@@ -99,6 +187,8 @@ def clip(x):
                 if k:
                     bekken(t, 84 + 6 * k)
             omslag(4 * N)
+        elif x in MAAT:
+            pass
         elif x in ('k2', 'hk'):
             hyp = x == 'hk'
             for k in range(6):
@@ -147,7 +237,9 @@ def clip(x):
                     ruis(t, 3); speel('oct', t, BAS, 24, 96, 3)
             omslag(2 * N)
         t = 6 * N                                                  # thuis
-        for part, sh in (('git', 12), ('bas', -12), ('oct', 24)):
+        if x in MAAT:
+            t = oneven(a, L, MAAT[x], speel, slag, bekken, HOOGST)
+        for part, sh in (('git', 12), ('bas', -12), ('oct', 0 if x in MAAT else 24)):
             a.q(part, L, 2 * t, 8, D + sh, 116)
         slag('kick', t, [(0, 122)], KICK); slag('snare', t, [(0, 114)], SNARE); bekken(t, 112)
         a.build(L, L + (t + 8) / 8, VOLGORDE)
@@ -155,5 +247,5 @@ def clip(x):
 
 
 if __name__ == '__main__':
-    for x in sys.argv[1:] or ('k', 'h', 'c', 'k2', 'hk'):
+    for x in sys.argv[1:] or ('k', 'h', 'c', 'k2', 'hk', 'v5', 'v7'):
         clip(x)

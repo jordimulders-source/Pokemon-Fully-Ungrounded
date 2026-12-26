@@ -9491,3 +9491,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2143] - Battle! Klunp ronde 4: 5/4 tegenover 7/8
 - Twee korte clips van de hypnose (`previews/fu_vs_klunp_r4_*.mp3`), climax in 4/4. Gitaren lager en met opgedrukte snaren, omdat de hoge tonen als piano/synth klonken (Jordi). Nog niet in de ROM.
+
+### [v.0.0.2144] - Proefclip: Zygarde met een eigen bas en een tweede melodie
+- Op verzoek van Jordi ("Maak de proefclip"): 12 seconden in drie versies, om te horen of lijnen toevoegen het rijker maakt (`docs/concept/muziek/rijkerproef/`, `tools/grounded/rijker_proef.py`). De melodie is ongewijzigd. Niet in de ROM.

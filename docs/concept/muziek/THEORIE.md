@@ -86,6 +86,16 @@ Bron: fanbladmuziek op MuseScore, 23 bladen, maat 1-65 (maat 66 is leeg), 152 bp
 - **Opbouw:** 1-4 strijkers (E-B, dan F#-C#), 5-12 hamer, 13-16 trommels, 17-20 groove, 21-36 en 37-52 de twee thema's, 53-56 hoge marimba, 57-60 vibrafoon, 61-65 slot.
 - **Ungrounded v8:** vrijwel alles behalve bas en drums is opname (±447 KB). De bas uit noten klopt in de nagekeken maten tot 52 grotendeels; van 53 tot 64 wijkt hij duidelijk af (bladmuziek: strakke achtsten op B, E en G#). Dat valt samen met 1:23-1:43, waar v7 volgens Jordi niet lekker liep. Of het in v8 nog hoorbaar stoort is niet nagegaan.
 
+## De intro van gevechtsnummers (26 dec, op vraag van Jordi)
+Jordi: "Pokemon trainer themes beginnen altijd met een bepaald soort intro [...] waar de noten een beetje op en neer bewegen". Klopt voor de trainergevechten; niet voor elk gevecht. Bron: MIDI's van Emerald en FireRed (exact; andere games niet nagemeten).
+- **Zaagtand (Emerald, trainer, 198 bpm):** C B Bb A / Bb A Ab G / Ab G F# F ... Drie halve tonen omlaag, een omhoog: netto een hele toon lager per tel. Acht tellen, 2,4 s.
+- **Vaste toon + zakkende lijn (FireRed, trainer, 172 bpm):** D C# C B / D Bb B Bb / D A Bb A ... Elke tel begint op dezelfde hoge D, de rest zakt; een instrument klinkt als twee. 2,8 s.
+- **Er tegenin:** een tweede partij klimt chromatisch (schaar). **Eroverheen (Emerald):** trillertje G F# G op de vijfde toon, staat stil.
+- **Landing:** bas komt van een halve toon ernaast (Emerald: C# naar C; FireRed: D, Eb, dan E). Daarna lange noten en een vaste basriff.
+- **Zelfde soort loop:** wild (beide), gym (beide), champion (beide; FireRed omlaag in gebroken sprongen, met een klimmende lijn ernaast). Frontier Brain: na slagwerk een zakkende bas in tritonussprongen.
+- **Anders:** rivaal (F C E, blijft staan) en Aqua/Magma (golfje Bb F Bb B C# C# B Ab): wel beweging, geen val. Leider Aqua/Magma (basloopje) en Elite Four (lange stoten, tritonus A-Eb): geen loop.
+- **Onze Battle! Trainer:** een grote golf in een maat (D C# Bb A G F E D, dan C# omhoog tot C#), D harmonisch mineur in plaats van chromatisch; daarna een unisono motief.
+
 ## Werkt goed in de uitleg
 - Korte clips met een verschil tegelijk, met de tijden in een tabel; nummers die Jordi zelf aandraagt.
 - Erbij zeggen wat van de bladmuziek komt en wat gegokt is.

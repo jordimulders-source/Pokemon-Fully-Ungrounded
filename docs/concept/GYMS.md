@@ -18,6 +18,7 @@
 | 8 Cosmic, Astrazonas | De Planeten | niets beweegt, tot jij een stap zet | "klinkt goed" |
 
 ## 1. Ground: De Zandloper
+Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** drie ringen onder elkaar. In de vloer zitten stoppen. Trek je er een uit, dan loopt het zand weg naar precies dezelfde plek een ring lager. Daar ligt nu een hoop waar je overheen kunt; boven is een kuil die een doorgang vrijmaakt of juist breekt.
 - **De denkstap:** zand is er maar één keer. Je kiest of je het boven of beneden nodig hebt.
 - **Eerste gym:** drie zalen, en de eerste legt alles uit met één stop. Resetten = zandlift.

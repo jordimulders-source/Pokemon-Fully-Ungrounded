@@ -168,6 +168,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **`spel.py` altijd rechtstreeks naar de map schrijven waaruit `sielo_wereld.py` leest:** elke plek heeft ook een submap met tegels; alleen de losse bestanden kopiëren geeft een verhaspelde kaart in de game.
 - **Tegels op?** Eerst minder huistypen (en die in de stijl van het grote gebouw), dan pas versiering schrappen (Jordi: de gym gaat voor).
 - **Pokémon in een idee of puzzel (26 dec):** eerst `include/config/species_enabled.h` nakijken; Gulpin zit bijvoorbeeld niet in de dex.
+- **Grote ronde of organische gebouwen (26 dec):** bouw ze als 3D-volumes met `beeldhouw.py` (sdf, kijkhoek van Emerald, vaste tinten per materiaal) in plaats van plat te tekenen; kijkhoek, schaduw en contour kloppen dan vanzelf. Gezichten, patronen en kleine lijnen daarna per pixel erop. Alle zestien samen kosten ±7 s: meerdere tegelijk met `xargs -P4`.
+- **Bovenvlak en voorkant van een sokkel of trede altijd een tint laten verschillen** (`plint()`, `trede()`), anders lijkt een beeld op de achterrand te staan.
+- **Gebouw naar een Pokémon:** alleen als de voorkant echt af te leiden is uit sprite en model (Jordi, 26 dec); anders eerst een vooraanzicht.
 
 ## Grote natuurkaarten (Kruinwoud, 26 dec)
 - **Een kaart met eigen tegels kost ±53 KB, geen 5–15** (dat was Ungrounded, met gedeelde tegels). Begroting: `docs/concept/RUIMTEBEGROTING.md`, meten met `tools/grounded/ruimte.py`.
@@ -179,3 +182,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
 - **Trainernummers zijn op** (63 vrije gebruikt), maar er zijn 1120 nummers gedefinieerd en ±114 in gebruik: eerst oude opruimen.
 - **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.
+- **Puzzelzalen (26 dec):** teken elke stand van de zaal onder elkaar en compileer ze samen (`gymzaal.py`); de verschillen worden vanzelf `setmetatile`-lijsten. Laat een zoeker over alle standen bewijzen dat je nooit vastloopt, en speel de gevonden oplossing na in de emulator (`zaaltest.py`). Verandert er iets buiten beeld, laat de camera er dan eerst heen gaan.

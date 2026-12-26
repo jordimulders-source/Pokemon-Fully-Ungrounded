@@ -847,6 +847,17 @@
       "border_filepath": "data/layouts/Kruinen/border.bin",
       "blockdata_filepath": "data/layouts/Kruinen/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ZOUTVLAKTE_GYM",
+      "name": "Zoutvlakte_Gym_Layout",
+      "width": 38,
+      "height": 47,
+      "primary_tileset": "gTileset_Sielo_gym_zandloper0",
+      "secondary_tileset": "gTileset_Sielo_gym_zandloper1",
+      "border_filepath": "data/layouts/Zoutvlakte_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Zoutvlakte_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

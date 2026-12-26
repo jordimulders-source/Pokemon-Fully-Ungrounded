@@ -16,12 +16,14 @@ def zandloper(Z,N,ID,h):
             for nm,cs in (('B',bv),('O',on)):
                 s+=f'{N}_Zand{i}{nm}_{st}:\n'+''.join(f'\tsetmetatile {x}, {y}, {m[st][0]}, {("FALSE","TRUE")[m[st][1]]}\n' for x,y,m in cs)+'\treturn\n\n'
         s+=f'{N}_Zand{i}_2:\n\tcall {N}_Zand{i}B_2\n\tcall {N}_Zand{i}O_2\n\treturn\n\n'
-        # camera: van de speler naar dezelfde plek beneden en terug
-        s+=(f'{N}_EventScript_Stop{i}::\n\tlockall\n\tgoto_if_set {F(i)}, {N}_EventScript_Leeg\n\tplayse SE_SWITCH\n\tcall {N}_Zand{i}B_1\n\tspecial DrawWholeMapView\n\tplayse SE_M_SAND_ATTACK\n\tdelay 14\n\tcall {N}_Zand{i}B_2\n\tspecial DrawWholeMapView\n\tdelay 18\n'
-            f'\tspecial SpawnCameraObject\n\tapplymovement LOCALID_CAMERA, {N}_Movement_Heen\n\twaitmovement 0\n\tplayse SE_M_SAND_TOMB\n\tcall {N}_Zand{i}O_1\n\tspecial DrawWholeMapView\n\tdelay 14\n\tcall {N}_Zand{i}O_2\n\tspecial DrawWholeMapView\n\tdelay 34\n'
-            f'\tapplymovement LOCALID_CAMERA, {N}_Movement_Terug\n\twaitmovement 0\n\tspecial RemoveCameraObject\n\tsetflag {F(i)}\n\treleaseall\n\tend\n\n')
+        # camera: naar de zandbak (als die niet in beeld is), dan naar dezelfde plek een ring lager, en terug
+        hx,hy=q['hendel']; bx,by=q['boven']; kn=lambda v,r:0 if abs(v)<=r else v-r if v>0 else v+r; dx,dy=kn(bx-hx,4),kn(by-hy,2); mv=lambda x,y:'\twalk_faster_right\n'*max(0,x)+'\twalk_faster_left\n'*max(0,-x)+'\twalk_faster_down\n'*max(0,y)+'\twalk_faster_up\n'*max(0,-y)
+        s+=f'{N}_Movement_Kijk{i}:\n{mv(dx,dy)}\tstep_end\n\n{N}_Movement_Terug{i}:\n{mv(-ox,0)}{mv(-dx,-dy)}\tstep_end\n\n'
+        s+=(f'{N}_EventScript_Stop{i}::\n\tlockall\n\tgoto_if_set {F(i)}, {N}_EventScript_Leeg\n\tplayse SE_SWITCH\n\tspecial SpawnCameraObject\n\tapplymovement LOCALID_CAMERA, {N}_Movement_Kijk{i}\n\twaitmovement 0\n\tcall {N}_Zand{i}B_1\n\tspecial DrawWholeMapView\n\tplayse SE_M_SAND_ATTACK\n\tdelay 14\n\tcall {N}_Zand{i}B_2\n\tspecial DrawWholeMapView\n\tdelay 18\n'
+            f'\tapplymovement LOCALID_CAMERA, {N}_Movement_Heen\n\twaitmovement 0\n\tplayse SE_M_SAND_TOMB\n\tcall {N}_Zand{i}O_1\n\tspecial DrawWholeMapView\n\tdelay 14\n\tcall {N}_Zand{i}O_2\n\tspecial DrawWholeMapView\n\tdelay 34\n'
+            f'\tapplymovement LOCALID_CAMERA, {N}_Movement_Terug{i}\n\twaitmovement 0\n\tspecial RemoveCameraObject\n\tsetflag {F(i)}\n\treleaseall\n\tend\n\n')
         bg.append(sign(*q['hendel'],f'{N}_EventScript_Stop{i}'))
-    for nm,ri in (('Heen','right'),('Terug','left')): s+=f'{N}_Movement_{nm}:\n'+f'\twalk_fastest_{ri}\n'*ox+'\tstep_end\n\n'
+    s+=f'{N}_Movement_Heen:\n'+'\twalk_faster_right\n'*ox+'\tstep_end\n\n'
     s+=f'{N}_EventScript_Leeg::\n\tmsgbox {N}_Text_Leeg, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_Leeg','The plug is out. All of the sand went down.')
     for j,l in enumerate(Z['liften']):
         z=l['zaal']; vs=[F(i) for i,q in enumerate(Z['stoppen']) if q['zaal']==z]; x,y=Z['start'][z]

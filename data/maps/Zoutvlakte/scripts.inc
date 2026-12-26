@@ -2,10 +2,6 @@
 Zoutvlakte_MapScripts::
 	.byte 0
 
-Zoutvlakte_EventScript_Locked::
-	msgbox Zoutvlakte_Text_Locked, MSGBOX_SIGN
-	end
-
 Zoutvlakte_EventScript_Npc1::
 	msgbox Zoutvlakte_Text_Npc1, MSGBOX_NPC
 	end
@@ -25,11 +21,6 @@ Zoutvlakte_EventScript_Npc4::
 Zoutvlakte_EventScript_Npc5::
 	msgbox Zoutvlakte_Text_Npc5, MSGBOX_NPC
 	end
-
-Zoutvlakte_Text_Locked:
-	.string "The door is locked. A note says:\n"
-	.string "Gym closed for now. Please do not\l"
-	.string "lick the building.$"
 
 Zoutvlakte_Text_Npc1:
 	.string "Laundry dries in five minutes out\n"

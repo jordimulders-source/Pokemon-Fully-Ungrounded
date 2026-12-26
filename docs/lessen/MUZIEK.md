@@ -1,6 +1,6 @@
 # Lessen: Muziek
 
-Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounded/MUZIEK.md`). Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
+**Lees eerst `MUZIEK_KERN.md` (één pagina, de samenvatting; die gaat voor als iets elkaar tegenspreekt). Dit bestand is naslag: zoek er gericht in.** Nodig bij samples, muziekagents of muziekmerges (en `tools/grounded/MUZIEK.md`). Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 
 - **INSTRUCTIE (Jordi, 19 dec): volg `docs/lessen/MUZIEK_MELODIE.md` bij elk nieuw nummer** (hoe de melodie te verdelen; de aanpak van Mamallpa v4, die werkte).
 - **WAT WEGVALT NIET TOEVOEGEN (Jordi, 22 dec: "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba, ontzettend belangrijke regel"):** elke partij 0 weggevallen noten. Zet `a.strict = True` vóór `Arr.build`: die stopt dan en noemt elke noot die niet past (partij, maat, positie); schrap of verplaats hem in de partij, niet alleen in de MIDI.
@@ -190,3 +190,4 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **"Moet dit langer?" is een vraag over vorm, niet over lagen (26 dec, intro Battle! Trainer):** Jordi vroeg naar twee maten in plaats van een, Claude stapelde er lijnen bij: "warrig omdat er opeens geluiden over elkaar heen gaan". Eerst het bestaande materiaal herhalen of met andere noten herhalen; extra partijen alleen als hij daarom vraagt.
 - **Een te druk deuntje los je niet op met meer begeleiding** (Jordi, 26 dec, proefclip Zygarde: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is"): eigen bas en tweede melodie hielpen iets; het deuntje zelf bleef het probleem (`docs/concept/muziek/rijkerproef/`).
 - **Korte noten = "doom" (Jordi, 26 dec, Klunp v3, derde keer):** een funky bas mag gaten in het ritme hebben, maar elke toon klinkt door tot de volgende; geen losse zestienden en geen gedempte tikken. Prikkende gitaar minstens twee zestienden. Een tweede climax nooit een kopie van de eerste: vergelijk ze noot voor noot.
+- **Volgorde die snel ging (Klunp, 26 dec, in een dag af):** korte clips naast elkaar, Jordi kiest een basis, clip onder een echt gevecht (`klunp_gevecht.py`), Jordi beschrijft de opbouw, dan pas het hele nummer.

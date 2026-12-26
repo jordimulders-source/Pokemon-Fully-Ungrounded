@@ -4969,11 +4969,15 @@ static u16 GetTrainerBattleBGM(u16 trainerId)
      || trainerId == TRAINER_KECCLES_FRONTIER)
         return MUS_GROUNDED_VS_KECCLES;
 
+    // Fully Ungrounded: de eerste twee keer vecht Klunp op het nummer van de grunts, daarna op zijn eigen (Jordi)
+    if (trainerId == TRAINER_KLUNP && FlagGet(FLAG_KLUNP_EIGEN_THEMA))
+        return MUS_FU_VS_KLUNP;
+
     switch (trainerClass)
     {
     case TRAINER_CLASS_LA_BANDA: // Fully Ungrounded: Battle! Gang
         return MUS_FU_VS_GANG_FINALE;
-    case TRAINER_CLASS_BLEB_FLORP: // Klunp krijgt later een eigen nummer (Jordi)
+    case TRAINER_CLASS_BLEB_FLORP:
         return MUS_FU_VS_BLEB;
     case TRAINER_CLASS_TEAM_ROCKET: // Project Grounded: Rocket-sidequest (FRLG-trainermuziek)
         return MUS_RG_VS_TRAINER;

@@ -80,9 +80,9 @@ if __name__ == '__main__':
         for n, s in V.items():
             bouw(n, s)
         if len(sys.argv) > 1:
-            s = oud[B[0]]; m = re.search(r'#define MUS_FU_TITLE_CUMBIA.*\n', s)
-            open(B[0], 'w').write(s[:m.end()] + ''.join('#define MUS_FU_MOTIEF_%s %d\n' % (n.upper(), 660 + i) for i, n in enumerate(V)) + s[m.end():])
-            r = '\tsong mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659\n'; assert r in oud[B[1]]
+            s = oud[B[0]]; m = re.search(r'#define MUS_FU_VS_KLUNP.*\n', s)
+            open(B[0], 'w').write(s[:m.end()] + ''.join('#define MUS_FU_MOTIEF_%s %d\n' % (n.upper(), 661 + i) for i, n in enumerate(V)) + s[m.end():])
+            r = '\tsong mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660\n'; assert r in oud[B[1]]
             open(B[1], 'w').write(oud[B[1]].replace(r, r + ''.join('\tsong mus_fu_motief_%s, MUSIC_PLAYER_BGM, 0\n' % n for n in V)))
             open(B[2], 'w').write(oud[B[2]].rstrip('\n') + '\n' + ''.join('mus_fu_motief_%s.mid: -E -R50 -G_fu -V076\n' % n for n in V))
             # eerst stilte: anders klinkt het menupiepje over de eerste noot

@@ -433,7 +433,7 @@ def clip(x):
             a.q(part, L, 2 * t, 8, D + sh, 116)
         slag('kick', t, [(0, 122)], KICK); slag('snare', t, [(0, 114)], SNARE); bekken(t, 112)
         a.build(L, L + (t + 8) / 8, VOLGORDE)
-    grunt('klunp_' + x, 'lang', 2, True, 'd1', na=na)
+    grunt('vs_klunp' if x == 'heel' else 'klunp_' + x, 'lang', 2, True, 'd1', na=na)
 
 
 if __name__ == '__main__':

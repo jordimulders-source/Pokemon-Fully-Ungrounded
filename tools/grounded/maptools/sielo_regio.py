@@ -220,7 +220,7 @@ r('smeltkroes','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(noord='onweersmoeras.oo
   ('man_3',"The hut was here first. The town came later. They were very polite."),('beauty',"I moved in for a year. Then the bread happened."),('scientist_1',"The flat mountain west of here has POKéMON nobody has ever described. The people who go up come down and start talking about the view.")],
  i='LEAF_STONE LEFTOVERS',d=dict(g_blad="Roots have grown over the door. A note says: GYM closed for now. The plants made the decision."),
  pc=('woman_4',"The nurse speaks every language in town. She says the same thing in all of them: sit down."),mart=('man_2',"I came for one BALL. They only count in local units. I now have a sack."))
-r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',lv=(62,66),v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west'),
+r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',lv=(62,66),v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
  w='VICTREEBEL VIGOROTH DUBWOOL GLIMMORA LANYMPH TROPIUS POLITOED ALTARIA ROSERADE GLISCOR LANYMPH TYRANITAR',vis='POLITOED GYARADOS MILOTIC',i='EARTH_PLATE RARE_CANDY MAX_REVIVE ULTRA_BALL FULL_RESTORE',
  t=[('cof','Emperatriz','VICTREEBEL 65,GLISCOR 65,LANYMPH 65',"Everything up here has been alone for a very long time. Me since Thursday.","Company at last.","I saw something small and pink above the falls. It looked at me as if I was the rare one.")],
  n=[('old_man',"The top is flat. I climbed for two days to stand on something flat. We have flat at home."),('poke:BELLSPROUT',"BELLSPROUT: Bell, bell.")])
@@ -230,11 +230,21 @@ r('rivierroute','RIVIERROUTE','MUS_ROUTE119','ROUTE',lv=(63,66),v=dict(noord='sm
     ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest at the house by the river. The nurse there does not ask questions. She does sigh.")],
  n=[('woman_2',"This is the last CENTER before the drowned forest. I would not skip it. I skipped it."),('poke:CHEWTLE',"CHEWTLE: Grr. Grr!")],
  h=[('expert_m',"The river goes up in spring and down in autumn. So does my ladder.")],pc=('hiker',"I am only here until my boots are dry. That was in February."))
-r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',lv=(65,68),v=dict(oost='rivierroute.west',west='diepejungle.oost'),
+r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',lv=(65,68),v=dict(oost='rivierroute.west',west='diepejungle.oost',noord='kruinwoud.zuid'),
  w='TANGROWTH SCOLIPEDE PARASECT DREDNAW ARIADOS SEVIPER POLITOED ARAQUANID KECLEON YANMEGA SLAKING MILOTIC',vis='BASCULIN_RED_STRIPED SHARPEDO ALOMOMOLA',i='FULL_RESTORE POISON_BARB MAX_REVIVE BIG_MUSHROOM',
  t=[('bug','Aurelio','YANMEGA 67,ARAQUANID 67,VIKAVOLT 68',"The bugs here can swim! I cannot! Let us stay on the planks!","Overboard, in a manner of speaking.","The planks are new. The old ones are down there. So are the older ones."),
     ('exf','Perpetua','TANGROWTH 68,POLITOED 67',"Half the year this is a forest. Half the year it is a lake. All year it is mine.","Half of it is yours.","When the water drops you can walk where the fish are now. The fish hate it.")],
  n=[('sailor',"I tied my boat to a treetop. In summer I will need a very long ladder."),('poke:MASQUERAIN',"MASQUERAIN: Rrrain...")])
+r('kruinwoud','KRUINWOUD','MUS_FU_RAINFOREST','ROUTE',lv=(63,66),v=dict(liaan1='kruinen.stam1',liaan2='kruinen.stam2',**{f'neer_{n}':f'kruinen.gat_{n}' for n in ('roze','oost','west','fout1','fout2')}),
+ w='TANGROWTH VIGOROTH VICTREEBEL SCOLIPEDE BUZZQUITO TROPIUS LEAFEON VENOMOTH MOSAGUAR PITAREX VOLUGO BATANGO',vis='POLITOED GOLDUCK MILOTIC',i='TM_ENERGY_BALL MAX_REVIVE RARE_CANDY FULL_RESTORE BIG_MUSHROOM LEAF_STONE',
+ n=[("bug_catcher","Stand still! Something rare just landed on you!|No. Leaf.|The rare ones live upstairs. I am not good with stairs. Or lianas.",70,60),
+  ('expert_f',"Each big tree has its own colour, and it looks the same from above.|People climb up, walk about and jump down a hole. I look at the crown first. I am too old to land just anywhere.",47,49),
+  ('hiker',"Pink leaves come down the stream after rain. There is no pink tree anywhere on this path. I have walked it eleven times.",31,62),('poke:SLAKOTH',"SLAKOTH: ...Slaaa.",56,46)],
+ wild=('DRAGONAIR',60,14,23,'KRUINWOUD_DAL'))
+r('kruinen','KRUINWOUD','MUS_FU_RAINFOREST','ROUTE',lv=(63,66),kans=8,v={},
+ w='TOUCANNON BUZZQUITO VIGOROTH VENOMOTH TROPIUS VOLUGO LEAFEON HERACROSS ALTARIA BATANGO PITAREX SOULIBRI',i='ULTRA_BALL BIG_MUSHROOM MAX_ELIXIR MIRACLE_SEED',
+ n=[("lass","I dropped my sandwich down the hole by the gold tree. It landed exactly below. I checked.",77,43),
+  ('boy_2',"I fell through the one near the ladder twice. It just puts you back on the path. Very educational.",47,47),('poke:AIPOM',"AIPOM: Kikiki!",62,47)])
 r('diepejungle','DIEPE JUNGLE','MUS_FU_RAINFOREST','TOWN',v=dict(oost='verdronkenwoud.west',west='jungleafdaling4.oost'),tier=5,lv=(68,70),
  w='SLAKING TANGROWTH SCOLIPEDE PINSIR HERACROSS SEVIPER MOSAGUAR LUDICOLO KECLEON VOLCARONA SINGULORD COSMODOME',
  n=[('expert_m',"There is no light here at night but the sky. That is why the GYM is here. That, and the rent."),('little_boy',"Something fell behind our house and it is still warm."),('woman_4',"The trees were here first. We ask before we build. They have not said no."),

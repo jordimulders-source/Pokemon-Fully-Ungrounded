@@ -51,6 +51,7 @@ TestMap_EventScript_Klunp::
 	lock
 	faceplayer
 	msgbox TestMap_Text_KlunpIntro, MSGBOX_DEFAULT
+	clearflag FLAG_KLUNP_EIGEN_THEMA
 	trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat
 	cleartrainerflag TRAINER_KLUNP
 	msgbox TestMap_Text_KlunpPostBattle, MSGBOX_DEFAULT
@@ -61,6 +62,19 @@ TestMap_EventScript_Klunp::
 	cleartrainerflag TRAINER_FLOYL
 	cleartrainerflag TRAINER_SLUNK
 TestMap_EventScript_KlunpEnd::
+	release
+	end
+
+@ Extra Klunp (Jordi, 26 dec): zelfde gevecht, maar op zijn eigen nummer, zoals later het derde gevecht.
+TestMap_EventScript_KlunpEigenThema::
+	lock
+	faceplayer
+	msgbox TestMap_Text_KlunpIntro, MSGBOX_DEFAULT
+	setflag FLAG_KLUNP_EIGEN_THEMA
+	trainerbattle_no_intro TRAINER_KLUNP, TestMap_Text_KlunpDefeat
+	cleartrainerflag TRAINER_KLUNP
+	clearflag FLAG_KLUNP_EIGEN_THEMA
+	msgbox TestMap_Text_KlunpPostBattle, MSGBOX_DEFAULT
 	release
 	end
 

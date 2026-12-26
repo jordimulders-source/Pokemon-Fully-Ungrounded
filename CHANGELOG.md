@@ -9513,3 +9513,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2150] - Proefclip Zygarde ronde 2: het deuntje minder druk
 - Jordi over ronde 1: "het is al iets beter, maar het deuntje blijft geowon irritant", "omdat die gewoon te bezig is". Drie nieuwe versies met dezelfde begeleiding: deuntje een octaaf lager, met 16 in plaats van 39 noten, en allebei (`docs/concept/muziek/rijkerproef/`). Niet in de ROM.
+
+### [v.0.0.2151] - Dimensional Warp noemt de juiste Pokémon
+- Bij het binnenkomen van Beheeyem stond er "Singulord twisted the dimensions!"; de tekst noemt nu wie de ability heeft. Daarna wordt de aanvaller teruggezet, zodat bijvoorbeeld Life Orb na Dragon Tail blijft werken. Test: `test/battle/grounded/fu_dimensional_warp.c`.

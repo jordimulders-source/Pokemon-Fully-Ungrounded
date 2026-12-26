@@ -9485,3 +9485,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2141] - Battle! Trainer: proefintro's
 - Op verzoek van Jordi onderzocht of de intro beter kan, met Johto en FireRed (zijn favorieten) als maatstaf: vier proefversies naast de huidige, `docs/concept/muziek/trainer_intro/`. Het goedgekeurde nummer is ongewijzigd en de proeven staan niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2142] - Battle! Klunp ronde 3
+- Twee korte clips (`previews/fu_vs_klunp_r3_*.mp3`): de kantelaar die meteen vol begint, en de hypnose met de kanteling als klap. Nog niet in de ROM.

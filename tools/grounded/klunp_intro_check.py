@@ -9,11 +9,13 @@ def intro(naam):
     m = mido.MidiFile('sound/songs/midi/mus_%s.mid' % naam)
     grens, uit = 5.5 * 4 * m.ticks_per_beat, []
     for t in m.tracks:
-        n = 0
+        n, deel = 0, []
         for x in t:
             n += x.time
             if n < grens and (not x.is_meta or x.type == 'set_tempo'):
-                uit.append((n, str(x.copy(time=0))))
+                deel.append((n, str(x.copy(time=0))))
+        if any('note_on' in y or 'set_tempo' in y for _, y in deel):     # een spoor zonder noten in de intro is niet te horen
+            uit += deel
     return sorted(uit)
 
 

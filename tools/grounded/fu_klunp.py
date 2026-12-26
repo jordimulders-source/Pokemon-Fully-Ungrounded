@@ -11,8 +11,10 @@ ronde 3 (Jordi: "of is de kantelaar ook nog het overwegen waard als die wat mind
 ronde 4 (Jordi: "zet ze eens tegenover elkaar met het hypnose idee, wel aantekening daar dat de hoge tonen meer als piano/synth klinken dan als gitaar"):
   v5 hypnose in 5/4 (3+3+2+2 achtsten)     v7 hypnose in 7/8 (3+2+2); verder zo gelijk mogelijk, climax in 4/4, daarna terug
   gitaren nooit boven HOOGST (de opnames gaan tot 77; daarboven worden ze opgerekt), geen gebroken akkoorden, opgedrukte snaren
+ronde 5 (Jordi: "probeer met 4/4, 5/4 en 7/8"): p4 p5 p7 = hypnose van ronde 2 een octaaf lager met doorklinkende snaren; de drums tellen 4/4, 5/4 of
+  7/8, het figuurtje van zes achtsten schuift erover; aanloop = krimpende maten 8-7-6-5 ("piramide"). p47 = 4/4 met een figuurtje van zeven, p74 = 7/4
 (ronde 1, vier riffs in 7/8, viel af: "teveel hetzelfde nummer"; staat in git, v0.0.2133)
-Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c|k2|hk|v5|v7 ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
+Gebruik: python3.11 tools/grounded/fu_klunp.py [k|h|c|k2|hk|v5|v7|p4|p5|p7|p47|p74 ...]  -> sound/songs/midi/mus_fu_klunp_<x>.mid"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_bleb import grunt, D, KICK, SNARE, TOMH, TOML, HAT, OPEN, CRASH2, RUIS, VOLGORDE
@@ -36,6 +38,83 @@ MAAT = {'v5': dict(n=10, fig=[0, 3, 5, 7, V, 5, 3, 2.5, 2, 0], kick=(0, 2, 4, 6,
         'v7': dict(n=7, fig=[0, 3, 5, 3, 2.5, 2, 0], kick=(0, 2, 5), snare=(3, 6), acc=(0, 3, 5),
                    bas=[0, V, 0, V, V, -2, V, 0, V, 0, 3, V, -2, V], deel=(2, 4, 4, 2, 4, 4))}
 FIG4 = [0, 3, 5, 7, 5, 3, 2.5, 2]                                    # climax: hetzelfde figuurtje recht in 4/4
+
+
+# drums: 5/4 = de 4/4 met een stap erbij, 7/8 = de 4/4 met een hap eruit; bas per twee maten
+PMAAT = {'p4': dict(n=8, kick=(0, 4), snare=(2, 6), bas=[0, V, V, 0, V, V, 3, V, 0, V, V, 0, V, 5, 3, -2], deel=(2, 2, 4, 4, 4, 8)),
+         'p5': dict(n=10, kick=(0, 4, 8), snare=(2, 6, 9), bas=[0, V, V, 0, V, 5, V, 3, V, -2, 0, V, V, 0, V, V, V, 3, V, -2], deel=(2, 2, 2, 4, 4, 6)),
+         'p7': dict(n=7, kick=(0, 4), snare=(2, 6), bas=[0, V, V, 0, V, 3, V, 0, V, V, 0, 5, 3, -2], deel=(2, 2, 4, 6, 6, 8))}
+PMAAT['p74'] = dict(n=14, kick=(0, 4, 8), snare=(2, 6, 10, 12), deel=(1, 2, 2, 2, 2, 4),       # 7/4: een 4/4 en een 3/4 aan elkaar
+                    bas=[0, V, V, 0, V, V, 3, V, 5, V, V, 3, V, -2, 0, V, V, 0, V, V, V, 5, 3, V, 0, V, -2, V])
+PMAAT['p47'] = dict(PMAAT['p4'], fig=[12, 7, 10, 12, 15, 10, 5])
+
+
+def piramide(a, L, M, speel, slag, bekken, x):
+    n, fig = M['n'], M.get('fig', FIG)
+    a.cc('akk', a.t(L, 0), 7, 84); a.cc('akk', a.t(L, 0), 10, 50)
+
+    def klink(delen, t, tonen, sh, vel, acc=6):                      # om en om op twee sporen: elke snaar klinkt door over de volgende heen
+        for i, y in enumerate(tonen):
+            a.q(delen[i % 2], L, 2 * (t + i), 4 if i < len(tonen) - 1 else 2, D + sh + y, vel + (12 if i % acc == 0 else 0))
+
+    def drum(t, m, k):
+        """De riff herhaalt, de drums klimmen (Jordi: "de drums en bekkens zoals angine doen wanneer een ritme established is, zijn ook heel
+        belangrijk"; zelfde trappen als lang_drums): 0 kick, 1 gewone beat, 2 open hihat, 3 dubbel zo snel, 4 = 3 met vullingen en ruis."""
+        g = (.86, .88, .94, 1, 1.05)[k]
+        zet = lambda d, u, ps, nt: slag(d, u, [(p, min(127, int(v * g))) for p, v in ps], nt)
+        half = range(0, n, 2)
+        for b in range(m):
+            u = t + b * n
+            if k < 3:
+                zet('kick', u, [(p, 120) for p in M['kick']] + ([(3, 92)] if k == 2 else []), KICK)
+                if k:
+                    zet('snare', u, [(p, 118) for p in M['snare']] + ([(4.5, 60), (n - .5, 64)] if k == 2 else []), SNARE)
+            else:                                                    # snare op elke tel ertussen
+                zet('kick', u, [(p, 122 if p % 4 == 0 else 114) for p in half], KICK)
+                zet('snare', u, [(p, 120) for p in range(1, n, 2)] + ([(p + .5, 66) for p in range(2, n, 4)] + [(n - .5, 84)] if k == 4 else []), SNARE)
+            if k == 2:
+                zet('hat', u, [(p, 72) for p in half], HAT); zet('hat', u, [(p, 94) for p in range(1, n, 2)], OPEN)
+            elif k == 1:
+                zet('hat', u, [(p, 90 if p % 2 == 0 else 62) for p in range(n)], HAT)
+            elif k == 3:                                             # het bekken gaat ruisen
+                for p in half:
+                    a.n('ruis', L, 2 * (u + p), 2 * min(2, n - p), RUIS, 114 if p == 0 else 94)
+            elif k == 4:
+                for p in range(n):
+                    a.n('ruis', L, 2 * (u + p), 2, RUIS, 122 if p == 0 else 112 if p % 2 == 0 else 94)
+        for b in range(0, m, 2):
+            speel('bas', t + b * n, M['bas'], -12, 120, n)
+
+    A, B, C, D2, E, K = M['deel']
+    rij = lambda m: (fig * (m * n))[:m * n]
+    haak = lambda part, t, r, m, v: speel(part, t, (r * m * n)[:m * n], 12, v, 8)
+    HOOG, LAAG2 = [7, V, V, V, 5, V, V, V], [3, V, V, V, 0, V, V, V]
+    totaal = (A + B + C + D2 + E) * n
+    klink(('git', 'akk'), 0, rij(totaal // n), 0, 98, len(fig))        # elke stap een instrument erbij
+    t = A * n; drum(t, B, 0); bekken(t, 88)                           # bas en kick
+    t += B * n; drum(t, C, 1); bekken(t, 96)                          # gewone beat
+    t += C * n; drum(t, D2, 2); bekken(t, 104); haak('haak', t, HOOG, D2, 94)   # open hihat, tweede gitaar
+    t += D2 * n; drum(t, E, 3); bekken(t, 112); haak('haak', t, HOOG, E, 96); haak('oct', t, LAAG2, E, 92)   # dubbel zo snel, derde gitaar
+    for b in range(E):
+        slag('tom', t + b * n, [(p, 96) for p in (3, 6)], TOMH if b % 2 else TOML)
+    t = totaal
+    i = 0
+    for m in (8, 7, 6, 5):                                           # elke maat een hap korter; het figuurtje begint steeds opnieuw
+        klink(('git', 'akk'), t, (fig * 2)[:m], 0, 104, len(fig))
+        klink(('oct', 'haak') if i % 2 == 0 else ('haak', 'oct'), t, [(i + j) / 2 for j in range(m)], 12, 90, m)
+        if m > 5:
+            bekken(t, 104); slag('kick', t, [(p, 122 if p == 0 else 104) for p in range(0, m, 2)], KICK)
+            slag('snare', t, [(p, 100 + 2 * p) for p in range(1, m, 2)], SNARE); speel('bas', t, [0] + [V] * (m - 3) + [-2, V], -12, 122, m)
+        else:                                                        # het gat: alleen gitaren, dan een korte roffel
+            for j in range(4):
+                a.n('snare', L, 2 * (t + 3) + j, .75, SNARE, 80 + 14 * j)
+        t += m; i += m
+    klink(('git', 'akk'), t, rij(K), 0, 106, len(fig))
+    drum(t, K, 4)
+    for b in range(0, K, 2):
+        bekken(t + b * n, 118)
+    haak('haak', t, HOOG, K, 100); haak('oct', t, LAAG2, K, 98)
+    return t + K * n
 
 
 def oneven(a, L, M, speel, slag, bekken, hoogst):
@@ -127,7 +206,7 @@ def clip(x):
                 i = j
 
         # na de intro (die blijft gelijk): bas naar voren, het figuurtje eronder; zonder dit was de bas in de opname 0-19% van de tijd te horen
-        for part, v in (('bas', 108), ('git', 92 if x[0] == 'k' else 84 if x in MAAT else 70), ('haak', 92), ('oct', 88)):
+        for part, v in (('bas', 108), ('git', 92 if x[0] == 'k' else 84 if x in MAAT or x in PMAAT else 70), ('haak', 92), ('oct', 88)):
             a.cc(part, a.t(L, 0), 7, v)
 
         def slag(part, t, ps, noot):
@@ -187,7 +266,7 @@ def clip(x):
                 if k:
                     bekken(t, 84 + 6 * k)
             omslag(4 * N)
-        elif x in MAAT:
+        elif x in MAAT or x in PMAAT:
             pass
         elif x in ('k2', 'hk'):
             hyp = x == 'hk'
@@ -239,7 +318,9 @@ def clip(x):
         t = 6 * N                                                  # thuis
         if x in MAAT:
             t = oneven(a, L, MAAT[x], speel, slag, bekken, HOOGST)
-        for part, sh in (('git', 12), ('bas', -12), ('oct', 0 if x in MAAT else 24)):
+        if x in PMAAT:
+            t = piramide(a, L, PMAAT[x], speel, slag, bekken, x)
+        for part, sh in (('git', 12), ('bas', -12), ('oct', 0 if x in MAAT or x in PMAAT else 24)):
             a.q(part, L, 2 * t, 8, D + sh, 116)
         slag('kick', t, [(0, 122)], KICK); slag('snare', t, [(0, 114)], SNARE); bekken(t, 112)
         a.build(L, L + (t + 8) / 8, VOLGORDE)
@@ -247,5 +328,5 @@ def clip(x):
 
 
 if __name__ == '__main__':
-    for x in sys.argv[1:] or ('k', 'h', 'c', 'k2', 'hk', 'v5', 'v7'):
+    for x in sys.argv[1:] or ('k', 'h', 'c', 'k2', 'hk', 'v5', 'v7', 'p4', 'p5', 'p7', 'p47', 'p74'):
         clip(x)

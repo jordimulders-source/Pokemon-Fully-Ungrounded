@@ -91,6 +91,21 @@ Gemeten: 0 noten vallen weg, intro gelijk (278 gebeurtenissen).
 - Gemeten in de noten: de klimmende trap slaat elke toon dubbel aan (58 ms per aanslag), de tweede gitaar stopt na elke toon met een gat, het figuurtje houdt per toon 145 ms aan met 29 ms stilte.
 - Voorstel van Claude, nog geen akkoord: drums in 4/4 en het figuurtje in 7 achtsten eroverheen (weer samen na 7 maten, 9,8 s); aanloop naar de klap met krimpende maten 8-7-6-5 ("piramide"). Uitgangspunt is de hypnose van ronde 2, met lagere gitaren.
 
+## Leidraad: hypnose (Jordi, 26 dec, letterlijk)
+- "ja en het idee wordt idd de hypnose, dus telkens meer instrumenten erin, de drums en bekkens zoals angine doen wanneer een ritme established is, zijn ook heel belangrijk"
+- "want dat maakt hun muziek zo vet, het is een soort avontuur waar khn bas en gitaarlijnen opbouwt, opslaat door met zijn voeten het paneel te beheren en zodra je gewend raakt gaat klek helemaal los op de drums"
+- Over de piramide (krimpende maten 8-7-6-5): "de piramide ook geinig".
+
+## Ronde 5: vier maten (26 dec, wacht op Jordi)
+Jordi: "probeer met 4/4, 5/4 en 7/8", "of 7/4 wil je ook toch". `../previews/fu_vs_klunp_r5_*.mp3` (`fu_klunp.py p47 p5 p7 p74 p4`), 172. Tonen van de hypnose van ronde 2, een octaaf lager, om en om op twee sporen zodat elke snaar over de volgende heen doorklinkt. Geen opgedrukte snaren, geen dubbele aanslagen. Clip 1 heeft een figuurtje van zeven achtsten, de andere van zes; clip 5 is clip 1 met zes, ter vergelijking.
+
+| Clip | figuurtje | + bas, kick | + gewone beat | + open hihat, gitaar 2 | + dubbel zo snel, bekken, gitaar 3 | piramide | klap |
+|---|---|---|---|---|---|---|---|
+| 1 en 5: 4/4 | 0:08 | 0:11 | 0:13 | 0:19 | 0:24 | 0:30 | 0:35 |
+| 2: 5/4 | 0:08 | 0:11 | 0:15 | 0:18 | 0:25 | 0:32 | 0:37 |
+| 3: 7/8 | 0:08 | 0:10 | 0:13 | 0:17 | 0:25 | 0:32 | 0:37 |
+| 4: 7/4 | 0:08 | 0:10 | 0:15 | 0:20 | 0:25 | 0:30 | 0:34 |
+
 ## Riffproef ronde 1 (26 dec, afgevallen: "teveel hetzelfde nummer")
 `../previews/fu_vs_klunp_r1_*.mp3`, 33 s, opgenomen uit de game; alleen de riff verschilt. Na de intro: 0:08 gitaar en kick, 0:13 bas en beat in 7/8, 0:17 kort loopje in 2/4 erboven (de drums tellen met dat loopje mee), 0:22 voller met bekkens, 0:27 iedereen de riff.
 

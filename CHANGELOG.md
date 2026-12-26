@@ -9535,4 +9535,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `gba.py`: kleurverschil telt mee bij het samenvoegen van tegels (alleen aan voor La Caltura). Metatiles 1000 / 1004 / 1004. Beelden in `docs/concept/kaarten/lacaltura/r7/`. Nog niet in de ROM.
 
 ### [v.0.0.2155] - Bleb Florp: verdeling van de Pokémon akkoord
-- Jordi: "Verdeling is goed". De teams van Klunp, Floyl, Slunk en Ooump blijven zoals ze in de ROM staan (alleen documenten bijgewerkt).
+- Jordi: "Verdeling is goed", "maar dat wordt later nog meer". De teams van Klunp, Floyl, Slunk en Ooump blijven voor nu zoals ze in de ROM staan (alleen documenten bijgewerkt).

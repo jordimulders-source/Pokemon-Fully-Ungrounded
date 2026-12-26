@@ -9454,3 +9454,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2131] - Muziektheorie: de intro van gevechtsnummers
 - Op vraag van Jordi de intro's van dertien gevechtsnummers uit Emerald en FireRed ontleed (zaagtand van halve tonen, vaste toon met zakkende lijn, landing van een halve toon ernaast) en vergeleken met onze Battle! Trainer: `docs/concept/muziek/THEORIE.md`. Niets in de ROM.
+
+### [v.0.0.2132] - Luisterclips van de gevechtsintro's
+- Jordi wilde de intro's horen: clips van Emerald, FireRed en onze Battle! Trainer (in lagen en naast elkaar, met de rivaal en de Elite Four) in de chat gestuurd. Niets in de ROM; de clips staan niet in de repo. Les over het menupiepje in `docs/lessen/MUZIEK.md`.

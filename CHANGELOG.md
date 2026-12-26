@@ -9610,7 +9610,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zwammenrijk: minder wilde Pokémon (16 naar 8), zoals de andere grotten. Trainers en voorbijgangers staan niet meer vlak voor een grotmond. Ruimte: nog ±11,9 MB vrij.
 - Uitleg, beelden en opnames: `docs/concept/kaarten/dungeons/README.md`.
 
-### [v.0.0.2170] - Twee gyms van binnen: De Lont en De Stoet
+### [v.0.0.2170] - La Caltura r8: markt opnieuw getekend, geen vlekjes meer
+- Jordi: "de markt is nog niet goed, de tenten lijken onafgemaakt en de spullen die ze verkopen zijn 2d, evenals de bloemen perkjes"; "alles wat je gebruitk moet wel netjes zijn, dus geen vlekjes".
+- Alle marktspullen opnieuw: tenten met vier vlakken en palen tot op de grond, toonbank met een blad en een voorkant, fruit, stofrollen, potten, hoeden, Poké Balls en stenen met volume, bloembedden als stenen bak.
+- De vlekken kwamen doordat er veel te veel verschillende tegels getekend waren; bij r7 werden er 500 tot 900 per kaart vervangen door iets wat erop leek. Nu 0 / 9 / 0, alleen in grond en rots en hooguit 3 pixels. Daarvoor zijn er soorten weggelaten (kraamkleuren, tonnen, huistypes per kaart).
+- Kabels hangen echt aan de masten, goederenlijnen lopen door tot de kaartrand, niets staat meer onder een lage kabel, de brug heeft geen water meer op de oever.
+- Vaste regel: elke ronde keurt een agent alle assets vóór Jordi ze ziet (`tools/concept/kaarten/assets_vel.py`, `docs/lessen/KAARTEN.md`).
+- Beelden in `docs/concept/kaarten/lacaltura/r8/`. Nog niet in de ROM; andere kaarten veranderen niet.
+
+### [v.0.0.2171] - Twee gyms van binnen: De Lont en De Stoet
 - **De Lont (San Picante):** je loopt zelf een spoor kruit en steekt het aan. Alles naast het spoor vat vlam: korven openen de deur als ze allemaal in één ronde branden, touwen laten een brug zakken of een hek omhoogspringen. Drie zalen; een emmer zet de zaal terug.
 - **De Stoet (Rio de Saudade):** wie je aanspreekt, danst achter je aan en loopt precies jouw pad na. Bezet alle trommels van een kleur tegelijk, maar loop jezelf niet vast in je eigen rij. Aan het eind worden de dansers Butterfree. De dansers vechten nog niet: de trainernummers zijn op.
 - Beide hebben een lege leaderzaal en een korte weg terug naar de ingang. Oplossingen en randgevallen zijn in de emulator uitgespeeld, samen met De Zandloper. Films: `docs/concept/kaarten/gyms/zalen/`.

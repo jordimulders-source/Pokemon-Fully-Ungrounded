@@ -9,6 +9,7 @@ def er(m,d):
     return o
 RAM=[GLAS,SNEEUW,TEJA,ROOD,BLW,OKER,TURK,ROZE,STEEN,HOUT,PLANK,RIET,IJZER,BLAD,KALK]
 def slag(c,x0,y0,x1,y1): c.shade(x0,y0,x1,y1,RAM)
+P9=9                                    # herhaling van nok- en plintnaden; 8 = op het tegelraster (scheelt tegels)
 def dak(c,x,y,w,ha,hv,R,rib=6,ov=2):
     """zadeldak van boven gezien: achtervlak (licht, verkort), nokbalk, voorvlak, dikke dakrand"""
     def pan(i,j,basis,rij):
@@ -22,7 +23,7 @@ def dak(c,x,y,w,ha,hv,R,rib=6,ov=2):
         for i in range(k,w-k): c.p(x+i,y+j,R[max(0,pan(i,j,0,4)-(0 if j>1 else 1))])
     yn=y+ha
     for i in range(-1,w+1):
-        q=i%9; c.p(x+i,yn,R[4]); c.p(x+i,yn+1,R[0]); c.p(x+i,yn+2,R[0] if q else R[2]); c.p(x+i,yn+3,R[1] if q else R[3]); c.p(x+i,yn+4,R[4])
+        q=i%9 if P9==9 else (i-w//2)%8; c.p(x+i,yn,R[4]); c.p(x+i,yn+1,R[0]); c.p(x+i,yn+2,R[0] if q else R[2]); c.p(x+i,yn+3,R[1] if q else R[3]); c.p(x+i,yn+4,R[4])
     yv=yn+5
     for j in range(hv):
         for i in range(-ov*(j>2),w+ov*(j>2)):
@@ -49,7 +50,7 @@ def romp(c,x,y,w,h,R,ch=6,plint=True,stenen=False):
             if plint and f<7:
                 S=STEEN; t2=(0 if l else 2 if r else 1)
                 col=S[4] if f in(0,7) else S[t2-1 if f>=5 and t2 else t2] if f>1 else S[min(3,t2+1)]
-                if (i-ch)%9==8 and f<6: col=S[3]
+                if ((i-ch)%9==8 if P9==9 else (x+i)%8==3) and f<6: col=S[3]
             if plint and f==7: col=R[3]
             c.p(x+i,yy,col)
         c.p(x+i,b+1,KALK[4])

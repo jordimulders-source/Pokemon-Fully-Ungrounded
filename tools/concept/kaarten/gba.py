@@ -1,13 +1,15 @@
 """Zet een getekende kaart om naar echte GBA-tilesetdata (tegels, paletten, metatiles, map) en rendert het beeld UIT die data.
 Wat niet past, kan dus niet op het plaatje staan.
 Invoer: grond (h,w,4) dekkend, boven (h,w,4) met doorzicht, dicht/boven-speler per cel. Grenzen: include/fieldmap.h, src/field_door.c."""
-import numpy as np, os
+import numpy as np, os, math
 from PIL import Image
 BESCHERM=set()                          # tegels die niet met een lijkende tegel mogen samengaan (letters, cabines); zie sielo.bescherm
 ZACHT={}                                 # tegel -> gewicht: liever niet samenvoegen, maar ook niet ten koste van alles
 LEEFKLEUR=set()                          # kleuren die in de game bewegen (paletwissels): blijven exact en gaan nooit samen met een gewone kleur
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
 TINT=0                                  # >0: tegels van een andere kleur (grijze en rode rots) niet samenvoegen, hoe gelijk ze in licht ook zijn
+VASTPAL={}                               # kaartnaam -> paletten die vaststaan bij paletzoek
+ZOEK=0                                  # >0: zoveel seconden zoeken naar kleurplaatsen waarbij meer tegels samenvallen
 PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
 W3=np.array([.30,.59,.11])**.5
 def _d(a,b): return (((a[:,None]-b[None])*W3)**2).sum(-1)
@@ -65,6 +67,39 @@ def paletten(T,cnt,n=MAXP,it=14,log=print):
         if beste is None or e<beste[0]-1e-6: beste=(e,a,[p.copy() for p in P])
         P=[reduce15(alles[hist[a==i].sum(0)>0],hist[a==i].sum(0)[hist[a==i].sum(0)>0]) if (a==i).any() else P[i] for i in range(len(P))]
     log('  paletten: zonder verlies nodig',vooraf,'-> gebruikt',len(P)); return beste[2],beste[1]
+def paletzoek(T,cnt,n=MAXP,tijd=20,log=print,vast=()):
+    """bij een vaste kleurenset: zoek 13 rijtjes van 15 kleuren zodat (bijna) elke tegel al zijn kleuren in één palet vindt; ruilen zolang het beter wordt"""
+    import random,time
+    H=[]; 
+    for t in T: px=t[t[...,3]>0][:,:3]; H.append(np.unique(px,axis=0,return_counts=True))
+    K=np.unique(np.concatenate([u for u,_ in H]),axis=0); nr={tuple(k):i for i,k in enumerate(K.tolist())}; m=len(K); h=np.zeros((len(T),m))
+    for i,(u,k) in enumerate(H): h[i,[nr[tuple(q)] for q in u.tolist()]]=np.minimum(k,12)
+    D=_d(K.astype(float),K.astype(float)); D=D**.5+(D>0)*25; h*=(np.minimum(cnt,6)**.5)[:,None]      # elke afwijkende kleur telt, ook een kleine
+    r=random.Random(2); vaak=np.argsort(-(h>0).sum(0)); nv=len(vast); P=[{nr[tuple(int(v) for v in q)] for q in p if tuple(int(v) for v in q) in nr} for p in vast]+[set(vaak[:2].tolist()) for _ in range(n-nv)]
+    for i in sorted(range(len(T)),key=lambda i:-(h[i]>0).sum()):                        # begin: inpakken
+        s_=set(np.flatnonzero(h[i]).tolist())
+        if any(s_<=p for p in P): continue
+        k=[p for p in P[nv:] if len(p|s_)<=15]
+        if k: min(k,key=lambda p:len(p|s_)-len(p)).update(s_)
+    P=[sorted(p) for p in P]
+    for p in P:
+        while len(p)<15: c=r.randrange(m); c in p or p.append(c)
+    E=np.stack([h@D[:,p].min(1) for p in P],1); nu=E.min(1).sum(); t0=time.time(); beste=(nu,[list(p) for p in P]); be=nu
+    while time.time()-t0<tijd and beste[0]>0:
+        w=max(0,1-(time.time()-t0)/tijd*1.2); i=r.randrange(n); q=list(P[i])
+        if r.random()<.5: a=E.min(1); t=int(np.argmax(a*np.array([1]) if r.random()<.3 else a*np.random.rand(len(a)))); mis=[c for c in np.flatnonzero(h[t]).tolist() if c not in P[int(E[t].argmin())]]; i=int(E[t].argmin()) if r.random()<.7 else i; q=list(P[i]); mis=[c for c in np.flatnonzero(h[t]).tolist() if c not in q]; c=r.choice(mis) if mis else r.randrange(m)
+        else: c=r.randrange(m)
+        if c in q: continue
+        for _ in range(1+(r.random()<.25)):
+            j=r.randrange(15); 
+            if _ : c=r.randrange(m)
+            if c not in q: q[j]=c
+        if i<nv: continue
+        e=h@D[:,q].min(1); rest=np.delete(E,i,1).min(1); z=np.minimum(rest,e).sum()
+        if z<=nu or r.random()<math.exp(-(z-nu)/(be*.0015*w+1e-9)): P[i]=q; E[:,i]=e; nu=z
+        if nu<beste[0]: beste=(nu,[list(p) for p in P])
+    P=beste[1]; E=np.stack([h@D[:,p].min(1) for p in P],1); print('  paletten gezocht: tegels met verlies',int((E.min(1)>0).sum()),'van',len(T),flush=True)
+    return [K[p] for p in P],E.argmin(1),E<=0
 def ordenen(T,a,P):
     """kleurplaatsen gelijk leggen: dezelfde tekening in andere kleuren wordt dan dezelfde tegel met een ander palet"""
     def patroon(q):
@@ -89,6 +124,56 @@ def ordenen(T,a,P):
     N=[]
     for p,q in enumerate(P): n=np.zeros_like(q); n[perm[p]]=q; N.append(n)
     return [perm[a[i]][q].astype(np.uint8) for i,q in enumerate(T)],N
+def deelzoek(ix,a,P,tijd=20,ruil=None):
+    """verwissel kleurplaatsen binnen de paletten zolang er dan meer tegels samenvallen (zelfde tekening, ander palet, ook gespiegeld).
+    ruil[i] = paletten waarin tegel i zonder verlies past. Verandert niets aan het beeld, alleen het aantal tegels."""
+    import random,time
+    from collections import Counter
+    r=np.random.default_rng(5); w=r.integers(1,2**62,(8,8),dtype=np.uint64); v=r.integers(1,2**62,16,dtype=np.uint64); F=[w,w[:,::-1],w[::-1],w[::-1,::-1]]
+    A=np.zeros((len(ix),4,16),np.uint64); X=np.stack(ix)
+    for f in range(4):
+        for c in range(16): A[:,f,c]=((X==c)*F[f][None]).sum((1,2),dtype=np.uint64)
+    n=len(P); perm=[np.arange(16) for _ in range(n)]; L=[np.flatnonzero(a==p) for p in range(n)]; H=lambda p,q: (A[L[p]]*v[q][None,None]).sum(2,dtype=np.uint64).min(1)
+    per=[set(H(p,perm[p]).tolist()) for p in range(n)]; T=Counter(h for s_ in per for h in s_); begin=len(T); rr=random.Random(3); t0=time.time(); stil=0; beste=len(T); bp=[q.copy() for q in perm]; warm=1.2
+    while time.time()-t0<tijd:
+        p=rr.randrange(n)
+        if not len(L[p]): continue
+        warm=1.2*max(0,1-(time.time()-t0)/tijd*1.25); q=perm[p].copy(); i,j=rr.randrange(1,16),rr.randrange(1,16)
+        if i==j: continue
+        q[i],q[j]=q[j],q[i]
+        if rr.random()<.35: k=rr.randrange(1,16); q[i],q[k]=q[k],q[i]
+        nw=set(H(p,q).tolist()); d=sum(1 for h in nw if T[h]-(h in per[p])==0)-sum(1 for h in per[p] if T[h]==1)
+        if d<=0 or warm>0 and rr.random()<math.exp(-d/warm):
+            for h in per[p]: T[h]-=1
+            for h in nw: T[h]+=1
+            per[p]=nw; perm[p]=q; nu=sum(1 for z in T.values() if z) if stil%50==0 else None; stil+=1
+            if nu is not None and nu<beste: beste=nu; bp=[z.copy() for z in perm]
+    nu=sum(1 for z in T.values() if z)
+    if nu<=beste: bp=perm
+    uit=[bp[a[i]][q].astype(np.uint8) for i,q in enumerate(ix)]; N=[]
+    for p,q in enumerate(P): m=np.zeros_like(q); m[bp[p]]=q; N.append(m)
+    return uit,N,(begin,min(nu,beste))
+def wegkiezen(weg,nodes,nr,per,Q,geb,U,_):
+    """kies welke tegels verdwijnen: steeds de tegel waarvan de beste vervanger het minst opvalt (aantal pixels dat zichtbaar anders wordt x hoe vaak hij voorkomt);
+    wie naar een verdwenen tegel verwees, krijgt zijn eigen op een na beste. Geeft {tegel:(node,spiegeling)} en per tegel de pixels die anders zijn."""
+    R=Q[...,:3]; doorz=np.stack([U[u]==0 for u,p in nodes]); fl=[lambda t:t,lambda t:t[:,:,::-1],lambda t:t[:,::-1],lambda t:t[:,::-1,::-1]]; n=len(nodes)
+    kan=[u for u in sorted(per) if len(per[u])==1 and geb[u,per[u][0]]<900]; C_=np.full((len(kan),n),1e9,np.float32); Fl=np.zeros((len(kan),n),np.uint8); PX=np.zeros((len(kan),n),np.uint8)
+    for i,u in enumerate(kan):
+        k=nr[u,per[u][0]]
+        for f,fn in enumerate(fl):
+            d=np.sqrt(((fn(R)-R[k][None])**2).sum(-1)); m=fn(doorz)!=doorz[k][None]; e=np.minimum(d/45,1.4); e[d<9]*=.3; e=(e+m*20).sum((1,2)); px=((d>30)|m).sum((1,2)); w=e<C_[i]; C_[i][w]=e[w]; Fl[i][w]=f; PX[i][w]=px[w]
+        C_[i][[nr[u,p] for p in per[u]]]=1e9
+    G=np.array([geb[u,per[u][0]] for u in kan],float)**.8; kol={u:[nr[u,p] for p in per[u]] for u in per}; af=np.zeros(len(kan),bool); beste=C_.argmin(1); idx=np.arange(len(kan)); plek={u:i for i,u in enumerate(kan)}
+    for _ in range(weg):
+        c=C_[idx,beste]*G; tot=c.copy(); tot[af]=1e18
+        for i in np.flatnonzero(af):                            # wie hierheen verwijst moet mee verhuizen
+            v=nodes[beste[i]][0]; j=plek.get(v)
+            if j is None or af[j]: continue
+            r=C_[i].copy(); r[kol[v]]=1e9; tot[j]+=(r.min()-C_[i,beste[i]])*G[i]
+        j=int(tot.argmin())
+        if tot[j]>1e8: break
+        af[j]=True; C_[:,kol[kan[j]]]=1e9; m=np.isin(beste,kol[kan[j]]); beste[m]=C_[m].argmin(1)
+    return {kan[i]:(int(beste[i]),int(Fl[i,beste[i]])) for i in np.flatnonzero(af)},[(int(PX[i,beste[i]]),1) for i in np.flatnonzero(af)]
 def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
     """over: celmasker waar de bovenlaag vóór de speler hoort (kruinen, daken). Schrijft tegels/paletten/metatiles/map naar uit/."""
     h,w=grond.shape[0]//16,grond.shape[1]//16; g=grond.copy(); b=boven.copy(); g[...,:3]&=0xF8; b[...,:3]&=0xF8; b[b[...,3]==0]=0; g[...,3]=255
@@ -103,12 +188,13 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
                 k=t.tobytes()
                 if k not in alle: alle[k]=[len(alle),t,0]
                 alle[k][2]+=1; plek[L,y,x]=alle[k][0]
-    T=[v[1] for v in alle.values()]; cnt=np.array([v[2] for v in alle.values()]); P,a=paletten(T,cnt,log=log)
+    T=[v[1] for v in alle.values()]; cnt=np.array([v[2] for v in alle.values()]); P,a=(paletzoek(T,cnt,tijd=ZOEK,vast=VASTPAL.get(naam,()))[:2] if ZOEK else paletten(T,cnt,log=log))
     P=[np.vstack([np.zeros((1,3),np.uint8),p,np.zeros((15-len(p),3),np.uint8)]) for p in P]; n=[int((p[1:].any(1)).sum()) for p in P]
     ix=[]; fout=np.zeros(len(T))
     for i,t in enumerate(T):
         m=t[...,3]>0; p=P[a[i]]; nn=max(1,max(np.flatnonzero(p.any(1)),default=1)); D=_d(t[...,:3].reshape(-1,3).astype(float),p[1:nn+1].astype(float)); q=(D.argmin(1)+1).reshape(8,8); fout[i]=(D.min(1).reshape(8,8)*m).sum(); q[~m]=0; ix.append(q.astype(np.uint8))
     ix,P=ordenen(ix,a,P)
+    if ZOEK: ix,P,z=deelzoek(ix,a,P,ZOEK); print('  kleurplaatsen',naam,z,'fout %.2f%%'%((fout>0).mean()*100),flush=True)
     # ontdubbelen met spiegelen
     uniek={}; ref=[]
     flips=[(0,lambda t:t),(1,lambda t:t[:,::-1]),(2,lambda t:t[::-1]),(3,lambda t:t[::-1,::-1])]
@@ -118,6 +204,7 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
             if k in uniek: ref.append((uniek[k],f)); break
         else: uniek[q.tobytes()]=len(uniek); ref.append((len(uniek)-1,0))
     U=[np.frombuffer(k,np.uint8).reshape(8,8) for k in uniek]; echt=len(U)+1
+    if ZOEK: os.makedirs(uit,exist_ok=True); np.savez(f'{uit}/eigen.npz',wie=np.array([[[-1 if plek[L,y,x] is None else ref[plek[L,y,x]][0] for x in range(w*2)] for y in range(h*2)] for L in (0,1)]))      # welke tegel waar: om te zien wat een voorwerp kost
     weg=0
     if echt>MAXT:                                         # laatste redmiddel: bijna gelijke tegels samenvoegen
         weg=echt-MAXT; nodes=sorted({(u,int(a[i])) for i,(u,f) in enumerate(ref)}); geb={n:0 for n in nodes}
@@ -130,19 +217,22 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
                 if len(per[u])>1: continue
                 E[k,[nr[u,x] for x in per[u]]]=1e18
                 for t_ in np.argpartition(E[k],6)[:6]: par.append((max(0,float(E[k,t_]))*geb[u,p],u,int(t_),f))
-        door={}; vast=set()
-        for e,u,t_,f in sorted(par):
-            if len(door)>=weg: break
-            v=nodes[t_][0]
-            if u in door or v in door or u in vast or u==v: continue
-            door[u]=(t_,f); vast.add(v)
+        door={}; erg=[]
+        if ZOEK: door,erg=wegkiezen(weg,nodes,nr,per,Q,geb,U,{(u,int(a[i])):0 for i,(u,f) in enumerate(ref)})
+        else:
+            vast=set()
+            for e,u,t_,f in sorted(par):
+                if len(door)>=weg: break
+                v=nodes[t_][0]
+                if u in door or v in door or u in vast or u==v: continue
+                door[u]=(t_,f); vast.add(v)
         blijf=[i for i in range(len(U)) if i not in door]; nw={o:k for k,o in enumerate(blijf)}; a=a.copy()
         for i,(u,f) in enumerate(ref):
             if u in door: t_,ff=door[u]; ref[i]=(nw[nodes[t_][0]],f^ff); a[i]=nodes[t_][1]
             else: ref[i]=(nw[u],f)
         U=[U[i] for i in blijf]; weg-=len(door)
         if weg>0: log('  LET OP: nog',weg,'te veel')
-        weg=len(door)
+        weg=len(door); print('  samengevoegd',naam,weg,'pixels anders per tegel: 0-3',sum(e<4 for e,_ in erg),'4-9',sum(4<=e<10 for e,_ in erg),'10+',sum(e>=10 for e,_ in erg),flush=True)
     U=[np.zeros((8,8),np.uint8)]+U
     def ent(i):
         if i is None: return 0

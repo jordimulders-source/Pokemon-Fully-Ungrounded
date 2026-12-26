@@ -146,6 +146,7 @@ def vlonder(k,cel):
     for y,x in zip(*np.nonzero(cel&~onder)):
         if y+1>=k.H: continue
         X,Y=x*P,(y+1)*P; g.r(X,Y,X+15,Y+5,PLANK[2]); g.r(X,Y,X+15,Y,PLANK[1]); g.r(X,Y+5,X+15,Y+5,PLANK[3]); g.r(X,Y+6,X+15,Y+6,HOUT[4]); g.r(X+15,Y,X+15,Y+5,PLANK[3])
+        if not k.nat[min(k.ph-1,Y+8),X+8]: continue                # hier ligt de brug op de oever: geen water en geen palen eronder
         for j in range(7,13): g.r(X,Y+j,X+15,Y+j,JW[4] if j<10 else JW[3])
         if x%2==0: g.r(X+5,Y+7,X+10,Y+15,HOUT[4]); g.r(X+6,Y+7,X+9,Y+14,HOUT[2]); g.r(X+6,Y+7,X+6,Y+14,HOUT[0])
     t=np.where(yy%8==7,2,np.where(yy%8==0,0,1)); t=np.where(hor,np.where(xx%8==7,2,np.where(xx%8==0,0,1)),t); 

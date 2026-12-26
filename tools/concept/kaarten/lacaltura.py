@@ -1,9 +1,11 @@
 """La Caltura r3 (24 dec): kloof met doorlopende contouren, naar Sootopolis/Mt. Chimney/Mt. Pyre (eerdere rondes: lacaltura_r1.py, lacaltura_r2.py).
-python3 lacaltura.py <uitmap> [rom] [rand|midden|bodem]   rom = echte GBA-tegels + budget + schermbeelden"""
+python3 lacaltura.py <uitmap> alles   (of: <uitmap> [rom] [rand|midden|bodem])   rom = echte GBA-tegels + budget + schermbeelden"""
 import proef7, landschap, bouwer, veld, markt, huizen, sielo
 from proef7 import *
 from PIL import Image
 from markt import spiegel,paleis,woning,stal,kleed,kar,parasol,lantaarn,bak,bank,kratten,slinger,waslijn,vlagmast,banier,bloempot,perk,vaten
+from spullen import kraam,kleed,kar,parasol,bak,bank,kratten,slinger,waslijn,vlagmast,banier,bloempot,perk,vaten,mast
+import centers2; centers2.P9=8
 markt.deuren_aan()
 def zacht_(f): return lambda *a,**k:(lambda o:(setattr(o,'merk','zacht'),o)[1])(f(*a,**k))
 bak=zacht_(bak); kratten=zacht_(kratten)
@@ -14,8 +16,20 @@ BIO['bodem']=b_(MOS,MOSP,KL2,MEERW,T2(BLAD,BLAD,PAB),BLAD,0,lambda:[jungle.varen
 BIO['caltura']=b_(PUNA,PADK,KLEI,MEERW,T2(QUE),ICHU,1,lambda:[bush(1),bush(1,MAG),kei(KLEI)],KLEI,.3,pad='aarde',n=(4,2))
 BIO['kloof']=dict(BIO['caltura'],bm=lambda:[bush(1)])                 # midden: struiken in plaats van bomen, de tegels gaan naar de stad
 chalet_=bouwer.GEB['chalet']; missie_,mart_=bouwer.GEB['pc_missie'],bouwer.GEB['mart']
-bouwer.GEB.update(b1=lambda:huizen.jaen(OKER,TURK,0,1),b2=lambda:huizen.gestapeld(OKER,TURK),o1=lambda:huizen.leem(huizen.WARM,TURK),o2=lambda:huizen.jaen(OKER,TURK),j2=lambda:huizen.jaen(TURK,ROOD),r1=lambda:huizen.jaen(ROZE,TURK,0,1),r2=lambda:huizen.gestapeld(ROZE,BLW),
- kabel=lambda:station(),kabel2=lambda:station(BLW),kabel3=lambda:station(OKER),cholet=lambda:cholet_(),chalet=lambda:hut(),pc_missie=lambda:vast_(huizen.center()),mart=lambda:mart2(),paleis=lambda:paleis())
+bouwer.GEB.update(b1=lambda:huizen.jaen(OKER,TURK,0,1),b2=lambda:stapelhuis(OKER,TURK),o1=lambda:huizen.leem(huizen.WARM,TURK),o2=lambda:huizen.jaen(OKER,TURK),j2=lambda:huizen.jaen(OKER,ROOD),j3=lambda:huizen.jaen(ROZE,ROOD),r1=lambda:huizen.jaen(ROZE,TURK,0,1),r2=lambda:stapelhuis(ROZE,BLW),
+ kabel=lambda:station(),kabel2=lambda:station(BLW),kabel3=lambda:station(OKER),cholet=lambda:cholet_(),chalet=lambda:hut(),pc_missie=lambda:vast_(kleurset.pertegel(huizen.center(),('50b0e8 80d058','80d058>f8c868 48a050>e8b070 f06050>e0a048'))),mart=lambda:mart2(),paleis=lambda:paleis_())
+import kleurset
+_lant=lantaarn
+def lantaarn(): return kleurset.zet(_lant(),'d8d0d8>f8f0d8 98a0b8>b8b0c0 888098>b8b0c0 585880>482838')
+def paleis_():
+    """ramen met witte roeden: glas, okermuur en kozijn passen dan samen in één palet"""
+    o=kleurset.pertegel(kleurset.zet(paleis(),'183840>403858 585880>403858'),kleurset.LINT); a=o.a
+    for y in range(0,o.h,8):
+        for x in range(0,o.w,8):
+            t=a[y:y+8,x:x+8]; v=(t[...,0].astype(int)<<16)|(t[...,1].astype(int)<<8)|t[...,2]
+            if (v==0x98e0f8).any():
+                for u,w in ((0xb07048,0x905840),(0x48a0a0,0xf8f8f8),(0x3058a0,0x3880d0),(0x387088,0x3880d0)): t[v==u,:3]=(w>>16,w>>8&255,w&255)
+    return o
 def mart2(): o=huizen.mart(); o.merk='fruit'; return o
 def station(K=ROOD,stand=0):
     """drie stations, één onderbouw: alleen het dak heeft de kleur van de lijn (deelt zijn tegels)"""
@@ -24,9 +38,24 @@ def station(K=ROOD,stand=0):
         m=v==kl(ROOD[i])
         if K is not ROOD: a[m&(rij<55),:3]=K[i][:3]
         a[m&(rij>=65),:3]=IJZER[3][:3]
-    spiegel(o); huizen.voetvoor(o,97,6,105,17,(40,72)); huizen.schuifpui(o,56,97,stand); o.merk='zacht'; return o
-def hut(stand=0): o=spiegel(chalet_(),8); huizen.hutdeur(o,o.w//2,80,TURK,stand); return o
-def cholet_(stand=0): o=spiegel(cholet(),8); huizen.schuifpui(o,48,129,stand,22); return o
+    dak_kast(o,K); spiegel(o,8); huizen.voetvoor(o,97,6,105,17,(40,72)); huizen.schuifpui(o,56,97,stand); kleurset.pertegel(o,kleurset.LINT); o.merk='zacht'; return o
+KASTK=hx('f8f8f8','b8b0c0','b8b0c0','403858','281838')               # grijzen die in elk dakpalet zitten: dan delen de drie stations hun kast
+def dak_kast(o,K):
+    """kast van het kabelwiel: bovenkant, zijkant, voorkant en schaduw op het dak, met een voet waar hij op het dak staat"""
+    o.shade(30,34,84,41,[K]); o.r(31,0,80,37,KASTK[4]); o.r(32,1,79,8,KASTK[0]); o.r(32,7,79,8,KASTK[1]); o.r(32,9,79,36,KASTK[2]); o.r(36,11,75,34,KASTK[4])
+    for y in range(-11,12):
+        for x in range(-17,18):
+            d=math.hypot(x/16.5,y/11)
+            if d<=1: o.p(int(55.5+x),23+y,KASTK[0 if x+y<-4 else 1] if d>.76 else KASTK[1] if abs(x)<2 or abs(y)<1 or d<.25 else KASTK[3])
+    o.r(29,37,82,40,KASTK[4]); o.r(30,38,81,38,KASTK[0]); o.r(30,39,81,39,KASTK[2])
+def hut(stand=0): o=spiegel(chalet_(),8); huizen.hutdeur(o,o.w//2,80,TURK,stand); kleurset.zet(o,'683838>482838 387088>403858 183840>482838'); return kleurset.pertegel(o,('70d0b8','c0d8f0>f8f8f8 585880>482838 f8c868>e8b070 403858>482838 d8d0d8>f8f8f8'),('48a0a0','c0d8f0>f8f8f8 585880>482838 f8c868>e8b070 403858>482838'))
+def cholet_(stand=0):
+    o=spiegel(cholet(),8); huizen.schuifpui(o,48,129,stand,22); deel=lambda t,y0,y1,x0,x1: kleurset.zet(type('V',(),dict(a=o.a[y0:y1]))(),t,0,x0,x1)
+    for a,b in ((0,29),(67,96)): deel('f8f0d8>f8f8f8 f0d8b0>b8b0c0',22,52,a,b); deel('f0d8b0>b8b0c0 d8d0d8>b8b0c0',88,136,a+(a>0)*-2,b+(a==0)*3)      # dakterras, vensterbanken en plint in één stel grijzen
+    deel('f8c8e8>b8b0c0',40,54,0,96); kleurset.zet(o,'585880>403858 183840>482838 387088>48a0a0 68b8e0>50b0e8 3058a0>3880d0 e0a048>f8c868 b07048>905840 f8e8a0>f8f0d8'); return kleurset.pertegel(o,('d8d0d8 f8f0d8','d8d0d8>b8b0c0'),('d8d0d8 f0d8b0','f0d8b0>b8b0c0'),('c84898','982848>482838 905840>482838 888098>b8b0c0 d8d0d8>f8f0d8'),('70d0b8','387088>48a0a0 183840>482838'),kleurset.LINT)
+def stapelhuis(M,L):
+    o=huizen.gestapeld(M,L); y=o.h-6-72      # doek en rand op het dakterras: kleuren die samen in één palet passen
+    kleurset.zet(o,'f8c868>f8a088 e0a048>f06050 d8d0d8>f8f0d8 585880>403858',y,0,32); return kleurset.zet(o,'d8d0d8>f8f0d8 982848>905840',y,32)
 def vast_(o): o.merk='fruit'; return o      # letters, ballen, gezichten: nooit samenvoegen
 def font_():
     """fontein in twee schalen, alles in dezelfde kijkhoek (ellipsen 0,6 hoog); water met diepte, lichtlijnen, rimpels en schuim waar de stralen neerkomen"""
@@ -114,7 +143,7 @@ def klif(s,k,R,tex,G,h=32,**kw):
             m=sh(top,0,z*d).copy()
             for j in range(4,int(h*(1-d/ZB))+1,4): m|=sh(top,j,z*d)
             m&=~klaar_; klaar_|=m; s.rots|=m; t=tex[(s.yy//2+d*2)%tex.shape[0],(s.xx+s.yy)%tex.shape[1]]*0+(1 if z<0 else 2)
-            gr=((s.yy+(d*3)//2)%16); t=np.where(gr==0,3,np.where(gr==1,1 if z<0 else 1,t)); t=np.where((d>=ZB-3),3,t); t=np.where(d<=2,2,t)
+            gr=((s.yy+(d*3)//2)%8); t=np.where(gr==0,3,np.where(gr==1,1 if z<0 else 1,t)); t=np.where((d>=ZB-3),3,t); t=np.where(d<=2,2,t)
             for i in range(5): s.zet(m&(t==i),R[i])
             if d==ZB: s.zet(m,R[4])
     return u,top
@@ -130,18 +159,30 @@ def pad(s,cel,R=PAD,G=GRAS,soort='keien',r=7):
     if soort!='aarde': return _pad(s,cel,R,G,soort,r)
     c=[sh(cel,a,b_) for a,b_ in ((1,0),(-1,0),(0,1),(0,-1))]; x=s.xx%P; y=s.yy%P; g=lambda m:np.kron(m,np.ones((P,P),bool)); B_,O_,L_,R_=map(g,c)
     # rand hangt alleen van de vier buurcellen af (weinig tegels): inspringende rafelrand en ruime bochten, eigen golf per zijde
-    gx=np.array([2,1,1,2,3,3,4,4,3,2,2,3,4,3,3,2]); gy=np.array([3,3,2,1,1,2,2,3,4,4,3,3,2,2,3,3]); pm=g(cel)
+    gx=gy=np.array([3,3,2,1,1,2,3,4,4,3,2,1,1,2,3,3])      # spiegelbeeld per cel: links en rechts, boven en onder zijn dezelfde tegels
+    pm=g(cel)
     pm&=~(~B_&(y<gx[x]))&~(~O_&(y>15-gy[x]+1))&~(~L_&(x<gy[y]))&~(~R_&(x>15-gx[y]+1))
     r_=9
     for v,h,X,Y in ((B_,L_,x,y),(B_,R_,15-x,y),(O_,L_,x,15-y),(O_,R_,15-x,15-y)): pm&=~(~v&~h&(X<r_)&(Y<r_)&((X-r_)**2+(Y-r_)**2>(r_-1)**2))
     s.padcel|=cel
-    s.textuur(pm,veld.aarde(),R); rf=pm&edge(pm,2)&(((s.xx*5+s.yy*3)//4%4)<2); s.zet(pm&edge(pm,1),R[2]); s.zet(rf,R[2])
+    s.textuur(pm,veld.aarde(),R); rf=pm&edge(pm,2)&(np.minimum(x,15-x)//2%2==np.minimum(y,15-y)//2%2); s.zet(pm&edge(pm,1),R[2]); s.zet(rf,R[2])
     if S.get('pm') is None: S['pm']=np.any([vlek(s.W,s.H,*q,5,.12) for q in S['plein']],0)
     st=cel&S['pm']
     if st.any(): _pad(s,st,KEI,G,'keienvol',r)
     return pm
 veld.Kaart.pad=pad
 landschap.zoekpad=zoek
+def stapel():
+    """rotswand van 16x16: vier ongelijke afgeronde brokken in twee verspringende lagen (de rand van de wand kost dan nog de helft van de tegels)"""
+    t=np.full((16,16),4); 
+    for x0,y0,w,h in ((1,0,8,7),(10,1,6,6),(-3,8,6,7),(4,7,9,8)):
+        for j in range(h):
+            for i in range(w):
+                hoek=min(i,w-1-i)+min(j,h-1-j)
+                if hoek<(2 if w>7 else 1): continue
+                t[(y0+j)%16,(x0+i)%16]=0 if j==0 and i<w-2 or i==0 and j<h-2 else 2 if j>=h-2 or i>=w-1 else 1
+    return t
+landschap.ROTS=stapel()                                # stenen herhalen om de cel: elke bocht van de wand kost de helft van de tegels
 def lucht(k,soort,seed=3): k.zet(np.ones((k.ph,k.pw),bool),hx(*['70b8f8']*5)[0])           # als Mt. Pyre Summit: effen, alleen boven de top
 landschap.achtergrond=lucht
 # ---- hoogtes, met de hand uitgezet: (x,y) van de zuidrand van elk terras; bewust ongelijk (landtongen, inhammen, dubbele wanden)
@@ -155,7 +196,7 @@ LINKS=[[(34,0),(44,2),(51,8),(58,5),(67,9),(74,3),(85,6)],[(117,0),(119,5),(124,
 RECHTS=[[(38,0),(43,3),(50,9),(57,5),(66,12),(74,6),(82,4),(99,8),(107,5),(116,9),(121,3),(122,0),(142,0),(149,12)],[(103,0),(110,4),(116,0)]]
 ZAK={6:0,5:0,4:3,3:6,2:6,1:6,0:6}; zak=lambda y,l:y+ZAK[l]            # terrassen onder de rand zijn dieper gemaakt: alles schuift mee
 TREE={5:(28,34),4:(25,30),3:(31,36),1:(25,31)}                                  # rechte stukken rand waar een trap past
-landschap.steen_=lambda b:[kei(BIO[b]['ro'],0,32,32)]                 # één grote kei per gebied is genoeg
+landschap.steen_=lambda b:[kei(BIO[b]['ro'])]                 # één grote kei per gebied is genoeg
 def hf(W,H):
     x=np.arange(W); y=np.arange(H); L=np.zeros((H,W),int); r=np.random.default_rng(4); ruw=lambda n,s: np.interp(np.arange(n),np.arange(0,n+s,s),r.uniform(-1,1,n//s+2)[:len(np.arange(0,n+s,s))])
     for n in range(1,6):
@@ -181,38 +222,68 @@ def grasveld(k,m,*a,**q):
     vrij=~k.rots.reshape(k.H,P,k.W,P).any((1,3)); return _gras(k,m&vrij,*a,**q)
 for m_ in list(sys.modules.values()):
     if getattr(m_,'grasveld',None) is _gras: m_.grasveld=grasveld
-gba.TINT=.8
+gba.TINT=.8; gba.ZOEK=18
+import kleurset; gba.VASTPAL=dict(rand=kleurset.vaste('stad','plein','sneeuw','rood','oker','blauw','turk','tuin','m_roze','m_oker','cholet'),midden=kleurset.vaste('stad','plein','rood','oker','blauw','turk','tuin','m_roze','m_oker'),bodem=kleurset.vaste('stad','plein','mos','rood','oker','blauw','turk','tuin','m_roze'))
 _leg=veld.Kaart.leg
 def leg(s):
+    leg_(s); import kleurset; og=np.kron(s.onder,np.ones((8,8),bool)); vg=s.g.a.copy(); kleurset.vast(vg,True); kleurset.pertegel(type('V',(),dict(a=vg,h=s.ph,w=s.pw))(),('a0d070 c08050','c08050>c09068 e8b070>e0b088')) if og.any() else 0; s.g.a[og]=vg[og]      # een muur onder een kabel houdt zijn muurkleuren
+    kleurset.vast(s.g.a); gq=s.g.a; gq[(gq[...,:3]==(0xf0,0xd8,0xb0)).all(2)&~og,:3]=(0xf8,0xc8,0xa0); kleurset.vast(s.b.a,True); donkergras(s.b.a); gd=s.g.a; gd[(gd[...,:3]==(0x18,0x38,0x40)).all(2)&~s.nat,:3]=(0x40,0x38,0x58); bewaak(s);
+def donkergras(a):
+    """de donkere rand van hoog gras op aarde: dezelfde tint als de aarde eromheen"""
+    t=a.reshape(a.shape[0]//8,8,-1,8,4).transpose(0,2,1,3,4).copy(); v=(t[...,0].astype(int)<<16)|(t[...,1].astype(int)<<8)|t[...,2]; m=(v==0x183840)&(v==0x687838).any((2,3))[...,None,None]; t[m,:3]=(0x40,0x38,0x58); a[:]=t.transpose(0,2,1,3,4).reshape(a.shape)
+def bewaak(s):
+    """alles wat een voorwerp of kabel is mag nooit met een andere tegel samengaan; alleen randjes van grond en rots mogen dat, en alleen als je het niet ziet"""
+    t=lambda A: A.reshape(s.H*2,8,s.W*2,8,4).transpose(0,2,1,3,4)
+    b=s.b.a.copy(); b[...,:3]&=0xF8; b[b[...,3]==0]=0
+    for A,m in ((t(b),t(b)[...,3].any((2,3))),(t(np.dstack([s.g.a[...,:3]&0xF8,np.full((s.ph,s.pw),255,np.uint8)])),s.onder)):
+        for y,x in zip(*np.nonzero(m)): gba.BESCHERM.add(A[y,x].tobytes())
+def leg_(s):
+    s.onder=np.zeros((s.H*2,s.W*2),bool)
     """kabels en cabines hangen boven alles: op die cellen gaat wat eronder staat (gebouw, mast) naar de onderste laag, de kabel naar de laag over de speler"""
     _leg(s); K_=C(s.pw,s.ph); K_.a=s.kab.a.copy()
+    for q in s.ob:                                              # kabels eindigen op de balken van de mast en lopen achter de poten langs
+        if q[3].w==32 and q[3].h==96: K_.a[q[2]+2:q[2]+96,max(0,q[1]):q[1]+32]=0
+    for (a,b),q in getattr(s,'goed',{}).items(): K_.p(a,b,q)      # de goederenlijn hangt vóór de masten van de andere lijn langs
     for x,y,o in s.kabien: K_.at(o,x,y)
     al=K_.a[...,3]>0
     for Y in range(s.H):
         for X in range(s.W):
             z=(slice(Y*P,Y*P+P),slice(X*P,X*P+P)); m=al[z]
             if not m.any(): continue
-            if not s.over[Y,X]: b=s.b.a[z]; q=b[...,3]>0; s.g.a[z][q]=b[q]; b[...]=0
+            if not s.over[Y,X]: b=s.b.a[z]; q=b[...,3]>0; s.g.a[z][q]=b[q]; b[...]=0; s.onder[Y*2:Y*2+2,X*2:X*2+2]|=q.reshape(2,8,2,8).any((1,3))
             s.b.a[z][m]=K_.a[z][m]; s.over[Y,X]=True; t=s.b.a[z].copy(); t[...,:3]&=0xF8; t[t[...,3]==0]=0
             for j in (0,8):
                 for i in (0,8):
                     if m[j:j+8,i:i+8].any(): gba.ZACHT[t[j:j+8,i:i+8].tobytes()]=12.          # een kabel met gaten valt meteen op
 veld.Kaart.leg=leg
+def doorhang(p,q):
+    """kabel als keten van vaste stukjes van 8 px (helling 0, 1/4, 1/2 of 1): steil bij het hoge punt, vlak bij het lage. Kost een handvol tegels in plaats van honderd."""
+    (x0,y0),(x1,y1)=p,q
+    if abs(y1-y0)>=abs(x1-x0): return [(x0,y,True) for y in range(y0,y1,1 if y1>y0 else -1)]
+    if x0>x1: return doorhang(q,p)[::-1]
+    n=max(1,(x1//8-x0//8)); d=round((y1-y0)/4)*4; z=1 if d>0 else -1; r=[0]*n; rest=abs(d)//4
+    for stap in (1,1):                                        # 2, 4 en dan 8 px per stukje, van het hoge punt af
+        for i in (range(n) if z>0 else range(n-1,-1,-1)):
+            if rest>=stap: r[i]+=stap; rest-=stap
+    u=[]; y=y0//4*4
+    for i,s_ in enumerate(r):
+        X=x0//8*8+i*8
+        for j in range(8): u.append((X+j,y+z*(s_*4*j//8),False))
+        y+=z*s_*4
+    return u
 def kabel(k,pts,cab=(),bak=False):
     """draagkabels langs masttoppen en stationswielen (pixels); cab = (lengte langs de lijn 0..1, kleur)"""
-    pts=[(a//1,b//1) for a,b in pts]; lens=[math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(pts,pts[1:])]; tot=sum(lens)
-    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
-        n=max(abs(x1-x0),abs(y1-y0))
-        for i in range(n+1):
-            x,y=x0+(x1-x0)*i//n,y0+(y1-y0)*i//n; st=abs(y1-y0)>=abs(x1-x0)
-            for d in ((0,) if bak else (-7,7)):
-                a,b=(x+d,y) if st else (x,y+(d>0)*5); k.kab.p(a,b,IJZER[4]); k.kab.p(a+(1 if st else 0),b+(0 if st else 1),IJZER[1]); bak and k.kab.p(a,b+2,IJZER[4])
+    pts=[(a//1,b//1) for a,b in pts]; lijn=[]; k.goed=getattr(k,'goed',{})
+    M=getattr(k,'mastp',set())
+    for p,q in zip(pts,pts[1:]):
+        if abs(q[0]-p[0])>abs(q[1]-p[1]): z=16 if q[0]>p[0] else -16; p,q=((p[0]+z,p[1]) if p in M else p),((q[0]-z,q[1]) if q in M else q)      # de kabel begint aan de zijkant van de mast, precies op zijn balk
+        lijn+=doorhang(p,q)
+    for x,y,st in lijn:
+        for d in ((0,) if bak else (-8,8)):
+            a,b=(x+d,y) if st else (x,y+(d>0)*8); k.kab.p(a,b,IJZER[4]); bak and k.goed.update({(a,b):IJZER[4],(a,b+1):KEI[2],(a,b+2):IJZER[4]}); k.kab.p(a+(1 if st else 0),b+(0 if st else 1),KEI[2]); bak and k.kab.p(a,b+2,IJZER[4])
     for q,K in cab:
-        r=q*tot
-        for (a,b),l in zip(zip(pts,pts[1:]),lens):
-            if r<=l: x,y=int(a[0]+(b[0]-a[0])*r/l),int(a[1]+(b[1]-a[1])*r/l); break
-            r-=l
-        o=bakje(K) if bak else cabine(K); k.kabien.append((x-16,y-1,bescherm(o)))
+        x,y,st=lijn[int(q*(len(lijn)-1))]; x,y=(x,y//8*8+4) if st else (min(lijn,key=lambda t:abs(t[0]-x//8*8)+99*t[2])[:2])      # cabine op het raster: dan is elke cabine dezelfde tegels
+        o=spiegel(kleurset.zet(bakje(K),'d8d0d8>f8f0d8 98a0b8>b8b0c0 888098>b8b0c0 585880>403858') if bak else cabine(K) if K is BLW else kleurset.zet(cabine(K),'98e0f8>f8f8f8 50b0e8>b8b0c0 3880d0>b8b0c0 98a0b8>b8b0c0 d8d0d8>f8f8f8 888098>b8b0c0'),0); k.kabien.append((x-16,y-1,bescherm(o)))
 def bakje(K):
     """open ertsbakje van een goederenlijn: geen deur, geen ramen, vol stenen"""
     c=C(32,32); c.r(15,0,16,9,IJZER[4])
@@ -224,36 +295,36 @@ def bakje(K):
     for y in range(17,29): b=9-(y-17)//4; c.r(16-b,y,15+b,y,K[4 if y==28 else 1 if y<20 else 2]); c.r(16-b,y,16-b,y,K[4]); c.r(15+b,y,15+b,y,K[4])
     c.r(6,17,25,18,K[4]); return c
 # ---- wensplekken; zoekplek() zoekt de dichtstbijzijnde plek op dat terras die vlak en vrij is
-HUIS=[('paleis',19,88,2),('kabel',11,29,5),('cholet',48,34,5),('j2',5,24,5),('r1',40,26,5),('r1',24,20,5),('chalet',36,10,6),('chalet',50,8,6),
- ('b2',14,53,4),('o1',22,48,4),('b1',31,52,4),('b2',35,46,4),('o1',46,55,4),
- ('kabel',12,71,3),('b2',17,63,3),('o1',34,65,3),('kabel3',40,73,3),
- ('pc_missie',12,89,2),('mart',39,88,2),('kabel2',46,99,2),('b1',7,90,2),('b1',47,87,2),
+HUIS=[('paleis',19,88,2),('kabel',11,29,5),('cholet',48,34,5),('j2',5,24,5),('j3',40,26,5),('j3',24,20,5),('chalet',36,10,6),('chalet',50,8,6),
+ ('r1',14,54,4),('b1',23,54,4),('r1',31,55,4),('r1',38,53,4),('b1',46,55,4),
+ ('kabel',12,71,3),('r1',17,63,3),('b1',34,65,3),('kabel3',40,73,3),
+ ('pc_missie',12,89,2),('mart',39,88,2),('kabel2',46,99,2),('b1',7,90,2),('r1',47,87,2),
  ('kabel2',37,118,1),('r2',30,110,1),('r2',46,130,0),('o1',12,109,1),
- ('b1',17,128,0),('r1',33,125,0),('o1',40,128,0)]
-ST=lambda K,s,W=48,v='luifel':(lambda:stal(K,s,W,v,8))
+ ('o1',17,128,0),('r2',33,125,0),('o1',40,128,0)]      # elke kaart eigen huistypes: rand = Calle Jaén met balkon, midden = laag met pannendak, bodem = leem en gestapeld
+ST=lambda K,s,W=48,v='luifel':(lambda:kraam(K,s,W,v))
 # markten: (tekening,x,y,terras,(breed,diep))
-MARKT=[(ST(ROOD,'fruit',64),20,29,5,(4,3)),(ST(BLW,'pot',48,'punt'),25,28,5,(3,3)),(ST(TURK,'doek',48,'zeil'),29,30,5,(3,3)),(ST(MAGR,'bloem',48,'punt'),33,29,5,(3,3)),
- (ST(OKER,'gril',64),19,36,5,(4,3)),(ST(ROOD,'hoed',48,'zeil'),24,37,5,(3,3)),(ST(BLW,'bal',64),29,37,5,(4,3)),(ST(OKER,'doek',48,'punt'),35,36,5,(3,3)),
- (ST(OKER,'fruit',48,'punt'),17,93,2,(3,3)),(ST(ROOD,'doek',64),17,98,2,(4,3)),(ST(TURK,'bloem',48,'zeil'),31,93,2,(3,3)),(ST(OKER,'gril',48),32,98,2,(3,3)),(ST(OKER,'fruit',48,'punt'),36,94,2,(3,3)),
- (ST(MAGR,'steen',64),30,133,0,(4,3)),(ST(TURK,'steen',48,'punt'),24,134,0,(3,3)),(ST(OKER,'bal',48,'zeil'),36,134,0,(3,3))]
-SPUL=[(lambda:kleed('pot'),24,33,5,(3,2)),(lambda:kleed('hoed',BLW),33,33,5,(3,2)),(kar,15,34,5,(3,1)),(kratten,38,33,5,(2,1)),(parasol,41,37,5,(3,2)),(lambda:parasol(BLW),45,37,5,(3,2)),(parasol,28,21,5,(3,2)),(bank,18,22,5,(2,1)),(lambda:bak(ROOD),21,24,5,(2,1)),(waslijn,3,29,5,(5,1)),(lambda:bak(),17,32,5,(2,1)),
- (kratten,40,49,4,(2,1)),(lambda:bak(ROOD),29,54,4,(2,1)),
- (lambda:bak(ROOD),40,76,3,(2,1)),(kratten,20,69,3,(2,1)),
- (lambda:bak(ROOD),20,90,2,(2,1)),(lambda:bak(ROOD),28,90,2,(2,1)),
- (waslijn,29,112,1,(5,1)),(kratten,43,120,1,(2,1)),(kar,20,115,1,(3,1)),(bank,33,137,0,(2,1)),(lambda:kleed('steen',TURK),27,138,0,(3,2)),(waslijn,10,134,0,(5,1)),(kratten,38,138,0,(2,1))]
-LAMP=[(18,33,5),(28,33,5),(37,37,5),(17,91,2),(32,91,2),(24,98,2),(30,137,0),(27,54,4),(33,74,3)]
-SLING=[(19,33,6),(28,34,6),(26,91,5),(26,136,6)]                  # vlaggetjes: x, onderkant paal, breedte in cellen
-VLAG=[(ROOD,18,96,2,0),(ROOD,31,96,2,0),(TURK,17,29,5,0),(TURK,37,30,5,0),(OKER,9,31,5,0),(OKER,46,33,5,0),(ROOD,42,14,6,0),(ROOD,32,55,4,0),(TURK,24,71,3,0),(TURK,45,96,2,0),(ROOD,36,72,3,0),(OKER,24,137,0,0),(OKER,37,137,0,0),(ROOD,24,119,1,0),(TURK,11,136,0,0),(TURK,41,131,0,0),(OKER,26,71,3,0),(ROOD,36,105,2,0),(OKER,38,112,1,0),(OKER,6,40,5,0),(ROOD,24,43,5,0),(ROOD,50,40,5,0),(OKER,52,14,6,0)]    # vlaggenmasten: doek, x, y, terras
-SLING2=[(36,28,5,5),(38,60,4,5),(20,75,3,5),(24,121,1,5),(8,34,5,5),(50,30,5,5),(14,40,5,5),(30,42,5,5),(15,56,4,5),(43,60,4,5),(44,50,4,5),(26,66,3,5),(34,79,3,5),(40,104,2,5),(24,107,2,5),(16,122,1,5),(43,116,1,5),(20,138,0,5),(12,131,0,5)]      # extra slingers over de paden: x, y, terras, breedte
+MARKT=[(ST(ROOD,'fruit',64),20,29,5,(4,3)),(ST(BLW,'pot',48,'punt'),25,28,5,(3,3)),(ST(OKER,'doek',48,'punt'),29,30,5,(3,3)),(ST(OKER,'bloem',48,'punt'),33,29,5,(3,3)),
+ (ST(ROOD,'fruit',64),19,36,5,(4,3)),(ST(OKER,'hoed',48,'punt'),24,37,5,(3,3)),(ST(BLW,'bal',64),29,37,5,(4,3)),(ST(ROOD,'doek',48,'punt'),35,36,5,(3,3)),
+ (ST(OKER,'fruit',48,'punt'),17,93,2,(3,3)),(ST(ROOD,'doek',48,'punt'),17,98,2,(3,3)),(ST(OKER,'fruit',48,'punt'),31,93,2,(3,3)),(ST(ROOD,'doek',48,'punt'),32,98,2,(3,3)),(ST(OKER,'fruit',48,'punt'),36,94,2,(3,3)),
+ (ST(ROOD,'steen',64),30,133,0,(4,3)),(ST(OKER,'steen',48,'punt'),24,134,0,(3,3)),(ST(ROOD,'bal',48),36,134,0,(3,3))]      # rood zeil en geel puntdak overal, blauw alleen op de grote markt
+SPUL=[(kratten,15,34,5,(2,1)),(kratten,38,33,5,(2,1)),(parasol,41,37,5,(3,2)),(parasol,45,37,5,(3,2)),(parasol,28,21,5,(3,2)),(perk,18,22,5,(2,2)),(perk,21,24,5,(2,2)),(kratten,4,29,5,(2,1)),(perk,17,32,5,(2,2)),
+ (kratten,40,49,4,(2,1)),(kratten,29,54,4,(2,1)),
+ (bloempot,40,76,3,(1,1)),(kratten,20,69,3,(2,1)),
+ (kratten,20,90,2,(2,1)),
+ (waslijn,29,112,1,(5,1)),(lambda:kratten(OKER),24,117,1,(2,1)),(kar,20,115,1,(3,1)),(bank,33,137,0,(2,1)),(lambda:kleed('steen',[(248,240,216),(240,216,176),(232,176,112),(192,128,80),(72,40,56)]),22,137,0,(3,2)),(waslijn,10,134,0,(5,1)),(lambda:kratten(OKER),38,138,0,(2,1))]
+LAMP=[(28,33,5),(37,37,5),(17,91,2),(32,91,2),(24,98,2),(27,54,4),(33,74,3)]
+SLING=[(19,33,5),(28,34,5)]                  # vlaggetjes: x, onderkant paal, breedte in cellen
+VLAG=[(ROOD,18,96,2,0),(ROOD,31,96,2,0),(TURK,17,29,5,0),(TURK,37,30,5,0),(OKER,9,31,5,0),(OKER,46,33,5,0),(ROOD,42,14,6,0),(ROOD,32,55,4,0),(TURK,45,96,2,0),(ROOD,36,72,3,0),(OKER,24,137,0,0),(OKER,37,137,0,0),(ROOD,24,119,1,0),(TURK,11,136,0,0),(TURK,41,131,0,0),(ROOD,36,105,2,0),(OKER,38,112,1,0),(OKER,6,40,5,0),(ROOD,24,43,5,0),(ROOD,50,40,5,0),(OKER,52,14,6,0)]    # vlaggenmasten: doek, x, y, terras
+SLING2=[(36,28,5,5),(38,60,4,5),(20,75,3,5),(24,121,1,5),(8,34,5,5),(50,30,5,5),(14,40,5,5),(30,42,5,5),(15,56,4,5),(43,60,4,5),(44,50,4,5),(26,66,3,5),(34,79,3,5),(24,107,2,5),(16,122,1,5),(43,116,1,5),(20,138,0,5),(12,131,0,5)]      # extra slingers over de paden: x, y, terras, breedte
 LOK=[43,41]                                                        # kraam op de lip van de rand: zichtbaar vanaf het midden
-S=dict(deel=[(0,50),(43,111),(103,154)],breed=[(0,60),(5,55),(0,60)],m=(60,155),buiten='lucht',zij=True,hf=hf,seed=5,erf=True,
+S=dict(deel=[(0,49),(43,109),(106,154)],breed=[(0,60),(5,55),(0,60)],m=(60,155),buiten='lucht',zij=True,hf=hf,seed=5,erf=True,
  bio=['bodem','bodem','kloof','kloof','kloof','caltura','sneeuw','sneeuw'],wh=[2,3,4,2,3,3,3,3],slinger=.8,dicht=.7,gras=900,strooi=.03,brug=True,vlak=[(1,'v',7,139,3,1.6)],
  bed=[([(0,147),(12,144),(25,148),(40,147),(48,143),(60,145)],3)],plein=[(28,33,11,4.5),(25,99,11,5),(31,141,6,2.6)])
 GROT=(20,109,1)
 VIA=[[(0,31,5),(11,31,5),(20,33,5),(29,33,5),(41,35,5),(44,30,5)],[(41,30,5),(42,15,6),(48,11,6),(59,9,6)],[(0,97,2),(10,95,2),(20,93,2),(31,94,2),(41,96,2),(51,99,2)],
  [(33,90,2),(33,72,3),(22,69,3),(13,74,3)],[(22,69,3),(26,56,4),(38,54,4),(47,59,4)],[(26,56,4),(12,57,4)],
  [(36,121,1),(28,115,1),(18,119,1)],[(28,115,1),GROT],[(28,115,1),(26,130,0),(35,131,0),(31,136,0),(33,147,0)]]
-ITEM=[(47,42,5),(9,31,5),(50,118,1),(10,146,0)]
+ITEM=[(47,42,5),(14,43,5),(50,118,1),(10,146,0)]
 HUIS=[(n,x,zak(y,l),l) for n,x,y,l in HUIS]; MARKT,SPUL=[[(f,x,zak(y,l),l,d) for f,x,y,l,d in q] for q in (MARKT,SPUL)]; LAMP,ITEM=[[(x,zak(y,l),l) for x,y,l in q] for q in (LAMP,ITEM)]
 VIA=[[p if p is GROT else (p[0],zak(p[1],p[2]),p[2]) for p in w] for w in VIA]; SLING=[(x,y+6*(y>60),w) for x,y,w in SLING]
 def plan():
@@ -291,10 +362,13 @@ def plan():
     S['grot']=min(g)[1:]; bez[S['grot'][1]-1:S['grot'][1]+3,S['grot'][0]-1:S['grot'][0]+2]=True
     res=np.zeros((H,W),bool)                                    # deurstroken en looproutes blijven vrij
     for n,x,y in uit: d=x+(geb(n).w+15)//32; res[y+1:y+3,d-1:d+2]=True
+    for n,x,y in uit:
+        if n=='kabel2': bez[y-5:y+1,x+7:x+12]=True             # tussen station en mast hangen de kabels laag
+    bez[30:49,8:10]=True                                        # kolom van de kabelbaan boven: mast en kabels blijven vrij
     bez|=res; zet(MARKT,True); bez&=~res
     S['route']=lambda: S['w']
-    S['goed']=[(zoekplek(52,40,5,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER))),(zoekplek(34,134,0,2,3),-64,-40,((.24,OKER),(.7,OKER)))]
-    for q in S['goed']: bez[q[0][1]-1:q[0][1]+1,q[0][0]:q[0][0]+2]=True
+    S['goed']=[(zoekplek(44,8,6,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER))),(zoekplek(34,134,0,2,3),-64,-40,((.24,OKER),(.7,OKER)))]
+    for q in S['goed']: bez[q[0][1]-1:q[0][1]+1,q[0][0]:q[0][0]+2]=True; bez[q[0][1]-6:q[0][1]-4]=True      # onder de goederenkabel geen spullen
     huis=bez.copy()
     def punt(x,y,n):
         b=[(abs(x-X)+abs(y-Y),X,Y) for Y in range(max(0,y-12),min(H-1,y+13)) for X in ([x] if x in(0,59) else range(max(0,x-12),min(W-1,x+13))) for X in [min(X,W-2)] if land[Y:Y+2,X:X+2].all() and (L[Y:Y+2,X:X+2]==n).all() and not huis[Y:Y+2,X:X+2].any()]
@@ -327,11 +401,11 @@ def plan():
     for _,y,a,b in S['klant']: vk[y:y+2,a:a+b]=True             # ruimte voor de klanten
     bez|=vk; vrijl=lambda x,y,w,h,l:land[y-h+1:y+2,x-1:x+w+1].all() and (L[y-h+1:y+2,x-1:x+w+1]==l).all()   # helemaal op eigen, vlakke grond
     for x,y,l,w in SLING2:                                      # palen op vrije cellen, het touw mag over een pad maar niet over spullen of gebouwen
-        vol=bez&~S['res']; b=[(abs(X-x)+abs(Y-y)+3*int(rand_[Y-3:Y-1,X:X+w].sum()),X,Y) for X in range(max(2,x-12),min(W-w-2,x+13)) for Y in range(y-9,min(H-3,y+10)) if all(land[Y-1:Y+2,q].all() and (L[Y-1:Y+2,q]==l).all() and not bez[Y,q] for q in (X,X+w-1)) and (L[Y-3:Y+1,X:X+w]==l).all() and land[Y-3:Y+1,X:X+w].all() and not vol[Y-3:Y+1,X:X+w].any()]
+        vol=bez&~S['res']; b=[(abs(X-x)+abs(Y-y)+3*int(rand_[Y-3:Y-1,X:X+w].sum()),X,Y) for X in range(max(2,x-12),min(W-w-2,x+13)) for Y in range(y-9,min(H-3,y+10)) if all(land[Y-1:Y+3,q].all() and (L[Y-1:Y+3,q]==l).all() and not bez[Y,q] for q in (X,X+w-1)) and (L[Y-3:Y+1,X:X+w]==l).all() and land[Y-3:Y+1,X:X+w].all() and not vol[Y-3:Y+1,X:X+w].any()]
         if not b: print('geen slinger',x,y,l); continue
         X,Y=min(b)[1:]; S['sl'].append((X,Y,w)); bez[Y-3:Y+1,X:X+w]=True
     for R,x,y,l,_ in VLAG:
-        R=ROOD if l<5 else R                          # het midden heeft geen kleuren over
+        R=ROOD if l<5 or R is TURK else R                          # het midden heeft geen kleuren over
         b=[(abs(X-x)+abs(Y-y),X,Y) for X in range(max(1,x-12),min(W-3,x+13)) for Y in range(max(5,y-9),min(H-3,y+10)) if not(l==0 and Y>140) and vrijl(X,Y,2,4,l) and not bez[Y,X] and not bez[Y-4:Y+1,X:X+2].any() and not rand_[Y-4:Y-2,X:X+2].any()]
         if not b: print('geen vlag',x,y,l); continue
         X,Y=min(b)[1:]; bez[Y-4:Y+1,X:X+2]=True; k_.append(((lambda R=R:vlagmast(R)),X,Y,(1,1)))
@@ -340,14 +414,15 @@ def plan():
         for f_,a,b,d_ in k_: lv[b-d_[1]:b+1,a:a+d_[0]]=True
         for X in (d-2,d+2):
             if x<=X<x+(geb(n).w+15)//16 and land[y+1,X] and not S['res'][y+1,X] and not lv[y+1,X]: bez[y+1,X]=True; k_.append(((lambda R=ROOD:bloempot(R)),X,y+1,(1,1)))
-    TOOI=[(perk,2,1),(lantaarn,1,3),(lambda:banier(ROOD),1,3),(perk,2,1),(vaten,2,2),(lambda:banier(ROOD),1,3),(lambda:bak(ROOD),2,2),(kratten,2,2)]     # aankleding langs de paden: weinig soorten, veel herhaling (kost bijna geen tegels)
-    MID=[(lambda:vlagmast(ROOD),2,5),(lambda:bak(ROOD),2,2),(lantaarn,1,3),(bloempot,1,1),(kratten,2,2),(bloempot,1,1)]     # het midden: alleen soorten die er al staan
+    TOOI=[(perk,2,2),(lantaarn,1,3),(lambda:banier(ROOD),1,3),(perk,2,2),(kratten,2,2),(lambda:banier(ROOD),1,3),(perk,2,2),(kratten,2,2)]     # aankleding langs de paden: weinig soorten, veel herhaling (kost bijna geen tegels)
+    MID=[(lambda:vlagmast(ROOD),2,5),(bloempot,1,1),(lantaarn,1,3),(bloempot,1,1),(kratten,2,2),(bloempot,1,1)]     # het midden: alleen soorten die er al staan
     res=S['res']; bij=res|sh(res,0,1)|sh(res,0,-1)|sh(res,1,0)|sh(res,-1,0); langs=np.zeros((H,W),bool)
     for dy in (-3,-2,2,3): langs|=sh(res,dy,0)
     for dx in (-3,-2,2,3): langs|=sh(res,0,dx)
     r=random.Random(11); cel=[(int(x),int(y)) for y,x in zip(*np.nonzero(langs&land&~bij))]; r.shuffle(cel); stand={}; i=0
     for x,y in cel:
-        l=L[y,x]; LS=MID if l in(2,3,4) else TOOI; n_=(l in(2,3,4))*100+i%len(LS); f,w,h=LS[i%len(LS)]
+        l=L[y,x]; LS=MID if l in(2,3,4) else [q for i_,q in enumerate(TOOI) if l<5 or i_ not in(2,5)]; n_=(l in(2,3,4))*100+i%len(LS); f,w,h=LS[i%len(LS)]
+        if l<2 and f is kratten: f=lambda:kratten(OKER)      # groen fruit valt weg tegen groen gras
         if x+w+1>=W or y<4 or y+2>=H or (l==0 and y>140) or not vrijl(x,y,w,h+1,l): continue
         if bez[y-h+1:y+2,x-1:x+w+1].any() or bij[y-h+1:y+1,x:x+w+1].any() or any(abs(x-a)+abs(y-b)<(3 if g!=n_ else 8) for a,b,g in stand): continue
         stand[(x,y,n_)]=1; bez[y-h+1:y+1,x:x+w]=True; k_.append((f,x,y,(w,1))); i+=1
@@ -380,13 +455,13 @@ def na(k):
         print('  masten',sorted(b)[:1]); _,X,a,c=min(b); return (X,a),(X,c)
     def m(x,y,vast=False):
         if not vast: x,y=min((abs(X-x)+abs(Y-y),X,Y) for X in range(max(1,x-6),min(57,x+7)) for Y in range(y-6,y+7) if not k.dicht[Y,X:X+2].any() and S['zijc'][Y,X:X+2].all() and not k.p[Y,X:X+2].any())[1:]
-        o=mast(); Y=(y+1)*P; weg(k,x*P-2,Y-o.h,x*P+34,Y+8); k.zetob(o,x,y,'rond',(2,1)); return (x*P+16,(y+1)*P-o.h+5)
+        o=mast(); Y=(y+1)*P; weg(k,x*P-2,Y-o.h,x*P+34,Y+8); k.zetob(o,x,y,'rond',(2,1)); k.mastp=getattr(k,'mastp',set())|{(x*P+16,(y+1)*P-o.h+5)}; return (x*P+16,(y+1)*P-o.h+5)
     (ra,rb),(ba,bb)=P_['kabel'],P_['kabel2']; g=[(x,y) for m_,x,y in S['h'] if m_=='kabel3'][0]
     q=lood((ra[0]-3,ra[1]+3),(rb[0]-3,rb[1]),range(5,12)); m1=m(*q[0],True); m2=m(*q[1],True); kabel(k,[wiel(ra),m1,m2,wiel(rb)],((.36,ROOD),(.68,ROOD)))
     q=lood((ba[0]+7,ba[1]),(bb[0]+8,bb[1]),range(50,55)); m3=m(*q[0],True); m4=m(*q[1],True); kabel(k,[wiel(ba),m3,m4,wiel(bb)],((.5,BLW),))
-    m5=m(min(55,g[0]+8),g[1]-1); kabel(k,[wiel(g),m5,(60*P-1,m5[1]-(60*P-1-m5[0])//4)],((.62,OKER),))                     # gele lijn: sluiproute, verdwijnt de kaart uit
-    for x,y,w in SLING+S['sl']: k.zetob(slinger(w*P),x,y,None); k.dicht[y,x]=k.dicht[y,x+w-1]=True
-    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]),t,(60*P-1,t[1]-(60*P-1-t[0])//8)],c,bak=True)      # goederenlijnen: van kaartrand naar kaartrand, geen station
+    m5=m(min(55,g[0]+8),g[1]-1); kabel(k,[wiel(g),m5,(60*P,m5[1])],((.62,OKER),))                     # gele lijn: sluiproute, verdwijnt de kaart uit
+    for x,y,w in SLING+S['sl']: k.zetob(slinger(w*P),x,y,'palen'); k.dicht[y,x]=k.dicht[y,x+w-1]=True
+    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]),t,(60*P,t[1]-(60*P-1-t[0])//8)],c,bak=True)      # goederenlijnen: van kaartrand naar kaartrand, geen station
     x,y=S['grot']; o=grotmond(BIO['regenw']['K']); o.merk='fruit'; k.zetob(o,x-1,y,None,(3,2)); k.dicht[y,x]=False; k.mond=(x,y)
     for f,x,y,d in S['o']: k.dicht[y-d[1]+1:y+1,x:x+d[0]]=True   # niemand loopt door de spullen heen
 def effen_grond(k):
@@ -398,7 +473,7 @@ def effen_grond(k):
         if not t: continue
         vaak={q for q,c in t.items() if c>=12}; basis=np.frombuffer(t.most_common(1)[0][0],np.uint8).reshape(P,P,4)
         for y,x in zip(*np.nonzero(v&b)):
-            if a[y,x].tobytes() in vaak: a[y,x]=basis
+            if a[y,x].tobytes() in vaak and not ((a[y,x,:3]==a[y,x,0,0]).all() and (a[y,x,0,0]!=basis[0,0]).any()): a[y,x]=basis      # de schaduwband onder een rotswand blijft doorlopen
     k.g.a[:]=a.transpose(0,2,1,3,4).reshape(H*P,W*P,4)
 def bergrug(k):
     """de lage ruggen aan de zijkant liggen op de hoogte van de sneeuw, maar zijn van dezelfde aarde en rots als de stad"""
@@ -407,7 +482,7 @@ def bergrug(k):
         for q,w in zip(A_,B_): a[m&(v==(int(q[0])<<16|int(q[1])<<8|int(q[2]))),:3]=w[:3]
     for i,q in enumerate(k.ob):                                 # ook het gras en de keien die daar al staan
         x,y=min(k.pw-1,max(0,q[1]+4)),min(k.ph-1,q[2]+q[3].h-2)
-        if not m[y,x]: continue
+        if not m[y,x] or q[4]=='gebouw' or q[3].h>32: continue      # alleen gras en keien, geen spullen of gebouwen
         o=C(q[3].w,q[3].h); o.a=q[3].a.copy(); o.__dict__.update({p:w for p,w in q[3].__dict__.items() if p not in('a','w','h')})
         for A_,B_ in ((BIO['sneeuw']['ro'],BIO['caltura']['ro']),(SGR,ICHU)):
             for c,w in zip(A_,B_): o.a[(q[3].a[...,:3]==np.array(c[:3])).all(2)&(q[3].a[...,3]>0),:3]=w[:3]
@@ -439,12 +514,26 @@ def grens(k):
             R=BIO['sneeuw' if L[y,x]>5 and y<26 and not(x<8 and y>18) else 'caltura' if L[y,x]>1 else 'bodem']['ro']
             rnd=rand_[y,x]
             def heel(w): z=(slice(y-w+1,y+2),slice(x,x+w+1)); return x+w<W and (land[z]&(L[z]==L[y,x])|gezet[z]).all() and not k.grascel[z].any() and not k.kab.a[y*P-P:y*P+2*P,x*P:(x+w)*P,3].any()   # blok én schaduw op vlakke grond, anders kost het losse tegels
-            if (y>=112 or R is not BIO['caltura']['ro']) and not 41<y<112 and heel(2) and not vol[y-1:y+1,x:x+2].any() and zone[y-1:y+1,x:x+2].all() and r.random()<(.6 if rnd else .16): o,w=kei(R,0,32,32),2
+            if R is not BIO['sneeuw']['ro'] and (y>=112 or R is not BIO['caltura']['ro']) and not 41<y<112 and heel(2) and not vol[y-1:y+1,x:x+2].any() and zone[y-1:y+1,x:x+2].all() and r.random()<(.6 if rnd else .16): o,w=kei(R,0,32,32),2
             elif heel(1) and r.random()<(.7 if rnd else .05 if 41<y<112 else .09): o,w=kei(R),1
             else: continue
             k.zetob(vast_(o),x,y,None,(w,1)); vol[y-(w-1):y+1,x:x+w]=True; gezet[y-(w-1):y+1,x:x+w]=True; k.dicht[y,x:x+w]=True; n_+=1
     print('  rotsblokken op de grens',n_); print('  onbereikbaar:',[(n,x,y) for n,x,y in S['h'] if not ber[y+1,x+(geb(n).w+15)//32]],[q for q in S['it'] if not ber[q[1]-1:q[1]+2,q[0]-1:q[0]+2].any()])
-def na_(k): bergrug(k); na(k); grens(k); effen_grond(k)
+def ruim(k):
+    """hoog gras, struiken en losse stenen achter een groter voorwerp weg: niets steekt er half achter uit"""
+    vol=np.zeros((k.H*2+1,k.W*2+1),bool); klein=lambda q: q[4] in(None,'rond') and q[3].w<=32 and q[3].h<=32 and ((q[1]+4)//P,(q[2]+q[3].h-1)//P) not in eigen; eigen={(x,y) for f,x,y,d in S['o']}|set(k.items)
+    vak=lambda q:[(j,i) for j in range(q[2]//8,(q[2]+q[3].h+7)//8) for i in range(q[1]//8,(q[1]+q[3].w+7)//8) if 0<=j<k.H*2 and 0<=i<k.W*2 and q[3].a[max(0,j*8-q[2]):max(0,j*8-q[2]+8),max(0,i*8-q[1]):max(0,i*8-q[1]+8),3].any()]
+    vol[:-1,:-1]|=(k.kab.a[...,3]>0).reshape(k.H*2,8,k.W*2,8).any((1,3))      # ook niets kleins vlak onder een kabel
+    for q in k.ob:
+        if not klein(q):
+            for z in vak(q): vol[z]=True
+    blijf=[]; n=0
+    for q in k.ob:
+        cx,cy=(q[1]+4)//P,min(k.H-1,(q[2]+q[3].h-1)//P)
+        if klein(q) and any(vol[z] for z in vak(q)): n+=1; k.grascel[cy,cx]=False; k.dicht[cy,cx:cx+q[3].w//P]&=k.wand[cy,cx:cx+q[3].w//P]
+        else: blijf.append(q)
+    k.ob=blijf; print('  opgeruimd achter voorwerpen',n)
+def na_(k): bergrug(k); na(k); grens(k); ruim(k); effen_grond(k)
 S['na']=na_
 SCH=[('rand','markt',26,33),('rand','sneeuw',42,14),('midden','rand_in_zicht',0,0),('midden','plein',0,0),('midden','grot_in_zicht',0,0),('midden','sluiproute',47,76),('bodem','stenenmarkt',30,136)]
 VOLK=['woman_1','man_3','girl_1','old_man','boy_1','fat_man','woman_2','gaucho','little_girl','woman_4','man_1','twin','expert_f','boy_2','girl_3','man_5','little_boy','woman_5']
@@ -452,7 +541,7 @@ def bevolking():
     """klanten en verkopers bij elke kraam, wandelaars op de paden (in de game zijn dit losse figuren)"""
     r=random.Random(3); u=[]; dicht=S['k'].dicht; vol=set()
     def bij(n,x,y,ri):
-        if 0<=x<60 and 0<=y<dicht.shape[0] and not dicht[y,x] and (x,y) not in vol and not (S['k'].over[y,x] and (S['k'].b.a[y*P:y*P+P,x*P:x*P+P,3]>0).mean()>.4): u.append((n,x,y,ri)); vol.add((x,y))
+        if 0<=x<60 and 0<=y<dicht.shape[0] and not dicht[y,x] and (x,y) not in vol and not (S['k'].over[y,x] and (S['k'].b.a[y*P:y*P+P,x*P:x*P+P,3]>0).mean()>.15): u.append((n,x,y,ri)); vol.add((x,y))
     for i,(x,y,a,w) in enumerate(S['klant']):
         for q in r.sample(range(a,a+w),2 if i%3 else 1): bij(VOLK[len(u)%len(VOLK)],q,y,1)
     p=[(int(x),int(y)) for y,x in zip(*np.nonzero(S['k'].p))]; r.shuffle(p)
@@ -470,17 +559,27 @@ def poppen(im,y0,wie,x0=0,boven=None):
     return im
 if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); L,h=plan(); _i=veld.Kaart.__init__
-    def init(s,*a,**k): _i(s,*a,**k); s.zijwand=True; s.voet=8; s.kab=C(s.pw,s.ph); s.kabien=[]; s.rots=np.zeros((s.ph,s.pw),bool)
+    def init(s,*a,**k): _i(s,*a,**k); s.zijwand=s.vastrots=True; s.voet=8; s.kab=C(s.pw,s.ph); s.kabien=[]; s.rots=np.zeros((s.ph,s.pw),bool)
     veld.Kaart.__init__=init; k=gebied(S,'lacaltura'); S['k']=k; k.leg(); MENS=bevolking()+[('ball_poke',x,y,0) for x,y in k.items]; print('  items',k.items)
+    if 'alles' in sys.argv:                                     # één keer tekenen, dan alle kaarten tegelijk omzetten
+        kind=[]; sys.argv=[sys.argv[0],U]
+        for nm in ('geheel','rand','midden','bodem'):
+            q=os.fork()
+            if not q: sys.argv=sys.argv[:2]+(['rom',nm] if nm!='geheel' else []); break
+            kind.append(q)
+        else: [os.waitpid(q,0) for q in kind]; sys.exit()
     if 'rom' not in sys.argv: np.savez(f'{U}/lagen.npz',b=k.b.a,g=k.g.a,p=k.p,w=k.wand,z=k.bezet); poppen(klaar(k,f'{U}/geheel.png'),0,MENS,0,(k.b.a[...,3]>0)&np.repeat(np.repeat(k.over,P,0),P,1)).save(f'{U}/geheel.png'); print(h)
     else:
         for nm,(a,b),(c,d_) in zip(('rand','midden','bodem'),S['deel'],S['breed']):
             if len(sys.argv)>3 and nm not in sys.argv[3:]: continue
             q=gba.compileer(k.g.a[a*P:b*P,c*P:d_*P],k.b.a[a*P:b*P,c*P:d_*P],f'{U}/{nm}_rom',nm,k.over[a:b,c:d_],lambda *a:None); v,bo=gba.render(f'{U}/{nm}_rom')
             o=k.g.a[a*P:b*P,c*P:d_*P].copy(); B=k.b.a[a*P:b*P,c*P:d_*P]; m=B[...,3]>0; o[m]=B[m]; e=np.abs(v.astype(int)-(o[...,:3]&0xF8)).sum(2); Image.fromarray(v).save(f'{U}/kaal_{nm}.png'); poppen(Image.fromarray(v),a,[q for q in MENS if a<=q[2]<b],c,bo).save(f'{U}/{nm}.png')
+            vl=(e>60).reshape(e.shape[0]//8,8,-1,8).sum((1,3)); plek=np.argwhere(vl>=4); vk=np.dstack([v//2+60,v//2+60,v//2+60]) if v.ndim==2 else v//2+100      # vlekken: tegels waar je 4 of meer pixels anders ziet dan getekend
+            for Y_,X_ in plek: vk[Y_*8:Y_*8+8,X_*8:X_*8+8]=v[Y_*8:Y_*8+8,X_*8:X_*8+8]; vk[Y_*8,X_*8:X_*8+8]=vk[Y_*8+7,X_*8:X_*8+8]=(255,0,0)
+            Image.fromarray(vk.astype(np.uint8)).save(f'{U}/vlek_{nm}.png'); print(nm,'VLEKKEN',len(plek),'ergste',sorted(((int(vl[y_,x_]),int(x_),int(y_)) for y_,x_ in plek),reverse=True)[:6])
             for d,t,x,y in SCH:                                 # schermbeelden vanaf een cel waar de speler kan staan
                 if t=='rand_in_zicht': x,y=LOK[0]+1,LOK[1]+4
                 if t=='grot_in_zicht': x,y=S['grot'][0]+3,max(Y for Y in range(100,112) if S['L'][Y,S['grot'][0]+3]==2 and not k.dicht[Y,S['grot'][0]+3])
                 if t=='plein': x,y=min((abs(X-24)+abs(Y-97),X,Y) for X in range(18,32) for Y in range(94,103) if not k.dicht[Y,X])[1:]
                 if d==nm: print('  scherm',t,'speler staat vrij:',not k.dicht[y,x]); poppen(Image.fromarray(v),a,[('brendan/walking',x,y,0),('girl_2',LOK[0]-1,LOK[1],0)]+[q for q in MENS if q[1:3]!=(x,y)],c,bo).crop(((x-c)*P-112,(y-a)*P-80,(x-c)*P+128,(y-a)*P+80)).resize((720,480),0).save(f'{U}/scherm_{t}.png')
-            print(nm,'tegels',q['tegels_getekend'],'metatiles',q['metatiles'],'paletten',q['paletten'],f"anders {(e>40).mean()*100:.2f}%",'PAST' if q['past'] and q['metatiles']<=1010 else 'PAST NIET',flush=True)
+            print(nm,'tegels',q['tegels_getekend'],'metatiles',q['metatiles'],'paletten',q['paletten'],f"anders {(e>40).mean()*100:.2f}%",f"samengevoegd {q['samengevoegd']}",'PAST' if q['past'] and q['metatiles']<=1010 else 'PAST NIET',flush=True)

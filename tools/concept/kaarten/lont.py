@@ -117,15 +117,15 @@ def oven_(R,h,nek=.42,mond=0,raam=True,zw=None):
         u=np.arctan2(q.x-X,np.maximum(.1,(q.y-Y)/.55)); s=I(q.z)//6; d=np.where((I(q.z)%6==0)|(I(u*R*.9+s%2*5+60)%10==0),.8,0)*(q.z<h-6); k=np.zeros(len(u),int)
         if mond:
             a=abs(q.x-X)*(q.y>Y); top=mond*1.9-np.maximum(0,a-mond*.55)*1.3; g=(q.y>Y)&(a<mond)&(q.z<top)&(q.z>1); b=(q.y>Y)&(a<mond+2.6)&(q.z<top+3)&~g; d=np.where(g,np.where(q.z<2,-.3,np.where(q.z<4,1.2,np.where(q.z<6,2.2,6))),np.where(b,-1.2+np.where((I(q.z)%5==0),1.6,0),d)); k[g]=1
-        elif raam: g=(q.y>Y)&(abs(q.x-X)<R*.2)&(q.z>h*.22)&(q.z<h*.22+R*.62); b=(q.y>Y)&(abs(q.x-X)<R*.2+1.6)&(q.z>h*.22-1.5)&(q.z<h*.22+R*.62+1.6)&~g; d=np.where(g,np.where(q.z<h*.3,-.6,.5),np.where(b,2.2,d)); k[g]=1
+        elif raam: a=abs(q.x-X); v=q.z-h*.22; hr=R*.66-np.maximum(0,a-R*.08)*1.4; g=(q.y>Y)&(a<R*.24)&(v>0)&(v<hr); b=(q.y>Y)&(a<R*.24+1.8)&(v>-1.6)&(v<hr+1.8)&~g; d=np.where(g,np.where(v<hr*.3,-.4,np.where(v<hr*.62,1.0,2.2)),np.where(b,1.3,d)); k[g]=1
         return d,[ADO,GLOED],k
     T.zet(min_(draai(X,Y,r,0,h),gat),stof,ADO); T.zet(draai(X,Y,lambda z:R*nek-1.5+0*z,h-11,h-4),lambda q:(np.where(np.hypot(q.x-X,(q.y-Y-1)*1.8)<R*nek*.55,.2,1.2),[GLOED],np.zeros(len(q.x),int)),GLOED,schaduw=False)
     c=T.teken(); c.outline(ADO[4]); yy=np.flatnonzero(c.a[...,3].any(1)); u=C(w,yy[-1]-yy[0]+1); u.a[:]=c.a[yy[0]:yy[-1]+1]; return u
 def kruitvat():
     """rood vat met zwart kruit, deksel eraf; een vonkteken op de buik"""
-    c=C(18,22); T=Toneel(18,26,24); T.zet(cil(9,19,7.4,4.2,0,14),lambda q:(np.where((I(q.z)==3)|(I(q.z)==11),-.4,np.where(I(q.x)%4==0,.5,0)),[ROOD,GOUD],((I(q.z)==3)|(I(q.z)==11)).astype(int)),ROOD); T.zet(cil(9,19,5.8,3,13.5,15),None,KRUIT); o=T.teken(); o.outline(ROOD[4]); c.at(o,0,-3)
-    for x,y in ((6,5),(10,4),(8,6),(12,5)): c.p(x,y,KRUIT[0])
-    for x,y in ((9,12),(9,13),(9,14),(9,15),(8,14),(10,14),(7,14),(11,14),(8,13),(10,15),(10,13),(8,15)): c.p(x,y,WIT if x in(9,8,10) and y in(13,14,15) else GOUD[1])
+    c=C(18,24); T=Toneel(18,26,24); T.zet(cil(9,19,7.4,4.2,0,14),lambda q:(np.where((I(q.z)==3)|(I(q.z)==11),-.4,np.where(I(q.x)%4==0,.5,0)),[ROOD,GOUD],((I(q.z)==3)|(I(q.z)==11)).astype(int)),ROOD); T.zet(cil(9,19,5.8,3,13.5,15),None,KRUIT); o=T.teken(); o.outline(ROOD[4]); c.at(o,0,-1)
+    for x,y in ((6,7),(10,6),(8,8),(12,7)): c.p(x,y,KRUIT[0])
+    for x,y in ((9,11),(8,12),(9,12),(8,13),(9,13),(10,13),(7,14),(8,14),(9,14),(10,14),(7,15),(8,15),(9,15),(10,15),(8,16),(9,16)): c.p(x,y,WIT if y>13 and x in(8,9) else GOUD[1])
     return c
 def emmer():
     """emmer water met een nieuw stuk touw eraan"""
@@ -341,6 +341,8 @@ def kuil(c,X,Y,w,h,rand,groot=False):
     for y in range(Y+7,Y+h):
         for x in range(X,X+w):
             q=pircat_(x,y); c.p(x,y,KOOL[q])
+    if not groot: c.r(X,Y+h-1,X+w-1,Y+h-1,TOP[4]); c.r(X,Y+h-2,X+w-1,Y+h-2,TOP[0])     # voorrand: het gat houdt daar op
+    if not groot and w==16: c.r(X,Y,X,Y+h-1,TOP[4]); c.r(X+w-1,Y,X+w-1,Y+h-1,TOP[4])
     if rand and w>16: c.r(X,Y,X+1,Y+h-1,TOP[4]); c.r(X+w-2,Y,X+w-1,Y+h-1,TOP[4])
     if groot: c.r(X,Y+h-2,X+w-1,Y+h-1,TOP[4]); c.r(X-2 if X%P==0 and X>2*P else X,Y+h,X+w-1,Y+h+2,STEEN[1]); c.r(X,Y+h+3,X+w-1,Y+h+3,STEEN[3])
 _k=pircatex(32,32,22,5)
@@ -360,8 +362,9 @@ def aankleden(K,D):
                 j=0
                 while j<len(cel):
                     x=cel[j]
-                    if j+1<len(cel) and cel[j+1]==x+1: zet((chilirek,houtstapel)[(i+b)%2](),x,y,8,-2); j+=2
-                    else: zet(klein[(i*3+z)%7](),x,y,0,-2); j+=1
+                    vol_=z==1 and b==q['rij']-2 and x0==10        # daar staan straks de twee grote ovens
+                    if j+1<len(cel) and cel[j+1]==x+1: vol_ or zet((chilirek,houtstapel)[(i+b)%2](),x,y,8,-2); j+=2
+                    else: vol_ or zet(klein[(i*3+z)%7](),x,y,0,-2); j+=1
                     i+=1
             if b<q['rij']-2: 
                 y=q['o']+4*b+2; cel=[x for x in (OX+6,OX+7,OX+8) if vrij[y,x]]
@@ -381,7 +384,7 @@ def aankleden(K,D):
     for x in (OX+5,OX+9): zet(streng(),x,FY-1,0,-4)
     for x0 in (OX,OX+10): zet(slinger_(5,x0),x0+2,LY-2,0,1)
     for x in (OX+4,OX+10): zet(lamp(),x,LY-1,0,-5)
-    zet(pot(BLW),OX+2,LY+7,-2); zet(chilirek(),OX+11,LY+7,16); zet(pot(ROOD,1),OX+10,LY+7,8)
+    zet(pot(BLW),OX+2,LY+7,-2); zet(chilirek(),OX+11,LY+7,8); zet(pot(ROOD,1),OX+10,LY+7)
     for x in range(OX,OX+15):
         if x in (OX,OX+1,OX+2,OX+11,OX+12,OX+10,OX+14): K.dicht[:,LY+7,x]=True
     for x in (OX+1,OX+3,OX+11,OX+13): zet(streng() if x in(OX+3,OX+11) else nis(),x,LY-1,0,-6 if x in(OX+1,OX+13) else -4)
@@ -393,9 +396,8 @@ def bouw(K,uit,log=print):
     g2,b2=C(W*P,EX*P),C(W*P,EX*P); g2.r(0,0,W*P-1,EX*P-1,(0,0,0)); plek=[]; gba.BESCHERM.clear()
     for q in range(3):
         for m in range(16): i=q*16+m; x,y=i%W,i//W; b2.at(kruit(q,m),x*P,y*P); plek.append((x,y))
-    for j in range(2*EX):
-        for i in range(2*W): gba.BESCHERM.add(b2.a[j*8:j*8+8,i*8:i*8+8].tobytes())
     n=s.n; G=np.vstack([g.a for g in s.g]+[g2.a]); B=np.vstack([b.a for b in s.b]+[b2.a]); leeg=G[...,3]==0; G[leeg]=(0,0,0,255); d=np.vstack(list(s.dicht)+[np.ones((EX,W),bool)]); HT=H*n+EX
+    s.delen=kleuren_delen(G,B,s.naam,log=log); gba.PROEF=400; [gba.BESCHERM.add(B[(H*n*2+j)*8:(H*n*2+j)*8+8,i*8:i*8+8].tobytes()) for j in range(2*EX) for i in range(2*W)]
     over=(B[...,3]>0).reshape(HT,P,W,P).any((1,3))&~d; r=gba.compileer(G,B,uit,s.naam,over,log,np.vstack([s.gedrag]*n+[np.zeros((EX,W),int)])); beeld,_=gba.render(uit); s.beeld=beeld[:H*n*P]
     mm=np.fromfile(uit+'/map.bin','<u2').reshape(HT,W); mp=mm[:H*n].reshape(n,H,W); mt=np.fromfile(uit+'/metatiles.bin','<u2').reshape(-1,8); wis={}; gelijk=0
     for y in range(H):

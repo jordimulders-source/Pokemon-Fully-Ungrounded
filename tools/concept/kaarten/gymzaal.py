@@ -6,6 +6,65 @@ import json
 from gyms import *
 import gba
 from spel import MBN
+def _inpakken(S,n,keer):
+    """hoeveel paletten van 15 zijn er nodig als elke tegel al zijn kleuren exact houdt (S: kleurverzamelingen)"""
+    r=random.Random(1); top=[s for s in S if not any(s<q for q in S)]; top.sort(key=lambda s:(-len(s),sorted(s))); beste=99
+    for k in range(keer):
+        b=[]
+        for s in (sorted(top,key=lambda s:-len(s)+r.random()*8) if k else top):
+            m=min((q for q in b if len(q|s)<=15),key=lambda q:len(q|s)-len(q)+r.random()*.5,default=None)
+            if m is None: b.append(set(s))
+            else: m|=s
+            if len(b)>=beste: break
+        beste=min(beste,len(b))
+        if beste<=n: break
+    return beste
+def kleuren_delen(G,B,naam,grens=14,n=gba.MAXP,keer=60,beurten=60000,log=print):
+    """Bijna gelijke tinten van verschillende reeksen (alle donkere randen, hout/klei, kalk/zout) worden overal één tint, het goedkoopste paar eerst, tot elke tegel zonder verlies in een palet past
+    of het volgende paar verder dan `grens` uit elkaar ligt; dan zoekt palet_zoeken() de indeling met de minste zichtbare sprongen. Tinten die samen in één tegel staan (schaduwtrappen) blijven het langst apart. Past G en B zelf aan."""
+    G[...,:3]&=0xF8; B[...,:3]&=0xF8; B[B[...,3]==0]=0; h,w=G.shape[0]//8,G.shape[1]//8; vol=(B[...,3]>0).reshape(h,8,w,8).all((1,3)); G[np.kron(vol,np.ones((8,8),bool))]=(0,0,0,255)
+    code=lambda A:(A[...,0].astype(int)<<16)|(A[...,1].astype(int)<<8)|A[...,2]; cg,cb=code(G),np.where(B[...,3]>0,code(B),-1); alle=np.concatenate([cg.ravel(),cb.ravel()]); u,c=np.unique(alle[alle>=0],return_counts=True); nr={int(v):i for i,v in enumerate(u)}; m=len(u); zijn=np.arange(m)
+    S=set()
+    for A in (cg,cb):
+        T=np.unique(A.reshape(h,8,w,8).transpose(0,2,1,3).reshape(-1,64),axis=0); S|={frozenset(nr[int(v)] for v in np.unique(t) if v>=0) for t in T}
+    S.discard(frozenset()); F=np.stack([u>>16,u>>8&255,u&255],1).astype(float); W=np.array([.35,.5,.25])**.5; D=(((F[:,None]-F[None])*W)**2).sum(-1); samen=np.zeros((m,m)); leef=np.ones(m,bool); g=c.astype(float)**.5
+    for s in S: q=sorted(s); samen[np.ix_(q,q)]+=1
+    K=D*(1+4*samen/np.maximum(1,np.minimum.outer(np.diag(samen),np.diag(samen)))); np.fill_diagonal(K,np.inf); k=0; ergste=0
+    while True:
+        if k%2==0 or m-k<60:
+            p=_inpakken({frozenset(int(zijn[i]) for i in s) for s in S},n,keer)
+            if p<=n: break
+        Q=K*np.minimum.outer(g,g)**.5; Q[~leef]=np.inf; Q[:,~leef]=np.inf; Q[D>grens**2]=np.inf; 
+        if not np.isfinite(Q.min()): break
+        i,j=np.unravel_index(Q.argmin(),Q.shape); i,j=(i,j) if g[i]>=g[j] else (j,i); ergste=max(ergste,D[i,j]**.5); leef[j]=False; zijn[zijn==j]=i; g[i]+=g[j]; k+=1
+    for A,cd in ((G,cg),(B,cb)):
+        z=cd>=0; v=u[zijn[np.searchsorted(u,cd[z])]]; A[z,0],A[z,1],A[z,2]=v>>16,v>>8&255,v&255
+    if p>n: gba.KLAARPAL[naam]=palet_zoeken(G,B,n,beurten,log)
+    log(f'  kleuren gedeeld: {m} -> {m-k}, grootste sprong {ergste:.0f}, paletten zonder verlies {p}'); s_={f'{int(u[i]):06x}>{int(u[zijn[i]]):06x}' for i in range(m) if zijn[i]!=i}; return s_
+def palet_zoeken(G,B,n,beurten,log=print):
+    """n rijtjes van 15 kleuren waarbij zo min mogelijk pixels zichtbaar verspringen: kleine sprongen tellen licht, grote zwaar. Vaste loting, dus elke bouw geeft hetzelfde."""
+    h,w=G.shape[0]//8,G.shape[1]//8; tel={}
+    for A in (G,B):
+        for t in A.reshape(h,8,w,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4):
+            if t[...,3].any(): k=t.tobytes(); tel[k]=tel.get(k,0)+1
+    T=[np.frombuffer(k,np.uint8).reshape(8,8,4) for k in tel]; cnt=np.array(list(tel.values())); P0,_=gba.paletten(T,cnt,n,log=lambda *a:0); L=[np.unique(t[t[...,3]>0][:,:3],axis=0,return_counts=True) for t in T]
+    K=np.unique(np.concatenate([u for u,_ in L]+[p for p in P0]),axis=0); m=len(K); nr={tuple(k):i for i,k in enumerate(K.tolist())}; H=np.zeros((len(T),m),np.float32)
+    for i,(u,k) in enumerate(L): H[i,[nr[tuple(q)] for q in u.tolist()]]=np.minimum(k,14)
+    H*=(np.minimum(cnt,8)**.5)[:,None]; d=np.sqrt((((K[:,None].astype(float)-K[None])*gba.W3)**2).sum(-1)); D=((d/10)**2*np.where(d>18,4,1)+(d>30)*40).astype(np.float32)
+    P=[[nr[tuple(q)] for q in p.tolist()] for p in P0]; r=random.Random(3)
+    for p in P:
+        while len(p)<15: c=r.randrange(m); c in p or p.append(c)
+    kost=lambda q:H@D[:,q].min(1); E=np.stack([kost(p) for p in P],1); nu=begin=float(E.min(1).sum()); beste=(nu,[list(p) for p in P]); warm0=begin*.004
+    for b in range(beurten):
+        warm=warm0*max(0,1-b/beurten*1.15); a=E.argmin(1); e=E[np.arange(len(a)),a]
+        if r.random()<.7: t=r.choices(range(len(a)),e+1e-6)[0]; i=int(a[t]) if r.random()<.7 else r.randrange(n); mis=[c for c in np.flatnonzero(H[t]).tolist() if c not in P[i]]; c=r.choice(mis) if mis else r.randrange(m)
+        else: i=r.randrange(n); c=r.randrange(m)
+        if c in P[i]: continue
+        q=list(P[i]); q[r.randrange(15)]=c; f=kost(q); z=float(np.minimum(np.delete(E,i,1).min(1),f).sum())
+        if z<=nu or warm>0 and r.random()<math.exp(-(z-nu)/warm):
+            P[i]=q; E[:,i]=f; nu=z
+            if nu<beste[0]: beste=(nu,[list(p) for p in P])
+    log(f'  paletten gezocht: afwijking {begin:.0f} -> {beste[0]:.0f}'); return [K[p] for p in beste[1]]
 class Zaal:
     def __init__(s,W,H,standen,naam):
         s.W,s.H,s.n,s.naam=W,H,standen,naam; s.g=[C(W*P,H*P) for _ in range(standen)]; s.b=[C(W*P,H*P) for _ in range(standen)]
@@ -21,7 +80,7 @@ class Zaal:
         for k in range(s.n):
             for v,x,y,o in sorted(s.ob[k],key=lambda t:t[0]): s.b[k].at(o,x,y)
         W,H,n=s.W,s.H,s.n; G=np.vstack([g.a for g in s.g]); B=np.vstack([b.a for b in s.b]); leeg=G[...,3]==0; G[leeg]=(0,0,0,255); d=np.vstack(list(s.dicht))
-        over=(B[...,3]>0).reshape(H*n,P,W,P).any((1,3))&~d; r=gba.compileer(G,B,uit,s.naam,over,log,np.vstack([s.gedrag]*n)); s.beeld,_=gba.render(uit)
+        over=(B[...,3]>0).reshape(H*n,P,W,P).any((1,3))&~d; s.delen=kleuren_delen(G,B,s.naam,log=log); gba.PROEF=400; r=gba.compileer(G,B,uit,s.naam,over,log,np.vstack([s.gedrag]*n)); s.beeld,_=gba.render(uit)
         mp=np.fromfile(uit+'/map.bin','<u2').reshape(n,H,W); wis={}
         for y in range(H):
             for x in range(W):

@@ -12,6 +12,7 @@ VASTPAL={}                               # kaartnaam -> paletten die vaststaan b
 ZOEK=0                                  # >0: zoveel seconden zoeken naar kleurplaatsen waarbij meer tegels samenvallen
 PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
 W3=np.array([.30,.59,.11])**.5
+KLAARPAL={}                              # kaartnaam -> paletten die al berekend zijn (gymzaal.palet_zoeken): elke tegel neemt de beste
 def _d(a,b): return (((a[:,None]-b[None])*W3)**2).sum(-1)
 def reduce15(cols,wt,n=15):
     """kleurenlijst met gewichten -> hooguit n kleuren; voegt steeds het goedkoopste paar samen, de zwaarste blijft exact"""
@@ -61,12 +62,16 @@ def paletten(T,cnt,n=MAXP,it=14,log=print):
                 if j<i and (i,j) not in prijs: prijs[i,j]=paar(i,j)
         i,j=min(prijs,key=lambda k:prijs[k][0]); e,q=prijs[i,j]; per.append(per[i]+per[j]); eigen.append(e+eigen[i]+eigen[j]); P.append(q); leef-={i,j}; leef.add(len(P)-1); prijs={k:v for k,v in prijs.items() if i not in k and j not in k}
     P=[P[i] for i in sorted(leef)]
+    P=[p if len(p)<=15 else reduce15(p,np.ones(len(p))) for p in P]      # een tegel met meer dan 15 kleuren
     beste=None
     for _ in range(it):
         a,E=kies(P); e=E.min(1).sum()
         if beste is None or e<beste[0]-1e-6: beste=(e,a,[p.copy() for p in P])
         P=[reduce15(alles[hist[a==i].sum(0)>0],hist[a==i].sum(0)[hist[a==i].sum(0)>0]) if (a==i).any() else P[i] for i in range(len(P))]
     log('  paletten: zonder verlies nodig',vooraf,'-> gebruikt',len(P)); return beste[2],beste[1]
+def kiespal(T,P):
+    """per tegel het palet met de minste afwijking"""
+    return P,np.array([np.argmin([_d(u.astype(float),p.astype(float)).min(1)@k for p in P]) for u,k in (np.unique(t[t[...,3]>0][:,:3],axis=0,return_counts=True) for t in T)])
 def paletzoek(T,cnt,n=MAXP,tijd=20,log=print,vast=()):
     """bij een vaste kleurenset: zoek 13 rijtjes van 15 kleuren zodat (bijna) elke tegel al zijn kleuren in één palet vindt; ruilen zolang het beter wordt"""
     import random,time
@@ -188,7 +193,7 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
                 k=t.tobytes()
                 if k not in alle: alle[k]=[len(alle),t,0]
                 alle[k][2]+=1; plek[L,y,x]=alle[k][0]
-    T=[v[1] for v in alle.values()]; cnt=np.array([v[2] for v in alle.values()]); P,a=(paletzoek(T,cnt,tijd=ZOEK,vast=VASTPAL.get(naam,()))[:2] if ZOEK else paletten(T,cnt,log=log))
+    T=[v[1] for v in alle.values()]; cnt=np.array([v[2] for v in alle.values()]); P,a=(kiespal(T,KLAARPAL[naam]) if naam in KLAARPAL else paletzoek(T,cnt,tijd=ZOEK,vast=VASTPAL.get(naam,()))[:2] if ZOEK else paletten(T,cnt,log=log))
     P=[np.vstack([np.zeros((1,3),np.uint8),p,np.zeros((15-len(p),3),np.uint8)]) for p in P]; n=[int((p[1:].any(1)).sum()) for p in P]
     ix=[]; fout=np.zeros(len(T))
     for i,t in enumerate(T):

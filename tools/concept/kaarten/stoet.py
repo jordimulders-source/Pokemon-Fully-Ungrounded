@@ -161,22 +161,27 @@ def wandversiering(K,D):
     for z,(q,n) in enumerate([(q,2) for q in ZALEN]+[(HAL,3)]):
         x0,y0=(q['x']+1)*P,(q['y']+1)*P; bezet=[(a*P-12,a*P+28) for a,b in D['deuren']+[D['ingang'],D['uitgang']] if q['x']<a<q['x']+B+1 and q['y']<b<q['y']+5]
         if n==3: bezet.append(((q['x']+7)*P-52,(q['x']+7)*P+68))
-        s=slinger(B*P,z); 
-        for a,b in bezet: s.a[:,max(0,a-x0+6):b-x0-6]=0
+        gat=sorted((max(0,a-x0+6),min(B*P,b-x0-6)) for a,b in bezet); vrij=[]; v=0
+        for a,b in gat: vrij.append((v,a)); v=max(v,b)
+        s=slinger(B*P,z,vrij=vrij+[(v,B*P)]); y1=y0+(8 if n==2 else 14)
+        achter=lambda o,X:sum(int((q.a[max(0,y1-Y):max(0,y1+o.h-Y),max(0,X-x):max(0,X+o.w-x),3]>0).sum()) for _,x,Y,q in K.ob[0] if x<X+o.w and X<x+q.w and Y<y1+o.h and y1<Y+q.h)>o.w*o.h*.06
         L=[raam,lambda:masker(MAGR),raam,lambda:waaier(TURK),raam,lambda:masker(HERA,ROOD),raam,lambda:affiche()]; X=x0+6; i=z*3
-        while X<x0+B*P-24:
+        while X<x0+B*P-24:                                      # wat half achter een wagen zou verdwijnen, hangt er niet
             v=[b for a,b in bezet if a<X+24 and X<b]
             if v: X=max(v)+2; continue
-            o=L[i%len(L)](); i+=1; [K.g[k].at(o,X,y0+(8 if n==2 else 14)) for k in (0,1)]; X+=34
+            o=L[i%len(L)]()
+            if achter(o,X): X+=2; continue
+            i+=1; [K.g[k].at(o,X,y1) for k in (0,1)]; X+=34
         [K.g[k].at(s,x0,y0+(0 if n==2 else 3)) for k in (0,1)]
 def strooisel(K,D):
-    """confetti: alleen langs de randen en tussen de wagens, nooit op of naast een trommel"""
-    r=random.Random(9); tr={tuple(t['plek']) for t in D['trommels']}; V=[confetti(i) for i in range(4)]
-    for y in range(1,H-1):
-        for x in range(1,W-1):
-            if K.dicht[1,y,x] or K.gedrag[y,x] or any((x+a,y+b) in tr for a in (-1,0,1) for b in (-1,0,1)): continue
-            n=sum(K.dicht[1,y+b,x+a] for a,b in ((0,1),(0,-1),(1,0),(-1,0)))
-            if n and r.random()<.38: o=V[r.randrange(4)]; [K.g[k].at(o,x*P,y*P) for k in (0,1)]
+    """confetti alleen naast de tonnen waar hij uit komt; overal strooien leest als vlekjes en kost een tegel per snipper"""
+    tr={tuple(t['plek']) for t in D['trommels']}; ton=confettiton().a.tobytes(); V=confetti(2,7)
+    for _,X,Y,o in list(K.ob[0]):
+        if o.a.tobytes()!=ton: continue
+        x,y=X//P,(Y+o.h)//P-1
+        for a in (x+1,x-1):
+            if K.dicht[1,y,a] or K.gedrag[y,a] or (a,y) in tr: continue
+            [K.g[k].at(V,a*P,y*P) for k in (0,1)]; break
 def feest(K,D):
     """zaal gehaald: de dansers vieren het op een plek waar alles bereikbaar blijft (weg terug voor de speler)"""
     for z in (0,1):

@@ -194,5 +194,7 @@ extern const struct Tileset gTileset_Sielo_ruimte0;
 extern const struct Tileset gTileset_Sielo_ruimte1;
 extern const struct Tileset gTileset_Sielo_gym_zandloper0;
 extern const struct Tileset gTileset_Sielo_gym_zandloper1;
+extern const struct Tileset gTileset_Sielo_gym_stoet0;
+extern const struct Tileset gTileset_Sielo_gym_stoet1;
 // SIELO-TESTKAARTEN EIND
 #endif //GUARD_tilesets_H

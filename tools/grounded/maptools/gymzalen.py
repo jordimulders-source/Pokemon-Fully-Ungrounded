@@ -37,7 +37,9 @@ def zandloper(Z,N,ID,h):
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1): ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,f'{N}_EventScript_Npc{i}',mv='MOVEMENT_TYPE_LOOK_AROUND')); s+=f'{N}_EventScript_Npc{i}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)
     lx,ly=Z['leader']; bg.append(sign(lx,ly-1,f'{N}_EventScript_Podium')); s+=f'{N}_EventScript_Podium::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=tekst(f'{N}_Text_Podium','Reserved for the Gym Leader. There is a thin layer of salt on it.')
     return ob,wa,bg,s+t,vl
-GYM=dict(zoutvlakte=('zandloper',zandloper))
+from gymzaal_stoet import stoet
+GYM=dict(zoutvlakte=('zandloper',zandloper),
+         strandstad=('stoet',stoet))
 def tegels(w):
     """kopieert de tegelsets naar de werkmap, zodat sielo_wereld.py ze omzet als alle andere"""
     uit=[]

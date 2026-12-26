@@ -198,6 +198,13 @@
       "dest_warp_id": "0"
     },
     {
+      "x": 46,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_STRANDSTAD_GYM",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 27,
       "y": 41,
       "elevation": 0,
@@ -263,14 +270,6 @@
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 46,
-      "y": 45,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Strandstad_EventScript_Locked"
-    },
     {
       "type": "sign",
       "x": 12,

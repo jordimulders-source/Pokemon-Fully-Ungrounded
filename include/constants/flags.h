@@ -3221,5 +3221,9 @@
 #define FLAG_ZANDLOPER_STOP5                           FLAG_GROUNDED(1825)
 #define FLAG_ZANDLOPER_STOP6                           FLAG_GROUNDED(1824)
 #define FLAG_ZANDLOPER_KLAAR                           FLAG_GROUNDED(1823)
+#define FLAG_STOET_ZAAL1                               FLAG_GROUNDED(1822)
+#define FLAG_STOET_ZAAL2                               FLAG_GROUNDED(1821)
+#define FLAG_STOET_ZAAL3                               FLAG_GROUNDED(1820)
+#define FLAG_STOET_HEK                                 FLAG_GROUNDED(1819)
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_CONSTANTS_FLAGS_H

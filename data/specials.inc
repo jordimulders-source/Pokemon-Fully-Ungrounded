@@ -316,3 +316,7 @@ gSpecials::
 	def_special FuDungeon_Enter
 	def_special FuDungeon_Load
 	def_special FuDungeon_DoAction
+	def_special Stoet_InStoet
+	def_special Stoet_SluitAan
+	def_special Stoet_Cocons
+	def_special Stoet_Vlinder

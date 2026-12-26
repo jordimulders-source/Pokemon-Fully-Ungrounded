@@ -9,6 +9,9 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 if os.environ.get('MOTIEF') == '2':                                  # ronde 2: motief_genres2.py -> motief/r2/
     import motief_genres2 as mg
     UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'huacasa':                          # Battle! Huacasa: fu_huacasa.py -> muziek/huacasa/
+    import fu_huacasa as mg
+    UIT = mg.MAP
 else:
     import motief_genres as mg
     UIT = 'docs/concept/muziek/motief/'

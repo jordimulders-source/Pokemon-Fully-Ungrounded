@@ -1,0 +1,315 @@
+# Leefgebied per soort (26 dec). Bron voor vindplaatsen.py; uitleg in docs/concept/VINDPLAATSEN.md.
+# SOORT | leefgebieden (belangrijkste eerst) | vanaf fase | kans | hoe | reden (J: = woorden of besluit van Jordi, rest is voorstel van Claude)
+# fase = vóór welke gym je hem voor het eerst tegenkomt (1-8, 9 = League). kans: g gewoon, o ongewoon, z zeldzaam. hoe: l gras/grot, s surfen, v vissen.
+# Alleen eerste fases en losse vormen; wat evolueert volgt vanzelf uit de data van de game.
+
+# ---- nieuw in Sielo
+CUYBY | hoogvlakte | 1 | g | l | J: cavia van de hoogvlakte
+TILLEGS | hoogvlakte, grasland, insecten | 1 | g | l | J: early route bug
+KISKIDDO | hoogvlakte, grasland, jungle | 1 | g | l | J: veelvoorkomend, in steden en natuur
+ZAPACHA | hoogvlakte, berg | 1 | o | l | J: vroege knager, op rotswanden
+SCRAPSTACK | industrie, grot | 1 | o | l | J: hoopje roestend metaal
+HUMMLET | nevelwoud, bos, hoogvlakte | 2 | o | l | kolibrie van de Andes
+PICAPAU | jungle, bos, moeras | 5 | o | l | specht die onweer opzoekt
+PUPOODLE | nevelwoud, bos, grasland, tafelberg | 4 | o | l | wordt Lanymph op de tafelberg
+BOOTOO | jungle, nevelwoud, spook | 6 | z | l | J: wie er een tegenkomt, zou 10 jaar ongeluk krijgen
+GLOBSNAIL | vrieskou | 2 | o | l | J: alleen waar het vriest, vroeg te vinden
+CHISELCUB | berg, grot | 4 | o | l | J: bergen, breekt los uit rotsen
+GUMFISH | zout, zoetwater, kust | 3 | o | vs | J: kan goed buiten het water
+PITALING | nevelwoud, jungle | 5 | o | l | J: groeit aan bomen
+AXOLAUNCH | feest, lucht, fee | 4 | z | l | vuurpijl
+SIPMATE | grasland, bos, moeras | 4 | o | l | J: bezorgt mate door heel Sielo
+FLYTRON | industrie, glitch | 2 | g | l | J: iets na de start, lager en warmer
+IMPYRE | vulkaan, grot | 3 | z | l | J: komt uit de diepten der aarde
+GNOMINI | hoogvlakte, bos, paddenstoelen, sneeuw | 1 | z | l | J: wandelt op allerlei plekken
+SPUTNOT | krater, ruimte, lucht | 3 | o | l | J: door mensen gebouwde satelliet
+STELLET | krater, ruimte | 3 | z | l | J: vrij vroeg, zodat hij bij gym 4 mee kan
+CAPYBARREL | zoetwater, moeras, jungle | 5 | g | l | laagland bij water
+HORNLET | grasland, woestijn | 4 | g | l | J: Impalar is het gewoonst in safarigebied
+MISSINGRAPH | glitch | 6 | o | l | glitch
+GUARANEYE | jungle, nevelwoud | 6 | g | l | guaraná
+SLOSHIE | sneeuw | 2 | g | l | J: vroeg beschikbaar, ook in de gym
+STINKLING | moeras, jungle, zoetwater | 6 | o | l | hoatzin, leeft boven het water
+GRAINGLASS | woestijn, mystiek | 3 | z | l | zandloper
+DUSTLY | zout, krater, ruimte | 3 | o | l | stofwolk
+SILICOBRA_REGIONAL | zout, woestijn | 3 | g | l | J: droog, zoutig gebied
+ABRA_REGIONAL | ruïne, industrie, mystiek | 2 | o | l | 
+RUFFLET_REGIONAL | jungle, berg, hoogvlakte | 2 | o | l | harpij
+ODDISH_REGIONAL | zee, kust, diepzee | 5 | g | s | kelp
+BALTOY_REGIONAL | ruïne, zout, berg | 3 | o | l | monoliet
+SWABLU_REGIONAL | lucht, hoogvlakte, moeras | 2 | o | l | onweerswolk
+PINCURCHIN_REGIONAL | kust, diepzee, eiland | 5 | o | sv | zeemijn
+STARYU_REGIONAL | krater, fee, ruimte | 3 | o | l | 
+LOTAD_GAUCHO | grasland, feest | 4 | o | l | gaucho van de pampa
+POLIWAG_REGIONAL | zout, sneeuw | 2 | o | v | ijskoude bergbeken
+ORICORIO_CUMBIA | feest, kust | 4 | o | l | dansvorm
+ORICORIO_TANGO | feest, grasland | 4 | o | l | dansvorm
+ORICORIO_SAMBA | feest, jungle | 4 | o | l | dansvorm
+
+# ---- insecten
+CATERPIE | bos, nevelwoud, insecten, hoogvlakte | 2 | g | l | 
+VENONAT | nevelwoud, jungle, insecten | 5 | g | l | 
+PARAS | jungle, paddenstoelen, insecten | 6 | g | l | schimmel op insecten
+SPINARAK | jungle, insecten, grot | 4 | g | l | 
+LEDYBA | grasland, insecten, hoogvlakte | 2 | g | l | J: lijn moet terug
+YANMA | moeras, zoetwater, insecten | 5 | o | l | 
+PINECO | bos, insecten | 5 | g | l | 
+SCYTHER | jungle, insecten | 6 | z | l | 
+PINSIR | jungle, insecten | 6 | z | l | 
+HERACROSS | grasland, jungle, insecten | 5 | z | l | 
+SURSKIT | zoetwater, moeras, insecten | 4 | g | ls | schaatst op water
+NINCADA | grasland, insecten | 4 | o | l | 
+VOLBEAT | moeras, insecten, zoetwater | 5 | o | l | 
+ILLUMISE | moeras, insecten, zoetwater | 5 | o | l | 
+KRICKETOT | grasland, insecten, hoogvlakte | 2 | g | l | 
+COMBEE | grasland, bos, insecten | 5 | o | l | 
+VENIPEDE | jungle, insecten | 6 | g | l | 
+DURANT | jungle, insecten, woestijn | 5 | o | l | 
+LARVESTA | vulkaan, woestijn, jungle | 5 | z | l | 
+SCATTERBUG_ICY_SNOW | bos, grasland, insecten | 4 | o | l | 
+JOLTIK | jungle, insecten, moeras | 5 | o | l | 
+GRUBBIN | jungle, insecten, industrie | 4 | g | l | 
+DEWPIDER | zoetwater, moeras, insecten | 5 | o | ls | 
+WIMPOD | kust, zee, diepzee | 5 | o | ls | 
+SIZZLIPEDE | woestijn, vulkaan | 3 | o | l | 
+BLIPBUG | hoogvlakte, krater, insecten | 2 | o | l | 
+TRAPINCH | woestijn | 3 | g | l | 
+
+# ---- normaal, vogels, zoogdieren
+MINCCINO | hoogvlakte | 1 | g | l | chinchilla
+NICKIT | hoogvlakte, grasland | 1 | g | l | Andesvos
+MUDBRAY | hoogvlakte, berg | 1 | g | l | ezels van de hoogvlakte
+NATU | hoogvlakte, ruïne, mystiek | 1 | o | l | 
+WOOLOO | hoogvlakte, grasland, bos | 2 | g | l | 
+POOCHYENA | hoogvlakte, grasland, bos | 1 | g | l | 
+HOOTHOOT | bos, nevelwoud, mystiek | 4 | g | l | 
+TAILLOW | grasland, kust | 4 | g | l | 
+AIPOM | jungle, nevelwoud | 5 | g | l | 
+TEDDIURSA | bos, nevelwoud, sneeuw | 4 | o | l | brilbeer
+DUNSPARCE | grot, berg, hoogvlakte | 3 | z | l | 
+SMEARGLE | bos, berg | 5 | z | l | grot met de handen
+MILTANK | grasland | 5 | o | l | 
+TAUROS | grasland | 5 | o | l | 
+SLAKOTH | jungle, nevelwoud | 6 | g | l | luiaard
+WHISMUR | grot, feest | 1 | o | l | 
+SPINDA | feest, bos | 4 | g | l | 
+ZANGOOSE | grasland, moeras, woestijn | 4 | o | l | 
+BIDOOF | bos, zoetwater | 4 | g | l | bevers van het zuiden
+CHATOT | jungle, kust | 6 | o | l | 
+MUNCHLAX | grasland, bos | 4 | z | l | 
+HAPPINY | grasland, fee, ruïne | 4 | z | l | 
+EEVEE | hoogvlakte, grasland, bos | 1 | z | l | 
+DITTO | glitch, industrie | 6 | z | l | 
+PORYGON | glitch | 6 | o | l | 
+BOUFFALANT | moeras, grasland | 5 | o | l | waterbuffels
+DEERLING_SPRING | nevelwoud | 7 | g | l | lentevorm
+DEERLING_SUMMER | grasland | 5 | g | l | zomervorm
+DEERLING_AUTUMN | bos | 5 | g | l | herfstvorm
+DEERLING_WINTER | sneeuw | 4 | o | l | wintervorm
+RUFFLET | berg, bos | 4 | o | l | 
+SWABLU | lucht, berg, tafelberg | 4 | g | l | 
+DUCKLETT | zoetwater, bos | 4 | g | ls | 
+PIKIPEK | jungle, nevelwoud | 5 | g | l | toekan
+STUFFUL | bos, fee, nevelwoud | 5 | o | l | 
+SQUAWKABILLY_GREEN | jungle, kust | 6 | g | l | parkieten
+SQUAWKABILLY_BLUE | kust, jungle | 6 | o | l | 
+SQUAWKABILLY_YELLOW | kust, grasland | 5 | o | l | 
+SQUAWKABILLY_WHITE | nevelwoud, bos | 7 | o | l | 
+DODUO | grasland, bos | 5 | g | l | nandoe
+FLAMIGO | zout | 3 | g | l | flamingo's van de rode lagune
+BOMBIRDIER | moeras, eiland | 7 | o | l | jabiru
+CASTFORM_NORMAL | lucht, zout, hoogvlakte | 3 | o | l | 
+KECLEON | jungle, nevelwoud, eiland | 6 | z | l | J: evolutie op de Galápagos (later)
+SKARMORY | berg, lucht, woestijn | 3 | o | l | 
+EMOLGA | bos, nevelwoud, jungle | 5 | o | l | 
+PICHU | grasland, bos | 4 | z | l | 
+PURRLOIN | industrie, nevelwoud, jungle | 2 | g | l | 
+ZORUA | nevelwoud, bos | 5 | z | l | 
+MEOWTH_GALAR | industrie | 2 | o | l | 
+ABSOL | berg, sneeuw | 2 | z | l | 
+
+# ---- planten
+ODDISH | grasland, bos, jungle | 4 | g | l | 
+BELLSPROUT | tafelberg, jungle, nevelwoud | 6 | g | l | bekerplanten van de tepuis
+EXEGGCUTE | nevelwoud, jungle, kust | 5 | o | l | waspalmen
+TANGELA | jungle, moeras | 6 | g | l | 
+SUNKERN | grasland | 4 | g | l | 
+LOTAD | moeras, zoetwater, jungle | 4 | g | ls | reuzenwaterlelie
+SHROOMISH | paddenstoelen, bos, jungle | 4 | g | l | 
+BUDEW | grasland, nevelwoud, fee, tafelberg | 4 | g | l | 
+CACNEA | woestijn | 3 | g | l | 
+TROPIUS | kust, jungle, nevelwoud, tafelberg | 5 | o | l | 
+SNOVER | sneeuw | 2 | g | l | 
+MARACTUS | woestijn | 3 | o | l | 
+FOONGUS | paddenstoelen, jungle, moeras | 5 | g | l | 
+FERROSEED | nevelwoud, grot | 5 | o | l | 
+PHANTUMP | nevelwoud, spook, bos | 5 | o | l | 
+MORELULL | paddenstoelen, fee, jungle, tafelberg | 6 | g | l | 
+CAPSAKID | nevelwoud, grasland, woestijn, tafelberg | 3 | o | l | chilipeper
+BRAMBLIN | woestijn, bos, spook | 3 | o | l | 
+POLTCHAGEIST_COUNTERFEIT | grasland, spook, ruïne | 5 | z | l | mate
+POLTCHAGEIST_ARTISAN | ruïne, mystiek, spook | 7 | z | l | de echte versie
+
+# ---- vuur
+VULPIX | zout, vulkaan, woestijn | 3 | g | l | Andesvos bij de vulkanen
+GROWLITHE | grasland, industrie | 2 | o | l | 
+PONYTA | grasland | 5 | o | l | paarden van de pampa
+SLUGMA | vulkaan, eiland | 3 | g | l | 
+HOUNDOUR | vulkaan, industrie, woestijn | 2 | o | l | 
+TORKOAL | vulkaan, eiland | 3 | o | l | 
+LITWICK | spook, ruïne | 4 | o | l | 
+HEATMOR | jungle, grasland | 5 | o | l | miereneter
+SALANDIT | vulkaan, woestijn | 3 | o | l | 
+TURTONATOR | eiland, vulkaan | 5 | z | l | 
+ROLYCOLY | grot, vulkaan, industrie | 1 | g | l | 
+CHARCADET | vulkaan, ruïne | 3 | z | l | 
+
+# ---- water, zoet
+MAGIKARP | zoetwater, zout, hoogvlakte, woestijn, sneeuw, moeras, jungle, kust, zee | 1 | g | v | 
+BARBOACH | zoetwater, hoogvlakte, woestijn, moeras, jungle | 1 | g | v | leeft in modder
+POLIWAG | zoetwater, hoogvlakte, moeras, jungle | 1 | g | vs | 
+PSYDUCK | zoetwater, moeras | 4 | g | ls | 
+WOOPER | zoetwater, moeras, hoogvlakte | 2 | g | lsv | 
+SLOWPOKE | zoetwater, mystiek, kust | 4 | o | lsv | 
+SLOWPOKE_GALAR | mystiek, moeras | 6 | z | l | 
+BUIZEL | zoetwater, jungle | 4 | o | ls | reuzenotter
+TYMPOLE | moeras, zoetwater | 4 | g | lsv | 
+CHEWTLE | moeras, zoetwater, jungle | 5 | o | ls | 
+BASCULIN_RED_STRIPED | jungle, zoetwater | 5 | g | v | piranha
+BASCULIN_BLUE_STRIPED | jungle, moeras | 6 | o | v | 
+BASCULIN_WHITE_STRIPED | zoetwater, bos | 5 | o | v | wordt Basculegion
+CARVANHA | jungle, zoetwater, zee | 6 | o | vs | piranha
+FEEBAS | zoetwater, moeras | 4 | z | v | 
+DRATINI | zoetwater | 4 | z | vs | 
+GOOMY | moeras, nevelwoud, paddenstoelen | 5 | z | l | 
+STUNFISK | moeras, zoetwater | 5 | o | lsv | 
+TYNAMO | moeras, jungle | 5 | o | sv | sidderaal
+QUAXLY | zoetwater, kust, feest | 4 | z | ls | 
+
+# ---- water, zout
+SEEL | sneeuw, kust | 5 | g | sv | zeeleeuwen
+SPHEAL | sneeuw, kust | 2 | o | l | 
+LAPRAS | sneeuw, zee, zoetwater | 5 | z | s | 
+WAILMER | zee, kust | 5 | o | sv | 
+WINGULL | kust, zee, eiland | 5 | g | ls | 
+CRAMORANT | kust, eiland | 5 | o | l | aalscholver
+WATTREL | kust, eiland | 5 | g | l | fregatvogel
+TENTACOOL | zee, kust, eiland | 5 | g | sv | 
+KRABBY | kust, eiland | 5 | g | lv | rode rotskrab
+SHELLDER | kust, sneeuw, diepzee | 5 | g | sv | 
+HORSEA | zee, kust, diepzee | 5 | o | sv | 
+STARYU | kust, eiland, zee | 5 | g | sv | 
+CHINCHOU | diepzee, zee | 6 | g | sv | 
+QWILFISH | zee, kust | 5 | o | v | 
+CORSOLA | eiland, diepzee, kust | 5 | o | sv | koraal
+CORSOLA_GALAR | diepzee, spook | 6 | z | sl | verbleekt koraal
+REMORAID | zee, kust | 5 | g | v | 
+MANTYKE | eiland, zee | 6 | o | sv | mantarog
+SKRELP | diepzee, kust | 6 | o | sv | 
+CLAUNCHER | kust, diepzee | 5 | o | sv | 
+INKAY | zee, diepzee, kust | 5 | o | sv | 
+FRILLISH | zee, diepzee | 6 | o | s | 
+ALOMOMOLA | eiland, zee | 6 | z | sv | maanvis
+MAREANIE | kust, diepzee, eiland | 5 | o | lsv | 
+SANDYGAST | kust | 5 | o | l | 
+DHELMISE | diepzee, kust | 5 | z | s | 
+ARROKUDA | zee, kust | 5 | g | v | 
+PINCURCHIN | kust, diepzee, eiland | 5 | o | sv | 
+FINIZEN | zee, eiland, kust | 5 | o | s | 
+TATSUGIRI_CURLY | zee, kust | 6 | z | v | 
+TATSUGIRI_DROOPY | eiland, zee | 6 | z | v | 
+TATSUGIRI_STRETCHY | diepzee, eiland, kust | 6 | z | v | 
+EISCUE_ICE | sneeuw | 5 | o | l | pinguïn
+
+# ---- grond en gesteente
+SANDSHREW | hoogvlakte, woestijn | 1 | g | l | gordeldier
+GEODUDE | grot, hoogvlakte, berg, krater | 1 | g | l | 
+DRILBUR | grot, berg | 1 | g | l | 
+ARON | grot, berg | 1 | o | l | 
+CUBONE | grot, woestijn, spook | 3 | o | l | 
+GRIMER_HOENN | industrie | 2 | g | l | 
+GLIGAR | woestijn, zout, berg | 3 | o | l | 
+HIPPOPOTAS | woestijn | 3 | g | l | 
+LARVITAR | berg, grot | 4 | z | l | 
+NOSEPASS | eiland, berg | 4 | o | l | moai
+SANDILE | woestijn | 3 | g | l | 
+SILICOBRA | woestijn | 3 | o | l | 
+NACLI | zout, grot | 3 | g | l | zout
+GLIMMET | grot, tafelberg, krater | 5 | o | l | kristallen
+CARBINK | grot, berg, fee, tafelberg | 3 | z | l | prooi van Mosaguar
+SABLEYE | grot, spook | 1 | z | l | mijnen
+TIMBURR | industrie, grot | 1 | g | l | 
+MACHOP | grot, berg | 1 | g | l | 
+ORTHWORM | grot, berg, woestijn | 3 | z | l | 
+BALTOY | ruïne, krater | 4 | o | l | 
+GOLETT | ruïne | 4 | o | l | Tiwanaku
+LUNATONE | krater, ruimte | 3 | o | l | 
+SOLROCK | krater, ruimte | 3 | o | l | 
+MINIOR_METEOR_RED | krater, ruimte, lucht | 3 | z | l | 
+
+# ---- ijs
+SANDSHREW_ALOLA | sneeuw | 2 | o | l | 
+VULPIX_ALOLA | sneeuw | 2 | o | l | 
+SMOOCHUM | sneeuw | 2 | z | l | 
+SNEASEL | sneeuw | 2 | o | l | 
+SWINUB | sneeuw | 2 | g | l | 
+DELIBIRD | sneeuw | 2 | o | l | 
+CRYOGONAL | sneeuw | 2 | z | l | 
+BERGMITE | sneeuw | 2 | o | l | 
+SNOM | sneeuw | 2 | g | l | 
+FRIGIBAX | sneeuw | 2 | z | l | 
+
+# ---- elektrisch, staal, gif, stad
+MAGNEMITE | industrie, grot, glitch | 1 | g | l | 
+VOLTORB | industrie, glitch | 1 | g | l | 
+ROTOM | industrie, spook, glitch | 2 | z | l | 
+TOXEL | industrie, moeras | 2 | z | l | 
+KOFFING | industrie | 2 | g | l | 
+TRUBBISH | industrie | 2 | g | l | 
+STUNKY | industrie, woestijn, grasland | 2 | g | l | 
+SKORUPI | woestijn | 3 | g | l | 
+CROAGUNK | moeras, jungle | 5 | o | l | gifkikker
+SEVIPER | jungle, moeras, grasland | 5 | o | l | 
+PAWNIARD | industrie | 2 | o | l | 
+TINKATINK | industrie, fee | 2 | z | l | 
+SCRAGGY | industrie, woestijn | 2 | o | l | 
+BRONZOR | ruïne, berg, mystiek | 4 | g | l | 
+GIMMIGHOUL_CHEST | ruïne, grot | 4 | z | l | 
+GIMMIGHOUL_ROAMING | ruïne, spook | 5 | z | l | 
+CLEFFA | krater, fee, berg | 3 | o | l | 
+
+# ---- vechters
+MANKEY | nevelwoud, jungle, berg | 4 | g | l | 
+TYROGUE | berg, grot, ruïne | 3 | z | l | J: zoekt in Sielo zijn grenzen op
+
+# ---- geest, psychisch, duister, fee
+GASTLY | spook, grot, industrie | 1 | o | l | 
+MISDREAVUS | spook, ruïne | 4 | o | l | 
+SHUPPET | spook, ruïne | 4 | g | l | 
+DUSKULL | spook, ruïne | 4 | g | l | 
+SPIRITOMB | ruïne, spook | 5 | z | l | 
+YAMASK | ruïne, spook, woestijn | 3 | o | l | mummies
+DREEPY | spook, ruïne, lucht | 4 | z | l | 
+MIMIKYU_DISGUISED | spook, fee | 6 | z | l | 
+ABRA | mystiek, ruïne, grasland | 3 | o | l | 
+DROWZEE | mystiek, spook, moeras | 4 | o | l | laaglandtapir
+MIME_JR | feest, mystiek, fee | 4 | o | l | 
+UNOWN | ruïne, glitch | 4 | o | l | 
+SIGILYPH | woestijn, ruïne, krater | 3 | o | l | geogliefen
+ELGYEM | krater, mystiek, ruimte | 3 | o | l | 
+IMPIDIMP | fee, bos, nevelwoud | 5 | o | l | 
+FLABEBE_RED | grasland, fee | 5 | g | l | 
+FLABEBE_YELLOW | grasland, fee | 5 | o | l | 
+FLABEBE_ORANGE | nevelwoud, fee, tafelberg | 7 | o | l | 
+FLABEBE_BLUE | nevelwoud, fee, tafelberg | 7 | o | l | 
+FLABEBE_WHITE | fee, nevelwoud, tafelberg | 7 | z | l | 
+ORICORIO_BAILE | feest, woestijn | 4 | o | l | dansvorm
+ORICORIO_POM_POM | feest, grasland | 4 | o | l | dansvorm
+ORICORIO_PAU | feest, fee | 4 | o | l | dansvorm
+ORICORIO_SENSU | feest, spook | 4 | o | l | dansvorm
+
+# ---- draken
+GIBLE | woestijn, grot | 3 | z | l | 
+BAGON | berg, tafelberg | 4 | z | l | 
+BELDUM | krater, ruimte | 3 | z | l | 
+DEINO | nevelwoud, grot, berg | 4 | z | l | 

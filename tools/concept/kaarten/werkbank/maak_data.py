@@ -106,7 +106,7 @@ def main(U):
     for im,x,y in vel: v.paste(im,(x,y))
     v.save(U+'/sprites.png',optimize=True)
     # wereldbeeld: zelfde plekken als overzicht.py
-    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290)); P=3; F=2.75; beeld={}
+    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(kruinwoud=(1235,490),kruinen=(1310,490),havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290)); P=3; F=2.75; beeld={}
     BUIT=[m for m in ALLE if m in KEY]; zonder=[m for m in BUIT if KEY[m] not in POS]; assert not zonder,zonder
     tset=[]
     for ts,ms in TS.items():

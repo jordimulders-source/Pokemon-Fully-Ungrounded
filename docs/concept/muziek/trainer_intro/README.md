@@ -38,3 +38,14 @@ Motief een keer, groove ongewijzigd: 7 maten, 8,9 s. Geen extra lagen; de pauken
 | B | ons loopje | een terts hoger |
 | C | een terts hoger | ons loopje |
 | D | zakt twee octaven | klimt twee octaven terug |
+
+**Oordeel Jordi (26 dec):** "D is de enige die ok klinkt, maar ik weet nog niet of het een vooruitgang is" (A, B en C vallen dus af). Vergelijking van D met de andere games:
+| | Johto, Emerald, FireRed | D | Huidig |
+|---|---|---|---|
+| Aanloop | 2 maten | 2 maten | 1 maat |
+| Groove begint na | 2 maten | 3 maten (motief ertussen) | 2 maten |
+| Beweging | zaagtand: 3 halve tonen omlaag, 1 omhoog | rechte toonladder | rechte toonladder |
+| Zakt per tel | 2 halve tonen | ruim 6 (drie keer zo snel) | ruim 6 (een octaaf in 2 tellen, dan terug) |
+| Richting | alleen omlaag | omlaag, dan omhoog | omlaag, dan omhoog |
+| Toonsoort | zwevend (hele tonen) | D harmonisch mineur | D harmonisch mineur |
+Conclusie Claude: D is langer, maar lijkt niet meer op die games; het op-en-neer binnen de val ontbreekt. Nog niet geprobeerd: de zaagtand als enige lijn (ronde 1 had hem samen met andere lijnen).

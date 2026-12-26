@@ -1,5 +1,11 @@
 # Battle! Klunp (leider van Bleb Florp)
 
+## Samenvatting (26 dec, af en goedgekeurd)
+Eigen nummer van Klunp, bedoeld voor het derde gevecht; de eerste twee keer krijgt hij dat van de grunts. Intro gelijk aan de grunts, 172 BPM, 4/4, in B, 2:22 tot de lus.
+**Idee:** een gitaarfiguurtje van zeven noten draait over een gewone 4/4, zodat gitaar en drums pas na zeven maten weer samen beginnen. Dat is de hypnose.
+**Opbouw (Jordi):** hypnose groeit tot de drums losgaan, stil, een funky bas groeit tot alles weer losgaat, en het figuurtje komt noot voor noot terug tot alles weer hypnose is.
+**Geleerd:** zie `docs/lessen/MUZIEK_KERN.md`. Alles hieronder is het logboek.
+
 Enige bron voor dit nummer. Gestart 26 dec. Lessen uit het gesprek over het grunt-nummer (24-26 dec, helemaal nagelezen); volledige oordelen in `../../MUZIEK.md`, over de band in `../ANGINE_STUDIE.md`.
 
 ## Vast (Jordi, letterlijk)

@@ -1,6 +1,6 @@
 # Lessen: Muziek
 
-Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounded/MUZIEK.md`). Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
+**Lees eerst `MUZIEK_KERN.md` (één pagina, de samenvatting; die gaat voor als iets elkaar tegenspreekt). Dit bestand is naslag: zoek er gericht in.** Nodig bij samples, muziekagents of muziekmerges (en `tools/grounded/MUZIEK.md`). Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 
 - **INSTRUCTIE (Jordi, 19 dec): volg `docs/lessen/MUZIEK_MELODIE.md` bij elk nieuw nummer** (hoe de melodie te verdelen; de aanpak van Mamallpa v4, die werkte).
 - **WAT WEGVALT NIET TOEVOEGEN (Jordi, 22 dec: "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba, ontzettend belangrijke regel"):** elke partij 0 weggevallen noten. Zet `a.strict = True` vóór `Arr.build`: die stopt dan en noemt elke noot die niet past (partij, maat, positie); schrap of verplaats hem in de partij, niet alleen in de MIDI.

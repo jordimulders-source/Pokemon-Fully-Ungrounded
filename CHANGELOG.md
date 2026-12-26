@@ -9448,3 +9448,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2129] - Frame 2: Jordi bepaalt de houdingen
 - Jordi bepaalt per Pokémon zelf wat frame 2 doet; Claude bedenkt geen houdingen (eerder kreeg iedereen dezelfde poot en mond). Notitieveld op de keuringspagina is nu het veld voor de houding.
+
+### [v.0.0.2130] - Frame 2 op de takenlijst
+- Frame 2 opnieuw staat in `TODO.md`: in delen (Gemini-limieten), pas beginnen als Jordi het zegt.

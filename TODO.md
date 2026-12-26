@@ -61,6 +61,10 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 ## Sprites opknappen (Jordi, 24 nov)
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
 
+## Frame 2 opnieuw (Jordi, 26 dec)
+- **Pas beginnen als Jordi het zegt**, in een nieuw gesprek ("we gaan ermee aan de slag in een nieuw gesprek zodra ik dat zeg"). In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn ingevulde oordeel komt in `OORDEEL.md` in dezelfde map.
+
 ## Presentatie (Jordi, 22 dec)
 - **Jukebox, platen (later, Jordi 22 dec):** "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar". Techniek ligt klaar (flag per nummer, `tools/grounded/jukebox.py`).
 - **Gevechtsmuziek kiezen naar DJ Rotom (later, Jordi 22 dec):** "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan". Uit `src/option_menu.c`, naar `src/jukebox.c`.

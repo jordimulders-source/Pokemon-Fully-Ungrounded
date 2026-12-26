@@ -4,3 +4,7 @@ Jordi, na de video met alle Pokémon, letterlijk: "goede test ook om te zien dat
 - **Keuringspagina:** https://claude.ai/artifact/FikNtq3L18PyvGoEs7oYWN (alle 137, vier redenen + notitie, knop "Kopieer mijn oordeel"). Jordi kiest welke over moeten; pas daarna herstellen, alleen wat hij noemt.
 - **Regicosmo:** de baan van de manen zit in de ROM (`Anim_FuRegicosmo`). De video toont alleen de twee losse frames en laat alle bewegingen uit de code weg. Bij de volgende video de eigen animaties (`ANIM_FU_*`) meenemen.
 - **Meting:** 80 frame 2's komen uit een script, 57 via Gemini (`frame2/af/`). "% verandert" = pixels die nog verschillen als je frame 2 zo goed mogelijk over frame 1 schuift. Laagste: Cuyby 1, Picaraio 2, Gnomad 2, Sunperor 3, Wagogogon 3, Gnomini 3. Het getal zegt niets over de andere drie klachten.
+
+## Houdingen: Jordi bepaalt ze zelf
+Jordi (26 dec): "het gros [is] slecht [...], waarschijnlijk door het script. Ik zal waarschijnlijk handmatig per pokemon moeten gaan bepalen hoe hun frame 2 eruit moet zien". Op het voorstel dat Claude de houdingen bedenkt: "nee want dat hebben we eerder gedaan en deed iedereen opeens 1 poot bewegen en de mond".
+- Claude bedenkt geen houdingen en stelt ze niet voor; Jordi's beschrijving gaat letterlijk in de prompt, zonder extra beweging (geen poot of mond erbij als hij die niet noemt).

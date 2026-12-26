@@ -9445,3 +9445,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2128] - Frame 2: tweede keuring
 - Jordi vindt na de video "heel veel frame 2's niet goed": te weinig beweging, een lijn die weggeknipt wordt, witte vlakken aan de binnenkant, niet consistent (Mr. Prime). Keuringspagina met alle 137 gemaakt; feedback en meting in `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`. Niets in de ROM gewijzigd.
 - Regicosmo's manen draaien in de game wel rond; de video liet de animaties uit de code weg.
+
+### [v.0.0.2129] - Frame 2: Jordi bepaalt de houdingen
+- Jordi bepaalt per Pokémon zelf wat frame 2 doet; Claude bedenkt geen houdingen (eerder kreeg iedereen dezelfde poot en mond). Notitieveld op de keuringspagina is nu het veld voor de houding.

@@ -49,7 +49,7 @@ const soort=k=>{const s=st[k];return !s?'leeg':s.g?'goed':(s.r?.length||s.n)?'fo
 $('lijst').innerHTML=D.map(([k,n,b,gif,e],i)=>`<article data-k="${k}" data-i="${i}" data-b="${b}" style="--x:${i%20};--y:${Math.floor(i/20)}"><div class="kop"><h2>${n}</h2><span>nr. ${i+1}, ${b}% verandert</span></div>
 <div class="beeld"><div class="s w" role="img" aria-label="${n}, wisselend"></div><div><figure><div class="s" style="--f:0"></div>frame 1</figure><figure><div class="s" style="--f:1"></div>frame 2</figure></div></div>
 <div class="knop"><button class="g" data-g>Goed</button>${R.map((r,j)=>`<button data-r="${j}">${r}</button>`).join('')}</div>
-<input id="n-${k}" aria-label="Notitie bij ${n}" placeholder="Notitie (mag leeg)">
+<input id="n-${k}" aria-label="Wat doet ${n} in frame 2?" placeholder="Wat doet hij in frame 2?">
 ${gif?`<details><summary>Animatie uit de game</summary><img loading="lazy" src="${gif}.gif" alt="${n} met zijn eigen animatie"></details>`:e?'<p class="eigen">Heeft in de game ook een eigen animatie.</p>':''}</article>`).join('');
 const kaarten=[...document.querySelectorAll('article')];
 const teken=a=>{const s=st[a.dataset.k]||{};a.querySelector('[data-g]').setAttribute('aria-pressed',!!s.g);a.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',!!s.r?.includes(+b.dataset.r)))};

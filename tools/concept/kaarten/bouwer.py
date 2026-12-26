@@ -170,7 +170,7 @@ GEB=dict(
  adobe=lambda:bergwoning(ADOBE_,TURK,dak_='luik'),adobe2=lambda:bergwoning(ADOBE_,ROOD,2,dak_='was'),adobe3=lambda:bergwoning(KALK,BLW),flat=lambda:bergwoning(KALK,TURK,2,dak_='was'),flat2=lambda:bergwoning(ROZE,BLW,2,dak_='luik'),flat3=lambda:bergwoning(OKER,ROOD,2),
  hut=lambda:jungle.hut(BLAD,jungle.LICHT,ROOD),hut2=lambda:jungle.hut(RIET,HUTG,TURK),maloca=lambda:jungle.maloca(),
  chalet=lambda:chalet(TURK),chalet2=lambda:chalet(ROOD),wagon=lambda:zout.zijwagon(BLW,W=112,L=OKER,seed=3),kop=lambda:zout.kopwagon(OKER,TURK),station=lambda:zout.station(),
- **{n:(lambda n=n:gyms.gym(n)) for n in gyms.GYMS},
+ **{n:(lambda n=n:gyms.gym(n)) for n in gyms.GYMS},**gyms.HUIZEN,
  boot=lambda:boot(),fabriek=lambda:fabriek(),tempel=lambda:tempel(),league=lambda:leaguepoort(),huacasa=lambda:ruine.huacasa())
 ADOBE_=hx('ffd8b0','e8a878','c88060','905048','502c38')
 _G={}
@@ -301,7 +301,7 @@ def plek(S,naam):
     for n,(x,y) in grot.items(): k.zetob(grotmond(B['K'] if S['b']!='sneeuw' else BROTS),x-1,y,None,(3,2)); k.dicht[y,x]=False
     k.grot2=grot; k.gebouwen=[]
     for n,o,X,Y,w,h in huizen:
-        dpt=min(5,max(3,(o.h-24)//16)); k.zetob(o,X,Y,'gebouw' if n not in('boot','pc_paal') and not n.startswith('hut') and n!='mart_hut' else None,(w,dpt) if n!='boot' else (w,5),deur=X+w//2,dx=0); k.gebouwen.append((n,X+w//2,Y))
+        dpt=6 if n in gyms.GYMS else min(5,max(3,(o.h-24)//16)); k.zetob(o,X,Y,'gebouw' if n not in('boot','pc_paal') and not n.startswith('hut') and n!='mart_hut' else None,(w,dpt) if n!='boot' else (w,5),deur=X+w//2,dx=0); k.gebouwen.append((n,X+w//2,Y))
     for o,X,Y,d in ob:
         k.zetob(o,X,Y,'rond' if o.w<=64 else 'gebouw',d if d[0] else None)
     for x0,y0,x1,y1,s_ in S.get('akker',()):

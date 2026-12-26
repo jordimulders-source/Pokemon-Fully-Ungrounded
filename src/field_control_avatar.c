@@ -15,6 +15,7 @@
 #include "field_move.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "fu_dungeons.h"
 #include "field_poison.h"
 #include "field_screen_effect.h"
 #include "field_specials.h"
@@ -209,6 +210,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
     if (input->heldDirection && (input->dpadDirection == playerDirection) && (TrySetUpWalkIntoSignpostScript(&position, metatileBehavior, playerDirection) == TRUE))
+        return TRUE;
+
+    if (input->pressedAButton && FuDungeon_TryInteract())
         return TRUE;
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
@@ -603,6 +607,8 @@ static bool32 TrySetupDiveEmergeScript(void)
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+    if (FuDungeon_TryStep())
+        return TRUE;
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)

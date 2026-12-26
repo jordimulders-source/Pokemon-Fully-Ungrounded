@@ -313,3 +313,6 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special FuDungeon_Enter
+	def_special FuDungeon_Load
+	def_special FuDungeon_DoAction

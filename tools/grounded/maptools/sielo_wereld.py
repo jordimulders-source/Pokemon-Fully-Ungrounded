@@ -31,9 +31,28 @@ def discogrot():
     m.astype('<u2').tofile(o+'metatiles.bin'); la.tofile(o+'lagen.bin'); g.tofile(o+'gedrag.bin'); (mp|bo<<10|3<<12).astype('<u2').tofile(w+'/discogrot.map'); np.full(4,np.bincount(mp[:6].ravel()).argmax()|0xC00,'<u2').tofile(w+'/discogrot.border')
     json.dump(dict(discogrot=dict(W=W,H=H,groep='discogrot',deuren=[],items=[],borden=[],npc=[],uit=dict(zuid=[(x,H-1) for x in u]),start=(u[0],H-3),off=(0,0),mens=[],gebouwen=[])),open(w+'/discogrot.json','w'))
 discogrot()
-GROEPEN+=['grotten2','ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
+GROEPEN+=['ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
 Q={}
 for g in GROEPEN: Q.update(json.load(open(f'{w}/{g}.json')))
+DUN=['spoortunnel','ijsgrot','lagunegrot','kratergrot','spooktunnel','gletsjergrot','zwammenrijk']   # volgorde = plek in de save (fuDungeons), dus niet omgooien
+def dungeons():
+    """tabellen voor src/fu_dungeons.c en de alt-kaarten; ontwerp en bewijs staan in tools/concept/kaarten/dungeons.py"""
+    C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py uit tools/concept/kaarten/dungeons.py; niet met de hand wijzigen.\n'; T=''; v=lambda l:'{'+', '.join(map(str,l))+'}'
+    for k in DUN:
+        g=Q[k]['dungeon']; naam,ID=KAART[k][:2]; soort=dict(spoortunnel='SPOOR',ijsgrot='IJS',lagunegrot='LAGUNE',kratergrot='KRATER',spooktunnel='SPOOK',gletsjergrot='GLETSJER',zwammenrijk='ZWAM')[k]; o=f'data/layouts/{naam}/'; os.makedirs(R+o,exist_ok=True)
+        C+=f'\n// ---- {naam}\n'+g['tabellen']+f'static const struct FuPatch sPatches_{naam}[] =\n{{\n'+''.join(f'    {v(q)},\n' for q in g['patches'])+f'}};\nstatic const struct FuPunt sPunten_{naam}[] =\n{{\n'+''.join(f'    {v(q)},\n' for q in g['punten'] or [(255,255,0)])+'};\n'
+        for i in range(g['nalt']): shutil.copy(f'{w}/{k}_alt{i}.map',R+o+f'alt{i}.bin'); C+=f'static const u16 sAlt_{naam}{i}[] = INCBIN_U16("{o}alt{i}.bin");\n'
+        T+=f'''    {{
+        .map = MAP_{ID}, .soort = FU_{soort},
+        .aantalPatches = ARRAY_COUNT(sPatches_{naam}), .aantalPunten = ARRAY_COUNT(sPunten_{naam}),
+        .beginX = {g['begin'][0]}, .beginY = {g['begin'][1]}, .verX = {g['ver'][0]}, .verY = {g['ver'][1]},
+        .start = 0x{g['start']:X}, .opgelost = 0x{g['opgelost']:X}, .blijft = 0x{g['blijft']:X},
+        .patches = sPatches_{naam}, .punten = sPunten_{naam},
+        .alt = {{{', '.join(f'sAlt_{naam}{i}' for i in range(g['nalt']))}}},
+    }},
+'''
+        I=INHOUD.setdefault(k,{}); I['script']=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {naam}_OnTransition\n\tmap_script MAP_SCRIPT_ON_LOAD, {naam}_OnLoad\n'+(f'\tmap_script MAP_SCRIPT_ON_RESUME, {naam}_OnResume\n' if k=='ijsgrot' else '')+f'\t.byte 0\n\n{naam}_OnTransition:\n\tspecial FuDungeon_Enter\n\tend\n\n{naam}_OnLoad:\n\tspecial FuDungeon_Load\n\tend\n\n'+(f'{naam}_OnResume:\n\tsetstepcallback STEP_CB_FU_DUNGEON\n\tend\n\n' if k=='ijsgrot' else '')
+    wr('src/data/fu_dungeons.h',C+'\nstatic const struct FuDungeon sDungeons[] =\n{\n'+T+'};\n')
 ascii_=lambda t:unicodedata.normalize('NFD',t).encode('ascii','ignore').decode()
 VER={}                                                        # (plek, uitgang) -> (plek, uitgang)
 for k,q in REGIO.items():
@@ -83,6 +102,7 @@ for k,q in REGIO.items():
     if 'surf' in q: WILD.setdefault(k,{})['surf']=niveaus(q['surf'],*q['lv'])
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
+dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
     t=rd(p); a='// SIELO-TESTKAARTEN BEGIN'; t=t[:t.index(a)]+t[t.index('// SIELO-TESTKAARTEN EIND'):]; u={int(z) for z in re.findall(rx,t)}; return [n for n in range(laag,hoog) if n not in u]
 # ---- tegelsets
@@ -221,12 +241,17 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     nat='richt' in q; los=bereik(d,el,tuple(q['start']),nat); bezet=set()
     def plek(x,y,gras=False):
         """dichtstbijzijnde bereikbare plek (kaartcoördinaat van de tekening) die geen doorgang afsluit"""
-        X,Y=T(x,y)
-        for c in sorted(los,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
+        X,Y=T(x,y); los_=los; st_=tuple(q['start'])
+        if 'dungeon' in q:                                      # het eiland waar deze plek op ligt; van de puzzel af
+            G=q['dungeon']; st_=min((tuple(c) for c in q['alles'] if not d[c[1],c[0]] and el[c[1],c[0]] not in(0,1)),key=lambda c:abs(c[0]-X)+abs(c[1]-Y)); los_=bereik(d,el,st_,nat)
+            los_={c:v for c,v in los_.items() if not any(a[2]-1<=c[0]<=a[2]+a[4] and a[3]-1<=c[1]<=a[3]+a[5] for a in G['patches']) and not any(abs(c[0]-a[0])+abs(c[1]-a[1])<2 for a in G['punten'])}; n0=len(bereik(d,el,st_,nat))
+        else: n0=len(los)
+        for c in sorted(los_,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
             if c in bezet or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
+            if 'dungeon' not in q and any(abs(c[0]-a['x'])+abs(c[1]-a['y'])<6 for a in wa if a['dest_map'] in {'MAP_'+KAART[z][1] for z in DUN}): continue      # niemand staat je op te wachten voor een grotmond
             d2=d.copy(); d2[c[1],c[0]]=1
             for b in bezet: d2[b[1],b[0]]=1
-            if len(bereik(d2,el,tuple(q['start']),nat))>=len(los)-1-len(bezet): bezet.add(c); return c
+            if len(bereik(d2,el,st_,nat))>=n0-1-len(bezet): bezet.add(c); return c
         raise SystemExit(f'geen plek {k} {x},{y}')
     for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
         if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
@@ -245,7 +270,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         for a,t in zip(('Intro','Defeat','Post'),(t1,t2,t3)): txt+=tekst(f'{naam}_Text_{nm}{a}',t)
     assert len(q['items'])==len(I.get('items',())),(k,'items',q['items'])
     for (x,y),it in zip(q['items'],I.get('items',())):
-        f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los,(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
+        f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los or [x,y] in q.get('alles',()),(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
     assert len(q['borden'])==len(I.get('borden',())),(k,'borden',q['borden'])
     for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t,True)
     for lb,t in I.get('teksten',{}).items(): txt+=tekst(lb,t)

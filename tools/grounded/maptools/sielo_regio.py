@@ -5,7 +5,7 @@ t = trainers (soort, naam, team, begin, verloren, daarna), n = mensen (uiterlijk
 R={}
 def r(k,scherm,mus,typ,**q): R[k]=dict(scherm=scherm,mus=mus,typ=typ,**q)
 S_='WEATHER_SUNNY'
-r('woestijnroute','WOESTIJNROUTE','MUS_DESERT','ROUTE',lv=(19,22),v=dict(oost='rode_lagune.west',west='woestijndorp.oost'),
+r('woestijnroute','WOESTIJNROUTE','MUS_DESERT','ROUTE',lv=(19,22),v=dict(oost='rode_lagune.west',west='woestijndorp.oost',grot='lagunegrot.noord'),
  w='SANDILE CACNEA SILICOBRA_REGIONAL TRAPINCH HIPPOPOTAS SIZZLIPEDE SKORUPI GLIGAR VULPIX BALTOY_REGIONAL SALANDIT GIBLE',vis='MAGIKARP BARBOACH GUMFISH',i='SUPER_POTION GREAT_BALL SOFT_SAND',
  t=[('hik','Fausto','SANDILE 21,GEODUDE 21',"I have been walking in circles since noon! You are a new face! Fight me!","At least that broke the routine.","If you see a rock that looks like a mushroom, you have been there before."),
     ('pic','Elena','CACNEA 21,VULPIX 22',"I brought everything for a picnic except shade!","And now I have lost as well.","I sat down next to a cactus. It was already taken, by the cactus.")],
@@ -24,8 +24,9 @@ r('kratervallei','KRATERVALLEI','MUS_ROUTE113','ROUTE',lv=(22,25),v=dict(zuid='w
  w='LUNATONE SOLROCK STARYU_REGIONAL ELGYEM GEODUDE DRILBUR CLEFAIRY SKARMORY SPUTNOT MINIOR_METEOR_RED BELDUM STELLET',i='MOON_STONE HYPER_POTION HARD_STONE',
  t=[('psy','Abel','ELGYEM 24,LUNATONE 25',"I knew you would come! I also said that yesterday, to nobody!","I did not see that one coming.","The stone in the middle hums. If you hear words, go and drink some water.")],
  n=[('scientist_1',"We point the big dish at the sky and listen.|So far we have heard a taxi company."),('hiker',"I threw a stone into the crater. It is all crater, so it was not difficult.")])
-r('kratergrot','KRATERVALLEI','MUS_CAVE_OF_ORIGIN','UNDERGROUND',lv=(24,27),kans=8,v=dict(zuid='kratervallei.grot'),w='CLEFFA GEODUDE LUNATONE SOLROCK CARBINK ELGYEM CLEFAIRY SPUTNOT STELLET BELDUM SPUTNOT STELLET',i='COMET_SHARD STARDUST')
-r('hogepas','HOGE PAS','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',lv=(25,28),v=dict(west='woestijndorp.pas',zuid='startstad.pas',disco='discogrot.zuid'),var='VAR_SIELO_PAS',
+r('kratergrot','KRATERVALLEI','MUS_CAVE_OF_ORIGIN','UNDERGROUND',lv=(24,27),kans=8,v=dict(zuid='kratervallei.grot'),w='CLEFFA GEODUDE LUNATONE SOLROCK CARBINK ELGYEM CLEFAIRY SPUTNOT STELLET BELDUM SPUTNOT STELLET',i='STAR_PIECE COMET_SHARD STARDUST MOON_STONE',
+ n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
+r('hogepas','HOGE PAS','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',lv=(25,28),v=dict(west='woestijndorp.pas',zuid='startstad.pas',disco='discogrot.zuid',krater='kratergrot.noord'),var='VAR_SIELO_PAS',
  w='SWINUB SNOVER RUFFLET_REGIONAL SWABLU_REGIONAL SNOM ABSOL SNEASEL VULPIX_ALOLA SANDSHREW_ALOLA MUDBRAY SKARMORY FRIGIBAX',i='GREAT_BALL REVIVE ICE_STONE',
  t=[('hik','Severo','MUDBRAY 27,PILOSWINE 28,GRAVELER 27',"This is the highest road in the region! And I am the tallest man on it!","I feel shorter.","From here it is downhill to the city. Your knees will hear about it."),
     ('bir','Renata','RUFFLET_REGIONAL 28,SWABLU_REGIONAL 28',"My birds do not like it up here. I do not like it either. Shall we?","Good. Now we can all go home.","The wind took my hat in spring. I still come and look.")],
@@ -61,7 +62,8 @@ r('gletsjer','GLETSJER','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',lv=(42,45),v=
  w='BERGMITE SEALEO PILOSWINE CRYOGONAL DEWGONG FROSMOTH GLOBSNAIL EISCUE_ICE WEAVILE CLIONICE AVALUGG BAXCALIBUR',vis='SEEL SHELLDER LAPRAS',i='ULTRA_BALL ICE_STONE FULL_HEAL',
  t=[('sai','Hilario','SEALEO 44,DEWGONG 44',"My ship is somewhere under here! I am waiting for it to come out!","Sunk again.","It moves a metre a day. By my sums I can sail on in eleven years.")],
  n=[('scientist_1',"The ice moves. I put a flag on it, and now somebody downstream has a flag."),('expert_m',"The road ahead broke off last week. There is a cave through the ice. It creaks, but it does that to everyone.")])
-r('gletsjergrot','GLETSJERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',lv=(43,46),kans=8,v=dict(west='gletsjer.grot',oost='kustpad.west'),w='BERGMITE CRYOGONAL PILOSWINE SNEASEL FROSMOTH AVALUGG GLOBSNAIL WEAVILE CRYOMET GLACEON CRYOMET MAMOSWINE',i='HYPER_POTION DUSK_STONE ICE_HEAL NEVER_MELT_ICE MAX_REVIVE ICY_ROCK')
+r('gletsjergrot','GLETSJERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',lv=(43,46),kans=8,v=dict(west='gletsjer.grot',oost='kustpad.west'),w='BERGMITE CRYOGONAL PILOSWINE SNEASEL FROSMOTH AVALUGG GLOBSNAIL WEAVILE CRYOMET GLACEON CRYOMET MAMOSWINE',i='HYPER_POTION DUSK_STONE ICE_HEAL NEVER_MELT_ICE MAX_REVIVE ICY_ROCK',
+ n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away. My sandwich too, last time.")])
 r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',lv=(44,46),v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
  w='PELIPPER KINGLER BRAMBLEGHAST SANDYGAST PALOSSAND SEALEO CRAMORANT TROPIUS MAREANIE DHELMISE KILOWATTREL TOXAPEX',vis='TENTACRUEL QWILFISH REMORAID',i='ULTRA_BALL PEARL REVIVE',
  t=[('sai','Baltasar','KINGLER 45,TENTACRUEL 45',"I have been at sea for a year! I forgot how to talk to people, so let us fight!","That was nice. Same time next year?","The harbour is just east. You will smell it before you see it."),
@@ -128,7 +130,8 @@ r('schroothoop','SCHROOTHOOP','MUS_DESERT','ROUTE',lv=(18,21),v=dict(noord='spoo
     ('kin','Eladio','SCRAPSTACK 21,KOFFING 20',"These engines still burn! So do I!","Out of steam.","The big one in the middle was the fastest engine on the line. Now it is the fastest thing in this yard.")],
  n=[('expert_m',"At night I hear a whistle from the tunnel. There is no line behind that tunnel. I went to look, but not far."),('worker_m',"West of here the canyons begin. The POKéMON are a good deal stronger there. I drove to the fence once. Good fence.")],
  h=[('old_woman',"I live in the driver's cab. The children wanted to know if it still works. It does not. I checked it with them, for safety."),('man_1',"First class! The seats are gone, the windows are gone, but the sign is still up.")])
-r('spooktunnel','SPOOKTUNNEL','MUS_MT_PYRE','UNDERGROUND',lv=(44,48),kans=8,v=dict(west='schroothoop.spoor',oost='waterval.spoor'),w='HAUNTER DUSCLOPS LAMPENT MISDREAVUS HEXPRESS BANETTE SABLEYE HEXPRESS GOLURK SPIRITOMB CARKOL MISMAGIUS',i='SPELL_TAG DUSK_STONE MAX_POTION')
+r('spooktunnel','SPOOKTUNNEL','MUS_MT_PYRE','UNDERGROUND',lv=(44,48),kans=8,v=dict(west='schroothoop.spoor',oost='waterval.spoor'),w='HAUNTER DUSCLOPS LAMPENT MISDREAVUS HEXPRESS BANETTE SABLEYE HEXPRESS GOLURK SPIRITOMB CARKOL MISMAGIUS',i='SPELL_TAG DUSK_STONE MAX_POTION REAPER_CLOTH FULL_HEAL',
+ n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps. So whatever you walked in over may not be there when you look back.")])
 r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',lv=(28,31),v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
  w='MUDBRAY NATU WOOLOO MINCCINO GRAVELER HOUNDOUR KISKIDDO SANDSLASH ABSOL BRONZOR CUYCHU TEDDIURSA',vis='MAGIKARP BARBOACH QUAGSIRE',i='SUPER_POTION GREAT_BALL REVIVE',
  t=[('pic','Graciela','DUBWOOL 30,CUYCHU 30',"I knitted this scarf from my own POKéMON! Come closer and feel it! Then fight!","The scarf held up better than I did.","It takes two WOOLOO to make a coat. They are both fine. Only cold."),
@@ -230,7 +233,7 @@ r('rivierroute','RIVIERROUTE','MUS_ROUTE119','ROUTE',lv=(63,66),v=dict(noord='sm
     ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest at the house by the river. The nurse there does not ask questions. She does sigh.")],
  n=[('woman_2',"This is the last CENTER before the drowned forest. I would not skip it. I skipped it."),('poke:CHEWTLE',"CHEWTLE: Grr. Grr!")],
  h=[('expert_m',"The river goes up in spring and down in autumn. So does my ladder.")],pc=('hiker',"I am only here until my boots are dry. That was in February."))
-r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',lv=(65,68),v=dict(oost='rivierroute.west',west='diepejungle.oost'),
+r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',lv=(65,68),v=dict(oost='rivierroute.west',west='diepejungle.oost',zwam='zwammenrijk.noord'),
  w='TANGROWTH SCOLIPEDE PARASECT DREDNAW ARIADOS SEVIPER POLITOED ARAQUANID KECLEON YANMEGA SLAKING MILOTIC',vis='BASCULIN_RED_STRIPED SHARPEDO ALOMOMOLA',i='FULL_RESTORE POISON_BARB MAX_REVIVE BIG_MUSHROOM',
  t=[('bug','Aurelio','YANMEGA 67,ARAQUANID 67,VIKAVOLT 68',"The bugs here can swim! I cannot! Let us stay on the planks!","Overboard, in a manner of speaking.","The planks are new. The old ones are down there. So are the older ones."),
     ('exf','Perpetua','TANGROWTH 68,POLITOED 67',"Half the year this is a forest. Half the year it is a lake. All year it is mine.","Half of it is yours.","When the water drops you can walk where the fish are now. The fish hate it.")],
@@ -257,9 +260,9 @@ r('jungleafdaling3','JUNGLE-AFDALING','MUS_ROUTE119','ROUTE',lv=(67,69),v={},
 r('jungleafdaling4','JUNGLE-AFDALING','MUS_FU_RAINFOREST','ROUTE',lv=(67,69),v=dict(oost='diepejungle.west',zuid='strandstad.noord',zwam='zwammenrijk.zuid'),
  w='VIGOROTH TANGROWTH TOUCANNON SCOLIPEDE HERACROSS BUZZQUITO VENOMOTH TROPIUS BIBUILDER PINSIR MOSAGUAR SLAKING',vis='POLITOED GYARADOS WHISCASH',i='BIG_MUSHROOM MAX_REVIVE',
  n=[('girl_3',"The big tree is hollow. I shouted into it and somebody shouted back. It was not my voice."),('expert_f',"The jungle grows over the path every night. Every morning it is there again. Nobody knows who does that.")])
-r('zwammenrijk','ZWAMMENRIJK','MUS_FU_RAINFOREST','UNDERGROUND',lv=(66,69),v={},
+r('zwammenrijk','ZWAMMENRIJK','MUS_FU_RAINFOREST','UNDERGROUND',lv=(66,69),kans=6,v={},
  w='AMOONGUSS SHIINOTIC PARASECT BRELOOM GENGAR SABLEYE CHANDELURE CLEFABLE VENOMOTH MISMAGIUS GLIMMORA SPIRITOMB',i='BALM_MUSHROOM BIG_MUSHROOM MAX_REVIVE RARE_CANDY MOON_STONE FULL_RESTORE',
- n=[('scientist_1',"They light up when something walks past. I have been standing still for an hour. They are lighting up."),('old_woman',"I pick the small ones. The big ones pick you, dear."),('poke:MORELULL',"MORELULL: Mooo-re.")])
+ n=[('old_woman',"Two spores in your pocket, dear. Put one in the soft soil and it grows you a bridge.|Want it back? Pick the mushroom, but only from the side where you planted it."),('scientist_1',"They light up when something walks past. I have been standing still for an hour. They are lighting up."),('poke:MORELULL',"MORELULL: Mooo-re.")])
 r('zeeroute','ZEEROUTE','MUS_ROUTE119','ROUTE',lv=(47,50),v={},
  w='WINGULL PELIPPER KRABBY KINGLER TROPIUS CRAMORANT PELIPPER KINGLER CRAMORANT SWANNA TROPIUS SWANNA',surf='TENTACRUEL PELIPPER MANTINE SHARPEDO LAPRAS',vis='GYARADOS QWILFISH KINGDRA',i='BIG_PEARL ULTRA_BALL MAX_POTION SPLASH_PLATE PEARL_STRING RARE_CANDY',
  n=[('sailor',"The dark patches are deep. There is light down there. I do not ask from what.",13,31),('fisherman',"I rowed here to be alone. Then a WINGULL sat down.",116,32),('poke:WINGULL',"WINGULL: Pyuuu!",60,43)],

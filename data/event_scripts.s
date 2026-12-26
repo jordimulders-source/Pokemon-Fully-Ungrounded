@@ -766,4 +766,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/StartTown_PlayersHouse_2F/scripts.inc"
 @ SIELO-TESTKAARTEN EIND
 	.include "data/maps/TestMap/scripts.inc"
+	.include "data/scripts/fu_dungeons.inc"
 	.include "data/scripts/wild_encounter.inc"

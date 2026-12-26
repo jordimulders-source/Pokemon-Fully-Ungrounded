@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 21,
-      "y": 40,
+      "x": 19,
+      "y": 38,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -31,7 +31,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SANDILE)",
       "x": 54,
-      "y": 22,
+      "y": 20,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 32,
-      "y": 20,
-      "elevation": 5,
+      "x": 36,
+      "y": 26,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -69,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 33,
-      "y": 28,
-      "elevation": 3,
+      "x": 15,
+      "y": 9,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 19,
-      "y": 8,
+      "x": 64,
+      "y": 20,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -135,6 +135,13 @@
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 32,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_LAGUNEGROT",
+      "dest_warp_id": "4"
     }
   ],
   "coord_events": [],

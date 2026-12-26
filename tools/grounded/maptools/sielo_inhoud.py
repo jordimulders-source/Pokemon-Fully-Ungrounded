@@ -1,6 +1,6 @@
 """Inhoud van de testkaarten van Sielo: teksten, trainers, items, wilde Pokémon. Coördinaten = die van de tekening (tools/concept/kaarten/).
 Werknamen en teksten zijn van Claude en voorlopig. In teksten: '|' = nieuwe alinea; afbreken gaat vanzelf."""
-GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagune','grotten']
+GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagune','spoortunnel','ijsgrot','lagunegrot']
 #        kaartnaam, id, naam op het scherm, muziek, soort, weer
 KAART=dict(
  startstad=('StartTown','START_TOWN','MAPSEC_START_TOWN','MUS_LITTLEROOT','TOWN','WEATHER_SUNNY'),
@@ -233,14 +233,19 @@ INHOUD=dict(
   trainers=[('fisherman',14,38,'Fisherman','Anselmo','Male','Male',[('MAGIKARP',12),('BARBOACH',14)],"A red pond, a red face and no fish! Battle me!","Still no fish.","Maybe they only bite for people they like."),
    ('youngster',26,8,'Youngster','Bruno','Male','Male',[('GLIGAR',14),('VULPIX',14)],"I ran all the way from the salt flat! I am not even tired!","Fine. I am tired.","The lagoon is just north of here. It is really red. I am not exaggerating.")],
   items=['SUPER_REPEL','GREAT_BALL','HARD_STONE','REVIVE'],
-  borden=["East: SALTERRA North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
+  borden=["East: SALTERRA|North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
  spoortunnel=dict(uit=dict(west=('HOOGVLAKTE','grot'),oost=('ZOUTVLAKTE','tunnel')),
-  trainers=[('worker_m',20,21,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
-  items=['SUPER_POTION','GREAT_BALL','METAL_COAT']),
+  npc=[('worker_m',10,41,"The cart goes where the switches send it, and I do not mean me.|Pull a lever, see which rail turns, then step into the cart.")],
+  trainers=[('worker_m',12,14,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
+  items=['SUPER_POTION','GREAT_BALL','METAL_COAT','ESCAPE_ROPE','THUNDER_STONE']),
  ijsgrot=dict(uit=dict(west=('BERGROUTE','grot'),oost=('SNEEUWBERGEN','grot')),
-  trainers=[('black_belt',28,17,'Black Belt','Ramon','Male','Intense',[('SNEASEL',12),('SWINUB',12)],"I train in the cold because it hurts! Come and hurt with me!","That did hurt. Thank you.","Now I will go and stand in it some more.")],
-  items=['ICE_STONE','HYPER_POTION','ETHER']),
- lagunegrot=dict(uit=dict(zuid=('RODE_LAGUNE','grot')),items=['FIRE_STONE','MAX_REPEL','RARE_CANDY']))
+  npc=[('lass',12,56,"Your reflection in there has a mind of its own. Well, no. It has yours. It walks when you walk.|But it bumps into its own rocks, not into yours. That is how you get it where you want it.|If it goes wrong, just walk out and in again.")],
+  trainers=[('black_belt',39,48,'Black Belt','Ramon','Male','Intense',[('SNEASEL',12),('SWINUB',12)],"I train in the cold because it hurts! Come and hurt with me!","That did hurt. Thank you.","Now I will go and stand in it some more.")],
+  items=['ICE_STONE','HYPER_POTION','ETHER','ICE_HEAL','REVIVE']),
+ lagunegrot=dict(uit=dict(zuid=('RODE_LAGUNE','grot'),noord=('WOESTIJNROUTE','grot')),
+  npc=[('hiker',22,50,"Four big holes, one big pressure. With all of them open you get a warm foot and nothing else.|Put a lid on one, and the others start to throw. Put a lid on three, and the last one throws you across the room."),
+   ('gentleman',33,12,"I came in by the desert. The small hole over there blows you back to the start. It blew my hat back an hour ago.")],
+  items=['FIRE_STONE','MAX_REPEL','RARE_CANDY','CHARCOAL','HEAT_ROCK']))
 def P(s): return [tuple(int(z) if z.isdigit() else z for z in q.split()) for q in s.split(',')]
 WILD=dict(  # soort laagste hoogste, van gewoon naar zeldzaam (12 plekken: 20 20 10 10 10 10 5 5 4 4 1 1)
  hoogvlakte=dict(land=P('TILLEGS 3 4,KISKIDDO 3 4,MINCCINO 3 5,CUYBY 3 5,NICKIT 3 5,MUDBRAY 4 5,NATU 4 5,SANDSHREW 4 6,ZAPACHA 4 5,GEODUDE 4 6,ZAPACHA 5 6,CUYBY 6 6'),vis=P('MAGIKARP 5 8,BARBOACH 5 8,POLIWAG 8 10')),

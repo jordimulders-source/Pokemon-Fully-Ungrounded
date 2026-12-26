@@ -99,8 +99,8 @@ Havenstad_Text_Npc7:
 
 Havenstad_Text_Geef:
 	.string "The sea south of here goes all the\n"
-	.string "way to Rio de Saudade. No bridge, no\l"
-	.string "road.\p"
+	.string "way to Rio de Saudade. No bridge,\l"
+	.string "no road.\p"
 	.string "I am too old for it. Take my gear.\n"
 	.string "It works, I think.$"
 

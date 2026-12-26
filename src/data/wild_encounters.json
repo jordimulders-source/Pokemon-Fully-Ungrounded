@@ -5100,7 +5100,7 @@
           "map": "MAP_ZWAMMENRIJK",
           "base_label": "gSieloZwammenrijk",
           "land_mons": {
-            "encounter_rate": 16,
+            "encounter_rate": 6,
             "mons": [
               {
                 "min_level": 66,

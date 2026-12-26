@@ -253,11 +253,11 @@ def los_op(D,start,doelen,druk=True):
             for p in terug.get(st.pop(),()):
                 if p not in goed: goed.add(p); st.append(p)
         if len(goed)<len(van): fout+=1; print(f'   LET OP: {len(van)-len(goed)} van {len(van)} standen kunnen {nm} niet meer halen, bv.',next((n,reeks(n)) for n in van if n not in goed))
-    print(f'  {D.naam}: {len(van)} standen, {len(alles)} cellen bereikbaar, fouten {fout}'); D.alles=alles; D.reeksen={nm:reeks(uit[nm]) for nm in uit}; return fout
+    print(f'  {D.naam}: {len(van)} standen, {len(alles)} cellen bereikbaar, fouten {fout}'); D.alles=alles; D.reeksen={nm:reeks(uit[nm]) for nm in uit}; D.eind={nm:uit[nm][1] for nm in uit}; return fout
 naast=lambda z,x,y: any((x+a,y+b) in z for a,b in ((0,1),(0,-1),(1,0),(-1,0)))
 def keur(D):
     """vanaf elke ingang: niets vastlopen, alle items te halen"""
-    f=los_op(D,D.begin,D.doelen); alles=set(D.alles); r=D.reeksen
+    f=los_op(D,D.begin,D.doelen); alles=set(D.alles); r=D.reeksen; D.klaar=D.eind
     for u,(cs,ri) in D.uit.items():
         c=(cs[0][0]+DX[OM[ri]][0]*3,cs[0][1]+DX[OM[ri]][1]*3)
         if c not in vloed(*D.botsing(D.masker(D.start0)),D.begin): print('  andere ingang:',u); los_op(D,c,{u:cs[0]})
@@ -265,6 +265,40 @@ def keur(D):
     for c in D.items:
         if D.d[c[1],c[0]] and c in alles: print('  item staat op puzzelstuk',c)
     return f+len(k)
+RI=dict(Z=1,N=2,W=3,O=4)
+def rle(pad):
+    o=[]
+    for r in pad:
+        if o and o[-1][0]==r and o[-1][1]<250: o[-1][1]+=1
+        else: o.append([r,1])
+    return o
+def gegevens(D):
+    """alles wat src/fu_dungeons.c van deze dungeon moet weten"""
+    n=D.naam; far=D.uit.get('oost' if n not in('lagunegrot','kratergrot','zwammenrijk') else 'noord')[0][0]; st=0; op=0; bl=0; x=''; vel=lambda l:'{'+', '.join(str(int(v)) if not isinstance(v,(list,tuple)) else vel(v) for v in l)+'}'
+    arr=lambda t,l:f'static const {t}[] =\n{{\n'+''.join('    '+(vel(q) if isinstance(q,(list,tuple)) else str(q))+',\n' for q in l)+'};\n'
+    if n=='spoortunnel':
+        P_=[(q['x'],q['y'],q['arg']) for q in D.punt]; H=[]; [H.append(q['van']) for q in D.rit if q['van'] not in H]; paden={}; R=[]; op=D.klaar['oost']
+        for q in D.rit: t=tuple((RI[a],b) for a,b in rle(q['pad'])); paden.setdefault(t,len(paden)); R.append((H.index(q['van']),q['waarde'],q['naar'],paden[t]))
+        for t,i in paden.items(): x+=f'static const u8 sSpoorPad{i}[] = {{{", ".join(f"{a}, {b}" for a,b in t)}, 0}};\n'
+        x+=arr('u8 sHaltes',[]).replace('sHaltes[]','sHaltes[][2]').replace('{\n}','{\n'+''.join(f'    {vel(h)},\n' for h in H)+'}')
+        x+='static const struct FuSpoorRit sSpoorRitten[][8] =\n{\n'+''.join('    {'+', '.join(f'{{{z}, sSpoorPad{p}}}' for h,m,z,p in R if h==i)+'},\n' for i in range(len(H)))+'};\n'
+    if n=='ijsgrot': P_=[]; bl=7; op=0; x=arr('struct FuKamer sKamers',[(q['x'],q['y'],q['b'],q['h'],*(q['pj'] or (255,0)),*q['pt']) for q in D.KM])
+    if n=='lagunegrot':
+        P_=[(v['x'],v['y'],i) for i,v in enumerate(D.V)]; op=D.klaar['noord']; x=arr('struct FuVent sVents',[(RI[v['r']],v['a'],v['b']) for v in D.V])+arr('struct FuTocht sTochtgaten',[(a,b,RI[r],q) for a,b,r,q in D.TERUG])
+    if n=='kratergrot':
+        inp=lambda r:sum(q<<5*i for i,q in enumerate([*r,31,31,31,31][:4])); P_=[(*c,i) for i,c in enumerate(D.STER)]; st=inp([]); bl=3<<27; op=inp(D.kort)
+        x=arr('struct FuLijn sLijnen',D.LIJN)+arr('u32 sSterrenbeelden',[sum(1<<i for i in p['fig']) for p in D.POORT]); assert len(D.LIJN)<=28
+    if n=='spooktunnel': P_=[(*c,0) for c in D.SEIN.values()]; op=D.klaar['oost']
+    if n=='gletsjergrot':
+        P_=[(q['x']+a,q['y']-b,i) for i,q in enumerate(D.KALF) for a in (0,1) for b in (0,1)]+[(*c,128) for c in D.SLUIS]; op=D.klaar['oost']; rv=D.rivier
+        x=arr('struct FuKalf sKalven',[(q['i'],q['groot'],rv.index(q['p'])) for q in D.KALF])+arr('u16 sLigplaatsen',[rv.index(D.PL[i]) for i in range(6)])+f'#define NAUWTES {D.NAUW}\n'+arr('u8 sRivier',[]).replace('sRivier[]','sRivier[][2]').replace('{\n}','{\n    '+', '.join(vel(c) for c in rv)+'\n}')
+    if n=='zwammenrijk': P_=[(*c,i) for i,c in enumerate(D.PLANT)]+[(*c,128+i) for i,c in enumerate(D.SPOOR)]; bl=3<<16; op=D.klaar['noord']
+    if n in('gletsjergrot','zwammenrijk','kratergrot'):                              # opgelost = je loopt er in één keer doorheen
+        d,el=D.botsing(op if n!='kratergrot' else sum(1<<i for i in D.kort)|3<<28); assert tuple(far) in vloed(d,el,D.begin),(n,'opgeloste stand sluit niet aan')
+    return dict(patches=[(b,a,X,Y,w,h) for b,a,X,Y,w,h in D.pat],punten=[tuple(map(int,q)) for q in P_],begin=D.begin,ver=far,start=st,opgelost=int(op),blijft=bl,tabellen=x,nalt=D.alt,
+        # alleen voor tools/grounded/maptools/dungeontest.py: de oplossing, zodat de emulator hem kan nadoen
+        reeksen=D.reeksen,doelen=D.doelen,stap=[tuple(q['van']) for q in D.rit] if n=='spoortunnel' else [q[:2] for q in P_+D.TERUG] if n=='lagunegrot' else [],
+        namen=D.SEIN if n=='spooktunnel' else D.NM if n=='zwammenrijk' else {},kamers=[dict(x=q['x'],y=q['y'],h=q['h'],start=q['start'],pad=q['z'][2]) for q in D.KM] if n=='ijsgrot' else [])
 def zetten(p,r):                                                # reeks (richting,aantal) aflopen
     x,y=p
     for d,n in r: x+=DX[d][0]*n; y+=DX[d][1]*n
@@ -281,12 +315,12 @@ def spoortunnel():
     wis={(28,38):(0,'W','N','O'),(36,38):(1,'W','N','O'),(28,25):(2,'Z','N','W')}
     halte={'A':((18,38),'W'),'B':((43,38),'O'),'C':((19,14),'W'),'D':((42,13),'O'),'E':((18,25),'W')}      # laatste railcel, kant van het perron
     ends={c:(n,r) for n,(c,r) in halte.items()}
-    lev=[(14,33,0),(47,33,1),(9,8,1),(51,8,2),(12,22,2)]
+    lev=[(14,33,0),(47,33,1),(9,8,1),(51,8,2),(10,24,2)]
     S=dict(m=(62,52),buiten='kloof',seed=11,bio=['mijn'],wh=[3],slinger=2,gras=1e9,strooi=.03,dicht=.5,
-     vlak=[(0,'v',10,37,8,7),(0,'s',[(5,40),(5,52)],6),(0,'v',52,37,9,7),(0,'s',[(53,40),(53,52)],6),(0,'v',11,12,8,6),(0,'v',51,12,9,6),(0,'s',[(16,4),(46,4)],3),(0,'v',30,5,5,3),(0,'s',[(12,6),(18,4)],4),(0,'s',[(44,4),(50,7)],4),(0,'v',10,24,8,3)]+[(0,'r',x0,y0,x1,y1) for x0,y0,x1,y1 in ((13,36,17,40),(44,36,48,40),(14,12,18,16),(43,11,47,15),(13,23,17,27))],
+     vlak=[(0,'v',10,38,7,6),(0,'s',[(5,40),(5,52)],6),(0,'v',52,36,9,9),(0,'s',[(53,40),(53,52)],6),(0,'v',10,12,9,7),(0,'v',51,11,8,5),(0,'s',[(16,4),(46,4)],3),(0,'v',30,5,5,3),(0,'s',[(12,6),(18,4)],4),(0,'s',[(44,4),(50,7)],4),(0,'v',12,25,5.4,2.6)]+[(0,'r',x0,y0,x1,y1) for x0,y0,x1,y1 in ((13,36,17,40),(44,36,48,40),(14,12,18,16),(43,11,47,15),(13,23,17,27))],
      w=[[(7,50),(7,40),(15,38)],[(55,50),(55,40),(46,38)],[(16,14),(10,12),(18,5),(30,5),(45,5),(51,12),(45,13)],[(10,24),(15,25)]],
      vrij=lambda W,H:sum((rechthoek(W,H,*q) for q in ((13,35,18,41),(43,35,48,41),(13,11,19,17),(42,10,47,16),(13,22,18,28)))).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y,b in lev)).astype(bool))
-    D=Dungeon('spoortunnel',S,dict(west=([(x,51) for x in (6,7,8)],'Z'),oost=([(x,51) for x in (54,55,56)],'Z')),items=[(6,24),(30,4),(57,12),(5,34),(8,15)],mens=[(9,41),(12,14)],rand=(24,20))
+    D=Dungeon('spoortunnel',S,dict(west=([(x,51) for x in (6,7,8)],'Z'),oost=([(x,51) for x in (54,55,56)],'Z')),items=[(9,26),(30,4),(57,12),(7,36),(8,15)],mens=[(9,41),(12,14)],rand=(24,20))
     def tek(g,skip=()):
         for (x,y),r in spoor.items():
             if (x,y) in skip: continue
@@ -318,7 +352,7 @@ def spoortunnel():
             if c in wis: b,st,n0,n1=wis[c]; r=(n1 if m>>b&1 else n0) if van==st else st
             else: r=next(iter(spoor[c]-{van}))
     for i,(n,(c,r)) in enumerate(halte.items()):
-        for m in range(8): pad,z=rij(n,m); D.rit.append(dict(soort='KAR',van=c,mask=7,waarde=m,pad=pad,tijdelijk=1<<8+i|1<<8+'ABCDE'.index(z)))
+        for m in range(8): pad,z=rij(n,m); D.rit.append(dict(soort='KAR',van=c,mask=7,waarde=m,naar='ABCDE'.index(z),pad=pad,tijdelijk=1<<8+i|1<<8+'ABCDE'.index(z)))
     for x,y,b in lev: D.punt.append(dict(soort='WISSEL',x=x,y=y,arg=b))
     D.masker=lambda st:st
     def acties(z,st):
@@ -326,19 +360,19 @@ def spoortunnel():
             if naast(z,x,y): c=next((x+a,y+q) for a,q in ((0,1),(0,-1),(1,0),(-1,0)) if (x+a,y+q) in z); yield f'wissel{b+1}',c,st^1<<b
         for q in D.rit:
             if q['van'] in z and st&q['mask']==q['waarde']: yield 'kar'+str(q['van']),zetten(q['van'],[(d,1) for d in q['pad']]),st
-    D.acties=acties; D.begin=(7,49); D.doelen=dict(oost=(55,49),C=(10,12),E=(10,24),D=(52,12)); return D
+    D.acties=acties; D.begin=(7,49); D.doelen=dict(oost=(55,49),C=(10,12),E=(14,24),D=(52,12)); return D
 # ======================================================================= 2. IJsgrot: je spiegelbeeld loopt gespiegeld mee
 def ijsgrot():
     """kamers: x,y = linkerbovenhoek van jouw helft (b x h), dan een spiegelwand van 2 breed, dan de helft van je spiegelbeeld. Cellen in kamercoördinaten."""
-    KM=[dict(x=5,y=43,b=8,h=8,blok=4,deur='N',zaad=1,jij=False,min=9),dict(x=33,y=29,b=9,h=9,blok=8,deur='N',zaad=2,jij=True,min=18),dict(x=8,y=15,b=9,h=9,blok=9,deur='N',zaad=3,jij=True,min=24)]
+    KM=[dict(x=6,y=43,b=6,h=8,blok=5,deur='N',zaad=1,jij=False,min=9),dict(x=34,y=29,b=6,h=8,blok=7,deur='N',zaad=2,jij=True,min=14,max=17),dict(x=9,y=15,b=6,h=8,blok=8,deur='N',zaad=3,jij=True,min=20,max=24)]
     def los(km,wa,wb,start,doel):
         b,h=km['b'],km['h']; s=(start,start); van={s:None}; q=deque([s])
         while q:
             n=q.popleft(); (x,y),(u,v)=n
             if (not km['jij'] or (x,y)==doel[0]) and (u,v)==doel[1]:
-                r=0
-                while van[n]: n=van[n]; r+=1
-                return r,len(van)
+                r=[]
+                while van[n]: m=van[n]; r.append({(0,1):'Z',(0,-1):'N',(1,0):'O',(-1,0):'W'}[n[0][0]-m[0][0],n[0][1]-m[0][1]]); n=m
+                return len(r),len(van),''.join(r[::-1])
             for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)):
                 p=(x+dx,y+dy); o=(u+dx,v+dy)                     # tweeling in gespiegelde coördinaten: zelfde stap
                 p=p if 0<=p[0]<b and 0<=p[1]<h and p not in wa else None
@@ -352,7 +386,7 @@ def ijsgrot():
             cel=[(x,y) for x in range(b) for y in range(1,h-1)]; wa=set(r.sample(cel,km['blok']-2)); wb=set(r.sample(cel,km['blok']))
             vr=[c for c in cel if c not in wa|wb and c!=km['start']]; dj,dt=r.choice(vr),r.choice(vr)
             z=los(km,wa,wb,km['start'],(dj,dt))
-            if z and z[0]>=km['min'] and z[0]<=km['min']+8:
+            if z and z[0]>=km['min'] and z[0]<=km.get('max',12):
                 buur=sum((x+1,y) in wa or (x,y+1) in wa for x,y in wa)+sum((x+1,y) in wb or (x,y+1) in wb for x,y in wb)
                 if beste is None or buur<beste[0]: beste=(buur,z,wa,wb,dj,dt)
         km.update(zip(('z','wa','wb','dj','dt'),beste[1:]))
@@ -398,7 +432,7 @@ def ijsgrot():
     D.acties=acties; D.begin=(8,63); D.doelen=dict(oost=(54,63),schat=(12,6)); return D
 # ======================================================================= 3. Lagunegrot: geisers delen één druk; stoppen dichtmaken maakt de rest sterker
 def lagunegrot():
-    E_=[(25,48,10,5),(27,31,6,3.4),(28,11,8,4.4),(45,47,5.4,4.4),(49,29,6,4),(9,32,5.4,4),(48,11,6,4),(57,47,2.6,3)]           # eilanden
+    E_=[(25,48,10,5),(27,31,5.4,3),(27,11,6,3.6),(45,47,4.8,4.4),(51,28,9,6),(9,33,4.4,6.4),(49,11,8,5),(57,47,2.6,3),(37,22,1.8,1.3),(17,22,1.6,1.2),(39,37,1.6,1.2)]           # eilanden
     # geiser: plek, richting, landing bij 2 of 3 open (laag) en 1 open (hoog). Alle vier open = niets
     V=[dict(x=27,y=44,r='N',a=12,b=32),dict(x=33,y=48,r='O',a=10,b=23),dict(x=47,y=44,r='N',a=13,b=13),dict(x=23,y=32,r='W',a=13,b=13)]
     TERUG=[(24,13,'Z',34),(30,32,'Z',15),(50,31,'Z',15),(9,34,'Z',14),(45,50,'W',15),(57,49,'W',26)]
@@ -407,7 +441,7 @@ def lagunegrot():
      vlak=[(0,'v',26,46,24,11),(0,'v',18,30,16,14),(0,'v',30,16,20,13),(0,'v',47,34,15,14),(0,'v',50,14,11,10),(0,'v',50,47,12,9),(0,'v',12,46,10,9),(0,'v',30,34,20,18),(0,'s',[(25,49),(25,60)],5),(0,'s',[(27,0),(27,11)],4)],natf=lambda W,H:~land(W,H),
      w=[[(26,58),(26,50)],[(26,50),(33,50)],[(26,50),(12,50)],[(28,11),(28,1)],[(28,11),(46,11)]],
      vrij=lambda W,H:sum((rechthoek(W,H,v['x']-1,v['y']-3,v['x']+1,v['y']+1) for v in V)).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y,*_ in TERUG)).astype(bool)|sum((rechthoek(W,H,x+DX[r][0]*n-1,y+DX[r][1]*n-1,x+DX[r][0]*n+1,y+DX[r][1]*n+1) for x,y,r,n in TERUG+[(v['x'],v['y'],v['r'],v[q]) for v in V for q in 'ab'])).astype(bool))
-    D=Dungeon('lagunegrot',S,dict(zuid=([(x,59) for x in (25,26,27)],'Z'),noord=([(27,0),(28,0)],'N')),rand=(2,54),alt=4,V=V,mens=[(22,50),(33,12)],items=[(7,48),(9,32),(52,28),(51,10),(57,45)],start0=0)
+    D=Dungeon('lagunegrot',S,dict(zuid=([(x,59) for x in (25,26,27)],'Z'),noord=([(27,0),(28,0)],'N')),rand=(2,54),alt=4,V=V,mens=[(22,50),(33,12)],items=[(7,48),(8,36),(56,29),(51,12),(57,45)],start0=0)
     def basis(s):
         for v in V: v['bit']=None
         for i,v in enumerate(V): stempel(s.b,vent(0),v['x'],v['y']); s.d[v['y'],v['x']]=False
@@ -449,7 +483,7 @@ def tochtgat(g,x,y,r):
         for s in range(-q,q+1): g.p(X+8+dx*(6-q)+(s if dx==0 else 0),Y+9+dy*(5-q)+(s if dy==0 else 0),WIT)
 # ======================================================================= 4. Kratergrot: van ster naar ster een brug van licht; oudste van vier dooft; sterrenbeelden openen poorten
 def kratergrot():
-    kx,ky=(9,23,37,51),(48,35,22,9)
+    kx,ky=(9,21,37,53),(51,39,24,12)
     N_={(1,0),(2,0),(3,0),(0,1),(1,1),(2,1),(3,1),(0,2),(1,2),(2,2),(3,2),(0,3),(2,3),(3,3)}
     ster=sorted(N_,key=lambda c:(c[1],c[0])); P_=lambda c:(kx[c[0]],ky[c[1]]); nr={c:i for i,c in enumerate(ster)}
     E_=[]                                                       # lijnen: naar de eerstvolgende ster in dezelfde rij of kolom
@@ -459,11 +493,14 @@ def kratergrot():
             while n not in nr and n[0]<4 and n[1]<4: n=(n[0]+dx,n[1]+dy)
             if n in nr and not(c==(1,2) and dy) and not(c==(0,1) and dy==0): E_.append((nr[c],nr[n]))
     e_=lambda a,b:next(i for i,q in enumerate(E_) if set(q)=={nr[a],nr[b]})
-    POORT=[dict(x=37,y=4,fig=[e_((2,0),(2,1)),e_((2,1),(2,2)),e_((2,2),(3,2)),e_((2,3),(2,2))]),dict(x=9,y=4,fig=[e_((0,2),(1,2)),e_((2,2),(3,2)),e_((1,0),(1,1)),e_((0,3),(0,2))])]
-    W,H=62,58; S=dict(m=(W,H),buiten='sterren',seed=7,bio=['sterren'],wh=[3],slinger=1,gras=1e9,strooi=.03,dicht=.25,
-     vlak=[(0,'v',*P_(c),4.6,2.9) for c in ster]+[(0,'s',[(22,48),(22,58)],4),(0,'s',[(36,0),(36,9)],4),(0,'s',[(8,2),(8,9)],4),(0,'v',9,2,4,2.4),(0,'v',24,49,8,5)],
-     w=[[(22,56),(22,50)],[(37,6),(37,1)]],vrij=lambda W,H:sum((rechthoek(W,H,P_(c)[0]-5 if False else P_(c)[0]-1,P_(c)[1]-1,P_(c)[0]+1,P_(c)[1]+1) for c in ster)).astype(bool)|rechthoek(W,H,34,0,41,7)|rechthoek(W,H,5,2,12,6)|sum((rechthoek(W,H,*(min(P_(ster[a])[0],P_(ster[b])[0]),min(P_(ster[a])[1],P_(ster[b])[1])),*(max(P_(ster[a])[0],P_(ster[b])[0]),max(P_(ster[a])[1],P_(ster[b])[1]))) for a,b in E_)).astype(bool))
-    D=Dungeon('kratergrot',S,open=[(5,1,12,6)],uit=dict(zuid=([(x,57) for x in (22,23,24)],'Z'),noord=([(37,0),(38,0)],'N')),alt=1,rand=(16,30),mens=[(28,50),(19,50)],items=[(53,9),(9,2),(7,35),(53,47)],STER=[P_(c) for c in ster],LIJN=E_,POORT=POORT)
+    POORT=[dict(x=37,y=8,fig=[e_((2,0),(2,1)),e_((2,1),(2,2)),e_((2,2),(3,2)),e_((2,3),(2,2))]),dict(x=9,y=8,fig=[e_((0,2),(1,2)),e_((2,2),(3,2)),e_((1,0),(1,1)),e_((0,3),(0,2))])]
+    # elk eiland zijn eigen maat en vorm (Jordi, 26 dec: "maak alles ook onregelmatiger, elk 'eilandje' heeft dezelfde grootte"); de laatste vijf zijn losse brokken zonder ster
+    EIL=[(20,50,4.6,4),(37,51,3,2.4),(53,51,4.4,2.6),(56,53,5,3.4),(9,39,3.2,2.6),(19,40,6,3.4),(37,39,3,2.4),(54,38,6,5),(8,25,6.6,5),(21,24,3,2.6),(36,25,8.4,4.4),(43,22,4,2.6),(53,24,3.4,2.4),(9,12,4.6,2.9),(33,13,7.4,3),(37,12,4,3),(54,13,7,4.4),
+     (29,18,2.6,1.6),(45,46,2.6,1.6),(13,46,1.8,1.4),(46,32,2.4,1.6),(28,32,1.8,1.4)]
+    W,H=62,61; S=dict(m=(W,H),buiten='sterren',seed=7,bio=['sterren'],wh=[3],slinger=1,gras=1e9,strooi=.03,dicht=.25,
+     vlak=[(0,'v',*q) for q in EIL]+[(0,'s',[(22,51),(22,61)],4),(0,'s',[(36,0),(36,12)],4),(0,'s',[(8,4),(8,12)],4),(0,'v',9,4,4.4,3.4),(0,'v',22,52,6.4,5)],
+     w=[[(22,59),(22,53)],[(37,9),(37,1)]],vrij=lambda W,H:sum((rechthoek(W,H,P_(c)[0]-5 if False else P_(c)[0]-1,P_(c)[1]-1,P_(c)[0]+1,P_(c)[1]+1) for c in ster)).astype(bool)|rechthoek(W,H,34,0,41,10)|rechthoek(W,H,5,1,12,9)|sum((rechthoek(W,H,*(min(P_(ster[a])[0],P_(ster[b])[0]),min(P_(ster[a])[1],P_(ster[b])[1])),*(max(P_(ster[a])[0],P_(ster[b])[0]),max(P_(ster[a])[1],P_(ster[b])[1]))) for a,b in E_)).astype(bool))
+    D=Dungeon('kratergrot',S,open=[(4,1,14,9)],uit=dict(zuid=([(x,60) for x in (22,23,24)],'Z'),noord=([(37,0),(38,0)],'N')),alt=1,rand=(16,30),mens=[(25,53),(18,53)],items=[(57,14),(9,5),(7,22),(57,53)],STER=[P_(c) for c in ster],LIJN=E_,POORT=POORT)
     def basis(s):
         for c in s.STER: stempel(s.g,ster_tegel(),*c); s.d[c[1],c[0]]=False
         for p in POORT:
@@ -478,6 +515,7 @@ def kratergrot():
             s.lap(i,lx+1,ly,hx_-lx-1,1) if ly==hy else s.lap(i,lx,ly+1,1,hy-ly-1)
         for i,p in enumerate(POORT):
             x,y=p['x0'],p['y']; q.b.a[(y-2)*P:(y+1)*P,x*P:(x+4)*P]=0; s.vrijzet(q,x,y-2,x+3,y); q.d[y-2:y+1,x:x+4]=s.k.L[y-2:y+1,x:x+4]<0; s.lap(28+i,x,y-2,4,3)
+    D.kort=[e_((1,0),(2,0)),e_((2,0),(2,1)),e_((2,1),(2,2)),e_((2,2),(2,3))]                       # na de eerste keer staat deze route al klaar
     D.basis,D.anders=basis,anders
     # stand: (rij van hooguit 4 lijnnummers, poorten)
     def masker(st):
@@ -495,7 +533,7 @@ def kratergrot():
                     for j,g in enumerate(POORT):
                         if set(g['fig'])<=set(n): q|=1<<j
                     yield f'{c}{richt(c,d)}',D.STER[c],(n,q)
-    D.acties=acties; D.begin=(23,55); D.doelen=dict(noord=(37,1),schat=(9,2)); return D
+    D.acties=acties; D.begin=(23,58); D.doelen=dict(noord=(37,1),schat=(9,4)); return D
 def sterpoort(fig,E_,ster):
     """stenen poort met het sterrenbeeld erin gekrast: het raster is de grot zelf"""
     c=C(64,48); R=KRG
@@ -512,21 +550,23 @@ def sterpoort(fig,E_,ster):
     c.outline(R[4]); return c
 # ======================================================================= 5. Spooktunnel: seinlicht aan = nu, seinlicht uit = de nacht van de laatste trein
 def spooktunnel():
-    gx,gy=(8,24,40,56),(48,31,13); I={n:(gx[i%4],gy[i//4]) for i,n in enumerate('ABCHDEFGIJKL')}
-    BR=[(*q,'G' if q in('DE','AB','IJ','BE','DI','FK','CF','GH') else 'L') for q in 'DE AB IJ BE KL EJ DI FG EF CH FK BC CF GH GL'.split()]
-    SEIN=dict(A=(5,46),C=(42,46),H=(59,46),I=(5,11),J=(21,11),K=(42,11)); W,H=64,60
-    S=dict(m=(W,H),buiten='spook',seed=8,bio=['spookg'],wh=[3],slinger=1.5,gras=1e9,strooi=.05,dicht=.6,vlak=[(0,'v',x,y,5.4,3.8) for x,y in I.values()]+[(0,'s',[(7,48),(7,60)],5),(0,'s',[(55,48),(55,60)],5)],
+    # eiland: midden en halve maat; brug: van, naar, vaste rij of kolom (de eilanden liggen bewust scheef ten opzichte van elkaar), G = alleen bij uit licht
+    IE=dict(A=(9,49,5.5,4.4),B=(24,51,3.4,2.8),C=(38,47,6.4,5.4),H=(57,48,5.6,5),D=(9,30,5.5,6.4),E=(25,33,3.8,3),F=(41,30,5,3.6),G=(56,31,6.4,5),I=(7,12,4.4,3.2),J=(24,13,8,4.6),K=(42,14,3.4,2.8),L=(56,12,5,3.6)); I={n:q[:2] for n,q in IE.items()}
+    AS=dict(DE=32,AB=50,IJ=12,BE=24,KL=13,EJ=25,DI=7,FG=29,EF=31,CH=48,FK=41,BC=50,CF=38,GH=58,GL=53)
+    BR=[(*q,AS[q],'G' if q in('DE','AB','IJ','BE','DI','FK','CF','GH') else 'L') for q in 'DE AB IJ BE KL EJ DI FG EF CH FK BC CF GH GL'.split()]
+    def baan(a,b,c): (x0,y0),(x1,y1)=I[a],I[b]; hor=abs(x0-x1)>abs(y0-y1); return (*sorted((x0,x1) if hor else (y0,y1)),hor)
+    def vb(W,H,a,b,c): u,v,hor=baan(a,b,c); return rechthoek(W,H,u,c,v,c+1) if hor else rechthoek(W,H,c,u,c+1,v)
+    SEIN=dict(A=(6,47),C=(41,44),H=(59,46),I=(5,11),J=(20,11),K=(42,12)); W,H=64,60
+    S=dict(m=(W,H),buiten='spook',seed=8,bio=['spookg'],wh=[3],slinger=1.5,gras=1e9,strooi=.05,dicht=.6,vlak=[(0,'v',*q) for q in IE.values()]+[(0,'v',33,22,2,1.4),(0,'v',16,41,1.8,1.4),(0,'v',48,39,2,1.5)]+[(0,'s',[(7,48),(7,60)],5),(0,'s',[(55,48),(55,60)],5)],
      w=[[(8,58),(8,49)],[(56,58),(56,49)]],
-     vrij=lambda W,H:sum((rechthoek(W,H,min(I[a][0],I[b][0]),min(I[a][1],I[b][1]),max(I[a][0],I[b][0])+1,max(I[a][1],I[b][1])+1) for a,b,_ in BR)).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y in SEIN.values())).astype(bool))
-    D=Dungeon('spooktunnel',S,dict(west=([(x,59) for x in (8,9,10)],'Z'),oost=([(x,59) for x in (56,57,58)],'Z')),rand=(16,22),mens=[(10,51),(27,47)],items=[(53,31),(26,11),(56,10),(40,46),(6,14)],I=I,SEIN=SEIN)
-    def vak(s,a,b):
-        (x0,y0),(x1,y1)=I[a],I[b]; L=s.k.L>=0; x0,x1=sorted((x0,x1)); y0,y1=sorted((y0,y1))
-        if y0==y1:
-            q=[x for x in range(x0,x1+1) if not (L[y0,x] and L[y0+1,x])]; return q[0]-1,y0,q[-1]+1,y0+1,True
-        q=[y for y in range(y0,y1+1) if not (L[y,x0] and L[y,x0+1])]; return x0,q[0]-1,x0+1,q[-1]+1,False
+     vrij=lambda W,H:sum((vb(W,H,a,b,c) for a,b,c,_ in BR)).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y in SEIN.values())).astype(bool))
+    D=Dungeon('spooktunnel',S,dict(west=([(x,59) for x in (8,9,10)],'Z'),oost=([(x,59) for x in (56,57,58)],'Z')),rand=(16,22),mens=[(11,51),(35,45)],items=[(54,33),(29,14),(58,13),(36,49),(5,13)],I=I,SEIN=SEIN)
+    def vak(s,a,b,c):
+        u,v,hor=baan(a,b,c); L=s.k.L>=0; q=[t for t in range(u,v+1) if not ((L[c,t] and L[c+1,t]) if hor else (L[t,c] and L[t,c+1]))]
+        assert q and q[-1]-q[0]==len(q)-1 and q[0]>u and q[-1]<v,(a,b,q); return (q[0]-1,c,q[-1]+1,c+1,True) if hor else (c,q[0]-1,c+1,q[-1]+1,False)
     def basis(s):
-        for a,b,t in BR:
-            q=vak(s,a,b)
+        for a,b,c,t in BR:
+            q=vak(s,a,b,c)
             if t=='L': planken(s.g,*q); s.vrijzet(s,*q[:4])
             else:                                               # wat er nu nog van over is: afgebroken stompen
                 x0,y0,x1,y1,h=q
@@ -534,8 +574,8 @@ def spooktunnel():
         for n,(x,y) in SEIN.items(): s.solide(x,y,seinpaal(),1)
     def anders(s):
         z=s.A[0]
-        for a,b,t in BR:
-            q=vak(s,a,b); x0,y0,x1,y1,h=q
+        for a,b,c,t in BR:
+            q=vak(s,a,b,c); x0,y0,x1,y1,h=q
             if t=='G': geestwagon(z.g,*q); s.vrijzet(z,*q[:4])
             else:
                 f=(slice(y0*P,(y1+1)*P),slice(x0*P,(x1+1)*P)); z.g.a[f]=s.k.g.a[f]; z.d[y0:y1+1,x0:x1+1]=s.k.L[y0:y1+1,x0:x1+1]<0
@@ -547,21 +587,21 @@ def spooktunnel():
     def acties(z,st):
         for n,(x,y) in SEIN.items():
             if naast(z,x,y): yield 'sein'+n,next((x+a,y+b) for a,b in ((0,1),(0,-1),(1,0),(-1,0)) if (x+a,y+b) in z),st^1
-    D.acties=acties; D.begin=(8,57); D.doelen={'oost':(57,57),**{n:c for n,c in I.items() if n in 'GLK'}}; return D
+    D.acties=acties; D.begin=(8,57); D.doelen={'oost':(57,57),**{n:c for n,c in I.items() if n in "GK"},"L":(58,13)}; return D
 # ======================================================================= 6. Gletsjergrot: ijs laten afkalven; schotsen drijven met de stroom mee en worden bruggen
 def gletsjergrot():
-    LN=(13,30,46); W,H=64,60                                    # bovenste rij van de drie rivierarmen: naar rechts, naar links, naar rechts
-    PL={0:(16,13),1:(46,13),2:(48,30),3:(18,30),4:(14,46),5:(46,46)}; NAUW=0b010100
+    W,H=64,60; pt=[(4,13),(27,13),(27,16),(57,16),(57,28),(35,28),(35,32),(5,32),(5,45),(25,45),(25,48),(39,48),(39,45),(60,45)]        # vaarroute van de linkerbovenhoek van een schots: drie armen met bochten
+    PL={0:(16,13),1:(46,16),2:(48,28),3:(18,32),4:(14,45),5:(46,45)}; NAUW=0b010100
     # afkalfplek: plek van het ijsblok (linksonder, 2x2), waar het in het water valt, eerste ligplaats, groot
-    KALF=[dict(x=8,y=49,p=(8,46),i=4,groot=True),dict(x=9,y=45,p=(9,46),i=4,groot=False),dict(x=40,y=29,p=(40,30),i=3,groot=False),dict(x=54,y=33,p=(54,30),i=2,groot=True),dict(x=10,y=16,p=(10,13),i=0,groot=True)]
+    KALF=[dict(x=8,y=48,p=(8,45),i=4,groot=True),dict(x=9,y=44,p=(9,45),i=4,groot=False),dict(x=40,y=27,p=(40,28),i=3,groot=False),dict(x=54,y=31,p=(54,28),i=2,groot=True),dict(x=10,y=16,p=(10,13),i=0,groot=True)]
     SLUIS=[(23,52),(52,53),(39,36)]
-    riv=[(4,13,58,14),(57,13,58,31),(5,30,58,31),(5,30,6,47),(5,46,60,47)]
+    riv=[(min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0])+1,max(a[1],b[1])+1) for a,b in zip(pt,pt[1:])]
     S=dict(m=(W,H),buiten='rots',seed=3,bio=['gletsjer2'],wandk=IJS,dak=hx('5070a0','405890','304078','203060','101c40'),slinger=2,gras=1e9,strooi=.03,dicht=.25,
-     vlak=[(0,'r',x0,y0,x1,y1+2) for x0,y0,x1,y1 in riv]+[(0,'v',16,8,11,6),(0,'v',46,8,12,6),(0,'s',[(56,8),(64,8)],4),(0,'v',19,23,11,9),(0,'v',45,23,11,9),(0,'v',20,40,12,8),(0,'v',45,40,12,8),(0,'s',[(28,41),(36,41)],5),(0,'v',16,53,11,7),(0,'v',44,53,13,7),(0,'s',[(24,54),(34,54)],5),(0,'s',[(16,52),(16,60)],5)],
+     vlak=[(0,'r',x0,y0,x1,y1+2) for x0,y0,x1,y1 in riv]+[(0,'v',16,9,9,6),(0,'v',46,10,12,8),(0,'s',[(56,8),(64,8)],4),(0,'v',17,24,10,10),(0,'v',46,23,10,7),(0,'v',37,24,6,4),(0,'v',21,39,13,8),(0,'v',46,37,9,9),(0,'s',[(28,41),(36,41)],5),(0,'v',15,52,10,8),(0,'v',45,52,12,7),(0,'s',[(24,54),(34,54)],5),(0,'s',[(16,52),(16,60)],5)],
      natf=lambda W,H:sum((rechthoek(W,H,*q) for q in riv)).astype(bool),
-     w=[[(16,58),(16,51),(16,50)],[(16,53),(30,55),(46,53),(46,50)],[(16,42),(28,41),(46,40),(48,34)],[(16,43),(18,35)],[(48,27),(46,18)],[(18,27),(16,18)],[(46,10),(55,8),(62,8)]],
+     w=[[(16,58),(16,51),(16,50)],[(16,53),(29,54),(46,53),(46,50)],[(16,42),(28,41),(46,40),(47,36)],[(16,43),(18,35)],[(47,25),(46,19)],[(18,27),(16,18)],[(46,10),(55,8),(62,8)]],
      vrij=lambda W,H:sum((rechthoek(W,H,q['x']-1,q['y']-2,q['x']+2,q['y']+1) for q in KALF)).astype(bool)|sum((rechthoek(W,H,x-1,y-2,x+2,y+3) for x,y in PL.values())).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y in SLUIS)).astype(bool))
-    D=Dungeon('gletsjergrot',S,dict(west=([(x,59) for x in (16,17,18)],'Z'),oost=([(63,7),(63,8)],'O')),PL=PL,NAUW=NAUW,KALF=KALF,SLUIS=SLUIS,rand=(30,2),mens=[(20,55),(24,42)],items=[(11,8),(22,8),(50,54),(52,42),(24,24),(38,22)])
+    D=Dungeon('gletsjergrot',S,dict(west=([(x,59) for x in (16,17,18)],'Z'),oost=([(63,8),(63,9)],'O')),PL=PL,NAUW=NAUW,KALF=KALF,SLUIS=SLUIS,rand=(30,2),mens=[(20,55),(24,42)],items=[(11,8),(22,8),(50,54),(52,42),(24,24),(38,22)])
     def basis(s):
         for x0,y0,x1,y1 in riv: s.d[y0:y1+1,x0:x1+1]=True; s.ge[y0:y1+1,x0:x1+1]=0; s.el[y0:y1+1,x0:x1+1]=3
         for i,(x,y) in PL.items():                              # koude plek: rijp op het water; nauwte: tanden van steen
@@ -570,7 +610,7 @@ def gletsjergrot():
                     dx,dy=abs(X-x*P-15.5),abs(Y-y*P-15.5)
                     if max(dx,dy)>12 and (X+Y)%4<2 and dx+dy>17: s.g.p(X,Y,WIT)
             if NAUW>>i&1:
-                q=x-1 if y==30 else x+2
+                q=x-1 if y in(28,32) else x+2
                 for yy,o in ((y,kei(BROTS,0)),(y+1,kei(BROTS,1))): stempel(s.b,o,q,yy)
             for Y in (y-1,y+2): s.vrijzet(s,x,Y,x+1,Y)
         for q in KALF: x,y=q['x'],q['y']; s.d[y-1:y+1,x:x+2]=True; stempel(s.b,serac() if q['groot'] else serac_klein(),x,y)
@@ -584,7 +624,7 @@ def gletsjergrot():
         if o>>p&1: return None
         while p<5 and not(q['groot'] and NAUW>>p&1) and not o>>(p+1)&1: p+=1
         return p
-    D.val=val; rv=[]; pt=[(4,13),(57,13),(57,30),(5,30),(5,46),(60,46)]                              # vaarroute van de linkerbovenhoek van een schots
+    D.val=val; rv=[]
     for (x0,y0),(x1,y1) in zip(pt,pt[1:]):
         dx,dy=(x1>x0)-(x1<x0),(y1>y0)-(y1<y0); n=abs(x1-x0)+abs(y1-y0); rv+=[(x0+dx*i,y0+dy*i) for i in range(n)]
     D.rivier=rv
@@ -602,9 +642,9 @@ def serac_klein():
     c=C(32,32); c.at(kei(IJS,0),0,14); c.at(kei(IJS,1),15,15); return c
 # ======================================================================= 7. Zwammenrijk: een paar sporen, veel zaaiplekken
 def zwammenrijk():
-    I=dict(a=(10,48,6,4.4),b=(29,48,6,4),c=(49,47,7.4,4.4),d=(9,31,5.4,4),e=(26,31,5.6,4),f=(41,31,5,4),g=(55,30,5.4,4.4),h=(11,14,6,4.4),i=(30,14,6.4,4),j=(51,13,7,4.4)); W,H=64,60
+    I=dict(a=(10,48,7,5.4),b=(28,50,4,3),c=(49,47,9,5.4),d=(9,31,4.4,5.8),e=(25,32,7.4,3.8),f=(41,29,3.6,3),g=(55,30,5.4,6),h=(11,14,7.4,4.4),i=(30,13,4.4,3.4),j=(51,14,8,5)); W,H=64,60
     # brug: zaaiplek staat op het eerste eiland; vaste as (x bij verticaal, y bij horizontaal)
-    BR=[('a','b',48),('g','c',53),('d','h',9),('i','e',27),('f','g',30),('i','j',13),('c','f',43),('h','i',13),('a','d',9),('d','e',31),('g','j',54),('b','e',28),('b','c',47)]; SPOOR=[(24,30),(53,48)]
+    BR=[('a','b',50),('g','c',53),('d','h',9),('i','e',29),('f','g',29),('i','j',13),('c','f',42),('h','i',13),('a','d',9),('d','e',31),('g','j',54),('b','e',27),('b','c',49)]; SPOOR=[(22,31),(55,49)]
     land=lambda W,H:(sum((vlek(W,H,*e,seed=i+2,ruw=.2) for i,e in enumerate(I.values())))+weg(W,H,[(9,49),(9,60)],b=4)+weg(W,H,[(51,0),(51,13)],b=4)).astype(bool)
     def as_(q): a,b,c=q; hor=abs(I[a][0]-I[b][0])>abs(I[a][1]-I[b][1]); return hor,c
     def baan(q): a,b,c=q; hor,_=as_(q); return (*sorted((I[a][0],I[b][0])),c) if hor else (*sorted((I[a][1],I[b][1])),c)
@@ -615,7 +655,7 @@ def zwammenrijk():
     S=dict(m=(W,H),buiten='rots',seed=6,bio=['zwam'],wandk=hx('8068b8','584090','3c2c70','241850','100828'),dak=hx('281c50','201440','181038','100828','080418'),slinger=2,gras=1e9,strooi=.06,dicht=.9,
      vlak=[(0,'v',14,48,13,9),(0,'v',34,47,16,10),(0,'v',50,46,12,10),(0,'v',12,30,10,13),(0,'v',32,30,26,13),(0,'v',52,30,10,14),(0,'v',15,14,13,9),(0,'v',34,14,16,9),(0,'v',50,14,12,9),(0,'s',[(9,49),(9,60)],4),(0,'s',[(51,0),(51,13)],4)],natf=lambda W,H:~land(W,H),
      w=[[(9,58),(9,49)],[(51,12),(51,1)]],vrij=vm)
-    D=Dungeon('zwammenrijk',S,dict(zuid=([(x,59) for x in (9,10)],'Z'),noord=([(51,0),(52,0)],'N')),rand=(2,2),mens=[(12,50),(53,15),(6,33)],items=[(43,33),(57,31),(8,14),(33,15),(40,30),(29,33)],SPOOR=SPOOR)
+    D=Dungeon('zwammenrijk',S,dict(zuid=([(x,59) for x in (9,10)],'Z'),noord=([(51,0),(52,0)],'N')),rand=(2,2),mens=[(12,51),(53,17),(8,34)],items=[(42,31),(57,33),(6,14),(31,15),(22,34),(46,50)],SPOOR=SPOOR)
     def vak(s,q):
         a,b,c=q; u,v,_=baan(q); hor,_=as_(q); L=land(W,H); r=[t for t in range(u,v+1) if not ((L[c,t] and L[c+1,t]) if hor else (L[t,c] and L[t,c+1]))]
         x0,x1=r[0]-1,r[-1]+1; voor=(I[a][0]<I[b][0]) if hor else (I[a][1]<I[b][1]); p=x0-1 if voor else x1+1
@@ -647,10 +687,23 @@ def zwammenrijk():
         for i,(x,y) in enumerate(SPOOR):
             c=next(((x+a,y+b) for a,b in ((0,1),(0,-1),(1,0),(-1,0)) if (x+a,y+b) in z),None)
             if c and not st>>16+i&1: yield 'spoor',c,st|1<<16+i
-    D.acties=acties; D.begin=(9,57); D.doelen={'noord':(51,2),**{n:(int(I[n][0]),int(I[n][1])) for n in 'fgh'}}; return D
+    D.NM={q[0]+q[1]:i for i,q in enumerate(BR)}; D.acties=acties; D.begin=(9,57); D.doelen={'noord':(51,2),**{n:(int(I[n][0]),int(I[n][1])) for n in 'fgh'}}; return D
 def sporenpot():
     c=C(16,16); c.at(zwam(GDB,16,16),0,0); [c.p(x,y,GLW[0]) for x,y in ((3,3),(12,2),(8,1),(2,8),(13,7))]; return c
+def sprites(uit):
+    """de kar en de schots als sprite van 32x32: python3 dungeons.py sprites (schrijft graphics/fu_dungeons/)"""
+    import os; os.makedirs(uit,exist_ok=True); k=C(32,32); a=kar().a; g=np.zeros((14,28,4),np.uint8)
+    for y in range(14):
+        for x in range(28): g[y,x]=a[1+y if y<13 else 14,min(15,x*16//28)]                      # breder dan op de kaart: je zit erin
+    k.a[14:28,2:30]=g
+    for n,o in (('kar',k),('schots',schots())):
+        q=o.a; al=q[...,3]>0; kl=[(255,0,255)]+sorted({tuple(int(v) for v in c) for c in q[al][:,:3]}); assert len(kl)<=16,(n,len(kl)); im=Image.new('P',(32,32)); im.putpalette(sum(map(list,kl+[(0,0,0)]*(16-len(kl))),[]))
+        for y in range(32):
+            for x in range(32): im.putpixel((x,y),kl.index(tuple(int(v) for v in q[y,x,:3])) if al[y,x] else 0)
+        im.save(f'{uit}/{n}.png',bits=4)
 if __name__=='__main__':
-    import sys,os; U=sys.argv[1]; os.makedirs(U,exist_ok=True)
+    import sys,os
+    if sys.argv[1]=='sprites': sprites(REPO+'graphics/fu_dungeons'); sys.exit()
+    U=sys.argv[1]; os.makedirs(U,exist_ok=True)
     for n in sys.argv[2:] or ALLE:
         D=globals()[n]().bouw(); keur(D); D.toon(D.masker(D.start0)).save(f'{U}/{n}.png')

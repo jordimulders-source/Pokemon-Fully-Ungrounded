@@ -44,10 +44,41 @@ def spoor(ev):
     return t
 
 
-def maak(bas, tweede):
+def deuntje(spoor_in, ch, tb, lager, minder):
+    """Het deuntje (trompet, hoorn, blokgolf) in de 8 maten: een octaaf lager en/of alleen de noten op tel 1 en 3 (of de noot die daar al klinkt), aangehouden."""
+    a, b = VAN * 4 * tb, (VAN + 8) * 4 * tb
+    rest, los, aan, k = [], [], {}, 0
+    for m in spoor_in:
+        k += m.time
+        op = m.type == 'note_on' and m.velocity
+        if op and a <= k < b:
+            aan[m.note] = (k, m.velocity)
+        elif m.type in ('note_on', 'note_off') and not op and m.note in aan:
+            st, v = aan.pop(m.note)
+            los.append([st, k, m.note, v])
+        else:
+            rest.append((k, 1, m))
+    los.sort()
+    if minder:
+        begin = [n[0] for n in los]
+        houd = {max(x for x in begin if x <= t) for t in range(a, b, 2 * tb)}
+        los = [n for n in los if n[0] in houd]
+        for n, v in zip(los, los[1:] + [[b]]):
+            n[1] = v[0] - tb // 12
+    for st, e, n, v in los:
+        n -= 12 if lager else 0
+        rest += [(st, 2, mido.Message('note_on', channel=ch, note=n, velocity=v)), (e, 0, mido.Message('note_off', channel=ch, note=n))]
+    return spoor(rest)
+
+
+def maak(bas, tweede, lager=0, minder=0):
     mid = mido.MidiFile(file=io.BytesIO(subprocess.run(['git', 'show', '%s:%s' % (C, d.z.M % SONG)], capture_output=True, check=True).stdout))
     tb = mid.ticks_per_beat
     a, b = VAN * 4 * tb, (VAN + 8) * 4 * tb
+    if lager or minder:
+        for i in (1, 2, 10):
+            ch = next(m.channel for m in mid.tracks[i] if not m.is_meta)
+            mid.tracks[i] = deuntje(mid.tracks[i], ch, tb, lager, minder)
     if bas:
         ev, k, weg = [], 0, set()
         for m in mid.tracks[5]:
@@ -80,12 +111,13 @@ if __name__ == '__main__':
     os.makedirs(uit, exist_ok=True)
     M = 240 / BPM
     ref = None
-    for naam, bas, tw in (('1_origineel', 0, 0), ('2_eigen_bas', 1, 0), ('3_eigen_bas_en_tweede_melodie', 1, 1)):
-        data = maak(bas, tw)
+    for naam, bas, tw, lager, minder in (('1_origineel', 0, 0, 0, 0), ('2_eigen_bas', 1, 0, 0, 0), ('3_eigen_bas_en_tweede_melodie', 1, 1, 0, 0),
+                                         ('4_als_3_deuntje_octaaf_lager', 1, 1, 1, 0), ('5_als_3_deuntje_minder_noten', 1, 1, 0, 1), ('6_als_3_lager_en_minder_noten', 1, 1, 1, 1)):
+        data = maak(bas, tw, lager, minder)
         o, inf, D, ls = d.speel(SONG, data, C, tot=16 * M)
-        vast = {p: v for p, v in inf.items() if p[0] in (1, 2, 3, 6, 7, 10, 11, 12)}
+        vast = {p: v for p, v in inf.items() if p[0] in ((3, 6, 7, 11, 12) if lager or minder else (1, 2, 3, 6, 7, 10, 11, 12))}
         ref = ref or vast
-        assert vast == ref, 'een bestaande partij is veranderd'
+        assert all(ref[p] == v for p, v in vast.items()) and len(vast) >= 4, 'een bestaande partij is veranderd'
         y = sum(o.values())[int((ls - M) * d.SR):int(16 * M * d.SR)]
         y = np.tanh(y * .11 / np.sqrt(np.mean(y ** 2)) * 1.1) / 1.1
         n = int(.4 * d.SR)
@@ -110,4 +142,5 @@ if __name__ == '__main__':
         m = d.meet(o, inf, ls, 16 * M)
         q = {k: 10 * np.log10(d.frames(v, D)[int(ls * 2):].mean() + 1e-9) for k, v in o.items()}
         print('%-32s dominant en druk %.0f%%, sterkste lijn %.0f%% | stemmen max %d | botsingen: %s' % (naam, m[0], m[1], max(st), sorted(bots) or 'geen'))
+        print('    trompet:', ' '.join(d.z.NOOT[x[2] % 12] + str(x[2] // 12 - 1) for x in inf[(1, 'trumpet')] if x[0] >= ls - .01))
         print('    dB:', ', '.join('%s %.0f' % (k[1], v) for k, v in sorted(q.items())))

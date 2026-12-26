@@ -49,3 +49,6 @@ Motief een keer, groove ongewijzigd: 7 maten, 8,9 s. Geen extra lagen; de pauken
 | Richting | alleen omlaag | omlaag, dan omhoog | omlaag, dan omhoog |
 | Toonsoort | zwevend (hele tonen) | D harmonisch mineur | D harmonisch mineur |
 Conclusie Claude: D is langer, maar lijkt niet meer op die games; het op-en-neer binnen de val ontbreekt. Nog niet geprobeerd: de zaagtand als enige lijn (ronde 1 had hem samen met andere lijnen).
+
+## Ronde 4: de echte zaagtand als enige lijn (wacht op Jordi)
+Jordi: "ja doe een zaagtand". Clip E (`loopje_E_zaagtand.mp3`): patroon van Emerald (per tel 3 halve tonen omlaag, 1 omhoog) vanaf D6; na zes tellen een octaaf lager, de laatste tel klimt C C# D Eb naar het motief op D. Strijkers met orgel eronder, zoals in ons loopje; pauken, motief en groove ongewijzigd; 7 maten, 8,9 s. Verschil met Emerald: daar klinken een vaste hoge noot en klimmende lijnen mee, hier bewust niet.

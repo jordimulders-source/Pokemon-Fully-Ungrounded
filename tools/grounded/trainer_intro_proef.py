@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Proefintro's voor Battle! Trainer (26 dec, op verzoek van Jordi: "probeer te onderzoeken of het nog beter kan"). Het goedgekeurde
 nummer (song 624) blijft ongewijzigd: maten die blijven worden noot voor noot uit zijn MIDI gehaald.
-Ronde 3: alleen het loopje voor de drums duurt twee maten (Jordi: "het gaat echt alleen om het eerste stuk, dus voordat de drums
-erin komen"). Ronde 1 (extra lijnen) en 2 (loopje + motief herhaald): README in docs/concept/muziek/trainer_intro/.
+Ronde 4: twee maten echte zaagtand als enige lijn (strijkers, orgel mee zoals in het loopje). Eerdere rondes: README in
+docs/concept/muziek/trainer_intro/.
 Gebruik (hoofdmap): python3.11 tools/grounded/trainer_intro_proef.py [werkmap om op te nemen]"""
 import os, re, subprocess, sys, glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -52,8 +52,11 @@ Z, M = range(16), (0, 2, 4, 8, 10, 11, 12)                      # plekken van he
 LOOP_TERTS = rij('F6 E6 D6 C#6 Bb5 A5 G5 F5 E5 F5 G5 A5 Bb5 C#6 D6 E6', Z)      # hetzelfde loopje een terts hoger
 LOOP_OMLAAG = rij('D6 C#6 Bb5 A5 G5 F5 E5 D5 C#5 Bb4 A4 G4 F4 E4 D4 C#4', Z)    # twee octaven zakken
 LOOP_OMHOOG = rij('Bb3 C#4 D4 E4 F4 G4 A4 Bb4 C#5 D5 E5 F5 G5 A5 Bb5 C#6', Z)   # twee octaven klimmen, tot dezelfde C#
-# ronde 3: alleen het loopje (maat 1, voor de drums) duurt twee maten; (loopje 1, loopje 2), None = zoals het is
-V = {'tr_zelfde': (None, None), 'tr_hoger': (None, LOOP_TERTS), 'tr_lager': (LOOP_TERTS, None), 'tr_zwaai': (LOOP_OMLAAG, LOOP_OMHOOG)}
+# ronde 4: een echte zaagtand als enige lijn, zoals Emerald/FireRed/Johto: elke tel 3 halve tonen omlaag en 1 omhoog, dus per tel een
+# hele toon lager; na zes tellen een octaaf (D6 -> D5), de laatste twee tellen draaien naar de D van het motief
+ZAAG_1 = rij('D6 C#6 C6 B5 C6 B5 Bb5 A5 Bb5 A5 G#5 G5 G#5 G5 F#5 F5', Z)
+ZAAG_2 = rij('F#5 F5 E5 Eb5 E5 Eb5 D5 C#5 D5 C#5 C5 B4 C5 C#5 D5 Eb5', Z)
+V = {'tr_zaag': (ZAAG_1, ZAAG_2)}
 
 
 def bouw(naam, noten):

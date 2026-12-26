@@ -3625,6 +3625,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             {
                 gFieldStatuses |= STATUS_FIELD_TRICK_ROOM;
                 gFieldTimers.trickRoomTimer = 5;
+                SaveBattlerAttacker(gBattlerAttacker);
                 gBattlerAttacker = battler; // anders noemt de tekst de laatste aanvaller ("Singulord twisted the dimensions!")
                 BattleScriptCall(BattleScript_DimensionalWarpActivates);
                 effect++;

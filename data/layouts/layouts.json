@@ -891,6 +891,17 @@
       "border_filepath": "data/layouts/Smeltkroes_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Smeltkroes_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DIEPEJUNGLE_GYM",
+      "name": "Diepejungle_Gym_Layout",
+      "width": 31,
+      "height": 100,
+      "primary_tileset": "gTileset_Sielo_gym_planeten0",
+      "secondary_tileset": "gTileset_Sielo_gym_planeten1",
+      "border_filepath": "data/layouts/Diepejungle_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Diepejungle_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

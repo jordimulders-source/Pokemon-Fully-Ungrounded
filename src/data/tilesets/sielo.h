@@ -1862,3 +1862,30 @@ const struct Tileset gTileset_Sielo_gym_dakraam1 = {
     .metatileAttributes = sAttributes_Sielo_gym_dakraam1,
     .callback = NULL,
 };
+
+static const u32 sTiles_Sielo_gym_planeten0[] = INCGFX_U32("data/tilesets/sielo/gym_planeten/tiles0.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_planeten0[] = INCBIN_U16("data/tilesets/sielo/gym_planeten/metatiles0.bin");
+static const u16 sAttributes_Sielo_gym_planeten0[] = INCBIN_U16("data/tilesets/sielo/gym_planeten/metatile_attributes0.bin");
+
+static const u32 sTiles_Sielo_gym_planeten1[] = INCGFX_U32("data/tilesets/sielo/gym_planeten/tiles1.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_planeten1[] = INCBIN_U16("data/tilesets/sielo/gym_planeten/metatiles1.bin");
+static const u16 sAttributes_Sielo_gym_planeten1[] = INCBIN_U16("data/tilesets/sielo/gym_planeten/metatile_attributes1.bin");
+static const u16 ALIGNED(4) sPalettes_Sielo_gym_planeten[] = INCBIN_U16("data/tilesets/sielo/gym_planeten/palettes.bin");
+const struct Tileset gTileset_Sielo_gym_planeten0 = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = sTiles_Sielo_gym_planeten0,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_planeten,
+    .metatiles = sMetatiles_Sielo_gym_planeten0,
+    .metatileAttributes = sAttributes_Sielo_gym_planeten0,
+    .callback = NULL,
+};
+const struct Tileset gTileset_Sielo_gym_planeten1 = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_Sielo_gym_planeten1,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_planeten,
+    .metatiles = sMetatiles_Sielo_gym_planeten1,
+    .metatileAttributes = sAttributes_Sielo_gym_planeten1,
+    .callback = NULL,
+};

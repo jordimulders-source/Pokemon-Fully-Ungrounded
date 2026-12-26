@@ -2,10 +2,6 @@
 Diepejungle_MapScripts::
 	.byte 0
 
-Diepejungle_EventScript_Locked::
-	msgbox Diepejungle_Text_Locked, MSGBOX_SIGN
-	end
-
 Diepejungle_EventScript_Npc1::
 	msgbox Diepejungle_Text_Npc1, MSGBOX_NPC
 	end
@@ -37,11 +33,6 @@ Diepejungle_EventScript_Sign1::
 Diepejungle_EventScript_Sign2::
 	msgbox Diepejungle_Text_Sign2, MSGBOX_SIGN
 	end
-
-Diepejungle_Text_Locked:
-	.string "The door is as cold as a clear\n"
-	.string "night. A note says: Gym closed for\l"
-	.string "now. Look up in the meantime.$"
 
 Diepejungle_Text_Npc1:
 	.string "There is no light here at night\n"

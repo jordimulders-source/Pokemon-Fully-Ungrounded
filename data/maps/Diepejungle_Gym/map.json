@@ -1,0 +1,267 @@
+{
+  "id": "MAP_DIEPEJUNGLE_GYM",
+  "name": "Diepejungle_Gym",
+  "layout": "LAYOUT_DIEPEJUNGLE_GYM",
+  "music": "MUS_GYM",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_DIEPE_JUNGLE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 13,
+      "y": 94,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Diepejungle_Gym_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 17,
+      "y": 85,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Diepejungle_Gym_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
+      "x": 17,
+      "y": 63,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Diepejungle_Gym_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 17,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Diepejungle_Gym_EventScript_Npc4",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 15,
+      "y": 96,
+      "elevation": 0,
+      "dest_map": "MAP_DIEPEJUNGLE",
+      "dest_warp_id": "12"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Terug"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 92,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Ring"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 92,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Ring"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model0"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model0"
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker0"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 87,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker0"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model1"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model1"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker1"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 65,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker1"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model2"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Model2"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker2"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Kijker2"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Diepejungle_Gym_EventScript_Podium"
+    }
+  ]
+}

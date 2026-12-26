@@ -73,6 +73,7 @@ Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Techniek:** middel. Per luik een vlak tegels in twee toestanden, licht via een tweede palet.
 
 ## 8. Cosmic: De Planeten
+Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** een donkere zaal met planeten in ringen om een zwart gat. De ruimte staat stil. Zet jij een stap, dan draait elke planeet een stukje. Ligt er een naast de jouwe, dan stap je over.
 - **De denkstap:** het lijkt een kwestie van timing, maar je hebt alle tijd. Op je planeet rondjes lopen is de klok vooruitzetten; sommige planeten draaien tegen de richting in.
 - **Trainers** wonen op hun eigen planeet en komen dus ook langs.

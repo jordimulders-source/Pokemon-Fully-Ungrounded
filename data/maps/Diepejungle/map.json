@@ -204,18 +204,17 @@
       "elevation": 0,
       "dest_map": "MAP_DIEPEJUNGLE_HOUSE6",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_DIEPEJUNGLE_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 36,
-      "y": 19,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Diepejungle_EventScript_Locked"
-    },
     {
       "type": "sign",
       "x": 57,

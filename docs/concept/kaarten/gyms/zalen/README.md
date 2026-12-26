@@ -8,7 +8,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | 3 Fire, De Lont | San Picante | speelbaar in de ROM, wacht op Jordi: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
-| 8 Cosmic, De Planeten | Astrazonas | nog te bouwen |
+| 8 Cosmic, De Planeten | Astrazonas | speelbaar in de ROM, wacht op Jordi: `planeten/zaal.png`, `planeten/planeten.mp4` (oplossing uitgespeeld) |
 
 ## De Zandloper
 - Twee ringen naast elkaar op één kaart: links boven, rechts beneden, plek voor plek boven elkaar. Zes stoppen; de oplossing trekt er vier, twee zijn een valkuil.
@@ -38,6 +38,15 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - `dakraam.py` bewijst bij elke bouw op de echte cellen dat je uit elke stand zowel het podium als de uitgang haalt, met de bel als mogelijke zet. Los gemeten zonder bel (26 dec): het podium blijft uit elke stand haalbaar; teruglopen naar de uitgang kan vanaf een hoger terras meestal alleen via de bel. Nieuwe zalen zoeken: `dakraam_zoek.py`.
 - Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. `ZAAD` (verdeling van de potten) bepaalt ook welke cellen dicht zijn: niet wijzigen. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet.
 - ROM: `tools/grounded/maptools/gymzaal_dakraam.py`; test: `python3.11 tools/grounded/maptools/dakraamtest.py <uitmap> pad|extra [film.mp4]`.
+
+## De Planeten
+- Drie zalen en een leaderzaal in de ruimte, elk een plateau onder een zwart gat met planeten op twee of drie banen. Elke stap is één tik: elke planeet schuift een plek op langs zijn baan, sommige tegen de richting in. Sta je stil, dan staat alles stil.
+- Op een planeet loop je op de plaats: de bol rolt onder je voeten door en neemt je mee. A = springen in je kijkrichting, naar een planeet of het plateau precies twee plekken verderop; een gouden pijl laat zien waar dat nu kan. Mis: je zweeft een eindje weg en weer terug. Springen kost geen tik. Aan de voorrand van het plateau loop je ook op de plaats, zodat je daar kunt wachten.
+- Puin op een baan: je planeet vaart erdoor, jij zweeft terug naar het plateau. De uitgang is het zwarte gat, met een sprong vanaf de binnenste baan.
+- Zaal 1: twee planeten, geen puin (14 stappen). Zaal 2: drie sprongen, puin op de buitenste baan, één valkuil (35). Zaal 3: vijf sprongen over drie banen, het puin laat maar één kant van het gat open en je moet een keer terug naar buiten (40). In zaal 3 woont iemand op zijn eigen planeet; daar kun je niet op.
+- Het planetenmodel op tafel zet de zaal terug, de kijker laat het gat zien, de koperen ring gaat naar de hal; vanuit de hal gaat hij naar de verste zaal die je gehaald hebt.
+- `planeten.py` bewijst bij elke bouw dat elke stand (klok en plek) een uitweg heeft: eerst op de banen, daarna nog eens stap voor stap op de echte cellen met meubels en mensen (±9000 standen per zaal). Zaal 3 komt om de 120 tikken weer gelijk uit: mis je het beste moment, dan is het hooguit 152 stappen naar de uitgang. Zalen zoeken: `planeten_zoek.cpp`; decor: `planeten_decor.py`; bollen: `planeten_bollen.py`.
+- Spelregels en bollen in de ROM: `src/gym_planeten.c` (tabellen uit `gymzaal_planeten.py`). Klok en planeet staan in tijdelijke variabelen, dus opslaan op een planeet werkt. Test: `python3.11 tools/grounded/maptools/planetentest.py <uitmap> oplossing|rand|mis|stad [film.mp4]`.
 
 ## Een gym bouwen of wijzigen
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).

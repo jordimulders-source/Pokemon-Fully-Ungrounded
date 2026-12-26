@@ -303,7 +303,7 @@ static void MaakZaal(void)
 
     sP.zaal = GEEN;
     for (i = 0; i < ARRAY_COUNT(sZalen); i++)
-        if (gSaveBlock1Ptr->pos.y >= sZalen[i].gatY - 9 && gSaveBlock1Ptr->pos.y <= sZalen[i].plateauY + (i == 0 ? 20 : 4))
+        if (gSaveBlock1Ptr->pos.y >= sZalen[i].gatY - 9 && gSaveBlock1Ptr->pos.y <= sZalen[i].plateauY + (i == 0 ? 20 : 5))
             sP.zaal = i;
     memset(sP.bol, MAX_SPRITES, sizeof(sP.bol));
     memset(sP.ring, MAX_SPRITES, sizeof(sP.ring));
@@ -649,7 +649,7 @@ static void Task_Planeten(u8 taskId)
 // ---- aanroepen vanuit field_player_avatar.c
 bool32 Planeten_Bezig(void)
 {
-    return InDeGym() && sP.klaar && sP.eigen && sP.stand != S_RUST;
+    return InDeGym() && sP.klaar && sP.eigen && sP.stand != S_RUST && sP.stand != S_WEG; // bij S_WEG wacht het script tot de speler stilstaat
 }
 
 // Een gewone stap op vaste grond: de ruimte schuift in hetzelfde tempo een plek op

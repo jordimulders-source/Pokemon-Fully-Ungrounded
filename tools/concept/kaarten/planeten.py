@@ -17,19 +17,19 @@ def baan(r,s):
             u.append(p)
     return u
 BANEN=[baan(3,1),baan(5,1),baan(7,3)]; KLOK=math.lcm(*map(len,BANEN)); BREED=(1,1,3)
-W,H,CX=31,97,15
+W,H,CX=31,100,15
 # per zaal: midden van het gat, buitenste baan, richting per baan, planeten (baan, beginplek, gezicht, bewoner), puin (baan, plek)
-ZALEN=[dict(y=75,buiten=1,dir=(1,-1,1),p=[(0,7,'zand'),(1,17,'aarde')],puin=[],hop=2),
-       dict(y=52,buiten=2,dir=(-1,1,1),p=[(0,12,'lava'),(1,10,'gas'),(1,2,'snoep'),(2,4,'ijs'),(2,24,'aarde')],puin=[(2,35),(2,6)],hop=3),
-       dict(y=27,buiten=2,dir=(1,-1,-1),p=[(0,1,'lava'),(0,9,'goud'),(1,21,'gas'),(1,15,'jungle'),(1,1,'snoep'),(2,26,'ijs'),(2,22,'stad','m'),(2,13,'aarde')],puin=[(0,1),(0,7),(1,3),(0,5),(0,13)],hop=5)]
+ZALEN=[dict(y=77,buiten=1,dir=(1,-1,1),p=[(0,7,'zand'),(1,17,'aarde')],puin=[],hop=2),
+       dict(y=53,buiten=2,dir=(-1,1,1),p=[(0,12,'lava'),(1,10,'gas'),(1,2,'snoep'),(2,4,'ijs'),(2,24,'aarde')],puin=[(2,35),(2,6)],hop=3),
+       dict(y=27,buiten=2,dir=(1,-1,-1),p=[(0,1,'lava'),(0,9,'goud'),(1,5,'gas'),(1,23,'jungle'),(1,9,'snoep'),(2,34,'ijs'),(2,30,'stad','m'),(2,21,'aarde')],puin=[(0,1),(0,7),(1,3),(0,5),(0,13)],hop=5)]
 for q in ZALEN: q['py']=q['y']+(7 if q['buiten']==1 else 9)       # voorste rij van het plateau
-LD=dict(y0=8,y1=14); HAL=dict(wand=87,y0=89,y1=92)
-PL_B=5                                                            # plateau: CX-5 .. CX+5, vier rijen
+LD=dict(y0=8,y1=14); HAL=dict(wand=90,y0=92,y1=95)
+PL_B=5                                                            # plateau: CX-5 .. CX+5, vijf rijen: voorrand, vloer, vloer, meubels, looppad ervoor
 def plek(q,i,t): b,f=q['p'][i][:2]; n=len(BANEN[b]); return (f+q['dir'][b]*t)%n
 # ---- tekenen
 def teken():
     K=Zaal(W,H,1,'planeten'); g,b=K.g[0],K.b[0]; vl=np.zeros((H,W),bool); r=random.Random(12); D={}
-    for z,q in enumerate(ZALEN): vl[q['py']:q['py']+4,CX-PL_B:CX+PL_B+1]=True
+    for z,q in enumerate(ZALEN): vl[q['py']:q['py']+5,CX-PL_B:CX+PL_B+1]=True
     vl[LD['y0']:LD['y1']+1,CX-7:CX+8]=True; hal=np.zeros((H,W),bool); hal[HAL['y0']:HAL['y1']+1,CX-5:CX+6]=True; hal[HAL['wand']-1:HAL['y0'],CX]=True; mat=(CX,HAL['y1']+1); hal[mat[1],mat[0]]=True; vl|=hal
     gebouw=np.zeros((H,W),bool); gebouw[HAL['wand']-1:HAL['y1']+2,CX-6:CX+7]=True; wand=np.zeros((H,W),bool); wand[HAL['wand']:HAL['y0'],CX-5:CX+6]=True; wand&=~vl
     # ruimte: nevels op een raster van celhoeken; rond het gat, de banen en de grote planeet blijft het donker
@@ -70,7 +70,7 @@ def teken():
         if n<44 and vrij(x,y,w,1) and not(any(math.hypot(x-CX,y-q['y'])<9 for q in ZALEN)) and all(abs(x-a)+abs(y-c)>5+4*soort for a,c in D.setdefault('_',[])): g.r(x*P,y*P,x*P+w*16-1,y*P+15,RUIMTE[4]); g.at(melkweg() if soort else STER[10],x*P,y*P); D['_'].append((x,y)); n+=1
     del D['_']
     # per zaal: gat, banen, puin
-    G_=gat(); PN=puin(); K.over=np.zeros((H,W),bool); K.puin=C(W*P,H*P); D['gat']=[]
+    G_=gat(); PN=puin(); PS=C(PN.w,PN.h); PS.a[:]=PN.a[:,::-1]; K.over=np.zeros((H,W),bool); K.puin=C(W*P,H*P); D['gat']=[]
     for z,q in enumerate(ZALEN):
         mx,my=CX*P+8,q['y']*P+12; g.at(G_,mx-G_.w//2,my-G_.h//2)
         for b_ in range(q['buiten']+1):
@@ -80,7 +80,7 @@ def teken():
                 for t in (5,8,11): b.p(X+dx*t,Y+dy*t,R[0])
                 if i%4==1: pijl(b,X,Y,dx,dy,R[1],None)
                 else: b.p(X,Y,WIT); [b.p(X+a,Y+c,R[1]) for a,c in ((1,0),(-1,0),(0,1),(0,-1))]
-        for b_,i in q['puin']: x,y=BANEN[b_][i]; K.puin.at(PN,mx+x*P-PN.w//2,my+y*P-PN.h//2-1)
+        for k,(b_,i) in enumerate(q['puin']): x,y=BANEN[b_][i]; K.puin.at((PN,PS)[k%2],mx+x*P-PN.w//2,my+y*P-PN.h//2-1)
     m=(K.puin.a[...,3]>0).reshape(H,P,W,P).any((1,3)); K.over|=m; b.at(K.puin,0,0)
     # vloer van de sterrenwacht
     VT=np.ones((32,32),int); VT[15::16]=2; VT[:,15::16]=2; VT[0::16]=0; VT[:,0::16]=0
@@ -105,9 +105,9 @@ def teken():
                 if u>=bb: continue
                 v=(u+.5)/bb; d=min(x-X0,X1-x); h=min(int(L_*(1-abs(v*2-1)**2.4)**.7)+4,4+d)
                 for j in range(h): q=4 if j==h-1 or u in(0,bb-1) and j>4 else min(3,(1 if v+j*.022<.36 else 2 if v+j*.03<.80 else 3)+t+(j<2)); q=min(3,q+1) if q<4 and j>h-4 and v>.25 else q; g.p(x,Y1+15+j,PUIN[q])
-    for z,q in enumerate(ZALEN): rand(CX-PL_B,q['py'],CX+PL_B,q['py']+3,z>0)
+    for z,q in enumerate(ZALEN): rand(CX-PL_B,q['py'],CX+PL_B,q['py']+4,z>0)
     rand(CX-7,LD['y0'],CX+7,LD['y1'])
-    q=ZALEN[0]; Y=(q['py']+4)*P
+    q=ZALEN[0]; Y=(q['py']+5)*P
     # hal: dak, wand, vloer
     dak=gebouw&~vl&~wand; DT=np.ones((16,16),int); DT[0]=0; DT[7]=2; DT[8]=0; DT[15]=2; DT[1:7,3]=2; DT[9:15,11]=2; dm=np.kron(dak,np.ones((P,P),bool)); K.tex(0,dm,DT,NACHT); vm=np.kron(gebouw,np.ones((P,P),bool))
     e=dm&~(np.roll(dm,1,0)&np.roll(dm,-1,0)&np.roll(dm,1,1)&np.roll(dm,-1,1)); a[e,:3]=NACHT[4]
@@ -129,16 +129,16 @@ def teken():
     X,Y=mat[0]*P,mat[1]*P; g.r(X,Y,X+15,Y+15,ROOD[4]); g.r(X+1,Y+1,X+14,Y+14,ROOD[1]); weave(g,X,Y+4,16,ROOD)
     D.update(mat=mat); K.gedrag[mat[1],mat[0]]=MBN['MB_SOUTH_ARROW_WARP']; K.vl=vl; return K,D
 def aankleden(K,D):
-    def zet(o,x,y,b=1,dx=0,dy=0):
+    def zet(o,x,y,b=1,dx=0,dy=0,achter=False):
         """voorwerp met een voet van b cellen breed vanaf x, achterste vaste rij y"""
-        K.ding(0,o,x,y,dx+(b-1)*8,dy); K.dicht[0,y,x:x+b]=True
+        K.ding(0,o,x,y,dx+(b-1)*8,dy); K.dicht[0,y-achter:y+1,x:x+b]=True      # achter: hoog ding, erachter zou de speler verdwijnen
     g=K.g[0]; D['poort']=[]; D['model']=[]; D['kijker']=[]; D['aankomst']=[]
     for z,q in enumerate(ZALEN):
         y=q['py']+3
-        zet(poortring(),CX-4,y,2,0,-1); D['poort'].append((CX-4,y)); zet(orrery(),CX+3,y,2,0,0); D['model'].append((CX+3,y)); D['aankomst'].append((CX,q['py']+2))
+        zet(poortring(),CX-4,y,2,0,-1,True); D['poort'].append((CX-4,y)); zet(orrery(),CX+3,y,2,0,0,True); D['model'].append((CX+3,y)); D['aankomst'].append((CX,q['py']+2))
         for x in (CX-5,CX+5): zet(lamp8(),x,q['py']+1,1,0,-2)
-        if z: zet(kijker(),CX-2,y,2,0,0); D['kijker'].append((CX-2,y)); zet(tafel(),CX+1,y,2,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1)
-        else: zet(varen(),CX-2,y,1,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1); zet(kijker(),CX+1,y,1,0,0); D['kijker'].append((CX+1,y))
+        if z: zet(kijker(),CX-2,y,2,0,0,True); D['kijker'].append((CX-2,y)); zet(tafel(),CX+1,y,2,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1)
+        else: zet(varen(),CX-2,y,1,0,-1); zet(varen(),CX-5,y,1,-1,-1); zet(varen(),CX+5,y,1,1,-1); zet(kijker(),CX+1,y,1,0,0,True); D['kijker'].append((CX+1,y))
     # leader
     y0=LD['y0']; R_=reus(); g.at(R_,CX*P+8-R_.w//2,y0*P-R_.h+4); X,Y=(CX-2)*P,(y0+1)*P
     for q in range(4,int((LD['y1']-y0-2)*P)): pass
@@ -148,11 +148,11 @@ def aankleden(K,D):
     g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
     for x in (CX-3,CX+3): zet(zuil8(),x,y0+1,1,0,0)
     for x in (CX-6,CX+5): zet(kast(x>CX),x,y0+1,2,0,-6)
-    zet(poortring(),CX+4,y0+3,2,0,-1); D['poort'].append((CX+4,y0+3)); zet(orrery(),CX-5,y0+4,2); zet(tafel(),CX-6,LD['y1'],2,0,-3); zet(maan(),CX+5,LD['y1'],1,4,-3)
+    zet(poortring(),CX+4,y0+3,2,0,-1,True); D['poort'].append((CX+4,y0+3)); zet(orrery(),CX-5,y0+4,2,achter=True); zet(tafel(),CX-6,LD['y1'],2,0,-3); zet(maan(),CX+5,LD['y1'],1,4,-3,True)
     for x in (CX-7,CX+7): zet(lamp8(),x,y0+3,1,0,-2); zet(varen(),x,LD['y1'],1,0,-4)
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
-    y=HAL['y0']; zet(poortring(),CX+2,y,2,2,-1); D['poort_hal']=(CX+2,y); zet(kast(0),CX-5,y,2,0,-2); zet(kast(1),CX-3,y,2,0,-2); zet(varen(),CX-5,HAL['y1'],1,0,-1); zet(varen(),CX+5,HAL['y1'],1,0,-1); zet(maan(PUIN),CX+4,HAL['y1'],1,-1,0); zet(tafel(),CX-4,HAL['y1'],2,0,-1); zet(varen(),CX+5,y,1,1,-1)
+    y=HAL['y0']; zet(poortring(),CX+2,y,2,2,-1); D['poort_hal']=(CX+2,y); zet(kast(0),CX-5,y,2,0,-2); zet(kast(1),CX-3,y,2,0,-2); zet(varen(),CX-5,HAL['y1'],1,0,-1); zet(varen(),CX+5,HAL['y1'],1,0,-1); zet(maan(PUIN),CX+4,HAL['y1'],1,-1,0,True); zet(tafel(),CX-4,HAL['y1'],2,0,-1); zet(varen(),CX+5,y,1,1,-1)
     for x in (CX-1,CX+1): zet(zuil8(),x,y,1,0,0)
     yw=HAL['wand']*P+4
     for x,o in ((CX-5,wandkaart()),(CX-3,wandkaart(1)),(CX+4,raam8(0))): g.at(o,x*P+2,yw+(1 if o.h<24 else -1))
@@ -189,6 +189,16 @@ def schijf(uit,K):
             if any(abs(y-q['y'])<=3 and abs(x-CX)<=4 for q in ZALEN): continue
             for e in mt[mp[y,x]]: fout+=e>>12==p[0] and bool(ix&set(np.unique(t[e&1023]).tolist()))
     assert not fout,('schijfkleuren elders gebruikt',fout); v=K.verschil[K.schijf].max(); print('zwart gat: grootste kleurverschil',v); assert v==0; return [(p[0],PA[p[0]].index(k)) for k in K_]
+def met_planeten(K):
+    """de zaal met de planeten zoals ze klaarstaan als je binnenkomt"""
+    import planeten_bollen as pb
+    b=K.beeld.copy()
+    for q in ZALEN:
+        for i,p in enumerate(q['p']):
+            o=pb.beeld(p[2]); X,Y=(CX+BANEN[p[0]][p[1]][0])*P-8,(q['y']+BANEN[p[0]][p[1]][1])*P-4
+            for v,x in ((o,X),(pb.ringbeeld(),X-16)) if p[2]=='gas' else ((o,X),):
+                m=(v.a[...,3]>0)&~(K.puin.a[Y:Y+32,x:x+v.w,3]>0); b[Y:Y+32,x:x+v.w][m]=v.a[m][:,:3]
+    return b
 # ---- bewijs op alle standen
 def sprongen(q,t,s,puin):
     """s: planeetnummer of 'P' (plateau, op elke x van de voorste rij). Geeft [(doel)] of 'GAT'"""
@@ -241,11 +251,37 @@ def controle(D):
                 for m in [tik(*a_)]+vol(*a_):
                     if m[1]!='P' and m not in gez: gez.add(m); k.append(m)
         print(f'zaal {z+1}: {len(st)} standen, allemaal met uitweg; minst {w[0]-1} planeten/overstappen + het gat, {w[1]} stappen; goede opstapmomenten {plan} van {len(opstap)}'); assert w[0]-1==q['hop'],w
+def echt(K,D,hoogst=(20,40,45)):
+    """hetzelfde bewijs op de echte cellen: de speler loopt stap voor stap over het plateau (meubels en mensen staan in de weg), moet recht voor de planeet staan en elke stap telt."""
+    import heapq
+    d,NP=K.dicht[0],{(m[1],m[2]) for m in MENSEN}
+    for z,q in enumerate(ZALEN):
+        puin=set(q['puin']); n=len(q['p']); pos=lambda i,t:(CX+BANEN[q['p'][i][0]][plek(q,i,t)][0],q['y']+BANEN[q['p'][i][0]][plek(q,i,t)][1]); vuil=lambda i,t:(q['p'][i][0],plek(q,i,t)) in puin
+        begin=(0,'P',tuple(D['aankomst'][z])); al={begin}; st=[begin]; van={}
+        while st:
+            s=t,p,(x,y)=st.pop(); t1=(t+1)%KLOK; u=[]; rand=lambda x,y:y==q['py'] and abs(x-CX)<=PL_B
+            if p=='P':
+                u=[((t1,'P',(x+i,y+j)),1) for i,j in ((0,1),(0,-1),(1,0),(-1,0)) if q['py']<=y+j<=q['py']+4 and not d[y+j,x+i] and (x+i,y+j) not in NP]
+                if rand(x,y): u+=[((t1,'P',(x,y)),1)]+[((t,i,(x,y-2)),0) for i in range(n) if pos(i,t)==(x,y-2) and len(q['p'][i])<4 and not vuil(i,t)]
+            else:
+                u=[((t1,'P',(CX,q['py']+1)) if vuil(p,t1) else (t1,p,pos(p,t1)),1)]+[((t,i,pos(i,t)),0) for i in range(n) if i!=p and len(q['p'][i])<4 and not vuil(i,t) and sorted((abs(pos(i,t)[0]-x),abs(pos(i,t)[1]-y)))==[0,2]]
+                if rand(x,y+2): u.append(((t,'P',(x,y+2)),0))
+                if q['p'][p][0]==0 and 0 in (x-CX,y-q['y']): u.append(('GAT',0))
+            for m,w in u:
+                van.setdefault(m,[]).append((s,w))
+                if m not in al: al.add(m); m!='GAT' and st.append(m)
+        ver={'GAT':0}; h=[(0,0,'GAT')]; k=0
+        while h:
+            w,_,s=heapq.heappop(h)
+            if w>ver[s]: continue
+            for v,g in van.get(s,()):
+                if w+g<ver.get(v,1e9): ver[v]=w+g; k+=1; heapq.heappush(h,(w+g,k,v))
+        fr=sorted(ver[t,'P',(CX,q['py']+1)] for t in range(KLOK) if (t,'P',(CX,q['py']+1)) in ver); print(f'zaal {z+1} op de echte cellen: {len(al)} standen, vast {len(al-set(ver))}; kortste weg {ver[begin]} stappen vanaf het begin, vanaf een willekeurig moment {fr[0]}-{fr[-1]}'); assert al<=set(ver) and ver[begin]<=hoogst[z]
 MENSEN=[('gym_guy',CX-2,HAL['y0']+2,"Welcome to the Gym at the end of the jungle! It's bigger on the inside. We stopped asking.|Out there nothing moves until you do. Every step you take, every planet moves up one spot on its orbit.|Stand still and the universe waits for you. Take all the time you need. Then use it."),
-        ('scientist_1',CX+3,ZALEN[0]['py']+1,"Is a planet right in front of you? Face it and press A to hop on.|Then just keep walking. You go around your planet, and your planet goes around the hole.|The exit? In the middle. Management says it's perfectly safe. Management has never used it."),
-        ('psychic_m',CX+3,ZALEN[1]['py']+1,"See the rocks on the outer orbit? A planet sails right through. A person does not.|You'd float back here, unharmed and slightly embarrassed. So hop off in time.|I knew you were going to ask that."),
-        ('hex_maniac',CX+3,ZALEN[2]['py']+1,"Three of the four ways in are full of rocks. So where is the open side, and who is going there?|Sometimes the way in goes back out for a bit.|I've been standing here since spring. It is still spring, as long as I don't move.")]
+        ('scientist_1',CX+2,ZALEN[0]['py']+1,"Is a planet right in front of you? Face it and press A to hop on.|Then just keep walking. You go around your planet, and your planet goes around the hole.|The exit? In the middle. Management says it's perfectly safe. Management has never used it."),
+        ('psychic_m',CX+2,ZALEN[1]['py']+1,"See the rocks on the outer orbit? A planet sails right through. A person does not.|You'd float back here, unharmed and slightly embarrassed. So hop off in time.|I knew you were going to ask that."),
+        ('hex_maniac',CX+2,ZALEN[2]['py']+1,"Three of the four ways in are full of rocks. So where is the open side, and who is going there?|Sometimes the way in goes back out for a bit.|I've been standing here since spring. It is still spring, as long as I don't move.")]
 BEWONER=dict(z=2,i=6,gfx='expert_m',tekst="Get your own planet!|...Sorry. It's one room, it's rent-free, and the view changes every step you take. I'm not sharing it.")
 if __name__=='__main__':
-    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); controle(D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
-    json.dump(dict(K.uit,**D),open(U+'zaal.json','w')); Image.fromarray(K.beeld).resize((W*P*2,H*P*2),0).save(sys.argv[1] if len(sys.argv)>1 else UIT+'zaal.png')
+    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); controle(D); echt(K,D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
+    json.dump(dict(K.uit,**D),open(U+'zaal.json','w')); Image.fromarray(met_planeten(K)).resize((W*P*2,H*P*2),0).save(sys.argv[1] if len(sys.argv)>1 else UIT+'zaal.png')

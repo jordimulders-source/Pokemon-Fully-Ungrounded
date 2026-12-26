@@ -18,4 +18,13 @@ Onze intro heeft een lijn (strijkers, orgel verdubbelt) boven een vaste A in de 
 | 4 | een maat val, dan ons loopje; motief + antwoord | 8 maten, 10,2 s |
 
 De vaste noot is C# (leidtoon naar D) op 3-3-2, dezelfde verdeling als onze stoten (0-3-6): zo is het geen kopie van FireRed (daar elke tel).
-Oordeel Jordi: nog open.
+**Oordeel Jordi (26 dec): afgevallen.** "1 hoor ik geen verschil en de rest klinkt warrig omdat er opeens geluiden over elkaar heen gaan, het ging me meer van moeten we de eerste 2 maten herhalen of herhalen met een ander toonpatroon"; "ja dat klonk niet fijn".
+
+## Ronde 2: de eerste twee maten herhalen (wacht op Jordi)
+Loopje + motief twee keer, dan de groove: 8 maten, 10,2 s. Geen extra lagen, elk instrument houdt zijn eigen rol en octaaf.
+| Clip | Eerste keer | Tweede keer |
+|---|---|---|
+| A | zoals het is | letterlijk hetzelfde |
+| B | zoals het is | loopje en motief een terts hoger (motief op F) |
+| C | motief eindigt open op A (F G G# A) | zoals het is, eindigt op D |
+| D | zoals het is | loopje klimt in een keer twee octaven (Bb3 naar C#6), motief zoals het is |

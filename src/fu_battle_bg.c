@@ -711,6 +711,19 @@ void FuBattleBg_Update(void)
     sReady = TRUE;
 }
 
+// Buiten een gevecht (evolutie): alleen het landschap zelf, zonder alles wat naar vechters en weer kijkt
+void FuBattleBg_UpdateSceneOnly(void)
+{
+    sFrame++;
+    if (sScene == FU_BG_NONE)
+        return;
+    UpdatePalette();
+    BuildRamp();
+    sReady = FALSE;
+    BuildLines();
+    sReady = TRUE;
+}
+
 // Na het zetten van de gewone registers: lijn 0 zelf, de rest doet de interrupt
 void FuBattleBg_VBlank(void)
 {

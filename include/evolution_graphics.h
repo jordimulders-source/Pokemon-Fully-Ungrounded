@@ -1,6 +1,8 @@
 #ifndef GUARD_EVOLUTION_GRAPHICS_H
 #define GUARD_EVOLUTION_GRAPHICS_H
 
+extern s8 gEvoSparkleOffsetY;
+
 void LoadEvoSparkleSpriteAndPal(void);
 
 u8 EvolutionSparkles_SpiralUpward(u16 palNum);

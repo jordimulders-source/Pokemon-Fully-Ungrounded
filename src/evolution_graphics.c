@@ -1,5 +1,6 @@
 #include "global.h"
 #include "evolution_graphics.h"
+#include "fu_evolution_light.h"
 #include "sprite.h"
 #include "trig.h"
 #include "random.h"
@@ -37,6 +38,8 @@ static void EndOnPreEvoMon(u8 taskId);
 static void EndOnPostEvoMon(u8 taskId);
 
 #define TAG_SPARKLE 1001
+
+EWRAM_DATA s8 gEvoSparkleOffsetY = 0; // FU: hoogte van de vonken ten opzichte van de ruilscene
 
 static const u16 sEvoSparkle_Pal[] = INCGFX_U16("graphics/misc/evo_sparkle.png", ".gbapal");
 static const u32 sEvoSparkle_Gfx[] = INCGFX_U32("graphics/misc/evo_sparkle.png", ".4bpp.smol");
@@ -164,6 +167,7 @@ static void CreateSparkle_SpiralUpward(u8 trigIdx)
         gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
         gSprites[spriteId].oam.matrixNum = 31;
         gSprites[spriteId].callback = SpriteCB_Sparkle_SpiralUpward;
+        gSprites[spriteId].centerToCornerVecY += gEvoSparkleOffsetY;
     }
 }
 
@@ -195,6 +199,7 @@ static void CreateSparkle_ArcDown(u8 trigIdx)
         gSprites[spriteId].oam.matrixNum = 25;
         gSprites[spriteId].subpriority = 1;
         gSprites[spriteId].callback = SpriteCB_Sparkle_ArcDown;
+        gSprites[spriteId].centerToCornerVecY += gEvoSparkleOffsetY;
     }
 }
 
@@ -226,6 +231,7 @@ static void CreateSparkle_CircleInward(u8 trigIdx, u8 speed)
         gSprites[spriteId].oam.matrixNum = 31;
         gSprites[spriteId].subpriority = 1;
         gSprites[spriteId].callback = SpriteCB_Sparkle_CircleInward;
+        gSprites[spriteId].centerToCornerVecY += gEvoSparkleOffsetY;
     }
 }
 
@@ -275,6 +281,7 @@ static void CreateSparkle_Spray(u8 id)
         gSprites[spriteId].oam.matrixNum = 31;
         gSprites[spriteId].subpriority = 20;
         gSprites[spriteId].callback = SpriteCB_Sparkle_Spray;
+        gSprites[spriteId].centerToCornerVecY += gEvoSparkleOffsetY;
     }
 }
 
@@ -421,8 +428,8 @@ static void Task_Sparkles_SprayAndFlash_Init(u8 taskId)
 {
     SetEvoSparklesMatrices();
     gTasks[taskId].tTimer = 0;
-    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(2)], &gPlttBufferUnfaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
-    BeginNormalPaletteFade(0xFFF9041C, 0, 0, 0x10, RGB_WHITE); // was 0xFFF9001C in R/S
+    FuEvoLight_KeepDimmed();
+    BeginNormalPaletteFade(0xFFF90400 | EVO_BG_PALS, 0, 0, 0x10, RGB_WHITE); // was 0xFFF9001C in R/S
     gTasks[taskId].func = Task_Sparkles_SprayAndFlash;
     PlaySE(SE_M_PETAL_DANCE);
 }
@@ -443,7 +450,7 @@ static void Task_Sparkles_SprayAndFlash(u8 taskId)
                 CreateSparkle_Spray(i);
             break;
         case 32:
-            BeginNormalPaletteFade(0xFFFF041C, 0x10, 0x10, 0, RGB_WHITE); // was 0xFFF9001C in R/S
+            BeginNormalPaletteFade(0xFFFF0400 | EVO_BG_PALS, 0x10, 0x10, 0, RGB_WHITE);
             break;
         }
         gTasks[taskId].tTimer++;

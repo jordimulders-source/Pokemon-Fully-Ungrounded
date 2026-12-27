@@ -242,6 +242,10 @@ def leg_(s):
     _leg(s); K_=C(s.pw,s.ph); K_.a=s.kab.a.copy()
     for q in s.ob:                                              # kabels eindigen op de balken van de mast en lopen achter de poten langs
         if q[3].w==32 and q[3].h==96: K_.a[q[2]+2:q[2]+96,max(0,q[1]):q[1]+32]=0
+    top={(q[1]//P,Y):q[2] for q in s.ob if q[3].w==32 and q[3].h==96 for Y in range(q[2]//P,(q[2]+95)//P+1)}
+    for a,b in getattr(s,'lood',()):                            # wat naar beneden gaat hangt vóór de mast, van de balk tot over de voet
+        t=top.get((a//P,b//P),top.get((a//P-1,b//P)))
+        if t is not None and b>=t+18: K_.p(a,b,IJZER[4]); K_.p(a+1,b,KEI[2])
     for (a,b),q in getattr(s,'goed',{}).items(): K_.p(a,b,q)      # de goederenlijn hangt vóór de masten van de andere lijn langs
     for x,y,o in s.kabien: K_.at(o,x,y)
     al=K_.a[...,3]>0
@@ -261,6 +265,10 @@ def doorhang(p,q):
     if abs(y1-y0)>=abs(x1-x0): return [(x0,y,True) for y in range(y0,y1,1 if y1>y0 else -1)]
     if x0>x1: return doorhang(q,p)[::-1]
     n=max(1,(x1//8-x0//8)); d=round((y1-y0)/4)*4; z=1 if d>0 else -1; r=[0]*n; rest=abs(d)//4
+    if n>10 and 0<rest<n-1:                                   # loopt geleidelijk uit: eerst elk stukje, daarna om en om, dus geen knik
+        k=max(0,2*rest-(n-1)); R=list(range(k))+[k+2*j for j in range(rest-k)]
+        for i in R: r[i if z>0 else n-1-i]+=1
+        rest=0
     for stap in (1,1):                                        # 2, 4 en dan 8 px per stukje, van het hoge punt af
         for i in (range(n) if z>0 else range(n-1,-1,-1)):
             if rest>=stap: r[i]+=stap; rest-=stap
@@ -278,7 +286,8 @@ def kabel(k,pts,cab=(),bak=False):
         if abs(q[0]-p[0])>abs(q[1]-p[1]): z=16 if q[0]>p[0] else -16; p,q=((p[0]+z,p[1]) if p in M else p),((q[0]-z,q[1]) if q in M else q)      # de kabel begint aan de zijkant van de mast, precies op zijn balk
         lijn+=doorhang(p,q)
     for x,y,st in lijn:
-        for d in ((0,) if bak else (-8,8)):
+        for d in ((0,) if bak else (-13,12) if st else (-8,8)):
+            if st: k.lood=getattr(k,'lood',set())|{(x+d,y)} if not isinstance(getattr(k,'lood',None),set) else (k.lood.add((x+d,y)) or k.lood)
             a,b=(x+d,y) if st else (x,y+(d>0)*8); k.kab.p(a,b,IJZER[4]); bak and k.goed.update({(a,b):IJZER[4],(a,b+1):KEI[2],(a,b+2):IJZER[4]}); k.kab.p(a+(1 if st else 0),b+(0 if st else 1),KEI[2]); bak and k.kab.p(a,b+2,IJZER[4])
     for q,K in cab:
         x,y,st=lijn[int(q*(len(lijn)-1))]; x,y=(x,y//8*8+4) if st else (min(lijn,key=lambda t:abs(t[0]-x//8*8)+99*t[2])[:2])      # cabine op het raster: dan is elke cabine dezelfde tegels
@@ -296,7 +305,7 @@ def bakje(K):
 HUIS=[('paleis',19,88,2),('kabel',11,29,5),('cholet',48,34,5),('j2',4,24,5),('j3',40,26,5),('j3',24,20,5),('chalet',36,10,6),('chalet',50,8,6),
  ('r1',14,54,4),('b1',23,54,4),('r1',31,55,4),('r1',38,53,4),('b1',46,55,4),
  ('kabel',12,71,3),('r1',17,63,3),('b1',34,65,3),('kabel3',40,73,3),
- ('pc_missie',12,89,2),('mart',39,88,2),('kabel2',46,99,2),('b1',7,90,2),('r1',47,87,2),
+ ('pc_missie',12,89,2),('mart',39,88,2),('kabel2',46,99,2),('b1',8,90,2),('r1',47,87,2),
  ('kabel2',37,118,1),('r2',30,110,1),('r2',46,130,0),('o1',12,109,1),
  ('o1',17,128,0),('r2',33,126,0),('o1',40,128,0)]      # elke kaart eigen huistypes: rand = Calle Jaén met balkon, midden = laag met pannendak, bodem = leem en gestapeld
 ST=lambda K,s,W=48,v='luifel',n=0:(lambda:kraam9(K,s,W,v,n))      # rood = bessen, geel = geweven doeken, blauw = drankjes en (bodem) evolutiestenen
@@ -306,15 +315,15 @@ MARKT=[(ST(ROOD,'bes',64),20,30,5,(4,3)),(ST(ROOD,'bes',48,'punt',1),25,30,5,(3,
  (ST(ROOD,'bes',48,'punt'),18,95,2,(3,3)),(ST(OKER,'deken',48,'punt'),14,95,2,(3,3)),(ST(ROOD,'bes',48,'punt'),27,95,2,(3,3)),(ST(OKER,'deken',48,'punt'),31,95,2,(3,3)),
  (ST(BLW,'steen',64),30,133,0,(4,3)),(ST(BLW,'steen',48,'punt',2),25,133,0,(3,3)),(ST(BLW,'steen',48,'punt'),35,133,0,(3,3))]
 # losse spullen, elk met een reden: terras bij de markt, banken en bakken op de pleinen
-SPUL=[(parasol9,43,36,5,(3,2)),(parasol9,42,41,5,(3,2)),(zitbank,24,40,5,(2,1)),(zitbank,30,40,5,(2,1)),(zitbank,26,139,0,(2,1)),(zitbank,35,139,0,(2,1))]
-LAMP=[(18,38,5),(36,38,5)]
+SPUL=[(parasol9,43,36,5,(3,2)),(parasol9,42,41,5,(3,2)),(zitbank,24,39,5,(2,1)),(zitbank,30,39,5,(2,1)),(zitbank,26,139,0,(2,1)),(zitbank,35,139,0,(2,1))]
+LAMP=[(18,37,5),(36,37,5)]
 SLING=[]
 VLAG=[(ROOD,18,96,2,0),(ROOD,37,98,2,0),(ROOD,18,33,5,0),(ROOD,40,34,5,0),(ROOD,23,140,0,0),(ROOD,39,140,0,0),(ROOD,42,12,6,0)]
 SLING2=[]      # vlaggetjes alleen boven de markten
 LOK=[43,41]                                                        # terrasje op de lip van de rand: zichtbaar vanaf het midden
 S=dict(deel=[(0,49),(43,109),(106,154)],breed=[(0,60),(5,55),(0,60)],m=(60,155),buiten='lucht',zij=True,hf=hf,seed=5,erf=True,
  bio=['bodem','bodem','kloof','kloof','kloof','caltura','sneeuw','sneeuw'],wh=[2,3,4,2,3,3,3,3],slinger=.8,dicht=.7,padtrap=True,gras=9999,strooi=0,brug=True,vlak=[(1,'v',7,139,3,1.6)],
- bed=[([(0,147),(12,144),(25,148),(40,147),(48,143),(60,145)],3)],plein=[(28,35,12.6,7),(25,99,11,5),(31,138,9,4.8)])
+ bed=[([(0,147),(12,144),(25,148),(40,147),(48,143),(60,145)],3)],plein=[(28,34,12.6,6.3),(25,99,11,5),(31,138,9,4.8)])
 GROT=(20,109,1)
 VIA=[[(0,31,5),(11,31,5),(20,33,5),(29,33,5),(41,35,5),(44,30,5)],[(41,30,5),(42,15,6),(48,11,6),(59,9,6)],[(0,97,2),(10,95,2),(20,93,2),(31,94,2),(41,96,2),(51,99,2)],
  [(33,90,2),(33,72,3),(22,69,3),(13,74,3)],[(22,69,3),(26,56,4),(38,54,4),(47,59,4)],[(26,56,4),(12,57,4)],
@@ -611,7 +620,7 @@ def ruim(k):
     k.ob=blijf; print('  opgeruimd achter voorwerpen',n)
 def na_(k): bergrug(k); na(k); grens(k); ruim(k); effen_grond(k)
 S['na']=na_
-SCH=[('rand','markt',26,33),('rand','sneeuw',42,14),('midden','rand_in_zicht',0,0),('midden','plein',0,0),('midden','grot_in_zicht',0,0),('midden','sluiproute',47,76),('bodem','stenenmarkt',30,136)]
+SCH=[('rand','markt',26,33),('rand','sneeuw',42,14),('midden','rand_in_zicht',0,0),('midden','plein',0,0),('midden','grot_in_zicht',0,0),('midden','sluiproute',47,76),('bodem','stenenmarkt',31,143)]
 VOLK=['woman_1','man_3','girl_1','old_man','boy_1','fat_man','woman_2','gaucho','little_girl','woman_4','man_1','twin','expert_f','boy_2','girl_3','man_5','little_boy','woman_5']
 def bevolking():
     """klanten en verkopers bij elke kraam, wandelaars op de paden (in de game zijn dit losse figuren)"""
@@ -656,6 +665,6 @@ if __name__=='__main__':
             for d,t,x,y in SCH:                                 # schermbeelden vanaf een cel waar de speler kan staan
                 if t=='rand_in_zicht': x,y=LOK[0]+1,LOK[1]+4
                 if t=='grot_in_zicht': x,y=S['grot'][0]+3,max(Y for Y in range(100,112) if S['L'][Y,S['grot'][0]+3]==2 and not k.dicht[Y,S['grot'][0]+3])
-                if t=='plein': x,y=min((abs(X-24)+abs(Y-97),X,Y) for X in range(18,32) for Y in range(94,103) if not k.dicht[Y,X])[1:]
+                if t=='plein': x,y=min((abs(X-24)+abs(Y-103),X,Y) for X in range(18,32) for Y in range(94,105) if not k.dicht[Y,X])[1:]
                 if d==nm: print('  scherm',t,'speler staat vrij:',not k.dicht[y,x]); poppen(Image.fromarray(v),a,[('brendan/walking',x,y,0),('girl_2',LOK[0]-1,LOK[1],0)]+[q for q in MENS if q[1:3]!=(x,y)],c,bo).crop(((x-c)*P-112,(y-a)*P-80,(x-c)*P+128,(y-a)*P+80)).resize((720,480),0).save(f'{U}/scherm_{t}.png')
             print(nm,'tegels',q['tegels_getekend'],'metatiles',q['metatiles'],'paletten',q['paletten'],f"anders {(e>40).mean()*100:.2f}%",f"samengevoegd {q['samengevoegd']}",'PAST' if q['past'] and q['metatiles']<=1010 else 'PAST NIET',flush=True)

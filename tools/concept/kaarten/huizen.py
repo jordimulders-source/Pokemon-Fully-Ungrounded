@@ -224,18 +224,14 @@ def jaen(M=OKER,L=TURK,stand=0,verd=2):
     deur(c,40,b,L,stand); rotsvoet(c,4,68,b,4,6,(27,52)); drempel(c,40,b)
     kleurset.zet(c,'183840>482838 f080c0>f06050 c84898>d03848 c8f078>f8e8a0'); kleurset.pertegel(c,('80d058','f8f0d8>f8f8f8 f0d8b0>f8e8a0 403858>482838 e0a048>e8b070 b07048>905840 f8a8a8>f8a088')); kleurset.zet(c,'f8c8a0>f8f0d8 e89870>f0d8b0 c06858>c08050 884850>905840 98a048>482838 687838>482838 e0c878>f0d8b0',b-9); return c      # steentjes langs de muur in de kleuren van de muur
 def gestapeld(M=ROZE,L=BLW,stand=0):
-    """zelf opgebouwd huis: beneden baksteen met een dakterras, daarop een geverfde kamer met golfplaat, trap langs de zijkant"""
+    """zelf opgebouwd huis: beneden baksteen met een dakterras, daarop een geverfde kamer met golfplaat"""
     H=120; c=C(80,H); b=H-6; yt=b-30
     steenmuur(c,13,74,yt,b); vloer(c,12,yt-34,75,yt,KEI,3); schaduw(c,13,74,yt+2,3)
-    for x,w,R in ((15,5,ROOD),(21,5,OKER)): c.r(x-1,yt-24,x+w,yt-13,R[4]); c.r(x,yt-23,x+w-1,yt-14,R[1]); c.r(x+w-1,yt-23,x+w-1,yt-14,R[2]); c.r(x,yt-10,x+w,yt-9,KEI[2])
-    c.r(13,yt-25,28,yt-25,KALK[4]); c.r(13,yt-25,13,yt-8,HOUT[3])
     muur(c,30,71,yt-32,yt-9,M,9); c.shade(31,yt-8,73,yt-6,[KEI])
     y=schild(c,25,10,52,15,22,TEJA,9,True); schaduw(c,30,71,y,4)                                    # golfplaten dak met nok en zijvlakken
     if 0: x=q=0; c.shade(x+1,q+4,x+7,q+6,[TEJA]); c.r(x-1,q-1,x+5,q+4,KLEI[4]); c.r(x,q,x+4,q+3,KLEI[1]); c.r(x,q,x+3,q+1,KLEI[0])
     raam(c,38,yt-24,L,False,False,8,9); raam(c,55,yt-24,L,False,False,8,9)
     raam(c,56,b-21,L,False,False,10,11)
-    for i in range(6): y=b+1-i*6; c.r(1,y-6,12,y-3,WARM[0]); c.r(1,y-3,12,y-3,WARM[1]); c.r(1,y-2,12,y,WARM[2]); c.r(1,y,12,y,WARM[3])       # trap van boven
-    for x in (0,10): c.r(x,b-36,x+3,b+1,KLEI[4]); c.r(x+1,b-35,x+2,b-4,WARM[0 if x==0 else 1]); c.r(x+1,b-3,x+2,b,WARM[2])      # wangen met een bovenkant en een kop
     deur(c,40,b,L,stand); rotsvoet(c,15,75,b,8,6,(27,52)); drempel(c,40,b); return c
 def leem(M=WARM,L=ROOD,stand=0):
     """laag leemhuis: dik strodak van boven met een gebonden nok, ronde broodoven ernaast"""

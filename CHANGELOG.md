@@ -9750,3 +9750,12 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Na het oplossen blijft de hele route in de Kratergrot verlicht en staan in het Zwammenrijk alle bruggen van de route er.
 - Getest: elke stand van elke puzzel doorgerekend (nergens vast te lopen), 12 routes, alle 14 uitgangen en alle 27 ladders in beide richtingen nagespeeld in de emulator.
 - Beelden: `docs/concept/kaarten/dungeons/vel.png` en `dungeons.mp4` (de losse gif's zijn vervallen).
+
+### [v.0.0.2193] - La Caltura r9: elk voorwerp herkenbaar en met een reden op zijn plek
+- Jordi over r8: "het wordt allemaal beter hoor, maar het moet allemaal goed zijn, niet 80%".
+- Weg: bloempotten, stapels kratten en keien, losse kleden en banieren, onduidelijke struikjes op het zand. Het script strooit niets meer willekeurig.
+- Nieuw getekend: bessenmanden, geweven doeken, drankjes en geslepen evolutiestenen (één soort per kraam), moestuin met hek, waslijn, cactussen, bolle parasols, stalen ertsbakken aan de goederenkabel, dor hoog gras in de kleur van de grond.
+- Kramen op het plein staan naast elkaar in plaats van achter elkaar, masten en lantaarns staan vrij, het pad loopt door tot de grotmond.
+- Kabels hangen aan de balk van de mast in plaats van onder de voet vandaan te komen; het losse trapje en de onduidelijke was van de gestapelde huizen zijn weg; tussen plein en klif op de rand ligt weer een strook grond.
+- Keuring gebeurt voortaan blind: de agent weet niet wat iets moet voorstellen (`docs/lessen/KAARTEN.md`).
+- Beelden in `docs/concept/kaarten/lacaltura/r9/`. Nog niet in de ROM.

@@ -60,10 +60,10 @@ def deken(c,x,y0,y1,A):
         c.p(x,y0+j,RAND); c.p(x+15,y0+j,RAND)
     for i in range(14): c.p(x+1+i,y1,RAND if i%2 else A[1][1]); i%2 and c.p(x+1+i,y1+1,RAND)
 KA=hx('f8f8f8','f8e8a0','e8b070','c08050','482838')
-WAAR9=dict(bes=lambda c,x,i: fruitmand(c,x,56,(hx('f8a088','f06050','d03848'),hx('f8e8a0','f8c868','e8b070'),hx('c8f078','80d058','48a050'))[i%3]),
+WAAR9=dict(bes=lambda c,x,i: fruitmand(c,x,57,(hx('f8a088','f06050','d03848'),hx('f8e8a0','f8c868','e8b070'),hx('c8f078','80d058','48a050'))[i%3]),
  drank=lambda c,x,i: c.r(x,56,x+15,56,PLANK[0]) or c.r(x,57,x+15,57,RAND) or fles(c,x,56,(hx('f8a088','f06050','d03848'),hx('98e0f8','50b0e8','3880d0'),hx('f8e8a0','f8c868','e8b070'))[i%3]),
  steen=lambda c,x,i: evosteen(c,x,57,(VUUR,WATER,DONDER,BLAD2)[i%4]),
- deken=lambda c,x,i: deken(c,x,38,55,((ROOD,KA,ROOD,KA),(BLAD_,KA,BLAD_,KA))[i%2]))
+ deken=lambda c,x,i: deken(c,x,40,55,((ROOD,KA,ROOD,KA),(BLAD_,KA,BLAD_,KA))[i%2]))
 def kraam9(K=ROOD,s='bes',W=48,vorm='luifel',n=0):
     """het zeil van r8, maar met een diepe tafel waar je van boven op kijkt; elke kraam verkoopt één soort waar"""
     WAAR['leeg']=lambda *a:None; o=spullen.kraam(K,'leeg',W,vorm); c=o
@@ -74,7 +74,11 @@ def kraam9(K=ROOD,s='bes',W=48,vorm='luifel',n=0):
     for i,x in enumerate(range(8,W-15,16)): WAAR9[s](c,x,i+n)
     for x in (2,W-6): c.r(x-1,33,x+4,62,RAND); c.r(x,33,x+3,61,HOUT[1]); c.r(x,33,x,61,HOUT[0]); c.r(x+3,33,x+3,61,HOUT[2])
     m=boven[...,3]>0; m[:, :]&=True; q=c.a[:38]; z=boven[:37]; k=(np.arange(37)[:,None]<=36)&(z[...,3]>0)&~((z[...,:3]==np.array(DONK[1][:3])).all(2)|(z[...,:3]==np.array(DONK[2][:3])).all(2)); q[:37][k]=z[k]
-    kleurset.tuin(c,38) if s!='steen' else kleurset.vast(c.a); c.merk=s; return c
+    kleurset.tuin(c,38) if s!='steen' else kleurset.vast(c.a)
+    if s=='steen':                                              # elke steen die niet blauw is past met zijn kussen in één palet
+        for i,x in enumerate(range(8,W-15,16)):
+            if (i+n)%4!=1: q=C(16,24); q.a=c.a[40:64,x:x+16].copy(); kleurset.tuin(q); c.a[40:64,x:x+16]=q.a
+    c.merk=s; return c
 from PIL import Image as _I
 _R=__file__.split('tools/')[0]+'graphics/object_events/pics/berry_trees/'
 PALN=dict(occa='npc_3',tamato='npc_3')      # groene plant met rode of gele bessen

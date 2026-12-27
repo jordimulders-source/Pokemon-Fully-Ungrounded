@@ -17,6 +17,7 @@ Vraag van Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van po
 ## Oordeel van Jordi over de schetsen (27 dec)
 - "qua lucht zie ik amper wat je bedoelt, behalve de bewolking, die is wel tof, evolutie in het landschap vet, surfen loijkt nergens op omdat je in een pokemon zit"
 - **4a wolkenschaduw:** goed. **4b lichtbundels en 4c hitte:** werken zo niet, te subtiel; alleen nog tonen als het veel duidelijker zichtbaar is.
+- **Hitte (Jordi, 27 dec):** "ja maar hitte moet ook bijv niet vervelend worden". Uitwerking Claude: geen beeld dat de hele tijd golft; hooguit kort of af en toe, anders weglaten.
 - **8 evolutie in het landschap:** goed als idee, nog niet in de ROM.
 - **7 surfen op je eigen Pokémon:** geschrapt.
 - Nog geen oordeel: 3 (schets), 5, 6a-6c, 9 (A, B, C).

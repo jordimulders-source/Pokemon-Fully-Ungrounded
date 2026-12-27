@@ -5,6 +5,7 @@ t = trainers (soort, naam, team, begin, verloren, daarna), n = mensen (uiterlijk
 R={}
 def r(k,scherm,mus,typ,**q): R[k]=dict(scherm=scherm,mus=mus,typ=typ,**q)
 S_='WEATHER_SUNNY'
+W_='WEATHER_SUNNY_CLOUDS'   # drijvende wolkenschaduw: alleen in open gebieden (goedgekeurd door Jordi, 27 dec)
 r('woestijnroute','WOESTIJNROUTE','MUS_DESERT','ROUTE',v=dict(oost='rode_lagune.west',west='woestijndorp.oost',grot='lagunegrot.noord'),
  i='SUPER_POTION GREAT_BALL SOFT_SAND',
  t=[('hik','Fausto','SANDILE 21,GEODUDE 21',"I have been walking in circles since noon! You are a new face! Fight me!","At least that broke the routine.","If you see a rock that looks like a mushroom, you have been there before."),
@@ -47,12 +48,12 @@ r('kloven','KLOVEN','MUS_ROUTE113','ROUTE',v=dict(noord='cactuswoestijn.zuid',we
  t=[('hik','Leandro','GRAVELER 39,NACLSTACK 40,GLIGAR 39',"Every layer in this wall is a million years! I can wait! Can you?","I could not wait after all.","The purple layer is my favourite. A bad million years, but a lovely colour."),
     ('las','Marisol','PECKLITH 40,VIBRAVA 39',"I am drawing the canyon and you are standing in it!","I will just draw you in, then.","I ran out of orange on the second day.")],
  n=[('expert_m',"Shout something. Go on. It comes back in a better voice."),('worker_m',"East of here is where the old trains end up. Watch your trousers.")])
-r('wijnvallei','WIJNVALLEI','MUS_ROUTE104','ROUTE',v=dict(oost='kloven.west',west='meren.oost'),
+r('wijnvallei','WIJNVALLEI','MUS_ROUTE104','ROUTE',weer=W_,v=dict(oost='kloven.west',west='meren.oost'),
  i='UNREMARKABLE_TEACUP LEPPA_BERRY LEAF_STONE',
  t=[('gau','Octavio','MILTANK 41,ARCANINE 42',"I own all of this, as far as you can see! Kindly look a little further!","I own that defeat as well, I suppose.","The left field is mine. The right field is my brother's. We do not discuss the middle.")],
  n=[('woman_4',"We harvest in autumn, we taste in winter, and in spring we remember where we left our shoes."),('girl_2',"I step on grapes for a living. My feet have been purple since March."),('poke:MILTANK',"MILTANK: Miiil.")],
  h=[('old_man',"This bottle is older than you are. Put it down."),('beauty',"I came for a weekend. That was six years ago."),('man_2',"My brother says the middle field is his. Did he say anything about the middle field?"),('expert_f',"A good grape has had a hard life. The same goes for my husband.")])
-r('meren','MEREN','MUS_FORTREE','ROUTE',v=dict(oost='wijnvallei.west',west='gletsjer.oost',noord='sneeuwtoppen.zuid'),
+r('meren','MEREN','MUS_FORTREE','ROUTE',weer=W_,v=dict(oost='wijnvallei.west',west='gletsjer.oost',noord='sneeuwtoppen.zuid'),
  i='HYPER_POTION MYSTIC_WATER WATER_STONE MAX_ETHER',
  t=[('fis','Evaristo','FLOATZEL 42,WHISCASH 42,GYARADOS 43',"Shh! You are scaring the fish! ...There are no fish. Fight me instead!","The fish were rooting for you.","I had one this big. I say that about every one."),
     ('cof','Noelia','SAWSBUCK_AUTUMN 43,SWANNA 43',"I run around the big lake every morning. You are standing on the finish line!","A new personal worst.","Seven kilometres. Six if you count the shortcut, and I do.")],
@@ -64,7 +65,7 @@ r('gletsjer','GLETSJER','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(oost='
  n=[('scientist_1',"The ice moves. I put a flag on it, and now somebody downstream has a flag."),('expert_m',"The road ahead broke off last week. There is a cave through the ice. It creaks, but it does that to everyone.")])
 r('gletsjergrot','GLETSJERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(west='gletsjer.grot',oost='kustpad.west'),i='HYPER_POTION DUSK_STONE ICE_HEAL NEVER_MELT_ICE MAX_REVIVE ICY_ROCK',
  n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick.|The stream comes down from the top floor. So does the ice."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away, all the way down. My sandwich too, last time.")])
-r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
+r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',weer=W_,v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
  i='KINGS_ROCK PEARL REVIVE',
  t=[('sai','Baltasar','KINGLER 45,TENTACRUEL 45',"I have been at sea for a year! I forgot how to talk to people, so let us fight!","That was nice. Same time next year?","The harbour is just east. You will smell it before you see it."),
     ('bea','Rocio','DHELMISE 46,PELIPPER 45',"Sand in my shoes, salt in my hair, and now you!","And a loss on top of that.","I am going to lie down until the tide has an opinion.")],
@@ -120,7 +121,7 @@ r('glitchcity','GLITCH CITY','MUS_CAVE_OF_ORIGIN','ROUTE',v=dict(west='strandsta
  t=[('pom','Zero','PORYGON2 56,ELECTRODE 55',"I have been standing here since version one! Finally, somebody moves!","That was not in the script.","I would walk with you, but my legs are only for show.")],
  n=[('little_girl',"This is my house. That is also my house. I live in the other one."),('old_man',"Nice weather. Nice weather. Nice wea"),('old_man',"Do not mind him. He is me from Tuesday.")],
  h=[('mom',"Oh! You are home early. ...You are not mine, are you?"),('woman_4',"There were stairs in this room. We are getting used to it."),('mom',"Oh! You are home early. ...Did I already say that?"),('scientist_1',"I came to find out what is wrong here.|I found it. I put it back.")])
-r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
+r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',weer=W_,v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
  i='GREAT_BALL SUPER_POTION PARALYZE_HEAL',
  t=[('hik','Ezequiel','MAGNEMITE 17,NACLI 18',"I am following the rails to see where they go! You go first!","You go first again.","They go to the scrapyard. Everybody told me that. I wanted to be surprised.")],
  n=[('worker_m',"I check these rails every week. No train in years, but nobody told me to stop."),('poke:GROWLITHE',"GROWLITHE: Raff!")])
@@ -132,12 +133,12 @@ r('schroothoop','SCHROOTHOOP','MUS_DESERT','ROUTE',v=dict(noord='spoorroute.zuid
  h=[('old_woman',"I live in the driver's cab. The children wanted to know if it still works. It does not. I checked it with them, for safety."),('man_1',"First class! The seats are gone, the windows are gone, but the sign is still up.")])
 r('spooktunnel','SPOOKTUNNEL','MUS_MT_PYRE','UNDERGROUND',v=dict(west='schroothoop.spoor',oost='waterval.spoor'),i='SPELL_TAG DUSK_STONE MAX_POTION REAPER_CLOTH FULL_HEAL',
  n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps, on every floor. So whatever you walked in over may not be there when you look back.")])
-r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
+r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',weer=W_,v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
  i='SUPER_POTION OVAL_STONE REVIVE',
  t=[('pic','Graciela','DUBWOOL 30,CUYCHU 30',"I knitted this scarf from my own POKéMON! Come closer and feel it! Then fight!","The scarf held up better than I did.","It takes two WOOLOO to make a coat. They are both fine. Only cold."),
     ('cam','Anselm','MUDSDALE 31,HOUNDOUR 30',"The lake is right over there! I have been saying that since yesterday!","Lost in both senses.","Keep the hill on your left. Or was it right? Keep the hill.")],
  n=[('hiker',"The stone towers are very old. People were smaller then, look at the doors. Or they liked crawling."),('poke:WOOLOO',"WOOLOO: Baaa.")])
-r('hoogmeer','HOOG MEER','MUS_FU_ALTIPLANO','ROUTE',v=dict(zuid='meerroute.noord',oost='ruinestad.west'),
+r('hoogmeer','HOOG MEER','MUS_FU_ALTIPLANO','ROUTE',weer=W_,v=dict(zuid='meerroute.noord',oost='ruinestad.west'),
  i='HYPER_POTION MYSTIC_WATER PRISM_SCALE PEARL',
  t=[('fis','Teodoro','QUAGSIRE 32,GOLDUCK 33',"My boat is made of reeds! My rod is made of reeds! My POKéMON are not!","Made of reeds after all.","If you sit still on the island you can feel it move. If you stand up, everybody can."),
     ('las','Amparo','XATU 33,SWANNA 32',"I live on an island I built myself! No visitors before noon!","All right, all right. Come in.","Every spring we put new reeds on top. My house is mostly older floors.")],
@@ -161,11 +162,11 @@ r('ruinestad','RUÏNESTAD','MUS_FORTREE','TOWN',v=dict(west='hoogmeer.oost',oost
   ('gentleman',"I sell genuine antiques. This one was made this morning, genuinely."),('picnicker',"I came to see the ruins, but people keep living in them."),('camper',"North of the League road there are ruins without people. One of the temples there looked at me.")],
  d={(22,9):"The door is one single slab of stone. A note says: GYM closed for now. Lifting is at your own risk."},pcd=(7,40),martd=(37,40),
  pc=('old_man',"I come here for the chairs. In my own house everything is stone."),mart=('girl_2',"I asked for something light. They have a feather. It is very good."))
-r('inkapad','INKAPAD','MUS_ROUTE120','ROUTE',v=dict(west='ruinestad.oost'),
+r('inkapad','INKAPAD','MUS_ROUTE120','ROUTE',weer=W_,v=dict(west='ruinestad.oost'),
  i='ULTRA_BALL HYPER_POTION',
  t=[('rui','Prudencio','GOLETT 36,BRONZOR 36,CLAYDOL 37',"Every stone here has a story! This one is about you losing!","I misread it.","The houses are empty. Somebody still sweeps them.")],
  n=[('old_woman',"Left foot, right foot. That is the whole secret, dear."),('poke:NATU',"NATU: ...")])
-r('inkapad2','INKAPAD','MUS_ROUTE120','ROUTE',v=dict(noord='verlaten_ruines.zuid'),
+r('inkapad2','INKAPAD','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='verlaten_ruines.zuid'),
  i='RARE_BONE',
  t=[('dra','Leocadio','PITALING 36,SHELGON 37',"This road was made for messengers! They ran for days! I got tired at the first stairs!","Now I am tired and beaten.","They carried news in knots. I tried it. I sent my mother a very rude rope.")],
  n=[('hiker',"The path to the east goes to the ruins nobody lives in. The big temple there has a very inviting doorway.|I did not go in. It smelled of breath.")])
@@ -222,7 +223,7 @@ r('smeltkroes','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(noord='onweersmoeras.oo
   ('man_3',"The hut was here first. The town came later. They were very polite."),('beauty',"I moved in for a year. Then the bread happened."),('scientist_1',"The flat mountain west of here has POKéMON nobody has ever described. The people who go up come down and start talking about the view.")],
  i='LEAF_STONE LEFTOVERS',d=dict(g_blad="Roots have grown over the door. A note says: GYM closed for now. The plants made the decision."),
  pc=('woman_4',"The nurse speaks every language in town. She says the same thing in all of them: sit down."),mart=('man_2',"I came for one BALL. They only count in local units. I now have a sack."))
-r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
+r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
  i='EARTH_PLATE RARE_CANDY MAX_REVIVE ULTRA_BALL FULL_RESTORE',
  t=[('cof','Emperatriz','VICTREEBEL 65,GLISCOR 65,LANYMPH 65',"Everything up here has been alone for a very long time. Me since Thursday.","Company at last.","I saw something small and pink above the falls. It looked at me as if I was the rare one.")],
  n=[('old_man',"The top is flat. I climbed for two days to stand on something flat. We have flat at home."),('poke:BELLSPROUT',"BELLSPROUT: Bell, bell.")])

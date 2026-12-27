@@ -4,9 +4,9 @@ GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagun
 #        kaartnaam, id, naam op het scherm, muziek, soort, weer
 KAART=dict(
  startstad=('StartTown','START_TOWN','MAPSEC_START_TOWN','MUS_LITTLEROOT','TOWN','WEATHER_SUNNY'),
- hoogvlakte=('Hoogvlakte','HOOGVLAKTE','MAPSEC_HOOGVLAKTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY'),
- zoutvlakte=('Zoutvlakte','ZOUTVLAKTE','MAPSEC_ZOUTVLAKTE','MUS_FALLARBOR','TOWN','WEATHER_SUNNY'),
- bergroute=('Bergroute','BERGROUTE','MAPSEC_BERGROUTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY'),
+ hoogvlakte=('Hoogvlakte','HOOGVLAKTE','MAPSEC_HOOGVLAKTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY_CLOUDS'),
+ zoutvlakte=('Zoutvlakte','ZOUTVLAKTE','MAPSEC_ZOUTVLAKTE','MUS_FALLARBOR','TOWN','WEATHER_SUNNY_CLOUDS'),
+ bergroute=('Bergroute','BERGROUTE','MAPSEC_BERGROUTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY_CLOUDS'),
  sneeuwbergen=('Sneeuwbergen','SNEEUWBERGEN','MAPSEC_SNEEUWBERGEN','MUS_VERDANTURF','TOWN','WEATHER_SUNNY'),
  rode_lagune=('RodeLagune','RODE_LAGUNE','MAPSEC_RODE_LAGUNE','MUS_ROUTE113','ROUTE','WEATHER_SUNNY'),
  laguneroute=('Laguneroute','LAGUNEROUTE','MAPSEC_LAGUNEROUTE','MUS_ROUTE113','ROUTE','WEATHER_SUNNY'),

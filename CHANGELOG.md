@@ -9775,3 +9775,9 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Kabels hangen aan de balk van de mast in plaats van onder de voet vandaan te komen; het losse trapje en de onduidelijke was van de gestapelde huizen zijn weg; tussen plein en klif op de rand ligt weer een strook grond.
 - Keuring gebeurt voortaan blind: de agent weet niet wat iets moet voorstellen (`docs/lessen/KAARTEN.md`).
 - Beelden in `docs/concept/kaarten/lacaltura/r9/`. Nog niet in de ROM.
+
+### [v.0.0.2196] - Wolkenschaduw en evolutie in het landschap
+- Jordi: "Bouw allebei in".
+- **Wolkenschaduw:** in twaalf open gebieden drijft af en toe de schaduw van een wolk over de grond, met pauzes ertussen en niet 's nachts. Personages blijven er helder bovenop staan.
+- **Evolutie:** speelt nu op de plek waar je bent, met dezelfde achtergrond als in een gevecht (dag, avond en nacht). Het landschap wordt donker en achter de Pokémon draait licht in de kleur van zijn type. De blauwe draaikolk van Emerald is weg, behalve bij evolutie door ruilen.
+- In de emulator getest: evolutie na een gevecht, stoppen met B, een move vervangen, Helado Heights, Salterra, jungle 's nachts, een grot en de weerwissel naar sneeuw. Filmpjes: `docs/concept/interface/visueel_r1/rom/`.

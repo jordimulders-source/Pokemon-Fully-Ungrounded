@@ -7,6 +7,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "fu_battle_bg.h"
 #include "battle_anim_fu_glitch_city.h"
 #include "battle_bg.h"
 #include "bg.h"
@@ -376,6 +377,7 @@ void AnimTask_FuGCCity(u8 taskId)
         DestroyAnimVisualTask(taskId);
         return;
     }
+    FuBattleBg_Stop();
     DecompressDataWithHeaderVram(sFuGCCityTiles, (void *)BG_CHAR_ADDR(2));
     LoadPalette(sFuGCCityPals, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     sFuGCMapBuffer = malloc_and_decompress(sFuGCCityMap, NULL);

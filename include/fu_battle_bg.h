@@ -20,6 +20,6 @@ void FuBattleBg_Stop(void);
 void FuBattleBg_Reset(void);
 void FuBattleBg_Update(void);
 void FuBattleBg_VBlank(void);
-bool32 FuBattleBg_VCount(void);
+void FuBattleBg_End(void);
 
 #endif // GUARD_FU_BATTLE_BG_H

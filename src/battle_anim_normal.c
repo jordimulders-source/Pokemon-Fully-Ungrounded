@@ -602,7 +602,7 @@ void AnimTask_BlendColorCycleExclude(u8 taskId)
     }
 
     if (cmd->unk0 == 1)
-        selectedPalettes |= FuBattleBg_IsActive() ? 0x1E : 0xE;
+        selectedPalettes |= FuBattleBg_IsActive() ? 0x809E : 0xE;
 
     gTasks[taskId].tPalSelectorHi = selectedPalettes >> 16;
     gTasks[taskId].tPalSelectorLo = selectedPalettes & 0xFF;

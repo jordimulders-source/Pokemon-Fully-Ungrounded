@@ -25,26 +25,33 @@
 #include "constants/trainers.h"
 
 // Fully Ungrounded: levende gevechtsachtergronden. Een scene vervangt alleen het beeld; gBattleEnvironment (Nature Power, Camouflage)
-// blijft gewoon wat het was. Beweging: kleurkringen, banden lucht die schuiven (VCount-interrupt, dus de scanline-effecten van moves
-// blijven vrij), dag/avond/nacht, kleur die meegaat met het weer, en vlokken als sprites.
+// blijft gewoon wat het was. Wat er leeft: per beeldlijn een eigen kleur (echte verlopen), een eigen scroll (wolken, rimpels) en een eigen
+// doorzichtigheid (HBlank-interrupt in IWRAM; de scanline-DMA blijft van de moves), kleurkringen, dag/avond/nacht, weer, deeltjes,
+// lichtbundels en de spiegeling van de tegenstander in de vloer.
 // Beeld en tabellen: tools/grounded/gevechtsachtergronden.py. Uitleg: docs/concept/GEVECHTSACHTERGRONDEN.md.
 
-#define MAX_BANDS  4
+#define LINES      112             // hoogte van het gevechtsvlak; daaronder begint het menu
+#define MAX_BANDS  6
 #define MAX_CYCLE  8
-#define PAL_START  BG_PLTT_ID(2)
-#define PAL_COUNT  48
+#define MAX_STOPS  15
+#define TILE_PALS  4               // paletten 2, 3, 4 en 7 (7 is in een gewoon gevecht vrij)
+#define PAL_COUNT  (TILE_PALS * 16 + 16) // de laatste 16 zijn de ankers van het kleurverloop: palet 15, geen enkele tegel gebruikt ze
+#define RAMP_SLOT  1               // kleur 1 van elk tegelpalet wordt per beeldlijn overschreven
 #define WEATHER_MIX_MAX 7
-#define FLAG_FLAKES     (1 << 0)
-#define FLAG_LAST_MON   (1 << 1) // geen dag en nacht; de tweede kleurstelling komt bij de laatste Pokemon van een trainer
+#define FLAG_LAST_MON   (1 << 0)   // geen dag en nacht; de tweede kleurstelling komt bij de laatste Pokemon van een trainer
+#define FLAG_BEAMS      (1 << 1)
 #define FLAKE_COUNT 12
+#define BEAM_COUNT  4
 #define TAG_FLAKE   0xF0B6
+#define TAG_BEAM    0xF0B7
+#define OWN_BLDCNT  BLDCNT_TGT2_BG3 // alleen doorzichtige sprites mengen, met de achtergrond
 
-struct FuBgBand { u8 line; u8 speed; }; // speed: zestiende pixels per beeldje
+struct FuBgBand { u8 line; s8 speed; u8 wave; }; // speed: zestiende pixels per beeldje; wave: uitslag van de rimpeling in halve pixels; boven de 2 een lange, trage golf
 struct FuBgCycle
 {
     u8 count;
     u8 speed;                      // beeldjes per stap
-    u8 slot[MAX_CYCLE];            // plek in de drie paletten; 0 = komt in dit palet niet voor
+    u8 slot[MAX_CYCLE];            // plek in de paletten; 0 = komt in dit palet niet voor
     u16 color[3][MAX_CYCLE];
 };
 struct FuBgScene
@@ -55,9 +62,17 @@ struct FuBgScene
     const struct FuBgCycle *cycles;
     u8 bandCount;
     struct FuBgBand bands[MAX_BANDS];
+    u8 stopCount;
+    u8 stops[MAX_STOPS];           // beeldlijn van elk anker
     u8 flags;
+    u8 mirrorAxis, mirrorFrom, mirrorTo, mirrorAlpha; // spiegeling van de tegenstander; alpha 0 = geen
+    s8 flakeX, flakeY;             // snelheid van de deeltjes, zestiende pixels
+    u8 flakeKind, flakeCount;
+    u16 flakeColor[3];
+    u16 beamColor[3];
     u16 shadow[3];                 // schaduw onder zwevende tegenstanders
 };
+struct FuBgLine { u32 scroll; u16 color; u16 alpha; };
 
 #include "data/fu_battle_bg.h"
 
@@ -81,8 +96,25 @@ static EWRAM_DATA u16 sWeatherColor = 0;
 static EWRAM_DATA u32 sFrame = 0;
 static EWRAM_DATA u16 sPal[PAL_COUNT] = {0};
 static EWRAM_DATA u8 sFlakes[FLAKE_COUNT] = {0};
-static EWRAM_DATA u16 sBandScroll[MAX_BANDS] = {0}; // door de VBlank klaargezet, gelezen in de interrupt
-static EWRAM_DATA u8 sBandNext = 0;
+static EWRAM_DATA u8 sBeams[BEAM_COUNT] = {0};
+static EWRAM_DATA u8 sMirrors[2] = {0};
+static EWRAM_DATA u8 sGlow = 0;        // 0..16: hoe ver bundels en spiegeling zijn ingekomen
+static EWRAM_DATA struct FuBgLine sLines[2][LINES] = {0};
+static EWRAM_DATA u16 sRamp[LINES] = {0};
+static EWRAM_DATA u16 sRampFrom[16] = {0}; // ankers waaruit sRamp is berekend
+static EWRAM_DATA u8 sBack = 0;        // tabel waarin wordt geschreven; de andere staat in beeld
+static EWRAM_DATA bool8 sReady = FALSE;
+static EWRAM_DATA bool8 sBlendOn = FALSE;
+// gelezen in de interrupt
+static IWRAM_DATA const struct FuBgLine *sShown;
+static IWRAM_DATA bool32 sShowScroll, sShowAlpha;
+static IWRAM_DATA IntrFunc sOldHBlank;
+
+static inline u32 PalIndex(u32 i)      // plek in de tabel -> plek in het kleurgeheugen
+{
+    static const u8 sBank[] = { 2, 3, 4, 7, 15 };
+    return BG_PLTT_ID(sBank[i / 16]) + i % 16;
+}
 
 static u32 ChooseScene(void)
 {
@@ -123,6 +155,8 @@ static u32 ToneByClock(void)
         return 0;
     }
 }
+
+static bool32 LoadTonePalette(u16 tag, const u16 *colors);
 
 static u16 MixColor(u16 a, u16 b, u32 mix)
 {
@@ -242,9 +276,21 @@ static const u8 ALIGNED(4) sFlakeGfx[TILE_SIZE_4BPP * 2] =
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x01, 0x00,
     0x00, 0x10, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-static const struct SpriteSheet sFlakeSheet = { sFlakeGfx, sizeof(sFlakeGfx), TAG_FLAKE };
-static const u16 sFlakePal[16] = { RGB_BLACK, RGB(31, 31, 31) };
-static const struct SpritePalette sFlakePalette = { sFlakePal, TAG_FLAKE };
+static const u8 ALIGNED(4) sLeafGfx[TILE_SIZE_4BPP * 2] = // blaadjes: plat en op zijn kant
+{
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x01, 0x00, 0x10, 0x11, 0x01, 0x00, 0x11, 0x22, 0x00,
+    0x10, 0x21, 0x02, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x11, 0x00,
+    0x00, 0x22, 0x22, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+static const u8 ALIGNED(4) sDustGfx[TILE_SIZE_4BPP * 2] = // sterrenstof en zoutkorrels
+{
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x12, 0x02, 0x00,
+    0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+static const u8 *const sFlakeKinds[] = { sFlakeGfx, sLeafGfx, sDustGfx };
 static const struct OamData sFlakeOam = { .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 2 };
 static const union AnimCmd sFlakeAnimBig[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
 static const union AnimCmd sFlakeAnimSmall[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
@@ -252,16 +298,21 @@ static const union AnimCmd *const sFlakeAnims[] = { sFlakeAnimBig, sFlakeAnimSma
 
 static void SpriteCB_Flake(struct Sprite *sprite)
 {
-    sprite->data[0] += sprite->data[1];
-    sprite->data[2] = (sprite->data[2] + 1) & 0xFF;
-    sprite->data[3] += 3;
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+
+    sprite->data[0] += scene->flakeY + (scene->flakeY > 0 ? sprite->data[1] : -sprite->data[1]);
+    sprite->data[2]++;
+    sprite->data[3] += scene->flakeX;
+    if (sprite->data[0] < 0)
+        sprite->data[0] += 120 << 4;
+    else if (sprite->data[0] >= 120 << 4)
+        sprite->data[0] -= 120 << 4;
+    sprite->x = ((sprite->data[3] >> 4) & 0xFF) - 8;
     sprite->y = (sprite->data[0] >> 4) - 4;
-    sprite->x2 = Sin(sprite->data[2], 6) - (sprite->data[3] >> 4) % 256;
-    if (sprite->x + sprite->x2 < -8)
-        sprite->x2 += 256;
-    if (sprite->y > 112) // onder het gevecht begint het menu
-        sprite->data[0] = 0;
-    sprite->invisible = (sprite->y > 108);
+    sprite->x2 = Sin(sprite->data[2] & 0xFF, 6);
+    if (scene->flakeKind != 0 && (sprite->data[2] & 31) == 0)
+        StartSpriteAnim(sprite, sprite->data[2] >> 5 & 1);
+    sprite->invisible = (sprite->y > LINES - 4); // onder het gevecht begint het menu
 }
 
 static const struct SpriteTemplate sFlakeTemplate =
@@ -293,11 +344,23 @@ static bool32 FlakesPresent(void)
     return sFlakes[0] < MAX_SPRITES && gSprites[sFlakes[0]].inUse && gSprites[sFlakes[0]].callback == SpriteCB_Flake;
 }
 
+static bool32 LoadTonePalette(u16 tag, const u16 *colors)
+{
+    u16 pal[16] = { 0 };
+    u32 slot, color = ToneColor(&colors[0], &colors[1], &colors[2]);
+
+    pal[1] = color;
+    pal[2] = MixColor(color, RGB_BLACK, 5);
+    slot = LoadSpritePalette(&(const struct SpritePalette){ pal, tag });
+    return slot != 0xFF;
+}
+
 // Alleen aan het actiemenu en tussen aanvallen: tijdens een move-animatie zijn sprites en paletten voor de aanval.
 static void UpdateFlakes(void)
 {
     u32 i;
-    bool32 want = (sFuBgScenes[sScene].flags & FLAG_FLAKES) && !gAnimScriptActive && !gPaletteFade.active
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+    bool32 want = scene->flakeCount != 0 && !gAnimScriptActive && !gPaletteFade.active
                && gIntroSlideFlags == 0 && (gBattleMainFunc == BattleTurnPassed || gHealthboxSpriteIds[0] < MAX_SPRITES);
 
     if (!want)
@@ -308,25 +371,240 @@ static void UpdateFlakes(void)
     }
     if (FlakesPresent() || gBattlersCount == 0)
         return;
-    if (LoadSpriteSheet(&sFlakeSheet) == 0)
+    if (LoadSpriteSheet(&(const struct SpriteSheet){ sFlakeKinds[scene->flakeKind], TILE_SIZE_4BPP * 2, TAG_FLAKE }) == 0)
         return;
-    if (LoadSpritePalette(&sFlakePalette) == 0xFF)
+    if (!LoadTonePalette(TAG_FLAKE, scene->flakeColor))
     {
         FreeSpriteTilesByTag(TAG_FLAKE);
         return;
     }
-    for (i = 0; i < FLAKE_COUNT; i++)
+    for (i = 0; i < scene->flakeCount; i++)
     {
-        u32 id = CreateSprite(&sFlakeTemplate, (i * 97) % 240, 0, 200);
+        u32 id = CreateSprite(&sFlakeTemplate, 0, 0, 200);
         sFlakes[i] = id;
         if (id >= MAX_SPRITES)
             continue;
         gSprites[id].data[0] = ((i * 53) % 112) << 4;
-        gSprites[id].data[1] = 5 + i % 4 * 2;
+        gSprites[id].data[1] = i % 4 * 2;
         gSprites[id].data[2] = i * 37;
         gSprites[id].data[3] = (i * 61) << 4;
         StartSpriteAnim(&gSprites[id], i & 1);
     }
+}
+
+// ---------------------------------------------------------------- lichtbundels en spiegeling (doorzichtige sprites)
+
+static const u32 sBeamGfx[] = INCGFX_U32("graphics/battle_environment/fu/bundel.png", ".4bpp.smol");
+static const struct OamData sBeamOam = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 3, .objMode = ST_OAM_OBJ_BLEND };
+static const struct SpriteTemplate sBeamTemplate = { .tileTag = TAG_BEAM, .paletteTag = TAG_BEAM, .oam = &sBeamOam };
+
+static void SpriteCB_Beam(struct Sprite *sprite)
+{
+    sprite->x2 = Sin((sFrame / 4 + sprite->data[0] * 90) & 0xFF, 5);
+}
+
+static void SpriteCB_Mirror(struct Sprite *sprite)
+{
+    u32 battler = sprite->data[0];
+    const struct Sprite *mon = &gSprites[gBattlerSpriteIds[battler]];
+
+    sprite->invisible = TRUE;
+    if (battler >= gBattlersCount || !IsBattlerSpritePresent(battler) || !mon->inUse || mon->invisible || mon->callback != SpriteCallbackDummy
+     || gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)
+        return;
+    sprite->oam.tileNum = mon->oam.tileNum;
+    sprite->oam.paletteNum = mon->oam.paletteNum;
+    sprite->x = mon->x + mon->x2;
+    sprite->y = 2 * (GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 32 + sFuBgScenes[sScene].mirrorAxis) - mon->y - mon->y2;
+    sprite->invisible = FALSE;
+}
+
+static bool32 Ours(u32 id, SpriteCallback callback)
+{
+    return id < MAX_SPRITES && gSprites[id].inUse && gSprites[id].callback == callback;
+}
+
+static void RemoveGlow(void)
+{
+    u32 i;
+
+    for (i = 0; i < BEAM_COUNT; i++)
+    {
+        if (Ours(sBeams[i], SpriteCB_Beam))
+            DestroySprite(&gSprites[sBeams[i]]);
+        sBeams[i] = MAX_SPRITES;
+    }
+    for (i = 0; i < ARRAY_COUNT(sMirrors); i++)
+    {
+        if (Ours(sMirrors[i], SpriteCB_Mirror))
+            DestroySprite(&gSprites[sMirrors[i]]);
+        sMirrors[i] = MAX_SPRITES;
+    }
+    if (GetSpriteTileStartByTag(TAG_BEAM) != 0xFFFF)
+        FreeSpriteTilesByTag(TAG_BEAM);
+    FreeSpritePaletteByTag(TAG_BEAM);
+    if (sBlendOn && GetGpuReg(REG_OFFSET_BLDCNT) == OWN_BLDCNT)
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    }
+    sBlendOn = FALSE;
+    sGlow = 0;
+}
+
+// Mengen mag alleen als niemand anders het doet: moves, de balletjesbalk en Pokeballen gebruiken dezelfde registers
+static void UpdateGlow(void)
+{
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+    u32 i, bldcnt = GetGpuReg(REG_OFFSET_BLDCNT);
+    bool32 want = sScene != FU_BG_NONE && ((scene->flags & FLAG_BEAMS) || scene->mirrorAlpha != 0) && !gAnimScriptActive && !gPaletteFade.active
+               && gIntroSlideFlags == 0 && gBattlersCount != 0 && bldcnt == (sBlendOn ? OWN_BLDCNT : 0);
+
+    if (!want)
+    {
+        if (sBlendOn)
+            RemoveGlow();
+        return;
+    }
+    if (sBlendOn)
+    {
+        if (sFrame % 2 == 0 && sGlow < 16)
+            sGlow++;
+        return;
+    }
+    if ((scene->flags & FLAG_BEAMS) && LoadCompressedSpriteSheet(&(const struct CompressedSpriteSheet){ sBeamGfx, 0x800, TAG_BEAM }) != 0xFFFF
+     && GetSpriteTileStartByTag(TAG_BEAM) != 0xFFFF && LoadTonePalette(TAG_BEAM, scene->beamColor))
+    {
+        for (i = 0; i < BEAM_COUNT; i++) // twee bundels van twee stukken; het tweede stuk sluit 32 pixels naar rechts aan
+        {
+            u32 id = CreateSprite(&sBeamTemplate, (i < 2 ? 44 : 118) + (i & 1) * 32, 32 + (i & 1) * 64, 220);
+            sBeams[i] = id;
+            if (id >= MAX_SPRITES)
+                continue;
+            gSprites[id].data[0] = i / 2;
+            gSprites[id].callback = SpriteCB_Beam;
+        }
+    }
+    for (i = 0; i < ARRAY_COUNT(sMirrors) && scene->mirrorAlpha != 0; i++)
+    {
+        u32 battler = i * 2 + 1, id;
+
+        if (battler >= gBattlersCount)
+            break;
+        id = CreateInvisibleSprite(SpriteCB_Mirror);
+        sMirrors[i] = id;
+        if (id >= MAX_SPRITES)
+            continue;
+        gSprites[id].data[0] = battler;
+        gSprites[id].oam.shape = SPRITE_SHAPE(64x64);
+        gSprites[id].oam.size = SPRITE_SIZE(64x64);
+        gSprites[id].oam.priority = 3;
+        gSprites[id].oam.objMode = ST_OAM_OBJ_BLEND;
+        gSprites[id].oam.matrixNum = ST_OAM_VFLIP;
+        gSprites[id].centerToCornerVecX = gSprites[id].centerToCornerVecY = -32;
+        gSprites[id].subpriority = 210;
+    }
+    SetGpuReg(REG_OFFSET_BLDCNT, OWN_BLDCNT);
+    sBlendOn = TRUE;
+}
+
+// ---------------------------------------------------------------- per beeldlijn
+
+// Ankers -> een kleur per lijn. Rekent met de vervaagde kleuren: elke fade van een move of overgang werkt zo vanzelf ook op het verloop.
+static void BuildRamp(void)
+{
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+    const u16 *anchor = &gPlttBufferFaded[BG_PLTT_ID(15)];
+    u32 i, y;
+
+    for (i = 1; i <= scene->stopCount; i++)
+    {
+        if (anchor[i] != sRampFrom[i])
+            break;
+    }
+    if (i > scene->stopCount)
+        return;
+    for (i = 1; i <= scene->stopCount; i++)
+        sRampFrom[i] = anchor[i];
+    for (i = 0; i < scene->stopCount; i++)
+    {
+        u32 from = scene->stops[i], to = (i + 1 < scene->stopCount) ? scene->stops[i + 1] : LINES;
+        u16 a = anchor[i + 1], b = (i + 1 < scene->stopCount) ? anchor[i + 2] : a;
+        s32 n = to - from;
+
+        for (y = from; y < to; y++)
+        {
+            s32 t = y - from, half = n / 2;
+            s32 red = GET_R(a) * n + (GET_R(b) - GET_R(a)) * t + half;
+            s32 green = GET_G(a) * n + (GET_G(b) - GET_G(a)) * t + half;
+            s32 blue = GET_B(a) * n + (GET_B(b) - GET_B(a)) * t + half;
+            sRamp[y] = RGB2(red / n, green / n, blue / n);
+        }
+    }
+}
+
+static void BuildLines(void)
+{
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+    struct FuBgLine *line = sLines[sBack];
+    u32 b, y;
+
+    for (b = 0; b < scene->bandCount; b++)
+    {
+        const struct FuBgBand *band = &scene->bands[b];
+        u32 end = (b + 1 < scene->bandCount) ? scene->bands[b + 1].line : LINES;
+        s32 x = gBattle_BG3_X + (((s32)sFrame * band->speed) >> 4);
+
+        for (y = band->line; y < end; y++)
+        {
+            s32 wave = band->wave ? (gSineTable[(y * (band->wave > 2 ? 7 : 19) + sFrame * 2) & 0xFF] * band->wave) >> 9 : 0;
+            line[y].scroll = ((x + wave) & 0x1FF) | ((gBattle_BG3_Y & 0x1FF) << 16);
+        }
+    }
+    for (y = 0; y < LINES; y++)
+    {
+        line[y].color = sRamp[y];
+        line[y].alpha = BLDALPHA_BLEND(0, 16);
+    }
+    if (!sBlendOn)
+        return;
+    if (scene->flags & FLAG_BEAMS)
+    {
+        for (y = 0; y < 96; y++)       // bundels lossen naar beneden op
+            line[y].alpha = BLDALPHA_BLEND((sGlow * (y < 32 ? 6 : 6 - (y - 32) / 11)) / 16, 16);
+    }
+    if (scene->mirrorAlpha != 0)
+    {
+        for (y = scene->mirrorFrom; y < scene->mirrorTo; y++)
+        {
+            u32 eva = sGlow * scene->mirrorAlpha * (scene->mirrorTo - y) / (16 * (scene->mirrorTo - scene->mirrorFrom));
+            line[y].alpha = BLDALPHA_BLEND(eva, 16 - eva);
+        }
+    }
+}
+
+static ARM_FUNC NOINLINE __attribute__((section(".iwram.code"))) void HBlank_FuBattleBg(void)
+{
+    u32 y = REG_VCOUNT + 1;
+    const struct FuBgLine *line;
+
+    if (y >= DISPLAY_HEIGHT)           // tijdens de VBlank al klaargezet voor het volgende beeldje
+        return;
+    if (y >= LINES)
+    {
+        REG_DISPSTAT &= ~DISPSTAT_HBLANK_INTR;
+        gIntrTable[3] = sOldHBlank;
+        return;
+    }
+    line = &sShown[y];
+    ((vu16 *)BG_PLTT)[2 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[3 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[4 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[7 * 16 + RAMP_SLOT] = line->color;
+    if (sShowScroll)
+        *(vu32 *)REG_ADDR_BG3HOFS = line->scroll;
+    if (sShowAlpha)
+        REG_BLDALPHA = line->alpha;
 }
 
 // ---------------------------------------------------------------- aansluiting op het gevecht
@@ -339,6 +617,22 @@ void FuBattleBg_Reset(void)
     sWeatherColor = 0;
     for (i = 0; i < FLAKE_COUNT; i++)
         sFlakes[i] = MAX_SPRITES;
+    for (i = 0; i < BEAM_COUNT; i++)
+        sBeams[i] = MAX_SPRITES;
+    sMirrors[0] = sMirrors[1] = MAX_SPRITES;
+    sGlow = 0;
+    sBlendOn = sReady = FALSE;
+}
+
+// Na het gevecht: de HBlank-interrupt weer uit
+void FuBattleBg_End(void)
+{
+    sScene = FU_BG_NONE;
+    DisableInterrupts(INTR_FLAG_HBLANK);
+    sReady = FALSE;
+    sShown = NULL;
+    if (gIntrTable[3] == HBlank_FuBattleBg) // midden in een beeldje: de interrupt kon zichzelf niet meer afmelden
+        gIntrTable[3] = sOldHBlank;
 }
 
 bool32 FuBattleBg_IsActive(void)
@@ -350,6 +644,9 @@ bool32 FuBattleBg_IsActive(void)
 void FuBattleBg_Stop(void)
 {
     sScene = FU_BG_NONE;
+    sReady = FALSE;
+    if (sBlendOn)
+        RemoveGlow();
 }
 
 // Tekent de scene van deze plek; FALSE = geen scene, dan tekent battle_bg.c de gewone achtergrond
@@ -365,14 +662,37 @@ bool32 FuBattleBg_Load(void)
     DecompressDataWithHeaderVram(sFuBgScenes[sScene].tiles, (void *)BG_CHAR_ADDR(2));
     DecompressDataWithHeaderVram(sFuBgScenes[sScene].map, (void *)BG_SCREEN_ADDR(26));
     BuildPalette();
-    LoadPalette(sPal, PAL_START, PAL_COUNT * sizeof(u16));
+    LoadPalette(sPal, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(&sPal[48], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
+    LoadPalette(&sPal[64], BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    sReady = FALSE;
+    sRampFrom[1] = 0xFFFF;             // opnieuw berekenen
+    EnableInterrupts(INTR_FLAG_HBLANK);
     return TRUE;
+}
+
+// Zolang een move of overgang de kleuren van de achtergrond vasthoudt, blijven we eraf
+static void UpdatePalette(void)
+{
+    u32 i;
+
+    if (gPaletteFade.active)
+        return;
+    for (i = 0; i < PAL_COUNT; i++)
+    {
+        if (gPlttBufferFaded[PalIndex(i)] != gPlttBufferUnfaded[PalIndex(i)])
+            return;
+    }
+    BuildPalette();
+    for (i = 0; i < PAL_COUNT; i += 16)
+    {
+        CpuCopy32(&sPal[i], &gPlttBufferUnfaded[PalIndex(i)], PLTT_SIZE_4BPP);
+        CpuCopy32(&sPal[i], &gPlttBufferFaded[PalIndex(i)], PLTT_SIZE_4BPP);
+    }
 }
 
 void FuBattleBg_Update(void)
 {
-    u32 i;
-
     sFrame++;
     UpdateShadowColor();
     if (sScene == FU_BG_NONE)
@@ -383,61 +703,43 @@ void FuBattleBg_Update(void)
     }
     UpdateMood();
     UpdateFlakes();
-    if (gPaletteFade.active)
-        return;
-    // Zolang een move of overgang de kleuren van de achtergrond vasthoudt, blijven we eraf
-    for (i = 0; i < PAL_COUNT; i++)
-    {
-        if (gPlttBufferFaded[PAL_START + i] != gPlttBufferUnfaded[PAL_START + i])
-            return;
-    }
-    BuildPalette();
-    CpuCopy16(sPal, &gPlttBufferUnfaded[PAL_START], sizeof(sPal));
-    CpuCopy16(sPal, &gPlttBufferFaded[PAL_START], sizeof(sPal));
+    UpdateGlow();
+    UpdatePalette();
+    BuildRamp();
+    sReady = FALSE;
+    BuildLines();
+    sReady = TRUE;
 }
 
-#define DISPSTAT_LINE(line) REG_DISPSTAT = (REG_DISPSTAT & 0xFF) | ((line) << 8)
-
-// Na het zetten van de gewone registers: eerste band en de volgende grens klaarzetten
+// Na het zetten van de gewone registers: lijn 0 zelf, de rest doet de interrupt
 void FuBattleBg_VBlank(void)
 {
-    const struct FuBgScene *scene = &sFuBgScenes[sScene];
-    u32 i;
+    const struct FuBgLine *line;
 
-    sBandNext = 0;
-    if (sScene == FU_BG_NONE || scene->bandCount < 2)
+    if (sReady)
+    {
+        sShown = sLines[sBack];
+        sBack ^= 1;
+        sReady = FALSE;
+    }
+    else if (sScene == FU_BG_NONE || sShown == NULL)
+    {
+        sShown = NULL;
         return;
-    if (gScanlineEffect.state != 0 && gScanlineEffect.dmaDest == &REG_BG3HOFS) // een move laat de achtergrond al golven
-        return;
-    for (i = 0; i < scene->bandCount; i++)
-        sBandScroll[i] = gBattle_BG3_X + ((sFrame * scene->bands[i].speed / 16) & 0xFF);
-    REG_BG3HOFS = sBandScroll[0];
-    sBandNext = 1;
-    DISPSTAT_LINE(scene->bands[1].line - 1);
-}
-
-// Geeft TRUE als deze interrupt van een band was (en dus niet van het geluid op lijn 150)
-bool32 FuBattleBg_VCount(void)
-{
-    const struct FuBgScene *scene;
-
-    if (sBandNext == 0 || (REG_VCOUNT & 0xFF) >= 140)
-        return FALSE;
-    scene = &sFuBgScenes[sScene];
-    while (sBandNext < scene->bandCount && scene->bands[sBandNext].line - 1 <= REG_VCOUNT)
-    {
-        while (!(REG_DISPSTAT & DISPSTAT_HBLANK)) // pas buiten beeld verschuiven: geen haperende rand
-            ;
-        REG_BG3HOFS = sBandScroll[sBandNext++];
     }
-    if (sBandNext < scene->bandCount)
-    {
-        DISPSTAT_LINE(scene->bands[sBandNext].line - 1);
-    }
-    else
-    {
-        sBandNext = 0;
-        DISPSTAT_LINE(150);
-    }
-    return TRUE;
+    line = sShown;
+    sShowScroll = !(gScanlineEffect.state != 0 && gScanlineEffect.dmaDest == &REG_BG3HOFS); // een move laat de achtergrond al golven
+    sShowAlpha = sBlendOn;
+    if (gIntrTable[3] != HBlank_FuBattleBg)
+        sOldHBlank = gIntrTable[3];
+    gIntrTable[3] = HBlank_FuBattleBg;
+    ((vu16 *)BG_PLTT)[2 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[3 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[4 * 16 + RAMP_SLOT] = line->color;
+    ((vu16 *)BG_PLTT)[7 * 16 + RAMP_SLOT] = line->color;
+    if (sShowScroll)
+        *(vu32 *)REG_ADDR_BG3HOFS = line->scroll;
+    if (sShowAlpha)
+        REG_BLDALPHA = line->alpha;
+    REG_DISPSTAT |= DISPSTAT_HBLANK_INTR;
 }

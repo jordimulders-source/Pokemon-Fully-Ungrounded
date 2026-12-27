@@ -1341,7 +1341,7 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
     if (battleBackground)
     {
         if (!IsContest())
-            selectedPalettes = FuBattleBg_IsActive() ? 0x1E : 0xE; // Palettes 1, 2, and 3 (eigen scenes ook 4)
+            selectedPalettes = FuBattleBg_IsActive() ? 0x809E : 0xE; // Palettes 1, 2, and 3 (eigen scenes ook 4, 7 en de ankers in 15)
         else
             selectedPalettes = 1 << GetBattleBgPaletteNum();
     }

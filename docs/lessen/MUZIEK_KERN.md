@@ -3,6 +3,14 @@
 Samenvatting van alle muzieklessen (26 dec, na Battle! Klunp). Naslag bij twijfel: `MUZIEK.md` (alle lessen met Jordi's woorden), `MUZIEK_MELODIE.md`
 (melodie verdelen), `tools/grounded/MUZIEK.md` (techniek), `docs/concept/MUZIEK.md` (status en oordelen per nummer). Spreekt iets elkaar tegen, dan geldt deze pagina.
 
+## 0. Vóór de eerste noot (Jordi, 27 dec: "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen")
+Ging mis bij Discogrot ronde 1: `MUZIEK_MELODIE.md` niet gelezen, en gemiddelde metingen ("genoeg lijnen") als goedkeuring gebruikt. Daarom, ook voor korte clips en ook bij een genre:
+1. Lees **eerst** `MUZIEK_MELODIE.md` en `docs/concept/muziek/LAGEN_STUDIE.md`.
+2. Schrijf **eerst twee of drie partijen die elk los te zingen zijn, plus een bas met een eigen riff**; pas daarna instrumenten kiezen. Nooit "groove, en vanaf maat 9 de melodie op één geluid".
+3. Minstens twee delen zonder leidende melodie. Wat gezongen wordt gaat van de een naar de ander, met pauzes die een ander vult.
+4. Een doorlopend tokkelfiguur is óók één instrument dat alles doet: verdeel het over partijen, met gaten.
+5. **`python3.11 tools/grounded/solist_check.py <bpm> <midi>` moet "door" zeggen**; anders niet naar Jordi. Door de controle is nog niet goed: hij vangt alleen deze ene fout.
+
 ## 1. De volgorde die werkt
 Klunp was zo in een dag af: vijf rondes korte clips, daarna drie opgenomen versies van het hele nummer. Battle! Trainer kostte vijftien rondes.
 
@@ -50,6 +58,7 @@ Zijn oor klopt bijna altijd; de oorzaak meet je. Antwoord op zijn vraag met de m
 ## 5. Controle vóór het naar Jordi gaat
 - [ ] **0 weggevallen noten** (`a.strict = True`). Past een laag niet, schrap dan een bijpartij; kort de hoofdlijn niet in. Zonder eigen meting: ongeveer tien klanken tegelijk is vol.
 - [ ] Wat goedgekeurd was, is noot voor noot gelijk.
+- [ ] `solist_check.py` zegt "door" (zie 0).
 - [ ] `dominant_check.py`: hoorbare partijen, verschillende lijnen, hoe vaak de bas te horen is.
 - [ ] Opgenomen uit de game (`bleb_opnemen.py`, stereo); per deel sterkte en bas gemeten, geen ongewilde stilte, climax het sterkst.
 - [ ] Zelf nagelopen op de tabel hierboven: valt hij op een bekende klacht, dan niet sturen.

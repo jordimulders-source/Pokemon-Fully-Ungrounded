@@ -27,6 +27,9 @@ werk = os.path.abspath(sys.argv[1]); namen = sys.argv[2:] or list(mg.CLIPS)
 os.makedirs(mg.UIT, exist_ok=True)
 for n in namen:
     mg.CLIPS[n][0]()
+if os.environ.get('MOTIEF') == 'disco':                              # draagt een partij alles, dan geen opname (Jordi, 27 dec)
+    import solist_check
+    assert solist_check.paden(112, [mg.UIT + 'mus_fu_motief_%s.mid' % n for n in namen]), 'solist_check: eerst herschrijven'
 B = ['include/constants/songs.h', 'sound/song_table.inc', MID + 'midi.cfg']
 oud = {f: open(f).read() for f in B}
 try:

@@ -110,6 +110,88 @@ def tachtig():
     k.af(16, ['str', 'bas', 'kit', 'oh', 'tpt', 'trb', 'gtr', 'rho', 'gt2'], 1.8)
 
 
+# ---------------------------------------------------------------------------------------------------------------- ronde 2
+# Jordi over ronde 1: "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen". Nu geen enkele solist: de bas is een
+# riff, elke andere partij heeft een eigen kort figuur met pauzes, en wat gezongen wordt gaat per halve maat of maat van de een naar de ander.
+@clip('Italo-disco 2', '', 'Lopende octaafbas, synthakkoorden als riff, klokjes en tokkel in de gaten, trage strijkers ertegenin. Geen solist.')
+def italo2():
+    k = K('italo2', 112, [('bas', 39, 90, 64, 'ds'), ('stab', 81, 84, 58, 'ds'), ('bel', 11, 100, 96, 'ds'), ('str', 48, 72, 70, 'ds'), ('plk', 87, 100, 28, 'ds'), ('kor', 52, 74, 60, 'ds'),
+                          ('ec', 83, 34, 104, 'psg'), ('kit', 127, 92, 64, 'drum'), ('oh', 127, 127, 72, 'drum'), ('hat', 122, 62, 76, 'psg')])
+    W = {'Am': 'A1 A2 A1 A2 C2 C3 B1 B2', 'F': 'F1 F2 F1 F2 A1 A2 G1 G2', 'G': 'G1 G2 G1 G2 B1 B2 D2 D3', 'Em': 'E2 E3 E2 E3 D2 D3 B1 B2', 'E': 'E2 E3 E2 E3 B1 B2 G#1 G#2'}
+    PR = ['Am', 'F', 'G', 'Em'] * 2 + ['F', 'G', 'Am', 'Em', 'Am', 'F', 'G', 'E']
+    for b, c in enumerate(PR): k.m('bas', b, ' '.join(n + ':2' for n in W[c].split()), 104, .97)
+    ST = {'Am': 'r:2 E4+A4:3 E4+A4:3 r:4 D4+G4:2 r:2', 'F': 'r:2 F4+A4:3 C4+F4:3 r:8', 'G': 'r:2 D4+G4:3 D4+G4:3 r:4 E4+A4:2 r:2', 'Em': 'r:2 E4+G4:3 B3+E4:3 r:8',
+          'E': 'r:2 E4+G#4:3 B3+E4:3 r:8'}
+    for b in [*range(8), *range(12, 16)]: k.m('stab', b, ST[PR[b]], 98, .97)
+    for b, t in {1: 'r:8 C6:2 A5:2 F5:4', 3: 'r:8 B5:2 G5:2 E5:4', 5: 'r:8 C6:2 A5:2 F5:4', 7: 'r:8 B5:2 D6:2 B5:4', 9: 'r:8 B5:2 G5:2 D5:4', 11: 'r:8 G5:2 B5:2 E6:4',
+                 13: 'r:8 C6:2 A5:2 F5:4', 15: 'r:8 B5:2 G#5:2 E5:4'}.items(): k.m('bel', b, t, 98, .97)
+    for b, t in {4: 'C5:12 B4:4', 5: 'A4:16', 6: 'B4:12 D5:4', 7: 'E5:16', 12: 'C5:12 B4:4', 13: 'A4:12 C5:4', 14: 'B4:12 D5:4', 15: 'E5:16'}.items(): k.m('str', b, t, 98, .98)
+    PL = {'Am': 'r:8 A4:2 C5:2 E5:2 r:2', 'F': 'A4:2 C5:2 r:12', 'G': 'r:8 G4:2 B4:2 D5:2 r:2', 'Em': 'G4:2 B4:2 r:12', 'E': 'G#4:2 B4:2 r:12'}
+    for b in (2, 3, 6, 7, 14, 15): k.m('plk', b, PL[PR[b]], 96, .97)
+    for b, (x, y) in {8: ('A4 C5', 'A4 F5'), 9: ('B4 D5', 'G4 B4'), 10: ('C5 E5', 'A4 C5'), 11: ('B4 E5', 'G4 B4')}.items():       # middenstuk: koor vraagt, tokkel antwoordt
+        k.m('kor', b, 'r:2 %s:6 r:8' % '+'.join(x.split()), 98, .97); u, v = y.split()
+        k.m('plk', b, 'r:8 {0}:2 {1}:2 {0}:2 r:2'.format(u, v) if b % 2 == 0 else '{0}:2 r:14'.format(u), 98, .97); k.m('ec', b, 'r:11 {0}:2 {1}:2 r:1'.format(u, v), 80, .9)
+    k.d('kit', range(16), {DKICK: VIER}); k.d('kit', range(2, 16), {CLAP: '....X.......X...'}); k.d('oh', range(1, 16), {HAT_O: '..X...X...X...X.'}, 9)
+    k.d('kit', (7, 11), {TOM_H: '..........xx....', TOM_L: '............x.xx'}); k.d('kit', (8, 12), {CRASH: 'x...............'}); k.d('hat', range(16), {HAT: 'x.oox.oox.oox.oo'})
+    k.af(16, ['bas', 'kit', 'oh', 'stab', 'bel', 'kor', 'str', 'plk'], 1.8)
+
+
+@clip('Space disco 2', '', 'Vier korte figuren van verschillende lengte die langs elkaar schuiven boven de basriff; niemand soleert.')
+def space2():
+    k = K('space2', 112, [('bas', 33, 118, 64, 'ds'), ('plk', 87, 92, 24, 'ds'), ('mar', 12, 96, 100, 'ds'), ('ec', 83, 36, 108, 'psg'), ('rho', 5, 76, 80, 'ds'), ('str', 48, 60, 64, 'ds'),
+                          ('vib', 11, 100, 44, 'ds'), ('syn', 81, 84, 84, 'ds'), ('kit', 127, 108, 64, 'drum'), ('oh', 127, 122, 72, 'drum'), ('con', 127, 84, 46, 'drum'), ('hat', 122, 56, 76, 'psg')])
+    BS = ['E2:4 E3:2 D3:2 E2:3 G2:3 B2:2', 'E2:4 E3:2 D3:2 B2:2 A2:2 G2:2 D2:2', 'A1:4 A2:2 G2:2 A1:3 C#2:3 E2:2', 'A1:4 A2:2 G2:2 E2:2 D2:2 C#2:2 D2:2']
+    stil = (8, 9); voll = [b for b in range(16) if b not in stil]
+    for b in voll: k.m('bas', b, BS[b % 4], 104, .98)
+
+    def schuif(part, van, tot, noten, periode, begin, vel, ln=2):
+        """een noot om de `periode` zestienden, dwars door de maten; toon volgt het akkoord (Em7 of A)."""
+        x, i = van * 16 + begin, 0
+        while x < tot * 16:
+            b = x // 16; n = noten[(b % 4) // 2]; k.n(part, b, x % 16, ln * .97, n[i % len(n)], vel); x += periode; i += 1
+    schuif('plk', 0, 16, (('B4', 'E5', 'D5'), ('C#5', 'E5', 'B4')), 6, 2, 96)
+    for v, t in ((2, 7), (10, 14)):                                                                       # de marimba stopt in de stilte en aan het eind
+        schuif('mar', v, t, (('G4', 'D4'), ('A4', 'E4')), 10, 0, 100); schuif('mar', v, t, (('B4', 'E4'), ('C#5', 'G4')), 10, 2, 92)
+    schuif('ec', 0, 16, (('B4', 'E5', 'D5'), ('C#5', 'E5', 'B4')), 6, 5, 80)
+    for b in voll:
+        if b >= 1: k.m('rho', b, 'r:7 {0}:3 r:6'.format(('D4+F#4', 'E4+G4')[b % 4 // 2]) if b % 2 else 'r:16', 92, .97)
+    for b, t in {4: 'B4:4 r:12', 6: 'E5:4 r:12', 8: 'F#5:4 r:12', 9: 'r:8 E5:4 r:4', 11: 'r:8 E5:4 r:4', 12: 'B4:4 r:12', 13: 'r:12 G5:4', 14: 'E5:4 r:12', 15: 'r:8 D5:4 B4:4'}.items(): k.m('vib', b, t, 98, .98)      # roep
+    for b, t in {4: 'r:8 D5:2 E5:6', 6: 'r:8 C#5:2 A4:6', 8: 'r:8 B4:2 D5:6', 12: 'r:8 D5:2 E5:6', 14: 'r:8 C#5:2 A4:6'}.items(): k.m('syn', b, t, 98, .98)        # antwoord
+    for b, t in {8: 'D4:16', 9: 'C#4:16', 10: 'D5:16', 11: 'B4:8 r:8'}.items(): k.m('str', b, t, 96, .98)
+    zwel(k, 'str', 8, 2, 30, 96, 2); k.a.cc('str', k.a.t(10, 0), 7, 74)
+    k.d('kit', voll, {DKICK: VIER}); k.d('oh', [b for b in voll if b >= 2], {HAT_O: '..X...X...X...X.'}, 9); k.d('kit', [b for b in voll if b >= 4], {DSNARE: '....x.......x...'})
+    k.d('kit', (9,), {TOM_H: '........x.xx....', TOM_L: '............xxxx'}); k.d('kit', (10,), {CRASH: 'x...............'})
+    k.d('con', [b for b in voll if b >= 2], {CONGA_O: '...x.....x.x....', TUMBA: '.x...x.......x.x'}); k.d('hat', voll, {HAT: 'x.oox.oox.oox.oo'})
+    k.af(16, ['bas', 'kit', 'oh', 'vib', 'syn', 'plk', 'mar', 'rho', 'str', 'con'], 1.8)
+
+
+@clip('Jaren 80-disco 2', '', 'De groove is de baas; strijkers, rhodes, blazers en bas praten met elkaar. Met een break zoals op een lange 12-inch.')
+def tachtig2():
+    k = K('tachtig2', 112, [('bas', 33, 124, 64, 'ds'), ('gtr', 94, 66, 98, 'ds'), ('gt2', 95, 104, 28, 'ds'), ('rho', 5, 88, 44, 'ds'), ('str', 48, 78, 52, 'ds'), ('tpt', 56, 116, 80, 'ds'),
+                            ('trb', 57, 116, 60, 'ds'), ('kit', 127, 108, 64, 'drum'), ('oh', 127, 127, 72, 'drum'), ('con', 127, 88, 46, 'drum'), ('hat', 122, 66, 76, 'psg')])
+    BS = ['F1:3 F2:3 F1:2 F2:2 A1:2 C2:2 F#1:2', 'G1:3 G2:3 G1:2 G2:2 B1:2 D2:2 G#1:2', 'A1:3 A2:3 A1:2 A2:2 E2:2 G2:2 A2:2', 'A1:3 G2:3 E2:2 G2:2 E2:2 D2:2 E1:2']
+    BR = ['A1:3 C2:3 D2:2 E2:3 G2:3 E2:2', 'A1:3 C2:3 D2:2 E2:2 D2:2 C2:2 G1:2']                         # break: eigen basriff
+    GT = ['E4+A4', 'D4+B4', 'E4+C5', 'E4+G4']
+    brk = range(8, 12)
+    for b in range(20):
+        i = b % 4
+        k.m('bas', b, BR[b % 2] if b in brk else BS[i], 106, .98)
+        if b not in brk: k.m('gtr', b, 'r:2 {0}:2 {0}:2 {0}:3 {0}:3 {0}:2 {0}:2'.format(GT[i]), 94, .98)
+    for b in (9, 11): k.m('gt2', b, 'r:4 E4:2 G4:2 A4:3 C5:3 r:2' if b == 9 else 'r:4 C5:2 A4:2 G4:3 E4:3 r:2', 98, .98)      # gitaar antwoordt op de bas
+    for b in (10,): k.m('rho', b, 'r:8 E4+G4:3 D4+F#4:3 r:2', 96, .97)
+    TP = ('r:2 E5:2 D5:3 C5:3 r:6', 'r:2 C4:2 B3:3 A3:3 r:6')                                              # blazersriff
+    for b in (6, 12, 14, 16, 18):
+        for q, t in zip(('tpt', 'trb'), TP if b % 4 in (2,) else ('r:2 C5:2 C5:3 A4:3 r:6', 'r:2 A3:2 A3:3 F3:3 r:6')): k.m(q, b, t, 100, .97)
+    RUN = {4: 'r:8 C5:2 E5:2 A5:4', 13: 'r:4 D5:2 E5:2 G5:4 B4:4', 15: 'r:4 G5:2 E5:2 D5:2 C5:2 E5:4'}                          # strijkers: alleen loopjes in de gaten
+    for b, t in RUN.items(): k.m('str', b, t, 98, .98)
+    for b, t in {16: 'A4:16', 17: 'B4:12 D5:4', 18: 'E5:16', 19: 'G5:8 E5:8'}.items(): k.m('str', b, t, 96, .98)              # laatste ronde: trage lijn tegen de blazers in
+    for b, t in {5: 'r:6 B4:2 D5:2 G4:6', 7: 'r:6 G4:2 A4:2 C5:6', 13: 'D4+F4:4 r:12', 15: 'E4+G4:4 r:12', 17: 'r:8 D5:2 B4:2 G4:4', 19: 'r:8 C5:2 A4:2 G4:4'}.items(): k.m('rho', b, t, 98, .97)
+    k.d('kit', range(20), {DKICK: VIER}); k.d('oh', [b for b in range(20) if b not in (8, 9)], {HAT_O: '..X...X...X...X.'}, 9); k.d('kit', range(2, 20), {DSNARE: '....x.......x...'})
+    k.d('kit', range(4, 20), {CLAP: '....X.......X...'}); k.d('kit', (7, 11), {TOM_H: '..........xx....', TOM_L: '.............xxx'}); k.d('kit', (12, 16), {CRASH: 'x...............'})
+    k.d('con', brk, {CONGA_S: '..x....x..x....x', CONGA_O: '......x.......x.', TUMBA: '...x.......xx...'}); k.d('hat', range(20), {HAT: 'xoxoxoxoxoxoxoxo'})
+    k.af(20, ['bas', 'kit', 'oh', 'tpt', 'trb', 'gt2', 'str', 'rho', 'gtr', 'con'], 1.8)
+
+
 if __name__ == '__main__':
     os.makedirs(UIT, exist_ok=True)
     for n in sys.argv[1:] or CLIPS: CLIPS[n][0](); print(n, round(DUUR[n], 1), 's')

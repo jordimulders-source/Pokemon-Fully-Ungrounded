@@ -9652,3 +9652,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Oude trainers van Hoenn en Ungrounded uit de code** (Jordi); alleen Keccles en Sick Blik blijven. Van "op" naar 926 vrije trainernummers. De Sielo-trainers houden hun nummer, ook bij een volgende kaartronde. De Ungrounded-teams in de battle sim staan er nog in.
 - **Fout opgelost:** gehoorzaamheid en inhaal-EXP keken naar de levels van gym leaders die al weg waren, waardoor de grens op level 0 stond. Nu de vastgelegde gymlevels: 18, 24, 30, 36, 47, 54, 63, 75 en 90 voor de League.
 - **Regiokaart v6 (voorstel):** geen gele stippen meer, alleen steden en dorpen een icoon, optionele wegen blijven bos, zoals op de kaart van Hoenn. Vier versies naast elkaar: `docs/concept/regiokaart6_versies.png`.
+
+### [v.0.0.2179] - Muziek voor de Discogrot, ronde 1
+- Drie clips van 36 s op verzoek van Jordi: Italo-disco, space disco en jaren 80-disco in de stijl van lange 12-inch-hits (`docs/concept/muziek/discogrot/`). Alle drie op 112 bpm, de tel van de lampen in de grot. Nog niet in de ROM; wacht op Jordi.

@@ -12,6 +12,9 @@ if os.environ.get('MOTIEF') == '2':                                  # ronde 2: 
 elif os.environ.get('MOTIEF') == 'huacasa':                          # Battle! Huacasa: fu_huacasa.py -> muziek/huacasa/
     import fu_huacasa as mg
     UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'disco':                            # Discogrot: fu_disco.py -> muziek/discogrot/
+    import fu_disco as mg
+    UIT = mg.MAP
 else:
     import motief_genres as mg
     UIT = 'docs/concept/muziek/motief/'
@@ -40,6 +43,11 @@ finally:
         os.remove(f)
 for n in namen:                                                     # stilte vooraf weg, einde uitfaden, alles even hard
     w, d = os.path.join(werk, 'mus_motief_%s.wav' % n), mg.DUUR[n]
+    if os.environ.get('MOTIEF') == 'disco':                          # een vaste versterking per clip, zodat de opbouw hoorbaar blijft
+        t = subprocess.run(['ffmpeg', '-i', w, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        hard = 'volume=%.1fdB,alimiter=limit=0.75:level=false' % (-16 - float(re.findall(r'I:\s+(-[\d.]+) LUFS', t)[-1]))
+    else:
+        hard = 'loudnorm=I=-16:TP=-1.5:LRA=11'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', w, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,atrim=0:%g,'
-                    'afade=t=out:st=%g:d=0.6,loudnorm=I=-16:TP=-1.5:LRA=11' % (d, d - .6), '-ar', '44100', '-b:a', '128k', UIT + n + '.mp3'], check=True)
+                    'afade=t=out:st=%g:d=0.6,%s' % (d, d - .6, hard), '-ar', '44100', '-b:a', '128k', UIT + n + '.mp3'], check=True)
 print('klaar:', len(namen))

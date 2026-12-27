@@ -310,14 +310,14 @@ static void VasteVlammen(void)
 
     for (z = 0; z < ARRAY_COUNT(sZalen); z++)
     {
-        MaakVlam(&sTemplate_Vlammetje, LONT_OVEN_X, sZalen[z].y1 - 1, 4);
+        MaakVlam(&sTemplate_Vlammetje, LONT_OVEN_X, sZalen[z].y1 - 1, -1);
         if (Gehaald(z))
             for (i = 0; i < sZalen[z].aantalKorven; i++)
                 MaakKorfVlam(sZalen[z].korven[i][0], sZalen[z].korven[i][1]);
     }
     for (i = 0; i < ARRAY_COUNT(sLeiderKorven); i++)
         MaakKorfVlam(sLeiderKorven[i][0], sLeiderKorven[i][1]);
-    MaakVlam(&sTemplate_Vlammetje, LONT_OVEN_X, LONT_LEIDER_OVEN_Y, 9);
+    MaakVlam(&sTemplate_Vlammetje, LONT_OVEN_X, LONT_LEIDER_OVEN_Y, 5);
 }
 
 // previousCoords is de laatste tegel waar de speler echt is aangekomen, ook als hij doorloopt

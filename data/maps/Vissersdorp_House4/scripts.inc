@@ -8,5 +8,5 @@ Vissersdorp_House4_EventScript_Npc::
 
 Vissersdorp_House4_Text_Npc:
 	.string "I moved here for the quiet. Then I\n"
-	.string "found out about the PELIPPER.$"
+	.string "found out about the Pelipper.$"
 

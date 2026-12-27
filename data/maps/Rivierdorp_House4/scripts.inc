@@ -8,5 +8,5 @@ Rivierdorp_House4_EventScript_Npc::
 
 Rivierdorp_House4_Text_Npc:
 	.string "We have no doorbell. We have a\n"
-	.string "FROAKIE.$"
+	.string "Froakie.$"
 

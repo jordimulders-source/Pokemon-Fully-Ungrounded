@@ -3,7 +3,7 @@ Maatstaf = onze gyms: fundering, deur van een cel met kozijn, ramen en ogen ín 
 python3 tools/concept/kaarten/pokegebouwen2.py <map> [naam ...]"""
 import sys,os
 from beeldhouw import *
-from pokegebouwen import STEEN,HOUT,DONK,SK,trap,gang,plint,trapband,begroeid
+from pokegebouwen import STEEN,HOUT,DONK,SK,trap,gang,plint,trapband,begroeid,losse_arm,zet_arm,mos,verweer
 VOET=hx('f8f4e8 e4dccc c4b8ac 988c8c 685c6c 383048'); MAT=hx('e87060 c84848 983040 602038'); TINT=(.90,.70,.48,.27,.11)
 def fundering(rx,rz,h=5):
     """lage ronde stoep van natuursteen, zoals onder de gyms"""
@@ -167,8 +167,6 @@ def claydol(oud=False):
         Deel(cil((0,y0+116*u,-2),13*u,32*u,3,4*u),S2,dr=(.92,.70,.46,.27,.1)),Deel(B([(0,94,40),(0,74,46)],[5,8]),S2,dr=(.92,.70,.46,.27,.1))]
     for s in (-1,1): D.append(Deel(E((s*25,82,35),(17,17,8)),S2,dr=(.92,.70,.46,.27,.1)))
     for i in range(10): a=math.radians((i-4.5)*24.5+(5 if i>4 else -5)); D.append(Deel(E((78*math.sin(a),82+58*math.cos(a),0),(12.5,12.5,10)),S2,vlak=-1 if i==9 else 0,dr=(.92,.70,.46,.27,.1)))
-    j=len(D)
-    for s in (-1,1): D+=[Deel(B([(s*58,1,20),(s*62,18,20),(s*67,33,20)],[5,5.5,7.5]),S2,dr=(.92,.70,.46,.27,.1)),Deel(B([(s*67,33,20),(s*69,44,20)],[11,7.5]),S2,dr=(.92,.70,.46,.27,.1))]
     r=beeld(112,144,D,grond=int(22*SA)+4,fijn='rond'); fries(r,0,h,1); P=r['P']; X,Y=naar(r); x=np.abs(P[...,0])/u; yb=(P[...,1]-y0)/u
     for i in range(n+6,n+18):                                        # ogen: streep of stip, om en om zoals op de sprite
         m=ergens(r,i)&~r['rand']; xm,ym=X[ergens(r,i)].mean(),Y[ergens(r,i)].mean(); g=np.hypot(X-xm,Y-ym); xm,ym=np.floor(xm)+.5,np.floor(ym)+.5
@@ -178,8 +176,8 @@ def claydol(oud=False):
     f=ergens(r,n)&~r['rand']; l=np.interp(x,[0,9,17,28,42,62],[84,96,106,106,94,88]); m=f&(P[...,2]>0)&(np.abs(yb-l)<3.3); doe(r,m,RD[2]); doe(r,m&(yb>l+1),RD[1])
     f=ergens(r,n+1)&~r['rand']; v=f&(P[...,2]>4); l=v&(np.abs(yb-34-(np.floor(x/6)%2)*3.5)<1.3)&(x>3)&(x<20); doe(r,l,S2[4])
     m=v&((np.abs(x-6)<1)&(yb>11)&(yb<27)|(np.abs(yb-27)<1.1)&(x>5)&(x<23)|(np.abs(x-12)<1)&(yb>11)&(yb<21)|(np.abs(yb-21)<1.1)&(x>11)&(x<17)); doe(r,m,RD[2])
-    for i in (j,j+2): m=ergens(r,i)&~r['rand']; doe(r,m&((np.abs(yb-13)<1.3)|(np.abs(yb-20)<1.3)),RD[2])
-    return begroeid(r,r['img'][...,3]>0,5,11) if oud else r
+    for s in (-1,1): zet_arm(r,losse_arm(s,1),s*36,y0+1,13)
+    return mos(verweer(r,5),5,11,5,(n+6,n+7),(r['id']<n)&(np.abs(P[...,0])>33)&(P[...,2]<15),n) if oud else r
 def dicht(a):
     """losse gaatjes van een pixel in het beeld vullen"""
     v=a[...,3]>0; q=np.pad(v,1); n=q[:-2,1:-1].astype(int)+q[2:,1:-1]+q[1:-1,:-2]+q[1:-1,2:]; g=~v&(n>=3); a[g]=np.roll(a,-1,0)[g]

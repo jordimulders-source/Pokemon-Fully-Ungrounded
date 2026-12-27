@@ -7,6 +7,6 @@ Vissersdorp_House3_EventScript_Npc::
 	end
 
 Vissersdorp_House3_Text_Npc:
-	.string "I know the name of every KRABBY on\n"
+	.string "I know the name of every Krabby on\n"
 	.string "the beach. It is Klaas.$"
 

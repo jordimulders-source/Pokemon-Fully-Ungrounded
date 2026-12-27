@@ -75,7 +75,7 @@ Oerwouddorp_Text_Npc5:
 	.string "bow, sometimes.$"
 
 Oerwouddorp_Text_Npc6:
-	.string "AIPOM: Kikiki!$"
+	.string "Aipom: Kikiki!$"
 
 Oerwouddorp_Text_Geef:
 	.string "Sit down a moment. Go on, sit. The\n"
@@ -90,10 +90,10 @@ Oerwouddorp_Text_GeefKlaar:
 	.string "practice.$"
 
 Oerwouddorp_Text_Sign1:
-	.string "OERWOUDDORP\n"
-	.string "North: BAJADA PATH$"
+	.string "Oerwouddorp\n"
+	.string "North: Bajada Path$"
 
 Oerwouddorp_Text_Sign2:
-	.string "OERWOUDDORP\n"
-	.string "South: RIO DE SAUDADE$"
+	.string "Oerwouddorp\n"
+	.string "South: Rio de Saudade$"
 

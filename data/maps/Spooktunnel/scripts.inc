@@ -29,7 +29,8 @@ Spooktunnel_Text_Npc1:
 	.string "that it holds my weight.$"
 
 Spooktunnel_Text_Npc2:
-	.string "One lamp turns all the lamps. So\n"
-	.string "whatever you walked in over may\l"
-	.string "not be there when you look back.$"
+	.string "One lamp turns all the lamps, on\n"
+	.string "every floor. So whatever you\l"
+	.string "walked in over may not be there\l"
+	.string "when you look back.$"
 

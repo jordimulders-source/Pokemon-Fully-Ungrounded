@@ -281,6 +281,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for n,cs in q['uit'].items():
         WN[n]=len(wa)+len(cs)//2
         for i,c in enumerate(cs): wa.append(warp(*c,*I['uit'][n])); n in q.get('naar',{}) and wa[-1].update(cel=i)   # delen: cel voor cel, zo verspringt er niets
+    for a,b in q.get('dungeon',{}).get('trap',()): i=len(wa); wa+=[warp(*a,ID,i+1),warp(*b,ID,i)]          # ladders tussen de verdiepingen
     I['wn']=WN; I['q']=q; huis=0
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
@@ -340,7 +341,7 @@ for k,I in INHOUD.items():                                      # nu alle nummer
     for q in wa:
         doel=ID2.get(q['dest_map'][4:])
         c=q.pop('cel',None)
-        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
+        if doel and doel!=k: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
 # ---- binnenkant van de gyms
 for k,(n_,fn) in gymzalen.GYM.items():

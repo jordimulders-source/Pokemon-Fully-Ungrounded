@@ -66,7 +66,7 @@ Rivierdorp_Text_Npc5:
 	.string "bored. I go back every weekend.$"
 
 Rivierdorp_Text_Npc6:
-	.string "CHEWTLE: Grr!$"
+	.string "Chewtle: Grr!$"
 
 Rivierdorp_Text_Geef:
 	.string "Sit, sit. Every traveller gets\n"

@@ -7,6 +7,6 @@ Koffiedorp_House6_EventScript_Npc::
 	end
 
 Koffiedorp_House6_Text_Npc:
-	.string "My HOPPIP got into the beans once.\n"
+	.string "My Hoppip got into the beans once.\n"
 	.string "We got him down on Thursday.$"
 

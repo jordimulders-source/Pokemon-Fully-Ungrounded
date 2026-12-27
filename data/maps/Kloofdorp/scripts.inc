@@ -81,10 +81,10 @@ Kloofdorp_Text_GeefKlaar:
 	.string "wife does it with the laundry.$"
 
 Kloofdorp_Text_Sign1:
-	.string "KLOOFDORP\n"
-	.string "East: KLOVEN$"
+	.string "Kloofdorp\n"
+	.string "East: Kloven$"
 
 Kloofdorp_Text_Sign2:
-	.string "KLOOFDORP\n"
-	.string "West: WIJNVALLEI$"
+	.string "Kloofdorp\n"
+	.string "West: Wijnvallei$"
 

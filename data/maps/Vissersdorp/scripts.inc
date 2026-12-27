@@ -59,7 +59,7 @@ Vissersdorp_Text_Npc4:
 	.string "was not round.$"
 
 Vissersdorp_Text_Npc5:
-	.string "PELIPPER: Peeeh.$"
+	.string "Pelipper: Peeeh.$"
 
 Vissersdorp_Text_Geef:
 	.string "So you walked all the way to the\n"
@@ -73,6 +73,6 @@ Vissersdorp_Text_GeefKlaar:
 	.string "it were already frozen.$"
 
 Vissersdorp_Text_Sign1:
-	.string "VISSERSDORP\n"
-	.string "North: RIVIERDORP$"
+	.string "Vissersdorp\n"
+	.string "North: Rivierdorp$"
 

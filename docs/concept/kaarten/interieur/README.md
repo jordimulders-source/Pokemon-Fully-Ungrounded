@@ -4,7 +4,18 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 2 (27 dec, wacht op Jordi, niet in de ROM)
+## Ronde 3 (27 dec, wacht op Jordi, niet in de ROM)
+`r3/vel.png` (los: `r3/center.png`, `wever.png`, `zout.png`). Jordi: "liever dat de poke center opeens super geavanceerd wordt".
+
+- **Center:** genezingskern met lichtzuil, twee genezingstanks met onze Pokémon, gebogen balie met schermen, pc-terminal met opslagboxen, twee drankautomaten, weerkaart, hologramtafels en lichtlijnen in de vloer.
+- **Wevershuis:** groot getouw, wolkast, lemen oven, verfkuipen, droogrek, spinnewiel, verhoogde slaapvloer met trap, uitzicht op de kloof met de kabelbaan.
+- **Zouthuis:** pekelpoel die de lucht weerspiegelt, kristallen, zeshoeken van de zoutvlakte als vloer, bednis uit zout, panoramaraam.
+- Elk een eigen tegelset: 741, 430 en 579 tegels, hoogstens 13 paletten, niets samengevoegd of afgeweken. Elke open plek bereikbaar. Emulator nog niet gedaan. Eén keer door een agent gekeurd; de reparaties daarna zijn door Claude zelf nagekeken.
+- Techniek: `tools/concept/kaarten/hightech.py` (Center en bouwstenen) en `huizen_binnen.py` (klasse `Huis`, huizen).
+- Samba, boomhut en berghut volgen als deze lat goed is.
+
+## Ronde 2 (afgekeurd)
+Jordi: "super saai en simplistisch, poke center is echt een achteruitgang, klopt ook helemaal niks van, assets die half niet af zijn, geen pc, hele minimalistische balie, de huisjes zien er echt saai uit ook".
 Dezelfde zes plekken, helemaal opnieuw: `r2/vel.png` (los: `r2/<naam>.png`). Beelden teruggelezen uit de GBA-data: 12–13 paletten, 430–480 tegels per twee kamers, niets samengevoegd. Elke open plek is bereikbaar; in de emulator nog niet belopen.
 
 - **Meubels en vloeren van Game Freak zelf** (Emerald en FireRed), los van hun vloer geknipt en omgezet naar de kleurenset van de kamer. Zo hebben ze allemaal dezelfde kijkhoek, lijnkleur en schaduwkant.

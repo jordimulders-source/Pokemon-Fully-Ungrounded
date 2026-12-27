@@ -84,10 +84,10 @@ Koffiedorp_Text_GeefKlaar:
 	.string "did not sleep for most of it.$"
 
 Koffiedorp_Text_Sign1:
-	.string "KOFFIEDORP\n"
-	.string "West: NEVELWOUD$"
+	.string "Koffiedorp\n"
+	.string "West: Nevelwoud$"
 
 Koffiedorp_Text_Sign2:
-	.string "KOFFIEDORP\n"
-	.string "East: ONWEERSMOERAS$"
+	.string "Koffiedorp\n"
+	.string "East: Onweersmoeras$"
 

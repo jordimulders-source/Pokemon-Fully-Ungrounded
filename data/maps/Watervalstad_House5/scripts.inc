@@ -7,7 +7,7 @@ Watervalstad_House5_EventScript_Npc::
 	end
 
 Watervalstad_House5_Text_Npc:
-	.string "My DUCKLETT goes over the falls\n"
+	.string "My Ducklett goes over the falls\n"
 	.string "every day. On purpose. He walks\l"
 	.string "back up.$"
 

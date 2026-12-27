@@ -9711,9 +9711,49 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Sipmate, Ludicolo en Glyptitan opgepoetst: stoep, ingang van één cel met kozijn, netter volume en licht, contour zoals bij de gyms.
 - Ronde 1 bewaard; vergelijking en montage in de stad in `docs/concept/kaarten/pokegebouwen/`. Niet in de ROM.
 
-### [v.0.0.2185] - Tien dorpen in de wereld
+### [v.0.0.2185] - Muziek voor de Discogrot, ronde 1
+- Drie clips van 36 s op verzoek van Jordi: Italo-disco, space disco en jaren 80-disco in de stijl van lange 12-inch-hits (`docs/concept/muziek/discogrot/`). Alle drie op 112 bpm, de tel van de lampen in de grot. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2186] - Muziek voor de Discogrot, ronde 2 zonder solist
+- Ronde 1 afgekeurd door Jordi ("weer een instrument de hele melodie laten bepalen"). Drie nieuwe clips waarin geen enkel instrument de melodie draagt: de bas is een riff, de rest antwoordt elkaar (`docs/concept/muziek/discogrot/`). Niet in de ROM; wacht op Jordi.
+- Om herhaling te voorkomen: nieuwe verplichte paragraaf bovenaan `docs/lessen/MUZIEK_KERN.md` en een controle (`tools/grounded/solist_check.py`) die bij de Discogrot-opnames afgekeurde clips tegenhoudt.
+
+### [v.0.0.2187] - Standbeelden van Claydol, ronde 3
+- De losse armen van beide Claydol-beelden zijn nu die van het model (knokige hand, rode banden, dunne steel) in plaats van een staaf met een ronde knop.
+- Mos op de begroeide versies ligt nu op het oppervlak, alleen op wat naar boven wijst. Vergelijking: `docs/concept/kaarten/pokegebouwen/claydol_r3.png`. Niet in de ROM.
+
+### [v.0.0.2188] - Minder Emerald: visuele ronde 1 (proeven, niet in de ROM)
+- Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van pokemon emerald". Negen ideeën, zijn reacties en de beelden in `docs/concept/interface/visueel_r1/README.md`.
+- Gevechten zonder schijven in de emulator getest (hoogvlakte, zoutvlakte, jungle; dag, avond, nacht; dubbelgevecht; Surf, Rain Dance, Earthquake). Eén botsing gevonden: animaties kleurden een van de drie achtergrondpaletten niet mee; oplossing getest en opgeschreven, nog niet doorgevoerd.
+- Schetsen: plaatsnaam groot, wolkenschaduw, lichtbundels, hitte, voetstappen en vogels, drie overgangen, evolutie op de plek zelf, surfen op bestaande overworlds, drie dialoogvakken.
+
+### [v.0.0.2189] - Interieurs ronde 3: hightech Pokémon Center, wevershuis en zouthuis
+- Ronde 2 afgekeurd door Jordi ("super saai en simplistisch", Center "echt een achteruitgang", geen pc, minimalistische balie). Op zijn verzoek is het Center nu super geavanceerd: genezingskern met lichtzuil, tanks met Cuyby en Sputnot, gebogen balie met schermen, grote pc met de opslagboxen, hologramtafels. Het wevershuis en het zouthuis opnieuw als ontworpen ruimte met één blikvanger. Beelden in `docs/concept/kaarten/interieur/r3/`. Nog niet in de ROM.
+
+### [v.0.0.2190] - Gevechten zonder cirkels vervallen
+- Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.
+
+### [v.0.0.2191] - Oordeel visuele ronde 1
+- Goed: wolkenschaduw en evolutie in het landschap. Lichtbundels en hitte te subtiel. Surfen op je eigen Pokémon geschrapt. Alleen documenten.
+
+### [v.0.0.2192] - Dungeons met meerdere verdiepingen
+
+Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd in pokemon dungeons". Alle zeven dungeons hebben nu twee of drie verdiepingen met ladders ertussen; de puzzels lopen over de verdiepingen heen. Indeling en teksten van Claude, voorlopig.
+- **Spoortunnel (2):** de hal met de sporen, en daaronder de oude mijn. Er is een derde wissel; de hendel daarvan ligt beneden.
+- **IJsgrot (3):** naar beneden via de spiegelkamers en aan de andere kant weer omhoog. De middelste kamer is extra, met een schat.
+- **Lagunegrot (2):** twee geisers beneden en twee boven, samen één druk.
+- **Kratergrot (3):** een sterrenbeeld op de schatpoort en een op de uitgangspoort; het licht voor vier lijnen telt over alle verdiepingen.
+- **Spooktunnel (3):** elke lamp zet het licht op alle verdiepingen om.
+- **Gletsjergrot (3):** je klimt tegen de stroom in; ijs van boven valt mee naar beneden en wordt daar een brug.
+- **Zwammenrijk (3):** sporen neem je mee de ladder op.
+- Uitgangen zijn nu zo breed als de gang ervoor.
+- Na het oplossen blijft de hele route in de Kratergrot verlicht en staan in het Zwammenrijk alle bruggen van de route er.
+- Getest: elke stand van elke puzzel doorgerekend (nergens vast te lopen), 12 routes, alle 14 uitgangen en alle 27 ladders in beide richtingen nagespeeld in de emulator.
+- Beelden: `docs/concept/kaarten/dungeons/vel.png` en `dungeons.mp4` (de losse gif's zijn vervallen).
+
+### [v.0.0.2193] - Tien dorpen in de wereld
 - **Zes nieuwe dorpen:** Kloofdorp (terrassen in de kloof), Watervalstad (drie watervallen), Oerwouddorp (op de boomkruinen, met touwbruggen), Koffiedorp (gekleurde huizen in de mist), Rivierdorp (op palen) en Vissersdorp (het einde van de weg, met een steiger naar een eilandje).
 - **Vier plekken zijn nu echte dorpen:** Wijnvallei, Meren, Hoog meer en Galápagos hebben een Pokémon Center, een winkel en extra huizen.
 - Elk dorp is een Fly-plek en heeft een blauwe stip op de regiokaart. Bij de zes nieuwe geeft een bewoner een TM.
 - De Rivierroute heeft geen Pokémon Center meer; dat staat nu in Rivierdorp.
-- Alle deuren en uitgangen in de emulator heen en terug gelopen (101, geen fouten). ±10,8 MB ROM vrij. Namen zijn werktitels. Beeld: `docs/concept/kaarten/dorpen/dorpen_r1.png`.
+- Alle deuren en uitgangen in de emulator heen en terug gelopen (101, geen fouten). ±10,7 MB ROM vrij. Namen zijn werktitels. Beeld: `docs/concept/kaarten/dorpen/dorpen_r1.png`.

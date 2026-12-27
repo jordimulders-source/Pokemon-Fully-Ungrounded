@@ -7,7 +7,7 @@ Oerwouddorp_House5_EventScript_Npc::
 	end
 
 Oerwouddorp_House5_Text_Npc:
-	.string "A SLAKOTH hangs under our house.\n"
+	.string "A Slakoth hangs under our house.\n"
 	.string "He was here first. We pay him in\l"
 	.string "bananas.$"
 

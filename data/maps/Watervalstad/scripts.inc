@@ -66,7 +66,7 @@ Watervalstad_Text_Npc5:
 	.string "I won. It was addressed to me.$"
 
 Watervalstad_Text_Npc6:
-	.string "DUCKLETT: Kwa!$"
+	.string "Ducklett: Kwa!$"
 
 Watervalstad_Text_Geef:
 	.string "I study rain. In this town that is\n"

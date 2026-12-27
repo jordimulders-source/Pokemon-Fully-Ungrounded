@@ -102,12 +102,6 @@ struct MatchCallText
     s8 stringVarFuncIds[NUM_STRVARS_IN_MSG];
 };
 
-struct MultiTrainerMatchCallText
-{
-    u16 trainerId;
-    const u8 *text;
-};
-
 static EWRAM_DATA struct MatchCallState sMatchCallState = {0};
 
 static u32 GetCurrentTotalMinutes(struct Time *);
@@ -977,28 +971,9 @@ static void PopulateMatchCallStringVar(int matchCallId, int funcId, u8 *destStr)
     sPopulateMatchCallStringVarFuncs[funcId](matchCallId, destStr);
 }
 
-static const struct MultiTrainerMatchCallText sMultiTrainerMatchCallTexts[] =
-{
-    { .trainerId = TRAINER_KIRA_AND_DAN_1, .text = COMPOUND_STRING("KIRA") },
-    { .trainerId = TRAINER_AMY_AND_LIV_1,  .text = COMPOUND_STRING("AMY") },
-    { .trainerId = TRAINER_JOHN_AND_JAY_1, .text = COMPOUND_STRING("JOHN") },
-    { .trainerId = TRAINER_LILA_AND_ROY_1, .text = COMPOUND_STRING("ROY") },
-    { .trainerId = TRAINER_ANNA_AND_MEG_1, .text = COMPOUND_STRING("ANNA") },
-};
-
 static void PopulateTrainerName(int matchCallId, u8 *destStr)
 {
-    u32 i;
     u16 trainerId = sMatchCallTrainers[matchCallId].trainerId;
-    for (i = 0; i < ARRAY_COUNT(sMultiTrainerMatchCallTexts); i++)
-    {
-        if (sMultiTrainerMatchCallTexts[i].trainerId == trainerId)
-        {
-            StringCopy(destStr, sMultiTrainerMatchCallTexts[i].text);
-            return;
-        }
-    }
-
     StringCopy(destStr, GetTrainerNameFromId(trainerId));
 }
 

@@ -66,7 +66,9 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 
 ## Wereld minder lineair (Jordi, 26 dec)
 - Wacht op Jordi: oordeel over Kruinwoud, regiokaart v6 en de plekken in `docs/concept/WERELDPLAN.md`.
-- Daarvóór mag al: ongebruikte trainernummers opruimen (1120 gedefinieerd, ±114 in gebruik), zodat nieuwe kaarten trainers kunnen krijgen.
+
+## Trainers uit Ungrounded (Jordi, 27 dec)
+- Eruit, "er zal vrijwel niemand opnieuw erin komen"; "Keccles, misschien ikzelf (Sick Blik) en dat zal het wel zijn voor nu", "misschien hier en daar een cameo maar heb niemand in gedachten nog voorlopig". Keccles en Sick Blik (`TRAINER_SICKBLIK_DEV`) staan nog in de code; de plek in de wereld is open.
 
 ## Sprites opknappen (Jordi, 24 nov)
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).

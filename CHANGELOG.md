@@ -9729,3 +9729,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2189] - Interieurs ronde 3: hightech Pokémon Center, wevershuis en zouthuis
 - Ronde 2 afgekeurd door Jordi ("super saai en simplistisch", Center "echt een achteruitgang", geen pc, minimalistische balie). Op zijn verzoek is het Center nu super geavanceerd: genezingskern met lichtzuil, tanks met Cuyby en Sputnot, gebogen balie met schermen, grote pc met de opslagboxen, hologramtafels. Het wevershuis en het zouthuis opnieuw als ontworpen ruimte met één blikvanger. Beelden in `docs/concept/kaarten/interieur/r3/`. Nog niet in de ROM.
+
+### [v.0.0.2190] - Gevechten zonder cirkels vervallen
+- Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.

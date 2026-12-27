@@ -104,7 +104,7 @@ dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
     t=rd(p); a='// SIELO-TESTKAARTEN BEGIN'; t=t[:t.index(a)]+t[t.index('// SIELO-TESTKAARTEN EIND'):]; u={int(z) for z in re.findall(rx,t)}; return [n for n in range(laag,hoog) if n not in u]
 # ---- tegelsets
-LEV={g:json.load(open(f'{w}/{g}/levend.json')) for g in GROEPEN if os.path.exists(f'{w}/{g}/levend.json')}      # stromend water en lichtjes: paletwissels
+LEV={g:json.load(open(f'{w}/{g}/levend.json')) for g in GROEPEN+GYMSETS if os.path.exists(f'{w}/{g}/levend.json')}      # stromend water en lichtjes: paletwissels
 D=Q; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
 for g in GROEPEN+GYMSETS:
     d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')

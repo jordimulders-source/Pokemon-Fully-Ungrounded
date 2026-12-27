@@ -20,7 +20,6 @@
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 
-const u16 gCloudsWeatherPalette[] = INCGFX_U16("graphics/weather/cloud.png", ".gbapal");
 const u16 gSandstormWeatherPalette[] = INCGFX_U16("graphics/weather/sandstorm.png", ".gbapal");
 const u8 gWeatherFogDiagonalTiles[] = INCGFX_U8("graphics/weather/fog_diagonal.png", ".4bpp");
 const u8 gWeatherFogHorizontalTiles[] = INCGFX_U8("graphics/weather/fog_horizontal.png", ".4bpp");
@@ -36,18 +35,44 @@ const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", 
 // WEATHER_SUNNY_CLOUDS
 //------------------------------------------------------------------------------
 
+// Fully Ungrounded: schaduw van wolken die over het landschap drijft (tekening: tools/grounded/wolkenschaduw.py).
+// Hij gebruikt hetzelfde palet en dezelfde doorzichtigheid als de schaduw onder personages, dus er is geen eigen blend nodig.
+// Een wolk bestaat uit losse stukken van 64x64; overlap valt niet op, want sprites mengen alleen met de achtergrond.
+// Na elke wolk volgt een pauze en 's nachts blijft hij weg (Jordi: effecten mogen niet gaan vervelen).
+#define CLOUD_COUNT      2
+#define CLOUD_WIDTH      170
+#define CLOUD_HEIGHT     90
+#define CLOUD_PAUSE_MIN  (8 * 60)
+#define CLOUD_PAUSE_RAND (10 * 60)
+
+struct CloudPiece
+{
+    u8 cloud;
+    s16 x, y;
+    u8 anim; // 0 en 1: linker- en rechterhelft, 2 en 3: dezelfde, half omgedraaid
+};
+
+static const struct CloudPiece sCloudPieces[NUM_CLOUD_SPRITES] =
+{
+    {0,   0,  0, 0},
+    {0,  64,  0, 1},
+    {0,  42, 26, 3},
+    {0, 106, 26, 2},
+    {1,   0,  0, 3},
+    {1,  64,  0, 2},
+};
+
+struct CloudState
+{
+    s16 x, y; // zelfde ruimte als sprite->x met coordOffsetEnabled
+    u16 pause;
+    bool8 active;
+};
+
+static EWRAM_DATA struct CloudState sClouds[CLOUD_COUNT] = {0};
+
 static void CreateCloudSprites(void);
 static void DestroyCloudSprites(void);
-static void UpdateCloudSprite(struct Sprite *);
-
-// The clouds are positioned on the map's grid.
-// These coordinates are for the lower half of Route 120.
-static const struct Coords16 sCloudSpriteMapCoords[] =
-{
-    { 0, 66},
-    { 5, 73},
-    {10, 78},
-};
 
 static const struct SpriteSheet sCloudSpriteSheet =
 {
@@ -58,39 +83,34 @@ static const struct SpriteSheet sCloudSpriteSheet =
 
 static const struct OamData sCloudSpriteOamData =
 {
-    .y = 0,
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_BLEND,
-    .mosaic = FALSE,
     .bpp = ST_OAM_4BPP,
     .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
     .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 3,
-    .paletteNum = 0,
-    .affineParam = 0,
+    .priority = 2, // onder de personages (subpriority), boven de twee onderste lagen van de kaart
 };
 
-static const union AnimCmd sCloudSpriteAnimCmd[] =
-{
-    ANIMCMD_FRAME(0, 16),
-    ANIMCMD_END,
-};
+static const union AnimCmd sCloudAnim_Left[] = { ANIMCMD_FRAME(0, 16), ANIMCMD_END };
+static const union AnimCmd sCloudAnim_Right[] = { ANIMCMD_FRAME(64, 16), ANIMCMD_END };
+static const union AnimCmd sCloudAnim_LeftTurned[] = { ANIMCMD_FRAME(0, 16, .hFlip = TRUE, .vFlip = TRUE), ANIMCMD_END };
+static const union AnimCmd sCloudAnim_RightTurned[] = { ANIMCMD_FRAME(64, 16, .hFlip = TRUE, .vFlip = TRUE), ANIMCMD_END };
 
 static const union AnimCmd *const sCloudSpriteAnimCmds[] =
 {
-    sCloudSpriteAnimCmd,
+    sCloudAnim_Left,
+    sCloudAnim_Right,
+    sCloudAnim_LeftTurned,
+    sCloudAnim_RightTurned,
 };
 
 static const struct SpriteTemplate sCloudSpriteTemplate =
 {
     .tileTag = GFXTAG_CLOUD,
-    .paletteTag = PALTAG_WEATHER_2,
+    .paletteTag = PALTAG_WEATHER,
     .oam = &sCloudSpriteOamData,
     .anims = sCloudSpriteAnimCmds,
-    .callback = UpdateCloudSprite,
+    .callback = SpriteCallbackDummy,
 };
 
 void Clouds_InitVars(void)
@@ -100,8 +120,7 @@ void Clouds_InitVars(void)
     gWeatherPtr->colorMapStepDelay = 20;
     gWeatherPtr->weatherGfxLoaded = FALSE;
     gWeatherPtr->initStep = 0;
-    if (gWeatherPtr->cloudSpritesCreated == FALSE)
-        Weather_SetBlendCoeffs(0, 16);
+    Weather_SetBlendCoeffs(8, BASE_SHADOW_INTENSITY); // zelfde als WEATHER_SUNNY
 }
 
 void Clouds_InitAll(void)
@@ -111,45 +130,107 @@ void Clouds_InitAll(void)
         Clouds_Main();
 }
 
+static bool32 IsCloudOnScreen(const struct CloudState *cloud)
+{
+    s32 x = cloud->x + gSpriteCoordOffsetX;
+    s32 y = cloud->y + gSpriteCoordOffsetY;
+    return cloud->active && x > -CLOUD_WIDTH && x < DISPLAY_WIDTH && y > -CLOUD_HEIGHT && y < DISPLAY_HEIGHT;
+}
+
+static void UpdateClouds(void)
+{
+    u32 i;
+
+    for (i = 0; i < CLOUD_COUNT; i++)
+    {
+        struct CloudState *cloud = &sClouds[i];
+        s32 x, y;
+
+        if (!cloud->active)
+        {
+            if (cloud->pause != 0)
+            {
+                cloud->pause--;
+            }
+            else if (gTimeOfDay != TIME_NIGHT)
+            {
+                cloud->active = TRUE;
+                cloud->x = DISPLAY_WIDTH - gSpriteCoordOffsetX;
+                cloud->y = (Random() % 100) - 40 - gSpriteCoordOffsetY;
+            }
+            continue;
+        }
+
+        if (gMain.vblankCounter1 & 1)
+            cloud->x--;
+        if ((gMain.vblankCounter1 & 7) == 0)
+            cloud->y++;
+
+        // Van het scherm af (gedreven of doordat de speler wegloopt): dan eerst weer even niets
+        x = cloud->x + gSpriteCoordOffsetX;
+        y = cloud->y + gSpriteCoordOffsetY;
+        if (x < -CLOUD_WIDTH || x > DISPLAY_WIDTH + 96 || y < -CLOUD_HEIGHT - 64 || y > DISPLAY_HEIGHT + 64)
+        {
+            cloud->active = FALSE;
+            cloud->pause = CLOUD_PAUSE_MIN + Random() % CLOUD_PAUSE_RAND;
+        }
+    }
+
+    for (i = 0; i < NUM_CLOUD_SPRITES; i++)
+    {
+        struct Sprite *sprite = gWeatherPtr->sprites.s1.cloudSprites[i];
+        const struct CloudState *cloud = &sClouds[sCloudPieces[i].cloud];
+        s32 x, y;
+
+        if (sprite == NULL)
+            continue;
+        // Linkerbovenhoek op het scherm; buiten beeld echt uitzetten, want de y van een sprite loopt bij 256 rond
+        x = cloud->x + sCloudPieces[i].x + gSpriteCoordOffsetX;
+        y = cloud->y + sCloudPieces[i].y + gSpriteCoordOffsetY;
+        sprite->x = x + 32;
+        sprite->y = y + 32;
+        sprite->invisible = !cloud->active || x <= -64 || x >= DISPLAY_WIDTH || y <= -64 || y >= DISPLAY_HEIGHT;
+    }
+}
+
 void Clouds_Main(void)
 {
-    switch (gWeatherPtr->initStep)
+    if (gWeatherPtr->initStep == 0)
     {
-    case 0:
         CreateCloudSprites();
+        gWeatherPtr->weatherGfxLoaded = TRUE;
         gWeatherPtr->initStep++;
-        break;
-    case 1:
-        Weather_SetTargetBlendCoeffs(12, 8, 1);
-        gWeatherPtr->initStep++;
-        break;
-    case 2:
-        if (Weather_UpdateBlend())
-        {
-            gWeatherPtr->weatherGfxLoaded = TRUE;
-            gWeatherPtr->initStep++;
-        }
-        break;
     }
+    if (gWeatherPtr->cloudSpritesCreated)
+        UpdateClouds();
 }
 
 bool8 Clouds_Finish(void)
 {
-    switch (gWeatherPtr->finishStep)
+    u32 i;
+
+    if (!gWeatherPtr->cloudSpritesCreated)
+        return FALSE;
+
+    if (gWeatherPtr->finishStep == 0)
     {
-    case 0:
-        Weather_SetTargetBlendCoeffs(0, 16, 1);
         gWeatherPtr->finishStep++;
-        return TRUE;
-    case 1:
-        if (Weather_UpdateBlend())
+        for (i = 0; i < CLOUD_COUNT; i++)
         {
-            DestroyCloudSprites();
-            gWeatherPtr->finishStep++;
+            if (IsCloudOnScreen(&sClouds[i]))
+            {
+                Weather_SetTargetBlendCoeffs(8, 16, 2); // zacht laten verdwijnen
+                break;
+            }
         }
-        return TRUE;
     }
-    return FALSE;
+    UpdateClouds();
+    if (Weather_UpdateBlend())
+    {
+        DestroyCloudSprites();
+        return FALSE;
+    }
+    return TRUE;
 }
 
 STATIC_ASSERT(OW_SHADOW_INTENSITY >= 0 && OW_SHADOW_INTENSITY <= 16, ObjEventShadowTransparencyNotInRange)
@@ -178,37 +259,39 @@ bool8 Sunny_Finish(void)
 
 static void CreateCloudSprites(void)
 {
-    u16 i;
-    u8 spriteId;
-    struct Sprite *sprite;
+    u32 i;
 
-    if (gWeatherPtr->cloudSpritesCreated == TRUE)
+    if (gWeatherPtr->cloudSpritesCreated)
         return;
 
     LoadSpriteSheet(&sCloudSpriteSheet);
-    LoadCustomWeatherSpritePalette(gCloudsWeatherPalette);
+    if (GetSpriteTileStartByTag(GFXTAG_CLOUD) == TAG_NONE)
+        return; // geen plek in het videogeheugen: dan gewoon zonder wolken
+
     for (i = 0; i < NUM_CLOUD_SPRITES; i++)
     {
-        spriteId = CreateSpriteUnchecked(&sCloudSpriteTemplate, 0, 0, 0xFF);
+        u32 spriteId = CreateSpriteAtEnd(&sCloudSpriteTemplate, 0, 0, 0xFF);
+
+        gWeatherPtr->sprites.s1.cloudSprites[i] = NULL;
         if (spriteId != MAX_SPRITES)
         {
+            StartSpriteAnim(&gSprites[spriteId], sCloudPieces[i].anim);
+            gSprites[spriteId].invisible = TRUE;
             gWeatherPtr->sprites.s1.cloudSprites[i] = &gSprites[spriteId];
-            sprite = gWeatherPtr->sprites.s1.cloudSprites[i];
-            SetSpritePosToMapCoords(sCloudSpriteMapCoords[i].x + MAP_OFFSET, sCloudSpriteMapCoords[i].y + MAP_OFFSET, &sprite->x, &sprite->y);
-            sprite->coordOffsetEnabled = TRUE;
-        }
-        else
-        {
-            gWeatherPtr->sprites.s1.cloudSprites[i] = NULL;
         }
     }
 
+    for (i = 0; i < CLOUD_COUNT; i++)
+    {
+        sClouds[i].active = FALSE;
+        sClouds[i].pause = 90 + i * CLOUD_PAUSE_MIN;
+    }
     gWeatherPtr->cloudSpritesCreated = TRUE;
 }
 
 static void DestroyCloudSprites(void)
 {
-    u16 i;
+    u32 i;
 
     if (!gWeatherPtr->cloudSpritesCreated)
         return;
@@ -221,14 +304,6 @@ static void DestroyCloudSprites(void)
 
     FreeSpriteTilesByTag(GFXTAG_CLOUD);
     gWeatherPtr->cloudSpritesCreated = FALSE;
-}
-
-static void UpdateCloudSprite(struct Sprite *sprite)
-{
-    // Move 1 pixel left every 2 frames.
-    sprite->data[0] = (sprite->data[0] + 1) & 1;
-    if (sprite->data[0])
-        sprite->x--;
 }
 
 //------------------------------------------------------------------------------

@@ -1,0 +1,26 @@
+#ifndef GUARD_FU_BATTLE_BG_H
+#define GUARD_FU_BATTLE_BG_H
+
+// Levende gevechtsachtergronden (docs/concept/GEVECHTSACHTERGRONDEN.md)
+enum FuBattleBg
+{
+    FU_BG_NONE,
+    FU_BG_SALTERRA,
+    FU_BG_JUNGLE,
+    FU_BG_HELADO,
+    FU_BG_KOSMOS,
+    FU_BG_COUNT,
+};
+
+extern u8 gFuBattleBgForce; // alleen voor testscripts: dwingt een scene af
+
+bool32 FuBattleBg_Load(void);
+bool32 FuBattleBg_IsActive(void);
+void FuBattleBg_Stop(void);
+void FuBattleBg_Reset(void);
+void FuBattleBg_Update(void);
+void FuBattleBg_UpdateSceneOnly(void);
+void FuBattleBg_VBlank(void);
+void FuBattleBg_End(void);
+
+#endif // GUARD_FU_BATTLE_BG_H

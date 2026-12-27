@@ -18,9 +18,14 @@ Vraag van Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van po
 - "qua lucht zie ik amper wat je bedoelt, behalve de bewolking, die is wel tof, evolutie in het landschap vet, surfen loijkt nergens op omdat je in een pokemon zit"
 - **4a wolkenschaduw:** goed. **4b lichtbundels en 4c hitte:** werken zo niet, te subtiel; alleen nog tonen als het veel duidelijker zichtbaar is.
 - **Hitte (Jordi, 27 dec):** "ja maar hitte moet ook bijv niet vervelend worden". Uitwerking Claude: geen beeld dat de hele tijd golft; hooguit kort of af en toe, anders weglaten.
-- **8 evolutie in het landschap:** goed als idee, nog niet in de ROM.
+- **8 evolutie in het landschap:** goed als idee.
 - **7 surfen op je eigen Pokémon:** geschrapt.
 - Nog geen oordeel: 3 (schets), 5, 6a-6c, 9 (A, B, C).
+
+## In de ROM (27 dec, "Bouw allebei in")
+Filmpjes uit de emulator: `rom/wolkenschaduw.mp4`, `rom/evolutie.mp4`.
+- **Wolkenschaduw:** weer `WEATHER_SUNNY_CLOUDS`. Gebieden (keuze Claude): Hoogvlakte, Zoutvlakte, Bergroute, Hoogmeer, Meerroute, Inkapad 1 en 2, Tafelberg, Meren, Wijnvallei, Kustpad, Spoorroute. Ander gebied: `weer=W_` in `sielo_regio.py` (of `sielo_inhoud.py`). Per wolk 8 tot 18 seconden pauze, 's nachts niet. Tekening: `tools/grounded/wolkenschaduw.py`, code: `src/field_weather_effect.c`. Boomtoppen en daken (bovenste kaartlaag) krijgen geen schaduw; een spiegeling in water verdwijnt even onder de wolk.
+- **Evolutie:** de gevechtsachtergrond van de plek waar je bent, Pokémon op het platform in het midden, landschap wordt donker, draaiend licht in de kleur van het type van de evolutie. Zonder eigen scene is het de gewone Emerald-achtergrond; komt er een scene bij, dan werkt die hier vanzelf. Code: `src/fu_evolution_light.c`, `src/evolution_scene.c`; tekening: `tools/grounded/evolutielicht.py`. De evolutie bij ruilen is nog de oude.
 
 ## Nr. 1 vervallen (27 dec)
 - Jordi: "kind feynman is al met de achtergronden bezig en vgm beter dan jij toch?" en "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". Dus: **de cirkels blijven** en de gevechtsachtergronden horen bij het gesprek "Fight achtergronden verbeteren" (branch `claude/kind-feynman-999rqv`, tool `gevechtsachtergronden.py`). De versie zonder cirkels hieronder is naslag en wordt niet ingebouwd.

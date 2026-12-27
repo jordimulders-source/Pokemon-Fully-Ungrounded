@@ -2,12 +2,15 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "evolution_scene.h"
 #include "evolution_graphics.h"
+#include "fu_battle_bg.h"
+#include "fu_evolution_light.h"
 #include "gpu_regs.h"
 #include "item.h"
 #include "link.h"
@@ -42,7 +45,7 @@ struct EvoInfo
     u8 postEvoSpriteId;
     u8 evoTaskId;
     u8 delayTimer;
-    u16 savedPalette[48];
+    u16 savedPalette[48]; // alleen de ruilscene
 };
 
 static EWRAM_DATA struct EvoInfo *sEvoStructPtr = NULL;
@@ -58,14 +61,13 @@ static void Task_TradeEvolutionScene(u8 taskId);
 static void CB2_EvolutionSceneUpdate(void);
 static void CB2_TradeEvolutionSceneUpdate(void);
 static void EvoDummyFunc(void);
+static void LoadEvolutionLandscape(void);
 static void VBlankCB_EvolutionScene(void);
 static void VBlankCB_TradeEvolutionScene(void);
 static void EvoScene_DoMonAnimAndCry(u8 monSpriteId, enum Species speciesId);
 static bool32 EvoScene_IsMonAnimFinished(u8 monSpriteId);
 static void StartBgAnimation(bool8 isLink);
-static void StopBgAnimation(void);
 static void Task_AnimateBg(u8 taskId);
-static void RestoreBgAfterAnim(void);
 
 static const u16 sUnusedPal1[] = INCGFX_U16("graphics/evolution_scene/unused_1.pal", ".gbapal");
 static const u32 sBgAnim_Gfx[] = INCGFX_U32("graphics/evolution_scene/bg.png", ".4bpp.smol");
@@ -206,6 +208,16 @@ void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool3
     SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
+// FU: het landschap van deze plek, zoals in een gevecht
+static void LoadEvolutionLandscape(void)
+{
+    gFieldTimers.terrain = B_TERRAIN_NONE; // van het laatste gevecht
+    gFieldStatuses &= ~STATUS_FIELD_GLITCH_CITY;
+    gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    FuBattleBg_Reset();
+    LoadBattleTextboxAndBackground();
+}
+
 void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, u8 partyId)
 {
     u8 name[POKEMON_NAME_BUFFER_SIZE];
@@ -234,13 +246,11 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     gBattle_BG1_Y = 0;
     gBattle_BG2_X = 0;
     gBattle_BG2_Y = 0;
-    gBattle_BG3_X = 256;
+    gBattle_BG3_X = EVO_BG_X;
     gBattle_BG3_Y = 0;
 
-    gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
-
     InitBattleBgsVideo();
-    LoadBattleTextboxAndBackground();
+    LoadEvolutionLandscape();
     ResetSpriteData();
     ScanlineEffect_Stop();
     ResetTasks();
@@ -267,7 +277,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
 
     SetMultiuseSpriteTemplateToPokemon(currSpecies, B_POSITION_OPPONENT_LEFT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
-    sEvoStructPtr->preEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+    sEvoStructPtr->preEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, FuEvoLight_GetMonY(currSpecies), 30);
 
     gSprites[id].callback = SpriteCallbackDummy_2;
     gSprites[id].oam.paletteNum = 1;
@@ -282,7 +292,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
 
     SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
-    sEvoStructPtr->postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+    sEvoStructPtr->postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, FuEvoLight_GetMonY(postEvoSpecies), 30);
     gSprites[id].callback = SpriteCallbackDummy_2;
     gSprites[id].oam.paletteNum = 2;
     gSprites[id].invisible = TRUE;
@@ -298,7 +308,8 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
 
-    memcpy(&sEvoStructPtr->savedPalette, &gPlttBufferUnfaded[BG_PLTT_ID(2)], sizeof(sEvoStructPtr->savedPalette));
+    FuEvoLight_SavePalette();
+    gEvoSparkleOffsetY = -20; // de Pokemon staat hoger dan in de ruilscene
 
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP);
 
@@ -340,13 +351,11 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     gBattle_BG1_Y = 0;
     gBattle_BG2_X = 0;
     gBattle_BG2_Y = 0;
-    gBattle_BG3_X = 256;
+    gBattle_BG3_X = EVO_BG_X;
     gBattle_BG3_Y = 0;
 
-    gBattleEnvironment = BATTLE_ENVIRONMENT_PLAIN;
-
     InitBattleBgsVideo();
-    LoadBattleTextboxAndBackground();
+    LoadEvolutionLandscape();
     ResetSpriteData();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 4;
@@ -359,7 +368,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
 
     SetMultiuseSpriteTemplateToPokemon(postEvoSpecies, B_POSITION_OPPONENT_RIGHT);
     gMultiuseSpriteTemplate.affineAnims = gDummySpriteAffineAnimTable;
-    sEvoStructPtr->postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, 64, 30);
+    sEvoStructPtr->postEvoSpriteId = id = CreateSprite(&gMultiuseSpriteTemplate, 120, FuEvoLight_GetMonY(postEvoSpecies), 30);
 
     gSprites[id].callback = SpriteCallbackDummy_2;
     gSprites[id].oam.paletteNum = 2;
@@ -475,6 +484,7 @@ void TradeEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, u8 pr
     StringCopy(gStringVar2, GetSpeciesName(postEvoSpecies));
 
     gAffineAnimsDisabled = TRUE;
+    gEvoSparkleOffsetY = 0;
 
     // preEvo sprite
     currSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -531,6 +541,7 @@ static void CB2_EvolutionSceneUpdate(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+    FuBattleBg_UpdateSceneOnly();
 }
 
 static void CB2_TradeEvolutionSceneUpdate(void)
@@ -658,7 +669,7 @@ static void Task_EvolutionScene(u8 taskId)
         gTasks[taskId].tState = EVOSTATE_CANCEL;
         gSpecialVar_Result = EVO_EVENT_INTERRUPTED;
         gTasks[sEvoGraphicsTaskId].tEvoStopped = TRUE;
-        StopBgAnimation();
+        FuEvoLight_Stop();
         return;
     }
 
@@ -698,16 +709,16 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_START_MUSIC:
         if (!IsSEPlaying())
         {
-            // Start music, fade background to black
+            // Start music, darken the landscape
             PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
+            BeginNormalPaletteFade(EVO_BG_PALS, 4, 0, EVO_DIM, EVO_DIM_COLOR);
         }
         break;
     case EVOSTATE_START_BG_AND_SPARKLE_SPIRAL:
         if (!gPaletteFade.active)
         {
-            StartBgAnimation(FALSE);
+            FuEvoLight_Start(gTasks[taskId].tPostEvoSpecies);
             sEvoGraphicsTaskId = EvolutionSparkles_SpiralUpward(17);
             gTasks[taskId].tState++;
         }
@@ -757,9 +768,9 @@ static void Task_EvolutionScene(u8 taskId)
         if (IsSEPlaying())
         {
             m4aMPlayAllStop();
-            memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], sEvoStructPtr->savedPalette, sizeof(sEvoStructPtr->savedPalette));
-            RestoreBgAfterAnim();
-            BeginNormalPaletteFade(0x1C, 0, 0x10, 0, RGB_BLACK);
+            FuEvoLight_RestorePalette();
+            FuEvoLight_Stop();
+            BeginNormalPaletteFade(EVO_BG_PALS, 1, EVO_DIM, 0, EVO_DIM_COLOR);
             gTasks[taskId].tState++;
         }
         break;
@@ -837,6 +848,7 @@ static void Task_EvolutionScene(u8 taskId)
             FreeMonSpritesGfx();
             FREE_AND_SET_NULL(sEvoStructPtr);
             FreeAllWindowBuffers();
+            FuBattleBg_End();
             SetMainCallback2(gCB2_AfterEvolution);
         }
         break;
@@ -844,7 +856,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             m4aMPlayAllStop();
-            BeginNormalPaletteFade(0x6001C, 0, 0x10, 0, RGB_WHITE);
+            BeginNormalPaletteFade(0x60000 | EVO_BG_PALS, 0, 0x10, 0, RGB_WHITE);
             gTasks[taskId].tState++;
         }
         break;
@@ -975,6 +987,7 @@ static void Task_EvolutionScene(u8 taskId)
             if (!gPaletteFade.active)
             {
                 FreeAllWindowBuffers();
+                FuBattleBg_End();
                 ShowSelectMovePokemonSummaryScreen(gParties[B_TRAINER_PLAYER], gTasks[taskId].tPartyId,
                             CB2_EvolutionSceneLoadGraphics,
                             gMoveToLearn);
@@ -1483,6 +1496,7 @@ static void VBlankCB_EvolutionScene(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
+    FuBattleBg_VBlank();
 }
 
 static void VBlankCB_TradeEvolutionScene(void)
@@ -1683,31 +1697,6 @@ static void UNUSED PauseBgPaletteAnim(void)
 }
 
 #undef tPaused
-
-static void StopBgAnimation(void)
-{
-    u8 taskId;
-
-    if ((taskId = FindTaskIdByFunc(Task_UpdateBgPalette)) != TASK_NONE)
-        DestroyTask(taskId);
-    if ((taskId = FindTaskIdByFunc(Task_AnimateBg)) != TASK_NONE)
-        DestroyTask(taskId);
-
-    FillPalette(RGB_BLACK, BG_PLTT_ID(10), PLTT_SIZE_4BPP);
-    RestoreBgAfterAnim();
-}
-
-static void RestoreBgAfterAnim(void)
-{
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    gBattle_BG1_X = 0;
-    gBattle_BG1_Y = 0;
-    gBattle_BG2_X = 0;
-    SetBgAttribute(1, BG_ATTR_PRIORITY, GetBattleBgTemplateData(1, 5));
-    SetBgAttribute(2, BG_ATTR_PRIORITY, GetBattleBgTemplateData(2, 5));
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG3_ON | DISPCNT_BG0_ON | DISPCNT_OBJ_1D_MAP);
-    Free(sBgAnimPal);
-}
 
 static void EvoScene_DoMonAnimAndCry(u8 monSpriteId, enum Species speciesId)
 {

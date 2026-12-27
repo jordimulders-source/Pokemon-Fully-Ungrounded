@@ -188,7 +188,7 @@ class Kaart:
             def plak(q,dy,dx):
                 Y,X=y+dy+32,x+dx+32; h,w=q.shape; a,b=max(0,-Y),max(0,-X); r=m[Y+a:Y+h,X+b:X+w]; r|=q[a:a+r.shape[0],b:b+r.shape[1]]
             if sc=='palen':                                     # twee losse palen (slinger): alleen naast elke paal een schaduw
-                for x1 in (x+7,x+o.w-1): O=(y+on+4)//8*8+4; E=(x1+6)//4*4; m[32+O-28:32+O,32+x1+1:32+E]=True
+                for x1 in (x+7,x+o.w-1): O=(y+on+4)//8*8+4; E=(x1+6)//4*4; m[32+O-28:32+O,32+x1-2:32+E]=True
                 s.donker(m[32:-32,32:-32],1); continue
             if sc=='gebouw':                                    # vaste schaduwvorm: weinig verschillende tegels
                 xs=np.flatnonzero(al[max(0,on-20):on+1].any(0)); x0,x1=x+xs[0],x+xs[-1]; yb=y+on

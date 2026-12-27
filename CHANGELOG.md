@@ -9644,3 +9644,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2176] - Interieurs, proefronde 1
 - Zes proefkamers in de eigen stijl in plaats van de vier Emerald-kamers die 143 huizen nu delen: Pokémon Center en wevershuis (La Caltura), sambaschool (Rio de Saudade), huis van zout (Salterra), boomhut (Astrazonas), berghut (Helado Heights).
 - Nieuwe bouwdoos met ruim vijftig meubels, kamers in elke vorm, zonlicht door de ramen (`tools/concept/kaarten/binnen.py`). Beelden: `docs/concept/kaarten/interieur/r1/`. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2177] - Alle evolutie-items liggen ergens (voorlopig)
+- Negen items die nergens lagen, op bestaande itemplekken in ruil voor een Great Ball, Ultra Ball, Oran Berry of Max Ether: Razor Claw (Hoge pas), Razor Fang (Kloven), Oval Stone (Orilla Walk), Prism Scale (Hoog meer), Unremarkable Teacup (Wijnvallei), King's Rock (Kustpad), Dragon Scale (Azul Strait), Masterpiece Teacup (Psychic tempel), Black Augurite (Galápagos).
+- Volledige lijst met alle evolutie-items en hun plekken onderaan `docs/concept/VINDPLAATSEN.md`.
+- `dex_check.py` telde ongebruikte itemscripts van Hoenn en Kanto mee en miste Upgrade (oude schrijfwijze); opgelost.

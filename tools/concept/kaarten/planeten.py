@@ -169,7 +169,7 @@ def aankleden(K,D):
         for d in range(4): g.r(CX*P+7-d,q+d,CX*P+8+d,q+d,GOUD[1]); g.r(CX*P+4+d,q+d+4,CX*P+11-d,q+d+4,GOUD[2])
     g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
     for x in (CX-4,CX+4): zet(zuil8(),x,y0+1,1,0,-3)
-    meubel(pm.orrery3(),CX-5,y0+4,2,0,True); meubel(pm.ring3(),CX+4,y0+4,2,2,True); D['poort'].append((CX+4,y0+4))      # links en rechts van het podium
+    meubel(pm.orrery3(),CX-5,y0+5,2,0,True); meubel(pm.ring3(),CX+4,y0+5,2,2,True); D['poort'].append((CX+4,y0+5))      # links en rechts van het podium
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
     y=HAL['y0']; meubel(pm.ring3(),CX+3,y,2,0,True); D['poort_hal']=(CX+3,y); meubel(pm.kast3(2),CX-5,y,2,0); meubel(pm.tafel3(),CX-5,HAL['y1'],2,1); meubel(pm.stoel(HOUT,NACHT),CX-3,HAL['y1'],1,1); meubel(pm.plant3(),CX+5,HAL['y1'],1,-6)

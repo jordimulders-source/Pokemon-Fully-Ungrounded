@@ -54,12 +54,14 @@ def controle(D, S, P, tab, kwijt, APART):
     fout += [f'{k} is nergens te krijgen' for k in alle if k not in kan]
     laat = [f"{k} (fase {S[k]['fase']}, pas in {min(P[i]['fase'] for (i, m), t in tab.items() if k in t)})" for k in S if k in wild and min(P[i]['fase'] for (i, m), t in tab.items() if k in t) > S[k]['fase'] + 1]
     if laat: print('meer dan één fase later dan gevraagd:', ', '.join(laat))
-    nodig = collections.defaultdict(list)
-    for x in alle:
+    nodig = collections.defaultdict(list); evoitems = collections.defaultdict(list)
+    for x in sorted(k for k in kan if k in D):
         for e in D[x]['evo']:
             for it in ([e[1]] if e[0] == 'ITEM' else []) + [q[1] for q in e[3] if q[0] == 'IF_HOLD_ITEM' and e[0] != 'TRADE']:
-                if it not in items and e[2] not in nodig[it] and e[2] in D: nodig[it].append(e[2])
-    controle.uit = dict(alle=alle, wild=wild, nodig={k: v for k, v in nodig.items() if v}, dex=len({D[k]['dex'] for k in alle}), res=res, kan=kan)
+                if e[2] not in D: continue
+                if e[2] not in evoitems[it]: evoitems[it].append(e[2])
+                if it not in items and e[2] not in nodig[it]: nodig[it].append(e[2])
+    controle.uit = dict(items=items, evoitems=evoitems, alle=alle, wild=wild, nodig={k: v for k, v in nodig.items() if v}, dex=len({D[k]['dex'] for k in alle}), res=res, kan=kan)
     print(f"{len(alle)} soorten (met regional forms), {controle.uit['dex']} dexnummers; {sum(k in wild for k in alle)} in het wild, {len(fout)} fouten")
     for f in fout: print('FOUT:', f)
     return fout
@@ -131,6 +133,13 @@ def schrijf(D, S, P, tab, APART, toon):
     for g, v in APART.items(): w(f"- **{g}:** {', '.join(N(k) for k in v.split())}.")
     w('- **Twee andere starters:** nergens te krijgen na je keuze. Dat botst met "alle Pokémon zijn te krijgen".')
     w('- **Vormen zonder plek:** de andere letters van Unown, de andere Vivillon-patronen en de andere kleuren van Minior.')
-    w('- **Evolutie-items die nog nergens liggen of te koop zijn** (dus deze evoluties lukken nu nog niet):')
-    for it, v in sorted(U['nodig'].items()): w(f"  - {net(it)}: {', '.join(N(k) for k in v)}")
+    if U['nodig']:
+        w('- **Evolutie-items die nog nergens liggen of te koop zijn** (dus deze evoluties lukken nu nog niet):')
+        for it, v in sorted(U['nodig'].items()): w(f"  - {net(it)}: {', '.join(N(k) for k in v)}")
+    plek = {w_.lower(): f'{n} ({w_})' for w_, n in vast.items()}; plek.update({p['k'].replace('_', '').lower(): naam[p['k']] for p in P})
+    w('\n## Waar liggen de evolutie-items?\n\nVoorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er één keer per genoemde plek; evolutiestenen komen later ook te koop op de bodem van La Caltura.\n')
+    w('| Item | Voor | Plek |'); w('|---|---|---|')
+    for it, v in sorted(U['evoitems'].items()):
+        pl = list(dict.fromkeys(plek.get(q.lower(), q) for q in U['items'].get(it, [])))
+        w(f"| {net(it)} | {', '.join(N(k) for k in v)} | {', '.join(pl)} |")
     open(os.path.join(REPO, 'docs/concept/VINDPLAATSEN.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')

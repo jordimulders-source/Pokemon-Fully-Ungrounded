@@ -13,6 +13,9 @@
 - Plan en volgorde: `docs/concept/kaarten/vergelijking/README.md`. Begin (na akkoord): bouwer uitbreiden, dan Nevado Pass en de Spoortunnel als proef.
 - Good Rod en Super Rod liggen nergens in de wereld, terwijl de vindplaatsen ze nodig hebben.
 
+## Keuring kaarten (27 dec)
+- Jordi kiest per punt wat we aanpakken (`docs/concept/kaarten/keuring_27dec/README.md`); daarna repareren in de volgorde die daar staat.
+
 ## Vindplaatsen (26 dec): open punten
 - Jordi bekijkt de verdeling (`docs/concept/VINDPLAATSEN.md`); de aparte lijst staat onderaan dat document.
 - Evolutie-items liggen allemaal ergens, voorlopig (27 dec, tabel in zelfde document); vaak maar één exemplaar (King's Rock is voor drie evoluties). Definitieve plekken en de winkel op de bodem van La Caltura volgen met de kaart.

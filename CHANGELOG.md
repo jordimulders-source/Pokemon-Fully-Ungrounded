@@ -9794,3 +9794,9 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - **Uitkomst:** bijna elke route is dezelfde bak van ±75×62; op de 26 nagerekende routes kun je alle gras en trainers ontwijken; één vondst per 668 loopcellen (Hoenn 108); nul verborgen items. De dungeons hebben goede puzzels, maar zijn nog geen plekken.
 - **Voorstel:** plan in `docs/concept/kaarten/vergelijking/README.md`, met zes nieuwe routevormen, drie dungeon-herontwerpen en een invulling per gebied. Overzicht: `vergelijking.png`.
 - Nieuw gereedschap: `kaartmeting.py` (beeld en cijfers van elke kaart) en `tools/concept/kaarten/schetsen/` (schetsen met controle op vastzitten).
+
+### [v.0.0.2199] - Keuring van alle kaarten en graphics
+- Alle kaarten, binnenkamers, figuren en schermen gekeurd door elf agents, met tegencontrole: 428 bevindingen, samengevat in veertien grote punten met oorzaak en aanpak. **Nog niets gerepareerd; Jordi kiest.**
+- Beoordelingspagina met uitsnedes: https://claude.ai/artifact/D42rB8q328bhBqNiEwyhBs. Verslag, cijfers per kaart en alle bevindingen: `docs/concept/kaarten/keuring_27dec/`.
+- Grootste oorzaken: de kaartranden komen uit één functie (`zoom()` in `spel.py`), één grastegel en één watergolfje overal, platte bouwsels uit de eerste rondes, en de boomhut van Fortree als kamer in 38 huizen.
+- Nieuwe tools: `tools/concept/kaarten/keurbeelden.py` (alle kaarten als beeld met celnummers, uit de ROM-data) en `keur_vlekken.py` (meet kleurvlekken na de GBA-omzetting).

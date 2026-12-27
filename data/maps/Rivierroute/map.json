@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 49,
-      "y": 42,
+      "x": 37,
+      "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHEWTLE)",
-      "x": 35,
-      "y": 26,
+      "x": 62,
+      "y": 28,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 21,
-      "y": 46,
+      "x": 51,
+      "y": 44,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 61,
-      "y": 21,
+      "x": 14,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -139,14 +139,14 @@
       "x": 8,
       "y": 36,
       "elevation": 0,
-      "dest_map": "MAP_VERDRONKENWOUD",
+      "dest_map": "MAP_RIVIERDORP",
       "dest_warp_id": "1"
     },
     {
       "x": 8,
       "y": 37,
       "elevation": 0,
-      "dest_map": "MAP_VERDRONKENWOUD",
+      "dest_map": "MAP_RIVIERDORP",
       "dest_warp_id": "1"
     },
     {
@@ -157,10 +157,10 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 30,
+      "x": 29,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_RIVIERROUTE_POKEMON_CENTER_1F",
+      "dest_map": "MAP_RIVIERROUTE_HOUSE2",
       "dest_warp_id": "0"
     }
   ],

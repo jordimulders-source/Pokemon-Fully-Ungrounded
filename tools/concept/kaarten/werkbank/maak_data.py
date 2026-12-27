@@ -74,7 +74,7 @@ class Scr:
                 if x in s.b and x not in z and x not in T: (T if '.string' in s.b[x] else z).append(x)
         return [s.tekst(x) for x in T],tr
 # ---- kaarten
-GR=json.load(open('data/maps/map_groups.json')); ALLE=[m for g in ('gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen') for m in GR[g] if not m.startswith('Stock_') and m!='TestMap']; J={m:json.load(open(f'data/maps/{m}/map.json')) for m in ALLE}; NAAM={j['id']:m for m,j in J.items()}
+GR=json.load(open('data/maps/map_groups.json')); ALLE=[m for g in ('gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen','gMapGroup_SieloDorpen') for m in GR[g] if not m.startswith('Stock_') and m!='TestMap']; J={m:json.load(open(f'data/maps/{m}/map.json')) for m in ALLE}; NAAM={j['id']:m for m,j in J.items()}
 KEY={v[0]:k for k,v in KAART.items()}
 for k in REG: KEY[''.join(t.capitalize() for t in k.split('_'))]=k
 def scherm(m):
@@ -106,7 +106,7 @@ def main(U):
     for im,x,y in vel: v.paste(im,(x,y))
     v.save(U+'/sprites.png',optimize=True)
     # wereldbeeld: zelfde plekken als overzicht.py
-    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(kruinwoud=(1235,490),kruinen=(1310,490),havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290)); P=3; F=2.75; beeld={}
+    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(kruinwoud=(1235,490),kruinen=(1310,490),havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290),kloofdorp=(365,640),watervalstad=(590,760),oerwouddorp=(870,700),koffiedorp=(1375,140),rivierdorp=(1320,585),vissersdorp=(1320,690)); P=3; F=2.75; beeld={}
     BUIT=[m for m in ALLE if m in KEY]; zonder=[m for m in BUIT if KEY[m] not in POS]; assert not zonder,zonder
     tset=[]
     for ts,ms in TS.items():

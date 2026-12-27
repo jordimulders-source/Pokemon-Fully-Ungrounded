@@ -7,6 +7,6 @@ Rivierroute_House1_EventScript_Npc::
 	end
 
 Rivierroute_House1_Text_Npc:
-	.string "The river goes up in spring and\n"
-	.string "down in autumn. So does my ladder.$"
+	.string "I am only here until my boots are\n"
+	.string "dry. That was in February.$"
 

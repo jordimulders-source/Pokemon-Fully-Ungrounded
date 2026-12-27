@@ -55,7 +55,7 @@ Wijnvallei_Text_OctavioPost:
 
 Wijnvallei_Text_Sign1:
 	.string "Wijnvallei\n"
-	.string "East: Kloven$"
+	.string "East: Kloofdorp$"
 
 Wijnvallei_Text_Sign2:
 	.string "Wijnvallei\n"

@@ -18,7 +18,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
       "x": 6,
-      "y": 6,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "4"
+      "dest_warp_id": "5"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "4"
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [],

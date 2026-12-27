@@ -25,7 +25,11 @@ Spoortunnel_Text_Npc1:
 	.string "The cart goes where the switches\n"
 	.string "send it, and I do not mean me.\p"
 	.string "Pull a lever, see which rail\n"
-	.string "turns, then step into the cart.$"
+	.string "turns, then step into the cart.\p"
+	.string "The old mine is below us. One\n"
+	.string "lever down there still works on\l"
+	.string "the rails up here. Nobody knows\l"
+	.string "why, so nobody touches it.$"
 
 Spoortunnel_Text_EmilioIntro:
 	.string "Mind the gap! Mind the rails! Mind\n"

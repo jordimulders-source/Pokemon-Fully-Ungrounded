@@ -23,9 +23,9 @@ Kratergrot_EventScript_Npc2::
 Kratergrot_Text_Npc1:
 	.string "Stand on a star, look towards\n"
 	.string "another one and press on.\p"
-	.string "There is light for four lines.\n"
-	.string "Draw a fifth, and the oldest one\l"
-	.string "goes out.$"
+	.string "There is light for four lines, all\n"
+	.string "floors together. Draw a fifth, and\l"
+	.string "the oldest one goes out.$"
 
 Kratergrot_Text_Npc2:
 	.string "There is a picture on the gate up\n"

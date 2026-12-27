@@ -33,6 +33,22 @@
       "respawn_npc": "LOCALID_WOESTIJNDORP_NURSE"
     },
     {
+      "id": "HEAL_LOCATION_WIJNVALLEI",
+      "map": "MAP_WIJNVALLEI",
+      "x": 49,
+      "y": 29,
+      "respawn_map": "MAP_WIJNVALLEI_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_WIJNVALLEI_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_MEREN",
+      "map": "MAP_MEREN",
+      "x": 63,
+      "y": 41,
+      "respawn_map": "MAP_MEREN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_MEREN_NURSE"
+    },
+    {
       "id": "HEAL_LOCATION_HAVENSTAD",
       "map": "MAP_HAVENSTAD",
       "x": 38,
@@ -47,6 +63,14 @@
       "y": 27,
       "respawn_map": "MAP_STRANDSTAD_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_STRANDSTAD_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HOOGMEER",
+      "map": "MAP_HOOGMEER",
+      "x": 33,
+      "y": 60,
+      "respawn_map": "MAP_HOOGMEER_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HOOGMEER_NURSE"
     },
     {
       "id": "HEAL_LOCATION_RUINESTAD",
@@ -89,12 +113,52 @@
       "respawn_npc": "LOCALID_SMELTKROES_NURSE"
     },
     {
-      "id": "HEAL_LOCATION_RIVIERROUTE",
-      "map": "MAP_RIVIERROUTE",
-      "x": 30,
+      "id": "HEAL_LOCATION_KLOOFDORP",
+      "map": "MAP_KLOOFDORP",
+      "x": 46,
       "y": 27,
-      "respawn_map": "MAP_RIVIERROUTE_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_RIVIERROUTE_NURSE"
+      "respawn_map": "MAP_KLOOFDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_KLOOFDORP_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_WATERVALSTAD",
+      "map": "MAP_WATERVALSTAD",
+      "x": 11,
+      "y": 43,
+      "respawn_map": "MAP_WATERVALSTAD_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_WATERVALSTAD_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_OERWOUDDORP",
+      "map": "MAP_OERWOUDDORP",
+      "x": 25,
+      "y": 26,
+      "respawn_map": "MAP_OERWOUDDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OERWOUDDORP_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_KOFFIEDORP",
+      "map": "MAP_KOFFIEDORP",
+      "x": 30,
+      "y": 32,
+      "respawn_map": "MAP_KOFFIEDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_KOFFIEDORP_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RIVIERDORP",
+      "map": "MAP_RIVIERDORP",
+      "x": 35,
+      "y": 19,
+      "respawn_map": "MAP_RIVIERDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_RIVIERDORP_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VISSERSDORP",
+      "map": "MAP_VISSERSDORP",
+      "x": 32,
+      "y": 27,
+      "respawn_map": "MAP_VISSERSDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_VISSERSDORP_NURSE"
     },
     {
       "id": "HEAL_LOCATION_DIEPEJUNGLE",

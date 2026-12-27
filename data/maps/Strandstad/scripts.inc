@@ -86,5 +86,5 @@ Strandstad_Text_Sign2:
 
 Strandstad_Text_Sign3:
 	.string "Rio de Saudade\n"
-	.string "North: Bajada Path$"
+	.string "North: Oerwouddorp$"
 

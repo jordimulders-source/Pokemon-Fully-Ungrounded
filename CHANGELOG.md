@@ -9644,3 +9644,153 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2176] - Interieurs, proefronde 1
 - Zes proefkamers in de eigen stijl in plaats van de vier Emerald-kamers die 143 huizen nu delen: Pokémon Center en wevershuis (La Caltura), sambaschool (Rio de Saudade), huis van zout (Salterra), boomhut (Astrazonas), berghut (Helado Heights).
 - Nieuwe bouwdoos met ruim vijftig meubels, kamers in elke vorm, zonlicht door de ramen (`tools/concept/kaarten/binnen.py`). Beelden: `docs/concept/kaarten/interieur/r1/`. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2177] - Battle! Huacasa: reset, eerst het genre
+- Jordi wil opnieuw beginnen bij het genre: vrolijk, passend bij de Andes, mysterieus en historisch. Ronde 1 vervallen; drie genres voorgelegd (`docs/concept/muziek/huacasa/README.md`). Alleen documenten.
+
+### [v.0.0.2178] - Ungrounded-trainers eruit, regiokaart v6 zoals Hoenn
+- **Oude trainers van Hoenn en Ungrounded uit de code** (Jordi); alleen Keccles en Sick Blik blijven. Van "op" naar 926 vrije trainernummers. De Sielo-trainers houden hun nummer, ook bij een volgende kaartronde. De Ungrounded-teams in de battle sim staan er nog in.
+- **Fout opgelost:** gehoorzaamheid en inhaal-EXP keken naar de levels van gym leaders die al weg waren, waardoor de grens op level 0 stond. Nu de vastgelegde gymlevels: 18, 24, 30, 36, 47, 54, 63, 75 en 90 voor de League.
+- **Regiokaart v6 (voorstel):** geen gele stippen meer, alleen steden en dorpen een icoon, optionele wegen blijven bos, zoals op de kaart van Hoenn. Vier versies naast elkaar: `docs/concept/regiokaart6_versies.png`.
+
+### [v.0.0.2179] - Alle evolutie-items liggen ergens (voorlopig)
+- Negen items die nergens lagen, op bestaande itemplekken in ruil voor een Great Ball, Ultra Ball, Oran Berry of Max Ether: Razor Claw (Hoge pas), Razor Fang (Kloven), Oval Stone (Orilla Walk), Prism Scale (Hoog meer), Unremarkable Teacup (Wijnvallei), King's Rock (Kustpad), Dragon Scale (Azul Strait), Masterpiece Teacup (Psychic tempel), Black Augurite (Galápagos).
+- Volledige lijst met alle evolutie-items en hun plekken onderaan `docs/concept/VINDPLAATSEN.md`.
+- `dex_check.py` telde ongebruikte itemscripts van Hoenn en Kanto mee en miste Upgrade (oude schrijfwijze); opgelost.
+
+### [v.0.0.2180] - Battle! Huacasa ronde 2: vier genreproeven
+- Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2181] - Regiokaart v6: elke weg getekend, tien dorpen erbij (voorstel)
+- Elke weg staat op de kaart (Jordi), met groen ertussen zodat het geen oranje vlak wordt. Steden rood, dorpen blauw, grotten en natuurplekken alleen een naam.
+- Van 11 naar 21 steden en dorpen. Vier plekken met al wat huizen worden een echt dorp (Wijnvallei, Meren, Hoog meer, Galápagos); zes komen erbij (Kloofdorp, Waterval, Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp; werktitels). Uitwerking: `docs/concept/WERELDPLAN.md`. Nog niets gebouwd.
+
+### [v.0.0.2182] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
+- Ronde 1 afgekeurd door Jordi (inconsistent, lo fi, perspectief, vloekende kleuren, boom in een tapijt). De zelfgebouwde meubels zijn vervangen door echte meubels en vloeren uit Emerald en FireRed, omgezet naar één kleurenset per kamer; alleen het weefgetouw, de oven, de haard, de trommels, de kostuums, de kristallen, de boom, de kleden en de ramen zijn zelf getekend, in dezelfde tekenregels (`docs/concept/kaarten/interieur/r2/`). Nog niet in de ROM.
+
+### [v.0.0.2183] - Cosmic-moves verdeeld over bestaande Pokémon
+- Op verzoek van Jordi krijgen 30 bestaande soorten en vormen Cosmic-moves in hun learnset (level tussen haakjes). Niets weggehaald.
+
+| Pokémon | Nieuw (level) |
+|---|---|
+| Clefairy | Stardust (6), Comet Punch (20), Moonfall (52) |
+| Clefable | Stardust (1), Comet Punch (1), Moonfall (1) |
+| Staryu | Stardust (6), Pulsar (28) |
+| Starmie | Stardust (6), Pulsar (28), Gamma Burst (64) |
+| Solrock | Orbit (18), Solar Flare (34), Barycenter (42) |
+| Solclipse | Orbit (18), Solar Flare (34) |
+| Baltoy | Orbit (14), Laser Beam (36) |
+| Claydol | Orbit (14), Laser Beam (36), Gravity (46) |
+| Metang | Comet Punch (30), Liftoff (38) |
+| Metagross | Comet Punch (30), Liftoff (38), Barycenter (57) |
+| Deoxys Normal | Laser Beam (28), Wormhole (40), Gamma Burst (79) |
+| Deoxys Attack | Laser Beam (28), Supernova (79) |
+| Deoxys Defense | Laser Beam (28), Space Junk (46) |
+| Deoxys Speed | Laser Beam (28), Shooting Star (40) |
+| Sigilyph | Stardust (12), Wormhole (42) |
+| Elgyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Beheeyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Dottler | Stardust (1) |
+| Orbeetle | Stardust (1), Laser Beam (34), Wormhole (42), Gravity (46) |
+| Minior | Shooting Star (6), Space Junk (33), Re Entry (47) |
+| Ledyba | Shooting Star (17) |
+| Ledian | Shooting Star (17) |
+| Ledinaut | Shooting Star (17) |
+| Sunflora | Solar Flare (36) |
+| Volcarona | Solar Flare (50) |
+| Magneton | Pulsar (43) |
+| Magnezone | Pulsar (43) |
+| Porygon2 | Space Junk (30) |
+| Porygon Z | Space Junk (30), Wormhole (47) |
+| Dusknoir | Wormhole (44) |
+
+- Voorstel voor teams van zes voor Bleb Florp in de battle sim: `docs/concept/sprites/dada_team/SPEC.md` (onderaan). Nog niet in de sim; wacht op Jordi.
+
+### [v.0.0.2184] - Gebouwen en standbeelden naar onze Pokémon, ronde 2
+- Baltoy (klein en groot) en de kleine Claydol opnieuw gebouwd, recht van voren en in dezelfde steen als de kolos; ook de oude versies met mos.
+- Sipmate, Ludicolo en Glyptitan opgepoetst: stoep, ingang van één cel met kozijn, netter volume en licht, contour zoals bij de gyms.
+- Ronde 1 bewaard; vergelijking en montage in de stad in `docs/concept/kaarten/pokegebouwen/`. Niet in de ROM.
+
+### [v.0.0.2185] - Muziek voor de Discogrot, ronde 1
+- Drie clips van 36 s op verzoek van Jordi: Italo-disco, space disco en jaren 80-disco in de stijl van lange 12-inch-hits (`docs/concept/muziek/discogrot/`). Alle drie op 112 bpm, de tel van de lampen in de grot. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2186] - Muziek voor de Discogrot, ronde 2 zonder solist
+- Ronde 1 afgekeurd door Jordi ("weer een instrument de hele melodie laten bepalen"). Drie nieuwe clips waarin geen enkel instrument de melodie draagt: de bas is een riff, de rest antwoordt elkaar (`docs/concept/muziek/discogrot/`). Niet in de ROM; wacht op Jordi.
+- Om herhaling te voorkomen: nieuwe verplichte paragraaf bovenaan `docs/lessen/MUZIEK_KERN.md` en een controle (`tools/grounded/solist_check.py`) die bij de Discogrot-opnames afgekeurde clips tegenhoudt.
+
+### [v.0.0.2187] - Standbeelden van Claydol, ronde 3
+- De losse armen van beide Claydol-beelden zijn nu die van het model (knokige hand, rode banden, dunne steel) in plaats van een staaf met een ronde knop.
+- Mos op de begroeide versies ligt nu op het oppervlak, alleen op wat naar boven wijst. Vergelijking: `docs/concept/kaarten/pokegebouwen/claydol_r3.png`. Niet in de ROM.
+
+### [v.0.0.2188] - Minder Emerald: visuele ronde 1 (proeven, niet in de ROM)
+- Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van pokemon emerald". Negen ideeën, zijn reacties en de beelden in `docs/concept/interface/visueel_r1/README.md`.
+- Gevechten zonder schijven in de emulator getest (hoogvlakte, zoutvlakte, jungle; dag, avond, nacht; dubbelgevecht; Surf, Rain Dance, Earthquake). Eén botsing gevonden: animaties kleurden een van de drie achtergrondpaletten niet mee; oplossing getest en opgeschreven, nog niet doorgevoerd.
+- Schetsen: plaatsnaam groot, wolkenschaduw, lichtbundels, hitte, voetstappen en vogels, drie overgangen, evolutie op de plek zelf, surfen op bestaande overworlds, drie dialoogvakken.
+
+### [v.0.0.2189] - Interieurs ronde 3: hightech Pokémon Center, wevershuis en zouthuis
+- Ronde 2 afgekeurd door Jordi ("super saai en simplistisch", Center "echt een achteruitgang", geen pc, minimalistische balie). Op zijn verzoek is het Center nu super geavanceerd: genezingskern met lichtzuil, tanks met Cuyby en Sputnot, gebogen balie met schermen, grote pc met de opslagboxen, hologramtafels. Het wevershuis en het zouthuis opnieuw als ontworpen ruimte met één blikvanger. Beelden in `docs/concept/kaarten/interieur/r3/`. Nog niet in de ROM.
+
+### [v.0.0.2190] - Gevechten zonder cirkels vervallen
+- Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.
+
+### [v.0.0.2191] - Oordeel visuele ronde 1
+- Goed: wolkenschaduw en evolutie in het landschap. Lichtbundels en hitte te subtiel. Surfen op je eigen Pokémon geschrapt. Alleen documenten.
+
+### [v.0.0.2192] - Dungeons met meerdere verdiepingen
+
+Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd in pokemon dungeons". Alle zeven dungeons hebben nu twee of drie verdiepingen met ladders ertussen; de puzzels lopen over de verdiepingen heen. Indeling en teksten van Claude, voorlopig.
+- **Spoortunnel (2):** de hal met de sporen, en daaronder de oude mijn. Er is een derde wissel; de hendel daarvan ligt beneden.
+- **IJsgrot (3):** naar beneden via de spiegelkamers en aan de andere kant weer omhoog. De middelste kamer is extra, met een schat.
+- **Lagunegrot (2):** twee geisers beneden en twee boven, samen één druk.
+- **Kratergrot (3):** een sterrenbeeld op de schatpoort en een op de uitgangspoort; het licht voor vier lijnen telt over alle verdiepingen.
+- **Spooktunnel (3):** elke lamp zet het licht op alle verdiepingen om.
+- **Gletsjergrot (3):** je klimt tegen de stroom in; ijs van boven valt mee naar beneden en wordt daar een brug.
+- **Zwammenrijk (3):** sporen neem je mee de ladder op.
+- Uitgangen zijn nu zo breed als de gang ervoor.
+- Na het oplossen blijft de hele route in de Kratergrot verlicht en staan in het Zwammenrijk alle bruggen van de route er.
+- Getest: elke stand van elke puzzel doorgerekend (nergens vast te lopen), 12 routes, alle 14 uitgangen en alle 27 ladders in beide richtingen nagespeeld in de emulator.
+- Beelden: `docs/concept/kaarten/dungeons/vel.png` en `dungeons.mp4` (de losse gif's zijn vervallen).
+
+### [v.0.0.2193] - Levende gevechtsachtergronden, ronde 1
+- Vier nieuwe achtergronden in gevechten als proef: Salterra (Zoutvlakte), jungle (Jungleafdaling, Astrazonas, Kruinwoud), Helado Heights (Sneeuwbergen, Sneeuwtoppen) en een kosmos-arena voor trainers binnen in Astrazonas (de Cosmic-gym).
+- Bewegend: schuivende wolken, glinsterend en vallend water, vuurvliegjes, sneeuwvlokken, noorderlicht, sterrennevel en lopende lampen. Alle buitenscenes hebben dag, avond en nacht en kleuren mee met het weer.
+- Kosmos-arena slaat om van blauw naar rood bij de laatste Pokémon van de trainer.
+- Schaduw onder zwevers krijgt de kleur van de achtergrond (was altijd groengrijs; op de oude achtergronden ongewijzigd).
+- Battle sim: willekeurig een van de vier of de gewone achtergrond.
+- Door een aparte agent gekeurd en daarna op alle punten aangepast (vlekken door te weinig kleuren, waterval, bergvoeten, platformranden).
+- Kosten: 26 KB voor alles samen; ±11,1 MB vrij. Uitleg en beelden: `docs/concept/GEVECHTSACHTERGRONDEN.md`.
+
+### [v.0.0.2194] - Levende gevechtsachtergronden, ronde 2
+- Jordi: "Zorg ervoor dat de graphics consistent zijn, dat er geen dingen overlappen en dat de speler echt een wauw gevoel erbij krijgt, gba limieten moeten we gaan opzoeken wat er grafisch allemaal mogelijk is". Alle vier de achtergronden opnieuw getekend met vaste regels: zelfde horizon, licht van linksboven, zelfde platformvorm, niets half achter of voor een platform.
+- Lucht en grond zijn een kleurverloop per beeldlijn. Salterra is een spiegel (vulkanen, wolken en sterren in het water), lichtbundels in de jungle, golvend noorderlicht in Helado Heights, en in Helado en de kosmos spiegelt de tegenstander in de vloer.
+- Hersteld: de flits als een Pokémon uit zijn bal komt liet blokken achter; Glitch City kreeg het kleurverloop eroverheen; na een gevecht bleef een interrupt staan.
+- In de emulator getest: 60 beelden per seconde in enkel- en dubbelgevecht, Rain Dance, Psychic, Earthquake, Surf, Grassy Terrain, Glitch City, tas, vluchten en terug naar de wereld.
+- Door een aparte agent gekeurd: twaalf punten hersteld, geen zware punten over. Kosten: ±27 KB voor alles samen, ronde 1 inbegrepen. Beelden: `docs/concept/gevechtsachtergronden/r2/`.
+
+### [v.0.0.2195] - La Caltura r9: elk voorwerp herkenbaar en met een reden op zijn plek
+- Jordi over r8: "het wordt allemaal beter hoor, maar het moet allemaal goed zijn, niet 80%".
+- Weg: bloempotten, stapels kratten en keien, losse kleden en banieren, onduidelijke struikjes op het zand. Het script strooit niets meer willekeurig.
+- Nieuw getekend: bessenmanden, geweven doeken, drankjes en geslepen evolutiestenen (één soort per kraam), moestuin met hek, waslijn, cactussen, bolle parasols, stalen ertsbakken aan de goederenkabel, dor hoog gras in de kleur van de grond.
+- Kramen op het plein staan naast elkaar in plaats van achter elkaar, masten en lantaarns staan vrij, het pad loopt door tot de grotmond.
+- Kabels hangen aan de balk van de mast in plaats van onder de voet vandaan te komen; het losse trapje en de onduidelijke was van de gestapelde huizen zijn weg; tussen plein en klif op de rand ligt weer een strook grond.
+- Keuring gebeurt voortaan blind: de agent weet niet wat iets moet voorstellen (`docs/lessen/KAARTEN.md`).
+- Beelden in `docs/concept/kaarten/lacaltura/r9/`. Nog niet in de ROM.
+
+### [v.0.0.2196] - Wolkenschaduw en evolutie in het landschap
+- Jordi: "Bouw allebei in".
+- **Wolkenschaduw:** in twaalf open gebieden drijft af en toe de schaduw van een wolk over de grond, met pauzes ertussen en niet 's nachts. Personages blijven er helder bovenop staan.
+- **Evolutie:** speelt nu op de plek waar je bent, met dezelfde achtergrond als in een gevecht (dag, avond en nacht). Het landschap wordt donker en achter de Pokémon draait licht in de kleur van zijn type. De blauwe draaikolk van Emerald is weg, behalve bij evolutie door ruilen.
+- In de emulator getest: evolutie na een gevecht, stoppen met B, een move vervangen, Helado Heights, Salterra, jungle 's nachts, een grot en de weerwissel naar sneeuw. Filmpjes: `docs/concept/interface/visueel_r1/rom/`.
+
+### [v.0.0.2197] - Tien dorpen in de wereld
+- **Zes nieuwe dorpen:** Kloofdorp (terrassen in de kloof), Watervalstad (drie watervallen), Oerwouddorp (op de boomkruinen, met touwbruggen), Koffiedorp (gekleurde huizen in de mist), Rivierdorp (op palen) en Vissersdorp (het einde van de weg, met een steiger naar een eilandje).
+- **Vier plekken zijn nu echte dorpen:** Wijnvallei, Meren, Hoog meer en Galápagos hebben een Pokémon Center, een winkel en extra huizen.
+- Elk dorp is een Fly-plek en heeft een blauwe stip op de regiokaart. Bij de zes nieuwe geeft een bewoner een TM.
+- De Rivierroute heeft geen Pokémon Center meer; dat staat nu in Rivierdorp.
+- Alle deuren en uitgangen in de emulator heen en terug gelopen (101, geen fouten). ±10,7 MB ROM vrij. Namen zijn werktitels. Beeld: `docs/concept/kaarten/dorpen/dorpen_r1.png`.
+
+### [v.0.0.2198] - Onderzoek: routes en dungeons naast andere Pokémon-games
+- Op verzoek van Jordi met vier agents gekeken naar ligging, routes, dungeons en exploratie; Sielo gemeten naast de echte Hoenn-kaarten. Nog niets in de game veranderd.
+- **Uitkomst:** bijna elke route is dezelfde bak van ±75×62; op de 26 nagerekende routes kun je alle gras en trainers ontwijken; één vondst per 668 loopcellen (Hoenn 108); nul verborgen items. De dungeons hebben goede puzzels, maar zijn nog geen plekken.
+- **Voorstel:** plan in `docs/concept/kaarten/vergelijking/README.md`, met zes nieuwe routevormen, drie dungeon-herontwerpen en een invulling per gebied. Overzicht: `vergelijking.png`.
+- Nieuw gereedschap: `kaartmeting.py` (beeld en cijfers van elke kaart) en `tools/concept/kaarten/schetsen/` (schetsen met controle op vastzitten).

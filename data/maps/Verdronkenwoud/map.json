@@ -125,14 +125,14 @@
       "x": 67,
       "y": 24,
       "elevation": 0,
-      "dest_map": "MAP_RIVIERROUTE",
+      "dest_map": "MAP_RIVIERDORP",
       "dest_warp_id": "3"
     },
     {
       "x": 67,
       "y": 25,
       "elevation": 0,
-      "dest_map": "MAP_RIVIERROUTE",
+      "dest_map": "MAP_RIVIERDORP",
       "dest_warp_id": "3"
     },
     {
@@ -168,7 +168,7 @@
       "y": 12,
       "elevation": 0,
       "dest_map": "MAP_ZWAMMENRIJK",
-      "dest_warp_id": "3"
+      "dest_warp_id": "7"
     }
   ],
   "coord_events": [],

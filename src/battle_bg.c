@@ -10,6 +10,7 @@
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
+#include "fu_battle_bg.h"
 #include "fu_battle_ui.h"
 #include "gpu_regs.h"
 #include "graphics.h"
@@ -988,7 +989,8 @@ void LoadBattleMenuWindowGfx(void)
 
 void DrawMainBattleBackground(void)
 {
-    LoadBattleEnvironmentGfx(GetBattleEnvironmentOverride());
+    if (!FuBattleBg_Load()) // FU: eigen achtergrond van deze plek
+        LoadBattleEnvironmentGfx(GetBattleEnvironmentOverride());
     FuGlitch_CorruptBattleBg(); // FU: zolang Glitch City duurt
 }
 
@@ -1340,12 +1342,18 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
+        if (FuBattleBg_Load()) // FU: tegels, kaart en kleuren in één keer; stap 4 en 5 vervallen dan
+            break;
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
+        if (FuBattleBg_IsActive())
+            break;
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
+        if (FuBattleBg_IsActive())
+            break;
         LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         break;
     case 6:

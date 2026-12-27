@@ -281,6 +281,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for n,cs in q['uit'].items():
         WN[n]=len(wa)+len(cs)//2
         for i,c in enumerate(cs): wa.append(warp(*c,*I['uit'][n])); n in q.get('naar',{}) and wa[-1].update(cel=i)   # delen: cel voor cel, zo verspringt er niets
+    for a,b in q.get('dungeon',{}).get('trap',()): i=len(wa); wa+=[warp(*a,ID,i+1),warp(*b,ID,i)]          # ladders tussen de verdiepingen
     I['wn']=WN; I['q']=q; huis=0
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
@@ -340,7 +341,7 @@ for k,I in INHOUD.items():                                      # nu alle nummer
     for q in wa:
         doel=ID2.get(q['dest_map'][4:])
         c=q.pop('cel',None)
-        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
+        if doel and doel!=k: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
 # ---- binnenkant van de gyms
 for k,(n_,fn) in gymzalen.GYM.items():
@@ -382,16 +383,18 @@ for v in ('1F','2F'):
     kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_LITTLEROOT','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
 wr('src/data/heal_locations.json',json.dumps(dict(heal_locations=HEAL),indent=2)+'\n')
 # ---- registratie
+DORPEN={'Kloofdorp','Watervalstad','Oerwouddorp','Koffiedorp','Rivierdorp','Vissersdorp','Wijnvallei','Meren','Hoogmeer','Galapagos'}
 j=json.loads(rd('data/maps/map_groups.json')); G1,G2,G3='gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen'; g=j[G1]; oud=[m for m in g if m.startswith('StartTown') and m.split('_')[-1][:5]!='House' and m in g[:4] or m.startswith('Stock_') or m=='TestMap']
 nieuw=lambda m:m.split('_')[0] in {KAART[k][0] for k in NIEUW}
-j[G1]=oud+[m for m in MAPS if m not in oud and not nieuw(m)]; j[G2]=[m for m in MAPS if nieuw(m) and '_House' not in m]; j[G3]=[m for m in MAPS if nieuw(m) and '_House' in m]
-for a,b in ((G1,G2),(G2,G3)):
+j[G1]=oud+[m for m in MAPS if m not in oud and not nieuw(m)]; j[G2]=[m for m in MAPS if nieuw(m) and '_House' not in m]; G4='gMapGroup_SieloDorpen'; dorp=lambda m:m.split('_')[0] in DORPEN; H_=[m for m in MAPS if nieuw(m) and '_House' in m]; j[G3]=[m for m in H_ if not dorp(m)]; j[G4]=[m for m in H_ if dorp(m)]   # hooguit 127 per groep
+for a,b in ((G1,G2),(G2,G3),(G3,G4)):
     if b not in j['group_order']: j['group_order'].insert(j['group_order'].index(a)+1,b)
-print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3))); assert max(len(j[q]) for q in (G1,G2,G3))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
+print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3,G4))); assert max(len(j[q]) for q in (G1,G2,G3,G4))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
 vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
 blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL)),'#endif')
-nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,1000); nrs=[n for n in nrs if n>=1090]+[n for n in nrs if n<1090]; assert len(TR)<=len(nrs),(len(TR),len(nrs)); print('trainernummers over',len(nrs)-len(TR),'vlaggen over',len(vl)-len(FL))
+vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('include/constants/opponents.h'))}; vrij=[n for n in rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,6)[::-1] if n not in vast.values()]
+nrs=[vast.get(t[0]) or vrij.pop(0) for t in TR]; assert len(set(nrs))==len(TR); print('trainernummers over',len(vrij),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
 blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')

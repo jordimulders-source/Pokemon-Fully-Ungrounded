@@ -4,21 +4,55 @@
 
 **Alles hieronder is een voorstel van Claude; Jordi heeft er nog niets van gekozen.** Uitzondering: de dungeonideeën met een nummer staan in `DUNGEONS.md` en zag Jordi al zitten (22 okt). Alle nieuwe plekken hebben een werktitel. Kaart: `regiokaart6_namen.png` (`tools/concept/regiokaart6.py`). Ruimte: `RUIMTEBEGROTING.md`.
 
+**Regiokaart (Jordi, 27 dec):** "onderaan d emap zijn de iconen wat druk, kunnen we daar iets mee? Die gele vlakken vooral, dat was op de Hoenn map niet toch?" Klopt: Hoenn heeft 16 iconen, alleen steden en dorpen, en geen aparte tekens voor optionele wegen. Eerste vier versies: `regiokaart6_versies.png`. Daarop Jordi: "elke weg moet getekend worden, ik heb wel het gevoel dat we nu dorpjes en minder grote steden missen, of zijn die er uberhaupt nog niet? dan moeten er meer komen". Verwerkt in `regiokaart6_namen.png` (r3): alle wegen getekend, 21 steden en dorpen, grotten en natuurplekken alleen een naam. De ligging wacht op Jordi; de kaart in de game (v5) heeft nog wel een icoon per plek.
+
 ## Wat er verandert in cijfers
 | | Nu in de ROM | Voorstel |
 |---|---|---|
-| Plekken (zonder binnenruimtes) | 65 | 75 |
-| Verbindingen | 77 | 101 |
-| Lussen (een andere weg terug) | 13 | 27 |
-| Doodlopende plekken | 12 | 6 |
+| Plekken (zonder binnenruimtes) | 65 | 76 |
+| Verbindingen | 80 | 106 |
+| Lussen (een andere weg terug) | 16 | 31 |
+| Doodlopende plekken | 9 | 6 |
 
 Gemeten op de echte kaartdata (onderaan `regiokaart6.py`). De gymvolgorde blijft zoals besloten; alleen de weg ertussen wordt vrijer.
 
 ## Vier afspraken voor elke optionele plek
+**Voorstel (27 dec): loslaten.** Volgens het onderzoek in `kaarten/vergelijking/README.md` is dit juist een recept waardoor plekken op elkaar gaan lijken. Wacht op Jordi.
+
 1. **Een eigen vondst.** Eén ding dat je nergens anders in de game doet. Geen gang met een Poké Ball aan het eind.
 2. **Een beloning en een uitzicht.** Een TM, zeldzame Pokémon of iets anders, én een stuk natuur waar het beste van de tegels en paletten in zit.
 3. **Een andere uitgang.** Je komt ergens anders uit dan je binnenkwam, of er gaat een kortere weg open.
 4. **Een hint vooraf, niet overal.** Soms zie je de plek al liggen, soms vertelt iemand erover, soms vind je hem alleen door te zoeken (Jordi: "niet op elke route").
+
+## Dorpen en kleinere steden
+Jordi heeft gelijk: ze waren er bijna niet. Sinds het besluit van 9 dec waren alleen de gymsteden steden; daarnaast bestond alleen Haven. Hoenn heeft 16 steden en dorpen, Sielo nu 11 (La Caltura, acht gymsteden, League, Haven). Voorstel: tien erbij. Elk dorp krijgt iets dat je nergens anders vindt. Welke beloning, diensten en namen: open, alles hieronder is een voorstel met werktitels.
+
+| Dorp | Nu | Waar het om draait | Basis |
+|---|---|---|---|
+| **Wijnvallei** | kaart met 4 huizen | wijngaarden, gaucho's | bestaande kaart uitbreiden |
+| **Meren** | kaart met 3 huizen | berghutten aan het water, vissen | bestaande kaart uitbreiden |
+| **Hoog meer** | kaart met 4 huizen | dorp op drijvende eilanden | bestaande kaart uitbreiden |
+| **Galápagos** | kaart met 2 huizen | onderzoekers, zeldzame Pokémon | bestaande kaart uitbreiden |
+| **Kloofdorp** (tussen Kloven en Wijnvallei) | nieuw | huizen op terrassen in de kloofwand | nieuw (de terrassenstad is al Las Ruincas) |
+| **Waterval** | kaart zonder huizen | stadje rond de enorme waterval | testkaart `proto3/watervalstad` |
+| **Oerwouddorp** | nieuw | dorp in de bomen, hangbruggen naar de kruinen | paalwoningen `proto2/paalwoning_r3` |
+| **Koffiedorp** (in het Nevelwoud) | route | koffieterrassen en gekleurde huizen in de mist | nieuw |
+| **Rivierdorp** | nieuw | markt op boten; begin van de tocht over de rivier | testkaart `proto3/paaldorp` |
+| **Vissersdorp** | nieuw | afgelegen kust achter de jungle; start van de omweg naar de Overwoekerde stad | nieuw |
+
+Een dorp kost ±53 KB plus ongeveer 2 à 5 huizen; tien dorpen passen ruim.
+
+**Alle tien gebouwd (27 dec, ronde 1; Jordi: "ja voor nu wel, zet maar gewoon wat neer en dan ga ik binnenkort een keer door de game heen lopen en aan geven wat ik verder wil"):** in de ROM, met Pokémon Center, winkel, huizen, Fly en een blauwe stip op de regiokaart. Beeld: `kaarten/dorpen/dorpen_r1.png`. Namen, teksten en cadeaus zijn voorstellen van Claude.
+| Dorp | Ligt tussen | Cadeau van een bewoner |
+|---|---|---|
+| Kloofdorp | Kloven en Wijnvallei | TM Stealth Rock |
+| Watervalstad | Watervalroute en Waterval | TM Rain Dance, Water Stone |
+| Oerwouddorp (op de boomkruinen) | Jungle-afdaling en Rio de Saudade | TM Roost |
+| Koffiedorp | Nevelwoud en Onweersmoeras | TM Volt Switch, Miracle Seed |
+| Rivierdorp | Rivierroute en Verdronken woud | TM Scald, Max Revive |
+| Vissersdorp | doodlopend, ten zuiden van Rivierdorp | TM Blizzard, Never-Melt Ice (op het eilandje) |
+
+Nog niet: de boten van de markt in Rivierdorp zijn roeiboten langs de steigers, geen varende markt; Hoog meer heeft nog dezelfde eilanden als eerst; Wijnvallei, Meren, Hoog meer en Galápagos hebben nog geen cadeau.
 
 ## De jungle: van 4 naar 12 plekken
 Nu is de jungle één lijn van Smeltkroes naar de Diepe jungle. In het voorstel is hij het hart van de kaart, met vier ingangen. Je ruikt er vroeg aan en komt er elke keer dieper in; gym 8 ligt in het midden.
@@ -68,12 +102,12 @@ TM's komen uit de lijst in `include/constants/tms_hms.h`; Pokémon staan in de d
 
 ## Technische grenzen
 - **Tegels en paletten:** max 1024 metatiles en 13 paletten per kaart. Een kaart als het Kruinwoud (88×80) zit daar vlak onder; groter kan alleen in delen.
-- **Trainers:** de 63 vrije nummers zijn op. Er zijn 1120 nummers gedefinieerd en maar ±114 komen nog ergens voor; de rest is van oude Ungrounded-trainers. Opruimen geeft honderden plaatsen zonder iets aan de save te veranderen. **Eerst doen.**
+- **Trainers:** opgeruimd (27 dec), 926 nummers vrij.
 - **Mechanieken** die nieuw zijn in code: lianen, volgende vlinders, vlotten, geisers, dovend licht. Lagen, gaten, richels, bewegend water en dag/nacht werken al (`proto8`).
 
 ## Voorgestelde volgorde
 1. Jordi kijkt naar het Kruinwoud en de regiokaart en zegt wat blijft en wat weg kan.
-2. Trainernummers opruimen.
+2. Trainernummers opruimen (gedaan, 27 dec).
 3. Lussen die geen nieuwe grote kaart kosten (Stoomgrot, Ruïnes ↔ tempel, Kleurenberg ↔ Wolken, Zwammenrijk).
 4. Oerwouddorp, daarna de jungle van buiten naar binnen.
 5. Onderstroom, Wijnrivier en de rest buiten de jungle.

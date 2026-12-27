@@ -68,7 +68,7 @@ Verdronkenwoud_Text_PerpetuaPost:
 
 Verdronkenwoud_Text_Sign1:
 	.string "Verdronken Woud\n"
-	.string "East: Corriente Walk$"
+	.string "East: Rivierdorp$"
 
 Verdronkenwoud_Text_Sign2:
 	.string "Verdronken Woud\n"

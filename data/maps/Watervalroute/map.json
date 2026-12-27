@@ -139,14 +139,14 @@
       "x": 69,
       "y": 26,
       "elevation": 0,
-      "dest_map": "MAP_WATERVAL",
+      "dest_map": "MAP_WATERVALSTAD",
       "dest_warp_id": "1"
     },
     {
       "x": 69,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_WATERVAL",
+      "dest_map": "MAP_WATERVALSTAD",
       "dest_warp_id": "1"
     }
   ],

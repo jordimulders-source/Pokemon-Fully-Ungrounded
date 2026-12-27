@@ -125,20 +125,20 @@ def tak(k,p,b=5):
         n=int(max(abs(x1-x0),abs(y1-y0))*P)
         for i in range(0,n+1,2): X,Y=(x0+(x1-x0)*i/n)*P,(y0+(y1-y0)*i/n)*P; z=(slice(max(0,int(Y)-b),int(Y)+b+1),slice(max(0,int(X)-b),int(X)+b+1)); m[z]|=(k.xx[z]-X)**2+(k.yy[z]-Y)**2<=b*b
     k.zet(m,SCHORS[1]); k.zet(m&~sh(m,3,0),SCHORS[0]); k.zet(m&~sh(m,-4,0),SCHORS[2]); k.zet(edge(m,1),SCHORS[4])
-def kruinland(k,T):
+def kruinland(k,T,plas=((53,57,5.4,3),(72,68,4.4,2.6),(22,26,6,3)),kronen=None,takken=None):
     """bladerdek van bovenaf: bolle plukken, rand volgt de vorm"""
     yy,xx=np.mgrid[-17:18,-17:18]; m=np.zeros((k.ph+80,k.pw+80),bool)
     for y,x in zip(*np.nonzero(T)): R=(14,10,13,11)[(x*3+2*y)%4]; Y,X=y*P+48,x*P+48; m[Y-17:Y+18,X-17:X+18]|=xx**2+yy**2<=R*R
     m=m[40:-40,40:-40]; vrij=np.ones(m.shape,bool); t=pluktex(); z_=[]
-    for cx,cy,a,b in ((53,57,5.4,3),(72,68,4.4,2.6),(22,26,6,3)):   # water op de bodem, door het blad heen
+    for cx,cy,a,b in plas:   # water op de bodem, door het blad heen
         q=(((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2+.12*np.sin(k.xx/9+k.yy/7))<1; k.zet(q,hx(*['287878']*5)[0]); k.zet(q&edge(q,3),DIEPB[3]); k.zet(q&((k.yy+k.xx//5)%16==0)&(k.xx%16<9),GLINS[1])
-    for cx,cy,a,b,R in KRONEN: q=((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2<1; q=np.kron(q[8::16,8::16],np.ones((P,P),bool))&vrij; z_.append((R,q)); vrij&=~q
+    for cx,cy,a,b,R in KRONEN if kronen is None else kronen: q=((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2<1; q=np.kron(q[8::16,8::16],np.ones((P,P),bool))&vrij; z_.append((R,q)); vrij&=~q
     z_.append((KR1,vrij)); u=m.copy(); dep=np.zeros(m.shape,int)
     for q in range(1,33): s=sh(m,q,0); dep[s&~u]=q; u|=s
     w=u&~m; k.zet(sh(u,10,6)&~u,DIEPB[4])
     for R,z in z_:
         k.zet(w&z,R[3]); k.zet(w&z&((dep+(k.xx%16-8)**2//9)>17),R[4]); k.zet(w&z&(dep<4),R[2]); k.tegel(m&z,t,R); k.zet(m&z&edge(m,3)&~sh(m,-4,0),R[0]); k.zet(z&u&edge(u,1),R[4])
-    for p in TAKKEN: tak(k,p)
+    for p in TAKKEN if takken is None else takken: tak(k,p)
     return m
 TAKKEN=[[(45,44.5),(41,47),(37,52)],[(45,44.5),(49,47),(52,48)],[(45,44.5),(41,43)],[(81,21.5),(78,23),(74,23.2)],[(81,21.5),(84,25)]]
 def touwbrug(k,x,y,w,h):
@@ -184,6 +184,18 @@ def kruin_na(k):
 G7['kruinen']=dict(m=(88,80),buiten='bladdiep',seed=22,bio=['kruin','kruin'],wh=[2,2],slinger=2,gras=1e9,strooi=.05,na=kruin_na,landf=kruinland,
  vlak=[(0,'v',44,47,8,7),(0,'v',28,51,7,5.4),(0,'v',11,54,8,6),(0,'v',28,42,6,4),(0,'v',62,46,8,6),(0,'v',77,40,7,6),(0,'v',78,22,7,6.4),(0,'v',61,18,9,8),(0,'v',43,13,8,6),(0,'v',26,22,10,9),(0,'v',30,68,8,5),(0,'v',66,68,9,5)],
  w=[],it=[(61,42),(43,9),(26,48),(83,26)])
+# ---- Oerwouddorp (27 dec): een dorp op de boomkruinen, touwbruggen ertussen
+DORPBRUG=[(29,9,2,10),(29,32,2,10),(14,22,8,2),(38,22,8,2),(9,25,2,11),(48,25,2,11),(15,41,10,2),(35,41,10,2)]
+def dorp_na(k):
+    for q in DORPBRUG: touwbrug(k,*q)
+    r=random.Random(6)
+    for y in range(3,k.H-3):
+        for x in range(2,k.W-3):
+            if k.L[y-1:y+2,x-1:x+2].min()>=0 and not k.bezet[y-1:y+3,x-1:x+2].any() and r.random()<.06: k.zetob((orchidee(),orchidee(PAB),bush(1),bush(2,MAG))[(x*3+y)%4],x,y,None); k.dicht[y,x]=True; k.bezet[y,x]=True
+G7['oerwouddorp']=dict(m=(60,56),buiten='bladdiep',seed=26,bio=['kruin','kruin'],wh=[2,2],slinger=2,gras=1e9,strooi=.04,na=dorp_na,
+ landf=lambda k,T:kruinland(k,T,((4,48,4,2.4),(55,8,5,2.6)),[(30,26,12,8.6,KR2),(9,20,9,7.6,KRZ),(51,41,9,8,GDK)],[]),
+ vlak=[(0,'v',30,7,7,5),(0,'s',[(30,0),(30,6)],5),(0,'v',30,26,11,8.4),(0,'v',9,20,8,7),(0,'v',50,20,8,7),(0,'v',10,41,8.6,7),(0,'v',50,41,8.6,7),(0,'v',30,45,7,5),(0,'s',[(30,46),(30,55)],5)],
+ h=[('pc_paal',21,25),('mart_hut',32,26),('w_blad',4,19),('w_blad',10,20),('w_blad',45,19),('w_blad',52,20),('hut2',5,41),('w_blad',12,40),('w_blad',45,41),('hut2',51,40)],w=[],it=[(33,6),(4,23),(55,44)])
 # ---- in de game (nieuw7.py): G = gat (je valt), V = plek waar je neerkomt, D = liaan
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
 UIT7=dict(

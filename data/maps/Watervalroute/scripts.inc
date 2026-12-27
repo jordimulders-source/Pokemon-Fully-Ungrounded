@@ -86,5 +86,5 @@ Watervalroute_Text_Sign1:
 
 Watervalroute_Text_Sign2:
 	.string "Watervalroute\n"
-	.string "East: Waterval$"
+	.string "East: Watervalstad$"
 

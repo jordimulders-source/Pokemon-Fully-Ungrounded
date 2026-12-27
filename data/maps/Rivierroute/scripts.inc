@@ -29,9 +29,9 @@ Rivierroute_EventScript_Sign2::
 	end
 
 Rivierroute_Text_Npc1:
-	.string "This is the last Center before the\n"
-	.string "drowned forest. I would not skip\l"
-	.string "it. I skipped it.$"
+	.string "It is not far to the village on\n"
+	.string "the poles. Follow the smell of\l"
+	.string "soup.$"
 
 Rivierroute_Text_Npc2:
 	.string "Chewtle: Grr. Grr!$"
@@ -57,7 +57,7 @@ Rivierroute_Text_SantiagoDefeat:
 	.string "Second hardest.$"
 
 Rivierroute_Text_SantiagoPost:
-	.string "Rest at the house by the river.\n"
+	.string "Rest in the village downstream.\n"
 	.string "The nurse there does not ask\l"
 	.string "questions. She does sigh.$"
 
@@ -67,5 +67,5 @@ Rivierroute_Text_Sign1:
 
 Rivierroute_Text_Sign2:
 	.string "Corriente Walk\n"
-	.string "West: Verdronken Woud$"
+	.string "West: Rivierdorp$"
 

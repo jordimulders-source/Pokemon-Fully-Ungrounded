@@ -54,7 +54,7 @@ def gedrag(k,extra,hoger=0):
 def boom(): return [tree(1,None,R=QUE),tree(2,None,R=QUE)]
 def rots(R): return [kei(R,0,32,32),kei(R,1,32,32)]
 def kaarten():
-    import terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,zout
+    import jungle,waterval,terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,zout
     global D_; W_,E_,S_,D_='MB_WEST_ARROW_WARP','MB_EAST_ARROW_WARP','MB_SOUTH_ARROW_WARP','MB_NON_ANIMATED_DOOR'
     D0={
      'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)],pas=[(0,20,W_),(0,21,W_)],meer=[(55,17,E_),(55,18,E_)],jungle=[(27,59,S_),(28,59,S_)]),start=(28,53)),
@@ -66,12 +66,14 @@ def kaarten():
      'laguneroute':dict(f=laguneroute.bouw,m=(8,8,0,6),obj=rots(VULK),uit=dict(oost=[(57,36,E_),(57,37,E_)]),start=(30,33)),
      'ruinestad':dict(f=terras.bouw,m=(8,8,6,6),obj=boom(),uit=dict(west=[(0,24,W_),(0,25,W_)],oost=[(45,24,E_),(45,25,E_)],noord=[(45,10,E_),(45,11,E_)],zuid=[(22,49,S_),(23,49,S_)]),start=(22,44)),
      'verlaten_ruines':dict(f=ruine.bouw,m=(8,8,6,6),obj=[tree(5,None,R=ruine.NB),tree(6,None,R=ruine.NB)],uit=dict(zuid=[(21,47,S_),(22,47,S_)]),start=(21,45)),
+     'rivierdorp':dict(f=jungle.bouw,m=(8,8,6,6),obj=[tree(3,None,R=jungle.JB),tree(4,None,R=jungle.JB)],uit=dict(oost=[(45,40,E_),(45,41,E_)],west=[(0,18,W_),(0,19,W_)],zuid=[(12,45,S_),(13,45,S_)]),start=(40,40)),
+     'watervalstad':dict(f=waterval.bouw,m=(8,8,6,6),obj=[tree(1,None),tree(1,None,R=jungle.JB)],uit=dict(west=[(0,48,W_),(0,49,W_)],oost=[(45,43,E_),(45,44,E_)]),start=(6,48)),
     }
     import wereld
     for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
     D0['strandstad']['extra']=dict(zee=([(30,46),(31,46)],S_))    # aanlegplaats van de zeeroute
     return D0
-GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'],rivierdorp=['rivierdorp'],watervalstad=['watervalstad'])
 from wereld import PLEK
 GROEP.update({n:[n] for n in PLEK})
 from nieuw7 import NAMEN,PLEKVAN

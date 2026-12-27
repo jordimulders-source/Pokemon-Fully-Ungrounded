@@ -5,6 +5,7 @@ t = trainers (soort, naam, team, begin, verloren, daarna), n = mensen (uiterlijk
 R={}
 def r(k,scherm,mus,typ,**q): R[k]=dict(scherm=scherm,mus=mus,typ=typ,**q)
 S_='WEATHER_SUNNY'
+W_='WEATHER_SUNNY_CLOUDS'   # drijvende wolkenschaduw: alleen in open gebieden (goedgekeurd door Jordi, 27 dec)
 r('woestijnroute','WOESTIJNROUTE','MUS_DESERT','ROUTE',v=dict(oost='rode_lagune.west',west='woestijndorp.oost',grot='lagunegrot.noord'),
  i='SUPER_POTION GREAT_BALL SOFT_SAND',
  t=[('hik','Fausto','SANDILE 21,GEODUDE 21',"I have been walking in circles since noon! You are a new face! Fight me!","At least that broke the routine.","If you see a rock that looks like a mushroom, you have been there before."),
@@ -25,9 +26,9 @@ r('kratervallei','KRATERVALLEI','MUS_ROUTE113','ROUTE',v=dict(zuid='woestijndorp
  t=[('psy','Abel','ELGYEM 24,LUNATONE 25',"I knew you would come! I also said that yesterday, to nobody!","I did not see that one coming.","The stone in the middle hums. If you hear words, go and drink some water.")],
  n=[('scientist_1',"We point the big dish at the sky and listen.|So far we have heard a taxi company."),('hiker',"I threw a stone into the crater. It is all crater, so it was not difficult.")])
 r('kratergrot','KRATERVALLEI','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(zuid='kratervallei.grot'),i='STAR_PIECE COMET_SHARD STARDUST MOON_STONE',
- n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
+ n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines, all floors together. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
 r('hogepas','HOGE PAS','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(west='woestijndorp.pas',zuid='startstad.pas',disco='discogrot.zuid',krater='kratergrot.noord'),var='VAR_SIELO_PAS',
- i='GREAT_BALL REVIVE ICE_STONE',
+ i='RAZOR_CLAW REVIVE ICE_STONE',
  t=[('hik','Severo','MUDBRAY 27,PILOSWINE 28,GRAVELER 27',"This is the highest road in the region! And I am the tallest man on it!","I feel shorter.","From here it is downhill to the city. Your knees will hear about it."),
     ('bir','Renata','RUFFLET_REGIONAL 28,SWABLU_REGIONAL 28',"My birds do not like it up here. I do not like it either. Shall we?","Good. Now we can all go home.","The wind took my hat in spring. I still come and look.")],
  n=[('expert_f',"Do you hear that? A thumping, up there behind the rock. Every night. People need to sleep, you know."),('old_man',"Add a stone to the stack and ask for a safe trip. I asked for a chair once. Nothing yet.")])
@@ -42,30 +43,30 @@ r('sneeuwtoppen','SNEEUWTOPPEN','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dic
  i='HYPER_POTION ULTRA_BALL NEVER_MELT_ICE FULL_HEAL',
  t=[('blb','Ignacio','SNEASEL 41,MACHOKE 41',"I punched a snowman this morning! It deserved better, and so do you!","Now I know how it felt.","I rebuilt him. We are fine now.")],
  n=[('hiker',"On a clear day you can see the lakes to the south. I have been here for nine days."),('poke:GLACEON',"GLACEON: Glaa...")])
-r('kloven','KLOVEN','MUS_ROUTE113','ROUTE',v=dict(noord='cactuswoestijn.zuid',west='wijnvallei.oost',oost='schroothoop.west'),
- i='ULTRA_BALL REVIVE HARD_STONE FIRE_STONE',
+r('kloven','KLOVEN','MUS_ROUTE113','ROUTE',v=dict(noord='cactuswoestijn.zuid',west='kloofdorp.oost',oost='schroothoop.west'),
+ i='RAZOR_FANG REVIVE HARD_STONE FIRE_STONE',
  t=[('hik','Leandro','GRAVELER 39,NACLSTACK 40,GLIGAR 39',"Every layer in this wall is a million years! I can wait! Can you?","I could not wait after all.","The purple layer is my favourite. A bad million years, but a lovely colour."),
     ('las','Marisol','PECKLITH 40,VIBRAVA 39',"I am drawing the canyon and you are standing in it!","I will just draw you in, then.","I ran out of orange on the second day.")],
  n=[('expert_m',"Shout something. Go on. It comes back in a better voice."),('worker_m',"East of here is where the old trains end up. Watch your trousers.")])
-r('wijnvallei','WIJNVALLEI','MUS_ROUTE104','ROUTE',v=dict(oost='kloven.west',west='meren.oost'),
- i='ORAN_BERRY LEPPA_BERRY LEAF_STONE',
+r('wijnvallei','WIJNVALLEI','MUS_OLDALE','TOWN',weer=W_,tier=3,pc=('man_4',"Everybody in here walked through a field to get here. Look at the floor. That is this year's harvest."),mart=('old_man',"They do not sell wine here. They look at you as if you asked for sand in the desert."),v=dict(oost='kloofdorp.west',west='meren.oost'),
+ i='UNREMARKABLE_TEACUP LEPPA_BERRY LEAF_STONE',
  t=[('gau','Octavio','MILTANK 41,ARCANINE 42',"I own all of this, as far as you can see! Kindly look a little further!","I own that defeat as well, I suppose.","The left field is mine. The right field is my brother's. We do not discuss the middle.")],
  n=[('woman_4',"We harvest in autumn, we taste in winter, and in spring we remember where we left our shoes."),('girl_2',"I step on grapes for a living. My feet have been purple since March."),('poke:MILTANK',"MILTANK: Miiil.")],
- h=[('old_man',"This bottle is older than you are. Put it down."),('beauty',"I came for a weekend. That was six years ago."),('man_2',"My brother says the middle field is his. Did he say anything about the middle field?"),('expert_f',"A good grape has had a hard life. The same goes for my husband.")])
-r('meren','MEREN','MUS_FORTREE','ROUTE',v=dict(oost='wijnvallei.west',west='gletsjer.oost',noord='sneeuwtoppen.zuid'),
+ h=[('old_man',"This bottle is older than you are. Put it down."),('beauty',"I came for a weekend. That was six years ago."),('man_2',"My brother says the middle field is his. Did he say anything about the middle field?"),('expert_f',"A good grape has had a hard life. The same goes for my husband."),('lass',"I guard the high field at night. From what? They have never told me. I shout anyway.")])
+r('meren','MEREN','MUS_FORTREE','TOWN',weer=W_,tier=3,pc=('expert_f',"The fire is always on in here. I am not ill. I just know the nurse by now."),mart=('cameraman',"I sold them forty postcards of the lake. I now own one hundred postcards of the lake. I lost track."),v=dict(oost='wijnvallei.west',west='gletsjer.oost',noord='sneeuwtoppen.zuid'),
  i='HYPER_POTION MYSTIC_WATER WATER_STONE MAX_ETHER',
  t=[('fis','Evaristo','FLOATZEL 42,WHISCASH 42,GYARADOS 43',"Shh! You are scaring the fish! ...There are no fish. Fight me instead!","The fish were rooting for you.","I had one this big. I say that about every one."),
     ('cof','Noelia','SAWSBUCK_AUTUMN 43,SWANNA 43',"I run around the big lake every morning. You are standing on the finish line!","A new personal worst.","Seven kilometres. Six if you count the shortcut, and I do.")],
  n=[('gentleman',"I rent out the cabins. The view is included, the roof is extra."),('little_girl',"I threw bread in the lake and something said thank you."),('poke:DUCKLETT',"DUCKLETT: Kwa?")],
- h=[('man_3',"I came here to write a book. I have written the title. It is a good title."),('old_woman',"The leaves have been orange since I moved in. I am starting to think it is not autumn."),('camper',"The oven heats the room and the room heats the oven. I do not touch anything.")])
+ h=[('man_3',"I came here to write a book. I have written the title. It is a good title."),('old_woman',"The leaves have been orange since I moved in. I am starting to think it is not autumn."),('camper',"The oven heats the room and the room heats the oven. I do not touch anything."),('girl_2',"In winter you can walk over the lake to the neighbours. In summer we have an excuse."),('man_1',"I chop wood until I am warm. Then I do not need the wood.")])
 r('gletsjer','GLETSJER','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(oost='meren.west',grot='gletsjergrot.west'),
  i='ULTRA_BALL ICE_STONE FULL_HEAL',
  t=[('sai','Hilario','SEALEO 44,DEWGONG 44',"My ship is somewhere under here! I am waiting for it to come out!","Sunk again.","It moves a metre a day. By my sums I can sail on in eleven years.")],
  n=[('scientist_1',"The ice moves. I put a flag on it, and now somebody downstream has a flag."),('expert_m',"The road ahead broke off last week. There is a cave through the ice. It creaks, but it does that to everyone.")])
 r('gletsjergrot','GLETSJERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(west='gletsjer.grot',oost='kustpad.west'),i='HYPER_POTION DUSK_STONE ICE_HEAL NEVER_MELT_ICE MAX_REVIVE ICY_ROCK',
- n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away. My sandwich too, last time.")])
-r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
- i='ULTRA_BALL PEARL REVIVE',
+ n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick.|The stream comes down from the top floor. So does the ice."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away, all the way down. My sandwich too, last time.")])
+r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',weer=W_,v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
+ i='KINGS_ROCK PEARL REVIVE',
  t=[('sai','Baltasar','KINGLER 45,TENTACRUEL 45',"I have been at sea for a year! I forgot how to talk to people, so let us fight!","That was nice. Same time next year?","The harbour is just east. You will smell it before you see it."),
     ('bea','Rocio','DHELMISE 46,PELIPPER 45',"Sand in my shoes, salt in my hair, and now you!","And a loss on top of that.","I am going to lie down until the tide has an opinion.")],
  n=[('tuber_m',"I built a sandcastle and it bit me!"),('fisherman',"The steps up there lead nowhere. Very popular with couples.")])
@@ -85,13 +86,13 @@ r('havenstad2','HAVENSTAD','MUS_SLATEPORT','TOWN',v={},
   ('maniac',"I have a map of every sewer in the city. Please ask me about it. ...No?"),
   ('man_1',"I moved up here for the quiet. Then they built the cranes."),('girl_1',"My room looks out on the sea. My brother's room looks out on my room."),('hiker',"Everyone says the upper town is flat once you are up. Everyone is wrong."),
   ('expert_m',"I painted my house pink so the ships could find it. None of them were looking."),('woman_4',"I hang the washing out at night. By day the gulls have opinions."),('youngster',"I counted the steps to the harbour. Then I had to come back up and lost count.")],i='PEARL_STRING')
-r('watervalroute','WATERVALROUTE','MUS_ROUTE119','ROUTE',v=dict(west='havenstad.oost',oost='waterval.west'),
+r('watervalroute','WATERVALROUTE','MUS_ROUTE119','ROUTE',v=dict(west='havenstad.oost',oost='watervalstad.west'),
  i='HYPER_POTION MAGNET THUNDER_STONE',
  t=[('sci','Damaso','MAGNETON 47,WEEZING 48',"Nobody is allowed near the plant! I am not allowed near it either, these days!","My badge stopped working too.","The chimneys are only steam. That is what it says on the chimneys."),
     ('you','Lisandro','BUZZQUITO 47,SCOLIPEDE 47',"I caught these right behind the fence! They glow a little!","They dimmed.","My mum says I have to wash my hands after every battle.")],
  n=[('worker_m',"I work at the plant. I press the green button. There is also a red button, but I am not on red until March."),('hiker',"You can hear it already, can you not? The falls. Or the plant. No, the falls."),('poke:MAGNEMITE',"MAGNEMITE: ...Bzz.")],
  d=dict(fabriek="The gate is locked. Something inside is making a very regular noise.|A sign says there have been zero days without an incident."))
-r('waterval','WATERVAL','MUS_ROUTE119','ROUTE',v=dict(west='watervalroute.oost',zuid='krimpwereld.west',spoor='spooktunnel.oost'),
+r('waterval','WATERVAL','MUS_ROUTE119','ROUTE',v=dict(west='watervalstad.oost',zuid='krimpwereld.west',spoor='spooktunnel.oost'),
  i='ULTRA_BALL MYSTIC_WATER FULL_RESTORE RARE_CANDY WATER_STONE MAX_REPEL',
  t=[('cou','Gaspar','MOSAGUAR 49,GOLDUCK 49,PICARAIO 50',"I CANNOT HEAR A THING HERE! ARE WE FIGHTING?","WHAT? OH. WELL DONE.","IT IS QUIETER AT THE TOP. NOT MUCH."),
     ('las','Yolanda','TOUCANNON 49,TROPIUS 49',"My camera got wet, my map got wet, and I am still smiling!","All right. Now I am not.","The best view is from the top. You have to walk past all the other best views.")],
@@ -105,7 +106,7 @@ r('strandroute','STRANDROUTE','MUS_ROUTE110','ROUTE',v=dict(west='krimpwereld.oo
  t=[('sai','Anibal','OCTILLERY 52,KINGLER 52',"That little island is mine! I found it! It was in the sea!","Fine, you can have a corner of it.","I also claimed that rock. The PELIPPER disagrees."),
     ('bea','Catalina','STARMIE 53,RAICHU 53',"I am on holiday, so I am only going to try a little!","Imagine if I had tried.","I have three more days. I intend to do nothing with great care.")],
  n=[('tuber_f',"My brother buried me in the sand and then forgot which hill."),('fat_man',"I float very well. It is my one sport."),('poke:PELIPPER',"PELIPPER: Peeeh.")])
-r('strandstad','STRANDSTAD','MUS_FU_BOSSA_VILLAGE','TOWN',v=dict(west='strandroute.oost',oost='glitchcity.west',noord='jungleafdaling4.zuid',zee='zeeroute.oost'),tier=4,
+r('strandstad','STRANDSTAD','MUS_FU_BOSSA_VILLAGE','TOWN',v=dict(west='strandroute.oost',oost='glitchcity.west',noord='oerwouddorp.zuid',zee='zeeroute.oost'),tier=4,
  n=[('beauty',"In this city you walk slowly, you talk quickly, and you are always late. Welcome."),('youngster',"The CENTER looks like a giant POKé BALL. My uncle tried to catch it. With a crane."),
   ('man_3',"We dance on Friday, Saturday and Sunday. Monday is for finding our shoes."),('tuber_m',"I can swim to the edge of the world and back before dinner. The edge is the red buoy."),
   ('old_woman',"There used to be a town east of here, just over the hill. There still is, I think. It is hard to say."),('girl_2',"The GYM is full of bugs. That is on purpose. The one in my kitchen is not."),('poke:LEDYBA',"LEDYBA: Ledi!")],
@@ -120,7 +121,7 @@ r('glitchcity','GLITCH CITY','MUS_CAVE_OF_ORIGIN','ROUTE',v=dict(west='strandsta
  t=[('pom','Zero','PORYGON2 56,ELECTRODE 55',"I have been standing here since version one! Finally, somebody moves!","That was not in the script.","I would walk with you, but my legs are only for show.")],
  n=[('little_girl',"This is my house. That is also my house. I live in the other one."),('old_man',"Nice weather. Nice weather. Nice wea"),('old_man',"Do not mind him. He is me from Tuesday.")],
  h=[('mom',"Oh! You are home early. ...You are not mine, are you?"),('woman_4',"There were stairs in this room. We are getting used to it."),('mom',"Oh! You are home early. ...Did I already say that?"),('scientist_1',"I came to find out what is wrong here.|I found it. I put it back.")])
-r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
+r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',weer=W_,v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
  i='GREAT_BALL SUPER_POTION PARALYZE_HEAL',
  t=[('hik','Ezequiel','MAGNEMITE 17,NACLI 18',"I am following the rails to see where they go! You go first!","You go first again.","They go to the scrapyard. Everybody told me that. I wanted to be surprised.")],
  n=[('worker_m',"I check these rails every week. No train in years, but nobody told me to stop."),('poke:GROWLITHE',"GROWLITHE: Raff!")])
@@ -131,19 +132,19 @@ r('schroothoop','SCHROOTHOOP','MUS_DESERT','ROUTE',v=dict(noord='spoorroute.zuid
  n=[('expert_m',"At night I hear a whistle from the tunnel. There is no line behind that tunnel. I went to look, but not far."),('worker_m',"West of here the canyons begin. The POKéMON are a good deal stronger there. I drove to the fence once. Good fence.")],
  h=[('old_woman',"I live in the driver's cab. The children wanted to know if it still works. It does not. I checked it with them, for safety."),('man_1',"First class! The seats are gone, the windows are gone, but the sign is still up.")])
 r('spooktunnel','SPOOKTUNNEL','MUS_MT_PYRE','UNDERGROUND',v=dict(west='schroothoop.spoor',oost='waterval.spoor'),i='SPELL_TAG DUSK_STONE MAX_POTION REAPER_CLOTH FULL_HEAL',
- n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps. So whatever you walked in over may not be there when you look back.")])
-r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
- i='SUPER_POTION GREAT_BALL REVIVE',
+ n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps, on every floor. So whatever you walked in over may not be there when you look back.")])
+r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',weer=W_,v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
+ i='SUPER_POTION OVAL_STONE REVIVE',
  t=[('pic','Graciela','DUBWOOL 30,CUYCHU 30',"I knitted this scarf from my own POKéMON! Come closer and feel it! Then fight!","The scarf held up better than I did.","It takes two WOOLOO to make a coat. They are both fine. Only cold."),
     ('cam','Anselm','MUDSDALE 31,HOUNDOUR 30',"The lake is right over there! I have been saying that since yesterday!","Lost in both senses.","Keep the hill on your left. Or was it right? Keep the hill.")],
  n=[('hiker',"The stone towers are very old. People were smaller then, look at the doors. Or they liked crawling."),('poke:WOOLOO',"WOOLOO: Baaa.")])
-r('hoogmeer','HOOG MEER','MUS_FU_ALTIPLANO','ROUTE',v=dict(zuid='meerroute.noord',oost='ruinestad.west'),
- i='HYPER_POTION MYSTIC_WATER ULTRA_BALL PEARL',
+r('hoogmeer','HOOG MEER','MUS_FU_ALTIPLANO','TOWN',weer=W_,tier=2,pc=('sailor',"I get seasick on the islands, so I sleep here. My wife waves. Everything waves."),mart=('woman_4',"The bread is from town. The fish is from the lake. The string is because of the fish."),v=dict(zuid='meerroute.noord',oost='ruinestad.west'),
+ i='HYPER_POTION MYSTIC_WATER PRISM_SCALE PEARL',
  t=[('fis','Teodoro','QUAGSIRE 32,GOLDUCK 33',"My boat is made of reeds! My rod is made of reeds! My POKéMON are not!","Made of reeds after all.","If you sit still on the island you can feel it move. If you stand up, everybody can."),
     ('las','Amparo','XATU 33,SWANNA 32',"I live on an island I built myself! No visitors before noon!","All right, all right. Come in.","Every spring we put new reeds on top. My house is mostly older floors.")],
  n=[('old_woman',"There is a city down there. When the water is very still you can see a roof.|I dropped my glasses in the year I wanted to look."),('fisherman',"The walkways are new. Before that we shouted."),('little_boy',"My room moved three metres last night. Nobody believes me."),('poke:PSYDUCK',"PSYDUCK: ...Psy?")],
  h=[('expert_m',"The walls are reed, the roof is reed, the bed is reed. The soup, happily, is potato."),('woman_2',"We tie the island down in the evening. My sister forgot once. We had breakfast in the harbour."),
-  ('man_3',"I would never live on the water. My floor stays where I left it."),('girl_1',"I dive for the sunken city. So far I have a spoon.")])
+  ('man_3',"I would never live on the water. My floor stays where I left it."),('girl_1',"I dive for the sunken city. So far I have a spoon."),('old_man',"I cut the reeds, my wife weaves them, my son lives on them. It is a family house, in that order.")])
 r('kleurenberg','KLEURENBERG','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='sneeuwbergen.oost',oost='ruinestad.zuid',noord='wolken.zuid'),
  i='GREAT_BALL HYPER_POTION SHINY_STONE FULL_HEAL',
  t=[('hik','Candido','LAIRON 32,GRAVELER 32',"Pink, orange, blue, purple! I have climbed them all! You are in the orange!","I am going to lie down in the blue.","They ask me if somebody painted it. I say yes. It is easier."),
@@ -161,11 +162,11 @@ r('ruinestad','RUÏNESTAD','MUS_FORTREE','TOWN',v=dict(west='hoogmeer.oost',oost
   ('gentleman',"I sell genuine antiques. This one was made this morning, genuinely."),('picnicker',"I came to see the ruins, but people keep living in them."),('camper',"North of the League road there are ruins without people. One of the temples there looked at me.")],
  d={(22,9):"The door is one single slab of stone. A note says: GYM closed for now. Lifting is at your own risk."},pcd=(7,40),martd=(37,40),
  pc=('old_man',"I come here for the chairs. In my own house everything is stone."),mart=('girl_2',"I asked for something light. They have a feather. It is very good."))
-r('inkapad','INKAPAD','MUS_ROUTE120','ROUTE',v=dict(west='ruinestad.oost'),
+r('inkapad','INKAPAD','MUS_ROUTE120','ROUTE',weer=W_,v=dict(west='ruinestad.oost'),
  i='ULTRA_BALL HYPER_POTION',
  t=[('rui','Prudencio','GOLETT 36,BRONZOR 36,CLAYDOL 37',"Every stone here has a story! This one is about you losing!","I misread it.","The houses are empty. Somebody still sweeps them.")],
  n=[('old_woman',"Left foot, right foot. That is the whole secret, dear."),('poke:NATU',"NATU: ...")])
-r('inkapad2','INKAPAD','MUS_ROUTE120','ROUTE',v=dict(noord='verlaten_ruines.zuid'),
+r('inkapad2','INKAPAD','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='verlaten_ruines.zuid'),
  i='RARE_BONE',
  t=[('dra','Leocadio','PITALING 36,SHELGON 37',"This road was made for messengers! They ran for days! I got tired at the first stairs!","Now I am tired and beaten.","They carried news in knots. I tried it. I sent my mother a very rude rope.")],
  n=[('hiker',"The path to the east goes to the ruins nobody lives in. The big temple there has a very inviting doorway.|I did not go in. It smelled of breath.")])
@@ -181,7 +182,7 @@ r('league','LEAGUE','MUS_EVER_GRANDE','TOWN',v=dict(west='inkapad3.oost'),tier=5
  d=dict(league="The gates are closed. Eight round holes are cut in the stone, each the size of a BADGE.|Please do not put coins in them."),
  pc=('black_belt',"Last CENTER before the end. I have been resting for a month. I am very rested."),mart=('rich_boy',"I bought ninety-nine of everything. Now I cannot stand up."))
 r('psychictempel','PSYCHIC TEMPEL','MUS_MT_PYRE','ROUTE',v=dict(zuid='ruinestad.noord',oost='haven.west'),
- i='TWISTED_SPOON DAWN_STONE MAX_ETHER',
+ i='TWISTED_SPOON DAWN_STONE MASTERPIECE_TEACUP',
  t=[('psy','Teofilo','HYPNO 56,CLAYDOL 56,BEHEEYEM 57',"You were going to say hello! I answered an hour ago!","I had also seen this. I came anyway.","The temple opens when it feels like it. Do not knock. It takes that badly.")],
  n=[('expert_f',"I sat here for a year without a thought in my head. Then I wondered if I had left the stove on."),('poke:ESPEON',"ESPEON: ...Esp.")],
  d=dict(tempel="The doorway is dark and it does not let you through.|You have the feeling that you were just politely asked to come back later."))
@@ -191,14 +192,14 @@ r('haven','HAVEN','MUS_DEWFORD','TOWN',v=dict(west='psychictempel.oost',zuid='ne
  h=[('man_5',"I am the lighthouse keeper. We do not have a lighthouse. I stand outside with a lamp."),('woman_1',"My husband is out at sea. He is on that boat there. I can see him. He never waves back."),('girl_2',"I collect shells. The living ones object."),
   ('sailor',"I get up at four, sail, and I am home by nine. In the evening I am unbearable."),('expert_m',"Forty years at sea and I never learned to swim. It motivates you to stay on the boat.")],
  i='BIG_PEARL SHELL_BELL',pc=('tuber_f',"I fell off the pier. Twice. The second time was to show the nurse how."),mart=('sailor',"I need rope, lamp oil and a birthday card. Two out of three."))
-r('galapagos','GALÁPAGOS','MUS_ROUTE104','ROUTE',v=dict(boot='haven.boot'),
- i='CHARCOAL FIRE_STONE MAX_REVIVE BIG_NUGGET ULTRA_BALL',
+r('galapagos','GALÁPAGOS','MUS_DEWFORD','TOWN',mart=('sailor',"Everything here came with the boat. Except the turtle. The turtle came with nobody."),v=dict(boot='haven.boot'),
+ i='CHARCOAL FIRE_STONE MAX_REVIVE BIG_NUGGET BLACK_AUGURITE',
  t=[('sai','Ambrosio','ALOMOMOLA 58,KINGLER 58',"I was shipwrecked here! There is a boat every hour! I am still shipwrecked!","Rescued, against my will.","I have a hut, a hammock and no letters. Do not tell anyone."),
     ('coo','Valerio','TURTONATOR 59,KILOWATTREL 58',"Everything on this island is one of a kind! Me too!","One of many, then.","I came to study the POKéMON. They came to study my lunch.")],
  n=[('scientist_1',"The same bird has a different beak on every island. I have written it all down. I feel this could be important."),('tuber_m',"The turtle by the rock is two hundred years old! He told me! It took all day."),('expert_f',"The black ground is young. It was liquid when I was a girl. I may be exaggerating."),('poke:TORKOAL',"TORKOAL: ...Tooor.")],
- h=[('man_4',"No clock, no calendar. I know it is Sunday because the boat has a flag."),('scientist_1',"I have been drawing one TORKOAL for six months. He has not moved, but I keep getting better.")],tier=4,
+ h=[('man_4',"No clock, no calendar. I know it is Sunday because the boat has a flag."),('scientist_1',"I have been drawing one TORKOAL for six months. He has not moved, but I keep getting better."),('girl_3',"The ground is warm here. We never bought a stove. We did buy very thick shoes.")],tier=4,
  pc=('swimmer_m',"I swam here! ...From the boat. But I swam!"))
-r('nevelwoud','NEVELWOUD','MUS_PETALBURG_WOODS','ROUTE',weer='WEATHER_FOG_HORIZONTAL',v=dict(noord='haven.zuid',oost='onweersmoeras.west',zuid='tafelberg.noord',fee='feewereld.zuid'),
+r('nevelwoud','NEVELWOUD','MUS_PETALBURG_WOODS','ROUTE',weer='WEATHER_FOG_HORIZONTAL',v=dict(noord='haven.zuid',oost='koffiedorp.west',zuid='tafelberg.noord',fee='feewereld.zuid'),
  i='BLACK_GLASSES LEAF_STONE ULTRA_BALL FULL_RESTORE',
  t=[('hex','Eulalia','TREVENANT 58,MISMAGIUS 58',"I have been following you for an hour. Or you have been following me. Let us settle it.","It was you, then.","In the mist everybody is a stranger. Even Pablo, and I am married to Pablo."),
     ('nin','Pablito','LIEPARD 58,ZOROARK 59',"You cannot see me! ...You are looking straight at me.","How did you do that?","I will hide again. Count to a hundred, and do not look near the pond."),
@@ -208,7 +209,7 @@ r('feewereld','FAIRY WERELD','MUS_ROUTE104','ROUTE',v=dict(zuid='nevelwoud.fee')
  i='FAIRY_FEATHER MOON_STONE SHINY_STONE PP_UP',
  t=[('psf','Aurora','SYLVEON 60,CLEFABLE 59,FLORGES_RED 60',"Take your shoes off. Think of a colour. Now fight.","You were thinking of green. Nobody ever does.","Do not eat anything here. It is not dangerous. It is somebody's.")],
  n=[('little_girl',"I have been playing here since yesterday! Or since I was small. Is it dinner time?"),('poke:CLEFAIRY',"CLEFAIRY: Pippi!")])
-r('onweersmoeras','ONWEERSMOERAS','MUS_ROUTE119','ROUTE',weer='WEATHER_RAIN_THUNDERSTORM',v=dict(west='nevelwoud.oost',oost='smeltkroes.noord'),
+r('onweersmoeras','ONWEERSMOERAS','MUS_ROUTE119','ROUTE',weer='WEATHER_RAIN_THUNDERSTORM',v=dict(west='koffiedorp.oost',oost='smeltkroes.noord'),
  i='DAMP_ROCK THUNDER_STONE MAX_POTION MAX_REPEL',
  t=[('par','Filomena','LUDICOLO 60,SEISMITOAD 60',"I have an umbrella and no regrets!","One regret.","It has rained since I left the house. I left the house in April."),
     ('fis','Crispin','EELEKTRIK 60,STUNFISK 60,WHISCASH 61',"Metal rod, standing in water, thunder overhead! I have never felt more alive!","A bit less alive now.","The hair is new. It just happened.")],
@@ -222,21 +223,71 @@ r('smeltkroes','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(noord='onweersmoeras.oo
   ('man_3',"The hut was here first. The town came later. They were very polite."),('beauty',"I moved in for a year. Then the bread happened."),('scientist_1',"The flat mountain west of here has POKéMON nobody has ever described. The people who go up come down and start talking about the view.")],
  i='LEAF_STONE LEFTOVERS',d=dict(g_blad="Roots have grown over the door. A note says: GYM closed for now. The plants made the decision."),
  pc=('woman_4',"The nurse speaks every language in town. She says the same thing in all of them: sit down."),mart=('man_2',"I came for one BALL. They only count in local units. I now have a sack."))
-r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
+r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
  i='EARTH_PLATE RARE_CANDY MAX_REVIVE ULTRA_BALL FULL_RESTORE',
  t=[('cof','Emperatriz','VICTREEBEL 65,GLISCOR 65,LANYMPH 65',"Everything up here has been alone for a very long time. Me since Thursday.","Company at last.","I saw something small and pink above the falls. It looked at me as if I was the rare one.")],
  n=[('old_man',"The top is flat. I climbed for two days to stand on something flat. We have flat at home."),('poke:BELLSPROUT',"BELLSPROUT: Bell, bell.")])
-r('rivierroute','RIVIERROUTE','MUS_ROUTE119','ROUTE',v=dict(noord='smeltkroes.zuid',west='verdronkenwoud.oost'),tier=5,
+r('rivierroute','RIVIERROUTE','MUS_ROUTE119','ROUTE',v=dict(noord='smeltkroes.zuid',west='rivierdorp.oost'),
  i='MAX_POTION ULTRA_BALL MYSTIC_WATER REVIVE',
  t=[('fis','Primitivo','GYARADOS 65,DREDNAW 65',"The river took my boat, my hat and my lunch! What do you want?","Take the win. Everything else is gone.","Downstream it is all under water. The trees do not mind."),
-    ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest at the house by the river. The nurse there does not ask questions. She does sigh.")],
- n=[('woman_2',"This is the last CENTER before the drowned forest. I would not skip it. I skipped it."),('poke:CHEWTLE',"CHEWTLE: Grr. Grr!")],
- h=[('expert_m',"The river goes up in spring and down in autumn. So does my ladder.")],pc=('hiker',"I am only here until my boots are dry. That was in February."))
-r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',v=dict(oost='rivierroute.west',west='diepejungle.oost',noord='kruinwoud.zuid',zwam='zwammenrijk.noord'),
+    ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest in the village downstream. The nurse there does not ask questions. She does sigh.")],
+ n=[('woman_2',"It is not far to the village on the poles. Follow the smell of soup."),('poke:CHEWTLE',"CHEWTLE: Grr. Grr!")],
+ h=[('hiker',"I am only here until my boots are dry. That was in February."),('expert_m',"The river goes up in spring and down in autumn. So does my ladder.")])
+r('verdronkenwoud','VERDRONKEN WOUD','MUS_ROUTE119','ROUTE',v=dict(oost='rivierdorp.west',west='diepejungle.oost',noord='kruinwoud.zuid',zwam='zwammenrijk.noord'),
  i='FULL_RESTORE POISON_BARB MAX_REVIVE BIG_MUSHROOM',
  t=[('bug','Aurelio','YANMEGA 67,ARAQUANID 67,VIKAVOLT 68',"The bugs here can swim! I cannot! Let us stay on the planks!","Overboard, in a manner of speaking.","The planks are new. The old ones are down there. So are the older ones."),
     ('exf','Perpetua','TANGROWTH 68,POLITOED 67',"Half the year this is a forest. Half the year it is a lake. All year it is mine.","Half of it is yours.","When the water drops you can walk where the fish are now. The fish hate it.")],
  n=[('sailor',"I tied my boat to a treetop. In summer I will need a very long ladder."),('poke:MASQUERAIN',"MASQUERAIN: Rrrain...")])
+# ---- dorpen (27 dec); namen zijn werktitels, teksten en cadeaus zijn van Claude
+r('kloofdorp','KLOOFDORP','MUS_FALLARBOR','TOWN',weer=W_,v=dict(oost='kloven.west',west='wijnvallei.oost'),tier=3,
+ i='REVIVE HARD_STONE HYPER_POTION',
+ n=[('expert_m',"We built the first houses at the bottom. Then the river came. Now we build upwards and the river can knock."),('woman_2',"I live on the top shelf. My sister lives on the bottom shelf. We talk with a bucket and a rope."),
+  ('little_boy',"I rolled a potato down from the top field. It made it all the way to the canyon. I followed it home."),('man_1',"Every family has one terrace. Ours is the narrow one. We grow carrots. Standing up."),('girl_1',"Nobody here uses a ladder. You take the stairs, like a normal cliff.")],
+ geef=('hiker',36,24,'KLOOFDORP',"You came up all those stairs? With those shoes? You have earned something.|I found this at the bottom of the canyon. It fell on my foot.",'TM_STEALTH_ROCK',"Leave a few sharp stones on the floor and let them come to you. My wife does it with the laundry."),
+ h=[('man_4',"Front door in the wall, back door in the rock. The back door does not open. It is a very honest back door."),('old_woman',"My ceiling is somebody's garden. In a wet year I get carrots."),('worker_m',"I cut stone all week. On Sunday I sit on it."),
+  ('woman_4',"The view is lovely. I turned the bed around. It kept me awake."),('boy_1',"We measured the cliff with string. We ran out of string."),('expert_f',"I know everyone in the village by their footsteps on my roof.")],
+ pc=('camper',"I counted the steps. Then a nurse asked me something and I had to start again."),mart=('hiker',"They sell rope here. By the metre. I bought one metre. I regret that."))
+r('watervalstad','WATERVALSTAD','MUS_VERDANTURF','TOWN',v=dict(west='watervalroute.oost',oost='waterval.west'),tier=4,hand=True,
+ pcd=(3,36),martd=(40,35),
+ n=[('woman_4',"Three little falls in town, and the big one just up the road. We stopped washing the windows years ago.",13,27),('old_man',"I have shouted over this water for sixty years. People tell me I am quite loud in the library.",12,38),
+  ('girl_3',"You get used to the noise. It is when I visit my aunt that I cannot sleep.",34,22),('fisherman',"The fish fall down three times to get here. They look a bit annoyed, and I understand that.",36,44),('boy_1',"I put a letter in a bottle upstairs and ran down to catch it. I won. It was addressed to me.",10,20),('poke:DUCKLETT',"DUCKLETT: Kwa!",8,49)],
+ geef=('scientist_1',34,37,'WATERVALSTAD',"I study rain. In this town that is difficult, because you never know if it is raining.|Take this. It rains when you say so. Then at least somebody knows.",'TM_RAIN_DANCE WATER_STONE',"Is it raining now? No? Then it is the waterfall. I will write that down."),
+ h=[('gentleman',"I have the highest house in town. The post comes last and the water comes first."),('man_2',"My bathroom has a leak. We call it a feature."),('lass',"I hang the washing out in the morning. It is wetter in the evening."),('expert_f',"My husband went to look at the waterfall. That was before lunch. Yesterday's."),
+  ('pokefan_m',"My DUCKLETT goes over the falls every day. On purpose. He walks back up."),('woman_1',"I rent rooms to people who come for the big waterfall. They leave for the silence."),('man_3',"I built both bridges. If one ever breaks, I built the other one."),('beauty',"The mist is wonderful for the skin and terrible for the bread."),
+  ('old_woman',"There is a rainbow in my kitchen until eleven. After that I need the lamp."),('youngster',"I can hold my breath for as long as it takes to say it."),('sailor',"I have a boat on the lake. The lake is small. We both know every wave."),('maniac',"I collect drips. This is a good one.")],
+ pc=('picnicker',"The nurse and I have a whole conversation without hearing a word. It goes very well."),mart=('expert_m',"Umbrellas are sold out. They were sold out when I was a boy."))
+r('oerwouddorp','OERWOUDDORP','MUS_FU_RAINFOREST','TOWN',v=dict(noord='jungleafdaling4.zuid',zuid='strandstad.noord'),tier=4,
+ i='LEAF_STONE BIG_MUSHROOM MAX_ELIXIR',
+ n=[('old_man',"The village grows about a hand higher every year. My knees have noticed.",26,29),('little_girl',"You are not allowed to run on the bridges. You are allowed to walk very fast.",33,30),('woman_3',"If you drop something here you have to wait until somebody downstairs brings it back. Usually they do. Usually with a bite out of it.",12,24),
+  ('man_4',"Every tree has its own colour. We were pink. The neighbours are gold and will not stop talking about it.",49,24),('girl_2',"In the evening the whole jungle sounds like it is applauding. We bow, sometimes.",30,46),('poke:AIPOM',"AIPOM: Kikiki!",13,44)],
+ geef=('expert_f',52,44,'OERWOUDDORP',"Sit down a moment. Go on, sit. The jungle will still be there.|You do not know how to rest, I can see that. The birds do. I wrote down how they do it.",'TM_ROOST',"First you land. Then you do nothing. The second part takes practice."),
+ h=[('man_1',"The floor moves when the wind blows. Guests hold on to the table. We hold on to the soup."),('woman_2',"My tree is in bloom all year. So is my nose."),('hiker',"I have a fear of heights. I also have a very good price on this house."),('old_woman',"My grandson lives four bridges away. He says it is too far. It was five when I was young."),
+  ('boy_2',"A SLAKOTH hangs under our house. He was here first. We pay him in bananas."),('girl_1',"I can see the sea from my window, if a leaf falls."),('expert_m',"I tie the bridges. One knot, my father's. I have never asked him what it is called."),('camper',"I came down once, to see the ground. It was dark and somebody had left it wet.")],
+ pc=('bug_catcher',"I climbed up here with six Pokémon and a net. The nurse asked if I had tried the stairs. There are stairs?"),mart=('man_3',"Everything comes up in a basket. If the basket is late, dinner is late."))
+r('koffiedorp','KOFFIEDORP','MUS_VERDANTURF','TOWN',weer='WEATHER_FOG_HORIZONTAL',v=dict(west='nevelwoud.oost',oost='onweersmoeras.west'),tier=5,
+ i='MIRACLE_SEED LEPPA_BERRY FULL_HEAL',
+ n=[('woman_4',"We painted the houses bright, so we could find them again. Mine is the yellow one. I think. It was this morning."),('old_man',"Good coffee needs three things. Height, mist and patience. I bring the patience."),('girl_1',"I pick beans on the top field. You cannot see the bottom field from there. We send each other whistles."),
+  ('man_3',"One cup keeps you awake for a day. I had four on Monday. What is it now?"),('youngster',"I am not allowed coffee until I am sixteen. I am allowed to smell it. I am standing here smelling it.")],
+ geef=('expert_m',31,29,'KOFFIEDORP',"You look tired. Here, a cup. ...Better?|The dregs at the bottom are the strong part. I put those in this. Do not drink it. I had to write that on the box.",'TM_VOLT_SWITCH MIRACLE_SEED',"My grandfather drank six cups a day. He lived to ninety-four and did not sleep for most of it."),
+ h=[('expert_f',"I roast at night. The whole village sleeps badly and thanks me in the morning."),('man_2',"My house is blue. My brother says it is green. We only see it properly twice a year."),('beauty',"I taste coffee for a living. I spit it out. It is a sad job with a nice smell."),
+  ('worker_m',"I carry sacks up the stairs. Someone else carries them down. We have never discussed it."),('old_woman',"I read the future in the bottom of a cup. Yours says you should wash it."),('pokefan_m',"My HOPPIP got into the beans once. We got him down on Thursday.")],
+ pc=('gentleman',"The nurse makes the second best coffee in the village. Do not tell her about the word second."),mart=('fat_man',"They sell tea here. Under the counter. You have to ask quietly."))
+r('rivierdorp','RIVIERDORP','MUS_FORTREE','TOWN',v=dict(oost='rivierroute.west',west='verdronkenwoud.oost',zuid='vissersdorp.noord'),tier=5,hand=True,
+ pcd=(27,12),martd=(29,35),
+ n=[('woman_2',"The market comes to us by boat. If you want fish, wait. If you want bread, shout.",28,17),('sailor',"I row vegetables. You would be surprised how heavy a pumpkin gets around the third bend.",31,39),('little_boy',"I fell in twice today. It is not even lunch.",17,22),
+  ('expert_m',"West of here the forest stands under water. Past that it only gets deeper and greener. Buy something first.",6,19),('fisherman',"South is the coast. A fishing village, a lot of sand, and nobody in a hurry. I left because I was bored. I go back every weekend.",14,42),('poke:CHEWTLE',"CHEWTLE: Grr!",24,31)],
+ geef=('old_woman',22,28,'RIVIERDORP',"Sit, sit. Every traveller gets something from this house. It is an old rule, and I am the one who made it.",'TM_SCALD MAX_REVIVE',"The water comes out hot. Do not ask me how. My tea is never cold, that is all I know."),
+ h=[('expert_f',"This is the big house. We eat here together, all of us. It is loud, and then somebody falls asleep, and then it is louder."),('man_1',"In spring the river comes up to the third step. We do not count the first two as ours."),('girl_3',"I sell flowers from a boat. In the evening I float home between the ones nobody wanted."),
+  ('woman_1',"We have no doorbell. We have a FROAKIE."),('worker_m',"I put the poles in. Straight, more or less. The river decides about the rest.")],
+ pc=('hiker',"This is the last Center before the drowned forest. I would not skip it. I skipped it."),mart=('camper',"I bought a paddle. I do not have a boat. One thing at a time."))
+r('vissersdorp','VISSERSDORP','MUS_DEWFORD','TOWN',v=dict(noord='rivierdorp.zuid'),tier=5,
+ i='BIG_PEARL PEARL_STRING RARE_CANDY SHELL_BELL',
+ n=[('fisherman',"You walked here? Nobody walks here. We only have a road because somebody once wanted to leave."),('old_man',"Two boats go out in the morning. Two come back. That is all the news we need."),('tuber_f',"I found a shell with somebody in it. We both said sorry."),
+  ('woman_3',"The houses are round so the wind has nothing to hold on to. My hat was not round."),('poke:PELIPPER',"PELIPPER: Peeeh.")],
+ geef=('sailor',34,42,'VISSERSDORP',"So you walked all the way to the end of the road, and then along the pier as well. I like that.|I pulled this out of the sea last winter. I never dared to open it.",'TM_BLIZZARD NEVER_MELT_ICE',"That explains why the fish next to it were already frozen."),
+ h=[('expert_m',"I have mended this net for thirty years. There is nothing left of the old net. It is still the old net."),('woman_4',"My husband is at sea. He is the one in the boat, waving. He has been waving since ten."),('little_girl',"I know the name of every KRABBY on the beach. It is Klaas."),
+  ('man_2',"I moved here for the quiet. Then I found out about the PELIPPER."),('old_woman',"Fish on Monday, fish on Tuesday. On Wednesday we have what is left."),('beauty',"I came for the sunset. There is one every day, so I stayed.")],
+ pc=('swimmer_m',"I swam past the buoy, and past the next one, and then there was no next one. The nurse was very kind about it."),mart=('youngster',"We get new things in the shop when the boat comes. The boat came in March."))
 r('kruinwoud','KRUINWOUD','MUS_FU_RAINFOREST','ROUTE',v=dict(liaan1='kruinen.stam1',liaan2='kruinen.stam2',**{f'neer_{n}':f'kruinen.gat_{n}' for n in ('roze','oost','west','fout1','fout2')}),
  i='TM_ENERGY_BALL MAX_REVIVE RARE_CANDY FULL_RESTORE BIG_MUSHROOM LEAF_STONE',
  n=[("bug_catcher","Stand still! Something rare just landed on you!|No. Leaf.|The rare ones live upstairs. I am not good with stairs. Or lianas.",70,60),
@@ -264,14 +315,14 @@ r('jungleafdaling3','JUNGLE-AFDALING','MUS_ROUTE119','ROUTE',v={},
  i='ULTRA_BALL MIRACLE_SEED',
  t=[('coo','Maximo','SCOLIPEDE 69,HERACROSS 68,VIGOROTH 68',"I came down the fast way! I fell!","Down again.","The long way is behind you, the short way is under you.")],
  n=[('poke:PINSIR',"PINSIR: Tsssk!")])
-r('jungleafdaling4','JUNGLE-AFDALING','MUS_FU_RAINFOREST','ROUTE',v=dict(oost='diepejungle.west',zuid='strandstad.noord',zwam='zwammenrijk.zuid'),
+r('jungleafdaling4','JUNGLE-AFDALING','MUS_FU_RAINFOREST','ROUTE',v=dict(oost='diepejungle.west',zuid='oerwouddorp.noord',zwam='zwammenrijk.zuid'),
  i='BIG_MUSHROOM MAX_REVIVE',
  n=[('girl_3',"The big tree is hollow. I shouted into it and somebody shouted back. It was not my voice."),('expert_f',"The jungle grows over the path every night. Every morning it is there again. Nobody knows who does that.")])
 r('zwammenrijk','ZWAMMENRIJK','MUS_FU_RAINFOREST','UNDERGROUND',v={},
  i='BALM_MUSHROOM BIG_MUSHROOM MAX_REVIVE RARE_CANDY MOON_STONE FULL_RESTORE',
  n=[('old_woman',"Two spores in your pocket, dear. Put one in the soft soil and it grows you a bridge.|Want it back? Pick the mushroom, but only from the side where you planted it."),('scientist_1',"They light up when something walks past. I have been standing still for an hour. They are lighting up."),('poke:MORELULL',"MORELULL: Mooo-re.")])
 r('zeeroute','ZEEROUTE','MUS_ROUTE119','ROUTE',v={},
- i='BIG_PEARL ULTRA_BALL MAX_POTION SPLASH_PLATE PEARL_STRING RARE_CANDY',
+ i='BIG_PEARL DRAGON_SCALE MAX_POTION SPLASH_PLATE PEARL_STRING RARE_CANDY',
  n=[('sailor',"The dark patches are deep. There is light down there. I do not ask from what.",13,31),('fisherman',"I rowed here to be alone. Then a WINGULL sat down.",116,32),('poke:WINGULL',"WINGULL: Pyuuu!",60,43)],
  dive=[(37,'onderwater',18,52),(57,'onderwater',37,54),(79,'onderwater',50,60),(999,'onderwater',74,50)])
 r('onderwater','ZEEROUTE','MUS_UNDERWATER','UNDERWATER',weer='WEATHER_UNDERWATER_BUBBLES',v={},

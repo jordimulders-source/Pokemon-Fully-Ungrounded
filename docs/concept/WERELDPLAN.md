@@ -4,13 +4,15 @@
 
 **Alles hieronder is een voorstel van Claude; Jordi heeft er nog niets van gekozen.** Uitzondering: de dungeonideeën met een nummer staan in `DUNGEONS.md` en zag Jordi al zitten (22 okt). Alle nieuwe plekken hebben een werktitel. Kaart: `regiokaart6_namen.png` (`tools/concept/regiokaart6.py`). Ruimte: `RUIMTEBEGROTING.md`.
 
+**Regiokaart (Jordi, 27 dec):** "onderaan d emap zijn de iconen wat druk, kunnen we daar iets mee? Die gele vlakken vooral, dat was op de Hoenn map niet toch?" Klopt: Hoenn heeft 16 iconen, alleen steden en dorpen, en geen aparte tekens voor optionele wegen. Kaart v6 volgt dat nu: plekken hebben alleen een naam, optionele wegen blijven bos. Alle versies: `regiokaart6_versies.png`. Wacht op Jordi; de kaart in de game (v5) heeft nog wel een icoon per plek.
+
 ## Wat er verandert in cijfers
 | | Nu in de ROM | Voorstel |
 |---|---|---|
 | Plekken (zonder binnenruimtes) | 65 | 75 |
-| Verbindingen | 77 | 101 |
-| Lussen (een andere weg terug) | 13 | 27 |
-| Doodlopende plekken | 12 | 6 |
+| Verbindingen | 80 | 104 |
+| Lussen (een andere weg terug) | 16 | 30 |
+| Doodlopende plekken | 9 | 6 |
 
 Gemeten op de echte kaartdata (onderaan `regiokaart6.py`). De gymvolgorde blijft zoals besloten; alleen de weg ertussen wordt vrijer.
 
@@ -68,12 +70,12 @@ TM's komen uit de lijst in `include/constants/tms_hms.h`; Pokémon staan in de d
 
 ## Technische grenzen
 - **Tegels en paletten:** max 1024 metatiles en 13 paletten per kaart. Een kaart als het Kruinwoud (88×80) zit daar vlak onder; groter kan alleen in delen.
-- **Trainers:** de 63 vrije nummers zijn op. Er zijn 1120 nummers gedefinieerd en maar ±114 komen nog ergens voor; de rest is van oude Ungrounded-trainers. Opruimen geeft honderden plaatsen zonder iets aan de save te veranderen. **Eerst doen.**
+- **Trainers:** opgeruimd (27 dec), 926 nummers vrij.
 - **Mechanieken** die nieuw zijn in code: lianen, volgende vlinders, vlotten, geisers, dovend licht. Lagen, gaten, richels, bewegend water en dag/nacht werken al (`proto8`).
 
 ## Voorgestelde volgorde
 1. Jordi kijkt naar het Kruinwoud en de regiokaart en zegt wat blijft en wat weg kan.
-2. Trainernummers opruimen.
+2. Trainernummers opruimen (gedaan, 27 dec).
 3. Lussen die geen nieuwe grote kaart kosten (Stoomgrot, Ruïnes ↔ tempel, Kleurenberg ↔ Wolken, Zwammenrijk).
 4. Oerwouddorp, daarna de jungle van buiten naar binnen.
 5. Onderstroom, Wijnrivier en de rest buiten de jungle.

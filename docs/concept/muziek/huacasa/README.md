@@ -5,7 +5,13 @@
 Wat al vastlag over Huacasa (`../../sprites/tempel/SPEC.md`, `../../POKEMON.md`): static encounter, "groot zoals snorlax"; de speler denkt dat het een ingang is
 "en dan blijkt de hele tempel tot leven te komen"; "een van de traagste pokemon in de game". Ghost/Rock.
 
-## Ronde 1: drie ondergronden (wacht op Jordi)
+## Reset: eerst het genre (27 dec, wacht op Jordi)
+**Jordi, letterlijk:** "ok laten we een reset doen, eerst bepalen wat voor genre we ervan maken, ik wil vrolijk, iets van muziek wat past bij de andes, maar toch mysterieus en historisch klinkend".
+Ronde 1 is daarmee vervallen; nieuwe clips pas als het genre gekozen is. Voorgelegd (Claude): **cachua** (rondedans, volgens vroeg-17e-eeuwse kronieken al populair vóór de Spaanse
+verovering, snel 2/4; er staan cachua's in de Codex Martínez Compañón, ±1782-85; advies), **diablada** (koper en trommels, Oruro) en **Andesbarok** (*Hanacpachap cussicuinin*, 1631, Quechua).
+Huayno is al Altiplano, sikuri is al Mamallpa, tinku lijkt op Realm Trio. Geen bestaande melodie overnemen.
+
+## Ronde 1: drie ondergronden (26 dec, vervallen)
 Geen nummer: alleen de motor (bas, slagwerk, tussenstemmen). Er zit bewust geen eigen melodie in; die komt pas als de ondergrond gekozen is. Aan het eind komen de negen noten van
 Mamallpa (B E G B, A G E D E) er langzaam overheen, om te horen of het samengaat. Ondergronden en keuzes zijn voorstellen van Claude. Niet in de ROM.
 

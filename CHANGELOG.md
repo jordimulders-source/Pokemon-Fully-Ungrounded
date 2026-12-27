@@ -9732,3 +9732,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2190] - Gevechten zonder cirkels vervallen
 - Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.
+
+### [v.0.0.2191] - Oordeel visuele ronde 1
+- Goed: wolkenschaduw en evolutie in het landschap. Lichtbundels en hitte te subtiel. Surfen op je eigen Pokémon geschrapt. Alleen documenten.

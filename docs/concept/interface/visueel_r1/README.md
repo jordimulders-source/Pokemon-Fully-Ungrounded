@@ -14,6 +14,13 @@ Vraag van Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van po
 | 8 | Evolutie op de plek zelf | "heb ik geen voorstelling van, eerst tonen" | schets `8_evolutie.gif` |
 | 9 | Dialoogvak; portretten | "portretten wordt ook gemini werk, nieuw dialoogvak moet je ook eerst laten zien" | `9_dialoogvak_oud_A_B_C.png` (linksboven het huidige, uit de game) |
 
+## Oordeel van Jordi over de schetsen (27 dec)
+- "qua lucht zie ik amper wat je bedoelt, behalve de bewolking, die is wel tof, evolutie in het landschap vet, surfen loijkt nergens op omdat je in een pokemon zit"
+- **4a wolkenschaduw:** goed. **4b lichtbundels en 4c hitte:** werken zo niet, te subtiel; alleen nog tonen als het veel duidelijker zichtbaar is.
+- **8 evolutie in het landschap:** goed als idee, nog niet in de ROM.
+- **7 surfen op je eigen Pokémon:** geschrapt.
+- Nog geen oordeel: 3 (schets), 5, 6a-6c, 9 (A, B, C).
+
 ## Nr. 1 vervallen (27 dec)
 - Jordi: "kind feynman is al met de achtergronden bezig en vgm beter dan jij toch?" en "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". Dus: **de cirkels blijven** en de gevechtsachtergronden horen bij het gesprek "Fight achtergronden verbeteren" (branch `claude/kind-feynman-999rqv`, tool `gevechtsachtergronden.py`). De versie zonder cirkels hieronder is naslag en wordt niet ingebouwd.
 - Dat gesprek heeft de palettenbotsing zelf ook gevonden en verder opgelost (ook Poké Ball en Glitch City). Niet dubbel repareren.

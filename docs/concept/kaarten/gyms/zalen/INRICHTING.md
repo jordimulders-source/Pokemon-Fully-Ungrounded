@@ -10,6 +10,8 @@ De puzzels zelf blijven zoals ze zijn; alleen de inrichting verandert. Hoe het w
 - Ook wanden hebben diepte: bovenkant, voorkant, plint en een schaduw op de vloer eronder.
 - Dingen die in de puzzel horen (hendels, platen, bakken, fornuizen, wagens) volgen dezelfde regel en moeten het meest opvallen.
 
+- **Jordi (27 dec) over De Zandloper: "niet kloppende assets, pure driehoeken aan zand die overlappen bijv".** Een kale meetkundige vorm (kegel, driehoek, bol) is nog geen ding: geef elk voorwerp de vorm en onregelmatigheid van het echte materiaal, en laat het binnen zijn eigen bak of voet blijven.
+
 ## Logisch: elk ding heeft een reden om daar te staan
 - Bedenk eerst wat voor plek het is en wat men er doet, en maak dan **hooguit een of twee herkenbare hoekjes per zaal** (bijvoorbeeld een werktafel met stoel en een kast erachter). Geen losse verzameling.
 - Hoge dingen tegen de achterwand, lage dingen in de hoeken; niets hoogs midden in de zaal behalve wat de puzzel nodig heeft.

@@ -71,7 +71,7 @@ def teken():
     for z,q in enumerate(ZALEN):
         x0,y0=q['x'],q['y']; vl[y0+3:y0+q['h']-1,x0+1:x0+B+1]=1; wh[y0+1:y0+3,x0+1:x0+B+1]=2
     x0,y0=HAL['x'],HAL['y']; vl[y0+4:y0+HAL['h']-1,x0+1:x0+B+1]=2; wh[y0+1:y0+4,x0+1:x0+B+1]=3; mats=[(q['x']+1+6,q['y']+q['h']-1) for q in ZALEN]+[(x0+7,y0+HAL['h']-1)]
-    for i,(x,y) in enumerate(mats): vl[y,x-1:x+2]=1 if i<3 else 2          # nis van drie cellen: pot, mat, bordje
+    for i,(x,y) in enumerate(mats): vl[y,x-1:x+2]=1 if i<3 else 2          # nis van drie cellen: leeg, mat, bordje (bij de leader twee potten)
     vrij=vl>0; px=lambda m:np.kron(m,np.ones((P,P),bool)); licht=np.zeros((H*P,W*P),int)
     wanden=[(q['x']+1,q['y']+1,2) for q in ZALEN]+[(HAL['x']+1,HAL['y']+1,3)]
     m=px(vrij); s=np.zeros_like(m)
@@ -127,11 +127,11 @@ def teken():
                 x,y=x0+c,y0+r_; e=100+groep+i; K.dicht[0,y,x]=True; K.dicht[1,y,x]=False; K.eigenaar[y-1:y+1,x]=e
                 if r_==0: D['poorten'].append(dict(groep=groep+i,zaal=z,plek=(x,y),deur=1)); K.gedrag[y,x]=MBN['MB_NON_ANIMATED_DOOR']; D['deuren'].append((x,y)); grond('doorgang',[gordijn(R,t,k,28) for k in (0,1)],x*P-4,y*P+P-32)
                 else: D['poorten'].append(dict(groep=groep+i,zaal=z,plek=(x,y),deur=0)); staat('poortje',poortje(R,t),x,y+1,1,(0,))
-        groep+=len(q['kleur']); x,y=mats[z]; D['matten'].append((x,y)); D['bellen'].append((x+1,y)); staat('bordje',bel16(),x+1,y+1,1,dy=-2)
+        groep+=len(q['kleur']); x,y=mats[z]; D['matten'].append((x,y)); D['bellen'].append((x+1,y)); staat('bordje',bel16(),x+1,y+1,1,dx=1,dy=-2)
     D['dansers'].sort(key=lambda d:(d['zaal'],d['l'])); [d.pop('l') for d in D['dansers']]
     for i,(x,y) in enumerate(mats):
         for a in (x-1,x+1): K.dicht[:,y,a]=True
-        for a in ((x-1,) if i<3 else (x-1,x+1)): schaduw(a*P+3,y*P+9,a*P+15,y*P+15); staat('bloempot',bloempot(),a,y+1,1,dy=-1)
+        for a in (() if i<3 else (x-1,x+1)): schaduw(a*P+3,y*P+9,a*P+15,y*P+15); staat('bloempot',bloempot(),a,y+1,1,dy=-1)
         X,Y=x*P,y*P; K.gedrag[y,x]=MBN['MB_SOUTH_ARROW_WARP']; mat=C(16,16); mat.r(0,0,15,15,ROOD[1])
         for j,k in ((0,ROOD[4]),(1,GOUD[1]),(2,GOUD[1]),(3,ROOD[3]),(12,ROOD[3]),(13,GOUD[1]),(14,GOUD[1]),(15,ROOD[4])): mat.r(0,j,15,j,k)
         [mat.p(e+a,7+b,WIT) for e in (4,11) for a,b in ((0,-2),(-1,-1),(0,-1),(1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-1,1),(0,1),(1,1),(0,2))]; mat.r(0,0,0,15,ROOD[4]); mat.r(15,0,15,15,ROOD[4]); grond('mat',mat,X,Y)

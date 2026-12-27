@@ -32,7 +32,7 @@ def rups(v,w,d,R=GRN):
     for i in range(n-1,-1,-1):
         x=12+i*12; g=(8.6 if n>3 else 8) if i==0 else 7.2; b=z+g-.8+(2.5 if i==0 else 1.8*(i%2)); Q=[R,GEEL5][i%2] if i else R
         v.bol(x,y+(2 if i==0 else 0),b,g,g*.6,g*.84,Q,lambda q,x=x,b=b:np.where((abs(q.x-x-1)<1.1)&(q.z>b+3),-.7,0)-.1)
-        if i: v.bol(x,y+5.2,z+1.4,2.8,1.8,1.8,ROOD)
+        if i: v.bol(x,14,b-g*.84+1,2.2,1.8,2.4,ROOD)
         else: k=(x,y+2,b,g)
     x,y,b,g=k
     for s in (-1,1): oog(v,x+s*3.5,y+g*.56,b+1.6,2.7); spriet(v,[(x+s*2.6,y-1,b+g*.84-1),(x+s*4.6,y-1,b+g*.84+4)],.9,ROOD,1.9,GEEL5)
@@ -49,22 +49,23 @@ def kever(R=ROOD):
         for s in (-1,1): oog(v,x+s*3,cy+6.8,DEK+8,2.5); spriet(v,[(x+s*2.6,cy+2,DEK+13),(x+s*5,cy+2,DEK+18.5)],.9,ZW,1.8,GEEL5)
         for a in (-.1,.35,.8): v.bol(cx+rx*a,cy+ry*.86,DEK+1.4,2.4,1.8,1.6,ZW)
     return f
-def bij(v,w,d):
-    cx,cy=w/2,12
-    for s in (-1,1): v.zet(lambda x,y,z,s=s:np.maximum((np.hypot((x-cx-1-s*8.6)/6.2,(y-v.h-6)/6.6)-1)*5,abs(z-DEK-12.5-.45*(x-cx-1)*s)-1),lambda q:np.where(rij(q.x+q.y)%5==0,.8,-.1),GLAS,z=(DEK+8,DEK+26))
-    v.bol(cx,cy,DEK+7.4,8.8,5.4,7.2,GEEL5,lambda q:(np.zeros(len(q.x)),[GEEL5,ZW],np.where((rij(q.z-DEK)%6>=4)&(q.z<DEK+7),1,0)))
-    for s in (-1,1): oog(v,cx+s*3.4,cy+4.8,DEK+9,2.5); spriet(v,[(cx+s*2,cy,DEK+14),(cx+s*4,cy,DEK+18)],.9,ZW,1.8,ROOD)
-    v.bol(cx,cy+5.4,DEK+5,1.6,1,1.2,ROOD,schaduw=False)
+def vleugel(v,x,y,z,hoek,l,b):
+    """doorzichtige vleugel die met zijn punt op het lijf staat; hoek in graden (90 = recht omhoog), donkere rand rondom"""
+    a=math.radians(hoek); ca,sa=math.cos(a),math.sin(a); L=lambda X,Z:((X-x-1)*ca+(Z-z)*sa,-(X-x-1)*sa+(Z-z)*ca)
+    def e(X,Z): i,j=L(X,Z); t=np.clip(i/l,0,1); return np.hypot((i-l/2)/(l/2),j/(b/2*(.55+.6*t)))
+    v.zet(lambda X,Y,Z:np.maximum((e(X,Z)-1)*b/2,abs(Y-y-v.h-1)-1),lambda q:np.where(e(q.x,q.z)>.74,1.6,np.where(abs(L(q.x,q.z)[1])<.6,1,-.2)),GLAS,x=(x-l-2,x+l+4),z=(z-2,z+l+2),schaduw=False)
+def bijtje(v,x,y,z,k,lang):
+    """bij schuin van voren: kop links vooraan, gestreept lijf erachter, twee vleugels op de rug"""
+    X=x+lang*.62; st=lambda q:(np.zeros(len(q.x)),[GEEL5,ZW],np.where((rij(q.x-x+40-k)%(k+1)>=(k+1)//2+(k>7))&(q.x>x+k*.5),1,0))
+    v.buis([(X+lang*.5,y-3,z,1.8),(X+lang*.5+4,y-3,z-.5,.5)],1,ZW); v.bol(X,y-3,z+.4,lang*.56,k*.75,k*.95,GEEL5,st)
+    vleugel(v,X+1,y-3.5,z+k*.7,56,k*1.65,k*1.05); vleugel(v,X-2,y-2.5,z+k*.7,92,k*1.95,k*1.15)
+    v.bol(x,y+2,z,k,k*.62,k*.86,GEEL5)
+    for s in (-1,1): oog(v,x+s*k*.42,y+2+k*.55,z+(1.4 if k>8 else 2.8),2.5); spriet(v,[(x+s*k*.3,y+1,z+k*.8),(x+s*k*.6-1,y+1,z+k*.8+4)],.9,ZW,1.5,ZW)
+    v.bol(x,y+2+k*.62,z-3,1.6,1,1.2,ROOD,schaduw=False)
+def bij(v,w,d): bijtje(v,9.5,12,DEK+6.4,6.8,13.5)
 def groteBij(v,w,d):
-    """bij van opzij, in de lengte van de wagen: gestreept lijf, vier vleugels schuin omhoog"""
-    cx,cy=w/2+4,12; X=cx+1
-    for s,x0,r in ((-1,cx-4,9),(1,cx+9,7.5)):
-        for t in (-1,1): v.zet(lambda x,y,z,t=t,x0=x0,r=r:np.maximum((np.hypot((x-x0-1)/r,(y-v.h-cy-1-t*7.5)/5.2)-1)*4,abs(z-DEK-15.5-t*-1.5)-1),lambda q:np.where(rij(q.x+q.y)%6==0,.8,-.1),GLAS,z=(DEK+12,DEK+24))
-    v.bol(cx+2,cy,DEK+8,19,8,8.4,GEEL5,lambda q:(np.zeros(len(q.x)),[GEEL5,ZW],np.where((rij(q.x-X+40)%10>=6)&(q.x>X-10),1,0))); v.buis([(cx+20,cy,DEK+8,1.6),(cx+25,cy,DEK+7,.5)],1,ZW)
-    x=cx-17; v.bol(x,cy+2,DEK+8,8.4,5.2,7,GEEL5)
-    for s in (-1,1): oog(v,x+s*3.4,cy+6.6,DEK+9.4,2.6); spriet(v,[(x+s*2.6,cy+1,DEK+16),(x+s*4.6,cy+1,DEK+21)],.9,ZW,1.9,ROOD)
-    v.bol(x,cy+7.2,DEK+5,1.6,1,1.2,ROOD,schaduw=False)
-    for a in (-6,2,10): v.bol(cx+a,cy+6.4,DEK+1.2,2,1.6,1.6,ZW)
+    bijtje(v,w/2-15,12,DEK+8,8.4,34)
+    for a in (-2,7,16): v.bol(w/2+a,14.5,DEK+1.6,2,1.8,2.4,ZW)
 def bloemen(v,w,d):
     """bolle papieren bloemen in een perk"""; n=w
     for x in range(5,w-3,6): v.bol(x,13+(x%4),DEK+1,4.2,3.6,4.4,BLAD)
@@ -95,7 +96,10 @@ def schot(cel,w,h,R=TURK):
     def st(q): z=rij(q.z); u=rij(q.x-1)%8; t=q.nz>.6; return np.where(t,0,np.where(z>6,.2,np.where((u==7)|(z==6),1,np.where(u==0,-.7,0)))),[KALK,R],np.where(t|(z>6),0,1)
     for x,y in cel:
         X,Y=x*16,y*16; b=buur(x,y); l,r=(-1,0) in b,(1,0) in b
-        if l or r or not b: hoek=(0,-1) in b or (0,1) in b; v.doos(X if l else X+6 if hoek else X+2,X+16 if r else X+10 if hoek else X+14,Y+10,Y+14,0,9,R,st)
+        if not l and (r or not b):                              # een rij cellen is één plank, anders geeft elke naad een vlekje
+            e=x
+            while (e+1,y) in C_: e+=1
+            hk=lambda a:any((a,y+t) in C_ for t in (-1,1)); v.doos(X+(6 if hk(x) else 2),e*16+(10 if hk(e) else 14),Y+10,Y+14,0,9,R,st)
         if (0,-1) in b: v.doos(X+6,X+10,Y,Y+14,0,9,R,st)
         if (0,1) in b: v.doos(X+6,X+10,Y+10,Y+16,0,9,R,st)
     for x,y in cel:
@@ -165,10 +169,10 @@ def deurtje(R=TURK):
     c.r(5,7,12,14,GEEL5[3]); c.r(5,7,12,13,GEEL5[1]); c.r(5,7,12,7,GEEL5[0]); c.r(6,10,8,10,LIJN); [c.r(9+i,8+i,9+i,12-i,LIJN) for i in range(3)]
     c.r(5,17,12,26,R[2]); c.r(6,18,12,26,R[0]); c.r(6,18,11,25,R[1]); c.r(11,16,12,17,GOUD[0]); c.r(3,29,14,30,HOUT[2]); return c
 def bel16():
-    """bordje met een rond pijltje op een voet: laat de stoet los en begint de zaal opnieuw"""
-    v=V(14,8,11); v.doos(1,13,1,7,0,2,HOUT); v.doos(0,14,3,5.5,2,11,ROOD); c=af(v); y=c.h-10; 
+    """blauw bordje met een rond pijltje op een voet: laat de stoet los en begint de zaal opnieuw"""
+    v=V(12,8,11); v.doos(1,11,1,7,0,2,HOUT); v.doos(0,12,3,5.5,2,11,HERA); c=af(v); y=c.h-10; 
     for b,l in enumerate(('..####.#','.#....##','#....###','#.......','#......#','.#....#.','..####..')):
-        for a,t in enumerate(l): t=='#' and c.p(4+a,y+b-4,WIT)
+        for a,t in enumerate(l): t=='#' and c.p(3+a,y+b-4,WIT)
     return c
 def bloempot(K=GEEL5):
     v=V(12,9,14); v.draai(6,5,lambda z:3.8+z*.2,0,6,TURK,plat=.7); 

@@ -25,7 +25,7 @@ r('kratervallei','KRATERVALLEI','MUS_ROUTE113','ROUTE',v=dict(zuid='woestijndorp
  t=[('psy','Abel','ELGYEM 24,LUNATONE 25',"I knew you would come! I also said that yesterday, to nobody!","I did not see that one coming.","The stone in the middle hums. If you hear words, go and drink some water.")],
  n=[('scientist_1',"We point the big dish at the sky and listen.|So far we have heard a taxi company."),('hiker',"I threw a stone into the crater. It is all crater, so it was not difficult.")])
 r('kratergrot','KRATERVALLEI','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(zuid='kratervallei.grot'),i='STAR_PIECE COMET_SHARD STARDUST MOON_STONE',
- n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
+ n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines, all floors together. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
 r('hogepas','HOGE PAS','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(west='woestijndorp.pas',zuid='startstad.pas',disco='discogrot.zuid',krater='kratergrot.noord'),var='VAR_SIELO_PAS',
  i='GREAT_BALL REVIVE ICE_STONE',
  t=[('hik','Severo','MUDBRAY 27,PILOSWINE 28,GRAVELER 27',"This is the highest road in the region! And I am the tallest man on it!","I feel shorter.","From here it is downhill to the city. Your knees will hear about it."),
@@ -63,7 +63,7 @@ r('gletsjer','GLETSJER','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(oost='
  t=[('sai','Hilario','SEALEO 44,DEWGONG 44',"My ship is somewhere under here! I am waiting for it to come out!","Sunk again.","It moves a metre a day. By my sums I can sail on in eleven years.")],
  n=[('scientist_1',"The ice moves. I put a flag on it, and now somebody downstream has a flag."),('expert_m',"The road ahead broke off last week. There is a cave through the ice. It creaks, but it does that to everyone.")])
 r('gletsjergrot','GLETSJERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(west='gletsjer.grot',oost='kustpad.west'),i='HYPER_POTION DUSK_STONE ICE_HEAL NEVER_MELT_ICE MAX_REVIVE ICY_ROCK',
- n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away. My sandwich too, last time.")])
+ n=[('scientist_1',"Knock on a loose block and it falls into the stream. Small ones drift until they bump into something.|The big ones do not fit through the narrow bits. They stick.|The stream comes down from the top floor. So does the ice."),('hiker',"If it all jams, pull the lever. That opens the sluice and washes the ice away, all the way down. My sandwich too, last time.")])
 r('kustpad','KUSTPAD','MUS_ROUTE110','ROUTE',v=dict(west='gletsjergrot.oost',oost='havenstad.west'),
  i='ULTRA_BALL PEARL REVIVE',
  t=[('sai','Baltasar','KINGLER 45,TENTACRUEL 45',"I have been at sea for a year! I forgot how to talk to people, so let us fight!","That was nice. Same time next year?","The harbour is just east. You will smell it before you see it."),
@@ -131,7 +131,7 @@ r('schroothoop','SCHROOTHOOP','MUS_DESERT','ROUTE',v=dict(noord='spoorroute.zuid
  n=[('expert_m',"At night I hear a whistle from the tunnel. There is no line behind that tunnel. I went to look, but not far."),('worker_m',"West of here the canyons begin. The POKéMON are a good deal stronger there. I drove to the fence once. Good fence.")],
  h=[('old_woman',"I live in the driver's cab. The children wanted to know if it still works. It does not. I checked it with them, for safety."),('man_1',"First class! The seats are gone, the windows are gone, but the sign is still up.")])
 r('spooktunnel','SPOOKTUNNEL','MUS_MT_PYRE','UNDERGROUND',v=dict(west='schroothoop.spoor',oost='waterval.spoor'),i='SPELL_TAG DUSK_STONE MAX_POTION REAPER_CLOTH FULL_HEAL',
- n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps. So whatever you walked in over may not be there when you look back.")])
+ n=[('worker_m',"This is where the last train went down. When the signal lamps burn, you see our planks.|Turn a lamp to the other light and you see the train. I do not like that it holds my weight."),('expert_f',"One lamp turns all the lamps, on every floor. So whatever you walked in over may not be there when you look back.")])
 r('meerroute','MEERROUTE','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='startstad.meer',noord='hoogmeer.zuid'),
  i='SUPER_POTION GREAT_BALL REVIVE',
  t=[('pic','Graciela','DUBWOOL 30,CUYCHU 30',"I knitted this scarf from my own POKéMON! Come closer and feel it! Then fight!","The scarf held up better than I did.","It takes two WOOLOO to make a coat. They are both fine. Only cold."),

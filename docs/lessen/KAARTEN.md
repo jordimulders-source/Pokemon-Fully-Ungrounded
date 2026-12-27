@@ -206,3 +206,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Bol en smal leest als een ei:** manden, tonnen en stoelen uit volumes waren onherkenbaar; met de hand op pixelmaat getekend (deksel met rand, zitting breder dan de rug) wel goed.
 - **Brede spullen naast een zijmuur** schuiven vanzelf 4 px de kamer in; hoge spullen (weefgetouw) blijven onder de 38 px, anders steken ze door de muurrand.
 - **Wie achter een balie staat** heeft een ondiepe balie (9 px) nodig en een cel in `k.achter`, anders staat die persoon erop of verdwijnt eronder.
+
+## Dungeons met verdiepingen (27 dec)
+- **Een dungeon heeft meerdere verdiepingen (Jordi: "dat is bijna altijd in pokemon dungeons")**; laat de puzzel over de verdiepingen heen lopen.
+- **Ladders** liggen op beide verdiepingen op ongeveer dezelfde plek (hooguit een paar cellen verschil), anders klopt de grot niet.
+- **Kaartgrens:** (breedte+15)*(hoogte+14) ≤ 10240; bij 64 breed passen drie verdiepingen van ±32 rijen met 8 rijen leegte ertussen.
+- **Uitgang zo breed als de gang:** controleer dat de warpcellen precies onder de begaanbare cellen liggen; in de IJsgrot lagen ze één cel ernaast.

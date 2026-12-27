@@ -18,7 +18,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 20,
-      "y": 55,
+      "y": 95,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 24,
-      "y": 42,
+      "x": 22,
+      "y": 79,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -57,7 +57,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 22,
-      "y": 8,
+      "y": 24,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -69,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 50,
-      "y": 54,
+      "x": 46,
+      "y": 92,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -83,7 +83,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 52,
-      "y": 42,
+      "y": 77,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 24,
-      "y": 24,
+      "x": 10,
+      "y": 44,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -108,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 38,
-      "y": 22,
+      "x": 51,
+      "y": 59,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -122,22 +122,43 @@
   ],
   "warp_events": [
     {
+      "x": 15,
+      "y": 99,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJER",
+      "dest_warp_id": "2"
+    },
+    {
       "x": 16,
-      "y": 59,
+      "y": 99,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
       "x": 17,
-      "y": 59,
+      "y": 99,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
       "x": 18,
-      "y": 59,
+      "y": 99,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJER",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 19,
+      "y": 99,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJER",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 20,
+      "y": 99,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
@@ -155,6 +176,62 @@
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 43,
+      "y": 60,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 43,
+      "y": 77,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 13,
+      "y": 61,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 13,
+      "y": 78,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 14,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "12"
+    },
+    {
+      "x": 50,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "15"
+    },
+    {
+      "x": 50,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_GLETSJERGROT",
+      "dest_warp_id": "14"
     }
   ],
   "coord_events": [],

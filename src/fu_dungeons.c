@@ -22,7 +22,8 @@
 /* De zeven dungeons van Sielo. Een kaart bestaat uit een basis en alt-tekeningen van dezelfde maat; een lapje (FuPatch)
  * is een rechthoek die uit een alt-kaart komt zolang zijn bit aan staat. De stand per dungeon is één u32 in SaveBlock1.
  * Dezelfde tabellen zijn door de oplosser in tools/concept/kaarten/dungeons.py nagerekend: alles is te halen en je
- * zit nergens vast. Bij binnenkomst gaat de puzzel terug naar het begin, of naar de oplossing als je hem al eens uitliep. */
+ * zit nergens vast. Alle verdiepingen van een dungeon staan op één kaart, met ladders als warp naar dezelfde kaart.
+ * Bij binnenkomst gaat de puzzel terug naar het begin, of naar de oplossing als je hem al eens uitliep. */
 
 enum
 {
@@ -160,6 +161,8 @@ static u32 PatchMasker(const struct FuDungeon *d, u32 stand)
             if (LijnVan(stand, i) != GEEN_LIJN)
                 m |= 1 << LijnVan(stand, i);
         }
+        if (stand & BIT_OPGELOST)                           // eenmaal opgelost blijft de hele route verlicht
+            m |= STERREN_KLAAR;
         return m | (stand & (3 << 27)) << 1;                // poorten: stand 27/28 -> lapje 28/29
     default:
         return (stand & STAND_MASKER) | sActie.tijdelijk;
@@ -204,6 +207,9 @@ void FuDungeon_Enter(void)
     const struct FuDungeon *d;
 
     if (nr == ARRAY_COUNT(sDungeons))
+        return;
+    // een ladder naar een andere verdieping van dezelfde dungeon: alles blijft zoals je het achterliet
+    if (gLastUsedWarp.mapGroup == gSaveBlock1Ptr->location.mapGroup && gLastUsedWarp.mapNum == gSaveBlock1Ptr->location.mapNum)
         return;
     d = &sDungeons[nr];
     s = STAND(nr) & (d->blijft | BIT_OPGELOST);
@@ -318,6 +324,8 @@ static bool32 SterKijken(u32 nr, u32 ster, u32 dir)
         dy = d->punten[ander].y - d->punten[ster].y;
         if ((dx > 0) - (dx < 0) != sDx[dir] || (dy > 0) - (dy < 0) != sDy[dir])
             continue;
+        if ((s & BIT_OPGELOST) && (STERREN_KLAAR >> i & 1))
+            return FALSE;
         for (j = 0; j < 4; j++)
         {
             if (LijnVan(s, j) == i)
@@ -354,9 +362,9 @@ static bool32 SterKijken(u32 nr, u32 ster, u32 dir)
     return FALSE;
 }
 
-static u32 AantalSporen(u32 stand)
+static s32 AantalSporen(u32 stand)                          // na het oplossen staan er meer bruggen dan je sporen hebt: dan onder nul
 {
-    return 2 + ((stand >> 16) & 1) + ((stand >> 17) & 1) - __builtin_popcount(stand & 0xFFFF);
+    return 2 + ((stand >> 16) & 1) + ((stand >> 17) & 1) - (s32)__builtin_popcount(stand & 0xFFFF);
 }
 
 static bool32 Zwam(u32 nr, u32 arg, s32 x, s32 y)
@@ -368,7 +376,7 @@ static bool32 Zwam(u32 nr, u32 arg, s32 x, s32 y)
         if ((s >> (16 + (arg & 1))) & 1)
             return FALSE;
         NieuweStand(nr, s | 1u << (16 + (arg & 1)));
-        ConvertIntToDecimalStringN(gStringVar1, AantalSporen(STAND(nr)), STR_CONV_MODE_LEFT_ALIGN, 1);
+        ConvertIntToDecimalStringN(gStringVar1, max(0, AantalSporen(STAND(nr))), STR_CONV_MODE_LEFT_ALIGN, 1);
         ScriptContext_SetupScript(FuDungeon_EventScript_FoundSpore);
         return TRUE;
     }
@@ -378,7 +386,7 @@ static bool32 Zwam(u32 nr, u32 arg, s32 x, s32 y)
         NieuweStand(nr, s & ~(1u << arg));
         return FALSE;
     }
-    if (AantalSporen(s) == 0)
+    if (AantalSporen(s) <= 0)
     {
         ScriptContext_SetupScript(FuDungeon_EventScript_NoSpores);
         return TRUE;

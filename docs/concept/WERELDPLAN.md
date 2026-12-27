@@ -17,6 +17,8 @@
 Gemeten op de echte kaartdata (onderaan `regiokaart6.py`). De gymvolgorde blijft zoals besloten; alleen de weg ertussen wordt vrijer.
 
 ## Vier afspraken voor elke optionele plek
+**Voorstel (27 dec): loslaten.** Volgens het onderzoek in `kaarten/vergelijking/README.md` is dit juist een recept waardoor plekken op elkaar gaan lijken. Wacht op Jordi.
+
 1. **Een eigen vondst.** Eén ding dat je nergens anders in de game doet. Geen gang met een Poké Ball aan het eind.
 2. **Een beloning en een uitzicht.** Een TM, zeldzame Pokémon of iets anders, én een stuk natuur waar het beste van de tegels en paletten in zit.
 3. **Een andere uitgang.** Je komt ergens anders uit dan je binnenkwam, of er gaat een kortere weg open.

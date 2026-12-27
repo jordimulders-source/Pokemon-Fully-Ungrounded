@@ -9788,3 +9788,9 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Elk dorp is een Fly-plek en heeft een blauwe stip op de regiokaart. Bij de zes nieuwe geeft een bewoner een TM.
 - De Rivierroute heeft geen Pokémon Center meer; dat staat nu in Rivierdorp.
 - Alle deuren en uitgangen in de emulator heen en terug gelopen (101, geen fouten). ±10,7 MB ROM vrij. Namen zijn werktitels. Beeld: `docs/concept/kaarten/dorpen/dorpen_r1.png`.
+
+### [v.0.0.2198] - Onderzoek: routes en dungeons naast andere Pokémon-games
+- Op verzoek van Jordi met vier agents gekeken naar ligging, routes, dungeons en exploratie; Sielo gemeten naast de echte Hoenn-kaarten. Nog niets in de game veranderd.
+- **Uitkomst:** bijna elke route is dezelfde bak van ±75×62; op de 26 nagerekende routes kun je alle gras en trainers ontwijken; één vondst per 668 loopcellen (Hoenn 108); nul verborgen items. De dungeons hebben goede puzzels, maar zijn nog geen plekken.
+- **Voorstel:** plan in `docs/concept/kaarten/vergelijking/README.md`, met zes nieuwe routevormen, drie dungeon-herontwerpen en een invulling per gebied. Overzicht: `vergelijking.png`.
+- Nieuw gereedschap: `kaartmeting.py` (beeld en cijfers van elke kaart) en `tools/concept/kaarten/schetsen/` (schetsen met controle op vastzitten).

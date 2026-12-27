@@ -9,6 +9,10 @@
 - **Cries:** alle af (Jordi, 19 dec: "alle cries af"); nog in de ROM zetten zodra Jordi dat zegt.
 - Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
 
+## Routes en dungeons een eigen vorm geven (27 dec): wacht op Jordi
+- Plan en volgorde: `docs/concept/kaarten/vergelijking/README.md`. Begin (na akkoord): bouwer uitbreiden, dan Nevado Pass en de Spoortunnel als proef.
+- Good Rod en Super Rod liggen nergens in de wereld, terwijl de vindplaatsen ze nodig hebben.
+
 ## Vindplaatsen (26 dec): open punten
 - Jordi bekijkt de verdeling (`docs/concept/VINDPLAATSEN.md`); de aparte lijst staat onderaan dat document.
 - Evolutie-items liggen allemaal ergens, voorlopig (27 dec, tabel in zelfde document); vaak maar één exemplaar (King's Rock is voor drie evoluties). Definitieve plekken en de winkel op de bodem van La Caltura volgen met de kaart.

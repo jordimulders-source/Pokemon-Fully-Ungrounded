@@ -234,3 +234,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Na `sielo_wereld.py` met een verse werkmap** veranderen tegelsets van plekken die je niet aanraakte (paletten net anders verdeeld): zet hun `data/tilesets/sielo/<plek>` én `data/layouts/<Plek>` terug met `git checkout`.
 - **Huizen: hooguit 127 per kaartgroep:** dorpen staan in `gMapGroup_SieloDorpen` (`DORPEN` in `sielo_wereld.py`).
 - **Test-ROM zonder gevechten:** `WE_FLAG_NO_ENCOUNTER` en `OW_FLAG_NO_TRAINER_SEE` allebei op `FLAG_UNUSED_0x1AF`; `intro.bin` maken met `python3.11`.
+
+## Routes met een eigen vorm (27 dec, vergelijking met Hoenn)
+- **Hak een vorm uit een dichte massa** (rots, bos, mist) in plaats van bomen te strooien op een open veld; nooit een klif van rand tot rand en geen dikke boomrand om elke kaart.
+- **Meet elke nieuwe route** met `kaartmeting.py` en `tools/concept/kaarten/schetsen/mijd.py`: bocht 1,0, geen verplicht gras, geen verplicht trainerzicht en maat ±75×62 tegelijk = weer dezelfde bak. Sommige routes mogen wel kort en leeg zijn; lang en leeg niet.
+- **Eerst een schets in cellen met controle op vastzitten** (`schetsen/kit.py`), dan pas tegels.
+- **Leg items waar iets opvalt of in beeld achter een hindernis**, niet zo ver mogelijk van het pad.
+- **Geen vast recept per plek** (vondst + beloning + uitzicht + uitgang): dat maakt juist alles gelijk.

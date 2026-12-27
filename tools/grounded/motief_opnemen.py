@@ -15,6 +15,9 @@ elif os.environ.get('MOTIEF') == 'huacasa':                          # Battle! H
 elif os.environ.get('MOTIEF') == 'disco':                            # Discogrot: fu_disco.py -> muziek/discogrot/
     import fu_disco as mg
     UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'huacasa2':
+    import fu_huacasa2 as mg
+    UIT = mg.MAP
 else:
     import motief_genres as mg
     UIT = 'docs/concept/muziek/motief/'

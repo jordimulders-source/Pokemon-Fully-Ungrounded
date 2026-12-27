@@ -45,7 +45,7 @@ Ook van Claude: ringen op het pak maar niet op het hoofd, pose op één been, ha
 - Klunp als bondgenoot: `PARTNER_KLUNP`. Worpen om en om per gevecht (laten vallen, achterstevoren; na opnieuw opstarten begint hij met laten vallen). De bal komt uit zijn hand, hij blijft staan tot de bal los is. Code: `KlunpWorp` in `src/battle_controllers.c`, `SpriteCB_KlunpBalValt` in `src/pokeball.c`. Opname: `rug/in_gevecht.gif`.
 - Een tweede Klunp op de testkaart (29, 16) vecht op zijn eigen nummer (`FLAG_KLUNP_EIGEN_THEMA`).
 - Ze staan nu alleen op de testkaart (`warp MAP_TEST_MAP, 31, 18`), steeds opnieuw te bevechten; daarna kan Klunp meevechten tegen Floyl en Slunk. **Nog niet in de wereld:** plekken zijn aan Jordi.
-- Muziek: nog het gewone trainernummer, tot de twee battle themes er zijn. Teksten op de testkaart zijn placeholders.
+- Muziek: Battle! Bleb Florp voor iedereen; Klunp krijgt zijn eigen nummer met `FLAG_KLUNP_EIGEN_THEMA`. Teksten op de testkaart zijn placeholders.
 
 ## Pokémon van het team (Jordi, 25 dec)
 Jordi, letterlijk: "elgyem en beheeyem wel, alle mr mimes en familie, capykart, beide baltoy lijnen, sigilyph, blobble, guarangle sowieso wel". Over het eerdere voorstel van Claude (Unown, Probopass, Porygon2, Smeargle enz., op vorm en kleur gekozen): "hier hebben we totaal een andere visie in"; vervallen, niet opnieuw voorstellen.
@@ -60,3 +60,46 @@ Verdeling van Claude, akkoord van Jordi (26 dec: "Verdeling is goed", "maar dat 
 | Floyl | Sigilyph, Claydol, Mr. Mime |
 | Slunk | Elgyem, Blobble, Mr. Rime |
 | Ooump | Beheeyem, Capykart, Mr. Prime |
+
+## Teams voor de battle sim (27 dec, voorstel van Claude, wacht op Jordi)
+Jordi: "verder mogen ze allemaal 6 pokemon krijgen, voor de battle sim is iedereen hetzelfde level trouwens". Nog niet in de sim en niet in de game. De goedgekeurde basis per lid blijft erin; alle 16 soorten en vormen uit zijn groep komen voor. Gecontroleerd op moves, abilities en items.
+
+### KLUNP
+| Pokémon | Item | Ability | Moves |
+|---|---|---|---|
+| Beheeyem | Cosmic Plate | Dimensional Warp | Abduction, Laser Beam, Dark Pulse, Wormhole |
+| Sigilyph | Life Orb | Magic Guard | Wormhole, Air Slash, Heat Wave, Hypnosis |
+| Claydol Regional | Leftovers | Solid Rock | Petrify, Extrasensory, Earth Power, Recover |
+| Guarangle | Sitrus Berry | Caffeine Kick | Decoy Drop, Shadow Claw, Sucker Punch, Swords Dance |
+| Mr Rime | Never Melt Ice | Ice Body | Frosty Tap Dance, Psychic, Focus Blast, Slack Off |
+| Capykart | Silk Scarf | Full Throttle | Pole Position, Extreme Speed, High Horsepower, Iron Head |
+
+### FLOYL
+| Pokémon | Item | Ability | Moves |
+|---|---|---|---|
+| Sigilyph | Leftovers | Wonder Skin | Cosmic Power, Stored Power, Wormhole, Recover |
+| Claydol | Soft Sand | Well Baked Body | Earth Power, Laser Beam, Stealth Rock, Explosion |
+| Mr Mime | Light Clay | Filter | Reflect, Light Screen, Psychic, Moonblast |
+| Baltoy | Eviolite | Magic Bounce | Earth Power, Laser Beam, Rapid Spin, Toxic |
+| Mime Jr | Focus Sash | Technician | Fake Out, Teeter Dance, Encore, Healing Wish |
+| Guarangle | Rocky Helmet | Caffeine Kick | Leech Seed, Strength Sap, Shadow Claw, Protect |
+
+### SLUNK
+| Pokémon | Item | Ability | Moves |
+|---|---|---|---|
+| Elgyem | Eviolite | Dimensional Warp | Pulsar, Dark Pulse, Ice Beam, Nasty Plot |
+| Blobble | Leftovers | Unaware | Scald, Body Press, Yawn, Slack Off |
+| Mr Rime | Life Orb | Tangled Feet | Frosty Tap Dance, Psychic, Thunderbolt, Hypnosis |
+| Mr Mime Galar | Focus Sash | Screen Cleaner | Fake Out, Freeze Dry, Psychic, Encore |
+| Baltoy Regional | Weakness Policy | Solid Rock | Power Gem, Psychic, Earth Power, Explosion |
+| Claydol | Sitrus Berry | Magic Bounce | Earth Power, Laser Beam, Ice Beam, Recover |
+
+### OOUMP
+| Pokémon | Item | Ability | Moves |
+|---|---|---|---|
+| Beheeyem | Power Herb | Dimensional Warp | Meteor Beam, Abduction, Signal Beam, Pulsar |
+| Capykart | Life Orb | Full Throttle | Pole Position, Double Edge, Wood Hammer, Super Fang |
+| Mr Prime | Expert Belt | Filter | Bartitsu, Zen Headbutt, Sucker Punch, Swords Dance |
+| Mr Mime Regional | Black Belt | Technician | Mach Punch, Drain Punch, Dim Mak, Knock Off |
+| Claydol Regional | Leftovers | Magic Bounce | Petrify, Psychic, Stealth Rock, Recover |
+| Blobble | Sitrus Berry | Oblivious | Belly Drum, Super Splash, Earthquake, Aqua Jet |

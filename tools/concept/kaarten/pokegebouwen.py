@@ -258,7 +258,7 @@ def begroeid(r,m,seed=1,n=9,verf=True):
         for j in range(-b,b+1):
             h=int((1-(abs(j)/(b+1))**2)*rg.uniform(3,6))+1
             for k in range(-2,h):
-                if 0<=x+j<W and 0<=y+k<H and m[y+k,x+j]: I[y+k,x+j]=MOS[0 if k<1 and j<1 else 1 if k<h-2 else 2]+(255,)
+                if 0<=x+j<W and 0<=y+k<H and m[y+k,x+j] and (not r.get('fijn') or r['id'][y+k,x+j]==r['id'][y,x]): I[y+k,x+j]=MOS[0 if k<1 and j<1 else 1 if k<h-2 else 2]+(255,)
                 elif 0<=x+j<W and 0<=y+k<H and k>=0 and False: pass
     return r
 def baltoy_beeld(oud=False):

@@ -382,12 +382,13 @@ for v in ('1F','2F'):
     kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_LITTLEROOT','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
 wr('src/data/heal_locations.json',json.dumps(dict(heal_locations=HEAL),indent=2)+'\n')
 # ---- registratie
+DORPEN={'Kloofdorp','Watervalstad','Oerwouddorp','Koffiedorp','Rivierdorp','Vissersdorp','Wijnvallei','Meren','Hoogmeer','Galapagos'}
 j=json.loads(rd('data/maps/map_groups.json')); G1,G2,G3='gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen'; g=j[G1]; oud=[m for m in g if m.startswith('StartTown') and m.split('_')[-1][:5]!='House' and m in g[:4] or m.startswith('Stock_') or m=='TestMap']
 nieuw=lambda m:m.split('_')[0] in {KAART[k][0] for k in NIEUW}
-j[G1]=oud+[m for m in MAPS if m not in oud and not nieuw(m)]; j[G2]=[m for m in MAPS if nieuw(m) and '_House' not in m]; j[G3]=[m for m in MAPS if nieuw(m) and '_House' in m]
-for a,b in ((G1,G2),(G2,G3)):
+j[G1]=oud+[m for m in MAPS if m not in oud and not nieuw(m)]; j[G2]=[m for m in MAPS if nieuw(m) and '_House' not in m]; G4='gMapGroup_SieloDorpen'; dorp=lambda m:m.split('_')[0] in DORPEN; H_=[m for m in MAPS if nieuw(m) and '_House' in m]; j[G3]=[m for m in H_ if not dorp(m)]; j[G4]=[m for m in H_ if dorp(m)]   # hooguit 127 per groep
+for a,b in ((G1,G2),(G2,G3),(G3,G4)):
     if b not in j['group_order']: j['group_order'].insert(j['group_order'].index(a)+1,b)
-print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3))); assert max(len(j[q]) for q in (G1,G2,G3))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
+print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3,G4))); assert max(len(j[q]) for q in (G1,G2,G3,G4))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
 vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
 blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL)),'#endif')

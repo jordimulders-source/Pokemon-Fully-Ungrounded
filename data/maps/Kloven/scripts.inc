@@ -71,7 +71,7 @@ Kloven_Text_Sign1:
 
 Kloven_Text_Sign2:
 	.string "Kloven\n"
-	.string "West: Wijnvallei$"
+	.string "West: Kloofdorp$"
 
 Kloven_Text_Sign3:
 	.string "Kloven\n"

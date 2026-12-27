@@ -89,7 +89,7 @@ Nevelwoud_Text_Sign1:
 
 Nevelwoud_Text_Sign2:
 	.string "Nevelwoud\n"
-	.string "East: Onweersmoeras$"
+	.string "East: Koffiedorp$"
 
 Nevelwoud_Text_Sign3:
 	.string "Nevelwoud\n"

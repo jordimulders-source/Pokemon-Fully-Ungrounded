@@ -31,7 +31,7 @@ Jordi heeft gelijk: ze waren er bijna niet. Sinds het besluit van 9 dec waren al
 | **Meren** | kaart met 3 huizen | berghutten aan het water, vissen | bestaande kaart uitbreiden |
 | **Hoog meer** | kaart met 4 huizen | dorp op drijvende eilanden | bestaande kaart uitbreiden |
 | **Galápagos** | kaart met 2 huizen | onderzoekers, zeldzame Pokémon | bestaande kaart uitbreiden |
-| **Kloofdorp** (Kloven) | route | huizen op terrassen in de kloofwand; laatste stop voor de jungle | testkaart `proto3/terrassenstad` |
+| **Kloofdorp** (tussen Kloven en Wijnvallei) | nieuw | huizen op terrassen in de kloofwand | nieuw (de terrassenstad is al Las Ruincas) |
 | **Waterval** | kaart zonder huizen | stadje rond de enorme waterval | testkaart `proto3/watervalstad` |
 | **Oerwouddorp** | nieuw | dorp in de bomen, hangbruggen naar de kruinen | paalwoningen `proto2/paalwoning_r3` |
 | **Koffiedorp** (in het Nevelwoud) | route | koffieterrassen en gekleurde huizen in de mist | nieuw |
@@ -39,6 +39,18 @@ Jordi heeft gelijk: ze waren er bijna niet. Sinds het besluit van 9 dec waren al
 | **Vissersdorp** | nieuw | afgelegen kust achter de jungle; start van de omweg naar de Overwoekerde stad | nieuw |
 
 Een dorp kost ±53 KB plus ongeveer 2 à 5 huizen; tien dorpen passen ruim.
+
+**Alle tien gebouwd (27 dec, ronde 1; Jordi: "ja voor nu wel, zet maar gewoon wat neer en dan ga ik binnenkort een keer door de game heen lopen en aan geven wat ik verder wil"):** in de ROM, met Pokémon Center, winkel, huizen, Fly en een blauwe stip op de regiokaart. Beeld: `kaarten/dorpen/dorpen_r1.png`. Namen, teksten en cadeaus zijn voorstellen van Claude.
+| Dorp | Ligt tussen | Cadeau van een bewoner |
+|---|---|---|
+| Kloofdorp | Kloven en Wijnvallei | TM Stealth Rock |
+| Watervalstad | Watervalroute en Waterval | TM Rain Dance, Water Stone |
+| Oerwouddorp (op de boomkruinen) | Jungle-afdaling en Rio de Saudade | TM Roost |
+| Koffiedorp | Nevelwoud en Onweersmoeras | TM Volt Switch, Miracle Seed |
+| Rivierdorp | Rivierroute en Verdronken woud | TM Scald, Max Revive |
+| Vissersdorp | doodlopend, ten zuiden van Rivierdorp | TM Blizzard, Never-Melt Ice (op het eilandje) |
+
+Nog niet: de boten van de markt in Rivierdorp zijn roeiboten langs de steigers, geen varende markt; Hoog meer heeft nog dezelfde eilanden als eerst; Wijnvallei, Meren, Hoog meer en Galápagos hebben nog geen cadeau.
 
 ## De jungle: van 4 naar 12 plekken
 Nu is de jungle één lijn van Smeltkroes naar de Diepe jungle. In het voorstel is hij het hart van de kaart, met vier ingangen. Je ruikt er vroeg aan en komt er elke keer dieper in; gym 8 ligt in het midden.

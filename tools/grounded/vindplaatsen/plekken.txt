@@ -29,6 +29,7 @@ CACTUSWOESTIJN | Cactuswoestijn | woestijn | 5 | 36-38 | 16 | - | 30
 SNEEUWTOPPEN | Sneeuwtoppen | sneeuw, vrieskou, berg | 5 | 38-41 | 16 | - | -
 KLOVEN | Kloven | berg, grot, woestijn | 5 | 38-40 | 16 | - | 30
 WIJNVALLEI | Wijnvallei | grasland, ~zoetwater | 5 | 39-41 | 16 | - | 30
+KLOOFDORP | Kloofdorp | hoogvlakte, berg | 5 | 39-41 | 16 | - | -
 MEREN | Meren | bos, zoetwater | 5 | 40-43 | 16 | 6 | 30
 GLETSJER | Gletsjer | sneeuw, vrieskou, kust | 5 | 42-45 | 16 | 6 | 30
 GLETSJERGROT | Gletsjergrot | sneeuw, vrieskou, grot | 5 | 43-46 | 8 | - | -
@@ -46,6 +47,7 @@ ONDERWATER | Onderwater | diepzee, zee | 6 | 47-51 | - | 6 | -
 GLITCHCITY | Glitch city | glitch | 7 | 53-56 | 16 | - | -
 PSYCHICTEMPEL | Psychic tempel | mystiek, ruïne, ~zoetwater | 7 | 54-57 | 16 | 6 | 30
 GALAPAGOS | Galápagos | eiland, vulkaan, kust | 7 | 56-59 | 16 | 6 | 30
+KOFFIEDORP | Koffiedorp | nevelwoud | 7 | 58-60 | 16 | - | -
 NEVELWOUD | Nevelwoud | nevelwoud, ~zoetwater | 7 | 56-59 | 16 | 6 | 30
 FEEWERELD | Fairy wereld | fee, ~zoetwater | 7 | 57-60 | 16 | - | 30
 ONWEERSMOERAS | Onweersmoeras | moeras | 7 | 58-61 | 16 | 6 | 30
@@ -53,6 +55,8 @@ ONWEERSMOERAS | Onweersmoeras | moeras | 7 | 58-61 | 16 | 6 | 30
 TAFELBERG | Tafelberg | tafelberg, nevelwoud, ~zoetwater | 8 | 62-66 | 16 | 6 | 30
 RIVIERROUTE | Rivierroute | jungle, zoetwater | 8 | 63-66 | 16 | 6 | 30
 KRUINWOUD | Kruinwoud | jungle, nevelwoud, ~zoetwater | 8 | 63-66 | 16 | 6 | 30
+RIVIERDORP | Rivierdorp | zoetwater, jungle | 8 | 64-66 | - | 6 | 30
+VISSERSDORP | Vissersdorp | kust | 8 | 64-67 | 16 | 6 | 30
 KRUINEN | Kruinwoud, in de kruinen | nevelwoud, jungle | 8 | 63-66 | 8 | - | -
 VERDRONKENWOUD | Verdronken woud | moeras, jungle | 8 | 65-68 | 16 | 6 | 30
 DIEPEJUNGLE | Diepe jungle | jungle | 8 | 68-70 | 16 | - | -

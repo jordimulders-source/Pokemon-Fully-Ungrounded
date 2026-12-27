@@ -1010,7 +1010,13 @@ static const u16 sLocationFlags[] =
     FLAG_VISITED_MOSSDEEP_CITY,
     FLAG_VISITED_SOOTOPOLIS_CITY,
     FLAG_VISITED_EVER_GRANDE_CITY,
-    FLAG_VISITED_ASHFROST_TOWN, // Project Grounded
+    FLAG_VISITED_KLOOFDORP, // Fully Ungrounded
+    FLAG_VISITED_RIVIERDORP, // Fully Ungrounded
+    FLAG_VISITED_VISSERSDORP, // Fully Ungrounded
+    FLAG_VISITED_WIJNVALLEI, // Fully Ungrounded
+    FLAG_VISITED_MEREN, // Fully Ungrounded
+    FLAG_VISITED_HOOG_MEER, // Fully Ungrounded
+    FLAG_VISITED_GALAPAGOS, // Fully Ungrounded
     FLAG_LANDMARK_POKEMON_LEAGUE,
     FLAG_LANDMARK_BATTLE_FRONTIER,
 };

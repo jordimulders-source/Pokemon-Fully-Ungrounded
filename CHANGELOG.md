@@ -9710,3 +9710,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Baltoy (klein en groot) en de kleine Claydol opnieuw gebouwd, recht van voren en in dezelfde steen als de kolos; ook de oude versies met mos.
 - Sipmate, Ludicolo en Glyptitan opgepoetst: stoep, ingang van één cel met kozijn, netter volume en licht, contour zoals bij de gyms.
 - Ronde 1 bewaard; vergelijking en montage in de stad in `docs/concept/kaarten/pokegebouwen/`. Niet in de ROM.
+
+### [v.0.0.2185] - Tien dorpen in de wereld
+- **Zes nieuwe dorpen:** Kloofdorp (terrassen in de kloof), Watervalstad (drie watervallen), Oerwouddorp (op de boomkruinen, met touwbruggen), Koffiedorp (gekleurde huizen in de mist), Rivierdorp (op palen) en Vissersdorp (het einde van de weg, met een steiger naar een eilandje).
+- **Vier plekken zijn nu echte dorpen:** Wijnvallei, Meren, Hoog meer en Galápagos hebben een Pokémon Center, een winkel en extra huizen.
+- Elk dorp is een Fly-plek en heeft een blauwe stip op de regiokaart. Bij de zes nieuwe geeft een bewoner een TM.
+- De Rivierroute heeft geen Pokémon Center meer; dat staat nu in Rivierdorp.
+- Alle deuren en uitgangen in de emulator heen en terug gelopen (101, geen fouten). ±10,8 MB ROM vrij. Namen zijn werktitels. Beeld: `docs/concept/kaarten/dorpen/dorpen_r1.png`.

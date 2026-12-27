@@ -7,7 +7,7 @@ from proef7 import *
 import kruinwoud; G7.update(kruinwoud.G7)
 PIJL=dict(G='MB_MT_PYRE_HOLE',V='MB_NORMAL',N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
 NAMEN=dict(inkaklim=['inkapad','inkapad2','inkapad3'],jungleafdaling=['jungleafdaling','jungleafdaling2','jungleafdaling3','jungleafdaling4'],havenstad=['havenstad','havenstad2'],
- wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'])
+ wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'],oerwouddorp=['oerwouddorp'])
 NAMEN.update({n:[n] for n in kruinwoud.UIT7})
 PLEKVAN={n:(p,i) for p,l in NAMEN.items() for i,n in enumerate(l)}
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
@@ -19,8 +19,8 @@ UIT=dict(
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
-UIT.update(kruinwoud.UIT7)
-RAND=dict(kruinwoud=(2,38),kruinen=(2,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+UIT.update(kruinwoud.UIT7); UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
+RAND=dict(kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
 GROT={'kruinen','ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""

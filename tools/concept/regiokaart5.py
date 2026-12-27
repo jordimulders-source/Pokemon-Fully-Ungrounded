@@ -337,7 +337,7 @@ PLACES = [
     ('Woestijndorp', 6, 4, 'cityh', 'L', '3'),
     ('Kratervallei', 7, 3, 'spot', 'A', ''),
     ('Hoge pas', 11, 2, 'spot', 'A', ''),
-    ('Hoog meer', 15, 5, 'spot', 'L', ''),
+    ('Hoog meer', 15, 5, 'town', 'L', ''),
     ('Ruïnestad', 18, 4, 'cityv', 'L', '4'),
     ('Kleurenberg', 17, 7, 'spot', 'R', ''),
     ('Psychic tempel*', 19, 2, 'spot', 'A', ''),
@@ -346,8 +346,8 @@ PLACES = [
     ('Cactuswoestijn', 7, 7, 'spot', 'R', ''),
     ('Sneeuwtoppen', 4, 7, 'spot', 'L', ''),
     ('Kloven', 7, 10, 'spot', 'B', ''),
-    ('Wijnvallei', 5, 9, 'spot', 'A', ''),
-    ('Meren', 3, 10, 'spot', 'B', ''),
+    ('Wijnvallei', 5, 9, 'town', 'A', ''),
+    ('Meren', 3, 10, 'town', 'B', ''),
     ('Gletsjer', 1, 10, 'spot', 'A', ''),
     ('Grotten', 4, 12, 'spot', 'B', ''),
     ('Havenstad', 6, 12, 'cityh', 'B', '5'),
@@ -360,7 +360,7 @@ PLACES = [
     ('Glitch city*', 18, 13, 'spot', 'B', ''),
     # noord (gym 7)
     ('Haven', 21, 2, 'town', 'A', ''),
-    ('Galápagos', 20, 0, 'spot', 'R', ''),
+    ('Galápagos', 20, 0, 'town', 'R', ''),
     ('Nevelwoud', 23, 4, 'spot', 'R', ''),
     ('Fairy wereld*', 23, 6, 'spot', 'B', ''),
     ('Onweersmoeras', 25, 3, 'spot', 'A', ''),
@@ -369,6 +369,13 @@ PLACES = [
     # jungle (gym 8)
     ('Verdronken woud', 21, 10, 'spot', 'A', ''),
     ('Diepe jungle', 18, 11, 'town', 'R', '8'),
+    # dorpen (27 dec, werktitels)
+    ('Kloofdorp', 6, 9, 'town', 'R', ''),
+    ('Watervalstad', 10, 12, 'town', 'A', ''),
+    ('Oerwouddorp', 15, 11, 'town', 'A', ''),
+    ('Koffiedorp', 23, 2, 'town', 'A', ''),
+    ('Rivierdorp', 22, 10, 'town', 'R', ''),
+    ('Vissersdorp', 22, 13, 'town', 'R', ''),
 ]
 
 # ---------- routes ----------
@@ -384,6 +391,7 @@ def path(*pts, sea=False):
             tgt[y, x1] = True
 RAIL = [(11.5, 11.0), (11.5, 12.0)]   # spooktrein: verlaten spoor schroothoop -> waterval
 ROUTES = [
+    [(22, 11), (22, 12)],                                       # Rivierdorp -> Vissersdorp
     # begin: start -> hoogvlakte -> gym 1 -> schroothoop; gym 1 -> rode lagune -> gym 3 -> kratervallei
     [(12, 7), (11, 7), (11, 8)], [(10, 9), (10, 10)], [(9, 7), (9, 7)], [(9, 5), (9, 4), (8, 4)],
     # na gym 3 via een andere route terug: hoge pas -> start

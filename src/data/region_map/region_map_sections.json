@@ -585,7 +585,7 @@
       "name": "Watervalroute",
       "x": 8,
       "y": 12,
-      "width": 3,
+      "width": 2,
       "height": 1
     },
     {
@@ -1422,9 +1422,9 @@
       "id": "MAPSEC_NAVEL_ROCK"
     },
     {
-      "id": "MAPSEC_TRAINER_HILL",
-      "x": 8,
-      "y": 4,
+      "id": "MAPSEC_RIVIERDORP",
+      "x": 22,
+      "y": 10,
       "width": 1,
       "height": 1
     },
@@ -1445,16 +1445,16 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_136",
-      "x": 3,
-      "y": 2,
+      "id": "MAPSEC_WATERVALSTAD",
+      "x": 10,
+      "y": 12,
       "width": 1,
-      "height": 2
+      "height": 1
     },
     {
-      "id": "MAPSEC_ASHFROST_TOWN",
-      "x": 4,
-      "y": 2,
+      "id": "MAPSEC_KLOOFDORP",
+      "x": 6,
+      "y": 9,
       "width": 1,
       "height": 1
     },
@@ -1491,11 +1491,11 @@
       "height": 2
     },
     {
-      "id": "MAPSEC_FORTREE_JUNGLE",
-      "x": 12,
-      "y": 1,
+      "id": "MAPSEC_OERWOUDDORP",
+      "x": 15,
+      "y": 11,
       "width": 1,
-      "height": 2
+      "height": 1
     },
     {
       "id": "MAPSEC_GLITCH_CITY",
@@ -1516,9 +1516,9 @@
     {
       "id": "MAPSEC_RIVIERROUTE",
       "name": "Corriente Walk",
-      "x": 22,
+      "x": 23,
       "y": 10,
-      "width": 4,
+      "width": 3,
       "height": 1
     },
     {
@@ -1530,9 +1530,9 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_MANGROVE_MIRE",
-      "x": 12,
-      "y": 3,
+      "id": "MAPSEC_KOFFIEDORP",
+      "x": 23,
+      "y": 2,
       "width": 1,
       "height": 1
     },
@@ -1545,10 +1545,10 @@
       "height": 2
     },
     {
-      "id": "MAPSEC_SHIPWRECK_SHOALS",
-      "x": 18,
-      "y": 12,
-      "width": 2,
+      "id": "MAPSEC_VISSERSDORP",
+      "x": 22,
+      "y": 13,
+      "width": 1,
       "height": 1
     },
     {

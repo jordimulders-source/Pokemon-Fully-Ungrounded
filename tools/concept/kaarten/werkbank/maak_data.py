@@ -74,7 +74,7 @@ class Scr:
                 if x in s.b and x not in z and x not in T: (T if '.string' in s.b[x] else z).append(x)
         return [s.tekst(x) for x in T],tr
 # ---- kaarten
-GR=json.load(open('data/maps/map_groups.json')); ALLE=[m for g in ('gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen') for m in GR[g] if not m.startswith('Stock_') and m!='TestMap']; J={m:json.load(open(f'data/maps/{m}/map.json')) for m in ALLE}; NAAM={j['id']:m for m,j in J.items()}
+GR=json.load(open('data/maps/map_groups.json')); ALLE=[m for g in ('gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen','gMapGroup_SieloDorpen') for m in GR[g] if not m.startswith('Stock_') and m!='TestMap']; J={m:json.load(open(f'data/maps/{m}/map.json')) for m in ALLE}; NAAM={j['id']:m for m,j in J.items()}
 KEY={v[0]:k for k,v in KAART.items()}
 for k in REG: KEY[''.join(t.capitalize() for t in k.split('_'))]=k
 def scherm(m):

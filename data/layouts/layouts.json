@@ -902,6 +902,72 @@
       "border_filepath": "data/layouts/Diepejungle_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Diepejungle_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KLOOFDORP",
+      "name": "Kloofdorp_Layout",
+      "width": 74,
+      "height": 68,
+      "primary_tileset": "gTileset_Sielo_kloofdorp0",
+      "secondary_tileset": "gTileset_Sielo_kloofdorp1",
+      "border_filepath": "data/layouts/Kloofdorp/border.bin",
+      "blockdata_filepath": "data/layouts/Kloofdorp/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WATERVALSTAD",
+      "name": "Watervalstad_Layout",
+      "width": 62,
+      "height": 62,
+      "primary_tileset": "gTileset_Sielo_watervalstad0",
+      "secondary_tileset": "gTileset_Sielo_watervalstad1",
+      "border_filepath": "data/layouts/Watervalstad/border.bin",
+      "blockdata_filepath": "data/layouts/Watervalstad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OERWOUDDORP",
+      "name": "Oerwouddorp_Layout",
+      "width": 60,
+      "height": 56,
+      "primary_tileset": "gTileset_Sielo_oerwouddorp0",
+      "secondary_tileset": "gTileset_Sielo_oerwouddorp1",
+      "border_filepath": "data/layouts/Oerwouddorp/border.bin",
+      "blockdata_filepath": "data/layouts/Oerwouddorp/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KOFFIEDORP",
+      "name": "Koffiedorp_Layout",
+      "width": 74,
+      "height": 64,
+      "primary_tileset": "gTileset_Sielo_koffiedorp0",
+      "secondary_tileset": "gTileset_Sielo_koffiedorp1",
+      "border_filepath": "data/layouts/Koffiedorp/border.bin",
+      "blockdata_filepath": "data/layouts/Koffiedorp/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RIVIERDORP",
+      "name": "Rivierdorp_Layout",
+      "width": 62,
+      "height": 58,
+      "primary_tileset": "gTileset_Sielo_rivierdorp0",
+      "secondary_tileset": "gTileset_Sielo_rivierdorp1",
+      "border_filepath": "data/layouts/Rivierdorp/border.bin",
+      "blockdata_filepath": "data/layouts/Rivierdorp/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VISSERSDORP",
+      "name": "Vissersdorp_Layout",
+      "width": 74,
+      "height": 60,
+      "primary_tileset": "gTileset_Sielo_vissersdorp0",
+      "secondary_tileset": "gTileset_Sielo_vissersdorp1",
+      "border_filepath": "data/layouts/Vissersdorp/border.bin",
+      "blockdata_filepath": "data/layouts/Vissersdorp/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

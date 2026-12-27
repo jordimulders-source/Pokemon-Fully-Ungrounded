@@ -78,7 +78,7 @@ def bouw():
     k.g.r(17*P-1,47*P+2,17*P-1,47*P+29,HOUT[4]); k.dicht[47:49,11:17]=False; k.bezet[46:50,10:18]=True
     KL={'a':[(TEJA,KALK,BLW),(ROOD,OKER,TURK),(TEJA,ROZE,BLW)],'b':[(TEJA,ROZE,TURK),(TEJA,TURK,ROOD),(BLW,KALK,ROOD)],'c':[(ROOD,OKER,TURK),(BLW,OKER,TURK)],'d':[(BLW,KALK,ROOD),(TURK,OKER,ROOD),(TEJA,KALK,TURK)]}; n={}
     for s,x,y,w in V.HUIZEN:
-        if s=='gym': k.zetob(zongym(),2,y,'gebouw',(7,4),deur=5); continue
+        if s=='gym': k.zetob(koloniaal(TEJA,KALK,ROOD,True),3,y,'gebouw',(5,4),deur=5); continue
         if s=='pc': k.zetob(missie(),0,y,'gebouw',(6,4),dx=0,deur=3); continue
         if s=='mart': k.zetob(koloniaal(BLW,KALK,BLW,mart=True),x,y,'gebouw',(5,4),deur=x+2); continue
         q=n.get(s,0); n[s]=q+1; k.zetob(koloniaal(*KL[s][q],balkon=s=='a'),x,y,'gebouw',(w,4),deur=x+(2 if w==5 else 1))

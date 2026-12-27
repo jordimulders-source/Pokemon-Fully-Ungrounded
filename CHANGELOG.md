@@ -9640,3 +9640,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2175] - De Planeten gekeurd en opgeknapt
 - Assets door een aparte agent gekeurd, daarna hersteld: kijker kleiner (hij stond voor de plek waar je opstapt), maanstenen en planetenmodel rond in plaats van eivormig, nevels zonder rechte hoeken en zonder stippenraster, alleen hele vloerruiten, kaartrollen in de kasten opnieuw getekend, pijlen van de banen niet meer onder het puin, spullen verder uit elkaar.
 - Puzzel ongewijzigd; oplossing, missen, rand en stadsdeur opnieuw in de emulator: 0 fouten.
+
+### [v.0.0.2176] - Interieurs, proefronde 1
+- Zes proefkamers in de eigen stijl in plaats van de vier Emerald-kamers die 143 huizen nu delen: Pokémon Center en wevershuis (La Caltura), sambaschool (Rio de Saudade), huis van zout (Salterra), boomhut (Astrazonas), berghut (Helado Heights).
+- Nieuwe bouwdoos met ruim vijftig meubels, kamers in elke vorm, zonlicht door de ramen (`tools/concept/kaarten/binnen.py`). Beelden: `docs/concept/kaarten/interieur/r1/`. Nog niet in de ROM; wacht op Jordi.

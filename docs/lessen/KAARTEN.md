@@ -199,3 +199,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Vlekjes voorkomen (26 dec):** ze ontstaan vooral doordat bijna gelijke tinten per tegel in een ander palet vallen. Maak die tinten eerst in de hele kaart gelijk en verdeel daarna de paletten (`gymzaal.py` doet dit nu zelf). Losse stippen op de vloer, zoals confetti, lezen als vlekjes. Iets wat je in het donker moet vinden, hoort in het heldere palet. Controle: `python3 -B zaal_vel.py <zaal> <uitmap>`.
 - **Verse worktree:** eerst `make`, dan pas `sielo_wereld.py`; anders valt `vindplaatsen.py` om.
 - **Puzzels met een klok (26 dec):** reken niet alleen de banen door maar ook de echte cellen: het lopen op het plateau maakte van 32 stappen er 152; een andere beginstand bracht het op 40 (`planeten.py`). Zwart nooit als laatste kleur in een vast palet: `gba.py` ziet dat als opvulling.
+
+## Interieurs (27 dec)
+- **Kamers bouw je met `tools/concept/kaarten/binnen.py`** (plattegrond in tekst + meubels als volume); eerst `binnen_r1.py <map> snel` voor de indeling, dan pas omzetten. Uitleg: `docs/concept/kaarten/interieur/README.md`.
+- **Bol en smal leest als een ei:** manden, tonnen en stoelen uit volumes waren onherkenbaar; met de hand op pixelmaat getekend (deksel met rand, zitting breder dan de rug) wel goed.
+- **Brede spullen naast een zijmuur** schuiven vanzelf 4 px de kamer in; hoge spullen (weefgetouw) blijven onder de 38 px, anders steken ze door de muurrand.
+- **Wie achter een balie staat** heeft een ondiepe balie (9 px) nodig en een cel in `k.achter`, anders staat die persoon erop of verdwijnt eronder.

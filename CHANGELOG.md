@@ -9730,7 +9730,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2189] - Interieurs ronde 3: hightech Pokémon Center, wevershuis en zouthuis
 - Ronde 2 afgekeurd door Jordi ("super saai en simplistisch", Center "echt een achteruitgang", geen pc, minimalistische balie). Op zijn verzoek is het Center nu super geavanceerd: genezingskern met lichtzuil, tanks met Cuyby en Sputnot, gebogen balie met schermen, grote pc met de opslagboxen, hologramtafels. Het wevershuis en het zouthuis opnieuw als ontworpen ruimte met één blikvanger. Beelden in `docs/concept/kaarten/interieur/r3/`. Nog niet in de ROM.
 
-### [v.0.0.2190] - Levende gevechtsachtergronden, ronde 1
+### [v.0.0.2190] - Gevechten zonder cirkels vervallen
+- Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.
+
+### [v.0.0.2191] - Oordeel visuele ronde 1
+- Goed: wolkenschaduw en evolutie in het landschap. Lichtbundels en hitte te subtiel. Surfen op je eigen Pokémon geschrapt. Alleen documenten.
+
+### [v.0.0.2192] - Dungeons met meerdere verdiepingen
+
+Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd in pokemon dungeons". Alle zeven dungeons hebben nu twee of drie verdiepingen met ladders ertussen; de puzzels lopen over de verdiepingen heen. Indeling en teksten van Claude, voorlopig.
+- **Spoortunnel (2):** de hal met de sporen, en daaronder de oude mijn. Er is een derde wissel; de hendel daarvan ligt beneden.
+- **IJsgrot (3):** naar beneden via de spiegelkamers en aan de andere kant weer omhoog. De middelste kamer is extra, met een schat.
+- **Lagunegrot (2):** twee geisers beneden en twee boven, samen één druk.
+- **Kratergrot (3):** een sterrenbeeld op de schatpoort en een op de uitgangspoort; het licht voor vier lijnen telt over alle verdiepingen.
+- **Spooktunnel (3):** elke lamp zet het licht op alle verdiepingen om.
+- **Gletsjergrot (3):** je klimt tegen de stroom in; ijs van boven valt mee naar beneden en wordt daar een brug.
+- **Zwammenrijk (3):** sporen neem je mee de ladder op.
+- Uitgangen zijn nu zo breed als de gang ervoor.
+- Na het oplossen blijft de hele route in de Kratergrot verlicht en staan in het Zwammenrijk alle bruggen van de route er.
+- Getest: elke stand van elke puzzel doorgerekend (nergens vast te lopen), 12 routes, alle 14 uitgangen en alle 27 ladders in beide richtingen nagespeeld in de emulator.
+- Beelden: `docs/concept/kaarten/dungeons/vel.png` en `dungeons.mp4` (de losse gif's zijn vervallen).
+
+### [v.0.0.2193] - Levende gevechtsachtergronden, ronde 1
 - Vier nieuwe achtergronden in gevechten als proef: Salterra (Zoutvlakte), jungle (Jungleafdaling, Astrazonas, Kruinwoud), Helado Heights (Sneeuwbergen, Sneeuwtoppen) en een kosmos-arena voor trainers binnen in Astrazonas (de Cosmic-gym).
 - Bewegend: schuivende wolken, glinsterend en vallend water, vuurvliegjes, sneeuwvlokken, noorderlicht, sterrennevel en lopende lampen. Alle buitenscenes hebben dag, avond en nacht en kleuren mee met het weer.
 - Kosmos-arena slaat om van blauw naar rood bij de laatste Pokémon van de trainer.
@@ -9739,7 +9760,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Door een aparte agent gekeurd en daarna op alle punten aangepast (vlekken door te weinig kleuren, waterval, bergvoeten, platformranden).
 - Kosten: 26 KB voor alles samen; ±11,1 MB vrij. Uitleg en beelden: `docs/concept/GEVECHTSACHTERGRONDEN.md`.
 
-### [v.0.0.2191] - Levende gevechtsachtergronden, ronde 2
+### [v.0.0.2194] - Levende gevechtsachtergronden, ronde 2
 - Jordi: "Zorg ervoor dat de graphics consistent zijn, dat er geen dingen overlappen en dat de speler echt een wauw gevoel erbij krijgt, gba limieten moeten we gaan opzoeken wat er grafisch allemaal mogelijk is". Alle vier de achtergronden opnieuw getekend met vaste regels: zelfde horizon, licht van linksboven, zelfde platformvorm, niets half achter of voor een platform.
 - Lucht en grond zijn een kleurverloop per beeldlijn. Salterra is een spiegel (vulkanen, wolken en sterren in het water), lichtbundels in de jungle, golvend noorderlicht in Helado Heights, en in Helado en de kosmos spiegelt de tegenstander in de vloer.
 - Hersteld: de flits als een Pokémon uit zijn bal komt liet blokken achter; Glitch City kreeg het kleurverloop eroverheen; na een gevecht bleef een interrupt staan.

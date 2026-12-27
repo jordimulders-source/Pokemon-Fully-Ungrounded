@@ -143,3 +143,4 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Per beeldlijn iets veranderen in een gevecht (27 dec):** HBlank-interrupt met een ARM-routine in IWRAM, rechtstreeks in `gIntrTable[3]`; de DMA (`gScanlineEffect`) is van de moves. Elk beeldje aanzetten in de VBlank, na lijn 112 zelf uit, en bij het einde van het gevecht de tabel terugzetten, anders breekt een latere overgang (`src/fu_battle_bg.c`).
 - **Vrij in een gewoon gevecht:** BG-palet 7 en 15; BG1/BG2 en mengen (BLDCNT) alleen tussen moves. Een nieuw achtergrondpalet moet ook in `GetBattlePalettesMask`, anders blijven er blokken licht als een move het beeld verdonkert.
 - **HP-balkpalet:** kleur 15 is van de schaduw onder zwevers (kleurt mee met de gevechtsachtergrond); niet voor iets anders gebruiken.
+- **Ladder naar dezelfde kaart:** ON_TRANSITION draait dan ook; vergelijk `gLastUsedWarp` met de huidige kaart om een puzzelstand te laten staan (`src/fu_dungeons.c`).

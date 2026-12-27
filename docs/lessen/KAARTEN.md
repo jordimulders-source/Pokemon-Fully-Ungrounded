@@ -215,3 +215,14 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Groot gebouw uit de toon? Leg het op een bestaande kaart naast een gym (`pokegebouwen_r2vel.py`).** Wat het verschil maakte: stoep eronder, deur van één cel met kozijn, ramen in het oppervlak (`Vlak`), `beeld(..., fijn=True)` en een tint per plaat (`perplaat`). Tel daarna de paletten: elke extra kleurreeks telt.
 - **Onderdeel van een Pokémon op een beeld: pixels van het model overnemen, niet uit buizen en bollen bouwen.** Claydols armen werden zo een staaf met een knop ("lijken bijna penissen", Jordi, 27 dec). Toets elk los silhouet ook op ware grootte op foute associaties.
 - **Mos op het 3D-oppervlak leggen** (`mos` in `pokegebouwen.py`: normaal omhoog, binnen een deel), niet vanaf de buitenrand van het silhouet; bovenkanten van smalle wangen overslaan, die lezen als zijkant.
+
+- **Kamers bouw je met `tools/concept/kaarten/binnen.py`** (plattegrond in tekst + meubels als volume); eerst `binnen_r1.py <map> snel` voor de indeling, dan pas omzetten. Uitleg: `docs/concept/kaarten/interieur/README.md`.
+- **Bol en smal leest als een ei:** manden, tonnen en stoelen uit volumes waren onherkenbaar; met de hand op pixelmaat getekend (deksel met rand, zitting breder dan de rug) wel goed.
+- **Brede spullen naast een zijmuur** schuiven vanzelf 4 px de kamer in; hoge spullen (weefgetouw) blijven onder de 38 px, anders steken ze door de muurrand.
+- **Wie achter een balie staat** heeft een ondiepe balie (9 px) nodig en een cel in `k.achter`, anders staat die persoon erop of verdwijnt eronder.
+
+## Dungeons met verdiepingen (27 dec)
+- **Een dungeon heeft meerdere verdiepingen (Jordi: "dat is bijna altijd in pokemon dungeons")**; laat de puzzel over de verdiepingen heen lopen.
+- **Ladders** liggen op beide verdiepingen op ongeveer dezelfde plek (hooguit een paar cellen verschil), anders klopt de grot niet.
+- **Kaartgrens:** (breedte+15)*(hoogte+14) ≤ 10240; bij 64 breed passen drie verdiepingen van ±32 rijen met 8 rijen leegte ertussen.
+- **Uitgang zo breed als de gang:** controleer dat de warpcellen precies onder de begaanbare cellen liggen; in de IJsgrot lagen ze één cel ernaast.

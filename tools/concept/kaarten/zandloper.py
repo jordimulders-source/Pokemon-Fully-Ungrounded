@@ -14,8 +14,8 @@ POORT=[(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]               # kamers 0 1 2 /
 ZALEN=[dict(b=['o','o',(0,0),'o','o','o','o'],o=['w','w',(0,1),'o','w','w','o'],L={3},H={0:1},Z=set(),start=(1,4),doel=(0,2)),
        dict(b=[(0,0),'w','w','o','w',(1,1),'o'],o=[(0,1),'w','o','o','o',(1,0),'o'],L={3,5},H={0:2,1:2},Z={(1,0),(0,3)},start=(0,5),doel=(1,0)),
        dict(b=['o','o',(2,0),(0,1),(1,0),'w','o'],o=['w','w',(2,1),(0,1),(1,1),'o','o'],L={3},H={0:5,1:2,2:2},Z={(0,3),(1,5)},start=(1,3),doel=(0,0))]
-B_,O_X=15,23; HZ=11; W,H=O_X+B_,HZ*4+3                          # breedte van een ring, verschuiving naar beneden, hoogte van een zaal
-OY=lambda z:HZ*(3-z)                                            # zaal 0 onderaan, de zaal van de leader (3) bovenaan
+B_,O_X=15,23; HZ=11; W,H=O_X+B_,HZ*4+4                          # breedte van een ring, verschuiving naar beneden, hoogte van een zaal
+OY=lambda z:HZ*(3-z)+1                                            # zaal 0 onderaan, de zaal van de leader (3) bovenaan
 VX=lambda v:0 if v else O_X
 KX=lambda k:1+(k%3)*5; KY=lambda z,k:OY(z)+2+(k//3)*5           # linkerbovencel van kamer k
 VLB=hx('f8e0b8','e8c898','d0a878','a88060','684838'); VLO=hx('d0ac98','b89080','987468','705058','402838')
@@ -106,11 +106,11 @@ def teken():
         for v in (0,1):
             for z in range(4):
                 if z==3 and v: continue
-                x0,y0=VX(v),OY(z); rand[y0:y0+11,x0:x0+15]=True
+                x0,y0=VX(v),OY(z); rand[y0-1:y0+11,x0:x0+15]=True
         rand[iy+1,ix-1:ix+2]=True; rand&=vl==0; blok[OY(0)+2:OY(0)+5,O_X+4:O_X+6]=False; mu=np.kron(rand|blok,np.ones((P,P),bool)); fr=np.zeros_like(mu)
         top=mu.copy(); g=K.g[k]
         for cy,cx in zip(*np.nonzero((rand|blok)&~np.vstack([(rand|blok)[1:],np.zeros((1,W),bool)])&np.vstack([vl[1:]>0,np.zeros((1,W),bool)]))):
-            h=32 if rand[cy,cx] and cy%HZ==1 else 22; v=cx<O_X-4; t,zz=WT[h]; Y=cy*P+P-h; X=cx*P; R=np.array([WANDB if v else WANDO,TOPR,STEEN],np.uint8); top[Y:Y+h,X:X+P]=False
+            h=32 if rand[cy,cx] and cy%HZ==2 else 22; v=cx<O_X-4; t,zz=WT[h]; Y=cy*P+P-h; X=cx*P; R=np.array([WANDB if v else WANDO,TOPR,STEEN],np.uint8); top[Y:Y+h,X:X+P]=False
             li=~(rand|blok)[cy,cx-1] ; re=~(rand|blok)[cy,cx+1]; t=t[:,X%32:X%32+P].copy(); zz=zz[:,X%32:X%32+P]
             if li: t[:,1]=np.maximum(0,t[:,1]-1)
             if re: t[:,-3:]=np.minimum(4,t[:,-3:]+1)
@@ -180,7 +180,7 @@ def teken():
         for j in range(3): c.r(X+24,Y+33+j*5,X+55,Y+35+j*5,S[0] if j else S[1]); c.r(X+24,Y+36+j*5,X+55,Y+37+j*5,S[2]); c.r(X+24,Y+37+j*5,X+55,Y+37+j*5,S[3])
         c.r(X+3,Y+5,X+76,Y+30,ROOD[4]); c.r(X+4,Y+6,X+75,Y+29,AARDE[1]); c.r(X+4,Y+6,X+75,Y+6,AARDE[0]); weave(c,X+4,Y+7,72,ROOD); weave(c,X+4,Y+24,72,ROOD); gymschild(c,X+40,Y+18,AARDE,t_berg,8)
         for x in (cx-6,cx+5):
-            zandbak(k,x,y0+2,2,None,False,True); waaier(c,x*P,(y0+2)*P); leg(k,straal(24),x,y0+1,8,0); K.dicht[k][y0+2:y0+4,x:x+2]=True
+            zandbak(k,x,y0+2,2,None,False,True); leg(k,straal(24),x,y0+1,8,0); K.dicht[k][y0+2:y0+4,x:x+2]=True
         zet(k,zandloper_(),cx,y0+4,0,-1,h=20); K.dicht[k][y0+2:y0+5,cx-2:cx+3]=True
         # ingang: mat met de geweven band
         X,Y=ix*P,iy*P+16; c.r(X,Y,X+15,Y+15,ROOD[1])
@@ -188,7 +188,7 @@ def teken():
         for i in (3,11): [c.p(X+i+a,Y+7+b,WIT) for a,b in ((0,-2),(-1,-1),(0,-1),(1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-1,1),(0,1),(1,1),(0,2))]
     for x in (cx-3,cx+3): staat(zuil(),x,y0+5)
     staat(zandlift(),cx+6,y0+7)
-    for x in (ix-1,ix+1): staat(zuil(),x,iy-1)
+    for x,d in ((ix-1,1),(ix+1,-1)): staat(zuil(15,1.5),x,iy-1,dx=d,dy=-2)
     lx,ly=VX(1)+KX(3),OY(0)+7; staat(zandlift(),lx,ly)
     # ---- waar de mijn voor dient: per ring een of twee hoekjes
     def aan(o,x,y,dx=0,dy=0): [zet(k,o,x,y,dx,dy,muur=True) for k in range(3)]
@@ -201,7 +201,7 @@ def teken():
     staat(werkbank(),bx+7,y+2,2); aan(pikhouweel(),bx+6,y+1,dy=-6)
     staat(pomp(),ox+7,y+2,2); lamp(ox+2,y); staat(vaten(),ox+12,y+2,2,dx=-2)
     y=OY(2)                                                     # zaal 2 boven: opslag; beneden: het oudste stuk van de mijn
-    staat(kast(),bx+2,y+2,2); staat(kratten(),bx+7,y+2,2)
+    staat(kast(),bx+2,y+2,2); staat(kratten(),bx+6,y+2,3)
     lamp(ox+7,y); staat(kristal(),ox+12,y+2,2,dx=-2,dy=2)
     D.update(lift_in=(lx,ly),lift_uit=(cx+6,y0+7) if 0 else (cx+6,OY(3)+7),leader=(cx,OY(3)+6)); K.gedrag[iy+1,ix]=MBN['MB_SOUTH_ARROW_WARP']
     overlap([p+[('mens',vlak(m[1]*P,m[2]*P-5,16,21)) for m in MENSEN]+[('mat',vlak(ix*P,iy*P+16,16,16))] for p in PL],MUUR)

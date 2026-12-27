@@ -73,8 +73,8 @@ if A[2]=='oplossing':
             omhoog(); a_(1,10); e.run(80); shot(f'{k:02d}b'); n=wacht(); e.run(20); shot(f'{k:02d}c'); print('     vlam klaar na',n+90,'beeldjes')
     ok('bij het podium',l.plek()[1]==(Z['leader'][0],Z['leader'][1]+1)); shot('eind'); e.run(60)
     if len(A)>3: ff.stdin.close(); ff.wait(); e.run=_r
-    ux,uy=Z['lift_uit']; naar((ux-1,uy)); e.press('RIGHT',hold=8,after=14); a_(1,200); ok('lift naar de ingang',l.plek()[1]==(Z['lift_in'][0],Z['lift_in'][1]+1)); shot('lift'); vlammen('na de lift')
-    omhoog(); a_(1,200); ok('lift weer omhoog',l.plek()[1]==(ux-1,uy))
+    ux,uy=Z['lift_uit']; naar((ux,uy+1)); omhoog(); a_(1,200); ok('lift naar de ingang',l.plek()[1]==(Z['lift_in'][0],Z['lift_in'][1]+1)); shot('lift'); vlammen('na de lift')
+    omhoog(); a_(1,200); ok('lift weer omhoog',l.plek()[1]==(ux,uy+1))
 if A[2]=='rand':
     z=Z['zalen'][2]; S,E_=tuple(z['S']),tuple(z['E']); P_=[p for t,p in Z['pad'] if t=='kruit']; deur=tuple(z['deur'])
     l.stap('s3'); e.run(120); shot('r0'); ok('drie zalen: start bij oven 3',l.plek()[1]==(9,22)); omhoog(); a_(1,40); ok('vuurmond geeft tekst',bool(vast())); shot('mond'); dicht(); ok('vuurmond zonder kruit: alleen tekst',not vast())

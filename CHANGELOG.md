@@ -9667,3 +9667,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2182] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
 - Ronde 1 afgekeurd door Jordi (inconsistent, lo fi, perspectief, vloekende kleuren, boom in een tapijt). De zelfgebouwde meubels zijn vervangen door echte meubels en vloeren uit Emerald en FireRed, omgezet naar één kleurenset per kamer; alleen het weefgetouw, de oven, de haard, de trommels, de kostuums, de kristallen, de boom, de kleden en de ramen zijn zelf getekend, in dezelfde tekenregels (`docs/concept/kaarten/interieur/r2/`). Nog niet in de ROM.
+
+### [v.0.0.2183] - Minder Emerald: visuele ronde 1 (proeven, niet in de ROM)
+- Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van pokemon emerald". Negen ideeën, zijn reacties en de beelden in `docs/concept/interface/visueel_r1/README.md`.
+- Gevechten zonder schijven in de emulator getest (hoogvlakte, zoutvlakte, jungle; dag, avond, nacht; dubbelgevecht; Surf, Rain Dance, Earthquake). Eén botsing gevonden: animaties kleurden een van de drie achtergrondpaletten niet mee; oplossing getest en opgeschreven, nog niet doorgevoerd.
+- Schetsen: plaatsnaam groot, wolkenschaduw, lichtbundels, hitte, voetstappen en vogels, drie overgangen, evolutie op de plek zelf, surfen op bestaande overworlds, drie dialoogvakken.

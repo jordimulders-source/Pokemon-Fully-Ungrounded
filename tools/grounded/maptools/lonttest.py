@@ -59,7 +59,7 @@ def lontpad(w): vat(); r=draagt() and ga(w); return r
 def vlammen(t):
     """staan de vlammen van de drie ovens op hun plek ten opzichte van de speler?"""
     m=l.mem(); cb=stat('SpriteCB_Vlam'); g=sym('gSprites'); X,Y=l.plek()[1]; ox,oy=m.s16[sym('gSpriteCoordOffsetX')],m.s16[sym('gSpriteCoordOffsetY')]; S={(m.s16[g+i*68+32]+ox,m.s16[g+i*68+34]+oy) for i in range(64) if m.u32[g+i*68+28]&~1==cb&~1 and m.u8[g+i*68+62]&1}
-    ok('vlammen op hun plek: '+t,all((112+(z['mond'][0]-X)*16+8,72+(z['mond'][1]-Y)*16+4) in S for z in Z['zalen']))
+    ok('vlammen op hun plek: '+t,all((112+(z['mond'][0]-X)*16+8,72+(z['mond'][1]-Y)*16-1) in S for z in Z['zalen']))
 if A[2]=='oplossing':
     l.stap('s1'); e.run(120)
     if len(A)>3: e.run=run; e.run(30)

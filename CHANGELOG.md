@@ -9800,3 +9800,12 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Beoordelingspagina met uitsnedes: https://claude.ai/artifact/D42rB8q328bhBqNiEwyhBs. Verslag, cijfers per kaart en alle bevindingen: `docs/concept/kaarten/keuring_27dec/`.
 - Grootste oorzaken: de kaartranden komen uit één functie (`zoom()` in `spel.py`), één grastegel en één watergolfje overal, platte bouwsels uit de eerste rondes, en de boomhut van Fortree als kamer in 38 huizen.
 - Nieuwe tools: `tools/concept/kaarten/keurbeelden.py` (alle kaarten als beeld met celnummers, uit de ROM-data) en `keur_vlekken.py` (meet kleurvlekken na de GBA-omzetting).
+
+### [v.0.0.2200] - Vijf gymzalen opnieuw ingericht
+Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de kamer erg druk, maak het logischer, netter etc, doe dat voor alle gyms", "zorg dat assets elkaar niet onnodig overlappen".
+- **De Zandloper (Salterra):** zoutmijn met weegkamer, werkplaats, pomphuis en mijngang; zandduinen in de bakken in plaats van kegels, open schachten met ladders, zandliften met een blauwe kast.
+- **De Lont (San Picante):** pottenbakkerij met lage lemen muurtjes; kolenkuilen verzonken in de vloer, gemetselde ovens. Het vuur in de deuren flakkert, de kolen en ovens gloeien.
+- **De Stoet (Rio de Saudade):** opstelplaats met praalwagens. Zaal 2 en 3 zijn iets korter, in zaal 3 staan de dansers ergens anders; teksten die bij de verkeerde danser hoorden zijn hersteld.
+- **Het Dakraam (Switi Moksi City):** planten alleen in bakken, elk touw aan een gekleurde kast, platte vloertekens die je ook in de schemer herkent.
+- **De Planeten (Astrazonas):** nieuwe kijker, planetenmodel en poortring als volume, kleinere puinwolken, rots onder de plateaus.
+- Elk tekenscript controleert nu op pixels dat voorwerpen elkaar niet overlappen. Alle vijf gekeurd door een aparte agent en in de emulator uitgespeeld (0 fouten). Nieuwe films per zaal.

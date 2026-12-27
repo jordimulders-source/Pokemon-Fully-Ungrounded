@@ -225,6 +225,11 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Brede spullen naast een zijmuur** schuiven vanzelf 4 px de kamer in; hoge spullen (weefgetouw) blijven onder de 38 px, anders steken ze door de muurrand.
 - **Wie achter een balie staat** heeft een ondiepe balie (9 px) nodig en een cel in `k.achter`, anders staat die persoon erop of verdwijnt eronder.
 
+- **Overlap meten op getekende pixels** (`overlap()` in `planeten.py`, `lont.py`, `stoet.py`, `dakraam.py`): elk voorwerp tegen elk ander en tegen muurranden, in alle standen, en laten stoppen. Geef geen uitzondering "hoort bij elkaar" zonder te kijken: zo glipten de zandkegels over hun bak erdoor.
+- **Een kale kegel, bol of rechthoek is nog geen ding** (Jordi: "pure driehoeken aan zand"): materiaal, onregelmatige rand, licht- en schaduwkant.
+- **Puzzelonderdelen en versiering mogen niet op elkaar lijken**: vloertekens plat, touwkasten hoog, versiering zonder kleur van de puzzel.
+- **Kleuren gelijktrekken (`eenpalet`) nooit op kleuren die bewegen of een eigen palet hebben**; de vlekkencontrole ziet die fout niet, want de "getekende" versie heeft hem ook.
+
 ## Dungeons met verdiepingen (27 dec)
 - **Een dungeon heeft meerdere verdiepingen (Jordi: "dat is bijna altijd in pokemon dungeons")**; laat de puzzel over de verdiepingen heen lopen.
 - **Ladders** liggen op beide verdiepingen op ongeveer dezelfde plek (hooguit een paar cellen verschil), anders klopt de grot niet.

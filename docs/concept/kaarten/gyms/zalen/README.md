@@ -10,17 +10,20 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
 | 8 Cosmic, De Planeten | Astrazonas | speelbaar in de ROM, wacht op Jordi: `planeten/zaal.png`, `planeten/planeten.mp4` (oplossing uitgespeeld) |
 
+**Ronde 2 van de inrichting (27 dec), alle vijf:** Jordi vond ronde 1 "veelal tekeningen en niet echt 3d sprites", "erg druk", met "super veel overlap" (de vuurgym) en "pure driehoeken aan zand" (de zandgym). De puzzels zijn gelijk; alles wat er staat is opnieuw getekend als volume, met veel minder spullen en een overlapcontrole op pixels in elk tekenscript. Regels: `INRICHTING.md`. Gekeurd door een aparte agent, daarna gerepareerd.
+- De Zandloper = zoutmijn; De Lont = pottenbakkerij (deurvuur, kolen en ovens gloeien via `lont/data/levend.json`); De Stoet = opstelplaats van de optocht (zaal 3 heeft een nieuwe indeling, `stoet_indeling.cpp`); Het Dakraam = nette kas met touwkasten; De Planeten = sterrenwacht met weinig meubels.
+
 ## De Zandloper
 - Twee ringen naast elkaar op één kaart: links boven, rechts beneden, plek voor plek boven elkaar. Zes stoppen; de oplossing trekt er vier, twee zijn een valkuil.
 - Een stop eruit: het zand zakt naar dezelfde plek beneden. Boven bult → vlak → kuil, beneden kuil → vlak → bult; alleen vlak is begaanbaar. De camera kijkt eerst naar de bak en dan een ring lager.
 - De zandlift zet één zaal terug. De lift in de leaderzaal gaat naar de ingang en blijft daarna open, dus de puzzel hoeft maar één keer.
-- `zandloper.py` bewijst bij elke bouw dat je nooit vast kunt lopen (alle 5744 standen).
+- `zandloper.py` bewijst bij elke bouw dat je nooit vast kunt lopen (alle 5530 standen).
 
 ## De Stoet
 - Vier zalen op één kaart. Wie je aanspreekt, sluit direct achter je aan (vooraan in de rij); de rest loopt precies jouw pad na. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
 - Zaal 1 (twee dansers): drie trommels op een rij, hoe het werkt. Zaal 2 (vier): de volgorde waarin je ze ophaalt bepaalt of je er nog uit komt. Zaal 3 (zes): halverwege een hek met drie trommels, daarna vier trommels in een ruit; dan worden ze Metapod en Butterfree en vliegen ze weg.
 - Vast of opnieuw beginnen: praat met iemand uit de rij of met het bordje naast de mat. Een gehaalde zaal blijft open. Na zaal 3 is de deur achterom bij de ingang open.
-- `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 28, 68 en 130 stappen.
+- `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 28, 64 en 124 stappen.
 - Gevechten: één plek, `HIER KOMT HET GEVECHT` in `tools/grounded/maptools/gymzaal_stoet.py`. Spelregels in de ROM: `src/gym_stoet.c`; decor: `stoet_decor.py`; test: `zaaltest_stoet.py`.
 
 ## De Lont
@@ -36,7 +39,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - In het licht: rank = ladder, reuzenblad op het water = brug, heg = dicht, taroblad = lift. Staat de speler op het taroblad en trekt hij aan het touw ernaast, dan gaat hij mee omhoog (zaal 2 en 3) of juist omlaag (zaal 3).
 - Oplossing: 4, 6 en 8 keer trekken. Een bel aan het begin en eind van elke zaal zet die zaal terug. De holle wortel in de leaderzaal gaat naar de ingang en blijft daarna open.
 - `dakraam.py` bewijst bij elke bouw op de echte cellen dat je uit elke stand zowel het podium als de uitgang haalt, met de bel als mogelijke zet. Los gemeten zonder bel (26 dec): het podium blijft uit elke stand haalbaar; teruglopen naar de uitgang kan vanaf een hoger terras meestal alleen via de bel. Nieuwe zalen zoeken: `dakraam_zoek.py`.
-- Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. `ZAAD` (verdeling van de potten) bepaalt ook welke cellen dicht zijn: niet wijzigen. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet.
+- Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. De indeling staat vast in `BAKKEN`, `WERK` en `RAMEN`. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet.
 - ROM: `tools/grounded/maptools/gymzaal_dakraam.py`; test: `python3.11 tools/grounded/maptools/dakraamtest.py <uitmap> pad|extra [film.mp4]`.
 
 ## De Planeten
@@ -52,8 +55,11 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 ## Een gym bouwen of wijzigen
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).
 2. In de ROM: functie per gym in `tools/grounded/maptools/gymzalen.py` (staat een plek in `GYM`, dan gaat de deur in de stad vanzelf open), dan `sielo_wereld.py <w>` en `debug_zone_warps.py`.
-3. Uitspelen in de emulator volgens de oplosser: `python3.11 tools/grounded/maptools/zaaltest.py <uitmap> zandloper 1 [film.mp4]` (script 1 van `testrom.py` = `warp MAP_ZOUTVLAKTE_GYM, 7, 44; waitstate`).
+3. Uitspelen in de emulator volgens de oplosser: `python3.11 tools/grounded/maptools/zaaltest.py <uitmap> zandloper 1 [film.mp4]` (script 1 van `testrom.py` = `warp MAP_ZOUTVLAKTE_GYM, 7, 45; waitstate`).
+
+Sneller: `OMP_NUM_THREADS=1` voor de tekenscripts als er meer tegelijk draaien; `lont.py snel uit.png` en `stoet.py snel uit.png` tonen alleen het beeld.
 
 ## Keuren
+- `zaal_vel.py` bouwt de zaal opnieuw en schrijft dus in `zalen/<zaal>/`: keurders draaien het in een kopie.
 - `python3 -B tools/concept/kaarten/zaal_vel.py <zandloper|lont|stoet|dakraam> <uitmap>` maakt per zaal een vel met elk voorwerp (links getekend, rechts zoals op de GBA), een verschilbeeld en de telling van samengevoegde tegels en vlekken.
 - De paletten worden gezocht in `gymzaal.py` (`kleuren_delen`, `palet_zoeken`): bijna gelijke tinten worden in de hele zaal één kleur, daarna krijgt elke tegel het palet met de kleinste zichtbare sprong. Kleuren die bewust gelijk moeten zijn, staan per zaal in `K.gelijk`.

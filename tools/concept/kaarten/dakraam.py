@@ -34,14 +34,18 @@ from dakraam_decor import VL,MUUR,GR,DG,WA,AA,RD,GL,RZ,WT,PT,BL,VORM
 import dakraam_decor as dd
 def donker(a):
     """hetzelfde beeld in de schemer"""
-    q=a.astype(float); q[...,0]=q[...,0]*.46+4; q[...,1]=q[...,1]*.58+8; q[...,2]=q[...,2]*.64+34; return np.clip(q,0,255).astype(np.uint8)
+    f=a.astype(float); q=f*(.46,.58,.64)+(4,8,34); w=f*(.62,.60,.62)+(4,4,10)
+    for c in EIGEN: m=(a==np.array(c,np.uint8)).all(-1); q[m]=w[m]*(1.25 if c in GEEL else 1)                       # rood, geel en roze houden hun eigen kleur, anders zijn de tekens niet uit elkaar te houden
+    q[((a&0xF8)==0xF8).all(-1)]=(184,200,216); return np.clip(q,0,255).astype(np.uint8)     # het wit van de tekens blijft lichtgrijs
+GEEL=[tuple(int(v)&0xF8 for v in c[:3]) for c in GL[1:4]]
+EIGEN=[tuple(int(v)&0xF8 for v in c[:3]) for R in (RD,GL,RZ) for c in R[1:4]]
 # ---- texturen (indextegels)
 def vloertex():
     """plavuizen van 16 breed in halfsteens verband, met hier en daar een sleetse plek"""
     t=np.ones((32,32),int); r=random.Random(5)
     for y in range(32):
         for x in range(32):
-            j,i=y%16,(x+(8 if (y//16)%2 else 0))%16; t[y,x]=2 if j==15 or i==15 else 0 if j==0 or i==0 else 1
+            j,i=y%16,(x+(8 if (y//16)%2 else 0))%16; t[y,x]=2 if j==15 or i==15 else 1
     t[22,20]=t[23,21]=2
     return t
 def muurtex():
@@ -86,20 +90,10 @@ def victoria(g):
                 if d<1: a=math.atan2((y+.5)/ry,u); n=(a/(2*math.pi)*10)%1; c.p(cx+x,cy+y,GR[0] if d>.80 else GR[3] if d>.66 and y<0 else GR[0] if (n<.10 or n>.93) and d>.03 else GR[1] if (x+y)<0 else GR[1] if d<.36 else GR[2])
                 elif e<1: c.p(cx+x,cy+y,RZ[3] if (cx+x)%4 else RZ[2])
                 elif u*u+((y+.5-h)/(ry+1.2))**2<1.06 and abs(u)<1: c.p(cx+x,cy+y,WA[4])
-    if g==2: blad(16,15,15,13,3); bloem(c,26,27)
-    elif g==1: blad(16,16,10,8,2); bloem(c,25,24,1)
-    else: blad(9,11,5,4,1); blad(22,20,6,4,1); bloem(c,16,27,0)
+    if g==2: blad(16,15,15,13,3)
+    elif g==1: blad(16,16,10,8,2)
+    else: blad(9,11,5,4,1); blad(22,20,6,4,1)
     return c
-def bloem(c,x,y,g=2):
-    if g==0:                                                      # knop: roze punt in een groen kelkje
-        for j,k in ((-4,0),(-3,1),(-2,1),(-1,2),(0,2),(1,1)): c.r(x-k,y+j,x+k,y+j,RZ[2] if j<-1 else GR[2]); k and c.p(x+k,y+j,RZ[2] if j<-1 else GR[3])
-        c.p(x,y-3,WT[0]); return
-    r=g+1
-    for i in range(-r-1,r+2):
-        for j in range(-r,r+1):
-            d=abs(i)*.8+abs(j); 
-            if d<=r+1: c.p(x+i,y+j,RZ[4] if d>r+.4 and j>0 else WT[0] if (i+j)%2==0 or j<0 else RZ[2])
-    c.p(x,y,GR[0]); c.p(x,y-1,GR[0])
 def taro(g):
     """liftblad, 24x54: onderste cel = grond. Klein: plat op de grond; halverwege: blad een cel hoger; vol: twee cellen hoger, gelijk met het terras"""
     c=C(24,54); t=(36,20,2)[g]; rx,ry=((7.8,7.6),(7.9,8),(7.9,9))[g]; cx=12
@@ -120,10 +114,14 @@ def taro(g):
 def wortel():
     """holle wortel: de korte weg tussen podium en ingang"""
     c=C(32,40); T=Toneel(32,40,40); T.zet(plus(cil(16,31,13,7,0,22),bol(16,31,21,13,7,9)),lambda q:np.where((I(q.x+np.sin(q.z/4)*2)%5==0),1,0),HOUT,z=(0,34)); c=T.teken()
-    for y in range(14,38):
-        k=min(7,int((y-13)**.5*3)); c.r(16-k-1,y,15+k+1,y,HOUT[4]); c.r(16-k,y,15+k,y,AA[4])
+    for y in range(15,34):
+        k=min(6,int((y-14)**.5*3)); c.r(16-k-1,y,15+k+1,y,HOUT[3]); c.r(16-k,y,15+k,y,AA[4])
     for x,y in ((5,9),(24,13),(9,4),(20,5)): bladje(c,x,y,GR,1)
-    c.outline(HOUT[4]); return c
+    c.outline(HOUT[4]); o=C(36,40)                                  # slagschaduw op de vloer, rechts en onder de voet
+    for y in range(18,40):
+        for x in range(36):
+            if ((x-19)/16.5)**2+((y-32)/7.5)**2<1: o.p(x,y,VL[3])
+    o.at(c,2,0); return o
 def raam():
     """kasraam met groene luiken; buiten staat de boom"""
     c=C(32,24); c.r(0,0,31,22,GR[4]); c.r(9,1,22,21,WT[1]); c.r(10,2,21,20,WT[3])
@@ -219,12 +217,17 @@ class Dak(Zaal):
         vol=[i for i in range(len(un)) if un[i][...,3].any()]
         # zes paletten zoeken op alle verschillende tegels; elke tegel komt meteen in zijn palet
         q=np.stack([un[i] for i in vol]); G2=np.zeros((-(-len(q)//64)*64,8,8,4),np.uint8); G2[:len(q)]=q; vl2=lambda a:a.reshape(-1,64,8,8,4).transpose(0,2,1,3,4).reshape(-1,512,4).copy(); G2=vl2(G2); leeg=np.zeros_like(G2)
-        Pl=palet_zoeken(G2,leeg,LP,BEURTEN,log,np.maximum(1,cnt[vol]//n)); q2=G2.reshape(-1,8,64,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4)[:len(q)]; ke=[]
+        Pl=palet_zoeken(G2,leeg,LP,BEURTEN,log,np.maximum(1,cnt[vol]//n)*np.where((q==0xF8).all(-1).sum((1,2))>3,60,1)); q2=G2.reshape(-1,8,64,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4)[:len(q)]; ke=[]
         for i,t in zip(vol,q2): un[i]=t; m=t[...,3]>0; ke.append(int(np.argmin([gba._d(t[m][:,:3].astype(float),p.astype(float)).min(1).sum() for p in Pl])))
         # schemerkleur per paletkleur, zonder dubbelen (anders is de donkere tegel een andere tekening)
         pk=np.zeros(len(un),int); pk[vol]=ke; DK=[]
-        for p in Pl:
-            uit_=[]
+        for j,p in enumerate(Pl):                                 # elke paletkleur wordt gedimd als de getekende kleur die er het vaakst op valt, niet als het gemiddelde
+            stem=[{} for _ in p]
+            for i,o in zip(vol,q):
+                if pk[i]!=j: continue
+                m=o[...,3]>0; cc=o[m][:,:3]
+                for a_,c_ in zip(gba._d(un[i][m][:,:3].astype(float),p.astype(float)).argmin(1),cc): c_=tuple(int(v) for v in c_); stem[a_][c_]=stem[a_].get(c_,0)+int(cnt[i])*(1000 if c_==(248,)*3 else 1)
+            uit_=[]; p=np.array([max(t,key=t.get) if t else tuple(int(v) for v in c) for t,c in zip(stem,p)],np.uint8)
             for c in donker(p[None])[0]&0xF8:
                 c=[int(v) for v in c]; i=0
                 while tuple(c) in uit_: c[i%3]+=8; i+=1
@@ -262,7 +265,7 @@ def teken():
             if OY[z]+1==y: m[Y:Y+32,D['deuren'][z]*P:D['deuren'][z]*P+16]=False
         t=np.roll(MT_,Y%32,0); K.tex(0,m,t,MUUR); d=np.zeros_like(m)
         if noord:                                                 # boven: witte planken, onder: baksteen
-            d[Y:Y+21]=True; d&=m; pl=np.ones((8,8),int); pl[7]=3; pl[0]=0; pl[:,7]=2; pl[0,7]=1; K.tex(0,d,np.roll(pl,Y%8,0),WT); a=g.a
+            d[Y:Y+21]=True; d&=m; pl=np.full((8,8),2); pl[7]=3; K.tex(0,d,np.roll(pl,Y%8,0),WT); a=g.a
             for yy,k in ((Y,WT[4]),(Y+1,WT[2]),(Y+21,WT[4]),(Y+20,WT[2])): a[yy,m[yy],:3]=k
         else:
             for yy,k in ((Y,AA[4]),(Y+1,AA[0]),(Y+2,AA[1]),(Y+3,AA[1]),(Y+4,AA[2]),(Y+5,AA[4]),(Y+6,MUUR[3])): g.a[yy,m[yy],:3]=k
@@ -278,15 +281,15 @@ def teken():
                 y=TY(z,r); Y=y*P; e=q['hor'][c,r]
                 if water:
                     m=np.zeros((H*P,W*P),bool); m[Y:Y+64,X:X+32]=True; K.tex(0,m,GT,WA); blok[:,y:y+4,x:x+2]=True
-                    for xx,t in ((X,1),(X+1,0),(X+2,2),(X+3,4),(X+31,3),(X+30,1),(X+29,0),(X+28,4)): g.r(xx,Y,xx,Y+63,WT[t])
+                    for xx,t in ((X,1),(X+1,1),(X+2,2),(X+3,4),(X+31,3),(X+30,1),(X+29,1),(X+28,4)): g.r(xx,Y,xx,Y+63,WT[t])
                     for yy in range(Y+5,Y+64,8): g.r(X,yy,X+2,yy,WT[3]); g.r(X+29,yy+3,X+31,yy+3,WT[3])
                     K.vlak('goot',X,Y-(32 if r<q['R']-1 else 0),X+31,Y+63); F=Y-32                                         # waterval langs de keermuur, of een spuier in de noordwand
                     if r<q['R']-1:
                         for xx in range(X+3,X+29): 
                             for yy in range(F,F+32): j=((xx-X)*7)%5; v=yy-F; g.p(xx,yy,WA[4] if xx in(X+3,X+28) else WA[0] if (v+j*5)%16<5 and j in(0,2) else WA[1] if (v+j*3)%8<5 else WA[2])
-                        for xx in range(X+4,X+28): g.p(xx,F+31+((xx-X)%3==0),WT[0]); g.p(xx,F+33+((xx-X)*5%4),WA[0]); g.p(xx,F,WA[0])
+                        for xx in range(X+4,X+28): g.p(xx,F+31+((xx-X)%3==0),WA[0]); g.p(xx,F+33+((xx-X)*5%4),WA[0]); g.p(xx,F,WA[0])
                     else:
-                        g.r(X+7,F+10,X+24,F+31,WT[4]); g.r(X+8,F+11,X+23,F+31,WT[2]); g.r(X+8,F+11,X+23,F+12,WT[0]); g.r(X+11,F+15,X+20,F+31,AA[4])
+                        g.r(X+7,F+10,X+24,F+31,WT[4]); g.r(X+8,F+11,X+23,F+31,WT[2]); g.r(X+8,F+11,X+23,F+12,WT[1]); g.r(X+11,F+15,X+20,F+31,AA[4])
                         for xx in range(X+12,X+20):
                             for yy in range(F+20,F+34): g.p(xx,yy,WA[0] if (xx*3+yy)%5==0 else WA[1])
                         muurdeco[x,y]=muurdeco[x+1,y]=1; K.vlak('spuier',X+7,F+10,X+24,F+33)
@@ -313,8 +316,9 @@ def teken():
             if e=='w': continue
             x=X0(c)+kolom(z,c,r); y=TY(z,r); X,Y=x*P,y*P
             if e=='o':
-                g.r(X,Y-32,X+15,Y-1,WT[4]); K.vlak('trap',X,Y-32,X+15,Y-1)
-                for i in range(6): j=Y-31+i*5+(i>0); g.r(X+1,j,X+14,j+2,WT[1]); g.r(X+1,j,X+14,j,WT[0]); g.r(X+1,j+3,X+14,j+4,WT[3])
+                g.r(X,Y-32,X+15,Y-1,AA[4]); K.vlak('trap',X,Y-32,X+15,Y-1)      # houten trap: licht treedvlak, donkere voorkant
+                for i in range(4): j=Y-32+i*8; g.r(X+2,j,X+13,j+3,AA[0]); g.r(X+2,j+4,X+13,j+4,AA[1]); g.r(X+2,j+5,X+13,j+6,AA[2])
+                for x_ in (X,X+14): g.r(x_,Y-32,x_+1,Y-1,AA[2]); g.r(x_,Y-32,x_,Y-1,AA[4])
             elif e[0]=='rank': g.at(dd.klimrek(),X,Y-32); g.at(dd.grondgat(),X,Y+1); K.vlak('klimrek',X,Y-25,X+15,Y-1); K.vlak('plantgat',X,Y+1,X+15,Y+11)
             else: g.at(dd.rails(),X,Y-32); K.vlak('rails',X,Y-25,X+15,Y-1)
     for z in range(3):                                            # deurpost
@@ -353,14 +357,14 @@ def teken():
     D['start']=[(D['mat'][0],H-3)]+[(D['deuren'][z-1],TY(z,0)+3) for z in (1,2)]
     K.dicht=~(vl[None]&~blok); return K,D,vast,muurdeco,TW
 # zaal, vak (c,r), cel in het vak
-MENSEN=[('gym_guy',0,(0,0),(0,2),'RIGHT',"Welcome! This Gym is a greenhouse, and it is always a little too dark in here.|There are windows in the roof, but the budget only allows for one open at a time. Pull a rope and see what the light does.|Everything grows here. Whether it grows in your way is a different matter."),
+MENSEN=[('gym_guy',0,(0,0),(3,2),'LEFT',"Welcome! This Gym is a greenhouse, and it is always a little too dark in here.|There are windows in the roof, but the budget only allows for one open at a time. Pull a rope and see what the light does.|Everything grows here. Whether it grows in your way is a different matter."),
         ('old_woman',0,(1,0),(1,3),'LOOK_AROUND',"Oma Wies: These are my peppers. The yellow ones are small, so people think they are friendly.|My family has had this garden for four generations. Nobody has ever asked for seconds of the yellow ones."),
         ('expert_f',1,(1,0),(1,3),'LOOK_AROUND',"Mbah Sari: My beans climb faster than my grandchildren. And they never ask for the Wi-Fi.|See that big flat leaf on the ground? In the light it goes up. It does not check first if someone is standing on it."),
         ('woman_2',2,(1,0),(2,3),'LOOK_AROUND',"Nani Asha: I grow marigolds for everybody's weddings. This city has a lot of weddings.|A plant that goes up will also come down again. My knees taught me that one."),
         ('poke:SUNFLORA',2,(2,1),(2,3),'FACE_UP',"Sunflora: Flora...|It is staring at the closed windows. It has all day."),('poke:BELLOSSOM',1,(2,0),(3,1),'LOOK_AROUND',"Bellossom: Bello!|It dances whenever a window opens. It does not care which one.")]
-BORDEN=[(0,(0,0),(0,3),"Garden of the Wies family.|Peppers, cabbage and opinions."),(1,(2,0),(0,3),"Garden of the Sari family.|Beans. Please do not count them."),(2,(0,0),(0,3),"Garden of the Asha family.|The flowers are not for sale. The advice is free.")]
-BELLEN=[(0,(0,0),(3,3)),(0,(2,1),(3,0)),(1,(2,0),(3,3)),(1,(0,2),(0,0)),(2,(0,0),(3,3)),(2,(0,2),(3,0))]
-WORTELS=[(1,TY(0,0)),(14,5)]
+BORDEN=[(0,(1,0),(3,3),"Garden of the Wies family.|Peppers, cabbage and opinions."),(1,(2,0),(1,3),"Garden of the Sari family.|Beans. Please do not count them."),(2,(0,0),(0,3),"Garden of the Asha family.|The flowers are not for sale. The advice is free.")]
+BELLEN=[(0,(0,0),(2,3)),(0,(2,1),(3,0)),(1,(2,0),(3,3)),(1,(0,2),(0,0)),(2,(0,0),(3,3)),(2,(0,2),(0,0))]
+WORTELS=[(1,TY(0,0)+2),(14,5)]
 def cel(z,v,p): return X0(v[0])+p[0],TY(z,v[1])+p[1]
 def bezet_cellen():
     """mensen, borden, bellen en wortels: dichte cellen die er al vóór de versiering staan"""
@@ -408,10 +412,9 @@ def controle(K,D,extra=()):
     return pad,hen,{s[0] for s in dist}
 _GW={}
 def gw(st): return _GW.setdefault(st,dd.gewas(st))
-# ---- inrichting: per zaal één werkhoek en lage bakken langs de buitenwand, verder leeg. (x, y, cellen breed, cellen diep)
-BAKKEN=[(0,(1,54),2),(0,(16,55),2),(1,(1,41),2),(1,(16,41),2),(2,(1,16),2)]
-WERK=[(0,(15,59),[(lambda:dd.pottafel(PT,True),0,0,8,0,2)]),(1,(1,46),[(dd.zaadkast,0,0,8,0,2),(dd.pottafel,2,0,8,0,2)]),(2,(15,18),[(dd.pottafel,0,0,8,0,2)])]
-RAMEN=[(7,),(7,),(13,),(3,12)]
+# ---- inrichting: zaal 1 en 2 elk één werkhoek op een plek zonder puzzel, zaal 3 niets; verder leeg
+WERK=[(0,(15,59),[(lambda:dd.pottafel(PT,True),0,0,8,0,2)]),(1,(1,46),[(dd.zaadkast,0,0,8,0,2)])]
+RAMEN=[(7,),(7,),(),(3,12)]
 def aankleden(K,D,vast,muurdeco,TW):
     """mensen, bellen, borden, bakken en de werkhoeken; wat een doorgang kan blokkeren, wordt hier en door controle() geweigerd"""
     bz=bezet_cellen(); O=[]                                         # O: vaste voorwerpen (o,x,y,dx,dy[,altijd licht])
@@ -431,11 +434,6 @@ def aankleden(K,D,vast,muurdeco,TW):
         for y in (9,10):
             for u in (0,1): O.append(('plant',gw(st),x+u,y,0,-8)); dichtmaken(x+u,y)
     for x,dx in ((1,5),(16,-5)): O.append(('kamerplant',dd.plant('palm',PT),x,3,dx,0)); dichtmaken(x,3)
-    for z,(x,y),n in BAKKEN:                                      # lage bakken van één cel breed langs de buitenwand
-        o=dd.bak(1,n)
-        for k in range(STANDEN): K.leg(k,o,x*P,y*P,'bak')
-        K.schaduw.append((x,y,1,n))
-        for i in range(n): O.append(('plant',gw('kool' if z==0 else ZALEN[z]['stijl']),x,y+i,0,-8)); dichtmaken(x,y+i)
     for z,(x,y),dingen in WERK:
         for o,a,b,dx,dy,cellen in dingen: O.append(('werkhoek',o(),x+a,y+b,dx,dy)); [dichtmaken(x+a+i,y+b) for i in range(cellen)]; K.schaduw.append((x+a,y+b,cellen,1))
     # aan de muren: één raam per zaal op een vrij stuk, twee in de zaal van de leader; op de keermuren niets

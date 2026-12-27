@@ -12,7 +12,7 @@ def teken_(c,x,y,p,k=None):
     for j in range(7):
         for i in range(7):
             a=abs(i-3)
-            if dict(driehoek=a<=j/2 and j<6,rond=math.hypot(i-3,j-3)<3.2,blok=1<=i<=5 and 1<=j<=5,ruit=a+abs(j-3)<=3)[v]: c.p(x+i,y+j,k or WT[0])
+            if dict(driehoek=a<=(j+1)/2 and j<6,rond=math.hypot(i-3,j-3)<3.2,blok=1<=i<=5 and 1<=j<=5,ruit=a+abs(j-3)<=3)[v]: c.p(x+i,y+j,k or WT[0])
 # ---------------------------------------------------------------- bakken en gewassen
 def bak(w,n,h=6):
     """opstaande moestuinbak, w cellen breed en n cellen diep: brede rand, aarde erin, planken voorkant, stijlen op de hoeken"""
@@ -51,27 +51,32 @@ def gewas(st):
             for a in range(-4,5):
                 for b in range(-4,5):
                     d=math.hypot(a,b*1.12)
-                    if d<4.3: o.p(X+a,Y+b,GL[4] if d>3.5 else GL[0] if (a+b<-2 and d>1.6) else GL[3] if (a*2+b)%5==0 and d>1.2 or b>2 else GL[2] if (a+b)>1 else GL[1])
+                    if d<4.3: o.p(X+a,Y+b,GL[4] if d>3.5 else GL[0] if (a+b==-4 and a<0 and b<0 and d<3) else GL[3] if (a*2+b)%5==0 and d>1.2 or b>2 else GL[2] if (a+b)>1 else GL[1])
             o.p(X,Y,RD[1])
     y=np.flatnonzero((o.a[...,3]>0).any(1)); q=C(o.w,y[-1]-y[0]+1); q.a[:]=o.a[y[0]:y[-1]+1]; o=q; assert o.h<=16,(st,o.h)
     c.at(o,(16-o.w+1)//2,16-o.h); return c
 # ---------------------------------------------------------------- de puzzel
 def merk(p):
-    """tekenplaat in de vloer op de hoeken van de lichtplek: een dikke geglazuurde tegel, je ziet zijn voorkant"""
-    R=VORM[p][0]; c=C(16,16); c.r(0,0,15,15,VL[2]); c.r(0,0,14,0,VL[1]); c.r(1,14,15,15,VL[3]); c.r(1,1,14,14,R[4]); c.r(2,2,13,10,R[1]); c.r(2,2,13,2,R[0]); c.r(2,2,2,10,R[0]); c.r(13,3,13,10,R[2]); c.r(2,11,13,13,R[3]); c.r(2,11,13,11,R[2]); teken_(c,5,3,p); 
-    return c
+    """rond medaillon van mozaïek, vlak in de vloer op de hoeken van de lichtplek: smalle rand en het teken, geen voorkant (de kasten staan, dit ligt)"""
+    R=VORM[p][0]; c=C(16,16)
+    for y in range(16):
+        for x in range(16):
+            d=math.hypot(x-7.5,y-7.5)
+            if d<7.7: c.p(x,y,VL[3] if d>6.5 else R[2])
+    teken_(c,5 if p==2 else 4,4 if p!=0 else 5,p); return c
 def touwkast(p):
     """gekleurde kast waar het touw in loopt; het teken op de voorkant zegt welk luik"""
     R=VORM[p][0]; v=V(14,8,13); v.doos(0,14,0,8,0,13,R,lambda q:np.where((q.nz>.6)&((rij(q.x)<4)|(rij(q.x)>11)|(rij(q.y)-14<2)|(rij(q.y)-14>5)),0,np.where(q.nz>.6,.8,0))); v.doos(0,14,0,8.6,0,2,AA); c=v.af(Z)
     y=c.h-13; c.r(3,y,12,y+8,R[3]); c.r(3,y,12,y,R[4]); teken_(c,4,y+1,p); c.r(6,4,9,6,Z); c.r(6,4,9,4,R[3]); return c
 def touw_(p,open_,h=48):
-    """touw langs de muur, onder de dekbalk: katrol en een koperen gewicht; luik open = gewicht hoog, dicht = gewicht in de kast gezakt"""
+    """touw langs de muur, onder de dekbalk: katrol en een steen als gewicht; luik open = steen hoog, dicht = steen in de kast gezakt"""
     c=C(16,h); c.r(6,10,9,h-19,Z); [c.r(7,y,8,y,GL[0] if (y//2)%2 else GL[2]) for y in range(10,h-18)]
     for j in range(8):                                            # katrol
         for i in range(8):
             d=math.hypot(i-3.5,j-3.5)
             if d<4.1: c.p(4+i,6+j,Z if d>3.2 or d<.9 else WT[1] if i+j<6 else WT[3])
-    if open_: v=V(8,4,7); v.draai(4,2.2,lambda z:np.interp(z,[0,1,4,6,7],[3.6,4,3.4,1.6,1]),0,7,GL,lambda q:np.where(rij(q.z)==2,1,0)); o=v.af(Z); c.at(o,8-o.w//2,13)
+    if open_:                                                     # vierkant blok steen met het touw eromheen
+        c.r(3,17,12,26,Z); c.r(4,18,11,25,WT[3]); c.r(4,18,11,19,WT[1]); c.r(4,20,9,23,WT[2]); c.r(7,18,8,25,GL[2]); c.r(7,18,8,20,GL[0]);
     return c
 def klimrek():
     """ruitvormig latwerk tegen de keermuur waar de rank langs groeit"""
@@ -92,25 +97,24 @@ def grondgat(w=14,h=8,R=VL):
         if q: c.p(x,q[-1],R[3]); x%4==1 and c.p(x,q[0],R[3])
     return c
 def heg(g):
-    """strook met zaailingen (plat, 32x32), of een gesnoeide heg met rode bloesem: bovenvlak licht, voorkant donker"""
+    """zaaibed (plat, 32x32, je loopt eroverheen): lage lijst met een vlak aarde en losse kiemen; of een bolle heg met rode bloesem"""
     if g==0:
-        c=C(32,32)
-        for y in (2,17):
-            c.r(1,y,30,y+11,VL[4]); c.r(1,y,30,y,VL[2]); c.r(2,y+1,29,y+10,AA[3]); c.r(2,y+3,29,y+10,AA[2]); c.r(1,y+11,30,y+12,VL[0]); c.r(1,y+13,30,y+13,VL[3])
-            for x in range(5,30,8): c.r(x-1,y+8,x+3,y+8,AA[4]); c.r(x,y+4,x,y+8,DG[3]); [c.p(x+a,y+b,DG[k]) for a,b,k in ((-2,2,1),(-1,3,1),(-3,2,2),(1,3,2),(2,2,1),(3,2,2),(0,3,1),(-1,2,0),(1,2,0))]
+        c=C(32,32); c.r(1,2,30,29,AA[4]); c.r(2,3,29,27,AA[1]); c.r(2,3,29,3,AA[0]); c.r(2,28,29,28,AA[2]); c.r(4,5,27,25,AA[4]); c.r(5,6,27,25,AA[3])
+        for x,y in ((8,8),(20,9),(14,15),(25,17),(7,20),(17,22),(24,23)): c.r(x,y,x+1,y,AA[2])
+        for x,y in ((9,12),(17,10),(23,13),(12,20),(20,19),(25,23)):          # kiem: steeltje met twee blaadjes
+            c.r(x-1,y+2,x+2,y+2,AA[4]); c.r(x,y,x,y+1,GR[2]); c.r(x-2,y-2,x-1,y-1,GR[1]); c.r(x+1,y-2,x+2,y-1,GR[1]); c.p(x-2,y-2,GR[0]); c.p(x+1,y-2,GR[0]); c.p(x,y-1,GR[2])
         return c
-    v=(0,6,12)[g]; t=(0,16,18)[g]; c=C(32,t+v+2); r=random.Random(9)          # t = diepte van het bovenvlak, v = hoogte van de voorkant
-    def vlak(y0,y1,R,dy):
-        q=C(32,y1-y0+1)
-        for i,y in enumerate(range(1,y1-y0+4,dy)):
-            for x in range((i%2)*4-1,34,8): clump(q,x+r.randrange(-1,2),y,5,R,r)
-        c.at(q,0,y0); 
-    vlak(t,t+v+1,[DG[1],DG[2],DG[3],DG[3],DG[4]],6); vlak(0,t-1,[GR[0],GR[1],DG[1],DG[2],DG[3]],5); w,h=c.w,c.h
-    c.r(0,t,31,t,DG[4]); [c.r(x,t+1,x+2,t+1,DG[3]) for x in range(1,31,5)]; [c.p(x,t-1,GR[0]) for x in range(2,30) if x%5!=0]
-    for x,y in ((0,0),(1,0),(0,1),(0,h-1),(0,h-2),(1,h-1),(2,0),(0,2)): c.a[y,x]=0; c.a[y,31-x]=0
-    m=c.a[...,3]>0; q=np.pad(m,1); e=m&~(q[:-2,1:-1]&q[2:,1:-1]&q[1:-1,:-2]&q[1:-1,2:]); c.a[e,:3]=DG[4]
-    for x,y in ((6,5),(17,3),(26,7),(11,13),(22,15),(5,18),(27,19),(9,t+7),(21,t+5),(27,t+13),(4,t+14),(15,t+12)):
-        if y>h-4: continue
+    L=([(6,6,4,6,6,6),(16,7,5,7,6,7),(26,6,4,5.5,6,6)] if g==1 else [(7,5,7,6.5,5,7),(17,4,8,7,5,8),(26,5,6,5,5,7),(5.5,12,5,5.5,5,7),(14,12,7,7,5,7.5),(24.5,12,6,6.5,5,7)])
+    v=V(32,18 if g==2 else 13,18)
+    G5=[GR[0],GR[1],GR[2],DG[2],DG[3]]
+    def blad(q):                                                  # bovenvlak licht, de zijkant naar de speler donker, schubben van blad
+        x,y,z=rij(q.x),rij(q.y),rij(q.z); t=((x+(z+y)//3%2*2)%4==0)&((z+y)%3!=0)
+        return np.where(q.nz>.62,-.3,np.where(q.nz>.30,.7,1.6))+np.where(t,.9,0)
+    for x,y,z,a,b,h in L: v.bol(x,y,z,a,b,h,G5,blad)
+    o=v.af(DG[4]); y=np.flatnonzero((o.a[...,3]>0).any(1)); x_=np.flatnonzero((o.a[...,3]>0).any(0)); n=y[-1]-y[0]+1; w=x_[-1]-x_[0]+1; c=C(32,n+2); X=(32-w)//2
+    for x in range(X+1,31): c.r(x,n-3,x,n+(1 if X+3<x<28 else 0),VL[3])                    # schaduw op de vloer
+    q=C(w,n); q.a[:]=o.a[y[0]:y[-1]+1,x_[0]:x_[-1]+1]; c.at(q,X,0)
+    for x,y in ([(8,7),(17,12),(25,6)] if g==1 else [(8,7),(19,5),(26,12),(13,17),(22,21),(6,21)]):
         c.r(x-2,y-1,x+2,y+1,DG[4]); c.r(x-1,y-2,x+1,y+2,DG[4]); c.r(x-1,y,x+1,y,RD[1]); c.r(x,y-1,x,y+1,RD[1]); c.p(x-1,y-1,RD[0]); c.p(x+1,y+1,RD[2]); c.p(x+1,y-1,RD[1]); c.p(x-1,y+1,RD[2]); c.p(x,y,GL[1])
     return c
 def bel():
@@ -128,8 +132,8 @@ def bordje_():
 def stronk():
     """holle stronk van één cel breed, met jaarringen op het zaagvlak: de korte weg naar het podium"""
     v=V(14,9,22); v.draai(7,4.5,lambda z:6+1*np.exp(-z/3),0,22,HOUT,lambda q:np.where(q.nz>.6,np.where((np.hypot(q.x-8,(q.y-27.5)*1.55)%2.4)<1,1.2,-.3),np.where((rij(q.x+np.sin(q.z/4)*1.5)%4==0),1,0)),plat=.62); c=v.af(HOUT[4])
-    for y in range(c.h-15,c.h-1):
-        k=min(4,int((y-(c.h-16))**.5*2)); c.r(8-k-1,y,7+k+1,y,HOUT[4]); c.r(8-k,y,7+k,y,AA[4])
+    for y in range(c.h-17,c.h-5):
+        k=min(4,int((y-(c.h-18))**.5*2)); c.r(8-k-1,y,7+k+1,y,HOUT[4]); c.r(8-k,y,7+k,y,AA[4])
     return c
 def rails():
     """twee houten stijlen tegen de keermuur: hier gaat het liftblad langs"""
@@ -168,8 +172,8 @@ def kasrand(ligt):
             if q in(9,10,11,12): c.p(x,y,DG[2])
             if q==15: c.p(x,y,DG[2])
     c.r(0,0,w-1,0,WT[4]); c.r(0,0,0,h-1,WT[4]); c.r(1,1,w-1,1,DG[4]); c.r(1,1,1,h-1,DG[4])
-    if ligt: c.r(0,0,1,10,WT[2]); c.r(2,1,2,10,DG[4]); c.r(0,0,w-1,1,WT[3]); c.r(0,11,w-1,11,DG[4]); c.r(0,12,w-1,12,WT[0]); c.r(0,13,w-1,13,WT[1]); c.r(0,14,w-1,14,WT[2]); c.r(0,15,w-1,15,WT[4])
-    else: c.r(0,0,10,1,WT[2]); c.r(1,2,10,2,DG[4]); c.r(0,0,1,h-1,WT[3]); c.r(11,0,11,h-1,DG[4]); c.r(12,0,12,h-1,WT[0]); c.r(13,0,13,h-1,WT[1]); c.r(14,0,14,h-1,WT[2]); c.r(15,0,15,h-1,WT[4])
+    if ligt: c.r(0,0,1,10,WT[2]); c.r(2,1,2,10,DG[4]); c.r(0,0,w-1,1,WT[3]); c.r(0,11,w-1,11,DG[4]); c.r(0,12,w-1,12,WT[1]); c.r(0,13,w-1,13,WT[1]); c.r(0,14,w-1,14,WT[2]); c.r(0,15,w-1,15,WT[4])
+    else: c.r(0,0,10,1,WT[2]); c.r(1,2,10,2,DG[4]); c.r(0,0,1,h-1,WT[3]); c.r(11,0,11,h-1,DG[4]); c.r(12,0,12,h-1,WT[1]); c.r(13,0,13,h-1,WT[1]); c.r(14,0,14,h-1,WT[2]); c.r(15,0,15,h-1,WT[4])
     return c
 ALLES=dict(bak22=lambda:bak(2,2),bak21=lambda:bak(2,1),bak13=lambda:bak(1,3),**{k:(lambda k=k:gewas(k)) for k in ('peper','kool','boon','bloem')},**{f'merk{p}':(lambda p=p:merk(p)) for p in range(4)},**{f'kast{p}':(lambda p=p:touwkast(p)) for p in range(4)},
     t0=lambda:touw_(0,False),t1=lambda:touw_(0,True),rek=klimrek,gat=grondgat,h0=lambda:heg(0),h1=lambda:heg(1),h2=lambda:heg(2),bel=bel,bord=bordje_,stronk=stronk,balk=deurbalk,tafel=pottafel,tafel2=lambda:pottafel(PT,True),kast=zaadkast,krat=oogstkrat,gieter=gieter,rl=lambda:kasrand(True),rs=lambda:kasrand(False))

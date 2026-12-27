@@ -9653,5 +9653,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Fout opgelost:** gehoorzaamheid en inhaal-EXP keken naar de levels van gym leaders die al weg waren, waardoor de grens op level 0 stond. Nu de vastgelegde gymlevels: 18, 24, 30, 36, 47, 54, 63, 75 en 90 voor de League.
 - **Regiokaart v6 (voorstel):** geen gele stippen meer, alleen steden en dorpen een icoon, optionele wegen blijven bos, zoals op de kaart van Hoenn. Vier versies naast elkaar: `docs/concept/regiokaart6_versies.png`.
 
-### [v.0.0.2179] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
+### [v.0.0.2179] - Alle evolutie-items liggen ergens (voorlopig)
+- Negen items die nergens lagen, op bestaande itemplekken in ruil voor een Great Ball, Ultra Ball, Oran Berry of Max Ether: Razor Claw (Hoge pas), Razor Fang (Kloven), Oval Stone (Orilla Walk), Prism Scale (Hoog meer), Unremarkable Teacup (Wijnvallei), King's Rock (Kustpad), Dragon Scale (Azul Strait), Masterpiece Teacup (Psychic tempel), Black Augurite (Galápagos).
+- Volledige lijst met alle evolutie-items en hun plekken onderaan `docs/concept/VINDPLAATSEN.md`.
+- `dex_check.py` telde ongebruikte itemscripts van Hoenn en Kanto mee en miste Upgrade (oude schrijfwijze); opgelost.
+
+### [v.0.0.2180] - Battle! Huacasa ronde 2: vier genreproeven
+- Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2181] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
 - Ronde 1 afgekeurd door Jordi (inconsistent, lo fi, perspectief, vloekende kleuren, boom in een tapijt). De zelfgebouwde meubels zijn vervangen door echte meubels en vloeren uit Emerald en FireRed, omgezet naar één kleurenset per kamer; alleen het weefgetouw, de oven, de haard, de trommels, de kostuums, de kristallen, de boom, de kleden en de ramen zijn zelf getekend, in dezelfde tekenregels (`docs/concept/kaarten/interieur/r2/`). Nog niet in de ROM.

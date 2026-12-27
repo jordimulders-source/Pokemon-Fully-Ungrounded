@@ -782,11 +782,32 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 - **Evolutie op een plek, nog niet in de code:** Lanymph, Gnometrotter (Rock), Gnometrotter (Ice), Gnometrotter (Grass).
 - **Twee andere starters:** nergens te krijgen na je keuze. Dat botst met "alle Pokémon zijn te krijgen".
 - **Vormen zonder plek:** de andere letters van Unown, de andere Vivillon-patronen en de andere kleuren van Minior.
-- **Evolutie-items die nog nergens liggen of te koop zijn** (dus deze evoluties lukken nu nog niet):
-  - Black Augurite: Kleavor
-  - Oval Stone: Chansey
-  - Prism Scale: Milotic
-  - Razor Claw: Weavile
-  - Razor Fang: Gliscor
-  - Unremarkable Teacup: Sinistcha
-  - Upgrade: Porygon2
+
+## Waar liggen de evolutie-items?
+
+Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er één keer per genoemde plek; evolutiestenen komen later ook te koop op de bodem van La Caltura.
+
+| Item | Voor | Plek |
+|---|---|---|
+| Black Augurite | Kleavor | Galápagos |
+| Dragon Scale | Kingdra | Azul Strait (Zeeroute) |
+| Dubious Disc | Porygon-Z | Glitch city |
+| Dusk Stone | Ceruledge, Chandelure, Mismagius, Ursaluna (Bloodmoon) | Spooktunnel, Gletsjergrot |
+| Fire Stone | Scovillain, Armarouge, Flareon, Vileplume (regional), Arcanine, Ninetales | Lagunegrot, Galápagos, Kloven |
+| Ice Stone | Glaceon, Mr. Mime (Galar), Poliwrath (regional) | Gletsjer, IJsgrot, Hoge pas |
+| Kings Rock | Politoed, Slowking, Slowking (Galar) | Kustpad |
+| Leaf Stone | Leafeon, Exeggutor, Vileplume, Victreebel | Wijnvallei, Kruinwoud, Nevelwoud, Switi Moksi City (Smeltkroes) |
+| Masterpiece Teacup | Sinistcha (Masterpiece) | Psychic tempel |
+| Metal Coat | Scizor | Spoortunnel, Schroothoop |
+| Moon Stone | Clefable, Ursaluna | Fairy wereld, Kratervallei, Zwammenrijk, Kratergrot, Pickup |
+| Oval Stone | Chansey | Orilla Walk (Meerroute) |
+| Prism Scale | Milotic | Hoog meer |
+| Razor Claw | Weavile | Hoge pas |
+| Razor Fang | Gliscor | Kloven |
+| Reaper Cloth | Dusknoir | Spooktunnel |
+| Shiny Stone | Florges (Blue), Florges (Orange), Florges (Red), Florges (White), Florges (Yellow), Cinccino, Starmie (regional) | Fairy wereld, Kleurenberg |
+| Sun Stone | Bellossom, Ludicolo (regional), Sunflora | San Picante (Woestijndorp), Pickup |
+| Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Watervalroute, Onweersmoeras, Spoortunnel |
+| Unremarkable Teacup | Sinistcha | Wijnvallei |
+| Upgrade | Porygon2 | Glitch city |
+| Water Stone | Vaporeon, Ludicolo, Poliwrath, Cloyster, Starmie | Meren, Waterval |

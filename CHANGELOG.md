@@ -9647,3 +9647,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2177] - Battle! Huacasa: reset, eerst het genre
 - Jordi wil opnieuw beginnen bij het genre: vrolijk, passend bij de Andes, mysterieus en historisch. Ronde 1 vervallen; drie genres voorgelegd (`docs/concept/muziek/huacasa/README.md`). Alleen documenten.
+
+### [v.0.0.2178] - Battle! Huacasa ronde 2: vier genreproeven
+- Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.

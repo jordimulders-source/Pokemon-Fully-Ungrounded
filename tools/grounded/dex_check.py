@@ -247,6 +247,8 @@ def main():
                     items_ok[it].append(os.path.basename(dp))
     bad = re.compile(r'checkitem|removeitem|checkpcitem|checkitemtype|checkitemspace|goto_if|call_if')
     for p in scr_files:
+        if os.path.basename(p).startswith('item_ball_scripts'):   # oude scripts van Hoenn en Kanto, geen kaart gebruikt ze
+            continue
         for line in open(p, encoding='utf-8', errors='replace'):
             if bad.search(line):
                 continue
@@ -263,6 +265,10 @@ def main():
             items_ok[it].append('Pickup')
     for x in ('ITEM_NONE', 'ITEM_LIST_END'):
         items_ok.pop(x, None)
+    for x in list(items_ok):                       # aliassen (ITEM_UP_GRADE) ook onder hun gewone naam
+        echt = item_name.get(it_val.get(x))
+        if echt and echt != x:
+            items_ok[echt] += items_ok[x]
 
     # ---------- vaste punt ----------
     src2 = collections.defaultdict(list)

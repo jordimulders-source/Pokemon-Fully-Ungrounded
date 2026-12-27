@@ -11,7 +11,8 @@
 
 ## Vindplaatsen (26 dec): open punten
 - Jordi bekijkt de verdeling (`docs/concept/VINDPLAATSEN.md`); de aparte lijst staat onderaan dat document.
-- Acht evolutie-items liggen nog nergens (zelfde document); twee andere starters zijn na de keuze niet te krijgen.
+- Evolutie-items liggen allemaal ergens, voorlopig (27 dec, tabel in zelfde document); vaak maar één exemplaar (King's Rock is voor drie evoluties). Definitieve plekken en de winkel op de bodem van La Caltura volgen met de kaart.
+- Twee andere starters zijn na de keuze niet te krijgen.
 - Vóór gym 1 (Ground) is er geen enkele Grass- of Ice-Pokémon te vangen, Water alleen met een hengel.
 - Levelcurve per plek zodra de kaart vaststaat; Inkapad en Verlaten ruïnes zijn dan veel te laag (lv 34–38).
 

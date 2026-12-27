@@ -208,3 +208,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Niets half op een kleed**, een oven of kast tegen de wand, een zitbank met de voorkant naar de kamer, en een muur die de kamer in steekt krijgt een zijkant.
 - **Balie:** maximaal 9 px blad boven 17 px voorkant, anders zie je alleen het kapje van de zuster.
 - **Vergelijk altijd met echte bladen naast je eigen werk** vóór Jordi het ziet; de vorige ronde is alleen op losse fouten gekeurd, niet op stijl.
+- **Een driekwart-sprite op een sokkel is geen standbeeld (Jordi, 26 dec: "niet frontaal"):** beelden als volumes recht van voren bouwen (`pokegebouwen2.py`).
+- **Groot gebouw uit de toon? Leg het op een bestaande kaart naast een gym (`pokegebouwen_r2vel.py`).** Wat het verschil maakte: stoep eronder, deur van één cel met kozijn, ramen in het oppervlak (`Vlak`), `beeld(..., fijn=True)` en een tint per plaat (`perplaat`). Tel daarna de paletten: elke extra kleurreeks telt.
+- **Onderdeel van een Pokémon op een beeld: pixels van het model overnemen, niet uit buizen en bollen bouwen.** Claydols armen werden zo een staaf met een knop ("lijken bijna penissen", Jordi, 27 dec). Toets elk los silhouet ook op ware grootte op foute associaties.
+- **Mos op het 3D-oppervlak leggen** (`mos` in `pokegebouwen.py`: normaal omhoog, binnen een deel), niet vanaf de buitenrand van het silhouet; bovenkanten van smalle wangen overslaan, die lezen als zijkant.

@@ -108,3 +108,41 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
 - Docking werkt helemaal niet onder Heal Block (ook geen Def+1).
 - Magic Guard voorkomt de 1/8 van Event Horizon; een Ghost kan wegwisselen, maar krijgt de 1/8 als hij blijft staan.
 - Shooting Star en Orbit maken contact.
+
+## Verdeling over bestaande Pokémon (27 dec)
+Jordi: "cosmic moves mogen op een logische manier verspreid gaan worden onder de al bestaande pokemon". Verdeling van Claude, Jordi mag nog wijzigen. Alleen toegevoegd, niets weggehaald. Signatures (o.a. Orbital Strike, Docking, Event Horizon, Zenith, Hero Dive, Alignment) blijven bij hun eigen soort.
+
+| Pokémon | Nieuw (level) |
+|---|---|
+| Clefairy | Stardust (6), Comet Punch (20), Moonfall (52) |
+| Clefable | Stardust (1), Comet Punch (1), Moonfall (1) |
+| Staryu | Stardust (6), Pulsar (28) |
+| Starmie | Stardust (6), Pulsar (28), Gamma Burst (64) |
+| Solrock | Orbit (18), Solar Flare (34), Barycenter (42) |
+| Solclipse | Orbit (18), Solar Flare (34) |
+| Baltoy | Orbit (14), Laser Beam (36) |
+| Claydol | Orbit (14), Laser Beam (36), Gravity (46) |
+| Metang | Comet Punch (30), Liftoff (38) |
+| Metagross | Comet Punch (30), Liftoff (38), Barycenter (57) |
+| Deoxys Normal | Laser Beam (28), Wormhole (40), Gamma Burst (79) |
+| Deoxys Attack | Laser Beam (28), Supernova (79) |
+| Deoxys Defense | Laser Beam (28), Space Junk (46) |
+| Deoxys Speed | Laser Beam (28), Shooting Star (40) |
+| Sigilyph | Stardust (12), Wormhole (42) |
+| Elgyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Beheeyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Dottler | Stardust (1) |
+| Orbeetle | Stardust (1), Laser Beam (34), Wormhole (42), Gravity (46) |
+| Minior | Shooting Star (6), Space Junk (33), Re Entry (47) |
+| Ledyba | Shooting Star (17) |
+| Ledian | Shooting Star (17) |
+| Ledinaut | Shooting Star (17) |
+| Sunflora | Solar Flare (36) |
+| Volcarona | Solar Flare (50) |
+| Magneton | Pulsar (43) |
+| Magnezone | Pulsar (43) |
+| Porygon2 | Space Junk (30) |
+| Porygon Z | Space Junk (30), Wormhole (47) |
+| Dusknoir | Wormhole (44) |
+
+Lunatone en de Beldum-basisvorm krijgen niets: Lunatone heeft er al genoeg, Beldum kent alleen Tackle. Abduction en Photon Geyser zijn Psychic, geen Cosmic.

@@ -74,8 +74,9 @@ def poort(x,b,h,z0,z1,y=0):
     return f
 class Deel:
     def __init__(s,f,ramp,tex=None,lijn=None,dr=(.80,.56,.30,.08),glans=None,vlak=0,schaduw=1,stil=False): s.f,s.R,s.tex,s.lijn,s.dr,s.glans,s.vlak,s.schaduw,s.stil=f,ramp,tex,lijn,dr,glans,vlak,schaduw,stil
-def beeld(W,H,delen,grond=46,contour=(24,16,32),stap=110,los=()):
-    """-> dict met kleuren (H,W,4), deelnummer, plek in 3D, licht"""
+def beeld(W,H,delen,grond=46,contour=(24,16,32),stap=110,fijn=False):
+    """-> dict met kleuren (H,W,4), deelnummer, plek in 3D, licht. fijn: vloeiende tintranden, zachte slagschaduw, lichtkantjes en
+    een contour in de kleur van het deel (zoals de gyms), in plaats van een bijna zwarte rand; 'rond': minder lijnen waar bolle delen in elkaar overlopen"""
     yy,xx=np.mgrid[0:H,0:W]; sx=(xx-W/2+.5).ravel(); sy=(H-grond-yy-.5).ravel()
     U=V(0,CA,-SA); D=V(0,-SA,-CA); O=sx[:,None]*V(1,0,0)+sy[:,None]*U-D*260; t=np.zeros(W*H); idn=np.full(W*H,-1); act=np.arange(W*H)
     def scene(p): A=np.stack([d.f(p) for d in delen]); i=A.argmin(0); return A[i,np.arange(len(p))],i
@@ -91,23 +92,27 @@ def beeld(W,H,delen,grond=46,contour=(24,16,32),stap=110,los=()):
     q=P[hit]; n=N[hit]; lam=np.clip(n@L,0,1)
     sch=np.ones(len(hit)); s=np.full(len(hit),3.); werp=[d for d in delen if d.schaduw]
     for _ in range(34):
-        w=q+n*1.5+s[:,None]*L; d=np.min([z.f(w) for z in werp],0); sch=np.minimum(sch,np.clip(d/(.045*s)+.35,0,1)); s+=np.clip(d,1.5,14)
+        w=q+n*1.5+s[:,None]*L; d=np.min([z.f(w) for z in werp],0); sch=np.minimum(sch,np.clip(d/((.11 if fijn else .045)*s)+.35,0,1)); s+=np.clip(d,1.5,14)
     ao=np.ones(len(hit))
     for a in (4,10): ao-=.30*np.clip(1-np.min([z.f(q+n*a) for z in werp],0)/a,0,1)
     licht[hit]=(.16+.92*lam*(.38+.62*sch))*(.5+.5*ao)
-    r=dict(W=W,H=H,grond=grond,id=idn.reshape(H,W),P=P.reshape(H,W,3),N=N.reshape(H,W,3),t=t.reshape(H,W),licht=licht.reshape(H,W),delen=delen)
+    r=dict(W=W,H=H,grond=grond,id=idn.reshape(H,W),P=P.reshape(H,W,3),N=N.reshape(H,W,3),t=t.reshape(H,W),licht=licht.reshape(H,W),delen=delen,fijn=fijn)
     idm,LI=r['id'],r['licht']; img=np.zeros((H,W,4),np.uint8); tint=np.zeros((H,W),int)
     for k,d in enumerate(delen):
         m=idm==k
         if not m.any(): continue
-        v=vaag(LI,m,2); T=np.zeros((H,W),int)
+        v=vaag(LI,m,6 if fijn else 2); T=np.zeros((H,W),int)
         for g in d.dr: T+=v<g
-        T=netjes(T,m); 
+        T=netjes(T,m,4 if fijn else 2)
         if d.glans: T=np.where(v>d.glans,0,np.maximum(T,1)); 
         T=np.clip(T+d.vlak,0,len(d.R)-1)
+        r['T']=T
         if d.tex: o=d.tex(r,m); T=np.where(m,np.clip(T+o,0,len(d.R)-1),T)
+        
+        if fijn and not d.stil:                                     # lichtkantje langs de rand die naar het licht wijst, donkere kant eronder
+            k_=np.pad(m,1); lb=m&~(k_[:-2,1:-1]&k_[1:-1,:-2]); lb=m&(np.roll(lb,1,0)|np.roll(lb,1,1))&~lb&(LI>.45); T=np.where(lb,np.maximum(T-1,0),T)
         tint[m]=T[m]; img[m]=np.array([c+(255,) for c in d.R],np.uint8)[T[m]]
-    r['tint']=tint; r['img']=img; lijnen(r,contour); return r
+    r['tint']=tint; r['img']=img; lijnen(r,contour,fijn); return r
 def vaag(v,m,n):
     """licht binnen een deel gladstrijken, zodat de tintranden schoon lopen"""
     a=np.where(m,v,0); w=m.astype(float)
@@ -119,28 +124,31 @@ def netjes(T,m,n=2):
     for _ in range(n):
         A=np.pad(np.where(m,T,-9),1,constant_values=-9); b=[A[:-2,1:-1],A[2:,1:-1],A[1:-1,:-2],A[1:-1,2:]]; g=sum((q==T).astype(int) for q in b); z=np.sort(np.stack(b),0)[2]; T=np.where(m&(g<=1)&(z>=0),z,T)
     return T
-def lijnen(r,contour):
+def lijnen(r,contour,fijn=False):
     idm,t,img=r['id'],r['t'],r['img']; H,W=idm.shape; I=np.pad(idm,1,constant_values=-1); T=np.pad(np.where(idm<0,1e4,t),1,constant_values=1e4); buiten=np.zeros((H,W),bool); binnen=np.zeros((H,W),bool)
     for j,i in ((-1,0),(1,0),(0,-1),(0,1)):
-        n=I[1+j:H+1+j,1+i:W+1+i]; q=T[1+j:H+1+j,1+i:W+1+i]; buiten|=(idm>=0)&(n<0); binnen|=(idm>=0)&(n>=0)&((n!=idm)&(t-q>1.2)|(t-q>9))
+        n=I[1+j:H+1+j,1+i:W+1+i]; q=T[1+j:H+1+j,1+i:W+1+i]; buiten|=(idm>=0)&(n<0); binnen|=(idm>=0)&(n>=0)&((n!=idm)&(t-q>(.35 if fijn is True else 1.2))|(t-q>9))
     for k,d in enumerate(r['delen']):
         m=(idm==k); c=d.lijn or d.R[-1]
         if not d.stil: img[m&binnen]=c+(255,)
-        img[m&buiten]=(d.lijn or contour)+(255,)
+        img[m&buiten]=(d.lijn or (d.R[-1] if fijn else contour))+(255,)
     r['rand']=buiten|binnen
 # ---- texturen: functie (r,m) -> verschil in tint
-def cellen(schaal,seed=1,rek=(1,1,1),b=1.,licht=True,p0=None):
+def perplaat(r,m,nr):
+    """elke plaat (nummer per pixel) krijgt een eigen, egale basistint: zo lopen schaduwranden niet dwars door de platen"""
+    T=r['T']; _,i=np.unique(nr[m],return_inverse=True); i=i.ravel(); g=np.bincount(i,T[m])/np.bincount(i); o=np.zeros(m.shape,int); o[m]=np.round(g[i]).astype(int)-T[m]; return o
+def cellen(schaal,seed=1,rek=(1,1,1),b=1.,licht=True,plaat=False):
     """onregelmatige platen (zoutkorst, steen): naad donker, met een lichte kant eronder"""
-    rg=np.random.RandomState(seed); pts=rg.uniform(-150,150,(int((300/schaal)**3*.9),3))*V(*rek) if False else None
     def f(r,m):
-        q=r['P'][m]/V(*rek)/schaal; g=np.floor(q).astype(int); D=[]; 
+        q=r['P'][m]/V(*rek)/schaal; g=np.floor(q).astype(int); D=[]; H_=[]
         for a in (-1,0,1):
             for b_ in (-1,0,1):
                 for c in (-1,0,1):
-                    h=g+[a,b_,c]; s=np.sin(h@V(127.1,311.7,74.7)+seed)*43758.5; j=np.stack([s%1,(s*1.7)%1,(s*2.3)%1],-1); D.append(ln((h+j)-q))
-        D=np.sort(np.stack(D),0); e=(D[1]-D[0])*schaal; o=np.zeros(m.shape,int); v=np.zeros(m.shape); v[m]=e; k=np.full(m.shape,99.); k[m]=e
-        nd=(k<b)&m; o[nd]=1
-        if licht: z=np.zeros_like(nd); z[1:]=nd[:-1]; o[z&m&~nd]=-1
+                    h=g+[a,b_,c]; s=np.sin(h@V(127.1,311.7,74.7)+seed)*43758.5; j=np.stack([s%1,(s*1.7)%1,(s*2.3)%1],-1); D.append(ln((h+j)-q)); H_.append(h)
+        D=np.stack(D); A=np.argsort(D,0); D=np.sort(D,0); e=(D[1]-D[0])*schaal; o=np.zeros(m.shape,int); v=np.zeros(m.shape); v[m]=e; k=np.full(m.shape,99.); k[m]=e
+        if plaat: w=np.stack(H_)[A[0],np.arange(len(q))]; n_=np.zeros(m.shape,int); n_[m]=(w@V(1,97,9409)).astype(int); o=perplaat(r,m,n_)
+        nd=(k<b)&m; o[nd]+=1+plaat
+        if licht: z=np.zeros_like(nd); z[1:]=nd[:-1]; o[z&m&~nd]+=-1
         return o
     return f
 def groeven(as_,maat,dik=1.2,golf=0,licht=True,d=1):

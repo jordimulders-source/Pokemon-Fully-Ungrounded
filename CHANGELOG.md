@@ -9668,7 +9668,61 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2182] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
 - Ronde 1 afgekeurd door Jordi (inconsistent, lo fi, perspectief, vloekende kleuren, boom in een tapijt). De zelfgebouwde meubels zijn vervangen door echte meubels en vloeren uit Emerald en FireRed, omgezet naar één kleurenset per kamer; alleen het weefgetouw, de oven, de haard, de trommels, de kostuums, de kristallen, de boom, de kleden en de ramen zijn zelf getekend, in dezelfde tekenregels (`docs/concept/kaarten/interieur/r2/`). Nog niet in de ROM.
 
-### [v.0.0.2183] - Minder Emerald: visuele ronde 1 (proeven, niet in de ROM)
+### [v.0.0.2183] - Cosmic-moves verdeeld over bestaande Pokémon
+- Op verzoek van Jordi krijgen 30 bestaande soorten en vormen Cosmic-moves in hun learnset (level tussen haakjes). Niets weggehaald.
+
+| Pokémon | Nieuw (level) |
+|---|---|
+| Clefairy | Stardust (6), Comet Punch (20), Moonfall (52) |
+| Clefable | Stardust (1), Comet Punch (1), Moonfall (1) |
+| Staryu | Stardust (6), Pulsar (28) |
+| Starmie | Stardust (6), Pulsar (28), Gamma Burst (64) |
+| Solrock | Orbit (18), Solar Flare (34), Barycenter (42) |
+| Solclipse | Orbit (18), Solar Flare (34) |
+| Baltoy | Orbit (14), Laser Beam (36) |
+| Claydol | Orbit (14), Laser Beam (36), Gravity (46) |
+| Metang | Comet Punch (30), Liftoff (38) |
+| Metagross | Comet Punch (30), Liftoff (38), Barycenter (57) |
+| Deoxys Normal | Laser Beam (28), Wormhole (40), Gamma Burst (79) |
+| Deoxys Attack | Laser Beam (28), Supernova (79) |
+| Deoxys Defense | Laser Beam (28), Space Junk (46) |
+| Deoxys Speed | Laser Beam (28), Shooting Star (40) |
+| Sigilyph | Stardust (12), Wormhole (42) |
+| Elgyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Beheeyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Dottler | Stardust (1) |
+| Orbeetle | Stardust (1), Laser Beam (34), Wormhole (42), Gravity (46) |
+| Minior | Shooting Star (6), Space Junk (33), Re Entry (47) |
+| Ledyba | Shooting Star (17) |
+| Ledian | Shooting Star (17) |
+| Ledinaut | Shooting Star (17) |
+| Sunflora | Solar Flare (36) |
+| Volcarona | Solar Flare (50) |
+| Magneton | Pulsar (43) |
+| Magnezone | Pulsar (43) |
+| Porygon2 | Space Junk (30) |
+| Porygon Z | Space Junk (30), Wormhole (47) |
+| Dusknoir | Wormhole (44) |
+
+- Voorstel voor teams van zes voor Bleb Florp in de battle sim: `docs/concept/sprites/dada_team/SPEC.md` (onderaan). Nog niet in de sim; wacht op Jordi.
+
+### [v.0.0.2184] - Gebouwen en standbeelden naar onze Pokémon, ronde 2
+- Baltoy (klein en groot) en de kleine Claydol opnieuw gebouwd, recht van voren en in dezelfde steen als de kolos; ook de oude versies met mos.
+- Sipmate, Ludicolo en Glyptitan opgepoetst: stoep, ingang van één cel met kozijn, netter volume en licht, contour zoals bij de gyms.
+- Ronde 1 bewaard; vergelijking en montage in de stad in `docs/concept/kaarten/pokegebouwen/`. Niet in de ROM.
+
+### [v.0.0.2185] - Muziek voor de Discogrot, ronde 1
+- Drie clips van 36 s op verzoek van Jordi: Italo-disco, space disco en jaren 80-disco in de stijl van lange 12-inch-hits (`docs/concept/muziek/discogrot/`). Alle drie op 112 bpm, de tel van de lampen in de grot. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2186] - Muziek voor de Discogrot, ronde 2 zonder solist
+- Ronde 1 afgekeurd door Jordi ("weer een instrument de hele melodie laten bepalen"). Drie nieuwe clips waarin geen enkel instrument de melodie draagt: de bas is een riff, de rest antwoordt elkaar (`docs/concept/muziek/discogrot/`). Niet in de ROM; wacht op Jordi.
+- Om herhaling te voorkomen: nieuwe verplichte paragraaf bovenaan `docs/lessen/MUZIEK_KERN.md` en een controle (`tools/grounded/solist_check.py`) die bij de Discogrot-opnames afgekeurde clips tegenhoudt.
+
+### [v.0.0.2187] - Standbeelden van Claydol, ronde 3
+- De losse armen van beide Claydol-beelden zijn nu die van het model (knokige hand, rode banden, dunne steel) in plaats van een staaf met een ronde knop.
+- Mos op de begroeide versies ligt nu op het oppervlak, alleen op wat naar boven wijst. Vergelijking: `docs/concept/kaarten/pokegebouwen/claydol_r3.png`. Niet in de ROM.
+
+### [v.0.0.2188] - Minder Emerald: visuele ronde 1 (proeven, niet in de ROM)
 - Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van pokemon emerald". Negen ideeën, zijn reacties en de beelden in `docs/concept/interface/visueel_r1/README.md`.
 - Gevechten zonder schijven in de emulator getest (hoogvlakte, zoutvlakte, jungle; dag, avond, nacht; dubbelgevecht; Surf, Rain Dance, Earthquake). Eén botsing gevonden: animaties kleurden een van de drie achtergrondpaletten niet mee; oplossing getest en opgeschreven, nog niet doorgevoerd.
 - Schetsen: plaatsnaam groot, wolkenschaduw, lichtbundels, hitte, voetstappen en vogels, drie overgangen, evolutie op de plek zelf, surfen op bestaande overworlds, drie dialoogvakken.

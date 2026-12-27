@@ -18,6 +18,7 @@ De puzzels zelf blijven zoals ze zijn; alleen de inrichting verandert. Hoe het w
 ## Netjes: lucht ertussen
 - **Nooit een rij van verschillende dingen schouder aan schouder.** Tussen twee losse dingen minstens een vrije cel, behalve als ze samen een hoekje vormen (tafel met stoel) of een herhaling zijn (drie gelijke kratten, een heg).
 - Reken op **hooguit drie tot vijf stuks versiering per scherm** (15×10 cellen), wanden meegeteld. Bij twijfel weglaten. Minstens de helft van de vloer die geen puzzel is, blijft leeg.
+- **Jordi (27 dec): "zorg dat assets elkaar niet onnodig overlappen".** Voorwerpen, tekens en wandversiering vallen niet over elkaar heen en steken niet over een rand, zuil of podium. Reken op de getekende pixels, niet op de cellen: hoge dingen reiken 2 à 3 cellen naar boven. Overlap mag alleen als het moet (iets staat óp een tafel, de speler loopt achter iets langs).
 - Symmetrisch bij de ingang en rond het podium; in de rest niet gespiegeld.
 - Eén wandversiering per wandstuk, met gelijke tussenruimte. Geen drie soorten slingers, lampen en borden naast elkaar.
 - Moet een cel dicht zijn voor de puzzel, los het dan op met één groot ding, een muurtje, een heg of een verhoging in plaats van met vijf losse spullen.

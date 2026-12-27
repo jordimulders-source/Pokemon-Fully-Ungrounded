@@ -93,11 +93,10 @@ def teken():
     m=np.kron(vl,np.ones((P,P),bool)); K.tex(0,m,VT,VLOER8+[HERA[1]])
     def bies(x0,y0,x1,y1):
         """ingelegde blauwe lijn langs de rand van een vloer, met een hoekje erin"""
-        A,B,C_,D_=x0*P+9,y0*P+10,x1*P+6,y1*P+4
+        A,B,C_,D_=x0*P+6,y0*P+10,x1*P+9,y1*P+5
         for a_,b_,c_,d_,k in ((A,B,C_,B+1,NACHT[1]),(A,D_-1,C_,D_,NACHT[1]),(A,B,A+1,D_,NACHT[1]),(C_-1,B,C_,D_,NACHT[1])): g.r(a_,b_,c_,d_,k)
         for X,Y in ((A,B),(C_,B),(A,D_),(C_,D_)): g.r(X-2,Y-2,X+2,Y+2,NACHT[1]); g.r(X-1,Y-1,X+1,Y+1,GOUD[1]); g.p(X-1,Y-1,GOUD[0])
     for q in ZALEN: bies(CX-PL_B,q['py'],CX+PL_B,q['py']+4)
-    bies(CX-7,LD['y0'],CX+7,LD['y1'])
     a=g.a; K.dicht[0]=~vl
     def rand(x0,y0,x1,y1,onder=True):
         """vloer als zwevend dek: gouden rand, aan de voorkant een blauwe zijkant met lampjes en rots eronder"""
@@ -153,21 +152,27 @@ def aankleden(K,D):
     for z,q in enumerate(ZALEN):
         y=q['py']+3; D['aankomst'].append((CX,q['py']+2)); xk=CX-2 if z else CX-4; xm=CX+3
         meubel(pm.kijker3(),xk,y,2,4,True); D['kijker'].append((xk,y)); meubel(pm.orrery3(),xm,y,2,0,True); D['model'].append((xm,y))
-        if z: meubel(pm.ring3(),CX-5,y,2,7,True); D['poort'].append((CX-5,y))
+        if z: meubel(pm.ring3(),CX-5,y,2,9,True); D['poort'].append((CX-5,y))
     # leader
-    y0=LD['y0']; R_=reus(); g.at(R_,CX*P+8-R_.w//2,y0*P-R_.h+4); X,Y=(CX-2)*P,(y0+1)*P
+    y0=LD['y0']; R_=reus(); g.at(R_,CX*P+8-R_.w//2,y0*P-R_.h-2); X,Y=(CX-2)*P,(y0+1)*P
     for q in range(4,int((LD['y1']-y0-2)*P)): pass
     Yl=(y0+3)*P; g.r(CX*P-4,Yl,CX*P+19,(LD['y1']+1)*P-3,ROOD[4]); g.r(CX*P-3,Yl,CX*P+18,(LD['y1']+1)*P-3,NACHT[1]); g.r(CX*P-1,Yl,CX*P+16,(LD['y1']+1)*P-3,NACHT[2])
     for q in range(Yl,(LD['y1']+1)*P-10,16):
         for d in range(4): g.r(CX*P+7-d,q+d,CX*P+8+d,q+d,GOUD[1]); g.r(CX*P+4+d,q+d+4,CX*P+11-d,q+d+4,GOUD[2])
     g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
-    for x in (CX-3,CX+3): zet(zuil8(),x,y0+1,1,0,0)
-    meubel(pm.orrery3(),CX-5,y0+3,2,0,True); meubel(pm.ring3(),CX+4,y0+3,2,0,True); D['poort'].append((CX+4,y0+3))      # links en rechts van het podium
-    for x in (CX-7,CX+7): meubel(pm.plant3(),x,LD['y1'],1,-3 if x>CX else 3)
+    for x in (CX-4,CX+4): zet(zuil8(),x,y0+1,1,0,-3)
+    meubel(pm.orrery3(),CX-5,y0+4,2,0,True); meubel(pm.ring3(),CX+4,y0+4,2,2,True); D['poort'].append((CX+4,y0+4))      # links en rechts van het podium
+    for x in (CX-7,CX+7): meubel(pm.plant3(),x,LD['y1'],1,-8 if x>CX else 8)
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
-    y=HAL['y0']; meubel(pm.ring3(),CX+3,y,2,0,True); D['poort_hal']=(CX+3,y); meubel(pm.kast3(2),CX-5,y,2,0); meubel(pm.tafel3(),CX-5,HAL['y1'],2,1); meubel(pm.stoel(HOUT,NACHT),CX-3,HAL['y1'],1,1); meubel(pm.plant3(),CX+5,HAL['y1'],1,-3)
+    y=HAL['y0']; meubel(pm.ring3(),CX+3,y,2,0,True); D['poort_hal']=(CX+3,y); meubel(pm.kast3(2),CX-5,y,2,0); meubel(pm.tafel3(),CX-5,HAL['y1'],2,1); meubel(pm.stoel(HOUT,NACHT),CX-3,HAL['y1'],1,1); meubel(pm.plant3(),CX+5,HAL['y1'],1,-6)
     for x in (CX-1,CX+1): zet(zuil8(),x,y,1,0,0)
+def overlap(K):
+    """geen twee voorwerpen over elkaar (Jordi, 27 dec), op de getekende pixels; de schaduw telt niet mee"""
+    vol=np.zeros((H*P,W*P),int); fout=[]
+    for i,(v,x,y,o) in enumerate(K.ob[0],1):
+        m=o.a[...,3]>0; q=vol[y:y+o.h,x:x+o.w]; [fout.append((i,int(j),int(((q==j)&m).sum()),x//P,y//P)) for j in np.unique(q[m]) if j]; q[m]=i
+    assert not fout,('voorwerpen over elkaar',fout)
 def eenpalet(K):
     """kleuren die bijna gelijk zijn echt gelijk maken: dan past alles in 13 paletten zonder dat er iets verkleurt"""
     M={HERA[0]:NACHT[0],HERA[2]:NACHT[1],HERA[3]:NACHT[2],HERA[4]:NACHT[4],GLOED[0]:GOUD[0],GLOED[1]:GOUD[1],GOUD[4]:NACHT[4],GOUD[3]:HOUT[2],HOUT[4]:NACHT[4],HOUT[3]:HOUT[2],ROOD[4]:NACHT[4],STEEN[4]:NACHT[4],PUIN[4]:NACHT[4],KALK[0]:VLOER8[0],KALK[1]:VLOER8[0],KALK[2]:VLOER8[1],KALK[3]:VLOER8[3],KALK[4]:NACHT[4],STEEN[0]:VLOER8[1],STEEN[1]:VLOER8[2],RUIMTE[0]:VLOER8[0],WIT:VLOER8[0],PAARS[4]:NACHT[4],PAARS[0]:PAARS[0],BLAD[4]:NACHT[4],VLOER8[4]:NACHT[2],RUIMTE[3]:NACHT[3],RUIMTE[2]:NACHT[3]}
@@ -298,5 +303,5 @@ MENSEN=[('gym_guy',CX-2,HAL['y0']+2,"Welcome to the Gym at the end of the jungle
         ('hex_maniac',CX+2,ZALEN[2]['py']+1,"Three of the four ways in are full of rocks. So where is the open side, and who is going there?|Sometimes the way in goes back out for a bit.|I've been standing here since spring. It is still spring, as long as I don't move.")]
 BEWONER=dict(z=2,i=6,gfx='expert_m',tekst="Get your own planet!|...Sorry. It's one room, it's rent-free, and the view changes every step you take. I'm not sharing it.")
 if __name__=='__main__':
-    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); controle(D); echt(K,D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
+    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); overlap(K); controle(D); echt(K,D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
     json.dump(dict(K.uit,**D),open(U+'zaal.json','w')); Image.fromarray(met_planeten(K)).resize((W*P*2,H*P*2),0).save(sys.argv[1] if len(sys.argv)>1 else UIT+'zaal.png')

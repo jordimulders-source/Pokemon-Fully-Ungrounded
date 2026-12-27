@@ -12,6 +12,7 @@ UIT=REPO+'docs/concept/kaarten/gyms/zalen/lont/'
 ZALEN=[dict(rij=2,s=['o','o','o','o','o','o','o','o',('b',0)],t=[6],k=[3,2],keer=2),
        dict(rij=3,s=['o','o','o','o','o','o',('b',0),'w','o','o','o','o',('b',1),'o',('v',2),'w'],t=[3,4,5],k=[0,9],keer=3),
        dict(rij=3,s=['o','o','o','o','o',('b',1),('b',0),'o',('v',4),'o','o','o',('b',3),('v',2),'o','o'],t=[4,3,7,11,15],k=[2,0,10],keer=4)]
+OVENVLAM,LEIDERVLAM=-1,5                                       # dy van de vlam in de ovenmond (MaakVlam in src/gym_lont.c)
 OX=2; W,H=19,50; CX=(0,5,9,14); OY=[38,26,14]; LY=3; FY=46; DEURX=OX+7        # bovenste gangrij per zaal, zaal van de leader, voorhal
 VLOER_=hx('fff0c8','f8dcac','e8c08c','b88860','70483c'); TOP=hx('c87850','b06444','98523c','703c34','3c2028'); MUUR=hx('f8c890','e8a068','c87c4c','985438','502c2c'); KOOL=hx('fff0a0','ffb838','f06820','a83028','481820')
 KRUIT=hx('807078','585060','383040','201828','201828'); AS=hx('e0c4a0','c8a888','a08070','786060','806058'); SCHROEI=hx('d0a070','b88058','986048','784838','583028'); ROET=hx('ffb050','a85038','784030','583028','402428')
@@ -109,24 +110,37 @@ def bord(c,p,x,y):
     """herkenningsplaatje van 11x11 met een licht randje; op de touwpaal en op het merksteentje precies hetzelfde"""
     merk(c,x+2,y+2,p)
 def touwpaal(p,om):
-    """dikke paal met touw erom en het teken erop; om: doorgebrand, verkoold, het touw ligt in losse eindjes"""
-    v=bn.V(12,8,17); x_=lambda q:I(q.x+q.z*.5)
-    f=(lambda q:(np.where(q.nz>.6,np.where(np.hypot(q.x-7,(q.y-22)*1.6)<2.2,1,0),np.where(I(q.x)%4==0,.8,0)),[ROET if om else HOUT],np.zeros(len(q.x),int)))
-    v.cil(6,4,5.8,3.8,0,3,ROET if om else HOUT); v.cil(6,4,5,3.3,3,17,ROET if om else HOUT,f)
-    if not om: v.cil(6,4,5.9,3.9,2,7,TOUW,lambda q:np.where(I(q.z)%3==1,1.5,np.where(x_(q)%4==0,.8,0)))
-    c=v.af(); 
+    """houten paal: bovenaan het bordje, eronder een dikke bos touw in lagen met een los eind; om: het touw is weg, de paal zwartgeblakerd met een smeulend eindje"""
+    c=C(16,30); R=ROET if om else HOUT; c.r(4,1,11,29,R[4]); c.r(5,0,10,0,R[4]); c.r(5,1,10,28,R[1]); c.r(5,1,6,28,R[0]); c.r(9,3,10,28,R[2]); c.r(5,1,10,2,R[0]); c.r(7,1,8,1,R[2])
     if om:
-        for x0,y0 in ((0,c.h-7),(8,c.h-6)): c.r(x0,y0,x0+5,y0+4,TOUW[4]); c.r(x0+1,y0+1,x0+4,y0+3,TOUW[2]); c.r(x0+1,y0+1,x0+3,y0+1,TOUW[1]); c.r(x0+2,y0,x0+3,y0,KOOL[1])
-    bord(c,p,1,7); return c
+        c.r(5,14,10,15,R[4]); c.r(6,18,8,18,R[3]); c.r(6,22,9,22,R[3])
+        for x,y,w in ((1,26,5),(10,24,5),(9,27,6)): c.r(x,y-1,x+w-1,y+2,TOUW[4]); c.r(x+1,y,x+w-2,y,TOUW[1]); c.r(x+1,y+1,x+w-2,y+1,TOUW[2])
+        c.p(3,26,KOOL[1]); c.p(12,24,KOOL[1])
+    else:
+        for i,(y,a,b) in enumerate(((18,2,13),(21,1,14),(24,1,14))):
+            c.r(a+1,y-1,b-1,y+3,TOUW[4]); c.r(a,y,b,y+2,TOUW[4])
+            for x in range(a+1,b):
+                for j in range(3): t=(x+j*2+i)%5; c.p(x,y+j,TOUW[3] if t==0 or j==2 and t==1 else TOUW[0] if j==0 and x<9 else TOUW[1] if j<2 and x<11 else TOUW[2])
+        c.r(9,26,13,29,TOUW[4]); c.r(10,26,11,28,TOUW[1]); c.r(11,28,12,28,TOUW[2]); c.p(10,27,TOUW[3])
+    bord(c,p,2,3); return c
 def merksteen(p):
     """stenen blokje op de rand van het muurtje, met hetzelfde teken als op de paal"""
     v=bn.V(12,4,13); v.doos(0,12,0,4,0,13,STEEN); c=v.af(); bord(c,p,1,c.h-14); return c
-def brugplank(w,h,p):
-    """opgehesen brug: het dek staat rechtop aan de overkant van de kuil; bovenop zie je de dikte van de planken"""
-    c=C(w,h); c.r(0,0,w-1,h-1,HOUT[4]); c.r(1,1,w-2,3,HOUT[0]); c.r(1,3,w-2,3,HOUT[2])
-    for x in range(1,w-1,5): b=min(x+3,w-2); c.r(x,5,b,h-2,HOUT[1]); c.r(x,5,x,h-2,HOUT[0]); c.r(b,5,b,h-2,HOUT[2]); c.r(b,1,b,3,HOUT[2]); c.p(x+1,7,HOUT[3]); c.p(x+1,h-5,HOUT[3])
-    for x0 in ((2,w-5) if w>16 else ()): c.r(x0-1,0,x0+3,h-1,TOUW[4]); [c.p(x0+i,y,TOUW[3] if (i+y)%4==0 else TOUW[0] if i==0 else TOUW[1] if i==1 else TOUW[2]) for y in range(h) for i in range(3)]
-    bord(c,p,w//2-6,h-12); return c
+def brugplank(w,h,p,neer=False):
+    """ophaalbrug: twee palen met het dek ertussen, opgehesen aan touwen; bij de brede hangt er een balk tussen de palen. neer: alleen palen, balk en strakke touwen"""
+    c=C(w,h); H_=HOUT; breed=w>16; d=4 if breed else 2; t=9 if breed else 4
+    if not neer:
+        c.r(d,t,w-d-1,h-1,H_[4]); c.r(d+1,t+1,w-d-2,t+2,H_[0])
+        for i,x in enumerate(range(d+1,w-d-1,3)): b=min(x+1,w-d-2); c.r(x,t+3,b,h-2,H_[1]); c.r(x,t+3,x,h-2,H_[0]); c.p(x+1,t+3,H_[3])
+        bord(c,p,w//2-6,h-13)
+    for x in ((d+2,w-d-4) if breed else ()):
+        for y in range(4,h-1 if neer else t+3): c.p(x,y,TOUW[0] if y%3 else TOUW[3]); c.p(x+1,y,TOUW[2] if y%3 else TOUW[4])
+    for x in (0,w-d):
+        c.r(x,1,x+d-1,h-1,H_[4])
+        if breed: c.r(x+1,2,x+2,h-2,H_[1]); c.r(x+1,2,x+1,h-2,H_[0])
+        else: c.r(x,2,x,h-2,H_[1] if x else H_[0]); c.r(x+1,2,x+1,h-2,H_[2]); c.r(x,3,x+1,4,GOUD[1]); c.r(x,5,x+1,5,GOUD[3])
+    if breed: c.r(0,0,w-1,4,H_[4]); c.r(1,1,w-2,1,H_[0]); c.r(1,2,w-2,3,H_[1]); [c.p(x,2,GOUD[1]) for x in (d+2,d+3,w-d-4,w-d-3)]
+    return c
 def dek(w,h,staand,p):
     """neergelaten brug: planken dwars op de looprichting, balken langs de zijkant, een dikke voorrand"""
     c=C(w,h); c.r(0,0,w-1,h-1,HOUT[4])
@@ -162,12 +176,15 @@ def oven_(R,h,nek=.42,mond=0,raam=True,zw=None):
     T.zet(min_(draai(X,Y,r,0,h),gat),stof,ADO); T.zet(draai(X,Y,lambda z:R*nek-1.5+0*z,h-11,h-4),lambda q:(np.where(np.hypot(q.x-X,(q.y-Y-1)*1.8)<R*nek*.55,.2,1.2),[GLOED],np.zeros(len(q.x),int)),GLOED,schaduw=False)
     c=T.teken(); c.outline(ADO[4]); yy=np.flatnonzero(c.a[...,3].any(1)); u=C(w,yy[-1]-yy[0]+1); u.a[:]=c.a[yy[0]:yy[-1]+1]; return u
 def stookoven():
-    """lemen oven die achteraan op de plaat staat, met een stookmond van één cel breed naar voren; links en rechts daarvan is plek voor het vat en de emmer"""
-    k=bekken(oven_(20,15,.5,raam=False),16); c=C(46,k.h+21); c.at(k,23-k.w//2,0); X,Y=16,c.h-28; R=ADO
-    c.r(X,Y,X+13,c.h-1,R[4]); c.r(X+1,Y+1,X+12,Y+6,R[0]); c.r(X+1,Y+6,X+12,Y+6,R[2]); c.r(X+1,Y+7,X+12,c.h-2,R[1])
-    for y in range(Y+9,c.h-2,5): c.r(X+1,y,X+12,y,R[2])
-    for j in range(16):
-        b=5 if j<12 else 4 if j<14 else 2; y=c.h-2-j; c.r(max(X+1,X+7-b-1),y,min(X+12,X+6+b+1),y,R[3]); c.r(X+7-b,y,X+6+b,y,GLOED[1] if j<2 else GLOED[2] if j<4 else GLOED[3] if j<6 else R[4])
+    """lemen oven die achteraan op de plaat staat; de stookgang is een gewelfje dat rond op de oven aansluit, met een boog vooraan en het vuur erbinnen"""
+    k=bekken(oven_(20,17,.5,raam=False),16); n=20; c=C(k.w,k.h+n); c.at(k,0,0); X,Y=k.w//2-8,c.h-1; R=TEJA; diep=17
+    boog=lambda x,h,b:h if abs(x-7.5)<b*.35 else h-1 if abs(x-7.5)<b*.62 else h-2 if abs(x-7.5)<b*.82 else h-4 if abs(x-7.5)<b else -1      # hoogte van de boog per kolom
+    for x in range(16):
+        t=boog(x,14,8); toon=(3,1,0,0,0,1,1,1,1,1,2,2,2,2,3,3)[x]
+        for q in range(diep):                                     # rug van het gewelf: de boog, steeds een pixel hoger
+            c.p(X+x,Y-t-q,R[4] if q==diep-1 or x in(0,15) else R[min(3,toon+1)] if q%6==5 else R[toon])
+        for y in range(t+1):                                      # voorkant: ring van stenen, daarbinnen het donkere gat met gloed op de bodem
+            i=boog(x-0,11,5); g=1<=y<=i; c.p(X+x,Y-y,R[4] if x in(0,15) or y==0 else (GLOED[2] if y==1 else GLOED[3] if y==2 else ADO[4]) if g else R[4] if (y==i+1 and i>0) or (i<0 and abs(x-7.5)<6 and y<9) else R[2] if (y%4==0 and i<0) or (i>0 and x in(5,10)) else R[0])
     return c
 def kruitvat():
     """rood vaatje zonder deksel, vol zwart kruit, met een vlam op de buik"""
@@ -206,16 +223,27 @@ def latei():
     c=C(30,8); c.r(0,0,29,7,STEEN[4]); c.r(1,1,28,3,STEEN[0]); c.r(1,4,28,7,STEEN[1]); c.r(1,6,28,6,STEEN[2]); [c.r(x,4,x,6,STEEN[3]) for x in (9,20)]; return c
 def zuil():
     c=C(16,34); c.r(2,14,13,32,STEEN[4]); c.r(3,15,12,31,STEEN[1]); c.r(3,15,4,31,STEEN[0]); c.r(10,15,12,31,STEEN[2]); c.r(1,12,14,17,STEEN[4]); c.r(2,13,13,16,STEEN[0]); c.r(1,29,14,33,STEEN[4]); c.r(2,30,13,32,STEEN[1]); c.r(3,22,12,24,GLOED[2]); c.r(3,22,12,22,GLOED[1]); kogel(c,8,12,6); return c
-def lift():
-    """goederenlift voor aardewerk, in de wand: van de zaal van de leader naar de voordeur"""
-    c=C(22,32); H_=HOUT; J=NACHTIJZER; c.r(0,0,21,31,H_[4]); c.r(1,1,20,4,H_[0]); c.r(1,4,20,4,H_[2])
-    for x in (1,18): c.r(x,5,x+2,30,H_[1]); c.r(x,5,x,30,H_[0]); c.r(x+2,5,x+2,30,H_[2])
-    c.r(4,6,17,28,TOP[4]); c.r(4,6,17,8,J[4]); c.r(7,6,7,17,J[1]); c.r(14,6,14,17,J[1]); c.r(4,24,17,30,H_[4]); c.r(4,25,17,27,H_[0]); c.r(4,28,17,29,H_[2])
-    for x,R in ((5,TURK),(11,ROOD)): c.r(x+1,18,x+4,25,R[4]); c.r(x,20,x+5,24,R[4]); c.r(x+1,20,x+4,24,R[1]); c.r(x+1,20,x+1,23,R[0]); c.r(x+4,21,x+4,24,R[2]); c.r(x+2,18,x+3,19,R[2])
+def lift(boven):
+    """goederenlift voor aardewerk, in de wand: ijzeren schacht met wiel en kabels, een kooi met een pot erin en een bordje met de richting. Boven staat de kooi klaar, beneden zie je hem nog net hangen"""
+    c=C(24,32); J=NACHTIJZER; S_=STEEN; c.r(0,0,23,31,J[4]); c.r(1,1,22,30,S_[1]); c.r(1,1,1,30,S_[0]); c.r(22,1,22,30,S_[2]); c.r(1,1,22,1,S_[0]); c.r(4,10,19,30,J[4]); c.r(5,11,18,29,TOP[4])
+    for x in (5,18): c.r(x,11,x,29,J[3])
+    c.r(5,0,18,10,ROOD[4]); c.r(6,1,17,9,ROOD[2])
+    for j in range(6): b=j+1 if j<3 else 1; y=8-j if boven else 2+j; c.r(12-b,y,11+b,y,WIT)      # pijl
+    ka=lambda x,y0,y1:(c.r(x,y0,x,y1,J[0]),c.r(x+1,y0,x+1,y1,J[2]))
+    ka(11,11,14 if boven else 12)
+    if boven:                                                    # kooi: dak, spijlen, vloer, pot erin
+        c.r(6,14,17,15,GOUD[1]); c.r(6,14,17,14,GOUD[0]); c.r(6,16,6,26,GOUD[2]); c.r(17,16,17,26,GOUD[2]); c.r(6,27,17,29,GOUD[4]); c.r(6,27,17,28,GOUD[1]); c.r(6,28,17,28,GOUD[2])
+        c.r(9,19,14,26,TEJA[4]); c.r(10,18,13,18,TEJA[4]); c.r(10,19,13,19,TEJA[0]); c.r(9,21,14,25,TEJA[1]); c.r(9,21,10,24,TEJA[0]); c.r(13,21,14,25,TEJA[2]); c.r(10,23,13,23,WIT); c.r(10,26,13,26,TEJA[2])
+    else:                                                        # onderkant van de kooi hoog in de schacht, twee losse kabels eronder
+        c.r(6,11,6,14,GOUD[2]); c.r(17,11,17,14,GOUD[2]); c.r(10,11,13,14,TEJA[1]); c.r(10,11,10,14,TEJA[0]); c.r(6,15,17,17,GOUD[4]); c.r(6,15,17,16,GOUD[1]); c.r(6,16,17,16,GOUD[2]); ka(8,18,29); ka(14,18,29); c.r(5,28,18,29,J[2]); c.r(5,28,18,28,J[1])
     return c
-def stenen(n=22,h=6):
-    """nette stapel gebakken stenen"""
-    v=bn.V(n,11,h); v.doos(0,n,0,11,0,h,TEJA,lambda q:np.where(q.nz>.6,np.where((I(q.y)%5==0)|(I(q.x-1+(I(q.y)//5%2)*5)%10==0),1.4,-.2),np.where((I(q.z)%4==0)|(I(q.x-1+(I(q.z)//4%2)*5)%10==0),1.5,0))); return v.af()
+def stenen():
+    """getrapte stapel losse bakstenen: drie onderaan, twee erop, één bovenop"""
+    c=C(28,20)
+    for r,(x0,n) in enumerate(((0,3),(4,2),(9,1))):
+        for i in range(n):
+            x,y=x0+i*9,13-r*5; R=(TEJA,KLEI)[(i+r)%2]; c.r(x,y-1,x+9,y+6,ADO[4]); c.r(x+1,y,x+8,y+1,R[0]); c.r(x+1,y+2,x+8,y+5,R[1]); c.r(x+1,y+5,x+8,y+5,R[2]); c.r(x+8,y+2,x+8,y+5,R[2]); c.r(x+3,y+3,x+5,y+3,R[2])
+    return c
 # ---- kruit: 3 soorten x 16 verbindingen (bit 0 noord, 1 zuid, 2 west, 3 oost), vier kwarten van 8x8
 def kruit(soort,m):
     c=C(16,16); R=(KRUIT,AS,SCHROEI)[soort]; ruis=np.random.RandomState(7).rand(16,16); br=(2.6,2.4,3.1)[soort]
@@ -242,15 +270,17 @@ def verf_(K,k,m,k_=None):
 LOS=[]                                                          # wat aan de wand hangt: (stand, x, y, voorwerp)
 def hang(k,c,o,x,y): c.at(o,x,y); LOS.append((k,x,y,o))
 DONKERV=hx('d4a070')[0]
-def neer(K,k,o,x,y,dx=0,dy=0,d=11,sch=True):
+def neer(K,k,o,x,y,dx=0,dy=0,d=11,sch=True,rond=False):
     """voorwerp met zijn schaduw op de vloer, rechts en onder de voet"""
     K.ding(k,o,x,y,dx,dy)
-    if sch: X,Y=x*P+8-o.w//2+dx,y*P+P+dy; q=np.flatnonzero((o.a[-9:,:,3]>0).any(0)); m=np.zeros((H*P,W*P),bool); m[Y-d+2:Y+2,X+q[0]+2:X+q[-1]+4]=True; verf_(K,k,m)
+    X,Y=x*P+8-o.w//2+dx,y*P+P+dy; q=np.flatnonzero((o.a[-5:,:,3]>0).any(0)); m=np.zeros((H*P,W*P),bool)
+    if sch and rond: a,b=q[0]+X,q[-1]+X; yy,xx=np.mgrid[0:H*P,0:W*P]; m=np.hypot((xx-(a+b)/2-2.5)/((b-a)/2+3),(yy-Y+3)/5.2)<1; verf_(K,k,m)      # ronde voet: ovale schaduw naar rechtsonder
+    elif sch: q=np.flatnonzero((o.a[-9:,:,3]>0).any(0)); m[Y-d+2:Y+2,X+q[0]+2:X+q[-1]+4]=True; verf_(K,k,m)
 def paal_(q,o):
     """verschuiving in px: op het muurtje, vrij van de voorrand; twee buren schuiven uit elkaar"""
     (x,y),(a,b)=q['cel'],q['naast']
     if y==b: return (1 if a<x else -1)*(-1),0        # opzij van de gang
-    return {(OX+2):3,(OX+12):-2}.get(x,0),-VH-4
+    return {(OX+2):3,(OX+12):-3}.get(x,0),-VH-4
 def teken():
     K=Zaal(W,H,2,'lont'); vl=np.zeros((H,W),bool); D=dict(zalen=[]); niche=[]; nis_=[]; mat=(DEURX,FY+2)
     vl[LY:LY+8,OX:OX+15]=True; vl[FY:FY+2,OX+3:OX+12]=True; vl[FY+2,DEURX]=True
@@ -311,6 +341,12 @@ def teken():
                 if berm[ys[1],x1] and not any((x1+1,y) in dicht_ for y in ys): X=x1*P+P; bm[Y0:Y1,X:X+2]=bm[Y0:Y1,X-4:X-2]; bm[Y0:Y0+2,X:X+2]=False; bm[Y1-2:Y1,X:X+2]=False
         for d in q['doelen']:
             if d['s']=='bh': (x_,y_)=d['cel'][0]; bm[y_*P-19:y_*P,x_*P+2:x_*P+30]=False
+        for d in q['doelen']:                                    # naast een staande kuil wijkt het muurtje 2 px, dan is er vloer omheen
+            if d['s']!='bv': continue
+            x_,Y0,Y1=d['cel'][0][0],d['cel'][0][1]*P,d['cel'][-1][1]*P+P
+            for X in (x_*P-2,x_*P+P):
+                buur=X-1 if X<x_*P else X+2; ys=np.flatnonzero(bm[Y0:Y1,buur])+Y0
+                if len(ys): bm[Y0:Y1,X:X+2]=False; g=np.split(ys,np.flatnonzero(np.diff(ys)>1)+1); [bm.__setitem__((slice(a,a+1),buur),False) or bm.__setitem__((slice(b,b+1),buur),False) for a,b in ((z[0],z[-1]) for z in g)]
     bm[(wy+1)*P:(wy+4)*P,(wx+1)*P-4:(wx+1)*P+4]=True
     for x,y in ALK: bm[y*P-2:y*P+P,x*P-2:x*P+P+2]=False; bm[y*P-2:y*P+P,x*P-6:x*P-2]&=berm[y,x-1]; bm[y*P-2:y*P+P,x*P+P+2:x*P+P+6]&=berm[y,x+1]
     vb=~bm; af=np.full(m.shape,99); onder=np.full(m.shape,99)
@@ -328,7 +364,7 @@ def teken():
         for x,y in nis_: Y,X=y*P,x*P; sch[Y:Y+P,X-2:X+P+2]=True
         verf_(K,k,sch&m&~bm)
         K.tex(k,blad,BT,BERM); a[voor,:3]=np.array(BERM,np.uint8)[BV[VH-onder[voor],K.xx[voor]%32]]
-        for q,kl in ((1,BERM[0]),(2,BERM[0]),(3,BERM[1]),(4,BERM[2])): a[blad&(af==q),:3]=kl
+        for q,kl in ((1,BERM[0]),(2,BERM[0])): a[blad&(af==q),:3]=kl
         rand=bm&~(np.roll(bm,1,0)&np.roll(bm,-1,0)&np.roll(bm,1,1)&np.roll(bm,-1,1)); a[rand,:3]=BERM[4]
         bin_=m|wand; d=np.full(m.shape,99); n=6; b_=np.pad(bin_,n)      # dikke rand om de kamer, zoals in binnen.py
         for j in range(-n,n+1):
@@ -345,7 +381,7 @@ def teken():
         for k in range(2):
             c=K.g[k]; X,Y=(OX+6)*P,(y1-3)*P; plaatvloer(c,X,Y,48,48); m_=np.zeros(m.shape,bool); m_[Y+47:Y+50,X+3:X+49]=True; m_[Y+7:Y+49,X+47:X+50]=True; verf_(K,k,m_)
             K.ding(k,ov,OX+7,y1-1,0,-7); K.ding(k,vt,*info['vat'],0,-8); K.ding(k,em,*info['emmer'],0,-8)
-            for q in info['korven']: neer(K,k,kf,*q['cel'],0,-9)
+            for q in info['korven']: neer(K,k,kf,*q['cel'],0,-9,rond=True)
             for q in info['touwen']: neer(K,k,touwpaal(q['n'],k),*q['cel'],*paal_(q,o),sch=False); K.eigenaar[q['cel'][1]-1:q['cel'][1]+1,q['cel'][0]]=q['g']
             x,y=info['deur']; X=x*P; Y=(y+1)*P
             for x0 in (X-5,X+16): c.r(x0,Y-24,x0+4,Y-1,STEEN[4]); c.r(x0+1,Y-24,x0+3,Y-2,STEEN[1]); c.r(x0+1,Y-24,x0+1,Y-2,STEEN[0]); c.r(x0,Y-6,x0+4,Y-1,STEEN[4]); c.r(x0+1,Y-5,x0+3,Y-2,STEEN[2])
@@ -361,14 +397,14 @@ def teken():
                     K.eigenaar[Y//P-1,X//P]=d['g']; c.at(hek(0),X,Y)
                     if k: K.ding(k,hek(1),X//P,Y//P,0,-4); K.dicht[1][Y//P,X//P]=True
                     continue
-                st=d['s']=='bv'; kuil(c,X,Y+16*st,16 if st else 32,32 if st else 16)
+                st=d['s']=='bv'; kuil(c,X+2,Y+20,12,25) if st else kuil(c,X+1,Y+2,30,12)
                 if st:
-                    if k: c.at(dek(16,38,True,d['n']),X,Y+13)
-                    else: K.ding(k,brugplank(14,20,d['n']),X//P,Y//P,0,1); K.dicht[0][Y//P:Y//P+3,X//P]=True
+                    if k: c.at(brugplank(16,17,0,True),X,Y); c.at(dek(14,34,True,d['n']),X+1,Y+14)
+                    else: K.ding(k,brugplank(16,20,d['n']),X//P,Y//P,0,1); K.dicht[0][Y//P:Y//P+3,X//P]=True
                     K.eigenaar[Y//P+3,X//P]=d['g']
-                elif k: c.at(dek(38,16,False,d['n']),X-3,Y)
+                elif k: c.at(dek(38,15,False,d['n']),X-3,Y+1); K.ding(k,brugplank(24,24,0,True),X//P,Y//P-1,8,0)
                 else:
-                    K.ding(k,brugplank(24,17,d['n']),X//P,Y//P-1,8,0); K.dicht[0][Y//P,X//P:X//P+2]=True
+                    K.ding(k,brugplank(24,24,d['n']),X//P,Y//P-1,8,0); K.dicht[0][Y//P,X//P:X//P+2]=True
                     e=K.eigenaar[Y//P-2:Y//P+1,X//P-1:X//P+3]; e[e<0]=d['g']
         for c_ in (info['vat'],info['mond'],info['emmer']): K.dicht[:,c_[1],c_[0]]=True
     # ---- zaal van de leader
@@ -381,19 +417,19 @@ def teken():
         c.r(X+3,Y+4,X+76,Y+28,ROOD[4]); c.r(X+4,Y+5,X+75,Y+27,GLOED[3]); weave(c,X+4,Y+6,72,ROOD); weave(c,X+4,Y+23,72,ROOD); gymschild(c,X+40,Y+16,GLOED,t_vlam,9)
         K.ding(k,bekken(oven_(34,48,.36,mond=9,raam=False),24),cx,y0+2,0,1); K.dicht[k][y0:y0+3,cx-2:cx+3]=True
         for x in (cx-3,cx+3): neer(K,k,zuil(),x,y0+3); K.dicht[k][y0+3,x]=True
-        for x in (cx-5,cx+5): neer(K,k,kf,x,y0+4,0,-9); K.dicht[k][y0+4,x]=True
-        zet=lambda o,x,y,w=1,dx=0,dy=0:(neer(K,k,o,x,y,8*(w-1)+dx,dy),K.dicht[k].__setitem__((y,slice(x,x+w)),True))
+        for x in (cx-5,cx+5): neer(K,k,kf,x,y0+4,0,-9,rond=True); K.dicht[k][y0+4,x]=True
+        zet=lambda o,x,y,w=1,dx=0,dy=0,rond=False:(neer(K,k,o,x,y,8*(w-1)+dx,dy,rond=rond),K.dicht[k].__setitem__((y,slice(x,x+w)),True))
         # leader: twee kasten met gebakken potten tegen de achterwand, twee cactussen in de hoeken
-        zet(bn.kast(2,wat='potten'),OX,y0,2); zet(bn.kast(2,wat='potten',seed=2),OX+13,y0,2); [zet(bn.plant('cactus'),x,y0+7,1,dx) for x,dx in ((OX,4),(OX+14,-4))]
-        hang(k,c,lift(),LX*P-3,y0*P-32); hang(k,c,raam(),(OX+3)*P-6,y0*P-29)
+        zet(bn.kast(2,wat='potten'),OX,y0,2); zet(bn.kast(2,wat='potten',seed=2),OX+13,y0,2); [zet(bn.plant('cactus'),x,y0+7,1,dx,rond=True) for x,dx in ((OX,4),(OX+14,-4))]
+        hang(k,c,lift(True),LX*P-4,y0*P-32); hang(k,c,raam(),(OX+3)*P-6,y0*P-29)
         # voorhal
         X,Y=mat[0]*P,mat[1]*P; matje(c,X,Y)
         for x in (DEURX-1,DEURX+1): neer(K,k,zuil(),x,FY); K.dicht[k][FY,x]=True
-        hang(k,c,lift(),(OX+10)*P-3,FY*P-32); hang(k,c,raam(),(OX+4)*P-6,FY*P-29); [zet(bn.kruik(),x,FY+1) for x in (OX+3,OX+11)]
+        hang(k,c,lift(False),(OX+10)*P-4,FY*P-32); hang(k,c,raam(),(OX+4)*P-6,FY*P-29); [zet(bn.kruik(),x,FY+1,rond=True) for x in (OX+3,OX+11)]
         # zaal 1: drie gelijke potten te drogen op het muurtje; zaal 2: de werkplaats van de pottenbakker (tafel, kruk, stapel stenen); zaal 3 heeft de drukste puzzel en blijft leeg
         for i in range(3): K.ding(k,bn.kruik(h=7),OX+10+i,OY[0]+1,3+i*5,4)
-        zet(bn.bovenop(bn.tafel(2),(bn.kruik(KLEI,KLEI,h=7),7,13)),wx+1,wy+3,2,5,-2); zet(bn.kruk(),wx+3,wy+3,1,10,-4)
-        neer(K,k,stenen(),wx+3,wy+1,2,2,6)
+        zet(bn.bovenop(bn.tafel(2),(bn.kruik(KLEI,KLEI,h=7),7,13)),wx+1,wy+3,2,5,-2); zet(bn.kruk(),wx+3,wy+3,1,10,-4,rond=True)
+        neer(K,k,stenen(),wx+3,wy+1,7,0,6)
         # één ding per wandstuk: een raam, behalve waar een korf staat
         for q in D['zalen']:
             for x in (OX+2,OX+12):
@@ -437,13 +473,18 @@ BT=np.ones((32,32),int)                                         # bovenkant van 
 for _x,_y,_n,_i in ((5,6,5,0),(20,12,6,0),(12,22,4,0),(26,27,4,0),(24,4,3,2),(3,14,4,2),(16,18,3,2),(6,28,4,2)): BT[_y,_x:_x+_n]=_i
 VH=7; BV=np.full((VH,32),2); BV[0]=1; BV[6]=3; BV[3]=3; BV[1:3,7::16]=3; BV[4:6,15::16]=3      # voorkant van een muurtje: twee lagen steen
 def kuil(c,X,Y,w,h):
-    """kuil met gloeiende kolen: lichte rand, een binnenwand van steen aan de achterkant en dan de kolen"""
-    c.r(X,Y,X+w-1,Y+h-1,BERM[4]); c.r(X+1,Y+1,X+w-2,Y+h-2,BERM[1]); c.r(X+1,Y+1,X+w-2,Y+1,BERM[0]); c.r(X+2,Y+2,X+w-3,Y+h-4,KOOL[4]); c.r(X+3,Y+3,X+w-4,Y+6,BERM[3])
-    for x in range(X+3,X+w-3,6): c.r(x,Y+3,x,Y+6,BERM[4])
-    for y in range(Y+7,Y+h-4):
-        for x in range(X+3,X+w-3): q=pircat_(x,y); c.p(x,y,KOLEN[(x//7+y//6)%2][q-1] if q<4 else KOOL[4])
-_k=pircatex(32,32,22,5)
-def pircat_(x,y): v=_k[y%32,x%32]; return (1,2,3,3,4)[v] if (x//5+y//7)%3 else (2,2,3,3,4)[v]
+    """kuil in de vloer: donkere rand met ronde hoeken, achterin zie je de wand naar beneden gaan, daaronder de kolen; de vloer vangt licht langs de voorrand"""
+    for y in range(h):
+        for x in range(w):
+            r=max(0,2-min(x,w-1-x))+max(0,2-min(y,h-1-y))
+            if r>2: continue
+            rand=r==2 or x in(0,w-1) or y in(0,h-1); a,b=X+x,Y+y
+            if rand: c.p(a,b,MUUR[4])
+            elif y<6: c.p(a,b,MUUR[4] if y==5 or (y==3 or (a+(y>3)*3)%6==0) else MUUR[3] if y>1 else KOOL[4])
+            else: q=pircat_(a,b); c.p(a,b,KOOL[4] if x in(1,w-2) or q==4 else KOLEN[(a//6+b//5)%2][q-1])
+    c.r(X+2,Y+h,X+w-3,Y+h,VLOER_[0])
+_k=pircatex(32,32,60,5)
+def pircat_(x,y): v=_k[y%32,x%32]; return (4,4,3,3,2)[v] if (x//5+y//7)%3 else (3,4,4,2,1)[v]      # donkere brokken met gloed in de kieren
 def bouw(K,uit,log=print):
     """als Zaal.bouw, met onderaan een strook met alle stukjes kruit: die staan niet op de kaart, alleen in de tegelset"""
     s=K; EX=6
@@ -476,7 +517,7 @@ def vlammen(map_):
         for i,(x,y) in enumerate(((4,-1),(-4,2),(3,3),(-3,0))):      # vonk
             if i==f: yy=int(yb-H_*.98-y*.5+2); xx=int(X+x*w/16); 0<=yy<h and a.__setitem__((yy,xx),2 if h>16 else 3)
         return a
-    for n,w,h,H_,B in (('vlam',16,32,23,6.2),('vlammetje',16,16,12,4.6)):
+    for n,w,h,H_,B in (('vlam',16,32,23,6.2),('vlammetje',16,16,10,4.1)):
         im=Image.fromarray(np.vstack([beeld(w,h,H_,f,B) for f in range(4)])); im.putpalette(sum([list(c) for c in PAL],[])); im.save(f'{map_}{n}.png',bits=4)
 # ---- de puzzel op de echte cellen
 def controle(K,D,wissels):
@@ -549,14 +590,14 @@ def schets(K,D,uit):
         for n,x,y,_ in MENSEN:
             q=Image.open(REPO+f'graphics/object_events/pics/people/{n}.png').crop((0,0,16,32)); z.paste(q.convert('RGB'),(x*P,y*P-16),Image.fromarray(((np.array(q)>0)*255).astype(np.uint8)))
         def vlam(n,h,x,y): q=Image.open(REPO+f'graphics/gym_lont/{n}.png').crop((0,0,16,h)); z.paste(q.convert('RGB'),(x,y),Image.fromarray(((np.array(q)>0)*255).astype(np.uint8)))
-        for q in D['zalen']: vlam('vlammetje',16,q['mond'][0]*P,q['mond'][1]*P-4); k and [vlam('vlam',32,t['cel'][0]*P,t['cel'][1]*P-30) for t in q['korven']]
-        vlam('vlammetje',16,D['leidermond'][0]*P,D['leidermond'][1]*P+1); [vlam('vlam',32,x*P,y*P-30) for x,y in D['leiderkorven']]; v.append(np.array(z.convert('RGB')))
+        for q in D['zalen']: vlam('vlammetje',16,q['mond'][0]*P,q['mond'][1]*P-8+OVENVLAM); k and [vlam('vlam',32,t['cel'][0]*P,t['cel'][1]*P-30) for t in q['korven']]
+        vlam('vlammetje',16,D['leidermond'][0]*P,D['leidermond'][1]*P-8+LEIDERVLAM); [vlam('vlam',32,x*P,y*P-30) for x,y in D['leiderkorven']]; v.append(np.array(z.convert('RGB')))
     Image.fromarray(np.hstack(v)).save(uit); sys.exit()
 if __name__=='__main__':
     U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); overlap(K,D); pad=controle(K,D,None); sys.argv[1:2]==['snel'] and schets(K,D,sys.argv[2]); bouw(K,U); D['mensen']=MENSEN
     x,y=D['zalen'][0]['deur']; K.deurplek=(x*P+4,y*P-3); levend(K,D,U,K.getekend,sys.argv[2] if len(sys.argv)>2 else None); K.klaar(U,**D,pad=pad); a=K.beeld; vlammen(REPO+'graphics/gym_lont/'); z=Image.fromarray(a[:H*P]).convert('RGBA')
     def vlam(n,h,x,y): v=Image.open(REPO+f'graphics/gym_lont/{n}.png').crop((0,0,16,h)); m=Image.fromarray(((np.array(v)>0)*255).astype(np.uint8)); z.paste(v.convert('RGB'),(x,y),m)
-    for q in D['zalen']: vlam('vlammetje',16,q['mond'][0]*P,q['mond'][1]*P-4)
-    vlam('vlammetje',16,D['leidermond'][0]*P,D['leidermond'][1]*P+1); [vlam('vlam',32,x*P,y*P-30) for x,y in D['leiderkorven']]
+    for q in D['zalen']: vlam('vlammetje',16,q['mond'][0]*P,q['mond'][1]*P-8+OVENVLAM)
+    vlam('vlammetje',16,D['leidermond'][0]*P,D['leidermond'][1]*P-8+LEIDERVLAM); [vlam('vlam',32,x*P,y*P-30) for x,y in D['leiderkorven']]
     z.convert('RGB').resize((W*P*2,H*P*2),0).save(UIT+'zaal.png')
     if len(sys.argv)>1: Image.fromarray(np.hstack([a[:H*P],a[H*P:]])).save(sys.argv[1])

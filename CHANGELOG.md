@@ -9648,5 +9648,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2177] - Battle! Huacasa: reset, eerst het genre
 - Jordi wil opnieuw beginnen bij het genre: vrolijk, passend bij de Andes, mysterieus en historisch. Ronde 1 vervallen; drie genres voorgelegd (`docs/concept/muziek/huacasa/README.md`). Alleen documenten.
 
-### [v.0.0.2178] - Battle! Huacasa ronde 2: vier genreproeven
+### [v.0.0.2178] - Ungrounded-trainers eruit, regiokaart v6 zoals Hoenn
+- **Oude trainers van Hoenn en Ungrounded uit de code** (Jordi); alleen Keccles en Sick Blik blijven. Van "op" naar 926 vrije trainernummers. De Sielo-trainers houden hun nummer, ook bij een volgende kaartronde. De Ungrounded-teams in de battle sim staan er nog in.
+- **Fout opgelost:** gehoorzaamheid en inhaal-EXP keken naar de levels van gym leaders die al weg waren, waardoor de grens op level 0 stond. Nu de vastgelegde gymlevels: 18, 24, 30, 36, 47, 54, 63, 75 en 90 voor de League.
+- **Regiokaart v6 (voorstel):** geen gele stippen meer, alleen steden en dorpen een icoon, optionele wegen blijven bos, zoals op de kaart van Hoenn. Vier versies naast elkaar: `docs/concept/regiokaart6_versies.png`.
+
+### [v.0.0.2179] - Alle evolutie-items liggen ergens (voorlopig)
+- Negen items die nergens lagen, op bestaande itemplekken in ruil voor een Great Ball, Ultra Ball, Oran Berry of Max Ether: Razor Claw (Hoge pas), Razor Fang (Kloven), Oval Stone (Orilla Walk), Prism Scale (Hoog meer), Unremarkable Teacup (Wijnvallei), King's Rock (Kustpad), Dragon Scale (Azul Strait), Masterpiece Teacup (Psychic tempel), Black Augurite (Galápagos).
+- Volledige lijst met alle evolutie-items en hun plekken onderaan `docs/concept/VINDPLAATSEN.md`.
+- `dex_check.py` telde ongebruikte itemscripts van Hoenn en Kanto mee en miste Upgrade (oude schrijfwijze); opgelost.
+
+### [v.0.0.2180] - Battle! Huacasa ronde 2: vier genreproeven
 - Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.

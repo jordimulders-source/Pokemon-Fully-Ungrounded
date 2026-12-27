@@ -76,9 +76,9 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ORAN_BERRY",
+      "trainer_sight_or_berry_tree_id": "ITEM_UNREMARKABLE_TEACUP",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_WIJNVALLEI_ORAN_BERRY"
+      "flag": "FLAG_ITEM_WIJNVALLEI_UNREMARKABLE_TEACUP"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

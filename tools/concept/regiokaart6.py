@@ -1,6 +1,8 @@
 """Regiokaart v6 (voorstel Claude, 26 dec): v5 met een veel grotere jungle, minder woestijn en meer lussen.
 Gebruikt het land en de tekenstijl van regiokaart5.py; alleen biomen, plaatsen, routes en legenda verschillen.
-python3 tools/concept/regiokaart6.py -> docs/concept/regiokaart6_namen.png + telling van lussen en doodlopende plekken."""
+Regel van de Hoenn-kaart (Jordi, 27 dec: iconen "wat druk", gele vlakken "was op de Hoenn map niet toch?"): alleen steden en
+dorpen een icoon, elke route een gewone doorlopende baan, jungle als vlekken in plaats van stippen. Met --plekken erbij: ook elke plek een icoon.
+python3 tools/concept/regiokaart6.py [--plekken] -> docs/concept/regiokaart6_namen.png + telling van lussen en doodlopende plekken."""
 import re
 s = open('tools/concept/regiokaart5.py').read()
 def ruil(a, b, n=1):
@@ -13,10 +15,9 @@ ruil("(cy < ridge + 2.4 + (pn - 0.5) * 5)", "(cy < ridge + 1.0 + (pn - 0.5) * 5)
 ruil("# ---------- plaatsen (vakco", """jx, jy = xs / 8, ys / 8
 jr = (value_noise(501, 12) - .5) * 1.6 + (value_noise(502, 5) - .5) * .8
 jungle = land & (biome == 0) & ~water_in & (((jx > 8.2) & (jy > 8.8 + jr) & (jy < 15)) | ((jx > 19) & (jy > 7.6 + jr))) & (dsea > 2) & ~((jx < 10.5) & (jy > 11.8)) & ~((jx > 24.8) & (jy < 9))
-kroon = (((xs + 2 * ((ys // 4) % 2)) % 4 - 1.5) ** 2 + (ys % 4 - 1.5) ** 2 * 1.2)            # boomkruinen van 4 px
+vlek = value_noise(511, 9) * .6 + value_noise(512, 4) * .4
 img[jungle] = GREEN[0]
-img[jungle & (kroon < 2.1)] = GREEN[1]
-img[jungle & (kroon < 2.1) & (ys % 4 < 1) & ((xs // 4 + ys // 4) % 3 == 0)] = GREEN[2]
+img[jungle & (vlek > .56)] = GREEN[1]
 # ---------- plaatsen (vakco""")
 # ---- plaatsen
 ruil("    ('Cactuswoestijn', 7, 7, 'spot', 'R', ''),\n", "")
@@ -39,18 +40,21 @@ ruil("SEAROUTES = [", """OPTIES = [[(7, 11), (8, 11)], [(10, 11), (10, 11)], [(1
           [(20, 12), (20, 13), (21, 13)], [(22, 12), (22, 12)], [(23, 13), (23, 13)], [(23, 10), (23, 11)], [(22, 10), (22, 10)], [(24, 8), (24, 9)], [(24, 12), (25, 12), (25, 11)], [(25, 9), (25, 9)],
           [(16, 12), (16, 12)], [(8, 4), (8, 6)], [(5, 10), (5, 11)], [(13, 5), (13, 6)], [(17, 7), (17, 7)], [(18, 7), (18, 7)]]
 SEAROUTES = [""")
-ruil("for r_ in ROUTES:\n    path(*r_)", "for r_ in ROUTES:\n    path(*r_)\n_r = route.copy()\nfor r_ in OPTIES:\n    path(*r_)\nopt = route & ~_r; route = _r")
-ruil("        if route[y, x] and cell_water", "        if (route | opt)[y, x] and cell_water")
-ruil("# spoorlijn (nieuw in v3)", """om = np.kron(opt, np.ones((8, 8), bool)) & land
-rnd = ((xs % 8 - 3.5) ** 2 + (ys % 8 - 3.5) ** 2) < 7
-img[om & rnd] = hexc('#ffd84a'); img[om & ~rnd & ((((xs % 8 - 3.5) ** 2 + (ys % 8 - 3.5) ** 2) < 12))] = hexc('#a04000')
-# spoorlijn (nieuw in v3)""")
+ruil("for r_ in ROUTES:\n    path(*r_)", "for r_ in ROUTES:\n    path(*r_)\nfor r_ in OPTIES:\n    path(*r_)")
+import sys
+if '--plekken' not in sys.argv:
+    # geen icoon voor plekken: de route loopt er gewoon door, de naam staat klein in de versie met namen
+    ruil("route = np.zeros((H, W), bool)", "VANZELF = 'Galápagos|Kruinwoud|Lianenkloof|Nachtwoud|Mierenheuvels|Zwartwaterkreek|Overwoekerde stad|Reuzenwortels|Vlindervallei|Wolken*|Fairy wereld*|Tafelberg|Kratervallei|Verdronken woud|Hoog meer|Glitch city*|Spooktrein*|Sneeuwtoppen'.split('|')\nPLEKKEN = [p for p in PLACES if p[3] == 'spot']\nroute = np.zeros((H, W), bool)")
+    ruil("for r_ in ROUTES:", "for p in PLEKKEN:\n    if p[0] not in VANZELF: route[p[2], p[1]] = True\nfor r_ in ROUTES:")
+    ruil("for r_ in OPTIES:\n    path(*r_)", "for r_ in [[(16, 10), (16, 11), (17, 11)], [(15, 5), (15, 5)], [(16, 5), (16, 5)]]:\n    path(*r_)")   # bos, grotten en optionele wegen blijven landschap
+    ruil("ICONS[kind]):\n        for c, tile", "ICONS[kind] if kind != 'spot' else []):\n        for c, tile")
+    ruil("dr.text((tx, ty), name, font=font, fill=(255, 255, 255)", "dr.text((tx, ty), name, font=font if kind != 'spot' else small, fill=(255, 255, 255) if kind != 'spot' else (214, 226, 240)")
 ruil("regiokaart5.png'", "regiokaart6.png'"); s = s.replace("canvas.save('docs/concept/regiokaart5_namen.png')", "canvas.save('docs/concept/regiokaart6_namen.png')")
 a = s.index("cols = [\n"); b = s.index("for ci, col in enumerate(cols):")
 s = s[:a] + '''cols = [
     [('Regiokaart v6 – VOORSTEL Claude, 26 dec', head), ('v5 met grotere jungle, minder woestijn, meer lussen', small), ('', small),
-     ('Oranje: hoofdroute   Gele stippen: optionele route', small), ('Blauw: water/boot   Rails: spooktrein', small),
-     ('Rode pil: stad   Blauwe stip: dorp   Rode stip: plek', small), ('Donker gestippeld groen: jungle', small), ('* = plek nog onbepaald', small), ('', small),
+     ('Oranje: doorgaande weg   Blauw: water/boot', small), ('Optionele wegen: niet getekend, zoals grotten in Hoenn', small),
+     ('Icoon: stad of dorp   Alleen naam: plek zonder icoon', small), ('Donkergroen: jungle', small), ('* = plek nog onbepaald', small), ('', small),
      ('Alle nieuwe namen zijn werktitels.', small)],
     [('De jungle: vier ingangen', head), ('West: Groene kloof, Lianenkloof (na gym 4)', small), ('Noord: Jungle-afdaling vanaf Startstad', small),
      ('Zuid: Mierenheuvels vanaf Strandstad (gym 6)', small), ('Oost: Verdronken woud / Kruinwoud (gym 7)', small), ('', small),

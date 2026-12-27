@@ -2,7 +2,14 @@
 
 **Jordi, letterlijk:** "gebouwen zoals de seviper in emerald battle frontier zijn tof, maak een aantal gebouwen gebaseerd op onze nieuwe pokemon, polijs ze echt goed, mogen best grotere gebouwen zijn en dan kijken we straks wat we ermee kunnen" · "daarnaast zou ik ook wat standbeelden willen van regionale baltoy en claydol" · over de voorkant: "anders heeft het geen nut" "als je niet een goed front aanzicht kan inschatten".
 
-**Stand: ronde 2, wacht op Jordi. Niet in de ROM, nog geen plek.**
+**Stand: ronde 3 van Claydol en ronde 2 van de rest, wachten op Jordi. Niet in de ROM, nog geen plek.**
+
+## Ronde 3: alleen Claydol (27 dec)
+**Jordi over ronde 2:** "de claydol staffen lijken bijna penissen, plus de mos klopt daar niet overal"
+
+- **Losse armen** (klein en kolos): zelfgebouwde staaf met ronde knop vervangen door de armen van het model zelf, pixels overgenomen (`losse_arm`, `zet_arm` in `pokegebouwen.py`).
+- **Mos** (`mos`): ligt op het 3D-oppervlak, alleen op wat naar boven wijst en binnen een deel; niet over ogen, rode verf of zijwangen. De oude Baltoy's gebruiken nog de vorige functie (`begroeid`).
+- Beeld: `claydol_r3.png` (ronde 2 erboven); ronde 2 in `af_r2/`. De vellen van ronde 2 tonen nog de oude armen. Budget: klein 149/157 tegels, kolos 393/400, 1 of 2 paletten.
 
 ## Ronde 2 (27 dec)
 **Jordi over ronde 1:** "de baltoy en claydol standbeelden zijn niet frontaal, alleen de grote, kan je die nog wat verbeteren, juiste perspectief, wat polishen. Van de gebouwen zijn er best een aantal bruikbaar. Glyptitan, Sipmate en Ludicolo zien er erg goed uit, moeten alleen nog wat opgepoetst worden, wat netter 3d, goed perspectief zodat ze niet uit de toon vallen"

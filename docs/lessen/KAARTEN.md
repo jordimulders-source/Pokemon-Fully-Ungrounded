@@ -202,6 +202,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Puzzels met een klok (26 dec):** reken niet alleen de banen door maar ook de echte cellen: het lopen op het plateau maakte van 32 stappen er 152; een andere beginstand bracht het op 40 (`planeten.py`). Zwart nooit als laatste kleur in een vast palet: `gba.py` ziet dat als opvulling.
 
 ## Interieurs (27 dec)
+- **Ontwerp een ruimte, vul geen kamer (ronde 3):** losse nette Game Freak-meubels in een lege doos bleven "super saai en simplistisch" (Jordi). Begin met één groot blikvangerstuk, een wand van 48 px met eigen bouwkunst en een vloer die bij de plek hoort.
+- **Leg er altijd het Emerald-origineel naast en tel wat erin staat** (Center: pc, balie, geneesmachine, zithoek); minder dan het origineel is een achteruitgang.
+- **Controleer het teruggelezen GBA-beeld:** wat achter een figuur staat maar in dezelfde cel als de balie valt, dekt hem af; losse Pokémon als figuur in plaats van als tegels (scheelt paletten).
 - **Begin bij Game Freak, niet bij een leeg canvas:** zelfgebouwde meubels gaven elk een eigen kijkhoek en lijn ("lo fi, perspectief klopt niet", Jordi). `echt.py` knipt echte meubels uit de tilesets; `st(naam, h='rood')` zet ze om naar de kleuren van de kamer. Eigen stukken alleen als het niet bestaat, en in dezelfde regels (leiblauwe lijn, groot bovenvlak, smalle voorkant).
 - **Vloer weghalen per pixel vergelijken met een lege tegel op dezelfde plek**, en stoppen bij de lijnkleur; op kleur alleen lekt het door open randen. Daarna `sluit()` voor gaten in de rand. Delen met de kleur van de vloer (hoofdeinde van een bed) in `VAST`.
 - **Kleuren:** twee of drie hoofdkleuren per kamer, vloer met weinig contrast, kleden met een licht veld. Een kleed is een rechthoek; een ovaal klopt niet in deze hoek.

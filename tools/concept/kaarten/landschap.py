@@ -158,6 +158,7 @@ def gebied(S,naam):
         if c and y+2<H: leg((x+w//2,y+1),c[0][1:]) if vr[y+1:y+3,x+w//2:x+w//2+2].all() else leg((x+w//2-1,y+1),c[0][1:])
     if S.get('erf'):                                            # pad loopt in een strook van drie cellen door tot onder de drempel
         for n,o,x,y,w,h in huizen: d=x+w//2; p[y:min(H,y+3),max(0,d-1):d+2]|=land[y:min(H,y+3),max(0,d-1):d+2]
+    if 'grot' in S and S.get('padtrap'): x,y=S['grot']; p[y+1:y+4,x:x+2]|=land[y+1:y+4,x:x+2]      # tot aan de grotmond
     for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~nat&(~bez if not S.get('erf') else True)
     if zweef: achtergrond(k,bt)
     k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
@@ -170,7 +171,9 @@ def gebied(S,naam):
         elif bio[n]=='wolk': wolkland(k,T[n]) 
         else: k.gras(rond(tm),G,B['n'][0],8+n,spik=B['n'][1])
         pn=p&(L==n)
-        for x,y,h in trap: pn[max(0,y-2):y+h+2,x:x+2]|=(L[y-1,x]==n)|(L[y+h,x]==n)
+        for x,y,h in trap:
+            if S.get('padtrap'): pn[y+h:y+h+2,x:x+2]&=L[y+h,x]==n; pn[max(0,y-2):y+h,x:x+2]|=L[y-1,x]==n; pn[y:y+h+2,x:x+2]|=L[y+h,x]==n
+            else: pn[max(0,y-2):y+h+2,x:x+2]|=(L[y-1,x]==n)|(L[y+h,x]==n)
         pn&=~(nat&~brug)
         if pn.any() and bio[n] not in('wolk','diepzee'): k.pad(pn&neer(T[n],WH[n]+1),PP,G,B['pad'])
         nn=nat&(L==n)

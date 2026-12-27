@@ -66,7 +66,7 @@ def rotsvoet(c,x0,x1,yb,seed=1,h=8,vrij=None):
             w=r.choice((8,10,6,8)); w=w if x+w-1<=b else next((q for q in (8,6) if x+q-1<=b),0)
             if w and r.random()<.86: kei_(c,x,yb,w); x+=w; continue
             for dx,hh in ((0,3),(1,5),(2,4),(3,2)):
-                if x+dx<=b: c.r(x+dx,yb-hh+1,x+dx,yb,ICHU[1 if dx%2 else 2]); c.p(x+dx,yb-hh+1,ICHU[0])
+                if 0: c.r(x+dx,yb-hh+1,x+dx,yb,ICHU[1 if dx%2 else 2]); c.p(x+dx,yb-hh+1,ICHU[0])
             x+=4
 def schaduw(c,x0,x1,y,n=3): c.shade(x0,y,x1,y+n-1,[TEJA,ROOD,BLW,KALK,OKER,TURK,ROZE,STEEN,HOUT,KLEI,BAKS,WARM,GLAS])
 def raam(c,x,y,L=TURK,luik=True,bak=True,w=10,h=12):
@@ -220,16 +220,8 @@ def jaen(M=OKER,L=TURK,stand=0,verd=2):
     muur(c,14,67,50,b,M,5); y=schild(c,10,10,62,17,21,TEJA,13); schaduw(c,14,67,y,4)
     schoorsteen(c,53,4,14)
     if verd==2: houtbalkon(c,24,y+7,33,L); schaduw(c,24,59,y+32,3)
-    c.r(68,b-27,79,b,WARM[4]); c.r(69,b-26,78,b-10,WARM[0]); c.r(71,b-24,76,b-13,HOUT[4]); c.r(69,b-9,78,b,WARM[2]); c.r(69,b-9,78,b-9,WARM[1]); c.r(73,b-5,73,b,WARM[3])      # stenen plantenbak: rand van boven, donkerder voorkant
-    
-    for cy,q in ((b-22,0),(b-16,1)):
-        for j in range(-5,6):
-            for i in range(-5,6):
-                d=math.hypot(i,j)
-                if d<4.9: c.p(73+q+i,cy+j,BLAD[4] if d>3.9 else BLAD[0] if i+j<-3 else BLAD[1] if i+j<2 else BLAD[2])      # twee bolle struikjes
-        for i,j in ((-2,-2),(1,0),(-1,2)): c.r(73+q+i,cy+j,74+q+i,cy+j,MAGR[1])
     raam(c,17,b-20,L,False,False,8,10); raam(c,55,b-20,L,False,False,8,10)
-    deur(c,40,b,L,stand); rotsvoet(c,4,78,b,4,6,(27,52)); drempel(c,40,b)
+    deur(c,40,b,L,stand); rotsvoet(c,4,68,b,4,6,(27,52)); drempel(c,40,b)
     kleurset.zet(c,'183840>482838 f080c0>f06050 c84898>d03848 c8f078>f8e8a0'); kleurset.pertegel(c,('80d058','f8f0d8>f8f8f8 f0d8b0>f8e8a0 403858>482838 e0a048>e8b070 b07048>905840 f8a8a8>f8a088')); kleurset.zet(c,'f8c8a0>f8f0d8 e89870>f0d8b0 c06858>c08050 884850>905840 98a048>482838 687838>482838 e0c878>f0d8b0',b-9); return c      # steentjes langs de muur in de kleuren van de muur
 def gestapeld(M=ROZE,L=BLW,stand=0):
     """zelf opgebouwd huis: beneden baksteen met een dakterras, daarop een geverfde kamer met golfplaat, trap langs de zijkant"""
@@ -239,7 +231,7 @@ def gestapeld(M=ROZE,L=BLW,stand=0):
     c.r(13,yt-25,28,yt-25,KALK[4]); c.r(13,yt-25,13,yt-8,HOUT[3])
     muur(c,30,71,yt-32,yt-9,M,9); c.shade(31,yt-8,73,yt-6,[KEI])
     y=schild(c,25,10,52,15,22,TEJA,9,True); schaduw(c,30,71,y,4)                                    # golfplaten dak met nok en zijvlakken
-    for x,q in ((37,15),(58,13),(42,34),(61,37)): c.shade(x+1,q+4,x+7,q+6,[TEJA]); c.r(x-1,q-1,x+5,q+4,KLEI[4]); c.r(x,q,x+4,q+3,KLEI[1]); c.r(x,q,x+3,q+1,KLEI[0])
+    if 0: x=q=0; c.shade(x+1,q+4,x+7,q+6,[TEJA]); c.r(x-1,q-1,x+5,q+4,KLEI[4]); c.r(x,q,x+4,q+3,KLEI[1]); c.r(x,q,x+3,q+1,KLEI[0])
     raam(c,38,yt-24,L,False,False,8,9); raam(c,55,yt-24,L,False,False,8,9)
     raam(c,56,b-21,L,False,False,10,11)
     for i in range(6): y=b+1-i*6; c.r(1,y-6,12,y-3,WARM[0]); c.r(1,y-3,12,y-3,WARM[1]); c.r(1,y-2,12,y,WARM[2]); c.r(1,y,12,y,WARM[3])       # trap van boven
@@ -251,11 +243,6 @@ def leem(M=WARM,L=ROOD,stand=0):
     muur(c,10,65,50,b,M,11,3)
     stro(c,4,5,68,17,30,T)
     schaduw(c,11,65,54,5)
-    for y in range(b-24,b+1):                                   # oven: koepel van boven
-        for x in range(60,80):
-            d=math.hypot((x-69.5)/10,(y-b+11)/12.5)
-            if d<=1 and y<b-1 or y>=b-1 and abs(x-69.5)<8: l=(x-66)+(y-b+17); c.p(x,y,BAKS[4] if d>.9 else TEJA[0 if l<3 else 1 if l<12 else 2])
-    c.r(67,b-20,72,b-16,BAKS[4]); c.r(68,b-19,71,b-17,DONK[2]); c.r(65,b-7,74,b-1,BAKS[4]); c.r(66,b-9,73,b-2,DONK[2]); c.r(66,b-4,73,b-2,ROOD[1]); c.r(68,b-3,71,b-2,OKER[0])
     raam(c,15,b-21,L,False,False,9,10); deur(c,40,b,L,stand); rotsvoet(c,11,58,b,12,6,(27,52)); drempel(c,40,b); return c
 # ---- Pokémon Center en Mart
 def bol(c,cx,cy,r):

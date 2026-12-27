@@ -70,7 +70,7 @@ def plekken(z,q):
         for p,c in zip(ps,[(1,0)] if k==1 else [(2,0),(0,0)]): uit['H',p]=c
     for v,k in q['Z']: uit['Z',v]=(2,2) if k==5 else (0,2)
     return uit
-MAG={('bak','hoop'),('hoop','straal'),('bak','straal')}         # hoort op elkaar: zand in zijn bak
+MAG={('mijnkar','spoor')}                                      # hoort op elkaar: de kar staat op zijn rails
 def overlap(PL,muur):
     """meldt elk paar voorwerpen dat in een van de standen getekende pixels deelt, en alles wat over de bovenkant van een muur valt"""
     uit={}
@@ -81,6 +81,7 @@ def overlap(PL,muur):
                 n=int((m&q).sum())
                 if n: t=tuple(sorted((a,b))); uit.setdefault((t,pk),n)
     for (t,pk),n in uit.items(): print('  overlap',*t,'bij',pk,n,'px','(hoort zo)' if t in MAG else '<<<')
+    assert all(t in MAG for t,_ in uit),'voorwerpen over elkaar'
 def teken():
     K=Zaal(W,H,3,'zandloper'); blok=np.zeros((H,W),bool); vl=np.zeros((H,W),int); D=dict(stoppen=[],liften=[],ladders=[],borden=[]); n=0; nr={}
     for v in (0,1):
@@ -128,6 +129,9 @@ def teken():
         donker(g,s_&~mu)
     PL=[[] for _ in range(3)]; MUUR=top.copy()                  # alles wat geplaatst is, als pixelmasker: voor overlap()
     def vlak(X,Y,w,h): m=np.zeros((H*P,W*P),bool); m[Y:Y+h,X:X+w]=True; return m
+    def zandbak(k,x,y,st,p,v,wand=False):
+        Z=bak(K.g[k],x*P,y*P,st,p,v,ZTEX,wand); x0,x1,y0_,y1=binnen_(x*P,y*P,wand); z=np.zeros((H*P,W*P),bool); z[[q[1] for q in Z],[q[0] for q in Z]]=True
+        r_=vlak(x*P,y*P,32,32); r_[y0_:y1+1,x0:x1+1]=False; PL[k]+=[('bakrand',r_)]+[('zand',z)]*bool(Z)      # rand en zand apart: zand mag alleen op het binnenvlak
     def leg(k,o,x,y,dx=0,dy=0,muur=False):
         X=x*P+8-o.w//2+dx; Y=y*P+P+dy-o.h; m=np.zeros((H*P,W*P),bool); b=o.a[max(0,-Y):,:,3]>0; m[max(0,Y):Y+o.h,X:X+o.w]=b; PL[k].append((o.naam,m)); muur or K.ding(k,o,x,y,dx,dy)
     def zet(k,o,x,y,dx=0,dy=0,h=12,muur=False):
@@ -149,8 +153,7 @@ def teken():
                 if isinstance(t,tuple):
                     p,s=t; a,b,_,_=poortcellen(z,v,i); van=(2 if s else 0) if v else (-2 if s else 0); N=nr[z,p]; K.eigenaar[b-1:b+2,a:a+2]=N
                     for k in range(3):
-                        st=van+(-k if v else k); bak(K.g[k],a*P,b*P,st,p,v,ZTEX); PL[k].append(('bak',vlak(a*P,b*P,32,32))); K.dicht[k][b:b+2,a:a+2]=st!=0
-                        if st>0: leg(k,hoop(st),a,b+1,8,-6)
+                        st=van+(-k if v else k); zandbak(k,a,b,st,p,v); K.dicht[k][b:b+2,a:a+2]=st!=0
         def cel(k,v,c): return VX(v)+KX(k)+c[0],KY(z,k)+c[1]
         for (s,a),c in pl.items():
             if s=='L':
@@ -177,7 +180,7 @@ def teken():
         for j in range(3): c.r(X+24,Y+33+j*5,X+55,Y+35+j*5,S[0] if j else S[1]); c.r(X+24,Y+36+j*5,X+55,Y+37+j*5,S[2]); c.r(X+24,Y+37+j*5,X+55,Y+37+j*5,S[3])
         c.r(X+3,Y+5,X+76,Y+30,ROOD[4]); c.r(X+4,Y+6,X+75,Y+29,AARDE[1]); c.r(X+4,Y+6,X+75,Y+6,AARDE[0]); weave(c,X+4,Y+7,72,ROOD); weave(c,X+4,Y+24,72,ROOD); gymschild(c,X+40,Y+18,AARDE,t_berg,8)
         for x in (cx-6,cx+5):
-            bak(c,x*P,(y0+2)*P,0,None,False,ZTEX); PL[k].append(('bak',vlak(x*P,(y0+2)*P,32,32))); leg(k,straal(31),x,y0+2,8,-8); leg(k,hoop(1),x,y0+3,8,-6); K.dicht[k][y0+2:y0+4,x:x+2]=True
+            zandbak(k,x,y0+2,2,None,False,True); waaier(c,x*P,(y0+2)*P); leg(k,straal(24),x,y0+1,8,0); K.dicht[k][y0+2:y0+4,x:x+2]=True
         zet(k,zandloper_(),cx,y0+4,0,-1,h=20); K.dicht[k][y0+2:y0+5,cx-2:cx+3]=True
         # ingang: mat met de geweven band
         X,Y=ix*P,iy*P+16; c.r(X,Y,X+15,Y+15,ROOD[1])
@@ -192,8 +195,8 @@ def teken():
     bx,ox=VX(1),VX(0); y=OY(0)                                  # zaal 0 boven: weegkamer en verzending
     staat(weegtafel(),bx+12,y+2,2); staat(zakken(),bx+12,y+9,2); lamp(bx+2,y)
     for k in range(3):                                          # zaal 0 beneden: de mijngang, alleen te zien
-        zet(k,mijngang(),ox+4,y+1,dx=8,muur=True); K.g[k].at(spoor(3),(ox+5)*P-14,(y+2)*P)
-    K.dicht[:,y+2:y+5,ox+1:ox+9]=True; staat(kristal(),ox+1,y+3,2,dx=2); staat(kristal(),ox+7,y+3,2,dx=-2); staat(mijnkar(),ox+4,y+4,2,dy=-3)
+        zet(k,mijngang(),ox+4,y+1,dx=8,muur=True); K.g[k].at(spoor(3),(ox+5)*P-14,(y+2)*P); PL[k].append(('spoor',vlak((ox+5)*P-14,(y+2)*P,28,48)))
+    K.dicht[:,y+2:y+5,ox+1:ox+9]=True; staat(kristal(),ox+1,y+3,2,dx=2); staat(kristal(),ox+7,y+3,2,dx=-2); staat(mijnkar(),ox+4,y+4,2,dy=-10)
     y=OY(1)                                                     # zaal 1 boven: werkplaats; beneden: pomphuis
     staat(werkbank(),bx+7,y+2,2); aan(pikhouweel(),bx+6,y+1,dy=-6)
     staat(pomp(),ox+7,y+2,2); lamp(ox+2,y); staat(vaten(),ox+12,y+2,2,dx=-2)

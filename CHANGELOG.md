@@ -9647,3 +9647,66 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2177] - Battle! Huacasa: reset, eerst het genre
 - Jordi wil opnieuw beginnen bij het genre: vrolijk, passend bij de Andes, mysterieus en historisch. Ronde 1 vervallen; drie genres voorgelegd (`docs/concept/muziek/huacasa/README.md`). Alleen documenten.
+
+### [v.0.0.2178] - Ungrounded-trainers eruit, regiokaart v6 zoals Hoenn
+- **Oude trainers van Hoenn en Ungrounded uit de code** (Jordi); alleen Keccles en Sick Blik blijven. Van "op" naar 926 vrije trainernummers. De Sielo-trainers houden hun nummer, ook bij een volgende kaartronde. De Ungrounded-teams in de battle sim staan er nog in.
+- **Fout opgelost:** gehoorzaamheid en inhaal-EXP keken naar de levels van gym leaders die al weg waren, waardoor de grens op level 0 stond. Nu de vastgelegde gymlevels: 18, 24, 30, 36, 47, 54, 63, 75 en 90 voor de League.
+- **Regiokaart v6 (voorstel):** geen gele stippen meer, alleen steden en dorpen een icoon, optionele wegen blijven bos, zoals op de kaart van Hoenn. Vier versies naast elkaar: `docs/concept/regiokaart6_versies.png`.
+
+### [v.0.0.2179] - Alle evolutie-items liggen ergens (voorlopig)
+- Negen items die nergens lagen, op bestaande itemplekken in ruil voor een Great Ball, Ultra Ball, Oran Berry of Max Ether: Razor Claw (Hoge pas), Razor Fang (Kloven), Oval Stone (Orilla Walk), Prism Scale (Hoog meer), Unremarkable Teacup (Wijnvallei), King's Rock (Kustpad), Dragon Scale (Azul Strait), Masterpiece Teacup (Psychic tempel), Black Augurite (Galápagos).
+- Volledige lijst met alle evolutie-items en hun plekken onderaan `docs/concept/VINDPLAATSEN.md`.
+- `dex_check.py` telde ongebruikte itemscripts van Hoenn en Kanto mee en miste Upgrade (oude schrijfwijze); opgelost.
+
+### [v.0.0.2180] - Battle! Huacasa ronde 2: vier genreproeven
+- Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2181] - Regiokaart v6: elke weg getekend, tien dorpen erbij (voorstel)
+- Elke weg staat op de kaart (Jordi), met groen ertussen zodat het geen oranje vlak wordt. Steden rood, dorpen blauw, grotten en natuurplekken alleen een naam.
+- Van 11 naar 21 steden en dorpen. Vier plekken met al wat huizen worden een echt dorp (Wijnvallei, Meren, Hoog meer, Galápagos); zes komen erbij (Kloofdorp, Waterval, Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp; werktitels). Uitwerking: `docs/concept/WERELDPLAN.md`. Nog niets gebouwd.
+
+### [v.0.0.2182] - Interieurs ronde 2: opnieuw op echte Game Freak-meubels
+- Ronde 1 afgekeurd door Jordi (inconsistent, lo fi, perspectief, vloekende kleuren, boom in een tapijt). De zelfgebouwde meubels zijn vervangen door echte meubels en vloeren uit Emerald en FireRed, omgezet naar één kleurenset per kamer; alleen het weefgetouw, de oven, de haard, de trommels, de kostuums, de kristallen, de boom, de kleden en de ramen zijn zelf getekend, in dezelfde tekenregels (`docs/concept/kaarten/interieur/r2/`). Nog niet in de ROM.
+
+### [v.0.0.2183] - Cosmic-moves verdeeld over bestaande Pokémon
+- Op verzoek van Jordi krijgen 30 bestaande soorten en vormen Cosmic-moves in hun learnset (level tussen haakjes). Niets weggehaald.
+
+| Pokémon | Nieuw (level) |
+|---|---|
+| Clefairy | Stardust (6), Comet Punch (20), Moonfall (52) |
+| Clefable | Stardust (1), Comet Punch (1), Moonfall (1) |
+| Staryu | Stardust (6), Pulsar (28) |
+| Starmie | Stardust (6), Pulsar (28), Gamma Burst (64) |
+| Solrock | Orbit (18), Solar Flare (34), Barycenter (42) |
+| Solclipse | Orbit (18), Solar Flare (34) |
+| Baltoy | Orbit (14), Laser Beam (36) |
+| Claydol | Orbit (14), Laser Beam (36), Gravity (46) |
+| Metang | Comet Punch (30), Liftoff (38) |
+| Metagross | Comet Punch (30), Liftoff (38), Barycenter (57) |
+| Deoxys Normal | Laser Beam (28), Wormhole (40), Gamma Burst (79) |
+| Deoxys Attack | Laser Beam (28), Supernova (79) |
+| Deoxys Defense | Laser Beam (28), Space Junk (46) |
+| Deoxys Speed | Laser Beam (28), Shooting Star (40) |
+| Sigilyph | Stardust (12), Wormhole (42) |
+| Elgyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Beheeyem | Stardust (9), Pulsar (16), Laser Beam (28), Wormhole (46) |
+| Dottler | Stardust (1) |
+| Orbeetle | Stardust (1), Laser Beam (34), Wormhole (42), Gravity (46) |
+| Minior | Shooting Star (6), Space Junk (33), Re Entry (47) |
+| Ledyba | Shooting Star (17) |
+| Ledian | Shooting Star (17) |
+| Ledinaut | Shooting Star (17) |
+| Sunflora | Solar Flare (36) |
+| Volcarona | Solar Flare (50) |
+| Magneton | Pulsar (43) |
+| Magnezone | Pulsar (43) |
+| Porygon2 | Space Junk (30) |
+| Porygon Z | Space Junk (30), Wormhole (47) |
+| Dusknoir | Wormhole (44) |
+
+- Voorstel voor teams van zes voor Bleb Florp in de battle sim: `docs/concept/sprites/dada_team/SPEC.md` (onderaan). Nog niet in de sim; wacht op Jordi.
+
+### [v.0.0.2184] - Gebouwen en standbeelden naar onze Pokémon, ronde 2
+- Baltoy (klein en groot) en de kleine Claydol opnieuw gebouwd, recht van voren en in dezelfde steen als de kolos; ook de oude versies met mos.
+- Sipmate, Ludicolo en Glyptitan opgepoetst: stoep, ingang van één cel met kozijn, netter volume en licht, contour zoals bij de gyms.
+- Ronde 1 bewaard; vergelijking en montage in de stad in `docs/concept/kaarten/pokegebouwen/`. Niet in de ROM.

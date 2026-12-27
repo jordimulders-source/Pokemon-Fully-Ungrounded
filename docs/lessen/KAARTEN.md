@@ -186,7 +186,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Beloningen controleren op bereikbaarheid zonder Surf**, tenzij Surf de bedoeling is.
 - **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
 - **Trainernummers:** sinds 27 dec 926 vrij; `sielo_wereld.py` houdt bestaande nummers vast en deelt vrije uit van hoog naar laag.
-- **Regiokaart zoals Hoenn:** alleen steden en dorpen een icoon, wegen als doorlopende banen, geen eigen tekens; te veel banen naast elkaar worden één oranje vlak, dus grotten, bos en optionele wegen niet tekenen.
+- **Regiokaart zoals Hoenn:** alleen steden en dorpen een icoon, wegen als doorlopende banen, geen eigen tekens; elke weg wordt getekend (Jordi, 27 dec); houd een vakje groen tussen twee banen, anders worden ze één oranje vlak.
 - **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.
 - **Puzzelzalen (26 dec):** teken elke stand van de zaal onder elkaar en compileer ze samen (`gymzaal.py`); de verschillen worden vanzelf `setmetatile`-lijsten. Laat een zoeker over alle standen bewijzen dat je nooit vastloopt, en speel de gevonden oplossing na in de emulator (`zaaltest.py`). Verandert er iets buiten beeld, laat de camera er dan eerst heen gaan.
 

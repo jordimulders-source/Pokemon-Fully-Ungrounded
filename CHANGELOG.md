@@ -9766,3 +9766,12 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Hersteld: de flits als een Pokémon uit zijn bal komt liet blokken achter; Glitch City kreeg het kleurverloop eroverheen; na een gevecht bleef een interrupt staan.
 - In de emulator getest: 60 beelden per seconde in enkel- en dubbelgevecht, Rain Dance, Psychic, Earthquake, Surf, Grassy Terrain, Glitch City, tas, vluchten en terug naar de wereld.
 - Door een aparte agent gekeurd: twaalf punten hersteld, geen zware punten over. Kosten: ±27 KB voor alles samen, ronde 1 inbegrepen. Beelden: `docs/concept/gevechtsachtergronden/r2/`.
+
+### [v.0.0.2195] - La Caltura r9: elk voorwerp herkenbaar en met een reden op zijn plek
+- Jordi over r8: "het wordt allemaal beter hoor, maar het moet allemaal goed zijn, niet 80%".
+- Weg: bloempotten, stapels kratten en keien, losse kleden en banieren, onduidelijke struikjes op het zand. Het script strooit niets meer willekeurig.
+- Nieuw getekend: bessenmanden, geweven doeken, drankjes en geslepen evolutiestenen (één soort per kraam), moestuin met hek, waslijn, cactussen, bolle parasols, stalen ertsbakken aan de goederenkabel, dor hoog gras in de kleur van de grond.
+- Kramen op het plein staan naast elkaar in plaats van achter elkaar, masten en lantaarns staan vrij, het pad loopt door tot de grotmond.
+- Kabels hangen aan de balk van de mast in plaats van onder de voet vandaan te komen; het losse trapje en de onduidelijke was van de gestapelde huizen zijn weg; tussen plein en klif op de rand ligt weer een strook grond.
+- Keuring gebeurt voortaan blind: de agent weet niet wat iets moet voorstellen (`docs/lessen/KAARTEN.md`).
+- Beelden in `docs/concept/kaarten/lacaltura/r9/`. Nog niet in de ROM.

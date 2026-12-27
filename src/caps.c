@@ -40,35 +40,27 @@ u32 GetCurrentLevelCap(void)
     return MAX_LEVEL;
 }
 
-// Project Grounded: ace-level van de volgende mijlpaal (gym, na badge 8 de kampioen, daarna 100); zie LEVELCURVE.md
+// Fully Ungrounded: ace-level van de volgende mijlpaal (gym, na badge 8 de League, daarna 100). Gymlevels van Jordi
+// (22 okt, docs/concept/CONCEPT.md): vaste getallen, zodat het ook klopt zolang de gym leaders nog niet bestaan.
 u32 GetGroundedCatchUpTarget(void)
 {
     static const u16 sMilestones[][2] =
     {
-        {FLAG_BADGE01_GET, TRAINER_ROXANNE_1},
-        {FLAG_BADGE02_GET, TRAINER_BRAWLY_1},
-        {FLAG_BADGE03_GET, TRAINER_WATTSON_1},
-        {FLAG_BADGE04_GET, TRAINER_FLANNERY_1},
-        {FLAG_BADGE05_GET, TRAINER_NORMAN_1},
-        {FLAG_BADGE06_GET, TRAINER_WINONA_1},
-        {FLAG_BADGE07_GET, TRAINER_TATE_AND_LIZA_1},
-        {FLAG_BADGE08_GET, TRAINER_WALLACE_1},
-        {FLAG_IS_CHAMPION, TRAINER_CHAMPION_STEVEN},
+        {FLAG_BADGE01_GET, 18},
+        {FLAG_BADGE02_GET, 24},
+        {FLAG_BADGE03_GET, 30},
+        {FLAG_BADGE04_GET, 36},
+        {FLAG_BADGE05_GET, 47},
+        {FLAG_BADGE06_GET, 54},
+        {FLAG_BADGE07_GET, 63},
+        {FLAG_BADGE08_GET, 75},
+        {FLAG_IS_CHAMPION, 90},
     };
-    u32 i, j, ace = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sMilestones); i++)
+    for (u32 i = 0; i < ARRAY_COUNT(sMilestones); i++)
     {
         if (!FlagGet(sMilestones[i][0]))
-        {
-            const struct Trainer *trainer = &gTrainers[DIFFICULTY_NORMAL][sMilestones[i][1]];
-            for (j = 0; j < trainer->partySize; j++)
-            {
-                if (trainer->party[j].lvl > ace)
-                    ace = trainer->party[j].lvl;
-            }
-            return ace;
-        }
+            return sMilestones[i][1];
     }
     return MAX_LEVEL;
 }

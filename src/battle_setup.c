@@ -1111,15 +1111,6 @@ void ClearTrainerFlag(u16 trainerId)
     FlagClear(TRAINER_FLAGS_START + trainerId);
 }
 
-// Project Grounded: CHARLES (Route 111) vecht altijd een inverse battle, ook in zijn rematches.
-static void TrySetInverseBattleFlag(void)
-{
-    u32 trainerId = TRAINER_BATTLE_PARAM.opponentA;
-
-    if (trainerId == TRAINER_CHARLES_1 || (trainerId >= TRAINER_CHARLES_2 && trainerId <= TRAINER_CHARLES_5))
-        FlagSet(B_FLAG_INVERSE_BATTLE);
-}
-
 void BattleSetup_StartTrainerBattle(void)
 {
     if (gNoOfApproachingTrainers == 2)
@@ -1156,7 +1147,6 @@ void BattleSetup_StartTrainerBattle(void)
     gWhichTrainerToFaceAfterBattle = 0;
     gMain.savedCallback = CB2_EndTrainerBattle;
 
-    TrySetInverseBattleFlag();
     DoTrainerBattle();
 
     ScriptContext_Stop();
@@ -1301,7 +1291,6 @@ void BattleSetup_StartRematchBattle(void)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     
     gMain.savedCallback = CB2_EndRematchBattle;
-    TrySetInverseBattleFlag();
     DoTrainerBattle();
     ScriptContext_Stop();
 }

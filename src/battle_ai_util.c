@@ -2428,21 +2428,6 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
     return TRUE;
 }
 
-static bool32 IsFirstRivalBattle(void)
-{
-    switch (TRAINER_BATTLE_PARAM.opponentA)
-    {
-    case TRAINER_BRENDAN_ROUTE_103_MUDKIP:
-    case TRAINER_BRENDAN_ROUTE_103_TREECKO:
-    case TRAINER_BRENDAN_ROUTE_103_TORCHIC:
-    case TRAINER_MAY_ROUTE_103_MUDKIP:
-    case TRAINER_MAY_ROUTE_103_TREECKO:
-    case TRAINER_MAY_ROUTE_103_TORCHIC:
-        return TRUE;
-    }
-    return FALSE;
-}
-
 enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat)
 {
     enum AIScore tempScore = NO_INCREASE;
@@ -2464,9 +2449,7 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
 
     // Project Grounded (Jordi, testrun): geen eindeloze debuff-spam (3x Smokescreen i.p.v. een aanval).
     // Een verlaging scoort alleen als die stat nog niet verlaagd is; daarna wint de beste aanval.
-    // Uitzondering: het eerste rivaalgevecht (Route 103) houdt de oude debuffs; anders is Zigzagoon te snel weg.
-    if (stat != STAT_SPEED && gBattleMons[battlerDef].statStages[stat] < DEFAULT_STAT_STAGE
-     && !IsFirstRivalBattle())
+    if (stat != STAT_SPEED && gBattleMons[battlerDef].statStages[stat] < DEFAULT_STAT_STAGE)
         return NO_INCREASE;
 
     // TODO: Avoid decreasing stat if

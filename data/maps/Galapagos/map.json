@@ -154,9 +154,9 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
+      "trainer_sight_or_berry_tree_id": "ITEM_BLACK_AUGURITE",
       "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_GALAPAGOS_ULTRA_BALL"
+      "flag": "FLAG_ITEM_GALAPAGOS_BLACK_AUGURITE"
     }
   ],
   "warp_events": [

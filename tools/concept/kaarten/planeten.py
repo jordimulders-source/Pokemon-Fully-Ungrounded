@@ -108,12 +108,20 @@ def teken():
         if not onder: return
         g.r(X0,Y1-2,X1,Y1-2,GOUD[3]); g.r(X0,Y1-1,X1,Y1,GOUD[1]); g.r(X0,Y1-1,X1,Y1-1,GOUD[0]); g.r(X0,Y1+1,X1,Y1+14,NACHT[4]); g.r(X0+1,Y1+1,X1-1,Y1+13,NACHT[2]); g.r(X0+1,Y1+1,X1-1,Y1+3,NACHT[3]); g.r(X0+1,Y1+11,X1-1,Y1+12,GOUD[2]); g.r(X0+1,Y1+13,X1-1,Y1+13,GOUD[3])
         for x in range(x0,x1+1): X=x*P; g.r(X+5,Y1+5,X+10,Y1+9,NACHT[4]); g.r(X+6,Y1+6,X+9,Y1+8,GLOED[1] if (x-CX)%2==0 else HERA[1]); g.r(X+6,Y1+6,X+7,Y1+6,GLOED[0] if (x-CX)%2==0 else HERA[0]); g.r(X+15,Y1+4,X+15,Y1+10,NACHT[1]); g.r(X,Y1+4,X,Y1+10,NACHT[3])
-        for L_,bb,m_,t in ((9,13,3,1),(15,19,0,0),(12,13,19,0)):          # rots eronder: stompe brokken, per 32 drie, elk met een lichte, een gewone en een donkere kant
-            for x in range(X0+2,X1-1):
-                u=(x-X0-m_)%32
-                if u>=bb: continue
-                v=(u+.5)/bb; d=min(x-X0,X1-x); h=min(int(L_*(1-abs(v*2-1)**2.4)**.7)+4,4+d)
-                for j in range(h): q=4 if j==h-1 or u in(0,bb-1) and j>4 else min(3,(1 if v+j*.022<.36 else 2 if v+j*.03<.80 else 3)+t+(j<2)); q=min(3,q+1) if q<4 and j>h-4 and v>.25 else q; g.p(x,Y1+15+j,PUIN[q])
+        n=X1-X0-3; F=[]; x=0; rr=random.Random(8)                  # rots eronder: één brok over de hele breedte, in facetten, in het midden het diepst
+        while x<n: b_=rr.randint(7,17); b_=n-x if n-x-b_<7 else b_; F.append((x,b_,rr.randint(-3,3))); x+=b_
+        diep=lambda u:5+17*(1-abs(u/n*2-1)**2.2)
+        for x in range(n):
+            for j in range(26):                                   # facetten lopen naar onderen toe naar het midden
+                w=n/2+(x-n/2)*(1+j/34)+(1.5 if j%9>5 else 0)
+                if not 0<=w<n: break
+                f=max(i for i,q in enumerate(F) if q[0]<=w); x0_,b_,d_=F[f]; v=(w-x0_)/b_; e=F[f+1][2] if f+1<len(F) else 0; h=diep(w)+d_*(1-v)+e*v+(2.2 if .35<v<.75 else 0)
+                if j>=h: break
+                laag=f%2*4+9; q=4 if j>=h-1 else 3 if j<2 else 1 if v<.34+.12*(f%3) else 2                 # een breuklijn halverwege, per facet op een andere hoogte
+                if q<4 and (j>h-5 or v>.86): q=min(3,q+1)
+                if q<3 and j==laag and v>.2: q=3
+                elif q==2 and j==laag+1 and v<.8: q=1
+                g.p(X0+2+x,Y1+15+j,PUIN[q])
     for z,q in enumerate(ZALEN): rand(CX-PL_B,q['py'],CX+PL_B,q['py']+4,z>0)
     rand(CX-7,LD['y0'],CX+7,LD['y1'])
     q=ZALEN[0]; Y=(q['py']+5)*P
@@ -162,7 +170,6 @@ def aankleden(K,D):
     g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
     for x in (CX-4,CX+4): zet(zuil8(),x,y0+1,1,0,-3)
     meubel(pm.orrery3(),CX-5,y0+4,2,0,True); meubel(pm.ring3(),CX+4,y0+4,2,2,True); D['poort'].append((CX+4,y0+4))      # links en rechts van het podium
-    for x in (CX-7,CX+7): meubel(pm.plant3(),x,LD['y1'],1,-8 if x>CX else 8)
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
     y=HAL['y0']; meubel(pm.ring3(),CX+3,y,2,0,True); D['poort_hal']=(CX+3,y); meubel(pm.kast3(2),CX-5,y,2,0); meubel(pm.tafel3(),CX-5,HAL['y1'],2,1); meubel(pm.stoel(HOUT,NACHT),CX-3,HAL['y1'],1,1); meubel(pm.plant3(),CX+5,HAL['y1'],1,-6)
@@ -180,6 +187,7 @@ def eenpalet(K):
     for A,B in ((bn.ZWARTM,NACHT),(bn.DONKERH,HOUT),(bn.TEJA,PUIN),(bn.OKER,GOUD),(bn.BLW,HERA),(bn.ROZE,MAGR),(bn.KLEI,PUIN)):          # dezelfde reeksen als de rest van de zaal
         for k,q in zip(A,B): M.setdefault(k,M.get(q,q))
     M={tuple(int(v)&0xF8 for v in k[:3]):tuple(int(v)&0xF8 for v in q[:3]) for k,q in M.items()}
+    for k in SCHIJF+SCHIJF2+LICHT: M.pop(tuple(int(v)&0xF8 for v in k[:3]),None)      # de schijf van het gat houdt zijn eigen kleuren
     for c in (K.g[0],K.b[0]):
         a=c.a; a[...,:3]&=0xF8; o=a.copy()
         for k,q in M.items(): m=(o[...,:3]==np.array(k,np.uint8)).all(-1)&(o[...,3]>0); m[:LD['y0']*P+4]=False; a[m,:3]=q

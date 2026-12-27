@@ -85,9 +85,9 @@ def rots(s,r):
         return d
     T.zet(f,stof,PUIN); return af(T,PUIN[4])
 def puin():
-    """wolk van brokken op een baan, 32x32 rond het midden van de cel"""
-    c=C(48,40)
-    for s,r,x,y in ((1,4,6,6),(2,3.4,30,2),(5,3,37,22),(3,6.5,24,16),(4,7.5,8,14),(6,3,18,4),(7,2.4,4,28),(8,2.4,28,31)): o=rots(s,r); c.at(o,x,y)
+    """wolk van brokken op een baan, binnen 32x32 rond het midden van de cel: een groot brok, een kleiner en gruis"""
+    c=C(32,32)
+    for s,r,X,Y in ((3,2.2,25,4),(1,2.6,5,24),(6,2.2,14,28),(4,6.6,11,11),(5,4.6,23,20)): o=rots(s,r); y,x=np.nonzero(o.a[...,3]); o=o.a[y.min():y.max()+1,x.min():x.max()+1]; q=C(o.shape[1],o.shape[0]); q.a[:]=o; c.at(q,X-q.w//2,Y-q.h//2)
     return c
 # ---- baan: op elke plek een sterretje, ertussen stippen; hier en daar een pijltje in de draairichting
 PIJL={(1,0):'..X..|...X.|XXXXX|...X.|..X..',(1,1):'.XXXX|...XX|..X.X|.X..X|X....'}

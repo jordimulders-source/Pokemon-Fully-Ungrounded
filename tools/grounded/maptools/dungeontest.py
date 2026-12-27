@@ -1,6 +1,7 @@
 """Speelt de dungeons van Sielo na in de emulator: voert de reeks van de oplosser (tools/concept/kaarten/dungeons.py) echt uit, met knoppen.
 python3.11 dungeontest.py <map met test.gba en intro.bin> <werkmap van spel.py> <plek> [doel]
 De test-ROM: testrom.py <map> "$(python3 dungeontest.py script)". Beelden komen in <map>/<plek>_<stap>.png; eindigt met OK of FOUT.
+Met OPGELOST=<plek van fuDungeons in SaveBlock1> begint de puzzel als eerder opgelost: dan moet je er zonder handelingen doorheen kunnen lopen.
 Met GIF=1,2 in de omgeving komen de stappen 1 en 2 als <map>/<plek>.gif (15 fps)."""
 import sys,os,re,json
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -29,17 +30,25 @@ def pad(z,mijd=()):
             if p in v or not(0<=p[0]<Q['W'] and 0<=p[1]<Q['H']) or not vrij(*p) or p in OBS or p in mijd and p!=z: continue
             h,i=cel(*c)>>12,cel(*p)>>12
             if h and i and h!=i: continue
-            v[p]=(c,r); q.append(p)
+            p=TRAP.get(p,p)                                     # ladder: je komt op de andere verdieping uit
+            if p not in v: v[p]=(c,r); q.append(p)
     if z not in v: return None
     u=[]
     while v[z]: z,r=v[z]; u.append(r)
     return u[::-1]
 def stap(r):
-    a=speler(); s.e.core.set_keys(KEYS[r])
+    a=speler(); doel=TRAP.get((a[0]+DX[r][0],a[1]+DX[r][1])); s.e.core.set_keys(KEYS[r])
     for i in range(40):
         s.e.run(1)
         if speler()!=a: break
-    s.e.core.set_keys(); s.e.run(14); return speler()!=a
+    s.e.core.set_keys(); s.e.run(14)
+    if doel:
+        for i in range(60):
+            if speler()==doel: break
+            s.e.run(4)
+        rust(); KRT.clear(); s.zeg(f'  ladder {a} -> {speler()}')
+        if doel!=speler(): s.zeg('FOUT ladder'); return False
+    return speler()!=a
 def rust():
     """wachten tot er niets meer beweegt en de speler vrij is"""
     p=None; n=0; T=0
@@ -74,8 +83,10 @@ def bij(pt):
     if not best: s.zeg(f'NIET BIJ {pt}'); return False
     if not loop_(best[1],STAP): return False
     kijk(best[2]); return True
-LOCK=sym('sLockFieldControls'); info_n=''.join(t.capitalize() for t in K.split('_')); OBS=dichtbij(); P_=G_['punten']; st=[tuple(c) for c in G_['stap']]; STAP=set(st)
-m=s.mem(); m.u16[sym('gSpecialVar_0x8004')]=DUN.index(K); debug_script(s.e,1); s.e.run(200); m.u8[sym('sWildEncountersDisabled')]=1; rust(); s.zeg(f'begin {s.plek()} speler {speler()}'); s.e.shot(f'{MAP}/{K}_00.png'); fout=0
+LOCK=sym('sLockFieldControls'); info_n=''.join(t.capitalize() for t in K.split('_')); OBS=dichtbij(); P_=G_['punten']; st=[tuple(c) for c in G_['stap']]; STAP=set(st); TRAP={}; [TRAP.update({tuple(a):tuple(b),tuple(b):tuple(a)}) for a,b in G_['trap']]
+m=s.mem(); m.u16[sym('gSpecialVar_0x8004')]=DUN.index(K); KLAAR=os.environ.get('OPGELOST')
+if KLAAR: m.u32[m.u32[sym('gSaveBlock1Ptr')]+int(KLAAR,0)+4*DUN.index(K)]=1<<31|G_['blijft']
+debug_script(s.e,1); s.e.run(200); m.u8[sym('sWildEncountersDisabled')]=1; rust(); s.zeg(f'begin {s.plek()} speler {speler()}'); s.e.shot(f'{MAP}/{K}_00.png'); fout=0
 OPN=[int(q) for q in os.environ.get('GIF','').split(',') if q]; BEELD=[]; _run=s.e.run; stapnr=0
 def _opname(n):
     for _ in range(n):
@@ -83,7 +94,7 @@ def _opname(n):
         if stapnr in OPN and _opname.t%4==0: BEELD.append(s.e.img.to_pil().convert('RGB'))
 _opname.t=0
 if OPN: s.e.run=_opname
-for i,a in enumerate(G_['reeksen'][DOEL],1):
+for i,a in enumerate(() if KLAAR else G_['reeksen'][DOEL],1):
     stapnr=i; ok=True; k=re.match(r'wissel|dicht|open|kalf|sluis|sein|plant|oogst|spoor|kar|laag|hoog|terug|spiegelkamer',a); k=k[0] if k else 'ster'; n=re.findall(r'\d+',a)
     if k in('wissel','dicht','open'): ok=bij([tuple(p[:2]) for p in P_ if p[2]==int(n[0])-1]); a_()
     elif k=='kalf': ok=bij([tuple(p[:2]) for p in P_ if p[2]==int(n[0])-1]); a_()
@@ -93,7 +104,7 @@ for i,a in enumerate(G_['reeksen'][DOEL],1):
     elif k=='spoor': KRT.clear(); ok=bij([tuple(p[:2]) for p in P_ if p[2]>=128 and not vrij(*p[:2])]); a_(); s.e.run(200); [(s.e.press('A',after=40)) for _ in range(6) if s.mem().u8[LOCK]]
     elif k=='kar': ok=loop_((int(n[0]),int(n[1])),STAP)
     elif k in('laag','hoog'): ok=loop_(tuple(P_[int(n[0])-1][:2]),STAP)
-    elif k=='terug': KRT.clear(); ok=loop_(next(c for c in st[4:] if pad(c,STAP)),STAP)
+    elif k=='terug': KRT.clear(); ok=loop_((int(n[0]),int(n[1])),STAP)
     elif k=='ster': ok=loop_(tuple(P_[int(n[0])][:2])); kijk(RN[a[-1]]); a_()
     elif k=='spiegelkamer':
         km=G_['kamers'][int(n[0])-1]; ok=loop_((km['x']+km['start'][0],km['y']+km['h']-1)); rust(); s.e.shot(f'{MAP}/{K}_{i:02}a.png')

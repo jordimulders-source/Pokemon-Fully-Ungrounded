@@ -4954,16 +4954,6 @@ static u16 GetTrainerBattleBGM(u16 trainerId)
 
     trainerClass = GetTrainerClassFromId(trainerId);
 
-    // Project Grounded: het Juan-gevecht op Route 129 krijgt de FRLG Gym Leader-muziek
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
-     && (trainerId == TRAINER_JUAN || trainerId == TRAINER_BROCK))
-        return MUS_RG_VS_GYM_LEADER;
-
-    // Project Grounded: Prof. Oak vecht op het lab-thema uit FRLG
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL))
-     && trainerId == TRAINER_PROF_OAK)
-        return MUS_RG_OAK_LAB;
-
     // Project Grounded: Keccles vecht op salsa dura
     if (trainerId == TRAINER_KECCLES_1 || trainerId == TRAINER_KECCLES_2 || trainerId == TRAINER_KECCLES_3
      || trainerId == TRAINER_KECCLES_FRONTIER)

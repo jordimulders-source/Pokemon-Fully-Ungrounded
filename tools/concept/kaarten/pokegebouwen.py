@@ -258,9 +258,57 @@ def begroeid(r,m,seed=1,n=9,verf=True):
         for j in range(-b,b+1):
             h=int((1-(abs(j)/(b+1))**2)*rg.uniform(3,6))+1
             for k in range(-2,h):
-                if 0<=x+j<W and 0<=y+k<H and m[y+k,x+j]: I[y+k,x+j]=MOS[0 if k<1 and j<1 else 1 if k<h-2 else 2]+(255,)
+                if 0<=x+j<W and 0<=y+k<H and m[y+k,x+j] and (not r.get('fijn') or r['id'][y+k,x+j]==r['id'][y,x]): I[y+k,x+j]=MOS[0 if k<1 and j<1 else 1 if k<h-2 else 2]+(255,)
                 elif 0<=x+j<W and 0<=y+k<H and k>=0 and False: pass
     return r
+def losse_arm(kant,maat):
+    """losse arm van Claydol, overgenomen (niet zelf gebouwd). maat 1 = het model op zijn eigen pixelraster; maat 2 = dat
+    twee keer zo groot met scale2x. Beide krijgen een nieuwe contour van een pixel. kant -1 links, 1 rechts. Geeft RGBA."""
+    a=np.array(Image.open(BAL+'claydol_model/model_natief_samengesteld.png').convert('RGBA')); m=(a[...,3]>127)&(a[...,:3].min(-1)<236)
+    H,W=m.shape; best=None; vrij=m.copy()                            # samenhangende stukken; de armen zijn de twee grote onderaan buiten het lijf
+    while vrij.any():
+        y,x=np.argwhere(vrij)[0]; d=np.zeros_like(m); d[y,x]=True; st=[(y,x)]; vrij[y,x]=False
+        while st:
+            y,x=st.pop()
+            for j in (-1,0,1):
+                for i in (-1,0,1):
+                    if 0<=y+j<H and 0<=x+i<W and vrij[y+j,x+i]: vrij[y+j,x+i]=False; d[y+j,x+i]=True; st.append((y+j,x+i))
+        yy,xx=np.nonzero(d); k=(xx.mean()-W/2)*kant
+        if len(yy)>90 and k>0 and yy.mean()>H*.55 and (best is None or k>best[0]): best=(k,d)
+    d=best[1]; y,x=np.nonzero(d); sl=np.s_[y.min()-1:y.max()+2,x.min()-1:x.max()+2]; q=np.pad(np.where(d[...,None],a,0),((2,2),(2,2),(0,0))); y+=2; x+=2; q=q[y.min()-1:y.max()+2,x.min()-1:x.max()+2].astype(int); q[...,3]=np.where(q[...,3]>0,255,0)
+    c=q[...,:3]; donker=(q[...,3]>0)&(c.max(-1)<48); vul=(q[...,3]>0)&~donker; q[~vul]=0
+    c=np.where(vul[...,None],c*1.17,c); R_=np.array(ARMK+[(168,48,56),(200,88,80)]); f=(c[...,0]-c[...,1]>45)&vul; w=np.array([.3,.59,.11])**.5; e=(((c[:,:,None]-R_)*w)**2).sum(-1)+np.where(f[...,None]!=np.array([0]*len(ARMK)+[1,1],bool),1e6,0); q[vul,:3]=R_[e.argmin(-1)][vul]
+    z=np.pad(q,((1,1),(1,1),(0,0))); g=lambda j,i:z[1+j:z.shape[0]-1+j,1+i:z.shape[1]-1+i]; A,B,C,E=g(-1,0),g(0,1),g(0,-1),g(1,0); eq=lambda a,b:(a==b).all(-1); U=np.zeros((q.shape[0]*2,q.shape[1]*2,4),int)
+    for (j,i),v,h,v2,h2 in (((0,0),A,C,E,B),((0,1),A,B,E,C),((1,0),E,C,A,B),((1,1),E,B,A,C)): t=eq(v,h)&~eq(v,h2)&~eq(h,v2); U[j::2,i::2]=np.where(t[...,None],v,q)
+    if maat==1: U=q
+    m=U[...,3]>0; U[groei(m)&~m]=(52,44,48,255); U[...,:3]&=0xF8; return U.astype(np.uint8)
+ARMK=hx('ece4cc d4cab0 b4aa94 988f7e 786c5a 5c5244')
+def zet_arm(r,a,x,y,z):
+    """arm met zijn onderste punt op plek (x,y,z) in de wereld; met een schaduwplek aan de voet"""
+    X,Y=naar(r); sx,sy,_=x,y*CA-z*SA,0; ry,rx=np.nonzero(a[...,3]); vx=rx[ry>=ry.max()-2].mean(); k=max(2.,a.shape[1]*.16)
+    s_=(np.hypot((X-sx-1.5)/(k*1.5),(Y-sy)/(k*.7))<1)&(r['id']>=0)&~r['rand']; doe(r,s_,SK[3]); doe(r,(np.hypot((X-sx)/(k*.95),(Y-sy)/(k*.5))<1)&s_,SK[4])
+    H,W=r['H'],r['W']; ox=int(round(W/2+sx-vx)); oy=int(round(H-r['grond']-sy-ry.max())); 
+    for j,i in zip(ry,rx):
+        if 0<=oy+j<H and 0<=ox+i<W: r['img'][oy+j,ox+i]=a[j,i]; r['id'][oy+j,ox+i]=-1
+def mos(r,seed,n,maat,niet=(),weg=False,kop=-1):
+    """mos op het oppervlak zelf: plukken op wat echt naar boven wijst, binnen een deel, met een rafelrand en eigen contour"""
+    rg=np.random.RandomState(seed); P,N,I=r['P'],r['N'],r['id']; al=I>=0; H,W=I.shape; rand=al&~krimp(al); c_=r['img'][...,:3].astype(int); vrij=~np.isin(I,niet)&~np.broadcast_to(weg,I.shape)&~groei((c_[...,0]-c_[...,1]>50)&al,2)&~groei((c_.sum(-1)<170)&al&~r['rand']); top=al&(N[...,1]>.92)&vrij; y,x=np.nonzero(top); vol=np.zeros((H,W),bool); klaar=[]
+    for i in rg.permutation(len(y)):
+        if len(klaar)>=n: break
+        c=P[y[i],x[i]]; k=I[y[i],x[i]]
+        if any(ln(c-e)<maat*4 for e in klaar): continue
+        klaar.append(c); d=P-c; f=np.arctan2(d[...,2],d[...,0]); g=maat*rg.uniform(.8,1.5)*(.72 if k==kop else 1)*(1+.22*np.sin(f*3+seed+i)+.14*np.sin(f*7+i)); p=(I==k)&(ln(d*V(1,1,1.15))<g)&(N[...,1]>.62)&vrij
+        if p.sum()<14: continue
+        u=np.nonzero(p.any(0))[0]
+        for q in u[1:-1]:                                            # rafels die over de rand hangen
+            z=np.nonzero(p[:,q])[0].max(); e=(q*7+i)%4
+            if e<3: p[z+1:z+1+e,q]|=(I[z+1:z+1+e,q]==k)&(N[z+1:z+1+e,q,1]>.1)&vrij[z+1:z+1+e,q]
+        vol|=p
+    onder=vol&~np.roll(vol,-1,0); boven=vol&~np.roll(vol,1,0); s_=(np.sin(np.floor(P[...,0]/2)*12.9+np.floor(P[...,2]/2)*78.2)*43758)%1
+    doe(r,vol,MOS[1]); doe(r,vol&(boven|(s_<.28)),MOS[0]); doe(r,vol&(s_>.82),MOS[2]); doe(r,onder,MOS[2]); doe(r,vol&rand,MOS[3]); return r
+def verweer(r,seed):
+    """rode verf deels weggesleten"""
+    c=r['img'][...,:3].astype(int); yy,xx=np.mgrid[0:r['H'],0:r['W']]; doe(r,(c[...,0]-c[...,1]>50)&((np.sin(xx/3.1+yy/2.3+seed)+np.sin(yy/4.1-xx/5.))>.3),SK[4]); return r
 def baltoy_beeld(oud=False):
     r,h=sokkel(20,13,24,80,96); k=zet(r,snij(BAL+'af/baltoy_regional.png'),0,h-3)
     return begroeid(r,k|(r['img'][...,3]>0),3,8) if oud else r
@@ -279,7 +327,7 @@ def claydol_kolos(oud=False):
     for s in (-1,1): D.append(Deel(ell((s*24,y0+82,35),(17,16,8)),S_,dr=dr)); ogen.append(len(D)-1)
     for i in range(10):                                             # krans van ogen, vijf aan elke kant
         a=math.radians((i-4.5)*27+(6 if i>4 else -6)); D.append(Deel(ell((76*math.sin(a),y0+82+56*math.cos(a),0),(11.5,11.5,9)),S_,dr=dr,vlak=-1 if i==9 else 0)); ogen.append(len(D)-1)
-    for s in (-1,1): D+=[Deel(buis([(s*74,12,26),(s*78,34,26),(s*84,52,26)],[6,7,9]),S_,dr=dr),Deel(buis([(s*84,52,26),(s*86,64,26)],[12,8]),S_,groeven('x',6,1.2),dr=dr),Deel(doos((s*75,6,26),(15,6,12),1),S_,plint(15,99),dr=dr)]
+    for s in (-1,1): D.append(Deel(doos((s*76,6,26),(15,6,12),1),S_,plint(15,99),dr=dr))
     n=len(D); D+=[Deel(doos((0,y0/2+3,0),(48,y0/2-3,28),1),S_,plint(48,0),dr=dr),Deel(doos((0,6,0),(57,6,36),1),S_,plint(57,99),dr=dr)]
     r=beeld(224,208,D,grond=32,contour=S_[6]); P=r['P']; X,Y=naar(r)
     for i in ogen:                                                  # dichte ogen (streep) en open ogen (stip), om en om zoals op de sprite
@@ -291,10 +339,9 @@ def claydol_kolos(oud=False):
     f=ergens(r,1); x=np.abs(P[...,0]); v=f&(P[...,2]>4)                  # buikpatroon
     for a,b,c,d in ((5,26,7,40),(5,38,16,40),(14,28,16,40),(10,26,16,28)): doe(r,v&(x>a)&(x<c)&(yb>b-14)&(yb<d-14),RD[2])
     l=v&trapband(yb-33,P[...,0],3,2); doe(r,l,S_[5])
-    for i,d in enumerate(D):                                        # rode banden om de armen
-        if i in (n-6,n-3): m=ergens(r,i); yy=P[...,1]; doe(r,m&((np.abs(yy-24-P[...,0]*.0)<1.6)|(np.abs(yy-31)<1.6)|(np.abs(yy-38)<1)),RD[2])
+    for s in (-1,1): zet_arm(r,losse_arm(s,2),s*74,12,27)
     m=ergens(r,n)&~r['rand']; v=m&(r['N'][...,2]>.6); l=v&trapband(P[...,1]-14,P[...,0],4,2); doe(r,l,S_[5]); doe(r,np.roll(l,1,0)&v&~l,S_[1])
-    return begroeid(r,r['img'][...,3]>0,11,22) if oud else r
+    return mos(verweer(r,11),11,15,8,ogen[:2]+[5],(r['id']==n+1)&(np.abs(P[...,0])>46)&(P[...,2]<28),0) if oud else r
 GEBOUWEN=dict(gengas=gengas,sipmate=sipmate,salticonda=salticonda,djrotom=djrotom,ludicolo=ludicolo,blobble=blobble,starmie=starmie,glyptitan=glyptitan)
 BEELDEN=dict(baltoy=baltoy_beeld,claydol=claydol_beeld,baltoy_groot=baltoy_groot,claydol_kolos=claydol_kolos)
 NAMEN={**GEBOUWEN,**BEELDEN,**{n+'_oud':(lambda f=f:f(True)) for n,f in BEELDEN.items()}}

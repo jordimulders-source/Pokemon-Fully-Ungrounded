@@ -22,8 +22,9 @@ Lagunegrot_EventScript_Npc2::
 
 Lagunegrot_Text_Npc1:
 	.string "Four big holes, one big pressure.\n"
-	.string "With all of them open you get a\l"
-	.string "warm foot and nothing else.\p"
+	.string "Two down here, two upstairs, same\l"
+	.string "steam. With all of them open you\l"
+	.string "get a warm foot and nothing else.\p"
 	.string "Put a lid on one, and the others\n"
 	.string "start to throw. Put a lid on\l"
 	.string "three, and the last one throws you\l"
@@ -31,7 +32,7 @@ Lagunegrot_Text_Npc1:
 
 Lagunegrot_Text_Npc2:
 	.string "I came in by the desert. The small\n"
-	.string "hole over there blows you back to\l"
-	.string "the start. It blew my hat back an\l"
-	.string "hour ago.$"
+	.string "holes only ever blow you back\l"
+	.string "where you came from. One of them\l"
+	.string "has my hat.$"
 

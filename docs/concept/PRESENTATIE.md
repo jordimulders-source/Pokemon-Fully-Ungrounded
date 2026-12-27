@@ -13,6 +13,8 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 
 Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloeien, mist/zonnestralen/wolkenschaduwen, bewegende wereld, één groot moment per gebied, cutscenes met grote beelden, portretten, eigen Pokédex/tas/teamscherm.
 
+**Visuele ronde 1 (27 dec), wacht op Jordi:** `interface/visueel_r1/README.md` (plaatsnaam, lucht, overgangen, evolutie, dialoogvak; en wat er nog oud is).
+
 ## Gevechtsinterface
 - **Ronde 1** (`interface/r1/`, `overzicht.png`, script `maak.py`): schetsen op 240×160 met de echte fonts over een echt gevecht. Nog niets in de code.
   - **A, weefsel:** crème vakken met een geweven rand, wijnrood; acties 2×2, moves 2×2 met een typekleur en PP bij elke move.

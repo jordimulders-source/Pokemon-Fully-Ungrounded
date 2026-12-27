@@ -4,8 +4,27 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 1 (wacht op Jordi, niet in de ROM)
-Zes proefkamers, `r1/vel.png` (los: `r1/<naam>.png`, meubels: `r1/meubels.png`). De mensen zijn alleen aankleding. De beelden komen uit de GBA-data (13 paletten, niets samengevoegd); in de emulator nog niet belopen. De plattegronden zijn nagerekend: elke open plek is bereikbaar.
+## Ronde 3 (27 dec, wacht op Jordi, niet in de ROM)
+`r3/vel.png` (los: `r3/center.png`, `wever.png`, `zout.png`). Jordi: "liever dat de poke center opeens super geavanceerd wordt".
+
+- **Center:** genezingskern met lichtzuil, twee genezingstanks met onze Pokémon, gebogen balie met schermen, pc-terminal met opslagboxen, twee drankautomaten, weerkaart, hologramtafels en lichtlijnen in de vloer.
+- **Wevershuis:** groot getouw, wolkast, lemen oven, verfkuipen, droogrek, spinnewiel, verhoogde slaapvloer met trap, uitzicht op de kloof met de kabelbaan.
+- **Zouthuis:** pekelpoel die de lucht weerspiegelt, kristallen, zeshoeken van de zoutvlakte als vloer, bednis uit zout, panoramaraam.
+- Elk een eigen tegelset: 741, 430 en 579 tegels, hoogstens 13 paletten, niets samengevoegd of afgeweken. Elke open plek bereikbaar. Emulator nog niet gedaan. Eén keer door een agent gekeurd; de reparaties daarna zijn door Claude zelf nagekeken.
+- Techniek: `tools/concept/kaarten/hightech.py` (Center en bouwstenen) en `huizen_binnen.py` (klasse `Huis`, huizen).
+- Samba, boomhut en berghut volgen als deze lat goed is.
+
+## Ronde 2 (afgekeurd)
+Jordi: "super saai en simplistisch, poke center is echt een achteruitgang, klopt ook helemaal niks van, assets die half niet af zijn, geen pc, hele minimalistische balie, de huisjes zien er echt saai uit ook".
+Dezelfde zes plekken, helemaal opnieuw: `r2/vel.png` (los: `r2/<naam>.png`). Beelden teruggelezen uit de GBA-data: 12–13 paletten, 430–480 tegels per twee kamers, niets samengevoegd. Elke open plek is bereikbaar; in de emulator nog niet belopen.
+
+- **Meubels en vloeren van Game Freak zelf** (Emerald en FireRed), los van hun vloer geknipt en omgezet naar de kleurenset van de kamer. Zo hebben ze allemaal dezelfde kijkhoek, lijnkleur en schaduwkant.
+- **Eigen stukken alleen waar het moet** (weefgetouw, lemen oven, haard, trommels, verenkostuums, kristallen, boom, kleden, ramen), in dezelfde regels: leiblauwe omlijning, groot bovenvlak, smalle voorkant, licht van links.
+- **Ovale kleden zijn weg**, kleden zijn rechthoeken die plat liggen. Per kamer twee of drie hoofdkleuren.
+- **De boom** staat niet meer op een kleed: hij groeit bij de achterwand door de hut en verdwijnt bovenin in zijn kruin.
+
+## Ronde 1 (afgekeurd)
+Jordi: "kijk er eens kritischer naar, inconsistente assets, lo fi, perspectief klopt niet, kleuren die vloeken, dingen die niet goed staan, een boom in een stuk tapijt, moet echt beter". Oorzaak: elk meubel was los door een script als volume gebouwd. Beelden in `r1/`.
 
 | Kamer | Plek | Idee van Claude |
 |---|---|---|
@@ -16,10 +35,9 @@ Zes proefkamers, `r1/vel.png` (los: `r1/<naam>.png`, meubels: `r1/meubels.png`).
 | boom | Astrazonas | ronde boomhut met een levende stam dwars door de kamer, jungle eromheen |
 | berghut | Helado Heights | blokhut met open haard en een slaapvloer met trap |
 
-Twee keer door een agent gekeurd; daarna stoel, ton en de zoutoven nog aangepast (door Claude zelf nagekeken).
-
 ## Techniek
-- `tools/concept/kaarten/binnen.py`: kamer in elke vorm uit een plattegrond in tekst, vloeren, wanden, zonlicht, meubels als volume. `binnen_r1.py`: de kamers.
-- Indelen: `python3 -B binnen_r1.py <uitmap> snel` (1 s, meldt onbereikbare cellen). Echt omzetten: zonder `snel` (±40 s).
-- Twee kamers samen: 620–790 tegels. Voorstel: per plaats één tegelset (max. 1024 tegels) met de gedeelde meubels, en daarin alle kamers van die plaats.
-- Naar de ROM: `BIN`, `MAT` en de Centers/winkels in `tools/grounded/maptools/sielo_wereld.py`; de zuster staat op (7,0) van het plan achter de balie (`k.achter`).
+- `tools/concept/kaarten/echt.py`: knipt echte meubels uit de tilesets (`ST` = de lijst, kolom en rij op het metatile-blad). Vel met alles: `python3 -B echt.py uit.png`.
+- `tools/concept/kaarten/interieur.py`: kleurenreeksen (`W`), omkleuren per kleurgroep (`st('sofa',h='rood')`), eigen stukken en de klasse `Kamer`. `interieur_r2.py`: de kamers.
+- Indelen: `python3 -B interieur_r2.py <uitmap> snel` (meldt onbereikbare cellen). Echt omzetten: zonder `snel`.
+- `binnen.py` levert alleen nog `set_maken` en `bereik`; de meubels daarin niet meer gebruiken.
+- Naar de ROM: `BIN`, `MAT` en de Centers/winkels in `tools/grounded/maptools/sielo_wereld.py`; de zuster staat op (7,1) van het plan achter de balie (`k.achter`).

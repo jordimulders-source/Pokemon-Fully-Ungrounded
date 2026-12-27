@@ -281,6 +281,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for n,cs in q['uit'].items():
         WN[n]=len(wa)+len(cs)//2
         for i,c in enumerate(cs): wa.append(warp(*c,*I['uit'][n])); n in q.get('naar',{}) and wa[-1].update(cel=i)   # delen: cel voor cel, zo verspringt er niets
+    for a,b in q.get('dungeon',{}).get('trap',()): i=len(wa); wa+=[warp(*a,ID,i+1),warp(*b,ID,i)]          # ladders tussen de verdiepingen
     I['wn']=WN; I['q']=q; huis=0
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
@@ -340,7 +341,7 @@ for k,I in INHOUD.items():                                      # nu alle nummer
     for q in wa:
         doel=ID2.get(q['dest_map'][4:])
         c=q.pop('cel',None)
-        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
+        if doel and doel!=k: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
 # ---- binnenkant van de gyms
 for k,(n_,fn) in gymzalen.GYM.items():
@@ -391,7 +392,8 @@ print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3))); assert max(len(j[q
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
 vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
 blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL)),'#endif')
-nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,1000); nrs=[n for n in nrs if n>=1090]+[n for n in nrs if n<1090]; assert len(TR)<=len(nrs),(len(TR),len(nrs)); print('trainernummers over',len(nrs)-len(TR),'vlaggen over',len(vl)-len(FL))
+vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('include/constants/opponents.h'))}; vrij=[n for n in rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,6)[::-1] if n not in vast.values()]
+nrs=[vast.get(t[0]) or vrij.pop(0) for t in TR]; assert len(set(nrs))==len(TR); print('trainernummers over',len(vrij),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
 blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')

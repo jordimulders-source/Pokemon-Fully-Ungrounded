@@ -185,7 +185,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Een uitzicht moet op het scherm passen:** 15×10 tegels. Wat verder dan 5 rijen boven de speler ligt, ziet hij niet; laat hem erheen lopen (landtong).
 - **Beloningen controleren op bereikbaarheid zonder Surf**, tenzij Surf de bedoeling is.
 - **Pokémon op de kaart:** eigen soorten hebben meestal nog geen overworldsprite en tonen dan de pop; eerst in het spel bekijken.
-- **Trainernummers zijn op** (63 vrije gebruikt), maar er zijn 1120 nummers gedefinieerd en ±114 in gebruik: eerst oude opruimen.
+- **Trainernummers:** sinds 27 dec 926 vrij; `sielo_wereld.py` houdt bestaande nummers vast en deelt vrije uit van hoog naar laag.
+- **Regiokaart zoals Hoenn:** alleen steden en dorpen een icoon, wegen als doorlopende banen, geen eigen tekens; elke weg wordt getekend (Jordi, 27 dec); houd een vakje groen tussen twee banen, anders worden ze één oranje vlak.
 - **Nieuwe plek op de regiokaart:** rij in `PLEK` van `tools/grounded/regiokaart_rom.py`, dan dat script draaien.
 - **Puzzelzalen (26 dec):** teken elke stand van de zaal onder elkaar en compileer ze samen (`gymzaal.py`); de verschillen worden vanzelf `setmetatile`-lijsten. Laat een zoeker over alle standen bewijzen dat je nooit vastloopt, en speel de gevonden oplossing na in de emulator (`zaaltest.py`). Verandert er iets buiten beeld, laat de camera er dan eerst heen gaan.
 
@@ -201,7 +202,27 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Puzzels met een klok (26 dec):** reken niet alleen de banen door maar ook de echte cellen: het lopen op het plateau maakte van 32 stappen er 152; een andere beginstand bracht het op 40 (`planeten.py`). Zwart nooit als laatste kleur in een vast palet: `gba.py` ziet dat als opvulling.
 
 ## Interieurs (27 dec)
+- **Ontwerp een ruimte, vul geen kamer (ronde 3):** losse nette Game Freak-meubels in een lege doos bleven "super saai en simplistisch" (Jordi). Begin met één groot blikvangerstuk, een wand van 48 px met eigen bouwkunst en een vloer die bij de plek hoort.
+- **Leg er altijd het Emerald-origineel naast en tel wat erin staat** (Center: pc, balie, geneesmachine, zithoek); minder dan het origineel is een achteruitgang.
+- **Controleer het teruggelezen GBA-beeld:** wat achter een figuur staat maar in dezelfde cel als de balie valt, dekt hem af; losse Pokémon als figuur in plaats van als tegels (scheelt paletten).
+- **Begin bij Game Freak, niet bij een leeg canvas:** zelfgebouwde meubels gaven elk een eigen kijkhoek en lijn ("lo fi, perspectief klopt niet", Jordi). `echt.py` knipt echte meubels uit de tilesets; `st(naam, h='rood')` zet ze om naar de kleuren van de kamer. Eigen stukken alleen als het niet bestaat, en in dezelfde regels (leiblauwe lijn, groot bovenvlak, smalle voorkant).
+- **Vloer weghalen per pixel vergelijken met een lege tegel op dezelfde plek**, en stoppen bij de lijnkleur; op kleur alleen lekt het door open randen. Daarna `sluit()` voor gaten in de rand. Delen met de kleur van de vloer (hoofdeinde van een bed) in `VAST`.
+- **Kleuren:** twee of drie hoofdkleuren per kamer, vloer met weinig contrast, kleden met een licht veld. Een kleed is een rechthoek; een ovaal klopt niet in deze hoek.
+- **Niets half op een kleed**, een oven of kast tegen de wand, een zitbank met de voorkant naar de kamer, en een muur die de kamer in steekt krijgt een zijkant.
+- **Balie:** maximaal 9 px blad boven 17 px voorkant, anders zie je alleen het kapje van de zuster.
+- **Vergelijk altijd met echte bladen naast je eigen werk** vóór Jordi het ziet; de vorige ronde is alleen op losse fouten gekeurd, niet op stijl.
+- **Een driekwart-sprite op een sokkel is geen standbeeld (Jordi, 26 dec: "niet frontaal"):** beelden als volumes recht van voren bouwen (`pokegebouwen2.py`).
+- **Groot gebouw uit de toon? Leg het op een bestaande kaart naast een gym (`pokegebouwen_r2vel.py`).** Wat het verschil maakte: stoep eronder, deur van één cel met kozijn, ramen in het oppervlak (`Vlak`), `beeld(..., fijn=True)` en een tint per plaat (`perplaat`). Tel daarna de paletten: elke extra kleurreeks telt.
+- **Onderdeel van een Pokémon op een beeld: pixels van het model overnemen, niet uit buizen en bollen bouwen.** Claydols armen werden zo een staaf met een knop ("lijken bijna penissen", Jordi, 27 dec). Toets elk los silhouet ook op ware grootte op foute associaties.
+- **Mos op het 3D-oppervlak leggen** (`mos` in `pokegebouwen.py`: normaal omhoog, binnen een deel), niet vanaf de buitenrand van het silhouet; bovenkanten van smalle wangen overslaan, die lezen als zijkant.
+
 - **Kamers bouw je met `tools/concept/kaarten/binnen.py`** (plattegrond in tekst + meubels als volume); eerst `binnen_r1.py <map> snel` voor de indeling, dan pas omzetten. Uitleg: `docs/concept/kaarten/interieur/README.md`.
 - **Bol en smal leest als een ei:** manden, tonnen en stoelen uit volumes waren onherkenbaar; met de hand op pixelmaat getekend (deksel met rand, zitting breder dan de rug) wel goed.
 - **Brede spullen naast een zijmuur** schuiven vanzelf 4 px de kamer in; hoge spullen (weefgetouw) blijven onder de 38 px, anders steken ze door de muurrand.
 - **Wie achter een balie staat** heeft een ondiepe balie (9 px) nodig en een cel in `k.achter`, anders staat die persoon erop of verdwijnt eronder.
+
+## Dungeons met verdiepingen (27 dec)
+- **Een dungeon heeft meerdere verdiepingen (Jordi: "dat is bijna altijd in pokemon dungeons")**; laat de puzzel over de verdiepingen heen lopen.
+- **Ladders** liggen op beide verdiepingen op ongeveer dezelfde plek (hooguit een paar cellen verschil), anders klopt de grot niet.
+- **Kaartgrens:** (breedte+15)*(hoogte+14) ≤ 10240; bij 64 breed passen drie verdiepingen van ±32 rijen met 8 rijen leegte ertussen.
+- **Uitgang zo breed als de gang:** controleer dat de warpcellen precies onder de begaanbare cellen liggen; in de IJsgrot lagen ze één cel ernaast.

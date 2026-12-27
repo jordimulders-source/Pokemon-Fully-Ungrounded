@@ -241,3 +241,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Eerst een schets in cellen met controle op vastzitten** (`schetsen/kit.py`), dan pas tegels.
 - **Leg items waar iets opvalt of in beeld achter een hindernis**, niet zo ver mogelijk van het pad.
 - **Geen vast recept per plek** (vondst + beloning + uitzicht + uitgang): dat maakt juist alles gelijk.
+
+## Lessen uit de grote keuring (27 dec, `docs/concept/kaarten/keuring_27dec/`)
+- **Na elke nieuwe kaart `keurbeelden.py` draaien en de uitsneden bekijken:** de fouten zaten vooral in wat na het tekenen gebeurt (rand door `zoom()`, laag kwijt in `verruim()`, paletten samengevoegd), niet in de tekening zelf.
+- **Een pad of straat die tot de rand doorloopt moet een uitgang hebben**; anders eindigt hij op een onzichtbare muur (Watervalstad, Rivierdorp).
+- **Meer dan 13 paletten vragen geeft vlekken:** meten met `keur_vlekken.py`; onder 0,1% zichtbaar anders is goed.
+- **Figuren en items niet achter kronen, kramen of kliffen zetten:** de keurbeelden tonen ze op hun echte plek.
+- **Keuring met agents:** altijd een tweede agent laten tegenlezen die zelf uitsneden maakt; ongeveer één op de vijf bevindingen werd afgezwakt.

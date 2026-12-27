@@ -31,7 +31,7 @@ def lont(Z,N,ID,h):
     t+=T('Mond','The kiln is roaring. All it needs is a trail of powder that ends right here.')+T('Emmer','A bucket of water and a coil of new rope.|Put everything in this room back the way it was?')+T('EmmerNiets','A bucket of water. For emergencies, and for tea.')
     for z in Z['zalen']: bg+=[sign(*z['vat'],E('Vat'),'NORTH'),sign(*z['mond'],E('Mond'),'NORTH'),sign(*z['emmer'],E('Emmer'),'NORTH')]
     (ix,iy),(ux,uy)=Z['lift_in'],Z['lift_uit']
-    s+=f'{E("LiftIn")}::\n\tlockall\n\tgoto_if_unset {KL}, {E("Vast")}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ux-1}, {uy}\n\twaitstate\n\treleaseall\n\tend\n\n{E("Vast")}::\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
+    s+=f'{E("LiftIn")}::\n\tlockall\n\tgoto_if_unset {KL}, {E("Vast")}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ux}, {uy+1}\n\twaitstate\n\treleaseall\n\tend\n\n{E("Vast")}::\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
     s+=f'{E("LiftUit")}::\n\tlockall\n\tsetflag {KL}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ix}, {iy+1}\n\twaitstate\n\treleaseall\n\tend\n\n'
     bg+=[sign(ix,iy,E('LiftIn')),sign(ux,uy,E('LiftUit'))]; t+=T('Vast','A lift for finished pots. It is parked at the top, and nobody up there is sending it down.')
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1):

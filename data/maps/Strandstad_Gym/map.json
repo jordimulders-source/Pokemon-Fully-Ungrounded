@@ -42,19 +42,6 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
-      "x": 8,
-      "y": 3,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Strandstad_Gym_EventScript_Danser3",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "x": 2,
       "y": 4,
@@ -64,20 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Strandstad_Gym_EventScript_Danser4",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
-      "x": 3,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Strandstad_Gym_EventScript_Danser5",
+      "script": "Strandstad_Gym_EventScript_Danser3",
       "flag": "0"
     },
     {
@@ -90,13 +64,39 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
+      "script": "Strandstad_Gym_EventScript_Danser4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Strandstad_Gym_EventScript_Danser5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
       "script": "Strandstad_Gym_EventScript_Danser6",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 28,
-      "y": 3,
+      "graphics_id": "OBJ_EVENT_GFX_ARTIST",
+      "x": 31,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -107,9 +107,9 @@
       "flag": "FLAG_STOET_ZAAL3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ARTIST",
-      "x": 36,
-      "y": 3,
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 27,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -120,8 +120,8 @@
       "flag": "FLAG_STOET_ZAAL3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_TUBER_F",
-      "x": 31,
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 30,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
@@ -133,9 +133,9 @@
       "flag": "FLAG_STOET_ZAAL3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "x": 32,
-      "y": 11,
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_F",
+      "x": 35,
+      "y": 13,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -146,9 +146,9 @@
       "flag": "FLAG_STOET_ZAAL3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 33,
-      "y": 11,
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 30,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -159,9 +159,9 @@
       "flag": "FLAG_STOET_ZAAL3"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
       "x": 29,
-      "y": 12,
+      "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -272,7 +272,7 @@
     },
     {
       "type": "sign",
-      "x": 34,
+      "x": 35,
       "y": 24,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

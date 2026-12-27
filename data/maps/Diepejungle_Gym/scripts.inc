@@ -47,7 +47,7 @@ Diepejungle_Gym_EventScript_Terug::
 	goto_if_eq VAR_RESULT, NO, Diepejungle_Gym_EventScript_Niet
 	closemessage
 	playse SE_WARP_IN
-	warp MAP_DIEPEJUNGLE_GYM, 17, 93
+	warp MAP_DIEPEJUNGLE_GYM, 18, 93
 	waitstate
 	releaseall
 	end

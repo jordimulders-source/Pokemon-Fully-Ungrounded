@@ -45,5 +45,6 @@ void InitTilesetAnim_MtEmber(void);
 void InitTilesetAnim_Disco(void);
 void InitTilesetAnim_Levend_kruinwoud(void);
 void InitTilesetAnim_Levend_kruinen(void);
+void InitTilesetAnim_Levend_gym_lont(void);
 // SIELO-TESTKAARTEN EIND
 #endif // GUARD_TILESET_ANIMS_H

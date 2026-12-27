@@ -72,7 +72,7 @@ Woestijndorp_Gym_EventScript_LiftIn::
 	lockall
 	goto_if_unset FLAG_LONT_KLAAR, Woestijndorp_Gym_EventScript_Vast
 	playse SE_ELEVATOR
-	warp MAP_WOESTIJNDORP_GYM, 14, 9
+	warp MAP_WOESTIJNDORP_GYM, 13, 3
 	waitstate
 	releaseall
 	end
@@ -86,7 +86,7 @@ Woestijndorp_Gym_EventScript_LiftUit::
 	lockall
 	setflag FLAG_LONT_KLAAR
 	playse SE_ELEVATOR
-	warp MAP_WOESTIJNDORP_GYM, 12, 47
+	warp MAP_WOESTIJNDORP_GYM, 12, 46
 	waitstate
 	releaseall
 	end

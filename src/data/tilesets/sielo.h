@@ -1995,7 +1995,7 @@ const struct Tileset gTileset_Sielo_gym_lont1 = {
     .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_lont,
     .metatiles = sMetatiles_Sielo_gym_lont1,
     .metatileAttributes = sAttributes_Sielo_gym_lont1,
-    .callback = NULL,
+    .callback = InitTilesetAnim_Levend_gym_lont,
 };
 
 static const u32 sTiles_Sielo_gym_dakraam0[] = INCGFX_U32("data/tilesets/sielo/gym_dakraam/tiles0.png", ".4bpp.fastSmol");

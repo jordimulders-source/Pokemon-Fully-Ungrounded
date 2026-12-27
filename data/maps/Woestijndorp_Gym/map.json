@@ -154,15 +154,15 @@
     {
       "type": "sign",
       "x": 12,
-      "y": 46,
+      "y": 45,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_Gym_EventScript_LiftIn"
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 9,
+      "x": 13,
+      "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_Gym_EventScript_LiftUit"

@@ -9660,3 +9660,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.2180] - Battle! Huacasa ronde 2: vier genreproeven
 - Op verzoek van Jordi ("maak wat samples"): cachua, diablada, Andesbarok en een mengsel, elk 31 tot 39 seconden (`docs/concept/muziek/huacasa/r2/`, `tools/grounded/fu_huacasa2.py`). Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.2181] - Regiokaart v6: elke weg getekend, tien dorpen erbij (voorstel)
+- Elke weg staat op de kaart (Jordi), met groen ertussen zodat het geen oranje vlak wordt. Steden rood, dorpen blauw, grotten en natuurplekken alleen een naam.
+- Van 11 naar 21 steden en dorpen. Vier plekken met al wat huizen worden een echt dorp (Wijnvallei, Meren, Hoog meer, Galápagos); zes komen erbij (Kloofdorp, Waterval, Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp; werktitels). Uitwerking: `docs/concept/WERELDPLAN.md`. Nog niets gebouwd.

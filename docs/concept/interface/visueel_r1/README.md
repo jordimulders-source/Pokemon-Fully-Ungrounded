@@ -14,12 +14,16 @@ Vraag van Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van po
 | 8 | Evolutie op de plek zelf | "heb ik geen voorstelling van, eerst tonen" | schets `8_evolutie.gif` |
 | 9 | Dialoogvak; portretten | "portretten wordt ook gemini werk, nieuw dialoogvak moet je ook eerst laten zien" | `9_dialoogvak_oud_A_B_C.png` (linksboven het huidige, uit de game) |
 
-## Bevindingen uit de emulator (nr. 1)
+## Nr. 1 vervallen (27 dec)
+- Jordi: "kind feynman is al met de achtergronden bezig en vgm beter dan jij toch?" en "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". Dus: **de cirkels blijven** en de gevechtsachtergronden horen bij het gesprek "Fight achtergronden verbeteren" (branch `claude/kind-feynman-999rqv`, tool `gevechtsachtergronden.py`). De versie zonder cirkels hieronder is naslag en wordt niet ingebouwd.
+- Dat gesprek heeft de palettenbotsing zelf ook gevonden en verder opgelost (ook Poké Ball en Glitch City). Niet dubbel repareren.
+
+## Bevindingen uit de emulator (nr. 1, naslag)
 - Een achtergrond past: 256x112, 3 paletten, 382–436 van de 640 tegels. Vijf uit de opening komen in aanmerking; de hoogvlakte is nieuw. `achter.py` maakt `tiles.png`, `map.bin` en `palette.pal`.
 - **Botsing gevonden:** aanvalsanimaties kleuren alleen BG-paletten 1–3 mee, de achtergrond gebruikt 2–4; bij Rain Dance bleven er lichte vakjes staan. Oplossing (getest, niet doorgevoerd): masker `0xe` → `0x1e` in `GetBattlePalettesMask` (`src/battle_anim_mons.c`) en `0xE` → `0x1E` in `src/battle_anim_normal.c`.
 - De grond moet boven y = ±54 beginnen, anders zweeft de tegenstander.
 - Avond en nacht = alleen andere paletten; in de proef in het geheugen getint, nog niet ingebouwd.
-- Achtergrond stil laten: bewegende lagen zijn nodig voor de aanvallen.
+- Een extra bewegende laag kan niet (nodig voor de aanvallen); beweging via paletwissels kan wel, zoals het andere gesprek doet.
 
 ## Nog oud (`nog_oud.png` = beelden uit de game)
 Gezien in de emulator: dialoogvak, ja/nee-vak, starterkeuze, wandklok, ei uitkomen. Op grond van de code en de graphics (geen eigen stijl erin): plaatsnaambordje, evolutie, PokéNav, zoekscherm van de Pokédex, Hall of Fame, aftiteling, mail, bessenscherm, ruilscherm.

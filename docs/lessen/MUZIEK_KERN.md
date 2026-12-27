@@ -68,7 +68,7 @@ Metingen vinden fouten; of het goed is bepaalt Jordi.
 
 ## 6. In de game zetten
 1. Nummer in `songs.h`, `song_table.inc` en `midi.cfg`; controle `songtable_check.py`. Het volgende vrije nummer staat in het anker van `bleb_opnemen.py`, `motief_opnemen.py`, `trainer_intro_proef.py` en `klunp_gevecht.py`: die schuiven mee.
-2. Jukebox (`tools/grounded/jukebox.py`) en de koppeling in `GetBattleBGM` of op de kaart.
+2. Jukebox (`tools/grounded/jukebox.py`) en de koppeling in `GetBattleBGM` of op de kaart. Daarna ook de jukebox-app verversen (`tools/grounded/jukebox_app.py`, zie `PRESENTATIE.md`).
 3. In de emulator nakijken welk nummer echt speelt. Losse proef-MIDI's weghalen: zonder regel in `midi.cfg` breken ze `make`.
 4. `make -j8`, daarna `make battlesim -j8`.
 5. In de README van het nummer: opdracht en oordelen van Jordi **letterlijk**, tijden per deel, welke versie af is. Schrijf erbij wie een idee had: "prima" op een voorstel is geen eigen wens.

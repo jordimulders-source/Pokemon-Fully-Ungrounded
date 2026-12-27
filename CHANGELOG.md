@@ -9809,3 +9809,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Het Dakraam (Switi Moksi City):** planten alleen in bakken, elk touw aan een gekleurde kast, platte vloertekens die je ook in de schemer herkent.
 - **De Planeten (Astrazonas):** nieuwe kijker, planetenmodel en poortring als volume, kleinere puinwolken, rots onder de plateaus.
 - Elk tekenscript controleert nu op pixels dat voorwerpen elkaar niet overlappen. Alle vijf gekeurd door een aparte agent en in de emulator uitgespeeld (0 fouten). Nieuwe films per zaal.
+
+### [v.0.0.2201] - Jukebox-app in Claude
+- Op verzoek van Jordi ("Maak een in app jukebox in Claude waar ik alle nummers uit de game kan horen"): https://claude.ai/artifact/AgqL5MQEMgDukyBzPMx35p
+- 182 nummers, opgenomen uit de game: de hele lijst van DJ Rotom plus encounter-muziek, extra plekken en jingles. Zoeken, favorieten, shuffle en herhalen vanaf het lusbegin. DJ Rotom danst mee op de maat, met een equalizer.
+- Nieuw: `tools/grounded/jukebox_app.py` (opnemen en pagina klaarzetten) en `tools/grounded/jukebox_app/index.html`. Uitleg: `docs/concept/PRESENTATIE.md`.

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>DJ Rotoms jukebox</title>
+<meta name="claude:search" content="Jukebox en muziekspeler met alle nummers uit de game Pokémon Fully Ungrounded. Je kiest een nummer per categorie of zoekt op naam, met favorieten, shuffle en naadloos herhalen. Donkere pixelstijl: DJ Rotom danst op de maat op een gekleurde dansvloer, met een equalizer achter hem. Ook te vinden als: soundtrack, OST, muziekspeler, music player.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--nacht:#181830;--vlak:#202440;--rand:#505070;--inkt:#f8f8f8;--stil:#b4b8d4;--oranje:#c8501c;--mint:#68d0a0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nacht);color:var(--inkt);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+.app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1fr)}
+h1,#nu,.kies button{font-family:"Pixelify Sans",Rubik,sans-serif}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:700}
+header{grid-column:1/-1;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:var(--vlak);border-bottom:3px solid #e06828}
+input[type=search]{flex:0 1 300px;height:44px;padding:0 14px;font:inherit;color:inherit;background:var(--nacht);border:2px solid var(--rand);border-radius:4px}
+input::placeholder{color:var(--stil)}
+#zaal{display:block;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.links{overflow:hidden;background:#181830}
+.rechts{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--vlak);border-left:2px solid var(--rand)}
+.kies{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:2px solid var(--rand);scrollbar-width:thin}
+.kies button{flex:none;height:44px;padding:0 12px;font-size:18px;border-radius:4px;color:var(--stil)}
+.kies [aria-pressed=true]{color:var(--nacht);background:var(--mint)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+#lijst{list-style:none;margin:0;padding:8px;overflow-y:auto;overscroll-behavior:contain}
+#lijst li{display:flex;border-radius:4px}
+#lijst li:hover{background:#2c3158}
+#lijst li.aan,#lijst li.aan:hover{background:var(--oranje)}
+.nr{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:4px 12px;text-align:left}
+.nr small{font-size:14px;color:var(--stil)}.aan small{color:#fff}
+.nr small.c{display:block}
+.tijd{font-variant-numeric:tabular-nums}
+.hart{width:48px;flex:none;display:grid;place-items:center}
+svg{width:24px;height:24px;fill:currentColor;display:block}
+.hart svg{width:20px;fill:none;stroke:var(--stil);stroke-width:2}.aan .hart svg{stroke:#fff}
+.hart[aria-pressed=true] svg{fill:#ff8fa3;stroke:#ff8fa3}
+.leeg{padding:24px 12px;color:var(--stil)}
+footer{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:8px 16px 12px;background:#101020;border-top:2px solid var(--rand)}
+.balk{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--stil);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;height:28px;margin:0;accent-color:var(--mint);cursor:pointer}
+#nu{font-size:22px;line-height:1.15;color:var(--mint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wat{font-size:14px;color:var(--stil)}
+.knop{display:flex;align-items:center}
+.knop button{width:48px;height:48px;display:grid;place-items:center;border-radius:4px}
+.knop button:hover{background:var(--vlak)}
+#speel{background:var(--oranje)!important;margin:0 4px}
+.stand{color:var(--stil)}.stand[aria-pressed=true]{color:var(--mint)}
+.vol{display:flex;align-items:center;justify-content:end;gap:8px;color:var(--stil)}.vol input{flex:0 1 130px}
+@media(max-width:760px){
+ .app{grid-template:auto 30% minmax(0,1fr) auto/minmax(0,1fr)}
+ h1{font-size:24px}header{padding:8px 12px;flex-wrap:nowrap}input[type=search]{flex:0 1 150px}
+ .rechts{border-left:0;border-top:2px solid var(--rand)}
+ footer{grid-template-columns:minmax(0,1fr);padding:4px 12px 8px}.vol{display:none}
+ .info{display:flex;gap:12px;justify-content:space-between;align-items:baseline}#wat{flex:none}.knop{justify-content:space-between}
+}
+</style></head><body>
+<div class="app">
+<header><h1>DJ Rotoms jukebox</h1><input type="search" id="zoek" placeholder="Zoeken" aria-label="Zoek een nummer"></header>
+<div class="links"><canvas id="zaal" role="img" aria-label="DJ Rotom op de dansvloer"></canvas></div>
+<div class="rechts"><div class="kies" id="kies"></div><ul id="lijst"><li class="leeg">Nummers laden…</li></ul></div>
+<footer>
+<div class="balk"><span id="t0">0:00</span><input type="range" id="plek" min="0" max="1" step="0.1" value="0" aria-label="Plek in het nummer"><span id="t1">0:00</span></div>
+<div class="info"><div id="nu">Kies een nummer</div><div id="wat"></div></div>
+<div class="knop">
+<button class="stand" id="hussel" aria-pressed="false" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l5 4-5 4V8.500h-2l-3 4-2-2.500L13.500 6H17zM2 6h5l10 12v-2.500l5 4-5 4V21h-1.500L5.500 8.500H2zM2 18h4l2.500-3.500 2 2.500L7.500 21H2z"/></svg></button>
+<button id="vorige" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+<button id="speel" aria-label="Afspelen"><svg viewBox="0 0 24 24"><path id="teken" d="M7 4l13 8-13 8z"/></svg></button>
+<button id="volgende" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg></button>
+<button class="stand" id="lus" aria-pressed="false" aria-label="Herhaal dit nummer" title="Herhaal dit nummer"><svg viewBox="0 0 24 24"><path d="M17 1l5 4.500-5 4.500V7H6v5H3V4h14zM7 23l-5-4.500L7 14v3h11v-5h3v8H7z"/></svg></button>
+</div>
+<label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.02" value="1" aria-label="Volume"></label>
+</footer></div>
+<script>
+{
+const $=i=>document.getElementById(i),au=new Audio(),rustig=matchMedia('(prefers-reduced-motion:reduce)');
+au.preload='auto';
+let nummers=[],balken={},nu=null,cat='Sielo',wacht=[],gehad=[],fout=0;
+const lees=(k,d)=>{try{return JSON.parse(localStorage.getItem('jukebox.'+k))??d}catch{return d}},bewaar=(k,v)=>{try{localStorage.setItem('jukebox.'+k,JSON.stringify(v))}catch{}};
+let hart=new Set(lees('hart',[])),lus=lees('lus',false),hussel=lees('hussel',false);
+const klok=s=>{s=Math.max(0,Math.round(s||0));return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+const maak=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const HART='<svg viewBox="0 0 24 24"><path d="M12 20.500L3.500 12a5.300 5.300 0 0 1 8.500-6 5.300 5.300 0 0 1 8.500 6z"/></svg>';
+
+const zicht=()=>{const q=$('zoek').value.trim().toLowerCase();
+ return nummers.filter(n=>q?(n.name+' '+n.cat).toLowerCase().includes(q):cat==='Alles'||(cat==='Favorieten'?hart.has(n.id):n.cat===cat))};
+function kies(){const q=$('zoek').value.trim();
+ $('kies').replaceChildren(...['Alles','Favorieten',...new Set(nummers.map(n=>n.cat))].map(c=>{const b=maak('button','',c);b.setAttribute('aria-pressed',!q&&c===cat);
+  b.onclick=()=>{cat=c;$('zoek').value='';bewaar('cat',c);kies();toon();$('lijst').scrollTop=0};return b}));
+ $('kies').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function toon(){const l=zicht();
+ $('lijst').replaceChildren(...l.map(n=>{const li=maak('li',n===nu?'aan':''),b=maak('button','nr'),s=maak('span','',n.name);li.dataset.id=n.id;
+  if(cat==='Alles'||cat==='Favorieten'||$('zoek').value.trim())s.append(maak('small','c',n.cat));
+  b.append(s,maak('small','tijd',klok(n.len)));b.onclick=()=>n===nu?wissel():start(n,zicht());
+  const h=maak('button','hart');h.innerHTML=HART;h.setAttribute('aria-label','Favoriet: '+n.name);h.setAttribute('aria-pressed',hart.has(n.id));
+  h.onclick=()=>{hart.has(n.id)?hart.delete(n.id):hart.add(n.id);bewaar('hart',[...hart]);h.setAttribute('aria-pressed',hart.has(n.id))};
+  li.append(b,h);return li}));
+ if(!l.length)$('lijst').append(maak('li','leeg',$('zoek').value.trim()?'Geen nummer gevonden.':'Nog geen favorieten. Tik op een hartje om een nummer te bewaren.'))}
+
+function start(n,rij){if(rij)wacht=rij;if(nu&&nu!==n)gehad.push(nu);nu=n;
+ au.src='m/'+n.id.toLowerCase()+'.mp3';speel();
+ $('nu').textContent=n.name;$('wat').textContent=n.cat;$('plek').max=n.len;$('t1').textContent=klok(n.len);bewaar('laatst',n.id);
+ for(const li of $('lijst').children)li.classList.toggle('aan',li.dataset.id===n.id);
+ if('mediaSession' in navigator&&self.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:n.name,artist:'Pokémon Fully Ungrounded',album:n.cat})}
+const speel=()=>au.play().catch(e=>{if(e.name!=='AbortError')$('wat').textContent='Tik op afspelen om te starten'});
+const wissel=()=>{if(!nu)return nummers.length&&start(zicht()[0]||nummers[0],zicht());au.paused?speel():au.pause()};
+function stap(d){const r=wacht.length?wacht:nummers;if(!r.length)return;
+ if(d<0){if(au.currentTime>3||(hussel&&!gehad.length)){naar(0);return}if(hussel){const v=gehad.pop();nu=null;return start(v)}}
+ if(hussel&&d>0){let v=r.filter(n=>n!==nu&&!gehad.slice(-Math.floor(r.length*.7)).includes(n));if(!v.length)v=r;return start(v[Math.random()*v.length|0])}
+ start(r[(r.indexOf(nu)+d+r.length)%r.length])}
+// Kan de server niet springen in het bestand, dan het nummer eerst helemaal ophalen.
+async function naar(t){const s=au.seekable;if(s.length&&s.end(s.length-1)>=t){au.currentTime=t;return}
+ const n=nu,p=au.paused;try{const b=await(await fetch(au.src)).blob();if(n!==nu)return;au.src=URL.createObjectURL(b);au.onloadedmetadata=()=>{au.onloadedmetadata=null;au.currentTime=t;if(!p)speel()}}catch{}}
+
+let sleep=false;
+au.ontimeupdate=()=>{if(!nu)return;
+ // Herhalen zoals in de game: van het einde van de lus terug naar het lusbegin (de intro komt niet terug).
+ if(lus&&nu.loop!=null&&!au.paused&&au.currentTime>=nu.end)naar(au.currentTime-(nu.end-nu.loop));
+ if(!sleep){$('plek').value=au.currentTime;$('t0').textContent=klok(au.currentTime)}};
+au.onended=()=>{if(lus){naar(nu.loop??0);speel()}else stap(1)};
+au.onplaying=()=>{fout=0;$('wat').textContent=nu.cat};
+au.onerror=()=>{if(!nu)return;$('wat').textContent='Dit nummer laadt niet';if(++fout<3)setTimeout(()=>stap(1),1200)};
+au.onplay=au.onpause=()=>{$('teken').setAttribute('d',au.paused?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z');$('speel').setAttribute('aria-label',au.paused?'Afspelen':'Pauze')};
+$('plek').oninput=()=>{sleep=true;$('t0').textContent=klok(+$('plek').value)};
+$('plek').onchange=()=>{sleep=false;if(nu)naar(+$('plek').value)};
+$('vol').value=au.volume=lees('vol',1);$('vol').oninput=()=>{au.volume=+$('vol').value;bewaar('vol',au.volume)};
+$('speel').onclick=$('zaal').onclick=wissel;$('vorige').onclick=()=>stap(-1);$('volgende').onclick=()=>stap(1);
+const standen=()=>{$('lus').setAttribute('aria-pressed',lus);$('hussel').setAttribute('aria-pressed',hussel)};standen();
+$('lus').onclick=()=>{lus=!lus;bewaar('lus',lus);standen()};$('hussel').onclick=()=>{hussel=!hussel;bewaar('hussel',hussel);standen()};
+$('zoek').oninput=()=>{kies();toon()};
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key===' '&&!e.target.matches('button')){e.preventDefault();wissel()}else if(e.key==='ArrowRight')stap(1);else if(e.key==='ArrowLeft')stap(-1)});
+if('mediaSession' in navigator)for(const [a,f] of [['play',speel],['pause',()=>au.pause()],['previoustrack',()=>stap(-1)],['nexttrack',()=>stap(1)],['seekto',d=>naar(d.seekTime)]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+
+// De zaal: zelfde vloer, spots en kleuren als het jukeboxscherm in de game.
+const cv=$('zaal'),g=cv.getContext('2d'),rotom=new Image();rotom.src='rotom.png';
+let W=160,H=120,vloer,vorig='';
+const TEGEL=['#c84838','#e89030','#48b088','#4868c0'],K=[['#48b088',5],['#4868c0',8],['#c84838',9]];
+function maat(){const r=cv.parentNode.getBoundingClientRect(),p=Math.max(1,Math.min(r.height/104,r.width/112));W=Math.max(1,Math.round(r.width/p));H=Math.max(1,Math.round(r.height/p));cv.width=W;cv.height=H;vorig='';
+ vloer=[];const y0=Math.round(H*.6);for(let y=y0;y<H;y++){const d=(y-y0)*48/(H-y0),z=1/(d+14),zn=1/(d+15),rij=z*170|0,s=.42+d/60;
+  for(let x=0;x<W;x++){const u=(x-W/2)/s+4800,k=u/24|0;vloer.push(u%24<1.2/s||(zn*170|0)!==rij?-1:(k+rij*3)%4)}}}
+function teken(){requestAnimationFrame(teken);const t=au.currentTime,speelt=nu&&!au.paused;let tel=0;
+ if(nu){let m=nu.maat[0];for(const x of nu.maat)if(x[0]<=t)m=x;tel=m[1]+(t-m[0])*m[2]*59.7275/3600}
+ const b=nu&&balken[nu.id],i=Math.floor(t*12)*8,e=b&&speelt?b.slice(i,i+8).padEnd(8,'0'):'00000000',f=tel%1,
+  op=speelt&&!rustig.matches?Math.round(Math.abs(Math.sin(f*Math.PI))*5):0,beeld=speelt?(tel|0)%2:0,k=speelt&&!rustig.matches?tel|0:0;
+ const nw=[W,H,e,op,beeld,k,rotom.complete].join();if(nw===vorig)return;vorig=nw;
+ const y0=Math.round(H*.6),mid=W/2|0;g.fillStyle='#181830';g.fillRect(0,0,W,y0);
+ g.fillStyle='rgba(120,120,200,.16)';for(const s of [-1,1]){g.beginPath();g.moveTo(mid+s*46-4,0);g.lineTo(mid+s*46+4,0);g.lineTo(mid-s*22+26,y0);g.lineTo(mid-s*22-26,y0);g.fill()}
+ const n=8,br=Math.max(6,Math.min(12,(W-12)/n-3|0)),st=(W-6)/n;                                // equalizer
+ for(let c=0;c<n;c++){const v=+e[c],x=Math.round(3+c*st+(st-br)/2),h=(y0-8)/9;for(let j=0;j<v;j++){g.fillStyle=K.find(q=>j<q[1])[0];g.fillRect(x,Math.round(y0-3-(j+1)*h),br,Math.max(1,Math.round(h)-1))}}
+ const im=g.createImageData(W,H-y0);for(let p=0;p<vloer.length;p++){const v=vloer[p],c=v<0?0x101020:parseInt(TEGEL[(v+k)%4].slice(1),16);im.data.set([c>>16,c>>8&255,c&255,255],p*4)}g.putImageData(im,0,y0);
+ const vy=Math.round(H*.8);g.fillStyle='#101020';g.beginPath();g.ellipse(mid,vy,34-op,6,0,0,7);g.fill();
+ if(rotom.complete&&rotom.naturalWidth)g.drawImage(rotom,0,beeld*64,64,64,mid-32,vy-66-op,64,64)}
+const kijk=new ResizeObserver(maat);kijk.observe(cv.parentNode);maat();teken();
+
+fetch('songs.json').then(r=>r.json()).then(d=>{nummers=d;cat=lees('cat','Sielo');if(!['Alles','Favorieten'].includes(cat)&&!d.some(n=>n.cat===cat))cat='Sielo';kies();toon();
+ fetch('bars.json').then(r=>r.json()).then(a=>{for(const x of a)balken[x.id]=x.b}).catch(()=>{})
+}).catch(()=>{$('lijst').replaceChildren(maak('li','leeg','De lijst kon niet laden. Ververs de pagina.'))});
+}
+</script></body></html>

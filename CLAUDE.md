@@ -102,6 +102,9 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 ## Kaartenwerkbank
 - https://claude.ai/artifact/TwYXL5jtZb8tauAjmyat4o: alle kaarten bekijken, rondlopen, notities prikken en zelf aanpassen (Jordi). Zegt hij "verwerk de kaarten": volg `tools/concept/kaarten/werkbank/README.md`. Na elke wijziging aan kaarten de werkbank verversen, maar eerst zijn openstaande aanpassingen verwerken.
 
+## Jukebox-app
+- https://claude.ai/artifact/AgqL5MQEMgDukyBzPMx35p: alle 182 nummers uit de game beluisteren (Jordi, 27 dec). Nieuw of gewijzigd nummer in de ROM: ook daar bijwerken met `tools/grounded/jukebox_app.py` (`PRESENTATIE.md`).
+
 ## Dialogen (Dialoogstudio)
 - Jordi's Dialoogstudio: https://claude.ai/artifact/LP3qyGyvhaj6p5GS32Gjxz. Werkwijze ('verwerk de dialogen', import/export): `docs/lessen/NAASLAG.md` (onderaan). Na de Hoenn-opruiming verwijst hij naar verdwenen labels; niet automatisch bijwerken.
 

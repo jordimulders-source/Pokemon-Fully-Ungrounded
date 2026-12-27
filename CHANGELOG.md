@@ -9814,3 +9814,4 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Op verzoek van Jordi ("Maak een in app jukebox in Claude waar ik alle nummers uit de game kan horen"): https://claude.ai/artifact/AgqL5MQEMgDukyBzPMx35p
 - 182 nummers, opgenomen uit de game: de hele lijst van DJ Rotom plus encounter-muziek, extra plekken en jingles. Zoeken, favorieten, shuffle en herhalen vanaf het lusbegin. DJ Rotom danst mee op de maat, met een equalizer.
 - Nieuw: `tools/grounded/jukebox_app.py` (opnemen en pagina klaarzetten) en `tools/grounded/jukebox_app/index.html`. Uitleg: `docs/concept/PRESENTATIE.md`.
+- **Opnametools gerepareerd:** de "mGBA-bursts" in opnames kwamen uit de Python-koppeling, niet uit de emulator (`emu.py`, uitleg in `docs/lessen/TESTEN.md`). Oude previews kunnen nog beschadigde stukjes bevatten.

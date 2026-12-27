@@ -113,43 +113,41 @@ def pagina(app, data):
     rgba.save(app + '/rotom.png')
 
 
+def lees(buf, n):
+    """n stereosamples (n x 2). Niet buf.read(): die geeft een stuk van een al vrijgegeven buffer terug, met geheugenadressen in het
+    geluid (de 'mGBA-bursts' uit recaudio.py; soms seconden lang)."""
+    import numpy as np
+    from mgba._pylib import ffi
+    x = np.zeros(n * 2, np.int16); k = buf.read_into(ffi.cast('short *', ffi.from_buffer(x)), n)
+    return x[:2 * k].reshape(-1, 2)
+
+
 def neem_op(rom, st, song, sec, wav):
-    """Twee opnames; mGBA-bursts uit de eerste vervangen door de tweede (zie recaudio.py)."""
+    """Een opname; stereo aan zoals SetPokemonCryStereo(TRUE). Stopt met een fout als er toch storing in zit."""
     from emu import Emu, load
     import numpy as np, wave
-    def rec(rate):
-        e = Emu(rom); load(e, st); m = e.core.memory
-        buf = e.core.get_audio_channels(); buf.set_rate(rate); uit = []; aan = [False]; orig = e.core.run_frame
-        def rf():
-            orig(); n = buf.available
-            if n:
-                s = buf.read(n)
-                if aan[0]: uit.append(np.array(list(s), np.int16).reshape(-1, 2))
-        e.core.run_frame = rf
-        m.u16[0x04000082] = 0x210E; info = m.u32[0x03007FF0]; m.u8[info + 9] = m.u8[info + 9] & ~1
-        e.press('START', after=30); e.press('SELECT', after=30)
-        for _ in range(5): e.press('DOWN', after=6)
-        e.press('A', after=30); e.press('A', after=0)
-        doel = m.u32[TABEL + 8 * nums[song]]
-        for _ in range(900):
-            if m.u32[BGM] == doel: break
-            e.core.run_frame()
-        else: raise RuntimeError(song + ': nummer start niet')
-        aan[0] = True; e.run(int(FPS * sec))
-        return np.concatenate(uit).astype(float)
-    def masker(x):
-        k = np.zeros(len(x), bool); bad = np.where(abs(np.diff(x)) > 12000)[0]
-        cz = np.convolve((x == 0).astype(int), np.ones(12, int), 'same'); hard = np.convolve(abs(x), np.ones(256) / 256, 'same') > 300
-        for i in np.concatenate([bad, np.where((cz >= 4) & hard)[0]]): k[max(0, i - 32):i + 33] = True
-        return k
-    a, b = rec(RATE), rec(44100); ta = np.arange(len(a)) / RATE; tb = np.arange(len(b)) / 44100
-    for c in (0, 1):
-        y = np.interp(ta, tb, b[:, c]); ma, mb = masker(a[:, c]), masker(y); g = ma & ~mb; a[g, c] = y[g]
-        beide = ma & mb
-        if beide.any() and not beide.all(): a[beide, c] = np.interp(ta[beide], ta[~beide], a[~beide, c])
-    w = wave.open(wav, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(RATE)
-    w.writeframes(a.clip(-32768, 32767).astype(np.int16).tobytes()); w.close()
-    return float(abs(a).max()), float(np.sqrt((a * a).mean()))
+    e = Emu(rom); load(e, st); m = e.core.memory
+    buf = e.core.get_audio_channels(); buf.set_rate(RATE); uit = []; aan = [False]; orig = e.core.run_frame
+    def rf():
+        orig(); n = buf.available
+        if n:
+            x = lees(buf, n)
+            if aan[0]: uit.append(x)
+    e.core.run_frame = rf
+    m.u16[0x04000082] = 0x210E; info = m.u32[0x03007FF0]; m.u8[info + 9] = m.u8[info + 9] & ~1
+    e.press('START', after=30); e.press('SELECT', after=30)
+    for _ in range(5): e.press('DOWN', after=6)
+    e.press('A', after=30); e.press('A', after=0)
+    doel = m.u32[TABEL + 8 * nums[song]]
+    for _ in range(900):
+        if m.u32[BGM] == doel: break
+        e.core.run_frame()
+    else: raise RuntimeError(song + ': nummer start niet')
+    aan[0] = True; e.run(int(FPS * sec))
+    a = np.concatenate(uit); f = a.astype(float); sprong = int((abs(np.diff(f, axis=0)) > 20000).sum())
+    if sprong: raise RuntimeError('%s: %d sprongen in het geluid' % (song, sprong))
+    w = wave.open(wav, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(a.tobytes()); w.close()
+    return float(abs(f).max()), float(np.sqrt((f * f).mean()))
 
 
 if __name__ == '__main__' and sys.argv[1] == '--een':

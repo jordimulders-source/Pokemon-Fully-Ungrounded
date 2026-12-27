@@ -2,6 +2,12 @@
 Bewegen: press(richting, hold=12..16); een korte tik draait de speler alleen om."""
 import mgba.core, mgba.image, mgba.log, mgba.vfs, sys
 mgba.log.silence()
+# StereoBuffer.read van de binding geeft een stuk van een al vrijgegeven buffer terug: geheugenadressen in het geluid (de "bursts").
+import mgba.audio
+from mgba._pylib import ffi as _ffi
+def _read(self, samples):
+    b = _ffi.new('short[]', 2 * samples); return list(b[0:2 * self.read_into(b, samples)])
+mgba.audio.StereoBuffer.read = _read
 from PIL import Image
 KEYS={'A':0,'B':1,'SELECT':2,'START':3,'RIGHT':4,'LEFT':5,'UP':6,'DOWN':7,'R':8,'L':9}
 class Emu:

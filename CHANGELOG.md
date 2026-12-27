@@ -9644,3 +9644,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2176] - Interieurs, proefronde 1
 - Zes proefkamers in de eigen stijl in plaats van de vier Emerald-kamers die 143 huizen nu delen: Pokémon Center en wevershuis (La Caltura), sambaschool (Rio de Saudade), huis van zout (Salterra), boomhut (Astrazonas), berghut (Helado Heights).
 - Nieuwe bouwdoos met ruim vijftig meubels, kamers in elke vorm, zonlicht door de ramen (`tools/concept/kaarten/binnen.py`). Beelden: `docs/concept/kaarten/interieur/r1/`. Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2177] - Battle! Huacasa: reset, eerst het genre
+- Jordi wil opnieuw beginnen bij het genre: vrolijk, passend bij de Andes, mysterieus en historisch. Ronde 1 vervallen; drie genres voorgelegd (`docs/concept/muziek/huacasa/README.md`). Alleen documenten.

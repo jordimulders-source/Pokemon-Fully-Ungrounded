@@ -8,7 +8,19 @@ Klassieke disco met Braziliaanse percussie was een voorstel van Claude; Jordi ko
 - **De groove valt meteen in**, omdat de kaartmuziek na een wild gevecht waarschijnlijk opnieuw begint (nog niet nagekeken).
 - De kaart heeft nu nog `MUS_GAME_CORNER`.
 
-## Ronde 1: drie stijlen (27 dec, wacht op Jordi)
+## Ronde 2: zelfde stijlen, geen solist (27 dec, wacht op Jordi)
+**Jordi over ronde 1:** "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen". Klopt met de noten: in Italo en space speelde de synthtokkel 256 noten zonder pauze, daarna zong één synth;
+in de 80s-clip zongen de strijkers twaalf maten door. Nu is de bas een riff en heeft elke andere partij een kort eigen figuur met pauzes.
+
+| Clip | Wie doet wat | Tijden |
+|---|---|---|
+| `italo2.mp3` (36 s) | lopende octaafbas, synthakkoorden als riff, klokjes in de gaten, trage strijkers ertegenin | 0:17 middenstuk: koor vraagt, tokkel antwoordt; 0:26 alles samen |
+| `space2.mp3` (36 s) | figuren van verschillende lengte schuiven langs elkaar (tokkel om de 6 zestienden, marimba om de 10); vibrafoon roept, synth antwoordt | 0:17 stilte; 0:21 terug |
+| `tachtig2.mp3` (45 s) | groove; strijkers, rhodes en blazers zeggen om de beurt iets | 0:17 break met alleen bas, drums, conga's en korte antwoorden; 0:26 blazers terug; 0:34 trage strijkers tegen de blazers in |
+
+Controle: `solist_check.py` (nieuw; het opnamescript weigert afgekeurde clips). De drempels zijn afgesteld op ronde 1, die hij nu alle drie afkeurt.
+
+## Ronde 1: drie stijlen (27 dec, afgekeurd)
 Elk 36 s, zestien maten, opgenomen uit de game. Niet in de ROM. Noten en indeling zijn van Claude.
 
 | Clip | Drager | Opbouw |

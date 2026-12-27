@@ -9714,6 +9714,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2185] - Muziek voor de Discogrot, ronde 1
 - Drie clips van 36 s op verzoek van Jordi: Italo-disco, space disco en jaren 80-disco in de stijl van lange 12-inch-hits (`docs/concept/muziek/discogrot/`). Alle drie op 112 bpm, de tel van de lampen in de grot. Nog niet in de ROM; wacht op Jordi.
 
-### [v.0.0.2186] - Standbeelden van Claydol, ronde 3
+### [v.0.0.2186] - Muziek voor de Discogrot, ronde 2 zonder solist
+- Ronde 1 afgekeurd door Jordi ("weer een instrument de hele melodie laten bepalen"). Drie nieuwe clips waarin geen enkel instrument de melodie draagt: de bas is een riff, de rest antwoordt elkaar (`docs/concept/muziek/discogrot/`). Niet in de ROM; wacht op Jordi.
+- Om herhaling te voorkomen: nieuwe verplichte paragraaf bovenaan `docs/lessen/MUZIEK_KERN.md` en een controle (`tools/grounded/solist_check.py`) die bij de Discogrot-opnames afgekeurde clips tegenhoudt.
+
+### [v.0.0.2187] - Standbeelden van Claydol, ronde 3
 - De losse armen van beide Claydol-beelden zijn nu die van het model (knokige hand, rode banden, dunne steel) in plaats van een staaf met een ronde knop.
 - Mos op de begroeide versies ligt nu op het oppervlak, alleen op wat naar boven wijst. Vergelijking: `docs/concept/kaarten/pokegebouwen/claydol_r3.png`. Niet in de ROM.

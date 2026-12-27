@@ -9750,3 +9750,19 @@ Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd 
 - Na het oplossen blijft de hele route in de Kratergrot verlicht en staan in het Zwammenrijk alle bruggen van de route er.
 - Getest: elke stand van elke puzzel doorgerekend (nergens vast te lopen), 12 routes, alle 14 uitgangen en alle 27 ladders in beide richtingen nagespeeld in de emulator.
 - Beelden: `docs/concept/kaarten/dungeons/vel.png` en `dungeons.mp4` (de losse gif's zijn vervallen).
+
+### [v.0.0.2193] - Levende gevechtsachtergronden, ronde 1
+- Vier nieuwe achtergronden in gevechten als proef: Salterra (Zoutvlakte), jungle (Jungleafdaling, Astrazonas, Kruinwoud), Helado Heights (Sneeuwbergen, Sneeuwtoppen) en een kosmos-arena voor trainers binnen in Astrazonas (de Cosmic-gym).
+- Bewegend: schuivende wolken, glinsterend en vallend water, vuurvliegjes, sneeuwvlokken, noorderlicht, sterrennevel en lopende lampen. Alle buitenscenes hebben dag, avond en nacht en kleuren mee met het weer.
+- Kosmos-arena slaat om van blauw naar rood bij de laatste Pokémon van de trainer.
+- Schaduw onder zwevers krijgt de kleur van de achtergrond (was altijd groengrijs; op de oude achtergronden ongewijzigd).
+- Battle sim: willekeurig een van de vier of de gewone achtergrond.
+- Door een aparte agent gekeurd en daarna op alle punten aangepast (vlekken door te weinig kleuren, waterval, bergvoeten, platformranden).
+- Kosten: 26 KB voor alles samen; ±11,1 MB vrij. Uitleg en beelden: `docs/concept/GEVECHTSACHTERGRONDEN.md`.
+
+### [v.0.0.2194] - Levende gevechtsachtergronden, ronde 2
+- Jordi: "Zorg ervoor dat de graphics consistent zijn, dat er geen dingen overlappen en dat de speler echt een wauw gevoel erbij krijgt, gba limieten moeten we gaan opzoeken wat er grafisch allemaal mogelijk is". Alle vier de achtergronden opnieuw getekend met vaste regels: zelfde horizon, licht van linksboven, zelfde platformvorm, niets half achter of voor een platform.
+- Lucht en grond zijn een kleurverloop per beeldlijn. Salterra is een spiegel (vulkanen, wolken en sterren in het water), lichtbundels in de jungle, golvend noorderlicht in Helado Heights, en in Helado en de kosmos spiegelt de tegenstander in de vloer.
+- Hersteld: de flits als een Pokémon uit zijn bal komt liet blokken achter; Glitch City kreeg het kleurverloop eroverheen; na een gevecht bleef een interrupt staan.
+- In de emulator getest: 60 beelden per seconde in enkel- en dubbelgevecht, Rain Dance, Psychic, Earthquake, Surf, Grassy Terrain, Glitch City, tas, vluchten en terug naar de wereld.
+- Door een aparte agent gekeurd: twaalf punten hersteld, geen zware punten over. Kosten: ±27 KB voor alles samen, ronde 1 inbegrepen. Beelden: `docs/concept/gevechtsachtergronden/r2/`.

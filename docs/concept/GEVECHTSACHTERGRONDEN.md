@@ -1,0 +1,49 @@
+# Gevechtsachtergronden
+
+**Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
+
+## Ronde 2 (27 dec): opnieuw getekend, op de grens van de GBA, in de ROM, wacht op Jordi
+**Jordi:** "Zorg ervoor dat de graphics consistent zijn, dat er geen dingen overlappen en dat de speler echt een wauw gevoel erbij krijgt, gba limieten moeten we gaan opzoeken wat er grafisch allemaal mogelijk is".
+Beelden en film: `gevechtsachtergronden/r2/` (ronde 1 ter vergelijking in `r1/`). Ontwerp en effecten zijn van Claude.
+
+| Scene | Waar | Wat je ziet |
+|---|---|---|
+| **Salterra** | Zoutvlakte, buiten | de vlakte onder een laag water: vulkanen, wolken en sterren spiegelen, de spiegel rimpelt, wolken en spiegeling drijven samen voorbij, zoutkorrels in de wind |
+| **Jungle** | Jungleafdaling, Astrazonas (buiten), Kruinwoud | doorzichtige lichtbundels door het bladerdak, vallend water, stromende poel, vallende blaadjes, 's nachts maanlicht en vuurvliegjes |
+| **Helado Heights** | Sneeuwbergen, Sneeuwtoppen | golvend noorderlicht ('s nachts; overdag een wolkensluier), sneeuw, de tegenstander spiegelt in het ijs |
+| **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de trainer kleurt alles van blauw naar rood |
+
+**Vaste regels, zodat alles bij elkaar hoort:** horizon op lijn 48; licht van linksboven; platforms met dezelfde vorm, dikte en schaduw; lucht en grond zijn een kleurverloop, geen strepen; niets staat half achter of voor een platform.
+
+Buitenscenes hebben dag, avond en nacht. Alle scenes kleuren langzaam mee met het weer. De schaduw onder zwevers krijgt de kleur van de grond.
+
+**Niet veranderd:** grotten, water, onderwater, legendaries en alle andere plekken houden de achtergrond van Emerald. Moves als Nature Power kijken nog steeds naar de ondergrond, niet naar het beeld. In de battle sim krijgt elk gevecht willekeurig een van de vier of de gewone achtergrond.
+
+## Wat de GBA kan, en wat we gebruiken
+| Mogelijkheid | Grens | Nu |
+|---|---|---|
+| Kleuren in de achtergrond | 16 paletten van 15; in een gevecht zijn 2, 3, 4 en 7 van ons, plus 15 voor de ankers | 60 vaste kleuren + 1 kleur die per beeldlijn verandert (echt verloop) |
+| Tegels | 640 van 8×8 | 310 tot 440 per scene |
+| Iets veranderen per beeldlijn (HBlank) | ±270 klokslagen per lijn | kleur, scroll en doorzichtigheid; gemeten: altijd op tijd klaar |
+| Doorzichtigheid | één menging tegelijk, gedeeld met moves | bundels en spiegeling; wijkt vanzelf voor een move |
+| Sprites | 128, 32 KB tegels | 5 tot 14 extra, 64 bytes tot 2 KB |
+| Rekentijd | 60 beeldjes per seconde | gemeten in enkel- en dubbelgevecht: geen beeldje gemist |
+| **Nog niet gebruikt** | een extra laag (BG1/BG2 zijn leeg tussen moves), draaien en schalen van sprites | mist of wolken vóór de Pokémon langs, een draaiende planeet, een camerabeweging bij de start |
+
+**Kosten:** zie de changelog; ±5 à 6 KB per scene.
+
+## Ronde 1 (27 dec)
+Zelfde vier plekken met zes vaste luchtkleuren, schuivende wolken, water, sneeuw en de kleuromslag. Vervangen door ronde 2; beelden in `gevechtsachtergronden/r1/`.
+
+## Techniek
+- Beeld: `tools/grounded/gevechtsachtergronden.py` (±2 s, met voorbeeldmap als argument). Code: `src/fu_battle_bg.c`. Tabel van plek naar scene: `sSceneByMapsec` daar.
+- **Nieuwe scene:** functie in het script, naam in `SCENES`, regel in `enum FuBattleBg` (zelfde volgorde) en in `sSceneByMapsec`.
+- Elke kleur heeft drie waarden (dag, avond, nacht). Kleur `L` is het verloop: ankers (`helling`) per beeldlijn, max 15, geen twee op dezelfde lijn.
+- "Vervangen pixels" in de uitvoer moet laag zijn, anders ontstaan er blokjes. `s.paletten` legt paletten vast.
+- **Spiegel zonder extra tegels:** teken de onderkant als omgekeerde bovenkant met eigen kleuren in dezelfde volgorde; de tegels worden dan gedeeld.
+- **Banden** (`banden`): lijn, snelheid, rimpeling. Wat boven een bewegende band uitsteekt, breekt; houd wolken binnen hun band.
+- **Kleurkring** (`kring`): water, lampen, noorderlicht.
+- HBlank-routine in IWRAM, elk beeldje opnieuw aangezet in de VBlank en op lijn 112 weer uit; `FuBattleBg_End` ruimt op na het gevecht. De scanline-DMA blijft van de moves.
+- Fades van moves werken op de ankers, dus het verloop doet vanzelf mee; daarvoor bevat het palettenmasker van moves 4, 7 en 15 (`GetBattlePalettesMask`).
+- Een move of terrein met een eigen achtergrond zet de scene stil; daarna wordt hij opnieuw getekend. Glitch City gebruikt de gewone achtergrond.
+- Testen: zet `gFuBattleBgForce` in het geheugen op het nummer van de scene, vóór het gevecht begint.

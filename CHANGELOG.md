@@ -9733,7 +9733,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2190] - Gevechten zonder cirkels vervallen
 - Jordi: "met die cirkels waar pokemon in staan, dat is cool en overzichtelijk". De cirkels blijven; de gevechtsachtergronden komen uit het gesprek "Fight achtergronden verbeteren". Alleen documenten.
 
-### [v.0.0.2191] - Dungeons met meerdere verdiepingen
+### [v.0.0.2191] - Oordeel visuele ronde 1
+- Goed: wolkenschaduw en evolutie in het landschap. Lichtbundels en hitte te subtiel. Surfen op je eigen Pokémon geschrapt. Alleen documenten.
+
+### [v.0.0.2192] - Dungeons met meerdere verdiepingen
 
 Jordi (27 dec): "nee ik bedoel dat je meerdere floors hebt, dat is bijna altijd in pokemon dungeons". Alle zeven dungeons hebben nu twee of drie verdiepingen met ladders ertussen; de puzzels lopen over de verdiepingen heen. Indeling en teksten van Claude, voorlopig.
 - **Spoortunnel (2):** de hal met de sporen, en daaronder de oude mijn. Er is een derde wissel; de hendel daarvan ligt beneden.

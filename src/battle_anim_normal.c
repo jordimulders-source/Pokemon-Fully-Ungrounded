@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "fu_battle_bg.h"
 #include "battle_anim_internal.h"
 #include "palette.h"
 #include "random.h"
@@ -601,7 +602,7 @@ void AnimTask_BlendColorCycleExclude(u8 taskId)
     }
 
     if (cmd->unk0 == 1)
-        selectedPalettes |= 0xE;
+        selectedPalettes |= FuBattleBg_IsActive() ? 0x1E : 0xE;
 
     gTasks[taskId].tPalSelectorHi = selectedPalettes >> 16;
     gTasks[taskId].tPalSelectorLo = selectedPalettes & 0xFF;

@@ -9,6 +9,7 @@
 #include "bg.h"
 #include "contest.h"
 #include "decompress.h"
+#include "fu_battle_bg.h"
 #include "dma3.h"
 #include "gpu_regs.h"
 #include "graphics.h"
@@ -1804,6 +1805,7 @@ void LoadMoveBg(u16 bgId)
     }
     else
     {
+        FuBattleBg_Stop(); // FU: deze achtergrond gebruikt dezelfde tegels en kleuren
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
         DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
         LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);

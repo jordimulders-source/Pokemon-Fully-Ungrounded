@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_battle_bg.h"
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -352,6 +353,13 @@ static void HBlankIntr(void)
 
 static void VCountIntr(void)
 {
+    if (FuBattleBg_VCount()) // FU: schuivende lucht in gevechten; het geluid komt op lijn 150
+    {
+        INTR_CHECK |= INTR_FLAG_VCOUNT;
+        gMain.intrCheck |= INTR_FLAG_VCOUNT;
+        return;
+    }
+
     if (gMain.vcountCallback)
         gMain.vcountCallback();
 

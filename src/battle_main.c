@@ -22,6 +22,7 @@
 #include "dexnav.h"
 #include "dma3.h"
 #include "event_data.h"
+#include "fu_battle_bg.h"
 #include "overworld.h"
 #include "evolution_scene.h"
 #include "field_weather.h"
@@ -587,6 +588,7 @@ static void CB2_InitBattleInternal(void)
 
     gFieldStatuses &= ~STATUS_FIELD_GLITCH_CITY; // FU: status van het vorige gevecht mag de nieuwe achtergrond niet verstoren
     InitBattleBgsVideo();
+    FuBattleBg_Reset();
     LoadBattleTextboxAndBackground();
     ResetSpriteData();
     ResetTasks();
@@ -1722,6 +1724,7 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+    FuBattleBg_Update();
 
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_RECORDED && RecordedBattle_CanStopPlayback())
     {
@@ -1797,6 +1800,7 @@ void VBlankCB_Battle(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
+    FuBattleBg_VBlank();
 }
 
 void SpriteCB_VsLetterDummy(struct Sprite *sprite)

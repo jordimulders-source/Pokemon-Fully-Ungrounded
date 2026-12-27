@@ -140,3 +140,5 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Tijdelijke puzzelstand van NPC's:** `trainerRange_berryTreeId` overleeft menu's en opslaan en is weg na een warp (`src/gym_stoet.c`).
 - **Spoor of vlek op de vloer zonder extra metatiles:** in `DrawMetatileAt` over BG2 leggen (`src/gym_lont.c`). Sprites op kaartcoördinaten niet in OnResume maken maar in het eerste beeldje van een taak, anders geldt nog de camera van de vorige kaart.
 - **Puzzelstand zonder save-velden (26 dec):** `VAR_TEMP` gaat mee in de save en wordt bij een warp gewist (`src/gym_planeten.c`). Beweeg je de speler zelf, zet dan `tileTransitionState` op `T_TILE_TRANSITION`, maar laat los vóór een script met `lockall`, anders blijft dat hangen.
+- **Bewegend beeld in een gevecht (27 dec):** kleurkringen en schuivende banden kosten geen tegels. Gebruik voor de banden VCount, niet HBlank/DMA0 (`gScanlineEffect` is van de moves), en geef lijn 150 terug aan het geluid (`src/fu_battle_bg.c`).
+- **HP-balkpalet:** kleur 15 is van de schaduw onder zwevers (kleurt mee met de gevechtsachtergrond); niet voor iets anders gebruiken.

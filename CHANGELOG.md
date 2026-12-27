@@ -9640,3 +9640,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.2175] - De Planeten gekeurd en opgeknapt
 - Assets door een aparte agent gekeurd, daarna hersteld: kijker kleiner (hij stond voor de plek waar je opstapt), maanstenen en planetenmodel rond in plaats van eivormig, nevels zonder rechte hoeken en zonder stippenraster, alleen hele vloerruiten, kaartrollen in de kasten opnieuw getekend, pijlen van de banen niet meer onder het puin, spullen verder uit elkaar.
 - Puzzel ongewijzigd; oplossing, missen, rand en stadsdeur opnieuw in de emulator: 0 fouten.
+
+### [v.0.0.2176] - Levende gevechtsachtergronden, ronde 1
+- Vier nieuwe achtergronden in gevechten als proef: Salterra (Zoutvlakte), jungle (Jungleafdaling, Astrazonas, Kruinwoud), Helado Heights (Sneeuwbergen, Sneeuwtoppen) en een kosmos-arena voor trainers binnen in Astrazonas (de Cosmic-gym).
+- Bewegend: schuivende wolken, glinsterend en vallend water, vuurvliegjes, sneeuwvlokken, noorderlicht, sterrennevel en lopende lampen. Alle buitenscenes hebben dag, avond en nacht en kleuren mee met het weer.
+- Kosmos-arena slaat om van blauw naar rood bij de laatste Pokémon van de trainer.
+- Schaduw onder zwevers krijgt de kleur van de achtergrond (was altijd groengrijs; op de oude achtergronden ongewijzigd).
+- Battle sim: willekeurig een van de vier of de gewone achtergrond.
+- Door een aparte agent gekeurd en daarna op alle punten aangepast (vlekken door te weinig kleuren, waterval, bergvoeten, platformranden).
+- Kosten: 26 KB voor alles samen; ±11,1 MB vrij. Uitleg en beelden: `docs/concept/GEVECHTSACHTERGRONDEN.md`.

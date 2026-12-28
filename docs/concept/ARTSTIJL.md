@@ -9,8 +9,8 @@ Dit is de enige bron voor de stijl van de hele game. Verandert de stijl, dan eer
 | Pixels | Alles op hetzelfde pixelraster: 1 pixel in de tekening = 1 pixel op het scherm. Niets half geschaald, geen halfdoorzichtige randpixels. | gemeten: klopt in alle vijf gymzalen |
 | Kijkhoek | Schuin van boven, zoals Emerald: bovenkant én voorkant te zien. "Die jij maakt zijn echt volledig front aanzicht en normaal ietsje meer van bovenaf" | Jordi, 22 dec |
 | Volume | Elk ding heeft een lichte bovenkant, een donkerder voorkant en een schaduw op de grond. Niet "tekeningen", wel "3d sprites" | Jordi, 27 dec |
-| Buitenlijn | 1 pixel. Op kaarten een donkere, gekleurde lijn in plaats van zwart, per gebied in de tint van dat gebied. | gemeten: 73 buitenkaarten, helderheid rond 50 van 255 |
-| Zwart | Op kaarten geen puur zwarte omlijning. Op Pokémon- en trainersprites wel zwart aan de schaduwkant (`SPRITE_KERN.md`). | voorstel, naar wat er nu staat |
+| Buitenlijn | 1 pixel. Op kaarten een donkere, gekleurde lijn in plaats van zwart, in de tint van het materiaal (hout `412031`, rode kei `52294a`, spar `18394a`). | gemeten: buitenkaarten, helderheid rond 50 van 255 |
+| Zwart | Voorwerpen op kaarten: geen puur zwarte omlijning (figuren mogen het deels wel). Op Pokémon- en trainersprites wel zwart aan de schaduwkant (`SPRITE_KERN.md`). | voorstel, naar wat er nu staat |
 | Licht | Van linksboven, overal. | bestaande keuropdracht en icoonregels |
 | Kleurtonen | Per materiaal 3 tot 4 tinten; schaduwtinten verschuiven van kleur, niet alleen donkerder. "effen vlakken gewoon nooit goed" (over iconen) | Jordi, 17 dec; tinten: voorstel |
 | Vormen | Geen kale kegels, bollen of rechthoeken: "pure driehoeken aan zand" | Jordi, 27 dec |
@@ -19,5 +19,6 @@ Dit is de enige bron voor de stijl van de hele game. Verandert de stijl, dan eer
 | Eén game | "alle gebouwen moeten overduidelijk uit dezelfde game komen qua artstijl" | Jordi, 22 dec |
 | Vaste onderdelen | Wat overal terugkomt (podium en Poké Ball-zuilen in gyms, deuren, trappen, borden, potten) heeft één vorm en maat; alleen de kleur of het embleem wisselt. | voorstel |
 | Schermen | Donker met gekleurde knoppen, het dunne font | Jordi, 22 dec (`PRESENTATIE.md`) |
+| Schermen, kleuren | Achtergrond `212139` met schuine baan `212942`, vak `181829` met rand `4a5273`, balk en letterschaduw `080818`, randen 1 px. | gemeten: alle eigen schermen behalve de jukebox |
 
 Meten: `tools/grounded/stijlmeting.py`. Kaarten in beeld: `tools/concept/kaarten/keurbeelden.py`. Uitvoeriger per onderdeel: `docs/lessen/KAARTEN.md`, `SPRITE_KERN.md`, `ICOON_WERKWIJZE.md`, `docs/concept/kaarten/gyms/zalen/INRICHTING.md`.

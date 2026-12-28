@@ -9821,3 +9821,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Per taak: beeld en prompt kopiëren, naar Gemini, resultaat plakken of uit foto's kiezen, door naar de volgende. Alle 89 frame 2's (met Jordi's eigen woorden) en drie open trainerprompts staan klaar.
 - Nieuwe taken maken met een sjabloon (frame 2, trainer front, trainer overworld, eigen prompt); bijlagen kiezen uit alle Pokémon- en trainersprites van de game of uit eigen foto's.
 - Nieuw: `tools/grounded/gemini_app/` (pagina, `maak_data.py`, README met uitlezen en klaarzetten).
+
+### [v.0.0.2203] - Eén artstijl: meetlat en controle van de hele game
+- Jordi: "het moet echt 1 geheel zijn, een artstijl die we blijven tweaken en bijwerken, maar wel voor de hele game hetzelfde blijft".
+- Nieuw: `docs/concept/ARTSTIJL.md` (enige bron voor de stijl; voorstellen van Claude staan er als voorstel in) en `tools/grounded/stijlmeting.py`.
+- Controle van gyms, binnenruimtes, buitenkaarten, figuren, Pokémon en schermen: 59 punten, 41 fouten en 18 keuzes, in `docs/concept/stijlcontrole_28dec/`. Nog niets gerepareerd.

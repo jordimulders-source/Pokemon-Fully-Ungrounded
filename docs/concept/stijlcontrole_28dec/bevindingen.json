@@ -1,0 +1,887 @@
+[
+ {
+  "id": "binnen1",
+  "wat": "De huizen, de Mart en het Center in de ROM zijn nog Emerald en lijken naast de gymzalen en de nieuwe interieurproeven uit een andere game te komen: olijfgeel hout met strepen over de hele kamer, mat en weinig rood of oranje, één vaste lijnkleur #414a6a, schuine zijwanden en afgeknipte hoeken. De zalen en proeven hebben warm hout met nerf, felle accenten en een rechte omlijsting om de kamer.",
+  "waar": [
+   "House1",
+   "House2",
+   "HouseWithBed",
+   "FortreeCity_House1",
+   "PokemonCenter_1F",
+   "Mart",
+   "LittlerootTown_BrendansHouse_1F"
+  ],
+  "norm": "vijf gymzalen en de drie proeven in interieur/r3",
+  "ernst": 3,
+  "soort": "keuze",
+  "fix": "De proeven van r3 na akkoord van Jordi in de ROM zetten (hightech.py, huizen_binnen.py) en daarna Mart en gewone huizen in dezelfde bouw",
+  "werk": "groot",
+  "al_bekend": "g1, g6, g8, g10"
+ },
+ {
+  "id": "binnen2",
+  "wat": "De zuilen met Poké Ball hebben in vijf zalen vier vormen. Zandloper: ronde grijze zuil, bij het podium ongeveer 43 px hoog en bij de ingang ongeveer 30 px en smaller. Planeten: dezelfde ronde vorm met gouden randen, 43 px. De Lont en Het Dakraam: rechte koker met gekleurd bandje, 33 px. De Stoet: crème paal met een effen limegroen vierkant (#deff83) zonder band, 40 px, vlak van voren. Buiten staat bij alle gyms behalve Dragon een korte koker met bandje van ongeveer 29 px.",
+  "waar": [
+   "Zoutvlakte_Gym",
+   "Strandstad_Gym",
+   "Woestijndorp_Gym",
+   "Smeltkroes_Gym",
+   "Diepejungle_Gym",
+   "docs/concept/kaarten/gyms/gyms_vel.png"
+  ],
+  "norm": "de koker met bandje in de gymkleur: staat buiten, in De Lont en in Het Dakraam",
+  "ernst": 3,
+  "soort": "fout",
+  "fix": "Eén gedeelde zuil() (de versie van lont.py/dakraam.py, bandje in gymkleur) en die gebruiken in zandloper_decor.py, planeten_decor.zuil8() en stoet_decor.zuil6(); buiten in gyms.py gympoort()",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen3",
+  "wat": "De Poké Ball op de zuilen is niet overal even groot: 14 px breed in De Stoet, 12 px in de andere vier zalen, 10 px buiten. Zelfde teken, drie maten, en de lijn is in elke zaal anders: #312941, #201031, #180839, #414a62.",
+  "waar": [
+   "Strandstad_Gym (rond 27,28)",
+   "gyms_vel.png"
+  ],
+  "norm": "12 px",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "kogel() overal met dezelfde straal aanroepen, in de gedeelde zuil",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen4",
+  "wat": "Zuilen en podia in Het Dakraam en De Planeten werpen geen schaduw op de vloer (nagemeten: de tegelkleur loopt door tot de lijn); de zuilen in De Stoet en De Lont wel, naar rechts en eronder. Daardoor staan ze los op de tegels, terwijl de plant in De Planeten er vlak bij wel een schaduw heeft.",
+  "waar": [
+   "Smeltkroes_Gym (podiumzaal boven)",
+   "Diepejungle_Gym (podiumzaal en ingang)"
+  ],
+  "norm": "schaduw rechts en onder, zoals De Lont en De Stoet",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Dezelfde schaduwfunctie als bij de planten en bakken toepassen op zuil en podium in dakraam.py en planeten.py",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen5",
+  "wat": "Het leaderpodium heeft overal dezelfde mat, maar het blok eronder verschilt per zaal: 80x47 px met een trap van twee treden (Zandloper), 80x40 met een paarse plint met roze blokjes en een brede crème rand (Stoet), 80x36 (Lont), 96x40 (Dakraam), 88x40 (Planeten). Ook het embleem wisselt van maat: ongeveer 16 px in De Zandloper, 18 tot 20 in Lont, Dakraam en Planeten en 24 in De Stoet, waar het over de rand van de mat valt.",
+  "waar": [
+   "alle vijf podiumzalen"
+  ],
+  "norm": "rechthoek van 80 of 88x40, lichte bovenrand, grijze voorkant, embleem 20 px",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Eén podium(kleur, embleem) met vaste maat; trapje alleen als het overal komt",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen6",
+  "wat": "De uitgangsmat is in de vijf zalen niet dezelfde. Zandloper, Stoet en Lont: rood met twee witte bloemen en gele randen. Dakraam en Planeten: rood met een geborduurde band zoals het podium. Hij ligt ook elke keer anders: in een nis van één cel (Zandloper, Lont), in een nis van vier cellen naast een voorwerp (Stoet), in de muurlijn zelf zonder nis (Planeten). De mat van huizen, Center, Mart en r3 is twee cellen breed, die van de gyms één.",
+  "waar": [
+   "ingang van de vijf gymzalen",
+   "interieur/r3"
+  ],
+  "norm": "twee cellen breed, zoals bij alle andere binnenkanten",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Eén mat() en één nis voor alle zalen; motief van het podium past ook bij de band boven de buitendeur",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen7",
+  "wat": "Hendels: drie ontwerpen voor hetzelfde ding. De Zandloper een wit kastje met koperen kop en steen als knop, Het Dakraam een gekleurd kastje met een ring en een glazen buis, de Spoortunnel een plat ijzeren voetje met een rood blokje van 4 px, zonder schaduw, veel minder uitgewerkt en half zo hoog.",
+  "waar": [
+   "Zoutvlakte_Gym (12,13)",
+   "Smeltkroes_Gym (8,15)",
+   "Spoortunnel (14,79)"
+  ],
+  "norm": "de hendels in de gyms: kast met boven- en voorkant",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "dungeons.hendel() vervangen door zandloper_decor.hendel() zonder vorm op het kastje; het verschil tussen de gyms mag per thema",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen8",
+  "wat": "Ladders: in De Zandloper ronde stijlen, 14 px breed, tegen de wand; in de grotten een vlakke ladder van 44 px die midden op de vloer staat en bovenaan in losse pixels oplost. Ook het laddergat verschilt: vierkante schacht met stenen rand in de gym, rond zwart gat zonder rand in de grotten.",
+  "waar": [
+   "Zoutvlakte_Gym (26,18)",
+   "Zoutvlakte_Gym (3,19)",
+   "Ijsgrot (15,18)",
+   "Spooktunnel (14,8)"
+  ],
+  "norm": "de ladder en schacht van De Zandloper: volume, tegen een wand",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "dungeons.ladderop() en laddergat() vervangen door die uit zandloper_decor.py en de ladder tegen de achterwand zetten",
+  "werk": "middel",
+  "al_bekend": "f0 (alleen het los staan)"
+ },
+ {
+  "id": "binnen9",
+  "wat": "Kristallen zijn in de grotten anders getekend dan in De Zandloper en de zoutproef: één blok met kaarsrechte verticale banen en een rechte afgesneden onderkant, tegenover schuin staande punten met een voet en facetten.",
+  "waar": [
+   "Gletsjergrot (42,10)",
+   "Kratergrot (36,28)",
+   "Zoutvlakte_Gym (35,13)",
+   "interieur/r3/zout.png"
+  ],
+  "norm": "losse schuine punten met ronde voet",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "De kristalfunctie van De Zandloper omkleuren en in de grotten gebruiken",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen10",
+  "wat": "De mijnkar bestaat twee keer: in De Zandloper 23 px breed met zichtbare bak, lading en houten bielzen met lijn; in de Spoortunnel 14 px breed en plat van voren, zonder bovenkant en zonder zichtbare lading, op een smaller spoor. Juist in de Spoortunnel is hij de puzzel.",
+  "waar": [
+   "Zoutvlakte_Gym (28,36)",
+   "Spoortunnel (18,11)"
+  ],
+  "norm": "de kar van De Zandloper",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "dungeons.kar() opnieuw naar het model van De Zandloper",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen11",
+  "wat": "De buitenlijn verschilt binnen per zaal in donkerte: #180839 (Planeten) en #201031 (Stoet) lezen als zwart, helderheid ongeveer 18 en 24; Zandloper #312941 en Lont #522929 zitten rond 45 tot 55, zoals buiten; huizen en r3 hebben #414a6a en #484868, rond 75. Voorwerpen zien er daardoor harder of zachter uit, hoewel de lijn overal 1 px is.",
+  "waar": [
+   "Strandstad_Gym",
+   "Diepejungle_Gym",
+   "interieur/r3"
+  ],
+  "norm": "rond 50, de waarde uit ARTSTIJL.md",
+  "ernst": 2,
+  "soort": "keuze",
+  "fix": "Voorstel: Stoet en Planeten een donkere paarsblauwe lijn rond 45 geven, r3 iets donkerder; alleen paletkleuren in stoet_decor.py, planeten_decor.py en hightech.py/huizen_binnen.py",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen12",
+  "wat": "In De Lont hebben sommige puzzelborden een bijna zwarte lijn #181829 (het staande bord met het teken, het rooster en de linkerkant van de pottenkast), terwijl de rest van de zaal #522929 gebruikt. Drie lijnkleuren door elkaar: ook zuil en podium hebben #41395a.",
+  "waar": [
+   "Woestijndorp_Gym (3,16)",
+   "Woestijndorp_Gym (8,20)"
+  ],
+  "norm": "#522929 in deze zaal; ijzer mag donkergrijs, maar niet zwart",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "NACHTIJZER[4] in lont.py naar ongeveer #392939",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen13",
+  "wat": "De tekens van de puzzels zijn in vorm en kleur bijna gelijk, maar niet helemaal: de cirkel is turkoois in Zandloper en Lont en blauw in Het Dakraam, het vierkant lichtpaars tegenover magenta, de ruit geel tegenover oranje op de vloer. In De Zandloper is het teken bovendien een gekleurde steen op een wit plaatje, in de andere twee een wit teken op een gekleurd vlak.",
+  "waar": [
+   "Zoutvlakte_Gym",
+   "Woestijndorp_Gym",
+   "Smeltkroes_Gym"
+  ],
+  "norm": "wit teken op gekleurd vlak; driehoek rood, cirkel turkoois, vierkant paars, ruit geel",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Eén kleurtabel voor de vier vormen in gymzaal.py",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "binnen14",
+  "wat": "Wat buiten de kamer ligt is zwart in Zandloper, Lont, Dakraam, huizen en r3, maar donkerpaars #201031 in De Stoet en middenblauw #415a94 in de IJsgrot.",
+  "waar": [
+   "Strandstad_Gym",
+   "Ijsgrot",
+   "Gletsjergrot"
+  ],
+  "norm": "zwart, of een heel donkere tint",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Achtergrondkleur in stoet.py naar zwart; voor de ijsgrotten zie f4",
+  "werk": "klein",
+  "al_bekend": "f4 (IJsgrot)"
+ },
+ {
+  "id": "binnen15",
+  "wat": "De proeven van r3 zijn onderling en met de gyms één familie in lijn en tinten, maar de maat loopt weg: kristalgroep van ongeveer 61 px en Centerplant van ongeveer 45 px hoog tegenover 33 en 34 in de zalen, en een oven van 50 px breed. Een volwassen figuur is 21 px hoog.",
+  "waar": [
+   "interieur/r3/zout.png",
+   "interieur/r3/center.png"
+  ],
+  "norm": "maten uit INRICHTING.md: plant 1 cel, kast 2 breed en 2,5 hoog",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Bij het omzetten naar de ROM plant en kristallen op de maat van de gymzalen zetten",
+  "werk": "klein",
+  "al_bekend": "g14 (kristallen)"
+ },
+ {
+  "id": "buiten1",
+  "wat": "La Caltura r9 heeft van bijna elk basisonderdeel een tweede tekening die nergens in de ROM voorkomt. Klif: ronde keitjes van ca. 8-10 px in rijen, tegen hoekige platen tot ca. 20 px. Padrand: zaagtand van ca. 4 px, tegen een gladde boog met streepjesrand van 1 px. Hoog gras: V-vormige pollen zonder donkere voet, tegen rijen van ca. 13 px met donkere voet. Cactus: ca. 16x30 px met effen strepen, tegen ca. 28x46 px met witte stippen. Bouw je r9 zo in, dan is La Caltura een eigen game tussen de rest; de losse keien ernaast zijn wel nog de oude gefacetteerde.",
+  "waar": [
+   "lacaltura/r9/midden.png (227,39) (263,75) (406,536) (345,76)",
+   "lacaltura/r9/bodem.png (114,234)",
+   "lacaltura/r9/rand.png (264,49)"
+  ],
+  "norm": "Alle buitenkaarten in de ROM delen een klif, padrand, gras en cactus, alleen omgekleurd (Bergroute, Hoogvlakte, Woestijnroute, Zoutvlakte, Kloofdorp).",
+  "ernst": 3,
+  "soort": "keuze",
+  "fix": "Jordi kiest per onderdeel r9 of oud (voorstel: gras en padrand van r9 voor alles; klif apart beslissen) en zet dat in de gedeelde bouwers: grasveld in sielo.py, de klif in landschap.py/veld.py, de padrand. Niet r9 los inbouwen.",
+  "werk": "middel",
+  "al_bekend": "h14, h21 (klif en gras deels)"
+ },
+ {
+  "id": "buiten2",
+  "wat": "Huizen: tien families met drie manieren om volume te tekenen. (A) schuin ingesnoerde voet met zichtbare zijmuurtjes: flats, pannendakhuis, steenhuis, chalet, paalhut, gewoon Center. (B) rechte platte gevel met alleen een donkere strook rechts: golfplaathuis, vierkant-dakhuis, r9-huis. (C) rond: koepelhuis. Op Havenstad2 staan A en B naast elkaar en op Switi Moksi City ook; dan klopt de kijkhoek onderling niet.",
+  "waar": [
+   "Havenstad2 (915,188) tegen (1115,169)",
+   "Smeltkroes (666,123) tegen (945,537)",
+   "Oerwouddorp (154,250)",
+   "lacaltura/r9/midden.png (90,106)"
+  ],
+  "norm": "In de ROM is A de meerderheid; r9 heeft B, met een schilddak dat wel zijvlakken toont.",
+  "ernst": 3,
+  "soort": "keuze",
+  "fix": "Een voet kiezen (voorstel: r9, omdat dat de nieuwste vorm is) en huizen.py als enige bron voor alle steden gebruiken.",
+  "werk": "groot",
+  "al_bekend": "h1 (oud tegen r8); de voet is nieuw"
+ },
+ {
+  "id": "buiten3",
+  "wat": "Buitenlijnen van huizen lopen van licht paars 6a5273 (helderheid 93: flats, koepels) tot 412031 (44: paalhut). r9 voegt een elfde set toe: 683838 aan het dak en 482838 aan de muur. Het chalet heeft blauwe daklijnen (4a5a94, 29316a), het golfplaathuis roze plus donkerblauw (8b317b, 29294a).",
+  "waar": [
+   "StartTown (589,407)",
+   "Strandstad (187,328)",
+   "Diepejungle (272,299)",
+   "Havenstad2 (915,188)",
+   "lacaltura/r9/midden.png (100,106)"
+  ],
+  "norm": "Bomen, keien en kliffen hebben per materiaal wel een vaste donkere lijn (183941 blad, 52294a rode steen, 412031 hout).",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Buitenlijn van elk huis naar 4a3952 of 412031; lichtere tint alleen voor binnenlijnen.",
+  "werk": "klein",
+  "al_bekend": "h29"
+ },
+ {
+  "id": "buiten4",
+  "wat": "Grondtextuur heeft twee tekeningen. Oud: losse vinkjes van 5x3 px. Nieuw: groepjes van drie dakjes, veel dichter. De hele wereld wisselt dus per kaart van grond: 47 kaarten hebben het vinkje, 14 plus r9 het dakje.",
+  "waar": [
+   "dakje: Havenstad, Havenstad2, Inkapad 1-3, Jungleafdaling 1-4, Kruinwoud, Onderwater, Ruimte, Waterval, Zeeroute, r9",
+   "vinkje: alle andere, bv. Glitchcity (347,233), Strandstad, StartTown"
+  ],
+  "norm": "Een grondtekening, per gebied omgekleurd.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "k.gras in landschap.py (nieuw) en de grondfunctie van de oudere kaarten dezelfde textuur geven; kaarten opnieuw genereren.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten5",
+  "wat": "Pokemon-gebouwen: vier van de acht hebben een bijna zwarte buitenlijn: Gengas 180810 (helderheid 14), Starmie 281010 (23), Blobble 281020 (27), Salticonda 281818 (30). De regel zegt gekleurd en rond 50. Naast een gym of huis oogt de rand daardoor zwart. Gengas is ook donkerder en verzadigder dan alles op de kaarten.",
+  "waar": [
+   "pokegebouwen/af/gengas.png",
+   "pokegebouwen/af/starmie.png",
+   "pokegebouwen/af/blobble.png",
+   "pokegebouwen/af/salticonda.png"
+  ],
+  "norm": "Gyms: 20204a, 412031, 412939, 522939, 4a3952 (helderheid 34 tot 65). Sipmate, Ludicolo (481830) en Glyptitan (383048) volgen dat al.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "In pokegebouwen.py de lijnkleur per deel zetten zoals ronde 2 (pokegebouwen2.py) al doet.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten6",
+  "wat": "DJ Rotom heeft een lichtgroene gloedrand van ca. 4 px rondom het hele gebouw (buitenste pixel 206850). Geen enkel ander gebouw heeft een rand dikker dan 1 px; hij leest als een sticker. Hij is ook bijna recht van voren, zonder bovenvlak, net als Starmie.",
+  "waar": [
+   "pokegebouwen/af/djrotom.png",
+   "pokegebouwen/af/starmie.png"
+  ],
+  "norm": "Buitenlijn 1 px, en een zichtbaar bovenvlak zoals bij Sipmate en Glyptitan.",
+  "ernst": 2,
+  "soort": "keuze",
+  "fix": "Gloed alleen op de bliksem laten en de kasten een bovenvlak geven (pokegebouwen.py); de gloed hoort wel bij de Pokemon, dus Jordi kiest.",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten7",
+  "wat": "Pokemon-gebouwen hebben een open zwarte boog zonder deur. Alle huizen, Centers, Marts en gyms hebben een deurblad of glasdeur met kozijn. Vergelijkbaar met de zwarte deuren van de trappiramides, die ook uit de toon vallen.",
+  "waar": [
+   "pokegebouwen/af/*.png (acht gebouwen)",
+   "League (464,321)"
+  ],
+  "norm": "Deur met blad, kozijn en drempel.",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Een deurblad in de boog, of vastleggen dat een open mond bij deze gebouwen hoort.",
+  "werk": "klein",
+  "al_bekend": "h28 (piramides)"
+ },
+ {
+  "id": "buiten8",
+  "wat": "Schaduw op groen gras is in r9 ongeveer twee keer zo sterk als overal elders: a0d070 naar 48a050 (nog 67% van de helderheid). Op aarde klopt r9 wel (e0c878 naar c0a058, 83%). Onder bankjes en palen leest het als een los donkergroen blok.",
+  "waar": [
+   "lacaltura/r9/bodem.png (402,597) bank, (402,57) lantaarn"
+  ],
+  "norm": "Switi Moksi City: b4d573 naar 8bbd5a, 84%.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Schaduwtint van het groene gras in kleurset.py/lacaltura.py lichter maken, rond 80c058.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten9",
+  "wat": "Oeverrand in r9 is donkerpaars 403858, terwijl alle oevers in de ROM donkerblauw zijn (294a7b bij meren, 295a9c bij zee). Oorzaak is waarschijnlijk het samenvoegen van kleuren voor het paletbudget. Het water leest daardoor als een scheur in de grond.",
+  "waar": [
+   "lacaltura/r9/bodem.png (294,629)"
+  ],
+  "norm": "Donkerste oevertint in de kleur van het water.",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "403858 in de oever vervangen door een blauwe tint die al in het waterpalet zit (bv. een stap onder 3880d0).",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten10",
+  "wat": "Boomkronen: vier tekeningen. Gewone boom (fijne kreukels van 2-4 px), dicht bos (zelfde boom, goed passend), kapok (gladde klonten van ca. 16 px), reuzenboom en kruinvloer (klonten van ca. 23 px). In Kruinwoud, Rivierdorp en Diepe jungle staan ze naast elkaar en lijken kapok en reus uitvergroot, alsof de pixels groter zijn.",
+  "waar": [
+   "Kruinwoud (736,56) tegen (1200,773)",
+   "Diepejungle (278,120)",
+   "Rivierdorp (784,326)",
+   "Oerwouddorp en Kruinen (hele vloer)"
+  ],
+  "norm": "Kreukels van 2-4 px, zoals de gewone boom en het gebladerte van de gym in Switi Moksi City.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Kroon van gyms.g_blad als bron voor kapok en reuzenboom.",
+  "werk": "middel",
+  "al_bekend": "h9, d24"
+ },
+ {
+  "id": "buiten11",
+  "wat": "Watervallen: drie tekeningen (strepen, schubben, gordijn met losse wolken). In Kruinwoud is de val helder blauwwit boven turquoise water; bij Jungleafdaling4 kleurt hij wel mee met de rivier.",
+  "waar": [
+   "Tafelberg (587,400)",
+   "Kruinwoud (272,131)",
+   "Waterval (456,276)"
+  ],
+  "norm": "Een val, in de kleurset van het water van die kaart.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Een valfunctie met kruin en schuim, kleur uit de waterset van de kaart.",
+  "werk": "middel",
+  "al_bekend": "h19, c2, c3"
+ },
+ {
+  "id": "buiten12",
+  "wat": "Poelen op de bosbodem van Kruinen en Oerwouddorp hebben rechte schuine streepjes van ca. 8 px in vaste rijen en geen oever. Al het andere water heeft golfjes van 8x3 px met een licht en donker deel en een oeverrand van 2-3 tinten.",
+  "waar": [
+   "Oerwouddorp (844,85)",
+   "Kruinen (rond 1160,1100)"
+  ],
+  "norm": "Hetzelfde golfje en dezelfde oever als alle andere kaarten.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "De gewone waterfunctie gebruiken met donkere kleurset.",
+  "werk": "klein",
+  "al_bekend": "l11"
+ },
+ {
+  "id": "buiten13",
+  "wat": "Bruggen en steigers: vijf tekeningen. Steiger met wisselende plankrichting, hangbrug met touwrand, brug met touwleuning en spijkers (alleen Watervalstad), donkerder steiger zonder lichte bovenrand (Watervalstad), en de stenen krat in Las Ruincas.",
+  "waar": [
+   "Hoogmeer (590,623)",
+   "Verdronkenwoud (412,739)",
+   "Watervalstad (459,300) en (317,827)",
+   "Kruinen (812,190)",
+   "Ruinestad (570,311)"
+  ],
+  "norm": "Hangbrug van Kruinen: gelijke planken, een richting.",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Een brugfunctie en een steigerfunctie, de rest daarop zetten.",
+  "werk": "middel",
+  "al_bekend": "h18 (Watervalstad was daar niet genoemd)"
+ },
+ {
+  "id": "buiten14",
+  "wat": "Trappen hebben overal dezelfde vorm en nemen de kleur van de klif over, behalve op twee kaarten: in Watervalstad een grijze trap (zelfde grijs als de stadsmuur) in een oranje klif, in Wolken een grijze trap in een roze wolkenrand.",
+  "waar": [
+   "Watervalstad (223,504) en de vier andere trappen daar",
+   "Wolken (954,322)"
+  ],
+  "norm": "Trap in de tint van de klif waar hij in ligt (Bergroute, Sneeuwtoppen, Laguneroute, Zoutvlakte, Ruimte, r9).",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "De kleurset van de klif aan de trap meegeven in die twee kaarten.",
+  "werk": "klein",
+  "al_bekend": "e42 (Wolken)"
+ },
+ {
+  "id": "buiten15",
+  "wat": "Lantaarns en borden staan zonder schaduw op de grond; in r9 heeft elke paal er wel een. Lantaarn in de ROM: paal van ca. 4 px, bleke kap, 35 px hoog. In r9: donkere paal, oranje kap met dakje, ca. 45 px.",
+  "waar": [
+   "StartTown (279,522)",
+   "Zoutvlakte (375,234)",
+   "Watervalstad (660,666)",
+   "Glitchcity (173,410) bord",
+   "lacaltura/r9/midden.png (347,267)"
+  ],
+  "norm": "Elk ding een schaduw rechtsonder.",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Lantaarn van r9 overal gebruiken; het bord dezelfde kleine schaduw geven.",
+  "werk": "klein",
+  "al_bekend": "h1 (vorm lantaarn), a13"
+ },
+ {
+  "id": "buiten16",
+  "wat": "Voertuigen, schepen en techniek: treinen hebben volume (ronde ketel met lichtband, klinknagels), maar veerboot, containerschip, wrak, kranen, fabriek en koepel zijn platte zijaanzichten met effen vlakken. De twee roestlocs zijn gelijk; die op de Schroothoop staat nog in wit zout.",
+  "waar": [
+   "Zoutvlakte (451,537) goed",
+   "Galapagos en Haven veerboot (591,111)",
+   "Havenstad (1151,509) (1048,348)",
+   "Zeeroute (328,657)",
+   "Watervalroute (382,427)",
+   "Ruimte (838,107)"
+  ],
+  "norm": "Volume zoals de treinen en gyms.",
+  "ernst": 3,
+  "soort": "fout",
+  "fix": "Opnieuw met ruimtelijk.py; veerboot eerst, die staat op twee kaarten.",
+  "werk": "groot",
+  "al_bekend": "h4, c9, c38, c44, b37"
+ },
+ {
+  "id": "buiten17",
+  "wat": "Raamlicht verschilt zonder reden: golfplaathuis en vierkant-dakhuis hebben geel verlichte ramen, alle andere huizen blauwe daglichtramen. In Havenstad2 en Switi Moksi City staan beide door elkaar. Bij de chalets in de sneeuw is geel wel consequent.",
+  "waar": [
+   "Havenstad2 (915,188) tegen (1115,169)",
+   "Smeltkroes (666,123) tegen (945,537)",
+   "Oerwouddorp (154,250)"
+  ],
+  "norm": "Blauw glas overdag; r9 heeft ook blauw.",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Raamkleur in die twee huizen naar de blauwe set; in de sneeuw geel laten.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "buiten18",
+  "wat": "ARTSTIJL.md klopt op een punt niet: 'per gebied in de tint van dat gebied'. Gemeten is de lijn per materiaal: hout en palmstam 412031 overal, rode kei en klif 52294a, spar 18394a, grijze kei 313152, paars gesteente 29184a. Blad varieert een beetje per gebied: 183941 (kust, weide), 204a39 (jungle), 293939 (hoogvlakte), 18394a (nevel), 182929 (moeras). Op een kaart staan dus normaal drie of vier lijnkleuren naast elkaar.",
+  "waar": [
+   "docs/concept/ARTSTIJL.md, regel Buitenlijn"
+  ],
+  "norm": "Zo werkt het in de game al, en het is goed.",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Regel herschrijven: donkere lijn in de kleur van het materiaal, helderheid 35 tot 65, met een lijstje van vaste lijnkleuren.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren1",
+  "wat": "Iconen: de eigen soorten zijn duidelijk groter dan de bestaande. Basissoorten gemiddeld 23x23 px (320 px vlak) tegen 19x20 (221 px), dus 45% meer vlak; geevolueerde soorten 27x27 tegen 22x24. 51 van de 135 eigen iconen zijn 31 of 32 px breed of hoog en raken de rand van de cel van 32x32; bij de bestaande zijn dat er 5 van de 325. Gnometrotter en Oricorio (samba) zijn groter dan Ursaring.",
+  "waar": [
+   "graphics/pokemon/<eigen soort>/icon.png",
+   "teamscherm, pc, Pokédex"
+  ],
+  "norm": "Bestaande iconen: 19-22 px hoog. De eigen werkwijze noemt een doelhoogte per soort (bijvoorbeeld 24 ±3 px, ICOON_WERKWIJZE §0 nr. 44)",
+  "ernst": 2,
+  "soort": "keuze",
+  "fix": "Goedgekeurd door Jordi (17 dec). Laten staan en nieuwe iconen op de bestaande maat maken, of alleen de iconen die de celrand raken met de vaste werkwijze (halveren van de front, o_naar_icoon.py) op de doelhoogte zetten. Lijnkleur en palet zijn wel gelijk.",
+  "werk": "groot",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren2",
+  "wat": "Hiker (front) heeft als enige gebruikte trainer nergens zwart in de omlijning: donkerste kleur #383020 (helderheid 49), rand aan de schaduwkant gemiddeld 56. Daardoor oogt hij bleker dan Fisherman en Gaucho die naast hem in dezelfde reeks staan. Hij staat 10 keer als trainer in Sielo.",
+  "waar": [
+   "graphics/trainers/front_pics/hiker.png"
+  ],
+  "norm": "Alle andere trainers uit het spel hebben zwart of bijna zwart (#000000 tot #181818) aan de schaduwkant: Sailor 18, Cooltrainer 15, Bird Keeper 10, Fisherman 12",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Goedgekeurd ontwerp, tekening niet aanraken: alleen paletkleur #383020 donkerder zetten (ongeveer #181008) in hiker.png. De overworld-Hiker heeft die donkere kleur (#101018) al.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren3",
+  "wat": "Protagonist v2 (paarse outfit, gele jas): de front heeft een dichte zwarte rand rondom, ook aan de lichtkant (87% van de lichtkant puur zwart), terwijl haar rug helemaal geen zwart heeft (donkerste #302018). Zelfde figuur, twee soorten belijning.",
+  "waar": [
+   "docs/concept/sprites/protagonist/af/v2_front.png",
+   "docs/concept/sprites/protagonist/af/v2_rug.png"
+  ],
+  "norm": "De andere zeven menselijke protagonisten: 19-33% zwart aan de lichtkant, rest gekleurd; hun ruggen hebben 14-53% zwart in de rand",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Goedgekeurd, nog niet in de ROM. Alleen randpixels: aan de lichtkant van de front de zwarte rand in de donkere tint van het vlak eronder (paars #503060, geel/bruin, haar); in de rug de donkerste bruine randkleur aan de schaduwkant naar zwart.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren4",
+  "wat": "Pokémon op de kaart hebben een andere lijn dan de mensen: 49% van de rand is puur zwart tegen 18% bij de Emerald-mensen en 24% bij de eigen figuren; randhelderheid 35 tegen 51. Clefairy, Psyduck, Natu en Toucannon hebben 72-77% zwart. Ook even groot als een volwassene: gemiddeld 20x20 px tegen 15x19.",
+  "waar": [
+   "graphics/pokemon/*/overworld.png (40 soorten op de kaarten)"
+  ],
+  "norm": "Mensen en eigen kaarten: donkere gekleurde lijn, helderheid rond 50",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Per overworld_normal.pal de zwarte buitenlijn vervangen door de donkerste tint van het eigen materiaal",
+  "werk": "middel",
+  "al_bekend": "j11"
+ },
+ {
+  "id": "figuren5",
+  "wat": "Schaduw onder figuren is neutraal zwart op 25% (grond x 0,75) en ligt recht onder de voeten; getekende voorwerpen op dezelfde kaart hebben een lichtere schaduw in de kleur van de grond (x 0,82-0,89), die naar rechts valt: cactus #ffdea4 naar #e6bd83, boom #b4d573 naar #8bbd5a (0,85), huis #deded5 naar #bdbdbd (0,86).",
+  "waar": [
+   "alle buitenkaarten, bijvoorbeeld Woestijndorp (21,16), Glitchcity (21,14)"
+  ],
+  "norm": "Eigen tegels: 0,82-0,89 x de grond",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "OW_SHADOW_INTENSITY in include/config/overworld.h van 4 naar 2 of 3 (0,875 of 0,81). Eén getal. Kleur en plek kunnen zo blijven, zoals bij Emerald. Berekend uit de code en nagetekend, niet in de emulator bekeken.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren6",
+  "wat": "Negen kaarten geven figuren en itemballen helemaal geen schaduw, terwijl ze er op alle andere kaarten een hebben. In de IJsgrot (bijna witte vloer) en Discogrot valt dat op: het figuur staat los op de grond terwijl de wanden wel een schaduw hebben.",
+  "waar": [
+   "Spoortunnel, Ijsgrot, Lagunegrot, Kratergrot, Gletsjergrot, Spooktunnel, Zwammenrijk, Discogrot, Ruimte"
+  ],
+  "norm": "Buiten, in huizen en in de gymzalen heeft elk figuur een schaduw",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "CurrentMapHasShadows() in src/overworld.c sluit MAP_TYPE_UNDERGROUND uit; die uitzondering weghalen (Ruimte eventueel wel laten). Uit de code gelezen; let op de donkere of gemengde lagen in Discogrot en test die ene in de emulator.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren7",
+  "wat": "De Poké Ball bestaat in verschillende kleuren: het itemicoon in tas en winkel is oranje (#f89038 met #d85838), in het gevecht donkerrood (#d02828, #a80000) en op de kaart steenrood (#c86048, #903828); de eigen gymzuilen, gymdeuren en Centers zijn koraalrood.",
+  "waar": [
+   "graphics/items/icon_palettes/poke_ball.pal",
+   "graphics/balls/poke.png",
+   "OBJ_EVENT_GFX_ITEM_BALL (220x)"
+  ],
+  "norm": "Eigen kaarten en trainers: rood",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Alleen het palet van het itemicoon (poke_ball.pal: #f89038 naar rood) aanpassen; de tekening blijft. Emerald zelf had dit verschil ook. Controleren of een ander icoon hetzelfde palet deelt.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren8",
+  "wat": "Bestaande Pokémon staan in het gevecht in hun Gen 4/5-versie, terwijl SPRITE_KERN.md de Gen 3-versie (anim_front_gba.png) als maatstaf noemt. Gemeten sluiten de eigen soorten juist goed aan bij wat er nu in de game staat: rand lichtkant 68 en schaduwkant 29 (eigen), 65 en 28 (nu in de game), tegen 92 en 39 bij de Gen 3-bestanden.",
+  "waar": [
+   "include/config/pokemon.h (P_GBA_STYLE_SPECIES_GFX FALSE)",
+   "325 bestaande soorten uit wild_encounters.json, 176 hebben een Gen 3-versie, 149 niet"
+  ],
+  "norm": "Eén lijnstijl voor alle Pokémon",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Niet omzetten: met de Gen 3-schakelaar krijgen 176 soorten een lichtere lijn en blijven 149 soorten en de 137 eigen zoals ze zijn, dus dan ontstaat het verschil pas echt. Wel in ARTSTIJL.md vastleggen dat de sprites in de game de maatstaf zijn.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren9",
+  "wat": "Ruggen: veel eigen soorten staan er helemaal op (Palpaca, Coathief, Skinguin, Impyre: kop tot poten), de bestaande zijn een uitsnede van dichtbij die bij borst of heup stopt. Basissoorten eigen 52x57 px, bestaande 45x53. Lijn en kleur passen wel.",
+  "waar": [
+   "graphics/pokemon/<eigen soort>/back.png"
+  ],
+  "norm": "Bestaande ruggen: afgesneden aan de onderkant, van dichterbij",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Goedgekeurd door Jordi (21 dec), hij koos zelf de uitsnede in de werkbank. Laten staan; alleen als hij wil vaker KNIP gebruiken in graphics_proef/rug_af/bouw.py.",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren10",
+  "wat": "Vier eigen iconen hebben geen doorlopende donkere rand: Zapacha 52%, Gumfish 60%, Cuyby 62% en Poliwag (regional) 80% donker; de rest van de rand is bruin, rood of oranje. (Missingraph. 39% hoort bij het glitch-ontwerp.)",
+  "waar": [
+   "graphics/pokemon/zapacha/icon.png",
+   "graphics/pokemon/gumfish/icon.png",
+   "graphics/pokemon/cuyby/icon.png",
+   "graphics/pokemon/poliwag_regional/icon.png"
+  ],
+  "norm": "130 van de 135 eigen iconen en 97% van de randpixels van de bestaande: #404040",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Goedgekeurd. Alleen de gekleurde randpixels aan de buitenkant #404040 maken (kleur zit in elk icoonpalet).",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren11",
+  "wat": "Psychic M en Psychic F hebben een felle, puur groene (#00f800) en roze (#f800f0) gloedrand van 1 px om hand en bal; geen andere trainer gebruikt zulke volle kleuren. Zo staat het in het Emerald-bestand.",
+  "waar": [
+   "graphics/trainers/front_pics/psychic_m.png",
+   "graphics/trainers/front_pics/psychic_f.png (samen 3 trainers in Sielo)"
+  ],
+  "norm": "Verzadiging van de andere trainers gemiddeld 37%",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Meenemen als de klasse een Sielo-uiterlijk krijgt; niets los repareren.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "figuren12",
+  "wat": "ARTSTIJL.md, regel Zwart (\"Op kaarten geen puur zwarte omlijning\") klopt niet voor figuren: 25 van de 53 gebruikte Emerald-mensen, 4 van de 7 eigen figuren en 6 van de 7 protagonisten hebben deels zwart in de rand, en dat past op de kaart. Ook \"Buitenlijn op kaarten gekleurd\" geldt dus alleen voor tegels.",
+  "waar": [
+   "docs/concept/ARTSTIJL.md"
+  ],
+  "norm": "Gemeten: mensen gemiddeld 18% zwart in de rand, eigen figuren 24%, helderheid van beide 51",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Regel splitsen: tegels nooit zwart; mensen gemengd zoals Emerald, randhelderheid rond 50; Pokémon op de kaart hetzelfde (nu te zwart, j11); iconen #404040; itemiconen #303030.",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen1",
+  "wat": "Twee werelden in de gevechten: 4 eigen achtergronden (Salterra, jungle, Helado, kosmos) met horizon, dikke platformrand en 111 tot 154 kleuren in beeld, tegenover de Emerald-achtergrond met vlakke strepen (e7ffce/efffe7) en een plat ovaal zonder dikte. Van de 59 kaarten met wilde Pokémon (zonder TestMap) krijgen er 8 een eigen scene en 51 nog Emerald; ook alle grotten, water, onderwater, legendary-gevechten en alle gyms behalve de Cosmic-gym.",
+  "waar": [
+   "src/fu_battle_bg.c: sSceneByMapsec, ChooseScene",
+   "graphics/battle_environment/{building,cave,long_grass,plain,pond_water,rock,sand,sky,stadium,tall_grass,underwater,water}"
+  ],
+  "norm": "De vier eigen scenes: horizon op lijn 48, platform met dikte en schaduw, licht linksboven",
+  "ernst": 3,
+  "soort": "keuze",
+  "fix": "Per landschapstype een scene in tools/grounded/gevechtsachtergronden.py (hoogvlakte, woestijn, kust/water, grot, moeras, feeën/overig) en de mapsecs toevoegen; zes scenes dekken vrijwel alles",
+  "werk": "groot",
+  "al_bekend": "k23"
+ },
+ {
+  "id": "schermen2",
+  "wat": "De jukebox deelt niets met de rest: geen schuine gekleurde kop maar een effen navy balk met een oranje lijn op lijn 15 (elders kop van 17 px op 080818, lijn op lijn 17), geen schuine banen in de achtergrond, gekozen regel een effen blok c65a21 zonder witte rand, footer in 212142 in plaats van 080818, letterschaduw 101029 in plaats van 080818, mintgroene tekst (7befb5) die nergens anders voorkomt.",
+  "waar": [
+   "src/jukebox.c sTextPal, WIN_HEADER/WIN_FOOTER",
+   "docs/concept/interface/jukebox/scherm.png"
+  ],
+  "norm": "Negen andere schermen: FuHeader + FuStripes + witte rand",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "src/jukebox.c op FuItem_LoadPalette/FuHeader zetten, rij met FuRim, footer FuItem_DrawFooterBox; DJ Rotom en de dansvloer laten staan",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen3",
+  "wat": "De knop in het startmenu en de kop van het scherm dat hij opent hebben bijna, maar niet, dezelfde kleur: Pokémon 429c5a tegenover 39945a, Bag de9431 tegenover e79429, trainerkaart 4a7bce tegenover 4a84de (die drie zie je amper), Options grijs 6b738c tegenover paarsblauw 737bad (zichtbaar). Jukebox verschilt helemaal: roze d65294 tegenover oranje c65a21/e76b29. Pokédex (d64242) en pc/PokéNav (31949c) kloppen. In gevechten dezelfde startmenutinten.",
+  "waar": [
+   "src/start_menu.c:194 sStartMenuColors",
+   "src/fu_party.c:49",
+   "src/fu_bag.c:46",
+   "src/fu_trainer_card.c:78",
+   "src/option_menu.c:59",
+   "src/fu_battle_ui.c:55",
+   "src/jukebox.c:86"
+  ],
+  "norm": "Pokédex en PokéNav/pc: knop en scherm exact gelijk",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Eén tabel met themakleuren in include/fu_ui.h, overal die gebruiken; voor de jukebox kiest Jordi roze of oranje",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen4",
+  "wat": "De gekozen plek ziet er op zeven manieren uit: (1) knop met losse witte rand (start, gevecht, naamscherm, relearner), (2) vak met witte rand en donkere accentvulling (tas, winkel), (3) witte rand met volle accentkleur (team, Pokédex), (4) effen blok zonder rand (jukebox), (5) grijze balk 424a63 plus wit blokje met donkere letters (opties), (6) driehoekje (alle keuzevakjes), (7) handschoen (pc, bekend als k20). Vormen 1 tot 3 horen bij elkaar; 4, 5 en 7 vallen eruit.",
+  "waar": [
+   "src/jukebox.c",
+   "src/option_menu.c DrawRow/DrawChoice",
+   "src/fu_ui.c FuLoadMenuFrame",
+   "src/pokemon_storage_system.c sMiscSprite_Pal"
+  ],
+  "norm": "Witte rand van 1 px met de accentkleur erin",
+  "ernst": 2,
+  "soort": "keuze",
+  "fix": "Regel in ARTSTIJL: gekozen = witte rand van 1 px + accentkleur; jukeboxrij en optierij daarop aanpassen, driehoekje mag blijven als vaste vorm voor kleine keuzevakjes",
+  "werk": "middel",
+  "al_bekend": "k20 (alleen de hand)"
+ },
+ {
+  "id": "schermen5",
+  "wat": "Knoppenuitleg heeft vier schrijfwijzen: 'A Records   B Back' en 'A Buy   B Back' (zonder dubbele punt), 'A: Play', 'Start: Done', 'Select: Search' (met dubbele punt), knopsymbolen 'Ⓐ Stop Ⓑ Back' in de jukebox, en een lichtgrijs toetsplaatje (d6d6ce) met 'Move info' in het gevecht. Ook de plek wisselt: linksonder, rechtsonder, rechtsboven, of midden in beeld (statusscherm 'Select: Rename').",
+  "waar": [
+   "src/fu_trainer_card.c:218",
+   "src/shop.c:593",
+   "src/fu_pokedex.c:329,820",
+   "src/naming_screen.c:244-247",
+   "src/pokemon_summary_screen.c:860,1083",
+   "src/jukebox.c:113"
+  ],
+  "norm": "De meeste schermen: FONT_SMALL, kleur adb5d6, 'Knop: actie'",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Eén functie FuHint(knop, tekst) in src/fu_ui.c en alle teksten 'Knop: actie'; toetsplaatje van L in donker (k14)",
+  "werk": "klein",
+  "al_bekend": "k14 (alleen het L-plaatje)"
+ },
+ {
+  "id": "schermen6",
+  "wat": "Hetzelfde geslachtsteken heeft vier kleuren: ♂ blauw 6bb5ff in het gevecht, blauw 84bdff in het naamscherm, blauw 6bb5ff in de pc, maar grijs (adb5d6, de labelkleur) in het team en wit in de kop van het statusscherm. ♀ is rood in het team en wit in de statuskop. In het team lijkt ♂ daardoor 'uit' naast een rode ♀.",
+  "waar": [
+   "src/fu_party.c:195-204 AddGender",
+   "src/pokemon_summary_screen.c:853",
+   "src/naming_screen.c:205",
+   "src/pokemon_storage_system.c:984"
+  ],
+  "norm": "♂ lichtblauw, ♀ lichtrood (gevecht, pc, naamscherm)",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "In AddGender C_LABEL vervangen door een blauw (palet 0 van fu_party.c nagaan op vrije plek); in de statuskop het teken apart drukken naast de naam; op gekleurd vlak wit mag een regel worden",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen7",
+  "wat": "Statbalken op twee manieren: Pokédex met grijze baan (4a4a5a) en vulling Attack ef6b29, Sp. Atk 4a8ce7, Sp. Def 8c6bd6; statusscherm met zwarte baan (080818) en Attack ef6b4a, Sp. Atk 6ba5f7, Sp. Def 9c7bde. HP, Defense en Speed zijn gelijk. De HP-balk heeft in het gevecht een lichte bovenrand, in team en status is hij vlak.",
+  "waar": [
+   "src/fu_pokedex.c:53-54",
+   "src/pokemon_summary_screen.c:160"
+  ],
+  "norm": "Zelfde stat = zelfde kleur en baan",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "sStatColors en de baankleur één keer in src/fu_ui.c, beide schermen die laten gebruiken",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen8",
+  "wat": "Dezelfde movegegevens heten overal anders: gevecht 'Power' en 'Accuracy', status 'Power' en 'Acc.', relearner 'Power' en 'Acc', tas en winkel 'Pow' en 'Acc'. Ook het font verschilt: tas en winkel FONT_SMALL_NARROWER, de rest FONT_SMALL.",
+  "waar": [
+   "src/fu_battle_ui.c:244,275",
+   "src/pokemon_summary_screen.c:1170-1171",
+   "src/move_relearner.c:437-452",
+   "src/fu_item_screen.c:110-113"
+  ],
+  "norm": "'Power', 'Acc', 'PP'",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "'Acc.' wordt 'Acc', 'Pow' wordt 'Power' als het past in 84 px (anders overal 'Pow'); 'Accuracy' mag blijven staan als los label",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen9",
+  "wat": "De kop van de pc is 15 px hoog met de lijn erop en het schuine vlak stopt op lijn 14; alle andere koppen zijn 17 px plus lijn. De twee knoppen ernaast (Party, Close) liggen in de kop en hebben geen witte rand. Rechterkant van de kop is zwart zonder lijn.",
+  "waar": [
+   "src/pokemon_storage_system.c",
+   "tools/grounded/pc_scherm.py",
+   "docs/concept/interface/menus_r1/pc_in_de_game.png"
+  ],
+  "norm": "FU_HEADER_H = 18 met een lijn over de volle breedte",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Kop in pc_scherm.py naar 18 px als de doostitel 2 px kan zakken; anders als uitzondering in ARTSTIJL noemen",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen10",
+  "wat": "De lijn onder de kop heeft twee uitvoeringen: lichter dan de kop (accent + 25% wit: Pokédex de6b6b, tas e7ad5a, winkel b584de, opties 949cbd, kaart, relearner, naamscherm) of precies de kopkleur (team 39945a, status 4273d6). Bij keuzevakjes hetzelfde: team gebruikt HP-groen 5ace73, tas en pc de accentkleur zelf.",
+  "waar": [
+   "src/fu_party.c:128 FuHeader(C_GREEN, C_GREEN)",
+   "src/fu_party.c:96",
+   "src/pokemon_summary_screen.c:854 FuHeader(C_BLUE, C_BLUE)"
+  ],
+  "norm": "C_LINE = FuMix(accent, 64, TRUE)",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "In team en status een C_LINE vullen; beide paletten moeten daarvoor een plek vrij hebben",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen11",
+  "wat": "Vier net verschillende blauwen voor één rol: statusscherm 4273d6, trainerkaart/relearner/naamscherm 4a84de, startmenuknop en Run 4a7bce, New Game 3163b5. De relearner opent vanuit het statusscherm en springt dus van blauw. Goud idem: f7bd42 in team en status, ffce42 op de trainerkaart.",
+  "waar": [
+   "src/pokemon_summary_screen.c:156",
+   "src/move_relearner.c:134",
+   "src/start_menu.c:200",
+   "src/fu_main_menu.c:332",
+   "src/fu_trainer_card.c:393"
+  ],
+  "norm": "Eén tint per rol",
+  "ernst": 1,
+  "soort": "fout",
+  "fix": "Dezelfde kleurentabel als bij de themakleuren: FU_BLUE, FU_GOLD",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen12",
+  "wat": "Oorzaak van de meeste verschillen: de basiskleuren zijn gelijk (212139, 212942, 181829, 4a5273, adb5d6, 080818), maar staan als losse kopie in elk bestand: sNavy tien keer, sLabel, sCell, sRim en sStripe vier of vijf keer, en in de pc en jukebox nog eens als RGB(). Alleen tas, winkel, opties, trainerkaart, relearner, naamscherm en hoofdmenu delen FuItem_LoadPalette. Team, Pokédex, status, pc, startmenu, gevecht en jukebox vullen zelf hun palet. Een tweak aan de stijl moet dus op ruim tien plekken.",
+  "waar": [
+   "src/fu_ui.c:204",
+   "src/fu_battle_ui.c:44",
+   "src/fu_item_screen.c:19",
+   "src/fu_party.c:46",
+   "src/fu_pokedex.c:48",
+   "src/start_menu.c:216,644",
+   "src/pokemon_summary_screen.c:153",
+   "src/pokemon_storage_system.c:973-987,1507",
+   "src/shop.c:159",
+   "src/jukebox.c:84"
+  ],
+  "norm": "Jordi: een artstijl die we blijven tweaken, voor de hele game hetzelfde",
+  "ernst": 2,
+  "soort": "fout",
+  "fix": "Alle kleuren als één tabel in include/fu_ui.h (en een kopie-vrije export voor pc_scherm.py en jukebox.py); de lokale constanten weg",
+  "werk": "middel",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen13",
+  "wat": "Kopregel 'Schermen' in ARTSTIJL.md is te kort om op te keuren. In de game ligt al veel meer vast.",
+  "waar": [
+   "docs/concept/ARTSTIJL.md"
+  ],
+  "norm": "Gemeten in negen schermen",
+  "ernst": 1,
+  "soort": "keuze",
+  "fix": "Aanvullen met: achtergrond 212139 met schuine baan 212942; donker vak 181829 met rand 4a5273; balk en letterschaduw 080818; label adb5d6; tekst wit; kop 17 px met schuine kant van 45 graden plus lijn; alle lijnen 1 px; hoeken afgeschuind met 1 of 2 px, nooit rond; gekozen = witte rand; typekleuren uit sTypeColors; FONT_NORMAL en FONT_SMALL",
+  "werk": "klein",
+  "al_bekend": ""
+ },
+ {
+  "id": "schermen14",
+  "wat": "Vanuit de donkere schermen kom je steeds nog in lichte Emerald-schermen: dialoogvak, ja/nee, plaatsnaambordje, Fly- en PokéNav-kaart, zoekscherm Pokédex, starterkeuze, klok, bessenscherm, ability-melding, level-up-balk, Birch. Zelf opnieuw gezien; het is het grootste stijlverschil van de game en het dialoogvak zie je het vaakst.",
+  "waar": [
+   "docs/concept/interface/visueel_r1/nog_oud.png",
+   "docs/concept/kaarten/regiokaart/in_de_game.png"
+  ],
+  "norm": "Donker met accentkleur",
+  "ernst": 3,
+  "soort": "keuze",
+  "fix": "Eerst het dialoogvak (keuze A, B of C ligt bij Jordi), daarna met FuLoadMenuFrame de kleine vensters en de kaartkaders",
+  "werk": "groot",
+  "al_bekend": "k0, k1, k3, k4, k5, k6, k7, k8, k11, k15, k16, k17, k24"
+ }
+]

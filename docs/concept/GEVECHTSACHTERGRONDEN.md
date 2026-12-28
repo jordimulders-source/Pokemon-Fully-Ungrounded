@@ -47,3 +47,6 @@ Zelfde vier plekken met zes vaste luchtkleuren, schuivende wolken, water, sneeuw
 - Fades van moves werken op de ankers, dus het verloop doet vanzelf mee; daarvoor bevat het palettenmasker van moves 4, 7 en 15 (`GetBattlePalettesMask`).
 - Een move of terrein met een eigen achtergrond zet de scene stil; daarna wordt hij opnieuw getekend. Glitch City gebruikt de gewone achtergrond.
 - Testen: zet `gFuBattleBgForce` in het geheugen op het nummer van de scene, vóór het gevecht begint.
+
+## Waterval in de jungle, ronde 2 (28 dec)
+Jordi: "de waterval kan beter, vooral hoe het water in de poel valt is niet realistisch". Nu: strengen die naar beneden toe versnellen, een kolkende schuimrand waar het water inslaat, kringen die vanaf die plek over rustig, donkerder water naar buiten lopen, en losse vlokken schuim. De evolutie gebruikt dezelfde achtergronden en houdt ze in beweging (`FuBattleBg_UpdateSceneOnly`).

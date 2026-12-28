@@ -19,7 +19,7 @@ bool32 FuBattleBg_IsActive(void);
 void FuBattleBg_Stop(void);
 void FuBattleBg_Reset(void);
 void FuBattleBg_Update(void);
-void FuBattleBg_UpdateSceneOnly(void);
+void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked);
 void FuBattleBg_VBlank(void);
 void FuBattleBg_End(void);
 

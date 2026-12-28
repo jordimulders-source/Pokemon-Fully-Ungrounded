@@ -711,13 +711,39 @@ void FuBattleBg_Update(void)
     sReady = TRUE;
 }
 
+// Water, sneeuw en sterren blijven bewegen terwijl het landschap donker is of vervaagt: beide kleurbuffers worden zelf bijgehouden.
+// dim: hoe donker het landschap nu hoort te zijn; baked: de donkere kleuren zijn zelf het beginpunt van een fade (de witte flits)
+// (gPaletteFade.mode 0 = de gewone fade)
+static void UpdateDimmedPalette(u32 dim, u16 dimColor, bool32 baked)
+{
+    u32 i, y = 0;
+    bool32 fading = gPaletteFade.active && gPaletteFade.mode == 0 && (gPaletteFadeSelectedPalettes & (1 << 2));
+
+    if (gPaletteFade.active && gPaletteFade.mode != 0)
+        return;
+    if (fading)
+        y = gPaletteFade.y;
+    BuildPalette();
+    for (i = 0; i < PAL_COUNT; i++)
+    {
+        u16 color = baked ? MixColor(sPal[i], dimColor, dim) : sPal[i];
+
+        gPlttBufferUnfaded[PalIndex(i)] = color;
+        if (fading)
+            color = MixColor(color, gPaletteFade.blendColor, y);
+        else if (!baked && dim != 0)
+            color = MixColor(color, dimColor, dim);
+        gPlttBufferFaded[PalIndex(i)] = color;
+    }
+}
+
 // Buiten een gevecht (evolutie): alleen het landschap zelf, zonder alles wat naar vechters en weer kijkt
-void FuBattleBg_UpdateSceneOnly(void)
+void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked)
 {
     sFrame++;
     if (sScene == FU_BG_NONE)
         return;
-    UpdatePalette();
+    UpdateDimmedPalette(dim, dimColor, baked);
     BuildRamp();
     sReady = FALSE;
     BuildLines();

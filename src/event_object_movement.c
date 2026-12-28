@@ -5555,8 +5555,13 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     enum Collision collision;
 
     #if OW_FLAG_NO_COLLISION != 0
-    if (FlagGet(OW_FLAG_NO_COLLISION))
+    if (FlagGet(OW_FLAG_NO_COLLISION) && objectEvent->isPlayer)
+    {
+        // wel binnen de kaart blijven
+        if (GetMapBorderIdAt(x, y) == CONNECTION_INVALID || (objectEvent->trackedByCamera && !CanCameraMoveInDirection(dir)))
+            return COLLISION_IMPASSABLE;
         return COLLISION_NONE;
+    }
     #endif
 
     objectEvent->directionOverwrite = DIR_NONE;

@@ -1775,6 +1775,9 @@ void CB2_ContinueSavedGame(void)
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     gJukeboxSong = 0;
+#if LOOP_ROM
+    FlagSet(FLAG_LOOP_ROM);
+#endif
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();

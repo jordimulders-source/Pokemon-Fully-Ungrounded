@@ -9841,3 +9841,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi over ronde 3: "Ja, maak de rest". Drie kamers op dezelfde lat: sambaschool (Rio de Saudade), boomhut (Astrazonas), berghut (Helado Heights). Beeld: `docs/concept/kaarten/interieur/r4/vel.png`.
 - Alles past binnen het GBA-budget (466, 610 en 562 tegels, hoogstens 13 paletten). Twee keer blind gekeurd en daarna gerepareerd.
 - Nog niet in de ROM.
+
+### [v.0.0.2207] - Loop-ROM om de wereld te bekijken
+- Op verzoek van Jordi ("zorg er wel voor dat ik overal heen kan lopen zonder onderbrekingen", "dus walk through walls sowieso"): `make loop` bouwt een aparte ROM (`pokeemerald-loop.gba`) uit dezelfde bron. De gewone game en de battle sim veranderen niet.
+- Door muren, water en personen lopen; geen wilde Pokémon, geen trainers die je aanspreken, geen puzzels, stromingen of versperringen. Je kunt niet van de kaart af lopen. Aan en uit via het debugmenu ("Toggle Collision").
+- Je begint met een Mewtwo lv 100, acht badges en HM Dive (A op donker water).
+- Getest op alle kaarten: 1236 oversteken en 755 deuren (`tools/grounded/maptools/looprom_test.py`), opslaan en doorspelen, duiken en bovenkomen.

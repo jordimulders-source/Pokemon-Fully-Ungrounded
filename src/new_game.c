@@ -21,6 +21,7 @@
 #include "coins.h"
 #include "text.h"
 #include "overworld.h"
+#include "script_pokemon_util.h"
 #include "mail.h"
 #include "battle_records.h"
 #include "item.h"
@@ -179,6 +180,20 @@ void NewGameInitData(void)
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     EnableNationalPokedex(); // Project Grounded: National Dex vanaf het begin
 
+#if LOOP_ROM
+    {
+        u32 move, badge;
+        const u16 moves[MAX_MON_MOVES] = {MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_SURF, MOVE_DIVE};
+
+        FlagSet(FLAG_LOOP_ROM);
+        for (badge = 0; badge < 8; badge++)
+            FlagSet(FLAG_BADGE01_GET + badge);
+        ScriptGiveMon(SPECIES_MEWTWO, 100, ITEM_NONE); // voor wie toch een trainer aanspreekt
+        AddBagItem(ITEM_HM_DIVE, 1); // duiken kan zonder eerst te surfen (A op diep water)
+        for (move = 0; move < MAX_MON_MOVES; move++)
+            SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], moves[move], move);
+    }
+#endif
     WarpToStartTown();
 
 #if IS_FRLG

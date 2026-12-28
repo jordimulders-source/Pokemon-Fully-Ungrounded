@@ -608,6 +608,8 @@ static bool32 TrySetupDiveEmergeScript(void)
 
 bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+    if (LOOP_MODUS) // loop-ROM: alleen warps, verder niets dat het lopen onderbreekt
+        return TryStartWarpEventScript(position, metatileBehavior);
     if (FuDungeon_TryStep())
         return TRUE;
     if (Stoet_NaStap()) // gym 6: trommels

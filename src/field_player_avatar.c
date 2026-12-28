@@ -342,7 +342,7 @@ void PlayerStep(enum Direction direction, u16 newKeys, u16 heldKeys)
             npc_clear_strange_bits(playerObjEvent);
             DoPlayerAvatarTransition();
             if (TryDoMetatileBehaviorForcedMovement() == 0
-             && !Planeten_Stap(direction, newKeys, heldKeys)) // gym 8: op een planeet loop je op de plaats
+             && (LOOP_MODUS || !Planeten_Stap(direction, newKeys, heldKeys))) // gym 8: op een planeet loop je op de plaats
             {
                 if (GetFollowerNPCData(FNPC_DATA_FORCED_MOVEMENT) != FNPC_FORCED_NONE)
                 {
@@ -460,7 +460,7 @@ static u8 GetForcedMovementByMetatileBehavior(void)
 {
     u8 i;
 
-    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_CONTROLLABLE))
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_CONTROLLABLE) && !LOOP_MODUS)
     {
         u8 metatileBehavior = gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior;
 
@@ -928,7 +928,7 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
 {
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
-    if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
+    if ((collision == COLLISION_ELEVATION_MISMATCH || (LOOP_MODUS && collision == COLLISION_NONE)) && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 
     if (ShouldJumpLedge(x, y, direction))

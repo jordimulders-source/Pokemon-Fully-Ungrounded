@@ -65,6 +65,12 @@ ifneq (,$(filter battlesim tidysim,$(MAKECMDGOALS)))
   BATTLE_SIM := 1
 endif
 
+# Fully Ungrounded: loop-ROM om de wereld te bekijken (make loop): door muren lopen, geen wilde Pokémon, trainers of puzzels
+LOOP_ROM ?= 0
+ifneq (,$(filter loop,$(MAKECMDGOALS)))
+  LOOP_ROM := 1
+endif
+
 include config.mk
 
 # Default make rule
@@ -103,6 +109,10 @@ endif
 ifeq ($(BATTLE_SIM),1)
 	FILE_NAME := $(FILE_NAME)-sim
 	BUILD_NAME := $(BUILD_NAME)-sim
+endif
+ifeq ($(LOOP_ROM),1)
+	FILE_NAME := $(FILE_NAME)-loop
+	BUILD_NAME := $(BUILD_NAME)-loop
 endif
 
 ROM_NAME := $(FILE_NAME).gba
@@ -165,7 +175,7 @@ O_LEVEL ?= g
 else
 O_LEVEL ?= 2
 endif
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -DBATTLE_SIM=$(BATTLE_SIM) -D$(GAME_VERSION) -std=gnu17
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -DBATTLE_SIM=$(BATTLE_SIM) -DLOOP_ROM=$(LOOP_ROM) -D$(GAME_VERSION) -std=gnu17
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)
@@ -365,6 +375,7 @@ compare: all
 debug: all
 release: all
 battlesim: all
+loop: all
 # Uncomment the next line, and then comment the 4 lines after it to reenable agbcc.
 #agbcc: all
 agbcc:

@@ -4,7 +4,15 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 3 (27 dec, wacht op Jordi, niet in de ROM)
+## Ronde 4 (28 dec, wacht op Jordi, niet in de ROM)
+`r4/vel.png` (los: `r4/samba.png`, `boom.png`, `berghut.png`). Jordi over de lat van ronde 3: "Ja, maak de rest".
+
+- **Sambaschool (Rio de Saudade):** praalwagen met lachende zon en reuzenveren op een podium, geluidsboxen, verenkostuums, trommels, golvende dansvloer, kaptafel, jurkenrek, vaandel. Hitmongroove danst mee.
+- **Boomhut (Astrazonas):** reuzenboom door de hut met holte vol drankjes, rond gat in de vloer met touwladder naar de jungle eronder, hangmat, ketel op vuur, kruidenkast, drogende bloemen, raam op de waterval. Met Nocticue.
+- **Berghut (Helado Heights):** natuurstenen haard tot het plafond, fonduetafel, raam met noorderlicht, hoogslaper boven het haardhout, skirek, slee, spar. Met Globsnail.
+- 466, 610 en 562 tegels, 7 tot 13 paletten, niets samengevoegd of afgeweken; elke open plek bereikbaar. Twee keer blind gekeurd door een agent; de reparaties na de tweede keuring zijn alleen door Claude nagekeken. Emulator nog niet gedaan.
+
+## Ronde 3 (27 dec, lat goedgekeurd door Jordi, niet in de ROM)
 `r3/vel.png` (los: `r3/center.png`, `wever.png`, `zout.png`). Jordi: "liever dat de poke center opeens super geavanceerd wordt".
 
 - **Center:** genezingskern met lichtzuil, twee genezingstanks met onze Pokémon, gebogen balie met schermen, pc-terminal met opslagboxen, twee drankautomaten, weerkaart, hologramtafels en lichtlijnen in de vloer.
@@ -12,7 +20,6 @@ Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en 
 - **Zouthuis:** pekelpoel die de lucht weerspiegelt, kristallen, zeshoeken van de zoutvlakte als vloer, bednis uit zout, panoramaraam.
 - Elk een eigen tegelset: 741, 430 en 579 tegels, hoogstens 13 paletten, niets samengevoegd of afgeweken. Elke open plek bereikbaar. Emulator nog niet gedaan. Eén keer door een agent gekeurd; de reparaties daarna zijn door Claude zelf nagekeken.
 - Techniek: `tools/concept/kaarten/hightech.py` (Center en bouwstenen) en `huizen_binnen.py` (klasse `Huis`, huizen).
-- Samba, boomhut en berghut volgen als deze lat goed is.
 
 ## Ronde 2 (afgekeurd)
 Jordi: "super saai en simplistisch, poke center is echt een achteruitgang, klopt ook helemaal niks van, assets die half niet af zijn, geen pc, hele minimalistische balie, de huisjes zien er echt saai uit ook".

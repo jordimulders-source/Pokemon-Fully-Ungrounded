@@ -9836,3 +9836,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2205] - Gevechtsachtergronden: stijlproef
 - Jordi over ronde 2: ideeën goed, maar de tekenstijl is "vlekkerig" en "niet zoals pokemon". Dezelfde jungle en sneeuwberg getekend in drie stijlen uit echte Pokémon-games: silhouetten, omlijnde trossen en blad voor blad.
 - Door een aparte agent gekeurd, tien punten verwerkt. Alleen beelden (`docs/concept/gevechtsachtergronden/r3_stijl/`), niets in de ROM gewijzigd; wacht op zijn keuze.
+
+### [v.0.0.2206] - Interieurs ronde 4: sambaschool, boomhut en berghut
+- Jordi over ronde 3: "Ja, maak de rest". Drie kamers op dezelfde lat: sambaschool (Rio de Saudade), boomhut (Astrazonas), berghut (Helado Heights). Beeld: `docs/concept/kaarten/interieur/r4/vel.png`.
+- Alles past binnen het GBA-budget (466, 610 en 562 tegels, hoogstens 13 paletten). Twee keer blind gekeurd en daarna gerepareerd.
+- Nog niet in de ROM.

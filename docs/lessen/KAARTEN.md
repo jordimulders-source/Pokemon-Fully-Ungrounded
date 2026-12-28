@@ -206,6 +206,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Puzzels met een klok (26 dec):** reken niet alleen de banen door maar ook de echte cellen: het lopen op het plateau maakte van 32 stappen er 152; een andere beginstand bracht het op 40 (`planeten.py`). Zwart nooit als laatste kleur in een vast palet: `gba.py` ziet dat als opvulling.
 
 ## Interieurs (27 dec)
+- **Niet hetzelfde voorwerp in elke kamer** (één plant stond in drie kamers): geef elke plek een eigen versie (spar, kleipot, vaandel).
+- **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
+- **Tussen twee voorwerpen minstens 1 px vloer of een duidelijke overlap**; omlijningen die elkaar net raken lopen in elkaar over.
 - **Ontwerp een ruimte, vul geen kamer (ronde 3):** losse nette Game Freak-meubels in een lege doos bleven "super saai en simplistisch" (Jordi). Begin met één groot blikvangerstuk, een wand van 48 px met eigen bouwkunst en een vloer die bij de plek hoort.
 - **Leg er altijd het Emerald-origineel naast en tel wat erin staat** (Center: pc, balie, geneesmachine, zithoek); minder dan het origineel is een achteruitgang.
 - **Controleer het teruggelezen GBA-beeld:** wat achter een figuur staat maar in dezelfde cel als de balie valt, dekt hem af; losse Pokémon als figuur in plaats van als tegels (scheelt paletten).

@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 63,
-      "y": 78,
-      "elevation": 3,
+      "x": 7,
+      "y": 14,
+      "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
-      "x": 7,
-      "y": 10,
-      "elevation": 9,
+      "x": 89,
+      "y": 67,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
-      "x": 33,
-      "y": 67,
-      "elevation": 3,
+      "x": 6,
+      "y": 58,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -56,9 +56,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 10,
-      "y": 49,
-      "elevation": 5,
+      "x": 27,
+      "y": 76,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -69,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
-      "x": 83,
-      "y": 8,
+      "x": 84,
+      "y": 10,
       "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -200,7 +200,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 81,
+      "x": 7,
       "y": 75,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

@@ -97,7 +97,7 @@ def val(k,x0,x1,y0,h=34,W_=None):
         for y in range(y0-2,y0+h):
             w=(y+[0,5,3,6,1,4,2,7][u])%8; q=max(0,s-(w<3)); q=3 if x<x0+2 or x>=x1-2 else q; q=0 if y<y0+1 else q; k.g.p(x,y,WIT if q==0 else W_[q])
     for i in range((x1-x0)//5+2):
-        cx=x0-2+i*5; r=[4,3,5][i%3]
+        cx=min(x0-2+i*5,x1-1); r=[4,3,5][i%3]
         for dy in range(-r,r+1):
             for dx in range(-r,r+1):
                 if dx*dx+dy*dy<=r*r: k.g.p(cx+dx,y0+h-1+dy,WIT if dy<1 else W_[0])

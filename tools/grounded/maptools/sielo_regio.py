@@ -198,7 +198,7 @@ r('galapagos','GALÁPAGOS','MUS_DEWFORD','TOWN',mart=('sailor',"Everything here 
     ('coo','Valerio','TURTONATOR 59,KILOWATTREL 58',"Everything on this island is one of a kind! Me too!","One of many, then.","I came to study the POKéMON. They came to study my lunch.")],
  n=[('scientist_1',"The same bird has a different beak on every island. I have written it all down. I feel this could be important."),('tuber_m',"The turtle by the rock is two hundred years old! He told me! It took all day."),('expert_f',"The black ground is young. It was liquid when I was a girl. I may be exaggerating."),('poke:TORKOAL',"TORKOAL: ...Tooor.")],
  h=[('man_4',"No clock, no calendar. I know it is Sunday because the boat has a flag."),('scientist_1',"I have been drawing one TORKOAL for six months. He has not moved, but I keep getting better."),('girl_3',"The ground is warm here. We never bought a stove. We did buy very thick shoes.")],tier=4,
- pc=('swimmer_m',"I swam here! ...From the boat. But I swam!"))
+ pc=('swimmer_m_land',"I swam here! ...From the boat. But I swam!"))
 r('nevelwoud','NEVELWOUD','MUS_PETALBURG_WOODS','ROUTE',weer='WEATHER_FOG_HORIZONTAL',v=dict(noord='haven.zuid',oost='koffiedorp.west',zuid='tafelberg.noord',fee='feewereld.zuid'),
  i='BLACK_GLASSES LEAF_STONE ULTRA_BALL FULL_RESTORE',
  t=[('hex','Eulalia','TREVENANT 58,MISMAGIUS 58',"I have been following you for an hour. Or you have been following me. Let us settle it.","It was you, then.","In the mist everybody is a stranger. Even Pablo, and I am married to Pablo."),
@@ -287,7 +287,7 @@ r('vissersdorp','VISSERSDORP','MUS_DEWFORD','TOWN',v=dict(noord='rivierdorp.zuid
  geef=('sailor',34,42,'VISSERSDORP',"So you walked all the way to the end of the road, and then along the pier as well. I like that.|I pulled this out of the sea last winter. I never dared to open it.",'TM_BLIZZARD NEVER_MELT_ICE',"That explains why the fish next to it were already frozen."),
  h=[('expert_m',"I have mended this net for thirty years. There is nothing left of the old net. It is still the old net."),('woman_4',"My husband is at sea. He is the one in the boat, waving. He has been waving since ten."),('little_girl',"I know the name of every KRABBY on the beach. It is Klaas."),
   ('man_2',"I moved here for the quiet. Then I found out about the PELIPPER."),('old_woman',"Fish on Monday, fish on Tuesday. On Wednesday we have what is left."),('beauty',"I came for the sunset. There is one every day, so I stayed.")],
- pc=('swimmer_m',"I swam past the buoy, and past the next one, and then there was no next one. The nurse was very kind about it."),mart=('youngster',"We get new things in the shop when the boat comes. The boat came in March."))
+ pc=('swimmer_m_land',"I swam past the buoy, and past the next one, and then there was no next one. The nurse was very kind about it."),mart=('youngster',"We get new things in the shop when the boat comes. The boat came in March."))
 r('kruinwoud','KRUINWOUD','MUS_FU_RAINFOREST','ROUTE',v=dict(liaan1='kruinen.stam1',liaan2='kruinen.stam2',**{f'neer_{n}':f'kruinen.gat_{n}' for n in ('roze','oost','west','fout1','fout2')}),
  i='TM_ENERGY_BALL MAX_REVIVE RARE_CANDY FULL_RESTORE BIG_MUSHROOM LEAF_STONE',
  n=[("bug_catcher","Stand still! Something rare just landed on you!|No. Leaf.|The rare ones live upstairs. I am not good with stairs. Or lianas.",70,60),

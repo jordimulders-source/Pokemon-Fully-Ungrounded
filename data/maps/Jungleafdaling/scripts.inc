@@ -20,6 +20,10 @@ Jungleafdaling_EventScript_Sign1::
 	msgbox Jungleafdaling_Text_Sign1, MSGBOX_SIGN
 	end
 
+Jungleafdaling_EventScript_Sign2::
+	msgbox Jungleafdaling_Text_Sign2, MSGBOX_SIGN
+	end
+
 Jungleafdaling_Text_Npc1:
 	.string "Four roads meet on this mountain.\n"
 	.string "I have been to all of them,\l"
@@ -42,4 +46,8 @@ Jungleafdaling_Text_HipolitoPost:
 Jungleafdaling_Text_Sign1:
 	.string "Bajada Path\n"
 	.string "North: Helado Heights$"
+
+Jungleafdaling_Text_Sign2:
+	.string "Bajada Path\n"
+	.string "East: La Caltura$"
 

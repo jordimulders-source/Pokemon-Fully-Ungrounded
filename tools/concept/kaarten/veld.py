@@ -49,6 +49,15 @@ def aarde():
     for x,y in ((1,1),(2,1),(10,0),(11,0),(5,5),(13,7),(3,10),(4,10),(10,12),(7,3),(14,4),(0,7),(7,9),(15,14)): t[y,x]=0
     for x,y in ((3,3),(12,2),(14,9),(5,12)): t[y,x]=2
     return t
+def golven(klein=False):
+    """water, 64x32: ribbels van drie maten in losse groepjes met open plekken ertussen (28 dec; was één streepje op een raster)"""
+    B=32 if klein else 64; t=np.full((32,B),2)
+    def boog(x,y,L):                                           # lage golf: lichte kam, donkere schaduw eronder
+        for i in range(L):
+            h=(i in(0,1,L-2,L-1))+(L>9 and i in(2,L-3)); t[(y+h)%32,(x+i)%B]=1
+            if 1<i<L-1: t[(y+h+1)%32,(x+i)%B]=3
+    for x,y,L in ((3,3,13),(12,7,7),(40,4,8),(25,12,15),(35,16,6),(50,14,11),(6,19,8),(17,24,12),(43,24,14),(54,28,6),(60,8,7)) if not klein else ((3,3,11),(18,9,7),(8,17,8),(20,24,12)): boog(x,y,L)
+    return t
 class Kaart:
     def __init__(s,W,H,naam):
         s.W,s.H,s.naam=W,H,naam; s.pw,s.ph=W*P,H*P; s.g=C(s.pw,s.ph); s.b=C(s.pw,s.ph); s.a=s.g.a; s.yy,s.xx=np.mgrid[0:s.ph,0:s.pw]
@@ -122,9 +131,14 @@ class Kaart:
         kr=(sh(pm,1,0)|sh(pm,-1,0)|sh(pm,0,1)|sh(pm,0,-1))&~pm; s.zet(kr&(((xx+yy)%4)>0),G[2]); return pm
     def water(s,m,W,oever=True,diep=9,golf=None):
         s.nat|=m; t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
-        for k,(px,py,L) in enumerate(golf or ((3,4,9),(19,10,7),(9,19,11),(26,25,6))):
+        if golf is None: t=golven(getattr(s,'kleingolf',False))
+        for k,(px,py,L) in enumerate(golf or ()):
             u=(xx-px)%32; v=(yy-py-(u//4==1))%32; t[(v==0)&(u<L)]=1; t[(v==1)&(u>1)&(u<L-1)]=3
         s.textuur(m,t,W,2)
+        if oever=='strand':                                     # strand: het water loopt uit met een schuimrand in plaats van een donkere kade
+            v=((s.xx%16-8)**2)//22; d=np.full(m.shape,99); u=m
+            for q in range(1,15): e=erod(m,q); d[u&~e]=q; u=e
+            d=d+v; s.zet(m&(d<=13),W[1]); s.zet(m&(d>=10)&(d<=11),W[0]); s.zet(m&(d<=4),W[0]); return
         if oever:
             top=m&~sh(m,diep,0,True); s.zet(top,W[4]); s.zet(m&~top&~sh(m,diep+3,0,True),W[3]); s.zet(m&edge(m,3)&~top,W[1]); s.zet(m&edge(m,1)&~top,W[0])
     def klif(s,k,R,tex,G,h=32,deksteen=False,gras=True,rand=True,vol=False,topcel=None):
@@ -200,7 +214,7 @@ class Kaart:
                 m[32+yb-6:32+yb+4,32+x0+6:32+x1+1]=True
             elif sc=='rond':
                 r=o.w*.36; cx,cy=x+o.w/2+3,y+on-1; m[32:-32,32:-32]|=((s.xx-cx)/r)**2+((s.yy-cy)/(max(4,r*.38)))**2<=1
-            if sc: s.donker(m[32:-32,32:-32],1)
+            if sc: s.donker(m[32:-32,32:-32]&~s.nat,1)          # nooit op water: daar wordt een schaduw een hard blauw vlak
         s.vulop()
         for vb,x,y,o,sc in sorted(s.ob,key=lambda t:t[0]):
             a,b=max(0,-y),max(0,-x); r=s.b.a[max(0,y):y+o.h,max(0,x):x+o.w]; q=o.a[a:a+r.shape[0],b:b+r.shape[1]]; k=q[...,3]>0; r[k]=q[k]

@@ -124,14 +124,14 @@ def kopwagon(R,L,D=IJZER):
     for x in (8,39): c.r(x-3,97,x+3,104,IJZER[4]); c.r(x-2,98,x+2,103,IJZER[1]); c.r(x-2,98,x,100,IJZER[0])
     for q in range(2): y=98+q*6; c.r(13-q,y,35+q,y+7,HOUT[4]); c.r(14-q,y,34+q,y+3,PLANK[0]); c.r(14-q,y+4,34+q,y+5,PLANK[2])
     return c
-def bult(c,x0,x1,y,h,seed=0):
+def bult(c,x0,x1,y,h,seed=0,Z=Z):
     """opgewaaid zout tegen een wrak"""
     r=random.Random(seed); m=(x0+x1)/2
     for x in range(x0,x1+1):
         k=int(h*(1-abs((x-m)/((x1-x0)/2+1))**2.2)+r.random())
         for j in range(k+1): c.p(x,y-j,Z[0] if j>k-3 else Z[1] if j>k//3 else Z[2])
         c.p(x,y-k-1,Z[3])
-def locwrak():
+def locwrak(hoop=None):
     """verroeste stoomlocomotief, half in het zout gezakt"""
     W,H=128,88; c=C(W,H); R=ROEST
     for x in (22,44,66):                                        # drijfwielen
@@ -172,7 +172,7 @@ def locwrak():
     for x,y,n in ((12,57,6),(50,57,8),(86,51,9),(104,30,12)): 
         for j in range(n): c.p(x,y+j,R[3]); (j<n-2) and c.p(x+1,y+j,R[2])
     c.a[79:]=0
-    bult(c,2,60,80,9,1); bult(c,48,122,81,14,2); return c
+    bult(c,2,60,80,9,1,hoop or Z); bult(c,48,122,81,14,2,hoop or Z); return c
 def bakwrak():
     """casco zonder dak: je kijkt van boven tussen de spanten"""
     W,H=96,72; c=C(W,H); R=ROEST
@@ -202,7 +202,7 @@ def cactus(h=48,armen=((-1,20,14),(1,12,12)),bloem=True):
     stam(16,2,h-3)
     c.r(12,h-2,20,h-2,K[4])
     if bloem: c.r(14,0,18,2,MAG); c.p(15,0,WIT); [c.r(16+s*9-1,y-2,16+s*9+1,y-1,MAG) for s,y,n in armen]
-    return c
+    c.los=True; return c                                         # staat alleen, vormt geen kaartrand (spel.massa_)
 def zouthoop():
     c=C(32,24)
     for y in range(2,23):
@@ -210,6 +210,12 @@ def zouthoop():
         for x in range(-k,k+1): c.p(16+x,y,Z[0] if x<-k*.15 else Z[1] if x<k*.35 else Z[2] if x<k*.75 else Z[3])
         c.p(16+k+1,y,Z[4]) ; c.p(16-k-1,y,Z[4])
     c.r(15,1,17,1,Z[4]); c.r(2,23,30,23,Z[4]); c.p(12,14,Z[2]); c.p(20,17,Z[3]); c.p(14,19,Z[2]); return c
+def sielo_embleem(o,x0=.36,x1=.64,y0=14,y1=52):
+    """klok of Poké Ball op de gevel: die tegels mogen niet met een lijkende samengaan"""
+    a=o.a.copy(); a[...,:3]&=0xF8; a[a[...,3]==0]=0
+    for y in range(y0//8*8,min(o.h//8*8,y1),8):
+        for x in range(int(o.w*x0)//8*8,int(o.w*x1)+1,8): gba.BESCHERM.add(a[y:y+8,x:x+8].tobytes())
+    return o
 def station():
     """stationsgebouw: lang dak, klokgevel, bogen"""
     W=144;H=104;c=C(W,H); y=dak(c,4,18,136,17,20,TEJA,8); romp(c,6,y,132,96-y,OKER,6)
@@ -321,7 +327,7 @@ def bouw():
         for x in range(-ki,ki+1): o.p(24+x,y,HOUT[4])
     for y in range(12,40,7): o.r(1,y,6,y,STEEN[3]); o.r(42,y,46,y,STEEN[3])
     k.zetob(o,42,7,None,(3,2),dx=8); k.dicht[7,43]=k.dicht[7,44]=False
-    k.zetob(station(),8,16,'gebouw',(9,4),deur=12)
+    k.zetob(sielo_embleem(station()),8,16,'gebouw',(9,4),deur=12)
     k.zetob(zijwagon(ROOD,W=112,soort='center'),21,15,'gebouw',(7,4),deur=24); k.zetob(martwagon(),29,15,'gebouw',(7,4),deur=32)
     k.zetob(kopwagon(OKER,TURK),3,30,'gebouw',(3,5),deur=4); k.zetob(kopwagon(TURK,ROOD),7,29,'gebouw',(3,5),deur=8)
     k.zetob(zijwagon(BLW,W=112,L=OKER,seed=3),11,27,'gebouw',(7,3),deur=14)

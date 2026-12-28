@@ -61,7 +61,7 @@ for k,q in REGIO.items():
 for k in Q:                                                   # wissels tussen delen van één plek (nieuw7.py)
     for u,(a,b) in Q[k].get('naar',{}).items(): VER[k,u]=(a,b)
 def nr(k): return KAART[k][1] if k in KAART else k.upper()
-PIC={}; KAMERS=[('HOUSE1',0),('SMALL',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
+PIC={}; KAMERS=[('HOUSE1',0),('BED',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
 scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm.update(  # namen in de game: docs/concept/LOCATIENAMEN.md (de werktitels blijven in de codenamen en MAPSEC's)
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
@@ -81,7 +81,7 @@ for k,q in REGIO.items():
     for c,t in d.items():
         if isinstance(c,tuple): deur[c]='dicht:'+t
     if 'pcd' in q: deur[q['pcd']]=ID+'_POKEMON_CENTER_1F'; deur[q['martd']]=ID+'_MART'
-    I['deur']=deur; I['huizen']=[(KAMERS[(i*3+len(k))%4][0],*h) for i,h in enumerate(q.get('h',()))]
+    I['deur']=deur; I['huizen']=[(('SMALL' if k in('oerwouddorp','diepejungle') and (i*3+len(k))%4==1 else KAMERS[(i*3+len(k))%4][0]),*h) for i,h in enumerate(q.get('h',()))]
     if 'var' in q: I['script']=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {naam}_OnTransition\n\t.byte 0\n\n{naam}_OnTransition:\n\tsetvar {q["var"]}, 1\n\tend\n\n'
     pl=[(x-ox,y-oy) for x,y in Z.get('mens',())]; pl=pl or [(Z['start'][0]-ox,Z['start'][1]-oy-6-7*i) for i in range(9)]; i=0; I['trainers']=[]; I['npc']=[]
     for kl,nm,team,*t in q.get('t',()):
@@ -99,6 +99,7 @@ for k,q in REGIO.items():
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
+WATERPOKE=('poke:WAILMER',)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
 dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
@@ -303,17 +304,20 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
             los_={c:v for c,v in los_.items() if not any(a[2]-1<=c[0]<=a[2]+a[4] and a[3]-1<=c[1]<=a[3]+a[5] for a in G['patches']) and not any(abs(c[0]-a[0])+abs(c[1]-a[1])<2 for a in G['punten'])}; n0=len(bereik(d,el,st_,nat))
         else: n0=len(los)
         for c in sorted(los_,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
-            if c in bezet or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
+            if c in bezet or list(c) in q.get('bedekt',()) or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
             if 'dungeon' not in q and any(abs(c[0]-a['x'])+abs(c[1]-a['y'])<6 for a in wa if a['dest_map'] in {'MAP_'+KAART[z][1] for z in DUN}): continue      # niemand staat je op te wachten voor een grotmond
             d2=d.copy(); d2[c[1],c[0]]=1
             for b in bezet: d2[b[1],b[0]]=1
             if len(bereik(d2,el,st_,nat))>=n0-1-len(bezet): bezet.add(c); return c
         raise SystemExit(f'geen plek {k} {x},{y}')
+    def waterplek(x,y):
+        """een Pokémon die in het water hoort: vlak bij de kant, zodat je hem kunt aanspreken"""
+        X,Y=T(x,y); c=min(((a,b) for b in range(1,d.shape[0]-1) for a in range(1,d.shape[1]-1) if (el[b,a-1:a+2]==1).all() and not d[b,a] and (a,b+1) in los and (a,b) not in bezet),key=lambda c:abs(c[0]-X)+abs(c[1]-Y)); bezet.add(c); return c
     for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
         if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
     if any('FLAMIGO' in o['graphics_id'] for o in ob): scr+=f'{naam}_EventScript_Flamigo::\n\tlock\n\twaitse\n\tplaymoncry SPECIES_FLAMIGO, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Flamigo, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Flamigo','FLAMIGO: Miiigo!')
     for i,n in enumerate(I.get('npc',()),1):
-        gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; c=plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
+        gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; nat_=gfx in WATERPOKE; c=waterplek(x,y) if nat_ else plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
         if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
     if 'geef' in I:

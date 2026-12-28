@@ -432,16 +432,22 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
 
+extern const u16 gFieldEffectPalette_SieloGrassGreen[];
 extern const u16 gFieldEffectPalette_SieloGrassYellow[];
 extern const u16 gFieldEffectPalette_SieloGrassSnow[];
+extern const u16 gFieldEffectPalette_SieloGrassFairy[];
+extern const u16 gFieldEffectPalette_SieloGrassMist[];
 
-// Fully Ungrounded: kaarten in de eigen stijl hebben geel of besneeuwd gras; bit 8 en 9 van de metatile-attributen zeggen welk (sielo_wereld.py)
+// Fully Ungrounded: elk gebied heeft zijn eigen kleur hoog gras; bit 8 t/m 10 van de metatile-attributen zeggen welke (volgorde: GRASR in tools/concept/kaarten/sielo.py)
 static void SetSieloGrassPalette(struct Sprite *sprite, s16 x, s16 y)
 {
     static const struct SpritePalette sPalettes[] =
     {
+        {gFieldEffectPalette_SieloGrassGreen, FLDEFF_PAL_TAG_SIELO_GRASS_GREEN},
         {gFieldEffectPalette_SieloGrassYellow, FLDEFF_PAL_TAG_SIELO_GRASS_YELLOW},
         {gFieldEffectPalette_SieloGrassSnow, FLDEFF_PAL_TAG_SIELO_GRASS_SNOW},
+        {gFieldEffectPalette_SieloGrassFairy, FLDEFF_PAL_TAG_SIELO_GRASS_FAIRY},
+        {gFieldEffectPalette_SieloGrassMist, FLDEFF_PAL_TAG_SIELO_GRASS_MIST},
     };
     u32 metatileId = MapGridGetMetatileIdAt(x, y);
     const struct Tileset *tileset;
@@ -453,13 +459,13 @@ static void SetSieloGrassPalette(struct Sprite *sprite, s16 x, s16 y)
         tileset = gMapHeader.mapLayout->primaryTileset;
     else
         tileset = gMapHeader.mapLayout->secondaryTileset, metatileId -= NUM_METATILES_IN_PRIMARY;
-    kind = (tileset->metatileAttributes[metatileId] >> 8) & 3;
-    if (kind == 0 || kind > ARRAY_COUNT(sPalettes))
+    kind = (tileset->metatileAttributes[metatileId] >> 8) & 7;
+    if (kind >= ARRAY_COUNT(sPalettes))
         return;
-    paletteNum = IndexOfSpritePaletteTag(sPalettes[kind - 1].tag);
+    paletteNum = IndexOfSpritePaletteTag(sPalettes[kind].tag);
     if (paletteNum == 0xFF)
     {
-        paletteNum = LoadSpritePalette(&sPalettes[kind - 1]);
+        paletteNum = LoadSpritePalette(&sPalettes[kind]);
         if (paletteNum == 0xFF)
             return;
         UpdateSpritePaletteWithWeather(paletteNum, TRUE);

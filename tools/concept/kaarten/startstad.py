@@ -39,14 +39,15 @@ def bouw():
     k.zetob(fontein(),26,49,None,(4,2),dx=8)
     for K,n,x,y in ((ROOD,0,21,46),(BLW,0,33,46),(ROOD,0,22,53) if 0 else (ROOD,0,33,50)): k.zetob(kraam(K,n),x,y,'gebouw',(3,2))
     m=mast(); k.zetob(m,25,16 if 0 else 22,'rond',(2,1),dx=0) if 0 else None
-    for K,x,y in ((ROOD,24,14),(ROOD,28,6)):
+    for K,x,y in ((ROOD,24,11),(ROOD,28,6)):
         yy=y*P; X=X0+((Y0-yy)//4); o=bescherm(cabine(K)); k.ob.append((9999,X-24,yy,o,None))
     BM=[tree(1,None,R=QUE),tree(2,None,R=QUE)]; verb=p
     for x,y,R in ((3,45,0),(12,43,0),(18,42,0),(35,42,0),(40,42,0),(44,41,0),(53,41,0),(23,42,0),(1,37,0),(17,36,0),(22,36,0),(33,36,0),(37,35,0),(43,34,0),(1,24,0),(8,23,0),(20,22,0),(30,23,0),(45,20,0),(50,20,0),(28,17,0),(1,54,0),(53,53,0),(39,58,0),(24,58,0)): bomen(k,verb,[(x,y)],BM)
     # bovenstad: zichtbaar, niet te voet bereikbaar
-    rij('b B b O B b',0,7,False); rij('B b',29,7,False); rij('r B b O B',36,6,False); rij('B b B r b B',2,1,False); rij('b O B b B b',30,1,False)
+    rij('b r b o b b',0,7,False); rij('B b',29,7,False); rij('r b o b',37,6,False); rij('B b B r b B',2,1,False); rij('b O B b B b',30,1,False)
     for x,y in ((17,43),(38,43) if 0 else (37,45),(24,34),(44,33),(7,36) if 0 else (11,35),(30,21),(45,19),(10,53),(45,52)):
         l=C(8,40); lamp(l,0,1); leeg(k,verb)[y,x] and k.zetob(l,x,y,None,(1,1))
+    verb=verb.copy(); verb[57:]=True                                   # strook voor de onderste huizen vrij: een struik sloot hier zeven huizen af
     strooi(k,verb,[bush(1),bush(1,MAG),kei(KLEI)],.06,3)
     return k
 if __name__=='__main__': toon4(bouw(),'startstad',(28,53),((0,51),(54,49),(27,59),(2,20),(53,17),(54,30)))

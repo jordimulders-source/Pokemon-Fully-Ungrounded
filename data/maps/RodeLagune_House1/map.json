@@ -1,7 +1,7 @@
 {
   "id": "MAP_RODE_LAGUNE_HOUSE1",
   "name": "RodeLagune_House1",
-  "layout": "LAYOUT_FORTREE_CITY_HOUSE1",
+  "layout": "LAYOUT_HOUSE2",
   "music": "MUS_ROUTE113",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RODE_LAGUNE",
@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 2,
-      "y": 2,
+      "x": 1,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -32,14 +32,14 @@
   "warp_events": [
     {
       "x": 3,
-      "y": 5,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
       "dest_warp_id": "3"
     },
     {
       "x": 4,
-      "y": 5,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
       "dest_warp_id": "3"

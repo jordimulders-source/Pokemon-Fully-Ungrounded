@@ -2,12 +2,35 @@
 
 Vraag van Jordi: "Ga eens alle mappen met assets af en controleren wat er allemaal uit de toon valt, wat er 2d is, niet consistent met de bedoelde artstijl en hoe een pokemon map eruit moet zien etc, doe dit samen met een hele zooi agents en controleer grondig".
 
-**Stand: alleen gekeurd, niets gerepareerd. Wacht op Jordi's keuze per punt.** Beoordelingspagina met een uitsnede per bevinding en de knop "Kopieer mijn oordeel": https://claude.ai/artifact/D42rB8q328bhBqNiEwyhBs
+**Stand (28 dec): ronde 1 van de reparatie is klaar en in de ROM** (Jordi: "is teveel om handmatig te controleren, dus ga maar los"). Zie "Reparatie" hieronder. Beoordelingspagina met een uitsnede per bevinding en de knop "Kopieer mijn oordeel": https://claude.ai/artifact/D42rB8q328bhBqNiEwyhBs
 
 - **428 bevindingen:** 99 vallen meteen op (ernst 3), 198 zie je bij het spelen (2), 131 klein (1). Alle details in `bevindingen.json` (id, kaart, vak in cellen of pixels, wat, waarom, oplossing, ook op, bron, `opm` = tegencontrole, `punt` = groot punt hieronder).
 - **Werkwijze:** tien keurders (elk een groep kaarten, binnenkanten, soorten naast elkaar, figuren, schermen), daarna drie tegencontroleurs die ernst 2 en 3 opnieuw bekeken op eigen uitsneden. De nieuwe dorpen van v.0.0.2197 zijn als laatste door één keurder bekeken; daarvan zijn alleen de zwaarste punten nog eens nagekeken. Vijf bevindingen over La Caltura r8 waren in r9 al opgelost en zijn eruit.
 - **Beperkt:** alles is gekeurd op stilstaande beelden uit de ROM-data, niet in de emulator; bijna alle losse iconen en ongebruikte platen zijn niet één voor één bekeken.
 - **Opnieuw keuren:** `tools/concept/kaarten/keurbeelden.py` (beelden met celnummers), `keur_vlekken.py` (kleurvlekken meten), opdracht voor agents: `OPDRACHT.md`.
+
+## Reparatie
+
+### Ronde 1 (28 dec, in de ROM)
+Alle 71 buitenkaarten en grotten opnieuw getekend, daarna blind gekeurd door drie agents (287 punten) en nog een keer hersteld.
+
+| Punt | Stand |
+|---|---|
+| 1 Randen | **Klaar.** Dicht bos of rots met een golvende binnenrand in plaats van een raster. |
+| 2 Losse fouten | **Meeste klaar:** kabels, oevers, doodlopende straten, ladders, items; ook zeven huizen in La Caltura die onbereikbaar waren door een struik. |
+| 3 Kleurvlekken | **Grotendeels klaar.** Tegels die samen moeten, worden nu gekozen op wat je het minst ziet (`gba.py`, `wegkiezen`). |
+| 7 Hoog gras en water | **Klaar.** Dicht gras zonder rijen, bijpassend effect om de benen, golfjes en ondiepe oevers. |
+| 9 Bruggen | **Klaar.** |
+| 12 Binnenkanten | **Boomhutkamer weg** buiten de jungle; de rest hoort bij het gesprek over interieurs. |
+| 6, 8 Kliffen en meren | **Deels:** oevers en eilanden ronder; de lange rechte kliffen staan er nog. |
+| 4, 5, 10, 11, 14 | Nog te doen. |
+| 13 Schermen | Wacht op Jordi. |
+
+### Open uit de blinde keuring (coördinaten in cellen van de getekende kaart, dus met marge)
+- **Rots en water:** steen voor de tempeldeur en rotswand in verticale repen (inkapad3 28,18 en 10-16,24-38; jungleafdaling 10,35-51; jungleafdaling2 10-18,0-25); watervallen zonder bron (jungleafdaling 38,26; 2: 38,28; 3: 12,25; kruinwoud 28,20); rotswand wordt een dunne lijn (ruinestad, verlaten_ruines); Rode lagune: effen zoutvlak.
+- **Voorwerpen:** vuurtoren zonder trap en plat schip (zeeroute, havenstad), regenbogen, piramides op het pad of in het water (zoutvlakte 25,33 en 44,35), schroothoop in banden met steeds hetzelfde karretje, losse roosters (onderwater 32,33; ruimte 66,21), boten zonder waterlijn.
+- **Paden en randen:** paden recht afgekapt bij de bosrand (startstad 62,30; watervalstad 52,27, 52,42, 8,32, 8,43 en 44,50); openingen zonder pad (laguneroute 0,39; onweersmoeras 0,13; gletsjer 34,55); bomen voor voorwerpen (gletsjer 35,15; sneeuwtoppen 51,38; league 18,30).
+- **Grotten:** ladder bij de zuidrand (ijsgrot 49,59), los staande ladderblokken, streepkaders in de gletsjergrot.
 
 ## Grote punten, met oorzaak
 

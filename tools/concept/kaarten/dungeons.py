@@ -178,15 +178,37 @@ def laddergat():
     for x in (4,10): c.r(x,2,x+1,13,HOUT[4]); c.r(x,2,x,12,HOUT[0])
     for y in (4,8,12): c.r(5,y,10,y,HOUT[1])
     return c
-def ladderop():
-    """ladder naar de verdieping erboven: bovenaan verdwijnt hij uit het licht"""
-    c=C(16,44)
-    for x in (3,11): c.r(x-1,0,x+2,42,HOUT[4]); c.r(x,0,x+1,41,HOUT[1]); c.r(x,0,x,41,HOUT[0])
-    for y in range(3,42,6): c.r(5,y,10,y+2,HOUT[4]); c.r(5,y,10,y+1,HOUT[1])
-    for y in range(12):
-        for x in range(16):
-            if (x+y*2)%4>y//3: c.a[y,x]=0
+def ladderop(R=BROTS):
+    """ladder tegen een rotsblok, met bovenin het gat naar de verdieping erboven"""
+    c=C(32,48)
+    for x in range(32):
+        t=int(5-4*math.sin((x+1.5)/35*math.pi)+(x*7%5)*.5); o=43-(x in(0,31))*3-(x in(1,30))
+        for y in range(t,o): q=(x*3+y*2+int(5*math.sin(y*.45)))%17; c.p(x,y,R[0] if y<t+3 else R[3] if q<2 or x>28 else R[1] if x<20 and q<11 else R[2])
+    for y in range(6,19):                                       # het gat, met lichte onderrand
+        b=9 if y>9 else 6+(y-6)
+        for x in range(16-b,16+b): c.p(x,y,ZWART if y<17 else R[3])
+    c.outline(R[4])
+    for x in (11,19): c.r(x-1,10,x+2,46,HOUT[4]); c.r(x,10,x+1,45,HOUT[1]); c.r(x,14,x,45,HOUT[0])
+    for y in range(14,45,6): c.r(13,y,18,y+2,HOUT[4]); c.r(13,y,18,y+1,HOUT[1])
+    for x in (11,19): c.r(x,10,x+1,13,HOUT[3])
     return c
+def ijsrichel(w,h=20):
+    """richel van ijs die uit de wand steekt: draagt een ijsblok"""
+    c=C(w,h)
+    for x in range(w):
+        o=h-2-(3 if x<4 or x>w-5 else 0)-(x*5%3); 
+        for y in range(2+(x<2 or x>w-3),o): c.p(x,y,WIT if y<4 else IJS[0] if y<9 else IJS[2 if (x//5+y//5)%3 else 1] if y<o-3 else IJS[3])
+    c.outline(IJS[4]); return c
+def valpoort(w=48,h=44):
+    """stuk ijswand met een opening waar het water uit komt"""
+    c=C(w,h)
+    for x in range(w):
+        t=int(8-7*math.sin((x+1)/(w+1)*math.pi)+(x*7%5)*.4)
+        for y in range(t,h): q=(x*2+y*3+int(5*math.sin(x*.4)))%19; c.p(x,y,WIT if y<t+2 else IJS[0] if y<t+6 else IJS[3] if q<2 else IJS[1] if x<w*.6 and q<12 else IJS[2])
+    for y in range(12,h):
+        b=min(15,9+(y-12)//2)
+        for x in range(w//2-b,w//2+b): c.p(x,y,IJS[4] if y<15 or abs(x+.5-w/2)>b-2 else ZWART)
+    c.outline(IJS[4]); return c
 # ---- model van een dungeon
 class Dungeon:
     def __init__(s,naam,S,uit,**q):
@@ -215,7 +237,9 @@ class Dungeon:
         for (ax,ay),(bx,by) in s.trap:                          # verdiepingen: gat naar beneden (a) en ladder omhoog (b)
             for x,y in ((ax,ay),(bx,by)):
                 assert not s.d[y,x] and k.L[y,x]>=0,(s.naam,'ladder staat niet op de vloer',x,y); s.ge[y,x]=MBN['MB_LADDER']; s.over[y,x]=False
-            stempel(s.g,laddergat(),ax,ay); stempel(s.b,ladderop(),bx,by); s.d[by-1,bx]=True; s.over[by-1,bx]=False; s.over[by-2,bx]=not s.d[by-2,bx]
+            stempel(s.g,laddergat(),ax,ay); o=ladderop(s.S.get("wandk",BIO[s.S["bio"][0]]["K"])); s.b.at(o,bx*P-8,(by+1)*P-o.h); s.d[by-1,bx]=True; s.over[by-1,bx]=False
+            for q in (-1,1): s.d[by-1,bx+q]=True; s.over[by-1,bx+q]=False
+            for q in (-1,0,1): s.over[by-2,bx+q]=not s.d[by-2,bx+q]
         s.A=[]
         for i in range(s.alt):
             q=NS(g=C(k.pw,k.ph),b=C(k.pw,k.ph),d=s.d.copy(),ge=s.ge.copy(),el=s.el.copy(),over=s.over.copy()); q.g.a[:]=s.g.a; q.b.a[:]=s.b.a; s.A.append(q)
@@ -644,8 +668,10 @@ def gletsjergrot():
      vrij=lambda W,H:sum((rechthoek(W,H,q['x']-1,q['y']-2,q['x']+2,q['y']+1) for q in KALF)).astype(bool)|sum((rechthoek(W,H,x-1,y-2,x+2,y+3) for x,y in PL.values())).astype(bool)|sum((rechthoek(W,H,x-1,y-1,x+1,y+1) for x,y in SLUIS)).astype(bool))
     D=Dungeon('gletsjergrot',S,dict(west=([(x,99) for x in range(15,21)],'Z'),oost=([(63,8),(63,9)],'O')),PL=PL,NAUW=NAUW,KALF=KALF,SLUIS=SLUIS,rand=(30,34),mens=[(20,95),(22,79)],items=[(11,8),(22,24),(46,92),(52,77),(10,44),(51,59)],trap=[((43,60),(43,77)),((13,61),(13,78)),((14,24),(14,43)),((50,24),(50,43))])
     def basis(s):
+        for q in KALF: L_=s.k.L[q['y']-1:q['y']+1,q['x']:q['x']+2]; (L_<0).any() and s.g.at(ijsrichel(48),q['x']*P-8,(q['y']+1)*P-10)
         for x0,y0,x1,y1 in riv: s.d[y0:y1+1,x0:x1+1]=True; s.ge[y0:y1+1,x0:x1+1]=0; s.el[y0:y1+1,x0:x1+1]=3
         for x,y in (PT[1][0],PT[2][0]):                         # hier valt het water van de verdieping erboven naar binnen
+            o=valpoort(); s.g.at(o,x*P-8,(y-3)*P-4)
             for Y in range((y-2)*P,(y+1)*P):
                 for X in range(x*P,(x+2)*P):
                     u=X-x*P; t=(Y+(u*7)%16)%16; c=IJSW[4] if u in(0,31) else WIT if t<5 and u%4 in(1,2) else IJSW[0] if u%8<3 else IJSW[1] if t<11 else IJSW[2]

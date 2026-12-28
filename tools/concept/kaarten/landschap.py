@@ -114,7 +114,7 @@ def achtergrond(k,soort,seed=3):
     else: k.nat|=v; k.water(v,R,False)
 def paar(b): B=BIO[b]; return B['G'],B['PP']
 def gebied(S,naam):
-    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L; k.zuinig=True; k.padramp=[BIO[b]['PP'] for b in bio]
+    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L; k.zuinig=True; k.kleingolf=k.grasvlak=S.get('kleingolf',False); k.padramp=[BIO[b]['PP'] for b in bio]
     leegm=np.zeros((H,W),bool); land=(L>=0)&~wand if not zweef else (L>=0)&~(neer(np.zeros_like(wand),0)|np.any([neer(T[n],WH[n])&~T[n]&(L<n) for n in range(1,N)]+[leegm],0))
     if bt=='rots':
         rots=L<0; 
@@ -133,7 +133,7 @@ def gebied(S,naam):
     if 'natf' in S: nat|=S['natf'](W,H)&(L>=0)
     nw=wd.copy(); nw|=sh(wd,1,0)|sh(wd,-1,0); nat=schoon(nat&land&~nw); str_=leegm.copy()
     for x,b,y0,y1 in S.get('stroom',()): str_[max(0,y0):y1+1,x:x+b]=True
-    str_&=L>=0; nat|=str_&land; val=str_&wd
+    str_&=L>=0; nat|=str_&land; val=str_&wd; val|=str_&(sh(val,1,0)&(sh(val,-1,0)|sh(val,-2,0))|sh(val,2,0)&sh(val,-1,0)); nat&=~val      # een richel van 1 of 2 rijen in een val valt weg: één doorgaande val
     bez=leegm.copy(); huizen=[]; ob=[]
     for n,x,y in S.get('h',()):
         o=geb(n); w,h=(o.w+15)//16,(o.h+7)//16; bez[max(0,y-h+1):y+1,x:x+w+(1 if S.get('erf') and w%2==0 else 0)]=True; huizen.append((n,o,x,y,w,h))
@@ -163,7 +163,7 @@ def gebied(S,naam):
     if zweef: achtergrond(k,bt)
     k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
     for b in set(bio): k.ramps+=[*paar(b),BIO[b]['W']]
-    wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug=p&nat; k._vrij=pm|(rond(nat) if nat.any() else False)
+    wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug,nat=jungle.bruggen(p,nat) if S.get('brug') else (p&nat,nat); k._vrij=pm|(rond(nat) if nat.any() else False)
     for n in range(N):
         B=BIO[bio[n]]; G,PP=B['G'],B['PP']; tm=T[n] if n or zweef or bt=='rots' else np.ones((H,W),bool)
         if bt=='rots' and n==0: tm=np.ones((H,W),bool)
@@ -206,7 +206,7 @@ def gebied(S,naam):
                 S.get('watervalf',terras.val)(k,a*P,(x+1)*P,y*P-2,(e-y+1)*P+4,BIO[bio[max(0,L[y-1,a])]]['W'])
             x+=1
     k.dicht|=val; k.bezet|=val
-    for x,y,h in trap: k.stairs(x,y,2,(BIO[bio[L[y-1,x]]]['ro'] if bio[L[y-1,x]] not in('ruine','puna','gloed','wolk') else STEEN),h)
+    for x,y,h in trap: k.stairs(x,y,2,(WOLKR if bio[L[y-1,x]]=='wolk' else BIO[bio[L[y-1,x]]]['ro'] if bio[L[y-1,x]] not in('ruine','puna','gloed','wolk') else STEEN),h)
     if brug.any(): k.nat[:]&=~np.kron(brug,np.ones((P,P),bool)); jungle.vlonder(k,brug); k.bezet|=brug
     if S.get('voor'): S['voor'](k)
     k.gebouwen=[]

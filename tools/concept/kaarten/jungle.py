@@ -136,17 +136,48 @@ def paddo():
                 if (i+.5)**2+(j*1.2)**2<=r*r: c.p(x+i,y+j,ROOD[1 if i+j<0 else 2])
         c.p(x-2,y-2,WIT); c.p(x+1,y-1,WIT)
     c.outline(HOUT[4]); return c
+def stukken(m):
+    """losse groepen cellen (4 kanten) van een celmasker"""
+    over=m.copy(); uit=[]
+    while over.any():
+        y,x=np.argwhere(over)[0]; st=[(y,x)]; over[y,x]=False; q=np.zeros_like(m)
+        while st:
+            y,x=st.pop(); q[y,x]=True
+            for a,b in ((y+1,x),(y-1,x),(y,x+1),(y,x-1)):
+                if 0<=a<m.shape[0] and 0<=b<m.shape[1] and over[a,b]: over[a,b]=False; st.append((a,b))
+        uit.append(q)
+    return uit
+def bruggen(p,nat,klein=6):
+    """nette bruggen uit een pad p over water nat: stompjes langs een oever vervallen (daar wordt het water land), de uiteinden lopen
+    recht door tot het pad over de hele breedte op het land ligt. Geeft (brug, nat)."""
+    nat=nat.copy(); brug=np.zeros_like(p)
+    for q in stukken(p&nat):
+        ys,xs=np.nonzero(q); h,b=np.ptp(ys)+1,np.ptp(xs)+1
+        lang=sum(1 for d in ((1,0) if b>=h else (0,1),(-1,0) if b>=h else (0,-1)) if (nat&~p&(sh(q,*d))).sum()<max(h,b)*.35)
+        if lang and max(h,b)<14: nat[q]=False; continue       # loopt langs de oever in plaats van eroverheen
+        if len(ys)<=klein or min(h,b)==1 and len(ys)<8: nat[q]=False; continue
+        q=q.copy()
+        for _ in range(2):
+            n=q.copy()
+            for as_ in ((0,1) if h>=b else (1,0))[:1]:             # loopt hij omhoog, dan elke rij over de volle breedte van het pad (en andersom)
+                n|=(sh(q,0,1)|sh(q,0,-1))&p if as_==0 else (sh(q,1,0)|sh(q,-1,0))&p
+            q=n
+        brug|=q
+    for q in stukken(nat&~(p&~brug)):                                     # losse plasjes die van een gedempt stukje overblijven
+        if q.sum()<12: nat[q]=False
+    return brug,nat
 def vlonder(k,cel):
-    """loopvlonder uit een celmasker: planken, lichte voorrand, palen in het water, leuning waar water naast ligt"""
-    m=np.kron(cel,np.ones((P,P),bool)); xx,yy=k.xx,k.yy; g=k.g; o=np.pad(cel,1); buurL,buurR=o[1:-1,:-2],o[1:-1,2:]; onder=np.zeros_like(cel); onder[:-1]=cel[1:]
-    vert=np.zeros_like(cel); vert[:]=(~buurL|~buurR)&(np.vstack([cel[1:],cel[-1:]])|np.vstack([cel[:1],cel[:-1]]))&~(buurL&buurR)
-    hor=~np.kron(vert,np.ones((P,P),bool))
-    # schaduw en palen
-    fr=np.kron(cel&~onder,np.ones((P,P),bool)); 
+    """loopvlonder uit een celmasker: één plankrichting per brug, lichte voorrand, palen in het water, leuning waar water naast ligt"""
+    m=np.kron(cel,np.ones((P,P),bool)); xx,yy=k.xx,k.yy; g=k.g; onder=np.zeros_like(cel); onder[:-1]=cel[1:]; hor=np.zeros_like(m)
+    for q in stukken(cel):
+        ys,xs=np.nonzero(q); breed=np.mean([q[y].sum() for y in np.unique(ys)]); diep=np.mean([q[:,x].sum() for x in np.unique(xs)])
+        if breed>diep: hor|=np.kron(q,np.ones((P,P),bool))         # meest zijwaarts: planken staan rechtop
+    # schaduw en palen: alleen waar er echt water onder de rand ligt
     for y,x in zip(*np.nonzero(cel&~onder)):
         if y+1>=k.H: continue
-        X,Y=x*P,(y+1)*P; g.r(X,Y,X+15,Y+5,PLANK[2]); g.r(X,Y,X+15,Y,PLANK[1]); g.r(X,Y+5,X+15,Y+5,PLANK[3]); g.r(X,Y+6,X+15,Y+6,HOUT[4]); g.r(X+15,Y,X+15,Y+5,PLANK[3])
-        if not k.nat[min(k.ph-1,Y+8),X+8]: continue                # hier ligt de brug op de oever: geen water en geen palen eronder
+        X,Y=x*P,(y+1)*P
+        if not k.nat[min(k.ph-1,Y+8),X+8]: g.r(X,Y,X+15,Y+1,PLANK[3]); g.r(X,Y+2,X+15,Y+2,HOUT[4]); continue      # loopt uit op het land: alleen een drempel
+        g.r(X,Y,X+15,Y+5,PLANK[2]); g.r(X,Y,X+15,Y,PLANK[1]); g.r(X,Y+5,X+15,Y+5,PLANK[3]); g.r(X,Y+6,X+15,Y+6,HOUT[4]); g.r(X+15,Y,X+15,Y+5,PLANK[3])
         for j in range(7,13): g.r(X,Y+j,X+15,Y+j,JW[4] if j<10 else JW[3])
         if x%2==0: g.r(X+5,Y+7,X+10,Y+15,HOUT[4]); g.r(X+6,Y+7,X+9,Y+14,HOUT[2]); g.r(X+6,Y+7,X+6,Y+14,HOUT[0])
     t=np.where(yy%8==7,2,np.where(yy%8==0,0,1)); t=np.where(hor,np.where(xx%8==7,2,np.where(xx%8==0,0,1)),t); 
@@ -163,7 +194,7 @@ def bosrand(k,cellen,bomen,seed=1):
                 k.zetob(bomen[(y//2)%len(bomen)],x,y,None); k.dicht[y,x:x+2]=True; k.bezet[y,x:x+2]=True
 def bouw():
     W,H=46,46; k=Kaart(W,H,'Paaldorp in de jungle'); k.ramps=[JG,JW,MODD]; alles=np.ones((k.ph,k.pw),bool); k.gras(alles,JG,7,4)
-    pad=k.m((21,0,23,4),(20,3,23,6),(4,17,8,19),(0,18,5,20),(6,38,9,41),(8,40,12,43),(11,42,14,45),(36,38,40,40),(39,39,45,41),(33,6,37,9),(36,8,40,11)); k.pad(pad,MODD,JG,'aarde')
+    pad=k.m((21,2,23,4),(20,3,23,6),(4,17,8,19),(0,18,5,20),(6,38,9,41),(8,40,12,43),(11,42,14,45),(36,38,40,40),(39,39,45,41),(33,6,37,9),(36,8,40,11)); k.pad(pad,MODD,JG,'aarde')
     # rivier met grillige oevers
     links=[14,14,13,13,12,11,11,10,10,9,9,8,8,8,8,9,9,9,9,8,8,7,7,6,6,6,6,6,7,7,8,8,9,9,10,10,10,10,11,11,12,12,13,14,15,16]; rechts=[19,19,19,20,24,28,31,32,32,33,34,35,36,37,37,37,38,38,38,38,38,37,37,38,39,39,39,39,38,38,37,37,36,36,35,35,35,34,34,33,33,33,32,32,31,31]
     riv=np.array([[links[y]<=x<=rechts[y] for x in range(W)] for y in range(H)]); eil=k.m((16,18,28,29),(18,17,26,30)); riv&=~eil; riv&=~k.m((20,0,24,5)); r2=k.m((38,24,45,26)); riv|=r2

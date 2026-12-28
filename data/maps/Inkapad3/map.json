@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 17,
-      "y": 66,
+      "x": 18,
+      "y": 67,
       "elevation": 11,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ABSOL)",
-      "x": 41,
-      "y": 61,
-      "elevation": 11,
+      "x": 28,
+      "y": 21,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 31,
-      "y": 25,
-      "elevation": 5,
+      "x": 34,
+      "y": 48,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,

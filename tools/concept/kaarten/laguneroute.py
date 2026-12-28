@@ -3,7 +3,7 @@ from lagune import *
 import lagune as _L
 W,H=58,46; G=_L.G; PP=_L.PP
 def bouw():
-    k=Kaart(W,H,'Laguneroute'); k.ramps=[G,PP,RODE]; k.gras(np.ones((k.ph,k.pw),bool),G,5,6)
+    k=Kaart(W,H,'Laguneroute'); k.kleingolf=True; k.ramps=[G,PP,RODE]; k.gras(np.ones((k.ph,k.pw),bool),G,5,6)
     mid=lijn(W,[(0,22),(7,22),(14,19),(22,17),(30,18),(37,21),(45,23),(51,21),(57,21)],((9,11),(33,35),(47,49)) if 0 else ((17,19),(40,42)))
     zout=vlek(W,H,46,37,12,6,4,.3)|vlek(W,H,27,39,8,3.4,6,.3)|vlek(W,H,12,33,5,3,8,.3)|vlek(W,H,33,28.5,3.4,1.8,9,.3); zout&=~onder(W,H,mid+1); zout[33:41,52:]=True; zout[:33,52:]=zout[41:,52:]=False; zm=rond(zout); k.gras(zm,PP,4,8); k.zet(zm&edge(zm,1),G[2]); k.zet(zm&edge(zm,3)&~edge(zm,1),PP[0])
     p=weg(W,H,[(28,0),(28,6),(22,9),(18,12),(18,16)],[(28,6),(34,10),(41,13),(41,20)],[(18,22),(18,27),(24,31),(32,33),(40,36),(49,36),(57,36)],[(41,25),(41,30),(40,36)],[(18,12),(9,13),(6,9)],[(18,27),(9,29),(7,36),(12,41),(22,41)]); door(p,(18,18),(41,21))

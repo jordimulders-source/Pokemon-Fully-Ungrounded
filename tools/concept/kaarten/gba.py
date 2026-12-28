@@ -7,7 +7,8 @@ BESCHERM=set()                          # tegels die niet met een lijkende tegel
 ZACHT={}                                 # tegel -> gewicht: liever niet samenvoegen, maar ook niet ten koste van alles
 LEEFKLEUR=set()                          # kleuren die in de game bewegen (paletwissels): blijven exact en gaan nooit samen met een gewone kleur
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
-TINT=0                                  # >0: tegels van een andere kleur (grijze en rode rots) niet samenvoegen, hoe gelijk ze in licht ook zijn
+WEGKIES=int(os.environ.get('WK','1'))    # samenvoegen kiest de minst zichtbare tegels (zichtbare pixels x hoe vaak) in plaats van het kleinste kleurverschil
+TINT=float(os.environ.get('TI','.8'))                                  # >0: tegels van een andere kleur (grijze en rode rots) niet samenvoegen, hoe gelijk ze in licht ook zijn
 VASTPAL={}                               # kaartnaam -> paletten die vaststaan bij paletzoek
 ZOEK=0                                  # >0: zoveel seconden zoeken naar kleurplaatsen waarbij meer tegels samenvallen
 PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
@@ -223,7 +224,7 @@ def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
                 E[k,[nr[u,x] for x in per[u]]]=1e18
                 for t_ in np.argpartition(E[k],6)[:6]: par.append((max(0,float(E[k,t_]))*geb[u,p],u,int(t_),f))
         door={}; erg=[]
-        if ZOEK: door,erg=wegkiezen(weg,nodes,nr,per,Q,geb,U,{(u,int(a[i])):0 for i,(u,f) in enumerate(ref)})
+        if ZOEK or WEGKIES: door,erg=wegkiezen(weg,nodes,nr,per,Q,geb,U,{(u,int(a[i])):0 for i,(u,f) in enumerate(ref)})
         else:
             vast=set()
             for e,u,t_,f in sorted(par):

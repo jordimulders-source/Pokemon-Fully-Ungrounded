@@ -58,9 +58,12 @@ def strooi(k,verb,objs,kans,seed=1,waar=None):
         for x in range(k.W):
             if v[y,x] and (waar is None or waar[y,x]) and r.random()<kans: k.zetob(objs[r.randrange(len(objs))],x,y,None); k.dicht[y,x]=True
 def grasveld(k,m,verb,o,soort=1):
-    v=leeg(k,verb)&m
-    k.grascel|=v; k.grassoort[v]=soort
-    for y,x in zip(*np.nonzero(v)): k.zetob(o,x,y,None)
+    v=leeg(k,verb)&m; rand=None if getattr(k,'grasvlak',False) else getattr(o,'rand',None)
+    for _ in range(3): v&=(sh(v,1,0).astype(int)+sh(v,-1,0)+sh(v,0,1)+sh(v,0,-1))>=2     # geen losse plukjes of sliertjes
+    if hasattr(o,'ramp'): soort=next((i for i,q in enumerate(GRASR) if q==o.ramp),soort)
+    b=v[:-1,:-1]&v[1:,:-1]&v[:-1,1:]&v[1:,1:]; q=np.zeros_like(v); q[:-1,:-1]|=b; q[1:,:-1]|=b; q[:-1,1:]|=b; q[1:,1:]|=b; v=q      # overal minstens twee cellen breed
+    k.grascel|=v; k.grassoort[v]=soort; q=np.pad(v,1)
+    for y,x in zip(*np.nonzero(v)): k.zetob(rand(*(bool(q[y+1+a,x+1+b]) for a,b in ((-1,0),(1,0),(0,-1),(0,1)))) if rand else o,x,y,None)
 def bomen(k,verb,pts,objs,schaduw='rond'):
     for x,y in pts:
         v=leeg(k,verb)
@@ -74,16 +77,30 @@ def bescherm(o):
         for x in range(0,o.w//8*8,8): gba.BESCHERM.add(a[y:y+8,x:x+8].tobytes())
     return o
 # ---- objecten
+GRASR=[BLAD,ICHU,hx('ffffff','d8e8f0','a0b8c8','6880a0','384868'),hx('ffe8f8','f8a8e0','d070c0','8850a0','482868'),hx('d0f0d0','80c8a8','489080','286068','183848')]   # kleuren van het gras dat om je voeten beweegt (graseffect.py): groen, droog, sneeuw, fee, nevel
+PLUK=(".......0.......","...0..01..1....","...10.012.21...",".0..1101221..1.",".110.112.2.112.","..1113123.122..","0..112312122..2","1110.2122.2212.",".1122312322223.","..33223232233..","....4433344....")
+def pluk(c,cx,cy,R,top=0,rij=PLUK):
+    """één graspol (15x11) met de voet op rij cy: sprieten die naar buiten hangen; top = rijen die boven wegvallen"""
+    for j,q in enumerate(rij):
+        for i,z in enumerate(q):
+            if z!='.' and j>=top: c.p(cx-7+i,cy-10+j,R[int(z)])
 def pol(R):
-    """hoog gras in elke kleur: volle waaiers van sprieten, om en om"""
-    c=C(16,16)
-    for y0,xs in ((8,(4,12)),(15,(0,8,16))):
-        for x0 in xs:
-            for dx,h in ((-4,3),(-3,6),(-2,5),(-1,8),(0,6),(1,9),(2,5),(3,7)):
-                for j in range(h):
-                    x=x0+dx-(dx<-1 and j>h-3)+(dx>1 and j>h-3); c.p(x,y0-j,R[3] if j<2 else R[2] if j<h-3 or dx%2==0 and j<h-1 else R[1] if j<h-1 else R[0])
-            c.r(x0-3,y0,x0+2,y0,R[4]); c.p(x0-2,y0-1,R[4]); c.p(x0+1,y0-2,R[4])
-    return c
+    """hoog gras (28 dec): dicht veld van verspringende plukken; .rand(boven,onder,links,rechts) geeft de cel met een losse, rafelige rand waar het veld ophoudt"""
+    R=[tuple(q) for q in R]; memo={}
+    def rand(bo,on,li,re):
+        q=(bo,on,li,re)
+        if q not in memo:
+            c=C(56,64); pts=[(y,x) for y,xs in ((15,(24,)),(23,(16,32)),(31,(24,)),(39,(16,32))) for x in xs if (x>16 or li) and (x<32 or re) and (y>15 or bo) and (y<39 or on)]
+            if bo:
+                for y,b_ in enumerate((6,6,5,4,3,2,2,3,3,2,2,1,1,2,3,4)): c.r(16+(0 if li else b_),16+y,31-(0 if re else b_),16+y,R[3])      # donkere grond tussen de pollen
+            else:
+                for y,b_ in enumerate((9,9,9,9,9,9,8,6,4,3,2,1,1,2,3,4)): c.r(16+(0 if li and y>7 else b_),16+y,31-(0 if re and y>7 else b_),16+y,R[3])
+            if not on:
+                c.a[31,16:32]=0; c.a[30,16:18]=c.a[30,30:32]=0
+            for y,x in sorted(pts): pluk(c,x,y,R)
+            o=C(16,16); o.a[:]=c.a[16:32,16:32]; memo[q]=o
+        return memo[q]
+    c=C(16,16); c.a[:]=rand(True,True,True,True).a; c.rand=rand; c.ramp=R; return c
 def kei(R,seed=0,W=16,H=16):
     """hoekig rotsblok: schuin bovenvlak, lichte linkerkant, donkere rechterkant"""
     c=C(W,H); r=random.Random(seed); f=W/16; top=[(1,9),(4,3),(9,2),(13,5),(15,9)] if seed%2==0 else [(1,7),(3,4),(7,4),(11,2),(14,6),(15,10)]
@@ -94,7 +111,7 @@ def kei(R,seed=0,W=16,H=16):
         t0=int(np.interp(u,xs,ys)*H/16); mid=int((np.interp(u,[1,rug,15],[8.5,10.5,8]))*H/16); bot=int(H-2-(2*f if u<2 or u>14 else 0))
         for y in range(t0,bot+1): t=(0 if u<rug+1 else 1) if y<mid else (1 if u<rug else 3 if u>12 else 2); t=t+1 if y>bot-2*f and t<3 else t; c.p(x,y,R[t])
     for i in range(int(4*f)): c.p(int((rug+1)*f)+i//2,int(10.5*H/16)-int(4*f)+i,R[2])
-    c.outline(R[4]); return c
+    c.outline(R[4]); c.ramp=R; return c
 def apacheta():
     """steenstapel met wensvlaggetjes"""
     c=C(32,32)
@@ -341,7 +358,7 @@ def ijspegel(seed=0):
             v=(y-38+h)/h; k=int(w*min(1,v*2.6))
             for i in range(-k,k+1): c.p(x+i,y,IJS[0 if i<-k*.3 else 1 if i<k*.35 else 2])
             c.p(x-k-1,y,IJS[4]); c.p(x+k+1,y,IJS[4]); c.p(x+int(k*.35),y,IJS[3])
-    c.r(2,38,29,38,IJS[4]); return c
+    c.r(2,38,29,38,IJS[4]); c.los=True; return c
 # ---- rode lagune
 def geiser(fase=0):
     """stoompluim uit een kratertje"""

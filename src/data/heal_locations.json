@@ -132,7 +132,7 @@
       "id": "HEAL_LOCATION_OERWOUDDORP",
       "map": "MAP_OERWOUDDORP",
       "x": 25,
-      "y": 26,
+      "y": 23,
       "respawn_map": "MAP_OERWOUDDORP_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_OERWOUDDORP_NURSE"
     },

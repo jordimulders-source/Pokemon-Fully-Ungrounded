@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 20,
-      "y": 11,
-      "elevation": 9,
+      "x": 59,
+      "y": 58,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -31,7 +31,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BELLSPROUT)",
       "x": 56,
-      "y": 20,
+      "y": 18,
       "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 48,
-      "y": 58,
-      "elevation": 3,
+      "x": 20,
+      "y": 22,
+      "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,

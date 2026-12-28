@@ -2,6 +2,7 @@
 kruinwoud = de bosbodem, kruinen = de boomkruinen. Lianen gaan omhoog, gaten in het bladerdek laten je op dezelfde plek op de bodem vallen.
 Plekken op de bodem die dicht zijn, haal je dus alleen van boven. Beweging (waterval, water, vuurvliegjes) = paletwissels: LEVEND.
 python3 kruinwoud.py is niet nodig: proef7.py en nieuw7.py kennen beide plekken."""
+import veld
 import proef7
 from proef7 import *
 KR1=hx('d8f880','98d848','58a838','286838','103828'); KR2=hx('c0f0b0','78c890','409070','205860','103040'); KRZ=hx('fff0f0','f8b8d0','e878a8','a04078','481840')
@@ -95,7 +96,7 @@ def bodem_na(k):
         if k.nat[y*P+8,x*P+8]: k.zetob(lelie(24 if i%2 else 32,i%2==0),x,y,None)
 VALBUUR={(x,y) for x in range(29,35) for y in range(26,33)}
 VALPLEK=dict(roze=(26,30),oost=(77,40),west=(9,55),fout1=(28,45),fout2=(60,23))
-G7['kruinwoud']=dict(m=(88,80),buiten='bos',seed=21,bio=['woud','bloeiwoud','bloeiwoud'],wh=[2,3,4],slinger=5,brug=False,dicht=.6,strooi=.03,gras=150,na=bodem_na,watervalf=valstroom,
+G7['kruinwoud']=dict(kleingolf=True,m=(88,80),buiten='bos',seed=21,bio=['woud','bloeiwoud','bloeiwoud'],wh=[2,3,4],slinger=5,brug=False,dicht=.6,strooi=.03,gras=150,na=bodem_na,watervalf=valstroom,
  vlak=[(0,'v',30,68,15,8),(0,'s',[(30,66),(30,80)],8),(0,'s',[(32,66),(46,50)],9),(0,'v',46,51,13,9),(0,'v',25,43,9,4.6),(0,'s',[(26,43),(42,49)],7),(0,'s',[(50,48),(62,24)],9),(0,'v',62,20,12,9),(0,'s',[(60,0),(60,20)],8),(0,'v',70,65,11,8),(0,'s',[(48,56),(68,65)],7),
   (0,'v',78,38,7,6),(0,'v',9,54,6,5),(0,'s',[(9,56),(12,66),(26,68)],7),(0,'v',21,25,19,9),(0,'s',[(27,30),(27,42)],7),(1,'v',20,11,19,6.4),(2,'v',20,3,17,5)],
  stroom=[(8,4,0,24),(16,7,0,24),(28,3,0,22)],z=[(9,24.5,4.2,3.6),(22.5,24.5,6.6,3.6),(53,57,5,2.6),(72,68,4,2.4)],
@@ -131,8 +132,27 @@ def kruinland(k,T,plas=((53,57,5.4,3),(72,68,4.4,2.6),(22,26,6,3)),kronen=None,t
     for y,x in zip(*np.nonzero(T)): R=(14,10,13,11)[(x*3+2*y)%4]; Y,X=y*P+48,x*P+48; m[Y-17:Y+18,X-17:X+18]|=xx**2+yy**2<=R*R
     m=m[40:-40,40:-40]; vrij=np.ones(m.shape,bool); t=pluktex(); z_=[]
     for cx,cy,a,b in plas:   # water op de bodem, door het blad heen
-        q=(((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2+.12*np.sin(k.xx/9+k.yy/7))<1; k.zet(q,hx(*['287878']*5)[0]); k.zet(q&edge(q,3),DIEPB[3]); k.zet(q&((k.yy+k.xx//5)%16==0)&(k.xx%16<9),GLINS[1])
+        q=(((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2+.12*np.sin(k.xx/9+k.yy/7))<1; k.zet(q,hx(*['287878']*5)[0]); k.zet(q&edge(q,3),DIEPB[3]); k.zet(sh(q,0,2)&~q|sh(q,0,-2)&~q|sh(q,2,0)&~q|sh(q,-2,0)&~q,DIEPB[1]); g_=veld.golven(True)[k.yy%32,k.xx%32]; k.zet(q&~edge(q,4)&(g_<2),GLINS[1]); k.zet(q&~edge(q,4)&(g_>2),DIEPB[3])
     for cx,cy,a,b,R in KRONEN if kronen is None else kronen: q=((k.xx/P-cx)/a)**2+((k.yy/P-cy)/b)**2<1; q=np.kron(q[8::16,8::16],np.ones((P,P),bool))&vrij; z_.append((R,q)); vrij&=~q
+    zone=[(R,q[8::16,8::16].copy()) for R,q in z_]; vr=vrij[8::16,8::16].copy(); st=jungle.stukken(T|sh(T,1,0)|sh(T,0,1)|sh(T,0,-1)|sh(T,-1,0))
+    lab=np.zeros(T.shape,int)                                   # rand van drie cellen hoort bij het dichtstbijzijnde eiland
+    for i_,s_ in enumerate(st): lab[s_]=i_+1
+    for _ in range(3):
+        for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)): q=sh(lab>0,dy,dx)&(lab==0); lab[q]=np.roll(lab,(dy,dx),(0,1))[q]
+    for i0,s_ in enumerate(st):                                 # een los eiland krijgt één kleur, tot en met de rand (28 dec)
+        if zone and s_.any():
+            n_=[int((q&T&s_).sum()) for _,q in zone]; i_=int(np.argmax(n_))
+            if n_[i_]>.45*(T&s_).sum():
+                ruim=lab==i0+1
+                for j,(R,q) in enumerate(zone): zone[j]=(R,(q|ruim) if j==i_ else q&~ruim)
+                vr&=~ruim
+    KL=KRONEN if kronen is None else kronen                      # kronen die elkaar raken: de rand hoort bij de dichtstbijzijnde kroon
+    if KL:
+        Y_,X_=np.mgrid[0:T.shape[0],0:T.shape[1]]; dd=np.stack([((X_-c[0])/c[2])**2+((Y_-c[1])/c[3])**2 for c in KL]); bij_=dd.argmin(0); mn=dd.min(0); bezet_=np.any([q for _,q in zone],0)
+        for j,(R,q) in enumerate(zone): zone[j]=(R,q|(bij_==j)&~bezet_&((mn<1.2)|~T&(mn<1.9)))
+    vast_=np.zeros_like(vr); z_=[]
+    for R,q in zone: q=q&~vast_; vast_|=q; z_.append((R,np.kron(q,np.ones((P,P),bool))))
+    vrij=np.kron(~vast_,np.ones((P,P),bool))
     z_.append((KR1,vrij)); u=m.copy(); dep=np.zeros(m.shape,int)
     for q in range(1,33): s=sh(m,q,0); dep[s&~u]=q; u|=s
     w=u&~m; k.zet(sh(u,10,6)&~u,DIEPB[4])
@@ -185,7 +205,7 @@ G7['kruinen']=dict(m=(88,80),buiten='bladdiep',seed=22,bio=['kruin','kruin'],wh=
  vlak=[(0,'v',44,47,8,7),(0,'v',28,51,7,5.4),(0,'v',11,54,8,6),(0,'v',28,42,6,4),(0,'v',62,46,8,6),(0,'v',77,40,7,6),(0,'v',78,22,7,6.4),(0,'v',61,18,9,8),(0,'v',43,13,8,6),(0,'v',26,22,10,9),(0,'v',30,68,8,5),(0,'v',66,68,9,5)],
  w=[],it=[(61,42),(43,9),(26,48),(83,26)])
 # ---- Oerwouddorp (27 dec): een dorp op de boomkruinen, touwbruggen ertussen
-DORPBRUG=[(29,9,2,10),(29,32,2,10),(14,22,8,2),(38,22,8,2),(9,25,2,11),(48,25,2,11),(15,41,10,2),(35,41,10,2)]
+DORPBRUG=[(29,9,2,8),(29,33,2,9),(14,24,7,2),(39,24,7,2),(9,25,2,11),(49,25,2,11),(14,45,10,2),(36,45,10,2)]
 def dorp_na(k):
     for q in DORPBRUG: touwbrug(k,*q)
     r=random.Random(6)
@@ -193,9 +213,9 @@ def dorp_na(k):
         for x in range(2,k.W-3):
             if k.L[y-1:y+2,x-1:x+2].min()>=0 and not k.bezet[y-1:y+3,x-1:x+2].any() and r.random()<.06: k.zetob((orchidee(),orchidee(PAB),bush(1),bush(2,MAG))[(x*3+y)%4],x,y,None); k.dicht[y,x]=True; k.bezet[y,x]=True
 G7['oerwouddorp']=dict(m=(60,56),buiten='bladdiep',seed=26,bio=['kruin','kruin'],wh=[2,2],slinger=2,gras=1e9,strooi=.04,na=dorp_na,
- landf=lambda k,T:kruinland(k,T,((4,48,4,2.4),(55,8,5,2.6)),[(30,26,12,8.6,KR2),(9,20,9,7.6,KRZ),(51,41,9,8,GDK)],[]),
- vlak=[(0,'v',30,7,7,5),(0,'s',[(30,0),(30,6)],5),(0,'v',30,26,11,8.4),(0,'v',9,20,8,7),(0,'v',50,20,8,7),(0,'v',10,41,8.6,7),(0,'v',50,41,8.6,7),(0,'v',30,45,7,5),(0,'s',[(30,46),(30,55)],5)],
- h=[('pc_paal',21,25),('mart_hut',32,26),('w_blad',4,19),('w_blad',10,20),('w_blad',45,19),('w_blad',52,20),('hut2',5,41),('w_blad',12,40),('w_blad',45,41),('hut2',51,40)],w=[],it=[(33,6),(4,23),(55,44)])
+ landf=lambda k,T:kruinland(k,T,((4,48,4,2.4),(55,8,5,2.6)),[(30,25,14,10.6,KR2),(10,20,8.4,7.6,KRZ),(50.5,41,8.6,8,GDK)],[]),
+ vlak=[(0,'v',30,7,7,5),(0,'s',[(30,0),(30,6)],5),(0,'v',30,25,12.4,10),(0,'v',10,20,7.4,7),(0,'v',48.5,20,6.6,7),(0,'v',10,41,7.6,7.4),(0,'v',50,41,7.6,7.4),(0,'v',30,45,7,5),(0,'s',[(30,46),(30,55)],5)],
+ h=[('pc_paal',21,22),('mart_hut',32,22),('w_blad',5,19),('w_blad',11,20),('w_blad',44,19),('w_blad',50,20),('hut2',4,44),('w_blad',11,43),('w_blad',44,43),('hut2',50,44)],w=[],it=[(33,6),(6,23),(54,46)])
 # ---- in de game (nieuw7.py): G = gat (je valt), V = plek waar je neerkomt, D = liaan
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
 UIT7=dict(

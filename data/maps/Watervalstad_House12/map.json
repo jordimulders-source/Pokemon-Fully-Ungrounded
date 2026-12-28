@@ -1,7 +1,7 @@
 {
   "id": "MAP_WATERVALSTAD_HOUSE12",
   "name": "Watervalstad_House12",
-  "layout": "LAYOUT_FORTREE_CITY_HOUSE1",
+  "layout": "LAYOUT_HOUSE_WITH_BED",
   "music": "MUS_VERDANTURF",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_WATERVALSTAD",
@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 5,
+      "x": 2,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -32,14 +32,14 @@
   "warp_events": [
     {
       "x": 3,
-      "y": 5,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_WATERVALSTAD",
       "dest_warp_id": "17"
     },
     {
       "x": 4,
-      "y": 5,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_WATERVALSTAD",
       "dest_warp_id": "17"

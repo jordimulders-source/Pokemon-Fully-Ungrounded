@@ -69,5 +69,5 @@ Waterval_Text_YolandaPost:
 
 Waterval_Text_Sign1:
 	.string "Waterval\n"
-	.string "South: Krimpwereld$"
+	.string "West: Watervalstad$"
 

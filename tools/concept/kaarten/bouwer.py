@@ -134,7 +134,7 @@ def glitch(s=0,W=32,H=48):
             for j in range(8):
                 for i in range(8): c.p(x+i,y+j,R[[(i+j)%2*4,1 if i<4 else 3,(j%3)+1,(i*j)%5][q]])
     return c
-def wrakken(): return zout.locwrak()
+def wrakken(): return zout.locwrak(hx('f0d0a0','d8a878','a87850','604030','402820'))
 def obelisk(R=KEI):
     c=C(32,80)
     for y in range(4,74):
@@ -154,16 +154,28 @@ def schotel():
 def bol_():
     """steen in een krater: meteoriet met gloed"""
     c=C(64,56)
-    for y in range(-20,21):
-        for x in range(-26,27):
-            q=(x/26)**2+(y/20)**2+.08*math.sin(x*.5)+.06*math.cos(y*.7+x*.2)
-            if q<=1: n=(x*3+y*5)%17; c.p(32+x,30+y,KROTS[1 if x+y<-14 else 2 if x+y<12 else 3] if not(abs((x+y*2)%23)<2 and q<.8) else MAGR[1])
+    for y in range(-16,17):                                     # kraterwal van opgeworpen grond: lichte rug, donkere binnenkant
+        for x in range(-31,32):
+            q=(x/31)**2+(y/15.5)**2+.05*math.sin(x*.45)
+            if q<=1: c.p(32+x,38+y,KROTS[4] if q<.5 else KROTS[3] if q<.62 else KROTS[0] if q<.76 and y<6 else KROTS[1] if q<.88 else KROTS[2])
+    put=((-9,-9,4.4),(6,-3,5.2),(-3,6,3.4),(12,-12,3),(-15,1,2.8))
+    for y in range(-19,18):                                     # de steen: bol, van linksboven aangelicht, met inslagputjes en een gloeiende barst
+        for x in range(-22,23):
+            q=(x/21)**2+(y/17.5)**2+.05*math.sin(x*.6+y*.3)
+            if q>1: continue
+            nz=math.sqrt(max(0,1-q)); l=-.5*x/21-.62*y/17.5+.6*nz; t=0 if l>.88 else 1 if l>.58 else 2 if l>.15 else 3
+            for a,b,R in put:
+                d=math.hypot(x-a,(y-b)*1.2)
+                if d<R: t=3 if (x-a)+(y-b)<0 else 1
+                elif d<R+1.1 and (x-a)+(y-b)>0: t=0
+            if y>7 and abs(x-3-3*math.sin(y*.9))<1.2 and q<.86: c.p(32+x,24+y,MAGR[0]); continue
+            c.p(32+x,24+y,KROTS[t])
     c.outline(KROTS[4]); return c
 # ---- gebouwen: naam -> tekening (één keer gemaakt), diepte
 def gb(f): return lru_cache(None)(f)
 HUTG=hx('fff0b8','f8e8a0','e0c070','b89048','483028')
 GEB=dict(
- pc_missie=lambda:missie(),pc_hoog=lambda:hoogland(),pc_paal=lambda:afwerk(centers3.paal()),pc_stad=lambda:afwerk(centers2.stad()),pc_dorp=lambda:afwerk(centers2.dorp()),pc_koepel=lambda:afwerk(centers2.koepel()),pc_sneeuw=lambda:afwerk(sneeuw()),
+ pc_missie=lambda:zout.sielo_embleem(missie()),pc_hoog=lambda:hoogland(),pc_paal=lambda:afwerk(centers3.paal()),pc_stad=lambda:afwerk(centers2.stad()),pc_dorp=lambda:afwerk(centers2.dorp()),pc_koepel=lambda:afwerk(centers2.koepel()),pc_sneeuw=lambda:afwerk(sneeuw()),
  mart=lambda:bescherm(koloniaal(BLW,KALK,BLW,mart=True)),mart_steen=lambda:steenhuis(BLW,mart=True),mart_hut=lambda:jungle.hut(RIET,HUTG,BLW,mart=True),mart_sneeuw=lambda:chalet(BLW,True),
  k_rood=lambda:koloniaal(TEJA,KALK,TURK),k_blauw=lambda:koloniaal(TEJA,BLW,ROOD),k_geel=lambda:koloniaal(TEJA,OKER,TURK,True),k_roze=lambda:koloniaal(TEJA,ROZE,BLW),k_turk=lambda:koloniaal(TEJA,TURK,ROOD,True),k_wit=lambda:koloniaal(BLW,KALK,BLW),
  steen=lambda:steenhuis(TURK),steen2=lambda:steenhuis(ROOD),steen3=lambda:steenhuis(OKER),
@@ -178,6 +190,44 @@ def geb(n):
     if n not in _G: _G[n]=GEB[n]()
     return _G[n]
 DUNGEON=('fabriek','tempel','league','boot')                     # deuren die naar een andere kaart gaan
+# ---- in het water
+def lelie(seed=0):
+    """drijvende bladeren, soms met een bloem"""
+    c=C(32,16)
+    for x,y,a in ((8,6,6),(19,10,7),(26,4,4)) if seed%2==0 else ((10,9,7),(23,6,6)):
+        for j in range(-a,a+1):
+            for i in range(-a,a+1):
+                d=(i/a)**2+(j/(a*.6))**2
+                if d<=1 and not(i>0 and abs(j)<i*.35 and i>a*.3): c.p(x+i,y+j,BLAD[4] if d>.78 and j>0 else BLAD[3] if d>.78 else BLAD[1] if i+j<-1 else BLAD[2])
+    if seed%2: c.r(9,4,12,7,MAG); c.r(10,3,11,8,WIT); c.p(10,5,OKER[1]); c.p(11,6,OKER[1])
+    return c
+def zeerots(R,W_,seed=0):
+    """rots in het water met een schuimrand eronder"""
+    k=kei(R,seed,32,32); c=C(32,40)
+    for i in range(-15,16):
+        h=int(4*math.sqrt(max(0,1-(i/15.5)**2)))
+        for j in range(-h,h+1): c.p(16+i,31+j,W_[0] if j>=h-1 or j<=-h+1 else W_[1])
+    a=k.a.copy(); a[29:]=0; q=a[...,3]>0; c.a[0:32,0:32][q]=a[q]; return c
+def riet(R=ICHU):
+    """bos totora in ondiep water"""
+    c=C(32,32); r=random.Random(3)
+    for x in range(2,30,2):
+        h=int(24-abs(x-15)*.7+r.randint(-4,3))
+        v=int(3*(1-((x-15)/15)**2))+(x//2%3==0); h-=3-v
+        for j in range(h): c.p(x+(j>h*.7 and x>18)-(j>h*.7 and x<12),26+v-j,R[3] if j<4 else R[2] if j<h*.6 else R[1] if j<h-2 else R[0]); c.p(x+1,26+v-j,R[3])
+        if x%6==0: c.r(x,26+v-h-3,x+1,26+v-h+1,HOUT[2]); c.p(x,26+v-h-3,HOUT[1])
+        c.p(x,27+v,R[4]); c.p(x+1,27+v,R[4])                   # voet volgt een boog, met een paar rimpels
+    for x0,x1,y in ((1,5,29),(9,20,31),(25,30,29)): c.r(x0,y,x1,y,hx('d8f4f0','d8f4f0','d8f4f0','d8f4f0','d8f4f0')[0])
+    return c
+def waterspul(b,B): return [zeerots(B['ro'],B['W'],0),zeerots(B['ro'],B['W'],1)] if b in('strand','lava','krater','sneeuw','gletsjer') else [riet()] if b in('puna','woestijn') else [lelie(0),lelie(1)] if b in('jungle','groen','nevel','moeras','herfst','ruine','fee') else []
+def in_water(k,nat,objs,seed=1):
+    """los verspreid in het open water: rondom altijd water, dus je surft er langs"""
+    if not objs: return
+    r=random.Random(seed); H,W=nat.shape; q=nat&~k.dicht_brug if hasattr(k,'dicht_brug') else nat; vol=[]
+    pts=[(x,y) for y in range(3,H-2) for x in range(2,W-3) if q[y-2:y+2,x-1:x+3].all()]; r.shuffle(pts)
+    for x,y in pts:
+        if len(vol)>len(pts)/80+1: break
+        if all(abs(x-a)+abs(y-b)>5+3*r.random() for a,b in vol): vol.append((x,y)); k.zetob(objs[r.randrange(len(objs))],x,y,None)
 # ---- de bouwer
 def kruisingen(wegen,l):
     uit=[]
@@ -185,6 +235,17 @@ def kruisingen(wegen,l):
         for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
             if x0==x1 and min(y0,y1)<l[x0] and max(y0,y1)>=l[x0]: uit.append(x0)
     return sorted(set(uit))
+def doodlopend(S,p,k,vrij,ber,doel):
+    """cel vlak voorbij elk pad dat nergens uitkomt: daar ligt dan iets (28 dec: 'pad loopt dood in het niets')"""
+    uit=[]; al=[c for q in S['w'] for c in q]
+    for q in S['w']:
+        for (x,y),(a,b) in ((q[0],q[1]),(q[-1],q[-2])):
+            andere=[t for t in S['w'] if t is not q]; dx,dy=(x>a)-(x<a),(y>b)-(y<b)
+            if al.count((x,y))>1 or any(abs(x-u)+abs(y-v)<5 for u,v in doel): continue
+            if any(min(m[0],n[0])-2<=x<=max(m[0],n[0])+2 and min(m[1],n[1])-2<=y<=max(m[1],n[1])+2 and abs((n[0]-m[0])*(y-m[1])-(n[1]-m[1])*(x-m[0]))<=3*max(abs(n[0]-m[0]),abs(n[1]-m[1])) for t in andere for m,n in zip(t,t[1:])): continue
+            c=[(abs(x+dx-u)+abs(y+dy-v),int(u),int(v)) for v,u in zip(*np.nonzero(vrij&ber&~k.bezet&~k.trap&~p)) if abs(x-u)+abs(y-v)<5]
+            if c: uit.append(min(c)[1:])
+    return uit
 def plek(S,naam):
     W,H=S['m']; B=BIO[S['b']]; r=random.Random(S.get('seed',7)); G,PP=B['G'],B['PP']; k=Kaart(W,H,naam); k.ramps=[G,PP,B['W']]; leegm=np.zeros((H,W),bool)
     k.gras(np.ones((k.ph,k.pw),bool),G,*B['n']); wegen=[list(q) for q in S['w']]
@@ -224,7 +285,7 @@ def plek(S,naam):
     ww=nat&wand; near=wand.copy(); near[1:]|=wand[:-1]; near[:-1]|=wand[1:]
     if S.get('val'): waterwand=nat&wand
     else: nat&=~near; waterwand=leegm.copy(); nat=schoon(nat)
-    brug=p&nat
+    brug,nat=jungle.bruggen(p,nat); nat=schoon(nat)|brug&nat
     akk=leegm.copy()
     for x0,y0,x1,y1,s_ in S.get('akker',()): akk[y0:y1+1,x0:x1+1]=True
     # gebouwen: dichtstbijzijnde vrije plek
@@ -280,7 +341,7 @@ def plek(S,naam):
     # tekenen
     k.pad(land|brug,PP,G,B['pad'],) ; pm=rond(p)
     if nat.any():
-        wm=rond(nat); oev=(sh(wm,3,0)|sh(wm,-3,0)|sh(wm,0,3)|sh(wm,0,-3)|sh(wm,2,2)|sh(wm,-2,2)|sh(wm,2,-2)|sh(wm,-2,-2))&~wm; k.zet(oev,PP[1]); k.water(wm,B['W'],True,5); k.dicht|=nat; k._vrij=wm|pm
+        wm=rond(nat); oev=(sh(wm,3,0)|sh(wm,-3,0)|sh(wm,0,3)|sh(wm,0,-3)|sh(wm,2,2)|sh(wm,-2,2)|sh(wm,2,-2)|sh(wm,-2,-2))&~wm; k.zet(oev,PP[1]); k.water(wm,B['W'],'strand' if S['b']=='strand' else True,5); k.dicht|=nat; k._vrij=wm|pm
     else: k._vrij=pm
     if S.get('voor'): S['voor'](k)
     mask=[onder(W,H,l) for l in ls]
@@ -325,7 +386,7 @@ def plek(S,naam):
         for x in range(W): d[y,x]=np.min(np.abs(py-y)+np.abs(px-x))
     ber=k.bereik(tuple(k.uitgang[next(iter(k.uitgang))][0][0]) if k.uitgang else S['start']); bm=leegm.copy()
     for x,y in ber: bm[y,x]=True
-    vast=list(S.get('it',())); n=S.get('i',2)-len(vast); k.vindplek=vast[:]; cand=rnd&bm&~k.bezet&~k.trap
+    vast=list(S.get('it',())); n=S.get('i',2)-len(vast); vast+=[c for c in doodlopend(S,p,k,rnd,bm,[q for cs,_ in k.uitgang.values() for q in cs]+[(a,b+1) for _,a,b in k.gebouwen]+[(a,b+1) for a,b in grot.values()]) if all(abs(c[0]-a)+abs(c[1]-b)>5 for a,b in vast)][:max(0,n)]; n=S.get('i',2)-len(vast); k.vindplek=vast[:]; cand=rnd&bm&~k.bezet&~k.trap
     for _ in range(max(0,n)):
         w_=np.where(cand,np.minimum(d,9)+np.array([[r.random()*2 for x in range(W)] for y in range(H)]),-1)
         for a,b in k.vindplek: w_-=np.where(np.abs(xx-a)+np.abs(yy-b)<14,8,0)
@@ -351,7 +412,9 @@ def plek(S,naam):
             if all(abs(x-a)+abs(y-b)*1.5>11 for a,b in k.graspl): k.graspl.append((x,y)); gm|=vlek(W,H,x,y,r.uniform(3,5.5),r.uniform(1.6,3),q+3,.3); break
     gm&=~reserve; near=nat.copy()
     for s_ in ((0,1),(0,-1)): near|=np.roll(nat,s_[1],1)
-    grasveld(k,gm,verb|near,pol(B['gr']),B['so']); strooi(k,verb,B['st'](),S.get('strooi',.045),S.get('seed',7))
+    bij=sh(brug,1,0)|sh(brug,-1,0)|sh(brug,0,1)|sh(brug,0,-1)|sh(brug,2,0)|sh(brug,-2,0)
+    grasveld(k,gm,verb|near,pol(B['gr']),B['so']); strooi(k,verb|bij,B['st'](),S.get('strooi',.045),S.get('seed',7))
+    in_water(k,nat&~brug&~waterwand&~k.bezet,waterspul(S['b'],B),S.get('seed',7))
     if S.get('na'): S['na'](k)
     k.extra=[c for cs,_ in k.uitgang.values() for c in cs[:1]]; k.p=p; return k
 def zachttex():

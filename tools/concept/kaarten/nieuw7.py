@@ -64,9 +64,11 @@ def delen(n):
     for u,(cs,r) in uit.items():                                # wegwijzer naast elke uitgang
         if r in 'DGV' or n in('onderwater','ruimte'): continue
         x,y=cs[0]; dx,dy=dict(N=(0,1),Z=(0,-1),W=(1,0),O=(-1,0))[r]
-        c=[(x+dx*i+q*(dy!=0),y+dy*i+q*(dx!=0)) for i in (3,2,4,5,6) for q in (-1,2)]; c=[(a,b) for a,b in c if 0<=a<k.W and 0<=b<k.H and not(k.bezet|k.dicht|k.p|k.trap)[b,a] and k.L[b,a]>=0]
+        c=[(x+dx*i+q*(dy!=0),y+dy*i+q*(dx!=0)) for i in (3,2,4,5,6,7,8,9) for q in (-1,2)]; c=[(a,b) for a,b in c if 0<=a<k.W and 0<=b<k.H and not(k.bezet|k.dicht|k.p|k.trap)[b,a] and k.L[b,a]>=0]
         if c: k.zetob(bordje(),*c[0],None,(1,1)); bord.append((c[0],u))
         else: print('  geen plek voor bord',n,u)
+    from spel import vrijmaken
+    vrijmaken(k,k.items+k.borden+[tuple(c) for c in getattr(k,'mens',())])
     k.leg(); g,d,el=dicht7(k,S,n)
     for u,(cs,r) in uit.items():
         for x,y in cs: g[y,x]=MBN[PIJL[r]]; d[y,x]=False; el[y,x]=el[y,x] if el[y,x]!=1 else 3; r in 'DG' and k.over.__setitem__((y,x),False)

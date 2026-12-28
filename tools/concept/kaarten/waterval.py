@@ -71,7 +71,7 @@ def bouw():
         val(k,a*P,(b+1)*P,y*P,34,WV)
         for q in range(1,4):                                # kringen onder de val, op een 16px-herhaling
             for x in range(a*P+q*8-8,(b+1)*P+8-q*8): ((x+q*8+(3,0,5)[q-1])%16<(9,6,4)[q-1]) and k.g.p(x,(y+2)*P+6+q*4,WV[0])
-    for x,y in V.STAIRS: k.stairs(x,y,2,STEEN)
+    for x,y in V.STAIRS: k.stairs(x,y,2,KLEI)
     for a,y,b in V.BRIDGES: touwbrug(k,a,b,y)
     for x in range(11*P,17*P):                              # steiger
         q=x%8; Y=47*P; t=4 if q==7 else 0 if q==0 else 1; k.g.r(x,Y+2,x,Y+2,HOUT[4]); k.g.r(x,Y+3,x,Y+25,HOUT[t]); k.g.r(x,Y+26,x,Y+28,HOUT[3]); k.g.r(x,Y+29,x,Y+29,HOUT[4]); wm[Y+30,x] and k.g.r(x,Y+30,x,Y+31,WV[4])

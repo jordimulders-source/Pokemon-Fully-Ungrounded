@@ -9847,3 +9847,14 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Door muren, water en personen lopen; geen wilde Pokémon, geen trainers die je aanspreken, geen puzzels, stromingen of versperringen. Je kunt niet van de kaart af lopen. Aan en uit via het debugmenu ("Toggle Collision").
 - Je begint met een Mewtwo lv 100, acht badges en HM Dive (A op donker water).
 - Getest op alle kaarten: 1236 oversteken en 755 deuren (`tools/grounded/maptools/looprom_test.py`), opslaan en doorspelen, duiken en bovenkomen.
+
+### [v.0.0.2208] - Alle kaarten opgeknapt, ronde 1
+- Jordi over de grote keuring: "is teveel om handmatig te controleren, dus ga maar los". Alle 71 buitenkaarten en grotten zijn opnieuw getekend.
+- **Randen:** geen raster van losse bomen en keien meer, maar dicht bos of rots met een golvende binnenrand.
+- **Hoog gras:** dicht en zonder rechte rijen. Om je benen zie je nu dezelfde plant in dezelfde kleur, in plaats van de varen uit Emerald.
+- **Water en bruggen:** golfjes, ondiepe oevers en doorlopende planken; geen schaduw meer op het water.
+- **Kleurblokjes** in daken, treinen, Centers en rieten hutten zijn grotendeels weg.
+- **Losse fouten:** kabels van de gondels terug, doodlopende straten en rare oevers weg, ladders staan ergens tegenaan, items liggen aan het eind van doodlopende paden. In La Caltura waren zeven huizen onbereikbaar door een struik.
+- **Binnen:** de boomhut met de stam door de kamer zit alleen nog in de jungle.
+- Blind gekeurd door drie agents en daarna nog een keer hersteld. In de emulator: alle 71 kaarten bezocht, alle zeven dungeons nagespeeld (26 routes). Vrij: ±10,6 MB.
+- Nog open: `docs/concept/kaarten/keuring_27dec/README.md`.

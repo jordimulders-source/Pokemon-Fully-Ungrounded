@@ -256,3 +256,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Meer dan 13 paletten vragen geeft vlekken:** meten met `keur_vlekken.py`; onder 0,1% zichtbaar anders is goed.
 - **Figuren en items niet achter kronen, kramen of kliffen zetten:** de keurbeelden tonen ze op hun echte plek.
 - **Keuring met agents:** altijd een tweede agent laten tegenlezen die zelf uitsneden maakt; ongeveer één op de vijf bevindingen werd afgezwakt.
+- **Te veel tegels? Samenvoegen op wat je het minst ziet** (`wegkiezen` in `gba.py`, kleurverschil telt mee via `TINT`), niet op volgorde: dat gaf losse kleurblokjes in gebouwen. Iconen als de Poké Ball met `bescherm` buiten schot houden.
+- **Een schaduw van een klif of brug valt nooit op water** (`veld.py leg()`).
+- **Dicht bos aan de rand moet in het bomenraster van de kaart vallen** (pariteit in `zoom()`), anders zie je een naad.
+- **`strooi()` kan een doorgang van één cel breed afsluiten:** na het tekenen de vakken achter elke deur vergelijken met `rondreis.py`; huizen waar een struik voor stond waren al weken onbereikbaar.
+- **Items horen aan het eind van een doodlopend pad** (`doodlopend()` in `bouwer.py`).
+- **Volgorde naar de ROM:** `spel.py` per groep (vier tegelijk) → `sielo_wereld.py` → `tools/grounded/debug_zone_warps.py`; op een verse checkout eerst een keer `make`, anders valt `vindplaatsen.py` om.
+- **Rondreis over de hele wereld:** drie of vier emulators tegelijk met elk een eigen beginkaart, en `VAR_SIELO_STARTER`, `VAR_SIELO_PAS` en `VAR_SIELO_JUNGLE` op 1, anders houden de verhaalpoorten je tegen. "GEEN WEG" in een grot is de puzzel; die test je met `dungeontest.py`.

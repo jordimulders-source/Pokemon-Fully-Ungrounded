@@ -9826,3 +9826,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: "het moet echt 1 geheel zijn, een artstijl die we blijven tweaken en bijwerken, maar wel voor de hele game hetzelfde blijft".
 - Nieuw: `docs/concept/ARTSTIJL.md` (enige bron voor de stijl; voorstellen van Claude staan er als voorstel in) en `tools/grounded/stijlmeting.py`.
 - Controle van gyms, binnenruimtes, buitenkaarten, figuren, Pokémon en schermen: 59 punten, 41 fouten en 18 keuzes, in `docs/concept/stijlcontrole_28dec/`. Nog niets gerepareerd.
+
+### [v.0.0.2204] - Wolken met wind, en een echte waterval
+- Jordi: "het zijn telkens dezelfde wolken, kan dat niet meer random?", "wolken mogen verschillende groottes". Elke wolkenschaduw wordt nu ter plekke samengesteld, van klein plukje tot grote bank.
+- **Wind** (Jordi: "zorg dat er af en toe ook windrichtingen veranderen, vrijwel nooit op dezelfde dag alleen"): richting en kracht horen bij de dag. Hij houdt meestal een paar dagen aan en slaat dan om; binnen een dag draait hij ongeveer tien keer per jaar.
+- **Waterval in de jungle** (Jordi: "vooral hoe het water in de poel valt is niet realistisch"): het water versnelt, slaat met schuim in de poel en stuurt kringen naar buiten. Hij stroomt nu ook door tijdens een evolutie; dat geldt voor alles wat beweegt in de achtergronden.
+- In de emulator getest: acht gebieden, vier dagen met verschillende wind, overgang naar sneeuw, evolutie in de jungle overdag en 's avonds, stoppen met B, en Salterra.

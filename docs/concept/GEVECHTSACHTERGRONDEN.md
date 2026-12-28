@@ -2,6 +2,16 @@
 
 **Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
 
+## Ronde 3: stijlproef (28 dec), wacht op Jordi
+**Jordi over ronde 2:** "de ideeën zijn goed, maar de graphics zijn nog niet allemaal even consistent, het lijkt soms een niet gedefinieerd genoeg als je snapt wat ik zeg, plus soms te rechte lijnen in de lucht, of teveel geometrische vormen"; "beetje vlekkerig, bijv de boom"; "ja de boom zelf is vlekkerig he als vorm bedoel ik"; "de manier waarop die getekend is bedoel ik vooral"; "maar het is een artstijl keuze"; "die ik niet zoals pokemon vind".
+
+Dezelfde jungle en sneeuwberg in drie tekenstijlen uit echte Pokémon-games (`gevechtsachtergronden/r3_stijl/`, `stijlproef.py`; vel_jungle.png en vel_sneeuw.png). Alleen beelden, niet in de ROM:
+- **A silhouetten:** het landschap uit de intro van Emerald; weinig tinten, geen omlijning.
+- **B omlijnde trossen:** de bomen van de kaarten; bladtrossen, omlijnde bergen en dennen.
+- **C blad voor blad:** de jungle uit de intro van Emerald; losse bladeren met een nerf.
+
+Oorzaak van het vlekkerige in ronde 2: vormen uit ruis (`puffs`, `relief`). In de proef is elke vorm gezet; de lucht heeft golvende overgangen in plaats van een verloop per beeldlijn. Na Jordi's keuze krijgen alle vier de scenes die stijl; de effecten (spiegeling, lichtbundels, noorderlicht, dag en nacht) blijven.
+
 ## Ronde 2 (27 dec): opnieuw getekend, op de grens van de GBA, in de ROM, wacht op Jordi
 **Jordi:** "Zorg ervoor dat de graphics consistent zijn, dat er geen dingen overlappen en dat de speler echt een wauw gevoel erbij krijgt, gba limieten moeten we gaan opzoeken wat er grafisch allemaal mogelijk is".
 Beelden en film: `gevechtsachtergronden/r2/` (ronde 1 ter vergelijking in `r1/`). Ontwerp en effecten zijn van Claude.
@@ -47,3 +57,6 @@ Zelfde vier plekken met zes vaste luchtkleuren, schuivende wolken, water, sneeuw
 - Fades van moves werken op de ankers, dus het verloop doet vanzelf mee; daarvoor bevat het palettenmasker van moves 4, 7 en 15 (`GetBattlePalettesMask`).
 - Een move of terrein met een eigen achtergrond zet de scene stil; daarna wordt hij opnieuw getekend. Glitch City gebruikt de gewone achtergrond.
 - Testen: zet `gFuBattleBgForce` in het geheugen op het nummer van de scene, vóór het gevecht begint.
+
+## Waterval in de jungle, ronde 2 (28 dec)
+Jordi: "de waterval kan beter, vooral hoe het water in de poel valt is niet realistisch". Nu: strengen die naar beneden toe versnellen, een kolkende schuimrand waar het water inslaat, kringen die vanaf die plek over rustig, donkerder water naar buiten lopen, en losse vlokken schuim. De evolutie gebruikt dezelfde achtergronden en houdt ze in beweging (`FuBattleBg_UpdateSceneOnly`).

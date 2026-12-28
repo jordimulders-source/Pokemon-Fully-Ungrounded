@@ -1,10 +1,13 @@
 #include "global.h"
 #include "battle_anim.h"
+#include "dma3.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_weather.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "random.h"
+#include "rtc.h"
 #include "script.h"
 #include "constants/region_map_sections.h"
 #include "constants/weather.h"
@@ -35,41 +38,34 @@ const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", 
 // WEATHER_SUNNY_CLOUDS
 //------------------------------------------------------------------------------
 
-// Fully Ungrounded: schaduw van wolken die over het landschap drijft (tekening: tools/grounded/wolkenschaduw.py).
+// Fully Ungrounded: schaduw van wolken die over het landschap drijft.
 // Hij gebruikt hetzelfde palet en dezelfde doorzichtigheid als de schaduw onder personages, dus er is geen eigen blend nodig.
-// Een wolk bestaat uit losse stukken van 64x64; overlap valt niet op, want sprites mengen alleen met de achtergrond.
-// Na elke wolk volgt een pauze en 's nachts blijft hij weg (Jordi: effecten mogen niet gaan vervelen).
-#define CLOUD_COUNT      2
-#define CLOUD_WIDTH      170
-#define CLOUD_HEIGHT     90
-#define CLOUD_PAUSE_MIN  (8 * 60)
-#define CLOUD_PAUSE_RAND (10 * 60)
-
-struct CloudPiece
-{
-    u8 cloud;
-    s16 x, y;
-    u8 anim; // 0 en 1: linker- en rechterhelft, 2 en 3: dezelfde, half omgedraaid
-};
-
-static const struct CloudPiece sCloudPieces[NUM_CLOUD_SPRITES] =
-{
-    {0,   0,  0, 0},
-    {0,  64,  0, 1},
-    {0,  42, 26, 3},
-    {0, 106, 26, 2},
-    {1,   0,  0, 3},
-    {1,  64,  0, 2},
-};
+// Elke wolk wordt bij het verschijnen opnieuw samengesteld uit losse delen van 64x64 (tekening: tools/grounded/wolkenschaduw.py):
+// welke, hoeveel, hoe gedraaid en hoe gelegd is toeval. Overlap valt niet op, want sprites mengen alleen met de achtergrond.
+// De wind hoort bij de dag (GetWind). Na elke wolk volgt een pauze en 's nachts blijft hij weg (Jordi: effecten mogen niet gaan vervelen).
+#define CLOUD_COUNT       2
+#define CLOUD_SLOTS       2  // verschillende delen per wolk; elk deel mag er twee keer in, anders gedraaid
+#define CLOUD_PIECES      (NUM_CLOUD_SPRITES / CLOUD_COUNT)
+#define CLOUD_PARTS       16 // delen in de tekening
+#define CLOUD_PARTS_SMALL 5  // de eerste zijn de kleine
+#define CLOUD_PART_TILES  64
+#define CLOUD_PAUSE_MIN   (7 * 60)
+#define CLOUD_PAUSE_RAND  (12 * 60)
 
 struct CloudState
 {
-    s16 x, y; // zelfde ruimte als sprite->x met coordOffsetEnabled
+    s32 x, y;                 // midden, in 1/256 pixel, zelfde ruimte als sprite->x met coordOffsetEnabled
+    s16 pieceX[CLOUD_PIECES], pieceY[CLOUD_PIECES];
+    s16 radiusX, radiusY;
     u16 pause;
+    u8 pieces;
+    u8 speed;                 // procent van de windsnelheid
     bool8 active;
 };
 
 static EWRAM_DATA struct CloudState sClouds[CLOUD_COUNT] = {0};
+static EWRAM_DATA u8 sWindAngle = 0; // 0 = naar rechts, 64 = naar beneden
+static EWRAM_DATA u8 sWindSpeed = 0; // 1/256 pixel per beeldje
 
 static void CreateCloudSprites(void);
 static void DestroyCloudSprites(void);
@@ -77,7 +73,7 @@ static void DestroyCloudSprites(void);
 static const struct SpriteSheet sCloudSpriteSheet =
 {
     .data = gWeatherCloudTiles,
-    .size = sizeof(gWeatherCloudTiles),
+    .size = CLOUD_COUNT * CLOUD_SLOTS * CLOUD_PART_TILES * TILE_SIZE_4BPP, // plekken; elke wolk vult de zijne met andere delen
     .tag = GFXTAG_CLOUD
 };
 
@@ -91,25 +87,11 @@ static const struct OamData sCloudSpriteOamData =
     .priority = 2, // onder de personages (subpriority), boven de twee onderste lagen van de kaart
 };
 
-static const union AnimCmd sCloudAnim_Left[] = { ANIMCMD_FRAME(0, 16), ANIMCMD_END };
-static const union AnimCmd sCloudAnim_Right[] = { ANIMCMD_FRAME(64, 16), ANIMCMD_END };
-static const union AnimCmd sCloudAnim_LeftTurned[] = { ANIMCMD_FRAME(0, 16, .hFlip = TRUE, .vFlip = TRUE), ANIMCMD_END };
-static const union AnimCmd sCloudAnim_RightTurned[] = { ANIMCMD_FRAME(64, 16, .hFlip = TRUE, .vFlip = TRUE), ANIMCMD_END };
-
-static const union AnimCmd *const sCloudSpriteAnimCmds[] =
-{
-    sCloudAnim_Left,
-    sCloudAnim_Right,
-    sCloudAnim_LeftTurned,
-    sCloudAnim_RightTurned,
-};
-
 static const struct SpriteTemplate sCloudSpriteTemplate =
 {
     .tileTag = GFXTAG_CLOUD,
     .paletteTag = PALTAG_WEATHER,
     .oam = &sCloudSpriteOamData,
-    .anims = sCloudSpriteAnimCmds,
     .callback = SpriteCallbackDummy,
 };
 
@@ -130,66 +112,161 @@ void Clouds_InitAll(void)
         Clouds_Main();
 }
 
+static u32 WindHash(s32 day, u32 salt)
+{
+    u32 hash = (day + salt * 7919) * 2654435761u + GetTrainerId(gSaveBlock2Ptr->playerTrainerId);
+
+    hash = (hash ^ (hash >> 15)) * 2246822519u;
+    return hash ^ (hash >> 13);
+}
+
+// De wind van vandaag. Hij ligt vast per dag (en per save) en houdt een paar dagen aan met kleine verschillen, tot er een
+// weersomslag komt. Meestal draait hij 's nachts; ongeveer eens per maand midden op de dag.
+static void GetWind(u8 *angle, u8 *speed)
+{
+    enum { PREVAILING = 120, DAYS_PER_CHANGE = 4, MAX_DAYS = 24 };
+    s32 day = gLocalTime.days, change = day, turn;
+    u32 i, kind;
+
+    for (i = 0; i < MAX_DAYS && WindHash(change, 0) % DAYS_PER_CHANGE != 0; i++)
+        change--;
+    if (change == day && WindHash(day, 1) % 7 == 0 && gLocalTime.hours < 11 + WindHash(day, 2) % 5) // omslag pas later vandaag
+    {
+        for (i = 0, change--; i < MAX_DAYS && WindHash(change, 0) % DAYS_PER_CHANGE != 0; i++)
+            change--;
+    }
+    kind = WindHash(change, 3) % 10;
+    turn = WindHash(change, 4) % 256;
+    if (kind < 6)                          // de gewone wind van Sielo, uit het oosten
+        turn = turn * 44 / 256 - 22;
+    else if (kind < 9)                     // duidelijk gedraaid
+        turn = (turn & 1) ? 24 + turn / 6 : -24 - turn / 6;
+    else                                   // uit een heel andere hoek
+        turn = 90 + turn * 76 / 256;
+    *angle = PREVAILING + turn + (s32)(WindHash(day, 5) % 11) - 5;
+    *speed = 80 + WindHash(day, 6) % 120;  // van bijna windstil tot stevig
+}
+
 static bool32 IsCloudOnScreen(const struct CloudState *cloud)
 {
-    s32 x = cloud->x + gSpriteCoordOffsetX;
-    s32 y = cloud->y + gSpriteCoordOffsetY;
-    return cloud->active && x > -CLOUD_WIDTH && x < DISPLAY_WIDTH && y > -CLOUD_HEIGHT && y < DISPLAY_HEIGHT;
+    s32 x = (cloud->x >> 8) + gSpriteCoordOffsetX;
+    s32 y = (cloud->y >> 8) + gSpriteCoordOffsetY;
+    return cloud->active && x > -cloud->radiusX && x < DISPLAY_WIDTH + cloud->radiusX && y > -cloud->radiusY && y < DISPLAY_HEIGHT + cloud->radiusY;
+}
+
+static void MoveCloud(struct CloudState *cloud, s32 steps)
+{
+    s32 speed = sWindSpeed * cloud->speed / 100;
+
+    cloud->x += ((gSineTable[(u8)(sWindAngle + 64)] * speed) >> 8) * steps;
+    cloud->y += ((gSineTable[sWindAngle] * speed) >> 8) * steps;
+}
+
+// Stelt een nieuwe wolk samen en zet hem net buiten beeld, aan de kant waar de wind vandaan komt
+static void CreateCloud(u32 id)
+{
+    static const u8 sPieceCounts[] = { 1, 1, 1, 2, 2, 3, 3, 4 };
+    struct CloudState *cloud = &sClouds[id];
+    u32 i, tileStart = GetSpriteTileStartByTag(GFXTAG_CLOUD), slotFlips[CLOUD_SLOTS];
+    u32 axis = Random() % 128, gap = 26 + Random() % 16;
+    s32 x, y, side;
+
+    cloud->pieces = sPieceCounts[Random() % ARRAY_COUNT(sPieceCounts)];
+    cloud->speed = 88 + Random() % 25;
+    cloud->radiusX = cloud->radiusY = 32;
+    for (i = 0; i < CLOUD_SLOTS; i++)
+    {
+        // een los deel is vaak klein; in een grotere wolk is het eerste deel altijd groot
+        bool32 small = (cloud->pieces == 1) ? Random() % 3 != 0 : (i != 0 && Random() % 3 == 0);
+        u32 part = small ? Random() % CLOUD_PARTS_SMALL : CLOUD_PARTS_SMALL + Random() % (CLOUD_PARTS - CLOUD_PARTS_SMALL);
+
+        RequestDma3Copy(&gWeatherCloudTiles[part * CLOUD_PART_TILES * TILE_SIZE_4BPP],
+                        (void *)(OBJ_VRAM0 + (tileStart + (id * CLOUD_SLOTS + i) * CLOUD_PART_TILES) * TILE_SIZE_4BPP),
+                        CLOUD_PART_TILES * TILE_SIZE_4BPP, 1); // 32 bits
+        slotFlips[i] = Random() % 4;
+    }
+    for (i = 0; i < cloud->pieces; i++)
+    {
+        struct Sprite *sprite = gWeatherPtr->sprites.s1.cloudSprites[id * CLOUD_PIECES + i];
+        s32 along = (2 * (s32)i - (cloud->pieces - 1)) * (s32)gap / 2, across = (s32)(Random() % 37) - 18;
+        u32 slot = i % CLOUD_SLOTS, flips = slotFlips[slot] ^ (i >= CLOUD_SLOTS ? 1 + Random() % 3 : 0);
+
+        // langs een willekeurige as; in de hoogte platter, want we kijken schuin op de grond
+        cloud->pieceX[i] = (along * gSineTable[axis + 64] - across * gSineTable[axis]) >> 8;
+        cloud->pieceY[i] = ((along * gSineTable[axis] + across * gSineTable[axis + 64]) >> 8) * 2 / 3;
+        cloud->radiusX = max(cloud->radiusX, abs(cloud->pieceX[i]) + 32);
+        cloud->radiusY = max(cloud->radiusY, abs(cloud->pieceY[i]) + 32);
+        if (sprite != NULL)
+        {
+            sprite->oam.tileNum = tileStart + (id * CLOUD_SLOTS + slot) * CLOUD_PART_TILES;
+            sprite->oam.matrixNum = ((flips & 1) ? ST_OAM_HFLIP : 0) | ((flips & 2) ? ST_OAM_VFLIP : 0);
+        }
+    }
+
+    // door een willekeurig punt van het scherm, en dan tegen de wind in terug tot hij uit beeld is
+    side = (s32)(Random() % 180) - 90;
+    x = DISPLAY_WIDTH / 2 - ((side * gSineTable[sWindAngle]) >> 8);
+    y = DISPLAY_HEIGHT / 2 + ((side * gSineTable[(u8)(sWindAngle + 64)]) >> 8);
+    cloud->x = (x - gSpriteCoordOffsetX) * 256;
+    cloud->y = (y - gSpriteCoordOffsetY) * 256;
+    cloud->active = TRUE;
+    for (i = 0; i < 200 && IsCloudOnScreen(cloud); i++)
+        MoveCloud(cloud, -8);
 }
 
 static void UpdateClouds(void)
 {
-    u32 i;
+    u32 i, j;
+
+    // Draait de wind terwijl je buiten loopt, dan gaat dat langzaam en voor alle wolken tegelijk
+    if (gMain.vblankCounter1 % 32 == 0)
+    {
+        u8 angle, speed;
+
+        GetWind(&angle, &speed);
+        sWindAngle += (angle == sWindAngle) ? 0 : ((s8)(angle - sWindAngle) > 0) ? 1 : -1;
+        sWindSpeed += (speed == sWindSpeed) ? 0 : (speed > sWindSpeed) ? 1 : -1;
+    }
 
     for (i = 0; i < CLOUD_COUNT; i++)
     {
         struct CloudState *cloud = &sClouds[i];
-        s32 x, y;
 
-        if (!cloud->active)
+        if (cloud->active)
         {
-            if (cloud->pause != 0)
+            s32 x = (cloud->x >> 8) + gSpriteCoordOffsetX - DISPLAY_WIDTH / 2;
+            s32 y = (cloud->y >> 8) + gSpriteCoordOffsetY - DISPLAY_HEIGHT / 2;
+
+            MoveCloud(cloud, 1);
+            // Uit beeld en al voorbij, of de speler is ver weggelopen: dan eerst weer even niets
+            if (!IsCloudOnScreen(cloud)
+             && (x * gSineTable[(u8)(sWindAngle + 64)] + y * gSineTable[sWindAngle] > 0 || abs(x) > 420 || abs(y) > 360))
             {
-                cloud->pause--;
+                cloud->active = FALSE;
+                cloud->pause = CLOUD_PAUSE_MIN + Random() % CLOUD_PAUSE_RAND;
             }
-            else if (gTimeOfDay != TIME_NIGHT)
-            {
-                cloud->active = TRUE;
-                cloud->x = DISPLAY_WIDTH - gSpriteCoordOffsetX;
-                cloud->y = (Random() % 100) - 40 - gSpriteCoordOffsetY;
-            }
-            continue;
+        }
+        else if (cloud->pause != 0)
+        {
+            cloud->pause--;
+        }
+        else if (gTimeOfDay != TIME_NIGHT)
+        {
+            CreateCloud(i);
         }
 
-        if (gMain.vblankCounter1 & 1)
-            cloud->x--;
-        if ((gMain.vblankCounter1 & 7) == 0)
-            cloud->y++;
-
-        // Van het scherm af (gedreven of doordat de speler wegloopt): dan eerst weer even niets
-        x = cloud->x + gSpriteCoordOffsetX;
-        y = cloud->y + gSpriteCoordOffsetY;
-        if (x < -CLOUD_WIDTH || x > DISPLAY_WIDTH + 96 || y < -CLOUD_HEIGHT - 64 || y > DISPLAY_HEIGHT + 64)
+        for (j = 0; j < CLOUD_PIECES; j++)
         {
-            cloud->active = FALSE;
-            cloud->pause = CLOUD_PAUSE_MIN + Random() % CLOUD_PAUSE_RAND;
+            struct Sprite *sprite = gWeatherPtr->sprites.s1.cloudSprites[i * CLOUD_PIECES + j];
+
+            if (sprite == NULL)
+                continue;
+            // Buiten beeld echt uitzetten, want de y van een sprite loopt bij 256 rond
+            sprite->x = (cloud->x >> 8) + cloud->pieceX[j] + gSpriteCoordOffsetX;
+            sprite->y = (cloud->y >> 8) + cloud->pieceY[j] + gSpriteCoordOffsetY;
+            sprite->invisible = !cloud->active || j >= cloud->pieces || sprite->x <= -32 || sprite->x >= DISPLAY_WIDTH + 32
+                             || sprite->y <= -32 || sprite->y >= DISPLAY_HEIGHT + 32;
         }
-    }
-
-    for (i = 0; i < NUM_CLOUD_SPRITES; i++)
-    {
-        struct Sprite *sprite = gWeatherPtr->sprites.s1.cloudSprites[i];
-        const struct CloudState *cloud = &sClouds[sCloudPieces[i].cloud];
-        s32 x, y;
-
-        if (sprite == NULL)
-            continue;
-        // Linkerbovenhoek op het scherm; buiten beeld echt uitzetten, want de y van een sprite loopt bij 256 rond
-        x = cloud->x + sCloudPieces[i].x + gSpriteCoordOffsetX;
-        y = cloud->y + sCloudPieces[i].y + gSpriteCoordOffsetY;
-        sprite->x = x + 32;
-        sprite->y = y + 32;
-        sprite->invisible = !cloud->active || x <= -64 || x >= DISPLAY_WIDTH || y <= -64 || y >= DISPLAY_HEIGHT;
     }
 }
 
@@ -275,7 +352,6 @@ static void CreateCloudSprites(void)
         gWeatherPtr->sprites.s1.cloudSprites[i] = NULL;
         if (spriteId != MAX_SPRITES)
         {
-            StartSpriteAnim(&gSprites[spriteId], sCloudPieces[i].anim);
             gSprites[spriteId].invisible = TRUE;
             gWeatherPtr->sprites.s1.cloudSprites[i] = &gSprites[spriteId];
         }
@@ -284,8 +360,9 @@ static void CreateCloudSprites(void)
     for (i = 0; i < CLOUD_COUNT; i++)
     {
         sClouds[i].active = FALSE;
-        sClouds[i].pause = 90 + i * CLOUD_PAUSE_MIN;
+        sClouds[i].pause = 60 + i * CLOUD_PAUSE_MIN + Random() % 180;
     }
+    GetWind(&sWindAngle, &sWindSpeed);
     gWeatherPtr->cloudSpritesCreated = TRUE;
 }
 

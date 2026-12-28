@@ -192,9 +192,12 @@ def jungle():
              [(52, 104, 96), (34, 78, 82), (22, 56, 68), (14, 40, 56), (10, 26, 42)])
     st = s.k([(158, 120, 84), (110, 80, 66), (70, 50, 54)], [(180, 110, 76), (116, 70, 62), (68, 44, 52)], [(54, 60, 80), (36, 40, 60), (20, 24, 42)])
     ro = s.k([(184, 176, 156), (134, 126, 120), (90, 84, 92)], [(214, 160, 126), (150, 106, 98), (96, 70, 80)], [(86, 100, 132), (56, 66, 96), (34, 42, 68)])
-    val = s.k(*[[a, b, c, d, c, b] for a, b, c, d in ([(255, 255, 255), (222, 242, 252), (180, 220, 244), (140, 194, 232)],
+    val = s.k(*[[a, b, c, d, c] for a, b, c, d in ([(255, 255, 255), (222, 242, 252), (180, 220, 244), (140, 194, 232)],
                                                       [(255, 246, 224), (252, 214, 180), (232, 176, 158), (196, 138, 148)], [(178, 212, 250), (128, 168, 224), (88, 126, 192), (62, 94, 160)])])
-    s.kring(val, 6, 5)
+    s.kring(val, 5, 5)
+    rim = s.k([(196, 232, 244), (118, 188, 214), (92, 168, 200), (84, 160, 192)], [(248, 208, 176), (196, 142, 144), (172, 120, 132), (162, 112, 128)], [(140, 176, 226), (66, 100, 160), (48, 78, 138), (42, 70, 128)])
+    s.kring(rim, 4, 9)
+    sc = s.k([(255, 255, 255), (196, 226, 242)], [(255, 246, 224), (240, 194, 170)], [(196, 222, 252), (114, 152, 212)])
     gr = s.k([(190, 230, 112), (90, 156, 74), (62, 126, 66), (164, 214, 98)], [(244, 202, 108), (142, 110, 68), (108, 86, 62), (216, 174, 92)], [(76, 134, 108), (30, 68, 74), (20, 50, 62), (60, 114, 98)])
     s.img[:] = L
     r = np.random.default_rng(5)
@@ -223,18 +226,35 @@ def jungle():
             f = n2[y, x] * .6 + n[y, x] * .55 + (.15 if (y + int(7 * n[y, x])) % 9 < 3 else 0) + (.14 if x < mid else -.05) - (.16 if (y + int(7 * n[y, x])) % 9 > 6 else 0)
             s.img[y, x] = ro if f > .72 else ro + 1 if f > .50 else ro + 2
     straal = np.repeat(r.random(256), r.integers(1, 4, 256))[:256]; rafel = r.random(256)
-    for y in range(lip, 62):
-        for x in range(int(l[y]), int(q[y]) + 1): s.img[y, x] = val + int(60 - y * .12 + straal[x] * 6 + rafel[x] * .9) % 6
-    for y in range(59, 80):                             # poel
-        hw = 14 + 13 * np.sin((y - 55) / 25 * np.pi)
-        for x in range(int(mid - 4 - hw - 5 * n[y, 30]), int(mid - 2 + hw * .70 + 4 * n[y, 90])):
-            s.img[y, x] = val + int(60 - y * .8 + n[y, x] * 7 - abs(x - mid) * .10) % 6
-    is_v = (s.img >= val) & (s.img < val + 6)
-    for _ in range(34):                                 # schuim aan de voet
-        a, b, q_ = r.uniform(l[60], q[60]), 60 + r.normal(0, 1.5), r.uniform(1.6, 3.2)
-        w_ = (np.hypot(xx - a, (yy - b) * 1.2) < q_) & is_v
-        s.img[w_] = (val + (wn(160, W, 2.4, 41)[:H] * 12).astype(int) % 6)[w_]
-    s.img[np.roll(is_v, 1, 0) & ~is_v & (yy > 62)] = ro + 2
+    for _ in range(34): r.uniform(), r.normal(), r.uniform()   # houdt de rest van het beeld (bomen, bladeren) gelijk
+    # poel: rustig water, met kringen die vanaf de inslag naar buiten lopen en steeds verder uit elkaar liggen
+    ix, iy = mid - 2, 64                                # waar het water inslaat
+    oever = np.sqrt(((xx - ix) / 25.) ** 2 + ((yy - 69) / 10.5) ** 2) + (n - .5) * .22
+    poel = (oever < 1) & (yy >= 59)
+    ver_ = np.sqrt((xx - ix) ** 2 + ((yy - iy) * 2.3) ** 2)  # afstand tot de inslag, plat gezien
+    s.img[poel] = (rim + np.floor(400 - np.sqrt(ver_ + 1) * 2.7 + (n2 - .5) * .5).astype(int) % 4)[poel]
+    s.img[np.roll(poel, 1, 0) & ~poel & (yy > 62)] = ro + 2
+    # het vallende water: strengen die naar beneden toe versnellen (steeds langere strepen)
+    voet_ = iy + 1 - 3 * np.abs((np.arange(W) - ix) / 11.) ** 2
+    for y in range(lip, 67):
+        for x in range(int(l[min(y, 59)]) + 3, int(q[min(y, 59)]) - 2):
+            if y < voet_[x] + 1: s.img[y, x] = val + int(60 - np.sqrt(y - lip + 3) * 2.1 + straal[x] * 5 + rafel[x] * .9) % 5
+    # schuim: een kolkende rand waar het water de poel raakt, daaromheen losse vlokken op het water
+    r2 = np.random.default_rng(12)
+    bol = [(ix + u * 11, voet_[int(ix + u * 11)] + r2.uniform(-1.4, 1.6), r2.uniform(2.0, 3.6) * (1.15 - .3 * abs(u))) for u in np.linspace(-1, 1, 15)]
+    bol.sort(key=lambda b_: b_[1])
+    for a, b, q_ in bol:
+        w_ = np.hypot(xx - a, (yy - b) * 1.25)
+        s.img[(w_ < q_) & (yy > 56)] = sc + 1
+        s.img[(np.hypot(xx - a + .5, (yy - b + .8) * 1.25) < q_ * .78)] = sc
+    kolk = np.isin(s.img, (sc, sc + 1)) & (wn(160, W, 2.2, 44)[:H] > .66)
+    s.img[kolk] = (val + (wn(160, W, 2.4, 41)[:H] * 17).astype(int) % 5)[kolk]
+    vlok = np.zeros((H, W), bool)                        # platte vlokken: een beeldlijn hoog, twee of drie breed
+    for _ in range(26):
+        x, y, b = int(r2.integers(ix - 22, ix + 21)), int(r2.integers(65, 74)), int(r2.integers(1, 4))
+        if 13 < ver_[y, x] < 23 and not vlok[y - 1:y + 2, x - 1:x + b + 1].any(): vlok[y, x:x + b] = True
+    vlok &= poel & ~np.isin(s.img, (sc, sc + 1))
+    s.img[vlok] = sc
     for x, y, q_ in ((66, 63, 5), (61, 70, 4), (70, 78, 6), (84, 81, 4), (98, 77, 5), (106, 67, 3)):
         m = puffs(160, [(x, y, q_)], 3, 1, 40 + x, rough=.3)[:H]; m[int(y + q_ * .6):] = 0
         s.img[m > 0] = ro + m[m > 0] - 1
@@ -279,6 +299,7 @@ def jungle():
         if not np.isin(s.img[y // 8 * 8:y // 8 * 8 + 8, x // 8 * 8:x // 8 * 8 + 8], vrij).all(): continue
         s.img[y, x] = vv + k % 4
         if k % 3 == 0: s.img[y, x + 1] = s.img[y + 1, x] = s.img[y + 1, x + 1] = vv + k % 4
+    s.img[16:48, 104:112][np.isin(s.img[16:48, 104:112], (ver + 1, ver + 2))] = ver    # struik naast de rots: anders past het palet niet
     s.banden = [(0, 0, 0)]
     s.vlag = 2
     s.bundel = [(255, 248, 184), (255, 206, 120), (120, 160, 224)]

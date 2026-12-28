@@ -541,7 +541,7 @@ static void CB2_EvolutionSceneUpdate(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
-    FuBattleBg_UpdateSceneOnly();
+    FuEvoLight_UpdateLandscape();
 }
 
 static void CB2_TradeEvolutionSceneUpdate(void)
@@ -712,7 +712,7 @@ static void Task_EvolutionScene(u8 taskId)
             // Start music, darken the landscape
             PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(EVO_BG_PALS, 4, 0, EVO_DIM, EVO_DIM_COLOR);
+            FuEvoLight_DimLandscape();
         }
         break;
     case EVOSTATE_START_BG_AND_SPARKLE_SPIRAL:
@@ -856,6 +856,7 @@ static void Task_EvolutionScene(u8 taskId)
         if (!gTasks[sEvoGraphicsTaskId].isActive)
         {
             m4aMPlayAllStop();
+            FuEvoLight_RestorePalette();
             BeginNormalPaletteFade(0x60000 | EVO_BG_PALS, 0, 0x10, 0, RGB_WHITE);
             gTasks[taskId].tState++;
         }

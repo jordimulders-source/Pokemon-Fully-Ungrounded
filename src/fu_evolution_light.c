@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "decompress.h"
+#include "fu_battle_bg.h"
 #include "fu_evolution_light.h"
 #include "fu_ui.h"
 #include "gpu_regs.h"
@@ -28,10 +29,25 @@ static const u8 sBgPals[] = { 2, 3, 4, 7, 15 };
 static EWRAM_DATA u16 sSavedPalette[ARRAY_COUNT(sBgPals)][16] = {0};
 static EWRAM_DATA u8 sColor[3] = {0};
 static EWRAM_DATA bool8 sFlash = FALSE;
+static EWRAM_DATA bool8 sDim = FALSE;   // het landschap is donker, of onderweg daarheen
+static EWRAM_DATA bool8 sBaked = FALSE; // zie FuBattleBg_UpdateSceneOnly
+
+void FuEvoLight_DimLandscape(void)
+{
+    sDim = TRUE;
+    BeginNormalPaletteFade(EVO_BG_PALS, 4, 0, EVO_DIM, EVO_DIM_COLOR);
+}
+
+void FuEvoLight_UpdateLandscape(void)
+{
+    FuBattleBg_UpdateSceneOnly(sDim ? EVO_DIM : 0, EVO_DIM_COLOR, sBaked);
+}
 
 void FuEvoLight_SavePalette(void)
 {
     u32 i;
+
+    sDim = sBaked = FALSE;
 
     for (i = 0; i < ARRAY_COUNT(sBgPals); i++)
         CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(sBgPals[i])], sSavedPalette[i], PLTT_SIZE_4BPP);
@@ -40,6 +56,8 @@ void FuEvoLight_SavePalette(void)
 void FuEvoLight_RestorePalette(void)
 {
     u32 i;
+
+    sDim = sBaked = FALSE;
 
     for (i = 0; i < ARRAY_COUNT(sBgPals); i++)
         CpuCopy16(sSavedPalette[i], &gPlttBufferUnfaded[BG_PLTT_ID(sBgPals[i])], PLTT_SIZE_4BPP);
@@ -50,7 +68,7 @@ void FuEvoLight_KeepDimmed(void)
 {
     u32 i;
 
-    sFlash = TRUE;
+    sFlash = sBaked = TRUE;
     for (i = 0; i < ARRAY_COUNT(sBgPals); i++)
         CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(sBgPals[i])], &gPlttBufferUnfaded[BG_PLTT_ID(sBgPals[i])], PLTT_SIZE_4BPP);
 }

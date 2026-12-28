@@ -8,6 +8,8 @@
 #define EVO_DIM_COLOR  RGB(3, 2, 7)
 
 void FuEvoLight_SavePalette(void);
+void FuEvoLight_DimLandscape(void);
+void FuEvoLight_UpdateLandscape(void);
 void FuEvoLight_RestorePalette(void);
 void FuEvoLight_KeepDimmed(void);
 void FuEvoLight_Start(enum Species species);

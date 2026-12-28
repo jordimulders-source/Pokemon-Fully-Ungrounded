@@ -13,6 +13,8 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - **Vervangen = andere regio's weg (Jordi, 23 dec):** "Zodra we een class vervangen hebben mogen de sprites uit de andere regio's weg, dus bij de hiker bijv." Zodra de Sielo-versie in de ROM zit: `python3 klasse_eruit.py <KLASSE>_FRLG <KLASSE>` en ERUIT in `maak_vel.py`. Hiker en Fisherman gedaan.
 - **Alle evil teams eruit (Jordi, 23 dec):** 102–124. Foto's en overworlds zitten niet meer in de game; hun 15 Ungrounded-teams zijn ook uit de battle sim (Jordi: "die mogen ook uit de battle sim"). Daarna ook Cyrus, Mars, Jupiter, Saturn en N (Jordi: "Galactic teams en N mogen ook weg"). PNG's blijven in de repo. Kleine resten: klassenamen, muziek en de transities van Aqua/Magma.
 
+**Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
+
 ## Recept (bewezen op de Hiker, 22 dec)
 1. Bijlagen: de oude front op 12x, zowel de Hoenn- als de Kanto-versie van de klasse, en de drie stilstaande overworldframes op 16x, wit erachter. Prompt met KEEP / CHANGE / GRAPHICS / AVOID (`hiker/PROMPTS.md`). Gemini leverde meteen een zuiver raster: front precies 64×64, overworld 14×21 per aanzicht.
 2. `python3 omzet.py <naam>` (repo-root): neemt elke modelpixel over, voegt kleuren samen tot 15, maakt de zes loopframes (bovenlijf 1 px lager, een voet omhoog) en een overworldversie in de kleuren van de front. Per trainer invullen: `REPARATIE`, `OP`, `FRONTKLEUR`, en de plek van de vakken in de overworldplaat.

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini-balie</title>
+<meta name="claude:search" content="Telefoonwerkbank voor sprites via Gemini: per taak de bijlage en de prompt kopiëren, Gemini openen en het resultaat terugplakken. Lijst met frame 2's van Pokémon en trainersprites, plus zelf nieuwe taken toevoegen met een sjabloon en bijlagen uit de game. Felgeel met donkere knoppen, pixelletters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17151f);--ink:light-dark(#1d1a2b,#f3f0ff);--mut:light-dark(#625d75,#aaa4c2);--line:light-dark(#dcd8e6,#3a3550);--vak:light-dark(#f4f2f8,#221f2e);--geel:#ffc629;--op:#1d1a2b;--rood:light-dark(#c9202b,#ff7a7a);--knop:light-dark(#1d1a2b,#ffc629);--knopink:light-dark(#fff,#1d1a2b);--ok:light-dark(#1c7a45,#6fd79b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h3{font-size:16px;margin:0}p{margin:0}
+button,select,input,textarea,.knop{font:inherit;color:inherit}
+button,select,.knop{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:600}
+button.vol,.knop.vol{background:var(--knop);color:var(--knopink);border-color:var(--knop)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+input,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px}
+textarea{resize:vertical;line-height:1.45;display:block}
+header{background:var(--geel);color:var(--op);padding:14px 16px}
+header h1{font-size:32px}
+.kop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.kop button{background:var(--op);color:#fff;border-color:var(--op)}
+.tel{font-size:15px;margin-top:4px}
+.balk{height:8px;border-radius:4px;background:#0002;margin-top:8px;overflow:hidden}.balk i{display:block;height:100%;background:var(--op);width:0}
+.filt{padding:12px 16px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px}.chips button{flex:none;padding:0 12px}
+[aria-pressed=true]{background:var(--geel);color:var(--op);border-color:var(--geel)}
+#rijen button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 16px;justify-content:stretch;font-weight:600}
+#rijen button[aria-current=true]{background:var(--vak)}
+#rijen img,#rijen .leeg{width:52px;height:52px;background:#fff;border-radius:8px;object-fit:contain;image-rendering:pixelated;border:1px solid var(--line)}
+#rijen small{font-weight:400;color:var(--mut);display:block;font-size:14px}
+.st{font-size:13px;font-weight:600}.st-af{color:var(--ok)}.st-lastig{color:var(--rood)}.st-open{color:var(--mut)}
+#niets{padding:28px 16px;color:var(--mut)}
+#taak{padding:0 16px 120px}
+.boven{display:flex;gap:8px;align-items:center;padding:10px 0;justify-content:space-between}
+.boven span{display:flex;gap:8px}
+#naam{font:600 32px/1.1 "Pixelify Sans",system-ui,sans-serif;border:0;padding:0;border-radius:4px;background:none;overflow-wrap:anywhere}
+.stuk{display:grid;gap:10px;margin-top:20px}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#bij,#res,#cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#bij.een{grid-template-columns:minmax(0,340px)}
+figure{margin:0;display:grid;gap:6px;align-content:start}
+figure img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;image-rendering:pixelated}
+figcaption{font-size:14px;color:var(--mut)}
+.kn{display:flex;gap:6px;flex-wrap:wrap}.kn button{flex:1 1 auto;padding:0 10px}
+#plak{border:2px dashed var(--mut);border-radius:12px;min-height:84px;padding:14px;display:grid;place-items:center;text-align:center;color:var(--mut);background:var(--vak);-webkit-user-select:text;user-select:text;caret-color:transparent;overflow:hidden}
+#plak.hot{border-color:#2f7bff}
+.hulp{font-size:14px;color:var(--mut)}
+#prompt{font-size:16px;min-height:190px}
+#actie{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;z-index:4}
+#actie>*{padding:0 6px;min-height:52px}
+.klaar::after{content:"✓"}
+#meld{position:fixed;left:12px;right:12px;bottom:84px;margin:auto;max-width:460px;background:var(--op);color:#fff;border:1px solid #fff4;border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:30;min-height:52px}
+#meld button{background:var(--geel);color:var(--op);border:0;flex:none}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:18px;width:min(560px,calc(100vw - 24px));max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog .stuk:first-of-type{margin-top:12px}
+.keus{display:grid;gap:8px}.keus button{justify-content:start;text-align:start;padding:8px 14px;display:block}.keus small{display:block;font-weight:400;font-size:14px}
+#raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+#raster button{display:grid;padding:6px;font-size:13px;font-weight:400;line-height:1.2;justify-items:center;align-content:start;overflow-wrap:anywhere}
+#raster i{width:64px;height:64px;background-color:#fff;image-rendering:pixelated;border-radius:6px;background-repeat:no-repeat}
+#leegtaak{display:none}
+@media(max-width:859px){body.t #lijst{display:none}body:not(.t) #taak,body:not(.t) #actie{display:none}}
+@media(min-width:860px){main{display:grid;grid-template-columns:360px minmax(0,1fr);height:100dvh}#lijst{overflow:auto;border-right:1px solid var(--line)}#taak{overflow:auto;padding:0 32px 120px}#taak>*{max-width:820px}#actie{left:360px}#terug{visibility:hidden}body:not(.t) #actie,body:not(.t) #taak>:not(#leegtaak){display:none}body:not(.t) #leegtaak{display:block;padding-top:40px;color:var(--mut)}#meld{left:372px}}
+</style></head><body>
+<main>
+<section id="lijst" aria-label="Taken">
+<header><div class="kop"><h1>Gemini-balie</h1><button id="nieuw">Nieuwe taak</button></div><p class="tel" id="tel">Laden…</p><div class="balk"><i id="balk"></i></div></header>
+<div class="filt"><div class="chips" id="groepen"></div><div class="chips" id="standen"></div><input id="zoek" type="search" placeholder="Zoek op naam" aria-label="Zoek op naam" autocomplete="off"></div>
+<div id="rijen"></div><p id="niets" hidden>Niets in deze lijst.</p>
+</section>
+<section id="taak" aria-label="Taak">
+<p id="leegtaak">Kies links een taak, of maak een nieuwe.</p>
+<div class="boven"><button id="terug">‹ Lijst</button><span><button id="vorige">Vorige</button><button id="volgende">Volgende</button></span></div>
+<input id="naam" aria-label="Naam van de taak" autocomplete="off">
+<div class="stuk"><div class="sr"><h3>Bijlagen voor Gemini</h3><button id="bijerbij">Bijlage erbij</button></div><p class="hulp" id="geenbij">Nog geen bijlage.</p><div id="bij"></div></div>
+<div class="stuk" id="wensvak"><h3><label for="wens" id="wenskop">Wat je wilt zien</label></h3><textarea id="wens" rows="3"></textarea></div>
+<div class="stuk" id="resvak"><h3>Resultaat van Gemini</h3><div id="res"></div>
+<div id="plak" contenteditable="true" inputmode="none" role="textbox" aria-label="Plakvak voor het resultaat"></div>
+<div class="kn"><button id="fotos">Kies uit foto's</button></div><input type="file" id="bestand" accept="image/*" multiple hidden></div>
+<div class="stuk" id="clvak"><h3>Verwerkt door Claude</h3><div id="cl"></div></div>
+<div class="stuk"><div class="sr"><h3><label for="prompt">Prompt</label></h3><button id="auto" hidden>Automatische prompt terug</button></div><textarea id="prompt" rows="8" spellcheck="false"></textarea><p class="hulp" id="prhulp"></p></div>
+<div class="stuk"><h3><label for="note">Notitie voor Claude</label></h3><textarea id="note" rows="2"></textarea></div>
+<div class="stuk"><h3><label for="stand">Stand</label></h3><select id="stand"></select><button id="weg">Verwijder deze taak</button></div>
+</section></main>
+<div id="actie"><button id="a1" class="vol">Beeld</button><button id="a2" class="vol">Prompt</button><a id="a3" class="knop vol" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><button id="a4">Plak</button></div>
+<div id="meld" role="status" hidden><span></span><button hidden></button></div>
+<dialog id="dnieuw" aria-labelledby="dn"><div class="sr"><h2 id="dn">Nieuwe taak</h2><button data-dicht>Sluiten</button></div>
+<div class="stuk"><label for="nnaam"><b>Naam</b></label><input id="nnaam" autocomplete="off" placeholder="Bijvoorbeeld: Sailor"></div>
+<div class="stuk"><b>Wat wordt het?</b><div class="keus" id="soorten"></div></div></dialog>
+<dialog id="dkies" aria-labelledby="dk"><div class="sr"><h2 id="dk">Bijlage kiezen</h2><button data-dicht>Sluiten</button></div>
+<div class="stuk"><div class="chips" id="bronnen"></div><input id="kzoek" type="search" placeholder="Zoek op naam" aria-label="Zoek een sprite" autocomplete="off"></div>
+<div id="raster"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={open:'te doen',bezig:'beeld binnen',lastig:'lukt niet',af:'af'};
+const GRID=`Every pixel stays a clear square of the same size as in the attachment, on the same pixel grid. Use only the flat colors of the attachment. No gradients, no anti-aliasing. Plain white background, no ground, no shadow, no text.`;
+const HEEL=`IMPORTANT:
+- Redraw the figure as one complete, natural drawing in the new position. Nothing is cut off, no part is missing, and there are no white holes inside the body.
+- The difference must be clearly visible when the two frames alternate in the game.
+- Everything the direction does not mention stays the same as in the first frame: the design, the shape and color of the eyes, the markings, the number of limbs and every accessory. Do not add a movement that the direction does not ask for.
+- The same size as in the attachment, and completely inside the square.`;
+const SJ={
+f2:{kort:'Frame 2',uitleg:'Tweede frame van een Pokémon. Bijlage: de frontsprite.',groep:'Frame 2',wens:'Wat je in frame 2 wilt zien',mk:w=>`Edit the attached image. It is the battle sprite of a creature from my Game Boy Advance game, enlarged 8 times. Draw the second animation frame of this sprite: the same creature, the same art style, colors, line work and proportions.
+
+DIRECTION for the second frame, in my own words (in Dutch). Follow it literally:
+"${w}"
+
+${HEEL}
+
+GRAPHICS: ${GRID}`},
+f2b:{kort:'Frame 2 verbeteren',uitleg:'De huidige frame 2 klopt niet. Bijlagen: de front en de huidige frame 2.',groep:'Frame 2',wens:'Wat er anders moet aan frame 2',mk:w=>`Two images are attached. They are the two animation frames of one battle sprite from my Game Boy Advance game, enlarged 8 times. IMAGE 1 is the first frame and is correct. IMAGE 2 is the current second frame and is not good enough.
+
+Draw a new second frame, with the creature, art style, colors, line work and proportions of IMAGE 1.
+
+MY COMMENTS on image 2, in my own words (in Dutch). Follow them literally:
+"${w}"
+
+${HEEL}
+
+GRAPHICS: ${GRID}`},
+front:{kort:'Trainer, front',uitleg:'Gevechtssprite. Bijlage: een echte trainer uit de game als voorbeeld voor de stijl.',groep:'Trainers',wens:'Wie is het? Kleding, houding, gezicht, karakter',mk:w=>`The attached image is an official trainer sprite from a Game Boy Advance Pokémon game, enlarged 12 times. If there are two images, both are official versions of the same trainer class. Draw a NEW trainer. The result must look as if the same Game Freak artist drew it for Pokémon Emerald.
+
+THE NEW TRAINER, in my own words (in Dutch). Follow it literally:
+"${w}"
+
+KEEP from the attachment: the drawing style and the way the body is built, the small head compared to the body, the soft, curved and tapered shapes, the small hands with separate fingers, the shading in curved areas, the thin outline, and a face made of only a few pixels.
+
+SHAPE, the most important rule: no straight lines and no blocks. Every contour is a curve or a diagonal that keeps changing direction. No straight vertical or horizontal edge is longer than 5 pixels. The shoulders slope, the arms taper toward the wrist, the legs bend at the knee, and cloth hangs in uneven folds.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 56 to 60 pixels tall and completely inside the square. At most 15 flat colors, 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, nearly black only on the shadow side. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a square head, a straight back, legs like posts, a thick black outline around everything, wide staring eyes, clenched teeth, accessories that I did not mention, any animal or Pokémon, chibi proportions, finer pixels than in the attachment, modern HD pixel art.`},
+ow:{kort:'Trainer, overworld',uitleg:'Het kleine poppetje. Bijlage 1: de nieuwe front, bijlage 2: een overworld uit Emerald als mal.',groep:'Trainers',wens:'Waar moet Gemini op letten? (hoed, haar, kleding, tas)',mk:w=>`Two images are attached. IMAGE 1 shows my own character: the battle sprite. IMAGE 2 shows one official overworld sprite from Pokémon Emerald: three views of one person, each in its own grey box of exactly 16×32 pixels, enlarged 24 times.
+
+Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the head, the hair, the skin, the clothes and the colors. Standing still.
+
+THE CHARACTER, in my own words (in Dutch). Follow it literally:
+"${w}"
+
+SIZE, the most important rule: the figure is exactly as tall as the person in image 2. Everything below the chin (body, legs and shoes together) is only 8 pixel rows, short and compact. The body is much shorter than the head. A hat or hair takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
+
+FEET: exactly the outline of the feet and lower legs in image 2.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material has at least 2 shades. The dark line under the hat or hair stays.
+
+GRAPHICS: exactly those of image 2. Each eye is only a vertical dark line, 1 pixel wide and 2 pixels high, at the same place as in image 2: no white, no eyebrows. Every item of clothing is only a few pixels, so simplify. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing. Every pixel is a clear square as large as in image 2. White background, no shadow, no text.
+
+AVOID: a figure taller than in image 2, a long body, long legs, finer pixels, anything crossing the edge of a box, any clothes, hat, hair, bag or colors of the person in image 2.`},
+eigen:{kort:'Eigen prompt',uitleg:'Je plakt zelf een prompt, of laat het veld leeg en vraagt Claude erom.',groep:'Overig',mk:()=>''}};
+
+let D={poke:[],trainers:[],mal:[],taken:[]},vast={},docs={},vuil={},db=null,assets=null,dl=null,klaar=false,geladen=false;
+let st={cur:'',groep:'',stand:'open',stap:{}};const VK='gemini-balie-vuil',SK='gemini-balie-stand';
+const lees=(k,a)=>{try{return JSON.parse(localStorage.getItem(k))||a}catch{return a}},schrijf=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+vuil=lees(VK,{});st={...st,...lees(SK,{})};
+const onthoud=()=>schrijf(SK,st);
+
+let meldklok;const meld=(t,knop,fn)=>{const m=$('meld'),b=m.lastElementChild;m.firstElementChild.textContent=t;b.hidden=!knop;b.textContent=knop||'';b.onclick=()=>{m.hidden=true;fn?.()};m.hidden=false;clearTimeout(meldklok);meldklok=setTimeout(()=>m.hidden=true,knop?8000:3500)};
+
+/* taken: vaste lijst + wat in de database staat + wat nog niet opgeslagen is */
+const taak=id=>{const v=vast[id],d=docs[id],w=vuil[id];if(!v&&!d&&!w)return null;const t={id,...v,...d,...w};return t.naam===undefined?null:t};
+const ids=()=>[...D.taken.map(t=>t.id),...[...new Set([...Object.keys(docs),...Object.keys(vuil)])].filter(i=>!vast[i]&&taak(i)).sort((a,b)=>(taak(b).at||0)-(taak(a).at||0))];
+const stand=t=>ST[t.status]&&t.status!=='open'?t.status:(t.results||[]).length?'bezig':'open';
+const prompt=t=>typeof t.prompt==='string'&&t.prompt?t.prompt:(t.wens||'').trim()?(SJ[t.sj]||SJ.eigen).mk(t.wens.trim()):'';
+
+const bezig={},klok={};
+const zet=(id,p,nu)=>{vuil[id]={...vuil[id],...p};schrijf(VK,vuil);clearTimeout(klok[id]);klok[id]=setTimeout(()=>spoel(id),nu?0:700)};
+const spoel=async id=>{if(!klaar||bezig[id]||!vuil[id])return;bezig[id]=1;const p=vuil[id],data=JSON.parse(JSON.stringify({...docs[id],...p}));let ok=false;
+ try{await db.doc('taken/'+id).set(data);ok=true;docs[id]=data;const r={...vuil[id]};for(const k in p)if(r[k]===p[k])delete r[k];if(Object.keys(r).length)vuil[id]=r;else delete vuil[id];schrijf(VK,vuil)}catch(e){meld('Opslaan lukt nu niet. Het blijft op dit apparaat staan en ik probeer het opnieuw.')}
+ bezig[id]=0;if(vuil[id])klok[id]=setTimeout(()=>spoel(id),ok?300:6000)};
+
+/* beelden: p:soort:frame, t:TRAINER, f:bestand, a:upload */
+const vel={},laad=src=>vel[src]??=new Promise((g,f)=>{const i=new Image;i.onload=()=>g(i);i.onerror=()=>{delete vel[src];f(Error('beeld laadt niet'))};i.src=src});
+const cache={};
+const plek=r=>{const [s,k,f]=r.split(':');if(s==='p'){const i=D.poke.findIndex(p=>p[0]===k);return i<0?null:{src:'poke.png',x:i%20*64,y:(i/20|0)*128+(+f)*64,z:8,b:1280,n:D.poke[i][1]+(f==='1'?', frame 2 nu':', front')}}
+ if(s==='t'){const i=D.trainers.findIndex(p=>p[0]===k);return i<0?null:{src:'trainers.png',x:i%16*64,y:(i/16|0)*64,z:12,b:1024,n:D.trainers[i][1]}}return null};
+const bijnaam=r=>plek(r)?.n||(r[0]==='f'?D.mal.find(m=>m[0]===r)?.[1]||(/voorbeeld/.test(r)?'Voorbeeld uit Emerald':/bijlage_v/.test(r)?'Jouw personage':'Trainer uit Emerald'):'Eigen beeld');
+const tekenblob=async(src,x,y,b,h,z)=>{const i=await laad(src),c=document.createElement('canvas');b??=i.naturalWidth;h??=i.naturalHeight;c.width=b*z;c.height=h*z;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,x,y,b,h,0,0,c.width,c.height);return new Promise((o,f)=>c.toBlob(q=>q?o(q):f(Error('leeg beeld')),'image/png'))};
+const beeld=r=>cache[r]??=(async()=>{const p=plek(r);const blob=p?await tekenblob(p.src,p.x,p.y,64,64,p.z):await tekenblob(r[0]==='f'?'b/'+r.slice(2):'/_blob/'+r.slice(2),0,0,undefined,undefined,1);return{blob,url:URL.createObjectURL(blob)}})().catch(e=>{delete cache[r];throw e});
+const vulbeeld=(img,r)=>{img.dataset.r=r;beeld(r).then(b=>{if(img.dataset.r===r)img.src=b.url}).catch(()=>{img.alt='Beeld laadt niet'})};
+
+const kopieerbeeld=async r=>{try{const p=beeld(r).then(b=>b.blob);await navigator.clipboard.write([new ClipboardItem({'image/png':p})]);return true}catch{try{const b=await beeld(r);await navigator.clipboard.write([new ClipboardItem({'image/png':b.blob})]);return true}catch{meld('Kopiëren mag hier niet. Houd het beeld ingedrukt en kies Afbeelding kopiëren.');return false}}};
+const bewaar=async r=>{try{const b=await beeld(r);await dl.save({filename:bijnaam(r).toLowerCase().replace(/[^a-z0-9]+/g,'_')+'.png',data:b.blob})}catch(e){meld('Bewaren is niet gelukt. Houd het beeld ingedrukt en kies Afbeelding opslaan.')}};
+
+/* lijst */
+const inlijst=()=>{const z=$('zoek').value.trim().toLowerCase();return ids().filter(i=>{const t=taak(i);return(!st.groep||t.groep===st.groep)&&(st.stand==='alles'||stand(t)===st.stand)&&(!z||t.naam.toLowerCase().includes(z))})};
+const lijst=()=>{const al=ids().map(taak),gr=['',...new Set(al.map(t=>t.groep||'Overig'))];
+ if(!gr.includes(st.groep))st.groep='';
+ $('groepen').innerHTML=gr.map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===st.groep}">${esc(g||'Alles')}</button>`).join('');
+ const ing=al.filter(t=>!st.groep||t.groep===st.groep),n={};ing.forEach(t=>n[stand(t)]=(n[stand(t)]||0)+1);
+ $('standen').innerHTML=[...Object.entries(ST),['alles','alles']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===st.stand}">${l} ${k==='alles'?ing.length:n[k]||0}</button>`).join('');
+ const ged=(n.bezig||0)+(n.af||0);$('tel').textContent=`${ged} van ${ing.length} gedaan`;$('balk').style.width=ing.length?ged/ing.length*100+'%':0;
+ const L=inlijst(),box=$('rijen'),oud=new Map([...box.children].map(b=>[b.dataset.id,b]));
+ L.forEach((id,i)=>{const t=taak(id);let b=oud.get(id);if(!b){b=document.createElement('button');b.dataset.id=id;b.innerHTML='<img alt=""><span><span></span><small></small></span><span class="st"></span>'}oud.delete(id);
+  const [img,m,s]=b.children,r=(t.bij||[])[0]||'';if(r!==(img.dataset.r||'')){if(r)vulbeeld(img,r);else{img.removeAttribute('src');img.dataset.r=''}}
+  m.firstChild.textContent=t.naam||'Zonder naam';m.lastChild.textContent=(SJ[t.sj]||SJ.eigen).kort;s.textContent=ST[stand(t)];s.className='st st-'+stand(t);b.setAttribute('aria-current',id===st.cur);
+  if(box.children[i]!==b)box.insertBefore(b,box.children[i]||null)});
+ oud.forEach(b=>b.remove());$('niets').hidden=L.length>0;$('niets').textContent=geladen?'Niets in deze lijst.':'Laden…'};
+
+/* taak */
+const veld=(i,v)=>{const e=$(i);if(document.activeElement!==e&&e.value!==v)e.value=v};
+const beelden=(box,items,fig)=>{const sl=JSON.stringify(items);if(box.dataset.sl===sl)return;box.dataset.sl=sl;box.innerHTML=items.map(fig).join('')};
+const toon=()=>{const t=st.cur&&taak(st.cur);document.body.classList.toggle('t',!!t);if(!t)return;
+ const sj=SJ[t.sj]||SJ.eigen,p=prompt(t),bij=t.bij||[],res=t.results||[],cl=t.claude||[];
+ veld('naam',t.naam);$('wensvak').hidden=!sj.wens;$('wenskop').textContent=sj.wens||'';veld('wens',t.wens||'');veld('prompt',p);
+ $('auto').hidden=!(sj.wens&&t.prompt);$('prhulp').textContent=p?'Je kunt de prompt hier aanpassen.':sj.wens?'Vul hierboven in wat je wilt zien, dan verschijnt de prompt.':'Plak hier je prompt. Zelf geen prompt? Schrijf in de notitie wat je wilt en vraag Claude erom.';
+ $('geenbij').hidden=bij.length>0;$('bij').className=bij.length===1?'een':'';
+ const bs=$('bij').dataset.sl;beelden($('bij'),bij,(r,i)=>`<figure><img alt="Bijlage ${i+1}: ${esc(bijnaam(r))}"><figcaption>${bij.length>1?`Beeld ${i+1}: `:''}${esc(bijnaam(r))}</figcaption><div class="kn"><button data-kop="${i}">Kopieer</button>${dl?`<button data-bew="${i}">Bewaar</button>`:''}<button data-bijweg="${i}" aria-label="Haal bijlage ${i+1} weg">Weg</button></div></figure>`);
+ if(bs!==$('bij').dataset.sl||!$('bij').querySelector('[src]'))[...$('bij').querySelectorAll('img')].forEach((m,i)=>vulbeeld(m,bij[i]));
+ beelden($('res'),res,(r,i)=>`<figure><img src="/_blob/${esc(r.id)}" alt="Resultaat ${i+1}"><figcaption>Poging ${i+1}</figcaption><div class="kn"><button data-resweg="${i}">Weg</button></div></figure>`);
+ $('clvak').hidden=!cl.length;beelden($('cl'),cl,(r,i)=>`<figure><img src="/_blob/${esc(r.id)}" alt="Verwerkt ${i+1}"><figcaption>${esc(r.label||'Versie '+(i+1))}</figcaption></figure>`);
+ veld('note',t.note||'');$('stand').innerHTML||=Object.entries(ST).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('stand').value=stand(t);$('weg').hidden=!!vast[t.id];
+ const s=st.stap[t.id]||0,n=bij.length;$('a1').disabled=!n;$('a1').textContent=n>1?`Beeld ${Math.min(s,n-1)+1}/${n}`:'Beeld';$('a1').classList.toggle('klaar',n>0&&s>=n);$('a2').disabled=!p;$('a2').classList.toggle('klaar',!!st['pr_'+t.id]);
+ $('vorige').disabled=!buur(-1);$('volgende').disabled=!buur(1)};
+const buur=r=>{const L=ids().filter(i=>{const t=taak(i);return !st.groep||t.groep===st.groep}),i=L.indexOf(st.cur);for(let j=i+r;j>=0&&j<L.length;j+=r)if(st.stand==='alles'||stand(taak(L[j]))===(st.stand==='bezig'||st.stand==='af'||st.stand==='lastig'?st.stand:'open'))return L[j];return null};
+const alles=()=>{lijst();toon()};
+let ly=0;const naar=(id,ver)=>{if(!st.cur)ly=scrollY;st.cur=id;onthoud();const h=id?'#taak-'+id:'#lijst';if(location.hash!==h){if(ver)history.replaceState(null,'',h);else location.hash=h}leegplak();alles();scrollTo(0,id?0:ly);$('taak').scrollTop=0};
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#taak-(.+)/),id=m?m[1]:'';if(id!==st.cur)naar(id,true)});
+const nu=()=>taak(st.cur);
+
+$('groepen').onclick=e=>{const b=e.target.closest('button');if(b){st.groep=b.dataset.g;onthoud();alles()}};
+$('standen').onclick=e=>{const b=e.target.closest('button');if(b){st.stand=b.dataset.s;onthoud();alles()}};
+$('zoek').oninput=lijst;
+$('rijen').onclick=e=>{const b=e.target.closest('button');if(b)naar(b.dataset.id)};
+$('terug').onclick=()=>naar('');$('vorige').onclick=()=>naar(buur(-1),true);$('volgende').onclick=()=>naar(buur(1),true);
+$('naam').oninput=e=>{zet(st.cur,{naam:e.target.value});lijst()};
+$('wens').oninput=e=>{zet(st.cur,{wens:e.target.value});toon()};
+$('prompt').oninput=e=>{zet(st.cur,{prompt:e.target.value});toon()};
+$('note').oninput=e=>zet(st.cur,{note:e.target.value});
+$('auto').onclick=()=>{zet(st.cur,{prompt:''},1);toon()};
+$('stand').onchange=e=>{zet(st.cur,{status:e.target.value},1);alles()};
+
+const kopie=async i=>{const t=nu(),n=t.bij.length;if(await kopieerbeeld(t.bij[i])){st.stap[t.id]=i+1;onthoud();toon();meld(n>1?`Beeld ${i+1} van ${n} gekopieerd`:'Beeld gekopieerd')}};
+$('a1').onclick=()=>{const n=nu().bij.length,s=st.stap[st.cur]||0;kopie(s>=n?0:s)};
+$('a2').onclick=async()=>{const t=nu();try{await navigator.clipboard.writeText(prompt(t));st['pr_'+t.id]=1;onthoud();toon();meld('Prompt gekopieerd')}catch{$('prompt').focus();$('prompt').select();meld('Kopiëren mag hier niet. De prompt is geselecteerd: kies Kopiëren.')}};
+$('a4').onclick=()=>$('resvak').scrollIntoView({block:'center'});
+$('bij').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=nu(),d=b.dataset;
+ if(d.kop)kopie(+d.kop);else if(d.bew)bewaar(t.bij[+d.bew]);
+ else{const oud=t.bij;zet(t.id,{bij:oud.filter((_,i)=>i!=d.bijweg)},1);st.stap[t.id]=0;alles();meld('Bijlage weggehaald','Zet terug',()=>{zet(t.id,{bij:oud},1);alles()})}};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=nu(),oud=t.results;zet(t.id,{results:oud.filter((_,i)=>i!=b.dataset.resweg)},1);alles();meld('Poging weggehaald','Zet terug',()=>{zet(t.id,{results:oud},1);alles()})};
+$('weg').onclick=async()=>{const t=nu(),id=t.id;if(bezig[id]){meld('Nog aan het opslaan, probeer het zo weer');return}clearTimeout(klok[id]);const oud={...t};delete oud.id;
+ try{if(docs[id]){if(!klaar)throw 0;await db.doc('taken/'+id).delete()}delete docs[id];delete vuil[id];schrijf(VK,vuil);naar('');meld('Taak verwijderd','Zet terug',()=>{zet(id,oud,1);alles()})}catch{meld('Verwijderen lukt nu niet')}};
+
+/* resultaten en eigen bijlagen binnenhalen */
+const leegplak=()=>{$('plak').textContent='Houd dit vak ingedrukt en kies Plakken'};leegplak();
+let doel='results';
+const binnen=async(files,id,waar)=>{files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length){meld('Daar zit geen afbeelding in. Kies hem anders uit je foto\'s.');return}
+ if(!assets){meld('Beelden bewaren kan nog niet: geen verbinding');return}
+ meld('Uploaden…');let n=0;
+ for(const f of files){try{const a=await assets.upload(f),t=taak(id);if(!t)return;n++;
+  if(waar==='bij')zet(id,{bij:[...(t.bij||[]),'a:'+a.id]},1);else zet(id,{results:[...(t.results||[]),{id:a.id,at:Date.now()}],...(['af','lastig'].includes(t.status)?{status:'bezig'}:{})},1);alles()}
+  catch(e){meld('Uploaden mislukt: '+(e?.message||'onbekende fout'));return}}
+ if(waar==='bij')meld('Bijlage toegevoegd');else{const v=id===st.cur&&buur(1);meld(n>1?n+' beelden binnen':'Beeld binnen',v?'Volgende taak':'',()=>naar(v,true))}};
+$('fotos').onclick=()=>{doel='results';$('bestand').click()};
+$('bestand').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)binnen(f,st.cur,doel)};
+document.addEventListener('paste',e=>{if(!st.cur||!nu())return;const f=[...(e.clipboardData?.files||[])],inplak=e.target.closest?.('#plak');if(!f.length&&!inplak)return;if(f.length){e.preventDefault();binnen(f,st.cur,$('dkies').open?'bij':'results');$('dkies').close();return}
+ /* sommige toetsenborden zetten het beeld zelf neer: zie input */});
+$('plak').addEventListener('input',async()=>{const im=[...$('plak').querySelectorAll('img')].map(i=>i.src),id=st.cur;leegplak();$('plak').blur();if(!im.length){meld('Daar zit geen afbeelding in. Kies hem anders uit je foto\'s.');return}
+ const f=[];for(const s of im){try{if(s.startsWith('data:')){const [k,d]=s.split(','),b=Uint8Array.from(atob(d),c=>c.charCodeAt(0));f.push(new Blob([b],{type:k.match(/data:([^;]+)/)[1]}))}else if(s.startsWith('blob:'))f.push(await(await fetch(s)).blob())}catch{}}binnen(f,id,'results')});
+$('plak').onfocus=()=>{const r=document.createRange();r.selectNodeContents($('plak'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+for(const n of['dragover','dragleave','drop'])$('plak').addEventListener(n,e=>{e.preventDefault();$('plak').classList.toggle('hot',n==='dragover');if(n==='drop')binnen(e.dataTransfer.files,st.cur,'results')});
+
+/* nieuwe taak */
+$('soorten').innerHTML=Object.entries(SJ).map(([k,s])=>`<button data-sj="${k}">${s.kort}<small>${s.uitleg}</small></button>`).join('');
+$('nieuw').onclick=()=>{$('nnaam').value='';$('dnieuw').showModal()};
+$('soorten').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=$('nnaam').value.trim();if(!n){$('nnaam').focus();$('nnaam').placeholder='Vul eerst een naam in';return}
+ const id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),sj=b.dataset.sj;zet(id,{naam:n,groep:SJ[sj].groep,sj,wens:'',prompt:'',bij:[],results:[],eigen:true,at:Date.now()},1);$('dnieuw').close();st.stand='open';st.groep='';naar(id);if(sj!=='eigen')kiezer()};
+document.querySelectorAll('[data-dicht]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* bijlage kiezen */
+let bron='p';const kiezer=()=>{const s=nu()?.sj;bron=s==='front'?'t':s==='ow'&&(nu().bij||[]).length?'m':s==='ow'?'e':'p';$('kzoek').value='';raster();$('dkies').showModal()};
+$('bijerbij').onclick=kiezer;
+const raster=()=>{$('bronnen').innerHTML=[['p','Pokémon'],['t','Trainers'],['m','Overworldmal'],['e','Mijn foto\'s']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${k===bron}">${l}</button>`).join('');
+ const z=$('kzoek').value.trim().toLowerCase();$('kzoek').hidden=bron==='m'||bron==='e';
+ const L=bron==='p'?D.poke.flatMap(([k,n])=>[['p:'+k+':0',n],['p:'+k+':1',n+', frame 2 nu']]):bron==='t'?D.trainers.map(([k,n])=>['t:'+k,n]):bron==='m'?D.mal:[];
+ $('raster').innerHTML=bron==='e'?'<button id="eigenfoto" class="vol" style="grid-column:1/-1;font-size:16px;min-height:52px;align-content:center">Kies uit foto\'s</button>':L.filter(([,n])=>!z||n.toLowerCase().includes(z)).map(([r,n])=>{const p=plek(r);return `<button data-r="${esc(r)}"><i style="${p?`background-image:url(${p.src});background-size:${p.b}px auto;background-position:-${p.x}px -${p.y}px`:`background-image:url(b/${esc(r.slice(2))});background-size:contain;background-position:center`}"></i>${esc(n)}</button>`}).join('')||'<p class="hulp" style="grid-column:1/-1">Niets gevonden.</p>'};
+$('bronnen').onclick=e=>{const b=e.target.closest('button');if(b){bron=b.dataset.b;raster()}};$('kzoek').oninput=raster;
+$('raster').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='eigenfoto'){doel='bij';$('dkies').close();$('bestand').click();return}
+ const t=nu();zet(t.id,{bij:[...(t.bij||[]),b.dataset.r]},1);st.stap[t.id]=0;$('dkies').close();alles();meld('Bijlage toegevoegd','Nog een',kiezer)};
+
+/* start */
+window.claude?.hot?.snapshot?.(()=>({cur:st.cur}));
+(async()=>{try{const r=await fetch('data.json');D=await r.json();vast=Object.fromEntries(D.taken.map(t=>[t.id,t]))}catch{$('tel').textContent='De takenlijst laadt niet. Ververs de pagina.'}
+ const m=location.hash.match(/^#taak-(.+)/);if(m)st.cur=m[1];else if(!window.claude?.hot?.data?.cur)st.cur='';alles();
+ const u=window.claude?.use;if(!u){geladen=true;alles();return}
+ u('assets').then(a=>assets=a).catch(()=>{});u('downloads').then(d=>{dl=d;if(d){$('bij').dataset.sl='';toon()}}).catch(()=>{});
+ const traag=setTimeout(()=>{if(!klaar){geladen=true;alles();meld('Geen verbinding met je opgeslagen taken. Wat je doet blijft op dit apparaat.')}},10000);
+ db=await u('db').catch(()=>null);if(!db){clearTimeout(traag);geladen=true;alles();meld('Opslaan werkt hier niet. Ben je ingelogd?');return}
+ db.collection('taken').onSnapshot(q=>{if(q.metadata?.fromCache&&!klaar)return;clearTimeout(traag);const nw={};q.docs.forEach(s=>nw[s.id]=s.data());docs=nw;geladen=true;if(!klaar){klaar=true;Object.keys(vuil).forEach(spoel)}alles()},e=>{clearTimeout(traag);geladen=true;alles();meld('Laden mislukt: '+(e?.message||''))});
+})();
+}
+</script></body></html>

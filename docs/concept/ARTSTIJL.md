@@ -1,0 +1,23 @@
+# De artstijl van Fully Ungrounded
+
+**Jordi, letterlijk (28 dec):** "het moet echt 1 geheel zijn, een artstijl die we blijven tweaken en bijwerken, maar wel voor de hele game hetzelfde blijft".
+
+Dit is de enige bron voor de stijl van de hele game. Verandert de stijl, dan eerst hier en daarna overal. Regels tussen aanhalingstekens zijn van Jordi; **gemeten** = zo is het nu in de game; **voorstel** = van Claude, nog niet door Jordi bevestigd.
+
+| Punt | Regel | Herkomst |
+|---|---|---|
+| Pixels | Alles op hetzelfde pixelraster: 1 pixel in de tekening = 1 pixel op het scherm. Niets half geschaald, geen halfdoorzichtige randpixels. | gemeten: klopt in alle vijf gymzalen |
+| Kijkhoek | Schuin van boven, zoals Emerald: bovenkant én voorkant te zien. "Die jij maakt zijn echt volledig front aanzicht en normaal ietsje meer van bovenaf" | Jordi, 22 dec |
+| Volume | Elk ding heeft een lichte bovenkant, een donkerder voorkant en een schaduw op de grond. Niet "tekeningen", wel "3d sprites" | Jordi, 27 dec |
+| Buitenlijn | 1 pixel. Op kaarten een donkere, gekleurde lijn in plaats van zwart, per gebied in de tint van dat gebied. | gemeten: 73 buitenkaarten, helderheid rond 50 van 255 |
+| Zwart | Op kaarten geen puur zwarte omlijning. Op Pokémon- en trainersprites wel zwart aan de schaduwkant (`SPRITE_KERN.md`). | voorstel, naar wat er nu staat |
+| Licht | Van linksboven, overal. | bestaande keuropdracht en icoonregels |
+| Kleurtonen | Per materiaal 3 tot 4 tinten; schaduwtinten verschuiven van kleur, niet alleen donkerder. "effen vlakken gewoon nooit goed" (over iconen) | Jordi, 17 dec; tinten: voorstel |
+| Vormen | Geen kale kegels, bollen of rechthoeken: "pure driehoeken aan zand" | Jordi, 27 dec |
+| Netheid | "dus geen vlekjes"; voorwerpen mogen elkaar "niet onnodig overlappen" | Jordi, 26 en 27 dec |
+| Vulling | "wij gaan meer versieren en vol zetten", maar een kamer niet "erg druk", "logischer, netter" | Jordi, 25 en 27 dec |
+| Eén game | "alle gebouwen moeten overduidelijk uit dezelfde game komen qua artstijl" | Jordi, 22 dec |
+| Vaste onderdelen | Wat overal terugkomt (podium en Poké Ball-zuilen in gyms, deuren, trappen, borden, potten) heeft één vorm en maat; alleen de kleur of het embleem wisselt. | voorstel |
+| Schermen | Donker met gekleurde knoppen, het dunne font | Jordi, 22 dec (`PRESENTATIE.md`) |
+
+Meten: `tools/grounded/stijlmeting.py`. Kaarten in beeld: `tools/concept/kaarten/keurbeelden.py`. Uitvoeriger per onderdeel: `docs/lessen/KAARTEN.md`, `SPRITE_KERN.md`, `ICOON_WERKWIJZE.md`, `docs/concept/kaarten/gyms/zalen/INRICHTING.md`.

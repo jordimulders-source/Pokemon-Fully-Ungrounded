@@ -1,10 +1,10 @@
 """De ijsblokken van gym 2 (De Ontdooiers): de echte overworldsprite van een persoon of Pokémon in een doorzichtig blok, plus de beelden van het ontdooien.
 python3 tools/concept/kaarten/ontdooiers_ijs.py [vel.png]   -> graphics/gym_ontdooiers/ (blokken.png en zijn palet; stoom, ketel en slee)
-Het blok is 24 breed en 30 hoog: een bovenvlak van 8 px, een voorkant, en vaag de achterste ribben erdoorheen. Alle blokken delen twee paletten (mensen, Pokémon), zodat er kleurplaatsen overblijven voor de figuren zelf."""
+Het blok zelf is een volume (ontdooiers_volume.py ijs()): schuine kanten met elk hun eigen tint. Alle blokken delen twee paletten (mensen, Pokémon), zodat er kleurplaatsen overblijven voor de figuren zelf."""
 import sys,os
 from gyms import *
 BW,BH=32,64; X0,X1=4,27; Y1=BH-1; TOPH=8                       # frame, zijkanten, onderkant, diepte van het bovenvlak
-YS=hx('ffffff','d8f4ff','a8dcf4','78b8e4','4c88c4','304c88')     # ijs: glinstering, bovenvlak, voorkant, zijkant, ribben, buitenlijn
+YS=hx('f8fcff','c8ecfc','90c8ec','5890c8','4878b0')+[(72,72,104)]     # ijs: glinstering, bovenvlak, voorkant, zijkant, ribben, buitenlijn
 G=REPO+'graphics/gym_ontdooiers/'
 def figuur(pad,kijk):
     """eerste beeld van een overworldsprite, kijkrichting DOWN/UP/LEFT/RIGHT; geeft rgba, uitgesneden op de getekende pixels"""
@@ -12,57 +12,45 @@ def figuur(pad,kijk):
     o=np.zeros((*a.shape,4),np.uint8); o[...,:3]=pal[a]; o[...,3]=(a>0)*255
     if kijk=='RIGHT': o=o[:,::-1]
     yy=np.flatnonzero(o[...,3].any(1)); return o[yy[0]:yy[-1]+1]
+def ijs_(h):
+    """ruw blok ijs als volume (ontdooiers_volume.py), in het frame van 32x64; geeft beeld en de bovenrand van de voorkant"""
+    import ontdooiers_volume as ov
+    o=ov.ijs(h); a=np.zeros((BH,BW,4),float); x=(BW-o.w)//2; a[BH-o.h:,x:x+o.w]=o.a; return a,BH-round(h*.94)-1
 def blok(fig,h=22,bal=None,bars=False):
-    """fig in een blok ijs, voorkant h hoog. bal: kant waar de Poké Ball omhoog wordt gehouden (-1 links, 1 rechts)"""
-    a=np.zeros((BH,BW,4),float); yv=Y1-h+1; yt=yv-TOPH; q=lambda y,x,c,t=1.: a.__setitem__((y,x),[*(a[y,x,:3]*(1-t)+np.array(c[:3],float)*t),255])
-    for y in range(yt,Y1+1):
-        for x in range(X0,X1+1):
-            if y<yv: q(y,x,YS[1]); continue                      # bovenvlak
-            q(y,x,YS[2])
-            if x>X1-4 or y>Y1-4: q(y,x,YS[3])                    # rechterkant en voet liggen in de schaduw
-            if x<X0+3 and y<Y1-3 or y<yv+4 and x<X1-3-(y-yv): q(y,x,YS[1])      # links en bovenaan valt het licht erin
-    for y in range(yv,Y1-6): q(y,X0+5,YS[1],.55); q(y,X1-6,YS[4],.22)      # achterste ribben, door het ijs heen
-    for x in range(X0+5,X1-5): q(Y1-6,x,YS[4],.25); q(Y1-5,x,YS[1],.35)
-    # eerst het licht op het ijs, dan de figuur: strepen of een ijsrand over een gezicht maken hem onleesbaar
-    for k,(x,l) in enumerate(((X0+4,12),(X0+7,15),(X1-9,9))):    # strepen licht over de voorkant, zoals op de kristallen buiten
-        for i in range(l):
-            y=yv+4+i+(10 if k==2 else 0); xx=x+(l-i)//2
-            if y<Y1-2: q(y,xx,YS[0],(.75,.5,.55)[k])
-    for x in range(X0,X1+1):                                     # rand tussen bovenvlak en voorkant, en rijp onderaan
-        q(yv,x,YS[0],.95); q(yv+1,x,YS[0],.25)
-        if (x*7)%5<3: q(Y1-1,x,YS[0],.55)
-    f=fig; fh,fw=f.shape[:2]; fy=Y1-3-fh+1; fx=BW//2-fw//2-(bal or 0)*3
+    """fig midden in een blok ijs. bal: kant waar de Poké Ball omhoog wordt gehouden (-1 links, 1 rechts)"""
+    a,yv=ijs_(h); al=a[...,3]>0; p=np.pad(al,1); kern=al&p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]
+    def q(y,x,c,t=1.):
+        if 0<=y<BH and 0<=x<BW and kern[y,x]: a[y,x,:3]=a[y,x,:3]*(1-t)+np.array(c[:3],float)*t
+    for x,l in ((X0+3,7),(X0+5,4)):                              # korte glans op de linkerkant, naast de figuur
+        for i in range(l): q(yv+6+i,x,YS[0])
+    f=fig; fh,fw=f.shape[:2]; fy=Y1-4-fh+1; fx=BW//2-fw//2-(bal or 0)*3
     for y in range(fh):
         for x in range(fw):
-            if f[y,x,3] and X0<fx+x<X1 and fy+y>yt: q(fy+y,fx+x,np.array([170,205,235])*.2+f[y,x,:3]*.8)
+            if f[y,x,3]: q(fy+y,fx+x,np.array([150,200,240])*(.16+.011*y)+f[y,x,:3]*(.84-.011*y))      # onderin dikker ijs, dus blauwer
+    vol=np.zeros((BH,BW),bool); vol[fy:fy+fh,fx:fx+fw]=f[...,3]>0; pv=np.pad(vol,1); om=(pv[:-2,1:-1]|pv[2:,1:-1]|pv[1:-1,:-2]|pv[1:-1,2:])&~vol
+    for y,x in zip(*np.nonzero(om)): q(y,x,YS[2],.8)              # donkerder ijs rondom: hij zit erin, niet erop
     if bal:                                                      # hand met Poké Ball boven het hoofd uit
-        bx=X0+2 if bal<0 else X1-8; by=yv+2; m=bx+3; sch=fy+fh-7
-        for y in range(by+7,sch): q(y,m,hx('f0b088')[0],.9); q(y,m+1,hx('d08868')[0],.9); q(y,m-1,hx('704038')[0],.8); q(y,m+2,hx('704038')[0],.8)
-        for x in range(min(m,m-bal*4),max(m+1,m-bal*4)+1): q(sch,x,hx('d08868')[0],.9)
+        bx=X0+2 if bal<0 else X1-9; by=yv+3; m=bx+3; sch=fy+fh-7
+        for y in range(by+7,sch): q(y,m,hx('f0b088')[0]); q(y,m+1,hx('d08868')[0]); q(y,m-1,hx('704038')[0]); q(y,m+2,hx('704038')[0])
+        for x in range(min(m,m-bal*4),max(m+1,m-bal*4)+1): q(sch,x,hx('d08868')[0])
         for j,r in enumerate(('..ooo..','.orrro.','owrrrro','ooowooo','owwwwwo','.owwwo.','..ooo..')):
             for i,c in enumerate(r):
                 if c!='.': q(by+j,bx+i,dict(o=(56,40,64),r=(232,64,64),w=(255,255,255))[c])
-    for x,y in ((X0+4,yt+3),(X0+5,yt+3),(X0+6,yt+3),(X0+7,yt+2),(X1-9,yt+5),(X1-8,yt+5),(X1-7,yt+4)): q(y,x,YS[0])
-    for x,y in ((X0+13,yt+4),(X0+14,yt+4),(X0+15,yt+3)): q(y,x,YS[2])
-    weg=[(x,yt+j) for j in range(TOPH-2) for n in [2-j//2] for x in [*range(X0,X0+n),*range(X1-n+1,X1+1)]]+[(X0,Y1),(X1,Y1)]      # het bovenvlak loopt naar achteren iets toe
-    for x,y in weg: a[y,x]=0
+    for x0,l,t in ((X0+5,9,.75),(X1-6,7,.6)):                    # glans schuin over het onderlijf en langs de zij; het gezicht blijft vrij
+        for i in range(l): q(Y1-3-i,x0+i//2,YS[0],t); q(Y1-3-i,x0+1+i//2,YS[0],t*.5)
     if bars:                                                     # barsten: takkend van de hoek naar het midden
-        for pad in (((X0+9,yv-5),(X0+11,yv),(X0+8,yv+6),(X0+12,yv+11),(X0+10,yv+17),(X0+13,yv+23)),((X0+8,yv+6),(X0+3,yv+10)),((X0+12,yv+11),(X1-6,yv+8),(X1-2,yv+13)),((X0+10,yv+17),(X0+4,yv+21)),((X1-6,yv+8),(X1-8,yv+1))):
+        for pad in (((X0+9,yv-6),(X0+11,yv),(X0+8,yv+6),(X0+12,yv+11),(X0+10,yv+17),(X0+13,yv+23)),((X0+8,yv+6),(X0+3,yv+10)),((X0+12,yv+11),(X1-6,yv+8),(X1-2,yv+13)),((X0+10,yv+17),(X0+4,yv+21)),((X1-6,yv+8),(X1-8,yv+1))):
             for (xa,ya),(xb,yb) in zip(pad,pad[1:]):
                 n=max(abs(xb-xa),abs(yb-ya))
-                for i in range(n+1): x,y=round(xa+(xb-xa)*i/n),round(ya+(yb-ya)*i/n); y<=Y1 and (q(y,x,YS[0]),x+1<X1 and q(y,x+1,YS[4],.75))
-    al=a[...,3]>0; p=np.pad(al,1); rand=al&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]); a[rand,:3]=YS[5][:3]; return a.round().astype(np.uint8)
+                for i in range(n+1): x,y=round(xa+(xb-xa)*i/n),round(ya+(yb-ya)*i/n); q(y,x,YS[0]); q(y,x+1,YS[4],.8)
+    return a.round().astype(np.uint8)
 def smelt(fig,k):
     """ontdooien: 0 heel, 1 barsten, 2 half (hoofd en schouders vrij), 3 alleen nog een schotsje om de voeten"""
     if k<2: return blok(fig,bars=k==1)
-    h=(15,6)[k-2]; b=blok(fig,h); fh,fw=fig.shape[:2]; fy=Y1-3-fh+1; fx=BW//2-fw//2; yv=Y1-h+1; o=b.copy()
-    if k==3: o[:yv-TOPH+4]=0                                     # laag schotsje: minder diep
+    h=(12,3)[k-2]; o=(blok(fig,h) if k==2 else ijs_(h)[0].round().astype(np.uint8)); yv=ijs_(h)[1]; fh,fw=fig.shape[:2]; fy=Y1-4-fh+1; fx=BW//2-fw//2
     for y in range(fh):                                          # wat boven het ijs uitsteekt, in zijn eigen kleuren
         for x in range(fw):
-            if fig[y,x,3] and fy+y<yv-2: o[fy+y,fx+x]=fig[y,x]
-    al=o[...,3]>0; yb=np.flatnonzero(al[:,X0+4])[:1] if k==3 else ()
-    for y in yb:
-        for x in range(X0+2,X1-1): o[y,x,:3]=YS[5][:3] if not (y>0 and al[y-1,x]) else o[y,x,:3]
+            if fig[y,x,3] and fy+y<yv-1: o[fy+y,fx+x]=fig[y,x]
     return o
 def delen(L,n,vast=()):
     """gezamenlijk palet van n kleuren voor alle beelden (k-means met vaste kleuren vooraf)"""
@@ -116,7 +104,7 @@ def zwem(naam,kijk):
     return r
 def uitvoer(ZALEN,data):
     """graphics/gym_ontdooiers/: blok0..3.png (per palet; per figuur vier beelden van 32x64 onder elkaar), zwem.png, dingen (ketel, slee, stoom). blokken.json zegt per figuur welk palet en welk eerste beeld."""
-    import json, ontdooiers_decor as od
+    import json, ontdooiers_volume as od
     rij=[];wie=[];zw=[];zi=[]
     for z,q in enumerate(ZALEN):
         for i,(so,x,y,k,n) in enumerate(q['wie']):
@@ -129,8 +117,8 @@ def uitvoer(ZALEN,data):
             if g==p: uit[f'{z},{i}']=(p,tel[p]*4); tel[p]+=1; L+=[indexeer(a,PS[p]) for a in r]
         bewaar(np.vstack(L),PS[p],f'blok{p}.png')
     P1=delen(zw,15); bewaar(np.vstack([indexeer(a,P1) for a in zw]),P1,'zwem.png')
-    def vak(o,w,h): c=np.zeros((h,w,4),np.uint8); y=h-o.h-1 if h>16 else h-o.h; x=(w-o.w)//2; c[y:y+o.h,x:x+o.w]=o.a; return c
-    k=vak(od.een_lijn(od.ketel()),16,16); sl=vak(od.een_lijn(od.slee()),16,32); st=[bol(2.2,0),bol(3.4,0),bol(4.2,0),bol(4.6,1)]; P2=delen([k,sl]+st,15,YS[:3]); bewaar(np.vstack([indexeer(a,P2) for a in [k]+st]),P2,'dingen.png'); bewaar(indexeer(sl,P2),P2,'slee.png')
+    def vak(o,w,h): c=np.zeros((h,w,4),np.uint8); y=max(0,h-o.h-1) if h>16 else h-o.h; x=(w-o.w)//2; c[y:y+o.h,x:x+o.w]=o.a; return c
+    k=vak(od.ketel(),16,16); sl=vak(od.slee(),16,32); st=[bol(2.2,0),bol(3.4,0),bol(4.2,0),bol(4.6,1)]; P2=delen([k,sl]+st,15,YS[:3]); bewaar(np.vstack([indexeer(a,P2) for a in [k]+st]),P2,'dingen.png'); bewaar(indexeer(sl,P2),P2,'slee.png')
     json.dump(dict(blok=uit,zwem={f'{z},{i}':n for z,i,n in zi},n=tel),open(data+'blokken.json','w'))
 if __name__=='__main__':
     from ontdooiers import ZALEN,UIT

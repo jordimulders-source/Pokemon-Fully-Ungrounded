@@ -1,0 +1,16 @@
+Edit this pixel art sprite of a Pokémon gym leader. Change ONLY what is listed under CHANGE. Keep the rest as it is.
+
+KEEP: how small he is, the raised finger, the helmet under his arm, and the purple, white and pink Master Ball colors.
+
+THE PROBLEM: he looks like an ordinary schoolboy in a costume. He must look like a unique, eccentric gym leader.
+
+CHANGE:
+1. HAIR: no dark, spiky hair. Bright silver-white hair with light purple shadows that floats upward in one big, curved sweep like the tail of a comet, ending in two or three thick points to the upper right. About as tall as his face.
+2. GLASSES: twice as big. Two enormous, perfectly round lenses that cover the upper half of his face and stick out past it on both sides, with a thick black frame. Light blue lenses with one large white highlight each. No rectangular glasses.
+3. SUIT: more extreme fashion. A very wide, tall white collar ring around his neck. The two pink domes on his shoulders become twice as big. The sleeves and trouser legs are much puffier and rounder, with one thick fold each. A broad black belt with a round white button in the center. Chunky purple boots with thick white soles.
+
+STYLE: a trainer sprite from Pokémon Emerald (Game Boy Advance) and an anime character as in the Pokémon games. Large, clear shapes that read at a very small size.
+
+GRAPHICS: a strict 64×64 pixel grid with pixels of the same size as in the attachment. Every pixel is one flat square of one color: no half pixels, no details, lines or highlights smaller than one pixel. At most 15 flat colors in total. Outline in a darker shade of the material on the light side, black on the shadow side. Light from the upper left. No gradients, no anti-aliasing. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a schoolboy, dark or black hair, small or rectangular glasses, thin arms and legs, the letter M, a NASA suit, flags, badges, hoses, a jetpack, stars or planets as decoration, a helmet on his head, a Poké Ball.

@@ -10212,3 +10212,22 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2280] - Altiplano Trail en Dientes Blancos als gevechtsachtergrond
 - Goedgekeurd door Jordi en in de game: Altiplano Trail (de poel golft rustig op en neer) en Dientes Blancos (bergketen boven een drijvende wolkenzee). In de emulator bekeken, dag, avond en nacht.
 - Painted Mountains, Nevado Pass en Igapó Forest krijgen een vierde ronde op zijn feedback.
+
+### [v.0.0.2281] - Sfeerfilmpjes gepauzeerd
+- Jordi over Salterra: "salterra prima, maar houd rekening met het perspectief, dat moet dus van iets hoger zijn". Drie hogere camerastanden gemaakt (`docs/concept/interface/sfeerbeeld/salterra_hoogtes.png`); daarna op zijn verzoek gepauzeerd.
+- Jordi: "eerst wachten tot de mappen compleet en gekeurd zijn", "anders moeten we telkens aanpassen", "heb gezien dat dit leuk is en gaat werken".
+
+### [v.0.0.2282] - Gemini-balie verwerkt: Kabouter af, gymleaders ronde 2
+- Kabouter-front af. Jordi: "ja kabouter is imo goed". Alleen de ogen zijn veranderd (12 pixels).
+- De acht modellen van de gymleaders zijn omgezet naar 64x64 met 15 kleuren en staan samen op `docs/concept/sprites/gymleaders/vel_r1.png`.
+- Ronde 2 staat in de balie, met Jordi's eigen model als bijlage en alleen zijn opmerkingen als wijziging: haar en kleding van Salvador, rok van Nieves, haar van Ignacio, harnas en hamer van Amara, kapsel en ketting van Siouxsie, zuiver raster voor Joaninha, gezicht van Ray, haar, bril en pak van Cosmo.
+
+### [v.0.0.2283] - De Ontdooiers opnieuw getekend, zuilen en podium van alle gyms
+- Jordi (30 dec): "ijs gym werkt, alleen het ontwerp is nog helemaal niet mooi, de assets zijn echt spuuglelijk 2d, daar mag je in het algemeen echt even wat strenger op gaan worden". Vastgelegd in de kaartregels en de eisenlijst voor voorwerpen.
+- Alle voorwerpen van de Ice-gym zijn nu volumes uit dezelfde camera als de interieurs (`ontdooiers_volume.py`): kachel met ketels, ijsblokken met schuine kanten en de figuur er echt in, kist op glijders, hek, poorten, hendels, hakblok, stoeltjeslift, gletsjer. Wand, vloer en ramen zijn die van de berghut; houtstapel, ski's en sparren erbij. De puzzel is niet veranderd.
+- Zuilen en podium van alle zes de gyms opnieuw, met echte dikte.
+- Getest in de emulator: Ice helemaal (oplossing, fout, opslaan, rand, verlies, stad) en de andere vijf uitgespeeld: 0 fouten.
+- Dragon-gym: standbeelden in steen (Jordi: "Dragonite in steen"). Gulpin goedgekeurd, maar staat niet in de dex: vraag aan Jordi.
+
+### [v.0.0.2284] - Amara: Andes alleen in het harnas
+- Jordi: "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Hoofdband, zonneplaat en oorschijven uit de prompt van ronde 2.

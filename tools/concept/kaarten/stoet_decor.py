@@ -1,6 +1,7 @@
 """Decor van gym 6 (Bug, Rio de Saudade): de werkplaats en opstelplaats van de carnavalsoptocht. Praalwagens met een laadvloer, schotten, een naaihoek en trommels.
-Alles wat staat is een volume (V uit binnen.py): bovenvlak, voorkant en schaduw. Een wagen past in n x 2 cellen en steekt hooguit 16 px boven zijn vak uit. Vel: python3 stoet_decor.py uit.png"""
+Alles wat staat is een volume (V uit binnen.py): bovenvlak, voorkant en schaduw. Op de wagens staan echte Pokémon van de game, 1:1 uit graphics/pokemon (poke, praal, PRAAL). Een wagen past in n x 2 cellen. Vel: python3 stoet_decor.py uit.png"""
 from gyms import *
+import os
 from binnen import V,rij,tafel,bovenop,naaimachine,raam_
 GEEL5=hx('fff8b0','f8e050','e8b030','a87030','402430'); GRN=hx('d8f880','98d848','58a848','307850','201430'); ZW=hx('887898','584868','382c48','281c38','201430'); LIJN=ZW[4]
 VLOER_=hx('f8e8c8','f0d8a8','e8c890','d0a878','a88060')
@@ -26,46 +27,48 @@ def wagen(n,beest,R,R2,d=24,h=30):
     beest(v,w,d)
     for x in (1.8,w-1.8): v.cil(x,d-2.4,1.1,1,DEK,DEK+6,GEEL5); v.bol(x,d-2.4,DEK+7,2,1.6,2,R)
     return af(v)
-def rups(v,w,d,R=GRN):
-    """rups van bollen, het beeld van de hele gym"""
-    n=max(3,(w-18)//12+1); z=DEK; y=11.5
-    for i in range(n-1,-1,-1):
-        x=12+i*12; g=(8.6 if n>3 else 8) if i==0 else 7.2; b=z+g-.8+(2.5 if i==0 else 1.8*(i%2)); Q=[R,GEEL5][i%2] if i else R
-        v.bol(x,y+(2 if i==0 else 0),b,g,g*.6,g*.84,Q,lambda q,x=x,b=b:np.where((abs(q.x-x-1)<1.1)&(q.z>b+3),-.7,0)-.1)
-        if i: v.bol(x,14,b-g*.84+1,2.2,1.8,2.4,ROOD)
-        else: k=(x,y+2,b,g)
-    x,y,b,g=k
-    for s in (-1,1): oog(v,x+s*3.5,y+g*.56,b+1.6,2.7); spriet(v,[(x+s*2.6,y-1,b+g*.84-1),(x+s*4.6,y-1,b+g*.84+4)],.9,ROOD,1.9,GEEL5)
-    v.bol(x,y+g*.62,b-2.8,1.7,1.2,1.4,ROOD,schaduw=False)
-def kever(R=ROOD):
-    def f(v,w,d):
-        """lieveheersbeestje: bol schild met naad en stippen, kop vooraan"""
-        cx,cy=w/2+4,11; rx,ry,rz=min(19,w*.34),9.5,14; X,Y=cx+1,cy+v.h+1
-        def schild(q):
-            i,j,k=(q.x-X)/rx,(q.y-Y)/ry,(q.z-DEK)/rz; o=np.zeros(len(q.x),bool); u=q.x-X; s=(q.y-Y)-(q.z-DEK)          # stippen rond op het scherm: s = hoogte in beeld
-            for a,c,e in ((-.40,-9.5,2.7),(.40,-9.5,2.7),(-.62,-1.5,2.8),(.30,-2.5,3),(.80,-3.5,2.4),(-.12,3.5,2.4),(.62,4,2)): o|=np.hypot(u-a*rx,s-c)<e
-            naad=(abs(q.x-X)<.8)&(k>.55); return np.where(naad,1.5,np.where(o,1.3,-.1)),[R,ZW],np.where(o&~naad,1,0)
-        v.bol(cx,cy,DEK,rx,ry,rz,R,schild); x=cx-rx+.5; v.bol(x,cy+3,DEK+7,7.2,4.6,6,ZW)
-        for s in (-1,1): oog(v,x+s*3,cy+6.8,DEK+8,2.5); spriet(v,[(x+s*2.6,cy+2,DEK+13),(x+s*5,cy+2,DEK+18.5)],.9,ZW,1.8,GEEL5)
-        for a in (-.1,.35,.8): v.bol(cx+rx*a,cy+ry*.86,DEK+1.4,2.4,1.8,1.6,ZW)
-    return f
-def vleugel(v,x,y,z,hoek,l,b):
-    """doorzichtige vleugel die met zijn punt op het lijf staat; hoek in graden (90 = recht omhoog), donkere rand rondom"""
-    a=math.radians(hoek); ca,sa=math.cos(a),math.sin(a); L=lambda X,Z:((X-x-1)*ca+(Z-z)*sa,-(X-x-1)*sa+(Z-z)*ca)
-    def e(X,Z): i,j=L(X,Z); t=np.clip(i/l,0,1); return np.hypot((i-l/2)/(l/2),j/(b/2*(.55+.6*t)))
-    v.zet(lambda X,Y,Z:np.maximum((e(X,Z)-1)*b/2,abs(Y-y-v.h-1)-1),lambda q:np.where(e(q.x,q.z)>.74,1.6,np.where(abs(L(q.x,q.z)[1])<.6,1,-.2)),GLAS,x=(x-l-2,x+l+4),z=(z-2,z+l+2),schaduw=False)
-def bijtje(v,x,y,z,k,lang):
-    """bij schuin van voren: kop links vooraan, gestreept lijf erachter, twee vleugels op de rug"""
-    X=x+lang*.62; st=lambda q:(np.zeros(len(q.x)),[GEEL5,ZW],np.where((rij(q.x-x+40-k)%(k+1)>=(k+1)//2+(k>7))&(q.x>x+k*.5),1,0))
-    v.buis([(X+lang*.5,y-3,z,1.8),(X+lang*.5+4,y-3,z-.5,.5)],1,ZW); v.bol(X,y-3,z+.4,lang*.56,k*.75,k*.95,GEEL5,st)
-    vleugel(v,X+1,y-3.5,z+k*.7,56,k*1.65,k*1.05); vleugel(v,X-2,y-2.5,z+k*.7,92,k*1.95,k*1.15)
-    v.bol(x,y+2,z,k,k*.62,k*.86,GEEL5)
-    for s in (-1,1): oog(v,x+s*k*.42,y+2+k*.55,z+(1.4 if k>8 else 2.8),2.5); spriet(v,[(x+s*k*.3,y+1,z+k*.8),(x+s*k*.6-1,y+1,z+k*.8+4)],.9,ZW,1.5,ZW)
-    v.bol(x,y+2+k*.62,z-3,1.6,1,1.2,ROOD,schaduw=False)
-def bij(v,w,d): bijtje(v,9.5,12,DEK+6.4,6.8,13.5)
-def groteBij(v,w,d):
-    bijtje(v,w/2-15,12,DEK+8,8.4,34)
-    for a in (-2,7,16): v.bol(w/2+a,14.5,DEK+1.6,2,1.8,2.4,ZW)
+# ---- de Pokémon op de wagens: de echte sprites van de game, nooit geschaald of nagetekend
+def _pal(f): return ([tuple(map(int,l.split()[:3])) for l in open(f).read().split('\n')[3:] if l.strip()]+[(0,0,0)]*16)[:16]
+ZAALK=[tuple(k)[:3] for R in (KALK,STEEN[:4],ZW,ROOD,GEEL5[:4],GRN[:4],HERA,TURK,MAGR,HOUT,GOUD,GLAS,hx('e87018')) for k in R]     # laatste: het oranje van Volcarona, ook voor Combee en Paras
+def passen(q,nrs,grens=38):
+    """kleuren van een Pokémon die dicht bij een kleur van de zaal liggen, nemen die over: er zijn 13 paletten voor de hele kaart. Grijs blijft grijs en twee kleuren van dezelfde Pokémon worden nooit één tint."""
+    from gymzaal import _ver
+    vaal=lambda k:max(k)-min(k)<34
+    Z=ZAALK; n=[i for i in nrs if q[i]!=LIJN]; D=_ver([q[i] for i in n]+Z)[:len(n),len(n):]; q=list(q); vol={LIJN}
+    for d,i,j in sorted((D[i,j]+30*(vaal(q[n[i]])!=vaal(Z[j])),i,j) for i in range(len(n)) for j in range(len(Z))):
+        if d<=grens and n[i]>=0 and Z[j] not in vol: q[n[i]]=Z[j]; vol.add(Z[j]); n[i]=-1
+    return q
+def poke(soort,lijn=LIJN,ow=False):
+    """de frontsprite (eerste beeldje) of de overworld-sprite, bijgesneden; het zwart van de buitenlijn wordt de donkere lijn van deze kaart"""
+    d=REPO+f'graphics/pokemon/{soort}/'; a=np.array(Image.open(d+('overworld.png' if ow else 'anim_front.png' if os.path.exists(d+'anim_front.png') else 'front.png'))); a=(a[:32,:32] if ow else a[:64,:64])%16; k=np.argwhere(a>0); (y0,x0),(y1,x1)=k.min(0),k.max(0)+1; a=a[y0:y1,x0:x1]; c=C(a.shape[1],a.shape[0])
+    q=[lijn if lijn and .3*r+.59*g+.11*b<27 else (r,g,b) for r,g,b in _pal(d+('overworld_normal.pal' if ow else 'normal.pal'))]
+    if lijn: q=passen(q,np.unique(a[a>0]).tolist())
+    for y,x in np.argwhere(a>0): c.p(int(x),int(y),q[a[y,x]])
+    return c
+def praal(n,soort,R,R2,dx=0,voor=9,schaduw=1,bloem=0,d=24,o=None):
+    """praalwagen van n cellen met een Pokémon op het dek: voeten `voor` px achter de voorrand, slagschaduw op de planken; bloem = pollen op de lege hoeken"""
+    w=wagen(n,(lambda v,w,d:perk(v,w,d,bloem)) if bloem else (lambda *a:None),R,R2,d); m=o or poke(soort); X=(w.w-m.w)//2+dx; dek=w.h-13; Y=dek-voor-m.h+1; e=max(0,-Y); c=C(w.w,w.h+e); c.at(w,0,e); Y+=e
+    if schaduw:                                                 # ovaal van de breedte van de voeten, iets naar rechts (licht van linksboven)
+        v=np.nonzero((m.a[-9:,:,3]>0).any(0))[0]; a,b=X+v.min()-1,X+v.max()+4; cx,cy,rx=(a+b)/2,Y+m.h-2.5,(b-a)/2+1
+        for y in range(int(cy)-5,int(cy)+6):
+            for x in range(int(cx-rx),int(cx+rx)+2):
+                k=tuple(int(t) for t in c.a[y,x,:3]) if 0<=y<c.h and 0<=x<c.w else None
+                if k in HOUT[:3] and ((x+.5-cx)/rx)**2+((y+.5-cy)/4.6)**2<1: c.p(x,y,HOUT[min(3,HOUT.index(k)+(2 if HOUT.index(k)==0 else 1))])
+    c.at(m,X,Y); return c
+# elke wagen een andere soort (alleen soorten uit docs/concept/VINDPLAATSEN.md). Vrijstaande wagens dragen lage Pokémon, zodat je de vloer en de stoet erachter blijft zien.
+PRAAL=dict(pupoodle=(3,'pupoodle',TURK,KALK,dict(voor=7)),combee=(4,'combee',MAGR,GEEL5),caterpie=(3,'caterpie',MAGR,GEEL5),yanma=(5,'yanma',TURK,KALK),durant=(4,'durant',MAGR,GEEL5,dict(voor=7,dx=2)),venipede=(5,'venipede',MAGR,GEEL5,dict(bloem=16)),
+    paras=(3,'paras',MAGR,GEEL5),kricketot=(3,'kricketot',TURK,KALK),purrpillar=(6,'purrpillar',MAGR,GEEL5,dict(bloem=19,voor=5)),volcarona=(7,'volcarona',MAGR,KALK,dict(bloem=22,d=40,voor=13)),ledian=(3,'ledian',MAGR,GEEL5))
+POKE={}
+def pronk(naam):
+    if not POKE: POKE.update((n,poke(q[1])) for n,q in PRAAL.items())      # in vaste volgorde, zodat elke bouw dezelfde kleuren geeft
+    q=PRAAL[naam]; return praal(*q[:4],o=POKE[naam],**(q[4] if len(q)>4 else {}))
+def perk(v,w,d,n):
+    """papieren bloemen op de twee lege hoeken van een lange wagen, n px breed"""
+    for i,x in enumerate((n*.5+1,w-n*.5-1)):
+        for a in (-1,0,1): v.bol(x+a*n*.3,11+(a==0)*4,DEK+1,n*.24,3.2,3.6,BLAD)
+        for a,y,z,Q in ((-.24,14,6,(MAGR,GEEL5)[i]),(.22,13,8.5,(GEEL5,MAGR)[i])):
+            for t in range(6): u=t*math.pi/3+.5; v.bol(x+a*n+math.cos(u)*3.2,y+.5,DEK+z+math.sin(u)*3.2,2.1,1.7,2.1,Q,schaduw=False)
+            v.bol(x+a*n,y+2.2,DEK+z,1.9,1.6,1.9,MAGR if Q is GEEL5 else GEEL5,schaduw=False)
 def bloemen(v,w,d):
     """bolle papieren bloemen in een perk"""; n=w
     for x in range(5,w-3,6): v.bol(x,13+(x%4),DEK+1,4.2,3.6,4.4,BLAD)
@@ -75,20 +78,6 @@ def bloemen(v,w,d):
         v.cil(x,y,1.2,1,DEK,z,BLAD)
         for i in range(6): a=i*math.pi/3+.5; v.bol(x+math.cos(a)*r,y+.5,z+math.sin(a)*r,r*.62,r*.5,r*.62,Q,schaduw=False)
         v.bol(x,y+2.4,z,r*.55,r*.5,r*.55,H_,schaduw=False)
-def vlinder(v,w,d,R=MAGR,k=None,hel=.38):
-    """vlinder die op het punt staat op te vliegen: de vleugels lopen als schuine vlakken omhoog naar buiten"""
-    k=k or (w-6)/56; cx,cy=w/2,d*.48; X,Y=cx+1,cy+v.h+1; dk=(d-3)/21; b=DEK+5*dk
-    def plan(x,y): i=abs(x-X)/k; j=(y-Y)/dk; return np.minimum(np.hypot((i-15.5)/12.5,(j+3)/7.6),np.hypot((i-11.5)/9,(j-5)/5.4))
-    def f(x,y,z): return np.maximum((plan(x,y)-1)*6*dk,abs(z-b-hel*abs(x-X))-1.1)
-    def st(q):
-        a=plan(q.x,q.y); i=abs(q.x-X)/k; j=(q.y-Y)/dk; p1=np.hypot((i-18.5)/4.6,(j+3)/3.3); p2=np.hypot((i-13)/3,(j-6)/2.1); top=q.nz>.3; rand=a>.86; ader=(abs(((np.arctan2(j,i)*4.2)%1)-.5)<.1)&(np.hypot(i,j)>7)&(k>1.3)
-        return np.where(~top,.6,np.where(rand,-.2,np.where(p1<1,-.2,np.where(ader,.9,0)))),[R,ZW,GEEL5,TURK],np.where(rand|~top,1,np.where(p1<.5,3,np.where((p1<1)|(p2<1),2,0)))
-    v.zet(f,st,R,z=(DEK,DEK+40*k+4),schaduw=False); g=max(1.15,dk*.9)
-    v.buis([(cx,cy-8*dk,b+1,2.6*g),(cx,cy+3*dk,b+2,3.4*g),(cx,cy+6*dk,b+3,3.4*g)],3*g,GEEL5,lambda q:(np.zeros(len(q.x)),[GEEL5,ZW],np.where(rij(q.y/g/2)%2==0,1,0)))
-    y=cy+8*dk; v.bol(cx,y,b+4*g,5.4*g,3.6*g,4.4*g,ZW)
-    for s in (-1,1): oog(v,cx+s*2.6*g,y+3.4*g,b+4.6*g,max(2.5,2.1*g)); spriet(v,[(cx+s*2*g,y,b+8*g),(cx+s*5*g,y,b+13*g)],.9,ZW,1.8*g,GEEL5)
-    if k>1: v.cil(cx,cy,5,4,DEK,b,GEEL5)
-def koningsvlinder(): return wagen(7,lambda v,w,d:vlinder(v,w,d,HERA,k=1.78,hel=.42),MAGR,KALK,d=40,h=42)
 # ---- schotten: de scheiding van de opstelvakken; cellen (x,y) in een kader van w x h cellen
 def schot(cel,w,h,R=TURK):
     """laag houten schot met een wit bovenblad; valt binnen zijn cellen, met gouden knoppen op de uiteinden en hoeken"""
@@ -186,7 +175,7 @@ def verftafel():
     k=C(9,4); k.r(0,1,4,2,HOUT[1]); k.r(5,0,8,3,TURK[1]); k.r(5,0,8,0,TURK[0]); k.outline(LIJN); return bovenop(tafel(2),(op[0],1,12),(op[1],10,9),(op[2],19,12))
 if __name__=='__main__':
     import sys
-    L=[wagen(5,rups,MAGR,GEEL5),wagen(4,rups,MAGR,GEEL5),wagen(4,vlinder,HERA,GEEL5),wagen(4,kever(),GEEL5,ROOD),wagen(3,kever(HERA),KALK,HERA),wagen(3,rups,TURK,KALK),wagen(2,bij,TURK,MAGR),wagen(2,bloemen,GRN,KALK),koningsvlinder(),schot([(0,0),(1,0),(2,0),(3,0)],4,1),schot([(0,0),(1,0),(1,1),(1,2)],2,3),poortje(TURK,0),*[vloertrom(R,n,k) for R,n in ((ROOD,0),(HERA,1),(MAGR,2)) for k in (0,1)],gordijn(ROOD,0,0),gordijn(ROOD,0,1),gordijn(HERA,1,0),gordijn(MAGR,2,0),deurtje(),bel16(),bloempot(),naaimachine(),raam_(uit='zee',gord=ROOD)]
+    L=[*map(pronk,PRAAL),wagen(3,bloemen,TURK,KALK),schot([(0,0),(1,0),(2,0),(3,0)],4,1),schot([(0,0),(1,0),(1,1),(1,2)],2,3),poortje(TURK,0),*[vloertrom(R,n,k) for R,n in ((ROOD,0),(HERA,1),(MAGR,2)) for k in (0,1)],gordijn(ROOD,0,0),gordijn(ROOD,0,1),gordijn(HERA,1,0),gordijn(MAGR,2,0),deurtje(),bel16(),bloempot(),naaimachine(),raam_(uit='zee',gord=ROOD)]
     S=C(480,250); S.r(0,0,479,249,VLOER_[1]); x=y=4; rh=0
     for o in L:
         if x+o.w>475: x=4; y+=rh+6; rh=0

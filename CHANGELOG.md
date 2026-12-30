@@ -9953,3 +9953,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2224] - Drie ideeën afgehandeld
 - Jordi: "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Bijgewerkt in `IDEEEN_OPEN.md`, `POKEMON.md`, `TODO.md` en de SPEC van de astronaut.
+
+### [v.0.0.2225] - Vijf routes met een naam
+- Jordi: Poncho Pass (Hoge pas), Tango Coast (Kustpad), Yerba Road (Watervalroute), Inti Trail (Inkapad) en Liana Drop (Jungle-afdaling, was Bajada Path). Op de regiokaart, in de naambalk en op de borden. De Kloven zijn nog open.

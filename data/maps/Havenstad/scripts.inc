@@ -111,11 +111,11 @@ Havenstad_Text_GeefKlaar:
 
 Havenstad_Text_Sign1:
 	.string "Malos Aires\n"
-	.string "West: Kustpad$"
+	.string "West: Tango Coast$"
 
 Havenstad_Text_Sign2:
 	.string "Malos Aires\n"
-	.string "East: Watervalroute$"
+	.string "East: Yerba Road$"
 
 Havenstad_Text_Sign3:
 	.string "Malos Aires\n"

@@ -446,7 +446,7 @@
     },
     {
       "id": "MAPSEC_HOGE_PAS",
-      "name": "Hoge Pas",
+      "name": "Poncho Pass",
       "x": 10,
       "y": 2,
       "width": 3,
@@ -559,7 +559,7 @@
     },
     {
       "id": "MAPSEC_KUSTPAD",
-      "name": "Kustpad",
+      "name": "Tango Coast",
       "x": 1,
       "y": 11,
       "width": 4,
@@ -582,7 +582,7 @@
     },
     {
       "id": "MAPSEC_WATERVALROUTE",
-      "name": "Watervalroute",
+      "name": "Yerba Road",
       "x": 8,
       "y": 12,
       "width": 2,
@@ -1460,7 +1460,7 @@
     },
     {
       "id": "MAPSEC_JUNGLE_AFDALING",
-      "name": "Bajada Path",
+      "name": "Liana Drop",
       "x": 14,
       "y": 9,
       "width": 3,
@@ -1609,7 +1609,7 @@
     },
     {
       "id": "MAPSEC_INKAPAD",
-      "name": "Inkapad",
+      "name": "Inti Trail",
       "x": 19,
       "y": 5,
       "width": 1,

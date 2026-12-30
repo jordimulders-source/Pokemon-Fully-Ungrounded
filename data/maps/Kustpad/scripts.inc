@@ -61,10 +61,10 @@ Kustpad_Text_RocioPost:
 	.string "tide has an opinion.$"
 
 Kustpad_Text_Sign1:
-	.string "Kustpad\n"
+	.string "Tango Coast\n"
 	.string "West: Gletsjergrot$"
 
 Kustpad_Text_Sign2:
-	.string "Kustpad\n"
+	.string "Tango Coast\n"
 	.string "East: Malos Aires$"
 

@@ -10421,3 +10421,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2335] - Levend Sielo: proef op drie routes
 - Op Altiplano Trail, Nevado Pass en Riel Road wordt een soort schaars als je hem veel verslaat of vangt, en kan hij van de route verdwijnen. Na drie dagen rust komt hij terug. Wie nergens anders zit, wordt alleen zeldzaam.
 - De Pokédex toont altijd de echte stand. Debugmenu > Utilities: "Eco: empty next" en "Eco: rest 1 day". Wacht op Jordi: `docs/concept/ecologie/README.md`.
+
+### [v.0.0.2336] - Gymleaders: overworlds gestart
+- Acht prompts met bijlagen staan klaar in de Gemini-balie, elk met een echte Emerald-sprite als mal.

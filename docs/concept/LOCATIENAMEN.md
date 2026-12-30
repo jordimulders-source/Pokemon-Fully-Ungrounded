@@ -37,6 +37,7 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
 | **Dulce Dunes** | Woestijnroute | *dulce de leche*, zandkleurig ("is eigenlijk wel tof", 30 dec) |
 | **Pincho Road** | Cactuswoestijn | *pincho* = stekel ("Pincho Road ook", 30 dec) |
+| **Cumbia Canyon** | Kloven | *cumbia*, de dans (ook het titelthema) |
 | **Poncho Pass** | Hoge pas | poncho, tegen de kou |
 | **Tango Coast** | Kustpad | op weg naar Malos Aires |
 | **Yerba Road** | Watervalroute | *yerba* = het blad van mate |
@@ -62,4 +63,39 @@ Vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail,
 
 Op 30 dec niet gekozen: Pisco Pass, Soroche Pass, Wayra Pass, Siesta Pass, Ceviche Coast, Pampero Coast, Alfajor Shore, Viento Walk, Guava Grove, Rugido Way, Tereré Trail, Tucano Way, Choclo Climb, Chaski Road, Quipu Trail, Quinoa Climb, Caipora Path, Cacao Descent.
 
-**Kloven, open** (Jordi: "kloven meer suggesties"; niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge). Ronde 3 (Claude): Bandido Gulch, Guanaco Gulch, Grito Gorge (*grito* = schreeuw), Cumbia Canyon, Rojo Ravine.
+Kloven = Cumbia Canyon (Jordi, 30 dec). Niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge, Bandido Gulch (Jordi: "ik heb nog niet besloten wat ik met La Banda doe"), Guanaco Gulch, Grito Gorge, Rojo Ravine.
+
+## Dorpen en bijzondere plekken (voorstellen Claude, 30 dec, wachten op Jordi)
+Eerste = voorkeur Claude. Kloofdorp, Watervalstad, Oerwouddorp, Koffiedorp, Rivierdorp en Vissersdorp hebben in `region_map_sections.json` nog geen `name`.
+
+| Werktitel | Suggesties |
+|---|---|
+| Oerwouddorp | Copacabaña (*copa* = boomkruin + *cabaña* = hut, Copacabana), Las Copas |
+| Koffiedorp | Buenas Tazas (*buenas tardes* + *taza* = kopje), Tintico (Colombiaans zwart koffietje) |
+| Meren | Chocolago (chocola + *lago*), Lagolinda |
+| Rivierdorp | Mercanoa (*mercado* + *canoa*), Remolino (draaikolk) |
+| Vissersdorp | Calamarina (*calamar* + *marina*), Último Puerto (laatste haven) |
+| Haven | Puerto Adiós, Puerto Siesta |
+| Hoog meer | Titotora (Titicaca + *totora* = riet), Balsa Bay (*balsa* = rietboot) |
+| Kloofdorp | Balconcito (balkonnetje), Terrazul (*terraza* + *azul*) |
+| Watervalstad | Salpica (*salpicar* = spetteren), Aguarriba (*agua* + *arriba*) |
+| Wijnvallei | Malbeca (malbec), Uvita (druifje) |
+| Galápagos | Islas Curiosas, Galapalma |
+| League | Machu Pikachu, Alto Supremo |
+| Onweersmoeras | Relámpantano (*relámpago* = bliksem + *pantano* = moeras), Trueno Marsh |
+| Kratervallei | Valle Lunático, Luna Seca (droge maan) |
+| Tafelberg | Mesa Perdida (verloren tafel), Mesa Nublada |
+| Sneeuwtoppen | Dientes Blancos (witte tanden), Cumbre Blanca |
+| Gletsjer | Crujido Glacier (*crujido* = gekraak), Hielo Viejo (oud ijs) |
+| Waterval | Gran Garganta (grote keel), Trueno Falls |
+| Krimpwereld | Chiquitierra (*chiquita* + *tierra*), Hormiga Fields (mier) |
+| Kleurenberg | Mount Pintado (geverfd), Monte Arcoíris (regenboog) |
+| Schroothoop | Chatarra Yard (*chatarra* = schroot), Óxido Yard (roest) |
+| Nevelwoud | Neblina Woods (mist), Bosque Bruma |
+| Verdronken woud | Igapó Forest (woord uit het Tupi voor overstroomd bos), Raíz Mojada (natte wortel) |
+| Kruinwoud | Canopia (canopy + utopia), Dosel Woods |
+| Zwammenrijk | Hongolandia (*hongo* = paddenstoel), Hongo Hollow |
+| Fairy wereld | Duendia (*duende* = kaboutergeest), Hada Garden (fee) |
+| Wolken | Algodonia (*algodón* = katoen, ook in suikerspin), Nubelandia |
+| Verlaten ruïnes | Ruinas Mudas (zwijgende ruïnes), Las Olvidadas |
+| Psychic tempel | Templo Tranquilo, Mente Temple |

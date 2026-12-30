@@ -5,6 +5,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Kramen, parasols, banken en was in de dorpen (`dorp.py`) komen uit `spullen9.py`, dat Jordi te 2D vond: vervangen door `spullen10.py` zodra hij die goedkeurt. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
+- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "zoveel mogelijk uniek"): schetsen per plek op vellen, eerst de jungles (Liana Drop, Astrazonas, Kruinwoud) en de Sneeuwtoppen; daarna tonen. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -12,8 +13,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Gevechtsachtergrond Salterra: A droog, B met water, of beide | `docs/concept/gevechtsachtergronden/r5/` |
-| Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 6 (alle zes de kamers; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin A, B of C; Dragon: De Standbeelden | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
@@ -22,6 +22,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Spoortunnel staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
+| Sfeerbeeld bij eerste bezoek: bewegend beeld of filmpje? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |

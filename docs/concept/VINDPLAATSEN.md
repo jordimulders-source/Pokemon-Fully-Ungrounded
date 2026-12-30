@@ -82,7 +82,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 |---|---|---|---|---|---|
 | Pincho Road (Cactuswoestijn) | woestijn | 36–38 | **Hippowdon**, **Cacturne**, **Krokorok**, **Vibrava**, Bramblin, **Durant**, **Sandaconda**, **Centiskorch**, **Kudoro**, **Larvesta**, **Gabite**, **Brainglass** | – | Magikarp, Barboach, Whiscash, Gyarados |
 | Sneeuwtoppen | sneeuw, vrieskou, berg | 38–41 | **Saunowman**, **Piloswine**, **Abomasnow**, Bergmite, **Eiscue**, Sneasel, **Sealeo**, **Sawsbuck (Winter)**, **Clionice**, **Ninetales (Alola)**, Frigibax, **Jynx (regional)** | – | – |
-| Kloven | berg, grot, woestijn | 38–40 | **Gurdurr**, **Spinarak**, **Graveler**, **Machoke**, **Ferroseed**, **Glimmet**, **Braviary**, **Mosaguar**, **Marowak**, Absol, **Hitmonchan (regional)**, **Pupitar** | – | Magikarp, Whiscash, Barboach, Gyarados |
+| Cumbia Canyon (Kloven) | berg, grot, woestijn | 38–40 | **Gurdurr**, **Spinarak**, **Graveler**, **Machoke**, **Ferroseed**, **Glimmet**, **Braviary**, **Mosaguar**, **Marowak**, Absol, **Hitmonchan (regional)**, **Pupitar** | – | Magikarp, Whiscash, Barboach, Gyarados |
 | Wijnvallei | grasland, zoetwater (water) | 39–41 | **Doduo**, **Hornlet**, **Deerling (Summer)**, **Flabébé (Red)**, **Bouffalant**, **Ponyta**, **Miltank**, **Flabébé (Yellow)**, **Heatmor**, **Tauros**, **Poltchageist**, **Heracross** | – | Palpitoad, Gyarados, Poliwhirl, **Basculin (White Striped)**, Gumfish, **Slowbro**, Feebas, **Dragonair** |
 | Kloofdorp | hoogvlakte, berg | 39–41 | **Sandslash**, Minccino, **Mightyena**, **Princadee**, **Harvestilt**, **Cuychu**, **Dubwool**, Thievul, Zapacha, Eevee, **Gnomad**, Orbeetle | – | – |
 | Meren | bos, zoetwater | 40–43 | **Shroomish**, **Hoothoot**, **Capybarrel**, **Deerling (Autumn)**, **Pineco**, **Combee**, **Scatterbug**, **Impidimp**, **Stufful**, **Emolga**, **Smeargle**, **Zorua** | **Masquerain**, **Chewtle**, **Stunfisk**, **Dewpider**, **Floatzel** | Poliwhirl, Palpitoad, **Basculin (Red Striped)**, **Basculin (White Striped)**, Blobble, **Slowbro**, Feebas, **Dragonair** |
@@ -194,7 +194,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Alakazam | Psychic | Psychic tempel 1% · evolutie: Kadabra, lv 37 |
 | Alakazam (regional) | Dark/Psychic | evolutie: Kadabra (regional), lv 37 |
 | Machop | Fighting | Spoortunnel 10% |
-| Machoke | Fighting | Kloven 10%; Inti Trail 3 (Inkapad) 20% · evolutie: Machop, lv 28 |
+| Machoke | Fighting | Cumbia Canyon (Kloven) 10%; Inti Trail 3 (Inkapad) 20% · evolutie: Machop, lv 28 |
 | Machamp | Fighting | evolutie: Machoke, lv 37 |
 | Bellsprout | Grass/Poison | Yerba Road (Watervalroute) 10% |
 | Weepinbell | Grass/Poison | Kruinwoud 10%; Liana Drop 3 (Jungle-afdaling) 10%; Tafelberg 10% · evolutie: Bellsprout, lv 21 |
@@ -202,7 +202,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Tentacool | Water/Poison | Tango Coast (Kustpad) 60% (surfen) |
 | Tentacruel | Water/Poison | Marea Coast (Strandroute) 60% (surfen); Azul Strait (Zeeroute) 30% (Old Rod); Galápagos 70% (Old Rod) · evolutie: Tentacool, lv 27 |
 | Geodude | Rock/Ground | Spoortunnel 10%; Kratergrot 20% |
-| Graveler | Rock/Ground | Kloven 10% · evolutie: Geodude, lv 25 |
+| Graveler | Rock/Ground | Cumbia Canyon (Kloven) 10% · evolutie: Geodude, lv 25 |
 | Golem | Rock/Ground | evolutie: Graveler, lv 37 |
 | Ponyta | Fire | Wijnvallei 10% |
 | Rapidash | Fire | evolutie: Ponyta, lv 40 |
@@ -233,9 +233,9 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Exeggutor | Grass/Psychic | evolutie: Exeggcute, Leaf Stone |
 | Exeggutor (Alola) | Grass/Dragon | evolutie: Exeggcute, level-up, Dragon-type in het team |
 | Cubone | Ground | Lagunegrot 5% |
-| Marowak | Ground | Kloven 4%; Zwammenrijk 10% · evolutie: Cubone, lv 28 |
+| Marowak | Ground | Cumbia Canyon (Kloven) 4%; Zwammenrijk 10% · evolutie: Cubone, lv 28 |
 | Hitmonlee (regional) | Fire | Inti Trail 3 (Inkapad) 1% · evolutie: Tyrogue, lv 20, Attack > Defense |
-| Hitmonchan (regional) | Ice | Kloven 1% · evolutie: Tyrogue, lv 20, Attack < Defense |
+| Hitmonchan (regional) | Ice | Cumbia Canyon (Kloven) 1% · evolutie: Tyrogue, lv 20, Attack < Defense |
 | Koffing | Poison | Schroothoop 10% |
 | Weezing | Poison | Spooktunnel 20% · evolutie: Koffing, lv 30 |
 | Chansey | Normal | evolutie: Happiny, level-up, overdag, met Oval Stone of Happiny, Oval Stone, overdag |
@@ -254,7 +254,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pinsir | Bug/Ground | Krimpwereld 1%; Corriente Walk (Rivierroute) 1%; Kruinwoud 1% |
 | Tauros | Normal | Wijnvallei 4% |
 | Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Dulce Dunes (Woestijnroute) 84% (Super Rod); en 4 meer |
-| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Kloven 20% (Good Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
+| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Cumbia Canyon (Kloven) 20% (Good Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
 | Lapras | Water/Ice | Gletsjer 1% (surfen); Psychic tempel 1% (surfen); Corriente Walk (Rivierroute) 1% (surfen) |
 | Ditto | Normal | Yerba Road (Watervalroute) 1%; Glitch city 1% |
 | Eevee | Normal | Altiplano Trail (Hoogvlakte) 1%; Kloofdorp 4% |
@@ -272,7 +272,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Noctowl | Flying/Dark | Nevelwoud 20%; Psychic tempel 20%; Kruinwoud, in de kruinen 20% · evolutie: Hoothoot, lv 20 |
 | Ledyba | Bug/Normal | Nevado Pass (Bergroute) 10% |
 | Ledian | Bug/Normal | Krimpwereld 10% · evolutie: Ledyba, lv 20 |
-| Spinarak | Bug/Poison | Kloven 20% |
+| Spinarak | Bug/Poison | Cumbia Canyon (Kloven) 20% |
 | Ariados | Bug/Poison | Astrazonas (Diepe jungle) 10%; Corriente Walk (Rivierroute) 10%; Liana Drop 4 (Jungle-afdaling) 10% · evolutie: Spinarak, lv 22 |
 | Chinchou | Water/Electric | Onderwater 60% (surfen) |
 | Lanturn | Water/Electric | Azul Strait (Zeeroute) 60% (Good Rod) · evolutie: Chinchou, lv 27 |
@@ -326,7 +326,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Miltank | Normal | Wijnvallei 5% |
 | Blissey | Normal | evolutie: Chansey, lv 36 |
 | Larvitar | Rock/Ground | Poncho Pass (Hoge pas) 4% |
-| Pupitar | Rock/Ground | Kloven 1%; Inti Trail 3 (Inkapad) 4% · evolutie: Larvitar, lv 26 |
+| Pupitar | Rock/Ground | Cumbia Canyon (Kloven) 1%; Inti Trail 3 (Inkapad) 4% · evolutie: Larvitar, lv 26 |
 | Tyranitar | Rock/Dark | evolutie: Pupitar, lv 55 |
 | Poochyena | Dark | Altiplano Trail (Hoogvlakte) 10% |
 | Mightyena | Dark | Kloofdorp 10% · evolutie: Poochyena, lv 21 |
@@ -381,7 +381,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Lunatone | Rock/Cosmic | Kratervallei 10%; Kratergrot 5%; Ruimte 20% |
 | Solrock | Rock/Cosmic | Kratergrot 10%; Kratervallei 10%; Ruimte 10% |
 | Barboach | Water/Ground | Altiplano Trail (Hoogvlakte) 41% (Super Rod); Nevado Pass (Bergroute) 60% (Good Rod); Riel Road (Spoorroute) 30% (Old Rod); Locro Lagoon (Rode lagune) 60% (Good Rod); en 3 meer |
-| Whiscash | Water/Ground | Hoog meer 60% (Good Rod); Orilla Walk (Meerroute) 20% (Good Rod); Pincho Road (Cactuswoestijn) 60% (Good Rod); Kloven 30% (Old Rod); en 3 meer · evolutie: Barboach, lv 28 |
+| Whiscash | Water/Ground | Hoog meer 60% (Good Rod); Orilla Walk (Meerroute) 20% (Good Rod); Pincho Road (Cactuswoestijn) 60% (Good Rod); Cumbia Canyon (Kloven) 30% (Old Rod); en 3 meer · evolutie: Barboach, lv 28 |
 | Baltoy | Ground/Cosmic | Kleurenberg 4% |
 | Baltoy (regional) | Rock/Psychic | Locro Lagoon (Rode lagune) 4%; Rocoto Road (Laguneroute) 4% |
 | Claydol | Ground/Cosmic | Inti Trail 2 (Inkapad) 5%; Verlaten ruïnes 5% · evolutie: Baltoy, lv 32 |
@@ -395,7 +395,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Duskull | Ghost | Kleurenberg 10%; Verlaten ruïnes 20% |
 | Dusclops | Ghost | Spooktunnel 10%; Zwammenrijk 20% · evolutie: Duskull, lv 28 |
 | Tropius | Grass/Dragon | Tango Coast (Kustpad) 4%; Azul Strait (Zeeroute) 4%; Marea Coast (Strandroute) 4%; Vissersdorp 10% |
-| Absol | Dark/Fairy | IJsgrot 1%; Kloven 4% |
+| Absol | Dark/Fairy | IJsgrot 1%; Cumbia Canyon (Kloven) 4% |
 | Spheal | Ice/Water | IJsgrot 10% |
 | Sealeo | Ice/Water | Sneeuwtoppen 5%; Gletsjer 4% · evolutie: Spheal, lv 28 |
 | Walrein | Ice/Water | Gletsjergrot 1%; Tango Coast (Kustpad) 1% · evolutie: Sealeo, lv 40 |
@@ -457,7 +457,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Drilbur | Ground | Spoortunnel 5%; Lagunegrot 10% |
 | Excadrill | Ground/Steel | Liana Drop 1 (Jungle-afdaling) 20%; Inti Trail 3 (Inkapad) 10% · evolutie: Drilbur, lv 31 |
 | Timburr | Fighting | Spoortunnel 20% |
-| Gurdurr | Fighting | Kloven 20% · evolutie: Timburr, lv 25 |
+| Gurdurr | Fighting | Cumbia Canyon (Kloven) 20% · evolutie: Timburr, lv 25 |
 | Conkeldurr | Fighting | Yerba Road (Watervalroute) 4% · evolutie: Gurdurr, lv 37 |
 | Tympole | Water | Hoog meer 30% (Old Rod); Hoog meer 10%; Tafelberg 70% (Old Rod); Liana Drop 4 (Jungle-afdaling) 60% (Good Rod); en 1 meer |
 | Palpitoad | Water/Ground | Orilla Walk (Meerroute) 30% (surfen); Orilla Walk (Meerroute) 30% (Old Rod); Wijnvallei 70% (Old Rod); Meren 30% (Old Rod) · evolutie: Tympole, lv 25 |
@@ -493,7 +493,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Alomomola | Water | Azul Strait (Zeeroute) 1% (surfen); Galápagos 4% (Super Rod); Galápagos 1% (surfen) |
 | Joltik | Bug/Electric | Waterval 5% |
 | Galvantula | Bug/Electric | Krimpwereld 4%; Liana Drop 3 (Jungle-afdaling) 5%; Liana Drop 4 (Jungle-afdaling) 4% · evolutie: Joltik, lv 28 |
-| Ferroseed | Grass/Steel | Kloven 10%; Inti Trail 1 (Inkapad) 10% |
+| Ferroseed | Grass/Steel | Cumbia Canyon (Kloven) 10%; Inti Trail 1 (Inkapad) 10% |
 | Ferrothorn | Grass/Steel | Nevelwoud 5%; Kruinwoud, in de kruinen 5%; Liana Drop 2 (Jungle-afdaling) 5% · evolutie: Ferroseed, lv 30 |
 | Tynamo | Electric | Waterval 40% (Super Rod); Waterval 1% (surfen); Onweersmoeras 40% (Super Rod); Onweersmoeras 5% (surfen); en 2 meer |
 | Eelektrik | Electric | Yerba Road (Watervalroute) 15% (Super Rod); Onweersmoeras 15% (Super Rod); Corriente Walk (Rivierroute) 40% (Super Rod); Kruinwoud 15% (Super Rod); en 3 meer · evolutie: Tynamo, lv 24 |
@@ -512,7 +512,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Bouffalant | Normal | Wijnvallei 10%; Onweersmoeras 10%; Verdronken woud 10% |
 | Rufflet | Normal/Flying | Poncho Pass (Hoge pas) 5% |
 | Rufflet (regional) | Flying | Nevado Pass (Bergroute) 4% |
-| Braviary | Normal/Flying | Kloven 5%; Inti Trail 3 (Inkapad) 5% · evolutie: Rufflet, lv 34 |
+| Braviary | Normal/Flying | Cumbia Canyon (Kloven) 5%; Inti Trail 3 (Inkapad) 5% · evolutie: Rufflet, lv 34 |
 | Heatmor | Fire | Wijnvallei 4%; Kruinwoud 10%; Liana Drop 3 (Jungle-afdaling) 10% |
 | Durant | Bug/Steel | Pincho Road (Cactuswoestijn) 10%; Astrazonas (Diepe jungle) 10%; Liana Drop 3 (Jungle-afdaling) 5% |
 | Deino | Dark/Dragon | Poncho Pass (Hoge pas) 1%; Inti Trail 1 (Inkapad) 1% |
@@ -631,7 +631,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Finizen | Water | Tango Coast (Kustpad) 4% (surfen) |
 | Palafin | Water | Galápagos 4% (surfen) · evolutie: Finizen, lv 38 |
 | Orthworm | Steel | Lagunegrot 4% |
-| Glimmet | Rock/Poison | Kloven 10% |
+| Glimmet | Rock/Poison | Cumbia Canyon (Kloven) 10% |
 | Glimmora | Rock/Poison | Tafelberg 5% · evolutie: Glimmet, lv 35 |
 | Flamigo | Flying/Fighting | Locro Lagoon (Rode lagune) 10%; Rocoto Road (Laguneroute) 10% |
 | Tatsugiri (Curly) | Dragon/Water | Marea Coast (Strandroute) 4% (Super Rod); Azul Strait (Zeeroute) 1% (Super Rod); Vissersdorp 1% (Super Rod) |
@@ -673,7 +673,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Clionice | Ice | Gletsjer 10%; Sneeuwtoppen 4% · evolutie: Globsnail, lv 24 |
 | Cryomet | Ice/Cosmic | evolutie: Clionice, lv 44 |
 | Chiselcub | Rock | Kleurenberg 10%; Poncho Pass (Hoge pas) 5% |
-| Mosaguar | Rock | Kloven 5%; Inti Trail 3 (Inkapad) 4% · evolutie: Chiselcub, lv 30 |
+| Mosaguar | Rock | Cumbia Canyon (Kloven) 5%; Inti Trail 3 (Inkapad) 4% · evolutie: Chiselcub, lv 30 |
 | Gumfish | Water | Rocoto Road (Laguneroute) 41% (Super Rod); Locro Lagoon (Rode lagune) 40% (Super Rod); Locro Lagoon (Rode lagune) 5% (surfen); Orilla Walk (Meerroute) 15% (Super Rod); en 1 meer |
 | Blobble | Water | Hoog meer 15% (Super Rod); Meren 40% (Super Rod); Krimpwereld 40% (Super Rod); Waterval 4% (Super Rod); en 3 meer · evolutie: Gumfish, lv 30 |
 | Scrapstack | Steel | Spoortunnel 1%; Schroothoop 10% |
@@ -798,7 +798,7 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 | Dragon Scale | Kingdra | Azul Strait (Zeeroute) |
 | Dubious Disc | Porygon-Z | Glitch city |
 | Dusk Stone | Ceruledge, Chandelure, Mismagius, Ursaluna (Bloodmoon) | Spooktunnel, Gletsjergrot |
-| Fire Stone | Scovillain, Armarouge, Flareon, Vileplume (regional), Arcanine, Ninetales | Lagunegrot, Galápagos, Kloven |
+| Fire Stone | Scovillain, Armarouge, Flareon, Vileplume (regional), Arcanine, Ninetales | Lagunegrot, Galápagos, Cumbia Canyon (Kloven) |
 | Ice Stone | Glaceon, Mr. Mime (Galar), Poliwrath (regional) | Gletsjer, IJsgrot, Poncho Pass (Hoge pas) |
 | Kings Rock | Politoed, Slowking, Slowking (Galar) | Tango Coast (Kustpad) |
 | Leaf Stone | Leafeon, Exeggutor, Vileplume, Victreebel | Oerwouddorp, Wijnvallei, Kruinwoud, Nevelwoud, Switi Moksi City (Smeltkroes) |
@@ -808,7 +808,7 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 | Oval Stone | Chansey | Orilla Walk (Meerroute) |
 | Prism Scale | Milotic | Hoog meer |
 | Razor Claw | Weavile | Poncho Pass (Hoge pas) |
-| Razor Fang | Gliscor | Kloven |
+| Razor Fang | Gliscor | Cumbia Canyon (Kloven) |
 | Reaper Cloth | Dusknoir | Spooktunnel |
 | Shiny Stone | Florges (Blue), Florges (Orange), Florges (Red), Florges (White), Florges (Yellow), Cinccino, Starmie (regional) | Fairy wereld, Kleurenberg |
 | Sun Stone | Bellossom, Ludicolo (regional), Sunflora | San Picante (Woestijndorp), Pickup |

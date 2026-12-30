@@ -4,6 +4,18 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
+## Ronde 6 (30 dec, wacht op Jordi)
+Beelden: `r6/` (`vel.png` = alles). Jordi over ronde 5: "veel dingen zijn toch te 2d", "Alle poke balls kloppen niet, daar hebben we toch gewoon bestaande goede assets voor?", "Mag echt nog strenger gecheckt worden". Goed volgens hem: de boom, de berghut als geheel, het hologram met de blauwe Pokémon.
+
+- **Alle staande meubels opnieuw als volume** in `tools/concept/kaarten/meubels.py`; de met de hand getekende versies zijn uit de code.
+- **Center:** buizen met Pokémon weg (boekenrek en automaat ervoor in de plaats), nieuwe pc, bank, poefs, wereldbol op een steel, balie en genezingsmachine; alle Poké Balls uit de game. De wandkaart is de echte kaart van Sielo en krijgt in de ROM `MB_REGION_MAP`: druk op A en de kaart gaat open, zoals in Hoenn (nog niet in de emulator getest).
+- **Sambaschool:** Sunflora recht van voren, afgewerkte veren, DJ Rotom op het podium, kaptafel af, drie verschillende kledingstukken.
+- **Ovens** (La Caltura, Salterra) en de stookplaats in de boomhut: koepel met diepte en een donkere vuurmond.
+- **Salterra:** onregelmatige kristallen, bed op een blok in de nis.
+- **Berghut:** ski's met ronde punt, binding en stokken; slee met twee glij-ijzers; gekloofd hout met verschillende diktes.
+- **Het ronde gat in de boomhut:** uitkijk op de rivier, met een touwladder. Voorstel van Claude: maak de ladder de echte in- en uitgang en haal de deurmat onderaan weg. Nog niet gedaan.
+- **Controle:** `../ASSET_EISEN.md` (eisenlijst) en `assetkeur.py`; begonnen op 153 fouten, nu 0.
+
 ## Ronde 5 (30 dec, alle zes de kamers, wacht op Jordi, niet in de ROM)
 Vel: `r5/vel.png`. Jordi over ronde 4: "waarom hebben we daar een willekeurige zon en geen sunflora gezicht? De boomhut boom vind ik niet heel consistent", "ik zie ook npcs in objecten staan en het perspectief is nog niet altijd consistent. Bijv de boom in het onderste huisje is gewoon een 2d tekening", "doe echt alles veel strenger controleren".
 - **Gemeten:** `kamercheck.py` controleert per pixel poppetjes, overlap, kleedranden, muurranden en loopbare cellen. Begin: 126 fouten in de zes kamers (ook in de goedgekeurde drie van ronde 3), nu 0. De dichte cellen komen uit de getekende voeten (`cellen()`).
@@ -51,7 +63,7 @@ Jordi: "kijk er eens kritischer naar, inconsistente assets, lo fi, perspectief k
 | berghut | Helado Heights | blokhut met open haard en een slaapvloer met trap |
 
 ## Techniek
-- **Nieuwe kamer:** meubels uit `volume.py`, kamer in `huizen_binnen.py` (eindig met `return cellen(k)`), dan `python3 -B kamercheck.py` tot 0, dan omzetten, dan blind keuren.
+- **Nieuwe kamer:** meubels uit `meubels.py` (rekenen in `volume.py`), kamer in `huizen_binnen.py` (eindig met `return cellen(k)`), dan `assetkeur.py` en `kamercheck.py` tot 0 (`../ASSET_EISEN.md`), dan omzetten, dan blind keuren.
 - `tools/concept/kaarten/echt.py`: knipt echte meubels uit de tilesets (`ST` = de lijst, kolom en rij op het metatile-blad). Vel met alles: `python3 -B echt.py uit.png`.
 - `tools/concept/kaarten/interieur.py`: kleurenreeksen (`W`), omkleuren per kleurgroep (`st('sofa',h='rood')`), eigen stukken en de klasse `Kamer`. `interieur_r2.py`: de kamers.
 - Indelen: `python3 -B interieur_r2.py <uitmap> snel` (meldt onbereikbare cellen). Echt omzetten: zonder `snel`.

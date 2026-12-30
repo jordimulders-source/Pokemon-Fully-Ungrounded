@@ -2,10 +2,11 @@
 """Harde controle van een interieur op getekende pixels (Jordi, 30 dec: "doe echt alles veel strenger controleren").
 Gebruik: python3 -B kamercheck.py [kamer ...]   -> 0 fouten = mag naar de keurder.
  POP   poppetje niet op het celraster, in een dichte cel, of met pixels in/achter een voorwerp of een ander poppetje
+ OVER  voorwerp wordt in de game over een poppetje heen getekend (nooit uitzonderen)
  RAAK  twee voorwerpen overlappen of raken elkaar (minder dan 1 px ertussen)
  KLEED voorwerp staat half op een kleed   RAND voorwerp steekt door de muur of over wandversiering
  LOOP  je kunt door de voet van een voorwerp lopen   MUUR onzichtbare muur: dichte cel zonder voorwerp
-Bewuste uitzonderingen staan in k.mag: {('RAAK','ketel','boom')} of los op naam: {('POP','nurse')}."""
+Bewuste uitzonderingen staan in k.mag: {('RAAK','ketel','boom')} of los op naam: {('RAND','kern')}; liefst een paar."""
 import sys,numpy as np
 from PIL import Image
 import echt
@@ -47,7 +48,7 @@ def check(k):
             if (m&b).any() and not y2<=yb-14: fout('POP',f'{n} en {a}: {int((m&b).sum())} px door elkaar bij cel ({x},{y})',n,a)
         over=np.kron(~k.dicht,np.ones((P,P),bool))
         for a,_,_,_,_,b in O:
-            if (m&b&over).any(): fout('POP',f'{a} wordt over {n} heen getekend: {int((m&b&over).sum())} px',n,a)
+            if (m&b&over).any(): fout('OVER',f'{a} wordt over {n} heen getekend: {int((m&b&over).sum())} px',n,a)
         for a in getattr(k,'vide',()):
             if yb-14<a[3]+26 and m[a[1]:a[3]+26,a[0]:a[2]+1].any(): fout('POP',f'{n} steekt in de verhoogde vloer',n,'vide')
         for a,_,_,b in pop[i+1:]:

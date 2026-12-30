@@ -9991,7 +9991,27 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
 
-### [v.0.0.2233] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
+### [v.0.0.2233] - Salterra als echte zoutvlakte in de gevechten, met seizoenen
+- Jordi: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "de seizoenen mogen in game sneller lopen dan irl". De droge zoutkorst en dezelfde korst met een laagje water staan in de ROM en de battle sim.
+- Elke dag op de klok is een maand: december tot en met april staat er water (5 dagen), de rest van het jaar is het droog (7 dagen).
+- Jordi: "Het is vet om de achtergronden zoveel mogelijk uniek te maken". Eén achtergrond kost 4 tot 7 KB, dus daar is ruimte voor. Volgende stap: schetsen voor de andere plekken.
+
+### [v.0.0.2234] - Interieurs ronde 6: elk meubel met volume, en een keuringstool
+- Alle staande meubels in de zes proefkamers opnieuw gemaakt als 3D-vorm in één kijkhoek (`meubels.py`): pc, bank, balie, ovens, kasten, kaptafel, ski's, houtstapel, kristallen en meer. De oude platte tekeningen zijn uit de code.
+- Pokémon Center: Pokémon in buizen weg, Poké Balls uit de game, wandkaart is de echte kaart van Sielo.
+- Sambaschool: Sunflora recht van voren, veren afgewerkt, DJ Rotom op het podium.
+- Nieuw: `assetkeur.py` en de vaste eisenlijst `docs/concept/kaarten/ASSET_EISEN.md` (van 153 naar 0 fouten).
+- Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2235] - Proef: sfeerbeeld bij het eerste bezoek (La Caltura)
+- Jordi: "ja en ik twijfel of we dat dan kort animeren, dus dat je bijv een rivier ziet stromen of dat we een kort filmpje maken wat iets avontuurlijker is".
+- Twee varianten gemaakt om uit te kiezen: een beeld waarin dingen bewegen (3,6 s) en een filmpje met de kabelbaan mee de stad in (5,4 s). Blind gekeurd door een agent en daarna bijgewerkt. Niet in de ROM. `docs/concept/interface/sfeerbeeld/`.
+
+### [v.0.0.2236] - Cumbia Canyon
+- Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
+- Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.
+
+### [v.0.0.2237] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
 - Jordi: "ik zie nog geen battles in de gyms? Die moeten er wel komen", "lijkt super simpel", "generieke insecten in een pokemon game kan niet", "in de ground gym overlapt de trap over de protag heen", "Alleen de assets darbinnen mogen nog net wat consistenter".
 - **28 gymtrainers** in vijf gyms: Zandloper 3, Lont 3, Stoet 12, Dakraam 5, Planeten 5.
 - **De Zandloper:** twaalf stoppen in plaats van zes, in elke zaal moet er één blijven zitten; de ladders vallen niet meer over de speler; de lift bij de ingang brengt je na een nederlaag naar de verste zaal.

@@ -2,12 +2,17 @@
 
 **Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
 
-## Ronde 5 (30 dec): Salterra als echte zoutvlakte, wacht op Jordi
-**Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed".
+## Elke plek een eigen beeld (Jordi, 30 dec)
+"Het is vet om de achtergronden zoveel mogelijk uniek te maken, indien we daar de ruimte voor hebbne uiteraard". En over de jungle: "jungle prima, maar je benoemt nu 3 jungles die wel anders zijn toch? of is dat juist dezelfde look".
+- **Ruimte:** een achtergrond kost gemeten 4 tot 7 KB in de ROM. Zelfs 50 stuks is ±0,3 MB.
+- **Stand:** Liana Drop, Astrazonas en Kruinwoud delen nog een beeld, en Helado Heights en de Sneeuwtoppen ook. De goedgekeurde jungle blijft voor een van de drie; de andere twee krijgen een eigen beeld. Alle andere plekken hebben nog Emerald.
+- **Volgende stap (Claude):** schetsen per plek, gebaseerd op onze eigen kaarten, op vellen naast elkaar; pas na Jordi's oordeel in de ROM.
+
+## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
+**Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed". Over de nieuwe versies: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "ja maar de seizoenen mogen in game sneller lopen dan irl"; "aangezien eimand meestal niet een jaar lang een run doet".
+- **Twee versies** (`r5/vel_salterra.png`, in de game: `r5/in_game.png`): droge zoutkorst met ribbels tot aan de horizon, en dezelfde korst met een laagje water waarin de bergen spiegelen.
+- **Seizoenen (invulling Claude):** elke dag op de klok van de speler is een maand, een jaar duurt 12 dagen. Water van december tot en met april, zoals bij Uyuni: 5 dagen nat, 7 dagen droog. Dag 1 van een nieuw spel is januari, dus nat. Aanpassen: `SEASON_DAYS_PER_YEAR` en `IsSalterraWet` in `src/fu_battle_bg.c`.
 - **Noorderlicht Helado Heights:** blijft zoals het in de ROM zit (het beweegt).
-- **Salterra, twee versies** (`r5/vel_salterra.png`, `r5/zoutproef.py`, niet in de ROM): **A** droge zoutkorst met ribbels tot aan de horizon; **B** dezelfde korst met een laagje water waarin de bergen spiegelen. Geen losse schotsen meer; zout warm wit in plaats van ijsblauw, ook 's nachts; ronde wolken uit ronde 4.
-- **Idee van Claude (niet besloten):** A normaal, B als het regent; zo werkt een echte zoutvlakte ook.
-- **Andere plekken:** nog geen schetsen. Alleen Zoutvlakte, Jungleafdaling, Astrazonas, Kruinwoud, Sneeuwbergen, Sneeuwtoppen en de Cosmic-gym hebben een eigen achtergrond; de rest is nog Emerald.
 
 ## Ronde 4 (30 dec): waterval in de ROM, lucht wacht op Jordi
 - **Waterval:** Jordi koos "Breed water, nieuwe poel": het brede gordijn van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt nu door tot in het water en de poel staat los van de cirkel. In de ROM, gevecht en evolutie. Beeld en film: `gevechtsachtergronden/r4/`.

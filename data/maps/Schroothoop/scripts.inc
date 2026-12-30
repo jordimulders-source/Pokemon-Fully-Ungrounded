@@ -68,5 +68,5 @@ Schroothoop_Text_Sign1:
 
 Schroothoop_Text_Sign2:
 	.string "Schroothoop\n"
-	.string "West: Kloven$"
+	.string "West: Cumbia Canyon$"
 

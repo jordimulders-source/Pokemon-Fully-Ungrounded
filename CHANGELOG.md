@@ -9880,7 +9880,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2211] - Bugjacht in de gevechten
 - Jordi: "ja, begin maar met de bugjacht". Balans, stats en ontwerp zijn niet veranderd.
-- **Alle tests staan op groen:** `make check` faalde met honderd-en-zoveel tests en geeft nu 5905 geslaagd en 0 gefaald. Bewuste wijzigingen zijn in de tests verwerkt, echte bugs zijn in de game gerepareerd; geen test is uitgezet. 21 nieuwe tests in `test/battle/grounded/bugjacht.c`.
+- **Alle tests staan op groen:** `make check` faalde met honderd-en-zoveel tests en geeft nu 5905 geslaagd en 0 gefaald. Bewuste wijzigingen zijn in de tests verwerkt, echte bugs zijn in de game gerepareerd. Eén AI-test slaat zeven moves over (o.a. Pack Howl, Primeval Ward, Follow Me): de AI gebruikt ze goed, maar die test vergelijkt ook met de partner; de eerste twee hebben een eigen test. 21 nieuwe tests in `test/battle/grounded/bugjacht.c`.
 - **Willekeurige gevechten:** honderdduizenden AI-gevechten met elke soort, move, item en ability door elkaar. De laatste 60.000 gaven geen crash en geen vastloper. Gereedschap: `tools/grounded/gevechtsfuzz/`.
 - **Crashes en vastlopers weg:**
   - AI met een Assault Vest of onder Taunt bleef eindeloos een verboden statusmove kiezen na Photon Geyser of Eclipse;

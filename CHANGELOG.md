@@ -10371,3 +10371,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2322] - Frame 2: Picaraio, Lanymph en Bootoo in de ROM
 - Goedgekeurd door Jordi, in de game en de sim. 9 van de 89 zijn nu af.
 - Hummlet staat opnieuw in de Gemini-balie. De fout zat in onze prompt: "alles zoals in frame 1" liet Gemini de hoge vleugel weer dichtvouwen. De tekst voor alle taken met een bestaande frame 2 is aangepast.
+
+### [v.0.0.2323] - Protagonisten: surfen en Poké Ball ronde 4
+- Armen, handen, benen en voeten bij het surfen en de Poké Ball zijn nu Brendans eigen pixels, omgekleurd per personage.
+- Het hoofd kantelt en draait mee: hoed en haarlijn zakken bij het kijken naar de bal, bij de worp kijkt het hele hoofd opzij.

@@ -1,8 +1,9 @@
 """Dorpen aankleden (ronde 2 van de keuring, 30 dec): elk ding heeft een reden om daar te staan. Kramen en banken staan aan het plein met hun voorkant naar de weg,
 tonnen en kratten staan tegen een huis, de was hangt en het bessentuintje ligt vlak bij een huis. Nooit los in het veld, nooit een doorgang dicht.
-Tekeningen: de goedgekeurde stijl van La Caltura (spullen.py, spullen9.py)."""
+Tekeningen: de goedgekeurde stijl van La Caltura (spullen.py, spullen9.py; kramen, bank, was en parasol in de kijkhoek van Emerald uit spullen10.py en parasol.py)."""
 from sielo import *
-import spullen,spullen9 as s9
+import spullen,spullen9 as s9,spullen10 as s10
+from parasol import terras2
 from spullen9 import KA
 _m={}
 def _o(n,f):
@@ -10,9 +11,9 @@ def _o(n,f):
     return _m[n]
 # naam: (tekening, breedte, diepte, hoogte in cellen)
 DING=dict(
- bes=(lambda:s9.kraam9(ROOD,'bes'),3,2,4),drank=(lambda:s9.kraam9(BLW,'drank'),3,2,4),deken=(lambda:s9.kraam9(OKER,'deken',48,'punt'),3,2,4),steen=(lambda:s9.kraam9(TURK,'steen'),3,2,4),
- parasol=(lambda:s9.parasol9(ROOD),3,2,3),parasolb=(lambda:s9.parasol9(BLW),3,2,3),bank=(s9.zitbank,2,1,2),was=(s9.was,5,1,3),tuin=(s9.bessentuin,5,4,4),
- vaten=(spullen.vaten,2,1,3),kratten=(spullen.kratten,2,1,2),bak=(spullen.bak,2,1,2),bakr=(lambda:spullen.bak(ROOD),2,1,2),pot=(spullen.bloempot,1,1,1),kar=(spullen.kar,3,2,3))
+ bes=(lambda:s10.kraam10(ROOD,'bes'),3,2,4),drank=(lambda:s10.kraam10(BLW,'drank'),3,2,4),deken=(lambda:s10.kraam10(OKER,'deken',48,'punt'),3,2,4),steen=(lambda:s10.kraam10(TURK,'steen'),3,2,4),
+ parasol=(lambda:terras2('kruk',ROOD),3,2,3),parasolb=(lambda:terras2('kruk',BLW),3,2,3),bank=(s10.zitbank,2,1,2),was=(s10.was,5,1,3),tuin=(s9.bessentuin,5,4,4),
+ vaten=(spullen.vaten,2,1,3),kratten=(s10.kratten10,2,1,2),bak=(s10.bak10,2,1,2),bakr=(lambda:s10.bak10(s10.B3),2,1,2),pot=(spullen.bloempot,1,1,1),kar=(s10.kar10,3,2,3))
 # per landschap: aan het plein, tegen een huis, bij een huis
 THEMA=dict(strand=(('bes','drank','parasol','bank','parasolb'),('vaten','kratten','pot'),('was','was')),groen=(('bes','bank','drank','bank'),('kratten','pot','vaten','bak'),('tuin','was','tuin')),
  woestijn=(('deken','bes','steen'),('vaten','kratten','pot'),('was','kar')),nevel=(('bes','bank','deken'),('kratten','vaten','pot'),('tuin','was','kar')),jungle=(('bes','bank'),('vaten','kratten'),('tuin','was')),

@@ -285,6 +285,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Rio de Saudade (Strandstad) naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
 
 - **Eén voorwerp, één kijkhoek:** bij samengestelde dingen (parasol met tafel en krukjes) elk rond vlak even plat maken. `parasol.py` zet 3D-vormen met één hoek `s` op het scherm; dat kan ook voor andere ronde dingen.
+- **Buitenspullen in de hoek van Emerald (Jordi, 30 dec: "dat doet pokemon altijd erg goed"):** leg er altijd een echt voorbeeld naast (parasol Route 109, tafel en stoelen in `House1`). Je kijkt ín een krat, bak of kar: groot bovenvlak, voorkant 4 tot 6 pixels. Een kruk krijgt een effen, platte zitting; een glansplek met verloop maakt er een bal van.
+- **Tekening vervangen zonder de kaart te verschuiven:** houd maat én `DING`-hoogte gelijk in `dorp.py`; één rij hoger en het script zoekt overal andere plekken. Vergelijk daarna de botsing van oud en nieuw.
+- **Verse container:** `sielo_wereld.py` stopt halverwege (vindplaatsen) als er nog nooit gebouwd is; eerst `make -j4`, dan opnieuw draaien. `spoortunnel` en `ijsgrot` geven ook zonder wijziging een klein verschil: die terugzetten met `git checkout`.
 
 ## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
 - **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.

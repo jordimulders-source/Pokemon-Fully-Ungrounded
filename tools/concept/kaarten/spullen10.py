@@ -70,16 +70,14 @@ def cactus(n=0):
     else: zuil(c,5.5,4,28,4.6,True); zuil(c,11.5,21,31,4.2)
     return kleurset.tuin(c)
 def zitbank():
-    """parkbank: je kijkt op de zitting; rugleuning erachter met zijn bovenkant, armleuningen links en rechts, poten eronder"""
+    """houten bank in de hoek van Emerald: smalle rugleuning in de schaduw achter, breed licht zitvlak, dunne voorkant, armleuningen"""
     c=C(32,24)
-    for x in (2,26): c.r(x,17,x+3,22,D); c.r(x+1,17,x+2,21,H3[2])
-    c.r(2,1,29,8,D); c.r(3,2,28,3,H3[0]); c.r(3,4,28,7,H3[2]); c.r(3,5,28,5,H3[1])                      # leuning: bovenkant licht, voorkant in de schaduw
-    c.r(2,8,29,19,D); c.r(3,9,28,9,H3[2])
-    for y in (10,13,16): c.r(3,y,28,y,H3[0]); c.r(3,y+1,28,y+1,H3[0]); c.r(3,y+2,28,y+2,H3[1] if y<16 else H3[2])      # drie planken van de zitting
-    c.r(3,18,28,18,H3[2]); c.r(3,17,28,17,O3[0])
-    for x in (0,28):                                                # armleuning: smal bovenvlak naar voren, met een voorkant
-        c.r(x,5,x+3,20,D); c.r(x+1,6,x+2,15,H3[0]); c.r(x+1,16,x+2,19,H3[2])
+    for x in (3,26): c.r(x,19,x+2,23,D); c.r(x+1,19,x+1,22,H3[2])
+    c.r(2,2,29,9,D); c.r(3,3,28,3,O3[0]); c.r(3,4,28,8,H3[2]); c.r(3,6,28,6,D)          # rugleuning: lichte bovenrand, twee latten
+    c.r(1,9,30,20,D); c.r(3,10,28,17,H3[0]); c.r(3,10,28,10,H3[1]); c.r(3,13,28,13,H3[1]); c.r(3,17,28,17,O3[0]); c.r(3,18,28,19,H3[2])
+    for x in (0,29): c.r(x,6,x+2,20,D); c.r(x+1,7,x+1,16,O3[0]); c.r(x+1,17,x+1,19,H3[2])
     return kleurset.tuin(c)
+
 def lap(c,x0,y0,b,h,A,banen=None,per=12,fase=0):
     """doek over de lijn, bol in de wind: ronde vouw bovenop, brede plooien, een golvende zoom met de onderkant in de schaduw"""
     for i in range(b):
@@ -129,6 +127,44 @@ def mandje(c,x,y,A):
             if a<=Y<=b: c.p(x+i,Y,D if Y in(a,b) or i in(0,13) else H3[0] if Y<=round(y-6+3.6*q) else H3[1] if (i+j)%3 else H3[2])
     for X,Y in ((4,-14),(8,-14),(2,-11),(6,-12),(10,-11),(4,-9),(8,-9)):      # bessen van achter naar voren
         plak(c,x+X-1,y+Y,('.xxx.','xaabx','xabbx','xbbcx','.xxx.'),dict(x=A[3],a=A[0],b=A[1],c=A[2]))
+def bol10(c,x,y,A):                                             # vrucht of bloem van boven, 6x6
+    plak(c,x,y,('..xx..','.xaax.','xawabx','xaabbx','.xbcx.','..xx..'),dict(x=H3[2],a=A[0],b=A[1],c=A[2],w=W_))
+def krat10(c,x,y,A,W=16):
+    """open krat in de hoek van Emerald: rand rondom, vruchten van boven gezien, smalle voorkant van planken; y = onderste regel, 16 hoog"""
+    c.r(x,y-15,x+W-1,y,D); c.r(x+1,y-14,x+W-2,y-5,H3[0]); c.r(x+2,y-13,x+W-3,y-6,H3[2])
+    for X,Y in ((1,-14),(5,-14),(9,-14),(3,-11),(7,-11)): bol10(c,x+X,y+Y,A)
+    c.r(x+1,y-14,x+W-2,y-14,H3[0]); c.r(x+1,y-5,x+W-2,y-5,O3[0]); c.r(x+1,y-4,x+W-2,y-1,H3[1]); c.r(x+1,y-1,x+W-2,y-1,H3[2])
+    for q in (x+2,x+W-3): c.r(q,y-4,q,y-1,H3[0])
+def kratten10():
+    """twee kratten naast elkaar en een derde erachter"""
+    c=C(32,32); krat10(c,8,16,R3); krat10(c,0,31,O3); krat10(c,16,31,N3); return kleurset.tuin(c)
+def bak10(R=R3,W=32):
+    """stenen bloembak: brede rand van boven, aarde en bloemen van boven, smalle voorkant met blokken"""
+    S=hx('f8f8f8','b8b0c0','786888'); c=C(W,32); c.r(0,11,W-1,31,D); c.r(1,12,W-2,25,S[0]); c.r(3,14,W-4,23,H3[2]); c.r(2,13,W-3,13,S[1]); c.r(2,13,2,24,S[1])
+    for x in range(3,W-3):                                      # blad vult de bak
+        for y in range(14,24): c.p(x,y,N3[2])
+    for i in range(8):                                          # bladtoefjes
+        for j in range(3): plak(c,3+i*4-(j%2)*2+(2 if j%2 else 0),14+j*3,('.ab.','abbb','.bb.'),dict(a=N3[0],b=N3[1]))
+    for k,(x,y) in enumerate(((4,13),(12,13),(20,13),(8,17),(16,17),(24,17))): plak(c,x,y,('.aa..','aawab','awwwb','baabb','.bb..'),dict(a=(R,O3)[k%2][0],b=(R,O3)[k%2][1],w=(O3,R3)[k%2][0]))
+    c.r(W-3,13,W-2,24,S[0]); c.r(W-1,11,W-1,31,D); c.r(1,24,W-2,24,S[0])
+    c.r(1,26,W-2,30,S[1]); c.r(1,30,W-2,30,S[2]); c.r(1,25,W-2,25,S[0])
+    for x in (8,16,24): c.r(x,26,x,30,H3[2])
+    c.merk='bak'; return kleurset.tuin(c)
+def kar10():
+    """handkar van boven: laadbak met rand rondom en fruit erin, smalle voorkant, twee wielen half onder de bak, handvatten rechts"""
+    c=C(48,48)
+    for y in (24,33): c.r(37,y,47,y+3,D); c.r(37,y+1,46,y+1,H3[0]); c.r(37,y+2,46,y+2,H3[1])
+    for cx in (10,29):                                          # wielen: alleen de onderkant steekt uit
+        for j in range(-6,7):
+            for i in range(-6,7):
+                d=math.hypot(i,j)
+                if d<6.6: c.p(cx+i,41+j,D if d>5.4 else H3[1] if d>3.4 else H3[0] if d<1.6 or i==0 else H3[2])
+    c.r(0,18,39,42,D); c.r(1,19,38,36,H3[0]); c.r(3,21,36,34,H3[2])
+    for j in range(4):
+        for i in range(7-(j%2)): bol10(c,3+i*5-(i>5)*1+(j%2)*2,19+j*4,(O3,R3,N3)[(i*2+j)%3])
+    c.r(1,36,38,36,O3[0]); c.r(1,37,38,41,H3[1]); c.r(1,39,38,39,H3[2]); c.r(1,41,38,41,H3[2])
+    for x in (2,19,37): c.r(x,37,x,41,H3[0])
+    c.merk='fruit'; return kleurset.tuin(c)
 FL='''...xxxxxx...
 ..xkkkkkkx..
 ..xkkkkkmx..
@@ -195,7 +231,7 @@ if __name__=='__main__':
     import sys
     from PIL import Image
     im=Image.new('RGB',(300,200),(224,200,120)); x=y=4; r=0
-    for o in (kraam10(ROOD,'bes',64),kraam10(OKER,'deken',48,'punt'),kraam10(BLW,'drank',64),kraam10(BLW,'steen',64,'luifel'),was(),cactus(),cactus(1),cactus(2),zitbank(),parasol(),*[__import__('spullen9').__dict__[f]() for f in('was','cactus','zitbank','parasol9')]):
+    for o in (kraam10(ROOD,'bes',64),kraam10(OKER,'deken',48,'punt'),kraam10(BLW,'drank',64),kraam10(BLW,'steen',64,'luifel'),was(),cactus(),cactus(1),cactus(2),zitbank(),__import__('parasol').terras2('kruk'),*[__import__('spullen9').__dict__[f]() for f in('was','cactus','zitbank','parasol9')]):
         if x+o.w>296: x=4; y+=r+6; r=0
         q=Image.fromarray(o.a.astype('uint8'),'RGBA'); im.paste(q,(x,y),q); x+=o.w+8; r=max(r,o.h)
     im.resize((im.width*5,im.height*5),0).save(sys.argv[1])

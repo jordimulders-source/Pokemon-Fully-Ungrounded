@@ -6,7 +6,9 @@ from PIL import Image
 from markt import spiegel,paleis,woning,stal,kleed,kar,parasol,lantaarn,bak,bank,kratten,slinger,waslijn,vlagmast,banier,bloempot,perk,vaten
 from spullen import kraam,parasol,slinger,vlagmast,perk,mast
 from spullen9 import hooggras,bloemen,bessentuin
-from spullen10 import kraam10 as kraam9,was,cactus,parasol as parasol9,zitbank
+from spullen10 import kraam10 as kraam9,was,cactus,zitbank
+from parasol import terras2 as _terras
+parasol9=lambda:_terras('kruk')      # hoek van Emerald (Route 109), krukken als in onze interieurs
 import centers2; centers2.P9=8
 markt.deuren_aan()
 def zacht_(f): return lambda *a,**k:(lambda o:(setattr(o,'merk','zacht'),o)[1])(f(*a,**k))

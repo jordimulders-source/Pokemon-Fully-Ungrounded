@@ -10389,3 +10389,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
 - Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
 - Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).
+
+### [v.0.0.2327] - Eén seizoensklok
+- Elke dag op de klok is in heel Sielo een maand (Jordi). Deerling en Sawsbuck volgden nog de echte kalender en lopen nu gelijk met Salterra; in de game en de sim. Gebouwd, niet in de emulator bekeken.

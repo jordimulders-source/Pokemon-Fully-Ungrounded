@@ -36,7 +36,7 @@
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
 **Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed". Over de nieuwe versies: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "ja maar de seizoenen mogen in game sneller lopen dan irl"; "aangezien eimand meestal niet een jaar lang een run doet".
 - **Twee versies** (`r5/vel_salterra.png`, in de game: `r5/in_game.png`): droge zoutkorst met ribbels tot aan de horizon, en dezelfde korst met een laagje water waarin de bergen spiegelen.
-- **Seizoenen (invulling Claude):** elke dag op de klok van de speler is een maand, een jaar duurt 12 dagen. Water van december tot en met april, zoals bij Uyuni: 5 dagen nat, 7 dagen droog. Dag 1 van een nieuw spel is januari, dus nat. Aanpassen: `SEASON_DAYS_PER_YEAR` en `IsSalterraWet` in `src/fu_battle_bg.c`.
+- **Seizoenen (elke dag een maand: besloten door Jordi, 30 dec; de rest invulling Claude):** elke dag op de klok van de speler is een maand, een jaar duurt 12 dagen. Water van december tot en met april, zoals bij Uyuni: 5 dagen nat, 7 dagen droog. Dag 1 van een nieuw spel is januari, dus nat. Aanpassen: `SIELO_DAYS_PER_YEAR` in `src/grounded_forms.c` (geldt voor de hele game) en `IsSalterraWet` in `src/fu_battle_bg.c`.
 - **Noorderlicht Helado Heights:** blijft zoals het in de ROM zit (het beweegt).
 
 ## Ronde 4 (30 dec): waterval in de ROM, lucht wacht op Jordi

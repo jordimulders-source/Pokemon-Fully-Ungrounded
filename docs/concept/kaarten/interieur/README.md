@@ -4,7 +4,14 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 6 (30 dec, wacht op Jordi)
+## Ronde 7 (30 dec, wacht op Jordi)
+Beelden: `r7/` (`vel.png` = alles, `voor_na.png` = boven ronde 6, onder ronde 7). Jordi over ronde 6: "je hebt nu veel lijnen uitgegumd. Bijv bij de bank en de poef etc, de boom rechtsonder, dit vind ik geen mooie stijl. Te overdreven 'zacht'".
+
+- **Oorzaak:** de 3D-meubels hadden alleen een lijn om de buitenkant, en de opruimstap voor vlekjes gumde schuine lijnen uit. Bank, poef en veertien andere stukken hadden 0% donkere lijnen binnenin; bij Emerald is dat gemiddeld 15%.
+- **Nu:** elk onderdeel en de vouw tussen bovenkant en voorkant krijgt dezelfde donkere lijn als de buitenrand (`lijnen()` in `volume.py`). Nieuwe eis BINNEN in `assetkeur.py`.
+- **Ook aangepast:** ribben in de kristallen, lijn om het bad, slee met een krul in plaats van twee, rood kussen in de hangmat, geweven band op de drogende doeken, eenvoudiger ton onder de spar.
+
+## Ronde 6 (30 dec, te zacht volgens Jordi)
 Beelden: `r6/` (`vel.png` = alles). Jordi over ronde 5: "veel dingen zijn toch te 2d", "Alle poke balls kloppen niet, daar hebben we toch gewoon bestaande goede assets voor?", "Mag echt nog strenger gecheckt worden". Goed volgens hem: de boom, de berghut als geheel, het hologram met de blauwe Pokémon.
 
 - **Alle staande meubels opnieuw als volume** in `tools/concept/kaarten/meubels.py`; de met de hand getekende versies zijn uit de code.

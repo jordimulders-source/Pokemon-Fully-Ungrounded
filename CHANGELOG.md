@@ -10029,6 +10029,12 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Opgelost: zes dorpen (Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp, Kloofdorp, Watervalstad) hadden nog een lege naam op de regiokaart.
 - Nog open: Onweersmoeras, Glitch City (Jordi: "moeten we iets veranderen gezien de move"), de grotten en de Ruimte.
 
-### [v.0.0.2240] - Zestien schetsen voor gevechtsachtergronden en een galerij
+### [v.0.0.2240] - Interieurs ronde 7: de lijnen terug
+- Jordi over ronde 6: "je hebt nu veel lijnen uitgegumd", "Te overdreven 'zacht'". Alle 3D-meubels hebben nu binnenin dezelfde donkere lijnen als aan de buitenkant, zoals in Emerald.
+- Oorzaak: alleen de buitenrand kreeg een lijn, en het filter tegen losse pixels gumde schuine lijnen uit.
+- Nieuwe eis BINNEN in `assetkeur.py`: te weinig binnenlijnen = afgekeurd.
+- Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2241] - Zestien schetsen voor gevechtsachtergronden en een galerij
 - Jordi: "dan wil ik echt ontzettend veel backgrounds". Zestien plekken hebben een eigen schets, gemaakt naar onze kaarten: bos, hoogte, droog en water. Nog niet in de ROM.
 - Galerij waarin ze bewegen (dag, avond, nacht, met Pokémon ervoor) en waar Jordi per achtergrond feedback geeft.

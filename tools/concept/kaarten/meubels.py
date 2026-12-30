@@ -184,6 +184,8 @@ def kristal(K='roze',seed=1,n=8,h=44,b=26):
                 if t==1 and (x*.7+y)%23<2.2 and h*basis[q][2]>20: t=0
                 return W[K][t] if t or nm[1]>.34 or a>-.9 else W[K][1]
             verf(r,P,q,f)
+            m=(r['id']==q)&~r['rand']; n=r['N']; v=np.where(n[...,1]>.34,3,0)+np.digitize(np.arctan2(n[...,0],np.maximum(.05,n[...,2])),(-.42,.36))      # ribbe tussen twee facetten = lijn
+            if m.sum()>60: g=m&(((v!=np.roll(v,1,1))&np.roll(m,1,1))|((v!=np.roll(v,1,0))&np.roll(m,1,0))); r['img'][g,:3]=W[K][3]
     return beeld(round(b*2.6)+26,h+34,d,round(b*.8)+10,1.2,na=facet)
 @vast
 def nisbed(K='roze'):
@@ -246,7 +248,7 @@ def kuip(K='blauw'):
 @vast
 def trom(K='rood',A='oker',r=14,h=17):
     """trom: strak vel met rand, gekleurde duigen, touwen in zigzag"""
-    d=[D(cil((0,0,0),r-.6,h,.6),K),D(ring((0,1.6,0),r-.4,1.5),A),D(ring((0,h-1.6,0),r-.2,1.6),A),D(cil((0,h-.6,0),r-1.4,1.4,.3),'room',stil=True)]
+    d=[D(cil((0,0,0),r-.6,h,.6),K),D(ring((0,1.6,0),r-.4,1.5),A),D(ring((0,h-1.6,0),r-.2,1.6),A),D(cil((0,h-.6,0),r-1.4,1.4,.3),'room')]
     def f(R,P):
         def g(x,y,z,n):
             if abs(n[1])>.6: return None
@@ -333,7 +335,7 @@ def houtstapel():
     for j in range(4):                                                          # elke laag vult het rek precies, met wisselende diktes
         n=(4,5,4,5)[j]; R=[rnd.choice((3,3.8,4.6,5.4)) for _ in range(n)]; f=41.4/(2*sum(R)); x=-20.7
         for r in R:
-            r*=f; l=rnd.uniform(-1,1); cx=x+r; q=min(r,5.6); z1=12-j*1.9+l; hl=(z1+6)/2; za=z1-hl; cy=y+4.2+rnd.uniform(-.7,.7); d+=[D(rolz((cx,cy,za),q+.25,hl,.5),'donker',groeven('x',2.6,.7)),D(rolz((cx,cy,za+.5),q-.9,hl,.3),'bleek',stil=True,schaduw=0)]; d[-1].ringen=(cx,cy,q-.9,rnd.uniform(-.6,.6)); x+=2*r
+            r*=f; l=rnd.uniform(-1,1); cx=x+r; q=min(r,5.6); z1=12-j*1.9+l; hl=(z1+6)/2; za=z1-hl; cy=y+4.2+rnd.uniform(-.7,.7); d+=[D(rolz((cx,cy,za),q+.25,hl,.5),'donker',groeven('x',2.6,.7)),D(rolz((cx,cy,za+.5),q-.5,hl,.3),'bleek',schaduw=0)]; d[-1].ringen=(cx,cy,q-.5,rnd.uniform(-.6,.6)); x+=2*r
         y+=8
     def jaar(r_,P):
         for k,q in enumerate(d):
@@ -393,7 +395,10 @@ def automaat():
 @vast
 def poef(K='rood',n=0):
     """poef: bol kussen met naden naar een knoop, bies, plint"""
-    d=[D(cil((0,0,0),11.2,10.8,2.6),K,vlak=1,dr=(.8,.4,.2,.02)),D(cil((0,10.2,0),8.6,1.2,.6),K,dr=(.5,.3,.1,.02),stil=True),D(ring((0,2.4,0),10.8,1),K,vlak=2),D(ell((0,11.4,0),(1.5,.7,1.5)),K,vlak=2,stil=True)]
+    def naad(q,m): a=np.degrees(np.arctan2(q['P'][...,0],q['P'][...,2])); return np.where(m&(np.abs((a+30)%60-30)<4),3,0)
+    def zit(q,m):                                                              # korte plooien rond de knoop, schaduwkant rechtsonder
+        x,z=q['P'][...,0],q['P'][...,2]; r=np.hypot(x,z); o=np.where(m&(np.hypot(x+3,z+3)>10),1,0); o[m&(r<5.4)&(np.min([np.abs(x*math.cos(a)+z*math.sin(a)) for a in (0,math.pi/3,2*math.pi/3)],0)<.6)]=2; return o
+    d=[D(cil((0,1.4,0),11.2,8.4,2.4),K,naad,vlak=1,dr=(.8,.4,.2,.02)),D(cil((0,8.8,0),10.8,3,1.4),K,zit,dr=(.5,.3,.1,.02)),D(cil((0,0,0),10,2.4,.4),K,vlak=2),D(ell((0,11.8,0),(1.6,.7,1.6)),K,vlak=3,stil=True)]
     return beeld(38,42,d,17)
 @vast
 def bank(w=62,K='turk'):

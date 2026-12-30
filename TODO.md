@@ -13,7 +13,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Interieurs ronde 6 (alle zes de kamers; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 7 (alle zes de kamers; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |

@@ -213,6 +213,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
 - **Interieurs meten vóór kijken:** `kamercheck.py` op 0 (poppetjes, overlap, kleedranden, onbereikbare cellen). Keurders en ik misten samen 126 fouten die een pixelmeting in 2 seconden vindt.
 - **Voorwerpen in kamers: eerst `docs/concept/kaarten/ASSET_EISEN.md`.** `assetkeur.py` keurt elk voorwerp, `kamercheck.py` de plaatsing. Met de hand frontaal getekende meubels werden elke ronde afgekeurd; `meubels.py` in één keer goed op de meeste punten.
+- **Lijnen horen ook binnen een meubel** (Jordi: "Te overdreven 'zacht'"): om elk onderdeel en op de vouw, in de kleur van de buitenrand. Een opruimfilter voor losse pixels gumt schuine lijnen uit: lijnen altijd overslaan.
 - **Een uitzondering in `k.mag` zo smal mogelijk:** "zuster mag" verborg dat de machine over haar gezicht werd getekend.
 - **Poké Balls, pc, kaart en Pokémon bestaan al in de game:** eerst daar zoeken, dan pas tekenen.
 - **Meubels als volume door één camera (`volume.py`)**, niet los tekenen: dan kan de kijkhoek niet verschillen. Ronde stapels (rok op paspop) lezen als vaas; schuin gedraaide dingen worden onleesbaar: recht van voren zetten.

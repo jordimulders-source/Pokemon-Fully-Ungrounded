@@ -10052,3 +10052,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vier nieuwe banken naast elkaar in het Pokémon Center (`docs/concept/kaarten/interieur/r8/banken.png`); Jordi kiest.
 - Pc, wereldbol, wandkaart, sokkels, poefen en zoutberg opnieuw; de andere meubels in alle zes de kamers rustiger, met de donkere binnenlijnen erin.
 - Nieuwe vaste eis VLEK in de asset-controle. Nog niet in de ROM.
+
+### [v.0.0.2245] - Gevechtsachtergronden: wolken zonder rechte onderkant
+- Jordi over Canopia: "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof", en: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 in de galerij, alleen de wolken zijn anders. Nog niet in de ROM.

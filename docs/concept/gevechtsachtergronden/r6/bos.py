@@ -1,6 +1,6 @@
 """Ronde 6, groep bos: Kruinwoud, Astrazonas, Nevelwoud en Verdronken woud. Elke vorm is gezet (bladbollen, takken, planken), niet uit ruis."""
 import numpy as np
-from gevechtsachtergronden import Scene, L, W, H, HOR, FOE, ME, yy, xx, schijf, platform, wolk, heel, clean, noise, wn
+from gevechtsachtergronden import Scene, L, W, H, HOR, FOE, ME, yy, xx, schijf, platform, wolk, vrij, heel, clean, noise, wn
 PLAT = (schijf(FOE, 2) < 1.04) | (np.roll(schijf(FOE, 2), 8, 0) < 1.04) & (yy > 60) | (schijf(ME, 2) < 1.04)      # hier hoort alleen het platform
 
 
@@ -179,7 +179,6 @@ def kruinwoud():
     s.banden = [(0, 3, 0), (16, 0, 0)]
     s.deeltjes = (9, 5, 1, 7, [(250, 170, 164), (255, 190, 130), (150, 134, 190)])
     return s
-
 
 
 # ================================================================ 2. Astrazonas: een open plek in het diepste woud, met de sterrenkijker
@@ -430,4 +429,4 @@ def verdronkenwoud():
     return s
 
 
-SCENES = [kruinwoud, astrazonas, nevelwoud, verdronkenwoud]
+SCENES = [kruinwoud, vrij(kruinwoud, 20), astrazonas, nevelwoud, verdronkenwoud, vrij(verdronkenwoud)]

@@ -5504,6 +5504,8 @@ bool32 TryResetBattlerStatChanges(enum BattlerId battler)
     gBattleMons[battler].volatiles.stockpileSpDef = 0;
     for (j = 0; j < NUM_BATTLE_STATS; j++)
     {
+        if (IsStatStageDropImpossible(battler, j, DEFAULT_STAT_STAGE))
+            continue; // FU: Cryomet
         if (gBattleMons[battler].statStages[j] != DEFAULT_STAT_STAGE)
             ret = TRUE; // returns TRUE if any stat was reset
 
@@ -6836,6 +6838,8 @@ static void Cmd_copyfoestats(void)
     {
         if (gBattleMons[gBattlerTarget].statStages[i] > gBattleMons[gBattlerAttacker].statStages[i] && IsUpperRealmBlockingBoosts(gBattlerAttacker))
             continue; // FU: Kunturay
+        if (IsStatStageDropImpossible(gBattlerAttacker, i, gBattleMons[gBattlerTarget].statStages[i]))
+            continue; // FU: Cryomet
         gBattleMons[gBattlerAttacker].statStages[i] = gBattleMons[gBattlerTarget].statStages[i];
     }
     if (GetConfig(B_PSYCH_UP_CRIT_RATIO) >= GEN_6)
@@ -8903,9 +8907,11 @@ static void Cmd_swapstatstages(void)
     s8 defStatStage = gBattleMons[gBattlerTarget].statStages[stat];
 
     // FU: Upper Realm (Kunturay): wie er beter van zou worden houdt zijn eigen stand
-    if (defStatStage < atkStatStage || !IsUpperRealmBlockingBoosts(gBattlerAttacker))
+    if ((defStatStage < atkStatStage || !IsUpperRealmBlockingBoosts(gBattlerAttacker))
+     && !IsStatStageDropImpossible(gBattlerAttacker, stat, defStatStage)) // FU: Cryomet
         gBattleMons[gBattlerAttacker].statStages[stat] = defStatStage;
-    if (atkStatStage < defStatStage || !IsUpperRealmBlockingBoosts(gBattlerTarget))
+    if ((atkStatStage < defStatStage || !IsUpperRealmBlockingBoosts(gBattlerTarget))
+     && !IsStatStageDropImpossible(gBattlerTarget, stat, atkStatStage)) // FU: Cryomet
         gBattleMons[gBattlerTarget].statStages[stat] = atkStatStage;
 
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -11325,6 +11331,8 @@ void BS_InvertStatStages(void)
     {
         if (gBattleMons[gBattlerTarget].statStages[i] < DEFAULT_STAT_STAGE && IsUpperRealmBlockingBoosts(gBattlerTarget))
             continue; // FU: Kunturay
+        if (gBattleMons[gBattlerTarget].statStages[i] > DEFAULT_STAT_STAGE && IsStatStageDropImpossible(gBattlerTarget, i, DEFAULT_STAT_STAGE))
+            continue; // FU: Cryomet
         if (gBattleMons[gBattlerTarget].statStages[i] < DEFAULT_STAT_STAGE) // Negative becomes positive.
             gBattleMons[gBattlerTarget].statStages[i] = DEFAULT_STAT_STAGE + (DEFAULT_STAT_STAGE - gBattleMons[gBattlerTarget].statStages[i]);
         else if (gBattleMons[gBattlerTarget].statStages[i] > DEFAULT_STAT_STAGE) // Positive becomes negative.
@@ -12917,7 +12925,8 @@ void BS_FormBlackHole(void)
     gFieldTimers.terrain = blackHoleTerrain;
     for (battler = 0; battler < gBattlersCount; battler++)
         for (stat = 0; stat < NUM_BATTLE_STATS; stat++)
-            gBattleMons[battler].statStages[stat] = DEFAULT_STAT_STAGE;
+            if (!IsStatStageDropImpossible(battler, stat, DEFAULT_STAT_STAGE)) // FU: Cryomet
+                gBattleMons[battler].statStages[stat] = DEFAULT_STAT_STAGE;
     gFieldTimers.blackHoleTimer = 5;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

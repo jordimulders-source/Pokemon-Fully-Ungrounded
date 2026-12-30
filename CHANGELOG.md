@@ -9895,3 +9895,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **De AI kent nu** Fungal Control, Transmutation en Machine Learning.
 - **Teksten:** veertien gevechtsteksten pasten niet in het tekstvak en zijn anders afgebroken of iets korter.
 - **Wacht op Jordi** (`TODO.md` deel 2): Pain Split onder Lower Realm, Perpetual Motion tegen Twin Tails en Skunk Spray, en twee onduidelijke movebeschrijvingen.
+
+### [v.0.0.2212] - Keuzes van Jordi na de bugjacht
+- **Perpetual Motion** (Jordi: "nee zeker niet, perpetual motion kan nooit speed drops krijgne"): de Speed van Cryomet kan door niets meer omlaag. Skunk Spray, Clear Smog, Haze en Black Hole wissen zijn Speed-boosts niet; Twin Tails en Spectral Thief kunnen ze niet stelen (Twin Tails pakt dan een andere boost); Topsy-Turvy, Heart Swap en Psych Up verlagen ze niet. Ook een eigen move (Hammer Arm, Curse) of Room Service verlaagt zijn Speed niet. Drie nieuwe tests.
+- **Pain Split onder Lower Realm blijft werken** (Jordi: "pain split is imo niet echt hp teruggeven toch? Er wordt niks recovered"). Niets veranderd.
+- **Movebeschrijvingen duidelijker** (Jordi: "ja graag"): Afro Charge "Charges through any guard. Terrain's type. Has recoil."; Colossal Claw "A pincer slam that harshly lowers the user's Attack."

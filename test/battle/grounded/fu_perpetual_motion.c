@@ -177,3 +177,60 @@ SINGLE_BATTLE_TEST("Perpetual Motion announces itself on switch-in like Mold Bre
         MESSAGE("The opposing Cryomet can't be stopped!");
     }
 }
+
+// Jordi, 30 dec: "perpetual motion kan nooit speed drops krijgen"
+SINGLE_BATTLE_TEST("Perpetual Motion keeps its Speed boosts when a move resets, steals, inverts or swaps them")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_SKUNK_SPRAY; }
+    PARAMETRIZE { move = MOVE_CLEAR_SMOG; }
+    PARAMETRIZE { move = MOVE_TWIN_TAILS; }
+    PARAMETRIZE { move = MOVE_SPECTRAL_THIEF; }
+    PARAMETRIZE { move = MOVE_HAZE; }
+    PARAMETRIZE { move = MOVE_TOPSY_TURVY; }
+    PARAMETRIZE { move = MOVE_HEART_SWAP; }
+    GIVEN {
+        PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); Speed(10); }
+        OPPONENT(SPECIES_MACHAMP) { Speed(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_AGILITY); MOVE(opponent, move); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, opponent);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
+    }
+}
+
+SINGLE_BATTLE_TEST("Twin Tails steals another boost from a Perpetual Motion holder")
+{
+    GIVEN {
+        PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); Speed(10); }
+        OPPONENT(SPECIES_MACHAMP) { Speed(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_AGILITY); }
+        TURN { MOVE(player, MOVE_HOWL); MOVE(opponent, MOVE_TWIN_TAILS); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+    }
+}
+
+SINGLE_BATTLE_TEST("Perpetual Motion also blocks Speed drops from the holder's own move")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_HAMMER_ARM; }
+    PARAMETRIZE { move = MOVE_CURSE; }
+    GIVEN {
+        PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
+        OPPONENT(SPECIES_MOONKEY);
+    } WHEN {
+        TURN { MOVE(player, move); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
+        if (move == MOVE_CURSE)
+            EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+    }
+}

@@ -26,9 +26,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
-| Pain Split onder Lower Realm: mag die HP teruggeven? (nu wel; de tekst zegt "Foes can't restore HP") | v0.0.2211 |
-| Perpetual Motion: mogen Twin Tails en Skunk Spray zijn Speed verlagen of wissen? (nu wel) | v0.0.2211 |
-| Teksten: Afro Charge noemt zijn recoil niet; bij Colossal Claw is onduidelijk wiens Attack daalt | v0.0.2211 |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
 
 # 3. Later of op Jordi's teken

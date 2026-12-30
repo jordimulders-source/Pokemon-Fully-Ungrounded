@@ -85,7 +85,19 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 ### Gameplay
 - **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650 Jordi (30 dec): "voorlopig goed, maar blijven monitoren".
 
+- **Levend Sielo** (voorstel van Claude; Jordi, 30 dec: "2, 3 en mogelijk 1 zie ik wel zitten", dit is 3): soorten jagen, trekken weg en breiden uit, ook waar je niet bent; een leeggevangen of gekapte plek verandert de vindplaatsen, een herstelde plek krijgt zijn soorten terug.
+  - **Besloten (Jordi, 30 dec), over of een soort helemaal mag verdwijnen:** "op een route wel maar nooit helemaal in de game".
+  - **Besloten (Jordi, 30 dec):** "en er moet altijd zichtbaar blijven in de pokedex waar ze zitten". De Pokédex leest dus de actuele stand, niet de vaste tabellen.
+  - **Besloten (Jordi, 30 dec):** "en pokemon die maar op 1 plek zitten en waarvan het logisch is dat ze ergens heen trekken met een bepaald seizoen dat mag wel, of dat ze in de nacht er niet zijn bijv".
+  - **Vaste bewoners (Jordi, 30 dec):** "maar swablu en altaria regional blijven in het donderwolk gebied wat er ook gebeurt", "als voorbeeld". Welke soorten nog meer altijd op hun plek blijven, is open: aan Jordi voorleggen.
+  - **Besloten (Jordi, 30 dec), hoe snel de seizoenen gaan:** "Elke dag een maand". Eén klok voor alles: `GetSieloMonth` (`src/grounded_forms.c`); dag 1 van een nieuw spel is januari.
+  - **Besloten (Jordi, 30 dec), januari is zomer:** "akkoord, zomer". Zomer december-februari, herfst maart-mei, winter juni-augustus, lente september-november.
+  - Gevolg (telling 30 dec, `src/data/wild_encounters.json`): 198 van de 477 wilde soorten en vormen staan op maar één plek en kunnen daar dus alleen zeldzaam worden, tenzij ze ergens anders heen trekken.
+  - Voorstel Claude (open): eerst een proef op een paar routes. Basis zijn de tabellen van `VINDPLAATSEN.md`. Kappen en herstellen wacht op Jordi's verhaal.
+- **Hard mode:** kampioen die jou kent, en mogelijk een zelflerende AI: `SPELMODI.md`.
+
 ### Muziek en presentatie
+- **Muziek in lagen die meespeelt** (voorstel van Claude; Jordi, 30 dec): "wel tof, maar dat wordt heel veel componeer werk om het echt goed te laten klinken". Geen besluit.
 In `IDEEEN.md` staat hierover vrijwel niets van Jordi. Wat open is: `docs/stand/MUZIEK.md`, `docs/stand/PRESENTATIE.md` en `TODO.md`. Uit `MUZIEK.md`: een van de gangs krijgt reggaeton (eerste versies afgekeurd of nog bezig).
 
 ## 2. Open voorstellen van Claude

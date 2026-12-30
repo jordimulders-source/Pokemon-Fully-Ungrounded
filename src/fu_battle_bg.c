@@ -9,6 +9,7 @@
 #include "decompress.h"
 #include "fu_battle_bg.h"
 #include "gpu_regs.h"
+#include "grounded_forms.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -171,18 +172,11 @@ static inline u32 PalIndex(u32 i)      // plek in de tabel -> plek in het kleurg
     return BG_PLTT_ID(sBank[i / 16]) + i % 16;
 }
 
-#define SEASON_DAYS_PER_YEAR 12 // seizoenen lopen sneller dan echt: elke dag op de klok is een maand
-
 // zoals op de echte zoutvlakte van Uyuni: van december tot en met april staat er een laagje water
 static bool32 IsSalterraWet(void)
 {
-    s32 month;
+    enum Month month = GetSieloMonth();
 
-    RtcCalcLocalTime();
-    month = gLocalTime.days % SEASON_DAYS_PER_YEAR;
-    if (month < 0)
-        month += SEASON_DAYS_PER_YEAR;
-    month += MONTH_JAN;
     return month == MONTH_DEC || month <= MONTH_APR;
 }
 

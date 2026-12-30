@@ -32,7 +32,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Protagonisten in de game: oordeel (`beweging_*.gif`; lopen en rennen zijn goed, surfen, vissen en Poké Ball ronde 2) | `docs/concept/sprites/protagonist/SPEC.md` |
+| Protagonisten in de game: alle bewegingen goedgekeurd (31 dec); alleen de duikhouding is nog niet bekeken | `docs/concept/sprites/protagonist/SPEC.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
@@ -54,7 +54,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
-- **Begonnen (30 dec):** 6 van de 89 af en in de ROM (Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey); Llamauler en Bandolingo staan opnieuw in de balie, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- **Begonnen (30 dec):** 15 van de 89 af en in de ROM (Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack, Krickestro, Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey, Picaraio, Lanymph, Bootoo); Llamauler, Bandolingo en Hummlet staan opnieuw in de balie, Sunova, Dundragoon, Abra (regional) en Mr. Prime (`frame2/r3/script/ronde_2/`) wachten op zijn oordeel, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
 - Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)
@@ -64,6 +64,8 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
+- **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
+- **Levend Sielo** (`docs/concept/IDEEEN_OPEN.md` → Gameplay): een soort mag van een route verdwijnen, nooit uit de hele game (Jordi, 30 dec). Volgende stap: proef op een paar routes.
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten

@@ -19,7 +19,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
-| Vijf gevechtsachtergronden (Altiplano Trail, Dientes Blancos, Painted Mountains, Nevado Pass, Igapó Forest): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Drie gevechtsachtergronden (Painted Mountains, Nevado Pass, Igapó Forest): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: acht fronts door Gemini halen (balie) | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
@@ -29,7 +29,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
-| Sfeerbeeld bij eerste bezoek: proeffilmpje Salterra beoordelen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
+| Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter (ogen via Gemini) | `docs/stand/SPRITES.md` |

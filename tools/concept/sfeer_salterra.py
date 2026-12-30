@@ -9,7 +9,9 @@ import sfeerfilm as F
 from sfeerfilm import W,H,LU,WO,plak,ease,uit,naamplaat
 from sfeerbeeld import R_,C,hx
 import zout as Z_, gyms
-HOR=60; FF=120.; ACHTER=1500; VOOR=1000; B=512; RX=-10; BIELS=26; ROUTE=1250
+# camera: (horizon op beeldlijn, hoogte onderweg, hoogte aan het eind). De gebouwen zijn van schuin boven getekend, dus de camera moet ook hoog hangen (Jordi, 30 dec: "dat moet dus van iets hoger zijn als je niet alle assets wil herontwerpen")
+VERSIE=os.environ.get('HOOGTE','2'); HOR,H0,H1=dict([('0',(60,30,62)),('1',(46,52,84)),('2',(34,74,112)),('3',(22,96,144))])[VERSIE]
+FF=120.; ACHTER=1500; VOOR=1000; B=512; RX=-10; BIELS=26; ROUTE=1250
 ZOUT=hx('ffffff','f4f0f0','e4e0ec','c8c8dc','a0a0c4'); RAIL=hx('d8dce8','8890a8','4c4c68','a06848','68403c','402838')
 def korst(n=256,cel=36,seed=5):
     """zoutplaten met opstaande witte randen en een schaduwlijn eronder; herhaalt elke 256"""
@@ -27,17 +29,19 @@ def mips(G,n=6):
     return M
 KO=korst(); KM=mips(KO)
 def pr(p): return int(p)+ACHTER                                  # rij in de vloer; p = afstand tot de camera in het laatste beeld
+BP=H1*FF/(125-HOR)-20; BAK=((-112,BP),(-74,BP),(-112,BP-25),(-74,BP-25))
 def vloer(DI):
     L=ACHTER+VOOR; L-=L%64; G=np.tile(KO,(L//256+1,B//256,1))[:L]
-    def r(x0,p0,x1,p1,c): G[max(0,pr(p0)):max(0,pr(p1)),int(x0)+B//2:int(x1)+B//2]=c
+    def r(x0,p0,x1,p1,c): p0,p1=int(p0),int(p1); G[max(0,pr(p0)):max(0,pr(p1)),int(x0)+B//2:int(x1)+B//2]=c
     WI=hx('fcf0e0','f0dcc8','dcbca8')
     def ei(cx,cp,a,b):
+        cp=int(cp)
         for p in range(int(cp-b),int(cp+b)+1):
             m=a*math.sqrt(max(0,1-((p-cp)/b)**2))
             r(cx-m-2,p,cx+m+2,p+1,WI[2])
             for x in range(int(cx-m),int(cx+m)): r(x,p,x+1,p+1,WI[1] if p%10==0 or (x+(p//10%2)*9)%18==0 else WI[0])
-    ei(-60,138,66,16); ei(62,120,70,14); r(-60,124,66,136,WI[0]); [r(x,124,x+1,136,WI[1]) for x in range(-60,66,18)]
-    for i,(x,p) in enumerate(((-104,96),(-66,96),(-116,72),(-78,72))):                 # bakken met gekleurd zoutwater
+    a,b=diep(LA)-7,diep(LB)-7; ei(-64,a,80,15); ei(72,b,84,15); r(-64,a-10,72,a+3,WI[0]); [r(x,a-10,x+1,a+3,WI[1]) for x in range(-60,72,18)]
+    for i,(x,p) in enumerate(BAK):                 # bakken met gekleurd zoutwater
         A=(hx('a8f0d8','68c8b0','e0fff4'),hx('f8c8d8','e088a8','fff0f4'),hx('c0ecf8','78b8e0','f4ffff'),hx('f8c8d8','e088a8','fff0f4'))[i]
         r(x-1,p-1,x+35,p+21,ZOUT[4]); r(x,p,x+34,p+20,ZOUT[0]); r(x+2,p+2,x+32,p+18,A[0]); r(x+2,p+15,x+32,p+18,A[1])
         for q in range(12): r(x+8+q,p+3+q,x+11+q,p+4+q,A[2]); r(x+17+q,p+3+q,x+18+q,p+4+q,A[2])
@@ -73,13 +77,15 @@ CT=Z_.cactus
 ART=dict(station=bij(Z_.sielo_embleem(Z_.station())),gym=bij(gyms.gym('g_grond')),center=bij(Z_.zijwagon(Z_.ROOD,W=112,soort='center')),mart=bij(Z_.martwagon()),
  huis=bij(Z_.zijwagon(Z_.BLW,W=112,L=Z_.OKER,seed=3)),toren=bij(Z_.watertoren()),loc=bij(Z_.locwrak()),bak=bij(Z_.bakwrak()),hoop=bij(Z_.zouthoop()),
  c1=bij(CT()),c2=bij(CT(40,((1,9,8),))),kop=bij(Z_.kopwagon(Z_.ROEST,Z_.ROEST,Z_.ROEST)))
-def zet(naam,sx,p,schaal=.5,h=62):
-    """zet iets zo neer dat het in het laatste beeld op sx staat, met precies deze schaal"""
-    return naam,(sx-W/2)*p/FF,p,schaal*p/FF
-SCENE=[zet('station',56,139,.5),zet('gym',191,123,.5),zet('toren',101,205,.5),zet('center',18,230,.25),zet('mart',137,290,.25),zet('huis',224,232,.25),zet('kop',84,290,.25),zet('hoop',12,118,.5),zet('hoop',122,150,.25) if 0 else zet('hoop',230,108,.5),
- zet('c1',10,150,.5),zet('c2',134,140,.5),
+def diep(sy): return H1*FF/(sy-HOR)                              # afstand die in het laatste beeld op beeldlijn sy valt
+def zet(naam,sx,sy,schaal=.5):
+    """zet iets zo neer dat het in het laatste beeld met zijn voet op (sx,sy) staat, met precies deze schaal"""
+    p=diep(sy); return naam,(sx-W/2)*p/FF,p,schaal*p/FF
+LA,LB=113,120                                                    # beeldlijnen van station en gym
+SCENE=[zet('station',52,LA),zet('gym',190,LB),zet('toren',101,92),zet('center',20,74 if HOR<46 else 78,.25),zet('mart',139,74 if HOR<46 else 78,.25),zet('huis',222,76 if HOR<46 else 80,.25),zet('kop',72,68 if HOR<46 else 74,.25),zet('hoop',10,121),zet('hoop',229,126),
+ zet('c1',9,98),zet('c2',134,105),
  # onderweg langs de rails
- ('loc',88,-330,1.15),('bak',-104,-560,1.1),('hoop',-62,-130,1.3),('hoop',-88,-190,1.6),('hoop',66,-740,1.5),('hoop',96,-690,1.7),('hoop',-70,-900,1.6),('c1',64,-90,1.0),('c2',-56,-380,1.0),('c1',-62,-700,1.0),('c2',60,-960,1.0),('hoop',84,-1090,1.6),('c1',-90,-1120,1.1)]
+ ('loc',96,-250,1.15),('bak',-112,-480,1.1),('hoop',-72,-60,1.3),('hoop',-104,-120,1.6),('hoop',84,-660,1.5),('hoop',118,-610,1.7),('hoop',-84,-820,1.6),('c1',74,-20,1.0),('c2',-66,-300,1.0),('c1',-72,-620,1.0),('c2',70,-880,1.0),('hoop',100,-1000,1.6),('c1',-104,-1040,1.1)]
 DI=[(ART[n],X,p,u,n not in('c1','c2')) for n,X,p,u in SCENE]
 VL=mips(vloer(DI))
 VER=np.array((240,236,244),float)
@@ -111,8 +117,8 @@ def bergrand():
     return o
 BE=bergrand()
 def lucht(d,t):
-    d[:]=0; d[:HOR]=LU[np.minimum(H-1,(np.arange(HOR)*1.75).astype(int))]
-    for x,y,w,s,v in ((30,3,60,5,2.4),(150,-6,74,12,3.0),(96,24,30,8,1.4),(214,22,34,3,1.6),(8,32,22,2,1.1)): plak(d,WO(w,s),(x+t*v+90)%(W+180)-90,y)
+    d[:]=0; d[:HOR]=LU[np.minimum(H-1,(np.arange(HOR)*105/HOR).astype(int))]
+    for x,y,w,s,v in ((30,3,60,5,2.4),(150,-6,74,12,3.0),(96,24,30,8,1.4),(214,22,34,3,1.6),(8,32,22,2,1.1)): plak(d,WO(w,s),(x+t*v+90)%(W+180)-90,round(y-(60-HOR)*.62))
     plak(d,BE,0,HOR-22)
 def spiegel(d):
     """luchtspiegeling: vlak onder de horizon lijkt het zout op water"""
@@ -120,9 +126,9 @@ def spiegel(d):
 def glans(d,c,h,t):
     """aan het eind schuift er een lichte streep over de bakken met zoutwater"""
     q=((t*.55)%1)*150-30
-    for x0,p0 in ((-104,96),(-66,96),(-116,72),(-78,72)):
-        for y in range(HOR+20,H):
-            s_=(y-HOR+.5)/h; p=FF/s_-c-p0
+    for x0,p0 in BAK:
+        for y in range(HOR+14,H):
+            s_=(y-HOR+.5)/h; p=FF/s_-c-int(p0)
             if 2<=p<18:
                 for e in range(3):
                     x=q-116+p+e
@@ -130,7 +136,7 @@ def glans(d,c,h,t):
 F.NM=naamplaat('Salterra'); F.NB=sum(l.shape[1] for l in F.NM)+6*(len(F.NM)-1)
 DUUR=5.4
 def beeld(t):
-    q=max(0,min(1,(t-.1)/3.5)); c=ROUTE*(1-q)**1.8; k=ease((t-2.0)/1.7); h=30+32*k; d=np.zeros((H,W,3),int)
+    q=max(0,min(1,(t-.1)/3.5)); c=ROUTE*(1-q)**1.8; k=ease((t-2.0)/1.7); h=H0+(H1-H0)*k; d=np.zeros((H,W,3),int)
     lucht(d,t); teken_vloer(d,c,h,t); spiegel(d); teken_dingen(d,c,h); glans(d,c,h,t)
     for X,Y,ww,s,vx,t0 in ((-70,-20,150,11,-230,.15),(110,6,160,12,240,.18),(-60,60,170,13,-260,.3),(90,84,180,14,260,.32),(10,30,130,15,-240,.08)):
         v=max(0,t-t0); plak(d,WO(ww,s),X+vx*v*(1+v),Y+v*v*60)

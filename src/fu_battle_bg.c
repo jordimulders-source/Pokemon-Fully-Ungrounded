@@ -94,7 +94,8 @@ static const struct { u16 mapsec; u8 scene; } sSceneByMapsec[] =
     { MAPSEC_STRANDROUTE,      FU_BG_STRANDROUTE },
     { MAPSEC_WATERVAL,         FU_BG_WATERVAL },
     { MAPSEC_SNEEUWBERGEN,     FU_BG_HELADO },
-    { MAPSEC_SNEEUWTOPPEN,     FU_BG_HELADO },
+    { MAPSEC_SNEEUWTOPPEN,     FU_BG_SNEEUWTOPPEN },
+    { MAPSEC_HOOGVLAKTE,       FU_BG_HOOGVLAKTE },
 };
 
 EWRAM_DATA u8 gFuBattleBgForce = 0;

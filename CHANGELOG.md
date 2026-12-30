@@ -10199,3 +10199,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2277] - Het verhaal komt van Jordi
 - Jordi: "wil het geen ai gegenereerd verhaal laten worden", "suggesties ernaast mogen wel hoor, maar de basis liever niet". Vastgelegd bij de regels voor teksten en in `VERHAAL.md`.
+
+### [v.0.0.2278] - Sfeerfilmpjes: welke plekken, en de proef van Salterra
+- Jordi: "De 8 gym steden en een aantal van de belangrijkste routes en dungeons", "of degene waarvan je denkt hierbij helpt een filmpje echt". Lijst van 22 plekken met een idee per plek in `docs/concept/interface/sfeerbeeld/README.md`.
+- Ruimte gemeten: ±89 KB per filmpje, dus ±1,9 MB voor alle 22.
+- Proef Salterra: over de oude rails de zoutvlakte op, langs de roestige locomotief, naar het dorp. Nog niet in de ROM.

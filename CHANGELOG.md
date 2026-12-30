@@ -10074,3 +10074,16 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2249] - Salterra: nieuwe wolken in de game
 - Jordi: "nee bij salterra mogen de wolken ook veranderen". De droge en de natte Salterra hebben nu onregelmatige wolken zonder rechte onderkant. Bekeken in de emulator, dag en nacht.
+
+### [v.0.0.2250] - Spoortunnel: één mijnkar en alle spullen in dezelfde kijkhoek
+- Jordi: "de kar verandert helemaal als je erin zit opeens, verder vind ik ook hier het perspectief van de assets niet allemaal even netjes".
+- De kar op het spoor en de kar waarin je rijdt zijn nu dezelfde tekening. Je zit er echt in (achterkant achter je, voorkant voor je) en in bochten draait hij mee.
+- Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
+- Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.
+
+### [v.0.0.2251] - Buitenspullen in de kijkhoek van Emerald
+- Jordi: "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed".
+- Parasol met de hoek van Route 109, een vlakke ronde tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2` in `parasol.py`).
+- Bank, kratten, bloembak en handkar opnieuw getekend: je kijkt erin in plaats van ertegenaan (`spullen10.py`).
+- La Caltura r10 bijgewerkt; dertien plekken in de ROM gebruiken nu dezelfde tekeningen, op dezelfde plaats (in Hoogmeer, Koffiedorp en Woestijndorp verschoven alleen losse stenen en begroeiing). Welke spullen bij welke streek horen, staat nog open.
+- Vellen: `docs/concept/kaarten/parasol/kijkhoek_oud_en_nieuw.png`, `emerald_naast_versies.png`, `stoeltjes.png`.

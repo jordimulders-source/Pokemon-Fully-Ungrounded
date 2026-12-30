@@ -4,10 +4,10 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | Gym | Leader | Stand |
 |---|---|---|
 | 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | **front af**: `salvador/af/salvador.png`; **ace Silicobra (regional)** |
-| 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; ace open |
+| 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; **ace Gnometrotter (Ice)** |
 | 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; **ace Blasphlamous**, Hitmonlee (regional) in het team |
 | 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; ace open |
-| 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; ace open |
+| 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; **ace Buzzquito** |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; **ace Ledinaut**, Lanymph in het team |
 | 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; **ace Pitarex** |
 | 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; **ace Cosmodome** |
@@ -54,3 +54,4 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
   - Amara (36): Altaria (regional), Dundragoon, Supernyx
   - Siouxsie (47): Buzzquito, Hoatoxin, Poliwrath (regional), Gengas, Pincurchin (regional)
 - **Ignacio = Blasphlamous (Jordi, 30 dec, letterlijk):** "Ja Blasphlamous krijgt gewoon de Falkner Pidgeotto treatment desnoods". Hij mag dus onder zijn evolutielevel (32) staan; het gymlevel blijft 30.
+- **Nieves = Gnometrotter (Ice), Siouxsie = Buzzquito (Jordi, 30 dec, letterlijk):** "Gnometrotter en Buzzquito akkoord. Altaria klinkt het meest logisch, maar de normale is al de ace van Winona. Zit Amara's gym dicht bij het wolken gebied?" Ja: Cloud Concourse komt uit in Las Ruincas (`WERELDPLAN.md`), open na gym 4, met Altaria (regional) in het wild. Advies van Claude: Altaria (regional); wacht op Jordi.

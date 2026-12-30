@@ -26,6 +26,20 @@ enum FuBattleBg
     FU_BG_KLEURENBERG,  // Painted Mountains
     FU_BG_BERGROUTE,    // Nevado Pass
     FU_BG_VERDRONKENWOUD, // Igapó Forest
+    FU_BG_FEEWERELD,    // Gnometopia
+    FU_BG_KRIMPWERELD,  // Hormiga Fields
+    FU_BG_ZWAMMENRIJK,  // Shroomville
+    FU_BG_WOLKEN,       // Cloud Concourse
+    FU_BG_IJSGROT,      // Mirror Cave
+    FU_BG_LAGUNEGROT,   // Geyser Grotto
+    FU_BG_KRATERGROT,   // The Stargazer
+    FU_BG_SPOOKTUNNEL,  // Midnight Line
+    FU_BG_ONWEERSMOERAS, // Blackout Bog
+    FU_BG_SCHROOTHOOP,  // Station Unknown
+    FU_BG_GYM_GROUND,
+    FU_BG_GYM_FIRE,
+    FU_BG_GYM_BUG,
+    FU_BG_GYM_GRASS,
     FU_BG_COUNT,
 };
 

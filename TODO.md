@@ -6,7 +6,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu de nieuwe tekeningen in de kijkhoek van Emerald (30 dec, op dezelfde plekken); welke spullen in welke streek horen wacht op Jordi.
 - **Switi Moksi City:** ronde 3 staat klaar en wacht op Jordi (`docs/concept/kaarten/switimoksi/README.md`); daarna itereren en pas dan in de ROM.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura naar natuurstijl A (let op: r10 is op 30 dec "voor nu" goedgekeurd met de ronde keitjes; eerst Jordi vragen), daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
-- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Hormiga Fields (Krimpwereld), Placeholder Town (Glitch City), Cloud Concourse (Wolken), Shroomville (Zwammenrijk)). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
+- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): 35 scènes in de ROM; hierna reeks 3. Gymleiders als trainer aanmaken met `Class: Leader`, dan werkt de laatste-Pokémon-stand. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
   - **Cloud Concourse (Wolken):** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
   - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
@@ -20,7 +20,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
-| Gevechtsachtergronden reeks 2 (zestien plekken, versie 2): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

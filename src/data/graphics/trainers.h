@@ -476,6 +476,43 @@ const u32 gTrainerFrontPic_PainterFrlg[] = INCGFX_U32("graphics/trainers/front_p
 const u16 gTrainerPalette_PainterFrlg[] = INCGFX_U16("graphics/trainers/palettes/painter_frlg.pal", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
+static const u32 sFront_Mads[] = INCGFX_U32("graphics/protagonist/mads/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Mads[] = INCGFX_U16("graphics/protagonist/mads/front.png", ".gbapal");
+static const u8 sBack_Mads[] = INCGFX_U8("graphics/protagonist/mads/back.png", ".4bpp");
+static const u16 sBackPal_Mads[] = INCGFX_U16("graphics/protagonist/mads/back.png", ".gbapal");
+static const u32 sFront_Eduardo[] = INCGFX_U32("graphics/protagonist/eduardo/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Eduardo[] = INCGFX_U16("graphics/protagonist/eduardo/front.png", ".gbapal");
+static const u8 sBack_Eduardo[] = INCGFX_U8("graphics/protagonist/eduardo/back.png", ".4bpp");
+static const u16 sBackPal_Eduardo[] = INCGFX_U16("graphics/protagonist/eduardo/back.png", ".gbapal");
+static const u32 sFront_Juninho[] = INCGFX_U32("graphics/protagonist/juninho/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Juninho[] = INCGFX_U16("graphics/protagonist/juninho/front.png", ".gbapal");
+static const u8 sBack_Juninho[] = INCGFX_U8("graphics/protagonist/juninho/back.png", ".4bpp");
+static const u16 sBackPal_Juninho[] = INCGFX_U16("graphics/protagonist/juninho/back.png", ".gbapal");
+static const u32 sFront_Carlos[] = INCGFX_U32("graphics/protagonist/carlos/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Carlos[] = INCGFX_U16("graphics/protagonist/carlos/front.png", ".gbapal");
+static const u8 sBack_Carlos[] = INCGFX_U8("graphics/protagonist/carlos/back.png", ".4bpp");
+static const u16 sBackPal_Carlos[] = INCGFX_U16("graphics/protagonist/carlos/back.png", ".gbapal");
+static const u32 sFront_Kylie[] = INCGFX_U32("graphics/protagonist/kylie/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Kylie[] = INCGFX_U16("graphics/protagonist/kylie/front.png", ".gbapal");
+static const u8 sBack_Kylie[] = INCGFX_U8("graphics/protagonist/kylie/back.png", ".4bpp");
+static const u16 sBackPal_Kylie[] = INCGFX_U16("graphics/protagonist/kylie/back.png", ".gbapal");
+static const u32 sFront_Donna[] = INCGFX_U32("graphics/protagonist/donna/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Donna[] = INCGFX_U16("graphics/protagonist/donna/front.png", ".gbapal");
+static const u8 sBack_Donna[] = INCGFX_U8("graphics/protagonist/donna/back.png", ".4bpp");
+static const u16 sBackPal_Donna[] = INCGFX_U16("graphics/protagonist/donna/back.png", ".gbapal");
+static const u32 sFront_Selena[] = INCGFX_U32("graphics/protagonist/selena/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Selena[] = INCGFX_U16("graphics/protagonist/selena/front.png", ".gbapal");
+static const u8 sBack_Selena[] = INCGFX_U8("graphics/protagonist/selena/back.png", ".4bpp");
+static const u16 sBackPal_Selena[] = INCGFX_U16("graphics/protagonist/selena/back.png", ".gbapal");
+static const u32 sFront_Ophelie[] = INCGFX_U32("graphics/protagonist/ophelie/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Ophelie[] = INCGFX_U16("graphics/protagonist/ophelie/front.png", ".gbapal");
+static const u8 sBack_Ophelie[] = INCGFX_U8("graphics/protagonist/ophelie/back.png", ".4bpp");
+static const u16 sBackPal_Ophelie[] = INCGFX_U16("graphics/protagonist/ophelie/back.png", ".gbapal");
+static const u32 sFront_Xzoyc[] = INCGFX_U32("graphics/protagonist/xzoyc/front.png", ".4bpp.smol");
+static const u16 sFrontPal_Xzoyc[] = INCGFX_U16("graphics/protagonist/xzoyc/front.png", ".gbapal");
+static const u8 sBack_Xzoyc[] = INCGFX_U8("graphics/protagonist/xzoyc/back.png", ".4bpp");
+static const u16 sBackPal_Xzoyc[] = INCGFX_U16("graphics/protagonist/xzoyc/back.png", ".gbapal");
+
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
 const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red.png", ".4bpp");
@@ -1295,6 +1332,51 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SLUNK] = // Fully Ungrounded: Bleb Florp
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Slunk, gTrainerPalette_Slunk),
+    },
+    [TRAINER_PIC_MADS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Mads, sFrontPal_Mads),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Mads, sBackPal_Mads, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_EDUARDO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Eduardo, sFrontPal_Eduardo),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Eduardo, sBackPal_Eduardo, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_JUNINHO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Juninho, sFrontPal_Juninho),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Juninho, sBackPal_Juninho, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_CARLOS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Carlos, sFrontPal_Carlos),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Carlos, sBackPal_Carlos, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_KYLIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Kylie, sFrontPal_Kylie),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Kylie, sBackPal_Kylie, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_DONNA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Donna, sFrontPal_Donna),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Donna, sBackPal_Donna, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_SELENA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Selena, sFrontPal_Selena),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Selena, sBackPal_Selena, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_OPHELIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Ophelie, sFrontPal_Ophelie),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Ophelie, sBackPal_Ophelie, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_XZOYC] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(sFront_Xzoyc, sFrontPal_Xzoyc),
+        .backPic = TRAINER_BACK_PIC(4, sBack_Xzoyc, sBackPal_Xzoyc, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_OOUMP] = // Fully Ungrounded: Bleb Florp
     {

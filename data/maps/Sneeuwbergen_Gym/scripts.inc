@@ -32,6 +32,28 @@ Sneeuwbergen_Gym_EventScript_Wie1_0::
 	setvar VAR_0x8004, 0
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 0
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie1_0Niet
+	goto_if_defeated TRAINER_SIELO_HERNANDO, Sneeuwbergen_Gym_EventScript_Wie1_0Al
+	msgbox Sneeuwbergen_Gym_Text_Wie1_0Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIELO_HERNANDO, Sneeuwbergen_Gym_Text_HernandoDefeat
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie1_0Al::
+	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie1_0Niet::
 	msgbox Sneeuwbergen_Gym_Text_Wie1_0Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
@@ -90,8 +112,12 @@ Sneeuwbergen_Gym_EventScript_Wie1_2::
 	setvar VAR_0x8004, 2
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 2
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie1_2Niet
 	goto_if_defeated TRAINER_SIELO_CASIMIRO, Sneeuwbergen_Gym_EventScript_Wie1_2Al
 	msgbox Sneeuwbergen_Gym_Text_Wie1_2Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIELO_CASIMIRO, Sneeuwbergen_Gym_Text_CasimiroDefeat
 	closemessage
 	special Ontdooi_Loop
@@ -101,6 +127,14 @@ Sneeuwbergen_Gym_EventScript_Wie1_2::
 
 Sneeuwbergen_Gym_EventScript_Wie1_2Al::
 	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie1_2Niet::
+	msgbox Sneeuwbergen_Gym_Text_Wie1_2Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
 	waitstate
@@ -128,8 +162,12 @@ Sneeuwbergen_Gym_EventScript_Wie2_0::
 	setvar VAR_0x8004, 0
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 0
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie2_0Niet
 	goto_if_defeated TRAINER_SIELO_OFELIA, Sneeuwbergen_Gym_EventScript_Wie2_0Al
 	msgbox Sneeuwbergen_Gym_Text_Wie2_0Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIELO_OFELIA, Sneeuwbergen_Gym_Text_OfeliaDefeat
 	closemessage
 	special Ontdooi_Loop
@@ -139,6 +177,14 @@ Sneeuwbergen_Gym_EventScript_Wie2_0::
 
 Sneeuwbergen_Gym_EventScript_Wie2_0Al::
 	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie2_0Niet::
+	msgbox Sneeuwbergen_Gym_Text_Wie2_0Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
 	waitstate
@@ -254,6 +300,28 @@ Sneeuwbergen_Gym_EventScript_Wie2_4::
 	setvar VAR_0x8004, 4
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 4
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie2_4Niet
+	goto_if_defeated TRAINER_SIELO_TEODULO, Sneeuwbergen_Gym_EventScript_Wie2_4Al
+	msgbox Sneeuwbergen_Gym_Text_Wie2_4Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIELO_TEODULO, Sneeuwbergen_Gym_Text_TeoduloDefeat
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie2_4Al::
+	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie2_4Niet::
 	msgbox Sneeuwbergen_Gym_Text_Wie2_4Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
@@ -282,8 +350,12 @@ Sneeuwbergen_Gym_EventScript_Wie3_0::
 	setvar VAR_0x8004, 0
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 0
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie3_0Niet
 	goto_if_defeated TRAINER_SIELO_REMIGIO, Sneeuwbergen_Gym_EventScript_Wie3_0Al
 	msgbox Sneeuwbergen_Gym_Text_Wie3_0Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIELO_REMIGIO, Sneeuwbergen_Gym_Text_RemigioDefeat
 	closemessage
 	special Ontdooi_Loop
@@ -293,6 +365,14 @@ Sneeuwbergen_Gym_EventScript_Wie3_0::
 
 Sneeuwbergen_Gym_EventScript_Wie3_0Al::
 	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_0Niet::
+	msgbox Sneeuwbergen_Gym_Text_Wie3_0Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
 	waitstate
@@ -378,6 +458,28 @@ Sneeuwbergen_Gym_EventScript_Wie3_3::
 	setvar VAR_0x8004, 3
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 3
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie3_3Niet
+	goto_if_defeated TRAINER_SIELO_MARTINA, Sneeuwbergen_Gym_EventScript_Wie3_3Al
+	msgbox Sneeuwbergen_Gym_Text_Wie3_3Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIELO_MARTINA, Sneeuwbergen_Gym_Text_MartinaDefeat
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_3Al::
+	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_3Niet::
 	msgbox Sneeuwbergen_Gym_Text_Wie3_3Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
@@ -406,6 +508,28 @@ Sneeuwbergen_Gym_EventScript_Wie3_4::
 	setvar VAR_0x8004, 4
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 4
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie3_4Niet
+	goto_if_defeated TRAINER_SIELO_ANACLETO, Sneeuwbergen_Gym_EventScript_Wie3_4Al
+	msgbox Sneeuwbergen_Gym_Text_Wie3_4Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIELO_ANACLETO, Sneeuwbergen_Gym_Text_AnacletoDefeat
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_4Al::
+	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_4Niet::
 	msgbox Sneeuwbergen_Gym_Text_Wie3_4Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
@@ -464,8 +588,12 @@ Sneeuwbergen_Gym_EventScript_Wie3_6::
 	setvar VAR_0x8004, 6
 	special Ontdooi_Smelt
 	waitstate
+	setvar VAR_0x8004, 6
+	special Ontdooi_Vecht
+	goto_if_eq VAR_RESULT, FALSE, Sneeuwbergen_Gym_EventScript_Wie3_6Niet
 	goto_if_defeated TRAINER_SIELO_LEOCADIA, Sneeuwbergen_Gym_EventScript_Wie3_6Al
 	msgbox Sneeuwbergen_Gym_Text_Wie3_6Zin, MSGBOX_DEFAULT
+	msgbox Sneeuwbergen_Gym_Text_Eerst, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIELO_LEOCADIA, Sneeuwbergen_Gym_Text_LeocadiaDefeat
 	closemessage
 	special Ontdooi_Loop
@@ -475,6 +603,14 @@ Sneeuwbergen_Gym_EventScript_Wie3_6::
 
 Sneeuwbergen_Gym_EventScript_Wie3_6Al::
 	msgbox Sneeuwbergen_Gym_Text_AlGehad, MSGBOX_DEFAULT
+	closemessage
+	special Ontdooi_Loop
+	waitstate
+	releaseall
+	end
+
+Sneeuwbergen_Gym_EventScript_Wie3_6Niet::
+	msgbox Sneeuwbergen_Gym_Text_Wie3_6Zin, MSGBOX_DEFAULT
 	closemessage
 	special Ontdooi_Loop
 	waitstate
@@ -603,6 +739,9 @@ Sneeuwbergen_Gym_Text_Wie1_0Zin:
 Sneeuwbergen_Gym_Text_Wie1_0Na:
 	.string "Where was I? Right. Gloves.$"
 
+Sneeuwbergen_Gym_Text_HernandoDefeat:
+	.string "Cold hands. That must be it.$"
+
 Sneeuwbergen_Gym_Text_Wie1_1:
 	.string "A Delibird, frozen mid-push. There\n"
 	.string "is a sled right in front of its\l"
@@ -613,9 +752,8 @@ Sneeuwbergen_Gym_Text_Wie1_1Na:
 	.string "work.$"
 
 Sneeuwbergen_Gym_Text_Wie1_2:
-	.string "A camper with his Poké Ball in the\n"
-	.string "air. He was about to charge\l"
-	.string "straight ahead.$"
+	.string "A camper, frozen mid-step. He was\n"
+	.string "about to charge straight ahead.$"
 
 Sneeuwbergen_Gym_Text_Wie1_2Zin:
 	.string "...and nobody gets past me! Huh.\n"
@@ -629,9 +767,9 @@ Sneeuwbergen_Gym_Text_CasimiroDefeat:
 	.string "I was a lot better before I froze.$"
 
 Sneeuwbergen_Gym_Text_Wie2_0:
-	.string "A picnicker with her Poké Ball in\n"
-	.string "the air. She was about to take one\l"
-	.string "step forward. Just the one.$"
+	.string "A picnicker, frozen mid-step. She\n"
+	.string "was about to take one step\l"
+	.string "forward. Just the one.$"
 
 Sneeuwbergen_Gym_Text_Wie2_0Zin:
 	.string "...and with one more step, I win!\n"
@@ -687,10 +825,12 @@ Sneeuwbergen_Gym_Text_Wie2_4Na:
 	.string "That is as far as I go. My knees\n"
 	.string "are still frozen.$"
 
+Sneeuwbergen_Gym_Text_TeoduloDefeat:
+	.string "Forty years, and now this.$"
+
 Sneeuwbergen_Gym_Text_Wie3_0:
-	.string "A man with his Poké Ball in the\n"
-	.string "air. He was marching to the edge\l"
-	.string "of the water.$"
+	.string "A man, frozen mid-step. He was\n"
+	.string "marching to the edge of the water.$"
 
 Sneeuwbergen_Gym_Text_Wie3_0Zin:
 	.string "...and I have never been cold in\n"
@@ -733,6 +873,9 @@ Sneeuwbergen_Gym_Text_Wie3_3Na:
 	.string "My arms are too short. By about a\n"
 	.string "room.$"
 
+Sneeuwbergen_Gym_Text_MartinaDefeat:
+	.string "I should have stayed frozen!$"
+
 Sneeuwbergen_Gym_Text_Wie3_4:
 	.string "An old man on his way to the\n"
 	.string "stove. There is a fence in\l"
@@ -747,6 +890,10 @@ Sneeuwbergen_Gym_Text_Wie3_4Zin:
 Sneeuwbergen_Gym_Text_Wie3_4Na:
 	.string "The fence won.$"
 
+Sneeuwbergen_Gym_Text_AnacletoDefeat:
+	.string "I went straight for it. It did not\n"
+	.string "work.$"
+
 Sneeuwbergen_Gym_Text_Wie3_5:
 	.string "A Mudbray, right behind a sled.\n"
 	.string "Once it pushes, that sled will not\l"
@@ -757,9 +904,8 @@ Sneeuwbergen_Gym_Text_Wie3_5Na:
 	.string "check where the sled went.$"
 
 Sneeuwbergen_Gym_Text_Wie3_6:
-	.string "A trainer with her Poké Ball in\n"
-	.string "the air. She was walking away from\l"
-	.string "the water.$"
+	.string "A woman, frozen mid-step. She was\n"
+	.string "walking away from the water.$"
 
 Sneeuwbergen_Gym_Text_Wie3_6Zin:
 	.string "...and nobody ever makes it\n"
@@ -779,6 +925,10 @@ Sneeuwbergen_Gym_Text_Schenk:
 Sneeuwbergen_Gym_Text_AlGehad:
 	.string "...wait. I already lost to you,\n"
 	.string "didn't I?$"
+
+Sneeuwbergen_Gym_Text_Eerst:
+	.string "Hold on. You are a Trainer! Then\n"
+	.string "that comes first.$"
 
 Sneeuwbergen_Gym_Text_InDeWeg:
 	.string "You are standing right in the way.\n"

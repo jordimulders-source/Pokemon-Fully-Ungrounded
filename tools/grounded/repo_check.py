@@ -39,6 +39,7 @@ GEEN_MUZIEK = {'dex_check', 'item_check', 'klasse_check', 'repo_check', 'stijlme
 SUBMAPPEN = [
     ('maptools/', 'kaarten bouwen, renderen, emulator en testen (`maptools/README.md`)'),
     ('vindplaatsen/', 'verdeling van alle Pokémon over de regio (`plekken.txt`)'),
+    ('protagonist/', 'sprites van de negen protagonisten voor de ROM (`maak.py`; armen: `ledematen.py`)'),
     ('gemini_app/', 'Gemini-balie (`README.md`)'), ('jukebox_app/', 'pagina van de jukebox-app'),
     ('toernooi/', 'singles-toernooi via qemu'), ('gevechtsfuzz/', 'willekeurige gevechten om crashes en vastlopers te vinden, via qemu'), ('variants/', 'kleurvarianten (`AGENT_BRIEF.md`)'),
     ('spritegen/', 'model → sprite (`METHODE.md`)'), ('balance/', 'balansberekeningen uit Ungrounded'),

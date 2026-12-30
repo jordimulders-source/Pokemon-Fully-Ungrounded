@@ -1,13 +1,14 @@
 #include "global.h"
 #include "constants/trainers.h"
+#include "fu_protagonist.h"
 
 static enum TrainerPicID GetEmeraldTrainerPic(enum Gender gender)
 {
-    return gender == MALE ? TRAINER_PIC_BRENDAN : TRAINER_PIC_MAY;
+    return GetProtagonistTrainerPic(); // Fully Ungrounded
 }
 static enum TrainerPicID GetRSTrainerPic(enum Gender gender)
 {
-    return gender == MALE ? TRAINER_PIC_RS_BRENDAN : TRAINER_PIC_RS_MAY;
+    return GetProtagonistTrainerPic(); // Fully Ungrounded
 }
 
 static enum TrainerPicID GetKantoTrainerPic(enum Gender gender)

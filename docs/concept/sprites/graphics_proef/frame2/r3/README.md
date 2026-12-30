@@ -1,0 +1,17 @@
+# Frame 2 opnieuw, derde serie (vanaf 30 dec)
+Jordi maakt de frames in de Gemini-balie met zijn eigen houdingen; Claude zet ze om. Pas in de ROM en de sim na zijn oordeel.
+
+Per ronde een map: `in/` (Gemini), `omzet.py` (naar 64×64 in het palet van de front, met de reparaties per soort), `out/` (frame 1 + 2), `maak_gif.py` (vel met de beweging en het tempo uit de game). Nieuwe ronde: map kopiëren, `in/` vervangen, `HOUD` en `REP` nalopen. Nodig: `pip install scipy`.
+
+## Ronde 1 (30 dec), wacht op Jordi
+| Soort | Jordi in de balie | Gedaan |
+|---|---|---|
+| Cholucha, Cuychu | – | alleen omgezet |
+| Tillegs | – | gaten tussen de poten doorzichtig |
+| Princadee | "Oog geen sprite meer he" | oog en snavelhoek 1-op-1 uit frame 1; wit vlak naast de snavel doorzichtig |
+| Sunperor | – | gat naast de staf doorzichtig; paars puntje rechts aan de waaier terug, zoals in frame 1 |
+| Moonkey | – | gloed in de roden van het palet; A = zoals Gemini, B = met de pupil van frame 1 |
+| Llamauler | "Weer amper beweging?" | klopt: 13% van de pixels anders. A = zoals Gemini, B = kop 3 px naar voren en 3 omlaag, lijf 1 omlaag; nieuwe Gemini-taak `f2-llamauler-r2` |
+| Bandolingo | "Te weinig beweging?" | klopt: alleen de voorpoten, 22%. Nieuwe Gemini-taak `f2-bandolingo-r2` |
+
+De prompts van de r2-taken staan in de balie (veld `prompt`) en in `PROMPTS.md`.

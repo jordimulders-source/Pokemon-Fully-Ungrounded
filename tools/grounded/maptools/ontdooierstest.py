@@ -1,5 +1,5 @@
 """Speelt De Ontdooiers (gym 2) uit in de emulator en test de randgevallen.
-python3.11 ontdooierstest.py <map met test.gba en intro.bin> oplossing|fout|rand|verlies|save|stad [uit.mp4]
+python3.11 ontdooierstest.py <map met test.gba en intro.bin> oplossing|fout|rand|verlies|save|loting|stad [uit.mp4]
 Debugscripts in de test-ROM (testrom.py): 1 = voor de mat (Mewtwo), 2 = voor de deur in de stad, 3 = zaal 2 met zaal 1 gehaald, 4 = zaal 3 met zaal 1 en 2 gehaald, 5 = zaal 1 met een zwakke Pokémon, 6 = als 3 maar zwak."""
 import sys,json,subprocess
 sys.argv,A=[sys.argv[0]],sys.argv
@@ -38,10 +38,13 @@ def dicht(n=60,na=30):
             e.run(4)
             if not vast() and l.veld(): return True
         if not l.veld():
-            if film: e.run(200); knip[0]=True
+            e.run(200)                                          # de overgang voorbij, anders telt één gevecht dubbel
+            if film: knip[0]=True
             for k in range(600):
-                e.press('B' if k%3==2 else 'A',after=24)      # B: niet blijven hangen in "wil je wisselen?"
-                if l.veld(): break
+                e.press('B' if k%3==2 or k%30>25 else 'A',after=24)      # B, en af en toe een paar achter elkaar: niet blijven hangen in "wil je wisselen?"
+                if l.veld():
+                    e.run(40)                               # het scherm wisselt nog even heen en weer na een gevecht
+                    if l.veld(): break
             if film: knip[0]=False
             won+=1; e.run(30)
         a_(1,na)
@@ -97,6 +100,17 @@ def klopt(z,rij):
     v=len(rij)<<12|sum(i<<3*k for k,i in enumerate(rij))
     if var(z)&0x7FFF!=v: f.append(('var',hex(var(z)),hex(v)))
     return f
+SB2=sym('gSaveBlock2Ptr'); gehad=set(); from gymzaal_ontdooiers import GEVECHTEN
+def vechters(z,tid=None):
+    """zelfde loting als Ontdooi_Vecht in src/gym_ontdooiers.c"""
+    m=l.mem(); a=m.u32[SB2]+10 if tid is None else 0; t=sum(m.u8[a+k]<<8*k for k in range(4)) if tid is None else tid
+    w=[i for i,q in enumerate(O.ZALEN[z]['wie']) if q[0] in 'PT']; r=(((t^((z+1)*0x9E3779B9&0xFFFFFFFF))*0x41C64E6D+0x6073)&0xFFFFFFFF)>>12; n=len(w); nog=GEVECHTEN[z]; uit=[]
+    for i in w: v=r%n<nog; r//=n; n-=1; nog-=v; uit+=[i]*v
+    return uit
+def loot(z,wie):
+    """zet een trainernummer waarbij precies deze figuren vechten"""
+    t=next(t for t in range(1,99999) if vechters(z,t*7919)==sorted(wie))*7919; m=l.mem(); a=m.u32[SB2]+10
+    for k in range(4): m.u8[a+k]=t>>8*k&255
 def ontdooi(z,i,rij,naam=''):
     """ketel halen, naar een vrije kant van het blok, schenken, alles laten gebeuren en de uitkomst nakijken"""
     s=stand(z,rij); so,x,y,k,_=s.wie[i]; o=QZ[z]['y0']
@@ -109,7 +123,7 @@ def ontdooi(z,i,rij,naam=''):
     for _ in range(8):                                          # tekst, dan ja
         if e_vraag(): break
         a_(1,30)
-    a_(1,10); e.run(20); naam and shot(naam+'_b'); e.run(28); naam and shot(naam+'_c'); klaar=dicht(80); e.run(10); naam and shot(naam+'_d'); f=klopt(z,rij+[i]); ok(f'zaal {z+1}: {rij} + {i} ({so}) gevechten {won-w0} {f or ""}',klaar and not f); return not f
+    a_(1,10); e.run(20); naam and shot(naam+'_b'); e.run(28); naam and shot(naam+'_c'); klaar=dicht(80); e.run(10); naam and shot(naam+'_d'); f=klopt(z,rij+[i]); g_=int(i in vechters(z) and (z,i) not in gehad); g_ and gehad.add((z,i)); ok(f'zaal {z+1}: {rij} + {i} ({so}) gevechten {won-w0} (hoort {g_}) {f or ""}',klaar and not f and won-w0==g_); return not f
 TK=sym('gTasks')
 def e_vraag(): m=l.mem(); f=stat('Task_HandleYesNoInput')&~1; return any(m.u8[TK+i*40+4] and m.u32[TK+i*40]&~1==f for i in range(16))
 def zaal(z,rij):
@@ -140,7 +154,7 @@ if A[2]=='fout':                                                # iedereen minst
     for z in range(3):
         mis=[r for r,(s_,b_) in O.AL[z].items() if len(r)==QZ[z]['K'] and (6,0) not in b_]; rijen=[]; over=set(sum(mis,()))                                      # wie alleen op de goede weg te bereiken is, telt niet mee
         while over: r=max(mis,key=lambda r:(len(set(r)&over),r)); assert set(r)&over; rijen.append(list(r)); over-=set(r)
-        if z: l.stap(f's{z+2}'); e.run(120); won=0
+        if z: l.stap(f's{z+2}'); e.run(120); won=0; gehad.clear()
         for r in rijen:
             zaal(z,r); shot(f'fout_{z+1}_{"".join(map(str,r))}'); q=QZ[z]; ok(f'zaal {z+1} {r}: uitgang dicht',not naar((7,q['y0']))); terug(z)
         print('gevechten',won)
@@ -162,12 +176,12 @@ if A[2]=='rand':
     naar((7,46)); zaal(0,[2]); naar((7,51)); e.run(30); ok('weglopen en terug: zaal zoals je hem achterliet',naar((7,45)) and not klopt(0,[2])); shot('terug'); terug(0)
     zaal(0,[2,0]); terug(0); ok('verslagen trainer vecht niet nog eens',won==1)
 if A[2]=='verlies':
-    l.stap('s5'); e.run(120); zaal(0,[0]); kachel(0); naar((1,43)); kijk('UP'); a_(1,40)
+    l.stap('s5'); e.run(120); loot(0,[2]); zaal(0,[0]); kachel(0); naar((1,43)); kijk('UP'); a_(1,40)
     for _ in range(8):
         if e_vraag(): break
         a_(1,30)
     a_(1,60); dicht(120); e.run(200); dicht(40); print(l.plek()); ok('verloren: kaart uit',l.plek()[0]!='Sneeuwbergen_Gym'); shot('verloren')
-    l.stap('s1'); e.run(150); naar((7,45)); ok(f'terug: zaal 1 weer bevroren {klopt(0,[]) or ""}',not klopt(0,[])); shot('na_verlies'); kachel(0); naar((1,43)); kijk('UP'); a_(1,40)
+    l.stap('s1'); e.run(150); loot(0,[2]); naar((7,45)); ok(f'terug: zaal 1 weer bevroren {klopt(0,[]) or ""}',not klopt(0,[])); shot('na_verlies'); kachel(0); naar((1,43)); kijk('UP'); a_(1,40)
     for _ in range(8):
         if e_vraag(): break
         a_(1,30)
@@ -192,6 +206,12 @@ if A[2]=='save':
         if e_vraag(): break
         a_(1,30)
     a_(1,60); dicht(); ok(f'na Continue verder: {klopt(2,zaal_) or ""}',not klopt(2,zaal_)); ontdooi(2,6,zaal_,'na'); ok('zaal 3 uit',naar((7,12)))
+if A[2]=='loting':                                              # alle uitkomsten komen even vaak voor, en het spel loot hetzelfde als vechters()
+    from collections import Counter
+    import random; r_=random.Random(5)
+    for z in range(3): c=Counter(tuple(vechters(z,r_.getrandbits(32))) for _ in range(12000)); print(z+1,dict(c)); ok(f'zaal {z+1}: elke loting ongeveer even vaak',len(c)==(2,2,6)[z] and max(c.values())<1.15*min(c.values()))
+    l.stap('s1'); e.run(120); loot(0,[0]); zaal(0,[0,2]); ok('de hiker vocht',won==1); terug(0)
+    l.stap('s4'); e.run(120); loot(2,[3,4]); q=QZ[2]['oplossing']; zaal(2,q); print('gevechten',won)
 if A[2]=='stad':
     l.stap('s2'); e.run(120); p=l.plek(); shot('stad'); print(p); e.press('UP',hold=16,after=240); ok('deur in',l.plek()[0]=='Sneeuwbergen_Gym'); naar((7,45)); zaal(0,[0]); naar(tuple(Z['mat'])); e.press('DOWN',hold=16,after=240); ok('deur uit',l.plek()==p); shot('buiten'); e.press('UP',hold=16,after=240); naar((7,46)); ok(f'opnieuw naar binnen: zaal 1 weer bevroren {klopt(0,[]) or ""}',not klopt(0,[]))
 print('fouten',fout)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_protagonist.h"
 #include "battle_music_options.h"
 #include "malloc.h"
 #include "battle.h"
@@ -5582,10 +5583,9 @@ enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass)
 
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
 {
-    if (playerGender != MALE)
-        return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
-    else
-        return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_RED : FACILITY_CLASS_BRENDAN);
+    if (IS_FRLG)
+        return FacilityClassToPicIndex(playerGender != MALE ? FACILITY_CLASS_LEAF : FACILITY_CLASS_RED);
+    return GetProtagonistTrainerPic(); // Fully Ungrounded
 }
 
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality)

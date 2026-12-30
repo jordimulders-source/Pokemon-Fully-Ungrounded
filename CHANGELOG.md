@@ -10324,7 +10324,21 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
 - Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.
 
-### [v.0.0.2312] - Gevechtsachtergronden: echte beweging en een strengere keuring
+### [v.0.0.2312] - Frame 2 opnieuw: ronde 1
+- Acht nieuwe frame 2's van Jordi uit de Gemini-balie omgezet: Llamauler, Cholucha, Bandolingo, Moonkey, Cuychu, Tillegs, Princadee en Sunperor. Princadee heeft het oog van frame 1 terug, dichte witte gaten zijn doorzichtig. Llamauler en Moonkey in twee versies.
+- Llamauler en Bandolingo bewogen te weinig: nieuwe taken in de balie. Nog niet in de ROM; wacht op Jordi. `docs/concept/sprites/graphics_proef/frame2/r3/`.
+
+### [v.0.0.2313] - De Ontdooiers: geen Poké Ball meer, en loten wie er vecht
+- Jordi: "die pokeball met dat stokje komt niet over", "trainer is gewoon een trainer", "dan maar willekeurig wie er gaat vechten". De bal is weg; alle acht mensen in het ijs kunnen een trainer zijn (nieuw: Hernando, Teodulo, Martina en Anacleto). Per zaal vechten er 1, 1 en 2, per speelstand anders geloot, en de tekst verraadt het niet. Zeven emulatortests zonder fouten.
+
+### [v.0.0.2314] - De negen protagonisten in de game
+- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Eduardo en Selena zijn de standaard en staan vooraan. Xzoyc zit verstopt in het keuzescherm.
+- Alle negen hebben eigen sprites voor lopen, rennen, surfen, duiken, vissen, field moves, gevecht, trainerkaart en wereldkaart. De armen volgen de houding van Brendan.
+- Ophélie zwaait nu met haar armen; de losse handpixels van Donna en Selena zijn weg.
+- Oude saves krijgen Eduardo of Selena; wisselen kan in het debugmenu.
+- Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.
+
+### [v.0.0.2315] - Gevechtsachtergronden: echte beweging en een strengere keuring
 - Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
 - Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
 - Gyms laden bij de laatste Pokémon hun eigen beeld.

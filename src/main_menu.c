@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fu_protagonist.h"
+#include "trainer.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -155,6 +157,16 @@
 // Static RAM declarations
 
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
+// Xzoyc in het keuzescherm (Jordi, 30 dec: "per ongeluk of met goed opletten in het menu"): na een vol rondje in dezelfde
+// richting staat zijn naam even in het vak; druk dan op A of blader terug. Wie drie rondjes doorbladert, komt hem vanzelf tegen.
+#define XZOYC_GLITCH_FRAMES 60
+#define XZOYC_LAPS          3
+static EWRAM_DATA struct
+{
+    s8 steps;    // stappen achter elkaar in dezelfde richting (min = links)
+    u8 glitch;   // frames dat zijn naam nog te zien is
+    bool8 found; // blijft daarna gewoon in het rijtje staan
+} sXzoyc = {0};
 
 static u8 sBirchSpeechMainTaskId;
 
@@ -162,6 +174,9 @@ static u8 sBirchSpeechMainTaskId;
 
 static void Task_NewGameBirchSpeech_Init(u8);
 static void AddBirchSpeechObjects(u8);
+static void CreateProtagonistSprite(u8);
+static void DestroyProtagonistSprite(u8, enum TrainerPicID);
+static void Task_NewGameBirchSpeech_SoItsPlayerName(u8);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8);
 static void NewGameBirchSpeech_StartFadeInTarget1OutTarget2(u8, u8);
 static void NewGameBirchSpeech_StartFadePlatformOut(u8, u8);
@@ -183,14 +198,14 @@ static void LoadMainMenuWindowFrameTiles(u8, u16);
 static void DrawMainMenuWindowBorder(const struct WindowTemplate *, u16);
 static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8);
 static void Task_NewGameBirchSpeech_ChooseGender(u8);
-static void NewGameBirchSpeech_ShowGenderMenu(void);
-static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
+static void NewGameBirchSpeech_ShowGenderMenu(enum Protagonist);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
 static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8);
 static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8);
 static void Task_NewGameBirchSpeech_WaitPressBeforeNameChoice(u8);
+static void Task_NewGameBirchSpeech_ChooseName(u8);
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8);
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
@@ -233,9 +248,9 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
     {
         .bg = 0,
         .tilemapLeft = 3,
-        .tilemapTop = 5,
-        .width = 6,
-        .height = 4,
+        .tilemapTop = 6,
+        .width = 10,
+        .height = 2,
         .paletteNum = 15,
         .baseBlock = 0x6D
     },
@@ -295,61 +310,6 @@ static const union AffineAnimCmd *const sSpriteAffineAnimTable_PlayerShrink[] =
 {
     sSpriteAffineAnim_PlayerShrink
 };
-
-static const struct MenuAction sMenuActions_Gender[] = {
-    {gText_Boy, {NULL}},
-    {gText_Girl, {NULL}}
-};
-
-static const u8 *const sMalePresetNames[] = {
-    COMPOUND_STRING("STU"),
-    COMPOUND_STRING("MILTON"),
-    COMPOUND_STRING("TOM"),
-    COMPOUND_STRING("KENNY"),
-    COMPOUND_STRING("REID"),
-    COMPOUND_STRING("JUDE"),
-    COMPOUND_STRING("JAXSON"),
-    COMPOUND_STRING("EASTON"),
-    COMPOUND_STRING("WALKER"),
-    COMPOUND_STRING("TERU"),
-    COMPOUND_STRING("JOHNNY"),
-    COMPOUND_STRING("BRETT"),
-    COMPOUND_STRING("SETH"),
-    COMPOUND_STRING("Terry"),
-    COMPOUND_STRING("CASEY"),
-    COMPOUND_STRING("DARREN"),
-    COMPOUND_STRING("LANDON"),
-    COMPOUND_STRING("COLLIN"),
-    COMPOUND_STRING("STANLEY"),
-    COMPOUND_STRING("QUINCY")
-};
-
-static const u8 *const sFemalePresetNames[] = {
-    COMPOUND_STRING("KIMMY"),
-    COMPOUND_STRING("TIARA"),
-    COMPOUND_STRING("BELLA"),
-    COMPOUND_STRING("JAYLA"),
-    COMPOUND_STRING("ALLIE"),
-    COMPOUND_STRING("LIANNA"),
-    COMPOUND_STRING("SARA"),
-    COMPOUND_STRING("MONICA"),
-    COMPOUND_STRING("CAMILA"),
-    COMPOUND_STRING("AUBREE"),
-    COMPOUND_STRING("RUTHIE"),
-    COMPOUND_STRING("HAZEL"),
-    COMPOUND_STRING("NADINE"),
-    COMPOUND_STRING("TANJA"),
-    COMPOUND_STRING("YASMIN"),
-    COMPOUND_STRING("NICOLA"),
-    COMPOUND_STRING("LILLIE"),
-    COMPOUND_STRING("TERRA"),
-    COMPOUND_STRING("LUCY"),
-    COMPOUND_STRING("HALIE")
-};
-
-// The number of male vs. female names is assumed to be the same.
-// If they aren't, the smaller of the two sizes will be used and any extra names will be ignored.
-#define NUM_PRESET_NAMES min(ARRAY_COUNT(sMalePresetNames), ARRAY_COUNT(sFemalePresetNames))
 
 enum
 {
@@ -432,12 +392,11 @@ void CB2_NewGameFromMainMenu(void)
 #define tPlayerSpriteId data[2]
 #define tBG1HOFS data[4]
 #define tIsDoneFadingSprites data[5]
-#define tPlayerGender data[6]
 #define tTimer data[7]
 #define tBirchSpriteId data[8]
 #define tLotadSpriteId data[9]
-#define tBrendanSpriteId data[10]
-#define tMaySpriteId data[11]
+#define tProtagonistSpriteId data[10]
+#define tOldPicId data[11]
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
@@ -460,6 +419,8 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetAllPicSprites();
+    SetProtagonist(PROTAGONIST_DEFAULT_MALE);
+    memset(&sXzoyc, 0, sizeof(sXzoyc));
     AddBirchSpeechObjects(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
@@ -623,14 +584,13 @@ static void Task_NewGameBirchSpeech_StartPlayerFadeIn(u8 taskId)
         }
         else
         {
-            u8 spriteId = gTasks[taskId].tBrendanSpriteId;
+            u8 spriteId = gTasks[taskId].tProtagonistSpriteId;
 
             gSprites[spriteId].x = 180;
             gSprites[spriteId].y = 60;
             gSprites[spriteId].invisible = FALSE;
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
             gTasks[taskId].tPlayerSpriteId = spriteId;
-            gTasks[taskId].tPlayerGender = MALE;
             NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
             NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
             gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForPlayerFadeIn;
@@ -659,41 +619,86 @@ static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId)
 {
     if (!RunTextPrintersAndIsPrinter0Active())
     {
-        NewGameBirchSpeech_ShowGenderMenu();
+        NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
         gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender;
     }
 }
 
+// Geeft TRUE als deze stap bij Xzoyc uitkomt
+static bool32 IsStepToXzoyc(s32 step)
+{
+    bool32 wasGlitching = sXzoyc.glitch != 0;
+
+    sXzoyc.glitch = 0;
+    if (sXzoyc.found)
+        return FALSE;
+    if (step * sXzoyc.steps < 0) // omgekeerd
+    {
+        sXzoyc.steps = 0;
+        if (wasGlitching)
+            return TRUE;
+    }
+    sXzoyc.steps += step;
+    if (abs(sXzoyc.steps) == PROTAGONIST_CHOICES * XZOYC_LAPS)
+        return TRUE;
+    if (sXzoyc.steps % PROTAGONIST_CHOICES == 0)
+        sXzoyc.glitch = XZOYC_GLITCH_FRAMES;
+    return FALSE;
+}
+
+// Fully Ungrounded: links/rechts loopt langs de protagonisten, A kiest
 static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
 {
-    enum Gender gender = NewGameBirchSpeech_ProcessGenderMenuInput();
-    enum Gender gender2;
+    s32 step = 0;
+    bool32 toXzoyc = FALSE;
 
-    switch (gender)
+    if (sXzoyc.glitch == XZOYC_GLITCH_FRAMES)
+        NewGameBirchSpeech_ShowGenderMenu(PROTAGONIST_XZOYC);
+    if (sXzoyc.glitch != 0 && --sXzoyc.glitch == 0)
+        NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
+
+    if (JOY_NEW(A_BUTTON | START_BUTTON))
     {
-    case MALE:
+        if (sXzoyc.glitch == 0)
+        {
             PlaySE(SE_RG_BALL_CLICK);
-        gSaveBlock2Ptr->playerGender = gender;
-        NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
-        break;
-    case FEMALE:
-            PlaySE(SE_RG_BALL_CLICK);
-        gSaveBlock2Ptr->playerGender = gender;
-        NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
-        break;
-    default: //repeat task if nothing is selected
-        break;
+            SetProtagonist(GetProtagonist());
+            NewGameBirchSpeech_ClearGenderWindow(1, 1);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            return;
+        }
+        sXzoyc.glitch = 0;
+        toXzoyc = TRUE;
     }
-    gender2 = Menu_GetCursorPos();
-    if (gender2 != gTasks[taskId].tPlayerGender)
+    else if (JOY_REPEAT(DPAD_RIGHT | DPAD_DOWN))
     {
-        gTasks[taskId].tPlayerGender = gender2;
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 0);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SlideOutOldGenderSprite;
+        step = 1;
     }
+    else if (JOY_REPEAT(DPAD_LEFT | DPAD_UP))
+    {
+        step = -1;
+    }
+    if (step != 0)
+        toXzoyc = IsStepToXzoyc(step);
+    else if (!toXzoyc)
+        return;
+
+    gTasks[taskId].tOldPicId = GetProtagonistTrainerPic();
+    if (toXzoyc)
+    {
+        PlaySE(SE_M_TELEPORT);
+        sXzoyc.found = TRUE;
+        SetProtagonist(PROTAGONIST_XZOYC);
+    }
+    else
+    {
+        PlaySE(SE_SELECT);
+        SetProtagonist(GetNextProtagonistChoice(step, sXzoyc.found));
+    }
+    NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
+    gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+    NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 0);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_SlideOutOldGenderSprite;
 }
 
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId)
@@ -705,11 +710,9 @@ static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId)
     }
     else
     {
-        gSprites[spriteId].invisible = TRUE;
-        if (gTasks[taskId].tPlayerGender != MALE)
-            spriteId = gTasks[taskId].tMaySpriteId;
-        else
-            spriteId = gTasks[taskId].tBrendanSpriteId;
+        DestroyProtagonistSprite(taskId, gTasks[taskId].tOldPicId);
+        CreateProtagonistSprite(taskId);
+        spriteId = gTasks[taskId].tProtagonistSpriteId;
         gSprites[spriteId].x = DISPLAY_WIDTH;
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
@@ -753,13 +756,44 @@ static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8 taskId)
         gTasks[taskId].func = Task_NewGameBirchSpeech_WaitPressBeforeNameChoice;
 }
 
+// Fully Ungrounded: "New name", de eigen naam en drie suggesties (docs/concept/sprites/protagonist/SPEC.md)
 static void Task_NewGameBirchSpeech_WaitPressBeforeNameChoice(u8 taskId)
 {
-    if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON)))
+    struct MenuAction actions[PROTAGONIST_NAME_COUNT + 1] = {{COMPOUND_STRING("New name"), {NULL}}};
+    u32 i;
+
+    for (i = 0; i < PROTAGONIST_NAME_COUNT; i++)
+        actions[i + 1].text = GetProtagonistName(GetProtagonist(), i);
+    DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[2], 0xF3);
+    FillWindowPixelBuffer(2, PIXEL_FILL(1));
+    PrintMenuTable(2, ARRAY_COUNT(actions), actions);
+    InitMenuInUpperLeftCornerNormal(2, ARRAY_COUNT(actions), 1);
+    PutWindowTilemap(2);
+    CopyWindowToVram(2, COPYWIN_FULL);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseName;
+}
+
+static void Task_NewGameBirchSpeech_ChooseName(u8 taskId)
+{
+    s32 choice = Menu_ProcessInputNoWrap();
+
+    if (choice == MENU_NOTHING_CHOSEN)
+        return;
+    PlaySE(SE_RG_BALL_CLICK);
+    if (choice == 0)
     {
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_NewGameBirchSpeech_StartNamingScreen;
+        return;
     }
+    NewGameBirchSpeech_ClearGenderWindow(2, 1);
+    if (choice == MENU_B_PRESSED)
+    {
+        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+        return;
+    }
+    NewGameBirchSpeech_SetDefaultPlayerName(choice - 1);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
 }
 
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
@@ -768,7 +802,7 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
     {
         FreeAllWindowBuffers();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
-        NewGameBirchSpeech_SetDefaultPlayerName(Random() % NUM_PRESET_NAMES);
+        NewGameBirchSpeech_SetDefaultPlayerName(0);
         DestroyTask(taskId);
         DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_NewGameBirchSpeech_ReturnFromNamingScreen);
     }
@@ -828,8 +862,7 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
 
     if (gTasks[taskId].tIsDoneFadingSprites)
     {
-        gSprites[gTasks[taskId].tBrendanSpriteId].invisible = TRUE;
-        gSprites[gTasks[taskId].tMaySpriteId].invisible = TRUE;
+        gSprites[gTasks[taskId].tProtagonistSpriteId].invisible = TRUE;
         spriteId = gTasks[taskId].tBirchSpriteId;
         gSprites[spriteId].x = 136;
         gSprites[spriteId].y = 60;
@@ -880,10 +913,7 @@ static void Task_NewGameBirchSpeech_AreYouReady(u8 taskId)
             gTasks[taskId].tTimer--;
             return;
         }
-        if (gSaveBlock2Ptr->playerGender != MALE)
-            spriteId = gTasks[taskId].tMaySpriteId;
-        else
-            spriteId = gTasks[taskId].tBrendanSpriteId;
+        spriteId = gTasks[taskId].tProtagonistSpriteId;
         gSprites[spriteId].x = 120;
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
@@ -990,16 +1020,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     FreeAllSpritePalettes();
     ResetAllPicSprites();
     AddBirchSpeechObjects(taskId);
-    if (gSaveBlock2Ptr->playerGender != MALE)
-    {
-        gTasks[taskId].tPlayerGender = FEMALE;
-        spriteId = gTasks[taskId].tMaySpriteId;
-    }
-    else
-    {
-        gTasks[taskId].tPlayerGender = MALE;
-        spriteId = gTasks[taskId].tBrendanSpriteId;
-    }
+    spriteId = gTasks[taskId].tProtagonistSpriteId;
     gSprites[spriteId].x = 180;
     gSprites[spriteId].y = 60;
     gSprites[spriteId].invisible = FALSE;
@@ -1043,12 +1064,27 @@ static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
     return CreateMonPicSprite_Affine(SPECIES_ELECTRODE, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
+static void CreateProtagonistSprite(u8 taskId)
+{
+    u8 spriteId = CreateTrainerSprite(GetProtagonistTrainerPic(), 120, 60, 0, NULL);
+
+    gSprites[spriteId].callback = SpriteCB_Null;
+    gSprites[spriteId].invisible = TRUE;
+    gSprites[spriteId].oam.priority = 0;
+    gTasks[taskId].tProtagonistSpriteId = spriteId;
+}
+
+static void DestroyProtagonistSprite(u8 taskId, enum TrainerPicID picId)
+{
+    DestroySprite(&gSprites[gTasks[taskId].tProtagonistSpriteId]);
+    FreeSpriteTilesByTag(GetTrainerPicTag(picId, TRUE));
+    FreeSpritePaletteByTag(GetTrainerPicTag(picId, TRUE));
+}
+
 static void AddBirchSpeechObjects(u8 taskId)
 {
     u8 birchSpriteId;
     u8 lotadSpriteId;
-    u8 brendanSpriteId;
-    u8 maySpriteId;
 
     birchSpriteId = AddNewGameBirchObject(0x88, 0x3C, 1);
     gSprites[birchSpriteId].callback = SpriteCB_Null;
@@ -1060,25 +1096,14 @@ static void AddBirchSpeechObjects(u8 taskId)
     gSprites[lotadSpriteId].oam.priority = 0;
     gSprites[lotadSpriteId].invisible = TRUE;
     gTasks[taskId].tLotadSpriteId = lotadSpriteId;
-    brendanSpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN), 120, 60, 0, NULL);
-    gSprites[brendanSpriteId].callback = SpriteCB_Null;
-    gSprites[brendanSpriteId].invisible = TRUE;
-    gSprites[brendanSpriteId].oam.priority = 0;
-    gTasks[taskId].tBrendanSpriteId = brendanSpriteId;
-    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), 120, 60, 0, NULL);
-    gSprites[maySpriteId].callback = SpriteCB_Null;
-    gSprites[maySpriteId].invisible = TRUE;
-    gSprites[maySpriteId].oam.priority = 0;
-    gTasks[taskId].tMaySpriteId = maySpriteId;
+    CreateProtagonistSprite(taskId);
 }
 
 #undef tPlayerSpriteId
 #undef tBG1HOFS
-#undef tPlayerGender
 #undef tBirchSpriteId
 #undef tLotadSpriteId
-#undef tBrendanSpriteId
-#undef tMaySpriteId
+#undef tProtagonistSpriteId
 
 #define tMainTask data[0]
 #define tAlphaCoeff1 data[1]
@@ -1252,33 +1277,22 @@ static void NewGameBirchSpeech_StartFadePlatformOut(u8 taskId, u8 delay)
 #undef tDelay
 #undef tDelayTimer
 
-static void NewGameBirchSpeech_ShowGenderMenu(void)
+static void NewGameBirchSpeech_ShowGenderMenu(enum Protagonist protagonist)
 {
+    const u8 *name = GetProtagonistName(protagonist, 0);
+
     DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[1], 0xF3);
     FillWindowPixelBuffer(1, PIXEL_FILL(1));
-    PrintMenuTable(1, ARRAY_COUNT(sMenuActions_Gender), sMenuActions_Gender);
-    InitMenuInUpperLeftCornerNormal(1, ARRAY_COUNT(sMenuActions_Gender), 0);
+    AddTextPrinterParameterized(1, FONT_NORMAL, COMPOUND_STRING("{LEFT_ARROW}"), 1, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(1, FONT_NORMAL, name, GetStringCenterAlignXOffset(FONT_NORMAL, name, 80), 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(1, FONT_NORMAL, COMPOUND_STRING("{RIGHT_ARROW}"), 71, 1, TEXT_SKIP_DRAW, NULL);
     PutWindowTilemap(1);
     CopyWindowToVram(1, COPYWIN_FULL);
 }
 
-static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void)
-{
-    return Menu_ProcessInputNoWrap();
-}
-
 void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId)
 {
-    const u8 *name;
-    u8 i;
-
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        name = sMalePresetNames[nameId];
-    else
-        name = sFemalePresetNames[nameId];
-    for (i = 0; i < PLAYER_NAME_LENGTH; i++)
-        gSaveBlock2Ptr->playerName[i] = name[i];
-    gSaveBlock2Ptr->playerName[PLAYER_NAME_LENGTH] = EOS;
+    StringCopy_PlayerName(gSaveBlock2Ptr->playerName, GetProtagonistName(GetProtagonist(), nameId));
 }
 
 static void LoadMainMenuWindowFrameTiles(u8 bgId, u16 tileOffset)

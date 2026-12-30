@@ -54,7 +54,7 @@ def touwbrug(k,xa,xb,y):
     k.dicht[y:y+2,xa:xb+1]=False; k.bezet[y-1:y+3,xa-1:xb+2]=True
 # oevers per rij (links, rechts): grillig, niet als rechthoek (Jordi, 22 dec: te geometrisch is een aandachtspunt)
 OEVER={11:(19,26),12:(19,26),13:(18,26),14:(18,27),15:(18,27),16:(18,26),17:(19,26),18:(19,25),21:(17,28),22:(17,28),23:(16,28),24:(16,29),25:(16,29),26:(17,29),27:(17,28),28:(18,28),29:(18,27),
- 32:(14,31),33:(14,31),34:(14,31),35:(14,31),36:(14,32),37:(12,32),38:(12,32),39:(11,31),40:(11,31),41:(11,30),42:(12,30),43:(13,31),44:(13,31),45:(12,31),46:(12,31),47:(12,32),48:(12,32),49:(13,31)}
+ 32:(14,31),33:(14,31),34:(14,31),35:(14,31),36:(14,32),37:(12,32),38:(12,32),39:(11,31),40:(11,30),41:(11,29),42:(12,29),43:(13,29),44:(13,29),45:(12,30),46:(12,31),47:(12,32),48:(12,32),49:(13,31)}
 EILAND={40:(20,22),41:(19,24),42:(19,25),43:(20,25),44:(21,24),45:(22,23)}
 def rijen(t):
     m=np.zeros((V.H,V.W),bool)
@@ -62,7 +62,8 @@ def rijen(t):
     return m
 def bouw():
     W,H=V.W,V.H; k=Kaart(W,H,'Watervalstad'); k.ramps=[GRAS,PAD,WV]; k.gras(np.ones((k.ph,k.pw),bool),GRAS,7,4)
-    pad=V.PATH.copy(); k.pad(pad,PAD,GRAS,'keienvol'); pm=rond(pad)
+    pad=V.PATH.copy(); pad[21:23,44:]=pad[36:38,44:]=pad[26:28,0]=pad[37:39,0]=pad[45:47,32]=pad[48:,36:38]=False      # doodlopende einden ronden af in plaats van recht tegen het bos te stoppen (30 dec)
+    k.pad(pad,PAD,GRAS,'keienvol'); pm=rond(pad)
     nat=rijen(OEVER)|k.m((21,0,24,8))|V.FALL; wm=rond(nat); k.water(wm,WV,True,9); k._vrij=wm|pm; k.dicht|=nat
     # eiland van zand
     e=rijen(EILAND); I=rond(e); k.zet((sh(I,3,0)|sh(I,0,3)|sh(I,0,-3)|sh(I,-3,0))&~I,WV[1]); k.zet((sh(I,1,0)|sh(I,0,1)|sh(I,0,-1)|sh(I,-1,0))&~I,WV[0]); k.zet(I,PAD[1]); k.zet(I&edge(I,2),PAD[2]); J=erod(I,9); k.zet(J,GRAS[1]); k.zet(J&edge(J,1),GRAS[3])

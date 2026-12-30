@@ -63,6 +63,7 @@ struct FuKamer { u8 x, y, b, h, jijX, jijY, beeldX, beeldY; };  // jijX 255: all
 #define BIT_VAN_BEGIN   (1u << 30)
 #define BIT_CAMERA_VAST (1u << 29)
 #define STAND_MASKER    0x1FFFFFFF
+#define KAR_HOOGTE      7       // zoveel pixels staat de speler hoger dan de rails
 #define GEEN_LIJN       31
 #define LOCALID_SPIEGELBEELD 200
 
@@ -70,7 +71,7 @@ enum { ACTIE_GEEN, ACTIE_KAR, ACTIE_GEISER, ACTIE_SCHOTS, ACTIE_GROEI, ACTIE_CAM
 
 struct FuActie
 {
-    u8 soort, fase, bit, sprite;
+    u8 soort, fase, bit, sprite, sprite2;
     s16 t, x, y, doelX, doelY;
     const u8 *pad;
     u32 tijdelijk;              // bits die alleen tijdens de rit aan staan (de kar is onderweg)
@@ -95,11 +96,14 @@ static const u16 sSchots_Pal[] = INCGFX_U16("graphics/fu_dungeons/schots.png", "
 static const u32 sSchots_Gfx[] = INCGFX_U32("graphics/fu_dungeons/schots.png", ".4bpp");
 #define TAG_FU_DUNGEON 0x7A31
 static const struct SpritePalette sPals[] = { {sKar_Pal, TAG_FU_DUNGEON}, {sSchots_Pal, TAG_FU_DUNGEON} };
-static const struct SpriteFrameImage sKar_Img[] = { {sKar_Gfx, 0x200} };
+static const struct SpriteFrameImage sKar_Img[] = { {sKar_Gfx, 0x200}, {sKar_Gfx + 0x80, 0x200}, {sKar_Gfx + 0x100, 0x200}, {sKar_Gfx + 0x180, 0x200} };   // opzij, voorwand opzij, van achteren, voorwand van achteren
 static const struct SpriteFrameImage sSchots_Img[] = { {sSchots_Gfx, 0x200} };
 static const struct OamData sOam = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 2 };
 static const union AnimCmd sAnim_Stil[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_JUMP(0) };
-static const union AnimCmd *const sAnims[] = { sAnim_Stil };
+static const union AnimCmd sAnim_1[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_2[] = { ANIMCMD_FRAME(2, 1), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_3[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_JUMP(0) };
+static const union AnimCmd *const sAnims[] = { sAnim_Stil, sAnim_1, sAnim_2, sAnim_3 };
 static const struct SpriteTemplate sTemplates[] =
 {
     { TAG_NONE, TAG_FU_DUNGEON, &sOam, sAnims, sKar_Img, gDummySpriteAffineAnimTable, SpriteCallbackDummy },
@@ -688,14 +692,21 @@ static void WegSprite(u8 id)
     FreeSpritePaletteByTag(TAG_FU_DUNGEON);
 }
 
-static void VolgSpeler(u8 id)
+// de kar is twee sprites: de hele bak achter de speler, de voorwand (data[0]) ervoor; zo zit je er echt in.
+// Als callback, want dan is de speler dit frame al verschoven en loopt de kar niet achter
+static void SpriteCB_Kar(struct Sprite *kar)
 {
-    struct Sprite *speler = &gSprites[Speler()->spriteId], *kar = &gSprites[id];
+    struct Sprite *speler = &gSprites[Speler()->spriteId];
+    u32 dir = Speler()->facingDirection;
 
     kar->x = speler->x;
     kar->y = speler->y + 8;
     kar->oam.priority = speler->oam.priority;
-    kar->subpriority = speler->subpriority ? speler->subpriority - 1 : 0;
+    if (kar->data[0])
+        kar->subpriority = speler->subpriority ? speler->subpriority - 1 : 0;
+    else
+        kar->subpriority = speler->subpriority + 1;
+    StartSpriteAnimIfDifferent(kar, ((dir == DIR_NORTH || dir == DIR_SOUTH) ? 2 : 0) + kar->data[0]);
 }
 
 static bool32 SchuifAnker(s32 doelX, s32 doelY)
@@ -728,6 +739,10 @@ static void Task_FuActie(u8 taskId)
         case 0:
             NieuweStand(nr, STAND(nr));                     // de kar op de kaart wordt een sprite
             sActie.sprite = MaakSprite(0, sprite->x, sprite->y);
+            sActie.sprite2 = MaakSprite(0, sprite->x, sprite->y);
+            gSprites[sActie.sprite2].data[0] = TRUE;
+            gSprites[sActie.sprite].callback = gSprites[sActie.sprite2].callback = SpriteCB_Kar;
+            sprite->y2 = -KAR_HOOGTE;
             PlaySE(SE_TRUCK_DOOR);
             sActie.fase++;
             break;
@@ -740,18 +755,18 @@ static void Task_FuActie(u8 taskId)
         case 2:
             if ((gMain.vblankCounter1 & 31) == 0)
                 PlaySE(SE_BRIDGE_WALK);
-            sprite->y2 = (gMain.vblankCounter1 >> 2) & 1;
+            sprite->y2 = ((gMain.vblankCounter1 >> 2) & 1) - KAR_HOOGTE;
             if (!LoopPad(speler, FALSE))
             {
                 sprite->y2 = 0;
                 WegSprite(sActie.sprite);
+                WegSprite(sActie.sprite2);
                 PlaySE(SE_TRUCK_STOP);
                 ActieKlaar(taskId);
                 return;
             }
             break;
         }
-        VolgSpeler(sActie.sprite);
         break;
     case ACTIE_GEISER:
         if (sActie.fase == 0)

@@ -238,7 +238,7 @@ class Dungeon:
         for (ax,ay),(bx,by) in s.trap:                          # verdiepingen: gat naar beneden (a) en ladder omhoog (b)
             for x,y in ((ax,ay),(bx,by)):
                 assert not s.d[y,x] and k.L[y,x]>=0,(s.naam,'ladder staat niet op de vloer',x,y); s.ge[y,x]=MBN['MB_LADDER']; s.over[y,x]=False
-            stempel(s.g,laddergat(),ax,ay); o=ladderop(s.S.get("wandk",BIO[s.S["bio"][0]]["K"])); s.b.at(o,bx*P-8,(by+1)*P-o.h); s.d[by-1,bx]=True; s.over[by-1,bx]=False
+            L_=s.S.get("ladders"); stempel(s.g,(L_[0] if L_ else laddergat)(),ax,ay); o=L_[1]() if L_ else ladderop(s.S.get("wandk",BIO[s.S["bio"][0]]["K"])); s.b.at(o,bx*P+8-o.w//2,(by+1)*P-o.h); s.d[by-1,bx]=True; s.over[by-1,bx]=False
             for q in (-1,1): s.d[by-1,bx+q]=True; s.over[by-1,bx+q]=False
             for q in (-1,0,1): s.over[by-2,bx+q]=not s.d[by-2,bx+q]
         s.A=[]
@@ -395,23 +395,26 @@ def spoortunnel():
         """de Put: rotswand die in het donker wegzakt; vloer van de zoutzaal"""
         los=(k.L>=0)&~vloer&~put; put[:]&=k.L>=0                  # wat het afronden erbij maakte hoort bij de put als het eraan vastzit, en anders bij de vloer
         for _ in range(4): put[:]=put|los&(sh(put,1,0)|sh(put,-1,0)|sh(put,0,1)|sh(put,0,-1))
-        vloer[:]=vloer|los&~put; m=rond(put); z=rond(V(80,44.5,10.5,5,3)&(k.L>=0)); k.gras(z,ZOUTR,4,8,spik=6); from veld import edge as rand_; k.zet(z&rand_(z,2)&~k._vrij,ZOUTR[1]); k.zet(z&rand_(z,1)&~k._vrij,ZOUTR[3])
+        op=put.copy()                                             # smalle inhammen van één cel dicht: daar past geen wand in
+        k3=lambda a,f:f.reduce([sh(a,i,j) for i in (-1,0,1) for j in (-1,0,1)]); op=k3(k3(put,np.logical_and),np.logical_or)|~sh(vloer|los,0,0)&put&~k3(vloer,np.logical_or)
+        for x,y in spoor: op[y-1:y+2,x-1:x+2]=put[y-1:y+2,x-1:x+2]
+        los=los|put&~op; put[:]=op; vloer[:]=vloer|los&~put; k.ramps.append(ZOUTR); m=rond(put); z=rond(V(80,44.5,10.5,5,3)&(k.L>=0)); k.gras(z,ZOUTR,4,8,spik=6); from veld import edge as rand_; k.zet(z&rand_(z,2)&~k._vrij,ZOUTR[1]); k.zet(z&rand_(z,1)&~k._vrij,ZOUTR[3])
         a=k.a.copy(); k.a[...,:3]=PUTK; v=k._vrij; k._vrij=np.zeros_like(v); T=(k.L>=0)&~put; k.klif(T|neer(T,3),BIO['mijn']['K'],ROTS,MIJN,h=48,gras=True,deksteen=False,topcel=T); k._vrij=v; d=k.a.copy(); K_=BIO['mijn']['K']; o=d.copy(); KL=[*K_,PUTK]      # de wand zakt weg in het donker
         for h in (1,2):
             r_=rond(neer(T,3))&~rond(neer(T,h)|T)
             for i in range(5): d[r_&(o[...,:3]==np.array(K_[i])).all(2),:3]=KL[min(5,i+h)]
         k.a[:]=a; k.a[m]=d[m]
         k.ramps.append([PUTK]*5); k.dicht|=put; k.bezet|=put; k.put=put
-    from zandloper_decor import lantaarn,stut,zakken,kratten,vaten,werkbank,kristal as zoutkristal
-    import zout as Z_,bouwer
-    lamp_=lantaarn; zh=Z_.zouthoop; sch=lambda i:(lambda:bouwer.schroot(i))
+    import mijnspul as M                                        # alle spullen door één camera; de kar is dezelfde als de sprite tijdens de rit
+    zakken,kratten,vaten,werkbank,bank_,zoutkristal,lamp_=M.zakken,M.kratten,M.vaten,M.werkbank,M.bank,M.kristal,M.lantaarn; sch=lambda i:(lambda:M.schroot(i)); zh=M.zouthoop; zh2=lambda:M.zouthoop(1)
+    def zetkar(g,x,y,r): g.at(M.kar('zij' if r in 'WO' else 'eind'),x*P-8,y*P-8)
     O=[(kratten,5,11,(2,1)),(zakken,5,16,(2,1)),(vaten,8,17,(2,1)),(kratten,11,11,(2,1)),(kratten,13,10,(2,1)),(lamp_,15,12,(1,1)),                                   # losplaats
        (werkbank,21,48,(2,1)),(bank_,24,48,(2,1)),(vaten,28,48,(2,1)),(lamp_,26,48,(1,1)),(zakken,19,48,(2,1)),            # schaftlokaal
        (zakken,5,26,(2,1)),(vaten,6,24,(2,1)),(lamp_,12,24,(1,1)),                                                         # oude stal
        (werkbank,54,7,(2,1)),(kratten,59,12,(2,1)),(lamp_,57,7,(1,1)),                                                    # wisselhuis
        (sch(2),54,22,(2,1)),(sch(1),57,22,(2,1)),(sch(0),51,22,(1,1)),                                 # dood spoor
        (kratten,60,38,(2,1)),(lamp_,58,36,(1,1)),(zakken,60,41,(2,1)),(kratten,5,38,(2,1)),(lamp_,8,36,(1,1)),(vaten,14,40,(2,1)),(lamp_,69,20,(1,1)),(lamp_,86,29,(1,1)),(lamp_,91,20,(1,1)),
-       (zh,72,43,(2,1)),(zh,74,43,(2,1)),(zh,77,46,(2,1)),(zh,82,43,(2,1)),(zh,84,43,(2,1)),(zh,87,46,(2,1)),(zh,71,45,(2,1)),(zoutkristal,74,48,(2,1)),(zoutkristal,79,41,(2,1)),(zoutkristal,81,47,(2,1)),(zoutkristal,88,42,(2,1))]
+       (zh,72,43,(2,1)),(zh2,74,43,(2,1)),(zh,77,46,(2,1)),(zh,82,43,(2,1)),(zh2,84,43,(2,1)),(zh,87,46,(2,1)),(zh,71,45,(2,1)),(zoutkristal,74,48,(2,1)),(zoutkristal,79,41,(2,1)),(zoutkristal,81,47,(2,1)),(zoutkristal,88,42,(2,1))]
     def spullen_(k):
         """elk voorwerp op de dichtstbijzijnde plek met vloer eromheen: nooit op een rand, in een wand of op het pad"""
         f=vloer&(k.L>=0)&~k.wand&~k.dicht; vol=~f|k.p|k.trap; hou=[c for ab in D.trap for c in ab]+[(x,y) for x,y,b in lev]+D.items+D.verborgen+[*D.doelen.values()]
@@ -421,38 +424,43 @@ def spoortunnel():
             c=[(abs(a-x)+abs(b-y),a,b) for b in range(max(3,y-3),y+4) for a in range(max(2,x-4),x+5) if not vol[b,a:a+d[0]].any() and f[b-1:b+2,a:a+d[0]].all()]
             if not c: print('  geen plek voor',fn,x,y); continue
             _,a,b=min(c); k.zetob(fn(),a,b,'rond',d); vol[b-1:b+1,a:a+d[0]]=True
-    S=dict(m=(W_,H_),buiten='rots',seed=11,bio=['mijn'],wandk=BIO['mijn']['K'],dak=hx('4c3838','3c2c30','302428','241a20','181018'),wh=[3],slinger=2,gras=1e9,strooi=0,stenen=False,dicht=0,vlak=[],hf=hf,voor=voor,na=spullen_,
+    S=dict(m=(W_,H_),ladders=(M.laddergat,M.ladderop),buiten='rots',seed=11,bio=['mijn'],wandk=BIO['mijn']['K'],dak=hx('4c3838','3c2c30','302428','241a20','181018'),wh=[3],slinger=2,gras=1e9,strooi=0,stenen=False,dicht=0,vlak=[],hf=hf,voor=voor,na=spullen_,
      w=[[(7,56),(7,40),(14,38)],[(8,50),(20,50),(36,50)],[(42,50),(54,50)],[(56,56),(56,40),(52,38)],[(69,16),(69,23),(68,31),(71,41)],[(92,16),(92,30)],[(83,30),(83,39)]])
-    D=Dungeon('spoortunnel',S,dict(west=([(x,57) for x in (6,7,8,9,10)],'Z'),oost=([(x,57) for x in (54,55,56,57,58)],'Z')),items=[(7,27),(12,6),(57,24),(92,30),(92,38),(76,22)],verborgen=[(25,51),(57,13),(70,45)],mens=[(9,41),(12,14)],rand=(63,30),trap=[((5,14),(70,10)),((58,8),(93,10))])
+    D=Dungeon('spoortunnel',S,dict(west=([(x,57) for x in (6,7,8,9,10)],'Z'),oost=([(x,57) for x in (54,55,56,57,58)],'Z')),items=[(7,27),(12,6),(57,24),(92,30),(92,38),(76,22)],verborgen=[(25,51),(57,13),(70,45)],mens=[(9,41),(12,14)],rand=(63,30),trap=[((5,14),(70,8)),((58,8),(93,7))])
     def tek(g,skip=()):
         for (x,y),r in spoor.items():
             if (x,y) in skip: continue
             if len(r)==2: rail_cel(g,x,y,*sorted(r,key='NOZW'.index))
             elif len(r)==1: a=next(iter(r)); rail_cel(g,x,y,a,OM[a])
+    def wissel_(g,x,y,st,aan,uit):
+        """wissel: het spoor dat nu niet gebruikt wordt ligt er donker onder, zo sluit alles aan"""
+        rail_cel(g,x,y,st,uit); a=g.a[y*P:y*P+P,x*P:x*P+P]; o=a[...,:3].copy()
+        for R in (HOUT,IJZER):
+            for i in range(4): a[(o==np.array(R[i])).all(2),:3]=R[min(4,i+1)]
+        rail_cel(g,x,y,st,aan)
     def basis(s):
         k=s.k
         for (x,y),r in spoor.items():
-            if r<={'W','O'} and x%4==1 and all((x,y+q) not in spoor and k.put[y+q,x] for q in (1,2,3)): schraag(s.g,x,y)
+            if r<={'W','O'} and x%4==1 and all((x,y+q) not in spoor and k.put[y+q,x] for q in (1,2,3)): M.schraag(s.g,x,y,PUTK)
         tek(s.g)
-        for (x,y),(b,st,n0,n1) in wis.items(): rail_cel(s.g,x,y,st,n0)
+        for (x,y),(b,st,n0,n1) in wis.items(): wissel_(s.g,x,y,st,n0,n1)
         for (x,y) in spoor: s.d[y,x]=True; s.ge[y,x]=0; s.over[y,x]=False
-        for n,((x,y),r) in halte.items(): s.d[y,x]=False; s.el[y,x]=3; stempel(s.b,kar(),x,y)
-        for x,y,b in lev: s.solide(x,y,hendel(s.start0>>b&1))
+        for n,((x,y),r) in halte.items(): s.d[y,x]=False; s.el[y,x]=3; zetkar(s.b,x,y,r)
+        for x,y,b in lev: s.solide(x,y,M.hendel(s.start0>>b&1))
         x0,y0,b,h=PUIN; PK=hx('c8b0a0','a08878','786458','584844','383034')
         for y in range(y0,y0+h):
             for x in range(x0,x0+b): s.d[y,x]=True
         rij_=[y for y in range(y0,y0+h) if s.k.L[y,x0]>=0 and not s.k.wand[y,x0]]
-        for i,y in enumerate(rij_[1:]): stempel(s.b,kei(PK,i%2,32,28),x0,y)
-        for x in (x0,x0+1): stempel(s.b,kei(PK,x%2),x,rij_[0])
+        s.b.at(M.puin(),x0*P+16-M.puin().w//2,(max(rij_)+1)*P-M.puin().h-2)
     def anders(s):
         q=s.A[0]
         for (x,y),(b,st,n0,n1) in wis.items():
             for j in range(16):                                 # wisselcel schoon beginnen: diepte eronder
                 for i in range(16): q.g.p(x*P+i,y*P+j,PUTK)
-            rail_cel(q.g,x,y,st,n1); s.lap(b,x,y)
-        for x,y,b in lev: q.b.a[y*P:y*P+P,x*P:x*P+P]=0; stempel(q.b,hendel(1),x,y); s.lap(b,x,y)
+            wissel_(q.g,x,y,st,n1,n0); s.lap(b,x,y)
+        for x,y,b in lev: q.b.a[y*P-P:y*P+P,x*P:x*P+P]=0; stempel(q.b,M.hendel(1),x,y); s.lap(b,x,y-1,1,2)
         x0,y0,b,h=PUIN; z=(slice(y0,y0+h),slice(x0,x0+b)); q.b.a[y0*P:(y0+h)*P,x0*P:(x0+b)*P]=0; q.d[z]=s.k.dicht[z]; q.over[z]=False; s.lap(5,x0,y0,b,h)
-        for i,(n,((x,y),r)) in enumerate(halte.items()): q.b.a[y*P:y*P+P,x*P:x*P+P]=0; s.lap(8+i,x,y)          # bit 8+: kar is onderweg
+        for i,(n,((x,y),r)) in enumerate(halte.items()): q.b.a[y*P-P:y*P+P,x*P-P:x*P+2*P]=0; s.lap(8+i,x-1,y-1,3,2)          # bit 8+: kar is onderweg
     D.basis,D.anders=basis,anders
     def rij(n,m):
         c,r=halte[n]; r=OM[r]; pad=[]

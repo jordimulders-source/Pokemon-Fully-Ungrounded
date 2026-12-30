@@ -10252,3 +10252,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2290] - Gymleaders: Nieves en Cosmo af
 - Fronts van Nieves en Cosmo af. Joaninha en Amara met de hand bijgewerkt (ogen, mond, lijnen, schaduw), drie versies elk op `docs/concept/sprites/gymleaders/vel_r4.png`.
 - Salvador, Ray en Siouxsie: nieuwe prompts (ronde 4) in de Gemini-balie.
+
+### [v.0.0.2291] - Switi Moksi City: eerste schets
+- Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
+- Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).

@@ -21696,8 +21696,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Colossal Claw"),
         .description = COMPOUND_STRING(
-            "A colossal pincer slam.\n"
-            "Harshly lowers the Attack."),
+            "A pincer slam that harshly\n"
+            "lowers the user's Attack."),
         .effect = EFFECT_HIT,
         .power = 150,
         .type = TYPE_WATER,
@@ -22002,8 +22002,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Afro Charge"),
         .description = COMPOUND_STRING(
-            "An afro charge through any\n"
-            "guard. Takes terrain's type."),
+            "Charges through any guard.\n"
+            "Terrain's type. Has recoil."),
         .effect = EFFECT_RECOIL,
         .power = 120,
         .type = TYPE_NORMAL,

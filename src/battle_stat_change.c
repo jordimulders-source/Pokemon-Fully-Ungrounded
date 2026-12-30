@@ -743,7 +743,7 @@ static bool32 IsIntimidateBlocked(struct BattleCalcValues *cv, struct StatChange
 
 static bool32 IsAbilityBlocked(struct BattleCalcValues *cv, struct StatChange *st)
 {
-    if (st->certain)
+    if (st->certain && cv->abilities[cv->battlerDef] != ABILITY_PERPETUAL_MOTION) // FU: Cryomet, ook niet door zijn eigen move of item
         return FALSE;
 
     if (CanAbilityPreventStatLoss(cv->abilities[cv->battlerDef]))

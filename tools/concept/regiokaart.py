@@ -3,7 +3,7 @@
 # Stijlregels (afgekeken van Hoenn): alleen Hoenn-kleuren; hoogte = geneste vlekken die naar binnen lichter worden
 # (lichtste groen zeldzaam), donkergroene rand van 2-7 px langs elke kust en elk meer, geen spikkels (eilandjes >= 24 px,
 # licht midden), vlakke oppervlakken (zee, zand, zout) in strepen van 1 px, routes lichter boven hoger terrein.
-# Uitvoer: docs/concept/regiokaart.png (kaal) en docs/concept/regiokaart_namen.png (met namen en legenda).
+# Uitvoer: docs/concept/regiokaart/regiokaart.png (kaal) en docs/concept/regiokaart/regiokaart_namen.png (met namen en legenda).
 import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -457,7 +457,7 @@ for name, x, y, kind in PLACES:
             blk[m] = tile[m]
 
 out = Image.fromarray(img)
-out.resize((PW * 3, PH * 3), Image.NEAREST).save('docs/concept/regiokaart.png')
+out.resize((PW * 3, PH * 3), Image.NEAREST).save('docs/concept/regiokaart/regiokaart.png')
 
 # ---------- versie met namen ----------
 S = 3
@@ -489,5 +489,5 @@ yy = 16
 for text, f in lines:
     dr.text((lx, yy), text, font=f, fill=(255, 255, 255))
     yy += 22
-canvas.save('docs/concept/regiokaart_namen.png')
+canvas.save('docs/concept/regiokaart/regiokaart_namen.png')
 print('ok')

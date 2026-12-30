@@ -1,4 +1,4 @@
-"""De hele regio als losse beschrijvingen (zie bouwer.py). Volgorde en verbindingen: docs/concept/regiokaart5_namen.png.
+"""De hele regio als losse beschrijvingen (zie bouwer.py). Volgorde en verbindingen: docs/concept/regiokaart/regiokaart5_namen.png.
 python3 tools/concept/kaarten/wereld.py <uitmap> [plek ...]  = snelle schetsen zonder compileren (compileren: spel.py)"""
 from bouwer import *
 MAGK=hx('f8c0d0','d890a8','a86080','704060','382440')

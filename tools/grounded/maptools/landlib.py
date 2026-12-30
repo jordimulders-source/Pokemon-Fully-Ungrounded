@@ -183,7 +183,7 @@ def apply_events(k, objs, bgs, script_text, mark):
     open(k.path, 'w').write(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     inc_path = 'data/maps/%s/scripts.inc' % k.name
     inc = open(inc_path).read()
-    a, b = '@ --- %s (gegenereerd door tools/grounded/maptools/land_vulling.py) ---' % mark, '@ --- einde %s ---' % mark
+    a, b = '@ --- %s (gegenereerd door tools/grounded/archief/maptools/land_vulling.py) ---' % mark, '@ --- einde %s ---' % mark
     if a in inc:
         inc = inc[:inc.index(a)].rstrip('\n') + '\n' + inc[inc.index(b) + len(b):].lstrip('\n')
     if script_text.strip():

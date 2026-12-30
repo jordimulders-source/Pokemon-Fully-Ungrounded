@@ -32,7 +32,7 @@ Jordi, 17 dec: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showd
 ## Bediening
 - D-pad: kiezen. A: openen/kiezen. B: terug. Links/rechts: waarde aanpassen (level, ability, nature, shiny, EV/IV, en Level/AI in het hoofdmenu). L/R: in lange lijsten een pagina verder; in de editor level ±10, bij EV/IV naar 0 of max.
 
-## Nog niet (volgende stappen, zie TODO.md → Battle sim)
+## Nog niet (volgende stappen)
 1. Link-gevechten tegen een andere speler (Showdown-gevoel: PvP). De engine kan link battles; de sim moet dan beide teams via de kabel uitwisselen.
 2. Tegenstander kiezen uit trainers van Fully Ungrounded zelf (gyms, E4) zodra die er zijn.
 3. Formats/clausules: Sleep/Species/Item clause, Little Cup (lv 5), Monotype, Doubles-regels; teamvoorvertoning (team preview) en 3 of 4 uit 6 kiezen (VGC).

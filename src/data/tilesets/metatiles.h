@@ -278,7 +278,7 @@ const u16 gMetatileAttributes_UnchartedIsle[] = INCBIN_U16("data/tilesets/second
 // Project Grounded: tools/grounded/maptools/national_park_tiles.py
 // Project Grounded: tools/grounded/maptools/national_park_tiles.py
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
 
 

@@ -1,6 +1,6 @@
 # La Paz, ronde 2
 
-Secondary op de Andes-primary. Opnieuw maken: `python3 tools/concept/tiles/la_paz_r2.py`.
+Secondary op de Andes-primary. Opnieuw maken: `python3 tools/concept/archief/tiles/la_paz_r2.py`.
 Bestanden zoals in ronde 1, plus `vergelijking_1x.png` / `vergelijking_2x.png` (ronde 1 | ronde 2 | Mauville).
 
 ## Wat er veranderd is t.o.v. ronde 1

@@ -2367,7 +2367,7 @@ def song_o():
 
 
 def song_p():
-    """P (650). De melodie is van Jordi: geneuried (docs/concept/muziek/neurie_realm_trio.ogg, 22 dec), omgezet met neurie.py; hij
+    """P (650). De melodie is van Jordi: geneuried (docs/concept/muziek/neurie/neurie_realm_trio.ogg, 22 dec), omgezet met neurie.py; hij
     zat precies op 172 bpm. Vier regels van vier maten: E G A B A G E | hoge E, dan 6+6+4 omlaag naar F# | als regel 1 maar hoger
     (C), slot F# G | hoge E, E B G, slot op de HOGE F#. Daarna zijn percussiestuk: elke tel DRIE slagen (zestienden 0 1 2; in ronde 1 miste de
     derde: "trager tempo dan ik in gedachten had (tonen weggevallen?)"), dan een oplopende reeks achtsten, dan een op dezelfde toon, aan het eind een klim B C D E in halve noten.

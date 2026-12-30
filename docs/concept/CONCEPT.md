@@ -8,6 +8,11 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `REGIO.md` | regio, kaart, steden, gebieden, landmarks |
 | `VERHAAL.md` | toon, verhaal, protagonist, Keccles, tegenstanders, mythologie |
 | `NAMEN.md` | **de enige naamlijst**: alle vastgelegde namen met type en spritepad (altijd deze namen gebruiken); bron van het overzichtsvel |
+| `LOCATIENAMEN.md` | alle namen van plaatsen en routes |
+| `ARTSTIJL.md` | de ene artstijl van de hele game |
+| `COSMIC.md` | het type Cosmic: soorten, moves en besluiten |
+| `PRESENTATIE.md`, `GEVECHTSACHTERGRONDEN.md` | interface, titelscherm, opening; achtergronden in gevechten |
+| `SOORTEN_WERKWIJZE.md`, `SOORTEN_IN_ROM.md` | een soort in de game zetten: taakverdeling en uitgangspunten; overzicht van wat erin zit |
 | `NAAMVOORSTELLEN.md` | naslag: naamvoorstellen en hoe de namen gekozen zijn |
 | `POKEMON.md` | starters, legendaries, fakemon en regional forms, met per Pokémon de inspiratie (los van de plek in de regio) |
 | `SPRITE_PLAN.md` | hoe we sprites maken (Hoenn-sprites als leidraad) |
@@ -25,7 +30,9 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |
 | `STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md` | technische stand van het skelet |
 | `sprites/` | per soort een map met `SPEC.md` (naam bovenaan) en `af/`; overzichtsvel in `sprites/showcase/`; oude lange stand in `sprites/STAND_ARCHIEF.md` |
-| `regiokaart*.png` | schetsen van de regiokaart (`tools/concept/regiokaart*.py`) |
+| `kaarten/`, `muziek/`, `intros/`, `interface/`, `moves/`, `cries/`, `logos/` | beelden, geluid en README per onderdeel |
+| `regiokaart/` | alle versies van de regiokaart (`tools/concept/regiokaart*.py`; in de game: v5) |
+| `../stand/` | hoe elk onderwerp ervoor staat |
 
 ## Basis
 - Vervolg op Pokémon Ungrounded, ambitieuzer en groter dan Hoenn. Fork van Ungrounded op pokeemerald-expansion: revisies, nieuwe moves/abilities en QoL blijven.

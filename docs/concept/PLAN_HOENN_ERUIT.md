@@ -127,7 +127,7 @@ Uitgevoerd door de Hoenn-agent, één commit per stap. Wat er nu is:
   StartTown, `Stock_HouseWithBed`, `Stock_SmallHouse`, `Stock_TwoStory_1F/2F` (spelershuis met trap), `Stock_Lab`
   vanuit de TestMap) en `TestMap` (Route 102 + een pleintje met vier huizen; 12 unieke landsoorten, water en vissen
   van Route 102, twee bessenbomen, Keccles (`TRAINER_KECCLES_1`, steeds opnieuw te bevechten), een PC op het bord
-  linksboven). StartTown en TestMap zijn verbonden (west/oost). Bouwscript: `tools/grounded/maptools/skelet_maps.py`
+  linksboven). StartTown en TestMap zijn verbonden (west/oost). Bouwscript: `tools/grounded/archief/maptools/skelet_maps.py`
   (bronnen uit git-commit `a64c32e28d`, dus ook nu nog te draaien); bewaarlijst: `skelet_keep.py`.
 - **Mapsec:** `MAPSEC_START_TOWN` is het oude vakje van Yoshi's Island (er past geen mapsec meer bij: 255 + NONE in
   een u8). Op de Hoenn-regiokaart staat hij op de plek van Littleroot; StartTown zet `FLAG_VISITED_LITTLEROOT_TOWN`
@@ -205,7 +205,7 @@ Uitgevoerd door de Hoenn-agent, één commit per stap. Wat er nu is:
   - Mart: `Mart`;
   - huizen: `House1`–`House4`, `HouseWithBed`, `Brendans/MaysHouse_1F/2F` (spelershuis), en een paar grotere
     interieurs als voorbeeld van andere maten (bijv. `RustboroCity_House*`, `LilycoveCity_House*`,
-    `PacifidlogTown_House*`). Begin met een korte lijst in een script (`tools/grounded/maptools/skelet_keep.py`) zodat
+    `PacifidlogTown_House*`). Begin met een korte lijst in een script (`tools/grounded/archief/maptools/skelet_keep.py`) zodat
     wat blijft één keer vastligt.
   - Let op: een layout zonder kaart is alleen in een kaart te gebruiken via een nieuwe `map.json` die ernaar verwijst.
     Laat elke layout die we houden in elk geval door één kaart gebruiken (zie de stock-kaarten hieronder), anders ziet
@@ -281,7 +281,7 @@ Wel `FLAG_HIDE_*`-regels uit `data/scripts/new_game.inc` (158 stuks) die naar ve
 3. **Debugmenu:** `python3 tools/grounded/debug_zone_warps.py` draaien na elke kaartwijziging (genereert
    `src/data/debug_zone_warps.h`). Controleer de debug-scripts in `data/scripts/debug.inc` op `warp MAP_*`.
 4. **Compat-header aanzetten** (zie hierboven), nog zonder iets weg te halen: bouwt identiek.
-5. **Hoenn-kaarten en layouts weg** in één script (`tools/grounded/maptools/hoenn_eruit.py`): alle groepen behalve de
+5. **Hoenn-kaarten en layouts weg** in één script (`tools/grounded/archief/maptools/hoenn_eruit.py`): alle groepen behalve de
    nieuwe uit `map_groups.json` (tekstueel bewerken, niet met `json.dump`), de mappen uit `data/maps/`, de
    `.include`s uit `data/event_scripts.s`, layouts die niet in de bewaarlijst staan uit `layouts.json` +
    `data/layouts/`, kaarten uit `heal_locations.json` en `wild_encounters.json`. `build/emerald/data/maps.o` en de

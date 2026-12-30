@@ -24,7 +24,7 @@ Jordi 3 nov: "het is elke keer opnieuw dat we instructies vastleggen die je elke
 | 4 | Kleur: studie (4–5 echte sprites op 8×) → tekstraster met de hand; toonkaart als schaduwgids | maker-agent | controlescript schoon |
 | 5 | Claude 8× naast Taillow → verse keurder (blind eerst, PASS/FAIL met pixels) → reparaties via maker | Claude, keurder, maker | keurder GOED |
 | 6 | Jordi ziet alleen de sprite; zijn punten → kleine benoemde rondes | Jordi | "prima" |
-| 7 | `af/<naam>.png` + `normal.pal`; SPEC, CHANGELOG, Stand van zaken, lessen | Claude | gepusht |
+| 7 | `af/<naam>.png` + `normal.pal`; SPEC, CHANGELOG, stand (`docs/stand/`), lessen | Claude | gepusht |
 Frame 2, rug, icoon, shiny, naam, data: later, voor alle soorten samen. Rug/icoon/overworld: verhoudingen en voorgestelde werkwijze in `docs/concept/sprites/rug_icoon_studie/STUDIE.md` (rug = nieuw aanzicht via Gemini-rugmodel, geslaagd bij de viscacha; icoon: alleen volgens `docs/lessen/ICOON_WERKWIJZE.md`).
 
 **Blender (optioneel, Jordi: "geen vereiste") in de cloud, eenmalig per container:**
@@ -107,7 +107,7 @@ Voorbeeldmodel: `docs/concept/sprites/kolibrie_pre/blender/kolibrie_pre.py` (hui
 - Wat Jordi goedkeurt wordt bevroren in SPEC.md; afkeuringen gaan onder "Afgekeurd".
 
 ## Stap 6. Afronden
-- Eindversie in `docs/concept/sprites/<naam>/af/` + vel; SPEC.md, `CHANGELOG.md`, Stand van zaken in `CLAUDE.md` bijwerken; lessen naar het passende `docs/lessen/`-bestand.
+- Eindversie in `docs/concept/sprites/<naam>/af/` + vel; SPEC.md, `CHANGELOG.md`, de stand in `docs/stand/` bijwerken; lessen naar het passende `docs/lessen/`-bestand.
 - Daarna (aparte taak): frame 2, rugsprite, icoon, shiny-palet (skins-regel), naam en data.
 - Frame 2: eerst `docs/concept/sprites/frame2_studie/STUDIE.md` §12 lezen (werkwijze: Gemini voor lokale poses, script voor hele figuur en losse delen in tegenbeweging, maker-agent voor naden, engine-animatie erbij).
 
@@ -163,7 +163,7 @@ Voorbeeldmodel: `docs/concept/sprites/kolibrie_pre/blender/kolibrie_pre.py` (hui
 6. **Keurder** pas als de maker geen zwakke punten meer ziet: vers, oordeelt eerst zelf, **meet** bij twijfel, toetst alleen de twee eisen, en op 1× naast het verkleinde model; afwijkingen kleiner dan 64 px kan tonen tellen niet. Spreken keurders elkaar tegen: de maker meet en volgt de meting.
 7. **Eindkeuring = schaduw + belijning + kleurtinten (Jordi, 24 nov, Capykart: "nou geen goede eindkeuring dan, schaduw, belijning, kleurtinten, dragonflycave").** Een eindkeuring die alleen lijnen opschoont is onvoldoende; ze toetst en verbetert alle drie, naast de maatstaf-sprites. 
 7. **Eindkeuring Dragonfly Cave** (gidsen + FAKEMON_CHECKLIST, naast 4–5 Gen 3-sprites): alleen uitvoering, geen herontwerp; ontwerpvragen "ter info voor Jordi". **Verplicht onderdeel (Jordi, 22 nov: "ik dacht dat dat standaard in de eindkeuring zat, maar niets is minder waar dus"): een omlijningsronde volgens de gids zelf (`docs/lessen/bronnen/dragonflycave_spriting_guide.txt` r. 80–170 en 340–470 letterlijk citeren in de opdracht): per onderdeel een outline base in de eigen donkerste tint, zwart alleen als outline shadow aan de schaduwkant, binnenlijnen niet zwart, 1 px, outline highlights binnen de lijn. Voorbeeld: Gnomad `sprite_r10`–`r11`.**
-8. **Naar Jordi:** de sprite op 64×64 **én 8× vergroot** (`<naam>_8x.png` met keuring); daarna `af/`, CHANGELOG, Stand van zaken.
+8. **Naar Jordi:** de sprite op 64×64 **én 8× vergroot** (`<naam>_8x.png` met keuring); daarna `af/`, CHANGELOG, stand (`docs/stand/`).
 
 **Lessen poedelmot (goed):** het verkleinde model als silhouet was meteen goed (alpha-diff 0 alle rondes); meten per pixel (px.py, lijnkaart) loste in 4 rondes op wat 15 rondes op het oog niet lukte; een verse maker brak twee keer een vastgelopen reeks; Jordi's woorden letterlijk in SPEC en elke opdracht; commit na elke ronde.
 **Potoo (7 nov, bevestigd: Jordi "dit is de manier"):** model → kandidaat in ±70 min (6 rondes, 1 maker + 1 verse), na 3 eerdere gesprekken (±1,5 dag, ±100 commits) zonder sprite. Werkte: Jordi's toegestane wijzigingen als script op het model (tak weg, lijf langer, spiegelen) met pixeldiff 0 op de kop, varianten ter keuze (lijfmaat, oog) i.p.v. uitleg, en Claude die tussendoor zelf naar het vel kijkt en reparaties benoemt.

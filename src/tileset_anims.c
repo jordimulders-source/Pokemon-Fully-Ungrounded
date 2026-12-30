@@ -483,7 +483,7 @@ const u16 gTilesetAnims_Sootopolis_StormyWater_Frame6[] = INCBIN_U16("data/tiles
 const u16 gTilesetAnims_Sootopolis_StormyWater_Frame7[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/7_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/7_groudon.4bpp");
 
 
-// Project Grounded: draaikolken van het Keldeo-eiland (tools/grounded/maptools/swords_isle.py)
+// Project Grounded: draaikolken van het Keldeo-eiland (tools/grounded/archief/maptools/swords_isle.py)
 const u16 gTilesetAnims_UnchartedIsle_Whirlpool_Frame0[] = INCBIN_U16("data/tilesets/secondary/uncharted_isle/anim/whirlpool/0.4bpp");
 const u16 gTilesetAnims_UnchartedIsle_Whirlpool_Frame1[] = INCBIN_U16("data/tilesets/secondary/uncharted_isle/anim/whirlpool/1.4bpp");
 const u16 gTilesetAnims_UnchartedIsle_Whirlpool_Frame2[] = INCBIN_U16("data/tilesets/secondary/uncharted_isle/anim/whirlpool/2.4bpp");

@@ -7388,7 +7388,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
+// Project Grounded: Mega Forest (tools/grounded/archief/mega_forest_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantLog = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_MEGA_FOREST,
@@ -7427,7 +7427,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantWailord = { /
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/hoopa_ring_sprite.py)
+// Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoopaRing = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_HOOPA_RING,
@@ -7448,7 +7448,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoopaRing = {
 };
 
 // Project Grounded: Rocket-sidequest
-// Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/ruin_seal_sprite.py)
+// Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/archief/ruin_seal_sprite.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RuinSeal = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_RUIN_SEAL,
@@ -7468,7 +7468,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RuinSeal = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
+// Project Grounded: Mega Forest (tools/grounded/archief/mega_forest_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedShieldOW = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_MEGA_FOREST,
@@ -7488,7 +7488,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedShieldOW = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
+// Project Grounded: Mega Forest (tools/grounded/archief/mega_forest_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedSwordOW = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_MEGA_FOREST,
@@ -7508,7 +7508,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RustedSwordOW = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
+// Project Grounded: stenen Tapu-beelden (tools/grounded/archief/statue_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuBulu = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STATUE,
@@ -7528,7 +7528,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuBulu = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
+// Project Grounded: stenen Tapu-beelden (tools/grounded/archief/statue_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuFini = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STATUE,
@@ -7548,7 +7548,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuFini = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
+// Project Grounded: stenen Tapu-beelden (tools/grounded/archief/statue_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuKoko = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STATUE,
@@ -7568,7 +7568,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuKoko = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
+// Project Grounded: stenen Tapu-beelden (tools/grounded/archief/statue_sprites.py)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueTapuLele = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STATUE,

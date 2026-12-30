@@ -34,7 +34,7 @@ Gemeten op gerenderde kaarten (Lavaridge, Mauville, Fallarbor, Petalburg, Slatep
 - Dingen die niet in de wereld kloppen (immersie): geen dieren in tegels, bloemen die er echt groeien (kantuta).
 
 ## Opbouw: Andes-primary + secondaries (door Jordi bevestigd, 22 okt)
-- **Andes-primary** (`tilesets/eigen/andes_primary/`, `tools/concept/tiles/andes_primary.py`): een omgebouwde kopie
+- **Andes-primary** (`tilesets/eigen/andes_primary/`, `tools/concept/archief/tiles/andes_primary.py`): een omgebouwde kopie
   van General. Zelfde tegelnummers, metatiles, gedrag en animaties (water, bloemen, watervallen), dus alle
   Hoenn-secondaries passen erop. Paletten 0–5: gras → goudgele puna, hoog gras → ichu (alleen via het palet),
   Hoenn-zand → lichte onverharde weg, mauve rotsbergen → rode klei, bomen olijfgroener. Nieuw in ongebruikte

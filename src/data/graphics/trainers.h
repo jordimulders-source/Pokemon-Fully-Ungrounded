@@ -492,9 +492,9 @@ const u8 gTrainerBackPic_Kecleon[] = INCGFX_U8("graphics/trainers/back_pics/kecl
 const u16 gTrainerBackPicPalette_Kecleon[] = INCGFX_U16("graphics/trainers/back_pics/kecleon.png", ".gbapal");
 const u8 gTrainerBackPic_Calyrex[] = INCGFX_U8("graphics/trainers/back_pics/calyrex.png", ".4bpp");
 const u16 gTrainerBackPicPalette_Calyrex[] = INCGFX_U16("graphics/trainers/back_pics/calyrex.png", ".gbapal");
-const u8 gTrainerBackPic_Yoshi[] = INCGFX_U8("graphics/trainers/back_pics/yoshi.png", ".4bpp"); // Project Grounded: Yoshi als partner (tools/grounded/yoshi_sprites.py)
+const u8 gTrainerBackPic_Yoshi[] = INCGFX_U8("graphics/trainers/back_pics/yoshi.png", ".4bpp"); // Project Grounded: Yoshi als partner (tools/grounded/archief/yoshi_sprites.py)
 const u16 gTrainerBackPicPalette_Yoshi[] = INCGFX_U16("graphics/trainers/back_pics/yoshi.png", ".gbapal");
-const u8 gTrainerBackPic_Joey[] = INCGFX_U8("graphics/trainers/back_pics/joey.png", ".4bpp"); // Project Grounded: Joey als partner (tools/grounded/joey_back.py)
+const u8 gTrainerBackPic_Joey[] = INCGFX_U8("graphics/trainers/back_pics/joey.png", ".4bpp"); // Project Grounded: Joey als partner (tools/grounded/archief/joey_back.py)
 const u16 gTrainerBackPicPalette_Joey[] = INCGFX_U16("graphics/trainers/back_pics/joey.png", ".gbapal");
 const u8 gTrainerBackPic_Klunp[] = INCGFX_U8("graphics/trainers/back_pics/klunp.png", ".4bpp"); // Fully Ungrounded: Klunp als bondgenoot (docs/concept/sprites/dada_team/rug)
 const u16 gTrainerBackPicPalette_Klunp[] = INCGFX_U16("graphics/trainers/back_pics/klunp.png", ".gbapal");
@@ -1300,7 +1300,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ooump, gTrainerPalette_Ooump),
     },
-    [TRAINER_PIC_JOEY] = // Project Grounded: Joey als partner (achterkant uit tools/grounded/joey_back.py)
+    [TRAINER_PIC_JOEY] = // Project Grounded: Joey als partner (achterkant uit tools/grounded/archief/joey_back.py)
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Youngster, gTrainerPalette_Youngster),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Joey, gTrainerBackPicPalette_Joey, sBackAnims_Kanto),

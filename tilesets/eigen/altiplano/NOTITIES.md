@@ -1,7 +1,7 @@
 # Altiplano (hoogvlakte rond de startstad): concept-tileset
 
-Secondary bij de General-primary (paletten 6–12). Opnieuw maken: `python3 tools/concept/tiles/altiplano_tiles.py`
-(vaste seed, hulpjes in `tools/concept/tiles/tilelib.py`). Nog niet in de game; geen kaarten.
+Secondary bij de General-primary (paletten 6–12). Opnieuw maken: `python3 tools/concept/archief/tiles/altiplano_tiles.py`
+(vaste seed, hulpjes in `tools/concept/archief/tiles/tilelib.py`). Nog niet in de game; geen kaarten.
 
 ## Bestanden
 Zelfde opzet als `la_paz/`: `tiles.png`, `palettes/`, `metatiles.bin`, `metatile_attributes.bin`, `metatile_names.json`,

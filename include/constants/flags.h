@@ -1725,7 +1725,7 @@
 #define FLAG_YI_STAR_CLOUD                                   FLAG_GROUNDED(1053) // Project Grounded: Yoshi's Island heuvels: ?-wolk met de sterrenregen geknapt
 #define FLAG_YI_POOCHY_MET                                   FLAG_GROUNDED(1054) // Project Grounded: Yoshi's Island jungle: Poochy leren kennen (korte uitleg alleen de eerste keer)
 // }
-// calyrex { (tools/grounded/maptools/calyrex_quest.py; FLAG_GROUNDED 1280-1319: 1280-1285 quest, 1300-1309 nieuwe items (nieuwe_items.py), 1286-1299 en 1310-1319 nog vrij)
+// calyrex { (tools/grounded/archief/maptools/calyrex_quest.py; FLAG_GROUNDED 1280-1319: 1280-1285 quest, 1300-1309 nieuwe items (nieuwe_items.py), 1286-1299 en 1310-1319 nog vrij)
 #define FLAG_CROWN_QUEST_STARTED                         FLAG_GROUNDED(1280) // Project Grounded: Crown Tundra: Calyrex heeft gevraagd zijn paard terug te halen (paarden verschijnen)
 #define FLAG_CROWN_CHOSE_GLASTRIER                       FLAG_GROUNDED(1281) // Project Grounded: Crown Tundra: GLASTRIER gevangen (naam historisch; beide paarden zijn te vangen)
 #define FLAG_CROWN_CHOSE_SPECTRIER                       FLAG_GROUNDED(1282) // Project Grounded: Crown Tundra: SPECTRIER gevangen (naam historisch; beide paarden zijn te vangen)
@@ -1748,7 +1748,7 @@
 #define FLAG_HIDDEN_ITEM_ILEX_FOREST_RARE_CANDY          FLAG_GROUNDED(710) // Project Grounded: Ilex Forest: verborgen Rare Candy
 #define FLAG_ITEM_ILEX_FOREST_MIRACLE_SEED               FLAG_GROUNDED(711) // Project Grounded: Ilex Forest: Miracle Seed (dwaalpad)
 // }
-// area_zero { (tools/grounded/maptools/area_zero.py; FLAG_GROUNDED 920-999: 938-949 en 962-999 nog vrij, 950-961 nieuwe items (nieuwe_items.py))
+// area_zero { (tools/grounded/archief/maptools/area_zero.py; FLAG_GROUNDED 920-999: 938-949 en 962-999 nog vrij, 950-961 nieuwe items (nieuwe_items.py))
 #define FLAG_SPACETIME_AREAZERO_DONE                     FLAG_GROUNDED(920) // Project Grounded: Spacetime-sidequest klaar: TERAPAGOS gevangen
 #define FLAG_AREAZERO_SCREAM_TAIL                        FLAG_GROUNDED(921) // Project Grounded: Area Zero, diepte: SCREAM TAIL gevangen
 #define FLAG_AREAZERO_IRON_HANDS                         FLAG_GROUNDED(922) // Project Grounded: Area Zero, diepte: IRON HANDS gevangen
@@ -1791,7 +1791,7 @@
 #define FLAG_ITEM_BALLONLEA_GALARICA_WREATH              FLAG_GROUNDED(893) // Project Grounded: Ballonlea: Galarica Wreath
 #define FLAG_HIDDEN_ITEM_BALLONLEA_EXP_CANDY_L           FLAG_GROUNDED(894) // Project Grounded: Ballonlea: verborgen Exp. Candy L
 // }
-// coral_cathedral { (tools/grounded/maptools/coral_cathedral.py; FLAG_GROUNDED 660-699, 685-699 nog vrij)
+// coral_cathedral { (tools/grounded/archief/maptools/coral_cathedral.py; FLAG_GROUNDED 660-699, 685-699 nog vrij)
 #define FLAG_ITEM_SEA_SHARD_ROUTE126_CORAL_CATHEDRAL     FLAG_GROUNDED(660) // Project Grounded: Koraalkathedraal: Sea Shard
 #define FLAG_ITEM_CORAL_CATHEDRAL_LUMINOUS_MOSS          FLAG_GROUNDED(661) // Project Grounded: Koraalkathedraal: Luminous Moss
 #define FLAG_ITEM_CORAL_CATHEDRAL_SHELL_BELL             FLAG_GROUNDED(662) // Project Grounded: Koraalkathedraal: Shell Bell
@@ -1915,7 +1915,7 @@
 #define FLAG_HIDDEN_ITEM_CHARGESTONE_1F_CELL_BATTERY     FLAG_GROUNDED(769) // Project Grounded: Chargestone Cave 1F: verborgen Cell Battery
 #define FLAG_HIDDEN_ITEM_CHARGESTONE_B1F_BIG_NUGGET      FLAG_GROUNDED(770) // Project Grounded: Chargestone Cave B1F: verborgen Big Nugget
 // }
-// swords_keldeo { (tools/grounded/maptools/swords_keldeo.py; FLAG_GROUNDED 800-839, 810-839 nog vrij)
+// swords_keldeo { (tools/grounded/archief/maptools/swords_keldeo.py; FLAG_GROUNDED 800-839, 810-839 nog vrij)
 #define FLAG_DEFEATED_COBALION                           FLAG_GROUNDED(800) // Project Grounded: Cobalion gevangen/verslagen (Granite Cave)
 #define FLAG_DEFEATED_TERRAKION                          FLAG_GROUNDED(801) // Project Grounded: Terrakion gevangen/verslagen (Victory Road)
 #define FLAG_DEFEATED_VIRIZION                           FLAG_GROUNDED(802) // Project Grounded: Virizion gevangen/verslagen (Mangrove Mire)
@@ -1927,7 +1927,7 @@
 #define FLAG_KELDEO_TRIP_FROM_ROUTE109                   FLAG_GROUNDED(808) // Project Grounded: Keldeo-bootreis vertrokken van Route 109 (terugweg)
 #define FLAG_RECEIVED_MELTAN                             FLAG_GROUNDED(809) // Project Grounded: Meltan gekregen (Sterns scheepswerf, Slateport)
 // }
-// mega_forest { (tools/grounded/maptools/mega_forest.py; FLAG_GROUNDED 620-659, 631-659 nog vrij voor later)
+// mega_forest { (tools/grounded/archief/maptools/mega_forest.py; FLAG_GROUNDED 620-659, 631-659 nog vrij voor later)
 #define FLAG_HIDE_MINI_FOREST_GIANT_LOG                  FLAG_GROUNDED(620) // Project Grounded: Mini Forest: omgevallen reuzenboom weg (na de Hall of Fame, ON_TRANSITION)
 #define FLAG_RECEIVED_RUSTED_SWORD                       FLAG_GROUNDED(621) // Project Grounded: Mini Forest: roestig zwaard opgepakt (na de HoF; verbergt het zwaard)
 #define FLAG_RECEIVED_RUSTED_SHIELD                      FLAG_GROUNDED(622) // Project Grounded: Mini Forest: roestig schild opgepakt (na de HoF; verbergt het schild)
@@ -1966,7 +1966,7 @@
 #define FLAG_SPACETIME_LAKES_SCENE                       FLAG_GROUNDED(581) // Project Grounded: Spacetime: Dialga en Palkia hebben de meren-portalen geopend
 #define FLAG_RECEIVED_SILPH_SCOPE                        FLAG_GROUNDED(582) // Project Grounded: Lavender Town: Silph Scope van de oud-verkoper in het PC
 // }
-// ruin_beasts { (tools/grounded/maptools/ruin_beasts.py; FLAG_GROUNDED 530-559)
+// ruin_beasts { (tools/grounded/archief/maptools/ruin_beasts.py; FLAG_GROUNDED 530-559)
 #define FLAG_RUIN_SEAL_CHI_YU                            FLAG_GROUNDED(530) // Project Grounded: Chi-Yu-schrijn (Jagged Pass) bezocht
 #define FLAG_RUIN_SEAL_TING_LU                           FLAG_GROUNDED(531) // Project Grounded: Ting-Lu-schrijn (Desert Underpass) bezocht
 #define FLAG_RUIN_SEAL_WO_CHIEN                          FLAG_GROUNDED(532) // Project Grounded: Wo-Chien-schrijn (Petalburg Woods) bezocht
@@ -1980,14 +1980,14 @@
 #define FLAG_RUIN_SEAL_OPEN_WO_CHIEN                     FLAG_GROUNDED(540) // Project Grounded: zegel bij de ingang naar Wo-Chien gebroken (Sealbreaker)
 #define FLAG_RUIN_SEAL_OPEN_CHIEN_PAO                    FLAG_GROUNDED(541) // Project Grounded: zegel bij de ingang naar Chien-Pao gebroken (Sealbreaker)
 // }
-// sootopolis_craters { (tools/grounded/maptools/sootopolis_craters.py; FLAG_GROUNDED 500-529)
+// sootopolis_craters { (tools/grounded/archief/maptools/sootopolis_craters.py; FLAG_GROUNDED 500-529)
 #define FLAG_ITEM_HERMIT_CRATER_WIDE_LENS                FLAG_GROUNDED(500) // Project Grounded: kluizenaarskrater: Wide Lens
 #define FLAG_HIDDEN_ITEM_HERMIT_CRATER_PEARL_STRING      FLAG_GROUNDED(501) // Project Grounded: kluizenaarskrater: verborgen Pearl String
 #define FLAG_ITEM_SILENT_CRATER_GOLD_BOTTLE_CAP          FLAG_GROUNDED(502) // Project Grounded: stille krater: Gold Bottle Cap (grasrichel)
 #define FLAG_HIDDEN_ITEM_SILENT_CRATER_EARTH_PLATE       FLAG_GROUNDED(503) // Project Grounded: stille krater: verborgen Earth Plate (voorplein)
 #define FLAG_HIDDEN_ITEM_SILENT_CRATER_SPLASH_PLATE      FLAG_GROUNDED(504) // Project Grounded: stille krater: verborgen Splash Plate (grasrand)
 // }
-// dungeon_extra { (tools/grounded/maptools/dungeon_extra.py; FLAG_GROUNDED 470-499)
+// dungeon_extra { (tools/grounded/archief/maptools/dungeon_extra.py; FLAG_GROUNDED 470-499)
 #define FLAG_ITEM_GRANITE_CRYSTAL_STAR_PIECE             FLAG_GROUNDED(470) // Project Grounded: Granite Cave kristalgrot: Star Piece
 #define FLAG_ITEM_GRANITE_CRYSTAL_HARD_STONE             FLAG_GROUNDED(471) // Project Grounded: Granite Cave kristalgrot: Hard Stone
 #define FLAG_HIDDEN_ITEM_GRANITE_CRYSTAL_SHINY_STONE     FLAG_GROUNDED(472) // Project Grounded: Granite Cave kristalgrot: verborgen Shiny Stone
@@ -2003,10 +2003,10 @@
 #define FLAG_ITEM_BUBBLE_GROTTO_RARE_BONE                FLAG_GROUNDED(482) // Project Grounded: luchtbel-grot Route 128: Rare Bone
 #define FLAG_HIDDEN_ITEM_BUBBLE_GROTTO_STAR_PIECE        FLAG_GROUNDED(483) // Project Grounded: luchtbel-grot Route 128: verborgen Star Piece
 // }
-// beacon_isle { (tools/grounded/maptools/beacon_isle.py; FLAG_GROUNDED 400-429)
+// beacon_isle { (tools/grounded/archief/maptools/beacon_isle.py; FLAG_GROUNDED 400-429)
 #define FLAG_BEACON_LIGHT_ISLE_FOUND                     FLAG_GROUNDED(400) // Project Grounded: Beacon Isle: 's nachts de lamp aangesproken, rif naar het Lichteiland open
 // }
-// tao_island { (tools/grounded/maptools/tao_island.py; FLAG_GROUNDED 430-469)
+// tao_island { (tools/grounded/archief/maptools/tao_island.py; FLAG_GROUNDED 430-469)
 #define FLAG_HIDDEN_ITEM_TAO_ISLAND_DRAGON_SCALE         FLAG_GROUNDED(430) // Project Grounded: Tao-eiland: verborgen Dragon Scale
 #define FLAG_HIDDEN_ITEM_TAO_ISLAND_STAR_PIECE           FLAG_GROUNDED(431) // Project Grounded: Tao-eiland: verborgen Star Piece
 #define FLAG_ITEM_TAO_ISLAND_MAX_REVIVE                  FLAG_GROUNDED(432) // Project Grounded: Tao-eiland: Max Revive
@@ -2025,7 +2025,7 @@
 // }
 // Game stats 53+ (white-outs e.d., waren voor de omroeper van het verwijderde Battle Stadium); FLAG_GROUNDED 151-199 vrij
 #define FLAG_GROUNDED_STATS_V1                  FLAG_GROUNDED(150) // game stats 53+ (white-outs e.d.) zijn op 0 gezet
-// beacon_dragon { (tools/grounded/maptools/beacon_dragon.py; FLAG_GROUNDED 100-149)
+// beacon_dragon { (tools/grounded/archief/maptools/beacon_dragon.py; FLAG_GROUNDED 100-149)
 #define FLAG_HIDDEN_ITEM_BEACON_ISLE_BIG_PEARL           FLAG_GROUNDED(100) // Project Grounded: Beacon Isle: verborgen Big Pearl
 #define FLAG_HIDDEN_ITEM_BEACON_ISLE_PEARL_STRING        FLAG_GROUNDED(101) // Project Grounded: Beacon Isle: verborgen Pearl String
 #define FLAG_ITEM_BEACON_ISLE_CELL_BATTERY               FLAG_GROUNDED(102) // Project Grounded: Beacon Isle: Cell Battery
@@ -2052,7 +2052,7 @@
 #define FLAG_ITEM_HOOPA_VAULT_3                 FLAG_GROUNDED(14)
 #define FLAG_HOOPA_BAZAAR_VISITED               FLAG_GROUNDED(15) // eerste keer door de ring: lange tekst
 
-// kaart_vulling_4 { (tools/grounded/maptools/kaart_vulling_4.py; FLAG_GROUNDED 200-329)
+// kaart_vulling_4 { (tools/grounded/archief/maptools/kaart_vulling_4.py; FLAG_GROUNDED 200-329)
 #define FLAG_KV4_GRANITECAVE_B1F_GIFT_SPELUNKER          FLAG_GROUNDED(200) // Project Grounded (kaartvulling 4): GraniteCave_B1F: cadeau van Spelunker (HARD_STONE)
 #define FLAG_ITEM_KV4_GRANITECAVE_B1F_FIST_PLATE         FLAG_GROUNDED(201) // Project Grounded (kaartvulling 4): GraniteCave_B1F: FIST_PLATE 
 #define FLAG_HIDDEN_ITEM_KV4_GRANITECAVE_B1F_REVIVE      FLAG_GROUNDED(202) // Project Grounded (kaartvulling 4): GraniteCave_B1F: verborgen REVIVE 
@@ -2100,7 +2100,7 @@
 #define FLAG_HIDDEN_ITEM_KV4_ROUTE124_SHINY_STONE        FLAG_GROUNDED(244) // Project Grounded (kaartvulling 4): Route124: verborgen SHINY_STONE 
 #define FLAG_ITEM_KV4_ROUTE124_NET_BALL                  FLAG_GROUNDED(245) // Project Grounded (kaartvulling 4): Route124: NET_BALL 
 // }
-// zee_vulling_4 { (tools/grounded/maptools/zee_vulling_4.py; FLAG_GROUNDED 330-429)
+// zee_vulling_4 { (tools/grounded/archief/maptools/zee_vulling_4.py; FLAG_GROUNDED 330-429)
 #define FLAG_ITEM_ZV4_TRENCH_DEEP_SEA_SCALE              FLAG_GROUNDED(330) // Project Grounded (zeevulling 4): item (Underwater_Route127_Trench)
 #define FLAG_ITEM_ZV4_TRENCH_DEEP_SEA_TOOTH              FLAG_GROUNDED(331) // Project Grounded (zeevulling 4): item (Underwater_Route127_Trench)
 #define FLAG_HIDDEN_ITEM_ZV4_TRENCH_RELIC_CROWN          FLAG_GROUNDED(332) // Project Grounded (zeevulling 4): verborgen item (Underwater_Route127_Trench)
@@ -2138,12 +2138,12 @@
 #define FLAG_RECEIVED_ALOLA_MEOWTH              FLAG_GROUNDED(363)
 #define FLAG_RECEIVED_GALAR_FARFETCHD           FLAG_GROUNDED(364)
 
-// abandoned_ship_night { (tools/grounded/maptools/abandoned_ship_night.py; FLAG_GROUNDED 1400-1439: 1400-1402 nieuwe items (blok nieuwe_items), 1410 spookmatroos, 1403-1409 en 1411-1439 nog vrij)
+// abandoned_ship_night { (tools/grounded/archief/maptools/abandoned_ship_night.py; FLAG_GROUNDED 1400-1439: 1400-1402 nieuwe items (blok nieuwe_items), 1410 spookmatroos, 1403-1409 en 1411-1439 nog vrij)
 #define FLAG_HIDE_NIGHT_CABINS_SAILOR                    FLAG_GROUNDED(1410) // Project Grounded: Abandoned Ship benedendek: de spookmatroos is na zijn praatje opgelost (verbergt hem)
 // }
 // FLAG_GROUNDED 1360-1399: vrij (was Enamorus, Project Grounded)
 
-// legends2 { (tools/grounded/maptools/legends2.py; FLAG_GROUNDED 1520-1579: 1520-1540 in gebruik, 1541-1579 nog vrij)
+// legends2 { (tools/grounded/archief/maptools/legends2.py; FLAG_GROUNDED 1520-1579: 1520-1540 in gebruik, 1541-1579 nog vrij)
 #define FLAG_CAUGHT_KANTO_ARTICUNO                       FLAG_GROUNDED(1520) // Project Grounded: Articuno (Shoal Cave) gevangen
 #define FLAG_CAUGHT_KANTO_ZAPDOS                         FLAG_GROUNDED(1521) // Project Grounded: Zapdos (Route 119) gevangen
 #define FLAG_CAUGHT_KANTO_MOLTRES                        FLAG_GROUNDED(1522) // Project Grounded: Moltres (Mt. Chimney) gevangen

@@ -2285,31 +2285,31 @@ const u16 gTilesetPalettes_UnchartedIsle[][16] =
 
 // Project Grounded: Glimwood Tangle (tools/grounded/maptools/glimwood.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
 
 // Project Grounded: Yoshi's Island: grond (primary) (tools/grounded/maptools/yoshis_island.py)

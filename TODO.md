@@ -28,7 +28,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Spoortunnel staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
-| Sfeerbeeld bij eerste bezoek: bewegend beeld of filmpje? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
+| Sfeerbeeld bij eerste bezoek: welke plekken zijn "groot" (filmpje zoals La Caltura) en welke krijgen een bewegend beeld? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |

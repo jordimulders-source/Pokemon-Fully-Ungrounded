@@ -10046,3 +10046,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2243] - La Caltura: onderste goederenlijn weg
 - De kabelbaan boven de rivier op de bodem was alleen decoratie en is weg (Jordi: "die onderste lijkt namelijk wat gek"). Beelden in `docs/concept/kaarten/lacaltura/r10/` vernieuwd.
+
+### [v.0.0.2244] - Filmpje bij je eerste bezoek aan La Caltura, in de ROM
+- De eerste keer dat je La Caltura binnenkomt (of je huis uitstapt) trekken er wolken over het scherm en daal je met de kabelbaan af naar de stad; daarna trekken de wolken weg en sta je er. Met A, B of START sla je het over. Overdag, 's avonds en 's nachts met eigen kleuren.
+- Jordi: "Ja B is echt super tof", "En alleen voor de grote plekken", "de rest zoals A". Opname: `docs/concept/interface/sfeerbeeld/B_in_de_game.mp4`.

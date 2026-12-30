@@ -38,19 +38,11 @@ def brok(vorm,s=1.):
     vm=np.zeros_like(m)
     if V: vm=veel(V)
     return A,m,min(a_[1],b[1]),(V,vm)
-def blok(fig,vorm='spits',bal=None,bars=False,s=1.):
-    """fig in een brok ijs. bal: kant waar de Poké Ball omhoog wordt gehouden (-1 links, 1 rechts). s<1: al deels gesmolten, wat boven het ijs uitsteekt is vrij"""
-    a,m,yv,(V,vm)=brok(vorm,s); fh,fw=fig.shape[:2]; y0=BH-5-fh; x0=BW//2-fw//2-(bal or 0)*2; v=np.zeros((BH,BW),bool); v[y0:y0+fh,x0:x0+fw]=fig[...,3]>0; kern=m&~randm(m)
+def blok(fig,vorm='spits',bars=False,s=1.):
+    """fig in een brok ijs. s<1: al deels gesmolten, wat boven het ijs uitsteekt is vrij"""
+    a,m,yv,(V,vm)=brok(vorm,s); fh,fw=fig.shape[:2]; y0=BH-5-fh; x0=BW//2-fw//2; v=np.zeros((BH,BW),bool); v[y0:y0+fh,x0:x0+fw]=fig[...,3]>0; kern=m&~randm(m)
     verf(a,groei(v)&~v&kern,1)
     for y,x in zip(*np.nonzero(v&kern)): a[y,x,:3]=(fig[y-y0,x-x0,:3]*.86+np.array(YS[2][:3])*.14).round()
-    if bal:
-        bx=x0+fw-2 if bal>0 else x0-5; by=y0+1; mm=bx+3
-        for j,r in enumerate(('..ooo..','.orrro.','owrrrro','ooowooo','owwwwwo','.owwwo.','..ooo..')):
-            for i,c in enumerate(r):
-                if c!='.' and 0<=bx+i<BW and kern[by+j,bx+i]: a[by+j,bx+i,:3]=dict(o=(56,40,64),r=(232,64,64),w=(255,255,255))[c]
-        for y in range(by+7,y0+fh-7):
-            for q,c in ((-1,(96,56,56)),(0,(240,176,136)),(1,(208,136,104)),(2,(96,56,56))):
-                if 0<=mm+q<BW and kern[y,mm+q] and not v[y,mm+q]: a[y,mm+q,:3]=c
     for x,b,t in ((8,3,.4),(14,1,.4)):                           # schuine glansbanen over ijs én figuur: hij zit erachter
         for i in range(round(18*s)):
             for d in range(b):
@@ -92,8 +84,7 @@ def indexeer(a,PAL):
 def bewaar(ix,PAL,naam):
     im=Image.fromarray(ix); q=[248,0,248]+[int(v) for v in PAL.ravel()]; im.putpalette(q+[0]*(48-len(q))); os.makedirs(G,exist_ok=True); im.save(G+naam,bits=4)
 VORM=dict(hiker='links',delibird='kort',camper='spits',picnicker='schots',teddiursa='laag',snover='scheef',old_man_1='kort',man_4='links',sneasel='laag',girl_3='smal',expert_m='scheef',mudbray='spits',woman_5='dubbel')
-def blok_van(soort,naam,kijk): return blok(figuur((MON if soort=='M' else MENS)%naam,kijk),VORM[naam],bal=BALKANT.get(kijk,1) if soort=='T' else None)
-BALKANT=dict(RIGHT=1,LEFT=-1,UP=1,DOWN=1)
+def blok_van(soort,naam,kijk): return blok(figuur((MON if soort=='M' else MENS)%naam,kijk),VORM[naam])
 MENS='graphics/object_events/pics/people/%s.png'; MON='graphics/pokemon/%s/overworld.png'
 def bol(r,t):
     """stoomwolkje: 16x16, een groot en een klein bolletje; t = al bijna opgelost (alleen nog een kruimelige rand)"""
@@ -121,7 +112,7 @@ def uitvoer(ZALEN,data):
     for z,q in enumerate(ZALEN):
         for i,(so,x,y,k,n) in enumerate(q['wie']):
             if so=='Z': zi.append((z,i,len(zw))); zw+=zwem(n,k); continue
-            f=figuur((MON if so=='M' else MENS)%n,k); b=BALKANT.get(k,1) if so=='T' else None; w=VORM[n]; rij.append([blok(f,w,b),blok(f,w,b,True),smelt(f,2,w),smelt(f,3,w)]); wie.append((z,i))
+            f=figuur((MON if so=='M' else MENS)%n,k); w=VORM[n]; rij.append([blok(f,w),blok(f,w,True),smelt(f,2,w),smelt(f,3,w)]); wie.append((z,i))
     GR,PS=groepen(rij,[ZALEN[z]['wie'][i][4] for z,i in wie]); tel=[0]*4; uit={}
     for p in range(4):
         L=[]

@@ -10319,3 +10319,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2310] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
 - Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
 - Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
+
+### [v.0.0.2311] - De Ontdooiers: geen Poké Ball meer, en loten wie er vecht
+- Jordi: "die pokeball met dat stokje komt niet over", "trainer is gewoon een trainer", "dan maar willekeurig wie er gaat vechten". De bal is weg; alle acht mensen in het ijs kunnen een trainer zijn (nieuw: Hernando, Teodulo, Martina en Anacleto). Per zaal vechten er 1, 1 en 2, per speelstand anders geloot, en de tekst verraadt het niet. Zeven emulatortests zonder fouten.

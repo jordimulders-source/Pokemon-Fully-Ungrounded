@@ -78,6 +78,7 @@ dialog .stuk:first-of-type{margin-top:12px}
 <p id="leegtaak">Kies links een taak, of maak een nieuwe.</p>
 <div class="boven"><button id="terug">‹ Lijst</button><span><button id="vorige">Vorige</button><button id="volgende">Volgende</button></span></div>
 <input id="naam" aria-label="Naam van de taak" autocomplete="off">
+<p class="hulp" id="waarom" hidden></p>
 <div class="stuk"><div class="sr"><h3>Bijlagen voor Gemini</h3><button id="bijerbij">Bijlage erbij</button></div><p class="hulp" id="geenbij">Nog geen bijlage.</p><div id="bij"></div></div>
 <div class="stuk" id="wensvak"><h3><label for="wens" id="wenskop">Wat je wilt zien</label></h3><textarea id="wens" rows="3"></textarea></div>
 <div class="stuk" id="resvak"><h3>Resultaat van Gemini</h3><div id="res"></div>
@@ -214,7 +215,7 @@ const veld=(i,v)=>{const e=$(i);if(document.activeElement!==e&&e.value!==v)e.val
 const beelden=(box,items,fig)=>{const sl=JSON.stringify(items);if(box.dataset.sl===sl)return;box.dataset.sl=sl;box.innerHTML=items.map(fig).join('')};
 const toon=()=>{const t=st.cur&&taak(st.cur);document.body.classList.toggle('t',!!t);if(!t)return;
  const sj=SJ[t.sj]||SJ.eigen,p=prompt(t),bij=t.bij||[],res=t.results||[],cl=t.claude||[];
- veld('naam',t.naam);$('wensvak').hidden=!sj.wens;$('wenskop').textContent=sj.wens||'';veld('wens',t.wens||'');veld('prompt',p);
+ veld('naam',t.naam);$('waarom').hidden=!t.waarom;$('waarom').textContent=t.waarom?'Waarvoor: '+t.waarom+(t.stand==='voorstel'?' (voorstel van Claude)':''):'';$('wensvak').hidden=!sj.wens;$('wenskop').textContent=sj.wens||'';veld('wens',t.wens||'');veld('prompt',p);
  $('auto').hidden=!(sj.wens&&t.prompt);$('prhulp').textContent=p?'Je kunt de prompt hier aanpassen.':sj.wens?'Vul hierboven in wat je wilt zien, dan verschijnt de prompt.':'Plak hier je prompt. Zelf geen prompt? Schrijf in de notitie wat je wilt en vraag Claude erom.';
  $('geenbij').hidden=bij.length>0;$('bij').className=bij.length===1?'een':'';
  const bs=$('bij').dataset.sl;beelden($('bij'),bij,(r,i)=>`<figure><img alt="Bijlage ${i+1}: ${esc(bijnaam(r))}"><figcaption>${bij.length>1?`Beeld ${i+1}: `:''}${esc(bijnaam(r))}</figcaption><div class="kn"><button data-kop="${i}">Kopieer</button>${dl?`<button data-bew="${i}">Bewaar</button>`:''}<button data-bijweg="${i}" aria-label="Haal bijlage ${i+1} weg">Weg</button></div></figure>`);

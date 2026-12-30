@@ -10153,3 +10153,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2267] - Xzoyc vastgelegd
 - Jordi: de alien heet Xzoyc.
+
+### [v.0.0.2268] - Donna en Kylie vastgelegd
+- Jordi: de vrouw met de rugzak heet Donna, de blonde vrouw Kylie.

@@ -10389,3 +10389,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
 - Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
 - Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).
+
+### [v.0.0.2327] - Protagonisten: surfen en Poké Ball ronde 5
+- Poké Ball: bij de worp draait het hoofd nog maar een klein stukje, even ver als bij Brendan.
+- Surfen: tussen de voeten zit een iets donkerdere lijn onder.

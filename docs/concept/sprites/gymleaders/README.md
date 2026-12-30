@@ -5,7 +5,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 |---|---|---|
 | 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | **front af**: `salvador/af/salvador.png`; **ace Silicobra (regional)** |
 | 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; ace open |
-| 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; ace open |
+| 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; **ace Blasphlamous**, Hitmonlee (regional) in het team |
 | 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; ace open |
 | 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; ace open |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; **ace Ledinaut**, Lanymph in het team |
@@ -53,3 +53,4 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
   - Nieves (24): Gnometrotter (Ice), Saunowman, Clionice, Hitmonchan (regional), Poliwhirl (regional; pas vanaf 25)
   - Amara (36): Altaria (regional), Dundragoon, Supernyx
   - Siouxsie (47): Buzzquito, Hoatoxin, Poliwrath (regional), Gengas, Pincurchin (regional)
+- **Ignacio = Blasphlamous (Jordi, 30 dec, letterlijk):** "Ja Blasphlamous krijgt gewoon de Falkner Pidgeotto treatment desnoods". Hij mag dus onder zijn evolutielevel (32) staan; het gymlevel blijft 30.

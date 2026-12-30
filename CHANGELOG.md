@@ -10315,3 +10315,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Goedgekeurd door Jordi ("ontzettend goed") en in de game; daarmee is de eerste reeks van zestien af. In de emulator bekeken, dag, avond en nacht.
 - Galerij: getypte feedback wordt nu vanzelf bewaard.
 - Reeks 2 is begonnen: dromerige werelden, grotten, spannende plekken en gyms.
+
+### [v.0.0.2310] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
+- Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
+- Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.

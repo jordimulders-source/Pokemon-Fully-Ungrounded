@@ -3,7 +3,8 @@ python3 -B huizen_binnen.py <uitmap> [snel] [naam ...]"""
 from hightech import *
 from interieur import st,vloer,kleed,kleed2,W,oven,mandje,pot,bordje,mok,bol_,hout_,plank,verf
 from interieur import bel as _b
-from volume import spar,slee,skirek,houtmuur,kledingrek,droogrek,hangmat,lage_kast,spinnewiel,bed,kruk
+from volume import spar,slee,kledingrek,droogrek,hangmat,lage_kast,spinnewiel,bed
+import meubels as M
 H_=W['warm']; D_=W['donker']; RO=W['room']; TJ=W['teja']; BL=W['blauw']; RZ=W['roze']
 def cellen(k):
     """dichte cellen uit de getekende voeten: precies waar iets staat kun je niet lopen, en nergens anders (kamercheck.py controleert het)"""
@@ -93,108 +94,22 @@ def panorama(w=62,h=31):
     o=w//2-5; c.r(o,10,o+10,17,UIT); c.r(o+1,11,o+9,16,W['oker'][1]); c.r(o+1,11,o+9,11,W['oker'][0]); c.r(o+2,12,o+4,14,BL[0]); c.r(o+6,12,o+8,14,BL[0]); c.r(o+5,8,o+5,10,UIT)
     for x in (w//3,2*w//3): c.r(x-1,3,x+1,h-7,UIT); c.r(x,3,x,h-7,H_[1])
     return c
-def strengen(n,K):
-    """waslijn met strengen geverfde wol te drogen"""
-    c=C(n*13+2,24)
-    for x in range(c.w): c.p(x,round(1+3*(1-((x-c.w/2)/(c.w/2))**2)),UIT)
-    for i in range(n):
-        x=2+i*13; y=round(1+3*(1-((x+5-c.w/2)/(c.w/2))**2)); R=W[K[i%len(K)]]; h=16+(i*5)%4
-        c.r(x,y,x+9,y+h,UIT); c.r(x+1,y+h+1,x+8,y+h+1,UIT)
-        for q in range(8): c.r(x+1+q,y+1,x+1+q,y+h-(q in(0,7)),R[(0,1,1,2,0,1,2,2)[q]])
-        c.r(x+1,y+6,x+8,y+7,R[3]); c.r(x+2,y,x+7,y,UIT)
-    return c
-def grootgetouw(w=66,h=66):
-    """groot trapgetouw: zwaar frame, schering, half afgewerkt kleed met condor en ruiten dat over de rol naar voren komt"""
-    c=C(w,h)
-    for x in (0,w-8): c.r(x,0,x+7,h-1,UIT); c.r(x+1,1,x+6,h-2,H_[1]); c.r(x+1,1,x+2,h-2,H_[0]); c.r(x+6,1,x+6,h-2,H_[2]); [c.r(x+2,y,x+5,y+2,W['rood'][1]) or c.r(x+3,y,x+4,y+2,W['oker'][1]) for y in (12,30)]
-    c.r(4,2,w-5,9,UIT); c.r(5,3,w-6,8,H_[1]); c.r(5,3,w-6,4,H_[0]); c.r(5,8,w-6,8,H_[2]); [c.r(x,3,x+2,8,(W['rood'],W['turk'],W['oker'])[x//11%3][1]) for x in range(12,w-12,11)]
-    a,b=8,w-9; c.r(a,10,b,24,RO[1]); [c.r(x,10,x,24,RO[3]) for x in range(a+1,b,3)]; c.r(a,10,b,10,RO[3]); c.r(5,16,w-6,20,UIT); c.r(6,17,w-7,19,D_[1]); c.r(6,17,w-7,17,D_[0])
-    Rr,Tt,Oo,Bb=W['rood'],W['turk'],W['oker'],W['blauw']; c.r(a,24,b,24,UIT); c.r(a,25,b,h-14,Rr[1])
-    for y,k in ((25,Oo[1]),(26,Tt[1]),(27,Tt[1]),(28,Oo[1]),(h-19,Oo[1]),(h-18,Tt[1]),(h-17,Tt[1]),(h-16,Oo[1])): c.r(a,y,b,y,k)
-    m=w//2; cy=38
-    for j in range(-8,9):                                          # grote ruit
-        q=7-abs(j)
-        for k,z in ((Oo[1],0),(D_[3],1),(Tt[1],2),(RO[0],5)):
-            if q-z>=0: c.r(m-(q-z)*2,cy+j,m+(q-z)*2-1,cy+j,k)
-    for s in (-1,1):
-        for z,k in ((5,Oo[1]),(4,D_[3]),(2,RO[0]),(0,Rr[1])) if 1 else ((7,Oo[1]),(5,D_[3]),(3,RO[0]),(1,Rr[1])):
-            for j in range(-z,z+1): x=m+s*20; c.r(max(a,x-(z-abs(j))),cy+j,min(b,x+(z-abs(j))),cy+j,k)
-    c.r(2,h-15,w-3,h-7,UIT); c.r(3,h-14,w-4,h-8,Rr[1]); c.r(3,h-14,w-4,h-13,Rr[0]); c.r(3,h-9,w-4,h-8,Rr[2]); [c.r(x,h-14,x+3,h-8,(Oo,Tt,Oo)[x//10%3][1]) for x in range(9,w-10,10)]; c.r(a,h-6,b,h-5,UIT); c.r(10,h-6,24,h-2,UIT); c.r(w-25,h-6,w-11,h-2,UIT); c.r(11,h-5,23,h-3,H_[1]); c.r(w-24,h-5,w-12,h-3,H_[1]); return c
-def wolkast(w=46,h=48):
-    c=C(w,h+9); o=_wolkast(w,h); c.at(o,0,9); c.at(mandje('oker','rood','turk'),0,1); c.at(mandje('roze','blauw','blad'),w-22,1); return c
-def _wolkast(w=46,h=50):
-    """kast tot het plafond met rollen wol, elk vak een kleurverloop, bovenop manden"""
-    c=C(w,h); c.r(0,10,w-1,h-1,UIT); c.r(1,11,w-2,h-2,H_[1]); c.r(1,11,w-2,13,H_[0]); c.r(1,11,2,h-2,H_[0]); c.r(w-2,11,w-2,h-2,H_[2]); K=['rood','teja','oker','blad','turk','blauw','paars','roze']
-    for j in range(3):
-        y=15+j*10; c.r(3,y,w-4,y+8,UIT); c.r(4,y+1,w-5,y+7,D_[3])
-        for i in range(5):
-            R=W[K[(i+j*2+(j>1))%8]]; x=4+i*8-(i>3); c.r(x+1,y+2,x+5,y+7,R[1]); c.r(x,y+3,x+6,y+6,R[1]); c.r(x+1,y+2,x+3,y+3,R[0]); c.r(x+5,y+5,x+6,y+6,R[2]); c.r(x+2,y+7,x+5,y+7,R[2]); c.r(x+3,y+4,x+4,y+5,D_[3])
-    return c
-def kuip(K,w=30):
-    """houten verfkuip met gekleurd bad en een streng wol over de rand"""
-    R=W[K]; c=C(w,30); m=(w-1)/2; cil(c,m,10,23,m-1,6,H_,H_)
-    for y in (15,22):
-        for x in range(1,w-1): e=6*el(x-m,m-.8); c.r(x,round(y+e),x,round(y+e)+1,W['steen'][1 if x<m else 2])
-    for x in range(4,w-3,5): e=6*el(x-m,m-.8); [c.p(x,y,H_[3]) for y in range(round(11+e),round(23+e)) if y not in (round(15+e),round(16+e),round(22+e),round(23+e))]
-    schijf(c,m,10,m-3,4.6,UIT); schijf(c,m,10,m-4,3.8,R[2]); schijf(c,m-1,10,m-7,2.6,R[1]); c.r(8,8,12,8,R[0]); c.r(15,11,19,11,R[0]); 
-    for x in range(w-12,w-4):                                                   # doek over de rand: ligt eerst plat, valt dan met een golvende zoom
-        a=round(12+4.6*el(x-m,m-3)); b=a+9+(0,1,1,0,0,1,1,0)[x-w+12]; t=(0,0,1,2,0,1,2,3)[x-w+12]; c.r(x,a-4,x,b,R[t] if 0<x-w+12<7 else UIT); c.p(x,a-5,UIT); c.p(x,b+1,UIT); 0<x-w+12<7 and c.r(x,a-4,x,a-2,R[0])
-    return c
-def grootoven(w=52,h=66):
-    """lemen haardoven met schoorsteen tot het plafond, pan op het vuur, houtvak"""
-    A=W['teja']; c=C(w,h); m=(w-1)/2; c.r(17,0,34,24,UIT); c.r(18,0,33,24,A[1]); c.r(18,0,20,24,A[0]); c.r(31,0,33,24,A[2]); [c.r(17,y,34,y+3,UIT) or c.r(18,y+1,33,y+2,W['oker'][1]) for y in (6,)]
-    for y in range(18,h-14):
-        q=(m)*math.sqrt(max(0,1-((y-40)/23)**2)) if y<40 else m
-        a,b=math.ceil(m-q),math.floor(m+q); c.r(a,y,b,y,UIT)
-        for x in range(a+1,b): u=(x-m)/m*.8+(y-28)/40; c.p(x,y,A[0] if u<-.42 else A[1] if u<.4 else A[2])
-    for i in range(-3,4): x=round(m+i*6.4); y=round(28+abs(i)**1.8*.9); c.r(x-1,y,x+2,y+2,W['oker'][1]); c.r(x,y+1,x+1,y+1,RO[0])
-    for y in range(33,h-15):
-        q=12 if y>41 else 12*math.sqrt(max(0,1-((y-42)/9.5)**2)); c.r(round(m-q-2),y,round(m+q+2),y,UIT); q>1 and c.r(round(m-q),y,round(m+q),y,hx('483c58')[0])
-    for y in range(40,h-15): q=(y-39)*.8+math.sin(y*2)*1.2; c.r(round(m-q),y,round(m+q),y,W['rood'][1]); q>3 and c.r(round(m-q+2.4),y,round(m+q-2.4),y,W['oker'][1]); q>6 and c.r(round(m-3),y,round(m+3),y,W['oker'][0])
-    c.r(0,h-15,w-1,h-1,UIT); c.r(1,h-14,w-2,h-11,A[0]); c.r(1,h-10,w-2,h-2,A[1]); c.r(w-6,h-10,w-2,h-2,A[2]); c.r(7,h-9,w-8,h-2,UIT); 
-    for i in range(6): x=8+i*6; c.r(x,h-7,x+4,h-3,W['warm'][1]); c.r(x+1,h-6,x+3,h-4,RO[1]); c.p(x+2,h-5,H_[2])
-    return c
-def kookspul():
-    """rek met pannen, pepers en knoflook"""
-    c=C(44,24); c.r(0,0,43,3,UIT); c.r(1,1,42,2,H_[1])
-    for x,r,K in ((7,5,W['steen']),(20,4,W['teja'])): c.r(x,4,x,8,UIT); [c.p(x+i,8+r+j,UIT if math.hypot(i,j)>r-.2 else K[0] if i+j<-3 else K[1] if i+j<3 else K[2]) for i in range(-r,r+1) for j in range(-r,r+1) if math.hypot(i,j)<r+.6]
-    for x,K in ((29,W['rood']),(37,RO)):
-        c.r(x,4,x,6,UIT)
-        for i in range(4): y=6+i*4; c.r(x-3,y,x+3,y+3,UIT); c.r(x-2,y,x-1,y+2,K[1]); c.p(x-2,y,K[0]); c.r(x+1,y,x+2,y+2,K[1]); c.p(x+2,y+2,K[2])
-        c.r(x-1,22,x+1,22,UIT)
-    return c
 def mok(K='wit'):
     """mok van schuin boven: ovale opening met koffie, oor rechts, schaduw op het blad"""
     c=C(10,10); R=W[K]; c.r(1,0,5,9,UIT); c.r(0,1,6,8,UIT); c.r(1,1,5,4,R[0]); c.r(2,1,4,3,W['donker'][3]); c.r(1,2,5,2,W['donker'][3]); c.r(1,5,5,8,R[1]); c.r(1,5,1,8,R[0]); c.r(5,5,5,8,R[2]); c.r(7,3,8,3,UIT); c.r(9,4,9,6,UIT); c.r(7,7,8,7,UIT); c.r(7,4,8,4,R[1]); c.p(8,5,R[1]); c.p(8,6,R[2]); c.p(7,6,R[2]); return c
-def tafel_(w,h,K='hout'):
-    """zware houten tafel, planken bovenblad, vier poten"""
-    R=W[K]; c=C(w,h+9); c.r(0,0,w-1,h+3,UIT); c.r(1,1,w-2,h-2,R[1]); [c.r(1,y,w-2,y,R[2]) for y in range(7,h-3,7)]; c.r(1,1,w-2,1,R[0]); c.r(1,1,1,h-2,R[0]); c.r(1,h,w-2,h+2,R[2])
-    for x in (2,w-7): c.r(x,h+3,x+4,h+8,UIT); c.r(x+1,h+3,x+3,h+7,R[2]); c.r(x+1,h+3,x+1,h+7,R[1])
-    return c
 def pokemon(soort,spiegel=False):
     q=Image.open(echt.REPO+f'graphics/pokemon/{soort}/icon.png'); a=np.array(q)[:32]; a=a[:,::-1] if spiegel else a; pal=np.array(q.getpalette()).reshape(-1,3); ys,xs=np.nonzero(a); c=C(xs.max()-xs.min()+1,ys.max()-ys.min()+1)
     for y,x in zip(ys,xs): c.p(x-xs.min(),y-ys.min(),tuple(int(v)&0xF8 for v in pal[a[y,x]]))
-    return c
-def samen(b,*op):
-    for o,x,y in op: b.at(o,x,y)
-    return b
-def ingang(k,*c):
-    for x,y in c: k.dicht[y,x]=False
-def pepers():
-    c=C(20,24)
-    for x,K in ((4,W['rood']),(14,RO)):
-        c.r(x,0,x,3,UIT)
-        for i in range(4): y=3+i*4; c.r(x-4,y,x+4,y+4,UIT); c.r(x-3,y,x-1,y+3,K[1]); c.p(x-3,y,K[0]); c.r(x+1,y,x+3,y+3,K[1]); c.r(x+2,y+3,x+3,y+3,K[2])
     return c
 def wever():
     k=Huis('wever',18,15,(vloer('F',(1,17)),hx('f0cc98','e0b47c','c4905c','986444')),leemwand,W['room'],deur=8); z=k.zet
     k.aan(panorama(56),210,21)
     k.vide=[(208,64,271,103,14)]; k.dicht[6:8,13:17]=True; k.dicht[4:7,13]=True; k.dicht[6:8,14]=False
-    z(wolkast(),41,80,(1,4,3,4)); z(grootoven(),97,84,(4,4,7,4)); z(grootgetouw(),176,96,(9,4,12,5))
-    k.leg(kleed(124,76,'room','rood','turk',ruit=False),76,116); z(samen(tafel_(56,22),(bordje('oker'),6,4),(mok('turk'),20,4),(bol_('roze'),31,2),(bol_('blauw'),43,8)),138,174,(7,9,10,10))
-    for x in (98,177): z(st('krukY',h='warm'),x,164,(x//16,9,x//16,9))
-    z(kuip('blauw'),33,125,(1,7,2,7)); z(kuip('rood'),33,157,(1,9,2,9)); z(droogrek(('blauw','rood','oker','turk')),47,204,(1,11,4,12))
-    z(bed('rood'),254,98,(15,5,16,6)); z(spinnewiel(),250,198); z(mandje('rood','turk','oker'),214,206); z(st('plantC'),133,82,(8,4,8,4))
+    z(M.wolkast(),41,80); z(M.oven('teja'),97,84); z(M.getouw(),176,96)
+    k.leg(kleed(124,76,'room','rood','turk',ruit=False),76,116); z(M.wevertafel(),138,174)
+    for x in (98,178): z(M.houtkruk('warm',1),x,166)
+    z(M.kuip('blauw'),33,122); z(M.kuip('rood'),33,158); z(droogrek(('blauw','rood','oker','turk')),47,204,(1,11,4,12))
+    z(bed('rood'),254,98,(15,5,16,6)); z(spinnewiel(),250,198); z(M.mand(('rood','turk','oker','roze')),212,206); z(M.pot('turk'),133,82)
     k.npc=[('people/old_woman',168,112,1),('people/little_girl',120,208,3),(pokemon('palpaca',True),216,160,0)]; return cellen(k)
 # ---- Salterra
 Z_=hx('ffffff','f0ecf4','d8d0e4','a8a0c4'); ZR=hx('fff0f0','f8dce0','ecc4d0','c898b0')
@@ -212,11 +127,6 @@ def zoutwand(c,x0,x1):
             if j<3: k=Z_[3]
             if j>=43: k=Z_[2] if j<46 else Z_[3] if j<47 else UIT
             c.p(x,16+j,k)
-def pilaar(h=60):
-    c=C(22,h); m=10.5; cil(c,m,8,h-8,8,1,Z_,Z_)
-    for y in range(12,h-8,9): c.r(3,y,18,y,Z_[3]); c.r(3,y+1,18,y+1,Z_[0])
-    for y in (2,h-10): c.r(0,y,21,y+8,UIT); c.r(1,y+1,20,y+7,Z_[1]); c.r(1,y+1,20,y+2,Z_[0]); c.r(16,y+3,20,y+7,Z_[2]); c.r(1,y+7,20,y+7,Z_[3])
-    return c
 def vlakte(w=92,h=31):
     """panoramaraam: zoutvlakte bij zonsondergang met spiegeling"""
     c=C(w,h); c.r(0,0,w-1,h-1,UIT); c.r(1,1,w-2,h-2,Z_[1]); c.r(1,1,w-2,1,Z_[0]); c.r(3,3,w-4,h-7,UIT); c.r(0,h-5,w-1,h-1,UIT); c.r(1,h-4,w-2,h-2,Z_[0]); c.r(1,h-2,w-2,h-2,Z_[2]); L=hx('88a8e8','b0b0f0','e0b8e8','f8c0d0','ffd8b0','ffeca8'); m=w//2
@@ -229,48 +139,6 @@ def vlakte(w=92,h=31):
             c.p(x,y,k)
     for x in (w//3,w-1-w//3): c.r(x-1,3,x+1,h-7,UIT); c.r(x,3,x,h-7,Z_[1])
     return c
-def krooncluster(w=72,h=66,K='roze',s=0):
-    """groot kristalblok dat uit de grond groeit"""
-    R=W[K]; c=C(w,h); rnd=[(30,60,58,8.5,0),(17,62,42,6.5,-7),(43,62,46,7,7),(8,63,24,4.8,-7),(52,63,27,4.8,6),(24,64,25,5.4,-2),(38,64,20,4.8,3)]
-    for cx,b,hh,r,sch in rnd:
-        cx+=6
-        for y in range(hh):
-            q=min(r,(y+.5)*r/(r*1.25)); m=cx+sch*(hh-y)/hh; a,e=round(m-q),round(m+q); Y=b-hh+1+y; n=e-a+1; c.r(a-1,Y,e+1,Y,UIT); k=a+max(1,round(n*.3)); l=a+round(n*.7); c.r(a,Y,k-1,Y,R[1]); c.r(k,Y,l-1,Y,R[0] if (y+a)%17>2 else W['wit'][0]); c.r(l,Y,e,Y,R[2]); y>hh*.72 and c.r(l,Y,e,Y,R[3]); 
-            if y>r*1.25: c.p(k,Y,W['wit'][0])
-        c.r(round(cx-r),b+1,round(cx+r),b+1,UIT)
-    for x in range(5,w-5):                                                      # zoutkorst aan de voet: geen kieren tussen de zuilen
-        e=el(x-w/2+.5,w/2-4); b_=round(h-5+4*e); [c.a[y,x,3]==0 and c.p(x,y,Z_[3] if y>=b_ else Z_[2] if y>=b_-1 else Z_[1]) for y in range(round(h-4-5*e+math.sin(x*1.3)),min(h,b_+1))]
-    return c
-def nisbed(K='roze',w=48,h=66):
-    """slaapnis uitgehakt in een blok zout; het bed steekt er naar voren uit"""
-    c=C(w,h); b=h-13; m=w/2-.5; c.r(0,2,w-1,b,UIT); c.r(2,0,w-3,3,UIT); c.r(1,3,w-2,b-1,Z_[1]); c.r(3,1,w-4,3,Z_[0]); c.r(1,3,w-2,6,Z_[0]); c.r(1,7,w-2,7,Z_[3]); c.r(w-4,8,w-2,b-1,Z_[2])
-    for x,y in ((1,22),(1,38),(w-6,30)): c.r(x,y,x+4,y,Z_[3]); c.r(x,y+1,x+4,y+1,Z_[0])
-    for y in range(11,b):
-        q=16 if y>22 else 16*math.sqrt(max(0,1-((y-23)/12.5)**2)); c.r(round(m-q-1),y,round(m+q+1),y,UIT)
-        if q>1: c.r(round(m-q),y,round(m+q),y,hx('685c94')[0]); c.r(round(m-q),y,round(m-q)+2,y,hx('4c4474')[0])
-    for x in (12,20,28,36): c.r(x-1,17+(x in(12,36))*3,x,18+(x in(12,36))*3,W['oker'][0])                                         # lampjes in de nis
-    o=bed(K); c.at(o,round(m+.5-o.w/2),h-o.h); return c
-def zoutoven(w=48,h=64):
-    c=grootoven(52,h); o=C(52,h); o.a[:]=c.a; A=W['teja']
-    for i,k in enumerate(A): o.a[(c.a[...,:3]==np.array(k)).all(-1)&(c.a[...,3]>0),:3]=Z_[i]
-    c=C(52,h+3); c.at(o,0,3); c.r(17,0,34,5,UIT); c.r(18,0,33,5,Z_[1]); c.r(18,0,20,5,Z_[0]); c.r(31,0,33,5,Z_[2]); return c
-def zoutberg():
-    """berg los zout met korrels; een schep steekt er met het blad in"""
-    c=C(48,40); m=20
-    for q in range(20):                                                         # steel: van de top van de berg schuin naar rechtsboven
-        x,y=26+q*.75,20-q*.9; c.r(round(x)-1,round(y),round(x)+2,round(y),UIT)
-    c.r(36,0,45,4,UIT); c.r(37,1,44,3,H_[1]); c.r(37,1,44,1,H_[0])
-    for q in range(20): x,y=26+q*.75,20-q*.9; c.r(round(x),round(y),round(x)+1,round(y),H_[1]); c.p(round(x),round(y),H_[0])
-    for x in range(1,40):
-        u=(x-m)/19; t=9+26*abs(u)**1.7*(1 if u<0 else 1.02)+math.sin(x*.9)*.7; b=35+3*el(x-m,19.6)
-        if t>b: continue
-        for y in range(round(t),round(b)+1): v=u*.9+(y-14)/60; c.p(x,y,ZR[3] if y>b-1.5 else Z_[3] if (x*7+y*5)%37==0 and v>-.2 else Z_[0] if v<.02+math.sin(y*.8)*.08 else Z_[1] if v<.42 else ZR[2])
-    c.outline(UIT); return c
-def kroonlamp():
-    """hanglamp van kristal"""
-    c=C(40,24); c.r(19,0,20,7,UIT); 
-    for x,y,h in ((5,9,9),(13,11,11),(21,12,11),(29,11,11),(35,9,9)): c.r(x-3,y,x+2,y+h-3,UIT); c.r(x-2,y+h-2,x+1,y+h-2,UIT); c.r(x-1,y+h-1,x,y+h-1,UIT); c.r(x-2,y,x-1,y+h-3,W['oker'][0]); c.r(x,y,x+1,y+h-3,W['teja'][0]); c.p(x-1,y+h-2,W['teja'][1])
-    c.r(1,6,38,10,UIT); c.r(2,7,37,9,Z_[1]); c.r(2,7,37,7,Z_[0]); return c
 def spiegelvijver(w=112,h=56):
     """pekelpoel: opgehoopte zoutkorst eromheen, verdiepte achterrand, water met de lucht erin"""
     c=C(w,h); L=hx('a8b8f0','c8bcf0','f0c4e0','ffd8c0'); D=np.zeros((h,w))
@@ -287,46 +155,16 @@ def spiegelvijver(w=112,h=56):
     c.outline(Z_[3]); return c
 def zout():
     k=Huis('zout',18,15,(zeshoek(),hx('fffcff','f8ecf0','e8d4e0','c0a4c0')),zoutwand,hx('ffffff','ece8f4','c8c0dc'),deur=8); z=k.zet
-    k.aan(vlakte(84),102,20); z(nisbed('roze'),44,96,(1,4,3,5)); z(zoutoven(),243,86,(14,4,16,4)); z(pilaar(66),82,84,(5,4,5,4)); z(pilaar(66),205,84,(12,4,12,4)); z(krooncluster(),53,206,(1,10,4,12)) 
-    z(krooncluster(K='paars'),236,206,(13,10,16,12)); z(samen(kist2(72,22),(bordje('roze'),10,5),(mok('blauw'),24,5),(_vaas(),52,1)),144,88,(7,5,10,5)); 
-    k.dicht[4,6:12]=True; k.matk=('blauw','roze'); k.leg(spiegelvijver(92,46),98,129); z(krooncluster2('blauw'),256,136,(15,8,16,8)); z(zoutberg(),44,140,(1,7,3,8)); z(st('potten',h='roze'),228,136,(13,8,14,8)); z(st('potten',h='paars'),102,206,(6,12,6,12))
-    for x in (128,160): z(kruk('roze' if x<144 else 'blauw'),x,112,(x//16,6,x//16,6))
+    k.aan(vlakte(84),102,20); z(M.nisbed('roze'),44,96); z(M.oven('zout','bleek',1),243,86); z(M.pilaar(),84,84); z(M.pilaar(),204,84); z(M.kristal('roze',1),54,206) 
+    z(M.kristal('paars',2,7,48,27),236,206); z(M.zouttafel(),144,88); 
+    k.dicht[4,6:12]=True; k.matk=('blauw','roze'); k.leg(spiegelvijver(92,46),98,129); z(M.kristal('blauw',5,4,30,14),255,136); z(M.zoutberg(),44,147); z(M.pot('roze'),226,136); z(M.pot('paars',1),104,206)
+    for x in (128,160): z(M.zoutkruk('roze' if x<144 else 'blauw'),x,112)
     k.npc=[('people/old_man_1',184,128,2),('people/girl_2',88,128,3),('people/little_boy',168,208,1)]; return cellen(k)
-def kist2(w,h):
-    """tafel uit één blok zout"""
-    c=C(w,h+11); c.r(0,0,w-1,h+10,UIT); c.r(1,1,w-2,h-1,Z_[1]); c.r(1,1,w-2,2,Z_[0]); c.r(1,1,2,h-1,Z_[0]); [c.r(x,y,x+4,y,Z_[0]) for x,y in ((14,16),(38,5),(34,18),(52,14))]; c.r(1,h+1,w-2,h+9,Z_[2]); c.r(1,h+1,w-2,h+1,Z_[0]); [c.r(x,h+2,x,h+9,Z_[3]) for x in range(15,w-4,16)]; c.r(1,h+9,w-2,h+9,Z_[3]); return c
-def _vaas():
-    from interieur import kristal
-    o=kristal('oker'); q=C(14,16); s=o.a[2:26:1]; q.a[:]=0
-    for x,y,h,r in ((7,13,13,3),(3,14,8,2),(11,14,9,2)):
-        q.r(x-r,y,x+r-1,y,UIT)
-        for j in range(h): a=min(r,j); q.r(x-a-1,y-h+j,x+a,y-h+j,UIT); a and q.r(x-a,y-h+j,x-1,y-h+j,W['oker'][0]); a>1 and q.r(x,y-h+j,x+a-1,y-h+j,W['oker'][1])
-    return q
-def krooncluster2(K):
-    from interieur import kristal
-    return kristal(K)
 def vuur(c,m,y1,b,h):
     """vuur in drie lagen: donkere rand, oranje tongen, gele kern"""
     for q,K in ((1,W['rood'][2]),(.86,W['rood'][1]),(.66,W['teja'][1]),(.46,W['oker'][1]),(.26,W['oker'][0])):
         for x in range(math.ceil(m-b*q),math.floor(m+b*q)+1):
             u=(x-m)/(b*q+.01); t=h*q*(1-abs(u)**1.6)*(.66+.34*abs(math.cos(u*5.2+.35))); t>=1 and c.r(x,round(y1-t),x,y1,K)
-def trom2(w,h,A,B):
-    """staande trom, vel met rondlopende glans"""
-    c=trom(w,h,A,B); cx=(w-1)/2; e=w*.27; R=W['room']; schijf(c,cx,e+1,w/2-3,e-2,R[1]); schijf(c,cx-w*.1,e+.2,w*.24,e*.42,R[0]); return c
-def lijnstuk(c,x0,y0,x1,y1,d,K):
-    """staaf met rand, lichte kant boven"""
-    L=math.hypot(x1-x0,y1-y0)
-    for y in range(c.h):
-        for x in range(c.w):
-            t=max(0,min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/L/L)); e=math.hypot(x-x0-t*(x1-x0),y-y0-t*(y1-y0)); v=(y-y0-t*(y1-y0))
-            if e<=d+1: c.p(x,y,UIT if e>d else K[0] if v<-.4 else K[1] if v<1 else K[2])
-def buis(c,P_,d,K):
-    """gebogen staaf door punten, één doorlopende omlijning"""
-    for y in range(c.h):
-        for x in range(c.w):
-            b=(99,0)
-            for (x0,y0),(x1,y1) in zip(P_,P_[1:]): t=max(0,min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/max(1e-6,(x1-x0)**2+(y1-y0)**2))); b=min(b,(math.hypot(x-x0-t*(x1-x0),y-y0-t*(y1-y0)),y-y0-t*(y1-y0)))
-            if b[0]<=d+1: c.p(x,y,UIT if b[0]>d else K[0] if b[1]<.3 else K[1])
 W['riet']=hx('ecdc9c','d8c078','b09850','8c7440')
 # ---- Rio de Saudade
 from interieur import trom,kostuum,stam,kruin,bladtextuur
@@ -345,49 +183,6 @@ def sambawand(c,x0,x1):
             else: k=T[3] if j==46 else UIT
             c.p(x,16+j,k)
     for x in range(x0,x1,32): lamp=x>x0 and abs(x-160)>40; c.r(x-2,24,x+3,29,UIT) if lamp else 0; lamp and (c.r(x-1,25,x+2,28,O[1]),c.r(x-1,25,x,26,O[0]))
-def sunflorahoofd(bron='anim_front_gba',dubbel=True):
-    """het hoofd van Sunflora, overgenomen van de sprite; dubbel = op het eigen pixelraster vergroot met gladde randen (Scale2x)"""
-    q=Image.open(echt.REPO+f'graphics/pokemon/sunflora/{bron}.png'); a=np.array(q)[:q.width]; pal=np.array(q.getpalette()).reshape(-1,3).astype(int); h,w=a.shape; v=pal[a]
-    R,G_,B_=v[...,0],v[...,1],v[...,2]; geel=(a>0)&(R>=G_)&(R-B_>40); groen=(a>0)&(G_>R)&(G_-B_>25)
-    lab=np.zeros((h,w),bool); ys,xs=np.nonzero(geel); st_=[min(zip(ys,xs))]                    # samenhangend geel vlak
-    while st_:
-        y,x=st_.pop()
-        if 0<=y<h and 0<=x<w and geel[y,x] and not lab[y,x]: lab[y,x]=True; st_+=[(y+j,x+i) for j in (-1,0,1) for i in (-1,0,1)]
-    y1=np.nonzero(lab.any(1))[0].max(); don=(a>0)&~geel&~groen; p=np.pad(lab,2); near=np.zeros((h,w),bool)
-    for j in range(5):
-        for i in range(5): near|=p[j:j+h,i:i+w]
-    m=lab|(don&near); m[y1+2:]=False; ys,xs=np.nonzero(m); Y0,X0=ys.min(),xs.min(); I=np.where(m,a.astype(int),0)[Y0:ys.max()+1,X0:xs.max()+1]
-    if dubbel:
-        z=np.pad(I,1); P_=I; A,B,C_,D=z[:-2,1:-1],z[1:-1,2:],z[1:-1,:-2],z[2:,1:-1]; O=np.zeros((I.shape[0]*2,I.shape[1]*2),int)
-        O[::2,::2]=np.where((C_==A)&(C_!=D)&(A!=B),A,P_); O[::2,1::2]=np.where((A==B)&(A!=C_)&(B!=D),B,P_); O[1::2,::2]=np.where((D==C_)&(D!=B)&(C_!=A),C_,P_); O[1::2,1::2]=np.where((B==D)&(B!=A)&(D!=C_),D,P_); I=O
-    c=C(I.shape[1]+2,I.shape[0]+2)
-    for y,x in zip(*np.nonzero(I)): k=pal[I[y,x]]; c.p(x+1,y+1,UIT if max(k)<70 else tuple(int(t)&0xF8 for t in k))
-    c.outline(UIT); return c
-def zonnewaaier(w=126,h=84):
-    """praalwagen: Sunflora's hoofd voor een waaier van reuzenveren"""
-    c=C(w,h); X=(w-1)/2; Y=h-24; O=W['oker']; T=W['turk']; n=11
-    for y in range(h-14):
-        for x in range(w):
-            dx,dy=(x-X),(Y-y); d=math.hypot(dx,dy); t=math.atan2(dy,dx)
-            if dy<0: continue
-            i=min(n-1,max(0,int(t/math.pi*n))); m=(i+.5)*math.pi/n; off=(t-m)*d; lang=41 if i%2 else 47; b=min(d*math.pi/n/2,7.6)
-            if d>lang-8: q=1-((d-(lang-8))/8.2)**2; b=7.6*math.sqrt(q) if q>0 else -1
-            if abs(off)>b: continue
-            R=(PK,T,W['rood'])[(i if i<6 else 10-i)%3]; oog=math.hypot(off,d-(lang-9)); z=off*(1 if t<math.pi/2 else -1)
-            c.p(x,y,UIT if abs(off)>b-1.1 or d>lang-1 else UIT if 4.4<oog<=5.4 else O[1] if 2.8<oog<=4.4 else R[3] if 1.4<oog<=2.8 else O[0] if oog<=1.4 else R[2] if z<-b*.4 else R[0] if z>b*.3 else R[1])
-    k=sunflorahoofd(dubbel=False); c.r(24,h-23,w-25,h-4,UIT); c.r(25,h-22,w-26,h-12,O[1]); c.r(25,h-22,w-26,h-21,O[0]); c.r(25,h-13,w-26,h-12,O[0]); schijf(c,X,h-17,19,3.4,O[2]); c.r(round(X)-3,h-24,round(X)+4,h-16,UIT); c.r(round(X)-2,h-24,round(X)+3,h-17,O[1]); c.r(round(X)-2,h-24,round(X)-1,h-17,O[0]); c.r(round(X)-5,h-18,round(X)+6,h-15,UIT); c.r(round(X)-4,h-17,round(X)+5,h-16,O[1]); c.r(27,h-25,w-28,h-22,UIT); c.r(28,h-24,w-29,h-23,W['rood'][1]); c.r(28,h-24,w-29,h-24,W['rood'][0]); c.r(round(X)-2,h-26,round(X)+3,h-23,O[1]); c.at(k,round(X+.5-k.w/2),h-23-k.h); c.r(25,h-11,w-26,h-11,UIT); c.r(25,h-10,w-26,h-5,T[1]); c.r(25,h-10,w-26,h-10,T[0]); c.r(25,h-5,w-26,h-5,T[2])
-    for x in range(30,w-32,12): c.r(x,h-9,x+5,h-6,O[1]); c.r(x,h-9,x+2,h-8,O[0])
-    for x in (37,w-38): schijf(c,x,h-6,6,5.4,UIT); schijf(c,x,h-6,4.8,4.3,W['rood'][1]); schijf(c,x,h-6,3,2.6,O[0]); schijf(c,x,h-6,1,1,UIT)
-    return c
-def vaandel(w=32,h=44):
-    """vaandel van de sambaschool aan een standaard: zon op turkoois, gouden franje"""
-    O=W['oker']; T=W['turk']; c=C(w,h); m=w//2; c.r(m-2,0,m+1,h-3,UIT); c.r(m-1,1,m,h-4,O[1]); schijf(c,m-.5,h-4,9,3.6,UIT); schijf(c,m-.5,h-5,8,2.6,O[1]); schijf(c,m-2,h-6,4,1,O[0]); c.r(m-1,h-9,m,h-5,O[2])
-    c.r(1,3,w-2,7,UIT); c.r(2,4,w-3,5,O[0]); c.r(2,6,w-3,6,O[2])
-    for x in range(3,w-3):
-        b=27-round(abs(x-m+.5)*.45)+3; k=T[0] if (x-3)%9<2 else T[2] if (x-3)%9>6 else T[1]; c.r(x,8,x,b+4,UIT); c.r(x,8,x,b,k); c.r(x,b+1,x,b+3,O[0] if x%2 else O[2])
-    c.r(3,8,3,25,UIT); c.r(w-4,8,w-4,25,UIT)
-    k=sunflorahoofd('icon_gba',False); c.at(k,round(m-k.w/2),18-k.h//2)
-    return c
 def podium(w=162,d=48,h=16,trap=30):
     """houten podium: planken, gouden rand, voorkant met lampjes, trapje in het midden"""
     c=C(w,d+h+8); c.r(0,0,w-1,d+h-1,UIT); O=W['oker']; R=W['rood']
@@ -407,38 +202,14 @@ def golfvloer(w=144,h=64):
         for x in range(w): f=(y+4.6*math.sin(x*math.pi/16)*(1 if 1 else 0))%16; n=(f<8); q=f%8; c.p(x,y,(D[0] if q>1.2 else D[1]) if n else (L[0] if q<6.4 else L[1]))
     for i,k in enumerate((UIT,O[1],O[0],O[2],UIT)): c.r(i,i,w-1-i,i,k); c.r(i,h-1-i,w-1-i,h-1-i,k); c.r(i,i,i,h-1-i,k); c.r(w-1-i,i,w-1-i,h-1-i,k)
     return c
-def kaptafel(w=46,h=60):
-    """kaptafel met spiegel vol lampjes, flesjes met dop en een poederdoos"""
-    c=C(w,h); O=W['oker']; B=W['blauw']; c.r(3,0,w-4,36,UIT); c.r(4,1,w-5,35,PK[1]); c.r(4,1,w-5,1,PK[0]); c.r(w-6,2,w-5,35,PK[2]); c.r(9,6,w-10,34,UIT); c.r(10,7,w-11,33,B[1])
-    for y in range(7,34):
-        for x in range(10,w-10): (x+y)%19 in(0,1,2,3,4,7) and c.p(x,y,B[0])
-    for x,y in [(x,2) for x in range(6,w-7,8)]+[(x,y) for x in (5,w-9) for y in range(9,33,8)]: c.r(x,y,x+2,y+2,O[0]); c.p(x+2,y+2,O[1])
-    c.r(0,34,w-1,h-1,UIT); c.r(1,35,w-2,45,RO[1]); c.r(1,35,w-2,35,RO[0]); c.r(1,44,w-2,45,RO[2]); c.r(1,47,w-2,h-4,PK[2]); c.r(1,47,w-2,48,PK[1]); 
-    for x in (5,w//2+2): c.r(x,50,x+w//2-9,54,UIT); c.r(x+1,51,x+w//2-10,53,PK[1]); c.r(x+w//4-5,52,x+w//4-4,52,O[0])
-    c.r(4,h-3,w-5,h-1,(0,0,0)); c.a[h-3:,4:w-4]=0
-    for x,K,q in ((4,W['rood'],7),(10,W['turk'],9),(16,O,6)): c.r(x,42-q,x+4,42,UIT); c.r(x+1,43-q,x+3,41,K[1]); c.r(x+1,43-q,x+1,41,K[0])
-    c.r(28,37,37,38,UIT); c.r(29,38,36,43,UIT); c.r(30,38,35,42,PK[1]); c.r(30,38,31,42,PK[0]); c.r(28,34,37,37,UIT); c.r(29,35,36,36,PK[0]); c.r(32,29,33,34,UIT); c.r(30,30,35,33,UIT); c.r(31,31,34,33,O[1]); c.r(31,31,32,32,O[0]); [c.p(x,42-q,W['wit'][0]) or c.p(x+1,42-q,W['wit'][0]) for x,q in ((6,7),(12,9),(18,6))]; return c
-def box_(w=30,h=50):
-    """geluidsbox"""
-    c=C(w,h); S=hx('8c88b0','6c6890','585480','403c60'); c.r(0,0,w-1,h-1,UIT); c.r(1,1,w-2,7,S[0]); c.r(1,1,w-2,1,ST_[1]); c.r(1,8,w-2,8,UIT); c.r(1,9,w-2,h-2,S[2]); c.r(1,9,2,h-2,S[1])
-    for cy,r in ((18,6.5),(36,10.5)):
-        for y in range(h):
-            for x in range(w):
-                d=math.hypot(x-w/2+.5,y-cy)
-                if d<r: c.p(x,y,UIT if d>r-1.2 else ST_[1] if d>r-2.6 and x+y<w/2+cy else ST_[2] if d>r-2.6 else S[3] if d>r*.42 else PK[1] if x+y<w/2+cy else PK[2])
-    return c
-def kruk2(K='roze'):
-    R=W[K]; c=C(20,18)
-    for x in (3,14): c.r(x,8,x+2,17,UIT); c.r(x+1,8,x+1,16,W['oker'][1])
-    c.r(8,10,11,15,UIT); c.r(9,10,10,14,W['oker'][2]); schijf(c,9.5,7,9.5,6,UIT); schijf(c,9.5,7.6,8.5,4.4,R[2]); schijf(c,9.5,6,8.5,4.4,R[1]); schijf(c,7.5,5,4.4,2,R[0]); return c
 def samba():
     k=Huis('samba',20,16,(vloer('F',(1,17)),hx('f8dcb0','ecc48c','d09c60','a87444')),sambawand,W['room'],deur=9); z=k.zet; k.matk=('roze','oker')
     k.aan(podium(),79,64); k.op.append(k.mu.pop()); k.dicht[7,5:15]=True; k.dicht[7,9:11]=False; k.dicht[4,5:15]=True
-    z(zonnewaaier(),160,96); z(lemenpot(),44,77); z(lemenpot(),276,77); z(box_(),94,106,(5,5,6,5)); z(box_(),226,106,(13,5,14,5),False)
+    z(M.praalwagen(),160,96); z(M.plant(0),43,84); z(M.plant(1),277,75); z(M.luidspreker(),93,98); z(M.luidspreker(),227,98)
     k.leg(golfvloer(),88,154); 
-    z(trom2(30,34,'rood','oker'),34,136,(1,7,2,7)); z(trom2(30,34,'turk','oker'),34,176,(1,9,2,10)); z(trom2(26,30,'oker','rood'),64,160,(3,9,4,9)); z(trom2(26,30,'roze','oker'),64,200,(3,11,4,12))
-    z(kaptafel(),276,142,(16,7,18,8)); z(kruk2(),276,162,(16,9,17,9)); z(kledingrek(),268,222,(15,11,18,12)); z(vaandel(),33,222,(1,12,2,13))
-    k.npc=[(pokemon('hitmongroove'),168,192,0),('people/beauty',200,112,0),('people/girl_3',200,176,2),('people/little_boy',120,176,3),('people/girl_1',232,144,3)]; return cellen(k)
+    z(M.trom('rood','oker'),34,124); z(M.trom('turk','oker'),34,162); z(M.trom('oker','rood',12,14),66,146); z(M.trom('roze','oker',12,14),66,184)
+    z(M.kaptafel(),276,146); z(M.poefje('roze'),276,168); z(kledingrek(),268,222,(15,11,18,12)); z(M.vaandel(),34,223)
+    k.npc=[(pokemon('dj_rotom'),120,112,0),(pokemon('hitmongroove'),168,192,0),('people/beauty',200,112,0),('people/girl_3',200,176,2),('people/little_boy',120,176,3),('people/girl_1',232,144,3)]; return cellen(k)
 # ---- Astrazonas
 def bamboewand(c,x0,x1):
     """gevlochten bamboe tussen staanders, touwbinding, dikke balk onderaan"""
@@ -527,24 +298,6 @@ def holleboom(w=92,h=112):
     c.r(M-15,82,M+15,87,UIT); c.r(M-14,83,M+14,84,H_[0]); c.r(M-14,85,M+14,86,H_[1]); c.r(M-14,86,M+14,86,H_[2])
     zwam(c,M-31,44,7); zwam(c,M-28,57,5); zwam(c,M+31,42,6)
     return c
-def ketel(w=44,h=50):
-    """lemen stookplaats met een ketel borrelende soep"""
-    A=W['teja']; G=W['blad']; c=C(w,h); m=(w-1)/2; c.r(2,28,w-3,h-1,UIT); c.r(3,29,w-4,h-2,A[1]); c.r(3,29,5,h-2,A[0]); c.r(w-7,29,w-4,h-2,A[2]); c.r(12,33,w-13,h-1,UIT); c.r(13,34,w-14,h-2,hx('483c58')[0])
-    vuur(c,m,h-2,8.5,14); c.r(14,h-4,w-15,h-2,D_[0]); c.r(14,h-2,w-15,h-2,D_[2]); c.r(14,h-5,w-15,h-5,UIT)
-    S=hx('a8a4c0','7c7898','5c5878','443f60'); cil(c,m,14,24,17,7,S,S); schijf(c,m,14,14.5,5,UIT); schijf(c,m,14,13.5,4.2,G[2]); schijf(c,m-2,14,9,2.6,G[1])
-    for x,y in ((16,12),(23,15),(28,12)): c.r(x-1,y-1,x+1,y+1,G[0])
-    lijnstuk(c,25,14,31,1,1,(H_[0],H_[1],H_[1])); c.r(22,15,28,16,G[1]); c.r(3,18,5,24,UIT); c.r(w-6,18,w-4,24,UIT); return c
-def kruidenkast(w=48,h=60):
-    """kast tot het plafond met potten, drankjes, schelpen en boeken"""
-    c=C(w,h); c.r(0,0,w-1,h-1,UIT); c.r(1,1,w-2,h-2,D_[0]); c.r(1,1,w-2,3,H_[0]); c.r(w-3,4,w-2,h-2,D_[2]); K=['blad','roze','oker','turk','paars','teja','blauw','rood']
-    for j in range(4):
-        y=5+j*13; c.r(3,y,w-4,y+11,UIT); c.r(4,y+1,w-5,y+10,D_[3]); 
-        for i in range(5):
-            R=W[K[(i*3+j*2)%8]]; x=5+i*8; 
-            if (i+j)%3==0: c.r(x+1,y+3,x+4,y+4,H_[0]); c.r(x,y+5,x+5,y+10,R[1]); c.r(x,y+5,x+1,y+9,R[0]); c.r(x+5,y+6,x+5,y+10,R[2])
-            elif (i+j)%3==1: c.r(x+2,y+2,x+3,y+5,W['wit'][1]); c.r(x+1,y+6,x+4,y+10,R[1]); c.r(x,y+7,x+5,y+9,R[1]); c.p(x+1,y+7,R[0]); c.r(x+4,y+9,x+5,y+9,R[2])
-            else: [c.r(x+q*2,y+3+(q%2),x+q*2+1,y+10,W[K[(i+q+j)%8]][1]) for q in range(3)]
-    o=C(w,h+7); o.at(c,0,7); o.r(0,0,w-1,8,UIT); o.r(1,1,w-2,7,H_[0]); o.r(1,1,w-2,1,RO[0]); o.r(1,4,w-2,4,H_[1]); o.r(w-9,2,w-2,7,H_[1]); return o
 def kruiden():
     """touw met twee bossen drogende bloemen: stelen boven, bloemen onder"""
     c=C(32,26); c.r(0,0,31,2,UIT); c.r(1,1,30,1,RO[1])
@@ -566,10 +319,6 @@ def matje(w=84,h=60):
     for i,k in enumerate((UIT,T[2],T[1],T[1],T[2])): c.r(i,i,w-1-i,i,k); c.r(i,h-1-i,w-1-i,h-1-i,k); c.r(i,i,i,h-1-i,k); c.r(w-1-i,i,w-1-i,h-1-i,k)
     for x in range(8,w-8,8): c.r(x,2,x+2,2,RO[0]); c.r(x,h-3,x+2,h-3,RO[0])
     return c
-def lemenpot():
-    """de grote plant in een pot van gebakken klei"""
-    c=bakplant(); A=W['teja']; b=c.a[-18:]; i=b.astype(int); m=(b[...,3]>0)&(i[...,2]>150)&(i[...,2]>=i[...,0]-12); l=i[...,0]*3+i[...,1]*6+i[...,2]; q=(i[...,0]<150)&m
-    b[m,:3]=A[1]; b[q,:3]=W['turk'][1]; X=np.arange(c.w)[None,:].repeat(b.shape[0],0); b[m&~q&(X<c.w*.32),:3]=A[0]; b[m&~q&(X>c.w*.68),:3]=A[2]; return c
 def luikgat(w=92,h=64):
     """rond gat in de vloer met touwhek; een touwladder hangt langs de rand omlaag, diep eronder rivier en kruinen in de schaduw"""
     c=C(w,h); m=(w-1)/2; Y=h/2+3; ry=h/2-5; rx=m-1; G=hx('70b858','408c50','286850','1c4c48')
@@ -610,10 +359,10 @@ def boom():
     k.buiten=bosrand
     k.aan(junglezicht(),34,20); k.aan(kruiden(),206,22)
     z(holleboom(),145,118,(6,4,12,6)); k.ob.append((9999,90,0,bladerkruin(112),False))
-    z(hangmat(),56,104,(1,4,6,6)); z(ketel(),215,106,(12,5,14,5)) ; z(kruidenkast(),263,88,(15,4,17,4))
-    k.leg(matje(),194,136); z(samen(tafel_(44,18,'hout'),(mok('turk'),6,3),(bordje('teja'),20,5)),236,182,(13,10,15,11)); z(st('krukW',h='hout',r='teja'),206,174,(12,10,12,10)); z(st('krukW',h='hout',r='teja'),266,174,(16,10,16,10))
+    z(hangmat(),56,104,(1,4,6,6)); z(M.ketel(),214,108); z(M.kruidenkast(),262,87)
+    k.leg(matje(),194,136); z(M.boomtafel(),236,184); z(M.houtkruk('hout'),205,176); z(M.houtkruk('hout'),267,176)
     k.leg(luikgat(),54,146); k.mag={('RAND','holleboom')}
-    z(lemenpot(),34,222,(1,12,2,13)); z(mandje('rood','blad','oker'),272,222,(16,13,17,13)); z(st('potten',h='teja'),248,222,(15,13,15,13)); z(st('potten',h='turk'),230,222,(14,13,14,13))
+    z(M.plant(2),36,222); z(M.mand(('rood','blad','oker','teja'),1),274,222); z(M.pot('teja'),250,222); z(M.pot('turk',1),230,222)
     k.npc=[(pokemon('nocticue'),168,144,0),('people/hex_maniac',216,128,1),('people/little_boy',168,192,2)]; return cellen(k)
 # ---- Helado Heights
 def blokwand(c,x0,x1):
@@ -682,8 +431,6 @@ def blokje(c,cx,cy,r,x0=0,x1=999):
         for x in range(int(cx-r),int(cx+r)+2):
             d=math.hypot(x-cx,y-cy); 
             if d<=r and x0<=x<=x1: c.p(x,y,UIT if d>r-1 else H_[2] if d>r-2 and x+y>cx+cy else H_[1] if d>r-2 else B[1] if d>r*.45 else B[2])
-def fondue():
-    c=C(24,20); R=W['rood']; cil(c,11,8,13,9,4,R,R); schijf(c,11,8,6.8,2.6,UIT); schijf(c,11,8,6,2,W['oker'][1]); c.r(8,7,11,7,W['oker'][0]); [(c.p(15+q,7-q,UIT),c.p(16+q,7-q,W['steen'][0]),c.p(17+q,7-q,UIT),c.p(9-q,7-q,UIT),c.p(8-q,7-q,W['steen'][0]),c.p(7-q,7-q,UIT)) for q in range(5)]; c.r(19,1,22,3,UIT); c.r(20,1,21,2,W['turk'][1]); c.r(1,1,4,3,UIT); c.r(2,1,3,2,W['blad'][1]); return c
 def lange_bank(w=70):
     c=C(w,16); c.r(0,0,w-1,10,UIT); c.r(1,1,w-2,6,H_[1]); c.r(1,1,w-2,2,H_[0]); c.r(1,4,w-2,4,H_[2]); c.r(1,7,w-2,9,H_[2]); [(c.r(x,9,x+5,15,UIT),c.r(x+1,9,x+4,14,H_[2])) for x in (3,w-9)]; return c
 def berghut():
@@ -692,9 +439,9 @@ def berghut():
     k.aan(noorderlicht(76),20,20); k.aan(raamrond(),258,24)
     z(reuzenhaard(),154,104,(7,4,12,6))
     z(bed('blauw'),282,98,(16,5,18,5))
-    z(houtmuur(),40,108,(1,5,3,6))
-    k.leg(kleed(148,85,'room','rood','blauw',ruit=False),80,132); z(lange_bank(),154,155,(7,9,11,9)); z(samen(tafel_(84,26),(bordje('teja'),8,6),(mok('blauw'),23,5),(fondue(),34,3),(mok('turk'),60,5),(bordje('rood'),69,12)),154,192,(7,10,12,11)); z(lange_bank(),154,212,(7,12,11,12))
-    z(skirek(),45,172,(1,9,3,10)); z(slee(),45,222,(1,12,4,13)); z(spar(),280,221,(14,13,16,13)); z(lage_kast(),87,100)
+    z(M.houtstapel(),41,108)
+    k.leg(kleed(148,85,'room','rood','blauw',ruit=False),80,132); z(lange_bank(),154,155,(7,9,11,9)); z(M.huttafel(),154,194); z(lange_bank(),154,212,(7,12,11,12))
+    z(M.skis(),45,180); z(slee(),45,222,(1,12,4,13)); z(spar(),280,221,(14,13,16,13)); z(lage_kast(),88,100)
     k.npc=[(pokemon('globsnail'),200,128,0),('people/hiker',104,128,1),('people/old_man_1',248,192,2),('people/girl_2',104,176,3)]; return cellen(k)
 def raamrond():
     """klein raam met luikjes boven het bed"""
@@ -704,7 +451,9 @@ def raamrond():
 def _noem(f):
     def g(*a,**k):
         o=f(*a,**k)
-        if isinstance(o,C): o.naam=f.__name__ if f.__name__!='st' else a[0]
+        if isinstance(o,C):
+            o.naam=f.__name__ if f.__name__!='st' else a[0]
+            if f.__name__ in ('st','pokemon'): o.bron='game'
         return o
     return g
 for _n,_f in list(globals().items()):                                         # namen voor kamercheck.py

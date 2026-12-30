@@ -80,6 +80,29 @@ def hoofd(P,f,knik,ox,oy):
         for y in (0,1):
             for x in (6,9): g.putpixel((x+ox,y0+y+oy),v[y])
     return g
+KRUIS=dict(mads='ef',eduardo='47',juninho='ce',carlos='24',kylie='7a',donna='9b',selena='47',ophelie='7b',xzoyc='be')
+# eerste rij van het gezicht; daarboven schuift muts of haar een pixel mee (niet bij een brede hoedrand)
+GEZICHT=dict(mads=18,eduardo=19,juninho=18,carlos=20,kylie=16,donna=17,selena=17,ophelie=17)
+def kwartslag(P,q):
+    """klein stukje naar links gedraaid, dezelfde verschuiving als Brendans worp (Jordi, 31 dec: "zo ver draait het hoofd ook weer niet"):
+    gezicht 2 naar links, linkeroor weg, rechteroor 1 breder, ogen 1 rij omhoog; alleen eigen pixels"""
+    if P.n=='xzoyc': return hoofd(P,q,0,-2,-1)
+    f=q.copy(); y0=OOG[P.n]; huid=(P.l,P.d)
+    if all(q.getpixel((x,y0-1)) in huid for x in(6,9)):
+        v=[q.getpixel((6,y0)),q.getpixel((6,y0+1))]
+        for x in (6,9):
+            f.putpixel((x,y0+1),q.getpixel((7,y0+1))); f.putpixel((x,y0),v[1]); f.putpixel((x,y0-1),v[0])
+    g=f.copy()
+    for y in range(12,22):
+        r=[f.getpixel((x,y)) for x in range(16)]
+        if y>=GEZICHT[P.n]:
+            rand=next(v for v in r if v); R=max(x for x in range(16) if r[x]); n=r[5:R]; E=min(R,13)
+            n=[0,0,rand]+n+[r[R-1]]*(E-3-len(n))+[r[R]]; n+=[0]*(16-len(n))
+            for x in range(16): g.putpixel((x,y),n[x])
+        elif P.n not in HOED and not(P.n=='kylie' and y<13):
+            vol=[x for x in range(16) if r[x]]
+            for x in range(min(vol)+1,max(vol)-1): g.putpixel((x,y),r[x+1])
+    return g
 def lijf(P,f,kaart,romp,dx,dy,kleur=None,benen=None):
     """zet Brendans pixels neer in de kleuren van het personage"""
     A,B=(h(c) for c in SCHOEN[P.n]); b1,b2=benen or tuple(h(c) for c in BROEK[P.n]); kaal=P.n in('carlos','kylie'); m=brendan.lees(kaart)
@@ -103,7 +126,10 @@ def surfen(P,w,r):
         if k==2:                       # Brendans rugzak eraf: daar hun eigen rug of tas uit het loopframe
             for y in range(23,28):
                 for x in range(20,25): f.putpixel((x,y),romp.getpixel((x-dx,y-1)) if x-dx<16 else 0)
-        if k==0: q=hoofd(P,q,1,0,0 if P.n=='carlos' else 1)
+        if k==0:
+            q=hoofd(P,q,1,0,0 if P.n=='carlos' else 1)
+            for y,c in zip((28,29),KRUIS[P.n]):   # stuk tussen de voeten, met een iets donkerdere lijn eronder (Jordi, 31 dec)
+                for x in (15,16): f.putpixel((x,y),h(c))
         P.op(f,q,dx,1,kop(P)); uit.append(f)
     return uit
 def vissen(P,w,r,vis,hengel,kleur,onder):
@@ -145,13 +171,13 @@ def vissen(P,w,r,vis,hengel,kleur,onder):
             for y in range(21,31): P.z(f,20,y,stok.getpixel((20,y)) or 0) if stok.getpixel((20,y)) else None
         uit.append(f)
     return uit
-# per frame: plek van het hoofd (x, y), knik, ogen (x, y); knik None = hun eigen goedgekeurde zijhoofd, kijkt mee met de worp
+# per frame: plek van het hoofd (x, y), knik, ogen (x, y); knik None = kwartslag: een klein stukje naar links
 KOP=[(1,1,1,1,0),(1,1,1,1,0),(1,1,1,0,0),(1,1,None,0,0),(0,0,None,0,0)]
 def bal(P,w,veld,kleur):
     q=w.crop((0,0,16,32)); uit=[]
     for k,(hx,hy,knik,ox,oy) in enumerate(KOP):
         f=P.leeg(); P.op(f,q,8,0,lambda x,y:y>26 or (y>21 and 3<x<12))   # eigen benen: Brendan staat hier gewoon
-        P.op(f,w.crop((32,0,48,32)) if knik is None else hoofd(P,q,knik,ox,oy),8+hx,hy,(lambda x,y:y<22) if knik is None else kop(P))
+        P.op(f,kwartslag(P,q) if knik is None else hoofd(P,q,knik,ox,oy),8+hx,hy,kop(P))
         g=P.leeg(); lijf(P,g,brendan.BAL[k],q,8,0,kleur)
         for y in range(32):
             for x in range(32):

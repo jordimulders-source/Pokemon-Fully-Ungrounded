@@ -10338,7 +10338,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Oude saves krijgen Eduardo of Selena; wisselen kan in het debugmenu.
 - Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.
 
-### [v.0.0.2315] - Gevechtsachtergronden: echte beweging en een strengere keuring
+### [v.0.0.2315] - Switi Moksi City: ronde 3
+- Jordi over ronde 2: "ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek".
+- Nieuwe boten met echte punten, gym met kloppend dak en een boom die door de nok groeit, fornuis met het vuur onder de pan, een nieuw soort huis, eigen deuren per huis, minder herhaling en een vollere zandwijk. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r3/` (`switimoksi3.py`, `switi_geb3.py`).
+
+### [v.0.0.2316] - Gevechtsachtergronden: echte beweging en een strengere keuring
 - Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
 - Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
 - Gyms laden bij de laatste Pokémon hun eigen beeld.

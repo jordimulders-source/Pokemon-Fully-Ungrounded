@@ -4,7 +4,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu de nieuwe tekeningen in de kijkhoek van Emerald (30 dec, op dezelfde plekken); welke spullen in welke streek horen wacht op Jordi.
-- **Switi Moksi City:** ronde 2 staat klaar en wacht op Jordi (`docs/concept/kaarten/switimoksi/README.md`); daarna itereren en pas dan in de ROM.
+- **Switi Moksi City:** ronde 3 staat klaar en wacht op Jordi (`docs/concept/kaarten/switimoksi/README.md`); daarna itereren en pas dan in de ROM.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura naar natuurstijl A (let op: r10 is op 30 dec "voor nu" goedgekeurd met de ronde keitjes; eerst Jordi vragen), daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Hormiga Fields (Krimpwereld), Placeholder Town (Glitch City), Cloud Concourse (Wolken), Shroomville (Zwammenrijk)). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
@@ -32,7 +32,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Protagonisten in de game: oordeel over rennen (`vel_lopen_rennen.png`) | `docs/concept/sprites/protagonist/SPEC.md` |
+| Protagonisten in de game: oordeel over lopen, rennen, surfen en vissen (`beweging_*.gif`) | `docs/concept/sprites/protagonist/SPEC.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |

@@ -98,7 +98,7 @@ De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m
 | **Silent Ruins** | Verlaten ruïnes | naam van Jordi |
 | **Temple of Change** | Psychic tempel | naam van Jordi |
 | **Station Unknown** | Schroothoop | naam van Jordi |
-| **Placeholder Town** (naam van Jordi) | Glitch City | alsof iemand vergat de naam in te vullen; "Glitch City" is al een move van de Missingraph.-lijn |
+| **Placeholder Town** (naam van Jordi) | Glitch city | alsof iemand vergat de naam in te vullen; "Glitch City" is al een move van de Missingraph.-lijn |
 | **Blackout Bog** | Onweersmoeras | stroomuitval in het moeras ("is tof ja") |
 | **Rusty Rails** | Spoortunnel | de mijnkar |
 | **Mirror Cave** | IJsgrot | je spiegelbeeld loopt mee |

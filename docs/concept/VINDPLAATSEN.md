@@ -107,7 +107,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Glitch city | glitch | 53–56 | **Electrode**, Magnemite, **Buzzquito**, Voltorb, Flytron, **Magneton**, **Missingraph.**, Unown, **Porygon**, **Errorlog**, Rotom, Ditto | – | – |
+| Placeholder Town (Glitch city) | glitch | 53–56 | **Electrode**, Magnemite, **Buzzquito**, Voltorb, Flytron, **Magneton**, **Missingraph.**, Unown, **Porygon**, **Errorlog**, Rotom, Ditto | – | – |
 | Temple of Change (Psychic tempel) | mystiek, ruïne, zoetwater (water) | 54–57 | Banette, **Noctowl**, **Bronzong**, Mime Jr., **Beheeyem**, **Golurk**, **Cofagrigus**, **Hypno**, **Claydol (regional)**, **Slowpoke (Galar)**, **Poltchageist (Artisan)**, **Alakazam** | Swanna, Masquerain, Chewtle, Floatzel, Lapras | Whiscash, Basculin (Red Striped), Basculin (White Striped), Slowbro, Sharpedo, **Seismitoad**, Feebas, Dratini |
 | Islas Curiosas (Galápagos) | eiland, vulkaan, kust | 56–59 | Vulpix, Wattrel, **Magcargo**, **Bombirdier**, **Houndoom**, **Probopass**, Centiskorch, **Salazzle**, **Coalossal**, Larvesta, **Turtonator**, **Blasphlamous** | Staryu, Corsola, Mantyke, **Palafin**, Alomomola | Tentacruel, Staryu, Kingler, Corsola, Mantyke, Tatsugiri (Droopy), Alomomola, Tatsugiri (Stretchy) |
 | Buenas Tazas (Koffiedorp) | nevelwoud | 58–60 | **Venomoth**, **Deerling (Spring)**, Capsakid, **Flabébé (Orange)**, **Squawkabilly (White)**, **Flabébé (Blue)**, **Pitaleap**, **Trevenant**, **Ursaring**, **Soulibri**, **Purrpillar**, **Zoroark** | – | – |
@@ -210,8 +210,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Slowpoke (Galar) | Psychic | Temple of Change (Psychic tempel) 4% |
 | Slowbro | Water/Psychic | Chocolago (Meren) 15% (Super Rod); Malbeca (Wijnvallei) 15% (Super Rod); Hormiga Fields (Krimpwereld) 15% (Super Rod); Gnometopia (Fairy wereld) 40% (Super Rod); en 4 meer · evolutie: Slowpoke, lv 32 |
 | Slowbro (Galar) | Poison/Psychic | Blackout Bog (Onweersmoeras) 1%; Igapó Forest (Verdronken woud) 4% · evolutie: Slowpoke (Galar), lv 32 |
-| Magnemite | Electric/Steel | Rusty Rails (Spoortunnel) 20%; Glitch city 20% |
-| Magneton | Electric/Steel | Glitch city 10% · evolutie: Magnemite, lv 30 |
+| Magnemite | Electric/Steel | Rusty Rails (Spoortunnel) 20%; Placeholder Town (Glitch city) 20% |
+| Magneton | Electric/Steel | Placeholder Town (Glitch city) 10% · evolutie: Magnemite, lv 30 |
 | Doduo | Ground/Flying | Malbeca (Wijnvallei) 20% |
 | Dodrio | Ground/Flying | evolutie: Doduo, lv 31 |
 | Seel | Water | Hielo Viejo (Gletsjer) 30% (surfen) |
@@ -227,8 +227,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Hypno | Psychic/Dark | Temple of Change (Psychic tempel) 5%; Shroomville (Zwammenrijk) 5% · evolutie: Drowzee, lv 26 |
 | Krabby | Water | Tango Coast (Kustpad) 20%; Azul Strait (Zeeroute) 20% |
 | Kingler | Water | Marea Coast (Strandroute) 70% (Old Rod); Islas Curiosas (Galápagos) 60% (Good Rod); Último Puerto (Vissersdorp) 20% · evolutie: Krabby, lv 28 |
-| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Riel Road (Spoorroute) 10%; Glitch city 10% |
-| Electrode | Electric | Glitch city 20% · evolutie: Voltorb, lv 30 |
+| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
+| Electrode | Electric | Placeholder Town (Glitch city) 20% · evolutie: Voltorb, lv 30 |
 | Exeggcute | Grass/Psychic | Tango Coast (Kustpad) 10%; Kruinwoud, in de kruinen 10%; Mesa Perdida (Tafelberg) 10% |
 | Exeggutor | Grass/Psychic | evolutie: Exeggcute, Leaf Stone |
 | Exeggutor (Alola) | Grass/Dragon | evolutie: Exeggcute, level-up, Dragon-type in het team |
@@ -256,12 +256,12 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Dulce Dunes (Woestijnroute) 84% (Super Rod); en 4 meer |
 | Gyarados | Water/Flying | Alto Bay (Hoog meer) 20% (Good Rod); Malbeca (Wijnvallei) 30% (Old Rod); Cumbia Canyon (Kloven) 20% (Good Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
 | Lapras | Water/Ice | Hielo Viejo (Gletsjer) 1% (surfen); Temple of Change (Psychic tempel) 1% (surfen); Corriente Walk (Rivierroute) 1% (surfen) |
-| Ditto | Normal | Yerba Road (Watervalroute) 1%; Glitch city 1% |
+| Ditto | Normal | Yerba Road (Watervalroute) 1%; Placeholder Town (Glitch city) 1% |
 | Eevee | Normal | Altiplano Trail (Hoogvlakte) 1%; Terrazul (Kloofdorp) 4% |
 | Vaporeon | Water | evolutie: Eevee, Water Stone |
 | Jolteon | Electric | evolutie: Eevee, Thunder Stone |
 | Flareon | Fire | evolutie: Eevee, Fire Stone |
-| Porygon | Electric | Glitch city 4% |
+| Porygon | Electric | Placeholder Town (Glitch city) 4% |
 | Snorlax | Normal | evolutie: Munchlax, lv 30 |
 | Dratini | Dragon | Alto Bay (Hoog meer) 4% (Super Rod); Orilla Walk (Meerroute) 4% (Super Rod); Yerba Road (Watervalroute) 1% (Super Rod); Temple of Change (Psychic tempel) 1% (Super Rod); en 2 meer |
 | Dragonair | Dragon | Chocolago (Meren) 1% (Super Rod); Malbeca (Wijnvallei) 1% (Super Rod); Garganta Falls (Waterval) 1% (Super Rod); Hormiga Fields (Krimpwereld) 1% (Super Rod); en 4 meer · evolutie: Dratini, lv 30 |
@@ -293,7 +293,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Slowking | Water/Psychic | evolutie: Slowpoke, Kings Rock |
 | Slowking (Galar) | Poison/Psychic | evolutie: Slowpoke (Galar), Kings Rock |
 | Misdreavus | Ghost | Painted Mountains (Kleurenberg) 10%; Midnight Line (Spooktunnel) 5%; Shroomville (Zwammenrijk) 10% |
-| Unown | Psychic | Painted Mountains (Kleurenberg) 10%; Glitch city 5%; Inti Trail 2 (Inkapad) 20% |
+| Unown | Psychic | Painted Mountains (Kleurenberg) 10%; Placeholder Town (Glitch city) 5%; Inti Trail 2 (Inkapad) 20% |
 | Pineco | Bug | Chocolago (Meren) 10% |
 | Forretress | Bug/Steel | Hormiga Fields (Krimpwereld) 20% · evolutie: Pineco, lv 27 |
 | Dunsparce | Normal/Ground | Geyser Grotto (Lagunegrot) 1% |
@@ -450,7 +450,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Porygon-Z | Electric/Ghost | evolutie: Porygon2, Dubious Disc |
 | Probopass | Rock/Electric | Islas Curiosas (Galápagos) 10% · evolutie: Nosepass, lv 30 |
 | Dusknoir | Ghost/Dark | evolutie: Dusclops, Reaper Cloth |
-| Rotom | Electric/Ghost | Riel Road (Spoorroute) 1%; Station Unknown (Schroothoop) 1%; Glitch city 1% |
+| Rotom | Electric/Ghost | Riel Road (Spoorroute) 1%; Station Unknown (Schroothoop) 1%; Placeholder Town (Glitch city) 1% |
 | Arceus | Normal | apart: legendaries |
 | Purrloin | Dark | Station Unknown (Schroothoop) 20%; Riel Road (Spoorroute) 10% |
 | Liepard | Dark | Shady Woods (Nevelwoud) 20%; Liana Drop 2 (Jungle-afdaling) 20% · evolutie: Purrloin, lv 20 |
@@ -686,8 +686,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pyrowyrm | Fire/Fairy | Cloud Concourse (Wolken) 1% · evolutie: Axolaunch, lv 35 |
 | Sipmate | Grass/Water | Orilla Walk (Meerroute) 5% |
 | Rowmate | Grass/Water | Blackout Bog (Onweersmoeras) 5%; Igapó Forest (Verdronken woud) 5% · evolutie: Sipmate, lv 26 |
-| Flytron | Bug/Electric | Riel Road (Spoorroute) 10%; Glitch city 10% |
-| Buzzquito | Poison/Electric | Glitch city 10% · evolutie: Flytron, lv 30 |
+| Flytron | Bug/Electric | Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
+| Buzzquito | Poison/Electric | Placeholder Town (Glitch city) 10% · evolutie: Flytron, lv 30 |
 | Impyre | Fire/Dark | Geyser Grotto (Lagunegrot) 4%; Locro Lagoon (Rode lagune) 1% |
 | Blasphlamous | Fire/Dark | Islas Curiosas (Galápagos) 1% · evolutie: Impyre, lv 32 |
 | Gnomini | Fairy | Altiplano Trail (Hoogvlakte) 1% |
@@ -707,8 +707,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Hornlet | Normal | Malbeca (Wijnvallei) 20% |
 | Impalar | Normal/Steel | evolutie: Hornlet, lv 18 |
 | Kudoro | Normal/Steel | Pincho Road (Cactuswoestijn) 4% · evolutie: Impalar, lv 36 |
-| Missingraph. | Electric | Glitch city 5% |
-| Errorlog | Electric/Bug | Glitch city 4% · evolutie: Missingraph., lv 28 |
+| Missingraph. | Electric | Placeholder Town (Glitch city) 5% |
+| Errorlog | Electric/Bug | Placeholder Town (Glitch city) 4% · evolutie: Missingraph., lv 28 |
 | Malhydra | Electric/Bug | evolutie: Errorlog, lv 40, Errorlog in het team |
 | Guaraneye | Grass/Ghost | Yerba Road (Watervalroute) 10% |
 | Guarangle | Grass/Ghost | Canopia (Kruinwoud) 20%; Corriente Walk (Rivierroute) 20%; Liana Drop 3 (Jungle-afdaling) 20% · evolutie: Guaraneye, lv 32 |
@@ -796,7 +796,7 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 |---|---|---|
 | Black Augurite | Kleavor | Islas Curiosas (Galápagos) |
 | Dragon Scale | Kingdra | Azul Strait (Zeeroute) |
-| Dubious Disc | Porygon-Z | Glitch city |
+| Dubious Disc | Porygon-Z | Placeholder Town (Glitch city) |
 | Dusk Stone | Ceruledge, Chandelure, Mismagius, Ursaluna (Bloodmoon) | Midnight Line (Spooktunnel), Meltwater Cave (Gletsjergrot) |
 | Fire Stone | Scovillain, Armarouge, Flareon, Vileplume (regional), Arcanine, Ninetales | Geyser Grotto (Lagunegrot), Islas Curiosas (Galápagos), Cumbia Canyon (Kloven) |
 | Ice Stone | Glaceon, Mr. Mime (Galar), Poliwrath (regional) | Hielo Viejo (Gletsjer), Mirror Cave (IJsgrot), Poncho Pass (Hoge pas) |
@@ -814,5 +814,5 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 | Sun Stone | Bellossom, Ludicolo (regional), Sunflora | San Picante (Woestijndorp), Pickup |
 | Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Yerba Road (Watervalroute), Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel) |
 | Unremarkable Teacup | Sinistcha | Malbeca (Wijnvallei) |
-| Upgrade | Porygon2 | Glitch city |
+| Upgrade | Porygon2 | Placeholder Town (Glitch city) |
 | Water Stone | Vaporeon, Ludicolo, Poliwrath, Cloyster, Starmie | Chocolago (Meren), Garganta Falls (Waterval), Aguarriba (Watervalstad) |

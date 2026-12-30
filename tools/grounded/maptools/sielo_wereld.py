@@ -276,6 +276,7 @@ def standplaats(soort,n):
         STAN[soort]=(sorted(ok,key=lambda c:(c[1],c[0])),el)
     ok,el=STAN[soort]; c=ok[(n*7+2)%len(ok)]; return c,el[c[1],c[0]]
 FL=[]                                                         # items die op de grond liggen: vlagnaam
+GYMTR=set()                                                   # gymtrainers spelen iets slimmer
 TR=[]                                                         # trainers
 GRFX=lambda s:f'OBJ_EVENT_GFX_SPECIES({s[5:]})' if s.startswith('poke:') else 'OBJ_EVENT_GFX_'+s.upper()
 for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
@@ -351,8 +352,16 @@ for k,I in INHOUD.items():                                      # nu alle nummer
         if doel and doel!=k: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
 # ---- binnenkant van de gyms
+def gymtrainer(N,kl,nm,team,intro=None,verlies='',na=None,x=0,y=0,mv='MOVEMENT_TYPE_FACE_DOWN',zicht=1,flag='0'):
+    """Trainer in een gym. kl = sleutel uit KL (sielo_regio.py), team = 'SOORT level,SOORT level'. Geeft (trainernummer, object, script, teksten).
+    Met intro + na: gewone trainer (object + script klaar). Zonder intro: alleen het team en de verliestekst {N}_Text_{nm}Defeat, voor een eigen script met trainerbattle_no_intro."""
+    gfx,cls,pic,mu,sx=KL[kl]; tid=f'TRAINER_SIELO_{nm.upper()}'; assert tid not in {t[0] for t in TR},nm; PIC[nm]=pic; s=f'{N}_EventScript_{nm}'
+    TR.append((tid,nm,cls,sx,mu,[(a.split()[0],int(a.split()[1])) for a in team.split(',')])); GYMTR.add(tid); t=tekst(f'{N}_Text_{nm}Defeat',verlies)
+    if intro is None: return tid,None,'',t
+    t+=tekst(f'{N}_Text_{nm}Intro',intro)+tekst(f'{N}_Text_{nm}Post',na)
+    return tid,obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,s,flag=flag,mv=mv,tr=zicht),f'{s}::\n\ttrainerbattle_single {tid}, {N}_Text_{nm}Intro, {N}_Text_{nm}Defeat\n\tmsgbox {N}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n',t
 for k,(n_,fn) in gymzalen.GYM.items():
-    naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst)); FL+=vl_
+    naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst,trainer=gymtrainer)); FL+=vl_
     kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):
@@ -404,7 +413,7 @@ vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('includ
 nrs=[vast.get(t[0]) or vrij.pop(0) for t in TR]; assert len(set(nrs))==len(TR); print('trainernummers over',len(vrij),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
-blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
+blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint{" / Check Viability"*(tid in GYMTR)}\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
 print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershuis-warp',st)
 # ---- met de hand gemaakte aanpassingen uit de kaartenwerkbank blijven staan
 sys.path.insert(0,R+'tools/concept/kaarten/werkbank'); import handwerk

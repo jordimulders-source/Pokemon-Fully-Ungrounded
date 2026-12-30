@@ -39,3 +39,8 @@ Jordi: "krickestro was toch gewoon goed? alleen jij moet ff dat witte vlak fixen
 - **Krickestro:** wit vlak tussen de voelsprieten doorzichtig; in de ROM en de sim.
 - **Wachten op Jordi:** Blasphlamous (witte vlakken weg), Mr. Prime (ogen uit frame 1), Harpiary (veer uit frame 1), Sunova (hele bloem uit frame 1, 2 px omhoog), Abra (regional) (staart uit frame 1), Gumfish (6 px ingedrukt), Blobble (ingedrukt en golvend), Dundragoon (hele lijf 2 px omlaag), Scrapstack (spaken van het wiel 20 graden gedraaid).
 - `wit_vlak.py <soort>` toont witte vlakken en maakt ze doorzichtig; `zonder_gemini.py` maakt de rest; `maak_gif.py` het vel.
+
+### Oordeel (Jordi, 30 dec)
+"sunova, dundragoon, abra en mr prime gaan we nog aan werken, de rest vind ik goed"; "sunova en dundragoon bewegen te weinig, abra is te statisch zonder bewegende staart en mr prime beweegt ook net te weinig"
+- **Goedgekeurd, in de ROM en de sim:** Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack.
+- **Ronde 2 (`script/ronde_2/`), wacht op Jordi:** Sunova zakt 6 px met de hele bloem; Dundragoon slaat zijn vleugels omlaag en gaat 4 px omhoog; Abra (regional) zwaait zijn eigen staart (zelfde pixels langs een nieuwe kromme); Mr. Prime zakt 3 px door zijn knieën.

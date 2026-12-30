@@ -112,7 +112,7 @@ Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Cuyby, knuffel | Interieur: kinderkamers en de markt van La Caltura. | voorstel |
 | Palpaca, knuffel | Interieur: kinderkamers en de markt van La Caltura. | voorstel |
 | Gumfish, knuffel | Interieur: kinderkamers en de markt van La Caltura. | voorstel |
-| Arcanine, vuurspuwend beeld | Fire-gym, gymfinale van Ignacio: twee beelden die vuur gaan spuwen, het tweede is de spiegeling (soort: Jordi, 30 dec). Reserve: de gymchat tekent eerst zelf. | besloten |
+| Arcanine, vuurspuwende kop | Fire-gym, gymfinale van Ignacio: alleen de kop, hangend aan de zijkanten van het scherm; de andere kant is de spiegeling (Jordi, 30 dec: "ik wilde ze eigenlijk alleen de koppen en dan hangend aan de zijkanten van het scherm") | besloten |
 | Hydreigon, beeld dat ontwaakt | Dragon-gym, gymfinale van Amara: het beeld slaapt het hele gevecht en komt bij haar laatste Pokémon tot leven (soort: Jordi, 30 dec). Reserve: de gymchat tekent eerst zelf. | besloten |
 
 ## Nu geen overworld nodig (82)

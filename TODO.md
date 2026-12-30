@@ -3,7 +3,7 @@
 Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets ervoor staat, staat in `docs/stand/`. Oude, afgeronde lijsten: `docs/stand/TODO_ARCHIEF.md`.
 
 # 1. Kan Claude zelf (van boven naar beneden)
-- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
+- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Kramen, parasols, banken en was in de dorpen (`dorp.py`) komen uit `spullen9.py`, dat Jordi te 2D vond: vervangen door `spullen10.py` zodra hij die goedkeurt. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 

@@ -36,12 +36,17 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad|uitleg [film.mp4]`.
 
 ## Het Dakraam
-- Drie moestuinen in een schemerige kas, elk met terrassen boven elkaar; per zaal staat er steeds één dakluik open (zaal 1 twee luiken, zaal 2 drie, zaal 3 vier). Elk luik schijnt op een vast vlak van 6x6 cellen; op de hoeken ligt hetzelfde teken (kleur en vorm) als op het bordje aan het touw.
-- In het licht: rank = ladder, reuzenblad op het water = brug, heg = dicht, taroblad = lift. Staat de speler op het taroblad en trekt hij aan het touw ernaast, dan gaat hij mee omhoog (zaal 2 en 3) of juist omlaag (zaal 3).
-- Oplossing: 4, 6 en 8 keer trekken. Een bel aan het begin en eind van elke zaal zet die zaal terug. De holle wortel in de leaderzaal gaat naar de ingang en blijft daarna open.
-- `dakraam.py` bewijst bij elke bouw op de echte cellen dat je uit elke stand zowel het podium als de uitgang haalt, met de bel als mogelijke zet. Los gemeten zonder bel (26 dec): het podium blijft uit elke stand haalbaar; teruglopen naar de uitgang kan vanaf een hoger terras meestal alleen via de bel. Nieuwe zalen zoeken: `dakraam_zoek.py`.
-- Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. De indeling staat vast in `BAKKEN`, `WERK` en `RAMEN`. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet.
-- ROM: `tools/grounded/maptools/gymzaal_dakraam.py`; test: `python3.11 tools/grounded/maptools/dakraamtest.py <uitmap> pad|extra [film.mp4]`.
+- Drie moestuinen in een schemerige kas, elk met terrassen boven elkaar. In zaal 1 (twee luiken) en 2 (vier) staat steeds één dakluik open; in zaal 3 loopt het dak over twee rails en staat er links én rechts één open. Elk luik schijnt op een vast vlak van 6x6 cellen; op de hoeken ligt hetzelfde teken (kleur en vorm) als op de kast van het touw.
+- In het licht: rank = ladder, reuzenblad op het water = brug, heg = dicht, taroblad = lift. Staat de speler op het taroblad en trekt hij aan het touw ernaast, dan gaat hij mee omhoog of juist omlaag.
+- **Zwaarder gemaakt (30 dec, Jordi: "tof maar lijkt super simpel"):** 5, 10 en 11 keer trekken (was 4, 6 en 8). Wie onthoudt wat hij al zag en steeds iets nieuws probeert, trekt gemiddeld 6, 21 en 25 keer (was 4, 8 en 12). Meten en zoeken: `dakraam_zoek.py` (rekenwerk in `dakraam_zoek.cpp`).
+  - Zaal 1: het licht dat de ladder laat groeien, laat ook de heg ervoor groeien; je moet weer naar beneden om aan de overkant te komen.
+  - Zaal 2: links is de uitgang, maar het water is onderin alleen over te steken met een luik dat je pas bovenin en in het midden te pakken krijgt: rechts omhoog, in het midden mee omlaag, links weer omhoog.
+  - Zaal 3: de brug helemaal beneden krijgt licht van rechts, en het enige bereikbare touw daarvoor hangt op het bovenste terras. Eerst naar boven, dan alles terug en opnieuw omhoog aan de andere kant.
+- Een bel aan het begin en eind van elke zaal zet die zaal terug. De holle wortel in de leaderzaal gaat naar de ingang en blijft daarna open.
+- Vijf trainers (lv 59-61): Wilhelmina in zaal 1, Soeki en Maikel in zaal 2, Radjesh en Tjon in zaal 3, van de families van de moestuinen (`TRAINERS` in `dakraam.py`). Ze staan boven aan een rank of blad en kijken naar de cel waar je uitkomt: zicht 1, dus ze lopen nooit weg en je kunt ze niet ontlopen.
+- `dakraam.py` bewijst bij elke bouw op de echte cellen, met de trainers als dichte cel, dat je uit elke stand zowel het podium als de uitgang haalt, met de bel als mogelijke zet; ook als je na een nederlaag met de luiken van dat moment weer bij de mat begint. De zoeker eist bovendien dat het podium zonder bel haalbaar blijft.
+- Schemer: `Dak.bouw` brengt alles in volle kleuren op zes paletten en maakt daar zes donkere van; een donkere tegel is dus dezelfde tegel met een ander palet. De bel hangt altijd in het licht (`zet(...,aan=True)`), zodat je hem in de schemer ziet. Een touw hangt nooit in het licht van de andere helft (`groep`), anders hing één cel van twee luiken af.
+- ROM: `tools/grounded/maptools/gymzaal_dakraam.py`; test: `python3.11 tools/grounded/maptools/dakraamtest.py <uitmap> pad|dwaal|grepen|extra|verlies [film.mp4]`.
 
 ## De Planeten
 - Drie zalen en een leaderzaal in de ruimte, elk een plateau onder een zwart gat met planeten op twee of drie banen. Elke stap is één tik: elke planeet schuift een plek op langs zijn baan, sommige tegen de richting in. Sta je stil, dan staat alles stil.

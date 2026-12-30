@@ -1,22 +1,25 @@
 """Gym 7 (Grass, Switi Moksi City): Het Dakraam. python3 -B tools/concept/kaarten/dakraam.py [uitmap [snel]]   -> docs/concept/kaarten/gyms/zalen/dakraam/
-Een schemerige kas met terrassen. In het dak zitten luiken, er staat er per zaal steeds één open. In het licht groeit alles: rank = ladder, reuzenblad op het water = brug,
+Een schemerige kas met terrassen. In het dak zitten luiken, er staat er per zaal steeds één open (zaal 3: links één en rechts één). In het licht groeit alles: rank = ladder, reuzenblad op het water = brug,
 heg = verspert de doorgang, taroblad = lift (sta erop en trek aan het touw ernaast). Gaat het luik dicht, dan krimpt het weer.
 De zalen komen uit dakraam_zoek.py; `controle()` bewijst op de echte cellen dat je uit elke stand zowel het podium als de uitgang haalt.
-Standen per zaal: 0..3 = luik k open, 4 = alles dicht, 5..8 = luik k open met planten die nog halverwege zijn."""
+Standen per groep luiken (GROEPEN): 0..3 = k-de luik open, 4 = alles dicht, 5..8 = luik k open met planten die nog halverwege zijn."""
 import sys,os
 from collections import deque
 from gymzaal import *
 import gymzaal
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/dakraam/'; DICHT=4; STANDEN=9; BEURTEN=250000      # BEURTEN: zoekstappen voor de paletten
-Z1=dict(R=2,n=2,luik=[(1,0),(0,0)],gat=['bed','water'],hor={(0,0):'w',(1,0):('blad',0),(0,1):('haag',1),(1,1):'w'},ver={(0,0):('rank',1),(1,0):('rank',1),(2,0):('rank',0)},
-        touw={(0,0):[0,1],(1,0):[0],(2,0):[],(0,1):[0],(1,1):[1],(2,1):[1]},start=(0,0),doel=(2,1),stijl='peper')
-Z2=dict(R=3,n=3,luik=[(1,0),(1,1),(0,1)],gat=['water','bed'],hor={(0,0):'o',(1,0):('haag',0),(0,1):('blad',2),(1,1):('haag',0),(0,2):'w',(1,2):'o'},
-        ver={(0,0):'w',(1,0):('rank',0),(2,0):('rank',0),(0,1):('lift',2,2),(1,1):('rank',2),(2,1):('rank',1)},
-        touw={(0,0):[],(1,0):[1,0],(2,0):[2],(0,1):[2,1],(1,1):[1],(2,1):[],(0,2):[1],(1,2):[2],(2,2):[0]},start=(2,0),doel=(0,2),stijl='boon')
-Z3=dict(R=3,n=4,luik=[(1,0),(1,1),(0,0),(0,1)],gat=['water','bed'],hor={(0,0):'w',(1,0):('haag',0),(0,1):('blad',3),(1,1):'w',(0,2):'o',(1,2):('haag',1)},
-        ver={(0,0):('rank',2),(1,0):('lift',2,0),(2,0):'o',(0,1):'w',(1,1):('rank',1),(2,1):('lift',1,1)},
-        touw={(0,0):[2,1],(1,0):[0,1],(2,0):[0,2],(0,1):[0,3],(1,1):[0,2],(2,1):[1,3],(0,2):[1],(1,2):[2,0],(2,2):[3]},start=(0,0),doel=(0,2),stijl='bloem')
-ZALEN=[Z1,Z2,Z3]; W=18; HL=12
+Z1=dict(R=2,n=2,luik=[(0,0),(1,0)],gat=['bed','water'],hor={(0,0):'w',(1,0):('blad',1),(0,1):('haag',0),(1,1):'w'},ver={(0,0):('rank',0),(1,0):('rank',0),(2,0):('lift',1,1)},
+        touw={(0,0):[0,1],(1,0):[0,1],(2,0):[1,0],(0,1):[1],(1,1):[0],(2,1):[]},start=(0,0),doel=(2,1),stijl='peper')
+Z2=dict(R=3,n=4,luik=[(1,0),(0,1),(0,0),(1,1)],gat=['water','bed'],hor={(0,0):('blad',2),(1,0):('haag',0),(0,1):('blad',1),(1,1):'w',(0,2):'w',(1,2):('haag',3)},
+        ver={(0,0):('lift',2,2),(1,0):('rank',2),(2,0):('lift',0,0),(0,1):('lift',1,1),(1,1):('lift',3,0),(2,1):('lift',3,3)},
+        touw={(0,0):[2,3],(1,0):[0,3],(2,0):[0,1],(0,1):[1],(1,1):[0,2],(2,1):[3,1],(0,2):[],(1,2):[3,2],(2,2):[0]},start=(2,0),doel=(0,2),stijl='boon')
+# zaal 3: twee rails in het dak (dub): links en rechts staat elk één luik open, een touw schuift alleen het luik van zijn eigen helft
+Z3=dict(R=3,n=4,dub=1,luik=[(0,0),(0,1),(1,1),(1,0)],gat=['bed','water'],hor={(0,0):('haag',0),(1,0):('blad',3),(0,1):'w',(1,1):('blad',2),(0,2):('haag',1),(1,2):'w'},
+        ver={(0,0):('rank',0),(1,0):('rank',0),(2,0):('lift',3,3),(0,1):('lift',1,0),(1,1):('lift',1,1),(2,1):('lift',2,2)},
+        touw={(0,0):[1],(1,0):[0],(2,0):[3,2],(0,1):[0,1],(1,1):[1,2],(2,1):[2,0],(0,2):[1,2],(1,2):[0,3],(2,2):[]},start=(0,0),doel=(2,2),stijl='bloem')
+ZALEN=[Z1,Z2,Z3]
+GROEPEN=[(z,[w for w in range(q['n']) if not q.get('dub') or q['luik'][w][0]==c]) for z,q in enumerate(ZALEN) for c in range(1+q.get('dub',0))]      # (zaal, luiken waarvan er steeds één open staat)
+W=18; HL=12
 OY=[0]*4                                                          # bovenste rij per zaal (3 = zaal van de leader)
 _y=HL
 for _z in (2,1,0): OY[_z]=_y; _y+=3+6*ZALEN[_z]['R']-2
@@ -144,10 +147,12 @@ def boom():
     c=T.teken(); c.outline(HOUT[4]); c.a[:,104:]=c.a[:,:40][:,::-1]; return c      # wortels gespiegeld: scheelt tegels
 # ---- de zaal
 def licht(z,k):
-    """open luik en grootte van de planten in stand k"""
-    n=ZALEN[z]['n']
-    if k==DICHT: return -1,0
-    j,g=(k,2) if k<4 else (k-5,1); return (j if j<n else 0),g
+    """open luiken en grootte van de planten in stand k: van elke groep het k-de luik"""
+    if k==DICHT: return (),0
+    j,g=(k,2) if k<4 else (k-5,1); return tuple(l[j if j<len(l) else 0] for zz,l in GROEPEN if zz==z),g
+def groep(z,w):
+    """(groep, volgnummer daarin) van luik w van zaal z"""
+    return next((i,l.index(w)) for i,(zz,l) in enumerate(GROEPEN) if zz==z and w in l)
 def plek(z,w):
     """lichtplek van luik w: 6x6 cellen (linksboven)"""
     c,b=ZALEN[z]['luik'][w]; return X0(c)+2,TY(z,b+1)+2
@@ -166,8 +171,10 @@ def touwen(z):
         if r==q['R']-1:                                          # bovenste terras: naast de deur, en niet naast de goot
             vrij=[2,1]
             if (c,r)==q['doel']: vrij.remove(deuren()[z]-x)
+        elif q.get('dub') and c!=1: t=sorted(t,key=lambda w:q['luik'][w][0]!=min(c,1)); vrij=[1,2] if kol==0 else [2,1]      # touw van de andere helft buiten het licht van deze helft
+        elif q.get('dub'): t=sorted(t,key=lambda w:q['luik'][w][0]); vrij=[1,2] if len(t)==2 or q['luik'][t[0]][0]==0 else [2]
         elif kol==0: vrij=[1,2]
-        for i,p in enumerate(t): s=vrij[i]; uit.append((p,x+s,y,(1 if kol==0 else -1) if e!='w' and e[0]=='lift' and i==0 else 0))     # liftkant 1: blad links van het touw
+        for i,p in enumerate(t): s=vrij[i]; uit.append((p,x+s,y,(1 if kol==0 else -1) if e!='w' and e[0]=='lift' and p==e[2] else 0))     # liftkant 1: blad links van het touw
     return uit
 MAG={('bak','plant'):'groeit in de bak',('touw','touwkast'):'touw loopt de kast in',('klimrek','rank'):'groeit langs het rek',('plantgat','rank'):'groeit uit het plantgat',('dekbalk','rank'):'je klimt eroverheen',('rails','taro'):'lift langs de stijlen',('dekbalk','taro'):'het blad komt op het terras uit',
      ('blad','goot'):'drijft op het water',('brug','goot'):'ligt over het water',('goot','spuier'):'water loopt erin',('dekbalk','goot'):'waterval over de keermuur',('dekbalk','trap'):'trap door de keermuur',('boom','rand'):'stam gaat door het dak',('deurbalk','rand'):'balk in de doorgang'}
@@ -205,8 +212,8 @@ class Dak(Zaal):
             B[k]=c.a
             lg[k,H*2-4:,mx*2:mx*2+2]=True
             for z in range(3):
-                u,_=licht(z,k); lg[k,OY[z]*2:OY[z]*2+6,DR[z]*2:DR[z]*2+2]=True
-                if u>=0: x,y=plek(z,u); lg[k,y*2:y*2+12,x*2:x*2+12]=True
+                us,_=licht(z,k); lg[k,OY[z]*2:OY[z]*2+6,DR[z]*2:DR[z]*2+2]=True
+                for u in us: x,y=plek(z,u); lg[k,y*2:y*2+12,x*2:x*2+12]=True
         lb|=lg
         for A in (G,B):                                           # reeksen uit de bouwdoos op de tinten van deze zaal: minder kleuren, dus minder sprongen
             c0=A[...,:3].copy()
@@ -242,7 +249,7 @@ class Dak(Zaal):
 def teken():
     K=Dak(); D=dict(touwen=[],bellen=[],liften=[],merken=[],deuren=deuren()); vl=np.zeros((H,W),bool); blok=np.zeros((STANDEN,H,W),bool); vast=[]; muurdeco={}
     for z,q in enumerate(ZALEN):
-        R=q['R']; K.eigenaar[OY[z]:OY[z]+3+6*R-2]=z
+        R=q['R']; gr=[i for i,(zz,_) in enumerate(GROEPEN) if zz==z]; K.eigenaar[OY[z]:OY[z]+3+6*R-2]=gr[0]; K.eigenaar[OY[z]:OY[z]+3+6*R-2,X0(1)+2:]=gr[-1]
         for r in range(R): vl[TY(z,r):TY(z,r)+4,1:W-1]=True
         vl[OY[z]:OY[z]+3,D['deuren'][z]]=True
     vl[3:HL,1:W-1]=True; mx=X0(ZALEN[0]['start'][0])+1; vl[H-2:H,mx]=True; D['mat']=(mx,H-1); K.gedrag[H-1,mx]=MBN['MB_SOUTH_ARROW_WARP']
@@ -338,7 +345,7 @@ def teken():
             w,gr=licht(z,k)
             for (cc,r),e in q['hor'].items():
                 if e in('w','o'): continue
-                s=gr if e[1]==w else 0; x,y=X0(cc)+4,rijen_(z,cc,r,e)
+                s=gr if e[1] in w else 0; x,y=X0(cc)+4,rijen_(z,cc,r,e)
                 if e[0]=='blad': K.leg(k,PL.setdefault(('v',s),victoria(s)),x*P,y*P,'blad'); blok[k,y:y+2,x:x+2]=s==0
                 else:
                     if s: 
@@ -348,45 +355,53 @@ def teken():
                 if e=='w': continue
                 x,y=X0(cc)+kolom(z,cc,r),TY(z,r)
                 if e=='o': vl[y-2:y,x]=True; continue
-                s=gr if e[1]==w else 0
+                s=gr if e[1] in w else 0
                 if e[0]=='rank': K.leg(k,PL.setdefault(('r',s),rank(s)),x*P,y*P-40,'rank'); vl[y-2:y,x]=True; blok[k,y-2:y,x]=s==0
                 else: K.leg(k,PL.setdefault(('t',s),taro(s)),x*P-4,y*P-36,'taro'); vl[y-2,x]=True; blok[k,y-2,x]=s==0; blok[k,y,x]=s>0
-                if k==0 and e[0]=='lift': D['liften'].append(dict(zaal=z,luik=e[1],laag=(x,y),hoog=(x,y-2)))
-        for z,p,x,y,s in TW: op=licht(z,k)[0]==p; K.zet(k,PL.setdefault(('w',p,op),dd.touw_(p,op)),x,y,0,0,True,'touw'); K.zet(k,PL.setdefault(('k',p),dd.touwkast(p)),x,y,0,0,True,'touwkast'); blok[k,y,x]=True; k or K.schaduw.append((x,y,1,1))       # touw en kast blijven helder, ook in de schemer
-    for z,p,x,y,s in TW: D['touwen'].append(dict(zaal=z,luik=p,plek=(x,y),kant=s))
+                if k==0 and e[0]=='lift': D['liften'].append(dict(zaal=z,luik=e[1],groep=groep(z,e[1]),laag=(x,y),hoog=(x,y-2)))
+        for z,p,x,y,s in TW: op=p in licht(z,k)[0]; K.eigenaar[y-2:y+1,x]=groep(z,p)[0]; K.zet(k,PL.setdefault(('w',p,op),dd.touw_(p,op)),x,y,0,0,True,'touw'); K.zet(k,PL.setdefault(('k',p),dd.touwkast(p)),x,y,0,0,True,'touwkast'); blok[k,y,x]=True; k or K.schaduw.append((x,y,1,1))       # touw en kast blijven helder, ook in de schemer
+    for z,p,x,y,s in TW: D['touwen'].append(dict(zaal=z,luik=p,groep=groep(z,p),plek=(x,y),kant=s))
+    for z,p,x,y,_ in TW:                                          # een touw mag niet in het licht van een andere groep hangen: dan hing zijn cel van twee luiken af
+        for w in range(ZALEN[z]['n']):
+            a,b=plek(z,w); assert groep(z,w)[0]==groep(z,p)[0] or not any(a<=x<a+6 and b<=v<b+6 for v in (y-2,y-1,y)),('touw in het licht van de andere helft',z,p,w)
     D['start']=[(D['mat'][0],H-3)]+[(D['deuren'][z-1],TY(z,0)+3) for z in (1,2)]
     K.dicht=~(vl[None]&~blok); return K,D,vast,muurdeco,TW
 # zaal, vak (c,r), cel in het vak
 MENSEN=[('gym_guy',0,(0,0),(3,2),'LEFT',"Welcome! This Gym is a greenhouse, and it is always a little too dark in here.|There are windows in the roof, but the budget only allows for one open at a time. Pull a rope and see what the light does.|Everything grows here. Whether it grows in your way is a different matter."),
-        ('old_woman',0,(1,0),(1,3),'LOOK_AROUND',"Oma Wies: These are my peppers. The yellow ones are small, so people think they are friendly.|My family has had this garden for four generations. Nobody has ever asked for seconds of the yellow ones."),
-        ('expert_f',1,(1,0),(1,3),'LOOK_AROUND',"Mbah Sari: My beans climb faster than my grandchildren. And they never ask for the Wi-Fi.|See that big flat leaf on the ground? In the light it goes up. It does not check first if someone is standing on it."),
-        ('woman_2',2,(1,0),(2,3),'LOOK_AROUND',"Nani Asha: I grow marigolds for everybody's weddings. This city has a lot of weddings.|A plant that goes up will also come down again. My knees taught me that one."),
         ('poke:SUNFLORA',2,(2,1),(2,3),'FACE_UP',"Sunflora: Flora...|It is staring at the closed windows. It has all day."),('poke:BELLOSSOM',1,(2,0),(3,1),'LOOK_AROUND',"Bellossom: Bello!|It dances whenever a window opens. It does not care which one.")]
-BORDEN=[(0,(1,0),(3,3),"Garden of the Wies family.|Peppers, cabbage and opinions."),(1,(2,0),(1,3),"Garden of the Sari family.|Beans. Please do not count them."),(2,(0,0),(0,3),"Garden of the Asha family.|The flowers are not for sale. The advice is free.")]
-BELLEN=[(0,(0,0),(2,3)),(0,(2,1),(3,0)),(1,(2,0),(3,3)),(1,(0,2),(0,0)),(2,(0,0),(3,3)),(2,(0,2),(0,0))]
+# trainers: de families van de moestuinen. (KL-sleutel, naam, team, zaal, vak, cel, kijkrichting, intro, verlies, na het gevecht). Zicht is 1: ze staan boven aan een rank of blad, één cel van
+# waar je uitkomt, en lopen dus nooit weg. Vast in de puzzel: controle() telt ze als dichte cel.
+TRAINERS=[('exf','Wilhelmina','SCOVILLAIN 59,VILEPLUME 59',0,(0,1),(3,2),'DOWN',"Mind the peppers. The yellow ones are small, so people think they are friendly.","Hm. You have a strong stomach.","My family has had this garden for four generations. Nobody has ever asked for seconds of the yellow ones.|The same light that grows the ladder grows the hedge. So think before you climb."),
+          ('par','Soeki','VICTREEBEL 59,TANGROWTH 60',1,(2,1),(0,2),'DOWN',"The parasol? I sit under a roof full of windows. One of them is always open above me.","Somebody pulled the rug. Or the rope.","My beans climb faster than my grandchildren.|A leaf that took you up will also take you down. Sometimes down is the way."),
+          ('fis','Maikel','LUDICOLO 60,ROWMATE 60',1,(0,2),(3,2),'DOWN',"I have been fishing here since this morning. Turns out it is an irrigation canal.","That is the biggest thing I caught all day. A loss.","I am not moving. If I leave now, the fish win.|The next garden has a roof on two rails. Left side and right side each keep a window open."),
+          ('gen','Radjesh','ROSERADE 60,SUNOVA 61',2,(1,1),(0,2),'DOWN',"My marigolds are at every wedding in this city. I am at most of them too.","They will hear about this at the next wedding.","The bridge at the very bottom gets its light from the far side. Its other rope is not down there, I can tell you that much."),
+          ('coo','Tjon','GUARANGLE 60,BRELOOM 60,PITAREX 61',2,(2,2),(0,2),'DOWN',"You came up twice. I counted. Everybody comes up twice.","And I only go down once.","The first time you come for the rope. The second time you come for the door.")]
+BORDEN=[(0,(1,0),(3,3),"Garden of Wilhelmina's family.|Peppers, cabbage and opinions."),(1,(2,0),(1,3),"Garden of Soeki's family.|Beans. Please do not count them."),(2,(0,0),(0,3),"Garden of Radjesh's family.|The roof has two rails, left and right. Each side always has one window open.")]
+BELLEN=[(0,(0,0),(2,3)),(0,(2,1),(3,0)),(1,(2,0),(3,3)),(1,(0,2),(0,0)),(2,(0,0),(3,3)),(2,(2,2),(3,0))]
 WORTELS=[(1,TY(0,0)+2),(14,5)]
 def cel(z,v,p): return X0(v[0])+p[0],TY(z,v[1])+p[1]
+def mensen_(): return [cel(*m[1:4]) for m in MENSEN]+[cel(*t[3:6]) for t in TRAINERS]
 def bezet_cellen():
     """mensen, borden, bellen en wortels: dichte cellen die er al vóór de versiering staan"""
-    return {cel(m[1],m[2],m[3]):'mens' for m in MENSEN}|{cel(*b[:3]):'bord' for b in BORDEN}|{cel(*b):'bel' for b in BELLEN}
+    return dict.fromkeys(mensen_(),'mens')|{cel(*b[:3]):'bord' for b in BORDEN}|{cel(*b):'bel' for b in BELLEN}
 def controle(K,D,extra=()):
     """loopt alle standen na op de echte cellen: uit elke bereikbare stand zijn het podium én de uitgang haalbaar, en je staat nooit in een dichte cel"""
-    mens={cel(m[1],m[2],m[3]) for m in MENSEN}; T=[(t['zaal'],t['luik'],tuple(t['plek']),t['kant']) for t in D['touwen']]; bel={tuple(b['plek']):b['zaal'] for b in D['bellen']}
+    mens=set(mensen_()); T=[(*t['groep'],tuple(t['plek']),t['kant']) for t in D['touwen']]; bel={tuple(b['plek']):b['zaal'] for b in D['bellen']}
     trek={}                                                       # (staanplaats) -> [(zaal,luik,hendelcel)]
     for z,p,(x,y),s in T:
         trek.setdefault((x,y+1),[]).append((z,p,(x,y)))
         if s: trek.setdefault((x-s,y),[]).append((z,p,(x,y))); trek.setdefault((x-s,y-2),[]).append((z,p,(x,y-2)))
-    lift={(l['zaal'],l['luik'],tuple(l['laag'])):tuple(l['hoog']) for l in D['liften']}
+    lift={(*l['groep'],tuple(l['laag'])):tuple(l['hoog']) for l in D['liften']}
     def dicht(x,y,w):
         z=int(K.eigenaar[y,x]); return (x,y) in mens or (x,y) in extra or K.dicht[w[z] if z>=0 else 0][y,x]
-    s0=(tuple(D['mat']),(0,0,0)); dist={s0:0}; vor={}; rug={}; Q=deque([s0]); eind=[]; hoe={}
+    s0=(tuple(D['mat']),(0,)*len(GROEPEN)); dist={s0:0}; vor={}; rug={}; Q=deque([s0]); eind=[]; hoe={}
     while Q:
         s=Q.popleft(); (x,y),w=s; N=[]
         if (x,y)==tuple(D['leader']): eind.append(s)
         for dx,dy in ((0,-1),(0,1),(1,0),(-1,0)):
             a,b=x+dx,y+dy
             if not(0<=a<K.W and 0<=b<K.H): continue
-            if (a,b) in bel: z=bel[a,b]; N.append((tuple(D['start'][z]),tuple(0 if i==z else v for i,v in enumerate(w))))
+            if (a,b) in bel: z=bel[a,b]; N.append((tuple(D['start'][z]),tuple(0 if GROEPEN[i][0]==z else v for i,v in enumerate(w))))
             if not dicht(a,b,w): N.append(((a,b),w))
         for z,p,h in trek.get((x,y),()):
             if w[z]==p: continue
@@ -398,6 +413,8 @@ def controle(K,D,extra=()):
         for t in N:
             rug.setdefault(t,[]).append(s)
             if t not in dist: dist[t]=dist[s]+1; vor[t]=s; Q.append(t)
+        t=(tuple(D['mat']),w)                                     # verloren gevecht of Fly: terug bij de mat, luiken blijven staan. Telt mee als stand, niet als uitweg
+        if t not in dist: dist[t]=dist[s]+1; vor[t]=s; Q.append(t)
     assert eind,'niet oplosbaar'
     for doel in (eind,[s for s in dist if s[0]==tuple(D['mat'])]):
         ok=set(doel); l=list(doel)
@@ -408,20 +425,22 @@ def controle(K,D,extra=()):
     e=min(eind,key=dist.get); pad=[e]
     while pad[-1] in vor: pad.append(vor[pad[-1]])
     for v,naam in [(b['plek'],'bel') for b in D['bellen']]+[(b[:2],'bord') for b in D.get('borden',())]+[(w_,'wortel') for w_ in D.get('wortels',())]: assert any((v[0]+a,v[1]+b,) in {q[0] for q in dist} for a,b in ((0,1),(1,0),(-1,0),(0,-1))),('niemand kan bij',naam,v)
-    pad=pad[::-1]; hen=[hoe.get((a,b)) if a[1]!=b[1] else None for a,b in zip(pad,pad[1:])]; print('standen',len(dist),'vast 0, stappen',dist[e],'keer trekken',[sum(1 for a,b in zip(pad,pad[1:]) if a[1][z]!=b[1][z]) for z in range(3)])
+    pad=pad[::-1]; hen=[hoe.get((a,b)) if a[1]!=b[1] else None for a,b in zip(pad,pad[1:])]; print('standen',len(dist),'vast 0, stappen',dist[e],'keer trekken',[sum(1 for a,b in zip(pad,pad[1:]) for i,(zz,_) in enumerate(GROEPEN) if zz==z and a[1][i]!=b[1][i]) for z in range(3)])
     return pad,hen,{s[0] for s in dist}
 _GW={}
 def gw(st): return _GW.setdefault(st,dd.gewas(st))
 # ---- inrichting: zaal 1 en 2 elk één werkhoek op een plek zonder puzzel, zaal 3 niets; verder leeg
-WERK=[(0,(15,59),[(lambda:dd.pottafel(PT,True),0,0,8,0,2)]),(1,(1,46),[(dd.zaadkast,0,0,8,0,2)])]
-RAMEN=[(7,),(7,),(),(3,12)]
+WERK=[(0,(1,TY(0,1)),[(lambda:dd.pottafel(PT,True),0,0,8,0,2)]),(1,(3,TY(1,2)),[(dd.zaadkast,0,0,8,0,2)])]
+RAMEN=[(7,),(13,),(),(3,12)]
 def aankleden(K,D,vast,muurdeco,TW):
     """mensen, bellen, borden, bakken en de werkhoeken; wat een doorgang kan blokkeren, wordt hier en door controle() geweigerd"""
     bz=bezet_cellen(); O=[]                                         # O: vaste voorwerpen (o,x,y,dx,dy[,altijd licht])
     BEL,BORD=dd.bel(),dd.bordje_()
     for z,v,p in BELLEN: D['bellen'].append(dict(zaal=z,plek=cel(z,v,p))); O.append(('bel',BEL,*cel(z,v,p),0,0,True))
     D['borden']=[(*cel(*b[:3]),b[3]) for b in BORDEN]; O+=[('bord',BORD,*cel(*b[:3]),0,0,True) for b in BORDEN]
-    D['mensen']=[(m[0],*cel(m[1],m[2],m[3]),m[4],m[5]) for m in MENSEN]; D['wortels']=WORTELS
+    D['mensen']=[(m[0],*cel(m[1],m[2],m[3]),m[4],m[5]) for m in MENSEN]; D['trainers']=[dict(kl=t[0],naam=t[1],team=t[2],plek=cel(*t[3:6]),kijkt=t[6],intro=t[7],verlies=t[8],na=t[9]) for t in TRAINERS]; D['wortels']=WORTELS
+    DR={'LEFT':(-1,0),'RIGHT':(1,0),'UP':(0,-1),'DOWN':(0,1)}
+    for t in D['trainers']: x,y=t['plek']; dx,dy=DR[t['kijkt']]; assert (x,y) not in {(a+i,b+j) for z,w,a,b in D['merken'] for i in (0,5) for j in (0,5)},('trainer op een teken',t['naam']); assert not K.dicht[:,y+dy,x+dx].all(),('trainer kijkt tegen iets aan',t['naam'])
     for (x,y),o in zip(WORTELS,(dd.stronk(),wortel())): O.append(('wortel',o,x,y,0 if o.w<20 else -8,0)); bz[x,y]='wortel'
     for (x,y),s in bz.items():
         if s!='mens': assert not K.dicht[:,y,x].all(),(s,x,y); K.dicht[:,y,x]=True
@@ -443,8 +462,8 @@ def aankleden(K,D,vast,muurdeco,TW):
         if z<3: O.append(('deurbalk',dd.deurbalk(),D['deuren'][z],OY[z],0,0,True))
     for naam,o,x,y,dx,dy,*a in O:                                      # a: altijd in het licht (de bel moet je ook in de schemer meteen zien)
         for k in range(STANDEN): K.zet(k,o,x,y,dx,dy,*(a or [None]),naam)
-    for m in MENSEN:                                              # de sprites van de mensen tellen mee
-        x,y=cel(m[1],m[2],m[3]); [K.meld(k,'mens',x*P+1,y*P-5,np.ones((21,14),bool)) for k in range(STANDEN)]
+    for x,y in mensen_():                                         # de sprites van de mensen tellen mee
+        [K.meld(k,'mens',x*P+1,y*P-5,np.ones((21,14),bool)) for k in range(STANDEN)]
     fout=K.overlap(); assert not fout,('voorwerpen over elkaar',list(fout))
 def afmaken(K):
     """slagschaduw rechts van alles wat staat en langs de linkerwand, daarna de schaduw van de roeden in elke lichtplek"""
@@ -456,19 +475,17 @@ def afmaken(K):
         for i in (0,1,2): a[m&(o==np.array(VL[i],np.uint8)).all(-1),:3]=VL[min(3,i+1)]
     for k in range(STANDEN):
         for z in range(3):
-            w,_=licht(z,k)
-            if w<0: continue
-            x,y=plek(z,w); X,Y=x*P,y*P; a=K.g[k].a; st=np.zeros(a.shape[:2],bool); st[Y:Y+96,X:X+96]=True; st&=(K.xx+K.yy)%32<11      # schuine stralen: één tint lichter
-            for R_ in (VL,):
-                for i in (1,2): a[st&(a[...,:3]==np.array(R_[i],np.uint8)).all(-1),:3]=R_[i-1]
-            K.g[k].shade(X,Y+46,X+95,Y+49,[VL,MUUR]); K.g[k].shade(X+46,Y,X+49,Y+95,[VL,MUUR])
+            for w in licht(z,k)[0]:
+                x,y=plek(z,w); X,Y=x*P,y*P; a=K.g[k].a; st=np.zeros(a.shape[:2],bool); st[Y:Y+96,X:X+96]=True; st&=(K.xx+K.yy)%32<11      # schuine stralen: één tint lichter
+                for i in (1,2): a[st&(a[...,:3]==np.array(VL[i],np.uint8)).all(-1),:3]=VL[i-1]
+                K.g[k].shade(X,Y+46,X+95,Y+49,[VL,MUUR]); K.g[k].shade(X+46,Y,X+49,Y+95,[VL,MUUR])
 def beeld(K,uit,k=0,s=1): Image.fromarray(K.beeld.reshape(STANDEN,H*P,W*P,3)[k]).resize((W*P*s,H*P*s),0).save(uit)
 if __name__=='__main__':
     U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D,vast,md,TW=teken(); aankleden(K,D,vast,md,TW); afmaken(K); pad,hen,ok=controle(K,D)
     if len(sys.argv)>2:                                           # snel: alleen tekenen, met schemer maar zonder omzetten naar tegels
         K.snel=True; K.bouw(U); G,B=K.getekend; v=np.where(B[...,3:]>0,B[...,:3],G[...,:3]).reshape(STANDEN,H*P,W*P,3); [Image.fromarray(v[k]).save(f'{sys.argv[1]}/snel{k}.png') for k in range(STANDEN)]; sys.exit()
     K.bouw(U)
-    K.klaar(U,**{k:v for k,v in D.items() if k!='merken'},pad=pad,hendel=hen,luiken=[[plek(z,w) for w in range(q['n'])] for z,q in enumerate(ZALEN)],zalen=[OY[z] for z in range(4)])
+    K.klaar(U,**{k:v for k,v in D.items() if k!='merken'},pad=pad,hendel=hen,luiken=[[plek(z,w) for w in range(q['n'])] for z,q in enumerate(ZALEN)],zalen=[OY[z] for z in range(4)],groepen=GROEPEN)
     beeld(K,UIT+'zaal.png',0,2)
     v=K.beeld.reshape(STANDEN,H*P,W*P,3); y0=HL*P; o=Image.new('RGB',(W*P*4+24,H*P-y0)); [o.paste(Image.fromarray(v[k,y0:]),(k*(W*P+8),0)) for k in range(4)]; o.save(UIT+'standen.png')      # per luik (zaal 1 heeft er twee, zaal 2 drie)
     if len(sys.argv)>1: [beeld(K,f'{sys.argv[1]}/stand{k}.png',k) for k in range(STANDEN)]

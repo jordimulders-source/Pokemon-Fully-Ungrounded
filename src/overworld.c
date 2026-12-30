@@ -25,6 +25,7 @@
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "follower_npc.h"
+#include "fu_arrival.h"
 #include "gpu_regs.h"
 #include "heal_location.h"
 #include "io_reg.h"
@@ -1704,6 +1705,8 @@ void CB2_WhiteOut(void)
 void CB2_LoadMap(void)
 {
     FieldClearVBlankHBlankCallbacks();
+    if (FuArrival_TryPlay()) // eerste bezoek aan een grote plek: eerst het filmpje, dat hier weer terugkomt
+        return;
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     SetMainCallback1(NULL);
@@ -1834,6 +1837,7 @@ static void VBlankCB_Field(void)
     ScanlineEffect_InitHBlankDmaTransfer();
     FieldUpdateBgTilemapScroll();
     TransferPlttBuffer();
+    FuArrival_FieldVBlank();
     TransferTilesetAnimsBuffer();
 }
 
@@ -1874,6 +1878,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     case 4:
         InitCurrentFlashLevelScanlineEffect();
         InitOverworldGraphicsRegisters();
+        FuArrival_CoverLoading();
         InitTextBoxGfxAndPrinters();
         (*state)++;
         break;

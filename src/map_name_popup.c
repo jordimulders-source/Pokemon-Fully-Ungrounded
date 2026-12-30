@@ -2,6 +2,7 @@
 #include "bg.h"
 #include "event_data.h"
 #include "fu_ui.h"
+#include "fu_arrival.h"
 #include "gpu_regs.h"
 #include "item.h"
 #include "main.h"
@@ -84,12 +85,12 @@ static void Task_MapNamePopUpWindow(u8 taskId);
 
 STATIC_ASSERT(MAPSEC_COUNT <= sizeof(((struct SaveBlock1 *)0)->fuPlacesSeen) * 8, FuPlacesSeenTooSmall);
 
-static bool32 IsPlaceSeen(u32 mapSec)
+bool32 IsPlaceSeen(u32 mapSec)
 {
     return (gSaveBlock1Ptr->fuPlacesSeen[mapSec / 8] >> (mapSec % 8)) & 1;
 }
 
-static void SetPlaceSeen(u32 mapSec)
+void SetPlaceSeen(u32 mapSec)
 {
     gSaveBlock1Ptr->fuPlacesSeen[mapSec / 8] |= 1 << (mapSec % 8);
 }
@@ -112,7 +113,7 @@ bool8 IsItemObtainedBefore(void)
 
 void ShowMapNamePopup(void)
 {
-    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) == TRUE)
+    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) == TRUE || FuArrival_IsArriving())
         return;
 
     if (!FuncIsActiveTask(Task_MapNamePopUpWindow))

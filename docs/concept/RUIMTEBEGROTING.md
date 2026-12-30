@@ -1,4 +1,8 @@
-# Ruimtebegroting (26 dec)
+# Ruimtebegroting (26 dec, bijgewerkt 30 dec)
+
+**Stand 30 dec: gebruikt 19,2 MB, vrij 12,8 MB**, na de opruiming (oude tilesets, oude Pokémon-muziek, afgevallen versies; 2,9 MB). Nog te doen volgens de schatting van 30 dec, zonder muziek: 5,2 tot 5,6 MB (kaarten 2,3; ±30 Pokémon 0,5 tot 0,9; overgangen, intro's, dialogen en trainers 1,0; gymfinales en achtergronden 0,9; altijd leeg 0,5). **Er blijft dus ±7 MB over voor muziek.** De tabel hieronder is de verdeling van 26 dec.
+
+Nog te winnen, wacht op Jordi: oude Hoenn- en Kanto-personages (trainerplaatjes, ruggen, overworlds; ±0,3 MB) en Pokémon-iconen comprimeren (±0,4 MB, kan de pc-boxen trager maken).
 
 **Jordi:** "houd er rekening mee qua budget met wat er nog ook moet komen, qua schatting, plus dat we qua muziek ook echt nog heel veel vets en origineels gaan maken"; "qua pokemon zullen er maar max 40 nog bij komen nieuwe"; "40 is geen harde grens hoor, maar dat is wat ik denk".
 
@@ -26,7 +30,3 @@ Claude zei eerder dat een kaart 5–15 KB kost. **Dat klopt niet voor deze kaart
 
 ## Waar het nu in zit
 Cries 4,6 MB · samples 2,4 · tegels van kaarten 2,0 · muzieknoten 1,4 · frontsprites 0,75 · iconen 0,73 · kaartindeling 0,59 · overworlds 0,51 · ruggen 0,43 · de rest is code, tekst, animaties en overige graphics.
-
-## Extra ruimte als het nodig is
-- Afgevallen versies van nummers die nog in de ROM staan (Realm Trio A–O, oude gang- en titelversies) en hun losse samples: alleen de zes grote Trio-samples zijn al 0,69 MB, maar **eerst nagaan welke de goedgekeurde versie P gebruikt**.
-- De grastegels van de opening: 0,4 MB, kan zuiniger.

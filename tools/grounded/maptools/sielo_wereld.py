@@ -123,7 +123,7 @@ for g in GROEPEN+GYMSETS:
     P.tofile(R+o+'palettes.bin'); m=np.fromfile(d+'metatiles.bin','<u2').reshape(-1,8); assert len(m)<=1024,(g,len(m)); n=len(m); m=np.vstack([m,np.zeros((1024-n,8),'<u2')])
     a=np.zeros(1024,'<u2'); a[:n]=np.fromfile(d+'lagen.bin','<u2')<<12|np.fromfile(d+'gedrag.bin','<u2')
     for s in (0,1):
-        t=im.crop((0,256*s,128,256*s+256)); t.save(R+o+f'tiles{s}.png',bits=4); m[512*s:512*s+512].tofile(R+o+f'metatiles{s}.bin'); a[512*s:512*s+512].tofile(R+o+f'metatile_attributes{s}.bin'); N=f'Sielo_{g}{s}'
+        t=im.crop((0,256*s,128,256*s+256)); t.save(R+o+f'tiles{s}.png',bits=4); k=max([i+1 for i in range(512) if m[512*s+i].any() or a[512*s+i]]+[1]); m[512*s:512*s+k].tofile(R+o+f'metatiles{s}.bin'); a[512*s:512*s+k].tofile(R+o+f'metatile_attributes{s}.bin'); N=f'Sielo_{g}{s}'
         C+=f'''
 static const u32 sTiles_{N}[] = INCGFX_U32("{o}tiles{s}.png", ".4bpp.fastSmol");
 static const u16 sMetatiles_{N}[] = INCBIN_U16("{o}metatiles{s}.bin");

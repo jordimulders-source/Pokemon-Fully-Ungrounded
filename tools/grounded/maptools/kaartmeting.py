@@ -17,7 +17,7 @@ def tegels(p,n=512):
 def tileset(p,s):
     m=re.match(r'gTileset_Sielo_(\w+)0$',p)
     if m:
-        d='data/tilesets/sielo/'+m[1]; q=np.fromfile(d+'/palettes.bin','<u2').reshape(16,16)[:13]; f=lambda n,z:np.concatenate([np.fromfile(f'{d}/{n}{i}.bin','<u2').reshape(-1,*z) for i in (0,1)])
+        d='data/tilesets/sielo/'+m[1]; q=np.fromfile(d+'/palettes.bin','<u2').reshape(16,16)[:13]; f=lambda n,z:np.concatenate([(lambda x:np.concatenate([x,np.zeros((512-len(x),)+x.shape[1:],x.dtype)]))(np.fromfile(f'{d}/{n}{i}.bin','<u2').reshape(-1,*z)) for i in (0,1)])
         return np.concatenate([tegels(f'{d}/tiles{i}.png') for i in (0,1)]),np.stack([(q>>v&31)<<3 for v in (0,5,10)],-1).astype(np.uint8),f('metatiles',(8,)),f('metatile_attributes',())
     a,b='data/tilesets/primary/'+snake(p),'data/tilesets/secondary/'+snake(s); P=pal(a); P[6:]=pal(b)[6:]
     vul=lambda x:np.concatenate([x,np.zeros((max(0,512-len(x)),)+x.shape[1:],x.dtype)])[:512]

@@ -10452,3 +10452,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2343] - Gymleaders: Siouxsie en Nieves
 - Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
 - Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.
+
+### [v.0.0.2344] - ROM opgeruimd: 2,9 MB erbij
+- Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
+- Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
+- Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.
+- Jukebox: alleen nog de elf eigen nummers. Optiemenu: gevechtsmuziek heeft nog twee keuzes (Standard, Keccles).
+- Wat nergens meer gebruikt wordt, valt voortaan vanzelf uit de ROM.
+- Het gras van de opening blijft zoals het was: gecomprimeerd stond de wind stil.

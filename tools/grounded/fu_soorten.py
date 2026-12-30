@@ -265,7 +265,7 @@ regio('sound/cry_tables.inc', '@ FU_SOORTEN_BEGIN', '@ FU_SOORTEN_END',
 regio('sound/cry_tables.inc', '@ FU_SOORTEN_REV_BEGIN', '@ FU_SOORTEN_REV_END',
       GUARD_S.format(''.join(f'\tcry_reverse Cry_{s["symbool"]}\n' for s in eigen_cry)))
 regio('sound/direct_sound_data.inc', '@ FU_SOORTEN_BEGIN', '@ FU_SOORTEN_END', GUARD_S.format(''.join(
-    f'\t.align 2\nCry_{s["symbool"]}::\n.if TESTING == FALSE\n\t.incbin "sound/direct_sound_samples/cries/{s["stam"]}.bin"\n.endif\n'
+    f'\tsample_sectie Cry_{s["symbool"]}\n\t.align 2\nCry_{s["symbool"]}::\n.if TESTING == FALSE\n\t.incbin "sound/direct_sound_samples/cries/{s["stam"]}.bin"\n.endif\n'
     for s in eigen_cry)))
 
 g = ''

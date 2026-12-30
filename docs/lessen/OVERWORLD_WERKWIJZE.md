@@ -56,3 +56,4 @@ Jordi: kop "verschrikkelijk", ogen "wederom gewoon niet goed", heupen te dik, st
 ## Serie consistent houden (Jordi, 30 dec, protagonisten)
 - Een serie altijd samen op één vel onder Emerald leggen en meten vóór je hem laat zien (`docs/concept/sprites/protagonist/ow/vergelijk_alle.py`): hoogte, ogen, voeten, spreiding van de helderheid (Emerald 59-90) en randhelderheid (28-71). Dat had het vlakke haar van de vlechten meteen laten zien.
 - Donker haar: minstens drie tinten (zwart, basis, glans); van achteren nooit een rechte balk als onderkant.
+- Kleren in hele vlakken: hoogstens 28% losse pixels (geen buur in dezelfde kleur) op het lijf, Emerald-mediaan 21% (`ow/meet_emerald.py`). Gemini-modellen met veel kledingdetails zitten op 30-40% en ogen op ware grootte als ruis.

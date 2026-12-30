@@ -10120,3 +10120,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2258] - Negen protagonisten consistent
 - Jordi: "pas allemaal maar aan indien nodig. Zodat ze consistent zijn". Gele muts, rugzak, blonde vrouw en baret hebben meer contrast en een donkerdere rand; vlechten is versie C geworden. De silhouetten zijn gelijk gebleven.
 - Alle negen overworlds met loopframes staan nu in `af/`; ze zitten nog niet in de ROM.
+
+### [v.0.0.2259] - Protagonisten gemeten tegen heel Emerald, proef blonde man
+- Jordi: "Eigenlijk allemaal nog niet", "Maar misschien zit ik fout". Gemeten tegen 141 mensen uit Emerald en FireRed: de hoofden kloppen, maar bij zes van de negen bestaan de kleren uit te veel losse pixels.
+- Vier versies van de blonde man; in versie D zijn de kleren hele vlakken. Wacht op Jordi, de versie in `af/` is nog de oude.

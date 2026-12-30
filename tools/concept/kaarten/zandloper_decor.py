@@ -6,13 +6,15 @@ import binnen as bn
 from binnen import V,rij,nerf,METAAL,LICHTH,DONKERH
 RAND=bn.ZWARTM[4]; DIEP=(48,40,64,255); GBUIS=hx('f8ffff','c8f0f8','90d0e8','5890b8','305070')
 ZAND_=hx('fff4c0','f8dc88','e8b860','b88048','704838')
-VORM=[(hx('ffb0a0','f05048','c03038','802038','401828'),'driehoek'),(hx('a8f8f0','38c8c0','2090a0','206078','183048'),'rond'),(hx('d8b8ff','a878e8','7850b8','503080','281848'),'blok')]
+VORM=[(hx('ffb0a0','f05048','c03038','802038','401828'),'driehoek'),(hx('a8f8f0','38c8c0','2090a0','206078','183048'),'rond'),(hx('d8b8ff','a878e8','7850b8','503080','281848'),'blok'),
+      (hx('90d850','90d850','489028','303028','302840'),'ruit'),(hx('90d0e8','5088e0','305070','305070','302840'),'kruis')]
 JUTE=hx('f8e0b0','e0c088','c0a070','886848','483038'); KOPER=hx('ffe0b0','e8a060','b86840','783c38','402030'); KRISTAL=bn.ZT
 mid=lambda t,l,n=1:np.abs(t%l-l/2)<n
 # ---------------------------------------------------------------- de puzzel
 def teken7(c,x,y,p):
     """vormteken van de stop, 7x7 met het midden op (x,y): kleur en vorm, licht linksboven en donker rechtsonder"""
-    R,v=VORM[p]; F=dict(driehoek=('...1...','...1...','..112..','..122..','.11222.','.12222.','1122222'),rond=('..111..','.10112.','1011122','1111122','1111222','.11222.','..222..'),blok=('0000001','0111112','0111112','0111112','0111112','0111112','1222222'))[v]
+    R,v=VORM[p]; F=dict(driehoek=('...1...','...1...','..112..','..122..','.11222.','.12222.','1122222'),rond=('..111..','.10112.','1011122','1111122','1111222','.11222.','..222..'),blok=('0000001','0111112','0111112','0111112','0111112','0111112','1222222'),
+      ruit=('...0...','..011..','.01112.','0111112','.11122.','..122..','...2...'),kruis=('01...01','011.011','.11112.','..111..','.11122.','011.112','12...12'))[v]
     for j,q in enumerate(F):
         for i,k in enumerate(q): k!='.' and c.p(x-3+i,y-3+j,R[int(k)])
 def plaatje(c,x,y,p):
@@ -179,7 +181,8 @@ def pomp():
     v.buis([(15,6,20),(7,8,20),(6,8,16)],1.7,B); v.buis([(17,5,31),(24,6,32),(28,7,20)],1.3,HOUT); v.bol(28,7,19,1.9,1.9,1.9,B); v.buis([(17,5,29),(17,5,32)],1.1,B)
     v.cil(6.5,8.5,5.8,4,4,11,HOUT,lambda q:np.where((q.nz<.5)&((rij(q.z)==5)|(rij(q.z)==9)),1.2,np.where(rij(q.x)%3==0,.5,0))); v.cil(6.5,8.5,4.4,2.8,11,11.5,GBUIS); return v.af(slag=10)
 def vaten():
-    a=bn.ton(); c=C(35,a.h); c.at(a,0,0); c.at(a,17,0); return c
+    """twee vaten; ze delen één randlijn, dan passen ze op 2 cellen zonder over de speler ernaast te vallen"""
+    a=bn.ton(); c=C(a.w+16,a.h); c.at(a,0,0); c.at(a,16,0); return c
 def _noem(n,f):
     def g(*a,**k): o=f(*a,**k); o.naam=n; return o
     return g

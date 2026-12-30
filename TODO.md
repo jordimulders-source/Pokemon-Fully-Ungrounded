@@ -12,12 +12,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-<<<<<<< HEAD
 | Lucht van Salterra (ronde wolken) en Helado Heights (noorderlicht): voorstel of houden | `docs/concept/gevechtsachtergronden/r4/` |
-| Eén artstijl: keuzes 1–3 uit de stijlcontrole | `docs/concept/stijlcontrole_28dec/README.md` |
-=======
-| Waterval in de jungle-gevechtsachtergrond: 27 of 28 dec | `docs/concept/gevechtsachtergronden/r3_stijl/waterval_oud_nieuw.png` |
->>>>>>> origin/main
 | Interieurs ronde 4 (sambaschool, boomhut, berghut) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

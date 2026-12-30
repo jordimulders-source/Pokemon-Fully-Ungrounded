@@ -19,7 +19,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
-| Vijf gevechtsachtergronden (Altiplano Trail, Dientes Blancos, Painted Mountains, Nevado Pass, Igapó Forest): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Drie gevechtsachtergronden (Painted Mountains, Nevado Pass, Igapó Forest): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Ice (De Ontdooiers) speelbaar; Poison: Gulpin met betere ogen (`zalen/veelvraat/`); Dragon: proefstandbeeld Dragonite, steen of verf (`zalen/standbeelden/`) | `docs/concept/GYMS.md` |
 | Gymleaders: acht fronts door Gemini halen (balie) | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

@@ -15,9 +15,9 @@
 {"id":"kloven","naam":"Cumbia Canyon","werk":"diepe rotskloof","groep":"In de game","v":["kloven","kloven_2"],"kaart":"Kloven"},
 {"id":"strandroute","naam":"Marea Coast","werk":"Strandroute","groep":"In de game","v":["strandroute","strandroute_2","strandroute_3"],"kaart":"Strandroute"},
 {"id":"waterval","naam":"Garganta Falls","werk":"Waterval","groep":"In de game","v":["waterval","waterval_2"],"kaart":"Waterval"},
+{"id":"sneeuwtoppen","naam":"Dientes Blancos","werk":"Sneeuwtoppen","groep":"In de game","v":["sneeuwtoppen","sneeuwtoppen_2","sneeuwtoppen_3","sneeuwtoppen_4","sneeuwtoppen_5"],"kaart":"Sneeuwtoppen"},
+{"id":"hoogvlakte","naam":"Altiplano Trail","werk":"Hoogvlakte","groep":"In de game","v":["hoogvlakte","hoogvlakte_2","hoogvlakte_3","hoogvlakte_4"],"kaart":"Hoogvlakte"},
 {"id":"verdronkenwoud","naam":"Igapó Forest","werk":"Verdronken woud","groep":"Bos","v":["verdronkenwoud","verdronkenwoud_2","verdronkenwoud_3"],"kaart":"Verdronkenwoud"},
-{"id":"sneeuwtoppen","naam":"Dientes Blancos","werk":"Sneeuwtoppen","groep":"Hoogte","v":["sneeuwtoppen","sneeuwtoppen_2","sneeuwtoppen_3","sneeuwtoppen_4","sneeuwtoppen_5"],"kaart":"Sneeuwtoppen"},
-{"id":"hoogvlakte","naam":"Altiplano Trail","werk":"Hoogvlakte","groep":"Hoogte","v":["hoogvlakte","hoogvlakte_2","hoogvlakte_3","hoogvlakte_4"],"kaart":"Hoogvlakte"},
 {"id":"bergroute","naam":"Nevado Pass","werk":"Bergroute","groep":"Hoogte","v":["bergroute","bergroute_2"],"kaart":"Bergroute"},
 {"id":"kleurenberg","naam":"Painted Mountains","werk":"Kleurenberg","groep":"Hoogte","v":["kleurenberg","kleurenberg_2","kleurenberg_3"],"kaart":"Kleurenberg"}
 ]

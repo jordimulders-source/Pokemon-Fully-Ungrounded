@@ -10436,3 +10436,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2339] - Levend Sielo: leegjagen eruit
 - De proef is op verzoek van Jordi teruggedraaid: verslaan en vangen hebben geen invloed meer op wat je tegenkomt. Dat zat EV-training en het zoeken naar kleuren en abilities in de weg. Ook het save-veld en de debugknoppen zijn weg.
 - Vastgelegd: sommige soorten trekken uit zichzelf rond, zoals de Gnomad-lijn, op meerdere plekken tegelijk en na het begin altijd ergens bereikbaar (Jordi). Nog niet gebouwd.
+
+### [v.0.0.2340] - Gymleaders: overworlds ronde 1
+- Alle acht modellen uit Gemini zijn pixel voor pixel overgenomen en naast Emerald-gymleaders gelegd; wachten op Jordi.

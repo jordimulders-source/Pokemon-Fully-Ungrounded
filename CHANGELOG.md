@@ -10496,3 +10496,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jukebox: alleen nog de elf eigen nummers. Optiemenu: gevechtsmuziek heeft nog twee keuzes (Standard, Keccles).
 - Wat nergens meer gebruikt wordt, valt voortaan vanzelf uit de ROM.
 - Het gras van de opening blijft zoals het was: gecomprimeerd stond de wind stil.
+
+### [v.0.0.2354] - Gymfinales van Fire, Grass en Cosmic
+- Fire: twee hangende Arcanine-koppen (van Jordi, uit Gemini) worden wakker en spuwen vlammen, met pauzes ertussen.
+- Grass: het dak breekt open, de zon komt binnen en er staat een enorme pan groentesoep te koken.
+- Cosmic: het platform wordt gelanceerd, dwars door de wolken naar de ruimte, met planeten en een zwart gat.
+- Een lange finale kan nu al beginnen vlak na de woorden van de gymleader. Eén zwarte beeldlijn bij het opengaan van een bal is opgelost, in alle gevechten met een eigen achtergrond.
+- Samen 283 KB in de ROM.

@@ -10178,3 +10178,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2273] - Gymleaders 1 tot en met 6
 - Jordi: "Salvador is geniaal" (Ground). Verder: een ijsprinses als lopend ijsje (Ice), een wilde maar berekenende gek met vurig haar (Fire), een sterke oude vrouw met drakenhamer en Inca-ridderharnas (Dragon), een goth girl (Poison) en een Afro-Braziliaanse insectenonderzoekster (Bug).
 - Vijf nieuwe prompts voor de fronts in de Gemini-balie. Alleen Cosmo heeft nog geen uiterlijk.
+
+### [v.0.0.2274] - Namen gymleaders, Ignacio en Joaninha bijgestuurd
+- Vastgelegd: Nieves (Ice), Ignacio (Fire), Amara (Dragon) en Joaninha (Bug). De goth girl heeft nog geen naam; Belladonna is afgevallen.
+- Jordi: Ignacio draagt zijn jas over de schouders, schreeuwt en staat in de houding van Infernape. Joaninha krijgt lange box braids in plaats van een afro ("iets veel lenora"). Prompts in de Gemini-balie bijgewerkt.
+- De trainer Ignacio in Dientes Blancos (Sneeuwtoppen) heet nu Evelio.

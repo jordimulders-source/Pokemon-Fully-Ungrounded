@@ -43,7 +43,7 @@
 #define TRAINER_SIELO_RENATA                       1125
 #define TRAINER_SIELO_NESTOR                       1126
 #define TRAINER_SIELO_ISIDRO                       1127
-#define TRAINER_SIELO_IGNACIO                      1128
+#define TRAINER_SIELO_EVELIO                      1128
 #define TRAINER_SIELO_LEANDRO                      1129
 #define TRAINER_SIELO_MARISOL                      1144
 #define TRAINER_SIELO_OCTAVIO                      1159

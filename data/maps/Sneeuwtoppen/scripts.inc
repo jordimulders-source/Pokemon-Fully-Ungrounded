@@ -10,9 +10,9 @@ Sneeuwtoppen_EventScript_Npc2::
 	msgbox Sneeuwtoppen_Text_Npc2, MSGBOX_NPC
 	end
 
-Sneeuwtoppen_EventScript_Ignacio::
-	trainerbattle_single TRAINER_SIELO_IGNACIO, Sneeuwtoppen_Text_IgnacioIntro, Sneeuwtoppen_Text_IgnacioDefeat
-	msgbox Sneeuwtoppen_Text_IgnacioPost, MSGBOX_AUTOCLOSE
+Sneeuwtoppen_EventScript_Evelio::
+	trainerbattle_single TRAINER_SIELO_EVELIO, Sneeuwtoppen_Text_EvelioIntro, Sneeuwtoppen_Text_EvelioDefeat
+	msgbox Sneeuwtoppen_Text_EvelioPost, MSGBOX_AUTOCLOSE
 	end
 
 Sneeuwtoppen_EventScript_Sign1::
@@ -31,14 +31,14 @@ Sneeuwtoppen_Text_Npc1:
 Sneeuwtoppen_Text_Npc2:
 	.string "Glaceon: Glaa...$"
 
-Sneeuwtoppen_Text_IgnacioIntro:
+Sneeuwtoppen_Text_EvelioIntro:
 	.string "I punched a snowman this morning!\n"
 	.string "It deserved better, and so do you!$"
 
-Sneeuwtoppen_Text_IgnacioDefeat:
+Sneeuwtoppen_Text_EvelioDefeat:
 	.string "Now I know how it felt.$"
 
-Sneeuwtoppen_Text_IgnacioPost:
+Sneeuwtoppen_Text_EvelioPost:
 	.string "I rebuilt him. We are fine now.$"
 
 Sneeuwtoppen_Text_Sign1:

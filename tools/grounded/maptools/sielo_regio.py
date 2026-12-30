@@ -41,7 +41,7 @@ r('cactuswoestijn','CACTUSWOESTIJN','MUS_DESERT','ROUTE',v=dict(noord='woestijnd
  n=[('picnicker',"West of here it gets cold in about ten minutes. I am wearing shorts under my coat, and a coat over my shorts."),('poke:MARACTUS',"MARACTUS: Mara! Tus!")])
 r('sneeuwtoppen','SNEEUWTOPPEN','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(oost='cactuswoestijn.west',zuid='meren.noord'),
  i='HYPER_POTION ULTRA_BALL NEVER_MELT_ICE FULL_HEAL',
- t=[('blb','Ignacio','SNEASEL 41,MACHOKE 41',"I punched a snowman this morning! It deserved better, and so do you!","Now I know how it felt.","I rebuilt him. We are fine now.")],
+ t=[('blb','Evelio','SNEASEL 41,MACHOKE 41',"I punched a snowman this morning! It deserved better, and so do you!","Now I know how it felt.","I rebuilt him. We are fine now.")],
  n=[('hiker',"On a clear day you can see the lakes to the south. I have been here for nine days."),('poke:GLACEON',"GLACEON: Glaa...")])
 r('kloven','KLOVEN','MUS_ROUTE113','ROUTE',v=dict(noord='cactuswoestijn.zuid',west='kloofdorp.oost',oost='schroothoop.west'),
  i='RAZOR_FANG REVIVE HARD_STONE FIRE_STONE',

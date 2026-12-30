@@ -10080,3 +10080,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - De kar op het spoor en de kar waarin je rijdt zijn nu dezelfde tekening. Je zit er echt in (achterkant achter je, voorkant voor je) en in bochten draait hij mee.
 - Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
 - Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.
+
+### [v.0.0.2251] - Zes nieuwe gevechtsachtergronden in de game
+- Goedgekeurd door Jordi en nu in de game: Canopia, Astrazonas, Shady Woods, Locro Lagoon, Orilla Walk en Azul Strait (ook bij surfen). Bekeken in de emulator.
+- Jordi: "verandert alles te furieus en te snel van kleur". Kleuren vloeien nu rustig over, en er vliegt alleen nog iets door de lucht waar dat past.
+- De avondzon staat laag en op een andere plek dan overdag; 's nachts staat er een maan (Shady Woods).
+- Tien andere plekken kregen een detailronde en wachten in de galerij op zijn oordeel.

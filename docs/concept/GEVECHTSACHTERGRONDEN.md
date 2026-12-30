@@ -2,6 +2,13 @@
 
 **Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
 
+## Ronde 5 (30 dec): Salterra als echte zoutvlakte, wacht op Jordi
+**Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed".
+- **Noorderlicht Helado Heights:** blijft zoals het in de ROM zit (het beweegt).
+- **Salterra, twee versies** (`r5/vel_salterra.png`, `r5/zoutproef.py`, niet in de ROM): **A** droge zoutkorst met ribbels tot aan de horizon; **B** dezelfde korst met een laagje water waarin de bergen spiegelen. Geen losse schotsen meer; zout warm wit in plaats van ijsblauw, ook 's nachts; ronde wolken uit ronde 4.
+- **Idee van Claude (niet besloten):** A normaal, B als het regent; zo werkt een echte zoutvlakte ook.
+- **Andere plekken:** nog geen schetsen. Alleen Zoutvlakte, Jungleafdaling, Astrazonas, Kruinwoud, Sneeuwbergen, Sneeuwtoppen en de Cosmic-gym hebben een eigen achtergrond; de rest is nog Emerald.
+
 ## Ronde 4 (30 dec): waterval in de ROM, lucht wacht op Jordi
 - **Waterval:** Jordi koos "Breed water, nieuwe poel": het brede gordijn van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt nu door tot in het water en de poel staat los van de cirkel. In de ROM, gevecht en evolutie. Beeld en film: `gevechtsachtergronden/r4/`.
 - **Voorstel lucht (niet in de ROM):** `r4/vel_salterra.png` (ronde wolken in plaats van platte strepen; advies: doen) en `r4/vel_helado.png` (gebogen noorderlicht; de keurder en Claude vinden de huidige versie beter; advies: niet doen). Maken: `r4/luchtproef.py`.

@@ -114,7 +114,7 @@ def achtergrond(k,soort,seed=3):
     else: k.nat|=v; k.water(v,R,False)
 def paar(b): B=BIO[b]; return B['G'],B['PP']
 def gebied(S,naam):
-    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L; k.zuinig=True; k.kleingolf=k.grasvlak=S.get('kleingolf',False); k.padramp=[BIO[b]['PP'] for b in bio]
+    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L; k.zuinig=True; k.kleingolf=S.get('kleingolf',False); k.grasvlak=S.get('grasvlak',k.kleingolf); k.vastrots=S.get('vastrots',False); k.padramp=[BIO[b]['PP'] for b in bio]
     leegm=np.zeros((H,W),bool); land=(L>=0)&~wand if not zweef else (L>=0)&~(neer(np.zeros_like(wand),0)|np.any([neer(T[n],WH[n])&~T[n]&(L<n) for n in range(1,N)]+[leegm],0))
     if bt=='rots':
         rots=L<0; 
@@ -163,7 +163,7 @@ def gebied(S,naam):
     if zweef: achtergrond(k,bt)
     k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
     for b in set(bio): k.ramps+=[*paar(b),BIO[b]['W']]
-    wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug,nat=jungle.bruggen(p,nat) if S.get('brug') else (p&nat,nat); k._vrij=pm|(rond(nat) if nat.any() else False)
+    wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug,nat=jungle.bruggen(p,nat,S.get('klein',6)) if S.get('brug') else (p&nat,nat); k._vrij=pm|(rond(nat) if nat.any() else False)
     for n in range(N):
         B=BIO[bio[n]]; G,PP=B['G'],B['PP']; tm=T[n] if n or zweef or bt=='rots' else np.ones((H,W),bool)
         if bt=='rots' and n==0: tm=np.ones((H,W),bool)
@@ -221,7 +221,7 @@ def gebied(S,naam):
     for n in range(N):
         B=BIO[bio[n]]; hier=(L==n); anders=verb|~hier; BM=B['bm'](); area=hier.sum(); f=S.get('dicht',1)*B['dicht']
         for cx,cy,a,b in S.get('bos',()): m=vlek(W,H,cx,cy,a,b,int(cx),.3)&leeg(k,anders); m.any() and bosrand(k,m,BM[:1])
-        pts=[(int(x),int(y)) for y,x in zip(*np.nonzero(hier))]; r.shuffle(pts); bomen_(k,anders,pts[:int(area*.08*f)],BM); bio[n] not in('stad','baai') and bomen_(k,anders,pts[-int(area/100)-1:],steen_(bio[n]))
+        pts=[(int(x),int(y)) for y,x in zip(*np.nonzero(hier))]; r.shuffle(pts); bomen_(k,anders,pts[:int(area*.08*f)],BM); bio[n] not in('stad','baai') and S.get('stenen',True) and bomen_(k,anders,pts[-int(area/100)-1:],steen_(bio[n]))
         rm=pts[:]; r.shuffle(rm); gm=leegm.copy(); gp=[]
         for x,y in rm[:400]:
             if len(gp)>=area/S.get('gras',150): break
@@ -248,4 +248,24 @@ def sprongrand(k,x0,x1,y,B):
     R=B['K']; X0,X1,Y=x0*P,(x1+1)*P,y*P; k.g.r(X0,Y+4,X1-1,Y+13,R[4]); k.g.r(X0+1,Y+5,X1-2,Y+12,R[2]); k.g.r(X0+1,Y+5,X1-2,Y+6,B['G'][0])
     for x in range(X0+4,X1-2,8): k.g.r(x,Y+8,x,Y+11,R[3]); k.g.r(x+2,Y+8,x+4,Y+9,R[1])
     k.g.r(X0,Y+14,X1-1,Y+14,B['G'][2]); k.dicht[y,x0:x1+1]=True; k.bezet[y,x0:x1+1]=True; k.sprong=getattr(k,'sprong',[])+[(x,y) for x in range(x0,x1+1)]
+def glijbaan(k,x0,x1,y,h,B,O,laag=2):
+    """aardverschuiving in een wand van h rijen (oneven): een baan losse aarde met lage randen waar je alleen omlaag overheen springt.
+    y = eerste rij van de wand; B = bioom boven, O = bioom eronder"""
+    G,R,A=B['G'],B['K'],O['PP']; X0,X1=x0*P,(x1+1)*P-1; Y0=y*P; HH=h*P; zij=(1,1,2,3,3,2,2,3,4,4,3,2,1,1,2,2)
+    if B['G'] is BIO['sneeuw']['G']: A=B['PP']                        # vanaf de sneeuw komt er sneeuw mee
+    for j in range(HH):
+        l,r=X0+zij[j//2%16],X1-zij[(j//2+7)%16]; k.g.r(X0,Y0+j,l,Y0+j,R[3]); k.g.r(r,Y0+j,X1,Y0+j,R[2]); k.g.p(l,Y0+j,R[4]); k.g.p(r,Y0+j,R[4]); k.g.r(l+1,Y0+j,r-1,Y0+j,A[1]); k.g.p(l+1,Y0+j,A[2]); k.g.p(l+2,Y0+j,A[2])
+    for i,x in ((i,X0+q) for i,q in enumerate((3,9,14,19,25,30,35,41,46)) if 6<q<X1-X0-6):                   # strepen in de richting waarin de aarde schuift
+        for j0 in range(3+i*5%9,HH-7,13): k.g.r(x,Y0+j0,x,Y0+j0+3+i%2*2,A[2]); k.g.r(x+1,Y0+j0+1,x+1,Y0+j0+3,A[0])
+    for x in range(X0,X1+1): f=(3,4,5,4,3,2,3,5,4,3,4,5,3,2,3,4)[x%16]-1; k.g.r(x,Y0,x,Y0+f,G[1 if x%2 else 2]); k.g.p(x,Y0+f+1,A[3])
+    for j in range(0,h,2):                                      # de rand zelf: licht van boven, donkere voorkant
+        for x in range(X0+4,X1-3):
+            Y=Y0+j*P+8+(0,0,1,1,1,0,0,-1)[x%16//2]; k.g.p(x,Y-1,A[0]); k.g.r(x,Y,x,Y+4,A[3]); k.g.p(x,Y+5,A[4]); (x%16//2+j)%5==0 and k.g.r(x,Y+1,x,Y+3,A[2])
+        k.dicht[y+j,x0:x1+1]=True; k.sprong=getattr(k,'sprong',[])+[(x,y+j) for x in range(x0,x1+1)]
+    for q in range(11):                                         # waaier van losse grond aan de voet
+        e=int(3-3*q/10*(1 if q<6 else 2.6)); k.g.r(X0-e+1,Y0+HH+q,X1+e-1,Y0+HH+q,A[1] if q<9 else A[2])
+    for x,q in ((X0+6,3),(X0+15,6),(X1-9,4),(X1-20,2)): k.g.r(x,Y0+HH+q,x+1,Y0+HH+q,A[2]); k.g.p(x,Y0+HH+q-1,A[0])
+    for j in range(y,y+h):
+        for x in range(x0,x1+1): k.dicht[j,x]=(j-y)%2==0; k.wand[j,x]=False; k.bezet[j,x]=True; k.niv[j,x]=laag
+    k.bezet[y+h,x0-1:x1+2]=True; k.geul=getattr(k,'geul',[])+[(x0,x1,y,h)]
 def klaar(k,uit,s=1): k.leg(); a=k.g.a.copy(); m=k.b.a[...,3]>0; a[m]=k.b.a[m]; i=Image.fromarray(a).convert('RGB'); i.save(uit); return i

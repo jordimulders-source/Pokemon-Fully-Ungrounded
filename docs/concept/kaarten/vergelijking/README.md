@@ -42,14 +42,14 @@ De oorzaak zit in de bouwer (`bouwer.py`): een klif loopt altijd over de hele br
 
 ## Volgorde
 1. **Bouwer uitbreiden:** vorm uit een massa, gras over het pad, trainers met eigen plek, kijkrichting en zicht, richels in vier richtingen, verborgen items, bessen, controle op vastzitten.
-2. **Proef: Nevado Pass** (schets) plus de **Spoortunnel** (puzzel blijft gelijk, dus je ziet zuiver wat wanden en kamers doen). Jordi loopt ze.
+2. **Proef: Nevado Pass** (schets) plus de **Spoortunnel** (puzzel blijft gelijk, dus je ziet zuiver wat wanden en kamers doen). Jordi loopt ze. **Gebouwd op 30 dec** (Jordi: "ja bouw Nevado Pass en de Spoortunnel maar als proef"); eis van Jordi vooraf: het moet als één geheel aanvoelen, niet als tunnels. Beeld: `nevado_ingame.png` en `../dungeons/spoortunnel.png`.
 3. Hoge pas en Woestijnroute: drie totaal andere vormen vlak na elkaar.
 4. Alle korte routes in één keer, daarna Spooktunnel en Zwammenrijk, dan de rest.
 5. Vondsten per gebied meteen meenemen bij de herbouw. **Good Rod en Super Rod liggen nu nergens**, terwijl `VINDPLAATSEN.md` erop rekent.
 6. Na elke ronde `levelcurve.py`: het voorstel telt bijna 150 trainers op routes tegen 61 nu.
 
 ## Vragen voor Jordi
-1. Goed om met Nevado Pass en de Spoortunnel als proef te beginnen?
+1. ~~Goed om met Nevado Pass en de Spoortunnel als proef te beginnen?~~ Ja, gebouwd (30 dec).
 2. Wanneer gaat de klim vanuit de jungle naar La Caltura open? Advies: na gym 6.
 3. Blijft de Cactuswoestijn, klein en met cactussen als muren?
 4. Mogen de "vier afspraken" weg?

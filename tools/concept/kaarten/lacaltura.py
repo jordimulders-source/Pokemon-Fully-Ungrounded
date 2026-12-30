@@ -664,7 +664,7 @@ def poppen(im,y0,wie,x0=0,boven=None):
 if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); L,h=plan(); _i=veld.Kaart.__init__
     def init(s,*a,**k): _i(s,*a,**k); s.zijwand=s.vastrots=True; s.voet=8; s.kab=C(s.pw,s.ph); s.kabien=[]; s.rots=np.zeros((s.ph,s.pw),bool)
-    veld.Kaart.__init__=init; k=gebied(S,'lacaltura'); S['k']=k; k.leg(); MENS=bevolking()+[('ball_poke',x,y,0) for x,y in k.items]; print('  items',k.items)
+    veld.Kaart.__init__=init; S['vastrots']=True; k=gebied(S,'lacaltura'); S['k']=k; k.leg(); MENS=bevolking()+[('ball_poke',x,y,0) for x,y in k.items]; print('  items',k.items)
     if 'alles' in sys.argv:                                     # één keer tekenen, dan alle kaarten tegelijk omzetten
         kind=[]; sys.argv=[sys.argv[0],U]
         for nm in ('geheel','rand','midden','bodem'):

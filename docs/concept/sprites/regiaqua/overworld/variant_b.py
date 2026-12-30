@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Variant B: Regiaqua overworld op de maat van de Regi's (31x24 in een vak van 32), naar gemini_r2.png. Zeven stippen zoals de front: 1 - 4 - 2.
-Schrijft r2/overworld.png (192x32: voor, voor2, achter, achter2, opzij, opzij2) en r2/overworld_normal.pal."""
+Schrijft r2/overworld.png (96x32: voor, achter, opzij; geen loopframes, hij loopt niet rond) en r2/overworld_normal.pal."""
 import os
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-K='.#dmlwo'; PAL=[(152,208,160),(16,16,24),(16,64,100),(22,98,128),(60,156,174),(150,214,220),(24,236,210)]   # kleuren van af/regiaqua.png
+K='.#dmlwoO'; PAL=[(152,208,160),(16,16,24),(16,64,100),(22,98,128),(60,156,174),(150,214,220),(24,236,210),(18,172,162)]   # O = stip in de schaduw, zoals bij Regirock, Regice en Registeel (Jordi, 31 dec); kleuren van af/regiaqua.png
 VOOR='''#############
 ##llmmmmmmmllll##
 #lwmdddddddddddmll#
@@ -14,9 +14,9 @@ VOOR='''#############
 #dmmmmmmmmmmmmmmmmdd#
 #mllmmmmmmommmmmmddm#
 #mllmmmmmmmmmmdddm#
-#mmmmomomomommdd#
+#mmmmOmomomOmmdd#
 #dmmmmmmmmmmdd#
-#ddmmommmommmd#
+#ddmmOmmmOmmmd#
 #lldddddddmm#
 #mlllmmmmddd#
 #dmmmmmmmmmd#
@@ -29,7 +29,7 @@ VOOR='''#############
 #mmd#
 #dmd#
 ###'''.split()
-ACHTER=[r.replace('o','m') for r in VOOR]; ACHTER[9]='#dddddmmmmmmmmdd#'; ACHTER[11]='#mmmmmmmdddmmd#'
+ACHTER=[r.replace('o','m').replace('O','m') for r in VOOR]; ACHTER[9]='#dddddmmmmmmmmdd#'; ACHTER[11]='#mmmmmmmdddmmd#'
 HAND='''....#...
 ...#l#..
 ..#lm#..
@@ -52,9 +52,9 @@ OPZIJ='''........########....
 #mmmmmmmmmmmmmllddm#
 #ommmmmmmmlllldddmm#
 #mmmmmmmmmdddddmmm#.
-#omommmmmmmmmmmmdd#.
+#Omommmmmmmmmmmmdd#.
 #mmmmmmmmmmmmmdddm#.
-.#ommmmmmmmmmdddmd#.
+.#Ommmmmmmmmmdddmd#.
 .#mmmmmmmmmmmmmmd#..
 ..#mmmmmmmmmmdddd#..
 ..#llmmmmmmmdddm#...
@@ -89,7 +89,7 @@ def frame(soort,op):
     for j,r in enumerate(VOOR if soort=='voor' else ACHTER): assert len(r)%2; zet(im,[r],16-len(r)//2,Y+j)
     zet(im,HAND,1,Y+8-op); zet(im,[r[::-1].replace('w','l') for r in HAND],24,Y+8-op); return im
 if __name__=='__main__':
-    W=Image.new('P',(192,32),0); W.putpalette([v for c in PAL+[(0,0,0)]*9 for v in c]+[0]*720)
-    for k,(s,o) in enumerate((s,o) for s in('voor','achter','opzij') for o in(0,1)): W.paste(frame(s,o),(k*32,0))
+    W=Image.new('P',(96,32),0); W.putpalette([v for c in PAL+[(0,0,0)]*8 for v in c]+[0]*720)
+    for k,s in enumerate(('voor','achter','opzij')): W.paste(frame(s,0),(k*32,0))
     os.makedirs(H+'r2',exist_ok=True); W.save(H+'r2/overworld.png')
-    open(H+'r2/overworld_normal.pal','w').write('JASC-PAL\n0100\n16\n'+''.join('%d %d %d\n'%c for c in PAL+[(0,0,0)]*9))
+    open(H+'r2/overworld_normal.pal','w').write('JASC-PAL\n0100\n16\n'+''.join('%d %d %d\n'%c for c in PAL+[(0,0,0)]*8))

@@ -10478,3 +10478,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2350] - Gymfinale: de leider spreekt eerst
 - Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
 - De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.
+
+### [v.0.0.2347] - Regiaqua: overworld bijna af
+- Op de maat van Regirock, Regice en Registeel, zeven stippen met schaduw; Jordi neigt naar versie B, wacht op zijn akkoord. Nog niet in de ROM.
+- Pokémon krijgen alleen loopframes als ze echt rondlopen (Jordi: "we doen geen following pokemon").

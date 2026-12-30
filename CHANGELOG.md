@@ -10234,3 +10234,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2285] - La Caltura r10 voor nu goedgekeurd
 - Jordi: "ja voor nu is la caltura goed, ik denk dat ik er dus niet ga ontkomen om elke map individueel meermaals te itereren zo te zien", "smeltkroes heet sowieso niet meer zo, maar ik zie dat daar nog veel werk aan de winkel is".
+
+### [v.0.0.2286] - Ignacio-front af, andere gymleaders helemaal opnieuw (ronde 3)
+- Jordi over ronde 2: "je hebt teveel gestuurd op weinig veranderen en daar kan Gemini niet goed mee omgaan". Alleen Ignacio is goed ("Prima") en af.
+- Salvador, Nieves, Amara, Siouxsie, Joaninha, Ray en Cosmo krijgen een volledige nieuwe prompt zonder hun oude beeld. Bij Nieves blijft het ontwerp gelijk ("qua design idee is perfect").
+- Rays benen bleken voor 90% overgetrokken van de Pokémon Breeder.

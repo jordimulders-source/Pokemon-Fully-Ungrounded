@@ -1,0 +1,19 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the pixel size, the simple faces, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in that style: a Bug-type gym leader, a scientist who goes into the jungle herself to look for insects.
+
+SHE IS: a famous insect expert, like an adventurous TV biologist. Cheerful, bursting with energy and never afraid. A young adult Afro-Brazilian woman with dark brown skin.
+
+FIRST IMPRESSION: an energetic explorer with long, thick braids and a jacket whose tails spread like the wings of a beetle. An anime character from a Pokémon game: bold, stylized and exaggerated, with one clear design idea. If you saw only the black silhouette, you would still know who it is.
+
+DESIGN:
+1. HAIR: long, very dark brown braids tied up in a high ponytail. Drawn as only five thick ropes, each 3 pixels wide, that swing out behind her. Two of them end in a yellow band.
+2. FACE: a big, open, happy smile and two large, bright eyes, each 2 pixels wide and 3 pixels high.
+3. GOGGLES: big, round green goggles on her forehead, like the eyes of an insect.
+4. CLOTHES: jungle clothes as over-the-top fashion. A short, bright yellow explorer's jacket with rolled-up sleeves. At the back it ends in two long, rounded tails like the wing cases of a beetle, yellow outside and bright green inside. A dark green top, dark green shorts, tall brown hiking boots and yellow socks.
+
+POSE: she crouches low on one bent leg, as if she has just discovered something amazing, and points at it excitedly to the left. The other hand holds a Poké Ball up behind her. The braids and jacket tails swing through the air. A Poké Ball is a simple round ball of 7 pixels wide, red on top and white below. The head, the hair, the neck and the body belong together: they are drawn as one figure, turned in the same direction.
+
+PIXEL ART: a clean sprite on a 64×64 pixel grid, every pixel as large as in the attachment. She is 50 to 56 pixels tall in this pose. Everything fits inside the square. Confident, flowing outlines without stray pixels or jagged steps. Large, simple shapes with two or three flat shades per material, at most 15 colors in total. Every detail is at least one whole pixel, usually two; what does not fit is left out. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view facing left. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, many thin braids, an afro, a headscarf, a butterfly net, pockets, seams, laces and other tiny details, a realistic face, bulging eyes, legs like posts, a square head, chibi proportions, gradients, anti-aliasing, modern HD pixel art, any Pokémon.

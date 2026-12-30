@@ -7,4 +7,6 @@
 - **Model r1 (30 dec), Jordi:** "Is het genoeg andes? Hamer moeten we denk ik een sprite ervoor bij doen". Model en omzetting in `r1/`.
 - **Ronde 2 (invulling van Claude):** zonneschijf op de borst, getrapte schouderplaten, rechte Inca-tuniek met blokkenrand; Garchomp-sprite als tweede bijlage voor de hamer (zo lees ik zijn zin). Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-amara-r2`, bijlage: het eigen model uit r1.
 - **Hoofd (Jordi, 30 dec):** Andes-uiterlijk "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Dus geen hoofdband, zonneplaat of oorschijven; alleen haar zilveren haar met vlecht. De gouden hoofdband uit ronde 1 vervalt.
+- **Model r2 (30 dec), Jordi:** "Totaal mislukt". Model en omzetting in `r2/`.
+- **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: hamer als één stuk staal in de vorm van een Garchomp-kop, niets op haar hoofd, zonneschijf en getrapte schouderplaten. `PROMPT_FRONT_R3.txt`, balietaak `tr-amara-r3`.
 - Overworld pas als de front goed is.

@@ -7,4 +7,5 @@
 - Naam: voorstel van Claude, akkoord van Jordi (30 dec: "Verder alles goed behalve de naam Belladonna").
 - **Model r1 (30 dec), Jordi:** "Haar moet nog langer en breder. Verder wel goed". Model en omzetting in `r1/`.
 - **Ronde 2 (invulling van Claude):** alleen het haar: minstens twee keer zo lang en breed, tot over de jas. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-ignacio-r2`, bijlage: het eigen model uit r1.
-- Overworld pas als de front goed is.
+- **Front af (30 dec), Jordi over r2:** "Prima", "De aanpassingen van Fire en Ice zijn goed". Eindversie `af/ignacio.png` (15 kleuren, vorm 1:1). Niet meer wijzigen.
+- Overworld: nog maken.

@@ -4,7 +4,8 @@ import os, glob, numpy as np, omzet as z
 from PIL import Image
 G='docs/concept/sprites/gymleaders/'
 # ingesloten wit dat achtergrond is (x,y van een pixel in het gat), met de hand aangewezen
-GAT={'r1':{'nieves':[(36,30)],'ignacio':[(31,23),(21,49)],'amara':[(41,46)],'joaninha':[(37,16)],'ray':[(42,31)]}}
+GAT={'r1':{'nieves':[(36,30)],'ignacio':[(31,23),(21,49)],'amara':[(41,46)],'joaninha':[(37,16)],'ray':[(42,31)]},
+ 'r2':{'nieves':[(36,30)],'ignacio':[(49,23),(40,34),(48,34),(50,35),(21,49)],'amara':[(41,46)],'siouxsie':[(38,25)],'joaninha':[(37,16)],'ray':[(42,31)]}}
 VAST=[(255,255,255),(245,55,45),(12,12,14)]
 def vul(m,o,x,y):
     st=[(y,x)]; assert o[y,x].min()>235,(x,y,o[y,x])

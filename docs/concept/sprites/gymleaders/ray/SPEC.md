@@ -6,5 +6,7 @@
 - **Van Claude, niet van Jordi:** houding (uitgestoken arm met Poké Ball, hand in de zij), jeans als "normale kleding", een lichte kleur voor het schort, rode en gele pepers, kouseband die uit de zak hangt.
 - **Model r1 (30 dec), Jordi:** "Design prima, maar ik twijfel over consistentie sprite. Ogen bijv". Model en omzetting in `r1/`.
 - **Ronde 2 (invulling van Claude):** alleen het gezicht: twee gelijke ogen, bredere lach, haarrand onder het petje. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-ray-r2`, bijlage: het eigen model uit r1.
+- **Model r2 (30 dec), Jordi:** "Ray is denk ik wel oke? Mits die consistent is en past". Nagemeten: stijl en maat passen, maar zijn benen vallen voor 90% samen met die van de Pokémon Breeder en de houding is dezelfde. De omzetting met handgekozen kleuren staat klaar als keuze: `r2/front.png`. Model en omzetting in `r2/`.
+- **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: zelfde ontwerp met een eigen houding. `PROMPT_FRONT_R3.txt`, balietaak `tr-ray-r3`.
 - Overworld pas als de front goed is.
 - **Stijl (Jordi, 30 dec):** "Ray blijft gewoon": geen extra animestijl zoals bij de andere gymleaders.

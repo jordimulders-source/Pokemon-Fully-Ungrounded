@@ -10359,3 +10359,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2319] - Gevechtsachtergronden reeks 2: zestien plekken opnieuw getekend
 - Vier gyms, vier grotten, vier spannende plekken en vier dromerige werelden staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
 - Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.
+
+### [v.0.0.2320] - Veertien achtergronden van reeks 2 in de game
+- Jordi: "Uitstekend, dit moet de standaard worden qua kwaliteit". In de game: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse, Mirror Cave, Geyser Grotto, The Stargazer, Midnight Line, Blackout Bog, Station Unknown en de gyms van Salterra, San Picante, Rio de Saudade en Switi Moksi City. Cueva Club en Outer Sielo krijgen nog een versie 3.
+- De zaal slaat bij de laatste Pokémon alleen nog om bij een gymleider (Jordi: "Alleen bij leader lijkt em wel tof"), ook in de Cosmic-gym.
+- Opgelost: bij achtergronden met veel beweging kwamen zwarte blokken in beeld; bewegende stukjes worden nu pas geladen als ze nodig zijn.

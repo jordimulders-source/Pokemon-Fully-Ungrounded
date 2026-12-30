@@ -25,12 +25,14 @@
 - **Vierde ronde, goedgekeurd (Jordi, 30 dec: "ontzettend goed") en in de ROM:** Painted Mountains v4 (doorlopende aardlagen, geen rand, getekende vloer; Jordi over de lijn: "ik bedoelde allebei, de strepen en de rand"), Nevado Pass v3 (sneeuwtoppen met vorm) en Igapó Forest v4 (golfjes, tempo 26; brug in het hout van de platforms).
   In het gevecht bekeken: `r6/in_game_4.png`. Een gevecht begint met openklappen, niet met schuiven: een naad op x 255/0 is dan niet te zien.
 
-## Reeks 2 (30 dec): zestien nieuwe plekken, versie 2 wordt getekend
+## Reeks 2 (30 dec): veertien van de zestien in de ROM
 **Jordi:** "fantastisch, door naar de volgende batch". Keuze van Claude: dromerige werelden (Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse; `r6/droom.py`), grotten (Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer; `grot.py`), spannende plekken (Midnight Line, Blackout Bog, Outer Sielo, Station Unknown; `duister.py`) en gyms (Ground, Fire, Bug, Grass; `gym.py`).
-- **Versie 1 afgekeurd (Jordi, 30 dec):** "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig, in alle backgrounds", "dat moet gewoon goed zijn vanaf nu, dat hoef ik niet te keuren". Sindsdien geldt "De poort" in `r6/OPDRACHT.md`: Claude keurt elke scene vergroot op volume, vlekken, gelijkheid en echte beweging; wat zakt gaat terug naar de tekenaar en komt niet in de galerij. Versie 2 van alle zestien wordt getekend.
-- **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest binnen 640 tegels; in de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
+- **Versie 1 afgekeurd (Jordi, 30 dec):** "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig, in alle backgrounds", "dat moet gewoon goed zijn vanaf nu, dat hoef ik niet te keuren". Sindsdien geldt "De poort" in `r6/OPDRACHT.md`: Claude keurt elke scene vergroot op volume, vlekken, gelijkheid en echte beweging; wat zakt gaat terug naar de tekenaar en komt niet in de galerij.
+- **Oordeel Jordi op versie 2 (30 dec, galerij):** "Uitstekend, dit moet de standaard worden qua kwaliteit". Veertien goed en in de ROM. Bijna: Cueva Club ("De discobal is nog iets te veilig, lukt het om die echt disco te maken? Verder wel goed hoor, lichten mogen denk ik nog wat sneller") en Outer Sielo ("vet, uniek karakter. Mogelijk dat ik die in de toekomst nog wat bizarder wil hebben, maar tof die schaduw, ufo? Die planeet mag nog wat meer bewegen en de kristallen langzaam twinkelen, en misschien af en toe een shooting star oid"); versie 3 loopt.
+- **Laatste Pokémon alleen bij de gymleider (Jordi, 30 dec):** "Alleen bij leader lijkt em wel tof". Herkend aan trainerklasse `Leader`; de leiders zelf staan nog niet in de trainerdata, dus tot dan slaat geen enkele zaal om.
+- **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest 512 tegels tegelijk: vanaf 512 staat de tilemap van het menu (met meer kwamen er zwarte blokken in beeld). Boven de 512 laadt de game filmtegels vanzelf pas als hun beeld aan de beurt is (`stock` in `src/fu_battle_bg.c`); `inpakken` controleert de grens. In de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
 - **Vellen:** `r6/vel_droom.png`, `vel_grot.png`, `vel_duister.png`, `vel_gym.png`. Niet op onze kaart: de ronde poort in Mirror Cave en de bladplatforms in Hormiga Fields; uit andere zalen van het gymgebouw: mijnpoort (Ground), poort met trom (Bug), beek (Grass).
-- **Voor de ROM nog doen:** `ChooseScene` slaat binnen en onder de grond nu over (behalve de Cosmic-gym); gyms per kaartgebouw kiezen, want de stad buiten deelt dezelfde mapsec.
+- **Kiezen in de game:** buiten en onder de grond per mapsec (`sSceneByMapsec`, met `water` als de scene ook op het water klopt), gyms per zaal (`sSceneByGym`, alleen bij trainers).
 - **Daarna, reeks 3:** Hielo Viejo, Poncho Pass, Alto Bay, Inti Trail, Luna Seca, Tango Coast, Rocoto Road, Chocolago, Temple of Change, Corriente Walk, Riel Road, Mesa Perdida, Silent Ruins, Yerba Road, Malbeca, Placeholder Town, Meltwater Cave, Rusty Rails, Islas Curiosas, La Caltura, de dorpen, onder water en de andere gyms.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
@@ -66,19 +68,19 @@ Beelden en film: `gevechtsachtergronden/r2/` (ronde 1 ter vergelijking in `r1/`)
 | **Salterra** | Zoutvlakte, buiten | de vlakte onder een laag water: vulkanen, wolken en sterren spiegelen, de spiegel rimpelt, wolken en spiegeling drijven samen voorbij, zoutkorrels in de wind |
 | **Jungle** | Jungleafdaling, Astrazonas (buiten), Canopia | doorzichtige lichtbundels door het bladerdak, vallend water, stromende poel, vallende blaadjes, 's nachts maanlicht en vuurvliegjes |
 | **Helado Heights** | Sneeuwbergen, Dientes Blancos | golvend noorderlicht ('s nachts; overdag een wolkensluier), sneeuw, de tegenstander spiegelt in het ijs |
-| **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de trainer kleurt alles van blauw naar rood |
+| **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de gymleider kleurt alles van blauw naar rood |
 
 **Vaste regels, zodat alles bij elkaar hoort:** horizon op lijn 48; licht van linksboven; platforms met dezelfde vorm, dikte en schaduw; lucht en grond zijn een kleurverloop, geen strepen; niets staat half achter of voor een platform.
 
 Buitenscenes hebben dag, avond en nacht. Alle scenes kleuren langzaam mee met het weer. De schaduw onder zwevers krijgt de kleur van de grond.
 
-**Niet veranderd:** grotten, water, onderwater, legendaries en alle andere plekken houden de achtergrond van Emerald. Moves als Nature Power kijken nog steeds naar de ondergrond, niet naar het beeld. In de battle sim krijgt elk gevecht willekeurig een van de vier of de gewone achtergrond.
+**Niet veranderd:** grotten zonder eigen scene, water, onderwater, legendaries en alle andere plekken houden de achtergrond van Emerald. Moves als Nature Power kijken nog steeds naar de ondergrond, niet naar het beeld. In de battle sim krijgt elk gevecht willekeurig een van alle scenes of de gewone achtergrond.
 
 ## Wat de GBA kan, en wat we gebruiken
 | Mogelijkheid | Grens | Nu |
 |---|---|---|
 | Kleuren in de achtergrond | 16 paletten van 15; in een gevecht zijn 2, 3, 4 en 7 van ons, plus 15 voor de ankers | 60 vaste kleuren + 1 kleur die per beeldlijn verandert (echt verloop) |
-| Tegels | 640 van 8×8 | 310 tot 440 per scene |
+| Tegels | 512 van 8×8 tegelijk | 310 tot 508 per scene, plus filmtegels die per beeld worden geladen |
 | Iets veranderen per beeldlijn (HBlank) | ±270 klokslagen per lijn | kleur, scroll en doorzichtigheid; gemeten: altijd op tijd klaar |
 | Doorzichtigheid | één menging tegelijk, gedeeld met moves | bundels en spiegeling; wijkt vanzelf voor een move |
 | Sprites | 128, 32 KB tegels | 5 tot 14 extra, 64 bytes tot 2 KB |

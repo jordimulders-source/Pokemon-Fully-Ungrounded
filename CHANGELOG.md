@@ -10439,3 +10439,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2340] - Gymleaders: overworlds ronde 1
 - Alle acht modellen uit Gemini zijn pixel voor pixel overgenomen en naast Emerald-gymleaders gelegd; wachten op Jordi.
+
+### [v.0.0.2341] - Gymleaders: overworlds ronde 2
+- Ontwerp van alle acht goedgekeurd. Niemand is nog langer dan 21 pixels, net als in Emerald.
+- Tinten en randen van zeven van de acht dichter bij Emerald; wacht op Jordi.

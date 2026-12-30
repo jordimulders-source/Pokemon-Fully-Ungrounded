@@ -9922,3 +9922,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **`IDEEEN_OPEN.md`:** welke ideeën van Jordi nog liggen, los van onbeantwoorde voorstellen van Claude, plus wat klaar of geschrapt is. In `TODO.md` capibara weggehaald (af) en yareta en Copiapoa volgens het besluit van 23 nov.
 - **Sprite- en muziekregels ingekort** (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdregels die het belangrijkst zijn, verder wordt het toch itereren en voor muziek telkens individueel een heel plan opstellen"): `SPRITE_KERN.md` heeft tien hoofdregels, `MUZIEK_KERN.md` acht plus een plan per nummer. `GEMINI.md` en `SPRITE_WERKWIJZE.md` houden alleen de werkwijze. De volledige versies staan in `docs/lessen/naslag/`.
 - **Keurslot:** de verwijzingen naar de controle die Jordi op 6 nov liet verwijderen zijn uit de werkwijze.
+
+### [v.0.0.2218] - Regiokaart: routes weer fel
+- Jordi over de donkere kaart: "Het ziet er nu bijna poep achtig uit". De routes zijn nu fel oranjegeel in plaats van bruin; zee, groen, zand en sneeuw liggen qua helderheid tussen v5 en de donkere versie in. Vergelijking: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+- Fly-scherm: Meren krijgt weer een dorpsstip in plaats van een breed stadsicoon.

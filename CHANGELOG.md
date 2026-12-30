@@ -10209,5 +10209,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Ruimte gemeten: ±89 KB per filmpje, dus ±1,9 MB voor alle 22.
 - Proef Salterra: over de oude rails de zoutvlakte op, langs de roestige locomotief, naar het dorp. Nog niet in de ROM.
 
-### [v.0.0.2280] - Sfeerfilmpjes gepauzeerd
+### [v.0.0.2280] - Altiplano Trail en Dientes Blancos als gevechtsachtergrond
+- Goedgekeurd door Jordi en in de game: Altiplano Trail (de poel golft rustig op en neer) en Dientes Blancos (bergketen boven een drijvende wolkenzee). In de emulator bekeken, dag, avond en nacht.
+- Painted Mountains, Nevado Pass en Igapó Forest krijgen een vierde ronde op zijn feedback.
+
+### [v.0.0.2281] - Sfeerfilmpjes gepauzeerd
 - Jordi over Salterra: "salterra prima, maar houd rekening met het perspectief, dat moet dus van iets hoger zijn". Drie hogere camerastanden gemaakt (`docs/concept/interface/sfeerbeeld/salterra_hoogtes.png`); daarna op zijn verzoek gepauzeerd.
+- Jordi: "eerst wachten tot de mappen compleet en gekeurd zijn", "anders moeten we telkens aanpassen", "heb gezien dat dit leuk is en gaat werken".

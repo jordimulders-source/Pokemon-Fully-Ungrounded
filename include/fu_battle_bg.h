@@ -21,6 +21,8 @@ enum FuBattleBg
     FU_BG_WOESTIJNROUTE, // Dulce Dunes
     FU_BG_STRANDROUTE,  // Marea Coast
     FU_BG_WATERVAL,     // Garganta Falls
+    FU_BG_HOOGVLAKTE,   // Altiplano Trail
+    FU_BG_SNEEUWTOPPEN, // Dientes Blancos
     FU_BG_COUNT,
 };
 

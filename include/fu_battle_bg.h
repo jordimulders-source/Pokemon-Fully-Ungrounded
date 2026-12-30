@@ -9,6 +9,7 @@ enum FuBattleBg
     FU_BG_JUNGLE,
     FU_BG_HELADO,
     FU_BG_KOSMOS,
+    FU_BG_SALTERRA_NAT, // Salterra in de regentijd
     FU_BG_COUNT,
 };
 

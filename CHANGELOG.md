@@ -9990,3 +9990,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Dialoogvak A:** donkere strook over de volle breedte met een rode lijn, wit pijltje en bij trainers hun naam op een rood vlak. Borden hebben een lijn in houtkleur. Ja/nee, keuzelijsten, geldvak, spelers-pc en de andere schermen die hetzelfde kader delen gaan mee; de twintig Emerald-kaders zijn weg, de optie Frame kiest nu de lijnkleur van de kleine vakjes.
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
+
+### [v.0.0.2233] - Salterra als echte zoutvlakte in de gevechten, met seizoenen
+- Jordi: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "de seizoenen mogen in game sneller lopen dan irl". De droge zoutkorst en dezelfde korst met een laagje water staan in de ROM en de battle sim.
+- Elke dag op de klok is een maand: december tot en met april staat er water (5 dagen), de rest van het jaar is het droog (7 dagen).
+- Jordi: "Het is vet om de achtergronden zoveel mogelijk uniek te maken". Eén achtergrond kost 4 tot 7 KB, dus daar is ruimte voor. Volgende stap: schetsen voor de andere plekken.

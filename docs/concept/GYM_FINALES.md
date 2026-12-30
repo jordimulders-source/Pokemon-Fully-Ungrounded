@@ -21,3 +21,4 @@ Gewone trainers in een gym houden de rustige zaal. Bij de leader slaat de zaal o
 - Een finale is een eigen scène (eigen tegels en paletten), geladen achter een korte flits. Het schudden en de flits raken alleen het landschap; Pokémon en balken hebben eigen kleuren.
 - Zichtbare ruimte is de echte grens: tekstvakken en Pokémon dekken een groot deel af. Het belangrijkste hoort in het midden (x 96-144), boven langs de rand en rechts naast de tegenstander.
 - Geen stroboscoop: nooit het hele beeld herhaald laten flitsen.
+- **Extra tekenwerk:** eerst zelf tekenen, met de bestaande sprites van Arcanine en Hydreigon als voorbeeld voor de beelden, en de overworld-sprites voor de Bug-stoet. Lukt een beeld niet, dan overleggen met de chat "Pokémon sprite inventaris" (branch `claude/peaceful-euler-d27fkb`; Jordi, 30 dec: "desnoods ff met peaceful euler bespreken als je nog extra graphics nodig hebt").

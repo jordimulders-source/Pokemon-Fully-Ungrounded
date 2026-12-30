@@ -132,6 +132,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `songtable_check.py` | (geen omschrijving) |
 | `stemmeting.py` | stemmeting.py <midi> <maat_van-maat_tot,...> <melodiesporen> <uit.mid>: knipt maten uit een midi en zet ze twee keer achter elkaar: eerst alleen de … |
 | `steun_studie.py` | Gebruik: python3.11 tools/grounded/steun_studie.py <song> ... (vanuit de repo-map). Wat doen de anderen terwijl er een op de voorgrond staat? Per 2 … |
+| `thema_studie.py` | hoe zijn de route-, stads- en gevechtsnummers van Emerald en FR/LG gebouwd? Meet per groep in de MIDI's van de repo (30 dec): tempo, luslengte, … |
 | `transcript_check.py` | een MIDI-transcriptie controleren tegen een opname van het origineel (gemaakt voor Neo Plasma v5). |
 | `vorm_studie.py` | Vorm van een nummer: hoe vaak komt een melodie terug, en speelt dan een ander instrument hem? Gebruik: python3.11 tools/grounded/vorm_studie.py … |
 | `zin_check.py` | Zit "het zinnetje van Claude" in een nummer? (docs/concept/muziek/MELODIE_PATROON.md, 25 dec) Per 4 maten vanaf het lusbegin: wie leidt, welk deel … |
@@ -209,6 +210,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 
 | Script | Wat |
 |---|---|
+| `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |
 | `gbagfx_render.py` | kleine hulpjes om bestaande game-graphics als RGB-beeld te tekenen (voor filmtransities): gevechtsachtergronden (tiles + tilemap + palet), Pokémon- … |
 | `item_check.py` | welke items zijn in deze rom te krijgen, en welke nuttige items nog niet? |
 | `keurvel.py` | Keurvel voor sprites (SPRITE_WERKWIJZE, Checklist): eigen werk naast de bronnen, elk op 8× en 1×, op licht en donker, plus optionele close-ups. … |
@@ -221,3 +223,4 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `snow_tileset.py` | zet de sneeuw-tileset van CinnaYva (Pokémon Essentials-formaat, 2x vergroot) om naar een GBA secondary tileset (data/tilesets/secondary/snow). |
 | `stijlmeting.py` | Meet of graphics uit één game lijken te komen: lijnkleur, lijndikte, aantal kleuren, losse pixels, pixelraster, lichtkant. Gebruik: python3 … |
 | `trainer_sprites.py` | zet aangeleverde trainer-art (graphics/grounded/trainers/) om naar GBA-formaat. - Trainerfoto's: 64x64, 15 kleuren + transparant, onder de knieen … |
+| `wrijving.py` | welke lange tonen wrijven? Zoekt per MIDI paren die minstens een kwart samen klinken op een halve toon (1, 11, 13 of 23 halve tonen), en de hoogste … |

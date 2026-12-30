@@ -9870,3 +9870,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Gesorteerd:** regiokaarten in `docs/concept/regiokaart/`, oude spritevellen in `docs/concept/sprites/overzichten/`, geneuriede opnames in `docs/concept/muziek/neurie/`. Verwijzingen zijn meegegaan.
 - **Verouderd rechtgezet:** cries stonden nog als "niet in de ROM", stats en evoluties als "nog te bespreken".
 - Nieuw: `tools/grounded/repo_check.py` controleert de grootte van deze bestanden, kapotte verwijzingen en de indexen; `--index` maakt de indexen opnieuw.
+
+### [v.0.0.2210] - Muziek: go's en no-go's, onderzoek en acht mogelijke nummers
+- Jordi: "Ga op basis van de muzieksessies goed analyseren wat gos en no gos zijn voor de soundtrack en ga alvast wat mogelijke nummers componeren".
+- **Analyse:** `docs/concept/muziek/GO_NOGO.md`, met Jordi's eigen woorden per punt en wat dan wel werkt.
+- **Onderzoek:** `docs/concept/muziek/THEMA_ONDERZOEK.md`. 45 nummers uit Emerald en FireRed/LeafGreen gemeten (route, stad, gevecht) en genres opgezocht; bronnen van internet alleen via zoekresultaten gelezen.
+- **Acht mogelijke nummers** (`docs/concept/muziek/kandidaten/`): wild gevecht (chicha), La Caltura (morenada), eerste route (taquirari), woestijn (western), jungle (kawina), gym leader (maracatu), Helado Heights (wals) en el presidente (tango nuevo). Hele lussen, elk door iets anders gedragen, geen weggevallen noten. Niet in de ROM; wachten op Jordi.
+- Nieuw gereedschap: `fu_kandidaten.py`, `thema_studie.py`, `wrijving.py`; `motief_opnemen.py` kan de kandidaten opnemen.

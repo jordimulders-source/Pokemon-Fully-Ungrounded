@@ -18,6 +18,9 @@ elif os.environ.get('MOTIEF') == 'disco':                            # Discogrot
 elif os.environ.get('MOTIEF') == 'huacasa2':
     import fu_huacasa2 as mg
     UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'kandidaten':                       # mogelijke nummers: fu_kandidaten.py -> muziek/kandidaten/
+    import fu_kandidaten as mg
+    UIT = mg.MAP
 else:
     import motief_genres as mg
     UIT = 'docs/concept/muziek/motief/'
@@ -27,9 +30,9 @@ werk = os.path.abspath(sys.argv[1]); namen = sys.argv[2:] or list(mg.CLIPS)
 os.makedirs(mg.UIT, exist_ok=True)
 for n in namen:
     mg.CLIPS[n][0]()
-if os.environ.get('MOTIEF') == 'disco':                              # draagt een partij alles, dan geen opname (Jordi, 27 dec)
+if os.environ.get('MOTIEF') in ('disco', 'kandidaten'):              # draagt een partij alles, dan geen opname (Jordi, 27 dec)
     import solist_check
-    assert solist_check.paden(112, [mg.UIT + 'mus_fu_motief_%s.mid' % n for n in namen]), 'solist_check: eerst herschrijven'
+    assert all([solist_check.paden(getattr(mg, 'BPM', {}).get(n, 112), [mg.UIT + 'mus_fu_motief_%s.mid' % n]) for n in namen]), 'solist_check: eerst herschrijven'
 B = ['include/constants/songs.h', 'sound/song_table.inc', MID + 'midi.cfg']
 oud = {f: open(f).read() for f in B}
 try:
@@ -49,7 +52,7 @@ finally:
         os.remove(f)
 for n in namen:                                                     # stilte vooraf weg, einde uitfaden, alles even hard
     w, d = os.path.join(werk, 'mus_motief_%s.wav' % n), mg.DUUR[n]
-    if os.environ.get('MOTIEF') == 'disco':                          # een vaste versterking per clip, zodat de opbouw hoorbaar blijft
+    if os.environ.get('MOTIEF') in ('disco', 'kandidaten'):          # een vaste versterking per clip, zodat de opbouw hoorbaar blijft
         t = subprocess.run(['ffmpeg', '-i', w, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
         hard = 'volume=%.1fdB,alimiter=limit=0.75:level=false' % (-16 - float(re.findall(r'I:\s+(-[\d.]+) LUFS', t)[-1]))
     else:

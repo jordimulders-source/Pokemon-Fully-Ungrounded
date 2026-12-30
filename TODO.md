@@ -23,7 +23,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Routes en dungeons een eigen vorm (proef: Nevado Pass en Spoortunnel) | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
 | Opening r6, wolkenschaduw, evolutie in het landschap | `docs/stand/PRESENTATIE.md` |
-| Muziek: Huacasa r2, discogrot r2, kaseko, rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
+| Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |

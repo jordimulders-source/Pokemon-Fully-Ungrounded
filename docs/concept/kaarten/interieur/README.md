@@ -4,7 +4,14 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 7 (30 dec, wacht op Jordi)
+## Ronde 8 (30 dec, wacht op Jordi)
+Beelden: `r8/` (`vel.png` = alles, `banken.png` = vier banken in de kamer, `voor_na.png` = Pokémon Center, boven ronde 7, onder ronde 8). Jordi over ronde 7: "de bank is nog steeds niet mooi, de rest wel nu", daarna "en kijk ook naar de andere plekken want daar is ook veel te vlekkerig nu" en "de pc en de wereldbol zijnook nog niet netjes bijv".
+- **Bank:** vier versies, Jordi kiest: A groen en recht, B als A met crèmekleurige zitting en twee sierkussens, C rood met witte armen, D groen en rond. D staat voorlopig in de kamer; de keurder zette A en B bovenaan.
+- **Opnieuw gemaakt:** pc, wereldbol, wandkaart, sokkels, poefen, zoutberg. **Rustiger:** genezingsmachine, kasten, bollen wol, manden, potten, kuipen, houtstapel, veren, bloemen, uitzichten. Uit de hangmat is het kussen weg.
+- **Tintvlekjes onder 6 pixels** gaan vanzelf op in het vlak eromheen (`tinten()` in `volume.py`); de donkere binnenlijnen blijven staan. Nieuwe eis VLEK in `assetkeur.py`.
+- **Blinde keuring:** ernstig waren de hologrammen (gelaten zoals ze zijn, Jordi: "dan wel weer tof"), hangmat en zoutberg (beide daarna gemaakt, niet opnieuw blind gekeurd). Klein en nog open: druk hart van de planten, weinig contrast in het zouthuis, platte trap en ladders.
+
+## Ronde 7 (30 dec)
 Beelden: `r7/` (`vel.png` = alles, `voor_na.png` = boven ronde 6, onder ronde 7). Jordi over ronde 6: "je hebt nu veel lijnen uitgegumd. Bijv bij de bank en de poef etc, de boom rechtsonder, dit vind ik geen mooie stijl. Te overdreven 'zacht'".
 
 - **Oorzaak:** de 3D-meubels hadden alleen een lijn om de buitenkant, en de opruimstap voor vlekjes gumde schuine lijnen uit. Bank, poef en veertien andere stukken hadden 0% donkere lijnen binnenin; bij Emerald is dat gemiddeld 15%.

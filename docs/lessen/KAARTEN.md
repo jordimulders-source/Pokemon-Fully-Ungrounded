@@ -299,3 +299,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Figuren in decor zijn altijd echte Pokémon uit onze game (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** ook op schilden en borden.
 - **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
 - **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.
+- **Vlekkerig komt vooral van te veel kleine details** (Jordi, 30 dec: "veel te vlekkerig"): minder en grotere vormen, tintvlakken van minstens 6 pixels, banden als vlak in plaats van als dunne ring. Binnenlijnen niet mee uitgummen. Een patroon (draden, nerven) pas na het opschonen tekenen.

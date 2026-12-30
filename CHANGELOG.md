@@ -10046,3 +10046,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2243] - La Caltura: onderste goederenlijn weg
 - De kabelbaan boven de rivier op de bodem was alleen decoratie en is weg (Jordi: "die onderste lijkt namelijk wat gek"). Beelden in `docs/concept/kaarten/lacaltura/r10/` vernieuwd.
+
+### [v.0.0.2244] - Interieurs ronde 8: minder vlekkerig, vier banken
+- Jordi over ronde 7: "de bank is nog steeds niet mooi, de rest wel nu", "daar is ook veel te vlekkerig nu", "de pc en de wereldbol zijnook nog niet netjes bijv".
+- Vier nieuwe banken naast elkaar in het Pokémon Center (`docs/concept/kaarten/interieur/r8/banken.png`); Jordi kiest.
+- Pc, wereldbol, wandkaart, sokkels, poefen en zoutberg opnieuw; de andere meubels in alle zes de kamers rustiger, met de donkere binnenlijnen erin.
+- Nieuwe vaste eis VLEK in de asset-controle. Nog niet in de ROM.

@@ -10320,6 +10320,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
 - Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
 
-### [v.0.0.2311] - Frame 2 opnieuw: ronde 1
+### [v.0.0.2311] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
+- Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
+- Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.
+
+### [v.0.0.2312] - Frame 2 opnieuw: ronde 1
 - Acht nieuwe frame 2's van Jordi uit de Gemini-balie omgezet: Llamauler, Cholucha, Bandolingo, Moonkey, Cuychu, Tillegs, Princadee en Sunperor. Princadee heeft het oog van frame 1 terug, dichte witte gaten zijn doorzichtig. Llamauler en Moonkey in twee versies.
 - Llamauler en Bandolingo bewogen te weinig: nieuwe taken in de balie. Nog niet in de ROM; wacht op Jordi. `docs/concept/sprites/graphics_proef/frame2/r3/`.

@@ -10467,3 +10467,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2347] - Salvador: nieuwe tinten
 - Licht en schaduw op gezicht, haar, armen en hemd van zijn overworld; de vorm is gelijk gebleven.
+
+### [v.0.0.2348] - Nieves in haar gym
+- Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
+- Salvadors nieuwe tinten zijn goedgekeurd.

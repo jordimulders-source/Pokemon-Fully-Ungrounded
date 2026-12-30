@@ -7,9 +7,8 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 ### Pokémon: nieuwe evoluties
 - **Kecleon → leguaan**, evolueert op de Galápagos; Keccles evolueert daar ook. "dan hebben we bij deze onze Kecleon evolutie" (9 nov). Welke leguaan en welk type: later. r119
 - **Flamigo-evolutie:** "weet ik bijna wel zeker". r213
-- **Ninjask, Sableye, Mawile en Manectric:** "zelfs met terugwerkende kracht in Ungrounded". Mawile en Manectric staan nu uit de dex. r210
-- **Shuckle**, moet dan ontgimmickt worden: "vraag me af of dat werkt". Staat uit de dex. r209
-- **Absol en Glalie:** misschien. De lijn van Glalie staat uit de dex. r212
+- **Ninjask, Mawile en Manectric:** "zelfs met terugwerkende kracht in Ungrounded". Mawile en Manectric staan nu uit de dex. r210
+- **Absol:** misschien. r212
 
 ### Pokémon: regional forms
 - **Tiwanaku-Golett/Golurk:** type nog niet bedacht (8 nov). r66
@@ -17,12 +16,8 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 - **Heliamphora-Bellsprout-lijn** (bekerplant): "gaan we sowieso doen" (9 nov). r117
 - **Combee als carpenter bee**, evolueert ongeacht geslacht: "zo kunnen we combee nuttig maken" (9 nov). r121
 - **Yanma/Yanmega:** "gaan we nog iets mee doen voor bug/dragon". r85, r489
-- **Copiapoa als regionale Cacnea** (Grass/Ground) → nieuwe soort (Ground/Dark) (23 nov). Laatste stap: Gemini-prompt r7, geen eindsprite; `sprites/cacnea_regional/SPEC.md`. r177
-- **Maractus** "verdient meer love" (22 okt); Jordi neigt naar een Noord-Andes-variant van Cacnea of Maractus (9 nov). r325, r600
+- **Maractus** "verdient meer love" (22 okt); Jordi neigde naar een Noord-Andes-variant van Cacnea of Maractus (9 nov); de Cacnea-vorm is geschrapt. r325, r600
 - **Spheal en Sealeo regionaal, met een nieuwe eindvorm die niet Walrein is** (neiging, 9 nov). Zeeleeuwen zijn "energiek, luid, obnoxious, maar lijken altijd vrolijk" (10 nov). r188
-- **Regionale Sableye met evolutie**, schatzoeker op de zeebodem, geen Water-type (21 nov). Door Jordi gepauzeerd; misschien wordt de gewone Sableye dan weer Ghost/Dark. r668-674
-- **Regionale Tropius**, misschien; op de lijst van 29 okt als plátano-vorm. r212, r387
-- **Nog een Mr. Mime-vorm**, misschien. r199
 - **Kingler als Japanse reuzenkrab.** r582
 - **Vogelspin**, mogelijk als regionale Spinarak (9 nov). r606
 - **Kaaiman via Krookodile** (lijst 29 okt). r358
@@ -35,7 +30,6 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 - Fregatvogel. r567
 - Niet-vliegende aalscholver, 1-op-1 voor Cramorant. r568
 - Galápagospinguïn, misschien voor Eiscue. r569
-- Galápagos-kerkuil, misschien voor de Hoothoot-lijn. r571
 - Wingull-lijn, alleen met een leuk idee. r572
 
 ### Pokémon: nieuwe soorten
@@ -48,7 +42,6 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 - **Guácharo** (oliegier): "komt er, niet als starter" (`POKEMON.md`).
 - **Electric wizard-lijn** (22 nov): "iets met een tesla coil is wel vet", daarna "laten we deze even rusten". r1007-1026
 - **Rock-Pokémon met gekleurde lagen:** "een pokemon die elke evo lagen bij krijgt met diverse kleuren, meso stijl is wel tof" (9 nov). r612
-- **BJJ-Pokémon:** "Ik maak een andere BJJ pokemon later"; pose op de rug, "get into my guard". r353, r548
 - **Haaienlijn met een hamerhaai ertussen.** r574
 - **Roodlippige vleermuisvis:** "moeten we ook wat mee". r575
 - **Schildpad die evolueert met Binacle in je party**; de Binacle-lijn staat uit de dex. r580
@@ -144,6 +137,10 @@ Soorten hieronder staan met sprite in `NAMEN.md`; `docs/stand/POKEMON.md` meldt 
 ## 5. Geschrapt
 Door Jordi, tenzij anders vermeld.
 - **30 dec, letterlijk:** "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Voetbal-Pokémon (r283) en waterbeertje (r962) dus voorlopig niet; de Nazca-astronaut (r190) is geen Pokémon meer maar de geheime alien-protagonist (`sprites/protagonist/SPEC.md`).
+- **30 dec, ronde 1 (Pokémon), letterlijk:** "sableye, glalie, shuckle mogen sowieso weg. regional forms cacnea is niet gelukt, tropius is denk ik niet onderscheidend genoeg, sableye is ook niet gelukt, mr mime hebben we al gedaan"; "kerkuil mag weg, bjj pokemon mag weg, voor de rest kan ik niks definitief schrappen voor nu".
+  - Weg: evoluties van Sableye, Glalie en Shuckle; regionale Cacnea (Copiapoa, met de Ground/Dark-evolutie), Tropius en Sableye; nog een Mr. Mime-vorm; Galápagos-kerkuil; BJJ-Pokémon.
+  - De gewone Sableye blijft Rock/Ghost: terug naar Ghost/Dark was alleen een idee voor als de regionale vorm er kwam.
+  - De rest van de Pokémon-ideeën blijft staan: niet opnieuw voorleggen zonder aanleiding.
 - **Lijnen:** wilde vicuña → guanaco en carnavalspauw (23 nov); condor-vogellijn, brandweerhond-Growlithe en opossum (20 nov; opossum zit in Abra); vleermuislijn als aparte lijn (23 nov); Raitora voorlopig niet (9 nov).
 - **Evoluties:** Lanturn, "lanturn wil ik die horror niet aan doen" (17 nov, niet opnieuw voorstellen); Pinsir, "we stoppen" (23 nov); Cryogonal (25 nov); Minior, "we skippen de evolutie" (27 nov); Dudunsparce (8 nov); Smeargle en Chatot hoeven niet per se (8 nov).
 - **Regional forms:** Torkoal-reuzenschildpad, lavacactus-Cacnea en Sharpedo-hamerhaai (9 nov); jiujitsu-Mr. Mime (22 nov); tweede Oddish-lijn op het land (25 nov); Tangela/Medusa en carambola-Staryu (27 nov); cueca- en marinera-Oricorio (9 nov); tank-Octillery (10 nov).

@@ -9953,3 +9953,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2224] - Drie ideeën afgehandeld
 - Jordi: "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Bijgewerkt in `IDEEEN_OPEN.md`, `POKEMON.md`, `TODO.md` en de SPEC van de astronaut.
+
+### [v.0.0.2225] - Ideeën opgeschoond, ronde 1: Pokémon
+- Geschrapt door Jordi: evoluties van Sableye, Glalie en Shuckle; regionale Cacnea, Tropius en Sableye; nog een Mr. Mime-vorm; Galápagos-kerkuil; BJJ-Pokémon. De rest blijft staan. Citaten in `IDEEEN_OPEN.md`.

@@ -10372,6 +10372,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Goedgekeurd door Jordi, in de game en de sim. 9 van de 89 zijn nu af.
 - Hummlet staat opnieuw in de Gemini-balie. De fout zat in onze prompt: "alles zoals in frame 1" liet Gemini de hoge vleugel weer dichtvouwen. De tekst voor alle taken met een bestaande frame 2 is aangepast.
 
-### [v.0.0.2323] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
+### [v.0.0.2323] - Protagonisten: surfen en Poké Ball ronde 4
+- Armen, handen, benen en voeten bij het surfen en de Poké Ball zijn nu Brendans eigen pixels, omgekleurd per personage.
+- Het hoofd kantelt en draait mee: hoed en haarlijn zakken bij het kijken naar de bal, bij de worp kijkt het hele hoofd opzij.
+
+### [v.0.0.2324] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
 - Krickestro: het witte vlak tussen de voelsprieten is weg, in de game en de sim. 10 van de 89 zijn nu af.
 - Blasphlamous, Mr. Prime, Harpiary, Sunova, Abra (regional), Gumfish, Blobble, Dundragoon en Scrapstack met een script gerepareerd uit frame 1; wachten op Jordi's oordeel.

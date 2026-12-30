@@ -11,4 +11,5 @@
 - **Terugval (Jordi, 30 dec):** "Nieves is zeker niet slecht, mocht er nu niet iets beters komen dan committen we deze" (= r2).
 - **Model r3 (30 dec):** in `r3/`. Mening van Claude: haar recht op het hoofd, gezicht en lijnen netter dan r2; kroontje valt bijna weg en het haar is wat puntig.
 - **Oordeel r3, Jordi (30 dec):** "Ik vond nieves ronde 2 meer karakter hebben, zet ronde 2 in de kleuren en belijning vna ronde 3, dan is ze klaar". **AF:** `af/nieves.png` (`../kleur_r4.py`).
+- **Riem (Jordi, 30 dec):** "nieves haar riem mag beter afgemaakt worden". Goud met glans, schaduw en donkere lijn (`../kleur_r5.py`); verwerkt in `af/nieves.png`.
 - Overworld pas als de front goed is.

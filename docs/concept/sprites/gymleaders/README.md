@@ -6,9 +6,9 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | ronde 4 in de Gemini-balie: `salvador/`; voorstel ace Silicobra (regional) |
 | 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; voorstel ace Saunowman |
 | 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; voorstel ace Hitmonlee (regional) |
-| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | drie versies in `amara/r4/`, wacht op Jordi; voorstel ace Dundragoon |
+| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; voorstel ace Dundragoon |
 | 5 Poison, Malos Aires | **Siouxsie**, goth girl | ronde 4 in de Gemini-balie: `siouxsie/`; voorstel ace Hoatoxin |
-| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | drie versies in `joaninha/r4/`, wacht op Jordi; voorstel ace Krickestro |
+| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | A1, A2, A3 in `joaninha/r5/`, wacht op Jordi; voorstel ace Krickestro |
 | 7 Grass, Switi Moksi City | **Ray**, de kok | ronde 4 in de Gemini-balie: `ray/` |
 | 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; voorstel ace Singulord |
 
@@ -19,3 +19,4 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 - **Ronde 2 (30 dec):** `vel_r2.png`. Jordi: "je hebt teveel gestuurd op weinig veranderen en daar kan Gemini niet goed mee omgaan". Alleen Ignacio lukte. Ronde 3 = volledige nieuwe prompts zonder eigen beeld.
 - **Ronde 3 (30 dec):** alle rondes naast elkaar in `vel_r3.png` (`vel_rondes.py`); de kleuren zijn voorlopig.
 - **Ronde 4 (30 dec):** `vel_r4.png` (`kleur_r4.py`, `vel_r4.py`). Les: is alleen het gezicht of een detail van een model te fijn (halve pixels), dan geen nieuwe Gemini-ronde: neem per cel de kleur die het meeste voorkomt (niet de mediaan, die geeft modder) en zet ogen, mond en lijnen met de hand in de vorm van een Emerald-gezicht.
+- **Ronde 5 (30 dec):** `vel_r5.png` (`kleur_r5.py`, `vel_r5.py`). Les: Hiker, Kabouter, Gaucho en Fisherman zijn eigen Sielo-ontwerpen; nooit als "echte Emerald-sprite" bijvoegen of ernaast zetten.

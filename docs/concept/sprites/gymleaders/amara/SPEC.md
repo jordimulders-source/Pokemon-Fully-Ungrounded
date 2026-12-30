@@ -11,4 +11,5 @@
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: hamer als één stuk staal in de vorm van een Garchomp-kop, niets op haar hoofd, zonneschijf en getrapte schouderplaten. `PROMPT_FRONT_R3.txt`, balietaak `tr-amara-r3`.
 - **Model r3 (30 dec):** in `r3/`. Mening van Claude: hamer hoort nu bij haar, niets op het hoofd; 272 van de 1541 pixels (18%) te fijn, vooral het gezicht; hamer leest niet duidelijk als Garchomp.
 - **Oordeel r3, Jordi (30 dec):** "Amara vertaalt idd niet naar een sprite. Ik vind de hamer dan wel weer sterk persoonlijk"; daarna "als joaninha lukt dan moet amara ook lukken, is echt alleen detail werk nog", "lijnen, gezicht, schaduw". Met de hand gedaan in `r4/`: A = zonder detailwerk, B = gezicht, zonneschijf en vlecht, C = B met zwarte schaduwlijn langs haar en vlecht. Advies van Claude: C; wacht op Jordi.
+- **AF (Jordi, 30 dec):** "Amara C af zou ik zeggen": `af/amara.png`.
 - Overworld pas als de front goed is.

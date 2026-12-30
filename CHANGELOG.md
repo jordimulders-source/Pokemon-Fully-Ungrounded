@@ -9926,3 +9926,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2218] - Regiokaart: routes weer fel
 - Jordi over de donkere kaart: "Het ziet er nu bijna poep achtig uit". De routes zijn nu fel oranjegeel in plaats van bruin; zee, groen, zand en sneeuw liggen qua helderheid tussen v5 en de donkere versie in. Vergelijking: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
 - Fly-scherm: Meren krijgt weer een dorpsstip in plaats van een breed stadsicoon.
+
+### [v.0.0.2219] - Hiker met meer contrast
+- De front van de Hiker heeft sterkere kleuren: bijna zwarte rand en haar, fellere poncho, lichtere hoed en broek; zijn getinte huid is gelijk gebleven (Jordi: "C, met getinte huid"). Geen pixel verplaatst. Ook in de battle sim; getest in een gevecht.

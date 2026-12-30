@@ -10383,3 +10383,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2325] - Ideeën: Hard mode en levend Sielo
 - Hard mode vastgelegd in `SPELMODI.md`: een kampioen die jouw speelstijl kent, en mogelijk een zelflerende AI; aan of uit vóór je een spel begint.
 - Levend Sielo (soorten die wegtrekken en terugkomen) staat bij de open ideeën, muziek in lagen ook, zonder besluit. Alleen documenten.
+
+### [v.0.0.2326] - Levend Sielo: wat mag verdwijnen
+- Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.

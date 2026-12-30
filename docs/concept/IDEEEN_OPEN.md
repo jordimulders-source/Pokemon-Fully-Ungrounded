@@ -86,7 +86,9 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 - **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650 Jordi (30 dec): "voorlopig goed, maar blijven monitoren".
 
 - **Levend Sielo** (voorstel van Claude; Jordi, 30 dec: "2, 3 en mogelijk 1 zie ik wel zitten", dit is 3): soorten jagen, trekken weg en breiden uit, ook waar je niet bent; een leeggevangen of gekapte plek verandert de vindplaatsen, een herstelde plek krijgt zijn soorten terug.
-  - Voorstel Claude (open): een soort wordt zeldzaam maar verdwijnt nooit helemaal, zodat je niets misloopt. Basis zijn de tabellen van `VINDPLAATSEN.md`. Kappen en herstellen wacht op Jordi's verhaal.
+  - **Besloten (Jordi, 30 dec), over of een soort helemaal mag verdwijnen:** "op een route wel maar nooit helemaal in de game".
+  - Gevolg (telling 30 dec, `src/data/wild_encounters.json`): 198 van de 477 wilde soorten en vormen staan op maar één plek en kunnen daar dus alleen zeldzaam worden, tenzij ze ergens anders heen trekken.
+  - Voorstel Claude (open): eerst een proef op een paar routes. Basis zijn de tabellen van `VINDPLAATSEN.md`. Kappen en herstellen wacht op Jordi's verhaal.
 - **Hard mode:** kampioen die jou kent, en mogelijk een zelflerende AI: `SPELMODI.md`.
 
 ### Muziek en presentatie

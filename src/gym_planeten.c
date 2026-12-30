@@ -58,7 +58,8 @@ struct PlGezicht
 struct PlPlaneet
 {
     u8 baan, begin, gezicht;
-    u16 bewoner;                        // graphics-id; hier kan de speler niet landen
+    u16 bewoner;                        // graphics-id; zolang hij er woont kan de speler hier niet landen
+    u16 vlag;                           // gezet zodra hij na zijn gevecht is vertrokken
     const u8 *script;
 };
 
@@ -178,6 +179,13 @@ static bool32 InPuin(u32 i, u32 klok)
     return FALSE;
 }
 
+static bool32 BewonerThuis(u32 i)
+{
+    const struct PlPlaneet *p = &sZalen[sP.zaal].planeten[i];
+
+    return p->bewoner != 0 && !FlagGet(p->vlag);
+}
+
 static u32 Klok(void)
 {
     return VarGet(VAR_KLOK) % PLANETEN_KLOK;
@@ -243,6 +251,21 @@ static void ZetSprite(u32 spriteId, s32 x, s32 y, s32 marge)
     sprite->invisible = (sx < -marge || sx > DISPLAY_WIDTH + marge || sy < -marge || sy > DISPLAY_HEIGHT + marge);
 }
 
+// Een bewoner die zijn gevecht verloor zweeft weg, op dezelfde manier als de speler zweeft
+static void ZweefWeg(u32 i)
+{
+    struct Sprite *sprite = &gSprites[sP.mens[i]];
+
+    sprite->y2 -= 2;
+    if (sprite->y2 % 12 == 0)
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(sTol[(-sprite->y2 / 12) % 4]));
+    if (sprite->y2 < -DISPLAY_HEIGHT)
+    {
+        DestroySprite(sprite);
+        sP.mens[i] = MAX_SPRITES;
+    }
+}
+
 // Zet alles op zijn plek; tijdens een tik ertussenin. De klok staat dan al op de nieuwe stand.
 static void ZetPlaneten(void)
 {
@@ -267,7 +290,11 @@ static void ZetPlaneten(void)
         if (sP.ring[i] != MAX_SPRITES)
             ZetSprite(sP.ring[i], x, y, 34);
         if (sP.mens[i] != MAX_SPRITES)
+        {
             ZetSprite(sP.mens[i], x, y - BOL_Y, 20);
+            if (!BewonerThuis(i))
+                ZweefWeg(i);
+        }
     }
 }
 
@@ -293,13 +320,14 @@ static u32 MaakSprite(u32 tag, u32 paletTag, const struct OamData *oam, const st
 }
 
 static void ZetPijlen(void);
+static bool32 NaastSpeler(u32 i, u32 *richting);
 
 // Pas in het eerste beeldje: tijdens OnResume staat de camera-afstand van de vorige kaart er nog in
 static void MaakZaal(void)
 {
     const struct PlZaal *zaal;
     s16 x = MAP_OFFSET, y = MAP_OFFSET;
-    u32 i;
+    u32 i, richting;
 
     sP.zaal = GEEN;
     for (i = 0; i < ARRAY_COUNT(sZalen); i++)
@@ -330,14 +358,14 @@ static void MaakZaal(void)
             TekenBol(i);
         if (p->gezicht == GEZICHT_GAS)
             sP.ring[i] = MaakSprite(TAG_RING, TAG_PIJL, &sOam_Ring, NULL, 239);
-        if (p->bewoner != 0)
+        if (BewonerThuis(i))
         {
             sP.mens[i] = CreateObjectGraphicsSprite(p->bewoner, SpriteCB_Planeten, 0, 0, 200);
             if (sP.mens[i] != MAX_SPRITES)
             {
                 gSprites[sP.mens[i]].coordOffsetEnabled = TRUE;
                 gSprites[sP.mens[i]].oam.priority = 2;
-                StartSpriteAnim(&gSprites[sP.mens[i]], ANIM_STD_FACE_SOUTH);
+                StartSpriteAnim(&gSprites[sP.mens[i]], NaastSpeler(i, &richting) ? GetFaceDirectionAnimNum(GetOppositeDirection(richting)) : ANIM_STD_FACE_SOUTH); // na het gevecht kijkt hij je nog aan
             }
         }
     }
@@ -370,6 +398,26 @@ static void DraaiSchijf(void)
 // ---- springen
 enum { D_NIETS, D_PLANEET, D_PLATEAU, D_GAT, D_BEWONER };
 
+// Ligt planeet i precies twee cellen recht van de speler af?
+static bool32 NaastSpeler(u32 i, u32 *richting)
+{
+    s32 x, y;
+    u32 r;
+
+    Cel(i, Klok(), &x, &y);
+    x -= Speler()->currentCoords.x - MAP_OFFSET;
+    y -= Speler()->currentCoords.y - MAP_OFFSET;
+    for (r = DIR_SOUTH; r <= DIR_EAST; r++)
+    {
+        if (x == 2 * sKant[r][0] && y == 2 * sKant[r][1])
+        {
+            *richting = r;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 // Wat ligt er in deze richting onder handbereik? Dezelfde regels als sprongen() in planeten.py
 static u32 Doel(u32 richting, u32 *planeet)
 {
@@ -387,7 +435,7 @@ static u32 Doel(u32 richting, u32 *planeet)
         if (i == op || px != x + 2 * dx || py != y + 2 * dy || InPuin(i, klok))
             continue;
         *planeet = i;
-        return sZalen[sP.zaal].planeten[i].bewoner != 0 ? D_BEWONER : D_PLANEET;
+        return BewonerThuis(i) ? D_BEWONER : D_PLANEET;
     }
     if (op == GEEN)
         return D_NIETS;
@@ -459,10 +507,16 @@ static void StartTik(u32 duur, bool32 eigen)
     sP.duur = duur;
 }
 
+// Terug naar het midden van het plateau; staat daar een trainer die naar de speler toe gelopen is, dan ernaast
 static void StartTerug(void)
 {
-    s32 dx = GAT_X - (Speler()->currentCoords.x - MAP_OFFSET);
-    s32 dy = sZalen[sP.zaal].plateauY + 1 - (Speler()->currentCoords.y - MAP_OFFSET);
+    s32 x = GAT_X, y = sZalen[sP.zaal].plateauY + 1;
+    s32 dx, dy;
+
+    while (x < GAT_X + 2 && GetObjectEventIdByXY(x + MAP_OFFSET, y + MAP_OFFSET) != OBJECT_EVENTS_COUNT)
+        x++;
+    dx = x - (Speler()->currentCoords.x - MAP_OFFSET);
+    dy = y - (Speler()->currentCoords.y - MAP_OFFSET);
 
     VarSet(VAR_PLANEET, 0);
     Verplaats(dx, dy);

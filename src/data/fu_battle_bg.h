@@ -682,10 +682,10 @@ static const struct FuBgFilm sFuBgFilms_Gym_grass[] =
 {
     { .map = {sFuBgFilm_Gym_grass0_0, sFuBgFilm_Gym_grass0_1, sFuBgFilm_Gym_grass0_2}, .x = 0, .y = 3, .width = 5, .height = 6, .speed = 9, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 0, .slot = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b1a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b1b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b1c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b1d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b1a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b1b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b1c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b1d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b1[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b1_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b1[3][PAL_COUNT] =
 {
@@ -697,10 +697,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b1[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b2a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b2b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b2c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b2d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b2a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b2b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b2c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b2d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b2[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b2_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b2[3][PAL_COUNT] =
 {
@@ -712,10 +712,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b2[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b3a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b3b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b3c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b3d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b3a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b3b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b3c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b3d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b3[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b3_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b3[3][PAL_COUNT] =
 {
@@ -727,10 +727,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b3[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b4a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b4b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b4c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b4d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b4a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b4b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b4c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b4d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b4[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b4_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b4[3][PAL_COUNT] =
 {
@@ -742,10 +742,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b4[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b5a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b5b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b5c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b5d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b5a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b5b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b5c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b5d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b5[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b5_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b5[3][PAL_COUNT] =
 {
@@ -757,10 +757,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b5[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b6a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b6b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b6c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b6d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b6a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b6b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b6c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b6d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b6[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b6_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b6[3][PAL_COUNT] =
 {
@@ -772,10 +772,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b6[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b7a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b7b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b7c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b7d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b7a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b7b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b7c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b7d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b7[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b7_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b7[3][PAL_COUNT] =
 {
@@ -787,10 +787,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b7[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_b8a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b8b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b8c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_b8d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_b8a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b8b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b8c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_b8d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_b8[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_b8_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_b8[3][PAL_COUNT] =
 {
@@ -802,10 +802,10 @@ static const struct FuBgCycle sFuBgCycles_Finale_ground_b8[] =
 {
     { .count = 0 },
 };
-static const u32 sFuBgTiles_Finale_ground_1a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_1b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_1c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_1d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_1a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_1b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_1c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_1d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_1[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_1_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_1[3][PAL_COUNT] =
 {
@@ -829,10 +829,10 @@ static const struct FuBgFilm sFuBgFilms_Finale_ground_1[] =
     { .map = {sFuBgFilm_Finale_ground_12_0, sFuBgFilm_Finale_ground_12_0, sFuBgFilm_Finale_ground_12_0}, .x = 8, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 5, .slot = 431 },
     { .map = {sFuBgFilm_Finale_ground_13_0, sFuBgFilm_Finale_ground_13_0, sFuBgFilm_Finale_ground_13_0}, .x = 27, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 16, .slot = 436 },
 };
-static const u32 sFuBgTiles_Finale_ground_2a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_2b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_2c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_c.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_2d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_d.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_2a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_2b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_2c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_c.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_2d[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_d.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_2[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_2_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_2[3][PAL_COUNT] =
 {
@@ -856,9 +856,9 @@ static const struct FuBgFilm sFuBgFilms_Finale_ground_2[] =
     { .map = {sFuBgFilm_Finale_ground_22_0, sFuBgFilm_Finale_ground_22_0, sFuBgFilm_Finale_ground_22_0}, .x = 8, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 5, .slot = 427 },
     { .map = {sFuBgFilm_Finale_ground_23_0, sFuBgFilm_Finale_ground_23_0, sFuBgFilm_Finale_ground_23_0}, .x = 27, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 16, .slot = 436 },
 };
-static const u32 sFuBgTiles_Finale_ground_3a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_3b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_3c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_c.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_3a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_3b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_3c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_c.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_3[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_3_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_3[3][PAL_COUNT] =
 {
@@ -882,9 +882,9 @@ static const struct FuBgFilm sFuBgFilms_Finale_ground_3[] =
     { .map = {sFuBgFilm_Finale_ground_32_0, sFuBgFilm_Finale_ground_32_0, sFuBgFilm_Finale_ground_32_0}, .x = 8, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 5, .slot = 411 },
     { .map = {sFuBgFilm_Finale_ground_33_0, sFuBgFilm_Finale_ground_33_0, sFuBgFilm_Finale_ground_33_0}, .x = 27, .y = 1, .width = 3, .height = 6, .speed = 7, .stepCount = 6, .steps = {0, 1, 2, 3, 4, 5}, .wait = 0, .phase = 16, .slot = 419 },
 };
-static const u32 sFuBgTiles_Finale_ground_4a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_a.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_4b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_b.png", ".4bpp.smol");
-static const u32 sFuBgTiles_Finale_ground_4c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_c.png", ".4bpp.smol");
+static const u32 sFuBgTiles_Finale_ground_4a[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_a.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_4b[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_b.png", ".4bpp.fastSmol");
+static const u32 sFuBgTiles_Finale_ground_4c[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_c.png", ".4bpp.fastSmol");
 static const u32 sFuBgMap_Finale_ground_4[] = INCGFX_U32("graphics/battle_environment/fu/finale_ground_4_map.bin", ".smolTM");
 static const u16 sFuBgPal_Finale_ground_4[3][PAL_COUNT] =
 {
@@ -1352,14 +1352,14 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT_ALL] =
 };
 static const struct FuBgFinaleStep sFuBgFinaleSteps_Gym_ground[] =
 {
-    { FU_BG_FINALE_GROUND_B1, 12, 1, 0 },
-    { FU_BG_FINALE_GROUND_B2, 10, 2, 0 },
-    { FU_BG_FINALE_GROUND_B3, 9, 3, 0 },
-    { FU_BG_FINALE_GROUND_B4, 9, 4, 0 },
-    { FU_BG_FINALE_GROUND_B5, 10, 3, 0 },
-    { FU_BG_FINALE_GROUND_B6, 10, 3, 0 },
-    { FU_BG_FINALE_GROUND_B7, 11, 4, 6 },
-    { FU_BG_FINALE_GROUND_B8, 12, 2, 0 },
+    { FU_BG_FINALE_GROUND_B1, 7, 1, 0 },
+    { FU_BG_FINALE_GROUND_B2, 7, 2, 0 },
+    { FU_BG_FINALE_GROUND_B3, 7, 3, 0 },
+    { FU_BG_FINALE_GROUND_B4, 7, 4, 0 },
+    { FU_BG_FINALE_GROUND_B5, 7, 3, 0 },
+    { FU_BG_FINALE_GROUND_B6, 7, 3, 0 },
+    { FU_BG_FINALE_GROUND_B7, 12, 4, 6 },
+    { FU_BG_FINALE_GROUND_B8, 14, 2, 0 },
     { FU_BG_FINALE_GROUND_1, 20, 0, 0 },
 };
 static const struct FuBgFinale sFuBgFinales[] =

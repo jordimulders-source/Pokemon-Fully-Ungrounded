@@ -10263,3 +10263,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2293] - Gymleaders: afwerking Joaninha en Nieves
 - Joaninha A met haar eigen ogen in drie stappen afgewerkt; zoomlijn onder het lijfje van Nieves (`docs/concept/sprites/gymleaders/vel_r6.png`).
+
+### [v.0.0.2294] - Gymleaders: Joaninha en Nieves af
+- Fronts van Joaninha (A6 met zachtere huidtint) en Nieves (N3) af. Ray ronde 4 omgezet; Salvador en Siouxsie krijgen een eenvoudiger prompt (ronde 5). Vel: `docs/concept/sprites/gymleaders/vel_r7.png`.

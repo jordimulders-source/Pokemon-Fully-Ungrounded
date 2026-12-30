@@ -48,6 +48,7 @@ from gymzaal_stoet import stoet
 GYM=dict(zoutvlakte=('zandloper',zandloper),
          strandstad=('stoet',stoet))
 import gymzaal_lont; GYM['woestijndorp']=('lont',gymzaal_lont.lont)            # gym 3, San Picante
+import gymzaal_ontdooiers; GYM['sneeuwbergen']=('ontdooiers',gymzaal_ontdooiers.ontdooiers)  # gym 2, Helado Heights
 import gymzaal_dakraam; GYM['smeltkroes']=('dakraam',gymzaal_dakraam.dakraam)
 import gymzaal_planeten; GYM['diepejungle']=('planeten',gymzaal_planeten.planeten)  # gym 8, Astrazonas
 def tegels(w):

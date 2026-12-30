@@ -10488,3 +10488,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
 - De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.
+
+### [v.0.0.2353] - Overworlds ronde 2: vier beelden binnen
+- Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.

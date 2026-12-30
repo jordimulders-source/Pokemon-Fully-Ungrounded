@@ -62,6 +62,10 @@ def stoet(Z,N,ID,h):
     s+=f'{N}_EventScript_Ingang::\n\tlockall\n\tgoto_if_unset {ZK[2]}, {N}_EventScript_Dicht\n\tplayse SE_DOOR\n\twarp MAP_{ID}, {wx}, {wy}\n\twaitstate\n\treleaseall\n\tend\n\n{N}_EventScript_Dicht:\n\tmsgbox {N}_Text_Dicht, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n{N}_EventScript_Uitgang::\n\tlockall\n\tplayse SE_DOOR\n\twarp MAP_{ID}, {vx}, {vy}\n\twaitstate\n\treleaseall\n\tend\n\n'
     bg+=[sign(ix,iy,f'{N}_EventScript_Ingang'),sign(ux,uy,f'{N}_EventScript_Uitgang')]; t+=tekst(f'{N}_Text_Dicht','Backstage. A note says: "Butterflies only."')
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1): ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,f'{N}_EventScript_Npc{i}',mv='MOVEMENT_TYPE_LOOK_AROUND')); s+=f'{N}_EventScript_Npc{i}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)
+    # ---- levende Pokémon op de praalwagens: na de dansers en mensen in de lijst; hoogte 4 = vóór de rand van de wagen. Niemand kan erbij, A op de wagen laat ze roepen
+    for i,(soort,x,y) in enumerate(Z['levend'],1):
+        ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({soort})',x,y,4,'0x0',mv='MOVEMENT_TYPE_WALK_IN_PLACE_DOWN')); s+=f'{N}_EventScript_Wagen{i}::\n\tlockall\n\tplaymoncry SPECIES_{soort}, CRY_MODE_NORMAL\n\twaitmoncry\n\treleaseall\n\tend\n\n'
+        bg+=[sign(x+a,y+b,f'{N}_EventScript_Wagen{i}') for a in (-1,0,1) for b in (0,1)]
     lx,ly=Z['leader']; bg.append(sign(lx,ly-1,f'{N}_EventScript_Podium')); s+=f'{N}_EventScript_Podium::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=tekst(f'{N}_Text_Podium','Reserved for the Gym Leader. Somebody has already spilled confetti on it.')
     # ---- tabel voor src/gym_stoet.c
     c='// Gemaakt door tools/grounded/maptools/gymzaal_stoet.py\n#define STOET_DANSERS '+str(len(DA))+'\n\n'+''.join(f'extern const u8 {N}_EventScript_Poort{g}[];\n' for g in range(NG))

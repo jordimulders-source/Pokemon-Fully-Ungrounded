@@ -54,7 +54,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
-- **Begonnen (30 dec):** 6 van de 89 af en in de ROM (Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey); Llamauler en Bandolingo staan opnieuw in de balie, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- **Begonnen (30 dec):** 6 van de 89 af en in de ROM (Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey); Llamauler en Bandolingo staan opnieuw in de balie, ronde 2 (Picaraio, Lanymph, Bootoo, Hummlet) wacht op zijn oordeel, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
 - Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)

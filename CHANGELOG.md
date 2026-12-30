@@ -10364,3 +10364,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Surfen: alle negen zitten nu op de surf-Pokémon, zoals Brendan, met de benen vooruit.
 - Poké Ball: de ogen verspringen per frame en kijken mee met de worp.
 - Vissen is goedgekeurd door Jordi.
+
+### [v.0.0.2321] - Frame 2 opnieuw: ronde 2
+- Picaraio, Lanymph, Bootoo en Hummlet uit de Gemini-balie omgezet; wacht op Jordi, nog niet in de ROM. Bij Hummlet beweegt alleen de snavel, die moet opnieuw.

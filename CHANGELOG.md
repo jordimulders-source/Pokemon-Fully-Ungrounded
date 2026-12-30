@@ -10293,3 +10293,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2303] - Badges, ronde 2
 - Zes badges goedgekeurd (Cone, Fuse, Gong, Spot, Stew, Orbit); drie nieuwe opties voor Salvador en Siouxsie: `docs/concept/interface/badges/r2/vel.png`.
+
+### [v.0.0.2304] - Badges, ronde 3
+- Drie opties met zout voor Salvador: `docs/concept/interface/badges/r3/vel.png`.

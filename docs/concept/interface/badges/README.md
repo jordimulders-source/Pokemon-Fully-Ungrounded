@@ -25,3 +25,7 @@
 
 ## Ronde 2 (Claude; wacht op Jordi)
 `r2/vel.png`, `r2/badges.py`. Salvador: Hourglass (zijn gympuzzel De Zandloper), Pickaxe, Flex. Siouxsie: Thorn (paarse roos met doorns), Kiss (lippen met hoektanden en een druppel gif), Vial (gifflesje).
+- **Salvador (Jordi, 30 dec, letterlijk):** "nee wel iets met zout, maar niet zout zelf". Hourglass, Pickaxe en Flex vallen dus af.
+
+## Ronde 3 (Claude; wacht op Jordi)
+`r3/vel.png`, `r3/badges.py`. Salvador: Shaker (zoutvaatje), Sack (zak zout), Shovel (schep in een berg zout). Siouxsie: dezelfde drie als in ronde 2.

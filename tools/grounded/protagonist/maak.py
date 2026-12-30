@@ -40,7 +40,7 @@ def main():
                     if blob.getpixel((k*32+x,y)) and y>=6: vak[6+k].putpixel((x,y-6),zwart)
             leg(vak[6+k],f[k],8,-3,onder-4)
         P=standen.Pop(naam,nieuw,p); rn=Image.open(D+'run.png')
-        vak[3:6]=standen.surfen(P,w,rn); vak[9:21]=standen.vissen(P,w,rn,VIS,h,lambda v:dichtst(hp[v],p),onder); vak[21:26]=standen.bal(P,w,vm,lambda v:dichtst(vp[v],p))
+        vak[3:6]=standen.surfen(P,w,rn); vak[9:21]=standen.vissen(P,w,rn,VIS,h,lambda v:dichtst(hp[v],p),onder); vak[21:26]=standen.bal(P,w,vm,lambda c:dichtst(c,p))
         for k,q in enumerate(vak): V.paste(q,(k*32,0))
         bewaar(V,D+'wide.png'); alle.append(V)
         boven=min(y for y in range(32) for x in range(16) if f[0].getpixel((x,y)))

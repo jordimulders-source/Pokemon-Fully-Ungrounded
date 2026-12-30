@@ -46,6 +46,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gentleman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sailor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fisherman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gaucho;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSalvador;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderIgnacio;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderAmara;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSiouxsie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderJoaninha;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderRay;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderCosmo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Klunp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Floyl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Slunk;
@@ -429,6 +436,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAILOR] =                   &gObjectEventGraphicsInfo_Sailor,
     [OBJ_EVENT_GFX_FISHERMAN] =                &gObjectEventGraphicsInfo_Fisherman,
     [OBJ_EVENT_GFX_GAUCHO] =                   &gObjectEventGraphicsInfo_Gaucho,
+    [OBJ_EVENT_GFX_LEADER_SALVADOR] = &gObjectEventGraphicsInfo_LeaderSalvador,
+    [OBJ_EVENT_GFX_LEADER_IGNACIO] = &gObjectEventGraphicsInfo_LeaderIgnacio,
+    [OBJ_EVENT_GFX_LEADER_AMARA] = &gObjectEventGraphicsInfo_LeaderAmara,
+    [OBJ_EVENT_GFX_LEADER_SIOUXSIE] = &gObjectEventGraphicsInfo_LeaderSiouxsie,
+    [OBJ_EVENT_GFX_LEADER_JOANINHA] = &gObjectEventGraphicsInfo_LeaderJoaninha,
+    [OBJ_EVENT_GFX_LEADER_RAY] = &gObjectEventGraphicsInfo_LeaderRay,
+    [OBJ_EVENT_GFX_LEADER_COSMO] = &gObjectEventGraphicsInfo_LeaderCosmo,
     [OBJ_EVENT_GFX_KLUNP] =                   &gObjectEventGraphicsInfo_Klunp,
     [OBJ_EVENT_GFX_FLOYL] =                   &gObjectEventGraphicsInfo_Floyl,
     [OBJ_EVENT_GFX_SLUNK] =                   &gObjectEventGraphicsInfo_Slunk,

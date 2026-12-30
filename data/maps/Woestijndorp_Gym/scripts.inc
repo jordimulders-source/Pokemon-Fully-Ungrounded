@@ -356,10 +356,6 @@ Woestijndorp_Gym_EventScript_Nando::
 	msgbox Woestijndorp_Gym_Text_NandoPost, MSGBOX_AUTOCLOSE
 	end
 
-Woestijndorp_Gym_EventScript_Podium::
-	msgbox Woestijndorp_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Woestijndorp_Gym_Text_Vat:
 	.string "You pick up a bag of black powder.\n"
 	.string "There is a hole in it.\p"
@@ -626,8 +622,11 @@ Woestijndorp_Gym_Text_NandoPost:
 	.string "It is a gift. Mind the bowls...\l"
 	.string "Zzz...$"
 
-Woestijndorp_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader. The\n"
-	.string "seat is still warm. So is\l"
-	.string "everything else in here.$"
+Woestijndorp_Gym_EventScript_Leader::
+	msgbox Woestijndorp_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Woestijndorp_Gym_Text_Leader:
+	.string "I am Ignacio, the Gym Leader of\n"
+	.string "San Picante.$"
 

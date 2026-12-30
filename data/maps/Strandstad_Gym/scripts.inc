@@ -607,10 +607,6 @@ Strandstad_Gym_EventScript_Wagen15::
 	releaseall
 	end
 
-Strandstad_Gym_EventScript_Podium::
-	msgbox Strandstad_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Strandstad_Gym_Text_Liggen:
 	.string "The caterpillar is complete. It\n"
 	.string "lies down on the floor.\p"
@@ -770,8 +766,11 @@ Strandstad_Gym_Text_Npc1:
 	.string "own line. People have tried. There\l"
 	.string "was a lot of apologizing.$"
 
-Strandstad_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader.\n"
-	.string "Somebody has already spilled\l"
-	.string "confetti on it.$"
+Strandstad_Gym_EventScript_Leader::
+	msgbox Strandstad_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Strandstad_Gym_Text_Leader:
+	.string "I am Joaninha, the Gym Leader of\n"
+	.string "Rio de Saudade.$"
 

@@ -331,10 +331,6 @@ Diepejungle_Gym_EventScript_Estrella::
 	releaseall
 	end
 
-Diepejungle_Gym_EventScript_Podium::
-	msgbox Diepejungle_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Diepejungle_Gym_Text_Terug:
 	.string "The ring hums. On the other side\n"
 	.string "you can see the entrance hall, and\l"
@@ -464,8 +460,11 @@ Diepejungle_Gym_Text_EstrellaPost:
 	.string "Don't unpack, though. There is a\n"
 	.string "rock on this orbit too.$"
 
-Diepejungle_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader. Back\n"
-	.string "in five minutes, says a note. The\l"
-	.string "date on it is next year.$"
+Diepejungle_Gym_EventScript_Leader::
+	msgbox Diepejungle_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Diepejungle_Gym_Text_Leader:
+	.string "I am Cosmo, the Gym Leader of\n"
+	.string "Astrazonas.$"
 

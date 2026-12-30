@@ -448,6 +448,13 @@ enum
     OBJ_EVENT_GFX_FLOYL, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
     OBJ_EVENT_GFX_SLUNK, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
     OBJ_EVENT_GFX_OOUMP, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+    OBJ_EVENT_GFX_LEADER_SALVADOR, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_IGNACIO, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_AMARA, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_SIOUXSIE, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_JOANINHA, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_RAY, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_COSMO, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -636,6 +643,13 @@ enum
 #define OBJ_EVENT_PAL_TAG_FLOYL                   0x119F // Sielo: Bleb Florp (docs/concept/sprites/dada_team)
 #define OBJ_EVENT_PAL_TAG_SLUNK                   0x11A0 // Sielo: Bleb Florp (docs/concept/sprites/dada_team)
 #define OBJ_EVENT_PAL_TAG_OOUMP                   0x11A1 // Sielo: Bleb Florp (docs/concept/sprites/dada_team)
+#define OBJ_EVENT_PAL_TAG_LEADER_SALVADOR         0x11A2 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_IGNACIO          0x11A3 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_AMARA            0x11A4 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_SIOUXSIE         0x11A5 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_JOANINHA         0x11A6 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_RAY              0x11A7 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_COSMO            0x11A8 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 
 // Used as a placeholder follower graphic

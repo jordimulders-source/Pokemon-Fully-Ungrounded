@@ -62,4 +62,4 @@ def reeks(p,basis,rij):
 def vis(a): return reeks('fishing',9,[(a,4),(a+1,4),(a+2,4),(a+3,36),(a+2,6),(a+3,6),(a+2,6),(a+3,12),(a+2,6),(a+1,6),(a,6)])
 veld=reeks('field_move',21,[(0,4),(1,4),(2,4),(3,4),(4,40),(3,4),(2,4),(1,4),(0,28)])
 k=[(r,surf(r),WA) for r in RI[:3]]+[('voor',vis(8),GR),('achter',vis(4),GR),('links',vis(0),GR),('voor',veld,GR)]
-b=vel(k,[(0,'Surfen'),(3,'Vissen'),(6,'Poké Ball')],32,3,14); T=list(range(0,96,4)); bewaar('beweging_acties.gif',[b(t) for t in T],[4]*len(T))
+b=vel(k,[(0,'Surfen'),(3,'Vissen'),(6,'Poké Ball')],32,4,15); T=list(range(0,96,4)); bewaar('beweging_acties.gif',[b(t) for t in T],[4]*len(T))

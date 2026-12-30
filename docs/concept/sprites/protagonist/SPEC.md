@@ -19,12 +19,12 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | vrouw met de baret | **Ophélie** |
 | man met de gele muts | **Juninho** |
 | alien | **Xzoyc** (Jordi, 30 dec) |
-| vrouw met de vlechten | open, latina naam; voorstellen Claude: Ximena, Yesenia, Luz |
-| man met de sombrero | open, Spaanstalig; voorstellen Claude: Facundo, Nacho, Chucho |
+| vrouw met de vlechten | open, Zuid-Amerikaanse vrouwennaam (Jordi) |
+| man met de sombrero | **Eduardo** (Jordi, 30 dec) |
 | man met het vissershoedje | **Carlos** (Jordi, 30 dec) |
 | vrouw met de rugzak | **Donna** (Jordi, 30 dec) |
 | blonde vrouw | **Kylie** (Jordi, 30 dec) |
-| blonde man | open |
+| blonde man | **Mads** (Jordi, 30 dec, naar Mads Mikkelsen) |
 
 De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra de lijst rond is. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.
 

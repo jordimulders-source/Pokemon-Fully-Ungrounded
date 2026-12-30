@@ -10156,3 +10156,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2268] - Donna en Kylie vastgelegd
 - Jordi: de vrouw met de rugzak heet Donna, de blonde vrouw Kylie.
+
+### [v.0.0.2269] - Mads en Eduardo vastgelegd
+- Jordi: de blonde man heet Mads (naar Mads Mikkelsen), de man met de sombrero Eduardo. Alleen de vlechten hebben nog geen naam.

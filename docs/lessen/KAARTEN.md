@@ -273,3 +273,12 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Alleen gyms gewijzigd en toch `sielo_wereld.py` nodig:** eerst alle plekken vers tekenen in een lege werkmap (`spel.py` per plek, vier tegelijk, ±2 min). Dan verandert alleen de gym; een oude werkmap zet oude buitenkaarten terug.
 - **Een puzzel moet laten zien wat reageert:** staat iets hoger dan het pad, laat er dan iets van op het pad hangen (De Lont: touwtjes), en geef elk onderdeel een tekst op A.
 - **Kleur die verspringt door te weinig paletten:** tegels met die kleur zwaarder laten wegen in `palet_zoeken` (`keren`), zoals het rood van de Poké Ball in `dakraam.py`.
+
+## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
+- **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
+- **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.
+- **Wandtegels besparen:** `vastrots=True` plus treden op even kolommen (stenen herhalen per twee cellen): 1396 -> ±1020 metatiles. Een trede nooit hoger dan de wand, anders valt er een gat in de wand.
+- **Diepte:** effen bijna zwart en een wand die in drie stappen donkerder wordt. Een patroon van ovalen las als water.
+- **Voorwerpen in een grot** automatisch op de dichtstbijzijnde plek met vloer erboven en eronder zetten (`spullen_`), anders staan ze half op een rand.
+- **`sielo_wereld.py`:** trainer met `dict(kijk='UP',zicht=4)` achteraan = vaste kijkrichting; `verborgen=[...]` = verborgen items (plekken in `S['verborgen']` of `Dungeon(verborgen=)`); npc met `cry='WOOLOO'` = Pokémon met roep. Dubbele trainernamen geven nu een duidelijke fout.
+- **A in de emulator** minstens 6 frames vasthouden bij een voorwerp of verborgen item, anders mist hij.

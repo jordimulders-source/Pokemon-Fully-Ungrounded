@@ -4,10 +4,10 @@ Een plek met delen wordt opgeknipt; je wisselt op een trap die in beide delen st
 from types import SimpleNamespace as NS
 import veld; veld.SPEL=True
 from proef7 import *
-import kruinwoud; G7.update(kruinwoud.G7)
+import kruinwoud,nevado; G7.update(kruinwoud.G7); G7.update(bergroute=nevado.S)
 PIJL=dict(G='MB_MT_PYRE_HOLE',V='MB_NORMAL',N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
 NAMEN=dict(inkaklim=['inkapad','inkapad2','inkapad3'],jungleafdaling=['jungleafdaling','jungleafdaling2','jungleafdaling3','jungleafdaling4'],havenstad=['havenstad','havenstad2'],
- wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'],oerwouddorp=['oerwouddorp'])
+ wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'],oerwouddorp=['oerwouddorp'],bergroute=['bergroute'])
 NAMEN.update({n:[n] for n in kruinwoud.UIT7})
 PLEKVAN={n:(p,i) for p,l in NAMEN.items() for i,n in enumerate(l)}
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
@@ -19,8 +19,8 @@ UIT=dict(
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
-UIT.update(kruinwoud.UIT7); UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
-RAND=dict(kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+UIT.update(kruinwoud.UIT7); UIT['bergroute']=nevado.UITG; UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
+RAND=dict(bergroute=(2,2),kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
 GROT={'kruinen','ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""
@@ -69,7 +69,10 @@ def delen(n):
         else: print('  geen plek voor bord',n,u)
     from spel import vrijmaken
     vrijmaken(k,k.items+k.borden+[tuple(c) for c in getattr(k,'mens',())])
-    k.leg(); g,d,el=dicht7(k,S,n)
+    k.leg(); S['naleg'](k) if 'naleg' in S else None
+    if S.get('dekgrond'):                                       # onder een dichte tegel (hoog gras, bos) ziet niemand de grond: overal dezelfde, dat scheelt tegels
+        v=(k.b.a[...,3]>0).reshape(k.H,P,k.W,P).all((1,3)); k.g.a[np.kron(v,np.ones((P,P),bool))]=k.g.a[S['dekgrond'][1]*P+8,S['dekgrond'][0]*P+8]
+    g,d,el=dicht7(k,S,n)
     for u,(cs,r) in uit.items():
         for x,y in cs: g[y,x]=MBN[PIJL[r]]; d[y,x]=False; el[y,x]=el[y,x] if el[y,x]!=1 else 3; r in 'DG' and k.over.__setitem__((y,x),False)
     deur=[(x,y-1) for x,y in k.deuren]
@@ -113,7 +116,8 @@ def delen(n):
         ps=k.p[q.a0:q.b0]; na=(sh(ps,1,0)|sh(ps,-1,0)|sh(ps,0,1)|sh(ps,0,-1)) if ps.any() else np.ones_like(ps); uc=[c for cs in q.uit.values() for c in cs]+sorted(dd)+q.items+[(x+i,y+1) for x,y in q.borden for i in (0,)]
         cs=[c for c in sorted(los) if na[c[1],c[0]] and not ps[c[1],c[0]] and G_[c[1],c[0]] in(0,MBN['MB_CAVE'],MBN['MB_NO_SURFACING']) and E[c[1],c[0]] and all(abs(c[0]-a)+abs(c[1]-b)>4 for a,b in uc)]; r.shuffle(cs); m=[]
         while cs and len(m)<9: c=max(cs,key=lambda c:min([abs(c[0]-a)+abs(c[1]-b) for a,b in m] or [0])) if m else cs[0]; m.append(c); cs.remove(c)
-        q.mens=m; q.randc=RAND.get(n); q.y0=0; q.nr7=True
+        if hasattr(k,'keur'): k.keur(q)
+        q.mens=m; q.randc=RAND.get(n); q.y0=0; q.nr7=True; q.verborgen=[lokaal(c) for c in S.get('verborgen',()) if bin_(c)]
         print(f'  {nm} {q.W}x{q.H} mapdata {(q.W+15)*(q.H+14)} uit {({u:(c[0],q.richt[u]) for u,c in q.uit.items()})} onbereikbaar {fout} huizen {len(q.deuren)}/{sum(bin_((x,y)) for x,y in deur)} items {len(q.items)} plekken {len(m)}')
         if (q.W+15)*(q.H+14)>10240: raise SystemExit('te veel mapdata')
     q=[c for c in k.items if c not in vol]

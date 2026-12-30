@@ -26,10 +26,12 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `RUIMTEBEGROTING.md` | verdeling van de vrije ROM-ruimte over muziek, kaarten, Pokémon en de rest |
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
 | `GYMS.md` | gympuzzels: acht voorstellen van Claude, wacht op Jordi; gebouwen in `kaarten/gyms/` |
+| `GYM_FINALES.md` | de zaal gaat los bij de laatste Pokémon van de leader (Jordi, 30 dec) |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
 | `IDEEEN_OPEN.md` | **welke ideeën nog open liggen**, wat klaar is en wat geschrapt is |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën (bron) |
 | `VINDPLAATSEN.md` | waar elke Pokémon in Sielo zit (gemaakt door `tools/grounded/vindplaatsen/`) |
+| `ecologie/` | levend Sielo: soorten die met seizoen en nacht bewegen (nog niet gebouwd) |
 | `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |
 | `STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md` | technische stand van het skelet |
 | `sprites/` | per soort een map met `SPEC.md` (naam bovenaan) en `af/`; overzichtsvel in `sprites/showcase/`; oude lange stand in `sprites/STAND_ARCHIEF.md` |

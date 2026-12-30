@@ -23,7 +23,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Gymfinale van Ground (Salvador): zandloper barst, zaal loopt vol zand | `docs/concept/gevechtsachtergronden/r6/in_game_finale_ground.gif` |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
-| Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
+| Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds ronde 2: oordeel over `gymleaders/ow/vel_r2.png`; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
@@ -33,6 +33,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
+| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); weg wat je niet wilt, begin bij "Overworld eerst" | `docs/concept/sprites/extra_sprites/LIJST.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
@@ -54,7 +55,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
-- **Begonnen (30 dec):** 15 van de 89 af en in de ROM (Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack, Krickestro, Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey, Picaraio, Lanymph, Bootoo); Llamauler, Bandolingo en Hummlet staan opnieuw in de balie, Sunova, Dundragoon, Abra (regional) en Mr. Prime (`frame2/r3/script/ronde_2/`) wachten op zijn oordeel, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- **Begonnen (30 dec):** 19 van de 89 af en in de ROM (Sunova, Dundragoon, Abra (regional), Mr. Prime, Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack, Krickestro, Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey, Picaraio, Lanymph, Bootoo); Llamauler, Bandolingo en Hummlet staan opnieuw in de balie, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
 - Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)
@@ -65,13 +66,13 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
 - **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
-- **Levend Sielo** (`docs/concept/IDEEEN_OPEN.md` → Gameplay): een soort mag van een route verdwijnen, nooit uit de hele game (Jordi, 30 dec). Volgende stap: proef op een paar routes.
+- **Levend Sielo:** lijst voorleggen van rondtrekkers (met de plekken van de Gnomad-lijn), soorten voor seizoenstrek en nachtritme en vaste bewoners, daarna bouwen (`docs/concept/ecologie/README.md`).
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten
 - Eigen animaties (`ANIM_FU_*`) per soort aanzetten (Jordi, 18 dec: "Dat komt nog").
 - Kleurvarianten (6 skins per soort, `variant_palettes.h`) voor de nieuwe soorten: later voorleggen.
-- Regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites van de nieuwe soorten ("komt later").
+- Regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk").
 - TM95 Dragon Rush pas later in de game uitdelen (`docs/concept/SOORTEN_WERKWIJZE.md`).
 - Team voor de Cosmic-gym (gym 8, Cosmo, `docs/concept/COSMIC.md`).
 - Coathief: A/B-test kleine kleurreparaties (`docs/concept/sprites/coathief/SPEC.md`).

@@ -10418,6 +10418,32 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2334] - Protagonisten: duiken goedgekeurd
 - Daarmee zijn alle bewegingen van de negen protagonisten af.
 
+### [v.0.0.2335] - Levend Sielo: proef op drie routes
+- Op Altiplano Trail, Nevado Pass en Riel Road wordt een soort schaars als je hem veel verslaat of vangt, en kan hij van de route verdwijnen. Na drie dagen rust komt hij terug. Wie nergens anders zit, wordt alleen zeldzaam.
+- De Pokédex toont altijd de echte stand. Debugmenu > Utilities: "Eco: empty next" en "Eco: rest 1 day". Wacht op Jordi: `docs/concept/ecologie/README.md`.
+
+### [v.0.0.2336] - Gymleaders: overworlds gestart
+- Acht prompts met bijlagen staan klaar in de Gemini-balie, elk met een echte Emerald-sprite als mal.
+
+### [v.0.0.2337] - Frame 2: Sunova, Dundragoon, Abra (regional) en Mr. Prime af
+- Goedgekeurd door Jordi, in de game en de sim. 19 van de 89 zijn nu af.
+
+### [v.0.0.2338] - Welke Pokémon hebben nog sprites nodig?
+- 89 taken klaar in de Gemini-balie: 53 overworlds van eigen soorten, 19 scènes (achtergronden, cutscenes, houdingen op de kaart) en 17 modellen (gebouwen, beelden, interieur). Lijst met waarvoor: `docs/concept/sprites/extra_sprites/LIJST.md`. De meeste plekken zijn een voorstel van Claude; wacht op Jordi.
+- De balie toont per taak waarvoor het beeld is en of het een voorstel is.
+- Gevonden: Scrapstack in Rusty Rails is op de kaart nog een plaatshouder, en Grimer en Muk (regional) hebben op de kaart nog het paarse ontwerp uit Ungrounded.
+
+### [v.0.0.2339] - Levend Sielo: leegjagen eruit
+- De proef is op verzoek van Jordi teruggedraaid: verslaan en vangen hebben geen invloed meer op wat je tegenkomt. Dat zat EV-training en het zoeken naar kleuren en abilities in de weg. Ook het save-veld en de debugknoppen zijn weg.
+- Vastgelegd: sommige soorten trekken uit zichzelf rond, zoals de Gnomad-lijn, op meerdere plekken tegelijk en na het begin altijd ergens bereikbaar (Jordi). Nog niet gebouwd.
+
+### [v.0.0.2340] - Gymleaders: overworlds ronde 1
+- Alle acht modellen uit Gemini zijn pixel voor pixel overgenomen en naast Emerald-gymleaders gelegd; wachten op Jordi.
+
+### [v.0.0.2341] - Gymleaders: overworlds ronde 2
+- Ontwerp van alle acht goedgekeurd. Niemand is nog langer dan 21 pixels, net als in Emerald.
+- Tinten en randen van zeven van de acht dichter bij Emerald; wacht op Jordi.
+
 ### [v.0.0.2342] - Gymfinale: de zaal van Ground gaat los
 - Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
 - De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.

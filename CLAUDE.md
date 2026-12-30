@@ -24,7 +24,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 |---|---|
 | `docs/concept/` | wat er besloten is; index: `CONCEPT.md`; ruwe ideeën van Jordi: `IDEEEN.md` |
 | `docs/concept/NAMEN.md`, `LOCATIENAMEN.md` | de enige naamlijsten (Pokémon met spritepad; plaatsen) |
-| `docs/concept/sprites/` | per soort een map met `SPEC.md` en `af/` (eindversie); mappen heten naar het dier, niet naar de Pokémon: zoek de map op in `README.md` daar |
+| `docs/concept/sprites/` | per soort een map met `SPEC.md` en `af/` (eindversie); mappen heten naar de Pokémon; meer fases in één map = `<eerste soort>_lijn` (index: `README.md` daar) |
 | `docs/stand/` | hoe elk onderwerp ervoor staat |
 | `docs/lessen/` | geleerde lessen en werkwijzen; `naslag/` en `bronnen/` alleen bij twijfel |
 | `docs/ungrounded/` | documenten van het vorige project (naslag); de oude repo is `jordimulders-source/projectgrounded` |

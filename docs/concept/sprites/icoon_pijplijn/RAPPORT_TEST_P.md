@@ -11,9 +11,9 @@ Branch: `claude/vigilant-brahmagupta-seeb1p`. Details en alle citaten: `ROUTES_T
 
 | Soort | Iconen | Uitkomst |
 |---|---|---|
-| Zapacha | `viscacha/icoon/p2/` | Afgekeurd. Jordi: "ziet er niet uit en lijkt totaal niet op een van de andere 3 vergelijkpunten". In het model is de soort een opgerolde broodvorm zonder oren en staart geworden. |
+| Zapacha | `zapacha/icoon/p2/` | Afgekeurd. Jordi: "ziet er niet uit en lijkt totaal niet op een van de andere 3 vergelijkpunten". In het model is de soort een opgerolde broodvorm zonder oren en staart geworden. |
 | Coathief | `coathief/icoon/p1/` | Jordi: "helemaal niet slecht, is echt nog goed te herkennen, al twijfel ik over de lig pose" · "coathief komt beter uit de verf met zijn staart zoals in de sprite, maar als we geen methode kunnen vinden die dat netjes namaakt, dan is dit een optie". Claude en de keurder hadden hem op meetpunten afgekeurd (C0 3–4). |
-| Princadee | `awki/icoon/p1/`, `p1_net/`, `p_pidgeotto/` | p1 is volgens Jordi "zeker niet slecht, maar slordig afgewerkt". Daarna kwamen er twee versies via agents: p1_net (p1 netjes afgewerkt naar het model, keurder 6/10) en p_pidgeotto (Princadee gebouwd op het Pidgeotto-icoon, keurder 6,5/10). Beide afgekeurd door Jordi vanwege de kijkhoek. |
+| Princadee | `princadee/icoon/p1/`, `p1_net/`, `p_pidgeotto/` | p1 is volgens Jordi "zeker niet slecht, maar slordig afgewerkt". Daarna kwamen er twee versies via agents: p1_net (p1 netjes afgewerkt naar het model, keurder 6/10) en p_pidgeotto (Princadee gebouwd op het Pidgeotto-icoon, keurder 6,5/10). Beide afgekeurd door Jordi vanwege de kijkhoek. |
 
 **Vulgraad:** het compacte model maakte van alle drie een massieve vorm (front → model).
 

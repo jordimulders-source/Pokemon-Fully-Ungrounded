@@ -1,6 +1,6 @@
 # Kritiek ronde 1: starters fase 1 (alpaca, olinguito, nachtaap)
 
-22 okt. Een review van `alpaca/`, `olinguito/` en `nachtaap/` (`anim_front.png`, ronde 1) naast echte Pokémon.
+22 okt. Een review van `palpaca/`, `olinguito/` en `nocticue/` (`anim_front.png`, ronde 1) naast echte Pokémon.
 Contactvellen in `kritiek/`:
 - `1_starters_gen1-9.png`: fase 1 van alle 27 starters naast onze drie, met onderaan een silhouettest;
 - `2_type_zonder_uitleg.png`: Psychic, Fighting en Dark (vooral schattige en kleine soorten), met onze starter achteraan in elke rij;

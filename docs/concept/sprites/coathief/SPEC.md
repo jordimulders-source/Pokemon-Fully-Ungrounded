@@ -2,7 +2,7 @@
 
 # Coathief (coati, Dark-starter fase 2): SPEC
 
-Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Basis en stijl: de goedgekeurde olinguito v2 (`../olinguito_v2/`: SPEC, referenties, `af/olinguito.png`, 3D-poppetje in `silhouet_kolibriemethode/`). Kopie van fase 1: `referenties/fase1_olinguito.png`.
+Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Basis en stijl: de goedgekeurde olinguito v2 (`../bandolingo/`: SPEC, referenties, `af/olinguito.png`, 3D-poppetje in `silhouet_kolibriemethode/`). Kopie van fase 1: `referenties/fase1_olinguito.png`.
 
 ## Gegeven
 - **Naam: Coathief** (Jordi, 25 okt). 8 tekens, past (max. 12).

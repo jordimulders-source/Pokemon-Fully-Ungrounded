@@ -2,7 +2,7 @@
 
 # Regionale Rufflet (fase 1 van de harpij-lijn) – SPEC
 
-Puur Flying; evolueert in de harpij-arend (Steel/Flying, `harpij_braviary/`), volgens het Perrserker-idee (gewone Rufflet → Braviary). Achtergrond en de beschrijving van Jordi's inspiratiefoto (harpij-kuiken): `harpij_braviary/SPEC.md` → Regionale Rufflet.
+Puur Flying; evolueert in de harpij-arend (Steel/Flying, `harpiary/`), volgens het Perrserker-idee (gewone Rufflet → Braviary). Achtergrond en de beschrijving van Jordi's inspiratiefoto (harpij-kuiken): `harpiary/SPEC.md` → Regionale Rufflet.
 
 ## Jordi letterlijk
 - 20 nov: "Rufflet wordt juist regionaal" · "Rufflet wordt puur flying" · "beetje deze inspiratie voor rufflet" (foto harpij-kuiken).

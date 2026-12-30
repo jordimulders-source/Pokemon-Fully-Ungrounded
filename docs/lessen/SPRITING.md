@@ -127,12 +127,12 @@ Deze punten gingen herhaaldelijk mis; loop ze **expliciet** na en noteer in NOTI
 - **Een gladde koepel is een brood:** vacht moet de omtrek breken. Laat lokken overlappen aan de achterkant (een lichtere punt met een inham eronder, zoals de staarten van Ninetales) en geef de zoom hangende lokpunten.
 - **Een lok in een boog met een gat eronder leest als een hengsel.** Vul de ruimte onder een overhangende lok met de vacht erachter, in de schaduwtint, en laat alleen onder de punt een inham open.
 - **Scheidingen in drie tinten langs de lengte:** bovenaan zacht (schaduwtint), in het midden de omlijningsbasis, alleen bij de zoom zwart. Doorlopend zwarte, even ver uit elkaar liggende lijnen lezen als segmenten. Onderbreek ze hier en daar en vul aan met korte streepjes (schaduw, en hooglicht in het licht) in de haarrichting.
-- **Run-length-rijen op absolute x met overschrijven** (`y: x: 3h 12s  x: d r h`) maken handwerk per deel snel en controleerbaar. Teken eerst de basistinten per rij, en zet daarna de lijnen als drietallen 'donkerder | scheiding | lichter' erover (`docs/concept/sprites/cuyby_evo/ronde2/bron/`).
+- **Run-length-rijen op absolute x met overschrijven** (`y: x: 3h 12s  x: d r h`) maken handwerk per deel snel en controleerbaar. Teken eerst de basistinten per rij, en zet daarna de lijnen als drietallen 'donkerder | scheiding | lichter' erover (`docs/concept/sprites/cuychu/ronde2/bron/`).
 - **Te groot? Knip een strook weg** in plaats van opnieuw te tekenen: een kolom of rij zonder kenmerken (geen oog, inham of neus) eruit halen kost op het oog niets. Dat ging hier van 1487 naar 1385 px.
 - **Een roze vlekje in een zwart oor leest op 1× als een tweede oog.** Gebruik in een donker oor hooguit één roze pixel.
 
 ## 16. Lessen uit nachtaap ronde 10 (reparatie, uitdrukking)
-- **Een spiraal van 1¼ slag past in 13×15 px** met een buitenring van 3 px, een binnenkrul van 3 px (O-v-K) die vanaf de onderkant opstijgt en een vrij kopje met ≥ 1 px lucht rondom; zie `docs/concept/sprites/nachtaap/ronde10/bron/delen.txt` (deel `staart`).
+- **Een spiraal van 1¼ slag past in 13×15 px** met een buitenring van 3 px, een binnenkrul van 3 px (O-v-K) die vanaf de onderkant opstijgt en een vrij kopje met ≥ 1 px lucht rondom; zie `docs/concept/sprites/nocticue/ronde10/bron/delen.txt` (deel `staart`).
 - **Lucht tussen delen die in frame 2 tegengesteld bewegen** (oor omlaag, staart omhoog) altijd horizontaal maken: een lege kolom blijft in beide frames leeg.
 - **Slagschaduw die met een bewegend deel meeschuift** als eigen mini-deel met dezelfde dy2 als dat deel (`## kinschaduw x y 1`); in frame 1 valt het samen met de bestaande schaduw.
 - **Uitdrukking zit in één of twee rijen:** een opgewipte flick aan de buitenhoek leest als verdrietig, een vol zwart lid plus een volle donkere irisrij als halfdicht en slaperig; neutraal en starend = lid K, zwaarst aan de buitenhoek, tweede rij al middentint, kleine pupil met iris rondom.
@@ -168,7 +168,7 @@ Deze punten gingen herhaaldelijk mis; loop ze **expliciet** na en noteer in NOTI
 - **Eerst een constructieschets over de vorige ronde** (twee ovalen voor borst en heup, middellijn de diepte in, schouder-/heupas dwars erop, poten als lijnen; `docs/concept/sprites/olinguito/ronde13/bron/constructie.py`), dan pas pixels. Vaak hoeft er weinig opnieuw: hier ging de bestaande dichtbije achterpoot ongewijzigd 9 px naar rechts en alleen de onderkant van de romp en de verre poot werden nieuw getekend.
 
 ## 21. Lessen uit alpaca ronde 12
-- **Witte/crème vacht: hue-shift, niet "donkerder beige".** Gemeten Gen 3: Altaria/Swablu wit→lavendel (200,200,224)→152,152,192→paarsblauwe rand; Zangoose wit→lichtblauw→grijze rand; Mareep/Ponyta crème→oker→bruin (warm, verzadigder). Kies koel óf warm en houd ±40–50 luma per stap; de referentietabel staat in `docs/concept/sprites/alpaca/ronde12/NOTITIES.md`.
+- **Witte/crème vacht: hue-shift, niet "donkerder beige".** Gemeten Gen 3: Altaria/Swablu wit→lavendel (200,200,224)→152,152,192→paarsblauwe rand; Zangoose wit→lichtblauw→grijze rand; Mareep/Ponyta crème→oker→bruin (warm, verzadigder). Kies koel óf warm en houd ±40–50 luma per stap; de referentietabel staat in `docs/concept/sprites/palpaca/ronde12/NOTITIES.md`.
 - **Palet wisselen kost niets als de letters vast liggen** (W w v u V): eerst vormen tekenen, daarna de kleuren in `palet.txt` stellen tot de stappen op 1× uit elkaar liggen.
 - **Een pompon/kuif in dezelfde vachtkleur leest pas als bol** met een eigen omlijning en een donkere onderrand (u) op de kruin; zonder die rand smelt hij met de kop.
 - **Een vuist op een horizontale onderarm leest als een stok met een bal** (rammelaar); zet de vuist dicht op de borst met een wolpluim als overgang, dan groeit hij uit het lijf.
@@ -188,8 +188,8 @@ Deze punten gingen herhaaldelijk mis; loop ze **expliciet** na en noteer in NOTI
 
 ## 24. Lessen uit de Cuyby-evolutie ronde 4
 - **Lees de randmelding van `bouw9` echt na vóór je "geen open randen" noteert:** ronde 3 meldde 19 open pixels (lichte spriettoppen, d/q op de schaduwkant) terwijl de notities "ok" zeiden. Lichte toppen krijgen r erboven, schaduwkant K eronder; controleer frame 2 apart, want een deel dat opzij wuift legt de voet eronder bloot (r op de rij erboven in het stilstaande deel).
-- **Na een knip de bron terugschrijven naar eindcoördinaten** (`cuyby_evo/ronde4/bron/omzet.py`: het geknipte `delen.txt` terug naar run-length-rijen, gecontroleerd met `cmp` op het raster): dan zijn keuring, raster en bron gelijk en is elke reparatie één getal in plaats van omrekenen.
-- **Een gezicht "meer in de vacht" = de lokken van de pony onderaan laten ombuigen naar omlaag over de bovenkant van de snuit, en een wangetje haar tussen snuit en vlek;** de snuit hoeft dan maar 1–2 px smaller voor de helft minder wit. Proef zulke blokken eerst als overlay op het raster (`cuyby_evo/ronde4/bron/proef.py`: legt `proef_blok.txt` over `raster_f1.txt` en rendert 12×/3×/1×), daarna pas in de delen.
+- **Na een knip de bron terugschrijven naar eindcoördinaten** (`cuychu/ronde4/bron/omzet.py`: het geknipte `delen.txt` terug naar run-length-rijen, gecontroleerd met `cmp` op het raster): dan zijn keuring, raster en bron gelijk en is elke reparatie één getal in plaats van omrekenen.
+- **Een gezicht "meer in de vacht" = de lokken van de pony onderaan laten ombuigen naar omlaag over de bovenkant van de snuit, en een wangetje haar tussen snuit en vlek;** de snuit hoeft dan maar 1–2 px smaller voor de helft minder wit. Proef zulke blokken eerst als overlay op het raster (`cuychu/ronde4/bron/proef.py`: legt `proef_blok.txt` over `raster_f1.txt` en rendert 12×/3×/1×), daarna pas in de delen.
 
 ## 25. Lessen uit olinguito ronde 15 (lijf op een echt skelet)
 - **Een eigen constructie (ovalen, boon) blijft geometrisch lezen, hoe glad de pixels ook zijn;** het lijf van een echte sprite als onderlaag (`onderlaag.py`, niet geschaald) geeft in één ronde een natuurlijke romp en een consequente, staande pootstand.
@@ -239,7 +239,7 @@ Deze punten gingen herhaaldelijk mis; loop ze **expliciet** na en noteer in NOTI
 - **Mini-oog op een donkere kop (kolibrie, 24 okt):** Game Freak maakt een klein oog nooit een donkere of witte stip, maar zwart bovenlid + glans + een lichte/felle iris tegenover de glans (Corviknight, Kilowattrel); een losse witte stip leest als een gaatje.
 
 ## 32. Lessen uit olinguito v2 (3D-poppetje → sprite)
-- **Pixel-over van het 3D-poppetje** (`docs/concept/ontwerp/olinguito_v2/scripts/sprite.py`) geeft maat en silhouet (±850 px), maar de automatische omzetting zelf is rommelig (binnenlijnen, vlakke kop). Teken daarna met de hand per deel (`teken.py` + `docs/concept/sprites/olinguito_v2/delen.py`: `(y, x, pixels)`, kop als omtrek-dict met vulregels).
+- **Pixel-over van het 3D-poppetje** (`docs/concept/ontwerp/olinguito_v2/scripts/sprite.py`) geeft maat en silhouet (±850 px), maar de automatische omzetting zelf is rommelig (binnenlijnen, vlakke kop). Teken daarna met de hand per deel (`teken.py` + `docs/concept/sprites/bandolingo/delen.py`: `(y, x, pixels)`, kop als omtrek-dict met vulregels).
 - **Keuringslus met één agent** (via SendMessage dezelfde agent, zodat hij zijn eerdere oordeel kent): 3 rondes van afgekeurd naar goedgekeurd. Typische fails: maskerbalk als rechthoek (moet een gebogen band zijn), vlak oog zonder pupil/irisverloop, kop als kegel zonder stop en snoet, klauwen als identieke rechte strepen (vork), verre achtervoet van 1 rij (telt niet op 1×), ingesloten gaatje van 1 px.
 - **Bouwscript controleert nu ook ingesloten gaten** (transparant, niet verbonden met de rand); lucht tussen twee poten is wél gewenst, losse 1-px-gaatjes niet.
 ## Lessen Sapa Inca (6 nov, maker-agent)

@@ -49,7 +49,7 @@ Opdracht: de Gen 3-frontsprite opnieuw, als **pixel-over** van de vaste modeltek
 - **Glans alleen waar het glanst:** alleen in de ogen (en de hoektand is gewoon wit).
 - **Strepen volgen het oppervlak:** het masker en de ringen zijn kleurvlakken zonder eigen omlijning (zoals Zigzagoons en Growlithes tekening), alleen gescheiden door kleur.
 
-## Metingen (frame 1, `../../alpaca/ronde7/bron/meet.py`)
+## Metingen (frame 1, `../../palpaca/ronde7/bron/meet.py`)
 | | oppervlak | puur zwart aan de rand | detail | verzadiging |
 |---|---|---|---|---|
 | **olinguito r7** | **1061** | **0,57** | 1,68 | 0,63 |

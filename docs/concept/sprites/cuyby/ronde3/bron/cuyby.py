@@ -6,7 +6,7 @@ ronde 2. Geen vormfuncties, geen automatische schaduw of omlijning. Draaien vanu
 """
 import os
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../nachtaap/ronde7/bron'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../nocticue/ronde7/bron'))
 from lib import Canvas, save, zoom
 
 # Palet: oranje = Vulpix-lijframp (238,156,74 / 205,123,41 / 172,90,8, omlijning 148,49,0), iets lichter

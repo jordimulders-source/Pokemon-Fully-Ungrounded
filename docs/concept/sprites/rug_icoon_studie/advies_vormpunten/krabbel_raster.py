@@ -5,7 +5,7 @@ python3 krabbel_raster.py uit.png [drempel]"""
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-R='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/viscacha/icoon/onderdelen/'
+R='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/zapacha/icoon/onderdelen/'
 uit=sys.argv[1]; DR=float(sys.argv[2]) if len(sys.argv)>2 else 0.42
 a=np.array(Image.open(R+'krabbel_jordi_kop.png').convert('RGB')).astype(int)
 base=np.array(Image.open(R+'icon_a2_af.png')); P=Image.open(R+'icon_a2_af.png').getpalette()

@@ -2,7 +2,7 @@
 
 **Jordi, letterlijk (26 dec):** "laten we een theme voor huacasa maken, ik wil het motief van mamallpa later in het nummer terug laten komen ook"; "huacasa is geen legendary".
 
-Wat al vastlag over Huacasa (`../../sprites/tempel/SPEC.md`, `../../POKEMON.md`): static encounter, "groot zoals snorlax"; de speler denkt dat het een ingang is
+Wat al vastlag over Huacasa (`../../sprites/huacasa/SPEC.md`, `../../POKEMON.md`): static encounter, "groot zoals snorlax"; de speler denkt dat het een ingang is
 "en dan blijkt de hele tempel tot leven te komen"; "een van de traagste pokemon in de game". Ghost/Rock.
 
 ## Reset: eerst het genre (27 dec)

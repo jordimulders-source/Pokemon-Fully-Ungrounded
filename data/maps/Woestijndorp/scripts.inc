@@ -68,7 +68,7 @@ Woestijndorp_Text_Npc5:
 
 Woestijndorp_Text_Sign1:
 	.string "San Picante\n"
-	.string "East: Woestijnroute$"
+	.string "East: Dulce Dunes$"
 
 Woestijndorp_Text_Sign2:
 	.string "San Picante\n"
@@ -76,7 +76,7 @@ Woestijndorp_Text_Sign2:
 
 Woestijndorp_Text_Sign3:
 	.string "San Picante\n"
-	.string "South: Cactuswoestijn$"
+	.string "South: Pincho Road$"
 
 Woestijndorp_Text_Sign4:
 	.string "San Picante\n"

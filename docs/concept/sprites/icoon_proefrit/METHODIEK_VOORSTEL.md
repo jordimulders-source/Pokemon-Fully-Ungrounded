@@ -5,7 +5,7 @@
 > **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
 Jordi: "ik wil een werkende METHODIEK" · "zodat er daarna zoveel mogelijk automatisch kan gaan" · "en daarom hebben we de hele zapacha studie gedaan" · "die moet niet genegeerd worden".
 
-Bronnen (niet opnieuw uitvinden): `rug_icoon_studie/verhoudingen/STUDIE_VERHOUDINGEN.md` (meetregels uit 31 soorten), `rug_icoon_studie/EISEN_ICOON.md` (lessen viscacha, §1b/1d/1e), `viscacha/icoon/onderdelen/` (onderdelen-methode), `docs/lessen/ICOON_WERKWIJZE.md` (regels van 28 nov).
+Bronnen (niet opnieuw uitvinden): `rug_icoon_studie/verhoudingen/STUDIE_VERHOUDINGEN.md` (meetregels uit 31 soorten), `rug_icoon_studie/EISEN_ICOON.md` (lessen viscacha, §1b/1d/1e), `zapacha/icoon/onderdelen/` (onderdelen-methode), `docs/lessen/ICOON_WERKWIJZE.md` (regels van 28 nov).
 
 Wat er misging op 28 nov: de batches gebruikten één schrapfactor voor de hele figuur. Dat slaat stap 2–4 hieronder over, dus geen chibi-verhoudingen, geen minimummaten, geen schaduw per deel en rechte lijnen. Krassault/Hanan Pacha waren frontsprite-methodes, geen icoonbewijs.
 
@@ -30,4 +30,4 @@ Wat er misging op 28 nov: de batches gebruikten één schrapfactor voor de hele 
 Stap 3, 4, 5, 6, 7 (oog plaatsen), 9 (checks) en 10 worden één script dat een metingsbestand per soort leest (stap 2). Per soort blijft over: meten (stap 2), poetsen (stap 8) en keuren.
 
 ## Eerst bewijzen
-De viscacha opnieuw door het script halen: het moet zonder handwerk dicht bij `viscacha/icoon/af/icon.png` uitkomen (a2-onderlaag + gemeten doelmaten). Pas dan Cholucha, Coathief en Dikdik, en daarna batches.
+De viscacha opnieuw door het script halen: het moet zonder handwerk dicht bij `zapacha/icoon/af/icon.png` uitkomen (a2-onderlaag + gemeten doelmaten). Pas dan Cholucha, Coathief en Dikdik, en daarna batches.

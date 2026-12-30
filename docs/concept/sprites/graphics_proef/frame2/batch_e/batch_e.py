@@ -10,20 +10,20 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'tillegs': 'langpootmug/af/tillegs.png',
-    'harvestilt': 'hooiwagen/af/harvestilt.png',
-    'stellet': 'ster_pseudo/fase1_ster/af/stellet.png',
-    'supernyx': 'ster_pseudo/fase2_supernova/af/supernyx.png',
-    'singulord': 'ster_pseudo/fase3_zwart_gat/af/singulord.png',
-    'pumakay': 'kay_pacha/af/pumakay.png',
-    'yakuray': 'uku_pacha/af/yakuray.png',
-    'mamallpa': 'pachamama/af/mamallpa.png',
+    'tillegs': 'tillegs/af/tillegs.png',
+    'harvestilt': 'harvestilt/af/harvestilt.png',
+    'stellet': 'stellet_lijn/fase1_ster/af/stellet.png',
+    'supernyx': 'stellet_lijn/fase2_supernova/af/supernyx.png',
+    'singulord': 'stellet_lijn/fase3_zwart_gat/af/singulord.png',
+    'pumakay': 'pumakay/af/pumakay.png',
+    'yakuray': 'yakuray/af/yakuray.png',
+    'mamallpa': 'mamallpa/af/mamallpa.png',
     # 18 dec, Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong"
     'picapau': 'picapau/af/picapau.png',
     'gnomini': 'gnomini/af/gnomini.png',
     'gnomad': 'gnomad/af/gnomad.png',
-    'pecklith': 'terreurvogel/fase1/af/pecklith.png',
-    'terroraxe': 'terreurvogel/fase2/af/terroraxe.png',
+    'pecklith': 'pecklith_lijn/fase1/af/pecklith.png',
+    'terroraxe': 'pecklith_lijn/fase2/af/terroraxe.png',
     # 18 dec, Jordi: "Poliwag kan je zelf doen, op en neer laten bewegen"
     'poliwag_regional': 'poliwag_regional/af/poliwag_regional.png',
 }

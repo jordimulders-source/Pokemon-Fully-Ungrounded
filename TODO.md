@@ -5,6 +5,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 is klaar; volgorde van de rest: open lijst, dorpen aankleden (punt 11), huizen (5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14). Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
 - **Good Rod en Super Rod** liggen nergens in de wereld, terwijl de vindplaatsen ze nodig hebben.
+- **`fu_data.json` bijwerken:** `fu_soorten.py` draaien haalt nu drie Cosmic-moves (Orbit lv 18, Solar Flare lv 34, Shooting Star lv 17; van 27 dec) weer uit de learnsets in `gen_9.h`, omdat ze niet in `tools/grounded/fu_data.json` staan. Tot dan: na het draaien `git diff` op dat bestand controleren.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -41,7 +42,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Eruit, "er zal vrijwel niemand opnieuw erin komen"; "Keccles, misschien ikzelf (Sick Blik) en dat zal het wel zijn voor nu", "misschien hier en daar een cameo maar heb niemand in gedachten nog voorlopig". Keccles en Sick Blik (`TRAINER_SICKBLIK_DEV`) staan nog in de code; de plek in de wereld is open.
 
 ## Sprites opknappen (Jordi, 24 nov)
-- "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
+- "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibuilder/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.

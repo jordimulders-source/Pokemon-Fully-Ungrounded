@@ -10,11 +10,11 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'zandloper2': 'zandloper/fase2/af/brainglass.png',
-    'shuppetto': 'banette_evo/af/shuppetto.png',
-    'sunflora_evo': 'sunflora_evo/af/sunova.png',
-    'solrock_evo': 'solrock_evo/af/solclipse.png',
-    'bloedmaan': 'lunatone_evo/af/lunacrim.png',
+    'zandloper2': 'grainglass_lijn/fase2/af/brainglass.png',
+    'shuppetto': 'shuppetto/af/shuppetto.png',
+    'sunflora_evo': 'sunova/af/sunova.png',
+    'solrock_evo': 'solclipse/af/solclipse.png',
+    'bloedmaan': 'lunacrim/af/lunacrim.png',
     'dustly': 'dustly/af/dustly.png',
     'hauntflare': 'hauntflare/af/hauntflare.png',
     'claydol_regional': 'baltoy_regional/claydol_af/claydol_regional.png',
@@ -23,7 +23,7 @@ SOORTEN = {
     'pincurchin_regional': 'pincurchin_regional/af/pincurchin_regional.png',
     'staryu_regional': 'staryu_regional/staryu/af/staryu_regional.png',
     'starmie_regional': 'staryu_regional/starmie/af/starmie_regional.png',
-    'muk_regional': 'muk_hoenn/af/muk_regional.png',
+    'muk_regional': 'muk_regional/af/muk_regional.png',
     'dj_rotom': 'dj_rotom/af/dj_rotom.png',
     'regiaqua': 'regiaqua/af/regiaqua.png',
     'regicosmo': 'regicosmo/af/regicosmo.png',

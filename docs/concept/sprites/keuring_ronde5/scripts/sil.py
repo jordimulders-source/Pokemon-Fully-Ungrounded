@@ -3,7 +3,7 @@ import sys
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from sheet import *
 O = sys.argv[1]
-top = [S + 'alpaca/ronde5/anim_front.png', S + 'olinguito/ronde5/anim_front.png', S + 'nachtaap/ronde5/anim_front.png',
+top = [S + 'palpaca/ronde5/anim_front.png', S + 'olinguito/ronde5/anim_front.png', S + 'nocticue/ronde5/anim_front.png',
        S + 'cuyby/ronde1/anim_front.png', S + 'dj_rotom/ronde1/anim_front.png']
 labels_top = ['alpaca r5', 'olinguito r5', 'nachtaap r5', 'cuyby A', 'DJ Rotom']
 bot = [G + n + '/anim_front_gba.png' for n in ['mareep', 'zigzagoon', 'aipom', 'skitty', 'torchic']] + [G + 'rotom/wash/anim_front.png']

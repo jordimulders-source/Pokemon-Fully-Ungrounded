@@ -66,5 +66,5 @@ Kustpad_Text_Sign1:
 
 Kustpad_Text_Sign2:
 	.string "Kustpad\n"
-	.string "East: Havenstad$"
+	.string "East: Malos Aires$"
 

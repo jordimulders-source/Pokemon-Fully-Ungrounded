@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/langpootmug/af/tillegs.png 22x24 oy1 ox1 pal2 (eerste tabel kleurtabel.py)

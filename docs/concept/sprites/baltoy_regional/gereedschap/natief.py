@@ -1,5 +1,5 @@
 # Haalt het eigen pixelraster van het Gemini-model terug -> gereedschap/natief.png
-# Baltoy-regional: kopie van mightyena_evo/gereedschap/natief.py, model r5, pitch gezocht 9,9-10,4.
+# Baltoy-regional: kopie van alphyena/gereedschap/natief.py, model r5, pitch gezocht 9,9-10,4.
 # (blokjes ±10 px op een uitvergroting van de kop). Natief 99x99, figuur x15-88, y14-83 (74x70).
 import numpy as np; from PIL import Image
 IN='referenties/gemini_gekozen_r5.png'; OUT='gereedschap/natief.png'

@@ -10,18 +10,18 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'hitmongroove': 'hitmontop_evo/af/hitmongroove.png',
-    'krassault': 'octillery_evo/af/krassault.png',
+    'hitmongroove': 'hitmongroove/af/hitmongroove.png',
+    'krassault': 'krassault/af/krassault.png',
     'dundragoon': 'dundragoon/af/dundragoon.png',
-    'colugo': 'emolga_evo/af/volugo.png',
-    'fruitvampier': 'emolga_evo_fase3/af/batango.png',
-    'ledian_evo': 'ledian_evo/af/ledinaut.png',
+    'colugo': 'volugo/af/volugo.png',
+    'fruitvampier': 'batango/af/batango.png',
+    'ledian_evo': 'ledinaut/af/ledinaut.png',
     'oddish_regional': 'oddish_regional/af/oddish_regional.png',
     'gloom_regional': 'oddish_regional/gloom_sprite/af/gloom_regional.png',
     'vileplume_regional': 'oddish_regional/vileplume_sprite/af/vileplume_regional.png',
     'baltoy_regional': 'baltoy_regional/af/baltoy_regional.png',
     'lotad_gaucho': 'lotad_regional/af/lotad_gaucho.png',
-    'grimer_regional': 'grimer_hoenn/af/grimer_regional.png',
+    'grimer_regional': 'grimer_regional/af/grimer_regional.png',
     'hitmonlee_regional': 'hitmonlee_regional/af/hitmonlee_regional.png',
 }
 

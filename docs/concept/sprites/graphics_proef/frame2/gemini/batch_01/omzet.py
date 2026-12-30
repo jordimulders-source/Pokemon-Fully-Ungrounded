@@ -5,9 +5,9 @@ from PIL import Image
 import scipy.ndimage as nd
 sys.path.insert(0, '../..'); from f2lib import save_anim_front, render_gif
 S = '../../../../'
-F = dict(palpaca='alpaca/af/palpaca.png', llamauler='lama/fase2/af/lama.png', cholucha='lama/fase3/af/lama3.png',
-         bandolingo='olinguito_v2/af/olinguito.png', coathief='coathief/af/coathief.png', vigiloot='wasbeer/af/wasbeer.png',
-         nocticue='nachtaap/af/nachtaap.png', moonkey='nachtaap_evo/af/nachtaap_evo.png')
+F = dict(palpaca='palpaca/af/palpaca.png', llamauler='llamauler_lijn/fase2/af/lama.png', cholucha='llamauler_lijn/fase3/af/lama3.png',
+         bandolingo='bandolingo/af/olinguito.png', coathief='coathief/af/coathief.png', vigiloot='vigiloot/af/wasbeer.png',
+         nocticue='nocticue/af/nachtaap.png', moonkey='moonkey/af/nachtaap_evo.png')
 ANIM = 'ANIM_V_SLIDE'
 for n, p in F.items():
     im = Image.open(S+p); a = np.array(im)[:64]; pal = im.getpalette()

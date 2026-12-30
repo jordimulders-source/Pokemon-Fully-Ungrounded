@@ -18,7 +18,7 @@ def buur(n):
     a=np.array(im); p=Image.fromarray(a,'P'); p.putpalette(ipal(IPI.get(n,0))); return rgba(p)
 F=rgba(Image.open(front).crop((0,0,64,64)))
 I=Image.open(D+'icon.png'); f1=rgba(I.crop((0,0,32,32))); f2=rgba(I.crop((0,32,32,64)))
-O=rgba(Image.open(D+onder)); V=rgba(Image.open('docs/concept/sprites/viscacha/icoon/af/icon.png').crop((0,0,32,32)))
+O=rgba(Image.open(D+onder)); V=rgba(Image.open('docs/concept/sprites/zapacha/icoon/af/icon.png').crop((0,0,32,32)))
 tegels=[('front (4x)',F.resize((256,256),Image.NEAREST)),('onderlaag',O.resize((256,256),Image.NEAREST)),('icoon f1',f1.resize((256,256),Image.NEAREST)),
         ('icoon f2',f2.resize((256,256),Image.NEAREST)),('viscacha-icoon',V.resize((256,256),Image.NEAREST)),(b1,buur(b1).resize((256,256),Image.NEAREST)),(b2,buur(b2).resize((256,256),Image.NEAREST))]
 W=Image.new('RGB',(len(tegels)*266+10,330),(98,156,131)); d=ImageDraw.Draw(W)

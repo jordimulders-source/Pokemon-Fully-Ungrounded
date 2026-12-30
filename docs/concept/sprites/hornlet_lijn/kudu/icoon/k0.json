@@ -1,0 +1,9 @@
+{
+ "front": "docs/concept/sprites/hornlet_lijn/kudu/af/kudoro.png",
+ "model": "docs/concept/sprites/hornlet_lijn/kudu/icoon/gemini/h3_a.png",
+ "uit": "docs/concept/sprites/hornlet_lijn/kudu/icoon/k0",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: goudbruin lijf 7/6/8 (hoofdkleur), stalen hoorns grijs 2/1, witte strepen 3"
+ }
+}

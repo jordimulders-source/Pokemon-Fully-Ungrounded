@@ -7,8 +7,8 @@
 python3 bouw2.py naam s_lijf s_kop s_oren"""
 import sys,numpy as np
 from PIL import Image
-sys.path.insert(0,'docs/concept/sprites/viscacha/icoon/onderdelen'); import delen as Dl
-D='docs/concept/sprites/viscacha/'
+sys.path.insert(0,'docs/concept/sprites/zapacha/icoon/onderdelen'); import delen as Dl
+D='docs/concept/sprites/zapacha/'
 naam,s_l,s_k,s_o=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4])
 fr=np.array(Image.open(D+'af/viscacha.png'))[:64]; L=open(D+'af/normal.pal').read().split('\n'); FP=np.array([[int(v) for v in L[3+k].split()[:3]] for k in range(16)])
 rgb=FP[fr].astype(float); lab=np.load(D+'icoon/onderdelen/delen.npy'); names=[d[0] for d in Dl.DELEN]

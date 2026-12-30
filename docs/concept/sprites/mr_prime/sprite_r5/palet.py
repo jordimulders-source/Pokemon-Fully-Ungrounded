@@ -1,4 +1,4 @@
-# r5-palet: koel blauwgrijs zoals Alphyena (mightyena_evo/af), wit blijft wit. Pak/hoed/haar/benen 1 tint lichter.
+# r5-palet: koel blauwgrijs zoals Alphyena (alphyena/af), wit blijft wit. Pak/hoed/haar/benen 1 tint lichter.
 import numpy as np
 PAL5=[(16,16,24),(40,40,54),(66,70,92),(100,106,132),(128,124,146),(164,162,178),(200,200,212),(248,248,248)]
 GEZICHT=lambda y,x: 13<=y<=26 and 22<=x<=50     # gezicht + snor + neus + ogen: tonen 1-op-1 (geen verschuiving)

@@ -1,8 +1,8 @@
 # Werkwijze overworldsprite (compact, verplicht)
 
-Bewezen op de viscacha (19 nov): `docs/concept/sprites/viscacha/overworld/gemini_route/af/overworld.png`. Test met twee routes naast elkaar: **Gemini-route** (A) tegen **eigen route** zonder Gemini (B, uit front/rug/icoon + meetregels). Jordi: "Gemini is echt zeer goed" · "en de eigen route echt heel matig" · "dit is no contest". Dus: altijd via Gemini.
+Bewezen op de viscacha (19 nov): `docs/concept/sprites/zapacha/overworld/gemini_route/af/overworld.png`. Test met twee routes naast elkaar: **Gemini-route** (A) tegen **eigen route** zonder Gemini (B, uit front/rug/icoon + meetregels). Jordi: "Gemini is echt zeer goed" · "en de eigen route echt heel matig" · "dit is no contest". Dus: altijd via Gemini.
 
-**Oordeel Jordi (19 nov), letterlijk:** "alles is in de eigen route slechter, behalve misschien de staart positie, maar de staart vorm klopt ook niet. Plus gemini is wel consistent met andere sprites. Zijaanzicht is goed, hoofd naar verhouding, rug naar verohuding, aan de voorkant is die herkenbaar, met alle belangrijke elementen, terwijl eigen route het hoofd verschrikkelijk is, en de ogen wederom gewoon niet goed zijn, met te dikke heupen. Gemini geef ik een 9 tot 9,5 en de eigen route hooguit een 4". Naslag: `docs/concept/sprites/rug_icoon_studie/overworld/` (meetstudie) en `viscacha/overworld/PROMPT_OW.md` (prompts en rondes).
+**Oordeel Jordi (19 nov), letterlijk:** "alles is in de eigen route slechter, behalve misschien de staart positie, maar de staart vorm klopt ook niet. Plus gemini is wel consistent met andere sprites. Zijaanzicht is goed, hoofd naar verhouding, rug naar verohuding, aan de voorkant is die herkenbaar, met alle belangrijke elementen, terwijl eigen route het hoofd verschrikkelijk is, en de ogen wederom gewoon niet goed zijn, met te dikke heupen. Gemini geef ik een 9 tot 9,5 en de eigen route hooguit een 4". Naslag: `docs/concept/sprites/rug_icoon_studie/overworld/` (meetstudie) en `zapacha/overworld/PROMPT_OW.md` (prompts en rondes).
 
 ## Gemini is leidend (Jordi, 19 nov)
 - Overworldsprites maken we via Gemini; Gemini is leidend.
@@ -22,7 +22,7 @@ Nieuw gesprek, alleen de bijlage met onze sprites op 8× naast elkaar (geen voor
 >
 > Chibi proportions like HGSS walking sprites: head a bit larger, body compact, each view about <0,43 × fronthoogte> pixels tall. Black outline, flat colors with one shade. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 
-Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in plaats van alleen de front, de bouw expliciet in woorden, en een AVOID-regel. Volledige tekst en rondes: `docs/concept/sprites/viscacha/overworld/PROMPT_OW.md`.
+Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in plaats van alleen de front, de bouw expliciet in woorden, en een AVOID-regel. Volledige tekst en rondes: `docs/concept/sprites/zapacha/overworld/PROMPT_OW.md`.
 
 ## Lat (Jordi, 19 nov)
 "ik vind hem ook gewoon af, de overworld sprites hoeven allemaal niet perfect te zijn, ze moeten herkenbaar zijn en consistent". Dus weinig rondes: zodra hij herkenbaar is en consistent met de bestaande overworldsprites, is hij af.

@@ -10411,3 +10411,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: "Uitstekend, dit moet de standaard worden qua kwaliteit". In de game: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse, Mirror Cave, Geyser Grotto, The Stargazer, Midnight Line, Blackout Bog, Station Unknown en de gyms van Salterra, San Picante, Rio de Saudade en Switi Moksi City. Cueva Club en Outer Sielo krijgen nog een versie 3.
 - De zaal slaat bij de laatste Pokémon alleen nog om bij een gymleider (Jordi: "Alleen bij leader lijkt em wel tof"), ook in de Cosmic-gym.
 - Opgelost: bij achtergronden met veel beweging kwamen zwarte blokken in beeld; bewegende stukjes worden nu pas geladen als ze nodig zijn.
+
+### [v.0.0.2333] - Protagonisten: duiken
+- Alle negen liggen nu op de duik-Pokémon zoals Brendan, in zijn onderwaterkleuren en met hun eigen hoofd.

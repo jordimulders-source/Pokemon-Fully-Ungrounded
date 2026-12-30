@@ -185,3 +185,21 @@ def bal(P,w,veld,kleur):
                 if v and not(y<=21+hy and x>11 and f.getpixel((x,y))): f.putpixel((x,y),v)
         uit.append(f)
     return uit
+# duiken: Brendans duikvel en onderwaterpalet letterlijk, alleen het hoofd is van henzelf
+DUIKTINT=[(15,0),(8,40),(7,64),(6,92),(5,121),(9,160)]
+def duiken(P,w,duik):
+    """per vak: Brendans Pokémon, lijf, armen en handen; eigen hoofd met de ogen op zijn plek, in zijn zes blauwtinten"""
+    uit=[]; lum=[.3*r+.59*g+.11*b for r,g,b in P.p]
+    for k,(dx,dy,rij,x0) in enumerate(((8,-5,13,0),(8,-6,13,0),(7,-6,14,17))):
+        f=P.leeg(); q=w.crop((k*16,0,k*16+16,32)); vol=lambda x,y:0<=x<16 and 0<=y<32 and q.getpixel((x,y))
+        for y in range(rij,32):
+            for x in range(32):
+                if x>=x0 or y>15: f.putpixel((x,y),duik.getpixel((k*32+x,y)))
+        for y in range(22):
+            for x in range(16):
+                v=vol(x,y)
+                if not v: continue
+                rand=not all(vol(x+a,y+b) for a,b in((1,0),(-1,0),(0,-1))) and lum[v]<155
+                f.putpixel((x+dx,y+dy),15 if rand else min(DUIKTINT,key=lambda t:abs(t[1]-lum[v]*.75))[0])
+        uit.append(f)
+    return uit

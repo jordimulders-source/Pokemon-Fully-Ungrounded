@@ -28,7 +28,7 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 |---|---|---|
 | **Altiplano Trail** | Hoogvlakte | hoogvlakte van de Andes |
 | **Nevado Pass** | Bergroute | *nevado* = besneeuwd, besneeuwde bergtop |
-| Bajada Path (werknaam, nog niet goedgekeurd) | Jungle-afdaling | *bajada* = afdaling |
+| **Liana Drop** | Jungle-afdaling (was Bajada Path) | liaan + afdaling |
 | **Orilla Walk** | Meerroute | *orilla* = oever |
 | **Riel Road** | Spoorroute | *riel* = rails |
 | **Corriente Walk** | Rivierroute | *corriente* = stroming |
@@ -37,14 +37,19 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
 | **Dulce Dunes** | Woestijnroute | *dulce de leche*, zandkleurig ("is eigenlijk wel tof", 30 dec) |
 | **Pincho Road** | Cactuswoestijn | *pincho* = stekel ("Pincho Road ook", 30 dec) |
+| **Poncho Pass** | Hoge pas | poncho, tegen de kou |
+| **Tango Coast** | Kustpad | op weg naar Malos Aires |
+| **Yerba Road** | Watervalroute | *yerba* = het blad van mate |
+| **Inti Trail** | Inkapad | *Inti* = zonnegod van de Inca's |
 
-**Bajada Path (Jordi, 25 dec):** "ik moet nog wennen aan de namen en sowieso is dit nog een werknaam die ik nog niet eens expliciet had goedgekeurd, dus daarom blijft die sws nog niet hangen". Noem in gesprekken met Jordi altijd de werktitel erbij, zodat hij weet welke plek het is.
+**Bajada Path (Jordi, 25 dec; op 30 dec vervangen door Liana Drop):** "ik moet nog wennen aan de namen en sowieso is dit nog een werknaam die ik nog niet eens expliciet had goedgekeurd, dus daarom blijft die sws nog niet hangen". Noem in gesprekken met Jordi altijd de werktitel erbij, zodat hij weet welke plek het is.
 
 In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de borden in `data/maps/*/scripts.inc` en `scherm` in `tools/grounded/maptools/sielo_wereld.py`. Max. 16 tekens.
 
 ## Cape Quechua (naam van Jordi)
 - "Cape Quechua zou ook een toffe naam zijn trouwens"; Cape Cocha (voorstel Claude) "vind ik niet goed. Je zou niet een cape kunnen verstoppen in de bergen?"
-- Voorstel Claude: een landtong in het **Hoog meer** (hoog in de Andes, waar het Quechua vandaan komt), verstopt en pas later bereikbaar. Jordi (30 dec): "Cape Quechua moeten we wel iets mee doen ja". Uitwerking open.
+- Voorstel Claude: een landtong in het **Hoog meer** (hoog in de Andes, waar het Quechua vandaan komt), verstopt en pas later bereikbaar. Jordi (30 dec): "Cape Quechua moeten we wel iets mee doen ja", "Cape Quechua was geen nee" (op het uitgewerkte voorstel hieronder).
+- Uitgewerkt voorstel Claude (30 dec): je ziet de landtong al bij je eerste bezoek liggen, met één licht aan het eind; de stroming is te sterk tot je beter kunt surfen. Er woont een oude vuurtorenwachter, waar nooit een schip komt; hij weet niet meer voor wie het licht brandt. 's Nachts blijkt het voor Mamallpa te zijn. Details open.
 
 ## Gymsteden: stand 30 dec
 - Jordi: "Salterra, Helado Heights, San Picante, Las Ruincas, Astrazonas vind ik goed."
@@ -55,12 +60,6 @@ In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de b
 ## Routes die nog een naam nodig hebben
 Vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail, Espina Road, Quebrada Road, Faro Walk, Brisa Coast, Garua Way, Rocio Walk, Chasqui Trail, Tambo Trail (Jordi, 23 dec: "voor de rest nog niet overtuigd"); Eco Canyon (Jordi, 30 dec: "klinkt meer als ecologisch"). Bij Dulce Dunes en Pincho Road vervielen Mirage Trail en Tuna Trail.
 
-Nog open (Claude, 23 dec; Jordi heeft hier nog niets over gezegd):
+Op 30 dec niet gekozen: Pisco Pass, Soroche Pass, Wayra Pass, Siesta Pass, Ceviche Coast, Pampero Coast, Alfajor Shore, Viento Walk, Guava Grove, Rugido Way, Tereré Trail, Tucano Way, Choclo Climb, Chaski Road, Quipu Trail, Quinoa Climb, Caipora Path, Cacao Descent.
 
-| Werktitel | Suggesties |
-|---|---|
-| Hoge pas | Pisco Pass, Soroche Pass (*soroche* = hoogteziekte) |
-| Kloven | Canela Canyon (*canela* = kaneel, roodbruin) |
-| Kustpad | Ceviche Coast, Pampero Coast (*pampero* = koude wind over de pampa) |
-| Watervalroute | Guava Grove, Rugido Way (*rugido* = gebrul, van de waterval) |
-| Inkapad | Choclo Climb (*choclo* = Andesmais), Chaski Road (*chaski* = Inca-koerier) |
+**Kloven, open** (Jordi: "kloven meer suggesties"; niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge). Ronde 3 (Claude): Bandido Gulch, Guanaco Gulch, Grito Gorge (*grito* = schreeuw), Cumbia Canyon, Rojo Ravine.

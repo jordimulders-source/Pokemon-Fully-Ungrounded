@@ -4,6 +4,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 is klaar; volgorde van de rest: open lijst, dorpen aankleden (punt 11), huizen (5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14). Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
+- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -12,7 +13,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Waterval in de jungle-gevechtsachtergrond: 27 of 28 dec | `docs/concept/gevechtsachtergronden/r3_stijl/waterval_oud_nieuw.png` |
-| Eén artstijl: keuzes 1–3 uit de stijlcontrole | `docs/concept/stijlcontrole_28dec/README.md` |
 | Interieurs ronde 4 (sambaschool, boomhut, berghut) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

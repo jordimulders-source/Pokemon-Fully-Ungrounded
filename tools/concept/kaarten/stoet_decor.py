@@ -184,18 +184,9 @@ def verftafel():
     op=[]
     for R in (MAGR,GEEL5,GRN): v=V(7,5,6); v.cil(3.5,2.6,3.2,2.2,0,6,KALK,lambda q,R=R:(np.zeros(len(q.x)),[KALK,R],np.where((q.nz>.6)|(rij(q.z)==4)|((rij(q.z)==3)&(rij(q.x)%3==0)),1,0))); op.append(v.af(LIJN))
     k=C(9,4); k.r(0,1,4,2,HOUT[1]); k.r(5,0,8,3,TURK[1]); k.r(5,0,8,0,TURK[0]); k.outline(LIJN); return bovenop(tafel(2),(op[0],1,12),(op[1],10,9),(op[2],19,12))
-def zuil6():
-    """zuil met Poké Ball: het motief van de poort buiten, in Bug-groen"""
-    v=V(14,10,30); v.doos(0,14,0,10,0,3,KALK); v.cil(7,5,5,3.6,3,16,KALK,lambda q:np.where(q.nz>.6,0,.5+(rij(q.x)%4==0)*.9)); v.doos(1,13,.5,9.5,16,18.5,BLAD,lambda q:np.where(q.nz>.6,0,1)); o=af(v); c=C(16,o.h); c.at(o,0,0); X,Y=8,7
-    for y in range(15):
-        for x in range(16):
-            q=math.hypot(x-7.5,y-6.5); m=math.hypot(x-7.5,y-7)
-            if q<7: c.p(x,y,LIJN if q>6 or abs(y-7)<1 or m<2.8 else (ROOD if y<7 else KALK)[0 if x+y<10 else 1 if x+y<17 else 2])
-            if m<1.7: c.p(x,y,KALK[0])
-    return c
 if __name__=='__main__':
     import sys
-    L=[wagen(5,rups,MAGR,GEEL5),wagen(4,rups,MAGR,GEEL5),wagen(4,vlinder,HERA,GEEL5),wagen(4,kever(),GEEL5,ROOD),wagen(3,kever(HERA),KALK,HERA),wagen(3,rups,TURK,KALK),wagen(2,bij,TURK,MAGR),wagen(2,bloemen,GRN,KALK),koningsvlinder(),schot([(0,0),(1,0),(2,0),(3,0)],4,1),schot([(0,0),(1,0),(1,1),(1,2)],2,3),poortje(TURK,0),*[vloertrom(R,n,k) for R,n in ((ROOD,0),(HERA,1),(MAGR,2)) for k in (0,1)],gordijn(ROOD,0,0),gordijn(ROOD,0,1),gordijn(HERA,1,0),gordijn(MAGR,2,0),deurtje(),bel16(),bloempot(),zuil6(),naaimachine(),raam_(uit='zee',gord=ROOD)]
+    L=[wagen(5,rups,MAGR,GEEL5),wagen(4,rups,MAGR,GEEL5),wagen(4,vlinder,HERA,GEEL5),wagen(4,kever(),GEEL5,ROOD),wagen(3,kever(HERA),KALK,HERA),wagen(3,rups,TURK,KALK),wagen(2,bij,TURK,MAGR),wagen(2,bloemen,GRN,KALK),koningsvlinder(),schot([(0,0),(1,0),(2,0),(3,0)],4,1),schot([(0,0),(1,0),(1,1),(1,2)],2,3),poortje(TURK,0),*[vloertrom(R,n,k) for R,n in ((ROOD,0),(HERA,1),(MAGR,2)) for k in (0,1)],gordijn(ROOD,0,0),gordijn(ROOD,0,1),gordijn(HERA,1,0),gordijn(MAGR,2,0),deurtje(),bel16(),bloempot(),naaimachine(),raam_(uit='zee',gord=ROOD)]
     S=C(480,250); S.r(0,0,479,249,VLOER_[1]); x=y=4; rh=0
     for o in L:
         if x+o.w>475: x=4; y+=rh+6; rh=0

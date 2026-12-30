@@ -29,10 +29,11 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 ## De Lont
 - In elke zaal staan bij de oven een kruitvat, de vuurmond en een emmer. Pak een zak, loop een ronde en steek het spoor bij de vuurmond aan: de vlam rent je route na, met de camera erachteraan.
 - Alles wat recht naast het spoor staat, vat vlam. Alle korven van een zaal moeten in één keer branden (dan gaat de deur open), anders doven ze. Een touw blijft door: het laat een brug zakken of een hek omhoogspringen; het teken op de paal staat ook bij de brug of het hek.
+- **Wat kan branden, hangt aan het pad (Jordi, 30 dec: "niet meteen intuitief wat je specifiek in de fik moet zetten", "lijkt ook alsof er iets tussen het vuur zit"):** van elke korf en elk touw hangt een touwtje over de rand tot op de gang (`eindje()` in `lont.py`). Daar springt een vlammetje over; leg je er kruit langs, dan klikt het. A op een korf, touw, brug of hek zegt wat eraan vastzit en wat er gebeurt als het brandt.
 - Kom je op je eigen spoor, dan vervalt de lus ertussen (die blijft als losse korrels liggen); recht teruglopen veegt het spoor op. De emmer zet de zaal terug.
 - Zaal 1: twee keer aansteken, zaal 2: drie keer, zaal 3: vier keer; elk met precies één winnende ronde. `lont.py` rekent dat bij elke bouw na. Zalen zoeken: `lont_zoek.py`.
 - De standen wisselen alleen terwijl je bij de oven staat, met de emmer ernaast: vastlopen kan dus niet.
-- Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad [film.mp4]`.
+- Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad|uitleg [film.mp4]`.
 
 ## Het Dakraam
 - Drie moestuinen in een schemerige kas, elk met terrassen boven elkaar; per zaal staat er steeds één dakluik open (zaal 1 twee luiken, zaal 2 drie, zaal 3 vier). Elk luik schijnt op een vast vlak van 6x6 cellen; op de hoeken ligt hetzelfde teken (kleur en vorm) als op het bordje aan het touw.
@@ -53,6 +54,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - Spelregels en bollen in de ROM: `src/gym_planeten.c` (tabellen uit `gymzaal_planeten.py`). Klok en planeet staan in tijdelijke variabelen, dus opslaan op een planeet werkt. Test: `python3.11 tools/grounded/maptools/planetentest.py <uitmap> oplossing|rand|mis|stad [film.mp4]`.
 
 ## Een gym bouwen of wijzigen
+- **Zuil, podium en uitgangsmat komen altijd uit `gymdelen.py`** (zelfde tekening, maat, plek en schaduw in elke gym; alleen kleur en teken wisselen). Voor en na: `podium_voor_na.png`.
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).
 2. In de ROM: functie per gym in `tools/grounded/maptools/gymzalen.py` (staat een plek in `GYM`, dan gaat de deur in de stad vanzelf open), dan `sielo_wereld.py <w>` en `debug_zone_warps.py`.
 3. Uitspelen in de emulator volgens de oplosser: `python3.11 tools/grounded/maptools/zaaltest.py <uitmap> zandloper 1 [film.mp4]` (script 1 van `testrom.py` = `warp MAP_ZOUTVLAKTE_GYM, 7, 45; waitstate`).

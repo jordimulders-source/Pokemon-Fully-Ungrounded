@@ -16,6 +16,21 @@ def tabellen(Z,vlag):
     s+='\nstatic const u8 sLeiderKorven[][2] = '+ce(Z['leiderkorven'])+';\n'
     s+='\n// soort (kruit, as, roet) x verbindingen (1 noord, 2 zuid, 4 west, 8 oost) x vier tegels\nstatic const u16 sSpoorTegels[3][16][4] =\n{\n'+''.join('    {\n'+''.join('        {'+', '.join(f'0x{v:04X}' for v in Z['kruit'][q*16+m])+'},\n' for m in range(16))+'    },\n' for q in range(3))+'};\n'
     open(R+'src/data/gym_lont.h','w').write(s)
+MERK=('a red triangle','a blue circle','a purple square','a yellow diamond','a green plus')      # volgorde van MERK in lont.py
+def uitleg(Z,vlag,sign,T,E,N):
+    """A op een korf, touw, brug of hek zegt wat eraan vastzit en wat er gebeurt als het brandt"""
+    s='';t='';bg=[]
+    def bord(n,cellen,vl,voor,na):
+        nonlocal s,t; t+=T(n,voor)+(T(n+'Na',na) if na else ''); [bg.append(sign(*c,E(n))) for c in cellen]
+        s+=f'{E(n)}::\n\tlockall\n\tgoto_if_set {vl}, {E(n+"Na")}\n\tmsgbox {N}_Text_{n}, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n{E(n+"Na")}::\n'+(f'\tmsgbox {N}_Text_{n}Na, MSGBOX_DEFAULT\n' if na else '')+'\treleaseall\n\tend\n\n'
+    for i,z in enumerate(Z['zalen'],1):
+        bord(f'Korf{i}',[k['cel'] for k in z['korven']],vlag[z['dg']],'A bowl of coals with a bit of rope hanging out.|A burning trail past that rope would light it.','The bowl is burning nicely.')
+        for d in z['doelen']:
+            m=MERK[d['n']]; hek=d['s']=='v'; q=next(k for k in z['touwen'] if k['g']==d['g']); g=d['g']
+            bord(f'Touw{g}',[q['cel']],vlag[g],f'A rope, marked with {m}.|'+('It holds down the gate with the same sign. If it burns, the gate jumps up.' if hek else 'It holds up the bridge with the same sign. If it burns, the bridge drops.'),'Only a burnt end is left. '+('The gate is up.' if hek else 'The bridge is down.'))
+            if hek: bord(f'Hek{g}',[d['plaat']],vlag[g],f'There is a gate in the floor here. The rope with {m} holds it down.',f'The gate is up. The rope with {m} is gone.')
+            else: bord(f'Brug{g}',[d['cel'][0],d['cel'][-1]],vlag[g],f'The bridge is up. The rope with {m} is holding it.',None)
+    return bg,s,t
 def lont(Z,N,ID,h):
     obj,sign,tekst=h['obj'],h['sign'],h['tekst']; ob=[];bg=[];t='';s=''; KL='FLAG_LONT_KLAAR'; vlag={}
     for i,z in enumerate(Z['zalen'],1):
@@ -30,6 +45,7 @@ def lont(Z,N,ID,h):
     t+=T('Vat','You pick up a bag of black powder. There is a hole in it.|That seems to be the idea.')+T('VatKlaar','The bowls are burning nicely. Better leave the powder alone.')+T('Kwijt','You leave the leaky bag behind and sweep up after yourself.')
     t+=T('Mond','The kiln is roaring. All it needs is a trail of powder that ends right here.')+T('Emmer','A bucket of water and a coil of new rope.|Put everything in this room back the way it was?')+T('EmmerNiets','A bucket of water. For emergencies, and for tea.')
     for z in Z['zalen']: bg+=[sign(*z['vat'],E('Vat'),'NORTH'),sign(*z['mond'],E('Mond'),'NORTH'),sign(*z['emmer'],E('Emmer'),'NORTH')]
+    b_,s_,t_=uitleg(Z,vlag,sign,T,E,N); bg+=b_; s+=s_; t+=t_
     (ix,iy),(ux,uy)=Z['lift_in'],Z['lift_uit']
     s+=f'{E("LiftIn")}::\n\tlockall\n\tgoto_if_unset {KL}, {E("Vast")}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ux}, {uy+1}\n\twaitstate\n\treleaseall\n\tend\n\n{E("Vast")}::\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
     s+=f'{E("LiftUit")}::\n\tlockall\n\tsetflag {KL}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ix}, {iy+1}\n\twaitstate\n\treleaseall\n\tend\n\n'

@@ -126,4 +126,4 @@ static const struct PlZaal sZalen[] =
 };
 
 // de schijf van het zwarte gat: zes stappen in twee tinten, als plek in de achtergrondpaletten
-static const u8 sSchijf[12] = {193, 194, 195, 197, 198, 200, 201, 207, 202, 199, 203, 204};
+static const u8 sSchijf[12] = {193, 196, 197, 198, 199, 200, 201, 205, 202, 195, 203, 204};

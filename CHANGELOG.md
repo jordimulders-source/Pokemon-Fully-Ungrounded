@@ -10471,3 +10471,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2348] - Nieves in haar gym
 - Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
 - Salvadors nieuwe tinten zijn goedgekeurd.
+
+### [v.0.0.2349] - Gymfinale: de leider spreekt eerst
+- Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
+- De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.

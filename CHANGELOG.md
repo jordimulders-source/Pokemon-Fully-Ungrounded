@@ -10196,3 +10196,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2276] - Cosmo ontworpen, gymleaders in Pokémon-animestijl
 - Jordi: Cosmo is een klein ventje met een grote bril in een overdreven stylish astronautenpak in Master Ball-kleuren, met zijn helm onder zijn arm. Prompt staat in de Gemini-balie; daarmee liggen alle acht gymleaders klaar.
 - Alle leaders behalve Ray moeten er echt uitzien als een anime character uit de Pokémon-games; dat staat nu in elke prompt.
+
+### [v.0.0.2277] - Het verhaal komt van Jordi
+- Jordi: "wil het geen ai gegenereerd verhaal laten worden", "suggesties ernaast mogen wel hoor, maar de basis liever niet". Vastgelegd bij de regels voor teksten en in `VERHAAL.md`.

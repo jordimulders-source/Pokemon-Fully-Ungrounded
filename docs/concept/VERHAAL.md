@@ -1,5 +1,7 @@
 # Verhaal, personages en mythologie
 
+- **Het verhaal komt van Jordi (30 dec: "wil het geen ai gegenereerd verhaal laten worden"; "suggesties ernaast mogen wel hoor, maar de basis liever niet"):** Claude bedenkt de basis van het verhaal niet. Suggesties ernaast mogen, herkenbaar als suggestie van Claude. Jordi wil de verhaallijn "zelf eerst helder hebben" voordat hij met Claude overlegt: tot die tijd niet zelf over de verhaallijn beginnen.
+
 ## Toon
 - Serieuzer dan Ungrounded (dat was 100% humor). Humor mag, maar is geen gimmick: droog en op zijn plek.
 - **Niet zwart-wit**, mag op momenten **filosofisch** zijn, **nooit edgelord**. Een paar puur kwaadaardige figuren mogen er tussen zitten.

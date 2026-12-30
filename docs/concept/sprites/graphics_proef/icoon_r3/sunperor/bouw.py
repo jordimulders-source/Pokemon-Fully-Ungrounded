@@ -1,5 +1,5 @@
 """Icoon-onderlaag Sunperor uit onderdelen van de front, met vaste factoren per groep
-(kopie van viscacha/icoon/onderdelen/bouw.py, aangepast aan REGELS_PER_BOUW.md 'Rechtop vogel'):
+(kopie van zapacha/icoon/onderdelen/bouw.py, aangepast aan REGELS_PER_BOUW.md 'Rechtop vogel'):
  kopgroep (kroon + kop) KB x S breed / KH x S hoog rond het halsgewricht; romp 1,0 x S; vleugel 0,95 x S aan de schouder;
  poten S breed / PL x S lang aan de heup (stompjes >= 2 px); staf dikker (1,55 x S) en korter (0,78 x S) aan de hand;
  lange veerpunt van de kroon 0,6 x S aan zijn aanhechting op de kroon.

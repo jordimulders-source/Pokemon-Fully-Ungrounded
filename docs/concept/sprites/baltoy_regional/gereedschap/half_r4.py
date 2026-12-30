@@ -1,4 +1,4 @@
-# r4: exacte 2x2-reductie van het natieve raster (68x70 -> 34x35), Krassault-stijl (octillery_evo/sprite3/half2.py).
+# r4: exacte 2x2-reductie van het natieve raster (68x70 -> 34x35), Krassault-stijl (krassault/sprite3/half2.py).
 # Niets getekend: elke spritepixel komt uit zijn 2x2-blok modelklassen (klassen.py). Gebruik: python3 gereedschap/half_r4.py [oy ox]
 # Regels per blok: >=3 transparant -> transparant; lijn (K/D) als >=2 lijnpixels, of 1 lijnpixel op de buitenrand;
 # rood als >=2 rood; anders meerderheid van de vulklassen (bij gelijkspel de donkerste: lijnen/kerven blijven).

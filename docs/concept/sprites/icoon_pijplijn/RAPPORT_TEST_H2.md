@@ -3,12 +3,12 @@
 > **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
 
 Branch: `claude/wonderful-carson-bz3qwd`. Opdracht (Jordi): "Iconen, test H2: kan Gemini ook Sunperor en Curiqui in de icoonhoek zetten? Alleen de kijkhoek; het icoon bouwen pas als ik daarom vraag." Werkwijze van test H ongewijzigd (sjabloon h_r2b, checklist per soort, 2–3 varianten per ronde, elk in een nieuw Gemini-gesprek met alleen `front_8x.png`).
-Logs (prompts, metingen, checklist per resultaat, Jordi letterlijk): `koningstiran/icoon/gemini/HOEK_LOG.md`, `nachtaap_fase3/icoon/gemini/HOEK_LOG.md`. Referentievels: `h_ref.png` per soort (`icoon_pijplijn/h2_ref.py`).
+Logs (prompts, metingen, checklist per resultaat, Jordi letterlijk): `sunperor/icoon/gemini/HOEK_LOG.md`, `curiqui/icoon/gemini/HOEK_LOG.md`. Referentievels: `h_ref.png` per soort (`icoon_pijplijn/h2_ref.py`).
 
 ## Uitkomst per soort
 | | Curiqui (aap, zwevend) | Sunperor (rechtopstaande vogel met grote kroon) |
 |---|---|---|
-| Vergelijking | Aipom, Infernape, Ambipom (`nachtaap_fase3/icoon/gemini/h_ref.png`) | Empoleon, Noctowl, Kingambit; achteraf Decidueye (`koningstiran/icoon/gemini/h_ref.png`, `h_vel_decidueye.png`) |
+| Vergelijking | Aipom, Infernape, Ambipom (`curiqui/icoon/gemini/h_ref.png`) | Empoleon, Noctowl, Kingambit; achteraf Decidueye (`sunperor/icoon/gemini/h_ref.png`, `h_vel_decidueye.png`) |
 | Model | **`h_r2b.png`** | **`h_r3a.png`** |
 | Rondes / prompts | 2 / 6 | 4 / 11 |
 | Wat lukte | kruin met maan, rug met V-strepen, gezicht naar de kijker, staart rechtsboven, healerhand; h/b 0,78 (Aipom 0,79) | gezicht vrij onder de kroon, kruin zichtbaar, vleugel dicht, alleen voeten, staf blijft; herhaalbaar (r2c ≈ r3a) |

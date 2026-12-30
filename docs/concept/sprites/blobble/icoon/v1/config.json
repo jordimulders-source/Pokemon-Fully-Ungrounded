@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/blobble/af/blobble.png",
+ "ref": "docs/concept/sprites/blobble/af/blobble.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/blobble/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: rood/roze lijf -> rood 6, roze 10, perzik 11",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   28,
+   30,
+   32,
+   34
+  ]
+ ]
+}

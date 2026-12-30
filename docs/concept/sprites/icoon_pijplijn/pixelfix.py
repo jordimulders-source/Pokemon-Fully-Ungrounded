@@ -1,4 +1,4 @@
-"""Gelogde pixelfixes op frame 1 van een icoon, daarna frame 2 opnieuw met frame2.py (zoals awki/icoon/h_ijk2/fix.py).
+"""Gelogde pixelfixes op frame 1 van een icoon, daarna frame 2 opnieuw met frame2.py (zoals princadee/icoon/h_ijk2/fix.py).
 python3 pixelfix.py <fixes.json>   fixes.json: {"bron": "<icon.png>", "uit": "<map>", "fixes": [[x, y, index, "reden"], ...]}
 Paden t.o.v. de repo-root. Schrijft icon.png, icon_anim.gif en pixelfixes.txt in "uit"."""
 import os, sys, json, numpy as np

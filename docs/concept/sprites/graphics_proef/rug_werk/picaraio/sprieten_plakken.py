@@ -3,7 +3,7 @@
 import sys
 from PIL import Image
 W='docs/concept/sprites/graphics_proef/rug_werk/picaraio/'
-fr=Image.open('docs/concept/sprites/picapau_evo/af/picaraio.png').convert('RGBA')
+fr=Image.open('docs/concept/sprites/picaraio/af/picaraio.png').convert('RGBA')
 r=Image.open(W+'nat2.png').convert('RGBA')
 pal=sorted({p[:3] for p in fr.get_flattened_data() if p[3]>128})
 def near(c): return min(pal,key=lambda q:sum((a-b)**2 for a,b in zip(c,q)))

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/blobble/af/blobble.png 31x23 oy0 ox0 pal0 (pal0: roze 3/11/10, rood 6, donker 14/15)

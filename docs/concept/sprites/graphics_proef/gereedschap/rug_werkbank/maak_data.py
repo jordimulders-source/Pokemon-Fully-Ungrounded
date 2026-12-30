@@ -20,7 +20,7 @@ d=[]
 # Palpaca, Cholucha, Coathief, Moonkey, Sunperor, Hexpress weer open (Jordi 20 dec: grootte/kop niet consistent, "alle te kleine opnieuw")
 GOEDGEKEURD={'Llamauler','Bandolingo','Vigiloot','Nocticue',
   'Zapacha','Gumfish',
-  'Grimer (regional)','Muk (regional)'}  # Grimer/Muk (regional): rug al in de ROM (graphics/pokemon/grimer|muk/hoenn/back.png, Jordi 20 dec); eerder af: viscacha/rug/af, graphics_proef/kandidaat (v0.0.946–950)
+  'Grimer (regional)','Muk (regional)'}  # Grimer/Muk (regional): rug al in de ROM (graphics/pokemon/grimer|muk/hoenn/back.png, Jordi 20 dec); eerder af: zapacha/rug/af, graphics_proef/kandidaat (v0.0.946–950)
 for b in sorted(glob.glob(S+'graphics_proef/pakketten/batch_*')):
     if not glob.glob(b+'/PROMPTS.md'): continue
     t=open(b+'/PROMPTS.md').read()

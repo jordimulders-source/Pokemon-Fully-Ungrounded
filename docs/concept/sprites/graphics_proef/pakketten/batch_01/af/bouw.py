@@ -2,9 +2,9 @@
 # nat/nat_<slug>.png komt uit gereedschap/natief.py (pitch 13-19). Cholucha overgeslagen (Jordi keurt Gemini-rug af).
 import numpy as np; from PIL import Image; from scipy import ndimage
 SP='../../../../'
-SOORT={'llamauler':'lama/fase2/af/llamauler.png','bandolingo':'olinguito_v2/af/bandolingo.png',
- 'coathief':'coathief/af/coathief.png','vigiloot':'wasbeer/af/vigiloot.png',
- 'nocticue':'nachtaap/af/nocticue.png','moonkey':'nachtaap_evo/af/moonkey.png'}
+SOORT={'llamauler':'llamauler_lijn/fase2/af/llamauler.png','bandolingo':'bandolingo/af/bandolingo.png',
+ 'coathief':'coathief/af/coathief.png','vigiloot':'vigiloot/af/vigiloot.png',
+ 'nocticue':'nocticue/af/nocticue.png','moonkey':'moonkey/af/moonkey.png'}
 def rgb(a,pal,bg=(255,255,255)):
     p=list(pal); p[0:3]=list(bg); im=Image.fromarray(a.astype('uint8'),'P'); im.putpalette(p); return im.convert('RGB')
 vel=[]

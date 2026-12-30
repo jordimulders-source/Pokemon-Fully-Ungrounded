@@ -40,8 +40,8 @@ rows=[[groot(C,8),r4(8),model(8)],
       [groot(C[8:44,0:26],12),r4(12,(0,8,26,44)),model(12,(0,8,26,44))],
       [groot(var[v][8:28,20:52],8) for v in 'ABC'],
       [groot(C,1,L),groot(C,1,D),groot(C,2,L),groot(C,2,D),
-       rgbgroot('../../mightyena_evo/af/alphyena.png',1,bg=L),rgbgroot('../../mightyena_evo/af/alphyena.png',1,bg=D),
-       rgbgroot('../../mightyena_evo/af/alphyena.png',2,bg=L),rgbgroot('../../mightyena_evo/af/alphyena.png',2,bg=D)]]
+       rgbgroot('../../alphyena/af/alphyena.png',1,bg=L),rgbgroot('../../alphyena/af/alphyena.png',1,bg=D),
+       rgbgroot('../../alphyena/af/alphyena.png',2,bg=L),rgbgroot('../../alphyena/af/alphyena.png',2,bg=D)]]
 tit=['r5 8x | r4 8x | model r9',
      'kop 12x: r5 | r4 | model r9 | Mr. Rime (front.png)',
      'stok 12x: r5 | r4 | model r9',

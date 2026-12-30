@@ -2,7 +2,7 @@
 naast de kop van a2_af en van de proef op 12x."""
 import sys,numpy as np, importlib.util
 from PIL import Image, ImageDraw
-R='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/viscacha/'; S=sys.path[0]+'/'
+R='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/zapacha/'; S=sys.path[0]+'/'
 src=open(S+'kop_vector.py').read(); i=src.index('VORM={'); j=src.index('KLEUR=')
 ns={}; exec(src[i:j],ns); VORM,OOG=ns['VORM'],ns['OOG']
 Z=12

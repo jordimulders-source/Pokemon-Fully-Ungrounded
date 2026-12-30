@@ -7,7 +7,7 @@ python3 zones.py <uitnaam> [sigma] [motief_drempel]"""
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-R='/home/user/Pokemon-Fully-Ungrounded/'; D=R+'docs/concept/sprites/viscacha/'; O=sys.path[0]+'/'
+R='/home/user/Pokemon-Fully-Ungrounded/'; D=R+'docs/concept/sprites/zapacha/'; O=sys.path[0]+'/'
 naam=sys.argv[1]; SIG=float(sys.argv[2]) if len(sys.argv)>2 else 0.7; MD=float(sys.argv[3]) if len(sys.argv)>3 else 0.3
 fr=np.array(Image.open(D+'af/viscacha.png'))[:64]
 FP=np.array([[int(v) for v in l.split()[:3]] for l in open(D+'af/normal.pal').read().split('\n')[3:19]])

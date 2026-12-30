@@ -71,7 +71,7 @@ Poging 3 is afgekeurd. De meting in §2 zei alleen *hoeveel* er verandert, niet 
 - Welke beweging een soort krijgt, kiest Jordi.
 
 ## 8. Geslaagd: Gemini-bewerking van de sprite zelf (viscacha, 16 nov)
-- Jordi gaf Gemini de 8×-sprite + de prompt uit `viscacha/gemini/PROMPT_FRAME2.md`. Resultaat (`viscacha/gemini/frame2_ronde1.png`, gif ernaast): exact op het 16×-raster van de sprite, lijf/achterpoten/staart pixel voor pixel gelijk aan frame 1, kop naar achteren met open bek en voorpoten tegen de borst. Jordi: "echt verbazingwekkend goed"; alleen de snorharen ontbreken ("goed te fixen").
+- Jordi gaf Gemini de 8×-sprite + de prompt uit `zapacha/gemini/PROMPT_FRAME2.md`. Resultaat (`zapacha/gemini/frame2_ronde1.png`, gif ernaast): exact op het 16×-raster van de sprite, lijf/achterpoten/staart pixel voor pixel gelijk aan frame 1, kop naar achteren met open bek en voorpoten tegen de borst. Jordi: "echt verbazingwekkend goed"; alleen de snorharen ontbreken ("goed te fixen").
 - Werkwijze frame 2 voortaan: **de sprite zelf (8×) als bijlage**, prompt "keep pixel grid and palette, change only X", terugzetten met de middelste pixel per 16×16-vak, dan opschonen.
 - Volgende: Gengas (manen bewegen; Hoopa Unbound doet iets vergelijkbaars, zie `hoopa_unbound.gif`), prompt in `gengas/gemini/PROMPT_FRAME2.md`.
 

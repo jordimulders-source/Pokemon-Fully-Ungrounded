@@ -7,7 +7,15 @@ Hoogmeer_EventScript_Npc1::
 	end
 
 Hoogmeer_EventScript_Npc2::
-	msgbox Hoogmeer_Text_Npc2, MSGBOX_NPC
+	lock
+	faceplayer
+	checkitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, TRUE, Hoogmeer_EventScript_Npc2Klaar
+	msgbox Hoogmeer_Text_Npc2, MSGBOX_DEFAULT
+	giveitem ITEM_SUPER_ROD
+Hoogmeer_EventScript_Npc2Klaar:
+	msgbox Hoogmeer_Text_Npc2Klaar, MSGBOX_DEFAULT
+	release
 	end
 
 Hoogmeer_EventScript_Npc3::
@@ -45,7 +53,15 @@ Hoogmeer_Text_Npc1:
 
 Hoogmeer_Text_Npc2:
 	.string "The walkways are new. Before that\n"
-	.string "we shouted.$"
+	.string "we shouted.\p"
+	.string "This is the best rod on the lake,\n"
+	.string "and that is the problem. Last week\l"
+	.string "something pulled back and I was in\l"
+	.string "the water. You have it.$"
+
+Hoogmeer_Text_Npc2Klaar:
+	.string "The big ones are right at the\n"
+	.string "bottom. Hold on with both hands.$"
 
 Hoogmeer_Text_Npc3:
 	.string "My room moved three metres last\n"

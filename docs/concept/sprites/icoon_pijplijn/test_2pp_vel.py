@@ -16,9 +16,9 @@ def echt(sp):
     try: P = np.array([[int(v) for v in l.split()[:3]] for l in open(R + f'graphics/pokemon/icon_palettes/pal{pal_van(sp)}.pal').read().split('\n')[3:19]], np.uint8)
     except Exception: P = np.array(im.getpalette()[:48]).reshape(16, 3).astype(np.uint8)
     o = np.zeros((32, 32, 3), np.uint8) + G; o[a > 0] = P[a[a > 0]]; return Image.fromarray(o)
-SOORTEN = [('Zapacha', 'viscacha/af/zapacha.png', 'viscacha/icoon/b2', 'viscacha/icoon/af/icon.png'),
+SOORTEN = [('Zapacha', 'zapacha/af/zapacha.png', 'zapacha/icoon/b2', 'zapacha/icoon/af/icon.png'),
            ('Coathief', 'coathief/af/coathief.png', 'coathief/icoon/b2', None),
-           ('Princadee', 'awki/af/princadee.png', 'awki/icoon/b2', None),
+           ('Princadee', 'princadee/af/princadee.png', 'princadee/icoon/b2', None),
            ('Kadabra (regional)', 'kadabra_regional/af/kadabra_regional.png', 'kadabra_regional/icoon/b2', None)]
 W = 1200; RH = 300; vel = Image.new('RGB', (W, 20 + RH * 4 + 260), 'white'); d = ImageDraw.Draw(vel)
 for k, (naam, fr, b2, af) in enumerate(SOORTEN):
@@ -33,8 +33,8 @@ for k, (naam, fr, b2, af) in enumerate(SOORTEN):
     for i, l in enumerate(regels[:12]): d.text((x, y + 16 + 14 * i), l[:95], fill=(160, 0, 0) if l.startswith('NEE') else 0)
 y = 20 + RH * 4; d.text((10, y), 'op 1x en 2x tussen echte iconen (icon.png): raticate, yungoos, nickit, coalossal? nee: zie namen', fill=0)
 BUREN = ['raticate', 'yungoos', 'nickit', 'pidgeot', 'fearow', 'kadabra', 'alakazam', 'skwovet', 'litten', 'rookidee']
-rij = [('raticate',), ('yungoos',), ('Zapacha', 'viscacha/icoon/b2/icon.png'), ('nickit',), ('Coathief', 'coathief/icoon/b2/icon.png'),
-       ('pidgeot',), ('Princadee', 'awki/icoon/b2/icon.png'), ('fearow',), ('kadabra',), ('Kadabra r.', 'kadabra_regional/icoon/b2/icon.png'), ('alakazam',), ('skwovet',)]
+rij = [('raticate',), ('yungoos',), ('Zapacha', 'zapacha/icoon/b2/icon.png'), ('nickit',), ('Coathief', 'coathief/icoon/b2/icon.png'),
+       ('pidgeot',), ('Princadee', 'princadee/icoon/b2/icon.png'), ('fearow',), ('kadabra',), ('Kadabra r.', 'kadabra_regional/icoon/b2/icon.png'), ('alakazam',), ('skwovet',)]
 ims = [echt(r[0]) if len(r) == 1 else rgb(S + r[1]) for r in rij]
 strook = Image.new('RGB', (32 * len(ims), 32)); [strook.paste(im, (32 * i, 0)) for i, im in enumerate(ims)]
 vel.paste(strook, (10, y + 20)); vel.paste(strook.resize((strook.width * 2, 64), 0), (10, y + 70))

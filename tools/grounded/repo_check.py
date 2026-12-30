@@ -9,6 +9,7 @@ import ast, os, re, subprocess, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 os.chdir(R)
 SPR = 'docs/concept/sprites/'
+PKM = 'docs/concept/pokemon/'
 KOP = '<!-- Gemaakt door tools/grounded/repo_check.py --index; niet met de hand wijzigen. -->\n'
 MAX_KB = {'CLAUDE.md': 20, 'TODO.md': 20, '.claude/rules/*': 12, 'docs/stand/*': 40}
 
@@ -70,8 +71,8 @@ def index_sprites():
     per = {}
     for m, n, t, p in soorten():
         per.setdefault(m, []).append((n, t, p))
-    o = [KOP, '# Sprites: welke map hoort bij welke Pokémon\n',
-         'De mappen heten naar het dier of de werktitel, niet naar de Pokémon. Zoek hier de naam op; namen en types komen uit '
+    o = [KOP, '# Sprites: overzicht van de mappen\n',
+         'Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij `<eerste soort>_lijn`. Namen en types komen uit '
          '`../NAMEN.md`. In elke map: `SPEC.md` (besluiten) en `af/` (eindversie). Al het andere (`sprite_r*`, `kleur_*`, `icoon`, '
          '`gemini`, `silhouet`) zijn tussenrondes: alleen openen als je die nodig hebt.\n',
          '| Pokémon | Type | Map | Eindsprite |', '|---|---|---|---|']
@@ -98,6 +99,28 @@ def omschrijving(f):
     d = re.sub(r'\s+', ' ', d.split('\n\n')[0]).replace('|', '/')
     d = re.sub(r'^(Project Grounded|Fully Ungrounded): ', '', d)
     return (d[:150].rsplit(' ', 1)[0] + ' …' if len(d) > 150 else d) or '(geen omschrijving)'
+
+
+def index_pokemon():
+    """docs/concept/pokemon/README.md: soort -> bestand, uit de regel "Soorten:" bovenaan elk bestand"""
+    import glob
+    waar = {}
+    for f in sorted(glob.glob(PKM + '*.md')):
+        m = re.search(r'^Soorten: (.+)$', lees(f), re.M)
+        for n in (m.group(1).split('; ') if m else []):
+            waar[n] = os.path.basename(f)
+    o = [KOP, '# Pokémon: welk bestand hoort bij welke soort\n',
+         'Eén bestand per lijn, met alles wat besloten is (types, stats, moves, lore, Pokédex). Heet naar de eerste soort van de lijn. '
+         'Algemene besluiten en ideeën zonder eigen lijn: `../POKEMON.md`. Paden als `sprites/…` in deze bestanden zijn vanaf `docs/concept/`. '
+         'Nieuwe lijn: maak een bestand met bovenaan `Soorten: naam; naam` en draai `repo_check.py --index`.\n',
+         '| Pokémon | Type | Besluiten | Sprites |', '|---|---|---|---|']
+    gezien = set()
+    for m, n, t, p in sorted(soorten(), key=lambda x: x[1]):
+        n = n.replace('"', '')
+        f = next((b for s, b in waar.items() if s == n or (n not in waar and s == n.split(' (')[0])), None)
+        gezien.add(n)
+        o.append(f'| {n} | {t} | {"`" + f + "`" if f else "nog geen eigen bestand"} | `../sprites/{m}/` |')
+    return PKM + 'README.md', '\n'.join(o) + '\n'
 
 
 def index_tools():
@@ -141,7 +164,7 @@ def verwijzingen(f):
 
 def main():
     if '--index' in sys.argv:
-        for p, t in (index_sprites(), index_tools()):
+        for p, t in (index_sprites(), index_pokemon(), index_tools()):
             open(p, 'w', encoding='utf-8').write(t)
             print('geschreven:', p)
         return 0
@@ -163,7 +186,7 @@ def main():
     for m, n, t, p in soorten():
         if not os.path.exists(SPR + p):
             fout.append(f'NAMEN.md: {n}: {SPR}{p} bestaat niet')
-    for p, t in (index_sprites(), index_tools()):
+    for p, t in (index_sprites(), index_pokemon(), index_tools()):
         if not os.path.exists(p) or lees(p) != t:
             fout.append(f'{p} is verouderd: draai repo_check.py --index')
     print('\n'.join(fout) or 'alles klopt')

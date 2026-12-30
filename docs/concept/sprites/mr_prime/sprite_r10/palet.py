@@ -1,4 +1,4 @@
-# r6-palet: koel blauwgrijs zoals Alphyena (mightyena_evo/af), wit blijft wit. Pak/hoed/haar/benen 1 tint lichter dan r4
+# r6-palet: koel blauwgrijs zoals Alphyena (alphyena/af), wit blijft wit. Pak/hoed/haar/benen 1 tint lichter dan r4
 # (r4 16/32/64/96 -> lijn 16, schaduw 40, basis 66, licht 100; bolling 128 alleen in de ellipsen).
 import numpy as np
 PAL5=[(16,16,24),(40,40,54),(66,70,92),(100,106,132),(128,124,146),(164,162,178),(200,200,212),(248,248,248)]

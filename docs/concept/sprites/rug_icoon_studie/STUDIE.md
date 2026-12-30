@@ -147,7 +147,7 @@ Voorstel: eerst **viscacha** (heeft al frame 2, viervoeter) en **Gengas** (bol, 
 **Antwoorden Jordi (18 nov):**
 1. "voorlopig nog niet, maar ik ga wel pokemon in de overworld plaatsen die diverse kanten op kunnen kijken." → volgers blijven uit; soorten die in de wereld geplaatst worden krijgen een overworldsprite met alle aanzichten (voor, achter, opzij).
 2. "ja geen probleem, volg vooral game freak daarin" → het icoon mag een eigen, vereenvoudigde pose hebben, zoals bij Game Freak.
-3. "kan je dat?" → iconen: ja, zelf (script-onderlaag + maker). Ruggen: Claude schrijft de Gemini-prompts (`viscacha/rug/PROMPT_RUG.md`, `gengas/rug/PROMPT_RUG.md`), Jordi plakt ze in Gemini en kiest.
+3. "kan je dat?" → iconen: ja, zelf (script-onderlaag + maker). Ruggen: Claude schrijft de Gemini-prompts (`zapacha/rug/PROMPT_RUG.md`, `gengas/rug/PROMPT_RUG.md`), Jordi plakt ze in Gemini en kiest.
 
 ## 7. Externe hulpmiddelen (18 nov)
 Jordi: "Wat betreft de externe tools, alleen als ze gratis zijn wil ik dat doen".
@@ -156,12 +156,12 @@ Jordi: "Wat betreft de externe tools, alleen als ze gratis zijn wil ik dat doen"
 - Lokaal draaien kan hier niet (geen GPU in de container).
 
 ## 8. Proef viscacha (18 nov)
-**Rug: geslaagd** (`viscacha/rug/af/rug.png`; Jordi: "backsprites lukken iig, dat is geslaagd"). Werkwijze die werkte:
+**Rug: geslaagd** (`zapacha/rug/af/rug.png`; Jordi: "backsprites lukken iig, dat is geslaagd"). Werkwijze die werkte:
 1. Gemini, nieuw gesprek, **alleen onze 8×-front als bijlage**; het standpunt in woorden ("seen from behind and slightly above on the left … head turned in profile over its shoulder … bottom cut off by a straight line"). Een echte rug als voorbeeld (Raticate) liep erin door (kleur, vacht, oren); bijsturen in hetzelfde gesprek tekende alles opnieuw als front.
 2. Jordi kiest uit een paar pogingen (hier zijn eigen poging zonder Raticate).
 3. Gemini tekende op een exact 16-px raster: kale 1-op-1-reductie naar 64×64 in het frontpalet.
 4. Varianten voor de echte keuzes (A model / B kop +21% → "b lijkt opgeblazen"; vier ogen → oog 4), daarna alleen technische reparaties: oog uit de front, selout aan de lichtkant (keurder: zwart → index 2), schaduwsikkel. ±5 rondes, 2 keuringen.
-**Icoon: moeizaam** (zie `viscacha/icoon/PROMPT_ICOON.md`): Gemini ontwerpt zelf (r1) of verkleint de front (r2 met voorbeeld); de verkleinde front + opschonen gaf de juiste pose maar was "plat van kleur", te groot en zonder perspectief.
+**Icoon: moeizaam** (zie `zapacha/icoon/PROMPT_ICOON.md`): Gemini ontwerpt zelf (r1) of verkleint de front (r2 met voorbeeld); de verkleinde front + opschonen gaf de juiste pose maar was "plat van kleur", te groot en zonder perspectief.
 **Overworld:** Gemini maakte een Raichu/Pachirisu; nog open.
 
 ## 9. Proef overworld viscacha (19 nov)

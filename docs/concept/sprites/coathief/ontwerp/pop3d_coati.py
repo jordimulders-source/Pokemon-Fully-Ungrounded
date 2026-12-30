@@ -1,4 +1,4 @@
-"""Coathief (coati, fase 2): 3D-poppetje voor de pose, op basis van olinguito_v2/silhouet_kolibriemethode/pop3d.py.
+"""Coathief (coati, fase 2): 3D-poppetje voor de pose, op basis van bandolingo/silhouet_kolibriemethode/pop3d.py.
 Diercoördinaten: x = naar achteren, y = omhoog, z = naar de kijker bij 0°. Pose (Jordi, 25 okt): driekwart naar je
 toe lopen alsof hij de confrontatie aangaat, één poot opgetild; lang lijf, lange snuit, geringde (krullende) staart,
 bivakmuts-kop (zwart op een kring rond de ogen na), 2 lange klauwen.
@@ -7,7 +7,7 @@ import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '../../olinguito_v2/silhouet_kolibriemethode'))
+sys.path.insert(0, os.path.join(HERE, '../../bandolingo/silhouet_kolibriemethode'))
 import pop3d as P
 
 R = 768

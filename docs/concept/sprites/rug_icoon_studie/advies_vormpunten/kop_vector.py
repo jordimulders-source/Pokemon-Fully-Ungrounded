@@ -5,7 +5,7 @@ Oog = vaste bouwsteen (zwart + 1 witte glans) op de omgerekende plek. Lijf = ico
 python3 kop_vector.py uit [kopfactor] [oorfactor] [drempel]"""
 import sys, numpy as np
 from PIL import Image, ImageDraw
-R='/home/user/Pokemon-Fully-Ungrounded/'; D=R+'docs/concept/sprites/viscacha/'; S=sys.path[0]+'/'
+R='/home/user/Pokemon-Fully-Ungrounded/'; D=R+'docs/concept/sprites/zapacha/'; S=sys.path[0]+'/'
 uit=sys.argv[1]; SK=float(sys.argv[2]) if len(sys.argv)>2 else .50; SO=float(sys.argv[3]) if len(sys.argv)>3 else .56
 DR=float(sys.argv[4]) if len(sys.argv)>4 else .5
 FS=float(sys.argv[5]) if len(sys.argv)>5 else .65

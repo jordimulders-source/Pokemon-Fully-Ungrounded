@@ -29,7 +29,7 @@ Hout is nu het Capybarrel-hout (r15b was 252,186,98 / 238,140,64 / 198,98,50 / 1
 - Geen eigen vormen getekend. Hoepels: band + lijnen exact r15b.
 
 2 LIJNEN VAN DE CAPIBARA (gemeten, frame 1)
-- viscacha/af (maatstaf, knaagdier), oor r16-25 x10-13: "2541" = selout 2 (128,72,42, donkerste eigen tint) links, 5/4 vlak, 1 zwart rechts;
+- zapacha/af (maatstaf, knaagdier), oor r16-25 x10-13: "2541" = selout 2 (128,72,42, donkerste eigen tint) links, 5/4 vlak, 1 zwart rechts;
   achterhoofd r28-29: bovenrand "22222" (eigen donker); kin r26 "5555555555111": zwart onder de kop tegen de borst;
   achterkant kop r29-31: "...55433 88A 1" = geleidelijk 5 -> 4 -> 3, dan pas zwart; nooit twee keer de donkerste tint naast zwart.
 - capybarrel/af r26-31: oren "252"/"2442"/"2451": selout 2 links/boven, zwart 1 rechts; achterhoofd "445551": schaduw 5 (166,106,80) direct

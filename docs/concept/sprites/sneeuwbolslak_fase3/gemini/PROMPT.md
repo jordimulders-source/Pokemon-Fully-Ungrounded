@@ -1,6 +1,6 @@
 # Gemini-prompt: sneeuwbolslak fase 3 (Ice/Cosmic), startprompt v1 (15 nov)
 
-Regels: `docs/lessen/GEMINI.md`. Lijn en besluiten: `docs/concept/IDEEEN.md` (Sneeuwbol-Pokémon); fase 1 `sneeuwbolslak/`, fase 2 `sneeuwbolslak_fase2/` (SPEC + gemini/PROMPT.md).
+Regels: `docs/lessen/GEMINI.md`. Lijn en besluiten: `docs/concept/IDEEEN.md` (Sneeuwbol-Pokémon); fase 1 `globsnail/`, fase 2 `clionice/` (SPEC + gemini/PROMPT.md).
 Bijlage: `bijlage_fase2_8x.png` (afgewerkte fase 2), alleen voor ogen, kleuren en de plusvlokken.
 
 ## Jordi (letterlijk)

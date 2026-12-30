@@ -1,4 +1,4 @@
-"""Cuyby-icoon: onderlaag uit onderdelen van de front (aangepast van viscacha/icoon/onderdelen/bouw.py + delen.py).
+"""Cuyby-icoon: onderlaag uit onderdelen van de front (aangepast van zapacha/icoon/onderdelen/bouw.py + delen.py).
 Verschil met de viscacha: kleur per vak = meerderheid van de gemapte frontindices (geen gemiddelde -> geen blur).
 python3 bouw.py naam pal s_lijf s_kop s_oren   (vanuit de repo-root) -> onderdelen/<naam>.png (32x32)"""
 import sys,numpy as np

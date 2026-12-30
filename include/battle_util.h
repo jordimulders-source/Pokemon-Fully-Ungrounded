@@ -186,6 +186,7 @@ bool32 IsLowerRealmBlockingHeal(enum BattlerId battler); // FU: Yakuray
 bool32 IsLowerRealmPreventingMove(enum BattlerId battler, enum Move move); // FU: Yakuray
 bool32 IsBattlerHealBlocked(enum BattlerId battler); // FU: Heal Block of Lower Realm
 bool32 IsUpperRealmBlockingBoosts(enum BattlerId battler); // FU: Kunturay
+bool32 IsStatStageDropImpossible(enum BattlerId battler, enum Stat stat, s32 newStage); // FU: Cryomet
 bool32 IsGravityPreventingMove(enum Move move);
 bool32 IsBelchPreventingMove(enum BattlerId battler, enum Move move);
 bool32 HasEnoughHpToEatBerry(enum BattlerId battler, enum Ability ability, u32 hpFraction, enum Item itemId);

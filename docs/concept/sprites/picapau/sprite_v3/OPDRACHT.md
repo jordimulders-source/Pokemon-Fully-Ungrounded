@@ -2,7 +2,7 @@
 
 Lees eerst: `docs/lessen/SPRITE_KERN.md` (verplicht), `docs/lessen/SPRITE_WERKWIJZE.md` → "Gemini-model namaken", `docs/lessen/GEMINI.md`.
 
-**MODEL OVERNEMEN, NIET TEKENEN.** De sprite is de verkleining van het model zelf: natief raster terughalen → verkleinen (vlakgemiddelde + dichtstbijzijnde modelkleur) → alleen technisch opschonen (buitenlijn, ruis, ≤3 tinten per kleurgroep) en per pixel repareren wat de reductie kapotmaakt (oog, snavel, kuifpunten, tenen), steeds naar het model. Meld per zone hoeveel pixels afwijken van de kale reductie en benoem elke pixel die niet uit het model komt. Voorbeeld-scripts: `docs/concept/sprites/octillery_evo/sprite3/natief.py`, `half2.py`; meetgereedschap `poedelmot/kleur_r19/stappen/px.py`, `poedelmot/kleur_r20/stappen/box1x.py`.
+**MODEL OVERNEMEN, NIET TEKENEN.** De sprite is de verkleining van het model zelf: natief raster terughalen → verkleinen (vlakgemiddelde + dichtstbijzijnde modelkleur) → alleen technisch opschonen (buitenlijn, ruis, ≤3 tinten per kleurgroep) en per pixel repareren wat de reductie kapotmaakt (oog, snavel, kuifpunten, tenen), steeds naar het model. Meld per zone hoeveel pixels afwijken van de kale reductie en benoem elke pixel die niet uit het model komt. Voorbeeld-scripts: `docs/concept/sprites/krassault/sprite3/natief.py`, `half2.py`; meetgereedschap `lanymph/kleur_r19/stappen/px.py`, `lanymph/kleur_r20/stappen/box1x.py`.
 
 ## Model
 `gemini/r5_verbeter.png` (= `referenties/gemini_gekozen_r5.png`), 1024×1024, Gemini-pixelraster. Jordi koos dit: hoek en pose zijn goed. Eindformaat 64×64, Pokémon onderaan gecentreerd zoals andere frontsprites. Huidige sprite ter vergelijking (alleen formaat/palet): `af/picapau.png`.

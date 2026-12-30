@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/zandloper/fase1/af/grainglass.png 22x23 oy1 ox0 pal2 (pal2: zand geel 9/8, hout bruin 7/6, glas grijs 3/2/1, lijn 14/15)

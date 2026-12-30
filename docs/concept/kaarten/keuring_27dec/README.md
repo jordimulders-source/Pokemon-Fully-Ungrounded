@@ -289,7 +289,7 @@ Aandeel pixels dat na de GBA-omzetting zichtbaar anders is, met tussen haakjes h
 | Voorstel interieurs r3 (`docs/concept/kaarten/interieur/r3/center.png`) | 8 | Rijk Pokémon Center met diepte dat duidelijk bij de nieuwe stijl hoort; alleen klein oppoetswerk. |
 | Voorstel interieurs r3 (`docs/concept/kaarten/interieur/r3/wever.png`) | 8 | Warm, vol en herkenbaar Andes-huis; alleen het bed is slecht te lezen. |
 | Gyms (`docs/concept/kaarten/gyms/gyms_vel.png`) | 9 | De beste assets van het project: acht verschillende gebouwen met volume en één herkenbaar motief. |
-| Interface (`docs/concept/sprites/tempel/overworld/af/huacasa.png`) | 9 | Past: kijkhoek van boven, volume, mos, geen effen vlak. |
+| Interface (`docs/concept/sprites/huacasa/overworld/af/huacasa.png`) | 9 | Past: kijkhoek van boven, volume, mos, geen effen vlak. |
 | Interface (`docs/concept/interface/menus_r1/start_in_de_game.png`) | 9 | Startmenu: maatstaf van de nieuwe stijl. |
 | Interface (`docs/concept/interface/menus_r1/tas_in_de_game.png`) | 9 | Tas: hoort duidelijk bij de rest. |
 | Interface (`docs/concept/interface/menus_r1/winkel_in_de_game.png`) | 9 | Winkel: zelfde familie als de tas. |

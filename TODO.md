@@ -4,7 +4,6 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 is klaar; volgorde van de rest: open lijst, dorpen aankleden (punt 11), huizen (5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14). Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
-- **Good Rod en Super Rod** liggen nergens in de wereld, terwijl de vindplaatsen ze nodig hebben.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -12,7 +11,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Stijlproef gevechtsachtergronden: A, B of C | `docs/concept/gevechtsachtergronden/r3_stijl/` |
+| Waterval in de jungle-gevechtsachtergrond: 27 of 28 dec | `docs/concept/gevechtsachtergronden/r3_stijl/waterval_oud_nieuw.png` |
 | Eén artstijl: keuzes 1–3 uit de stijlcontrole | `docs/concept/stijlcontrole_28dec/README.md` |
 | Interieurs ronde 4 (sambaschool, boomhut, berghut) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
@@ -26,9 +25,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
-| Pain Split onder Lower Realm: mag die HP teruggeven? (nu wel; de tekst zegt "Foes can't restore HP") | v0.0.2211 |
-| Perpetual Motion: mogen Twin Tails en Skunk Spray zijn Speed verlagen of wissen? (nu wel) | v0.0.2211 |
-| Teksten: Afro Charge noemt zijn recoil niet; bij Colossal Claw is onduidelijk wiens Attack daalt | v0.0.2211 |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
 
 # 3. Later of op Jordi's teken
@@ -44,7 +40,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Eruit, "er zal vrijwel niemand opnieuw erin komen"; "Keccles, misschien ikzelf (Sick Blik) en dat zal het wel zijn voor nu", "misschien hier en daar een cameo maar heb niemand in gedachten nog voorlopig". Keccles en Sick Blik (`TRAINER_SICKBLIK_DEV`) staan nog in de code; de plek in de wereld is open.
 
 ## Sprites opknappen (Jordi, 24 nov)
-- "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
+- "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibuilder/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
@@ -64,11 +60,11 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Team voor de Cosmic-gym (gym 8, `docs/concept/COSMIC.md`).
 - Coathief: A/B-test kleine kleurreparaties (`docs/concept/sprites/coathief/SPEC.md`).
 
-## Ontwerpen (bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)
+## Ontwerpen (volledige lijst: `docs/concept/IDEEEN_OPEN.md`; bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)
 Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) → Harpiary, vuurwerk-, spooktrein- en Inca-vogellijn, Stinkling → Hoatoxin (originele Poison-lijn), Stellet → Supernyx → Singulord (2e pseudo, Dragon/Cosmic), Tillegs → Harvestilt (early route bug), Sputnot → Orbiwatch → Cosmodome (pseudo), Grainglass → Brainglass → Mainglass, Pecklith → Terroraxe, Glyptot → Glyptitan, Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa), Sunova; regional: Oricorio-dansen, onderwater-Oddish-lijn, Poliwag-lijn (Ice/Poison), Mr. Mime → Mr. Prime, gaucho-Lotad-lijn.
 - **Nieuwe evoluties:** Kecleon → leguaan (Galápagos), Flamigo-evolutie. (Pinsir → tor/kaiju gestopt, 23 nov; zie `docs/concept/sprites/pinsir_evo/SPEC.md`.)
-- **Regional forms:** Tiwanaku-Golett/Golurk, Venomoth-vuurvlieg (Electric/Fire), Heliamphora-Bellsprout-lijn, Combee als carpenter bee, Yanma/Yanmega Dragon, yareta/Copiapoa (Rock-Cacnea?), Spheal/Sealeo + zeeleeuw-eindvorm (neiging), Natu/Xatu Nazca-kolibrie (genomineerd), Galápagos-vormen.
-- **Nieuwe Pokémon:** Rock/Water-lijn fontein ↔ gargoyle (Jordi, 16 nov; richting open, uitwerking niet forceren), Nazca-astronaut, Golofa-kever, aardappel/maïs-lijn, guácharo, rode oeakari + witgezichtsaki, capibara, Norowara en Kyonpan.
+- **Regional forms:** Tiwanaku-Golett/Golurk, Venomoth-vuurvlieg (Electric/Fire), Heliamphora-Bellsprout-lijn, Combee als carpenter bee, Yanma/Yanmega Dragon, Copiapoa als regionale Cacnea (Grass/Ground) met een Ground/Dark-evolutie, Spheal/Sealeo + zeeleeuw-eindvorm (neiging), Natu/Xatu Nazca-kolibrie (genomineerd), Galápagos-vormen.
+- **Nieuwe Pokémon:** Rock/Water-lijn fontein ↔ gargoyle (Jordi, 16 nov; richting open, uitwerking niet forceren), Nazca-astronaut (gepauzeerd 22 nov), yareta als eigen Rock-lijn (23 nov), Golofa-kever, aardappel/maïs-lijn, guácharo, rode oeakari + witgezichtsaki, Norowara en Kyonpan.
 - **Regionale fossielen:** fossiel-items voor Pecklith en Glyptot (naam, vindplaats); besluiten in `IDEEEN.md` → "Regionale fossielen".
 - **Dragon (Jordi, 27 nov):** "eigenlijk blijft alleen dragon echt achter, dus dat is nog huiswerk voor mij, maar dat ga ik pas doen als ik een goed idee heb" (telling per lijn in `docs/concept/DEX_IN_ROM.md`). Early route insect: "komt misschien nog later".
 - **Brainstorm:** evoluties voor Shuckle, Ninjask, Sableye, Mawile, Manectric, Absol, Glalie; regionale Tropius; nog een Mr. Mime-vorm.

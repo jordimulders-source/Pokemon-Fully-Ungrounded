@@ -3,7 +3,7 @@
 Normen: ICOON_WERKWIJZE bovenste regel, §0, §1, §3, §3b. Gekeken op 1× en vergroot (per pixel, indexdump), naast murkrow, spearow, fearow, doduo, dodrio, pidgeot, natu, honchkrow, haunter, gastly, alakazam, claydol, machamp, sandslash, torchic.
 Kolommen: A herkenbaar / B niet negatief / vlek / effen vlak / kenmerken / oog (en mond) als oog te zien / cijfer.
 
-## 1. Stinkling (hoatzin/icoon_stinkling/m1)
+## 1. Stinkling (stinkling_lijn/icoon_stinkling/m1)
 | fase | A | B | vlek | effen | kenmerken | oog | cijfer |
 |---|---|---|---|---|---|---|---|
 | f00 | ja | nee | nee | **ja** | poten, vleugel, snavel ja; zwart lijf zonder tonen; gelige dons weg | zwak (2 px 15 naast 14) | 4 |
@@ -13,7 +13,7 @@ Kolommen: A herkenbaar / B niet negatief / vlek / effen vlak / kenmerken / oog (
 Geen kandidaat. Reden: het lijf is in alle fasen één blok lijnkleur 15 (rijen 14–22), geen tonen, geen binnenlijnen.
 **Eén reparatie (kleurtabelregel):** `"53,56,64": 14` (nu 15). Deze tint (68 px, model x24–42 y23–44) is de lichte toon van het donslijf; samen met 34,37,46 staat hij op 15, waardoor het lijf lijnkleur wordt. NOTITIES zegt "lijf 1/14", maar geen enkele lijftint staat op 1 of 14. Met deze regel: lijf 14 + schaduw 15. Geen tinten samengevoegd (splitst juist).
 
-## 2. Hoatoxin (hoatzin/icoon/m1)
+## 2. Hoatoxin (stinkling_lijn/icoon/m1)
 | fase | A | B | vlek | effen | kenmerken | oog | cijfer |
 |---|---|---|---|---|---|---|---|
 | f00 | ja | ja | nee | nee | kuif, zure veerpunten, gespreide vleugel, maskersnavel, rood oog + blauwe huid (2 px) | ja (rood met donkere spleet) | 7 |
@@ -22,7 +22,7 @@ Geen kandidaat. Reden: het lijf is in alle fasen één blok lijnkleur 15 (rijen 
 | f11 | ja | ja | nee | nee | blauwe gezichtshuid ontbreekt | ja | 5,5 |
 Kandidaten: **f00 (7), f10 (7)**. f01/f11: blauwe huid rond het rode oog weg. Opmerking (geen afkeur): veel lijnkleur (±57 % van de pixels), zoals het model donker is; snavel 2 px dik dus grotendeels 15.
 
-## 3. Brainglass (zandloper/fase2/icoon)
+## 3. Brainglass (grainglass_lijn/fase2/icoon)
 | ronde/fase | A | B | vlek | effen | kenmerken | ogen | cijfer |
 |---|---|---|---|---|---|---|---|
 | m1 f00 | ja | ja | **ja** (olijf 8 in lijf en rechterrand brein naast bruin 6) | nee | brein, ?, !, zandloper, zandstroom | matig (donkere band, glans links) | 5,5 |
@@ -35,7 +35,7 @@ Kandidaten: **f00 (7), f10 (7)**. f01/f11: blauwe huid rond het rode oog weg. Op
 | m2 f11 | ja | ja | nee | nee | alles | ja, zonder glans | 6 |
 Kandidaten: **m2 f10 (7), m2 f00 (6,5), m2 f11 (6)**. m1: olijf/bruin door elkaar (vlekken); m2 f01: ogen niet als ogen te zien. Rechteroog heeft in geen enkele fase glans (advies, geen afkeur). Glas van de zandloper wordt wit 3 i.p.v. lichtblauw (advies).
 
-## 4. Mainglass (zandloper/fase3/icoon)
+## 4. Mainglass (grainglass_lijn/fase3/icoon)
 | ronde/fase | A | B | vlek | effen | kenmerken | ogen/mond | cijfer |
 |---|---|---|---|---|---|---|---|
 | m1 f00–f11 | ja | nee | **ja** (olijf 8, bruin 6 en tan 7 door elkaar in lijf en brein: camouflagepatroon) | nee | brein met krul, boeien, armen, zandloper | ja, wit + pupil; mond ja | 4,5 |
@@ -45,7 +45,7 @@ Kandidaten: **m2 f10 (7), m2 f00 (6,5), m2 f11 (6)**. m1: olijf/bruin door elkaa
 | m2 f11 | ja | ja | nee | nee | alles | ja (iets minder los) | 6 |
 Kandidaten: **m2 f00, f01, f10 (6,5), m2 f11 (6)**. m1: vlekken. Opmerking: lijf druk door de vele grijze binnenlijnen (komen uit het model); boeien paarsblauw 4/5 i.p.v. lichtblauw (advies).
 
-## 5. Pecklith (terreurvogel/fase1/icoon/m1)
+## 5. Pecklith (pecklith_lijn/fase1/icoon/m1)
 | fase | A | B | vlek | effen | kenmerken | oog | cijfer |
 |---|---|---|---|---|---|---|---|
 | f00 | ja | ja | nee | nee | haaksnavel, licht gezicht, bruin lijf, witte buik, oranje voeten | zwak (donkere streep naast grijs, geen geel) | 5,5 |
@@ -54,7 +54,7 @@ Kandidaten: **m2 f00, f01, f10 (6,5), m2 f11 (6)**. m1: vlekken. Opmerking: lijf
 | f11 | ja | ja | nee | nee | alles | ja (geel) | 6,5 |
 Kandidaten: **f10 (7), f01 (6,5), f11 (6,5)**. f00: oog niet als oog te zien. Advies: snavel en rug worden grijs 14 (model: grijsolijf/donkerbruin), geen afkeur.
 
-## 6. Terroraxe (terreurvogel/fase2/icoon/m1)
+## 6. Terroraxe (pecklith_lijn/fase2/icoon/m1)
 | fase | A | B | vlek | effen | kenmerken | oog | cijfer |
 |---|---|---|---|---|---|---|---|
 | f00 | ja | nee | nee | **ja** (snavel) | bijlsnavel (vorm), antraciet lijf met roest, roestkop, lichte poten | ja (wit + donker, donker tegen snavelrand) | 5 |

@@ -1,5 +1,5 @@
 # Haalt het eigen pixelraster van het Gemini-model terug (pitch 10,24 px = 100x100) -> natief.png
-# Kopie/aanpassing van octillery_evo/sprite3/natief.py (pitch gemeten met randsterkte: 10,24, fase 9,25).
+# Kopie/aanpassing van krassault/sprite3/natief.py (pitch gemeten met randsterkte: 10,24, fase 9,25).
 import sys; from PIL import Image; import numpy as np
 IN='../referenties/gemini_gekozen_oddish.png'; OUT='gereedschap/natief.png'
 a=np.asarray(Image.open(IN).convert('RGB')).astype(int)

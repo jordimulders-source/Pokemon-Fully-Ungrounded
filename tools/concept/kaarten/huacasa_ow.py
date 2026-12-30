@@ -1,6 +1,6 @@
-"""Huacasa overworld: het goedgekeurde model (tempel/referenties/model.webp) zelf verkleind naar 160x160; niet hertekend."""
+"""Huacasa overworld: het goedgekeurde model (huacasa/referenties/model.webp) zelf verkleind naar 160x160; niet hertekend."""
 from centers2 import *
-D=REPO+'docs/concept/sprites/tempel/'; UIT=D+'overworld/r1/'
+D=REPO+'docs/concept/sprites/huacasa/'; UIT=D+'overworld/r1/'
 N=160
 def pal():
     L=open(REPO+'graphics/pokemon/huacasa/normal.pal').read().split('\n')[3:19]; return [tuple(map(int,l.split())) for l in L]

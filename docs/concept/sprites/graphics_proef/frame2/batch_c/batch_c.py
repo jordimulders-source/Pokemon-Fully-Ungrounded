@@ -13,20 +13,20 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'curiqui': 'nachtaap_fase3/af/curiqui.png',
-    'bootoo': 'potoo/af/bootoo.png',
-    'globsnail': 'sneeuwbolslak/af/globsnail.png',
-    'clionice': 'sneeuwbolslak_fase2/af/clionice.png',
-    'wagogogon': 'spooktrein_fase2/af/wagogogon.png',
-    'axolaunch': 'vuurwerk_fase1/af/axolaunch.png',
-    'mate': 'mate/af/sipmate.png',
-    'rowmate': 'mate_fase2/af/rowmate.png',
-    'flytron': 'vlieglijn_fase1/af/flytron.png',
-    'buzzquito': 'vlieglijn_fase2/af/buzzquito.png',
+    'curiqui': 'curiqui/af/curiqui.png',
+    'bootoo': 'bootoo/af/bootoo.png',
+    'globsnail': 'globsnail/af/globsnail.png',
+    'clionice': 'clionice/af/clionice.png',
+    'wagogogon': 'wagogogon/af/wagogogon.png',
+    'axolaunch': 'axolaunch/af/axolaunch.png',
+    'mate': 'sipmate/af/sipmate.png',
+    'rowmate': 'rowmate/af/rowmate.png',
+    'flytron': 'flytron/af/flytron.png',
+    'buzzquito': 'buzzquito/af/buzzquito.png',
     'capykart': 'capykart/af/capykart.png',
-    'zanddjinn': 'zandloper/fase3/af/mainglass.png',
-    'glyptodon1': 'glyptodon/fase1/af/glyptot.png',
-    'glyptodon2': 'glyptodon/fase2/af/glyptitan.png',
+    'zanddjinn': 'grainglass_lijn/fase3/af/mainglass.png',
+    'glyptodon1': 'glyptot_lijn/fase1/af/glyptot.png',
+    'glyptodon2': 'glyptot_lijn/fase2/af/glyptitan.png',
 }
 
 def laad(p):

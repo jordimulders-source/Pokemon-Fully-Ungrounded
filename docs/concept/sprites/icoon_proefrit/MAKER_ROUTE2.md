@@ -8,7 +8,7 @@ Jordi: "ga alle iconen bouwen waarvan jij zelfvertrouwen hebt dat je een nette v
 
 ## Lees eerst
 - `docs/lessen/ICOON_WERKWIJZE.md` helemaal (regels bovenaan zijn hard).
-- Geslaagde voorbeelden met notities: `docs/concept/sprites/banette_evo/icoon/` (r3/bouw2.py: ogen 1-op-1, kruizen 2×), `docs/concept/sprites/pincurchin_regional/icoon/` (NOTITIES.md: stekels), `docs/concept/sprites/cuyby/icoon/r3/` (NOTITIES.md).
+- Geslaagde voorbeelden met notities: `docs/concept/sprites/shuppetto/icoon/` (r3/bouw2.py: ogen 1-op-1, kruizen 2×), `docs/concept/sprites/pincurchin_regional/icoon/` (NOTITIES.md: stekels), `docs/concept/sprites/cuyby/icoon/r3/` (NOTITIES.md).
 
 ## Gereedschap
 `python3 docs/concept/sprites/icoon_proefrit/route2.py <config.json> <naam>` (uitleg bovenin het script). Per soort een `config.json` in `<frontmap>/icoon/`, rondes `r1`, `r2`, … Het script doet: delen weglaten, optioneel exacte 2×-reductie, schrappen met één factor naar de doelhoogte, paletkeuze, opschonen, ogen 1-op-1, frame 2. Jij stelt per soort in: palet/near-overrides (kleurtoon: geel blijft geel, warm blijft warm; donkere lijftinten die op de omlijning vallen één stap lichter), fase/rij- en kolomwissels (zodat oogglans/pupil en kenmerken blijven), ogen (frontcoördinaten van het oogblok), 2× bij dunne diagonale delen, en een paar gelogde pixelfixes. Pas het script niet aan; extra stap nodig: eigen klein script naast de config, en meld het.

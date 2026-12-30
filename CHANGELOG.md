@@ -9981,3 +9981,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Akkers liggen in omgeploegde grond; in de Wijnvallei staan wijnranken.
 - Afgekapte paden, losse roosters, zouthopen op het pad, zeerotsen en struiken over oevers en kliffen hersteld. Het pad op het Inkapad loopt nu recht naar de tempel.
 - Alle uitgangen in de emulator belopen. Nog open: huizen, kliffen en oevers, gebouwen met volume, figuren (`docs/concept/kaarten/keuring_27dec/README.md`).
+
+### [v.0.0.2231] - Ideeën opgeschoond, ronde 2: plekken, verhaal, eten
+- Geschrapt door Jordi: mate als item, move of ability, en ±35 voorstellen van Claude waar hij nooit op reageerde. Blijft: rijdende spooktrein, de ruimte in, dood koraal, meer gangs, de overheid en een gemeenschap rond Picapau (plek open). Citaten in `IDEEEN_OPEN.md`.

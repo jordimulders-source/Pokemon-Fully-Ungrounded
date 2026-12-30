@@ -10350,3 +10350,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2317] - Zes nieuwe frame 2's in de ROM
 - Goedgekeurd door Jordi: Cholucha, Cuychu, Tillegs, Princadee, Sunperor en Moonkey (A), in de game en de sim. De gloeiende ogen van Moonkey blijven ruim twee keer zo lang staan (0,6 in plaats van 0,25 seconde).
 - Llamauler en Bandolingo gaan opnieuw door Gemini; de taken staan in de balie.
+
+### [v.0.0.2318] - Protagonisten: surfen, vissen en Poké Ball ronde 2
+- Surfen: beide voeten staan op de blob, niets is meer afgeknipt.
+- Vissen: de hand houdt de hengel vast en zit met een arm aan de schouder.
+- Poké Ball: het hoofd draait mee, net als bij Brendan.

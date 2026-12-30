@@ -10356,7 +10356,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vissen: de hand houdt de hengel vast en zit met een arm aan de schouder.
 - Poké Ball: het hoofd draait mee, net als bij Brendan.
 
-### [v.0.0.2319] - Gevechtsachtergronden reeks 2: twaalf plekken opnieuw getekend
-- Vier gyms, vier grotten en vier spannende plekken staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
+### [v.0.0.2319] - Gevechtsachtergronden reeks 2: zestien plekken opnieuw getekend
+- Vier gyms, vier grotten, vier spannende plekken en vier dromerige werelden staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
 - Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.
-- Gnometopia, Hormiga Fields, Shroomville en Cloud Concourse krijgen nog een laatste ronde.

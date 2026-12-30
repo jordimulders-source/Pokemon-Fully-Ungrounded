@@ -1,8 +1,8 @@
 [
-{"id":"feewereld","naam":"Gnometopia","werk":"Fairy wereld","groep":"Dromerige werelden","kaart":"Feewereld","v":["feewereld"]},
-{"id":"krimpwereld","naam":"Hormiga Fields","werk":"Krimpwereld","groep":"Dromerige werelden","kaart":"Krimpwereld","v":["krimpwereld"]},
-{"id":"zwammenrijk","naam":"Shroomville","werk":"Zwammenrijk","groep":"Dromerige werelden","kaart":"Zwammenrijk","v":["zwammenrijk"]},
-{"id":"wolken","naam":"Cloud Concourse","werk":"Wolken","groep":"Dromerige werelden","kaart":"Wolken","v":["wolken"]},
+{"id":"feewereld","naam":"Gnometopia","werk":"Fairy wereld","groep":"Dromerige werelden","kaart":"Feewereld","v":["feewereld","feewereld_2"]},
+{"id":"krimpwereld","naam":"Hormiga Fields","werk":"Krimpwereld","groep":"Dromerige werelden","kaart":"Krimpwereld","v":["krimpwereld","krimpwereld_2"]},
+{"id":"zwammenrijk","naam":"Shroomville","werk":"Zwammenrijk","groep":"Dromerige werelden","kaart":"Zwammenrijk","v":["zwammenrijk","zwammenrijk_2"]},
+{"id":"wolken","naam":"Cloud Concourse","werk":"Wolken","groep":"Dromerige werelden","kaart":"Wolken","v":["wolken","wolken_2"]},
 {"id":"discogrot","naam":"Cueva Club","werk":"Discogrot","groep":"Grotten","kaart":"Discogrot","v":["discogrot","discogrot_2"]},
 {"id":"ijsgrot","naam":"Mirror Cave","werk":"IJsgrot","groep":"Grotten","kaart":"Ijsgrot","v":["ijsgrot","ijsgrot_2"]},
 {"id":"lagunegrot","naam":"Geyser Grotto","werk":"Lagunegrot","groep":"Grotten","kaart":"Lagunegrot","v":["lagunegrot","lagunegrot_2"]},

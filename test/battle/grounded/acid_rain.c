@@ -101,7 +101,7 @@ SINGLE_BATTLE_TEST("Air Pollution summons Acid Rain on switch-in")
         TURN { }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_AIR_POLLUTION);
-        MESSAGE("Koffing's Air Pollution\nmade acid rain fall!");
+        MESSAGE("Koffing's Air Pollution made acid rain fall!");
     }
 }
 

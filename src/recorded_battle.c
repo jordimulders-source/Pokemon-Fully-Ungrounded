@@ -188,6 +188,11 @@ u8 RecordedBattle_BufferNewBattlerData(u8 *dst)
     u8 i, j;
     u8 idx = 0;
 
+    // Alleen een gevecht via de kabel stuurt dit door. Zonder deze regel liep de buffer over in lange
+    // dubbelgevechten (meer dan 252 bytes aan keuzes sinds de vorige keer) en ging het geheugen stuk.
+    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
+        return 0;
+
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
         if (sBattlerRecordSizes[i] != sBattlerPrevRecordSizes[i])

@@ -1385,6 +1385,7 @@ static bool32 HandleEndTurnGlitchCity(enum BattlerId battler) // FU
     if (gFieldTimers.glitchCityTimer > 0 && --gFieldTimers.glitchCityTimer == 0)
     {
         gFieldStatuses &= ~STATUS_FIELD_GLITCH_CITY;
+        gBattleScripting.battler = gBattlerAttacker; // het script speelt een animatie op deze battler
         BattleScriptCall(BattleScript_GlitchCityEnds);
         effect = TRUE;
     }

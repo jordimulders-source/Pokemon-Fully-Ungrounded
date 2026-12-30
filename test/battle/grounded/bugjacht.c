@@ -236,3 +236,55 @@ AI_SINGLE_BATTLE_TEST("AI keeps using Machine Learning while it is safe")
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_MACHINE_LEARNING); }
     }
 }
+
+AI_DOUBLE_BATTLE_TEST("AI uses Pack Howl when both allies attack with Attack")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_SMART_TRAINER);
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_CELEBRATE); Attack(1); SpAttack(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); Moves(MOVE_CELEBRATE); Attack(1); SpAttack(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Moves(MOVE_PACK_HOWL, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(6); Moves(MOVE_SCRATCH); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_PACK_HOWL); }
+    }
+}
+
+AI_DOUBLE_BATTLE_TEST("AI uses Primeval Ward in doubles when nothing threatens it")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_SMART_TRAINER);
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_CELEBRATE, MOVE_SCRATCH); Attack(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); Moves(MOVE_CELEBRATE, MOVE_SCRATCH); Attack(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Attack(1); Moves(MOVE_PRIMEVAL_WARD, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(6); Moves(MOVE_SCRATCH); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_PRIMEVAL_WARD); }
+    }
+}
+
+// Na een move die zijn categorie zelf kiest (Photon Geyser) telden statusmoves de beurt erna als aanval
+SINGLE_BATTLE_TEST("Assault Vest still blocks status moves after a move with a dynamic category")
+{
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Item(ITEM_ASSAULT_VEST); Moves(MOVE_PHOTON_GEYSER, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_PHOTON_GEYSER); }
+        TURN { MOVE(player, MOVE_CELEBRATE, allowed: FALSE); MOVE(player, MOVE_PHOTON_GEYSER); }
+    }
+}
+
+SINGLE_BATTLE_TEST("Assault Vest works right after a Future Sight from a benched user")
+{
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Item(ITEM_ASSAULT_VEST); Moves(MOVE_SCRATCH, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
+        TURN { SWITCH(player, 1); }
+        TURN { MOVE(player, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_CELEBRATE, allowed: FALSE); MOVE(player, MOVE_SCRATCH); }
+    }
+}

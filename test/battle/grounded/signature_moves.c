@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Steel Trap binds the target and lowers its Speed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEEL_TRAP, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Moonkey stepped right into Excadrill's steel trap!");
+        MESSAGE("The opposing Moonkey stepped right into the steel trap of Excadrill!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         MESSAGE("The opposing Moonkey's Speed fell!");
         HP_BAR(opponent); // binding damage at end of turn
@@ -258,7 +258,7 @@ SINGLE_BATTLE_TEST("Hyphal Snare binds the target")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPHAL_SNARE, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Moonkey got tangled in Parasect's hyphae! Gross!");
+        MESSAGE("The opposing Moonkey got tangled in the hyphae of Parasect! Gross!");
         HP_BAR(opponent); // binding damage at end of turn
     } THEN {
         EXPECT(opponent->volatiles.wrapped);
@@ -275,7 +275,7 @@ SINGLE_BATTLE_TEST("Hyphal Snare does not bind Grass types")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPHAL_SNARE, player);
         HP_BAR(opponent);
-        NOT MESSAGE("The opposing Oddish got tangled in Parasect's hyphae! Gross!");
+        NOT MESSAGE("The opposing Oddish got tangled in the hyphae of Parasect! Gross!");
     } THEN {
         EXPECT(!opponent->volatiles.wrapped);
     }

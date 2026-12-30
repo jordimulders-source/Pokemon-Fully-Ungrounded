@@ -15,6 +15,11 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
         *pMove = j;
         *pSpecies = SPECIES_DARKRAI;
     }
+    else if (j == MOVE_BUBBLE_DOME) // User needs to be Araquanid
+    {
+        *pMove = j;
+        *pSpecies = SPECIES_ARAQUANID;
+    }
     else if (effect == EFFECT_HYPERSPACE_FURY) // User needs to be Hoopa Unbound
     {
         *pMove = j;

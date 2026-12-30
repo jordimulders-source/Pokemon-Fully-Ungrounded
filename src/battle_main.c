@@ -3642,6 +3642,14 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     BattlePutTextOnWindow(gText_EmptyString3, B_WIN_MSG);
     AssignUsableGimmicks();
     SetShellSideArmCategory();
+    // De laatste aanval van de vorige beurt mag de keuze niet beïnvloeden: met een oude dynamicMoveCategory telde een
+    // statusmove als aanval (Assault Vest en Taunt faalden, en de AI bleef eindeloos een verboden move kiezen), en met
+    // een oude attackerInParty (Future Sight e.d.) telde het item van de Pokémon die er nu staat niet mee.
+    gBattleStruct->dynamicMoveType = TYPE_NONE;
+    gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        gSpecialStatuses[battler].attackerInParty = FALSE;
+
     SetAiLogicDataForTurn(gAiLogicData); // get assumed abilities, hold effects, etc of all battlers
     SetBattleCallback(HandleTurnActionSelectionState);
 

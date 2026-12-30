@@ -264,7 +264,7 @@ SINGLE_BATTLE_TEST("Bear Hug traps the target")
         TURN { MOVE(player, MOVE_BEAR_HUG); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAR_HUG, player);
-        MESSAGE("The opposing Moonkey is being hugged\ntightly! There is no escape.");
+        MESSAGE("The opposing Moonkey is being hugged tightly! There is no escape.");
     } THEN {
         EXPECT(opponent->volatiles.wrapped);
     }

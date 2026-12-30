@@ -108,7 +108,7 @@ SINGLE_BATTLE_TEST("Pollen Season summons Pollen Haze on switch-in")
         TURN { }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_POLLEN_SEASON);
-        MESSAGE("Ribombee's Pollen Season\nfilled the air with pollen!");
+        MESSAGE("Ribombee's Pollen Season filled the air with pollen!");
     }
 }
 

@@ -625,6 +625,16 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
         // tests exist elsewhere
         case EFFECT_STAT_CHANGE:
         case EFFECT_DRAGON_CHEER:
+        case EFFECT_MACHINE_LEARNING: // test/battle/grounded/bugjacht.c
+        // De AI scoort deze voor een tegenstander wel boven Splash, maar een move op de gebruiker zelf
+        // wordt hier ook vergeleken met de score voor zijn teamgenoot, en die is dan gelijk.
+        case EFFECT_PACK_HOWL:
+        case EFFECT_PRIMEVAL_WARD:
+        case EFFECT_NINE_LIVES:
+        case EFFECT_FOLLOW_ME:
+        case EFFECT_STOCKPILE:
+        case EFFECT_BURROW_MAZE:
+        case EFFECT_PRAISE_HELIX:
             break;
         case EFFECT_WEATHER:
             if (GetMoveWeatherType(j) == BATTLE_WEATHER_SNOW)

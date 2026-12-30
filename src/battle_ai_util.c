@@ -854,8 +854,9 @@ static s32 HandleKOThroughBerryReduction(struct DamageContext *ctx, s32 dmg)
     if (ctx->aiCheckBerryModifier) // Only set if AI running calcs
     {
         // Only indicate move is ignoring berry resist if it doesn't already OHKO even if resisted
-        if (dmg < gBattleMons[ctx->battlerDef].hp)
-            gAiLogicData->resistBerryAffected[ctx->battlerAtk][ctx->battlerDef][GetMoveIndex(ctx->battlerAtk, ctx->move)] = TRUE;
+        u32 moveIndex = GetMoveIndex(ctx->battlerAtk, ctx->move);
+        if (dmg < gBattleMons[ctx->battlerDef].hp && moveIndex < MAX_MON_MOVES)
+            gAiLogicData->resistBerryAffected[ctx->battlerAtk][ctx->battlerDef][moveIndex] = TRUE;
 
         // Ignore resist berry if appropriate
         u32 berryModifier = gAiLogicData->abilities[ctx->battlerDef] == ABILITY_RIPEN ? 4 : 2;
@@ -2582,6 +2583,9 @@ bool32 CanIndexMoveFaintTarget(enum BattlerId battlerAtk, enum BattlerId battler
 {
     s32 dmg;
     enum Move *moves = gBattleMons[battlerAtk].moves;
+
+    if (moveIndex >= MAX_MON_MOVES) // een move die hij via Copycat, Mirror Move e.d. doet staat niet in zijn eigen lijst
+        return FALSE;
 
     if (IsDoubleBattle() && battlerDef == GetPartnerBattler(battlerAtk))
         dmg = AI_GetDamage(battlerAtk, battlerDef, moveIndex, AI_ATTACKING_PARTNER, gAiLogicData); // Attacking partner, be careful

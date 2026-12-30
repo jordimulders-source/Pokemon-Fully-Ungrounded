@@ -25,3 +25,22 @@ Eerdere oordelen van Jordi, letterlijk; dit is de lat:
 - Geen dieren, mensen of gebouwen die niet op onze kaart staan.
 - Raak alleen je eigen groepsbestand en de uitvoer ervan aan. Niet committen, geen CHANGELOG, geen build.
 - Verslag: per scene een zin wat je ziet en wat er beweegt, tegels en vervangen pixels, en eerlijk wat je zelf nog zwak vindt.
+
+## Detailronde (30 dec, na Jordi's feedback in de galerij)
+**Jordi, letterlijk:** "qua concept is het alloemaal uitstekend, vooral detailwerk nog". Dus: compositie, hoofdmotief en kleuren blijven; alleen de afwerking.
+- Dulce Dunes (bijna): "ja wederom verandert alles te furieus en te snel van kleur, moet bij de avond de zon niet wat meer onder zijn en ergens anders staan, voor alle mappen checken misschien?"
+- Orilla Walk (goed): "gras beweegt te snel van kleur en niet overal hoeft er iets door d elucht te vliegen he, hier bijv niet, check dat goed per route"
+- Pincho Road (bijna): "rotsen zijn een beetje gek, cactussen ook iets te geometrisch rechthoekig"
+- Kloven (opnieuw): "inkleuring links rotsen niet mooi, rechts ook te rechthoekig, idee verder goed, water iets rustiger."
+- Marea Coast (bijna): "planken links en bomen rechts iets mooier, iets meer definitie"
+- Igapó Forest (bijna): "het houten wandelpad is nog niet helemaal netjes"
+- Garganta Falls (bijna): "het schuim staat iets te stil, ziet er gek uit"
+- Dientes Blancos (bijna): "wolken die deels bewegen en deels stil staan is een beetje gek"
+- Altiplano Trail, Nevado Pass, Painted Mountains (bijna, zonder tekst)
+- Goed zonder opmerking: Canopia v2, Astrazonas, Shady Woods, Locro Lagoon, Azul Strait v2: niet veranderen (Shady Woods: alleen de zon).
+
+**Regels voor deze ronde**
+- **Tempo:** rustig. Gras, zand, glans en glinstering: tempo 24 tot 40 per stap, met weinig kleurverschil tussen de standen; open water 16 tot 24; alleen een echte waterval sneller (8 tot 10). Zet `s.zacht = True`: kringen met tempo 8 of trager vloeien dan over in plaats van te springen (werkt in game en galerij).
+- **Deeltjes:** alleen als er op die plek echt iets vliegt. Weg: `s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3)`. Zachtjes blijven: zand in Dulce Dunes, sneeuw op Dientes Blancos, opspattende nevel bij Garganta Falls. Verder nergens in de scenes van deze ronde.
+- **Zon:** 's avonds laag bij de horizon, op een andere plek dan overdag en deels achter het landschap; groter en warmer. 's Nachts een maan, weer elders. Zo: `s.anders = {1: avondbeeld, 2: nachtbeeld}`, elk een volledig beeld (112x256) met dezelfde kleurnummers. Bouw de scene met de zon als parameter, zodat alleen de hemellichamen verschillen. Tegels samen onder 640.
+- **Nieuwe versie = nieuwe scenenaam** (`kloven_2`, `hoogvlakte_3`) en een nieuwe functie; de vorige versies moeten bit voor bit hetzelfde blijven (vergelijk `beeld/` voor en na).

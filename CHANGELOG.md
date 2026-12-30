@@ -10081,7 +10081,13 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
 - Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.
 
-### [v.0.0.2251] - Buitenspullen in de kijkhoek van Emerald
+### [v.0.0.2251] - Zes nieuwe gevechtsachtergronden in de game
+- Goedgekeurd door Jordi en nu in de game: Canopia, Astrazonas, Shady Woods, Locro Lagoon, Orilla Walk en Azul Strait (ook bij surfen). Bekeken in de emulator.
+- Jordi: "verandert alles te furieus en te snel van kleur". Kleuren vloeien nu rustig over, en er vliegt alleen nog iets door de lucht waar dat past.
+- De avondzon staat laag en op een andere plek dan overdag; 's nachts staat er een maan (Shady Woods).
+- Tien andere plekken kregen een detailronde en wachten in de galerij op zijn oordeel.
+
+### [v.0.0.2252] - Buitenspullen in de kijkhoek van Emerald
 - Jordi: "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed".
 - Parasol met de hoek van Route 109, een vlakke ronde tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2` in `parasol.py`).
 - Bank, kratten, bloembak en handkar opnieuw getekend: je kijkt erin in plaats van ertegenaan (`spullen10.py`).

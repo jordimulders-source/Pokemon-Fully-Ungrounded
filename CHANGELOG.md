@@ -10386,3 +10386,4 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2326] - Levend Sielo: wat mag verdwijnen
 - Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.
+- De Pokédex toont altijd waar een soort op dat moment zit (Jordi).

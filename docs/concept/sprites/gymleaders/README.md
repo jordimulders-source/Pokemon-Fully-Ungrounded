@@ -7,7 +7,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; voorstel ace Saunowman |
 | 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; voorstel ace Hitmonlee (regional) |
 | 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; voorstel ace Dundragoon |
-| 5 Poison, Malos Aires | **Siouxsie**, goth girl | ronde 5 wacht op keuze van het kapsel: `siouxsie/`; voorstel ace Hoatoxin |
+| 5 Poison, Malos Aires | **Siouxsie**, goth girl | ronde 5 in de Gemini-balie: `siouxsie/`; voorstel ace Hoatoxin |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; voorstel ace Krickestro |
 | 7 Grass, Switi Moksi City | **Ray**, de kok | sprite r4 klaar, wacht op Jordi: `ray/r4/` |
 | 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; voorstel ace Singulord |

@@ -4,10 +4,10 @@ Draw a completely NEW trainer sprite from scratch in exactly that style: a Poiso
 
 SHE IS: the goth girl every shy metalhead has a hopeless crush on: beautiful, mysterious and bored. A grown woman of about 25 with very pale skin. An anime character from a Pokémon game, not a witch and not a punk.
 
-SILHOUETTE: big, wild hair, a small face, a tiny waist, long wide sleeves and a wide skirt.
+SILHOUETTE: very long, straight hair with big, pointed tips that flip outward, a small face, a tiny waist, long wide sleeves and a wide skirt.
 
 DESIGN, only four things:
-1. Long black hair, teased high and wide at the top, that falls over both shoulders in a few big, pointed locks. One wide lock is purple and one is poison green.
+1. Very long, straight, heavy black hair with a full, blunt fringe that ends in a straight line just above her eyes. It is smooth and a little full at the top and falls down on both sides of her face, over her shoulders, to her waist. The hair ends in a few big, sharp points that flip outward: one pair at her shoulders and one pair at her waist. Only two colors in it: one wide purple lock, two pixels wide, beside her face, and poison-green tips on the lowest points. The rest is black.
 2. A black goth dress with bare shoulders, a tight waist and very wide sleeves that are purple inside. The skirt ends above her knees in big points, with one purple layer under it.
 3. Black tights and big black platform boots with thick purple soles.
 4. A plain black band around her neck.
@@ -19,4 +19,4 @@ STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an i
 
 FACE: as simple as the face in the attachment. Each eye is only a small dark block of 1 by 2 pixels with one white pixel beside it, with a short, thick eyebrow above it. The nose is one darker pixel. Her eyes are green, half closed and with one dark row of pixels on top as eyeliner. Her mouth is two dark purple pixels. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the face, the chest and the front foot all point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square, 60 to 62 pixels tall. Full body, plain white background, no ground, no shadow, no text.
 
-AVOID: the person in the attachment, hair parted in the middle like a curtain, thin stripes, lacing, buckles, lace, jewelry, a shaved side, spiky punk hair, a witch, an evil look, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.
+AVOID: the person in the attachment, a middle or side part, curly or wavy hair, a bun, a round helmet of hair, many thin colored stripes, skin showing through the fringe, lacing, buckles, lace, jewelry, a shaved side, spiky punk hair, a witch, an evil look, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

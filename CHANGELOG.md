@@ -9959,3 +9959,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2226] - Vijf routes met een naam
 - Jordi: Poncho Pass (Hoge pas), Tango Coast (Kustpad), Yerba Road (Watervalroute), Inti Trail (Inkapad) en Liana Drop (Jungle-afdaling, was Bajada Path). Op de regiokaart, in de naambalk en op de borden. De Kloven zijn nog open.
+
+### [v.0.0.2227] - Nieuw dialoogvak en de plaatsnaam groot in beeld
+- Jordi: "laat een agent dialoogvak A en de plaatsnaam inbouwen" (de plaatsnaam noemde hij eerder "super vet").
+- **Dialoogvak A:** donkere strook over de volle breedte met een rode lijn, wit pijltje en bij trainers hun naam op een rood vlak. Borden hebben een lijn in houtkleur. Ja/nee, keuzelijsten, geldvak, spelers-pc en de andere schermen die hetzelfde kader delen gaan mee; de twintig Emerald-kaders zijn weg, de optie Frame kiest nu de lijnkleur van de kleine vakjes.
+- **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
+- Grotten en dungeons tonen geen naam: dat stond daar al uit.

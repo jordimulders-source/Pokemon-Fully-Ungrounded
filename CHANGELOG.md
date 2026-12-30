@@ -10229,5 +10229,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Getest in de emulator: Ice helemaal (oplossing, fout, opslaan, rand, verlies, stad) en de andere vijf uitgespeeld: 0 fouten.
 - Dragon-gym: standbeelden in steen (Jordi: "Dragonite in steen"). Gulpin goedgekeurd, maar staat niet in de dex: vraag aan Jordi.
 
-### [v.0.0.2284] - La Caltura r10 voor nu goedgekeurd
+### [v.0.0.2284] - Amara: Andes alleen in het harnas
+- Jordi: "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Hoofdband, zonneplaat en oorschijven uit de prompt van ronde 2.
+
+### [v.0.0.2285] - La Caltura r10 voor nu goedgekeurd
 - Jordi: "ja voor nu is la caltura goed, ik denk dat ik er dus niet ga ontkomen om elke map individueel meermaals te itereren zo te zien", "smeltkroes heet sowieso niet meer zo, maar ik zie dat daar nog veel werk aan de winkel is".

@@ -10043,3 +10043,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi koos: Placeholder Town (Glitch City, die naam is al een move), Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel), Mirror Cave (IJsgrot), Geyser Grotto (Lagunegrot), The Stargazer (Kratergrot), Midnight Line (Spooktunnel), Meltwater Cave (Gletsjergrot), Cueva Club (Discogrot) en Outer Sielo (Ruimte). Accenten terug: Último Puerto en Igapó Forest.
 - Vijf grotten hebben nu een eigen naam in plaats van die van de plek ernaast (vijf ongebruikte Hoenn-MAPSEC's hergebruikt; er kan er nog hooguit één bij).
 - Grotten, Shroomville en Outer Sielo tonen hun naam nu ook bij binnenkomst; dat stond uit voor alles wat ondergronds is.
+
+### [v.0.0.2243] - La Caltura: onderste goederenlijn weg
+- De kabelbaan boven de rivier op de bodem was alleen decoratie en is weg (Jordi: "die onderste lijkt namelijk wat gek"). Beelden in `docs/concept/kaarten/lacaltura/r10/` vernieuwd.

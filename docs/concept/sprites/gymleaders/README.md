@@ -6,7 +6,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | **front af**: `salvador/af/salvador.png`; **ace Silicobra (regional)** |
 | 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; **ace Gnometrotter (Ice)** |
 | 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; **ace Blasphlamous**, Hitmonlee (regional) in het team |
-| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; ace open |
+| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; **ace Altaria (regional)** |
 | 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; **ace Buzzquito** |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; **ace Ledinaut**, Lanymph in het team |
 | 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; **ace Pitarex** |
@@ -25,7 +25,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 - **Ronde 5 (30 dec):** `vel_r8.png` (`model_r5.py`, `vel_r8.py`): alle rondes van Siouxsie en de hele groep naast Emerald. De korte prompt gaf bij Salvador meteen echte spritestijl (5 van de 1783 cellen te fijn, tegen 850 van de 1826 in ronde 4).
 - **Alle acht fronts af (Jordi, 30 dec):** "siouxsie ronde 1 bijgewerkt en salvador sprite zijn goed, dan hebben we ze he". Ray r4 noemt hij niet apart; op grond van "dan hebben we ze" als af gelezen.
 
-## Aces (voorstel van Claude, 30 dec; wacht op Jordi)
+## Aces (30 dec; alle acht gekozen, zie de tabel bovenaan; hieronder de voorstellen)
 Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en moves nagekeken in de repo.
 
 | Leader | Lv | Voorstel | Alternatieven |
@@ -62,7 +62,7 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
 | Salvador | Silicobra (regional) | – |
 | Nieves | Gnometrotter (Ice) | Frosmoth, Hitmonchan (regional), Clionice, Saunowman |
 | Ignacio | Blasphlamous | Hitmonlee (regional) |
-| Amara | open (advies Altaria (regional)) | – |
+| Amara | Altaria (regional) (Jordi: "Altaria akkoord, helemaal omdat het zo dichtbij zit") | – |
 | Siouxsie | Buzzquito | Hoatoxin, Poliwrath (regional), Pincurchin (regional) |
 | Joaninha | Ledinaut | Lanymph |
 | Ray | Pitarex | – |

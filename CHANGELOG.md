@@ -10228,3 +10228,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Zuilen en podium van alle zes de gyms opnieuw, met echte dikte.
 - Getest in de emulator: Ice helemaal (oplossing, fout, opslaan, rand, verlies, stad) en de andere vijf uitgespeeld: 0 fouten.
 - Dragon-gym: standbeelden in steen (Jordi: "Dragonite in steen"). Gulpin goedgekeurd, maar staat niet in de dex: vraag aan Jordi.
+
+### [v.0.0.2284] - Amara: Andes alleen in het harnas
+- Jordi: "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Hoofdband, zonneplaat en oorschijven uit de prompt van ronde 2.

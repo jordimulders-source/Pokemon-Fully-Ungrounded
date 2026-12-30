@@ -10379,3 +10379,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2324] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
 - Krickestro: het witte vlak tussen de voelsprieten is weg, in de game en de sim. 10 van de 89 zijn nu af.
 - Blasphlamous, Mr. Prime, Harpiary, Sunova, Abra (regional), Gumfish, Blobble, Dundragoon en Scrapstack met een script gerepareerd uit frame 1; wachten op Jordi's oordeel.
+
+### [v.0.0.2325] - Ideeën: Hard mode en levend Sielo
+- Hard mode vastgelegd in `SPELMODI.md`: een kampioen die jouw speelstijl kent, en mogelijk een zelflerende AI; aan of uit vóór je een spel begint.
+- Levend Sielo (soorten die wegtrekken en terugkomen) staat bij de open ideeën, muziek in lagen ook, zonder besluit. Alleen documenten.

@@ -64,6 +64,8 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
+- **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
+- **Levend Sielo** (`docs/concept/IDEEEN_OPEN.md` → Gameplay): eerst voorleggen of een soort ergens helemaal mag verdwijnen.
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten

@@ -196,12 +196,20 @@ INHOUD=dict(
   pc=('hiker',"This CENTER used to be a dining car. The nurse says the healing machine is where the oven was."),
   mart=('woman_5',"Everything here is priced as if it had to come by train. The train does not run."),
   waren=['POKE_BALL','GREAT_BALL','POTION','SUPER_POTION','ANTIDOTE','PARALYZE_HEAL','REPEL']),
- bergroute=dict(
+ bergroute=dict(                                                # ontwerp: tools/concept/kaarten/nevado.py; trainers staan precies waar het staat, met kijkrichting en zicht
   uit=dict(west=('START_TOWN','oost'),oost=('SNEEUWBERGEN','west'),grot=('IJSGROT','west')),
-  trainers=[('hiker',27,39,'Hiker','Tomas','Male','Hiker',[('MUDBRAY',9),('GEODUDE',9)],"Careful, it gets steep! Let me slow you down!","I slowed myself down.","Up the stairs, then up the other stairs. You will notice when it turns white."),
-   ('lass',30,22,'Lass','Paloma','Female','Girl',[('SWABLU_REGIONAL',10),('WOOLOO',10)],"Is it snow or is it wool? I keep picking up the wrong one!","It was snow. My hands are freezing.","The wool one walks away. That is how you tell.")],
-  items=['SUPER_POTION','GREAT_BALL','ETHER','NEVER_MELT_ICE'],
-  borden=["Uphill: HELADO HEIGHTS|Downhill: the city|Sideways: not recommended","HELADO HEIGHTS, just ahead. Please stamp your feet before entering."]),
+  trainers=[('camper',38,89,'Camper','Nilo','Male','Male',[('WOOPER',8),('LEDYBA',9)],"I'm guarding this bridge. Nobody asked me to.","The bridge is yours.","My brother guards the one upstream. He takes it less seriously, so he isn't there.",dict(kijk='UP',zicht=3)),
+   ('hiker',38,74,'Hiker','Tomas','Male','Hiker',[('MUDBRAY',9),('GEODUDE',9)],"Careful, it gets steep! Let me slow you down!","I slowed myself down.","Up the stairs, then up the other stairs. You will notice when it turns white.",dict(kijk='DOWN',zicht=3)),
+   ('picnicker',44,53,'Picnicker','Alma','Female','Female',[('BLIPBUG',9),('HUMMLET',10)],"Shh. If you listen, you can hear the waterfall.","I heard that one land.","There are places on this mountain you can only slide into. I sat on one for a whole afternoon.",dict(kijk='DOWN',zicht=3)),
+   ('youngster',20,42,'Youngster','Beto','Male','Male',[('KRICKETOT',9),('RUFFLET_REGIONAL',10)],"I'm racing my brother to the snow! You're not him!","He's going to win now.","He took the stairs. I took the grass. I think about that a lot.",dict(kijk='LEFT',zicht=4)),
+   ('lass',30,26,'Lass','Paloma','Female','Girl',[('SWABLU_REGIONAL',10),('WOOLOO',10)],"Is it snow or is it wool? I keep picking up the wrong one!","It was snow. My hands are freezing.","The wool one walks away. That is how you tell.",dict(kijk='DOWN',zicht=3)),
+   ('hiker',28,13,'Hiker','Abundio','Male','Hiker',[('GEODUDE',11),('CRYOGONAL',12)],"You came all the way up for the view? So did I. Forty years ago.","Still a good view.","Everyone who gets here puts a stone on the pile. It was a small pile once.",dict(kijk='LEFT',zicht=3))],
+  items=['RARE_CANDY','NEVER_MELT_ICE','SUPER_POTION','GREAT_BALL','ETHER','REVIVE','HARD_STONE','SNOWBALL'],                       # volgorde van `it` in nevado.py
+  verborgen=['STARDUST','MOOMOO_MILK','STAR_PIECE','FRESH_WATER','NUGGET'],                                                        # volgorde van VERBORGEN in nevado.py
+  npc=[('old_woman',49,88,"The wall is for the wind, not for the Wooloo. They could walk out any time. They never think of it."),
+   ('poke:WOOLOO',49,84,"Wooloo: Meeeh.",dict(mv='MOVEMENT_TYPE_WANDER_AROUND',cry='WOOLOO')),('poke:WOOLOO',52,86,"Wooloo: Meh.",dict(mv='MOVEMENT_TYPE_LOOK_AROUND',cry='WOOLOO')),
+   ('man_3',50,55,"It breathes cold air, that cave. In summer half the city comes up here to stand in front of it.")],
+  borden=["Uphill: Helado Heights|Downhill: La Caltura|Loose earth: down only","Helado Heights, just ahead. Please stamp your feet before entering."]),
  sneeuwbergen=dict(
   uit=dict(west=('BERGROUTE','oost'),grot=('IJSGROT','oost')),stop=[('zuid','Sneeuwbergen_EventScript_StopSouth','VAR_SIELO_JUNGLE')],
   script='''Sneeuwbergen_EventScript_StopSouth::
@@ -241,10 +249,16 @@ INHOUD=dict(
    ('youngster',26,8,'Youngster','Bruno','Male','Male',[('GLIGAR',14),('VULPIX',14)],"I ran all the way from the salt flat! I am not even tired!","Fine. I am tired.","The lagoon is just north of here. It is really red. I am not exaggerating.")],
   items=['SUPER_REPEL','GREAT_BALL','HARD_STONE','REVIVE'],
   borden=["East: SALTERRA|North: LOCRO LAGOON","LOCRO LAGOON ahead. Yes, it is supposed to look like that."]),
- spoortunnel=dict(uit=dict(west=('HOOGVLAKTE','grot'),oost=('ZOUTVLAKTE','tunnel')),
-  npc=[('worker_m',9,87,"The cart goes where the switches send it, and I do not mean me.|Pull a lever, see which rail turns, then step into the cart.|The old mine is below us. One lever down there still works on the rails up here. Nobody knows why, so nobody touches it.")],
-  trainers=[('worker_m',12,60,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my POKéMON!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said.")],
-  items=['SUPER_POTION','GREAT_BALL','METAL_COAT','ESCAPE_ROPE','THUNDER_STONE']),
+ spoortunnel=dict(uit=dict(west=('HOOGVLAKTE','grot'),oost=('ZOUTVLAKTE','tunnel')),                # ontwerp: tools/concept/kaarten/dungeons.py
+  npc=[('worker_m',9,42,"The cart goes where the switches send it, and I do not mean me.|Pull a lever, see which rail turns, then step into the cart.|The old mine is below us. One lever down there still works on the rails up here. Nobody knows why, so nobody touches it."),
+   ('old_man',10,9,"This is where they used to unload. Then the hole got bigger than the mountain was willing to discuss, and everyone went home."),
+   ('worker_m',31,50,"Lunch. The passage east came down last week. Whoever gets across first can shove those rocks aside from the other end.")],
+  trainers=[('worker_m',12,13,'Hiker','Emilio','Male','Hiker',[('MAGNEMITE',7),('DRILBUR',8)],"Mind the gap! Mind the rails! Mind my Pokémon!","I should have minded yours.","They stopped laying rails right here. Ran out of rails, they said."),
+   ('hiker',24,51,'Hiker','Demetrio','Male','Hiker',[('ROLYCOLY',7),('GEODUDE',7)],"You're standing in my lunch break!","Fine. Back to work.","From this bench you can see every rail in the mine. That is why my break takes so long.",dict(kijk='LEFT',zicht=4)),
+   ('worker_m',57,38,'Hiker','Lorenzo','Male','Hiker',[('TIMBURR',8),('MACHOP',8)],"Made it across? Then you still have some energy left!","Not enough of mine, though.","The light down that way is Salterra. Bring sunglasses.",dict(kijk='LEFT',zicht=4)),
+   ('picnicker',77,44,'Picnicker','Noemi','Female','Female',[('WHISMUR',7),('SABLEYE',8)],"Say something! No, louder! The echo in here is wonderful!","The echo says I lost.","All this white is salt. It was a lake once, and then the lake had enough.",dict(kijk='LEFT',zicht=4))],
+  wild=('SCRAPSTACK',10,54,24,'SCRAPSTACK_MIJN'),
+  items=['SUPER_POTION','GREAT_BALL','METAL_COAT','THUNDER_STONE','RARE_CANDY','ESCAPE_ROPE'],verborgen=['STARDUST','NUGGET','HARD_STONE']),
  ijsgrot=dict(uit=dict(west=('BERGROUTE','grot'),oost=('SNEEUWBERGEN','grot')),
   npc=[('lass',13,103,"Your reflection in there has a mind of its own. Well, no. It has yours. It walks when you walk.|But it bumps into its own rocks, not into yours. That is how you get it where you want it.|If it goes wrong, just walk out and in again.")],
   trainers=[('black_belt',31,60,'Black Belt','Ramon','Male','Intense',[('SNEASEL',12),('SWINUB',12)],"I train in the cold because it hurts! Come and hurt with me!","That did hurt. Thank you.","Now I will go and stand in it some more.")],

@@ -199,7 +199,7 @@ def zouthoop():
 def sielo_embleem(o,x0=.36,x1=.64,y0=14,y1=52):
     """klok of Poké Ball op de gevel: die tegels mogen niet met een lijkende samengaan"""
     a=o.a.copy(); a[...,:3]&=0xF8; a[a[...,3]==0]=0
-    for y in range(y0//8*8,min(o.h//8*8,y1),8):
+    for y in sorted({s+q for s in {0,o.h%8} for q in range(y0//8*8,min(o.h//8*8-s,y1),8)}):      # ook als de hoogte geen veelvoud van 8 is: de onderkant ligt op het raster
         for x in range(int(o.w*x0)//8*8,int(o.w*x1)+1,8): gba.BESCHERM.add(a[y:y+8,x:x+8].tobytes())
     return o
 def station():
@@ -312,7 +312,7 @@ def bouw():
         ki=16 if y>=18 else int(math.sqrt(max(0,16**2-((18-y)*1.5)**2))) if y>7 else -1
         for x in range(-ki,ki+1): o.p(24+x,y,HOUT[4])
     for y in range(12,40,7): o.r(1,y,6,y,STEEN[3]); o.r(42,y,46,y,STEEN[3])
-    k.zetob(o,42,7,None,(3,2),dx=8); k.dicht[7,43]=k.dicht[7,44]=False
+    k.zetob(sielo_embleem(o,0,1,0,40),42,7,None,(3,2),dx=8); k.dicht[7,43]=k.dicht[7,44]=False
     k.zetob(sielo_embleem(station()),8,16,'gebouw',(9,4),deur=12)
     k.zetob(zijwagon(ROOD,W=112,soort='center'),21,15,'gebouw',(7,4),deur=24); k.zetob(martwagon(),29,15,'gebouw',(7,4),deur=32)
     k.zetob(kopwagon(OKER,TURK),3,30,'gebouw',(3,5),deur=4); k.zetob(kopwagon(TURK,ROOD),7,29,'gebouw',(3,5),deur=8)
@@ -320,7 +320,7 @@ def bouw():
     import gyms; k.zetob(gyms.gym('g_grond'),23,30,'gebouw',(9,5),deur=27)
     k.zetob(locwrak(),20,39,'gebouw',(8,3)); k.zetob(kopwagon(ROEST,ROEST,ROEST),29,38,'gebouw',(3,5)); k.zetob(kopwagon(ROEST,ROEST,ROEST),32,40,'gebouw',(3,5))
     k.zetob(watertoren(),37,18,'gebouw',(3,1)); k.zetob(buffer(),20,15,None,(1,1))
-    for x,y in ((1,31),(17,34),(15,36),(36,36),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))
+    for x,y in ((1,31),(15,36),(34,29),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))
     CA=[cactus(),cactus(40,((1,9,8),)),cactus(32,(),False)]
     for i,x,y in ((0,1,4),(1,5,3),(0,9,5),(2,12,3),(1,16,4),(0,19,5),(2,22,3),(0,26,3),(1,31,4),(2,34,3),(0,38,4),(1,41,3),(1,46,3),(0,41,27),(2,43,26),(1,44,30),(0,39,35),(2,45,35),(2,1,15),(1,39,12),(2,36,22)): k.zetob(CA[i],x,y,'rond',(2,1))
     for x,y in ((17,17),(16,34),(35,17)): l=C(8,40); lamp(l,0,1); k.zetob(l,x,y,None,(1,1))

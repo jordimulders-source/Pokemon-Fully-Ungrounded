@@ -62,7 +62,6 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 ### Eten en cultuur
 - **Aardappel en maïs breder:** daar moet iets mee (Pokémon, item, quest of een stad die erom draait). r245
 - **Empanada's** en **ceviche** (22 okt). r246-247
-- **Mate als item, move of ability**; de Pokémon zijn er al (Sipmate → Rowmate). r248
 
 ### Plekken en dungeons
 De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog niet (`kaarten/proto6/README.md`, `kaarten/keuring_27dec/README.md`).
@@ -71,18 +70,18 @@ De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog ni
 - **Psychic tempel** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041
 - **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042
 - **Glitch city en krimpwereld** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052
-- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Spooktunnel met een andere puzzel, geen rijdende trein. r1048, r1052
-- **Ruimte en diepe zee als mysterieuze gebieden** (12 nov): "twee van de grootste mysteries in ons bestaan". Eerste kaarten en Regicosmo/Regiaqua bestaan; hoe je de ruimte in gaat is open (`MAPPING.md`). r664
-- **Dood koraal** als plek voor Corsola/Cursola. r583
+- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Spooktunnel met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof".
+- **Ruimte en diepe zee als mysterieuze gebieden** (12 nov): "twee van de grootste mysteries in ons bestaan". Eerste kaarten en Regicosmo/Regiaqua bestaan; hoe je de ruimte in gaat is open (`MAPPING.md`). r664 Jordi (30 dec) over de ruimte in gaan: "moeten we nog doen".
+- **Dood koraal** als plek voor Corsola/Cursola. r583 Jordi (30 dec): "om meer variatie te creëren onder water".
 - **Huacasa als nep-ingang:** "De speler denkt dat het een ingang is in game en dan blijkt de hele tempel tot leven te komen" (23 nov). Pokémon is af, nog niet geplaatst. r595
 - **Vroeg een klein randje van de Amazone bezoeken** (9 nov). De Jungle-afdaling bestaat, maar gaat pas van de andere kant open. r603
 
 ### Verhaal en personages
 De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
-- **Meerdere gangs**, van bijna komisch tot echt gevaarlijk, en een **overheid die de natuur vernietigt**, waardoor legendaries woedend worden (22 okt). r279-282
+- **Meerdere gangs**, van bijna komisch tot echt gevaarlijk, en een **overheid die de natuur vernietigt**, waardoor legendaries woedend worden (22 okt). r279-282 Jordi (30 dec), gangs: "zijn we ook al mee bezig, maar komen er nog meer"; overheid: "komt erin".
 - **Galápagos-spotlijster** voor het verhaal. r570
-- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475
-- **Een paar cameo's** zijn leuk; wie en waar is open. r239
+- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475 Jordi (30 dec): "ja lijkt me een goed idee, in de bossen ergens? wat is logisch?" Voorstel Claude: het Oerwouddorp (bestaat al, Picapau leeft op de route erboven, Liana Drop 4); wacht op Jordi.
+- **Een paar cameo's** zijn leuk; wie en waar is open. r239 Jordi (30 dec): "komt organisch".
 
 ### Gameplay
 - **Voetbal-minigame in de Argentinië-regio**, als het technisch kan (22 okt). r284
@@ -91,15 +90,8 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 ### Muziek en presentatie
 In `IDEEEN.md` staat hierover vrijwel niets van Jordi. Wat open is: `docs/stand/MUZIEK.md`, `docs/stand/PRESENTATIE.md` en `TODO.md`. Uit `MUZIEK.md`: een van de gangs krijgt reggaeton (eerste versies afgekeurd of nog bezig).
 
-## 2. Open voorstellen van Claude, geen reactie van Jordi gevonden
-- **Plekken:** ruïne waar de tijd stilstaat, omgekeerde wereld. r1049-1050, r1052
-- **Convergente soorten:** Doduo-nandoe, Swinub-pekari, Relicanth-longvis, Ekans-koraalslang, Lickitung-miereneter, Phanpy-tapir. r627-633
-- **Galápagos:** Sally Lightfoot-krab, zeeleguaan-Salandit, Swanna als gent, Kilowattrel als piraat. r557-561
-- **Ghosts:** Nuckelavee, Gashadokuro, Dullahan, Jorōgumo, La Llorona, Chupacabra, Black Shuck, Mothman. r604
-- **Rock-plekken:** Cono de Arita, Quebrada de las Conchas, puimsteenveld, Ischigualasto, Llullaillaco. r613-617
-- **Insecten:** harlekijnboktor, lantaarndrager, titanenkever. r605
-- **Uitgestorven dieren** (Megatherium, Smilodon, Titanoboa) r875 en **moai** r496
-- **Overig:** rotshaan, parasolvogel, zonneral, incastern r427-435; Forced Perspective-move r412; koffie-Snorlax, badeend-Golduck, ijscokar-Miltank r532-537; Nederlands pratende NPC's in Switi Moksi City r252
+## 2. Open voorstellen van Claude
+Geen: op 30 dec allemaal geschrapt (zie 5).
 
 ## 3. Twijfel
 - **Darwinvinken-Pikipek:** voorstel van Claude; Jordi denkt erover na, maar dan vallen Trumbeak en Toucannon af (9 nov). r552-553
@@ -141,6 +133,16 @@ Door Jordi, tenzij anders vermeld.
   - Weg: evoluties van Sableye, Glalie en Shuckle; regionale Cacnea (Copiapoa, met de Ground/Dark-evolutie), Tropius en Sableye; nog een Mr. Mime-vorm; Galápagos-kerkuil; BJJ-Pokémon.
   - De gewone Sableye blijft Rock/Ghost: terug naar Ghost/Dark was alleen een idee voor als de regionale vorm er kwam.
   - De rest van de Pokémon-ideeën blijft staan: niet opnieuw voorleggen zonder aanleiding.
+- **30 dec, ronde 2 (de rest), letterlijk:** "We hebben wel al mate als pokemon, dus die mag verder weg"; over de voorstellen van Claude zonder reactie: "mag weg idd".
+  - Weg: mate als item, move of ability, en deze voorstellen van Claude (niet opnieuw voorstellen):
+    - **Plekken:** ruïne waar de tijd stilstaat, omgekeerde wereld. r1049-1050, r1052
+    - **Convergente soorten:** Doduo-nandoe, Swinub-pekari, Relicanth-longvis, Ekans-koraalslang, Lickitung-miereneter, Phanpy-tapir. r627-633
+    - **Galápagos:** Sally Lightfoot-krab, zeeleguaan-Salandit, Swanna als gent, Kilowattrel als piraat. r557-561
+    - **Ghosts:** Nuckelavee, Gashadokuro, Dullahan, Jorōgumo, La Llorona, Chupacabra, Black Shuck, Mothman. r604
+    - **Rock-plekken:** Cono de Arita, Quebrada de las Conchas, puimsteenveld, Ischigualasto, Llullaillaco. r613-617
+    - **Insecten:** harlekijnboktor, lantaarndrager, titanenkever. r605
+    - **Uitgestorven dieren** (Megatherium, Smilodon, Titanoboa) r875 en **moai** r496
+    - **Overig:** rotshaan, parasolvogel, zonneral, incastern r427-435; Forced Perspective-move r412; koffie-Snorlax, badeend-Golduck, ijscokar-Miltank r532-537; Nederlands pratende NPC's in Switi Moksi City r252
 - **Lijnen:** wilde vicuña → guanaco en carnavalspauw (23 nov); condor-vogellijn, brandweerhond-Growlithe en opossum (20 nov; opossum zit in Abra); vleermuislijn als aparte lijn (23 nov); Raitora voorlopig niet (9 nov).
 - **Evoluties:** Lanturn, "lanturn wil ik die horror niet aan doen" (17 nov, niet opnieuw voorstellen); Pinsir, "we stoppen" (23 nov); Cryogonal (25 nov); Minior, "we skippen de evolutie" (27 nov); Dudunsparce (8 nov); Smeargle en Chatot hoeven niet per se (8 nov).
 - **Regional forms:** Torkoal-reuzenschildpad, lavacactus-Cacnea en Sharpedo-hamerhaai (9 nov); jiujitsu-Mr. Mime (22 nov); tweede Oddish-lijn op het land (25 nov); Tangela/Medusa en carambola-Staryu (27 nov); cueca- en marinera-Oricorio (9 nov); tank-Octillery (10 nov).

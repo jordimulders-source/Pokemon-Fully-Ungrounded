@@ -127,10 +127,10 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Kruinwoud, in de kruinen | nevelwoud, jungle | 63–66 | Noctowl, Venomoth, Primeape, Sawsbuck (Spring), Exeggcute, Floette (Orange), Ferrothorn, Soulibri, Ursaring, Zoroark, Zweilous, **Floette (White)** | – | – |
 | Verdronken woud | moeras, jungle | 65–68 | Capybarrel, Bombirdier, Volbeat, Yanma, Bouffalant, Illumise, Rowmate, Toxicroak, Hoatoxin, Slowbro (Galar), **Sliggoo**, Toxtricity (Amped) | Psyduck, Lombre, Dewpider, Drednaw, Seismitoad | Wooper, Tympole, Basculin (Red Striped), Stunfisk, Carvanha, Basculin (Blue Striped), Tynamo, Eelektrik |
 | Astrazonas (Diepe jungle) | jungle | 68–70 | Aipom, **Amoonguss**, **Parasect**, **Ariados**, Durant, Seviper, Picapau, **Slaking**, **Scolipede**, Bootoo, Heracross, Scyther | – | – |
-| Jungle-afdaling 1 | sneeuw, berg, nevelwoud | 66–68 | Swinub, **Excadrill**, Frosmoth, Abomasnow, Delibird, Sneasel, Sandslash (Alola), Ninetales (Alola), Yetitowel, **Hitmontop**, Jynx (regional), **Aggron** | – | – |
-| Jungle-afdaling 2 | nevelwoud, jungle | 66–68 | Liepard, Primeape, Venomoth, Sawsbuck (Spring), Emolga, Floette (Blue), Ferrothorn, Purrpillar, Pitaleap, Butterfree, Roserade, Zweilous | – | – |
-| Jungle-afdaling 3 | jungle, nevelwoud | 67–69 | **Guarangle**, Tangela, **Weepinbell**, **Charjabug**, **Parasect**, Heatmor, Durant, Galvantula, **Toucannon**, **Scolipede**, Scyther, Kecleon | – | – |
-| Jungle-afdaling 4 | jungle, zoetwater | 67–69 | **Charjabug**, Aipom, **Bibarel**, **Ariados**, **Whirlipede**, Picapau, Seviper, Chatot, **Harpiary**, Galvantula, **Toucannon**, Scyther | – | Poliwhirl, Basculin (Red Striped), Tympole, Basculin (Blue Striped), Slowpoke, Carvanha, Basculin (White Striped), Eelektrik |
+| Liana Drop 1 (Jungle-afdaling) | sneeuw, berg, nevelwoud | 66–68 | Swinub, **Excadrill**, Frosmoth, Abomasnow, Delibird, Sneasel, Sandslash (Alola), Ninetales (Alola), Yetitowel, **Hitmontop**, Jynx (regional), **Aggron** | – | – |
+| Liana Drop 2 (Jungle-afdaling) | nevelwoud, jungle | 66–68 | Liepard, Primeape, Venomoth, Sawsbuck (Spring), Emolga, Floette (Blue), Ferrothorn, Purrpillar, Pitaleap, Butterfree, Roserade, Zweilous | – | – |
+| Liana Drop 3 (Jungle-afdaling) | jungle, nevelwoud | 67–69 | **Guarangle**, Tangela, **Weepinbell**, **Charjabug**, **Parasect**, Heatmor, Durant, Galvantula, **Toucannon**, **Scolipede**, Scyther, Kecleon | – | – |
+| Liana Drop 4 (Jungle-afdaling) | jungle, zoetwater | 67–69 | **Charjabug**, Aipom, **Bibarel**, **Ariados**, **Whirlipede**, Picapau, Seviper, Chatot, **Harpiary**, Galvantula, **Toucannon**, Scyther | – | Poliwhirl, Basculin (Red Striped), Tympole, Basculin (Blue Striped), Slowpoke, Carvanha, Basculin (White Striped), Eelektrik |
 | Zwammenrijk | paddenstoelen, spook | 66–69 | Dusclops, **Amoonguss**, Shiinotic, **Breloom**, Misdreavus, Marowak, Hypno, Lampent, Mimikyu, **Cursola**, Drakloak, **Gengar** | – | – |
 
 ### League en daarna
@@ -151,19 +151,19 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 |---|---|---|
 | Caterpie | Bug | Nevado Pass (Bergroute) 20% |
 | Metapod | Bug | Tafelberg 20% · evolutie: Caterpie, lv 7 |
-| Butterfree | Bug/Flying | Nevelwoud 1%; Jungle-afdaling 2 4% · evolutie: Metapod, lv 10 |
+| Butterfree | Bug/Flying | Nevelwoud 1%; Liana Drop 2 (Jungle-afdaling) 4% · evolutie: Metapod, lv 10 |
 | Pikachu | Electric | evolutie: Pichu, lv 15 |
 | Raichu | Electric | evolutie: Pikachu, Thunder Stone |
 | Sandshrew | Ground | Altiplano Trail (Hoogvlakte) 5% |
 | Sandshrew (Alola) | Ice/Steel | IJsgrot 4% |
 | Sandslash | Ground | Kloofdorp 20% · evolutie: Sandshrew, lv 22 |
-| Sandslash (Alola) | Ice/Steel | Gletsjergrot 5%; Jungle-afdaling 1 5% · evolutie: Sandshrew (Alola), lv 22 |
+| Sandslash (Alola) | Ice/Steel | Gletsjergrot 5%; Liana Drop 1 (Jungle-afdaling) 5% · evolutie: Sandshrew (Alola), lv 22 |
 | Clefairy | Fairy/Cosmic | Kratergrot 5%; Fairy wereld 5% · evolutie: Cleffa, lv 15 |
 | Clefable | Fairy/Cosmic | evolutie: Clefairy, Moon Stone |
 | Vulpix | Fire | Locro Lagoon (Rode lagune) 20%; Rocoto Road (Laguneroute) 20%; Galápagos 20% |
 | Vulpix (Alola) | Ice | IJsgrot 5% |
 | Ninetales | Fire | evolutie: Vulpix, Fire Stone |
-| Ninetales (Alola) | Ice/Fairy | Gletsjer 5%; Sneeuwtoppen 4%; Jungle-afdaling 1 5% · evolutie: Vulpix (Alola), lv 30 |
+| Ninetales (Alola) | Ice/Fairy | Gletsjer 5%; Sneeuwtoppen 4%; Liana Drop 1 (Jungle-afdaling) 5% · evolutie: Vulpix (Alola), lv 30 |
 | Oddish | Grass/Poison | Orilla Walk (Meerroute) 10% |
 | Oddish (regional) | Water/Grass | Azul Strait (Zeeroute) 60% (surfen) |
 | Gloom | Grass/Poison | Marea Coast (Strandroute) 20%; Corriente Walk (Rivierroute) 10% · evolutie: Oddish, lv 21 |
@@ -171,14 +171,14 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Vileplume | Grass/Poison | evolutie: Gloom, Leaf Stone |
 | Vileplume (regional) | Water/Fire | evolutie: Gloom (regional), Fire Stone |
 | Paras | Bug/Grass | Yerba Road (Watervalroute) 20% |
-| Parasect | Ghost/Grass | Astrazonas (Diepe jungle) 10%; Jungle-afdaling 3 10%; Kruinwoud 10% · evolutie: Paras, lv 24 |
+| Parasect | Ghost/Grass | Astrazonas (Diepe jungle) 10%; Kruinwoud 10%; Liana Drop 3 (Jungle-afdaling) 10% · evolutie: Paras, lv 24 |
 | Venonat | Bug/Poison | Waterval 20%; Inti Trail 1 (Inkapad) 10% |
-| Venomoth | Psychic/Poison | Koffiedorp 20%; Kruinwoud, in de kruinen 20%; Jungle-afdaling 2 10% · evolutie: Venonat, lv 31 |
+| Venomoth | Psychic/Poison | Koffiedorp 20%; Kruinwoud, in de kruinen 20%; Liana Drop 2 (Jungle-afdaling) 10% · evolutie: Venonat, lv 31 |
 | Meowth (Galar) | Steel | Riel Road (Spoorroute) 4% |
 | Psyduck | Water/Psychic | Hoog meer 5%; Orilla Walk (Meerroute) 5% (surfen); Verdronken woud 60% (surfen) |
 | Golduck | Water/Psychic | Hoog meer 30% (surfen); Waterval 30% (surfen); Rivierdorp 30% (surfen); Tafelberg 30% (surfen) · evolutie: Psyduck, lv 30 |
 | Mankey | Fighting | Poncho Pass (Hoge pas) 10%; Inti Trail 1 (Inkapad) 20% |
-| Primeape | Fighting | Nevelwoud 10%; Jungle-afdaling 2 20%; Kruinwoud, in de kruinen 10% · evolutie: Mankey, lv 28 |
+| Primeape | Fighting | Nevelwoud 10%; Liana Drop 2 (Jungle-afdaling) 20%; Kruinwoud, in de kruinen 10% · evolutie: Mankey, lv 28 |
 | Growlithe | Fire | Schroothoop 4% |
 | Arcanine | Fire | evolutie: Growlithe, Fire Stone |
 | Poliwag | Water | Altiplano Trail (Hoogvlakte) 60% (Good Rod); Riel Road (Spoorroute) 60% (Good Rod); Nevado Pass (Bergroute) 20% (Good Rod); Locro Lagoon (Rode lagune) 64% (surfen); en 2 meer |
@@ -197,7 +197,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Machoke | Fighting | Kloven 10%; Inti Trail 3 (Inkapad) 20% · evolutie: Machop, lv 28 |
 | Machamp | Fighting | evolutie: Machoke, lv 37 |
 | Bellsprout | Grass/Poison | Yerba Road (Watervalroute) 10% |
-| Weepinbell | Grass/Poison | Jungle-afdaling 3 10%; Kruinwoud 10%; Tafelberg 10% · evolutie: Bellsprout, lv 21 |
+| Weepinbell | Grass/Poison | Kruinwoud 10%; Liana Drop 3 (Jungle-afdaling) 10%; Tafelberg 10% · evolutie: Bellsprout, lv 21 |
 | Victreebel | Grass/Poison | evolutie: Weepinbell, Leaf Stone |
 | Tentacool | Water/Poison | Tango Coast (Kustpad) 60% (surfen) |
 | Tentacruel | Water/Poison | Marea Coast (Strandroute) 60% (surfen); Azul Strait (Zeeroute) 30% (Old Rod); Galápagos 70% (Old Rod) · evolutie: Tentacool, lv 27 |
@@ -239,7 +239,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Koffing | Poison | Schroothoop 10% |
 | Weezing | Poison | Spooktunnel 20% · evolutie: Koffing, lv 30 |
 | Chansey | Normal | evolutie: Happiny, level-up, overdag, met Oval Stone of Happiny, Oval Stone, overdag |
-| Tangela | Grass | Waterval 10%; Corriente Walk (Rivierroute) 20%; Jungle-afdaling 3 20% |
+| Tangela | Grass | Waterval 10%; Corriente Walk (Rivierroute) 20%; Liana Drop 3 (Jungle-afdaling) 20% |
 | Horsea | Water | Tango Coast (Kustpad) 40% (Super Rod) |
 | Seadra | Water | Gletsjer 15% (Super Rod); Azul Strait (Zeeroute) 40% (Super Rod); Vissersdorp 15% (Super Rod) · evolutie: Horsea, lv 32 |
 | Staryu | Water/Cosmic | Tango Coast (Kustpad) 70% (Old Rod); Marea Coast (Strandroute) 30% (Old Rod); Galápagos 60% (surfen); Galápagos 30% (Old Rod) |
@@ -249,8 +249,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Mr. Mime | Psychic/Fairy | evolutie: Mime Jr., level-up, kent Mimic |
 | Mr. Mime (Galar) | Ice/Psychic | evolutie: Mime Jr., Ice Stone |
 | Mr. Mime (regional) | Fighting/Psychic | evolutie: Mime Jr., level-up, kent Mimic |
-| Scyther | Bug/Flying | Waterval 1%; Astrazonas (Diepe jungle) 1%; Jungle-afdaling 3 1%; Jungle-afdaling 4 1% |
-| Jynx (regional) | Fairy/Dark | Gletsjer 1%; Sneeuwtoppen 1%; Jungle-afdaling 1 1% · evolutie: Smoochum, lv 30 |
+| Scyther | Bug/Flying | Waterval 1%; Astrazonas (Diepe jungle) 1%; Liana Drop 3 (Jungle-afdaling) 1%; Liana Drop 4 (Jungle-afdaling) 1% |
+| Jynx (regional) | Fairy/Dark | Gletsjer 1%; Sneeuwtoppen 1%; Liana Drop 1 (Jungle-afdaling) 1% · evolutie: Smoochum, lv 30 |
 | Pinsir | Bug/Ground | Krimpwereld 1%; Corriente Walk (Rivierroute) 1%; Kruinwoud 1% |
 | Tauros | Normal | Wijnvallei 4% |
 | Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Dulce Dunes (Woestijnroute) 84% (Super Rod); en 4 meer |
@@ -273,7 +273,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Ledyba | Bug/Normal | Nevado Pass (Bergroute) 10% |
 | Ledian | Bug/Normal | Krimpwereld 10% · evolutie: Ledyba, lv 20 |
 | Spinarak | Bug/Poison | Kloven 20% |
-| Ariados | Bug/Poison | Astrazonas (Diepe jungle) 10%; Corriente Walk (Rivierroute) 10%; Jungle-afdaling 4 10% · evolutie: Spinarak, lv 22 |
+| Ariados | Bug/Poison | Astrazonas (Diepe jungle) 10%; Corriente Walk (Rivierroute) 10%; Liana Drop 4 (Jungle-afdaling) 10% · evolutie: Spinarak, lv 22 |
 | Chinchou | Water/Electric | Onderwater 60% (surfen) |
 | Lanturn | Water/Electric | Azul Strait (Zeeroute) 60% (Good Rod) · evolutie: Chinchou, lv 27 |
 | Pichu | Electric | Orilla Walk (Meerroute) 1% |
@@ -282,7 +282,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Xatu | Psychic/Flying | Hoog meer 4%; Inti Trail 2 (Inkapad) 10% · evolutie: Natu, lv 25 |
 | Bellossom | Grass | evolutie: Gloom, Sun Stone |
 | Politoed | Water/Normal | evolutie: Poliwhirl, Kings Rock |
-| Aipom | Normal | Waterval 10%; Astrazonas (Diepe jungle) 20%; Jungle-afdaling 4 20% |
+| Aipom | Normal | Waterval 10%; Astrazonas (Diepe jungle) 20%; Liana Drop 4 (Jungle-afdaling) 20% |
 | Sunkern | Grass | Orilla Walk (Meerroute) 20% |
 | Sunflora | Grass | evolutie: Sunkern, Sun Stone |
 | Yanma | Bug/Flying | Krimpwereld 4%; Onweersmoeras 20%; Verdronken woud 10% |
@@ -301,18 +301,18 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Qwilfish | Water/Poison | Gletsjer 60% (Good Rod); Tango Coast (Kustpad) 15% (Super Rod); Azul Strait (Zeeroute) 20% (Good Rod) |
 | Scizor | Bug/Steel | evolutie: Scyther, Metal Coat |
 | Heracross | Bug/Fighting | Wijnvallei 1%; Astrazonas (Diepe jungle) 1%; Kruinwoud 1% |
-| Sneasel | Dark/Ice | IJsgrot 5%; Sneeuwtoppen 10%; Jungle-afdaling 1 10% |
+| Sneasel | Dark/Ice | IJsgrot 5%; Sneeuwtoppen 10%; Liana Drop 1 (Jungle-afdaling) 10% |
 | Teddiursa | Normal | Poncho Pass (Hoge pas) 10% |
 | Ursaring | Normal | Koffiedorp 4%; Kruinwoud, in de kruinen 4% · evolutie: Teddiursa, lv 30 |
 | Slugma | Fire | Lagunegrot 20%; Locro Lagoon (Rode lagune) 10% |
 | Magcargo | Fire/Rock | Galápagos 10% · evolutie: Slugma, lv 28 |
-| Swinub | Ice/Ground | IJsgrot 10%; Jungle-afdaling 1 20% |
+| Swinub | Ice/Ground | IJsgrot 10%; Liana Drop 1 (Jungle-afdaling) 20% |
 | Piloswine | Ice/Ground | Gletsjer 20%; Sneeuwtoppen 20%; Gletsjergrot 10% · evolutie: Swinub, lv 27 |
 | Corsola | Water/Rock | Tango Coast (Kustpad) 30% (surfen); Galápagos 30% (surfen); Galápagos 20% (Good Rod) |
 | Corsola (Galar) | Ghost | Onderwater 1% (surfen) |
 | Remoraid | Water | Tango Coast (Kustpad) 60% (Good Rod) |
 | Octillery | Water | Marea Coast (Strandroute) 60% (Good Rod); Vissersdorp 30% (Old Rod) · evolutie: Remoraid, lv 25 |
-| Delibird | Ice/Flying | Nevado Pass (Bergroute) 10%; Gletsjergrot 10%; Jungle-afdaling 1 10% |
+| Delibird | Ice/Flying | Nevado Pass (Bergroute) 10%; Gletsjergrot 10%; Liana Drop 1 (Jungle-afdaling) 10% |
 | Mantine | Water/Flying | evolutie: Mantyke, level-up, Remoraid in het team |
 | Skarmory | Steel/Flying | Kleurenberg 4%; Wolken 10%; Inti Trail 3 (Inkapad) 10% |
 | Houndour | Dark/Fire | Schroothoop 5%; Lagunegrot 10% |
@@ -321,7 +321,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Porygon2 | Electric/Psychic | evolutie: Porygon, Upgrade |
 | Smeargle | Normal | Meren 1% |
 | Tyrogue | Fighting | Kratergrot 4% |
-| Hitmontop | Fighting | Jungle-afdaling 1 4% · evolutie: Tyrogue, lv 20, Attack = Defense |
+| Hitmontop | Fighting | Liana Drop 1 (Jungle-afdaling) 4% · evolutie: Tyrogue, lv 20, Attack = Defense |
 | Smoochum | Ice/Psychic | Nevado Pass (Bergroute) 1% |
 | Miltank | Normal | Wijnvallei 5% |
 | Blissey | Normal | evolutie: Chansey, lv 36 |
@@ -357,7 +357,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Sableye | Rock/Ghost | Spoortunnel 1% |
 | Aron | Steel | Spoortunnel 4% |
 | Lairon | Steel | Kratergrot 4%; Inti Trail 3 (Inkapad) 5% · evolutie: Aron, lv 24 |
-| Aggron | Steel | Jungle-afdaling 1 1% · evolutie: Lairon, lv 37 |
+| Aggron | Steel | Liana Drop 1 (Jungle-afdaling) 1% · evolutie: Lairon, lv 37 |
 | Volbeat | Fire/Electric | Krimpwereld 5%; Verdronken woud 10% |
 | Illumise | Bug/Electric | Krimpwereld 5%; Onweersmoeras 10%; Verdronken woud 10% |
 | Roselia | Grass/Poison | Inti Trail 1 (Inkapad) 20% · evolutie: Budew, lv 15 |
@@ -377,7 +377,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Altaria | Dragon/Flying | Wolken 20%; Tafelberg 20% · evolutie: Swablu, lv 30 |
 | Altaria (regional) | Electric/Dragon | Wolken 5% · evolutie: Swablu (regional), lv 30 |
 | Zangoose | Normal | Orilla Walk (Meerroute) 10%; Onweersmoeras 10% |
-| Seviper | Poison/Steel | Waterval 4%; Astrazonas (Diepe jungle) 10%; Jungle-afdaling 4 5% |
+| Seviper | Poison/Steel | Waterval 4%; Astrazonas (Diepe jungle) 10%; Liana Drop 4 (Jungle-afdaling) 5% |
 | Lunatone | Rock/Cosmic | Kratervallei 10%; Kratergrot 5%; Ruimte 20% |
 | Solrock | Rock/Cosmic | Kratergrot 10%; Kratervallei 10%; Ruimte 10% |
 | Barboach | Water/Ground | Altiplano Trail (Hoogvlakte) 41% (Super Rod); Nevado Pass (Bergroute) 60% (Good Rod); Riel Road (Spoorroute) 30% (Old Rod); Locro Lagoon (Rode lagune) 60% (Good Rod); en 3 meer |
@@ -389,7 +389,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Feebas | Water | Hoog meer 1% (Super Rod); Orilla Walk (Meerroute) 1% (Super Rod); Meren 4% (Super Rod); Wijnvallei 4% (Super Rod); en 5 meer |
 | Milotic | Water | evolutie: Feebas, level-up of Feebas, Prism Scale |
 | Castform | Psychic | Locro Lagoon (Rode lagune) 4%; Rocoto Road (Laguneroute) 1%; Wolken 10% |
-| Kecleon | Grass | Waterval 1%; Corriente Walk (Rivierroute) 1%; Jungle-afdaling 3 1% |
+| Kecleon | Grass | Waterval 1%; Corriente Walk (Rivierroute) 1%; Liana Drop 3 (Jungle-afdaling) 1% |
 | Shuppet | Ghost | Kleurenberg 20%; Verlaten ruïnes 20% |
 | Banette | Ghost/Dark | Spooktunnel 10%; Psychic tempel 20% · evolutie: Shuppet, lv 30 |
 | Duskull | Ghost | Kleurenberg 10%; Verlaten ruïnes 20% |
@@ -407,11 +407,11 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Metagross | Steel/Cosmic | evolutie: Metang, lv 45 |
 | Deoxys | Psychic/Cosmic | apart: legendaries |
 | Bidoof | Normal | Hoog meer 10% |
-| Bibarel | Normal/Water | Jungle-afdaling 4 10% · evolutie: Bidoof, lv 15 |
+| Bibarel | Normal/Water | Liana Drop 4 (Jungle-afdaling) 10% · evolutie: Bidoof, lv 15 |
 | Kricketot | Bug | Nevado Pass (Bergroute) 10% |
 | Kricketune | Bug | Krimpwereld 10% · evolutie: Kricketot, lv 18 |
 | Budew | Grass/Poison | Orilla Walk (Meerroute) 10% |
-| Roserade | Grass/Poison | Nevelwoud 4%; Jungle-afdaling 2 1% · evolutie: Roselia, lv 32 |
+| Roserade | Grass/Poison | Nevelwoud 4%; Liana Drop 2 (Jungle-afdaling) 1% · evolutie: Roselia, lv 32 |
 | Combee | Bug/Flying | Meren 10% |
 | Vespiquen | Bug/Flying | evolutie: Combee, lv 21, alleen vrouwelijk |
 | Buizel | Water | Hoog meer 4%; Hoog meer 4% (surfen); Orilla Walk (Meerroute) 4% (surfen) |
@@ -424,7 +424,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Bronzong | Steel/Psychic | Psychic tempel 10%; Inti Trail 2 (Inkapad) 20%; Verlaten ruïnes 10% · evolutie: Bronzor, lv 30 |
 | Mime Jr. | Psychic/Fairy | Discogrot 10%; Fairy wereld 10%; Psychic tempel 10% |
 | Happiny | Normal | Orilla Walk (Meerroute) 1% |
-| Chatot | Normal/Flying | Marea Coast (Strandroute) 10%; Jungle-afdaling 4 5%; Kruinwoud 5% |
+| Chatot | Normal/Flying | Marea Coast (Strandroute) 10%; Kruinwoud 5%; Liana Drop 4 (Jungle-afdaling) 5% |
 | Spiritomb | Ghost/Dark | Spooktunnel 1%; Verlaten ruïnes 1% |
 | Gible | Dragon/Ground | Dulce Dunes (Woestijnroute) 1% |
 | Gabite | Dragon/Ground | Pincho Road (Cactuswoestijn) 1% · evolutie: Gible, lv 24 |
@@ -438,7 +438,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Toxicroak | Poison/Fighting | Onweersmoeras 4%; Verdronken woud 5% · evolutie: Croagunk, lv 31 |
 | Mantyke | Water/Flying | Azul Strait (Zeeroute) 5% (surfen); Galápagos 40% (Super Rod); Galápagos 5% (surfen) |
 | Snover | Grass/Ice | IJsgrot 20%; Gletsjergrot 20% |
-| Abomasnow | Grass/Ice | Gletsjer 10%; Sneeuwtoppen 10%; Jungle-afdaling 1 10% · evolutie: Snover, lv 31 |
+| Abomasnow | Grass/Ice | Gletsjer 10%; Sneeuwtoppen 10%; Liana Drop 1 (Jungle-afdaling) 10% · evolutie: Snover, lv 31 |
 | Weavile | Dark/Ice | evolutie: Sneasel, level-up, ’s nachts, met Razor Claw of Sneasel, Razor Claw, ’s nachts |
 | Magnezone | Electric/Steel | evolutie: Magneton, Thunder Stone |
 | Tangrowth | Grass | evolutie: Tangela, level-up, kent Ancient Power |
@@ -453,18 +453,18 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Rotom | Electric/Ghost | Riel Road (Spoorroute) 1%; Schroothoop 1%; Glitch city 1% |
 | Arceus | Normal | apart: legendaries |
 | Purrloin | Dark | Schroothoop 20%; Riel Road (Spoorroute) 10% |
-| Liepard | Dark | Nevelwoud 20%; Jungle-afdaling 2 20% · evolutie: Purrloin, lv 20 |
+| Liepard | Dark | Nevelwoud 20%; Liana Drop 2 (Jungle-afdaling) 20% · evolutie: Purrloin, lv 20 |
 | Drilbur | Ground | Spoortunnel 5%; Lagunegrot 10% |
-| Excadrill | Ground/Steel | Jungle-afdaling 1 20%; Inti Trail 3 (Inkapad) 10% · evolutie: Drilbur, lv 31 |
+| Excadrill | Ground/Steel | Liana Drop 1 (Jungle-afdaling) 20%; Inti Trail 3 (Inkapad) 10% · evolutie: Drilbur, lv 31 |
 | Timburr | Fighting | Spoortunnel 20% |
 | Gurdurr | Fighting | Kloven 20% · evolutie: Timburr, lv 25 |
 | Conkeldurr | Fighting | Yerba Road (Watervalroute) 4% · evolutie: Gurdurr, lv 37 |
-| Tympole | Water | Hoog meer 30% (Old Rod); Hoog meer 10%; Tafelberg 70% (Old Rod); Jungle-afdaling 4 60% (Good Rod); en 1 meer |
+| Tympole | Water | Hoog meer 30% (Old Rod); Hoog meer 10%; Tafelberg 70% (Old Rod); Liana Drop 4 (Jungle-afdaling) 60% (Good Rod); en 1 meer |
 | Palpitoad | Water/Ground | Orilla Walk (Meerroute) 30% (surfen); Orilla Walk (Meerroute) 30% (Old Rod); Wijnvallei 70% (Old Rod); Meren 30% (Old Rod) · evolutie: Tympole, lv 25 |
 | Seismitoad | Water/Ground | Psychic tempel 15% (Super Rod); Fairy wereld 4% (Super Rod); Nevelwoud 4% (Super Rod); Onweersmoeras 4% (Super Rod); en 2 meer · evolutie: Palpitoad, lv 36 |
 | Venipede | Bug/Poison | Krimpwereld 10% |
-| Whirlipede | Bug/Poison | Jungle-afdaling 4 10% · evolutie: Venipede, lv 22 |
-| Scolipede | Bug/Poison | Astrazonas (Diepe jungle) 4%; Jungle-afdaling 3 4%; Kruinwoud 4% · evolutie: Whirlipede, lv 30 |
+| Whirlipede | Bug/Poison | Liana Drop 4 (Jungle-afdaling) 10% · evolutie: Venipede, lv 22 |
+| Scolipede | Bug/Poison | Astrazonas (Diepe jungle) 4%; Kruinwoud 4%; Liana Drop 3 (Jungle-afdaling) 4% · evolutie: Whirlipede, lv 30 |
 | Basculin (Red Striped) | Water | Meren 60% (Good Rod); Waterval 30% (Old Rod); Yerba Road (Watervalroute) 30% (Old Rod); Nevelwoud 70% (Old Rod); en 5 meer |
 | Sandile | Ground/Dark | Kratervallei 20% |
 | Krokorok | Ground/Dark | Pincho Road (Cactuswoestijn) 10% · evolutie: Sandile, lv 24 |
@@ -484,17 +484,17 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Ducklett | Water/Flying | Hoog meer 60% (surfen); Hoog meer 10%; Rivierdorp 60% (surfen) |
 | Swanna | Water/Flying | Orilla Walk (Meerroute) 60% (surfen); Nevelwoud 60% (surfen); Psychic tempel 60% (surfen); Tafelberg 5% (surfen) · evolutie: Ducklett, lv 27 |
 | Deerling (Spring) | Normal/Grass | Koffiedorp 20%; Tafelberg 10% |
-| Sawsbuck (Spring) | Normal/Grass | Nevelwoud 10%; Jungle-afdaling 2 10%; Kruinwoud, in de kruinen 10% · evolutie: Deerling (Spring), lv 26 |
-| Emolga | Electric/Flying | Meren 4%; Nevelwoud 10%; Jungle-afdaling 2 10% |
+| Sawsbuck (Spring) | Normal/Grass | Nevelwoud 10%; Kruinwoud, in de kruinen 10%; Liana Drop 2 (Jungle-afdaling) 10% · evolutie: Deerling (Spring), lv 26 |
+| Emolga | Electric/Flying | Meren 4%; Nevelwoud 10%; Liana Drop 2 (Jungle-afdaling) 10% |
 | Foongus | Grass/Poison | Krimpwereld 10% |
 | Amoonguss | Grass/Poison | Astrazonas (Diepe jungle) 20%; Zwammenrijk 20% · evolutie: Foongus, lv 30 |
 | Frillish | Water/Ghost | Azul Strait (Zeeroute) 4% (surfen) |
 | Jellicent | Water/Ghost | Onderwater 4% (surfen) · evolutie: Frillish, lv 28 |
 | Alomomola | Water | Azul Strait (Zeeroute) 1% (surfen); Galápagos 4% (Super Rod); Galápagos 1% (surfen) |
 | Joltik | Bug/Electric | Waterval 5% |
-| Galvantula | Bug/Electric | Krimpwereld 4%; Jungle-afdaling 3 5%; Jungle-afdaling 4 4% · evolutie: Joltik, lv 28 |
+| Galvantula | Bug/Electric | Krimpwereld 4%; Liana Drop 3 (Jungle-afdaling) 5%; Liana Drop 4 (Jungle-afdaling) 4% · evolutie: Joltik, lv 28 |
 | Ferroseed | Grass/Steel | Kloven 10%; Inti Trail 1 (Inkapad) 10% |
-| Ferrothorn | Grass/Steel | Nevelwoud 5%; Jungle-afdaling 2 5%; Kruinwoud, in de kruinen 5% · evolutie: Ferroseed, lv 30 |
+| Ferrothorn | Grass/Steel | Nevelwoud 5%; Kruinwoud, in de kruinen 5%; Liana Drop 2 (Jungle-afdaling) 5% · evolutie: Ferroseed, lv 30 |
 | Tynamo | Electric | Waterval 40% (Super Rod); Waterval 1% (surfen); Onweersmoeras 40% (Super Rod); Onweersmoeras 5% (surfen); en 2 meer |
 | Eelektrik | Electric | Yerba Road (Watervalroute) 15% (Super Rod); Onweersmoeras 15% (Super Rod); Corriente Walk (Rivierroute) 40% (Super Rod); Kruinwoud 15% (Super Rod); en 3 meer · evolutie: Tynamo, lv 24 |
 | Eelektross | Electric | evolutie: Eelektrik, Thunder Stone |
@@ -513,10 +513,10 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Rufflet | Normal/Flying | Poncho Pass (Hoge pas) 5% |
 | Rufflet (regional) | Flying | Nevado Pass (Bergroute) 4% |
 | Braviary | Normal/Flying | Kloven 5%; Inti Trail 3 (Inkapad) 5% · evolutie: Rufflet, lv 34 |
-| Heatmor | Fire | Wijnvallei 4%; Jungle-afdaling 3 10%; Kruinwoud 10% |
-| Durant | Bug/Steel | Pincho Road (Cactuswoestijn) 10%; Astrazonas (Diepe jungle) 10%; Jungle-afdaling 3 5% |
+| Heatmor | Fire | Wijnvallei 4%; Kruinwoud 10%; Liana Drop 3 (Jungle-afdaling) 10% |
+| Durant | Bug/Steel | Pincho Road (Cactuswoestijn) 10%; Astrazonas (Diepe jungle) 10%; Liana Drop 3 (Jungle-afdaling) 5% |
 | Deino | Dark/Dragon | Poncho Pass (Hoge pas) 1%; Inti Trail 1 (Inkapad) 1% |
-| Zweilous | Dark/Dragon | Nevelwoud 1%; Jungle-afdaling 2 1%; Kruinwoud, in de kruinen 1% · evolutie: Deino, lv 32 |
+| Zweilous | Dark/Dragon | Nevelwoud 1%; Kruinwoud, in de kruinen 1%; Liana Drop 2 (Jungle-afdaling) 1% · evolutie: Deino, lv 32 |
 | Hydreigon | Dark/Dragon | evolutie: Zweilous, lv 64 |
 | Larvesta | Bug/Fire | Pincho Road (Cactuswoestijn) 4%; Galápagos 4% |
 | Volcarona | Bug/Fire | evolutie: Larvesta, lv 59 |
@@ -543,9 +543,9 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Avalugg | Ice | Gletsjergrot 10%; Gletsjer 5% · evolutie: Bergmite, lv 37 |
 | Pikipek | Normal/Flying | Waterval 20% |
 | Trumbeak | Normal/Flying | Inti Trail 1 (Inkapad) 10% · evolutie: Pikipek, lv 14 |
-| Toucannon | Normal/Flying | Corriente Walk (Rivierroute) 5%; Jungle-afdaling 3 4%; Jungle-afdaling 4 1% · evolutie: Trumbeak, lv 28 |
+| Toucannon | Normal/Flying | Corriente Walk (Rivierroute) 5%; Liana Drop 3 (Jungle-afdaling) 4%; Liana Drop 4 (Jungle-afdaling) 1% · evolutie: Trumbeak, lv 28 |
 | Grubbin | Bug | Waterval 10% |
-| Charjabug | Bug/Electric | Jungle-afdaling 4 20%; Kruinwoud 20%; Jungle-afdaling 3 10% · evolutie: Grubbin, lv 20 |
+| Charjabug | Bug/Electric | Kruinwoud 20%; Liana Drop 4 (Jungle-afdaling) 20%; Liana Drop 3 (Jungle-afdaling) 10% · evolutie: Grubbin, lv 20 |
 | Vikavolt | Bug/Electric | evolutie: Charjabug, Thunder Stone |
 | Oricorio (Baile) | Fire/Flying | Discogrot 20% |
 | Mareanie | Poison/Water | Tango Coast (Kustpad) 5%; Vissersdorp 4% |
@@ -599,7 +599,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pincurchin | Electric | Tango Coast (Kustpad) 1% (Super Rod); Marea Coast (Strandroute) 20% (Good Rod); Marea Coast (Strandroute) 5% (surfen) |
 | Pincurchin (regional) | Poison/Rock | Gletsjer 40% (Super Rod); Tango Coast (Kustpad) 20% (Good Rod); Vissersdorp 30% (surfen) |
 | Snom | Ice/Bug | IJsgrot 20% |
-| Frosmoth | Ice/Bug | Poncho Pass (Hoge pas) 20%; Gletsjergrot 20%; Jungle-afdaling 1 10% · evolutie: Snom, lv 25 |
+| Frosmoth | Ice/Bug | Poncho Pass (Hoge pas) 20%; Gletsjergrot 20%; Liana Drop 1 (Jungle-afdaling) 10% · evolutie: Snom, lv 25 |
 | Eiscue | Ice | Gletsjer 10%; Gletsjergrot 10%; Sneeuwtoppen 10% |
 | Dreepy | Dragon/Ghost | Kleurenberg 1% |
 | Drakloak | Dragon/Ghost | Wolken 1%; Zwammenrijk 1% · evolutie: Dreepy, lv 30 |
@@ -663,10 +663,10 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Zapacha | Electric | Altiplano Trail (Hoogvlakte) 4%; Kloofdorp 4% |
 | Hummlet | Flying | Nevado Pass (Bergroute) 5% |
 | Soulibri | Ghost/Flying | Koffiedorp 4%; Kruinwoud, in de kruinen 5%; Inti Trail 1 (Inkapad) 4% · evolutie: Hummlet, lv 26, ’s nachts |
-| Picapau | Electric/Flying | Waterval 10%; Jungle-afdaling 4 10%; Astrazonas (Diepe jungle) 5% |
+| Picapau | Electric/Flying | Waterval 10%; Liana Drop 4 (Jungle-afdaling) 10%; Astrazonas (Diepe jungle) 5% |
 | Picaraio | Electric/Flying | evolutie: Picapau, Thunder Stone |
 | Pupoodle | Bug/Normal | Orilla Walk (Meerroute) 5% |
-| Purrpillar | Bug/Fairy | Koffiedorp 1%; Jungle-afdaling 2 5%; Tafelberg 4% · evolutie: Pupoodle, lv 18 |
+| Purrpillar | Bug/Fairy | Koffiedorp 1%; Liana Drop 2 (Jungle-afdaling) 5%; Tafelberg 4% · evolutie: Pupoodle, lv 18 |
 | Lanymph | Bug/Fairy | apart: evolutie op een plek, nog niet in de code |
 | Bootoo | Ghost/Normal | Waterval 4%; Astrazonas (Diepe jungle) 4%; Corriente Walk (Rivierroute) 4% |
 | Globsnail | Ice | IJsgrot 4% |
@@ -680,7 +680,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Wagogogon | Steel/Ghost | evolutie: Scrapstack, lv 15, Ghost-type in het team |
 | Hexpress | Steel/Ghost | evolutie: Wagogogon, lv 50 |
 | Pitaling | Grass/Dragon | Marea Coast (Strandroute) 5%; Inti Trail 1 (Inkapad) 5% |
-| Pitaleap | Grass/Dragon | Koffiedorp 5%; Jungle-afdaling 2 4% · evolutie: Pitaling, lv 32 |
+| Pitaleap | Grass/Dragon | Koffiedorp 5%; Liana Drop 2 (Jungle-afdaling) 4% · evolutie: Pitaling, lv 32 |
 | Pitarex | Grass/Dragon | evolutie: Pitaleap, lv 48 |
 | Axolaunch | Fire/Fairy | Discogrot 1%; Wolken 4% |
 | Pyrowyrm | Fire/Fairy | Wolken 1% · evolutie: Axolaunch, lv 35 |
@@ -711,10 +711,10 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Errorlog | Electric/Bug | Glitch city 4% · evolutie: Missingraph., lv 28 |
 | Malhydra | Electric/Bug | evolutie: Errorlog, lv 40, Errorlog in het team |
 | Guaraneye | Grass/Ghost | Yerba Road (Watervalroute) 10% |
-| Guarangle | Grass/Ghost | Corriente Walk (Rivierroute) 20%; Jungle-afdaling 3 20%; Kruinwoud 20% · evolutie: Guaraneye, lv 32 |
+| Guarangle | Grass/Ghost | Corriente Walk (Rivierroute) 20%; Kruinwoud 20%; Liana Drop 3 (Jungle-afdaling) 20% · evolutie: Guaraneye, lv 32 |
 | Sloshie | Ice | IJsgrot 10% |
 | Saunowman | Ice/Fire | Gletsjer 20%; Sneeuwtoppen 20% · evolutie: Sloshie, lv 20 |
-| Yetitowel | Ice/Fire | Gletsjergrot 4%; Jungle-afdaling 1 4% · evolutie: Saunowman, lv 38 |
+| Yetitowel | Ice/Fire | Gletsjergrot 4%; Liana Drop 1 (Jungle-afdaling) 4% · evolutie: Saunowman, lv 38 |
 | Stinkling | Poison/Dark | Waterval 5% |
 | Hoatoxin | Poison/Dark | Onweersmoeras 5%; Verdronken woud 4% · evolutie: Stinkling, lv 32 |
 | Grainglass | Ground/Psychic | Kratervallei 4% |
@@ -742,7 +742,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Dustly | Cosmic/Poison | Locro Lagoon (Rode lagune) 10%; Rocoto Road (Laguneroute) 10% |
 | Hauntflare | Cosmic/Poison | Ruimte 10% · evolutie: Dustly, lv 25 |
 | Gengas | Cosmic/Poison | Ruimte 1% · evolutie: Hauntflare, lv 37 |
-| Harpiary | Steel/Flying | Corriente Walk (Rivierroute) 5%; Kruinwoud 5%; Jungle-afdaling 4 4% · evolutie: Rufflet (regional), lv 34 |
+| Harpiary | Steel/Flying | Corriente Walk (Rivierroute) 5%; Kruinwoud 5%; Liana Drop 4 (Jungle-afdaling) 4% · evolutie: Rufflet (regional), lv 34 |
 | Mr. Prime | Fighting/Psychic | evolutie: Mr. Mime (regional), lv 42 |
 | Regiaqua | Water | apart: legendaries |
 | Regicosmo | Cosmic | apart: legendaries |

@@ -9,7 +9,7 @@ Idee van Jordi (30 dec). Nog niets gebouwd. Citaten zijn letterlijk van Jordi; w
 
 ## Keuze bij een nieuw spel
 De modi die Jordi noemde: Story, Quick, Nuzlocke en Randomizer.
-**Voorstel Claude (nog niet bevestigd):** eerst Story of Quick kiezen, daarna Nuzlocke en Randomizer elk aan of uit, zodat ze te combineren zijn.
+**Besloten (Jordi, 30 dec: "Ja, combineerbaar"):** eerst Story of Quick kiezen, daarna Nuzlocke en Randomizer elk aan of uit; ze zijn dus te combineren.
 
 ### Story
 "story met alles erop en eraan": de gewone game.

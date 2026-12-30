@@ -10074,3 +10074,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2249] - Salterra: nieuwe wolken in de game
 - Jordi: "nee bij salterra mogen de wolken ook veranderen". De droge en de natte Salterra hebben nu onregelmatige wolken zonder rechte onderkant. Bekeken in de emulator, dag en nacht.
+
+### [v.0.0.2250] - Spoortunnel: één mijnkar en alle spullen in dezelfde kijkhoek
+- Jordi: "de kar verandert helemaal als je erin zit opeens, verder vind ik ook hier het perspectief van de assets niet allemaal even netjes".
+- De kar op het spoor en de kar waarin je rijdt zijn nu dezelfde tekening. Je zit er echt in (achterkant achter je, voorkant voor je) en in bochten draait hij mee.
+- Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
+- Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.

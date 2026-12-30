@@ -6,7 +6,7 @@ Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en 
 
 ## Ronde 8 (30 dec, wacht op Jordi)
 Beelden: `r8/` (`vel.png` = alles, `banken.png` = vier banken in de kamer, `voor_na.png` = Pokémon Center, boven ronde 7, onder ronde 8). Jordi over ronde 7: "de bank is nog steeds niet mooi, de rest wel nu", daarna "en kijk ook naar de andere plekken want daar is ook veel te vlekkerig nu" en "de pc en de wereldbol zijnook nog niet netjes bijv".
-- **Bank:** vier versies, Jordi kiest: A groen en recht, B als A met crèmekleurige zitting en twee sierkussens, C rood met witte armen, D groen en rond. D staat voorlopig in de kamer; de keurder zette A en B bovenaan.
+- **Bank:** vier versies, Jordi kiest: A groen en recht, B als A met crèmekleurige zitting en twee sierkussens, C rood met witte armen, D groen en rond. D staat in de kamer. Jordi (30 dec): "de nieuwe bank is goed", opgevat als D; dus afblijven. Wereldbol daarna echt rond (30 bij 30 px) na "de wereldbol is ook niet rond".
 - **Opnieuw gemaakt:** pc, wereldbol, wandkaart, sokkels, poefen, zoutberg. **Rustiger:** genezingsmachine, kasten, bollen wol, manden, potten, kuipen, houtstapel, veren, bloemen, uitzichten. Uit de hangmat is het kussen weg.
 - **Tintvlekjes onder 6 pixels** gaan vanzelf op in het vlak eromheen (`tinten()` in `volume.py`); de donkere binnenlijnen blijven staan. Nieuwe eis VLEK in `assetkeur.py`.
 - **Blinde keuring:** ernstig waren de hologrammen (gelaten zoals ze zijn, Jordi: "dan wel weer tof"), hangmat en zoutberg (beide daarna gemaakt, niet opnieuw blind gekeurd). Klein en nog open: druk hart van de planten, weinig contrast in het zouthuis, platte trap en ladders.

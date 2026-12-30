@@ -154,7 +154,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Grenzen van een bergkaart (Jordi, 25 dec):** geen lucht achter een gebergte; Emerald sluit af met bergruggen achter elkaar (Mt. Pyre, Mt. Chimney) en lucht hooguit in een hoek boven de top. Zie `hf()` en `grens()` in `lacaltura.py`: rotsen in wisselende breedte (geen rechte rij) en zonder losse schaduw, dat scheelt ±35 metatiles.
 - **Plaatsnamen (25 dec):** ongebruikte MAPSEC's in `region_map_sections.json` hebben geen naam meer (nummer en plek blijven, vanwege saves). Een nieuwe plek: naam invullen bij een vrij MAPSEC, en op de regiokaart in `region_map_layout.h` zetten.
 - **Gyms (26 dec):** alle gebouwen in `tools/concept/kaarten/gyms.py`; het gedeelde motief zit alleen in `gympoort()`, dus een wijziging daar geldt voor alle acht. Een typeteken op 16 px leest pas goed als pixelplaatje (`tek()`), niet uit losse vormen.
-- **Hengels (30 dec):** Old Rod op de Hoogvlakte, Good Rod bij de rode lagune, Super Rod bij het Hoog meer; de twee laatste via `HENGELS` in `sielo_inhoud.py` (een bestaande npc geeft een item als je het nog niet hebt).
+- **Hengels (30 dec):** Old Rod op Altiplano Trail (Hoogvlakte), Good Rod bij de rode lagune, Super Rod bij Alto Bay (Hoog meer); de twee laatste via `HENGELS` in `sielo_inhoud.py` (een bestaande npc geeft een item als je het nog niet hebt).
 - **Alleen een tekst of script wijzigen:** zet het in de generator en schrijf dezelfde uitvoer in `data/maps/<Plek>/scripts.inc`; de hele wereld opnieuw maken duurt lang en verandert andere tegelsets.
 - **`sielo_wereld.py` overschrijft met de hand verbeterde teksten** in `data/maps/Laguneroute/scripts.inc` en `data/maps/Havenstad/scripts.inc`: na het draaien `git diff data/maps/*/scripts.inc` bekijken en terugzetten.
 - **Plaatsnamen (25 dec):** ongebruikte MAPSEC's in `region_map_sections.json` hebben geen naam meer (nummer en plek blijven, vanwege saves). Een nieuwe plek: naam invullen bij een vrij MAPSEC, en op de regiokaart zetten via `PLEK` in `tools/grounded/regiokaart_rom.py` (die schrijft `region_map_layout.h`; niet met de hand).
@@ -184,7 +184,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Bovenvlak en voorkant van een sokkel of trede altijd een tint laten verschillen** (`plint()`, `trede()`), anders lijkt een beeld op de achterrand te staan.
 - **Gebouw naar een Pokémon:** alleen als de voorkant echt af te leiden is uit sprite en model (Jordi, 26 dec); anders eerst een vooraanzicht.
 
-## Grote natuurkaarten (Kruinwoud, 26 dec)
+## Grote natuurkaarten (Canopia (Kruinwoud), 26 dec)
 - **Een kaart met eigen tegels kost ±53 KB, geen 5–15** (dat was Ungrounded, met gedeelde tegels). Begroting: `docs/concept/RUIMTEBEGROTING.md`, meten met `tools/grounded/ruimte.py`.
 - **Twee lagen die precies boven elkaar liggen:** even grote kaarten, elk gat is een warp naar dezelfde cel eronder. Reken op de kaartdata na dat de losse delen beneden niet verbonden zijn, anders is het gat geen geheim.
 - **Kleuren die bewegen (`gba.LEEFKLEUR`)** moeten uniek zijn: lijken ze op een gewone kleur, dan voegt de paletreductie ze samen of gaat iets anders meebewegen.
@@ -201,7 +201,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Jordi over de eerste versie:** "maak alles ook onregelmatiger, elk 'eilandje' heeft dezelfde grootte". Geef elk eiland een eigen maat en vorm, leg ze niet op rijen en kolommen, en zet er losse brokken tussen. Een brug heeft alleen een gedeelde rij of kolom nodig, niet hetzelfde midden.
 - **Eerst de oplosser, dan de kaart:** loop alle standen af en eis dat het doel vanuit elke stand haalbaar blijft. Van de eerste ontwerpen liepen er drie vast; dat zie je niet op een plaatje.
 - **Basis + alt-tekeningen in één tegelset** kost per dungeon ±25 KB extra en maakt bruggen, poorten en karren zonder losse tegelcode.
-- **Een wand eet de onderste twee rijen vloer erboven op** ('rots'-buiten): controleer uitgangen aan de zijkant op de echte botsing (de Gletsjergrot had een uitgang half in de muur).
+- **Een wand eet de onderste twee rijen vloer erboven op** ('rots'-buiten): controleer uitgangen aan de zijkant op de echte botsing (Meltwater Cave (Gletsjergrot) had een uitgang half in de muur).
 - **Mensen niet binnen 6 cellen van een grotmond** (zit in `sielo_wereld.py`), anders springt een trainer je bij elke uitgang op de nek.
 - **Licht en schemer (26 dec):** teken alles in volle kleur op zes paletten en maak daar zes donkere van; een donkere tegel is dezelfde tegel met een ander palet. Textuur periodiek en voorwerpen op 8 px uitlijnen scheelde ±700 tegels. Laat de controle ook eisen dat elk bord, elke bel en elke doorgang bereikbaar blijft na het versieren (`dakraam.py`).
 - **Vlekjes voorkomen (26 dec):** ze ontstaan vooral doordat bijna gelijke tinten per tegel in een ander palet vallen. Maak die tinten eerst in de hele kaart gelijk en verdeel daarna de paletten (`gymzaal.py` doet dit nu zelf). Losse stippen op de vloer, zoals confetti, lezen als vlekjes. Iets wat je in het donker moet vinden, hoort in het heldere palet. Controle: `python3 -B zaal_vel.py <zaal> <uitmap>`.
@@ -248,7 +248,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Een dungeon heeft meerdere verdiepingen (Jordi: "dat is bijna altijd in pokemon dungeons")**; laat de puzzel over de verdiepingen heen lopen.
 - **Ladders** liggen op beide verdiepingen op ongeveer dezelfde plek (hooguit een paar cellen verschil), anders klopt de grot niet.
 - **Kaartgrens:** (breedte+15)*(hoogte+14) ≤ 10240; bij 64 breed passen drie verdiepingen van ±32 rijen met 8 rijen leegte ertussen.
-- **Uitgang zo breed als de gang:** controleer dat de warpcellen precies onder de begaanbare cellen liggen; in de IJsgrot lagen ze één cel ernaast.
+- **Uitgang zo breed als de gang:** controleer dat de warpcellen precies onder de begaanbare cellen liggen; in Mirror Cave (IJsgrot) lagen ze één cel ernaast.
 - **Nieuw dorp tussen twee plekken (27 dec):** blokje in `wereld.py` (of eigen kaart in `spel.py`/`nieuw7.py`), regel in `sielo_regio.py` met `v` aan beide kanten aanpassen, MAPSEC (oude ongebruikte hernoemen), Fly in `region_map.c` + `FLAG_VISITED_*`, vak in `regiokaart_rom.py` + `PLACES` in `regiokaart5.py`, regel in `plekken.txt`. Met de hand gemaakte kaarten (`hand=True`) hebben geen itemplekken: geef items via `geef`.
 - **Na `sielo_wereld.py` met een verse werkmap** veranderen tegelsets van plekken die je niet aanraakte (paletten net anders verdeeld): zet hun `data/tilesets/sielo/<plek>` én `data/layouts/<Plek>` terug met `git checkout`.
 - **Huizen: hooguit 127 per kaartgroep:** dorpen staan in `gMapGroup_SieloDorpen` (`DORPEN` in `sielo_wereld.py`).
@@ -263,7 +263,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 
 ## Lessen uit de grote keuring (27 dec, `docs/concept/kaarten/keuring_27dec/`)
 - **Na elke nieuwe kaart `keurbeelden.py` draaien en de uitsneden bekijken:** de fouten zaten vooral in wat na het tekenen gebeurt (rand door `zoom()`, laag kwijt in `verruim()`, paletten samengevoegd), niet in de tekening zelf.
-- **Een pad of straat die tot de rand doorloopt moet een uitgang hebben**; anders eindigt hij op een onzichtbare muur (Watervalstad, Rivierdorp).
+- **Een pad of straat die tot de rand doorloopt moet een uitgang hebben**; anders eindigt hij op een onzichtbare muur (Aguarriba (Watervalstad), Mercanoa (Rivierdorp)).
 - **Meer dan 13 paletten vragen geeft vlekken:** meten met `keur_vlekken.py`; onder 0,1% zichtbaar anders is goed.
 - **Figuren en items niet achter kronen, kramen of kliffen zetten:** de keurbeelden tonen ze op hun echte plek.
 - **Keuring met agents:** altijd een tweede agent laten tegenlezen die zelf uitsneden maakt; ongeveer één op de vijf bevindingen werd afgezwakt.
@@ -282,7 +282,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 
 - **Paden minstens 3 rijen van de kaartrand laten afbuigen:** de laatste twee rijen worden in de marge herhaald, dus een padhoek daar geeft losse hoektegels.
 - **Dorpen worden vanzelf aangekleed** vanaf zes gebouwen (`dorp.py`; thema via `dorp=` in `wereld.py`). Zit een kaart al vol tegels, neem `krap` of `sober`, anders gaan het embleem van het Center en de letters van de Mart kapot (`zout.sielo_embleem` beschermt ze).
-- **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Strandstad naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
+- **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Rio de Saudade (Strandstad) naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
 
 - **Eén voorwerp, één kijkhoek:** bij samengestelde dingen (parasol met tafel en krukjes) elk rond vlak even plat maken. `parasol.py` zet 3D-vormen met één hoek `s` op het scherm; dat kan ook voor andere ronde dingen.
 
@@ -300,4 +300,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
 - **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.
 - **Vlekkerig komt vooral van te veel kleine details** (Jordi, 30 dec: "veel te vlekkerig"): minder en grotere vormen, tintvlakken van minstens 6 pixels, banden als vlak in plaats van als dunne ring. Binnenlijnen niet mee uitgummen. Een patroon (draden, nerven) pas na het opschonen tekenen.
+<<<<<<< HEAD
 - **Pokémon als figuur op decor (praalwagen, toneel): overworldsprite als object, geen frontsprite in de tegels** (Jordi, 30 dec). Zet hoogte 4 in de cel van de vloer zelf (een object neemt de hoogte van zijn cel over; met 3 knipt de bovenlaag de kop of staart af) en controleer dat op een echt screenshot. Kijk eerst of de sprite van voren leesbaar is; anders opzij zetten.
+=======
+- **Een bol moet op het scherm een cirkel zijn:** voet en beugel mogen er niets van afhappen of overheen lopen; leg een beugel in het beeldvlak net achter de bol en tel hoogte en breedte in pixels na (Jordi, 30 dec: "de wereldbol is ook niet rond").
+>>>>>>> origin/main

@@ -5,12 +5,12 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu overal de oude tekeningen uit `spullen9.py`; verdeling per dorp wacht op Jordi. Parasol in één kijkhoek: `parasol.py`, versies A-F naast die van Emerald in `docs/concept/kaarten/parasol/emerald_naast_versies.png`, keuze Jordi. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
-- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Krimpwereld, Glitch City, Wolken, Zwammenrijk). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
+- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Hormiga Fields (Krimpwereld), Placeholder Town (Glitch City), Cloud Concourse (Wolken), Shroomville (Zwammenrijk)). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
-  - **Wolken:** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
+  - **Cloud Concourse (Wolken):** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
   - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
-  - **Oerwouddorp op Picapau-stroom:** lampen, roffelpalen en bewoners die erover praten.
-  - **Facility** (binnenkant), **Psychic tempel** (layout die verandert), **Fairy wereld**, **Glitch city** en **Krimpwereld**: het bijzondere ontbreekt nog; zie `docs/concept/IDEEEN_OPEN.md` → "Plekken en dungeons".
+  - **Copa Cabaña (Oerwouddorp) op Picapau-stroom:** lampen, roffelpalen en bewoners die erover praten.
+  - **Facility** (binnenkant), **Temple of Change (Psychic tempel)** (layout die verandert), **Gnometopia (Fairy wereld)**, **Placeholder Town** en **Hormiga Fields**: het bijzondere ontbreekt nog; zie `docs/concept/IDEEEN_OPEN.md` → "Plekken en dungeons".
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -18,14 +18,14 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Interieurs ronde 8 (welke bank: A, B, C of D; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Zestien nieuwe gevechtsachtergronden: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin met betere ogen (`zalen/veelvraat/`); Dragon: proefstandbeeld Dragonite, steen of verf (`zalen/standbeelden/`) | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
-| Kruinwoud, regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
-| Routes en dungeons een eigen vorm: proef Nevado Pass en Spoortunnel staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
+| Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
+| Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
 | Sfeerbeeld bij eerste bezoek: bewegend beeld of filmpje? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
@@ -42,7 +42,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Evolutie-items liggen allemaal ergens, voorlopig (27 dec, tabel in zelfde document); vaak maar één exemplaar (King's Rock is voor drie evoluties). Definitieve plekken en de winkel op de bodem van La Caltura volgen met de kaart.
 - Twee andere starters zijn na de keuze niet te krijgen.
 - Vóór gym 1 (Ground) is er geen enkele Grass- of Ice-Pokémon te vangen, Water alleen met een hengel.
-- Levelcurve per plek zodra de kaart vaststaat; Inkapad en Verlaten ruïnes zijn dan veel te laag (lv 34–38).
+- Levelcurve per plek zodra de kaart vaststaat; Inti Trail (Inkapad) en Silent Ruins (Verlaten ruïnes) zijn dan veel te laag (lv 34–38).
 
 ## Trainers uit Ungrounded (Jordi, 27 dec)
 - Eruit, "er zal vrijwel niemand opnieuw erin komen"; "Keccles, misschien ikzelf (Sick Blik) en dat zal het wel zijn voor nu", "misschien hier en daar een cameo maar heb niemand in gedachten nog voorlopig". Keccles en Sick Blik (`TRAINER_SICKBLIK_DEV`) staan nog in de code; de plek in de wereld is open.

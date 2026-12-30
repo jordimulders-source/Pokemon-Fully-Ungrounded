@@ -36,6 +36,11 @@ PLAATS = """
     ('Onweersmoeras', 25, 3, 'spot', 'A', ''), ('Fairy wereld*', 23, 6, 'spot', 'L', ''), ('Tafelberg', 24, 7, 'spot', 'B', ''), ('Kruinwoud', 23, 9, 'spot', 'R', ''),
     ('Verdronken woud', 20, 10, 'spot', 'A', ''), ('Zwartwaterkreek', 20, 12, 'spot', 'A', ''), ('Overwoekerde stad', 20, 13, 'spot', 'R', ''), ('Reuzenwortels', 22, 11, 'spot', 'R', ''), ('Vlindervallei', 25, 11, 'spot', 'R', ''),
 """
+# namen: docs/concept/LOCATIENAMEN.md (hierboven staan de werktitels; wat nog geen naam heeft, houdt zijn werktitel)
+import re
+NAMEN = {w: n for n, w in re.findall(r'^\| \*\*(.+?)\*\*[^|]*\| ([^|(]+?) (?:\([^|]*)?\|', open('docs/concept/LOCATIENAMEN.md', encoding='utf-8').read(), re.M)}
+NAMEN.update({'Waterval': NAMEN['Watervalstad'], 'Spooktrein': NAMEN['Spooktunnel'], 'Grotten': NAMEN['Gletsjergrot']})   # zo heten ze op deze kaart
+PLAATS = re.sub(r"\('([^'*]+)(\*?)'", lambda m: f"('{NAMEN.get(m[1], m[1])}{m[2]}'", PLAATS)
 WEG = """
     [(7, 3), (10, 3), (10, 2), (12, 2), (12, 7), (11, 7), (11, 8)], [(8, 4), (8, 5)], [(7, 5), (9, 5), (9, 7)], [(7, 5), (7, 10)],
     [(4, 7), (7, 7)], [(4, 7), (4, 9)], [(1, 9), (7, 9)], [(1, 9), (1, 11), (4, 11), (4, 12), (5, 12)], [(7, 10), (15, 10)], [(10, 9), (10, 9)], [(9, 10), (9, 12)], [(11, 10), (11, 13)],
@@ -58,12 +63,12 @@ s = s[:a] + '''cols = [
     [('Regiokaart v6 – VOORSTEL Claude, 27 dec (r3)', head), ('v5 met grotere jungle, minder woestijn, meer lussen', small), ('', small),
      ('Oranje: weg   Blauw: water/boot', small), ('Elke weg is getekend, ook de optionele', small),
      ('Rood: stad   Blauw: dorp   Alleen naam: plek', small), ('Donkergroen: jungle', small), ('* = plek nog onbepaald', small), ('', small),
-     ('Alle nieuwe namen zijn werktitels.', small)],
-    [('De jungle: vier ingangen', head), ('West: Groene kloof, Lianenkloof (na gym 4)', small), ('Noord: Jungle-afdaling vanaf Startstad', small),
-     ('Zuid: Mierenheuvels vanaf Strandstad (gym 6)', small), ('Oost: Verdronken woud / Kruinwoud (gym 7)', small), ('', small),
-     ('Van buiten naar binnen: het hart is gym 8', small), ('(Diepe jungle), je komt er steeds dichterbij.', small)],
-    [('Dorpen', head), ('Er al: Haven', small), ('Heeft al huizen, wordt een dorp: Wijnvallei,', small), ('   Meren, Hoog meer, Galápagos', small),
-     ('Nieuw: Kloofdorp, Waterval, Oerwouddorp,', small), ('   Koffiedorp, Rivierdorp, Vissersdorp', small), ('', small), ('21 steden en dorpen (Hoenn: 16)', small)],
+     ('Nederlandse namen zijn nog werktitels.', small)],
+    [('De jungle: vier ingangen', head), ('West: Groene kloof, Lianenkloof (na gym 4)', small), ('Noord: Liana Drop vanaf La Caltura', small),
+     ('Zuid: Mierenheuvels vanaf Rio de Saudade (gym 6)', small), ('Oost: Igapó Forest / Canopia (gym 7)', small), ('', small),
+     ('Van buiten naar binnen: het hart is gym 8', small), ('(Astrazonas), je komt er steeds dichterbij.', small)],
+    [('Dorpen', head), ('Er al: Puerto Siesta', small), ('Heeft al huizen, wordt een dorp: Malbeca,', small), ('   Chocolago, Alto Bay, Islas Curiosas', small),
+     ('Nieuw: Terrazul, Aguarriba, Copa Cabaña,', small), ('   Buenas Tazas, Mercanoa, Último Puerto', small), ('', small), ('21 steden en dorpen (Hoenn: 16)', small)],
 ]
 ''' + s[b:]
 exec(compile(s, 'regiokaart6', 'exec'))

@@ -11,7 +11,7 @@ Opdracht van Jordi: "zorg dat we in elke stad met een gym ook echt een gym krijg
 | 2 | Ice | Helado Heights | berghut met steil sneeuwdak, ingesloten door ijskristallen |
 | 3 | Fire | San Picante | lemen hal met drie brandende ovens als torens |
 | 4 | Dragon | Las Ruincas | stenen hal, dak van drakenschubben met gouden kam, drakenkoppen als trapleuning |
-| 5 | Poison | Havenstad | oude stokerij van gelapte golfplaat met open vaten vol paars spul |
+| 5 | Poison | Malos Aires (Havenstad) | oude stokerij van gelapte golfplaat met open vaten vol paars spul |
 | 6 | Bug | Rio de Saudade | het hoofd van Heracross als strandhal: de poort is zijn mond, de hoorn steekt boven de stad uit |
 | 7 | Grass | Switi Moksi City | wit houten huis op baksteen, met een reuzenboom door het dak |
 | 8 | Cosmic | Astrazonas | sterrenwacht: nachtblauwe planeet met gouden ring en een kijker |
@@ -25,5 +25,5 @@ Jordi over ronde 1: "de gebouwen zien er goed uit, maar lijken wat klein, voor h
 - **Alle acht opnieuw** als ruimtelijke vorm (`tools/concept/kaarten/ruimtelijk.py`: licht, slagschaduw en contour komen uit de vorm), nu 11 tot 13 cellen breed. Motief ongewijzigd.
 - **Vlinder eruit** ("een vlinder zo bouwen in een pokemon game lijkt onnodig", "misschien een andere pokemon?"): Heracross, recht van voren ("frontaal"). Met heel lijf was het "uncanny dat zijn lichaam zo groot is tov zijn hoofd"; "het gebouw kan ook gewoon zijn hoofd worden". Hoorn, vork, voelsprieten en ogen vergeleken met de plaatjes van Jordi.
 - **Verhuisd** ("zet ze anders op een andere plek he"): Rio de Saudade (eigen plein in het midden) en Switi Moksi City (linksonder aan de weg, tegen de bomen).
-- **Minder soorten huizen, in de stijl van de gym** (Jordi: de gym gaat voor bij de tegellimiet, "liefste minder verschillende huizen dan", "of de huizen meenemen in de stijl van een gym"): `wijkhuis()` in `gyms.py`. Havenstad: golfplaathuizen in twee kleuren plus flats, in plaats van zes soorten. Rio de Saudade: strandhuisjes met een schilddak in twee kleuren. Switi Moksi City: houten huizen plus hutten, in plaats van acht soorten.
+- **Minder soorten huizen, in de stijl van de gym** (Jordi: de gym gaat voor bij de tegellimiet, "liefste minder verschillende huizen dan", "of de huizen meenemen in de stijl van een gym"): `wijkhuis()` in `gyms.py`. Malos Aires: golfplaathuizen in twee kleuren plus flats, in plaats van zes soorten. Rio de Saudade: strandhuisjes met een schilddak in twee kleuren. Switi Moksi City: houten huizen plus hutten, in plaats van acht soorten.
 - **Controle:** geen gebouw raakt de rand van zijn tekening (dus niets afgekapt), alle acht de deuren in de emulator bereikt.

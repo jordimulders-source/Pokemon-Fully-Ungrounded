@@ -65,21 +65,21 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 
 ### Plekken en dungeons
 De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog niet (`kaarten/proto6/README.md`, `kaarten/keuring_27dec/README.md`).
-- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Wolken bestaat. r1039 **Besluit (Jordi, 30 dec):** "ja het wolken gebied moet uit meerdere zones bestaan en uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu". Staat in `TODO.md`.
+- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Cloud Concourse (Wolken) bestaat. r1039 **Besluit (Jordi, 30 dec):** "ja het wolken gebied moet uit meerdere zones bestaan en uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu". Staat in `TODO.md`.
 - **Industriële facility** met "kapotte machines en mogelijk zuurbaden of atomic spul". Alleen het gebouw staat er, deur op slot. r1040 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
-- **Psychic tempel** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
+- **Temple of Change (Psychic tempel)** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
-- **Glitch city en krimpwereld** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
-- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Spooktunnel met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof".
+- **Placeholder Town (Glitch city) en Hormiga Fields (krimpwereld)** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
+- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Midnight Line (Spooktunnel) met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof".
 - **Ruimte en diepe zee als mysterieuze gebieden** (12 nov): "twee van de grootste mysteries in ons bestaan". Eerste kaarten en Regicosmo/Regiaqua bestaan; hoe je de ruimte in gaat is open (`MAPPING.md`). r664 Jordi (30 dec) over de ruimte in gaan: "moeten we nog doen".
 - **Dood koraal** als plek voor Corsola/Cursola. r583 Jordi (30 dec): "om meer variatie te creëren onder water".
 - **Huacasa als nep-ingang:** "De speler denkt dat het een ingang is in game en dan blijkt de hele tempel tot leven te komen" (23 nov). Pokémon is af, nog niet geplaatst. r595
-- **Vroeg een klein randje van de Amazone bezoeken** (9 nov). De Jungle-afdaling bestaat, maar gaat pas van de andere kant open. r603 **Akkoord (Jordi, 30 dec):** "en ja vroeg in de game een stukje jungle". Staat in `TODO.md`.
+- **Vroeg een klein randje van de Amazone bezoeken** (9 nov). Liana Drop (Jungle-afdaling) bestaat, maar gaat pas van de andere kant open. r603 **Akkoord (Jordi, 30 dec):** "en ja vroeg in de game een stukje jungle". Staat in `TODO.md`.
 
 ### Verhaal en personages
 De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 - **Meerdere gangs**, van bijna komisch tot echt gevaarlijk, en een **overheid die de natuur vernietigt**, waardoor legendaries woedend worden (22 okt). r279-282 Jordi (30 dec), gangs: "zijn we ook al mee bezig, maar komen er nog meer"; overheid: "komt erin".
-- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475 Jordi (30 dec): "ja lijkt me een goed idee, in de bossen ergens? wat is logisch?" Voorstel Claude: het Oerwouddorp (bestaat al, Picapau leeft op de route erboven, Liana Drop 4); **akkoord (30 dec).**
+- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475 Jordi (30 dec): "ja lijkt me een goed idee, in de bossen ergens? wat is logisch?" Voorstel Claude: Copa Cabaña (Oerwouddorp; bestaat al, Picapau leeft op de route erboven, Liana Drop 4); **akkoord (30 dec).**
 - **Een paar cameo's** zijn leuk; wie en waar is open. r239 Jordi (30 dec): "komt organisch".
 
 ### Gameplay
@@ -121,7 +121,7 @@ Soorten hieronder staan met sprite in `NAMEN.md`; `docs/stand/POKEMON.md` meldt 
 | Condor/poema/slang/lama als legendaries | Kunturay, Pumakay, Yakuray, Mamallpa |
 | Type Cosmic | in de game (`COSMIC.md`), gym 8 |
 | Starters Fighting/Dark/Psychic, startstad op hoogte, gyms | `CONCEPT.md`; La Caltura |
-| Hot springs, vulkaan en sneeuw na gym 1 (r268) | kaarten in de ROM (Rode lagune, Kratervallei, Sneeuwbergen) |
+| Hot springs, vulkaan en sneeuw na gym 1 (r268) | kaarten in de ROM (Locro Lagoon (Rode lagune), Luna Seca (Kratervallei), Helado Heights (Sneeuwbergen)) |
 | Mythologie als traditie, geen religie (r265) | `VERHAAL.md` |
 
 ## 5. Geschrapt

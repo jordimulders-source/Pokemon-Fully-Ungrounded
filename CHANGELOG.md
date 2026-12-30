@@ -10471,3 +10471,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2348] - Nieves in haar gym
 - Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
 - Salvadors nieuwe tinten zijn goedgekeurd.
+
+### [v.0.0.2346] - Overworlds van Pokémon: alles opnieuw
+- Jordi: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken" en "laten we gewoon opnieuw doen". Alle acht staan als ronde 2 in de balie, met echte overworlds als voorbeeld voor maat en stijl.

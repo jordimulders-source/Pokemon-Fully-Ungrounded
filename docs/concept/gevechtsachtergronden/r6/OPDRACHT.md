@@ -88,3 +88,6 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 **D. Beweging beweegt**
 12. "stoom moet bewegen, niet glimmen": iets dat beweegt verandert van VORM of PLAATS. Gebruik `s.film(...)` (nieuw, zie de uitleg in `gevechtsachtergronden.py`): een vak van 8x8-tegels wisselt van beeld. Voor stoom die stijgt, bellen, vlammen, wiegende bloemen, een draaiende bol, een vallende druppel. Kleurkringen alleen nog voor glans, sterren, lampjes en golflijntjes.
 13. Een filmpje heeft genoeg beelden (4-8) voor een vloeiende beweging, loopt zonder sprong rond, en is rustig: tempo 8-14 per beeld, met `wacht` voor iets dat maar af en toe gebeurt. Bekijk de beelden als strip naast elkaar.
+- **Beste aanpak voor binnen (gyms, 30 dec):** de zaal als 3D-ruimte per pixel doorrekenen (camera, licht linksboven, slagschaduw) en daarna terugbrengen tot 3-6 vaste tinten per materiaal: zie `gym_bug_2` in `gym.py`.
+- Platforms: niet in elke scene dezelfde zijkant en dezelfde krasjes; elke plek zijn eigen rand en gesteente.
+- Terugkerende missers uit reeks 2: loof als losse kleurhoekjes (5-7 leesbare trossen), een filmvak dat de beweging afsnijdt, voorwerpen die uit een platform groeien, een waterval als rechte balk, uiteinden die recht zijn afgezaagd.

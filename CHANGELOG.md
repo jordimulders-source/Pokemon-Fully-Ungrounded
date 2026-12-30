@@ -10355,3 +10355,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Surfen: beide voeten staan op de blob, niets is meer afgeknipt.
 - Vissen: de hand houdt de hengel vast en zit met een arm aan de schouder.
 - Poké Ball: het hoofd draait mee, net als bij Brendan.
+
+### [v.0.0.2319] - Gevechtsachtergronden reeks 2: zestien plekken opnieuw getekend
+- Vier gyms, vier grotten, vier spannende plekken en vier dromerige werelden staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
+- Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.

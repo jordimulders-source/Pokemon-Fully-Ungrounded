@@ -288,3 +288,51 @@ SINGLE_BATTLE_TEST("Assault Vest works right after a Future Sight from a benched
         TURN { MOVE(player, MOVE_CELEBRATE, allowed: FALSE); MOVE(player, MOVE_SCRATCH); }
     }
 }
+
+SINGLE_BATTLE_TEST("Magic Bounce sends moves back without a failure message")
+{
+    enum Move move;
+
+    PARAMETRIZE { move = MOVE_LEECH_SEED; }
+    PARAMETRIZE { move = MOVE_FUNGAL_CONTROL; }
+    PARAMETRIZE { move = MOVE_TOXIC; }
+    PARAMETRIZE { move = MOVE_TAUNT; }
+
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Ability(ABILITY_MAGIC_BOUNCE); }
+    } WHEN {
+        TURN { MOVE(player, move, hit: TRUE); }
+    } SCENE {
+        NOT MESSAGE("But it failed!");
+        ABILITY_POPUP(opponent, ABILITY_MAGIC_BOUNCE);
+        if (move != MOVE_FUNGAL_CONTROL) // de teruggekaatste kan missen (60%)
+            ANIMATION(ANIM_TYPE_MOVE, move, opponent);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Parting Shot bounced by the user's own ally doesn't break the next move")
+{
+    bool32 bank;
+
+    PARAMETRIZE { bank = FALSE; }
+    PARAMETRIZE { bank = TRUE; }
+
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Ability(ABILITY_MAGIC_BOUNCE); }
+        if (bank) PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+    } WHEN {
+        if (bank)
+            TURN { MOVE(playerLeft, MOVE_PARTING_SHOT, target: playerRight); MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); SEND_OUT(playerRight, 2); }
+        else
+            TURN { MOVE(playerLeft, MOVE_PARTING_SHOT, target: playerRight); MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
+    } SCENE {
+        ABILITY_POPUP(playerRight, ABILITY_MAGIC_BOUNCE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PARTING_SHOT, playerRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
+        HP_BAR(playerLeft);
+    }
+}

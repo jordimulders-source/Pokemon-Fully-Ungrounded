@@ -2485,16 +2485,22 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
      || (cv->moveEffect == EFFECT_TRANSFORM && GetConfig(B_TRANSFORM_SUBSTITUTE_FAIL) < GEN_5))
         return CANCELER_RESULT_SUCCESS;
 
+    bool32 blocked = FALSE;
+
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (ShouldSkipFailureCheckOnBattler(cv->battlerAtk, cv->battlerDef))
+        if (ShouldSkipFailureCheckOnBattler(cv->battlerAtk, battler))
             continue;
 
         if (IsSubstituteProtected(cv->battlerAtk, battler, cv->abilities[cv->battlerAtk], cv->move))
+        {
             gBattleStruct->moveResultFlags[battler] = MOVE_RESULT_DOESNT_AFFECT_FOE;
+            blocked = TRUE;
+        }
     }
 
-    if (!IsAnyTargetAffected())
+    // Alleen als een Substitute hem tegenhield: een weerkaatste move (Magic Bounce) toonde anders ook "But it failed!"
+    if (blocked && !IsAnyTargetAffected())
     {
         gBattlescriptCurrInstr = BattleScript_ButItFailed;
         gBattleStruct->eventState.atkCanceler = CANCELER_END;

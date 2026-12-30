@@ -330,12 +330,13 @@ BattleScript_MoveSwitchPursuitEnd:
 	end
 
 BattleScript_MoveSwitchPursuitRet:
-	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_MoveSwitchEnd
-	jumpifcommanderactive BS_ATTACKER, BattleScript_MoveSwitchEnd
-	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_ATTACKER, BattleScript_MoveSwitchEnd
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_MoveSwitchPursuitCantSwitch
+	jumpifcommanderactive BS_ATTACKER, BattleScript_MoveSwitchPursuitCantSwitch
+	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_ATTACKER, BattleScript_MoveSwitchPursuitCantSwitch
 	printstring STRINGID_PKMNWENTBACK
 	waitmessage B_WAIT_TIME_SHORT
 	jumpifnopursuitswitchdmg BattleScript_MoveSwitchOpenPartyScreenRet
+BattleScript_MoveSwitchPursuitCantSwitch: @ geen 'end': na Parting Shot moet de rest van moveend nog lopen
 	return
 
 BattleScript_MoveSwitch::

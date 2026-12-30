@@ -10388,4 +10388,4 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.
 - De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
 - Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
-- Uitzondering: Swablu (regional) en Altaria (regional) blijven altijd in het donderwolkengebied (Jordi).
+- Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).

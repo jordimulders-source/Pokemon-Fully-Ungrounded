@@ -6,6 +6,11 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Kramen, parasols, banken en was in de dorpen (`dorp.py`) komen uit `spullen9.py`, dat Jordi te 2D vond: vervangen door `spullen10.py` zodra hij die goedkeurt. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "zoveel mogelijk uniek"): schetsen per plek op vellen, eerst de jungles (Liana Drop, Astrazonas, Kruinwoud) en de Sneeuwtoppen; daarna tonen. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`.
+- **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
+  - **Wolken:** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
+  - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
+  - **Oerwouddorp op Picapau-stroom:** lampen, roffelpalen en bewoners die erover praten.
+  - **Facility** (binnenkant), **Psychic tempel** (layout die verandert), **Fairy wereld**, **Glitch city** en **Krimpwereld**: het bijzondere ontbreekt nog; zie `docs/concept/IDEEEN_OPEN.md` → "Plekken en dungeons".
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi

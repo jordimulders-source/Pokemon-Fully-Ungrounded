@@ -10010,3 +10010,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2236] - Cumbia Canyon
 - Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
 - Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.
+
+### [v.0.0.2237] - Ideeën doorgenomen: besluiten over plekken
+- Jordi: Wolken krijgt meerdere zones en eindigt in donderwolken (meer Electric, Swablu (regional)); het Oerwouddorp draait op de stroom van Picapau; vroeg in de game komt een stukje jungle; de ontbrekende onderdelen van de andere plekken worden aangevuld. Weg: spotlijster en voetbal-minigame. Type chart "voorlopig goed, maar blijven monitoren". Werk staat in `TODO.md`.

@@ -449,8 +449,8 @@ LAND=((.2,.5,.55,.5),(-.9,.1,.5,.62),(1.5,-.35,.5,.4),(2.6,.55,.6,.4),(-2.2,-.45
 @vast
 def wereldbol():
     """projector met een wereldbol in een beugel: ronde bol, twee rustige landen, lage voet"""
-    k=1.12; y0=25; R=14.6; q=R+1.7
-    d=sokkel(24,9)+[D(ell((0,y0,0),(R,R/k,R)),'cyaan'),D(buis([(math.cos(a)*q,y0+math.sin(a)*q/k*1.05,0) for a in [math.radians(v) for v in range(80,-81,-16)]],[1.7]*11),'steen'),D(cil((0,8.6,0),6.4,4,.8),'steen')]
+    k=1.12; y0=22/(.7071*k); R=15; q=R+.9; u=.7071      # beugel ligt in het beeldvlak om de bol heen en de voet staat eronder: niets hapt een stuk uit de cirkel
+    d=sokkel(24,9)+[D(ell((0,y0,0),(R,R/k,R)),'cyaan'),D(buis([(math.cos(a)*q,y0+(math.sin(a)*q*u-3)/k,-math.sin(a)*q*u-3) for a in [math.radians(v) for v in range(72,-91,-6)]],[2.3]*28),'steen'),D(cil((0,8.6,1),7,2.4,.6),'steen',vlak=1)]
     LANDEN=[[(-9,-8),(-6,-11),(-1,-11),(0,-8),(-4,-6),(-5,-4),(-9,-5)],[(-6,-2),(-2,-2),(1,1),(0,4),(-3,6),(-4,10),(-6,8),(-7,3)],[(5,-9),(9,-7),(12,-3),(11,1),(9,5),(7,5),(6,0),(4,-2),(3,-6)]]
     def f(r,P):
         ringlicht(r,P,3,17.4,2)

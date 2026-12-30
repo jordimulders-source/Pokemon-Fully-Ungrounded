@@ -81,10 +81,10 @@ Watervalroute_Text_LisandroPost:
 	.string "hands after every battle.$"
 
 Watervalroute_Text_Sign1:
-	.string "Watervalroute\n"
+	.string "Yerba Road\n"
 	.string "West: Malos Aires$"
 
 Watervalroute_Text_Sign2:
-	.string "Watervalroute\n"
+	.string "Yerba Road\n"
 	.string "East: Watervalstad$"
 

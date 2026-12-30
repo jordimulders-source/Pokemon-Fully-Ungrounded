@@ -8,6 +8,7 @@ import sys,os
 from gymzaal import *
 import gba,gymzaal
 import binnen as bn
+import gymdelen as gd
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/lont/'
 ZALEN=[dict(rij=2,s=['o','o','o','o','o','o','o','o',('b',0)],t=[6],k=[3,2],keer=2),
        dict(rij=3,s=['o','o','o','o','o','o',('b',0),'w','o','o','o','o',('b',1),'o',('v',2),'w'],t=[3,4,5],k=[0,9],keer=3),
@@ -221,8 +222,6 @@ def deur_dicht():
 def latei():
     """stenen balk boven de deur"""
     c=C(30,8); c.r(0,0,29,7,STEEN[4]); c.r(1,1,28,3,STEEN[0]); c.r(1,4,28,7,STEEN[1]); c.r(1,6,28,6,STEEN[2]); [c.r(x,4,x,6,STEEN[3]) for x in (9,20)]; return c
-def zuil():
-    c=C(16,34); c.r(2,14,13,32,STEEN[4]); c.r(3,15,12,31,STEEN[1]); c.r(3,15,4,31,STEEN[0]); c.r(10,15,12,31,STEEN[2]); c.r(1,12,14,17,STEEN[4]); c.r(2,13,13,16,STEEN[0]); c.r(1,29,14,33,STEEN[4]); c.r(2,30,13,32,STEEN[1]); c.r(3,22,12,24,GLOED[2]); c.r(3,22,12,22,GLOED[1]); kogel(c,8,12,6); return c
 def lift(boven):
     """goederenlift voor aardewerk, in de wand: ijzeren schacht met wiel en kabels, een kooi met een pot erin en een bordje met de richting. Boven staat de kooi klaar, beneden zie je hem nog net hangen"""
     c=C(24,32); J=NACHTIJZER; S_=STEEN; c.r(0,0,23,31,J[4]); c.r(1,1,22,30,S_[1]); c.r(1,1,1,30,S_[0]); c.r(22,1,22,30,S_[2]); c.r(1,1,22,1,S_[0]); c.r(4,10,19,30,J[4]); c.r(5,11,18,29,TOP[4])
@@ -281,6 +280,21 @@ def paal_(q,o):
     (x,y),(a,b)=q['cel'],q['naast']
     if y==b: return (1 if a<x else -1)*(-1),0        # opzij van de gang
     return {(OX+2):3,(OX+12):-3}.get(x,0),-VH-4
+def eindje(K,k,q,g=None):
+    """touwtje dat van een korf of touwpaal over de rand van het muurtje tot aan het midden van de gang hangt: waar dat hangt, springt het vuur over (Jordi, 30 dec: "niet meteen intuitief wat je specifiek in de fik moet zetten")"""
+    (x,y),(a,b)=q['cel'],q['naast']; touw=g is not None
+    if touw: K.eigenaar[b,a]=g if K.eigenaar[b,a]<0 else K.eigenaar[b,a]; assert K.eigenaar[b,a]==g,('gangcel hoort al bij iets anders',a,b)
+    if touw and k: return                                       # doorgebrand
+    dx,dy=paal_(q,0) if touw else (0,-9); X=x*P+8+dx; Y=y*P+P+dy-(6 if y==b else 4)
+    if y==b: s=1 if a>x else -1; eind=a*P+(4 if s>0 else 11); rand=a*P+(-1 if s>0 else 16); pts=[(u,Y+(min(2,max(0,(u-rand)*s+2)))) for u in range(X+4*s,eind+s,s)]
+    else: X+=3*touw; pts=[(X+(v//5)%2,v) for v in range(Y,b*P+5)]
+    c=K.g[k]
+    h=y==b; B=lambda u,v,r:(c.r(u-1,v-r,u+1,v+r,TOUW[4]) if h else c.r(u-r,v-1,u+r,v+1,TOUW[4]))
+    for u,v in pts: B(u,v,2)
+    u,v=pts[-1]; B(u,v,3)
+    for i,(u,v) in enumerate(pts):                              # drie strengen breed, schuin gedraaid; de laatste drie px zijn een rafel van vijf breed
+        n=2 if i>=len(pts)-3 else 1
+        for t in range(-n,n+1): R=TOUW[3] if (n==1 and (i+t)%4==0) or (n==2 and t%2 and i==len(pts)-1) else TOUW[0] if t<=0 else TOUW[1]; c.p(u+(0 if h else t),v+(t if h else 0),R)
 def teken():
     K=Zaal(W,H,2,'lont'); vl=np.zeros((H,W),bool); D=dict(zalen=[]); niche=[]; nis_=[]; mat=(DEURX,FY+2)
     vl[LY:LY+8,OX:OX+15]=True; vl[FY:FY+2,OX+3:OX+12]=True; vl[FY+2,DEURX]=True
@@ -406,6 +420,7 @@ def teken():
                 else:
                     K.ding(k,brugplank(24,24,d['n']),X//P,Y//P-1,8,0); K.dicht[0][Y//P,X//P:X//P+2]=True
                     e=K.eigenaar[Y//P-2:Y//P+1,X//P-1:X//P+3]; e[e<0]=d['g']
+        for k in range(2): [eindje(K,k,q) for q in info['korven']]; [eindje(K,k,q,q['g']) for q in info['touwen']]
         for c_ in (info['vat'],info['mond'],info['emmer']): K.dicht[:,c_[1],c_[0]]=True
     # ---- zaal van de leader
     cx=DEURX; y0=LY; LX=OX+11
@@ -413,18 +428,17 @@ def teken():
         c=K.g[k]; X,Y=cx*P,(y0+5)*P; c.r(X-4,Y,X+19,Y+47,ROOD[4]); c.r(X-3,Y,X+18,Y+47,ROOD[2]); c.r(X-1,Y,X+16,Y+47,ROOD[1])
         for q in range(0,48,8):
             for d in range(4): c.r(X+7-d,Y+q+d,X+8+d,Y+q+d,GOUD[1]); c.r(X+4+d,Y+q+d+4,X+11-d,Y+q+d+4,GOUD[2])
-        X,Y=(cx-2)*P,(y0+3)*P+3; m_=np.zeros(m.shape,bool); m_[Y+4:Y+40,X:X+83]=True; verf_(K,k,m_); c.r(X,Y,X+79,Y+36,STEEN[4]); c.r(X+1,Y+1,X+78,Y+30,STEEN[1]); c.r(X+1,Y+1,X+78,Y+2,STEEN[0]); c.r(X+1,Y+31,X+78,Y+35,STEEN[2]); c.r(X+1,Y+31,X+78,Y+31,STEEN[0])
-        c.r(X+3,Y+4,X+76,Y+28,ROOD[4]); c.r(X+4,Y+5,X+75,Y+27,GLOED[3]); weave(c,X+4,Y+6,72,ROOD); weave(c,X+4,Y+23,72,ROOD); gymschild(c,X+40,Y+16,GLOED,t_vlam,9)
+        X,Y=(cx-2)*P,(y0+3)*P+3; m_=np.zeros(m.shape,bool); m_[Y+4:Y+43,X:X+83]=True; verf_(K,k,m_); c.at(gd.podium(GLOED,t_vlam,tuple(ROOD[2])),X,Y)
         K.ding(k,bekken(oven_(34,48,.36,mond=9,raam=False),24),cx,y0+2,0,1); K.dicht[k][y0:y0+3,cx-2:cx+3]=True
-        for x in (cx-3,cx+3): neer(K,k,zuil(),x,y0+3); K.dicht[k][y0+3,x]=True
+        for x in (cx-3,cx+3): neer(K,k,gd.zuil(GLOED),x,y0+4); K.dicht[k][y0+4,x]=True
         for x in (cx-5,cx+5): neer(K,k,kf,x,y0+4,0,-9,rond=True); K.dicht[k][y0+4,x]=True
         zet=lambda o,x,y,w=1,dx=0,dy=0,rond=False:(neer(K,k,o,x,y,8*(w-1)+dx,dy,rond=rond),K.dicht[k].__setitem__((y,slice(x,x+w)),True))
         # leader: twee kasten met gebakken potten tegen de achterwand, twee cactussen in de hoeken
         zet(bn.kast(2,wat='potten'),OX,y0,2); zet(bn.kast(2,wat='potten',seed=2),OX+13,y0,2); [zet(bn.plant('cactus'),x,y0+7,1,dx,rond=True) for x,dx in ((OX,4),(OX+14,-4))]
         hang(k,c,lift(True),LX*P-4,y0*P-32); hang(k,c,raam(),(OX+3)*P-6,y0*P-29)
         # voorhal
-        X,Y=mat[0]*P,mat[1]*P; matje(c,X,Y)
-        for x in (DEURX-1,DEURX+1): neer(K,k,zuil(),x,FY); K.dicht[k][FY,x]=True
+        X,Y=mat[0]*P,mat[1]*P; c.at(gd.mat(),X,Y)
+        for x in (DEURX-1,DEURX+1): neer(K,k,gd.zuil(GLOED),x,FY); K.dicht[k][FY,x]=True
         hang(k,c,lift(False),(OX+10)*P-4,FY*P-32); hang(k,c,raam(),(OX+4)*P-6,FY*P-29); [zet(bn.kruik(),x,FY+1,rond=True) for x in (OX+3,OX+11)]
         # zaal 1: drie gelijke potten te drogen op het muurtje; zaal 2: de werkplaats van de pottenbakker (tafel, kruk, stapel stenen); zaal 3 heeft de drukste puzzel en blijft leeg
         for i in range(3): K.ding(k,bn.kruik(h=7),OX+10+i,OY[0]+1,3+i*5,4)
@@ -438,7 +452,7 @@ def teken():
     return K,D
 def overlap(K,D,lucht=1):
     """bewijst op getekende pixels dat voorwerpen elkaar niet raken (minstens `lucht` px ertussen), niet over de rand van de kamer steken en niet over de rand van een muurtje; mensen en podium tellen mee"""
-    fout=[]; X,Y=(DEURX-2)*P,(LY+3)*P+3; pod=C(80,37); pod.r(0,0,79,36,STEEN[1]); pod.naam='podium'
+    fout=[]; X,Y=(DEURX-2)*P,(LY+3)*P+3; pod=C(80,40); pod.r(0,0,79,39,STEEN[1]); pod.naam='podium'
     for k in range(2):
         T=[(o,x,y) for _,x,y,o in K.ob[k]]+[(o,x,y) for q,x,y,o in K.los if q==k]+[(pod,X,Y)]; M=[]
         for n,x,y,_ in MENSEN: q=Image.open(REPO+f'graphics/object_events/pics/people/{n}.png').crop((0,0,16,32)); o=C(16,32); o.a[np.array(q)>0]=255; o.naam=n; T.append((o,x*P,y*P-16))
@@ -458,11 +472,8 @@ def NAAM(o): return getattr(o,'naam',f'{o.w}x{o.h}')
 def _naam(f,n):
     def g(*a,**k): o=f(*a,**k); o.naam=n; return o
     return g
-for _n in 'korf touwpaal merksteen brugplank hek emmer kruitvat stookoven deur_dicht latei zuil lift stenen'.split(): globals()[_n]=_naam(globals()[_n],_n)
+for _n in 'korf touwpaal merksteen brugplank hek emmer kruitvat stookoven deur_dicht latei lift stenen'.split(): globals()[_n]=_naam(globals()[_n],_n)
 def raam(): return bn.raam_(uit='bergen',gord=ROOD)
-def matje(c,X,Y):
-    for j,k in enumerate([ROOD[4],GOUD[1],GOUD[1],ROOD[3]]+[ROOD[1]]*7+[ROOD[3],GOUD[1],GOUD[1],ROOD[3],ROOD[4]]): c.r(X,Y+j,X+15,Y+j,k)
-    for i in (3,11): [c.p(X+i+a,Y+7+b,WIT) for a,b in ((0,-2),(-1,-1),(0,-1),(1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-1,1),(0,1),(1,1),(0,2))]
 def plaatvloer(c,X,Y,w,h):
     """stenen plaat waar de oven op staat: bovenvlak van grote tegels, voorrand van 4 px"""
     R=PLAAT; c.r(X,Y,X+w-1,Y+h-1,R[4]); c.r(X+1,Y+1,X+w-2,Y+h-6,R[1]); c.r(X+1,Y+1,X+w-2,Y+1,R[0]); c.r(X+1,Y+1,X+1,Y+h-6,R[0]); c.r(X+1,Y+h-5,X+w-2,Y+h-5,R[0]); c.r(X+1,Y+h-4,X+w-2,Y+h-2,R[2])
@@ -576,7 +587,7 @@ def controle(K,D,wissels):
         af=set(win[0][2])|{q['dg']}
         q['oplossing']=len(keten)
     pad.append(['loop',loop(af,hier,(D['leader'][0],D['leader'][1]+1))]); return pad
-MENSEN+=[('gym_guy',OX+5,FY+1,"Welcome to the kiln Gym! See the barrel next to the fire? Yes, it is powder. Yes, next to the fire.|Grab a bag, walk a lap and come back to the kiln. Whatever sits right beside your trail will burn.|All the bowls in a room have to burn in one go, or they fizzle out."),
+MENSEN+=[('gym_guy',OX+5,FY+1,"Welcome to the kiln Gym! See the barrel next to the fire? Yes, it is powder. Yes, next to the fire.|Grab a bag, walk a lap and come back to the kiln. Anything with a bit of rope hanging into the path will catch fire.|Bowls light up. Posts lose their rope, and then a bridge drops or a gate jumps up.|All the bowls in a room have to burn in one go, or they fizzle out."),
          ('hiker',OX+11,OY[0]+3,"Do not cross your own trail! The flame is lazy. It takes the shortcut and skips the whole loop.|I have relit this place eleven times. Ask me how I know."),
          ('expert_f',OX+10,OY[1]+3,"Each rope holds something. The sign on the post tells you what.|Some ropes hold up a bridge. Some hold down a gate. I would look before I burn."),
          ('camper',OX+4,OY[2]+3,"Zzz... I sleep with my eyes open. It is a gift. Mind the bowls... Zzz...")]

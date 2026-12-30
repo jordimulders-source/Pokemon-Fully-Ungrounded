@@ -1,17 +1,31 @@
-# Een nummer maken: de kern (altijd eerst lezen)
+# Een nummer maken: de hoofdregels (altijd eerst lezen)
 
-Samenvatting van alle muzieklessen (26 dec, na Battle! Klunp). Naslag bij twijfel: `MUZIEK.md` (alle lessen met Jordi's woorden), `MUZIEK_MELODIE.md`
-(melodie verdelen), `tools/grounded/MUZIEK.md` (techniek), `docs/concept/MUZIEK.md` (status en oordelen per nummer). Spreekt iets elkaar tegen, dan geldt deze pagina.
+Op 30 dec herzien (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdregels die het belangrijkst zijn, verder wordt het toch itereren en voor muziek telkens individueel een heel plan opstellen"). Naslag, alleen gericht zoeken: `MUZIEK.md` (alle lessen), `tools/grounded/MUZIEK.md` (techniek), `docs/concept/MUZIEK.md` (oordelen per nummer), `naslag/MUZIEK_KERN_26dec.md` (vorige versie). Spreekt iets elkaar tegen, dan geldt deze pagina.
 
-**Eerst ook `docs/concept/muziek/GO_NOGO.md`** (wat Jordi goed en fout vindt, op een rij) en de meettabel in `THEMA_ONDERZOEK.md` (hoe Emerald een route, stad en gevecht opbouwt).
+## Hoofdregels
+1. **Nooit één instrument dat de hele melodie bepaalt** (Jordi, 27 dec: "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen"). Schrijf eerst twee of drie partijen die elk los te zingen zijn, plus een bas met een eigen riff; kies daarna pas instrumenten. Verdubbelen of van instrument wisselen lost het niet op, en een doorlopend tokkelfiguur is ook één instrument dat alles doet.
+2. **0 wegvallende noten** (Jordi, 22 dec: "we bouwen voor de gba, ontzettend belangrijke regel"). Past een laag niet, schrap dan een bijpartij.
+3. **Eén ritme dat blijft staan, met lagen die veranderen.** Niet elk deel een ander nummer.
+4. **Een opbouw wordt ingelost:** na een roffel landt de volle band, en het slot is voller dan het begin.
+5. **Elk nummer krijgt een eigen plan en een andere drager** dan het vorige: riff, beat, bas, akkoorden, vraag en antwoord of melodie (Jordi: "je wil bijna altijd hetzelfde idee nummer maken").
+6. **Goedgekeurd blijft af**, noot voor noot; bewijs het met een vergelijking.
+7. **Jordi's oor klopt; meet de oorzaak** en antwoord met de meting. Door de controle komen is nog niet goed: of het goed is, bepaalt Jordi.
+8. **Niets overnemen van bestaande nummers** (werkwijze mag wel), en geen agents die los van elkaar partijen schrijven.
 
-## 0. Vóór de eerste noot (Jordi, 27 dec: "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen")
-Ging mis bij Discogrot ronde 1: `MUZIEK_MELODIE.md` niet gelezen, en gemiddelde metingen ("genoeg lijnen") als goedkeuring gebruikt. Daarom, ook voor korte clips en ook bij een genre:
-1. Lees **eerst** `MUZIEK_MELODIE.md` en `docs/concept/muziek/LAGEN_STUDIE.md`.
-2. Schrijf **eerst twee of drie partijen die elk los te zingen zijn, plus een bas met een eigen riff**; pas daarna instrumenten kiezen. Nooit "groove, en vanaf maat 9 de melodie op één geluid".
-3. Minstens twee delen zonder leidende melodie. Wat gezongen wordt gaat van de een naar de ander, met pauzes die een ander vult.
-4. Een doorlopend tokkelfiguur is óók één instrument dat alles doet: verdeel het over partijen, met gaten.
-5. **`python3.11 tools/grounded/solist_check.py <bpm> <midi>` moet "door" zeggen**; anders niet naar Jordi. Door de controle is nog niet goed: hij vangt alleen deze ene fout.
+## Eerst een plan, met Jordi, vóór de eerste noot
+Lees `docs/concept/muziek/GO_NOGO.md` (wat Jordi goed en fout vindt) en leg daarna dit plan voor. Wat hij niet zei, staat er als voorstel van Claude in.
+
+| Onderdeel | In het plan |
+|---|---|
+| Plek en gevoel | waar klinkt het, wat moet je erbij voelen (Jordi's woorden, letterlijk) |
+| Drager | wat draagt het nummer, en waarin verschilt dat van de laatste nummers |
+| Partijen | twee of drie zingbare lijnen en de basriff, elk in één zin |
+| Ritme en genre | tel, tempo, slagwerk; bij een genre gemeten aan echte voorbeelden |
+| Opbouw | in één zin, met de climax en de plek waar het herhaalt |
+| Instrumenten | pas als laatste; wat zit al in de set |
+| Clips | drie tot vijf echt verschillende ideeën van 10 tot 40 s om uit te kiezen |
+
+Rust het op een melodie, lees dan ook `MUZIEK_MELODIE.md`; voor hoe Game Freak het opbouwt `docs/concept/muziek/LAGEN_STUDIE.md` en de meettabel in `THEMA_ONDERZOEK.md`.
 
 ## 1. De volgorde die werkt
 Klunp was zo in een dag af: vijf rondes korte clips, daarna drie opgenomen versies van het hele nummer. Battle! Trainer kostte vijftien rondes.
@@ -60,7 +74,7 @@ Zijn oor klopt bijna altijd; de oorzaak meet je. Antwoord op zijn vraag met de m
 ## 5. Controle vóór het naar Jordi gaat
 - [ ] **0 weggevallen noten** (`a.strict = True`). Past een laag niet, schrap dan een bijpartij; kort de hoofdlijn niet in. Zonder eigen meting: ongeveer tien klanken tegelijk is vol.
 - [ ] Wat goedgekeurd was, is noot voor noot gelijk.
-- [ ] `solist_check.py` zegt "door" (zie 0).
+- [ ] `python3.11 tools/grounded/solist_check.py <bpm> <midi>` zegt "door" (hoofdregel 1).
 - [ ] `dominant_check.py`: hoorbare partijen, verschillende lijnen, hoe vaak de bas te horen is.
 - [ ] Opgenomen uit de game (`bleb_opnemen.py`, stereo); per deel sterkte en bas gemeten, geen ongewilde stilte, climax het sterkst.
 - [ ] Zelf nagelopen op de tabel hierboven: valt hij op een bekende klacht, dan niet sturen.

@@ -91,7 +91,7 @@ Oerwouddorp_Text_GeefKlaar:
 
 Oerwouddorp_Text_Sign1:
 	.string "Oerwouddorp\n"
-	.string "North: Bajada Path$"
+	.string "North: Liana Drop$"
 
 Oerwouddorp_Text_Sign2:
 	.string "Oerwouddorp\n"

@@ -80,5 +80,5 @@ Woestijndorp_Text_Sign3:
 
 Woestijndorp_Text_Sign4:
 	.string "San Picante\n"
-	.string "East: Hoge Pas$"
+	.string "East: Poncho Pass$"
 

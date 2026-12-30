@@ -186,23 +186,9 @@ def bakwrak():
     for x,y,n in ((26,42,14),(27,42,9),(52,44,12),(73,42,16),(88,42,10)): c.r(x,y,x,y+n,R[3])
     for x0,h in ((50,9),(54,13),(58,7)): c.r(x0,42,x0+3,42+h,HOUT[4])
     c.a[66:]=0; bult(c,0,95,68,9,5); bult(c,58,95,68,17,6); return c
-def cactus(h=48,armen=((-1,20,14),(1,12,12)),bloem=True):
-    c=C(32,h); K=CACT
-    def stam(x,y0,y1,b=4):
-        for y in range(y0,y1+1):
-            k=b if y>y0+2 else b-(y0+3-y)
-            for i in range(-k,k+1): c.p(x+i,y,K[0 if i==-k+1 else 2 if i in(-1,k-1) else 3 if i in(k,) else 1])
-            if y%4==0: c.p(x,y,WIT)
-            c.p(x-k-1,y,K[4]); c.p(x+k+1,y,K[4])
-        c.r(x-b+3,y0-1,x+b-3,y0-1,K[4])
-    for s,y,n in armen:
-        x=16+s*9; stam(x,y,y+n,3)
-        for i in range(0,9):
-            for j in range(6): c.p(16+s*i,y+n-3+j,K[4] if j in(0,5) else K[1 if j<3 else 3])
-    stam(16,2,h-3)
-    c.r(12,h-2,20,h-2,K[4])
-    if bloem: c.r(14,0,18,2,MAG); c.p(15,0,WIT); [c.r(16+s*9-1,y-2,16+s*9+1,y-1,MAG) for s,y,n in armen]
-    c.los=True; return c                                         # staat alleen, vormt geen kaartrand (spel.massa_)
+def cactus(*a,**k):
+    """sinds 30 dec een vorm in 3D: hoogland.py"""
+    from hoogland import cactus as c; return c(*a,**k)
 def zouthoop():
     c=C(32,24)
     for y in range(2,23):
@@ -335,8 +321,8 @@ def bouw():
     k.zetob(locwrak(),20,39,'gebouw',(8,3)); k.zetob(kopwagon(ROEST,ROEST,ROEST),29,38,'gebouw',(3,5)); k.zetob(kopwagon(ROEST,ROEST,ROEST),32,40,'gebouw',(3,5))
     k.zetob(watertoren(),37,18,'gebouw',(3,1)); k.zetob(buffer(),20,15,None,(1,1))
     for x,y in ((1,31),(17,34),(15,36),(36,36),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))
-    CA=[cactus(),cactus(40,((1,14,12),),True),cactus(32,(),False)]
-    for i,x,y in ((0,1,4),(1,5,3),(0,9,5),(2,12,3),(1,16,4),(0,19,5),(2,22,3),(0,26,3),(1,31,4),(2,34,3),(0,38,4),(1,41,3),(1,46,3),(0,41,27),(2,43,26),(1,44,30),(0,39,35),(2,45,35),(2,1,15),(1,39,12),(2,36,22)): k.zetob(CA[i],x,y,None,(2,1))
+    CA=[cactus(),cactus(40,((1,9,8),)),cactus(32,(),False)]
+    for i,x,y in ((0,1,4),(1,5,3),(0,9,5),(2,12,3),(1,16,4),(0,19,5),(2,22,3),(0,26,3),(1,31,4),(2,34,3),(0,38,4),(1,41,3),(1,46,3),(0,41,27),(2,43,26),(1,44,30),(0,39,35),(2,45,35),(2,1,15),(1,39,12),(2,36,22)): k.zetob(CA[i],x,y,'rond',(2,1))
     for x,y in ((17,17),(16,34),(35,17)): l=C(8,40); lamp(l,0,1); k.zetob(l,x,y,None,(1,1))
     for q in (('mom',6,32),('hiker',22,17),('old_man',14,21),('girl_1',27,34),('fisherman',37,39),('brendan/walking',18,25)): k.mensen(*q)
     return k

@@ -1,5 +1,7 @@
 # Regionale Cacnea (Copiapoa) → nieuwe soort
 
+> **Geschrapt (Jordi, 30 dec: "cacnea is niet gelukt").**
+
 ## Jordi, letterlijk
 - 9 nov: "Yareta en Copiapoa: daar gaan we iets mee doen"; neiging naar een Rock-regional Cacnea-lijn, "misschien zelfs wel helemaal geen grass type om het origineel te houden".
 - 23 nov: "laten we beginnen met de rock cacnea regional".

@@ -175,7 +175,7 @@ class Kaart:
     # ---- objecten
     def zetob(s,o,cx,cy,schaduw='gebouw',dicht=None,dx=0,dy=0,deur=None,voor=None):
         """o met de onderrand op de onderrand van cel cy, linkerrand op cel cx (+dx,dy in veelvouden van 8)"""
-        soort=getattr(o,'soort',None)
+        soort=getattr(o,'soort',None); dx+=getattr(o,'dx',0)
         if SPEL and soort=='item': s.items.append((cx,cy)); s.bezet[cy,cx]=True; return      # wordt een echt object
         if soort=='bord': s.borden.append((cx,cy))
         if SPEL and deur is not None: dx=round(((deur-cx)*P+8-o.w/2)/8)*8

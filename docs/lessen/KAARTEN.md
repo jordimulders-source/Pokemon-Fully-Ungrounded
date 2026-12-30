@@ -210,6 +210,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 ## Interieurs (27 dec)
 - **Niet hetzelfde voorwerp in elke kamer** (één plant stond in drie kamers): geef elke plek een eigen versie (spar, kleipot, vaandel).
 - **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
+- **Interieurs meten vóór kijken:** `kamercheck.py` op 0 (poppetjes, overlap, kleedranden, onbereikbare cellen). Keurders en ik misten samen 126 fouten die een pixelmeting in 2 seconden vindt.
+- **Meubels als volume door één camera (`volume.py`)**, niet los tekenen: dan kan de kijkhoek niet verschillen. Ronde stapels (rok op paspop) lezen als vaas; schuin gedraaide dingen worden onleesbaar: recht van voren zetten.
+- **Een berekende dichte cel kan een onbereikbaar gebied verbergen:** onbereikbare lege cellen altijd als fout melden.
+- **Niet zelf een symbool verzinnen:** Pokémon-wagen of vaandel = het hoofd uit de echte sprite (`sunflorahoofd()`).
 - **Tussen twee voorwerpen minstens 1 px vloer of een duidelijke overlap**; omlijningen die elkaar net raken lopen in elkaar over.
 - **Ontwerp een ruimte, vul geen kamer (ronde 3):** losse nette Game Freak-meubels in een lege doos bleven "super saai en simplistisch" (Jordi). Begin met één groot blikvangerstuk, een wand van 48 px met eigen bouwkunst en een vloer die bij de plek hoort.
 - **Leg er altijd het Emerald-origineel naast en tel wat erin staat** (Center: pc, balie, geneesmachine, zithoek); minder dan het origineel is een achteruitgang.

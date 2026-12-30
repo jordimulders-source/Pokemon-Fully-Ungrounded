@@ -4,7 +4,15 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 4 (28 dec, wacht op Jordi, niet in de ROM)
+## Ronde 5 (30 dec, alle zes de kamers, wacht op Jordi, niet in de ROM)
+Vel: `r5/vel.png`. Jordi over ronde 4: "waarom hebben we daar een willekeurige zon en geen sunflora gezicht? De boomhut boom vind ik niet heel consistent", "ik zie ook npcs in objecten staan en het perspectief is nog niet altijd consistent. Bijv de boom in het onderste huisje is gewoon een 2d tekening", "doe echt alles veel strenger controleren".
+- **Gemeten:** `kamercheck.py` controleert per pixel poppetjes, overlap, kleedranden, muurranden en loopbare cellen. Begin: 126 fouten in de zes kamers (ook in de goedgekeurde drie van ronde 3), nu 0. De dichte cellen komen uit de getekende voeten (`cellen()`).
+- **Volume:** spar, skirek, slee, houtrek, kledingrek, droogrek, hangmat, boekenkast, spinnewiel, bedden en krukjes komen uit `volume.py`, allemaal door dezelfde camera.
+- Sunflora's hoofd komt van de eigen sprite (praalwagen en vaandel); de boom is één geheel met schorsribben tot in de wortels en hetzelfde blad als het bos.
+- Ook de drie kamers van ronde 3 zijn aangepast; in het Pokémon Center is de tweede automaat weg en zijn plant, bank en poefen verzet.
+- Vier blinde keuringen; aan het eind alle zes "ja". De laatste kleine reparaties daarna zijn alleen door Claude nagekeken.
+
+## Ronde 4 (28 dec, afgekeurd op details)
 `r4/vel.png` (los: `r4/samba.png`, `boom.png`, `berghut.png`). Jordi over de lat van ronde 3: "Ja, maak de rest".
 
 - **Sambaschool (Rio de Saudade):** praalwagen met lachende zon en reuzenveren op een podium, geluidsboxen, verenkostuums, trommels, golvende dansvloer, kaptafel, jurkenrek, vaandel. Hitmongroove danst mee.
@@ -43,6 +51,7 @@ Jordi: "kijk er eens kritischer naar, inconsistente assets, lo fi, perspectief k
 | berghut | Helado Heights | blokhut met open haard en een slaapvloer met trap |
 
 ## Techniek
+- **Nieuwe kamer:** meubels uit `volume.py`, kamer in `huizen_binnen.py` (eindig met `return cellen(k)`), dan `python3 -B kamercheck.py` tot 0, dan omzetten, dan blind keuren.
 - `tools/concept/kaarten/echt.py`: knipt echte meubels uit de tilesets (`ST` = de lijst, kolom en rij op het metatile-blad). Vel met alles: `python3 -B echt.py uit.png`.
 - `tools/concept/kaarten/interieur.py`: kleurenreeksen (`W`), omkleuren per kleurgroep (`st('sofa',h='rood')`), eigen stukken en de klasse `Kamer`. `interieur_r2.py`: de kamers.
 - Indelen: `python3 -B interieur_r2.py <uitmap> snel` (meldt onbereikbare cellen). Echt omzetten: zonder `snel`.

@@ -9929,3 +9929,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2219] - Hiker met meer contrast
 - De front van de Hiker heeft sterkere kleuren: bijna zwarte rand en haar, fellere poncho, lichtere hoed en broek; zijn getinte huid is gelijk gebleven (Jordi: "C, met getinte huid"). Geen pixel verplaatst. Ook in de battle sim; getest in een gevecht.
+
+### [v.0.0.2220] - Interieurs ronde 5: gemeten en in één kijkhoek
+- Sambaschool: de zon is nu Sunflora, op de praalwagen en op het vaandel; kledingrek met diepte.
+- Boomhut: de boom is één geheel, van kruin tot wortels.
+- Berghut: de spar, het skirek, de slee, het houtrek, het bed en de boekenkast zijn echte volumes; winterkrans in plaats van gekruiste ski's.
+- Wevershuis, zouthuis en Pokémon Center: spinnewiel, droogrek, bedden en krukjes opnieuw, voorwerpen en poppetjes vrij van elkaar.
+- Nieuw: `kamercheck.py` (controle per pixel, van 126 naar 0 fouten) en `volume.py` (meubels door één camera).
+- Nog niet in de ROM; wacht op Jordi.

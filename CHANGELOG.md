@@ -10303,6 +10303,19 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2306] - Badges, ronde 5
 - Plague Badge van Siouxsie opnieuw getekend, in twee versies: `docs/concept/interface/badges/r5/vel.png`.
 
-### [v.0.0.2307] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
+### [v.0.0.2307] - Badges in de ROM
+- De acht badges van Sielo staan in kleur op de trainerkaart: Shaker, Cone, Fuse, Gong, Plague, Spot, Stew en Orbit.
+- Overzicht van alle gymleaders met ace, level, type en badge: `docs/concept/sprites/gymleaders/overzicht.png`.
+
+### [v.0.0.2308] - Switi Moksi City: ronde 2
+- Jordi over ronde 1: "beetje saai he, niet echt het idee van Paramaribo irl", de pan gek, huisjes "vrij vergelijkbaar", groen "saai en veilig", "de rivier lijkt stil, bootjes doods".
+- Ronde 2 met Paramaribo als uitgangspunt: zeven soorten huizen, Waterkant, klokkentoren, beschilderde bussen, een echte buitenkeuken in plaats van de reuzenpan, reuzenbomen, palmen, bananenplanten, riet en reuzenlelies, en een stromende rivier met varende taxiboten, een roeier en Pokémon. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r2/` (`switimoksi2.py`, `switi_geb2.py`).
+
+### [v.0.0.2309] - Painted Mountains, Nevado Pass en Igapó Forest als gevechtsachtergrond
+- Goedgekeurd door Jordi ("ontzettend goed") en in de game; daarmee is de eerste reeks van zestien af. In de emulator bekeken, dag, avond en nacht.
+- Galerij: getypte feedback wordt nu vanzelf bewaard.
+- Reeks 2 is begonnen: dromerige werelden, grotten, spannende plekken en gyms.
+
+### [v.0.0.2310] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
 - Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
 - Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.

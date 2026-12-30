@@ -10341,3 +10341,89 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2315] - Switi Moksi City: ronde 3
 - Jordi over ronde 2: "ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek".
 - Nieuwe boten met echte punten, gym met kloppend dak en een boom die door de nok groeit, fornuis met het vuur onder de pan, een nieuw soort huis, eigen deuren per huis, minder herhaling en een vollere zandwijk. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r3/` (`switimoksi3.py`, `switi_geb3.py`).
+
+### [v.0.0.2316] - Gevechtsachtergronden: echte beweging en een strengere keuring
+- Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
+- Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
+- Gyms laden bij de laatste Pokémon hun eigen beeld.
+
+### [v.0.0.2317] - Zes nieuwe frame 2's in de ROM
+- Goedgekeurd door Jordi: Cholucha, Cuychu, Tillegs, Princadee, Sunperor en Moonkey (A), in de game en de sim. De gloeiende ogen van Moonkey blijven ruim twee keer zo lang staan (0,6 in plaats van 0,25 seconde).
+- Llamauler en Bandolingo gaan opnieuw door Gemini; de taken staan in de balie.
+
+### [v.0.0.2318] - Protagonisten: surfen, vissen en Poké Ball ronde 2
+- Surfen: beide voeten staan op de blob, niets is meer afgeknipt.
+- Vissen: de hand houdt de hengel vast en zit met een arm aan de schouder.
+- Poké Ball: het hoofd draait mee, net als bij Brendan.
+
+### [v.0.0.2319] - Gevechtsachtergronden reeks 2: zestien plekken opnieuw getekend
+- Vier gyms, vier grotten, vier spannende plekken en vier dromerige werelden staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
+- Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.
+
+### [v.0.0.2320] - Protagonisten: surfen en Poké Ball ronde 3
+- Surfen: alle negen zitten nu op de surf-Pokémon, zoals Brendan, met de benen vooruit.
+- Poké Ball: de ogen verspringen per frame en kijken mee met de worp.
+- Vissen is goedgekeurd door Jordi.
+
+### [v.0.0.2321] - Frame 2 opnieuw: ronde 2
+- Picaraio, Lanymph, Bootoo en Hummlet uit de Gemini-balie omgezet; wacht op Jordi, nog niet in de ROM. Bij Hummlet beweegt alleen de snavel, die moet opnieuw.
+
+### [v.0.0.2322] - Frame 2: Picaraio, Lanymph en Bootoo in de ROM
+- Goedgekeurd door Jordi, in de game en de sim. 9 van de 89 zijn nu af.
+- Hummlet staat opnieuw in de Gemini-balie. De fout zat in onze prompt: "alles zoals in frame 1" liet Gemini de hoge vleugel weer dichtvouwen. De tekst voor alle taken met een bestaande frame 2 is aangepast.
+
+### [v.0.0.2323] - Protagonisten: surfen en Poké Ball ronde 4
+- Armen, handen, benen en voeten bij het surfen en de Poké Ball zijn nu Brendans eigen pixels, omgekleurd per personage.
+- Het hoofd kantelt en draait mee: hoed en haarlijn zakken bij het kijken naar de bal, bij de worp kijkt het hele hoofd opzij.
+
+### [v.0.0.2324] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
+- Krickestro: het witte vlak tussen de voelsprieten is weg, in de game en de sim. 10 van de 89 zijn nu af.
+- Blasphlamous, Mr. Prime, Harpiary, Sunova, Abra (regional), Gumfish, Blobble, Dundragoon en Scrapstack met een script gerepareerd uit frame 1; wachten op Jordi's oordeel.
+
+### [v.0.0.2325] - Ideeën: Hard mode en levend Sielo
+- Hard mode vastgelegd in `SPELMODI.md`: een kampioen die jouw speelstijl kent, en mogelijk een zelflerende AI; aan of uit vóór je een spel begint.
+- Levend Sielo (soorten die wegtrekken en terugkomen) staat bij de open ideeën, muziek in lagen ook, zonder besluit. Alleen documenten.
+
+### [v.0.0.2326] - Levend Sielo: wat mag verdwijnen
+- Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.
+- De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
+- Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
+- Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).
+
+### [v.0.0.2327] - Frame 2: Blasphlamous, Harpiary, Gumfish, Blobble en Scrapstack af
+- Goedgekeurd door Jordi, in de game en de sim. 15 van de 89 zijn nu af.
+- Sunova, Dundragoon, Abra (regional) en Mr. Prime bewegen meer (ronde 2); wachten op Jordi.
+
+### [v.0.0.2328] - Protagonisten: surfen en Poké Ball ronde 5
+- Poké Ball: bij de worp draait het hoofd nog maar een klein stukje, even ver als bij Brendan.
+- Surfen: tussen de voeten zit een iets donkerdere lijn onder.
+
+### [v.0.0.2329] - Eén seizoensklok
+- Elke dag op de klok is in heel Sielo een maand (Jordi). Deerling en Sawsbuck volgden nog de echte kalender en lopen nu gelijk met Salterra; in de game en de sim. Gebouwd, niet in de emulator bekeken.
+
+### [v.0.0.2330] - Januari is zomer
+- De seizoenen in Sielo lopen zoals op het zuidelijk halfrond (Jordi): Deerling en Sawsbuck dragen in december-februari hun zomerkleed, in juni-augustus hun wintervacht. In de game en de sim.
+
+### [v.0.0.2331] - Protagonisten: alle bewegingen goedgekeurd
+- Jordi heeft surfen en de Poké Ball goedgekeurd; lopen, rennen en vissen waren dat al.
+
+### [v.0.0.2332] - Veertien achtergronden van reeks 2 in de game
+- Jordi: "Uitstekend, dit moet de standaard worden qua kwaliteit". In de game: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse, Mirror Cave, Geyser Grotto, The Stargazer, Midnight Line, Blackout Bog, Station Unknown en de gyms van Salterra, San Picante, Rio de Saudade en Switi Moksi City. Cueva Club en Outer Sielo krijgen nog een versie 3.
+- De zaal slaat bij de laatste Pokémon alleen nog om bij een gymleider (Jordi: "Alleen bij leader lijkt em wel tof"), ook in de Cosmic-gym.
+- Opgelost: bij achtergronden met veel beweging kwamen zwarte blokken in beeld; bewegende stukjes worden nu pas geladen als ze nodig zijn.
+
+### [v.0.0.2333] - Protagonisten: duiken
+- Alle negen liggen nu op de duik-Pokémon zoals Brendan, in zijn onderwaterkleuren en met hun eigen hoofd.
+
+### [v.0.0.2334] - Protagonisten: duiken goedgekeurd
+- Daarmee zijn alle bewegingen van de negen protagonisten af.
+
+### [v.0.0.2335] - Levend Sielo: proef op drie routes
+- Op Altiplano Trail, Nevado Pass en Riel Road wordt een soort schaars als je hem veel verslaat of vangt, en kan hij van de route verdwijnen. Na drie dagen rust komt hij terug. Wie nergens anders zit, wordt alleen zeldzaam.
+- De Pokédex toont altijd de echte stand. Debugmenu > Utilities: "Eco: empty next" en "Eco: rest 1 day". Wacht op Jordi: `docs/concept/ecologie/README.md`.
+
+### [v.0.0.2336] - Gymleaders: overworlds gestart
+- Acht prompts met bijlagen staan klaar in de Gemini-balie, elk met een echte Emerald-sprite als mal.
+
+### [v.0.0.2337] - Frame 2: Sunova, Dundragoon, Abra (regional) en Mr. Prime af
+- Goedgekeurd door Jordi, in de game en de sim. 19 van de 89 zijn nu af.

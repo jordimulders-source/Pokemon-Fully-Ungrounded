@@ -158,3 +158,4 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Een animatie op een Pokémon zonder sprite eindigt nooit** (al teruggeroepen door Eject Button): eerst `notOnField` en `inUse` controleren.
 - **Nieuwe move = ook de AI:** zonder regel in `battle_ai_main.c` gebruikt de AI hem bijna nooit of eindeloos.
 - **Tekst in gevechten:** begin met `{B_ATK_NAME_WITH_PREFIX}\n`; "The opposing " plus een naam van twaalf letters vult al bijna een regel.
+- Gevechtsachtergrond (BG3, tegels vanaf 0x8000): maar 512 tegels vrij, niet 640; daarboven staat de tilemap van BG0. Test een nieuwe scene altijd in een echt gevecht, de galerij toont dit niet.

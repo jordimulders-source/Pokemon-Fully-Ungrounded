@@ -25,6 +25,12 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 - **Ronde 5 (30 dec):** `vel_r8.png` (`model_r5.py`, `vel_r8.py`): alle rondes van Siouxsie en de hele groep naast Emerald. De korte prompt gaf bij Salvador meteen echte spritestijl (5 van de 1783 cellen te fijn, tegen 850 van de 1826 in ronde 4).
 - **Alle acht fronts af (Jordi, 30 dec):** "siouxsie ronde 1 bijgewerkt en salvador sprite zijn goed, dan hebben we ze he". Ray r4 noemt hij niet apart; op grond van "dan hebben we ze" als af gelezen.
 
+## Overworlds (31 dec)
+- **Ronde 1: prompts klaar in de Gemini-balie** (`ow-<naam>-r1`, acht taken "<Naam>, overworld"); teksten `ow/<naam>.txt`, script `ow/maak.py`, vel met front en mal `ow/vel_bijlagen.png`. Opzet = de protagonisten ronde 2: een originele Emerald-sprite omkleden, 20 hoog (Cosmo 19), lijf 8 rijen.
+- **Mallen:** Salvador = Black Belt, Nieves = Glacia, Ignacio = Brawly, Amara = Juan, Siouxsie = Hex Maniac, Joaninha = Girl 3, Ray = Camper, Cosmo = Psychic.
+- **Akkoord van Jordi (31 dec, "Beide akkoord"):** Salvador zonder blok zout en Amara met de hamer op haar rug (het vak is 16 breed). **Van Claude, nog niet beoordeeld:** alle rugkanten.
+- **Na het model:** pixels overnemen, de loopframes met de benen en armen van de mal (zie de lessen over Brendan in `docs/lessen/OVERWORLD_WERKWIJZE.md`), dan op een vel naast Emerald.
+
 ## Aces (30 dec; alle acht gekozen, zie de tabel bovenaan; hieronder de voorstellen)
 Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en moves nagekeken in de repo.
 

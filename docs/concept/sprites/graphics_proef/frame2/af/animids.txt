@@ -7,7 +7,7 @@ cholucha ANIM_V_SLIDE
 bandolingo ANIM_V_SLIDE
 coathief ANIM_V_SLIDE
 nocticue ANIM_V_SLIDE
-moonkey ANIM_V_SLIDE
+moonkey ANIM_V_SLIDE frametabel: FRAME(0, 10) FRAME(1, 36) FRAME(0, 10)
 hummlet ANIM_V_SLIDE
 picaraio ANIM_V_SLIDE_WOBBLE
 lanymph ANIM_V_SLIDE

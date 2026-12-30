@@ -3,6 +3,7 @@
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "fu_ecologie.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "international_string_util.h"
@@ -433,7 +434,7 @@ static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, enum Species 
     {
         for (i = 0; i < size; i++)
         {
-            if (info->wildPokemon[i].species == species)
+            if (info->wildPokemon[i].species == species && !FuEco_IsSlotGone(info->wildPokemon, i))
                 return TRUE;
         }
     }

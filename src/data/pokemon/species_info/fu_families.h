@@ -470,7 +470,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 10),
-            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(1, 36),
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SLIDE,

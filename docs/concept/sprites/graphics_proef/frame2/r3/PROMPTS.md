@@ -46,3 +46,23 @@ IMPORTANT:
 
 GRAPHICS: every pixel stays a clear square of the same size as in image 1, on the same 64×64 pixel grid. Use only the flat colors of image 1. No gradients, no anti-aliasing. Plain white background, no ground, no shadow, no text.
 ```
+
+## Hummlet ronde 2: hoge vleugel
+```
+Two images are attached. They are the two animation frames of one battle sprite of a small hummingbird creature from my Game Boy Advance game, enlarged 8 times. IMAGE 1 is the second frame: the bird raises its wing. IMAGE 2 is the first frame: the wing is folded against the body.
+
+Edit IMAGE 1. Change ONLY the raised wing.
+
+THE PROBLEM, in my own words (in Dutch): "Vleugel is opeens anders". The raised wing in IMAGE 1 does not look like the wing in IMAGE 2. It is much too small and almost completely dark blue-purple, as if it belongs to another bird.
+
+CHANGE:
+- The wing STAYS RAISED, pointing up and to the right, attached to the shoulder in the same place as in IMAGE 1. It must not be folded against the body.
+- Redraw it as the wing of IMAGE 2, but lifted: the same length and width as the folded wing in IMAGE 2, so clearly larger than now, with the same pointed tip.
+- The same three color zones as in IMAGE 2, from the shoulder to the tip: a large, round, light lavender shoulder, then a middle purple zone, then dark blue-purple flight feathers with a few short, darker feather lines.
+- The same outline as in IMAGE 2: purple on the light side, black on the shadow side.
+- There is only this one wing. No folded wing on the body.
+
+KEEP every other pixel of IMAGE 1 exactly the same: the open beak, the head, the eye, the spotted chest, the body, the tail and the feet, in the same place and the same size.
+
+GRAPHICS: every pixel stays a clear square of the same size as in the attachments, on the same 64×64 pixel grid. Use only the flat colors of the attachments. No gradients, no anti-aliasing. No white holes inside the wing or the body. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+```

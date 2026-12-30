@@ -26,6 +26,8 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | blonde vrouw | **Kylie** (Jordi, 30 dec) |
 | blonde man | **Mads** (Jordi, 30 dec, naar Mads Mikkelsen) |
 
+**Inspiratie (Jordi, 30 dec: "had een beetje inspiratie bij bekende mensen gezocht"):** Mads = Mads Mikkelsen, Donna = Donna Summer, Kylie = Kylie Minogue, Selena = de zangeres Selena (Quintanilla). Alleen de naam; de ontwerpen blijven zoals ze zijn.
+
 ### Keuzelijst in het naammenu
 Voorstel Claude; Jordi (30 dec): "zuri mag nog vervangen worden", daarna "Naomi is goed". Volgorde: "New name", de eigen naam, drie suggesties; leeg invoerscherm = de eigen naam.
 

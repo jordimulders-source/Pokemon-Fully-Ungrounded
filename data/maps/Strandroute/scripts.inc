@@ -67,7 +67,7 @@ Strandroute_Text_CatalinaPost:
 
 Strandroute_Text_Sign1:
 	.string "Marea Coast\n"
-	.string "West: Krimpwereld$"
+	.string "West: Hormiga Fields$"
 
 Strandroute_Text_Sign2:
 	.string "Marea Coast\n"

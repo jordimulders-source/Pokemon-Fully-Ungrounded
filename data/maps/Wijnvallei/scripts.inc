@@ -54,10 +54,10 @@ Wijnvallei_Text_OctavioPost:
 	.string "discuss the middle.$"
 
 Wijnvallei_Text_Sign1:
-	.string "Wijnvallei\n"
-	.string "East: Kloofdorp$"
+	.string "Malbeca\n"
+	.string "East: Terrazul$"
 
 Wijnvallei_Text_Sign2:
-	.string "Wijnvallei\n"
-	.string "West: Meren$"
+	.string "Malbeca\n"
+	.string "West: Chocolago$"
 

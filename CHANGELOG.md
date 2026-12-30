@@ -10023,3 +10023,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Het Dakraam:** 5, 10 en 11 keer trekken (was 4, 6 en 8); in zaal 3 staan twee dakluiken tegelijk open.
 - **De Planeten:** bij elke pijl springen werkt niet meer; in zaal 2 en 3 woont een trainer op een planeet die je nodig hebt.
 - Proef voor Poison: sprites van een Gulpin die dingen inslikt en opzwelt. Dragon: idee van Jordi (standbeelden van pseudo's) uitgewerkt in `docs/concept/GYMS.md`. Ice is akkoord en in aanbouw.
+
+### [v.0.0.2239] - 28 dorpen en bijzondere plekken met een naam
+- Jordi koos: Copa Cabaña (Oerwouddorp), Buenas Tazas (Koffiedorp), Chocolago (Meren), Mercanoa (Rivierdorp), Ultimo Puerto (Vissersdorp), Puerto Siesta (Haven), Alto Bay (Hoog meer), Terrazul (Kloofdorp), Aguarriba (Watervalstad), Malbeca (Wijnvallei), Islas Curiosas (Galápagos), Machu Pikachu (League), Luna Seca (Kratervallei), Mesa Perdida (Tafelberg), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer), Garganta Falls (Waterval), Painted Mountains (Kleurenberg), Shady Woods (Nevelwoud), Igapo Forest (Verdronken woud), Canopia (Kruinwoud), Hormiga Fields (Krimpwereld), Shroomville (Zwammenrijk), Gnometopia (Fairy wereld), Cloud Concourse (Wolken), Silent Ruins (Verlaten ruïnes), Temple of Change (Psychic tempel), Station Unknown (Schroothoop). Op de regiokaart, in de naambalk en op de borden; betekenis in `LOCATIENAMEN.md`.
+- Opgelost: zes dorpen (Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp, Kloofdorp, Watervalstad) hadden nog een lege naam op de regiokaart.
+- Nog open: Onweersmoeras, Glitch City (Jordi: "moeten we iets veranderen gezien de move"), de grotten en de Ruimte.

@@ -86,5 +86,5 @@ Watervalroute_Text_Sign1:
 
 Watervalroute_Text_Sign2:
 	.string "Yerba Road\n"
-	.string "East: Watervalstad$"
+	.string "East: Aguarriba$"
 

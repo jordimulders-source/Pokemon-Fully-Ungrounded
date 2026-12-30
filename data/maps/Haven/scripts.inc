@@ -60,10 +60,10 @@ Haven_Text_Npc6:
 	.string "Wailmer: Waaail.$"
 
 Haven_Text_Sign1:
-	.string "Haven\n"
-	.string "West: Psychic Tempel$"
+	.string "Puerto Siesta\n"
+	.string "West: Temple of Change$"
 
 Haven_Text_Sign2:
-	.string "Haven\n"
-	.string "South: Nevelwoud$"
+	.string "Puerto Siesta\n"
+	.string "South: Shady Woods$"
 

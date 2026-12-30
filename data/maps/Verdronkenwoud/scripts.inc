@@ -67,14 +67,14 @@ Verdronkenwoud_Text_PerpetuaPost:
 	.string "hate it.$"
 
 Verdronkenwoud_Text_Sign1:
-	.string "Verdronken Woud\n"
-	.string "East: Rivierdorp$"
+	.string "Igapo Forest\n"
+	.string "East: Mercanoa$"
 
 Verdronkenwoud_Text_Sign2:
-	.string "Verdronken Woud\n"
+	.string "Igapo Forest\n"
 	.string "West: Astrazonas$"
 
 Verdronkenwoud_Text_Sign3:
-	.string "Verdronken Woud\n"
-	.string "North: Kruinwoud$"
+	.string "Igapo Forest\n"
+	.string "North: Canopia$"
 

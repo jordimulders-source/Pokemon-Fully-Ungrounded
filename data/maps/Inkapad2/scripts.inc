@@ -38,5 +38,5 @@ Inkapad2_Text_LeocadioPost:
 
 Inkapad2_Text_Sign1:
 	.string "Inti Trail\n"
-	.string "East: Verlaten RuÏNES$"
+	.string "East: Silent Ruins$"
 

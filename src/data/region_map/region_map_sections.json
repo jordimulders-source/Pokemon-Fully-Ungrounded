@@ -438,7 +438,7 @@
     },
     {
       "id": "MAPSEC_KRATERVALLEI",
-      "name": "Kratervallei",
+      "name": "Luna Seca",
       "x": 7,
       "y": 3,
       "width": 1,
@@ -476,7 +476,7 @@
     },
     {
       "id": "MAPSEC_SNEEUWTOPPEN",
-      "name": "Sneeuwtoppen",
+      "name": "Dientes Blancos",
       "x": 4,
       "y": 7,
       "width": 1,
@@ -513,7 +513,7 @@
     },
     {
       "id": "MAPSEC_WIJNVALLEI",
-      "name": "Wijnvallei",
+      "name": "Malbeca",
       "x": 5,
       "y": 9,
       "width": 1,
@@ -528,7 +528,7 @@
     },
     {
       "id": "MAPSEC_MEREN",
-      "name": "Meren",
+      "name": "Chocolago",
       "x": 3,
       "y": 10,
       "width": 1,
@@ -536,7 +536,7 @@
     },
     {
       "id": "MAPSEC_GLETSJER",
-      "name": "Gletsjer",
+      "name": "Hielo Viejo",
       "x": 1,
       "y": 10,
       "width": 2,
@@ -590,7 +590,7 @@
     },
     {
       "id": "MAPSEC_WATERVAL",
-      "name": "Waterval",
+      "name": "Garganta Falls",
       "x": 11,
       "y": 12,
       "width": 1,
@@ -598,7 +598,7 @@
     },
     {
       "id": "MAPSEC_KRIMPWERELD",
-      "name": "Krimpwereld",
+      "name": "Hormiga Fields",
       "x": 11,
       "y": 13,
       "width": 2,
@@ -1423,6 +1423,7 @@
     },
     {
       "id": "MAPSEC_RIVIERDORP",
+      "name": "Mercanoa",
       "x": 22,
       "y": 10,
       "width": 1,
@@ -1430,7 +1431,7 @@
     },
     {
       "id": "MAPSEC_ZWAMMENRIJK",
-      "name": "Zwammenrijk",
+      "name": "Shroomville",
       "x": 15,
       "y": 9,
       "width": 1,
@@ -1438,7 +1439,7 @@
     },
     {
       "id": "MAPSEC_KRUINWOUD",
-      "name": "Kruinwoud",
+      "name": "Canopia",
       "x": 23,
       "y": 9,
       "width": 1,
@@ -1446,6 +1447,7 @@
     },
     {
       "id": "MAPSEC_WATERVALSTAD",
+      "name": "Aguarriba",
       "x": 10,
       "y": 12,
       "width": 1,
@@ -1453,6 +1455,7 @@
     },
     {
       "id": "MAPSEC_KLOOFDORP",
+      "name": "Terrazul",
       "x": 6,
       "y": 9,
       "width": 1,
@@ -1492,6 +1495,7 @@
     },
     {
       "id": "MAPSEC_OERWOUDDORP",
+      "name": "Copa Cabaña",
       "x": 15,
       "y": 11,
       "width": 1,
@@ -1507,7 +1511,7 @@
     },
     {
       "id": "MAPSEC_TAFELBERG",
-      "name": "Tafelberg",
+      "name": "Mesa Perdida",
       "x": 24,
       "y": 7,
       "width": 1,
@@ -1523,7 +1527,7 @@
     },
     {
       "id": "MAPSEC_VERDRONKEN_WOUD",
-      "name": "Verdronken Woud",
+      "name": "Igapo Forest",
       "x": 19,
       "y": 10,
       "width": 3,
@@ -1531,6 +1535,7 @@
     },
     {
       "id": "MAPSEC_KOFFIEDORP",
+      "name": "Buenas Tazas",
       "x": 23,
       "y": 2,
       "width": 1,
@@ -1546,6 +1551,7 @@
     },
     {
       "id": "MAPSEC_VISSERSDORP",
+      "name": "Ultimo Puerto",
       "x": 22,
       "y": 13,
       "width": 1,
@@ -1553,7 +1559,7 @@
     },
     {
       "id": "MAPSEC_SCHROOTHOOP",
-      "name": "Schroothoop",
+      "name": "Station Unknown",
       "x": 11,
       "y": 10,
       "width": 1,
@@ -1577,7 +1583,7 @@
     },
     {
       "id": "MAPSEC_HOOG_MEER",
-      "name": "Hoog Meer",
+      "name": "Alto Bay",
       "x": 15,
       "y": 5,
       "width": 3,
@@ -1585,7 +1591,7 @@
     },
     {
       "id": "MAPSEC_KLEURENBERG",
-      "name": "Kleurenberg",
+      "name": "Painted Mountains",
       "x": 17,
       "y": 6,
       "width": 1,
@@ -1593,7 +1599,7 @@
     },
     {
       "id": "MAPSEC_WOLKEN",
-      "name": "Wolken",
+      "name": "Cloud Concourse",
       "x": 15,
       "y": 10,
       "width": 1,
@@ -1617,7 +1623,7 @@
     },
     {
       "id": "MAPSEC_VERLATEN_RUINES",
-      "name": "Verlaten Ruïnes",
+      "name": "Silent Ruins",
       "x": 20,
       "y": 3,
       "width": 1,
@@ -1625,7 +1631,7 @@
     },
     {
       "id": "MAPSEC_LEAGUE",
-      "name": "League",
+      "name": "Machu Pikachu",
       "x": 20,
       "y": 4,
       "width": 2,
@@ -1633,7 +1639,7 @@
     },
     {
       "id": "MAPSEC_PSYCHIC_TEMPEL",
-      "name": "Psychic Tempel",
+      "name": "Temple of Change",
       "x": 18,
       "y": 2,
       "width": 3,
@@ -1641,7 +1647,7 @@
     },
     {
       "id": "MAPSEC_HAVEN",
-      "name": "Haven",
+      "name": "Puerto Siesta",
       "x": 21,
       "y": 2,
       "width": 1,
@@ -1649,7 +1655,7 @@
     },
     {
       "id": "MAPSEC_GALAPAGOS",
-      "name": "Galápagos",
+      "name": "Islas Curiosas",
       "x": 20,
       "y": 0,
       "width": 1,
@@ -1657,7 +1663,7 @@
     },
     {
       "id": "MAPSEC_NEVELWOUD",
-      "name": "Nevelwoud",
+      "name": "Shady Woods",
       "x": 22,
       "y": 4,
       "width": 2,
@@ -1673,7 +1679,7 @@
     },
     {
       "id": "MAPSEC_FAIRY_WERELD",
-      "name": "Fairy Wereld",
+      "name": "Gnometopia",
       "x": 23,
       "y": 5,
       "width": 1,

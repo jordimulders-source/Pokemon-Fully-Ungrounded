@@ -60,7 +60,7 @@ Onweersmoeras_Text_CrispinPost:
 
 Onweersmoeras_Text_Sign1:
 	.string "Onweersmoeras\n"
-	.string "West: Koffiedorp$"
+	.string "West: Buenas Tazas$"
 
 Onweersmoeras_Text_Sign2:
 	.string "Onweersmoeras\n"

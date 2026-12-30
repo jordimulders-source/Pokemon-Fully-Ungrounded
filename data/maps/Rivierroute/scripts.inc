@@ -67,5 +67,5 @@ Rivierroute_Text_Sign1:
 
 Rivierroute_Text_Sign2:
 	.string "Corriente Walk\n"
-	.string "West: Rivierdorp$"
+	.string "West: Mercanoa$"
 

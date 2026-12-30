@@ -81,10 +81,10 @@ Kloofdorp_Text_GeefKlaar:
 	.string "wife does it with the laundry.$"
 
 Kloofdorp_Text_Sign1:
-	.string "Kloofdorp\n"
+	.string "Terrazul\n"
 	.string "East: Cumbia Canyon$"
 
 Kloofdorp_Text_Sign2:
-	.string "Kloofdorp\n"
-	.string "West: Wijnvallei$"
+	.string "Terrazul\n"
+	.string "West: Malbeca$"
 

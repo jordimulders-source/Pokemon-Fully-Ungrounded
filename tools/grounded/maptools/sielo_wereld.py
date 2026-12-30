@@ -67,6 +67,11 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
     kloven='CUMBIA CANYON',hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
+    oerwouddorp='COPA CABAÑA',koffiedorp='BUENAS TAZAS',meren='CHOCOLAGO',rivierdorp='MERCANOA',vissersdorp='ULTIMO PUERTO',haven='PUERTO SIESTA',hoogmeer='ALTO BAY',
+    kloofdorp='TERRAZUL',watervalstad='AGUARRIBA',wijnvallei='MALBECA',galapagos='ISLAS CURIOSAS',league='MACHU PIKACHU',kratervallei='LUNA SECA',tafelberg='MESA PERDIDA',
+    sneeuwtoppen='DIENTES BLANCOS',gletsjer='HIELO VIEJO',waterval='GARGANTA FALLS',kleurenberg='PAINTED MOUNTAINS',nevelwoud='SHADY WOODS',verdronkenwoud='IGAPO FOREST',kruinwoud='CANOPIA',
+    krimpwereld='HORMIGA FIELDS',zwammenrijk='SHROOMVILLE',feewereld='GNOMETOPIA',wolken='CLOUD CONCOURSE',verlaten_ruines='SILENT RUINS',psychictempel='TEMPLE OF CHANGE',schroothoop='STATION UNKNOWN',
+    kruinen='CANOPIA',
     havenstad='MALOS AIRES',havenstad2='MALOS AIRES',woestijnroute='DULCE DUNES',cactuswoestijn='PINCHO ROAD',
     **{k:'LIANA DROP' for k in REGIO if k.startswith('jungleafdaling')},**{k:'INTI TRAIL' for k in REGIO if k.startswith('inkapad')})
 for k,q in REGIO.items():

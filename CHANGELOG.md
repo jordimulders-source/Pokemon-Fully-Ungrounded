@@ -10056,13 +10056,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2245] - Gevechtsachtergronden: wolken zonder rechte onderkant
 - Jordi over Canopia: "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof", en: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 in de galerij, alleen de wolken zijn anders. Nog niet in de ROM.
 
-<<<<<<< HEAD
-### [v.0.0.2246] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
-- Jordi: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie", "die bugs heb je nu deels afgeknipt aan de achterkant, bij durant en yanma", "gulpins ogen zijn niet meer herkenbaar bij groei", "maak voor de dragon maar eerst een standbeeld".
-- **De Stoet:** op de praalwagens staan levende Pokémon met hun eigen overworldsprite; ze bewegen en roepen als je ze aanspreekt. De afgeknipte achterkant is gerepareerd en Durant, Venipede en Whirlipede staan opzij. Snom en Ledyba vervangen Pupoodle en Purrpillar (die hebben geen overworldsprite).
-- **Proef Gulpin:** bij elke maat zijn eigen schuine oogjes en getuite lippen.
-- **Proef Dragon:** Dragonite als standbeeld in acht stukken, die met een knop in elkaar schuiven; in steen en met verf. Nog niet in de ROM.
-=======
 ### [v.0.0.2246] - Plaatsnamen overal in de documentatie
 - Jordi: "zorg dat de namen overal goed in de documentatie staat". Bijna 800 werktitels omgezet in de documenten waar we nog uit werken; de eerste keer per document staat de werktitel er tussen haakjes bij. Logboeken, SPEC's, oude proeven en Jordi's eigen woorden blijven zoals ze waren.
 - De regiokaart (`regiokaart6_namen.png`) opnieuw getekend met de echte namen.
@@ -10072,4 +10065,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2247] - Interieurs: wereldbol rond, bank gekozen
 - Wereldbol in het Pokémon Center is nu echt een cirkel (Jordi: "de wereldbol is ook niet rond"); de voet hapte er een stuk af en de beugel liep eroverheen.
 - Bank D blijft in de kamer (Jordi: "de nieuwe bank is goed").
->>>>>>> origin/main
+
+### [v.0.0.2248] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
+- Jordi: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie", "die bugs heb je nu deels afgeknipt aan de achterkant, bij durant en yanma", "gulpins ogen zijn niet meer herkenbaar bij groei", "maak voor de dragon maar eerst een standbeeld".
+- **De Stoet:** op de praalwagens staan levende Pokémon met hun eigen overworldsprite; ze bewegen en roepen als je ze aanspreekt. De afgeknipte achterkant is gerepareerd en Durant, Venipede en Whirlipede staan opzij. Snom en Ledyba vervangen Pupoodle en Purrpillar (die hebben geen overworldsprite).
+- **Proef Gulpin:** bij elke maat zijn eigen schuine oogjes en getuite lippen.
+- **Proef Dragon:** Dragonite als standbeeld in acht stukken, die met een knop in elkaar schuiven; in steen en met verf. Nog niet in de ROM.

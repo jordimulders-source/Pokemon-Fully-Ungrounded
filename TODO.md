@@ -32,7 +32,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerbeeld bij eerste bezoek: welke plekken zijn "groot" (filmpje zoals La Caltura) en welke krijgen een bewegend beeld? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Trainers: genummerd vel, Kabouter-model (prompt ronde 4) | `docs/stand/SPRITES.md` |
+| Trainers: genummerd vel, Kabouter (ogen via Gemini) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
 

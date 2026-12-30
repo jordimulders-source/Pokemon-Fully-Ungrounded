@@ -108,3 +108,13 @@ GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The whol
 
 AVOID: anything dirty, greasy, gross or creepy, a bare belly, a navel, torn or messy clothes, stubble, a big red nose, a smug or leering grin, visible rows of teeth, a normal-sized or tall man, long legs, a red hat, a small or light knapsack, a stable standing pose, a dance, any clothes, hair, fan or pose of the person in the attachment, any animal or Pokémon, a realistic face, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.
 ```
+
+# Ronde 4b (30 dec): alleen de ogen
+Jordi: "Doe voor de kabouter een prompt voor Gemini om de ogen te fixen hier even neerzetten. Korte". Bijlage: `r4/gemini_r4.jpg`.
+```
+Edit this pixel art sprite. Change ONLY the eyes, keep every other pixel exactly the same.
+
+Right now each eye is a single black pixel. Make each eye 2 pixels wide and 2 pixels high: a black pupil 1 pixel wide and 2 pixels high, with white next to it on the outer side. Same place on the face, both eyes at the same height, looking in the same direction. Friendly, a little worried about falling over, like the face of an old man in a Pokémon Emerald trainer sprite.
+
+Same pixel size, same 64×64 grid, same colors, same white background. No eyelashes, no thick outline around the eyes, no gradients, no anti-aliasing.
+```

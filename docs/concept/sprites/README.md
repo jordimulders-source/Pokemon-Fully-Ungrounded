@@ -157,6 +157,7 @@ Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij
 | `frame2_studie/` | studie frame 2 (`STUDIE.md`) |
 | `golofa/` | idee of proef zonder eigen SPEC |
 | `graphics_proef/` | overige graphics van alle soorten: frame 2, ruggen, shiny, positie, voetafdruk (begin bij `OVERDRACHT.md`) |
+| `gymleaders/` | gymleaders van Sielo |
 | `icoon_pijplijn/` | party-iconen: werkvoorraad en keuringen (`WACHTRIJ.md`) |
 | `icoon_proefrit/` | naslag: proeven met icoonroutes |
 | `keuring_ronde5/` | naslag: keuring |
@@ -176,5 +177,4 @@ Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij
 | `tangela_regional/` | idee of proef zonder eigen SPEC |
 | `trainers_proef/` | naslag: eerste trainerproef |
 | `trainers_sielo/` | trainers van Sielo |
-| `gymleaders/` | gymleaders van Sielo |
 | `vuurwerk/` | idee of proef zonder eigen SPEC |

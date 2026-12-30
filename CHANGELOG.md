@@ -10125,7 +10125,15 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: "Eigenlijk allemaal nog niet", "Maar misschien zit ik fout". Gemeten tegen 141 mensen uit Emerald en FireRed: de hoofden kloppen, maar bij zes van de negen bestaan de kleren uit te veel losse pixels.
 - Vier versies van de blonde man; in versie D zijn de kleren hele vlakken. Wacht op Jordi, de versie in `af/` is nog de oude.
 
-### [v.0.0.2260] - Gymleaders: Ray, Cosmo en een oude vrouw
+### [v.0.0.2260] - Kabouter ronde 4 omgezet, vier oogversies
+- Jordi: "Deze kabouter is beter, alleen kloppen de ogen?". Ze zijn te klein: één losse pixel, waar oude mannen uit Emerald een pupil met oogwit hebben. Omgezet naar 15 kleuren met vier versies van de ogen; wacht op keuze.
+
+### [v.0.0.2261] - Protagonisten: kleren in vlakken, handen bij het lopen
+- Blonde man, sombrero, vissershoedje, rugzak, vlechten en baret: kleren in hele vlakken in plaats van losse pixels.
+- Jordi: "Bij een paar van de protags zie ik pixels uit de hand steken bij het lopen". Weg bij rugzak en vlechten, en bij de tas van het vissershoedje.
+- Korte Gemini-prompt om alleen de ogen van de kabouter te herstellen.
+
+### [v.0.0.2262] - Gymleaders: Ray, Cosmo en een oude vrouw
 - Jordi: gym 7 (Grass) wordt Ray, een altijd vrolijke Hindustaans-Surinaamse kok met een zwart petje en kouseband en pepers in zijn schort. Prompt voor de front staat klaar, ook in de Gemini-balie.
 - Gym 8 (Cosmic) heet Cosmo ("het zou bizar zijn als we de gym leader niet Cosmo noemen"). Gym 4 (Dragon) wordt een oude vrouw.
 - De Koffer en De Jetlag worden geen gymleader.

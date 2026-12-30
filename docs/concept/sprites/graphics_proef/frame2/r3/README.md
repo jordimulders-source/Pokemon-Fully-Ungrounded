@@ -44,3 +44,4 @@ Jordi: "krickestro was toch gewoon goed? alleen jij moet ff dat witte vlak fixen
 "sunova, dundragoon, abra en mr prime gaan we nog aan werken, de rest vind ik goed"; "sunova en dundragoon bewegen te weinig, abra is te statisch zonder bewegende staart en mr prime beweegt ook net te weinig"
 - **Goedgekeurd, in de ROM en de sim:** Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack.
 - **Ronde 2 (`script/ronde_2/`), wacht op Jordi:** Sunova zakt 6 px met de hele bloem; Dundragoon slaat zijn vleugels omlaag en gaat 4 px omhoog; Abra (regional) zwaait zijn eigen staart (zelfde pixels langs een nieuwe kromme); Mr. Prime zakt 3 px door zijn knieën.
+- **Ronde 2 goedgekeurd (Jordi, 30 dec: "Alle vier in de ROM"):** Sunova, Dundragoon, Abra (regional) en Mr. Prime zitten in de ROM en de sim.

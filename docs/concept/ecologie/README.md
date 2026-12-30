@@ -1,20 +1,18 @@
-# Levend Sielo: proef op drie routes
+# Levend Sielo
 
-Jordi, 30 dec: "Bouw de proef". Besluiten van Jordi staan in `../IDEEEN_OPEN.md` (Gameplay). De getallen hieronder zijn invulling van Claude en wachten op zijn oordeel.
+Besluiten van Jordi staan in `../IDEEEN_OPEN.md` (Gameplay). Er zit nu niets van in de game.
 
-**Routes:** Altiplano Trail (Hoogvlakte), Nevado Pass (Bergroute), Riel Road (Spoorroute). Alleen het gras; vissen blijft vast. Code: `src/fu_ecologie.c`, getallen in `include/fu_ecologie.h`, test: `test/grounded/fu_ecologie.c`.
+## Leegjagen: gebouwd en eruit gehaald (30 dec)
+De proef maakte een soort schaars op een route als je hem veel versloeg of ving. Jordi: "hmm als je het zo stelt twijfel ik, gezien ev trainen, zoeken naar een bepaalde kleur (met de gewogen shinies), abilities etc ook een ding zijn", daarna: "Haal leegjagen eruit". Wat de speler verslaat of vangt, heeft dus geen invloed op de vindplaatsen. Niet opnieuw voorstellen.
 
-## Zo werkt het
-- Verslaan telt 1, vangen telt 2, vluchten niets. De kans op die soort daalt met 1/12 per punt; de andere soorten van de route vullen de ruimte.
-- Bij 12 punten is de soort van de route weg. De Pokédex toont die route dan niet meer.
-- Na drie dagen rust is hij terug, na zes dagen weer op volle sterkte. Een dag waarop je op die route iets verslaat of vangt, telt niet als rust.
-- Zit een soort nu nergens anders in het wild, dan zakt hij hooguit tot een derde van zijn kans. Er blijven altijd minstens zes soorten op een route.
-- Kunnen verdwijnen: Mudbray, Minccino, Zapacha en Eevee (Altiplano Trail); Wooper, Delibird, Swablu (regional) en Cryogonal (Nevado Pass); Grimer (Hoenn), Stunky, Flytron, Voltorb, Purrloin, Scraggy, Tinkatink en Rotom (Riel Road; hooguit zes tegelijk). De rest wordt daar alleen zeldzaam.
+## Rondtrekkers (Jordi, 30 dec, letterlijk)
+- "en bijv ook sommige soorten die uit zichzelf bewegen"
+- "bijv de gnomad lijn loopt overal heen", "maar die komen wel op diverse plekken voor", "zodat je ze niet de hele game misloopt of pas end game tegenkomt"; op de regel dat er altijd een plek bij zit die je al kunt bereiken: "ja behalve helemaal aan het begin".
+- Dus: op meerdere plekken tegelijk, de plekken wisselen, na het begin altijd minstens één bereikbare plek, en de Pokédex toont ze allemaal.
+- **Nu in de ROM klopt dat nog niet:** Gnomini zit alleen op Altiplano Trail (Hoogvlakte), de eerste route (1%), en Gnomad alleen in Terrazul (Kloofdorp) (1%, lv 40-41). Welke andere soorten rondtrekken: aan Jordi voorleggen.
 
-## Testen
-Debugmenu > Utilities, onderaan: **Eco: empty next** jaagt de volgende soort van deze route leeg, **Eco: rest 1 day** geeft één dag rust.
-
-`pokedex_mudbray.png`: links voor, rechts na het leegjagen van Altiplano Trail (uit de emulator).
-
-## Grens
-Elke route kost 12 bytes in de save; er zijn er nog ±890 vrij. Alle 57 gras- en grottabellen passen dus (±650 extra), maar dan is er weinig over. Compacter opslaan kan.
+## Volgende stap (voorstel Claude)
+- De wereld beweegt uit zichzelf: seizoen en nacht, later kappen en herstellen uit Jordi's verhaal.
+- Eerst een lijst voorleggen: de plekken van de Gnomad-lijn, welke andere soorten rondtrekken, welke soorten trekken met het seizoen, welke zijn er 's nachts niet (of juist wel), welke blijven altijd op hun plek.
+- Soorten met maar één plek meestal alleen zeldzamer maken, zodat een verzamelaar niet voor niets komt.
+- Techniek: de stand volgt uit de klok (`GetSieloMonth`, `GetTimeOfDay`; rondtrekkers uit het dagnummer), dus niets in de save. Wisselende kansen en de koppeling met het gebiedsscherm van de Pokédex staan klaar in commit `a1b3449af` (`ChooseWildMonIndex_Land`, `TryGetRandomWildMonIndexByType`, `MonListHasSpecies`).

@@ -4,7 +4,7 @@
 
 // If you would like to ensure save compatibility, update the values below with those for your hack. You can find these through the debug menu.
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
-#define T_SAVEBLOCK1_SIZE 14936 // +40 bytes achteraan voor fuPlacesSeen (30 dec); een oude save laadt gewoon
+#define T_SAVEBLOCK1_SIZE 14936 // +40 bytes achteraan voor fuPlacesSeen en +4 voor fuProtagonist (30 dec); een oude save laadt gewoon
 #define T_SAVEBLOCK2_SIZE 2664
 #define T_SAVEBLOCK3_SIZE 116 // Project Grounded: +104 bytes voor itemFlags (OW_ITEM_DESCRIPTIONS_FIRST_TIME)
 #define T_POKEMONSTORAGE_SIZE 34144

@@ -1021,12 +1021,18 @@ def onweersmoeras_2():
     paletten(s); return s
 
 
-def planeet(s, x, y, R, pl, helling_=.27, kijk=.19, vlek=None, zee=None):
+def planeet(s, x, y, R, pl, helling_=.27, kijk=.19, vlek=None, zee=None, stroom=None):
     """gasplaneet als echte bol: de banden liggen op de breedtegraden en buigen dus mee, het licht komt van linksboven en loopt in sikkels weg.
     vlek = plaats van een ovale storm langs zijn band, -1 .. 1 (None = achterlangs). Geeft het masker"""
     dx, dy = (xx - x + .5) / R, (yy - y + .5) / R; q = dx * dx + dy * dy; m = q < 1; nz = np.sqrt(np.clip(1 - q, 0, 1)); ax = np.array([np.sin(helling_) * np.cos(kijk), -np.cos(helling_) * np.cos(kijk), np.sin(kijk)])
     br = dx * ax[0] + dy * ax[1] + nz * ax[2]; e1 = np.array([np.cos(helling_), np.sin(helling_), 0]); e2 = np.cross(ax, e1); lo = np.arctan2(dx * e1[0] + dy * e1[1], np.abs(dx * e2[0] + dy * e2[1] + nz * e2[2]))
     b = br + .020 * np.sin(lo * 5 + br * 7) + .010 * np.sin(lo * 11 + 2); grens = np.array([-.84, -.66, -.46, -.20, -.04, .22, .36, .60, .74, .90]); soort = np.array([1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1])[np.searchsorted(grens, b)]
+    if stroom is not None:                                                  # stroom = 0 .. 1: de golven en wolkenslierten schuiven een golflengte op langs hun band, buurbanden tegen elkaar in
+        i = np.abs(br[..., None] - grens).argmin(-1); n = np.array([5, 5, 5, 6, 6, 5, 5, 6, 5, 5])[i]; g = n * lo + 2 * np.pi * stroom * np.where(i // 2 % 2, 1, -1) + i * 1.9
+        b = br + np.array([0, .04, .05, .06, .06, .06, .06, .045, .035, 0])[i] * (np.sin(g) + .35 * np.sin(2 * g + 1)); soort = np.array([1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1])[np.searchsorted(grens, b)]
+        for c_, n, ri, o in ((-.33, 4, 1, 2.6), (.09, 4, -1, 1.2)):         # lange wolkenslierten midden in de twee breedste banden
+            g = (n * lo + 2 * np.pi * stroom * ri + o) % (2 * np.pi) - np.pi; soort = np.where((g / 1.5) ** 2 + ((br - c_ - .02 * np.sin(g)) / .05) ** 2 < 1, 1 - soort, soort)
+        for _ in range(3): soort = (sum(np.roll(np.roll(soort, v, 0), h, 1) for v in (-1, 0, 1) for h in (-1, 0, 1)) > 4).astype(int)      # geen losse spikkels
     w = np.hypot(dx + .36, dy + .34) + .012 * np.sin(np.arctan2(dy, dx) * 9); t = np.select([w < .84, w < 1.12, w < 1.32], [1, 2, 3], 5) + 5 * soort; t = np.where(np.hypot(((dx + .38) * np.cos(helling_) + (dy + .36) * np.sin(helling_)) / .30, (-(dx + .38) * np.sin(helling_) + (dy + .36) * np.cos(helling_)) / .13) < 1, 0, t); t = np.where((w > 1.38) & (q > .87), 4 + 5 * soort, t)      # teruggekaatst licht langs de donkere rand
     if vlek is not None:
         e = np.hypot((dx * e1[0] + dy * e1[1] - vlek) / .175, (br - .47) / .115); sc = np.select([w < .84, w < 1.12, w < 1.32], [0, 1, 2], 3); t = np.where(e < 1, np.array([2, 3, 4, 5])[sc], t); t = np.where(e < .5, np.array([7, 8, 9, 10])[sc], t)      # storm: een tint donkerder dan de wolken, met een dieper hart
@@ -1111,8 +1117,8 @@ def koepel_2(s, x, voet, a, h, gl, gr, ro, me, rood, seed=3, groot=True):
     t = int(voet - h); X0 = int(x); hm = int(8 * schaal) + 2; s.img[max(0, t - hm):t, X0] = me[2]; s.img[t - 1:t + 1, X0 - 1:X0 + 2] = me[1]; s.img[t - hm - 1:t - hm + 1, X0] = rood
 
 
-def ruimte_2():
-    s = Scene('ruimte_2'); s.zacht = True; s.deeltjes = WEG; s.schaduw = [(104, 92, 154)] * 3; r = np.random.default_rng(21); A = np.array
+def maanlandschap(naam, drie=False):
+    s = Scene(naam); s.zacht = True; s.deeltjes = WEG; s.schaduw = [(104, 92, 154)] * 3; r = np.random.default_rng(21); A = np.array
     s.helling = [(y, a, a, a) for y, a in ((0, (14, 10, 36)), (24, (28, 18, 62)), (47, (62, 38, 110)), (48, (176, 164, 218)), (60, (160, 146, 206)), (111, (122, 108, 172)))]
     s.img[:] = L; D = lambda *q: A([K(s, c) + 0 for c in q])
     ne = D((36, 20, 72), (62, 28, 98), (106, 40, 124), (168, 66, 148), (232, 136, 184))
@@ -1126,12 +1132,12 @@ def ruimte_2():
         vol.append((x, y))
     # de geringde planeet
     pl = D((255, 238, 170), (250, 206, 114), (226, 150, 76), (172, 92, 66), (124, 58, 66), (92, 40, 70), (238, 178, 92), (208, 128, 68), (152, 76, 64), (124, 58, 66), (92, 40, 70)); PX, PY, R = 112, 24, 28; lucht = s.img.copy()
-    def hemellichaam(vlek):
-        z = lucht.copy(); hk = .27; bol = planeet(s, PX, PY, R, pl, hk, .30, vlek, z); dx, dy = xx - PX + .5, yy - PY + .5; u, v = dx * np.cos(hk) + dy * np.sin(hk), -dx * np.sin(hk) + dy * np.cos(hk); e = np.hypot(u / 56., v / 10.6)
+    def hemellichaam(vlek, stroom=None):
+        z = lucht.copy(); hk = .27; bol = planeet(s, PX, PY, R, pl, hk, .30, vlek, z, stroom); dx, dy = xx - PX + .5, yy - PY + .5; u, v = dx * np.cos(hk) + dy * np.sin(hk), -dx * np.sin(hk) + dy * np.cos(hk); e = np.hypot(u / 56., v / 10.6)
         sr = np.hypot(u / 56., (v - 4.6) / 10.6); q = bol & (sr < 1) & (e >= 1) & (v > 0); z[q] = pl[np.array([3, 3, 4, 5, 5, 10, 8, 9, 10, 10, 10])[np.clip(np.searchsorted(pl, z), 0, 10)]][q]                                     # schaduw van de ring op de bol
         ring = (e < 1) & (e > .58) & ~((v < 0) & bol); dof = (v < 0) & (u > 16) & (u < 44)                                                                                   # achter de bol valt de ring in de schaduw
         t = np.select([e > .88, e > .70], [0, 2], 3) + (e < .80) * (e > .70) * -1 + dof * 2; z[ring] = pl[np.array([0, 1, 7, 8, 9, 5])[np.clip(t, 0, 5)]][ring]; spleet = ring & (e > .84) & (e < .90) & (np.abs(u) > 34); z[spleet] = lucht[spleet]; return z
-    s.img[:] = hemellichaam(None); s.img[HOR:] = L
+    s.img[:] = hemellichaam(None, 0. if drie else None); s.img[HOR:] = L
     ro = D((214, 204, 242), (180, 168, 222), (146, 132, 196), (110, 98, 164), (78, 66, 130), (50, 40, 92))
     # maanbergen in de verte: grote massa's met een lichte en een donkere kant
     for pts, sd, e_ in (([(60, 49), (68, 45), (78, 43), (86, 40), (94, 43), (104, 45), (118, 44), (130, 41), (140, 44), (152, 47), (160, 49)], 3, 1), ([(148, 49), (156, 45), (166, 42), (176, 36), (184, 33), (192, 37), (202, 36), (212, 31), (222, 34), (238, 33), (250, 38), (262, 40), (262, 49)], 5, 1), ([(-6, 49), (-6, 40), (6, 37), (16, 39), (30, 36), (44, 41), (56, 45), (66, 49)], 7, 1)):
@@ -1148,10 +1154,58 @@ def ruimte_2():
     kristal_2(s, 98, 87, [(-1, 28, 4.6, 1.2), (-8, 15, 3.4, -2.4), (7, 17, 3.6, 2.6), (-3, 9, 2.6, -1)], cy, ro[4], ro[1]); kristal_2(s, 70, 57, [(3, 7, 2, 1.2), (0, 12, 2.4, -.4)], cy, ro[4], ro[1]); kristal_2(s, 121, 103, [(-4, 10, 2.8, -1.8), (2, 17, 3.6, .8), (6, 8, 2.4, 1.6)], rd, ro[4], ro[1])
     keien(s, [(74, 96, 6, 7), (82, 98, 4, 4.5), (244, 100, 6, 7), (236, 102, 3.6, 4)], ro[[0, 2, 3, 5]], -int(ro[4]), 5)
     # een ovale storm trekt over de planeet
+    if drie: leven(s, hemellichaam, pl, cy, rd, st, ne); s.banden = [(0, 0, 0)]; paletten(s); return s
     B = [s.img.copy() for _ in range(8)]
     for k in range(1, 8): z = hemellichaam(-.74 + 1.44 * (k - 1) / 6); q = lucht_ = (yy < HOR) & np.isin(s.img, pl) & np.isin(z, pl); B[k][q] = z[q]
     s.film((80, 0, 64, 32), B, 40, wacht=200)
     s.banden = [(0, 0, 0)]; paletten(s); return s
+
+
+def ruimte_2(): return maanlandschap('ruimte_2')
+
+
+def glinster(s, pad, c, punt=True):
+    """een glinstering die langs een kristalrand omhoog loopt en op de punt even opvlamt: 4 beelden (3 zonder grote punt). pad = (x, y) van onder naar boven"""
+    p = np.array(boog(pad, 40), float); uit = []
+    for u in (.22, .66):
+        b = s.img.copy()
+        for d in sorted(np.linspace(-.17, .17, 15), key=lambda d: -abs(d)):
+            X, Y = p[int(np.clip(u + d, 0, 1) * (len(p) - 1))]; b[int(round(Y)), int(round(X))] = c[0 if abs(d) < .08 else 1]
+        uit.append(b)
+    X, Y = (int(round(v)) for v in p[-1])
+    for a in ((1, 2) if punt else (1,)):
+        b = s.img.copy(); b[max(0, Y - a):Y + a + 1, X] = c[1]; b[Y, X - a:X + a + 1] = c[1]; b[Y - a + 1:Y + a, X] = c[0]; b[Y, X - a + 1:X + a] = c[0]; uit.append(b)
+    return uit
+
+
+def leven(s, hemel, pl, cy, rd, st, ne):
+    """de beweging van ruimte_3: stromende wolkenbanden met de storm eroverheen, kristallen die om de beurt glinsteren en af en toe een vallende ster"""
+    B = [s.img.copy()]
+    for k in range(1, 12):
+        z = hemel(-.74 + 1.44 * (k - 1) / 6 if k < 8 else None, k % 6 / 6); b = s.img.copy(); q = (yy < HOR) & np.isin(s.img, pl) & np.isin(z, pl); b[q] = z[q]; B.append(b)
+    s.film((80, 0, 64, 48), B, 40)
+    # kristallen: elke groep zijn eigen tempo en rust, zodat ze nooit tegelijk opvlammen
+    O = s.img.copy()
+    a = glinster(s, [(100.4, 79), (101, 68), (98.4, 59)], cy); b = glinster(s, [(107.6, 84), (110, 77), (107.8, 70)], cy)
+    s.film((80, 56, 32, 32), [O] + a + b, 18, [1, 2, 3, 4, 3, 0, 0, 0, 5, 6, 7, 8, 7], 330)
+    s.film((112, 80, 24, 24), [O] + glinster(s, [(126, 99), (126.4, 93), (124, 86)], rd) + glinster(s, [(119, 100), (117.6, 97), (115.4, 93)], rd, False), 18, [1, 2, 3, 4, 3, 0, 0, 5, 6, 7], 390, 260)
+    s.film((64, 40, 16, 24), [O] + glinster(s, [(71.4, 55), (71.4, 50), (69.8, 45)], cy, False), 18, [1, 2, 3], 470, 470)
+    # vallende ster: rechtsboven, vrij van de tekstvakken en de Pokemon
+    B = [O]; x0, y0, x1, y1 = 243, 0, 211, 25; l = np.hypot(x1 - x0, y1 - y0)
+    for kop, lengte, zwak in ((.16, 9, 0), (.40, 14, 0), (.64, 17, 0), (.86, 16, 0), (1., 12, 1), (1., 6, 2)):
+        b = O.copy()
+        for d in np.arange(0, lengte, .5):
+            u = kop - d / l; X, Y = int(round(x0 + (x1 - x0) * u)), int(round(y0 + (y1 - y0) * u))
+            if u < 0 or X > 247: continue
+            f = d / lengte; b[Y, X] = [st, st + 1, ne[4], ne[3]][min(3, int(f * 4) + zwak)]
+        if not zwak: X, Y = int(round(x0 + (x1 - x0) * kop)), int(round(y0 + (y1 - y0) * kop)); b[Y, X:X + 2] = st; b[max(Y - 1, 0), X:X + 2] = st
+        B.append(b)
+    s.film((208, 0, 40, 32), B, 6, [1, 2, 3, 4, 5, 6], 1100, 500)
+
+
+def ruimte_3():
+    """Outer Sielo, derde versie: gelijk aan ruimte_2, met meer leven in de planeet, de kristallen en de lucht"""
+    return maanlandschap('ruimte_3', True)
 
 
 def rond(d, n=5):
@@ -1361,4 +1415,4 @@ def schroothoop_2():
     paletten(s); return s
 
 
-SCENES = [spooktunnel, spooktunnel_2, onweersmoeras, onweersmoeras_2, ruimte, ruimte_2, schroothoop, schroothoop_2]
+SCENES = [spooktunnel, spooktunnel_2, onweersmoeras, onweersmoeras_2, ruimte, ruimte_2, ruimte_3, schroothoop, schroothoop_2]

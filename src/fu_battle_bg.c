@@ -20,6 +20,7 @@
 #include "sprite.h"
 #include "trig.h"
 #include "constants/battle.h"
+#include "constants/layouts.h"
 #include "constants/map_types.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
@@ -41,7 +42,7 @@
 #define PAL_COUNT  (TILE_PALS * 16 + 16) // de laatste 16 zijn de ankers van het kleurverloop: palet 15, geen enkele tegel gebruikt ze
 #define RAMP_SLOT  1               // kleur 1 van elk tegelpalet wordt per beeldlijn overschreven
 #define WEATHER_MIX_MAX 7
-#define FLAG_LAST_MON   (1 << 0)   // geen dag en nacht; de tweede kleurstelling komt bij de laatste Pokemon van een trainer
+#define FLAG_LAST_MON   (1 << 0)   // geen dag en nacht; de tweede stand komt bij de laatste Pokemon van een gymleider
 #define FLAG_BEAMS      (1 << 1)
 #define FLAG_SMOOTH     (1 << 2)   // trage kleurkringen vloeien over in plaats van te springen
 #define SMOOTH_MIN_SPEED 8
@@ -68,6 +69,7 @@ struct FuBgFilm                    // een vak van de tilemap dat echt van beeld 
     u8 steps[MAX_FILM_STEPS];      // beeldnummer per stap
     u16 wait;                      // daarna zo lang op beeld 0
     u16 phase;
+    u16 slot;                      // eerste tegelplek voor tegels uit de voorraad
 };
 struct FuBgScene
 {
@@ -88,12 +90,15 @@ struct FuBgScene
     u16 shadow[3];                 // schaduw onder zwevende tegenstanders
     const struct FuBgFilm *films;
     u8 filmCount;
+    const u32 *stock;              // tegels die alleen in filmbeelden voorkomen en per beeld worden geladen; NULL = alles staat vast
+    u16 fixedTiles;                // vanaf dit tegelnummer komt een filmtegel uit de voorraad
 };
 struct FuBgLine { u32 scroll; u16 color; u16 alpha; };
 
 #include "data/fu_battle_bg.h"
 
-static const struct { u16 mapsec; u8 scene; } sSceneByMapsec[] =
+// Buiten en onder de grond: per plek op de regiokaart. water: past ook bij gevechten op het water
+static const struct { u16 mapsec; u8 scene; bool8 water; } sSceneByMapsec[] =
 {
     { MAPSEC_ZOUTVLAKTE,       FU_BG_SALTERRA },
     { MAPSEC_JUNGLE_AFDALING,  FU_BG_JUNGLE },
@@ -102,7 +107,7 @@ static const struct { u16 mapsec; u8 scene; } sSceneByMapsec[] =
     { MAPSEC_NEVELWOUD,        FU_BG_NEVELWOUD },
     { MAPSEC_RODE_LAGUNE,      FU_BG_RODELAGUNE },
     { MAPSEC_MEERROUTE,        FU_BG_MEERROUTE },
-    { MAPSEC_ZEEROUTE,         FU_BG_ZEEROUTE },
+    { MAPSEC_ZEEROUTE,         FU_BG_ZEEROUTE, TRUE },
     { MAPSEC_CACTUSWOESTIJN,   FU_BG_CACTUSWOESTIJN },
     { MAPSEC_KLOVEN,           FU_BG_KLOVEN },
     { MAPSEC_WOESTIJNROUTE,    FU_BG_WOESTIJNROUTE },
@@ -114,6 +119,26 @@ static const struct { u16 mapsec; u8 scene; } sSceneByMapsec[] =
     { MAPSEC_KLEURENBERG,      FU_BG_KLEURENBERG },
     { MAPSEC_BERGROUTE,        FU_BG_BERGROUTE },
     { MAPSEC_VERDRONKEN_WOUD,  FU_BG_VERDRONKENWOUD },
+    { MAPSEC_FAIRY_WERELD,     FU_BG_FEEWERELD },
+    { MAPSEC_KRIMPWERELD,      FU_BG_KRIMPWERELD },
+    { MAPSEC_ZWAMMENRIJK,      FU_BG_ZWAMMENRIJK, TRUE },
+    { MAPSEC_WOLKEN,           FU_BG_WOLKEN },
+    { MAPSEC_IJSGROT,          FU_BG_IJSGROT },
+    { MAPSEC_LAGUNEGROT,       FU_BG_LAGUNEGROT, TRUE },
+    { MAPSEC_KRATERGROT,       FU_BG_KRATERGROT },
+    { MAPSEC_SPOOKTUNNEL,      FU_BG_SPOOKTUNNEL, TRUE },
+    { MAPSEC_ONWEERSMOERAS,    FU_BG_ONWEERSMOERAS },
+    { MAPSEC_SCHROOTHOOP,      FU_BG_SCHROOTHOOP },
+};
+
+// Binnen: alleen de gymzalen zelf, want de stad eromheen deelt de mapsec
+static const struct { u16 layout; u8 scene; } sSceneByGym[] =
+{
+    { LAYOUT_ZOUTVLAKTE_GYM,   FU_BG_GYM_GROUND },
+    { LAYOUT_WOESTIJNDORP_GYM, FU_BG_GYM_FIRE },
+    { LAYOUT_STRANDSTAD_GYM,   FU_BG_GYM_BUG },
+    { LAYOUT_SMELTKROES_GYM,   FU_BG_GYM_GRASS },
+    { LAYOUT_DIEPEJUNGLE_GYM,  FU_BG_KOSMOS },
 };
 
 EWRAM_DATA u8 gFuBattleBgForce = 0;
@@ -168,17 +193,23 @@ static u32 ChooseScene(void)
 #endif
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
         return FU_BG_NONE;
-    if (gMapHeader.mapType == MAP_TYPE_INDOOR) // de Cosmic-gym van Astrazonas
-        return (gMapHeader.regionMapSectionId == MAPSEC_DIEPE_JUNGLE && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)) ? FU_BG_KOSMOS : FU_BG_NONE;
-    if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND || gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+    if (gMapHeader.mapType == MAP_TYPE_INDOOR)
+    {
+        for (i = 0; i < ARRAY_COUNT(sSceneByGym); i++)
+        {
+            if (gMapHeader.mapLayoutId == sSceneByGym[i].layout && (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+                return sSceneByGym[i].scene;
+        }
         return FU_BG_NONE;
-    if ((gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND)
-     && gMapHeader.regionMapSectionId != MAPSEC_ZEEROUTE) // de enige scene die op open water speelt
+    }
+    if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
         return FU_BG_NONE;
     for (i = 0; i < ARRAY_COUNT(sSceneByMapsec); i++)
     {
         if (gMapHeader.regionMapSectionId == sSceneByMapsec[i].mapsec)
         {
+            if ((gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND) && !sSceneByMapsec[i].water)
+                return FU_BG_NONE;
             if (sSceneByMapsec[i].scene == FU_BG_SALTERRA && IsSalterraWet())
                 return FU_BG_SALTERRA_NAT;
             return sSceneByMapsec[i].scene;
@@ -272,6 +303,14 @@ static void LoadMap(void)
     memset(sFilmShown, 0, sizeof(sFilmShown));
 }
 
+// Alleen bij een gymleider slaat de zaal om bij de laatste Pokemon, niet bij de andere trainers in de gym
+static bool32 IsGymLeaderBattle(void)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER)))
+        return FALSE;
+    return GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_CLASS_LEADER;
+}
+
 // Kleuren die stap voor stap meegaan met het weer en de laatste Pokemon
 static void UpdateMood(void)
 {
@@ -300,7 +339,7 @@ static void UpdateMood(void)
     }
 
     if ((sFuBgScenes[sScene].flags & FLAG_LAST_MON) && sFrame % 32 == 0 && sTone == 0
-     && (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && CountOpponentsLeft() == 1)
+     && IsGymLeaderBattle() && CountOpponentsLeft() == 1)
     {
         sTone = 1;
         if (sFuBgScenes[sScene].map[1] != sFuBgScenes[sScene].map[0]) // eigen beeld (hogere vlammen, een tweede luik open)
@@ -827,6 +866,7 @@ static void UpdateFilms(void)
         u32 frame = at < length ? film->steps[at / film->speed] : 0;
         const u16 *src;
         vu16 *dst;
+        u32 entry, slot = film->slot;
 
         if (sFilmShown[i] == frame)
             continue;
@@ -836,7 +876,16 @@ static void UpdateFilms(void)
         for (y = 0; y < film->height; y++, dst += 32)
         {
             for (x = 0; x < film->width; x++)
-                dst[x] = dst[x + 32 * 32] = *src++; // het beeld staat twee keer naast elkaar
+            {
+                entry = *src++;
+                if (scene->stock != NULL && (entry & 0x3FF) >= scene->fixedTiles)
+                {
+                    CpuFastCopy(&scene->stock[((entry & 0x3FF) - scene->fixedTiles) * (TILE_SIZE_4BPP / sizeof(u32))],
+                                (void *)(BG_CHAR_ADDR(2) + slot * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
+                    entry = (entry & ~0x3FF) | slot++;
+                }
+                dst[x] = dst[x + 32 * 32] = entry; // het beeld staat twee keer naast elkaar
+            }
         }
         return;
     }

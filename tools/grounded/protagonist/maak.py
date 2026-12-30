@@ -3,7 +3,7 @@ front, back = de goedgekeurde sprites, onveranderd; walk = idem, met de armen va
 wide.png = standen van 32x32, samengesteld uit de goedgekeurde overworld (houdingen: standen.py):
   0-2 staan (voor, achter, opzij), 3-5 surfen, 6-8 duiken, 9-20 vissen, 21-25 field move (hengel en Poké Ball uit de oude Emerald-vellen).
 icon.png = hoofd voor de wereldkaart. Gebruik: python3 tools/grounded/protagonist/maak.py [voorbeeld.png]"""
-import os, sys
+import shutil,os, sys
 from PIL import Image
 import ledematen, standen
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'); A=R+'/docs/concept/sprites/protagonist/af/'
@@ -25,28 +25,23 @@ def leg(dst,src,x,y,rij=32):
             if v and 0<=x+xx<dst.width and 0<=y+yy<dst.height: dst.putpixel((x+xx,y+yy),v)
 def bewaar(im,p): im.save(p,bits=4)
 def main():
-    h=Image.open(HENGEL); hp=pal(h); vm=Image.open(VELD); vp=pal(vm); blob=Image.open(R+'/graphics/field_effects/pics/surf_blob.png'); alle=[]
+    h=Image.open(HENGEL); hp=pal(h); vm=Image.open(VELD); vp=pal(vm); duik=Image.open(R+'/graphics/object_events/pics/people/brendan/underwater.png'); alle=[]
     for naam,b in N.items():
         D=f'{R}/graphics/protagonist/{naam}/'; os.makedirs(D,exist_ok=True)
         for s,d in (('overworld','walk'),('front','front'),('rug','back')):
             i=Image.open(f'{A}{b}_{s}.png'); j=nieuw(*i.size,pal(i)); j.putdata(i.get_flattened_data()); bewaar(j,D+d+'.png')
         w=ledematen.lopen(naam,Image.open(D+'walk.png')); bewaar(w,D+'walk.png'); bewaar(ledematen.rennen(naam,w),D+'run.png'); p=pal(w); f=[w.crop((k*16,0,k*16+16,32)) for k in range(3)]
         onder=max(y for y in range(32) for x in range(16) if f[0].getpixel((x,y)))+1
-        V=nieuw(26*32,32,p); vak=[nieuw(32,32,p) for _ in range(26)]; zwart=dichtst((0,0,0),p)
+        V=nieuw(26*32,32,p); vak=[nieuw(32,32,p) for _ in range(26)]
         for k in range(3):
             leg(vak[k],f[k],8,0)
-            for y in range(32):                              # duiken: donkere vorm onder de figuur
-                for x in range(32):
-                    if blob.getpixel((k*32+x,y)) and y>=6: vak[6+k].putpixel((x,y-6),zwart)
-            leg(vak[6+k],f[k],8,-3,onder-4)
         P=standen.Pop(naam,nieuw,p); rn=Image.open(D+'run.png')
-        vak[3:6]=standen.surfen(P,w,rn); vak[9:21]=standen.vissen(P,w,rn,VIS,h,lambda v:dichtst(hp[v],p),onder); vak[21:26]=standen.bal(P,w,vm,lambda c:dichtst(c,p))
+        vak[6:9]=standen.duiken(P,w,duik); vak[3:6]=standen.surfen(P,w,rn); vak[9:21]=standen.vissen(P,w,rn,VIS,h,lambda v:dichtst(hp[v],p),onder); vak[21:26]=standen.bal(P,w,vm,lambda c:dichtst(c,p))
         for k,q in enumerate(vak): V.paste(q,(k*32,0))
         bewaar(V,D+'wide.png'); alle.append(V)
         boven=min(y for y in range(32) for x in range(16) if f[0].getpixel((x,y)))
         ic=nieuw(16,16,p); leg(ic,f[0].crop((0,boven,16,boven+13)),0,2,13); bewaar(ic,D+'icon.png')
-        lucht=[tuple(int(c*m+t) for c,m,t in zip(k,(.35,.45,.6),(8,16,48))) for k in p]  # onder water: blauw
-        open(D+'underwater.pal','w',newline='').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join('%d %d %d\r\n'%c for c in lucht))
+        shutil.copy(R+'/graphics/object_events/palettes/player_underwater.pal',D+'underwater.pal')   # Brendans onderwaterkleuren
     if len(sys.argv)>1:
         U=Image.new('RGB',(26*32,9*34),(115,197,164))
         for k,v in enumerate(alle):

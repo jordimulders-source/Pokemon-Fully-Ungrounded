@@ -60,7 +60,7 @@ class Scene:
         vak = (x, y, breedte, hoogte) in pixels, veelvouden van 8, binnen het beeld; beelden = lijst van hele beelden (H x W), beeld 0 = s.img zelf.
         Heeft avond of nacht een eigen beeld in dit vak (s.anders), geef dan {0: [...], 1: [...], 2: [...]}.
         volgorde = beeldnummers per stap (bijv. [0, 1, 2, 1]); tempo = beeldjes per stap (60 per seconde); daarna `wacht` beeldjes op beeld 0; fase = verschuiving.
-        Alleen tegels die verschillen kosten ruimte (samen met de rest max. 640). Aanroepen als s.img helemaal klaar is."""
+        Alleen tegels die verschillen kosten ruimte (samen met de rest max. 512 tegelijk; wordt het meer, dan laadt de game filmtegels per beeld). Aanroepen als s.img helemaal klaar is."""
         x, y, b, h = vak; assert not any(v % 8 for v in vak) and x + b <= W and y + h <= H and len(s.films) < 8, vak
         q = beelden if isinstance(beelden, dict) else {0: beelden}; n = len(q[0]); volgorde = list(volgorde or range(n))
         assert 1 < n and len(volgorde) <= 16 and max(volgorde) < n and tempo < 256
@@ -607,7 +607,9 @@ def inpakken(s):
     pals = [[L] + sorted(p - {L}) for p in pals]          # oplopend: gespiegelde kleuren staan zo op dezelfde plek
     plek = [{c: i + 1 for i, c in enumerate(p)} for p in pals]
     sheet, idx, kaarten = [np.zeros((8, 8), np.uint8)], {}, [np.zeros((32, 64), int) for _ in range(len(img) // H)]
-    for t in tegels:
+    vast_n = 0
+    for tn, t in enumerate(tegels):
+        if tn == basis_n // 8 * (W // 8): vast_n = len(sheet)
         c = cel(t); p = next(i for i in range(4) if set(np.unique(c).tolist()) <= set(pals[i]))
         q = np.vectorize(plek[p].get)(c).astype(np.uint8)
         for hf in (0, 1):
@@ -629,7 +631,15 @@ def inpakken(s):
             f['kaart'][t][0] = kaarten[bt][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy()
     img, kaarten = img[:basis_n], kaarten[:basis_n // H]
     os.makedirs(OUT, exist_ok=True)
-    assert len(sheet) <= 640, len(sheet)
+    # Vanaf tegel 512 staat de tilemap van het menu in het videogeheugen. Past alles eronder, dan staat alles vast; anders worden de tegels die alleen
+    # in filmbeelden voorkomen pas geladen als hun beeld aan de beurt is (elk film een eigen rij plekken: slot).
+    s.voorraad, in_beeld = [], len(sheet)
+    if len(sheet) > 512:
+        s.voorraad, sheet = sheet[vast_n:], sheet[:vast_n]; in_beeld = vast_n
+        for f in s.films:
+            f['slot'] = in_beeld; in_beeld += max(int(((k & 1023) >= vast_n).sum()) for l in f['kaart'].values() for k in l)
+    assert in_beeld <= 512, (s.naam, vast_n, in_beeld)
+    s.vast_n = vast_n
     vel = np.zeros((-(-len(sheet) // 16) * 8, 128), np.uint8)
     for i, t in enumerate(sheet): vel[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = t
     b = Image.fromarray(vel, 'P'); b.putpalette([v for i in range(16) for v in (i * 17,) * 3]); b.save(f'{OUT}/{s.naam}.png', bits=4)
@@ -640,7 +650,7 @@ def inpakken(s):
     waar = {}
     for i, p in enumerate(pals):
         for c in p[1:]: waar.setdefault(c, []).append(i * 16 + plek[i][c])
-    print(f'{s.naam}: {len(sheet)} tegels, kleuren {[len(p) for p in pals]}, vervangen pixels {fout}')
+    print(f'{s.naam}: {in_beeld} tegels in beeld, {len(s.voorraad)} in voorraad, kleuren {[len(p) for p in pals]}, vervangen pixels {fout}')
     return img, pals, waar
 
 
@@ -706,11 +716,14 @@ def main():
         for j, f in enumerate(s.films):
             for t, l in f['kaart'].items():
                 o.append(f'static const u16 sFuBgFilm_{N}{j}_{t}[] = {{' + ', '.join('0x%04X' % v for b in l for v in b.flatten()) + '};')
+        if s.voorraad:
+            z = np.array(s.voorraad).reshape(-1, 8); w = (z.astype(np.uint32) << (np.arange(8, dtype=np.uint32) * 4)).sum(1)
+            o.append(f'static const u32 sFuBgStock_{N}[] = {{' + ', '.join('0x%X' % v for v in w) + '};')
         if s.films:
             o.append(f'static const struct FuBgFilm sFuBgFilms_{N}[] =\n{{')
             for j, f in enumerate(s.films):
                 x, y, b, h = f['vak']; m = ', '.join(f'sFuBgFilm_{N}{j}_{t if t in f["kaart"] else 0}' for t in range(3))
-                o.append(f'    {{ .map = {{{m}}}, .x = {x // 8}, .y = {y // 8}, .width = {b // 8}, .height = {h // 8}, .speed = {f["tempo"]}, .stepCount = {len(f["volgorde"])}, .steps = {{{", ".join(map(str, f["volgorde"]))}}}, .wait = {f["wacht"]}, .phase = {f["fase"]} }},')
+                o.append(f'    {{ .map = {{{m}}}, .x = {x // 8}, .y = {y // 8}, .width = {b // 8}, .height = {h // 8}, .speed = {f["tempo"]}, .stepCount = {len(f["volgorde"])}, .steps = {{{", ".join(map(str, f["volgorde"]))}}}, .wait = {f["wacht"]}, .phase = {f["fase"]}, .slot = {f.get("slot", 0)} }},')
             o.append('};')
         d3 = lambda c: '{' + ', '.join('0x%04X' % rgb15(v) for v in c) + '}'
         tab.append(f'''    [FU_BG_{s.naam.upper()}] =
@@ -720,7 +733,7 @@ def main():
         .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag | 4 * s.zacht},
         .mirrorAxis = {s.spiegel[0]}, .mirrorFrom = {s.spiegel[1]}, .mirrorTo = {s.spiegel[2]}, .mirrorAlpha = {s.spiegel[3]},
         .flakeX = {s.deeltjes[0]}, .flakeY = {s.deeltjes[1]}, .flakeKind = {s.deeltjes[2]}, .flakeCount = {s.deeltjes[3]}, .flakeColor = {d3(s.deeltjes[4])},
-        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},{f' .films = sFuBgFilms_{N}, .filmCount = {len(s.films)},' if s.films else ''}
+        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},{f' .films = sFuBgFilms_{N}, .filmCount = {len(s.films)},' if s.films else ''}{f' .stock = sFuBgStock_{N}, .fixedTiles = {s.vast_n},' if s.voorraad else ''}
     }},''')
     o.append('static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =\n{\n' + '\n'.join(tab) + '\n};\n')
     open(f'{REPO}/src/data/fu_battle_bg.h', 'w').write('\n'.join(o))
@@ -732,6 +745,10 @@ R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), 
       ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'),
       ('droog', 'cactuswoestijn_2', 'cactuswoestijn'), ('droog', 'kloven_2', 'kloven'), ('droog', 'woestijnroute_2', 'woestijnroute'), ('water', 'strandroute_3', 'strandroute'), ('water', 'waterval_2', 'waterval'),
       ('hoogte', 'hoogvlakte_4', 'hoogvlakte'), ('hoogte', 'sneeuwtoppen_5', 'sneeuwtoppen'),
-      ('kleur', 'kleurenberg_4', 'kleurenberg'), ('hoogte', 'bergroute_3', 'bergroute'), ('bos', 'verdronkenwoud_4', 'verdronkenwoud'))
+      ('kleur', 'kleurenberg_4', 'kleurenberg'), ('hoogte', 'bergroute_3', 'bergroute'), ('bos', 'verdronkenwoud_4', 'verdronkenwoud'),
+      ('droom', 'feewereld_2', 'feewereld'), ('droom', 'krimpwereld_2', 'krimpwereld'), ('droom', 'zwammenrijk_2', 'zwammenrijk'), ('droom', 'wolken_2', 'wolken'),
+      ('grot', 'ijsgrot_2', 'ijsgrot'), ('grot', 'lagunegrot_2', 'lagunegrot'), ('grot', 'kratergrot_2', 'kratergrot'),
+      ('duister', 'spooktunnel_2', 'spooktunnel'), ('duister', 'onweersmoeras_2', 'onweersmoeras'), ('duister', 'schroothoop_2', 'schroothoop'),
+      ('gym', 'gym_ground_2', 'gym_ground'), ('gym', 'gym_fire_2', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'))
 if __name__ == '__main__':
     main()

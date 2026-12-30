@@ -10011,7 +10011,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
 - Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.
 
-### [v.0.0.2237] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
+### [v.0.0.2237] - Ideeën doorgenomen: besluiten over plekken
+- Jordi: Wolken krijgt meerdere zones en eindigt in donderwolken (meer Electric, Swablu (regional)); het Oerwouddorp draait op de stroom van Picapau; vroeg in de game komt een stukje jungle; de ontbrekende onderdelen van de andere plekken worden aangevuld. Weg: spotlijster en voetbal-minigame. Type chart "voorlopig goed, maar blijven monitoren". Werk staat in `TODO.md`.
+
+### [v.0.0.2238] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
 - Jordi: "ik zie nog geen battles in de gyms? Die moeten er wel komen", "lijkt super simpel", "generieke insecten in een pokemon game kan niet", "in de ground gym overlapt de trap over de protag heen", "Alleen de assets darbinnen mogen nog net wat consistenter".
 - **28 gymtrainers** in vijf gyms: Zandloper 3, Lont 3, Stoet 12, Dakraam 5, Planeten 5.
 - **De Zandloper:** twaalf stoppen in plaats van zes, in elke zaal moet er één blijven zitten; de ladders vallen niet meer over de speler; de lift bij de ingang brengt je na een nederlaag naar de verste zaal.

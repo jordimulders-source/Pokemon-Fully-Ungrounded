@@ -25,14 +25,14 @@ r('kratervallei','KRATERVALLEI','MUS_ROUTE113','ROUTE',v=dict(zuid='woestijndorp
  i='MOON_STONE HYPER_POTION HARD_STONE',
  t=[('psy','Abel','ELGYEM 24,LUNATONE 25',"I knew you would come! I also said that yesterday, to nobody!","I did not see that one coming.","The stone in the middle hums. If you hear words, go and drink some water.")],
  n=[('scientist_1',"We point the big dish at the sky and listen.|So far we have heard a taxi company."),('hiker',"I threw a stone into the crater. It is all crater, so it was not difficult.")])
-r('kratergrot','KRATERVALLEI','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(zuid='kratervallei.grot'),i='STAR_PIECE COMET_SHARD STARDUST MOON_STONE',
+r('kratergrot','KRATERGROT','MUS_CAVE_OF_ORIGIN','UNDERGROUND',v=dict(zuid='kratervallei.grot'),i='STAR_PIECE COMET_SHARD STARDUST MOON_STONE',
  n=[('scientist_1',"Stand on a star, look towards another one and press on.|There is light for four lines, all floors together. Draw a fifth, and the oldest one goes out."),('hiker',"There is a picture on the gate up there. I think it wants to see the same picture on the floor.")])
 r('hogepas','HOGE PAS','MUS_ROUTE120','ROUTE',weer='WEATHER_SNOW',v=dict(west='woestijndorp.pas',zuid='startstad.pas',disco='discogrot.zuid',krater='kratergrot.noord'),var='VAR_SIELO_PAS',
  i='RAZOR_CLAW REVIVE ICE_STONE',
  t=[('hik','Severo','MUDBRAY 27,PILOSWINE 28,GRAVELER 27',"This is the highest road in the region! And I am the tallest man on it!","I feel shorter.","From here it is downhill to the city. Your knees will hear about it."),
     ('bir','Renata','RUFFLET_REGIONAL 28,SWABLU_REGIONAL 28',"My birds do not like it up here. I do not like it either. Shall we?","Good. Now we can all go home.","The wind took my hat in spring. I still come and look.")],
  n=[('expert_f',"Do you hear that? A thumping, up there behind the rock. Every night. People need to sleep, you know."),('old_man',"Add a stone to the stack and ask for a safe trip. I asked for a chair once. Nothing yet.")])
-r('discogrot','HOGE PAS','MUS_GAME_CORNER','UNDERGROUND',v=dict(zuid='hogepas.disco'),
+r('discogrot','DISCOGROT','MUS_GAME_CORNER','UNDERGROUND',v=dict(zuid='hogepas.disco'),
  )
 r('cactuswoestijn','CACTUSWOESTIJN','MUS_DESERT','ROUTE',v=dict(noord='woestijndorp.zuid',zuid='kloven.noord',west='sneeuwtoppen.oost'),
  i='HYPER_POTION MIRACLE_SEED ULTRA_BALL MAX_REPEL',

@@ -26,7 +26,22 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | blonde vrouw | **Kylie** (Jordi, 30 dec) |
 | blonde man | **Mads** (Jordi, 30 dec, naar Mads Mikkelsen) |
 
-De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra Jordi de keuzelijst goedkeurt. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.
+### Keuzelijst in het naammenu
+Voorstel Claude; Jordi (30 dec): "zuri mag nog vervangen worden", verder geen wijzigingen. Volgorde: "New name", de eigen naam, drie suggesties; leeg invoerscherm = de eigen naam.
+
+| Eigen naam | Suggesties |
+|---|---|
+| Mads | Mikkel, Björn, Anders |
+| Eduardo | Esteban, Javier, Paco |
+| Juninho | Thiago, Caio, Romário |
+| Carlos | Diego, Rafa, Hugo |
+| Kylie | Britt, Daisy, Tess |
+| Donna | Imani, Naomi (in plaats van Zuri, nog te bevestigen), Cleo |
+| Selena | Nayra, Camila, Ximena |
+| Ophélie | Colette, Margot, Amélie |
+| Xzoyc | Zuvo, Oolu, Human |
+
+Nog niet gebouwd: samen met het keuzescherm in de ROM zetten. De oude namen in `src/main_menu.c` (willekeurig, in caps) gaan er dan uit.
 
 ## Oordeel ronde 1 (Jordi, 22 dec; beelden in `r1/`)
 M2: "die gast lijkt echt 100% op een andere game character en kan mn vinger niet erop leggen wie, maar teveel." V1 en M2: "Zijn ook beide een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion". De ontwerpen van ronde 1 (gewone kleding met een accessoire) zijn vervallen.

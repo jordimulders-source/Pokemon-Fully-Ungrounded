@@ -10168,3 +10168,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2270] - Alle negen protagonisten hebben een naam
 - Jordi: de vrouw met de vlechten heet Selena. Compleet: Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena, Ophélie en Xzoyc. Nog niet in de ROM.
+
+### [v.0.0.2271] - Keuzelijst voor het naammenu
+- Per protagonist de eigen naam en drie suggesties. Jordi: "zuri mag nog vervangen worden"; dat wordt Naomi (voorstel). Nog niet in de ROM.

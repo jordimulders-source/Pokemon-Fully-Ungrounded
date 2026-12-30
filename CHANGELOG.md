@@ -10124,3 +10124,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2259] - Protagonisten gemeten tegen heel Emerald, proef blonde man
 - Jordi: "Eigenlijk allemaal nog niet", "Maar misschien zit ik fout". Gemeten tegen 141 mensen uit Emerald en FireRed: de hoofden kloppen, maar bij zes van de negen bestaan de kleren uit te veel losse pixels.
 - Vier versies van de blonde man; in versie D zijn de kleren hele vlakken. Wacht op Jordi, de versie in `af/` is nog de oude.
+
+### [v.0.0.2260] - Kabouter ronde 4 omgezet, vier oogversies
+- Jordi: "Deze kabouter is beter, alleen kloppen de ogen?". Ze zijn te klein: één losse pixel, waar oude mannen uit Emerald een pupil met oogwit hebben. Omgezet naar 15 kleuren met vier versies van de ogen; wacht op keuze.

@@ -1,6 +1,8 @@
 # Locatienamen – de enige lijst
 
-Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in oudere documenten en scripts staan.
+Elke locatienaam staat hier; gebruik in de chat en in documenten altijd deze namen. De werktitels ("Startstad") blijven alleen in codenamen, logboeken, proeven en citaten staan.
+Nieuwe of gewijzigde naam: eerst hier, dan `python3 tools/grounded/plaatsnamen.py --zet` (documenten) en `python3 tools/concept/regiokaart6.py` (regiokaart met namen).
+Plek voor meer plaatsen in de game: ongebruikte MAPSEC's van Hoenn en Kanto mogen worden hergebruikt (Jordi, 30 dec: "Die hebben we toch niet meer nodig dus geen probleem").
 
 | Naam | Werktitel | Woordgrap |
 |---|---|---|

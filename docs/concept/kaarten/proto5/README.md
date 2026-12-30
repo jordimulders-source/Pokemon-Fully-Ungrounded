@@ -3,10 +3,10 @@
 Jordi: "probeer deze test routes maar speelbaar te maken en in de game te zetten", "en aan elkaar te verbinden", "gewoon als allereerste beta build", "houd ook rekening met connecting routes", "dan kan je ook slim met tiles omgaan". **Zit in de ROM**; een nieuw spel begint hier. Beelden: `wereld.png` (alle kaarten), `emulator.png`.
 
 ## De wereld
-Rode lagune = Laguneroute – Zoutvlakte – Hoogvlakte – Startstad – Bergroute – Sneeuwbergen (`=` naadloos, `–` korte schermwissel).
-- **Laguneroute** (nieuw): zoutplekken gaan onderweg over in lagunegrond; zelfde tegelset als de Rode lagune, daarom naadloos.
-- **Bergroute** (nieuw): droog gras → plekken sneeuw → alles wit, in één tegelset.
-- **Spoortunnel** (Hoogvlakte ↔ Zoutvlakte), **IJsgrot** (Bergroute ↔ Sneeuwbergen), **Lagunegrot** (doodlopend, items): één tegelset samen.
+Locro Lagoon (Rode lagune) = Rocoto Road (Laguneroute) – Salterra (Zoutvlakte) – Altiplano Trail (Hoogvlakte) – La Caltura (Startstad) – Nevado Pass (Bergroute) – Helado Heights (Sneeuwbergen; `=` naadloos, `–` korte schermwissel).
+- **Rocoto Road** (nieuw): zoutplekken gaan onderweg over in lagunegrond; zelfde tegelset als Locro Lagoon, daarom naadloos.
+- **Nevado Pass** (nieuw): droog gras → plekken sneeuw → alles wit, in één tegelset.
+- **Rusty Rails (Spoortunnel)** (Altiplano Trail ↔ Salterra), **Mirror Cave (IJsgrot)** (Nevado Pass ↔ Helado Heights), **Geyser Grotto (Lagunegrot)** (doodlopend, items): één tegelset samen.
 - Rand van elke kaart: 8 cellen marge met bomen of rotsen, zodat je nooit een afgekapte kaart ziet.
 
 ## Wat erin zit
@@ -17,7 +17,7 @@ Werknamen, teksten, trainers, items, levels, wilde Pokémon, muziekkeuze, de vor
 
 ## Nog plaatshouder
 - Gyms op slot (Ice, Ground). Binnenkant van huizen, Centers en winkels = Emerald.
-- Uitgangen die nog nergens heen gaan zijn dicht met rotsen: Startstad zuid, Sneeuwbergen zuid, lagune west en oost.
+- Uitgangen die nog nergens heen gaan zijn dicht met rotsen: La Caltura zuid, Helado Heights zuid, lagune west en oost.
 - Regiokaart, deuranimaties, gevechtsachtergronden en bewegend water in de eigen stijl.
 - Uitwerking van Jordi's opmerkingen over de kaarten zelf ("heb hier nog genoeg op aan te merken").
 

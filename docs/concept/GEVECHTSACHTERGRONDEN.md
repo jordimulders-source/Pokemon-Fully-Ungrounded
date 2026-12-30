@@ -5,7 +5,7 @@
 ## Elke plek een eigen beeld (Jordi, 30 dec)
 "Het is vet om de achtergronden zoveel mogelijk uniek te maken, indien we daar de ruimte voor hebbne uiteraard". En over de jungle: "jungle prima, maar je benoemt nu 3 jungles die wel anders zijn toch? of is dat juist dezelfde look".
 - **Ruimte:** een achtergrond kost gemeten 4 tot 7 KB in de ROM. Zelfs 50 stuks is ±0,3 MB.
-- **Stand:** Liana Drop, Astrazonas en Kruinwoud delen nog een beeld, en Helado Heights en de Sneeuwtoppen ook. De goedgekeurde jungle blijft voor een van de drie; de andere twee krijgen een eigen beeld. Alle andere plekken hebben nog Emerald.
+- **Stand:** Liana Drop, Astrazonas en Canopia (Kruinwoud) delen nog een beeld, en Helado Heights en Dientes Blancos (Sneeuwtoppen) ook. De goedgekeurde jungle blijft voor een van de drie; de andere twee krijgen een eigen beeld. Alle andere plekken hebben nog Emerald.
 - **Volgende stap (Claude):** schetsen per plek, gebaseerd op onze eigen kaarten, op vellen naast elkaar; pas na Jordi's oordeel in de ROM.
 
 ## Ronde 6 (30 dec): zestien nieuwe plekken als schets, wacht op Jordi
@@ -13,7 +13,7 @@
 - **Galerij met feedback:** https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy (bewegend, dag/avond/nacht, met Pokemon ervoor). Bron: `tools/grounded/achtergrond_app/` (`lijst.json` = plekken en versies, `klaarzetten.py` = uitvoer maken). Feedback lezen: verzameling `feedback` in de database van de galerij, per scene een document (oordeel goed/bijna/opnieuw + tekst). Een nieuwe versie krijgt een eigen scenenaam (`kruinwoud_2`) achteraan in `v`; oude versies blijven te zien.
 - **Schetsen:** `gevechtsachtergronden/r6/` (`OPDRACHT.md` = de lat, `bouw.py <groep>`). Eerste zestien: bos, hoogte, droog, water, alle in de galerij, niets in de ROM.
 - **Scenenaam en plek:** kruinwoud = Canopia, nevelwoud = Shady Woods, verdronkenwoud = Igapo Forest, sneeuwtoppen = Dientes Blancos, kleurenberg = Painted Mountains, waterval = Garganta Falls, hoogvlakte = Altiplano Trail, bergroute = Nevado Pass, meerroute = Orilla Walk.
-- **Keuring (agent):** sterkste waterval, kloven, zeeroute; zwakste hoogvlakte (leest als Noord-Amerikaanse woestijn, lijkt op Pincho Road), meerroute (vijver, geen hoofdmotief) en sneeuwtoppen (den, rotsrand en platform komen samen bij x 95-120; wolkenzee wit op wit). Klein: verre bomen Nevelwoud afgekapt, kruinenzee Kruinwoud leest als rots, sterstipjes in de daglucht, regenboog ook 's nachts, verre punt van de vlonder in Verdronken woud. Pas aanpassen na Jordi's oordeel.
+- **Keuring (agent):** sterkste waterval, kloven, zeeroute; zwakste hoogvlakte (leest als Noord-Amerikaanse woestijn, lijkt op Pincho Road), meerroute (vijver, geen hoofdmotief) en sneeuwtoppen (den, rotsrand en platform komen samen bij x 95-120; wolkenzee wit op wit). Klein: verre bomen Shady Woods (Nevelwoud) afgekapt, kruinenzee Canopia leest als rots, sterstipjes in de daglucht, regenboog ook 's nachts, verre punt van de vlonder in Igapó Forest (Verdronken woud). Pas aanpassen na Jordi's oordeel.
 - **Feedback Jordi (30 dec), Canopia, "bijna":** "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof"; daarna: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 waarin alleen de wolken anders zijn (`vrij()` in `gevechtsachtergronden.py`): Canopia, Salterra droog en nat, Igapo Forest, Dientes Blancos, Altiplano Trail, Marea Coast, Azul Strait. Salterra (droog en nat) staat met de nieuwe wolken in de ROM (Jordi: "nee bij salterra mogen de wolken ook veranderen"); de andere zes wachten op zijn oordeel.
 - **Voor de ROM nog doen:** intro van het gevecht controleren bij scenes die op x 255/0 niet aansluiten (strandroute, kloven, kleurenberg).
 - **Daarna:** steden, grotten, gyms, dromerige plekken.
@@ -49,8 +49,8 @@ Beelden en film: `gevechtsachtergronden/r2/` (ronde 1 ter vergelijking in `r1/`)
 | Scene | Waar | Wat je ziet |
 |---|---|---|
 | **Salterra** | Zoutvlakte, buiten | de vlakte onder een laag water: vulkanen, wolken en sterren spiegelen, de spiegel rimpelt, wolken en spiegeling drijven samen voorbij, zoutkorrels in de wind |
-| **Jungle** | Jungleafdaling, Astrazonas (buiten), Kruinwoud | doorzichtige lichtbundels door het bladerdak, vallend water, stromende poel, vallende blaadjes, 's nachts maanlicht en vuurvliegjes |
-| **Helado Heights** | Sneeuwbergen, Sneeuwtoppen | golvend noorderlicht ('s nachts; overdag een wolkensluier), sneeuw, de tegenstander spiegelt in het ijs |
+| **Jungle** | Jungleafdaling, Astrazonas (buiten), Canopia | doorzichtige lichtbundels door het bladerdak, vallend water, stromende poel, vallende blaadjes, 's nachts maanlicht en vuurvliegjes |
+| **Helado Heights** | Sneeuwbergen, Dientes Blancos | golvend noorderlicht ('s nachts; overdag een wolkensluier), sneeuw, de tegenstander spiegelt in het ijs |
 | **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de trainer kleurt alles van blauw naar rood |
 
 **Vaste regels, zodat alles bij elkaar hoort:** horizon op lijn 48; licht van linksboven; platforms met dezelfde vorm, dikte en schaduw; lucht en grond zijn een kleurverloop, geen strepen; niets staat half achter of voor een platform.

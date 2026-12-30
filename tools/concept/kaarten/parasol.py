@@ -42,7 +42,10 @@ def terras(K=R3,s=.62,R=17,top=9,zr=17,tafel=11.5,zt=7,W=48,H=48,voet=33,kruk=Tr
                 y,x=Y+j,X+i; n=groep(deel[y,x]) if 0<=y<H and 0<=x<W else 0
                 if n==0 or (n!=g and diep[Y,X]>diep[y,x]+(.5)) and g!=1: c.p(X,Y,D); break
     c.merk='parasol'; return kleurset.tuin(c)
-VERSIES=dict(A=dict(s=.6,R=15,top=7,zr=34,tafel=10,zt=11,voet=42),B=dict(s=.6,R=17,top=8,zr=34,tafel=10.5,zt=11,voet=42),C=dict(s=.7,R=15,top=7,zr=38,tafel=10,zt=12,voet=41),D=dict(s=.5,R=16,top=8,zr=33,tafel=10.5,zt=11,voet=43))
+VERSIES=dict(A=dict(s=.6,R=15,top=7,zr=34,tafel=10,zt=11,voet=42),B=dict(s=.6,R=17,top=8,zr=34,tafel=10.5,zt=11,voet=42),C=dict(s=.7,R=15,top=7,zr=38,tafel=10,zt=12,voet=41),D=dict(s=.5,R=16,top=8,zr=33,tafel=10.5,zt=11,voet=43),
+ # E = de hoek van de parasols van Route 109 (doek 31 breed en 27 hoog, knop op een derde); F = los, zonder tafel, zoals Emerald ze heeft
+ E1=dict(s=.78,R=15.5,top=7,zr=40,tafel=9.5,zt=10,voet=40,H=52),E2=dict(s=.78,R=15.5,top=7,zr=42,tafel=11,zt=10,voet=40,H=52),E3=dict(s=.82,R=15.5,top=8,zr=44,tafel=10.5,zt=10,voet=40,H=52),
+ F=dict(s=.8,R=15.5,top=8,zr=36,tafel=0,kruk=False,voet=44,H=52))
 if __name__=='__main__':
     from PIL import Image,ImageDraw
     F=[('oud',spullen9.parasol9(ROOD)),('r10',parasol())]+[(n,terras(**v)) for n,v in VERSIES.items()]

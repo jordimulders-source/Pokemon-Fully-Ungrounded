@@ -11,4 +11,5 @@
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: kuif als een brekende golf opzij, mouwloze turquoise top, werkjas om zijn middel geknoopt, blok zout op de schouder en een vuist. `PROMPT_FRONT_R3.txt`, balietaak `tr-salvador-r3`.
 - **Model r3 (30 dec):** in `r3/`. Mening van Claude: sterkste houding tot nu toe; topje te kort, armen minder gespierd dan in r1, hoofd kijkt naar rechts.
 - **Oordeel r3, Jordi (30 dec):** "salvadors sportbeha ook geen fan van idd en hij moet echt komisch gespierd". **Ronde 4 (invulling van Claude):** witte werkjas met afgescheurde mouwen, hoge kraag en brede turquoise riem; komische omgekeerde driehoek. Prompt `PROMPT_FRONT_R4.txt`, balietaak `tr-salvador-r4`.
+- **Model r4 (30 dec), Jordi:** "Salvador en Siouxsie zijn allebei niet echt sprite stijl mer". Gemeten: getekend op 128x128, valt bij verkleinen uit elkaar. **Ronde 5:** kortere prompt met vier ontwerpdingen, bijlage Brawly: `PROMPT_FRONT_R5.txt`, balietaak `tr-salvador-r5`.
 - Overworld pas als de front goed is.

@@ -3,6 +3,7 @@
 #include "clock.h"
 #include "dewford_trend.h"
 #include "event_data.h"
+#include "fu_ecologie.h"
 #include "field_specials.h"
 #include "field_weather.h"
 #include "main.h"
@@ -32,6 +33,7 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
+    FuEco_UpdateDay();
     if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
     {
         RtcCalcLocalTime();

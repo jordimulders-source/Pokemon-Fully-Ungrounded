@@ -76,3 +76,4 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **Elke vondst eerst namaken in `test/battle/grounded/bugjacht.c` (30 dec)** en pas dan repareren: een seed geeft na een nieuwe build een ander verloop, een test niet.
 - **`NOT MESSAGE` stopt bij de eerste misser (30 dec):** in een test met `PARAMETRIZE` zie je alleen de eerste variant die faalt; zet de variant waar het om gaat vooraan.
 - **Twee Pokémon in het team:** alleen A indrukken blijft hangen in het wisselscherm; elke derde toets B lost dat op (`ontdooierstest.py`).
+- **Vijandelijk team na een gevecht (30 dec):** `gParties[B_TRAINER_OPPONENT_A]` is al leeg vóór `CB2_EndWildBattle`; lees soort en HP in `FreeResetData_ReturnToOvOrDoEvolutions` (`src/battle_main.c`). Een dag laten verstrijken in de emulator: `fuEcology.lastDay` verlagen en door een deur of warp gaan (stilstaan kan minuten duren).

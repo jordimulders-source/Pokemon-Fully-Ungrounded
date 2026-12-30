@@ -14,7 +14,7 @@ def zet(A,D,C):
 # ---- Nieves: wit = glans, eca848 = goud, b46e50 = schaduw, 78463c = lijn; geen huidkleur in de riem, anders lijkt het een blote buik
 A,P=lees('nieves/r4/front.png'); n=lambda s:P.index(H(s))
 C=dict(w=n('ffffff'),g=n('eca848'),e=n('b46e50'),d=n('78463c'))
-zet(A,{29:(29,'egggged'),30:(29,'gwwgged'),31:(28,'egggeeeed'),32:(28,'.eeeeed')},C); schrijf(A,P,'nieves/af/nieves.png')
+zet(A,{29:(29,'egggged'),30:(29,'gwwgged'),31:(28,'egggeeeed'),32:(28,'.eeeeed')},C); schrijf(A,P,'nieves/r5/front.png')
 # ---- Joaninha: zwart en donkerste haar worden een kleur, de vrije plek is de lichte huidtint
 A,P=lees('joaninha/r4/front_a.png'); zw,hd=P.index(H('141414')),P.index(H('28140a')); A[A==zw]=hd; P[hd]=H('20120c'); P[zw]=H('c07c54'); n=lambda s:P.index(H(s))
 C=dict(L=zw,s=n('a05a3c'),d=n('783c28'),h=n('502814'),H=hd,k=hd,w=n('fafafa'),r=n('e63c3c'))

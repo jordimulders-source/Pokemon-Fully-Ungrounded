@@ -86,5 +86,5 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
 | Gyms en dungeons | acht gebouwen, zes speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel, net als de proef met een eigen vorm (Nevado Pass, Rusty Rails (Spoortunnel)) |
 | Muziek | titelthema en battle themes van Mamallpa, Realm Trio, La Banda, trainer en Bleb Florp goedgekeurd; meerdere proeven wachten op Jordi |
-| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: elf in de ROM (Salterra wisselt met de seizoenen), tien wachten op Jordi |
+| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: zestien in de ROM (Salterra wisselt met de seizoenen), vijf wachten op Jordi |
 | Verhaal | richting bekend, uitwerking open |

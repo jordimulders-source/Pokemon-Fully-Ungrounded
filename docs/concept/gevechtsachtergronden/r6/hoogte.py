@@ -80,15 +80,16 @@ def buiten(rand=4): return (schijf(FOE, rand) > 1) & (schijf(ME, rand) > 1)
 
 # ---------------------------------------------------------------- detailronde: DET[0] = True tekent de nieuwe afwerking
 DET = [False]
+VER = [0]                                                # versienummer binnen de detailronde (4, 5: feedback op versie 3)
 GEEN = (0, 0, 0, 0, [(0, 0, 0)] * 3)
 
 
-def detail(f, naam, wolken=False):
+def detail(f, naam, wolken=False, ver=0):
     """nieuwe versie van een scene met de afwerking van de detailronde; de oude versies blijven gelijk"""
     def g():
-        DET[0], VRIJ[0] = True, wolken
+        DET[0], VRIJ[0], VER[0] = True, wolken, ver
         try: s = f()
-        finally: DET[0] = VRIJ[0] = False
+        finally: DET[0] = VRIJ[0] = False; VER[0] = 0
         s.naam = naam; s.zacht = True; return s
     g.__name__ = naam; return g
 
@@ -129,6 +130,50 @@ def klif3(s, top, hoog, c, seed, cel, lip, schaduw):
 
 
 # ---------------------------------------------------------------- 1. Sneeuwtoppen: op de top, boven een zee van wolken
+ZAAD4 = 4
+ZEE4, EIND4 = 32, 51                                     # versie 4 en 5: de wolkenzee beweegt op deze lijnen (tot EIND4)
+
+
+def wolkenzee4(s, wo, sn):
+    """onder en boven de grens dezelfde effen kleur, zodat je niet ziet waar het bewegen begint: stilstaande ronde koppen in de lichtste tint, daaronder drijvende schaduwbuiken,
+    en onderaan de kleur van de sneeuw (het verloop is daar al sneeuw)"""
+    q = np.random.default_rng(ZAAD4); env = 30.2 + .9 * GOLF(5, 1) + .7 * GOLF(9, 3)
+    for X, h, b in ((20, 6, 9), (43, 4, 7), (67, 8.5, 11), (97, 5, 9), (124, 2.5, 7), (155, 10, 13), (193, 7, 9), (214, 3.5, 6), (240, 8, 11)):       # hoge koppen met kleinere ernaast, daartussen dalen
+        for dx_, f, g in ((0, 1, .62), (-b * .72, .62, .5), (b * .66, .72, .5), (b * 1.25, .38, .42), (-b * 1.25, .3, .4)):
+            u = ((X_ - X - dx_ + 128) % W - 128) / (b * g); env = np.where(np.abs(u) < 1, np.minimum(env, ZEE4 + 1 - (h * f + 1) * np.sqrt(np.clip(1 - u * u, 0, 1))), env)
+    env = np.minimum(np.round(env), ZEE4 - 1)[None]; m = (yy >= env) & (yy < ZEE4)
+    s.img[(yy >= env - 2) & (yy < env) & (s.img == sn)] = sn + 1; s.img[m] = wo                    # een zachte schaduw op de sneeuw houdt de wolk los van de berg
+    zee = (yy >= ZEE4) & (yy < EIND4); s.img[zee] = wo
+    X = q.uniform(0, 9); e_ = X + W - 12; i = 0          # trossen van twee tot vier ronde buiken, om en om hoog en laag; de schaduw is de tros min dezelfde tros naar linksboven geschoven
+    while X < e_:
+        Y = (40.6, 47.2, 43.4, 48.4, 41.4, 45.6)[i % 6] + q.uniform(-.6, .6); i += 1; n = int(q.integers(2, 5)); bol = []; x = X
+        for j in range(n):
+            rand_ = j in (0, n - 1); rx = q.uniform(5, 9.5) * (.78 if rand_ else 1); r_ = min(rx * q.uniform(.5, .66), Y - ZEE4 - 5.2)
+            x += rx * .75 * (j > 0); bol.append((x, Y - (2.4 if rand_ and n > 2 else 0) + q.uniform(-.7, .7), rx, r_)); x += rx * .75
+        X = x + q.uniform(-6, 5)
+        def tros(ox, oy): return np.any([(((xx - A + ox + 128) % W - 128) / rx) ** 2 + ((yy - B + r_ + oy) / r_) ** 2 < 1 for A, B, rx, r_ in bol], 0)
+        vorm = tros(0, 0) & zee & (yy >= ZEE4 + 2); s.img[vorm] = wo; sch = vorm & ~tros(1.3, 3.)
+        s.img[sch] = wo + 1; s.img[sch & ~tros(1.6, 1.4) & np.roll(sch, 1, 1)] = wo + 2
+    for k in (wo + 1, wo + 2): s.img[zee & (s.img >= k) & (s.img <= wo + 2) & ~heel(zee & (s.img >= k) & (s.img <= wo + 2), 10 if k == wo + 1 else 5)] = k - 1      # geen losse restjes
+    s.img[zee & (yy >= EIND4 - 3.8 + 1.5 * GOLF(3, 2)[None] + 1.1 * GOLF(7)[None] + .6 * GOLF(13, 4)[None])] = L; s.img[(yy >= EIND4 - 2) & (yy < 54)] = L
+
+
+def uitlopers5(s, sn, rk, vk):
+    """lagere besneeuwde kammen die aan de berg vastzitten en tot in de wolken doorlopen"""
+    berg = np.isin(s.img, range(sn, rk + 4)) & (yy < 38); f = np.zeros((H, W), int)
+    def top(x, y, l_, r_, h=39):                         # zelfde opbouw als de grote berg: lichte kant links, graat, donkere kant met sneeuwgeulen rechts
+        k = h - y; gr = [(x, y), (x + 1, y + k * .25), (x - 1, y + k * .45), (x + 2, y + k * .7), (x + 1, h)]
+        li = vlak([(x, y), (x - l_ * .22, y + k * .17), (x - l_ * .40, y + k * .42), (x - l_ * .68, y + k * .60), (x - l_, h)] + gr[::-1]); re = vlak([(x, y), (x + r_ * .20, y + k * .22), (x + r_ * .42, y + k * .38), (x + r_ * .66, y + k * .66), (x + r_, h)] + gr[::-1])
+        f[re] = rk + 1; f[li] = sn
+        def st_(p, br, kl, w): f[vlak(p + [(a + c, b) for (a, b), c in zip(p, br)][::-1]) & w] = kl
+        for u in (.16, .52): st_([(x + r_ * u * .5, y + k * (.12 + u * .5)), (x + r_ * (u * .5 + .16), y + k * (.45 + u * .35)), (x + r_ * (u * .5 + .30), h)], (1, 2.4, 4), sn + 2, re)
+        st_([(x + r_ * .10, y + k * .3), (x + r_ * .22, y + k * .6), (x + r_ * .34, h)], (1, 1.6, 2), rk + 2, re)
+        for u, br in ((.10, 2.6), (.46, 3.)):
+            p = [(x - l_ * u, y + k * (.2 + u * .6)), (x - l_ * (u + .10), y + k * (.45 + u * .5)), (x - l_ * (u + .12), h)]; st_(p, (.5, br, br + 1.5), sn + 1, li); st_(p, (.3, br * .7, br * .5), rk, li)
+    for p in ((224, 20, 24, 26), (7, 22, 22, 22), (206, 26, 16, 14), (32, 25, 14, 16), (180, 22, 20, 20), (50, 19, 24, 22), (81, 24, 18, 18)): top(*p)
+    m = (f > 0) & ~berg; s.img[m] = f[m]
+
+
 def sneeuwtoppen():
     s = Scene('sneeuwtoppen'); K = Sfeer(s, (1.02, .70, .74, .15, 6, 6, 22), (.68, .74, .88, .45, -26, -18, 4))
     s.schaduw = [(170, 176, 214), (170, 112, 146), (62, 74, 130)]
@@ -136,6 +181,7 @@ def sneeuwtoppen():
                  (42, (232, 226, 242), (240, 156, 146), (92, 104, 172)), (53, (186, 194, 230), (170, 104, 150), (54, 64, 128)),
                  (54, (244, 246, 254), (250, 204, 192), (140, 156, 214)), (74, (232, 236, 250), (238, 180, 184), (112, 128, 192)), (111, (206, 210, 238), (200, 140, 168), (80, 94, 160))]
     if DET[0]: s.helling[2:5] = [(30, (255, 234, 206), (255, 182, 112), (70, 80, 146)), (37, (228, 226, 244), (244, 168, 152), (96, 108, 176)), (53, (204, 208, 238), (222, 136, 156), (84, 96, 166))]   # nevel in de kleur van de wolken
+    if VER[0]: s.helling[-4:-3] = []; s.helling[-3:-3] = [(47, (244, 246, 254), (250, 204, 192), (140, 156, 214))]      # onder de wolkenzee is het al sneeuw
     s.img[:] = L; r = np.random.default_rng(4)
     st = s.k([(112, 142, 214), (150, 172, 228)], [(180, 120, 170), (220, 130, 150)], [(250, 252, 255), (168, 184, 236)])
     for _ in range(44):
@@ -160,6 +206,7 @@ def sneeuwtoppen():
     # verre toppen die net boven de wolken uitsteken
     vk = s.k([(196, 198, 232), (156, 162, 212)], [(226, 134, 144), (178, 96, 142)], [(66, 76, 142), (44, 52, 112)])
     for X, h, w in ((10, 9, 26), (36, 5, 17), (222, 12, 26), (248, 7, 18)):
+        if VER[0]: h, w = h + 5, w + 8                   # hoger, zodat ze boven de wolkenkoppen uitkomen
         dx = (xx - X + 128) % W - 128; t = 38 - h + np.abs(dx) * h / w + (n - .5) * 2.4; mm = (yy >= t); s.img[mm & (yy < 40)] = np.where(dx + (n2 - .5) * 14 < 1, vk, vk + 1)[mm & (yy < 40)]
     s.img[m] = b[m]
     # wolkenvoet: vast tot lijn 38, daaronder de drijvende zee
@@ -180,17 +227,20 @@ def sneeuwtoppen():
             a, b = ((xx - X + 128) % W - 128) / rx, (yy - Y) / r_; bol = (a * a + np.where(b > 0, b * .4, b) ** 2 < 1) & (yy >= van) & (yy < eind); li = -a * .75 - b * .5
             s.img[bol] = np.where(li > .1, wo, np.where((li > -.45) | (mist & (b > .1)), wo + 1, wo + 2))[bol]
     if DET[0]:                                           # de zee beweegt als een geheel: alle koppen beginnen op lijn 38 of lager; daarboven lost de voet van de bergen op in nevel
-        s.img[(yy >= 33.6 + 1.1 * GOLF(4, 1)[None] + .9 * GOLF(9)[None] + .7 * GOLF(17, 2)[None]) & (yy < 54)] = L
+        if VER[0]:                                       # de bewegende wolken beginnen direct onder de berg: geen strook ertussen
+            if VER[0] == 5: uitlopers5(s, sn, rk, vk)
+            wolkenzee4(s, wo, sn)
+        else: s.img[(yy >= 33.6 + 1.1 * GOLF(4, 1)[None] + .9 * GOLF(9)[None] + .7 * GOLF(17, 2)[None]) & (yy < 54)] = L
         q = np.random.default_rng(23)
-        s.img[(s.img >= rk) & (s.img < rk + 4) & ~heel((s.img != L) & (yy < 38), 12) & (yy > 25) & (yy < 38)] = L      # losse puntjes aan de voet
-        for y, br, ry, kleur in ((44, (7, 13), 6.4, 1), (52, (11, 20), 9, 0)):          # twee rijen brede koppen; elke rij is een dicht dek dat naar beneden toe in de schaduw loopt
+        if not VER[0]: s.img[(s.img >= rk) & (s.img < rk + 4) & ~heel((s.img != L) & (yy < 38), 12) & (yy > 25) & (yy < 38)] = L      # losse puntjes aan de voet
+        for y, br, ry, kleur in () if VER[0] else ((44, (7, 13), 6.4, 1), (52, (11, 20), 9, 0)):          # twee rijen brede koppen; elke rij is een dicht dek dat naar beneden toe in de schaduw loopt
             env = np.full(W, 999.); u = np.zeros(W); X = q.uniform(0, 9); e_ = X + W - br[0] * .7
             while X < e_:
                 rx = q.uniform(*br); r_ = ry * q.uniform(.45, 1.); dx = ((X_ - X + 128) % W - 128) / rx; top_ = np.where(np.abs(dx) < 1, y + 1 - r_ * np.sqrt(np.clip(1 - dx * dx, 0, 1)), 999); w = top_ < env
                 env = np.where(w, top_, env); u = np.where(w, dx, u); X += rx * q.uniform(1.15, 1.5)
             d = yy - np.round(np.minimum(env, y + 1))[None]; m = (d >= 0) & (yy >= 38) & (yy < 54); uu = u[None]
             s.img[m] = np.where(d < 2.8 - 2.6 * uu - 1.2 * uu * uu, wo, np.where((d < 5.0 - 3.2 * uu) & (uu < .86), wo + 1, wo + 2))[m]
-        s.img[(yy < 54) & (yy > 52 + .9 * GOLF(5, 1)[None] + .7 * GOLF(11)[None])] = wo + 1
+        if not VER[0]: s.img[(yy < 54) & (yy > 52 + .9 * GOLF(5, 1)[None] + .7 * GOLF(11)[None])] = wo + 1
     elif VRIJ[0]:                                        # geen harde rand onderaan: de voorste wolken lossen op in de sneeuw
         s.img[(yy >= 38) & (yy < 54)] = wo + 2; zee(38, 6, (6, 13), 0, 39, 5); zee(44, 5.5, (8, 15), 39, 54, 6); zee(50, 6, (12, 22), 39, 54, 8, 1)
         s.img[(yy < 54) & (yy > 51 + GOLF(5, 1)[None] + .8 * GOLF(11)[None])] = wo
@@ -210,7 +260,7 @@ def sneeuwtoppen():
     ma = np.hypot(xx - 18, yy - 7.5); s.img[ma < 5.6] = mn; s.img[(ma < 5.6) & (np.hypot(xx - 15.6, yy - 6) > 5.4)] = mn + 1; s.img[(np.hypot(xx - 16, yy - 6) < 1.3) | (np.hypot(xx - 19.5, yy - 9) < 1.1)] = mn + 1
     # grond: de rand van de top, daarvoor een richel van blauwgrijze rots
     rand = lijn([(0, 54), (30, 55), (60, 54), (96, 56), (128, 54), (200, 54), (240, 55)], .6, 31); d = yy - rand[None]
-    s.img[d >= 0] = L; s.img[(d >= 0) & (d < 1)] = sn
+    s.img[d >= 0] = L; s.img[(d >= 0) & (d < 1)] = L if VER[0] else sn
     top = lijn([(0, 62), (14, 62), (26, 66), (44, 66), (54, 63), (78, 63), (90, 67), (104, 67), (112, 71), (124, 78), (134, 89), (150, 93), (170, 93), (184, 97), (206, 97), (218, 91), (236, 87), (246, 68)], .5, 33)
     if DET[0]: top = lijn([(0, 62), (14, 62), (26, 66), (44, 66), (54, 64), (70, 65), (80, 70), (90, 79), (102, 88), (116, 93), (134, 96), (160, 95), (184, 99), (206, 99), (220, 94), (237, 89), (246, 68)], .5, 33)      # ruim onder de den en het platform door
     hoog = np.interp(X_, [0, 104, 124, 150, 206, 236, 246, 255], [8, 9, 9, 11, 11, 8, 6, 8])
@@ -236,9 +286,10 @@ def sneeuwtoppen():
         s.img[zij & ((xx + yy // 3 * 5) % 11 < 1)] = rk + 3; s.img[zij & ~np.roll(zij, 1, 0)] = rk
         for a, k in ((-3, .62), (3, .5)):
             z = yy - q[1] - a - 1.4 * np.sin((xx - q[0]) / 11 + a); s.img[(f < .84) & (np.abs(z) < .6) & (np.abs(xx - q[0] - a * 6) < q[2] * k)] = sn
+    if VER[0]: s.img[EIND4 - 2:EIND4] = L
     s.banden = [(0, 0, 0), (39, 5, 0), (54, 0, 0)]
     s.deeltjes = (30, 7, 0, 14, [(255, 255, 255), (255, 232, 214), (214, 224, 255)])
-    if DET[0]: s.banden = [(0, 0, 0), (38, 2, 0), (54, 0, 0)]; s.deeltjes = (9, 6, 0, 7, s.deeltjes[4]); alleen_nacht(s, st)
+    if DET[0]: s.banden = [(0, 0, 0), (ZEE4 if VER[0] else 38, 2, 0), (EIND4 if VER[0] else 54, 0, 0)]; s.deeltjes = (9, 6, 0, 7, s.deeltjes[4]); alleen_nacht(s, st)
     return s
 
 
@@ -273,6 +324,23 @@ def cactus(s, x, voet, h, d, armen, c):
     s.img[m] = b[m]; s.img[m & (~np.roll(m, 1, 1) | ~np.roll(m, -1, 1) | ~np.roll(m, 1, 0))] = c + 3
     s.img[m & (u < -.35) & (yy % 5 == 0) & np.roll(m, 1, 1)] = c + 1
     s.img[(np.abs(xx - x - 1) <= d + 2) & (np.abs(yy - voet) <= .6) & ~m] = c + 3
+
+
+def poel4(s, K, lag, zo):
+    """stil water met een vaste kleur; golflijntjes en de waterrand gaan twee beeldlijnen op en neer: rij 0, 1, 2, 1. Even kringen, dus ze lopen altijd gelijk"""
+    del s.kringen[-1]; w, li = [(60, 168, 220), (214, 104, 92), (44, 62, 118)], [(134, 210, 236), (246, 166, 112), (92, 116, 178)]; z = s.kleur[zo]
+    kr = lambda *q: s.k(*[[c[t] for c in q] for t in range(3)])
+    wa = kr(w); a = kr(li, w, w, w); b = kr(w, li); e = kr(z, w, w, w)
+    for c, n in ((a, 4), (b, 2), (e, 4)): s.kring(c, n, 38)
+    s.img[lag & (s.img != zo + 1)] = wa
+    rand = lag & ~np.roll(lag, -1, 0) & (yy > 57); s.img[rand] = e
+    s.paletten = [[0, 6, 12, 16, 17, 19, 21, 23, 25, 36, 37, 42, 43, 44, 45], [0, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 45],
+                  [0, 6, 7, 8, 9, 10, 11, 16, 29, 31, 33, 35, 39, 40, 41], [0, 1, 2, 3, 4, 5, 6, 7, 35, 37, 38, 42, 43, 44, 45]]      # uitgezocht: elke tegel past
+    vrij_ = lag & (s.img == wa); rij = ((36, 52, 5, 0), (77, 52, 6, 1), (22, 54, 7, 1), (56, 55, 8, 0), (88, 56, 7, 1), (34, 58, 9, 0), (4, 57, 6, 0), (70, 59, 10, 1), (49, 60, 6, 1), (24, 60, 5, 1))
+    for X, Y, l_, fase in rij:                           # licht gebogen lijntjes van ongelijke lengte, om en om in tegenfase
+        for i in range(l_):
+            y, x = Y + (1 if i < l_ * .25 or i > l_ * .72 else 0), (X + i) % W
+            if vrij_[y:y + 3, x].all(): s.img[y, x] = a + 2 * fase; s.img[y + 1, x] = b; s.img[y + 2, x] = a + 2 - 2 * fase
 
 
 def hoogvlakte():
@@ -318,6 +386,7 @@ def hoogvlakte():
     s.img[lag & ((np.sin(xx / 5. + np.sin(yy * 1.7) * 3 + yy * 2.1) > .45) & (yy % 2 == 0))] = wa + 1
     gls = lag & (yy % 2 == 1) & (np.sin(xx / 3.3 + yy * 2.9) > .72); s.img[gls] = wa + 2 + (xx // 6 % 2)[gls]
     s.img[lag & ~np.roll(lag, 1, 0)] = zo + 1; s.img[np.roll(lag, 1, 0) & ~lag] = zo; s.img[np.roll(lag, 1, 1) & ~lag & (yy > 57)] = zo
+    if VER[0] == 4: poel4(s, K, lag, zo)
     # wuivend gras: elke pol heeft een vaste voet; de toppen lichten op als de wind langs komt
     if DET[0]: gr = K((252, 230, 144), (247, 222, 134), (240, 211, 121), (234, 201, 110), (240, 211, 121), (247, 222, 134)); s.kring(gr, 6, 32)
     else: gr = K((255, 236, 152), (246, 218, 124), (228, 192, 96), (206, 164, 76), (228, 192, 96), (246, 218, 124)); s.kring(gr, 6, 7)
@@ -517,5 +586,6 @@ def kleurenberg():
     return s
 
 
-SCENES = [sneeuwtoppen, vrij(sneeuwtoppen), detail(sneeuwtoppen, 'sneeuwtoppen_3', True), hoogvlakte, vrij(hoogvlakte), detail(hoogvlakte, 'hoogvlakte_3', True),
+SCENES = [sneeuwtoppen, vrij(sneeuwtoppen), detail(sneeuwtoppen, 'sneeuwtoppen_3', True),
+          detail(sneeuwtoppen, 'sneeuwtoppen_4', True, 4), detail(sneeuwtoppen, 'sneeuwtoppen_5', True, 5), hoogvlakte, vrij(hoogvlakte), detail(hoogvlakte, 'hoogvlakte_3', True), detail(hoogvlakte, 'hoogvlakte_4', True, 4),
           bergroute, detail(bergroute, 'bergroute_2'), kleurenberg, detail(kleurenberg, 'kleurenberg_2')]

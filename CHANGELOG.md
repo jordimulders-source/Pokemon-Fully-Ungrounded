@@ -10200,7 +10200,16 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2277] - Het verhaal komt van Jordi
 - Jordi: "wil het geen ai gegenereerd verhaal laten worden", "suggesties ernaast mogen wel hoor, maar de basis liever niet". Vastgelegd bij de regels voor teksten en in `VERHAAL.md`.
 
-### [v.0.0.2278] - De Ontdooiers opnieuw getekend, zuilen en podium van alle gyms
+### [v.0.0.2278] - Nog vijf gevechtsachtergronden in de game
+- Goedgekeurd door Jordi na de detailronde: Pincho Road, Cumbia Canyon, Dulce Dunes, Marea Coast en Garganta Falls. In de emulator bekeken, dag, avond en nacht.
+- Altiplano Trail, Dientes Blancos en Painted Mountains worden opnieuw bijgewerkt op zijn feedback.
+
+### [v.0.0.2279] - Sfeerfilmpjes: welke plekken, en de proef van Salterra
+- Jordi: "De 8 gym steden en een aantal van de belangrijkste routes en dungeons", "of degene waarvan je denkt hierbij helpt een filmpje echt". Lijst van 22 plekken met een idee per plek in `docs/concept/interface/sfeerbeeld/README.md`.
+- Ruimte gemeten: ±89 KB per filmpje, dus ±1,9 MB voor alle 22.
+- Proef Salterra: over de oude rails de zoutvlakte op, langs de roestige locomotief, naar het dorp. Nog niet in de ROM.
+
+### [v.0.0.2280] - De Ontdooiers opnieuw getekend, zuilen en podium van alle gyms
 - Jordi (30 dec): "ijs gym werkt, alleen het ontwerp is nog helemaal niet mooi, de assets zijn echt spuuglelijk 2d, daar mag je in het algemeen echt even wat strenger op gaan worden". Vastgelegd in de kaartregels en de eisenlijst voor voorwerpen.
 - Alle voorwerpen van de Ice-gym zijn nu volumes uit dezelfde camera als de interieurs (`ontdooiers_volume.py`): kachel met ketels, ijsblokken met schuine kanten en de figuur er echt in, kist op glijders, hek, poorten, hendels, hakblok, stoeltjeslift, gletsjer. Wand, vloer en ramen zijn die van de berghut; houtstapel, ski's en sparren erbij. De puzzel is niet veranderd.
 - Zuilen en podium van alle zes de gyms opnieuw, met echte dikte.

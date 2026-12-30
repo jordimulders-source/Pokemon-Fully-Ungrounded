@@ -16,6 +16,11 @@ enum FuBattleBg
     FU_BG_RODELAGUNE,   // Locro Lagoon
     FU_BG_MEERROUTE,    // Orilla Walk
     FU_BG_ZEEROUTE,     // Azul Strait
+    FU_BG_CACTUSWOESTIJN, // Pincho Road
+    FU_BG_KLOVEN,       // Cumbia Canyon
+    FU_BG_WOESTIJNROUTE, // Dulce Dunes
+    FU_BG_STRANDROUTE,  // Marea Coast
+    FU_BG_WATERVAL,     // Garganta Falls
     FU_BG_COUNT,
 };
 

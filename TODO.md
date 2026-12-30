@@ -21,6 +21,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Tien gevechtsachtergronden na de detailronde: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Ice (De Ontdooiers) speelbaar; Poison: Gulpin met betere ogen (`zalen/veelvraat/`); Dragon: proefstandbeeld Dragonite, steen of verf (`zalen/standbeelden/`) | `docs/concept/GYMS.md` |
+| Gymleaders: Ray door Gemini halen (balie), uiterlijk van Cosmo, naam van de vrouw van gym 4, voorstellen voor gym 1, 3, 5 en 6, idee voor gym 2 | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
@@ -65,7 +66,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Kleurvarianten (6 skins per soort, `variant_palettes.h`) voor de nieuwe soorten: later voorleggen.
 - Regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites van de nieuwe soorten ("komt later").
 - TM95 Dragon Rush pas later in de game uitdelen (`docs/concept/SOORTEN_WERKWIJZE.md`).
-- Team voor de Cosmic-gym (gym 8, `docs/concept/COSMIC.md`).
+- Team voor de Cosmic-gym (gym 8, Cosmo, `docs/concept/COSMIC.md`).
 - Coathief: A/B-test kleine kleurreparaties (`docs/concept/sprites/coathief/SPEC.md`).
 
 ## Ontwerpen (volledige lijst: `docs/concept/IDEEEN_OPEN.md`; bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)

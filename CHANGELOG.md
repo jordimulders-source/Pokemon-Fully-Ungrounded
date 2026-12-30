@@ -10124,3 +10124,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2259] - Protagonisten gemeten tegen heel Emerald, proef blonde man
 - Jordi: "Eigenlijk allemaal nog niet", "Maar misschien zit ik fout". Gemeten tegen 141 mensen uit Emerald en FireRed: de hoofden kloppen, maar bij zes van de negen bestaan de kleren uit te veel losse pixels.
 - Vier versies van de blonde man; in versie D zijn de kleren hele vlakken. Wacht op Jordi, de versie in `af/` is nog de oude.
+
+### [v.0.0.2260] - Gymleaders: Ray, Cosmo en een oude vrouw
+- Jordi: gym 7 (Grass) wordt Ray, een altijd vrolijke Hindustaans-Surinaamse kok met een zwart petje en kouseband en pepers in zijn schort. Prompt voor de front staat klaar, ook in de Gemini-balie.
+- Gym 8 (Cosmic) heet Cosmo ("het zou bizar zijn als we de gym leader niet Cosmo noemen"). Gym 4 (Dragon) wordt een oude vrouw.
+- De Koffer en De Jetlag worden geen gymleader.

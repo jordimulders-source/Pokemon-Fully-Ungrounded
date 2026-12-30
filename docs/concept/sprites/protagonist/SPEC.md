@@ -38,6 +38,7 @@ Zelfde rode draad (verkeerd voorbereid), maar nu is het reisding de hele outfit 
 
 ## Oordeel ronde 2 (Jordi, 22 dec): gym leaders, geen protagonisten
 "ik wil deze ontwerpen wel behouden, al zijn dit geen protags, gemini vond ze zelf gym leaders en daar zouden ze idd beter voor in aanmerking komen, al vind ik de dame meer dan de man, welk type zou bij haar kunnen passen?"
+- **30 dec, Jordi: "De koffer en jetlag hoeven we geen gymelader te maken".** De ontwerpen blijven bewaard zonder rol; de regels hieronder over een type zijn vervallen.
 - V1 (De Koffer) en M2 (De Jetlag) blijven bewaard als kandidaat-gym leader; V1 heeft de voorkeur. De acht protagonistplekken zijn weer open; ontwerpen van ronde 2 zijn te veel gym leader.
 - Type V1: **geen Bug (gym 6) en geen Fire (gym 3)** (Jordi: "nee ze past niet bij deze twee gyms", "maar we bewaren het design"). Voorstel Claude: Steel (Elite 4), dan mag het kofferidee blijven; type open.
 - **Wat elk personage nodig heeft (Jordi, 22 dec):** "werp bewegingen alleen voor protags en allies". Gym leaders en andere tegenstanders: front en overworld.

@@ -1,6 +1,6 @@
 # Gympuzzels: acht voorstellen
 
-**Voorstellen van Claude (26 dec). Oordeel van Jordi per puzzel staat in de tabel.** Zijn vraag: "alvast nadenken over de gym puzzel, het liefste alle 8 uniek van elkaar, leuk en nog niet eerder in pokemon games voorgekomen". Gym leaders komen later. De gebouwen staan al: `kaarten/gyms/README.md`.
+**Voorstellen van Claude (26 dec). Oordeel van Jordi per puzzel staat in de tabel.** Zijn vraag: "alvast nadenken over de gym puzzel, het liefste alle 8 uniek van elkaar, leuk en nog niet eerder in pokemon games voorgekomen". Gym leaders: `sprites/gymleaders/README.md` (gym 7 = Ray, gym 8 = Cosmo, gym 4 = een oude vrouw; Jordi, 30 dec). De gebouwen staan al: `kaarten/gyms/README.md`.
 
 - **Nieuw:** voor zover ik weet zit geen van deze acht in een gym uit de hoofdgames. Dat is uit het hoofd, niet per game nagezocht. Waar iets er een beetje op lijkt, staat het erbij.
 - **Geen overlap met `DUNGEONS.md`:** dus geen spiegel, bliksemflits, zout oplossen, schuivende eilanden of wissels.

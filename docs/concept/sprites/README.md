@@ -176,4 +176,5 @@ Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij
 | `tangela_regional/` | idee of proef zonder eigen SPEC |
 | `trainers_proef/` | naslag: eerste trainerproef |
 | `trainers_sielo/` | trainers van Sielo |
+| `gymleaders/` | gymleaders van Sielo |
 | `vuurwerk/` | idee of proef zonder eigen SPEC |

@@ -3,14 +3,14 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 
 | Gym | Leader | Stand |
 |---|---|---|
-| 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | **front af**: `salvador/af/salvador.png`; voorstel ace Silicobra (regional) |
-| 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; voorstel ace Saunowman |
-| 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; voorstel ace Hitmonlee (regional) |
-| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; voorstel ace Dundragoon |
-| 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; voorstel ace Hoatoxin |
-| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; voorstel ace Ledinaut |
-| 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; voorstel ace Scovillain |
-| 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; voorstel ace Singulord |
+| 1 Ground, Salterra | **Salvador**, reusachtige gespierde zoutgraver | **front af**: `salvador/af/salvador.png`; **ace Silicobra (regional)** |
+| 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; ace open |
+| 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; ace open |
+| 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; ace open |
+| 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; ace open |
+| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; **ace Ledinaut**, Lanymph in het team |
+| 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; ace open |
+| 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; **ace Cosmodome** |
 
 - **Stijl (Jordi, 30 dec):** "Iedereen behalve Ray ziet er echt als een anime character uit", "als in pokemon game anime stijl he". Staat als blok STYLE in alle prompts behalve die van Ray.
 
@@ -38,3 +38,12 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
 | Joaninha | 54 | Ledinaut ("joaninha" = lieveheersbeestje in het Portugees) | Krickestro (eerder voorstel), Lanymph |
 | Ray | 63 | Scovillain (pepers in zijn schort) | Rowmate, Victreebel |
 | Cosmo | 75 | Singulord | Cosmodome, Solclipse |
+
+- **Oordeel (Jordi, 30 dec, letterlijk):** "Silicobra is perfect ja. Ledinaut en Cosmodome ook. Lanymph moet ook sws in het team van Joaninha, voor de rest nog niet overtuigd, welke alternatieven hebben we nog?"
+- **Vast:** Salvador = Silicobra (regional), Joaninha = Ledinaut (Lanymph in het team), Cosmo = Cosmodome.
+- **Ronde 2 (Claude, wacht op Jordi):** `vel_aces_r2.png` (`vel_aces_r2.py`); eerste = voorkeur van Claude.
+  - Nieves: Glaceon, Vulpix (Alola), Sandslash (Alola), Eiscue, Hitmonchan (regional)
+  - Ignacio: Houndoom, Ceruledge, Heatmor, Princadee, Scovillain
+  - Amara: Turtonator, Kingdra, Exeggutor (Alola), Supernyx, Shelgon
+  - Siouxsie: Salazzle, Drapion, Venomoth, Roserade, Seviper
+  - Ray: Ludicolo, Pitarex, Tangrowth, Exeggutor, Guarangle

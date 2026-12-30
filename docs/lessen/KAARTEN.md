@@ -314,3 +314,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Stad naar een echte plek (Switi Moksi City ronde 2, 30 dec):** begin bij wat iemand ter plekke herkent (straatbeeld, vervoer, markt, oever) en laat een blinde keurder raden welke stad het is. Huizen per cultuur verschillen in vorm, materiaal én kleur; alleen andere daken lijkt "vrij vergelijkbaar". Een symbool zonder functie (reuzenpan) oogt gek: geef het een gebruik.
 - **Tegels sparen zonder iets te missen:** palmen, struiken en bomen op gaaf gras of steen zetten, niet over een rand; bijna gelijke kleuren van verschillende gebouwen gelijk maken (`tint` in `switimoksi2.py`); boten en bussen als los figuur. Onderdelen één voor één weglaten en de tegels tellen wijst de dure aan.
 - **Tussenversies bewaren:** elke ronde in een eigen map schrijven, anders kan het vel met alle versies niet compleet zijn.
+- **Boten (Jordi, 30 dec: "lijken links afgekapt"):** beide boorden en de onderkant moeten in één punt samenkomen; een rechte verticale streep aan het eind leest als afgesneden (`romp()` in `switi_geb3.py`).
+- **Schilddak met diepte:** de nok moet op het scherm hoger komen dan de achterste goot, anders is de omtrek een rechthoek en lijkt het dak plat uitgevouwen.
+- **Vuur hoort onder de pan (Jordi, 30 dec: "vuur dat voor de pan komt is ook gek"):** in een stookgat, met de pan erbovenop.
+- **Bladerdek hergebruiken:** dezelfde boomkroon op het 8-pixelraster plaatsen kost bijna geen tegels; strepen van een zeil recht en 8 breed houden, schuine strepen kosten er ±50.

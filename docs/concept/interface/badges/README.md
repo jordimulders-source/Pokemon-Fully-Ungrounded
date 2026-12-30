@@ -38,3 +38,7 @@
 
 ## Ronde 5 (Claude; wacht op Jordi)
 `r5/vel.png`, `r5/badges.py`: Plague Badge met pestdokterhoed, A van opzij, B van voren, naast de eerste versie.
+- **Siouxsie = Plague Badge A (Jordi, 30 dec, letterlijk):** "A".
+
+## Af (30 dec)
+Shaker, Cone, Fuse, Gong, Plague, Spot, Stew, Orbit. Eindversie `af/badges.png` (`af/maak.py` schrijft ook `graphics/trainer_card/badges.png`), in kleur. In de ROM en in de emulator bekeken: `af/trainerkaart_in_de_game.png`. Niet meer wijzigen. De namen staan nog in geen enkele speltekst; dat komt bij de scripts van de gymleaders.

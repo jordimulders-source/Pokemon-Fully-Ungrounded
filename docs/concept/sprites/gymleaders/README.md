@@ -56,6 +56,8 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
 - **Ignacio = Blasphlamous (Jordi, 30 dec, letterlijk):** "Ja Blasphlamous krijgt gewoon de Falkner Pidgeotto treatment desnoods". Hij mag dus onder zijn evolutielevel (32) staan; het gymlevel blijft 30.
 - **Nieves = Gnometrotter (Ice), Siouxsie = Buzzquito (Jordi, 30 dec, letterlijk):** "Gnometrotter en Buzzquito akkoord. Altaria klinkt het meest logisch, maar de normale is al de ace van Winona. Zit Amara's gym dicht bij het wolken gebied?" Ja: Cloud Concourse komt uit in Las Ruincas (`WERELDPLAN.md`), open na gym 4, met Altaria (regional) in het wild. Advies van Claude: Altaria (regional); wacht op Jordi.
 
+- **Overzichtsplaatje** met ace, level, type en badge: `overzicht.png` (`overzicht.py`).
+
 ## Teams (30 dec)
 | Leader | Ace | Vast in het team (Jordi) |
 |---|---|---|

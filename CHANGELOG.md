@@ -10144,3 +10144,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2264] - Prompts voortaan alleen in de app
 - Jordi: Gemini-prompts komen "voortaan allemaal alleen in de app" (de Gemini-balie), niet meer in de chat. Regels aangepast.
 - Ray krijgt een zwart shirt met lange mouwen; prompt bijgewerkt.
+
+### [v.0.0.2265] - Juninho vastgelegd
+- De man met de gele muts heet Juninho (idee van Jordi).

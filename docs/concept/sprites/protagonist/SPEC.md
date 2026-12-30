@@ -17,7 +17,7 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | Protagonist | Naam |
 |---|---|
 | vrouw met de baret | **Ophélie** |
-| man met de gele muts | Juninho (idee van Jordi) |
+| man met de gele muts | **Juninho** |
 | alien | open, geen mensennaam; voorstellen Claude: Iqqo, Zuvo, Oolu |
 | vrouw met de vlechten | open, latina naam; voorstellen Claude: Ximena, Yesenia, Luz |
 | man met de sombrero | open, Spaanstalig; voorstellen Claude: Facundo, Nacho, Chucho |

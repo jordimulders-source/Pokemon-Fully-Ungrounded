@@ -82,7 +82,7 @@ Watervalroute_Text_LisandroPost:
 
 Watervalroute_Text_Sign1:
 	.string "Watervalroute\n"
-	.string "West: Havenstad$"
+	.string "West: Malos Aires$"
 
 Watervalroute_Text_Sign2:
 	.string "Watervalroute\n"

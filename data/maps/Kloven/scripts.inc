@@ -67,7 +67,7 @@ Kloven_Text_MarisolPost:
 
 Kloven_Text_Sign1:
 	.string "Kloven\n"
-	.string "North: Cactuswoestijn$"
+	.string "North: Pincho Road$"
 
 Kloven_Text_Sign2:
 	.string "Kloven\n"

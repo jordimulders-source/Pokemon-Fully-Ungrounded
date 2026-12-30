@@ -60,7 +60,7 @@ Zeeroute_Text_Npc3:
 
 Zeeroute_Text_Sign1:
 	.string "Azul Strait\n"
-	.string "West: Havenstad$"
+	.string "West: Malos Aires$"
 
 Zeeroute_Text_Sign2:
 	.string "Azul Strait\n"

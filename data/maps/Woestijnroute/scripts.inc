@@ -61,10 +61,10 @@ Woestijnroute_Text_ElenaPost:
 	.string "was already taken, by the cactus.$"
 
 Woestijnroute_Text_Sign1:
-	.string "Woestijnroute\n"
+	.string "Dulce Dunes\n"
 	.string "East: Locro Lagoon$"
 
 Woestijnroute_Text_Sign2:
-	.string "Woestijnroute\n"
+	.string "Dulce Dunes\n"
 	.string "West: San Picante$"
 

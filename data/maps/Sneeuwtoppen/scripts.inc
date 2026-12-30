@@ -43,7 +43,7 @@ Sneeuwtoppen_Text_IgnacioPost:
 
 Sneeuwtoppen_Text_Sign1:
 	.string "Sneeuwtoppen\n"
-	.string "East: Cactuswoestijn$"
+	.string "East: Pincho Road$"
 
 Sneeuwtoppen_Text_Sign2:
 	.string "Sneeuwtoppen\n"

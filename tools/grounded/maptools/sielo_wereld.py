@@ -66,6 +66,7 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
+    havenstad='MALOS AIRES',havenstad2='MALOS AIRES',woestijnroute='DULCE DUNES',cactuswoestijn='PINCHO ROAD',
     **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
 for k,q in REGIO.items():
     ID=k.upper(); naam=''.join(t.capitalize() for t in k.split('_')); Z=Q[k]; ox,oy=Z['off']; KAART[k]=(naam,ID,'MAPSEC_'+re.sub(r'[^A-Z]+','_',ascii_(q['scherm'])),q['mus'],q['typ'],q.get('weer','WEATHER_NONE' if q['typ']=='UNDERGROUND' else 'WEATHER_SUNNY'))

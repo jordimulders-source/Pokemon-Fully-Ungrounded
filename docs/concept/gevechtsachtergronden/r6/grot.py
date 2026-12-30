@@ -550,7 +550,7 @@ def rotsblok(s, x, y, w, h, c, sch, seed=0):
 
 
 # ---------------------------------------------------------------- Cueva Club, versie 2
-def discobol(bx, by, R, fr, n):
+def discobol(bx, by, R, fr, n, delen=False):
     """zilveren bol van spiegeltjes die om zijn as draait, van iets onderaf gezien: de voegen buigen als meridianen en breedtecirkels mee.
     Geeft masker en code: 0-4 zilver van glans naar diep, 5-9 gekleurde glinstering"""
     u, v = (dx_(bx) + .5) / R, (yy - by + .5) / R; e = u * u + v * v; m = e < 1; nz = np.sqrt(np.clip(1 - e, 0, 1)); k = np.radians(24)
@@ -561,6 +561,7 @@ def discobol(bx, by, R, fr, n):
     wissel = (ko + ri) % 3; c = np.where((wissel == 0) & (c > 0) & (c < 4), c - 1, c); c = np.where((wissel == 1) & (c == 0), 1, c); c = np.where((wissel == 1) & (c == 4) & (li > -.62), 3, c)
     kl = (ko + 2 * ri) % 3 == 0; c = np.where(kl & (li > .10) & (li < .97), 5 + (ri + 20) % 5, c)
     vo = (ri != np.roll(ri, 1, 0)) | (np.where(ri == np.roll(ri, 1, 1), ko, 0) != np.where(ri == np.roll(ri, 1, 1), np.roll(ko, 1, 1), 0)); breed = np.cos(np.arcsin(np.clip(u, -1, 1))); vo &= (e < .93)
+    if delen: return m, c, ri, ko, li, vo
     c = np.where(vo, np.where(li > .50, 2, np.where(li > .16, 3, 4)), c); return m, c
 
 
@@ -645,6 +646,58 @@ def discogrot_2():
     for b in beelden: b[48:] = s.img[48:]
     dn = [D0, D1, CT]; s.paletten = [[*range(hu[0], hu[0] + 9)] + dn + [la, la + 1], [*range(hu[4], hu[4] + 9)] + dn + [la, la + 1], [*range(hu[3], hu[3] + 3), *range(zi, zi + 3), *range(gk, gk + 5)] + dn, [*range(vl, vl + 4), *range(hl, hl + 4), *range(sr, sr + 3)] + dn]
     s.film((112, 8, 40, 40), [np.where((xx >= 112) & (xx < 152) & (yy >= 8) & (yy < 48), b, s.img) for b in beelden], 12)
+    s.delen = dict(schoon=schoon, hu=hu, welk=welk, zi=zi, gk=gk, vl=vl, hl=hl, sr=sr, la=la, dn=dn, rn=rn, bol=(BX, BY, R))                    # voor versie 3
+    return s
+
+
+def ster(b, x, y, a, wit, zij):
+    """glinsterkruis met armen van a pixels: wit hart, zachtere punten"""
+    for k in range(-a, a + 1):
+        c = wit if abs(k) <= a * .6 else zij; b[y + k, x] = c; b[y, x + k] = c
+    if a > 2: b[y - 1:y + 2, x - 1:x + 2] = np.where(b[y - 1:y + 2, x - 1:x + 2] == wit, wit, zij)
+
+
+def discogrot_3():
+    """zelfde zaal als versie 2; alleen het licht is anders: een bol die flitst, lichtvlekken die over wand en vloer schuiven, en alle lampen sneller"""
+    s = discogrot_2(); s.naam = 'discogrot_3'; q = s.delen; schoon, hu, welk, zi, gk, vl, hl, sr, la, (D0, D1, CT), (BX, BY, R) = (q[k] for k in ('schoon', 'hu', 'welk', 'zi', 'gk', 'vl', 'hl', 'sr', 'la', 'dn', 'bol')); N = 5; T = 7
+    s.kringen = []; s.films = []; s.kring(la, 2, 14); s.kring(vl, 4, 18); s.kring(hl, 4, 18); s.kring(gk, 5, 7)
+    los = lambda *a: np.random.default_rng([int(v) + 40 for v in a]).random()
+    # de bol: elk spiegeltje is of donker, of fel. Welke wit flitsen verschilt per beeld, de gekleurde verspringen via de kring van gk
+    e_ = ((dx_(BX) + .5) / R) ** 2 + ((yy - BY + .5) / R) ** 2
+    glans = [(124, 18), (141, 30), (131, 13), (121, 31), (137, 36)]; bol = []
+    for fr in range(N):
+        b = schoon.copy(); m, c, ri, ko, li, vo = discobol(BX, BY, R, fr, N, True); om = (np.roll(m, 1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)) & ~m; b[om] = CT
+        for r_, k_ in {(int(a), int(z)) for a, z in zip(ri[m], ko[m])}:
+            f = m & (ri == r_) & (ko == k_); l_ = float(li[f].mean()); per = 3 if abs(r_) < 3 else 2 if abs(r_) == 3 else 1; vast, flits = los(r_, k_ % per, 5), los(r_, k_, fr)
+            if flits < .10 + .22 * np.clip(l_, 0, 1): k = zi
+            elif vast < .42: k = gk + (r_ * 2 + k_ % per * 3 + 20) % 5 if l_ > -.45 or flits > .6 else D0
+            elif vast < .66: k = zi + (1 if l_ > .45 else 2) if l_ > -.05 else D1
+            else: k = D0 if l_ > .30 else D1
+            if (f & ~vo & (e_ < .90)).sum() < 6: k = zi + 2 if l_ > .55 else D0 if l_ > .1 else D1                    # de smalle spiegeltjes op de rand blijven rustig: zo houdt de bol zijn ronding
+            b[f] = k
+        b[m & vo] = CT; b[m & (e_ > .93)] = CT
+        for d, a in ((0, 4), (1, 2), (4, 1)): x, y = glans[(fr - d) % N]; ster(b, x, y, a, zi, zi + 1)
+        bol.append(b)
+    # lichtvlekken van de bol: rijen gelijke spiegelvlekjes. Op de wand schuiven ze naar rechts, op de vloer ervoor naar links, want de bol draait
+    basis = s.img.copy(); sn = np.s_[8:48, 112:152]; vrij = (basis != 0) & (yy < 56); hue = np.array(hu)[welk]; dans = ((basis == L) | (basis >= vl) & (basis < hl + 4) | np.isin(basis, (D0, D1, CT))) & (yy >= 56); schijf_ = schijf(FOE) < 1.12
+    def vlek(b, x, y, a, h, i, vloer):
+        u, v = (dx_(x + .5) - (0 if vloer else .45 * (yy - y))) / a, (yy - y + .5) / h; e = np.abs(u) ** 3.6 + np.abs(v) ** 3.6; kern = e < 1; rand = (np.abs(u * a / (a + 1)) ** 3.6 + np.abs(v * h / (h + 1)) ** 3.6 < 1) & ~kern
+        if vloer: b[kern & dans] = hl + i; b[rand & dans & (basis != CT)] = vl + i
+        else:
+            b[kern & vrij] = la + i % 2
+            for van, naar in ((hue + 1, hue), (hue + 2, hue + 1), (D0, hue + 1), (D1, hue + 2)): w = rand & vrij & (basis == van); b[w] = np.broadcast_to(naar, (H, W))[w]
+    banen = ((0, 110, 44, 35, 2.6, 2.1, False), (14, 110, 52, 35, 2.6, 2.1, False), (196, 256, 12, 35, 2.6, 2.1, False), (204, 256, 44, 35, 2.6, 2.1, False), (20, 126, 84, 35, 4.4, 1.7, True))
+    M = 5; licht = []
+    for fr in range(M):
+        b = basis.copy()
+        for x0, x1, y, stap, a, h, vloer in banen:
+            for k in range(-1, int((x1 - x0) / stap) + 2):
+                g = (k + (1 - fr / M if vloer else fr / M)) * stap; r = min(g, x1 - x0 - g) / (a + 2)
+                if r > .35: vlek(b, x0 + round(g), y, a * min(r, 1), h * min(1, .5 + r / 2), k % 4, vloer)
+        licht.append(b)
+    s.img = licht[0].copy(); s.img[sn] = bol[0][sn]
+    s.film((112, 8, 40, 40), [np.where((xx >= 112) & (xx < 152) & (yy >= 8) & (yy < 48), b, s.img) for b in bol], T)
+    for x, y, br, ho in ((0, 40, 112, 16), (192, 8, 64, 8), (192, 40, 64, 16), (0, 64, 128, 32)): s.film((x, y, br, ho), [np.where((xx >= x) & (xx < x + br) & (yy >= y) & (yy < y + ho), b, s.img) for b in licht], T + 1)
     return s
 
 
@@ -926,4 +979,4 @@ def kratergrot_2():
     return s
 
 
-SCENES = [discogrot, ijsgrot, lagunegrot, kratergrot, discogrot_2, ijsgrot_2, lagunegrot_2, kratergrot_2]
+SCENES = [discogrot, ijsgrot, lagunegrot, kratergrot, discogrot_2, discogrot_3, ijsgrot_2, lagunegrot_2, kratergrot_2]

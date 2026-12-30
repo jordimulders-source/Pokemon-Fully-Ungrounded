@@ -9877,3 +9877,21 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Onderzoek:** `docs/concept/muziek/THEMA_ONDERZOEK.md`. 45 nummers uit Emerald en FireRed/LeafGreen gemeten (route, stad, gevecht) en genres opgezocht; bronnen van internet alleen via zoekresultaten gelezen.
 - **Acht mogelijke nummers** (`docs/concept/muziek/kandidaten/`): wild gevecht (chicha), La Caltura (morenada), eerste route (taquirari), woestijn (western), jungle (kawina), gym leader (maracatu), Helado Heights (wals) en el presidente (tango nuevo). Hele lussen, elk door iets anders gedragen, geen weggevallen noten. Niet in de ROM; wachten op Jordi.
 - Nieuw gereedschap: `fu_kandidaten.py`, `thema_studie.py`, `wrijving.py`; `motief_opnemen.py` kan de kandidaten opnemen.
+
+### [v.0.0.2211] - Bugjacht in de gevechten
+- Jordi: "ja, begin maar met de bugjacht". Balans, stats en ontwerp zijn niet veranderd.
+- **Alle tests staan op groen:** `make check` faalde met honderd-en-zoveel tests en geeft nu 5905 geslaagd en 0 gefaald. Bewuste wijzigingen zijn in de tests verwerkt, echte bugs zijn in de game gerepareerd; geen test is uitgezet. 21 nieuwe tests in `test/battle/grounded/bugjacht.c`.
+- **Willekeurige gevechten:** honderdduizenden AI-gevechten met elke soort, move, item en ability door elkaar. De laatste 60.000 gaven geen crash en geen vastloper. Gereedschap: `tools/grounded/gevechtsfuzz/`.
+- **Crashes en vastlopers weg:**
+  - AI met een Assault Vest of onder Taunt bleef eindeloos een verboden statusmove kiezen na Photon Geyser of Eclipse;
+  - einde van Glitch City liet het spel hangen;
+  - lange dubbelgevechten maakten het geheugen kapot;
+  - Aftermath met Damp aan dezelfde kant schreef op een verkeerde plek in het geheugen;
+  - Fungal Control tegen Overcoat of Safety Goggles; Beat Up, Copycat en Metronome in de berekening van de AI; twee Beaver Dams tegelijk; Hole Up zonder teamgenoot; Eject Button tijdens een KO; de AI die in een dubbelgevecht naar niemand kon wisselen.
+- **Verkeerde uitkomsten hersteld:**
+  - een weerkaatste move (Magic Bounce) toonde eerst "But it failed!";
+  - na Parting Shot of U-turn zonder reserve werd de rest van de beurt overgeslagen;
+  - Snatch op Howl in een dubbelgevecht, Revival Blessing na een eerdere wissel, vormwissel door een status, Foundation onder Upper Realm, Future Sight en Super Splash met de verkeerde move.
+- **De AI kent nu** Fungal Control, Transmutation en Machine Learning.
+- **Teksten:** veertien gevechtsteksten pasten niet in het tekstvak en zijn anders afgebroken of iets korter.
+- **Wacht op Jordi** (`TODO.md` deel 2): Pain Split onder Lower Realm, Perpetual Motion tegen Twin Tails en Skunk Spray, en twee onduidelijke movebeschrijvingen.

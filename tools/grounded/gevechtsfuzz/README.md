@@ -31,6 +31,6 @@ git worktree remove --force $TOERNOOI/tour         # na afloop
 | 93, 94 | HP boven het maximum, statverandering buiten −6..+6 |
 | 95–98 | regel van Lower Realm, Upper Realm, Perpetual Motion, Caffeine Kick geschonden |
 
-Bekend en geen fout: 95 bij Pain Split; 97 bij Implosion (wist alle stats), Heart Swap, Twin Tails en Skunk Spray.
+Bekend en geen fout: 95 bij Pain Split; 97 bij Implosion en Haze (wissen alle stats), Heart Swap, Twin Tails en Skunk Spray.
 
 Past `rom.patch` niet meer: `git apply --reject` en de paar afgewezen stukken met de hand; het hart zit in `src/battle_sim.c` (`FuzzCheck`, `FuzzTurnEnd`).

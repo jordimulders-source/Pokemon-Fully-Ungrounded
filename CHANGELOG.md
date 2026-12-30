@@ -10147,3 +10147,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2265] - Juninho vastgelegd
 - De man met de gele muts heet Juninho (idee van Jordi).
+
+### [v.0.0.2266] - Carlos vastgelegd
+- Jordi: de man met het vissershoedje wordt Carlos.

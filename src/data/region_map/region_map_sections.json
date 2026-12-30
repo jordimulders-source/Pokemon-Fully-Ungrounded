@@ -461,9 +461,10 @@
       "height": 5
     },
     {
-      "id": "MAPSEC_MT_PYRE",
-      "x": 16,
-      "y": 4,
+      "id": "MAPSEC_SPOORTUNNEL",
+      "name": "Rusty Rails",
+      "x": 11,
+      "y": 7,
       "width": 1,
       "height": 1
     },
@@ -497,9 +498,10 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_VICTORY_ROAD",
-      "x": 27,
-      "y": 9,
+      "id": "MAPSEC_DISCOGROT",
+      "name": "Cueva Club",
+      "x": 10,
+      "y": 2,
       "width": 1,
       "height": 1
     },
@@ -520,9 +522,10 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_SOUTHERN_ISLAND",
-      "x": 12,
-      "y": 14,
+      "id": "MAPSEC_KRATERGROT",
+      "name": "The Stargazer",
+      "x": 7,
+      "y": 3,
       "width": 1,
       "height": 1
     },
@@ -551,7 +554,7 @@
     },
     {
       "id": "MAPSEC_GLETSJERGROT",
-      "name": "Gletsjergrot",
+      "name": "Meltwater Cave",
       "x": 4,
       "y": 12,
       "width": 1,
@@ -566,9 +569,10 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_UNDERWATER_SEALED_CHAMBER",
-      "x": 11,
-      "y": 10,
+      "id": "MAPSEC_IJSGROT",
+      "name": "Mirror Cave",
+      "x": 16,
+      "y": 8,
       "width": 1,
       "height": 1
     },
@@ -605,7 +609,12 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_INSIDE_OF_TRUCK"
+      "id": "MAPSEC_LAGUNEGROT",
+      "name": "Geyser Grotto",
+      "x": 9,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_SKY_PILLAR",
@@ -1471,7 +1480,7 @@
     },
     {
       "id": "MAPSEC_RUIMTE",
-      "name": "Ruimte",
+      "name": "Outer Sielo",
       "x": 15,
       "y": 10,
       "width": 1,
@@ -1503,7 +1512,7 @@
     },
     {
       "id": "MAPSEC_GLITCH_CITY",
-      "name": "Glitch City",
+      "name": "Placeholder Town",
       "x": 16,
       "y": 13,
       "width": 3,
@@ -1527,7 +1536,7 @@
     },
     {
       "id": "MAPSEC_VERDRONKEN_WOUD",
-      "name": "Igapo Forest",
+      "name": "Igapó Forest",
       "x": 19,
       "y": 10,
       "width": 3,
@@ -1551,7 +1560,7 @@
     },
     {
       "id": "MAPSEC_VISSERSDORP",
-      "name": "Ultimo Puerto",
+      "name": "Último Puerto",
       "x": 22,
       "y": 13,
       "width": 1,
@@ -1567,7 +1576,7 @@
     },
     {
       "id": "MAPSEC_SPOOKTUNNEL",
-      "name": "Spooktunnel",
+      "name": "Midnight Line",
       "x": 11,
       "y": 11,
       "width": 2,
@@ -1687,7 +1696,7 @@
     },
     {
       "id": "MAPSEC_ONWEERSMOERAS",
-      "name": "Onweersmoeras",
+      "name": "Blackout Bog",
       "x": 24,
       "y": 3,
       "width": 2,

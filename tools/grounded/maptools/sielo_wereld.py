@@ -67,11 +67,13 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
     kloven='CUMBIA CANYON',hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
-    oerwouddorp='COPA CABAÑA',koffiedorp='BUENAS TAZAS',meren='CHOCOLAGO',rivierdorp='MERCANOA',vissersdorp='ULTIMO PUERTO',haven='PUERTO SIESTA',hoogmeer='ALTO BAY',
+    oerwouddorp='COPA CABAÑA',koffiedorp='BUENAS TAZAS',meren='CHOCOLAGO',rivierdorp='MERCANOA',vissersdorp='ÚLTIMO PUERTO',haven='PUERTO SIESTA',hoogmeer='ALTO BAY',
     kloofdorp='TERRAZUL',watervalstad='AGUARRIBA',wijnvallei='MALBECA',galapagos='ISLAS CURIOSAS',league='MACHU PIKACHU',kratervallei='LUNA SECA',tafelberg='MESA PERDIDA',
-    sneeuwtoppen='DIENTES BLANCOS',gletsjer='HIELO VIEJO',waterval='GARGANTA FALLS',kleurenberg='PAINTED MOUNTAINS',nevelwoud='SHADY WOODS',verdronkenwoud='IGAPO FOREST',kruinwoud='CANOPIA',
+    sneeuwtoppen='DIENTES BLANCOS',gletsjer='HIELO VIEJO',waterval='GARGANTA FALLS',kleurenberg='PAINTED MOUNTAINS',nevelwoud='SHADY WOODS',verdronkenwoud='IGAPÓ FOREST',kruinwoud='CANOPIA',
     krimpwereld='HORMIGA FIELDS',zwammenrijk='SHROOMVILLE',feewereld='GNOMETOPIA',wolken='CLOUD CONCOURSE',verlaten_ruines='SILENT RUINS',psychictempel='TEMPLE OF CHANGE',schroothoop='STATION UNKNOWN',
     kruinen='CANOPIA',
+    glitchcity='PLACEHOLDER TOWN',onweersmoeras='BLACKOUT BOG',spoortunnel='RUSTY RAILS',ijsgrot='MIRROR CAVE',lagunegrot='GEYSER GROTTO',kratergrot='THE STARGAZER',
+    spooktunnel='MIDNIGHT LINE',gletsjergrot='MELTWATER CAVE',discogrot='CUEVA CLUB',ruimte='OUTER SIELO',
     havenstad='MALOS AIRES',havenstad2='MALOS AIRES',woestijnroute='DULCE DUNES',cactuswoestijn='PINCHO ROAD',
     **{k:'LIANA DROP' for k in REGIO if k.startswith('jungleafdaling')},**{k:'INTI TRAIL' for k in REGIO if k.startswith('inkapad')})
 for k,q in REGIO.items():
@@ -359,7 +361,7 @@ for k,I in INHOUD.items():                                      # nu alle nummer
         doel=ID2.get(q['dest_map'][4:])
         c=q.pop('cel',None)
         if doel and doel!=k: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
-    kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
+    kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE','UNDERGROUND'))
 # ---- binnenkant van de gyms
 def gymtrainer(N,kl,nm,team,intro=None,verlies='',na=None,x=0,y=0,mv='MOVEMENT_TYPE_FACE_DOWN',zicht=1,flag='0'):
     """Trainer in een gym. kl = sleutel uit KL (sielo_regio.py), team = 'SOORT level,SOORT level'. Geeft (trainernummer, object, script, teksten).

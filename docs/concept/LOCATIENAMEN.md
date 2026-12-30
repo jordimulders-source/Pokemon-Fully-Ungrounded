@@ -74,7 +74,7 @@ De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m
 | **Buenas Tazas** | Koffiedorp | *buenas tardes* + *taza* (kopje); Jordi typte "Buenes" |
 | **Chocolago** | Meren | chocola + *lago* (meer) |
 | **Mercanoa** | Rivierdorp | *mercado* (markt) + *canoa* |
-| **Ultimo Puerto** | Vissersdorp | laatste haven |
+| **Último Puerto** | Vissersdorp | laatste haven |
 | **Puerto Siesta** | Haven | haven waar niets gebeurt |
 | **Alto Bay** | Hoog meer | *alto* = hoog; naam van Jordi |
 | **Terrazul** | Kloofdorp | *terraza* + *azul* |
@@ -89,7 +89,7 @@ De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m
 | **Garganta Falls** | Waterval | *garganta* = keel; naam van Jordi |
 | **Painted Mountains** | Kleurenberg | naam van Jordi |
 | **Shady Woods** | Nevelwoud | naam van Jordi |
-| **Igapo Forest** | Verdronken woud | *igapó* = overstroomd bos in de Amazone |
+| **Igapó Forest** | Verdronken woud | *igapó* = overstroomd bos in de Amazone |
 | **Canopia** | Kruinwoud | canopy + utopia |
 | **Hormiga Fields** | Krimpwereld | *hormiga* = mier |
 | **Shroomville** | Zwammenrijk | naam van Jordi |
@@ -98,10 +98,19 @@ De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m
 | **Silent Ruins** | Verlaten ruïnes | naam van Jordi |
 | **Temple of Change** | Psychic tempel | naam van Jordi |
 | **Station Unknown** | Schroothoop | naam van Jordi |
+| **Placeholder Town** (naam van Jordi) | Glitch city | alsof iemand vergat de naam in te vullen; "Glitch City" is al een move van de Missingraph.-lijn |
+| **Blackout Bog** | Onweersmoeras | stroomuitval in het moeras ("is tof ja") |
+| **Rusty Rails** | Spoortunnel | de mijnkar |
+| **Mirror Cave** | IJsgrot | je spiegelbeeld loopt mee |
+| **Geyser Grotto** | Lagunegrot | de vier geisers |
+| **The Stargazer** (naam van Jordi) | Kratergrot | sterrenbeelden lopen |
+| **Midnight Line** | Spooktunnel | de trein van toen, begint bij Station Unknown |
+| **Meltwater Cave** | Gletsjergrot | drijvende ijsblokken |
+| **Cueva Club** | Discogrot | *cueva* = grot |
+| **Outer Sielo** | Ruimte | |
 
 Een naam mag hooguit 96 pixels breed zijn (regiokaart); Painted Mountains is met 95 het breedst.
 
-**Nog open:**
-- **Onweersmoeras:** Relámpantano en Trueno Marsh "geen geschikte" (Jordi). Ronde 2 (Claude): Blackout Bog, Stormy Swamp, Static Marsh, Tormenta Swamp.
-- **Glitch City:** "moeten we iets veranderen gezien de move" (Jordi; de move Glitch City van de Missingraph.-lijn). Voorstellen Claude: Rio de Nada (kapotte kopie van Rio de Saudade, dat ernaast ligt), Copy of Rio, Placeholder, Dataville.
-- **Grotten en overige (voorstellen Claude):** Spoortunnel: Mina Vieja, Rusty Rails; IJsgrot: Mirror Cave, Espejo Cave; Lagunegrot: Pressure Cave, Geyser Grotto; Kratergrot: Stargazer Cave, Starlight Cave; Spooktunnel: Ghost Line, Midnight Line; Gletsjergrot: Meltwater Cave, Drift Cave; Discogrot: Boogie Cave, Cueva Club; Ruimte: Outer Sielo, Zero Gravity.
+Accenten horen erin (Jordi: "nee mogen best met accenten. ik was lui").
+
+**Nog open:** de Salt Cave (werknaam, nog niet gebouwd) en onder water (heet nu gewoon Azul Strait).

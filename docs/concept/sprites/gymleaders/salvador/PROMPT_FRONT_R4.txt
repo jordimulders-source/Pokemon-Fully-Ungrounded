@@ -1,0 +1,18 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the pixel size, the simple faces, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in that style: a Ground-type gym leader who digs salt on a huge, white salt flat in the Andes.
+
+HE IS: a super hard worker who is completely obsessed with salt. Comically, absurdly muscular, a lovable brute: all strength, not much brain, very proud of his salt. A young man with Andean features: copper-brown skin, high cheekbones, dark eyes, black hair.
+
+FIRST IMPRESSION: a walking mountain of muscle, so exaggerated that it is funny, with a huge sweep of black hair. His upper body is a giant upside-down triangle: shoulders three times as wide as his head, upper arms thicker than his head, a barrel chest, a neck as wide as his jaw and a narrow waist. An anime character from a Pokémon game: bold, stylized and exaggerated, with one clear design idea. If you saw only the black silhouette, you would still know who it is.
+
+DESIGN:
+1. HAIR: the sides are shaved short. On top grows one enormous, wild mass of thick black hair that sweeps up and over to one side like a breaking wave and ends in a few big, pointed locks. Pure anime hair, bigger than his face.
+2. CLOTHES: salt worker's clothes as over-the-top fashion. A heavy white work coat with turquoise lining and a big, stiff, upright collar. He has torn off both sleeves to make room for his arms, so the shoulders end in ragged edges. The coat is closed over his chest with one wide turquoise belt and strains to hold his muscles in; its long tails swing out behind his legs. His huge arms are completely bare. White trousers in tall, chunky orange rubber boots. Orange work gloves.
+3. SALT: one rough, white block of salt, larger than his head.
+
+POSE: he has just heaved the block of salt onto one shoulder with one hand and laughs proudly. The other hand makes a big fist in front of his body. One knee is bent, the whole body twists with power. The head, the hair, the neck and the body belong together: they are drawn as one figure, turned in the same direction.
+
+PIXEL ART: a clean sprite on a 64×64 pixel grid, every pixel as large as in the attachment. He is 60 to 62 pixels tall and very broad. Everything fits inside the square. Confident, flowing outlines without stray pixels or jagged steps. Large, simple shapes with two or three flat shades per material, at most 15 colors in total. Every detail is at least one whole pixel, usually two; what does not fit is left out. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: his face, chest and front foot all point to the LEFT edge of the picture. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a pompadour, a rockabilly quiff, a mohawk of separate spikes, a crop top, a tank top, a bare belly, a vest, suspenders, a scarf, a hat, a beard, an angry or evil look, a realistic face, bulging eyes, legs like posts, a square head, chibi proportions, gradients, anti-aliasing, modern HD pixel art, any Pokémon.

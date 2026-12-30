@@ -8,5 +8,6 @@
 - **Ronde 2 (invulling van Claude):** getoupeerd jaren-80-gothkapsel met grote punten, hele punten paars en groen; effen zwarte band zonder ringetje. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-siouxsie-r2`, bijlage: het eigen model uit r1.
 - **Model r2 (30 dec), Jordi:** "Hoofd lijkt nu raar", "Siouxsie heeft nu een raar hoofd omdat die bij het vorige kapsel beter paste". Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: hoofd en haar samen ontworpen, haar opzij met één opgeschoren kant. `PROMPT_FRONT_R3.txt`, balietaak `tr-siouxsie-r3`.
-- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: hoofd en haar passen bij elkaar; opgeschoren kant is meer punk dan de getoupeerde goth van de naamgenoot; kijkt naar rechts. Notitie van Jordi: "Is dat het kapsel dat we zoeken?".
+- **Model r3 (30 dec):** in `r3/`. Mening van Claude: hoofd en haar passen bij elkaar; opgeschoren kant is meer punk dan de getoupeerde goth van de naamgenoot; kijkt naar rechts. Notitie van Jordi: "Is dat het kapsel dat we zoeken?".
+- **Oordeel r3, Jordi (30 dec):** "Siouxsie moet echt goth en niet punk zijn, echt goth girl waar specifieke gasten op vallen". **Ronde 4 (invulling van Claude):** lang getoupeerd haar aan beide kanten, korset, vleermuismouwen, lange kanten rok, volwassen (±25). Prompt `PROMPT_FRONT_R4.txt`, balietaak `tr-siouxsie-r4`.
 - Overworld pas als de front goed is.

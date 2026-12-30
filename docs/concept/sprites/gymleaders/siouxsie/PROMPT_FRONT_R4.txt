@@ -1,0 +1,18 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the pixel size, the simple faces, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in that style: a Poison-type gym leader, a goth girl from the alternative scene of a big city like Buenos Aires.
+
+SHE IS: the ultimate goth girl, the one every shy metalhead has a hopeless crush on: beautiful, mysterious, bored and a little intimidating. A grown woman of about 25 with very pale skin, dark eye makeup and dark lips.
+
+FIRST IMPRESSION: a romantic, elegant goth woman, not a punk: a huge cloud of black hair, a pale face, a tiny waist and a wide black lace skirt. An anime character from a Pokémon game: bold, stylized and exaggerated, with one clear design idea. If you saw only the black silhouette, you would still know who it is.
+
+DESIGN:
+1. HAIR AND HEAD: designed together. Classic 1980s goth hair: long, thick and black, teased high and wide at the crown and falling in big, soft, messy waves on BOTH sides of her face, down over her shoulders to her chest. It grows naturally from her head and frames a small, pale, heart-shaped face. One wide lock on each side is purple with a poison-green tip.
+2. FACE: pretty and cool, both eyes visible. Half-closed green eyes with heavy black eyeliner and small wings, thin eyebrows, dark purple lips with a hint of a smile.
+3. CLOTHES: really good goth fashion, black with the same purple and green as her hair. A black corset with purple lacing in front, bare shoulders and very long, wide bell sleeves that hang down from her wrists like bat wings, with a purple inside. A wide, layered black skirt to the knee in front and almost to the ground behind, with ragged lace edges and one purple and one green layer showing. Black tights and heavy black platform boots with buckles. One plain black band around her neck.
+
+POSE: she leans back on one leg with her hip to the side and looks down at her opponent. One arm is folded in front of her waist, the other hand is raised beside her face and holds a Poké Ball loosely between her fingers. A Poké Ball is a simple round ball of 7 pixels wide, red on top and white below. The head, the hair, the neck and the body belong together: they are drawn as one figure, turned in the same direction.
+
+PIXEL ART: a clean sprite on a 64×64 pixel grid, every pixel as large as in the attachment. She is 60 to 62 pixels tall. Everything fits inside the square. Confident, flowing outlines without stray pixels or jagged steps. Large, simple shapes with two or three flat shades per material, at most 15 colors in total. Every detail is at least one whole pixel, usually two; what does not fit is left out. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: her face, chest and front foot all point to the LEFT edge of the picture. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a shaved side, an undercut, a mohawk, spiky punk hair, short hair, hair over one eye, hair like a wig or a ball around the head, long straight hair with bangs, thin colored stripes, a ring, a pendant, a chain, a hat, wings, a portrait of a real person, a realistic face, bulging eyes, legs like posts, a square head, chibi proportions, gradients, anti-aliasing, modern HD pixel art, any Pokémon.

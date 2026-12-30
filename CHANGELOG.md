@@ -10162,3 +10162,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2270] - Klep van de blonde man
 - Jordi: "de klep is niet goed gekleurd". Nu als op zijn rugsprite: lichtblauw met een donker randje tegen de pet en een zwarte, ronde onderrand; van achteren, van opzij en in de loopframes.
+
+### [v.0.0.2271] - Klep van Mads terug naar de eerste versie
+- Jordi: "de klep was eerst goed", "nu weer fout", "pak gewoon de eerste". Het hoofd van Mads (blonde man) is van achteren en opzij weer exact de allereerste versie, ook in de loopframes.

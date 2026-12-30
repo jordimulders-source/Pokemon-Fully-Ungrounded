@@ -9,4 +9,5 @@
 - **Ronde 2 (invulling van Claude):** hetzelfde ontwerp opnieuw op een zuiver raster, minder en dikkere vlechten, eenvoudiger gezicht en kleding. Meting: 383 van de 1532 modelpixels (25%) hebben detail dat kleiner is dan een pixel; dat valt weg in de game. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-joaninha-r2`, bijlage: het eigen model uit r1.
 - **Model r2 (30 dec), Jordi:** "Zelfde issue?" Ja: 306 van de 1532 pixels (20%) hebben nog te fijn detail. Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: vijf dikke vlechten, hurkhouding. `PROMPT_FRONT_R3.txt`, balietaak `tr-joaninha-r3`.
+- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: zuiver raster (7 van de 1622 te fijn), beste van de drie rondes.
 - Overworld pas als de front goed is.

@@ -9,5 +9,6 @@
 - **Model r2 (30 dec), Jordi:** "Ray is denk ik wel oke? Mits die consistent is en past". Nagemeten: stijl en maat passen, maar zijn benen vallen voor 90% samen met die van de Pokémon Breeder en de houding is dezelfde. De omzetting met handgekozen kleuren staat klaar als keuze: `r2/front.png`. Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: zelfde ontwerp met een eigen houding. `PROMPT_FRONT_R3.txt`, balietaak `tr-ray-r3`.
 - **Houding (Jordi, 30 dec):** "Ja Ray doen we nieuwe houding".
+- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: eigen houding, ouder en vriendelijker; maar korte mouwen, terwijl Jordi "een lange mouwen zwart shirt" vroeg.
 - Overworld pas als de front goed is.
 - **Stijl (Jordi, 30 dec):** "Ray blijft gewoon": geen extra animestijl zoals bij de andere gymleaders.

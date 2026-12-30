@@ -61,6 +61,10 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - **Gevechtsmuziek kiezen naar DJ Rotom (later, Jordi 22 dec):** "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan". Uit `src/option_menu.c`, naar `src/jukebox.c`.
 - Gevechtsinterface zit in de ROM; zelfde stijl voor tas, team en startmenu; eigen titelscherm en game-intro, daarna (na de kaarten) achtergronden per gebied en arena's: `docs/concept/PRESENTATIE.md`.
 
+## Spelmodi en meerdere saves (Jordi, 30 dec)
+- Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
+- Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
+
 ## Losse punten
 - Eigen animaties (`ANIM_FU_*`) per soort aanzetten (Jordi, 18 dec: "Dat komt nog").
 - Kleurvarianten (6 skins per soort, `variant_palettes.h`) voor de nieuwe soorten: later voorleggen.

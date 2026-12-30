@@ -10183,3 +10183,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vastgelegd: Nieves (Ice), Ignacio (Fire), Amara (Dragon) en Joaninha (Bug). De goth girl heeft nog geen naam; Belladonna is afgevallen.
 - Jordi: Ignacio draagt zijn jas over de schouders, schreeuwt en staat in de houding van Infernape. Joaninha krijgt lange box braids in plaats van een afro ("iets veel lenora"). Prompts in de Gemini-balie bijgewerkt.
 - De trainer Ignacio in Dientes Blancos (Sneeuwtoppen) heet nu Evelio.
+
+### [v.0.0.2275] - Spelmodi en meerdere saves vastgelegd
+- Idee van Jordi: Story, Quick, Nuzlocke en Randomizer kiezen bij een nieuw spel, en meerdere saves (reservekopie mag vervallen). Uitgeschreven in `docs/concept/SPELMODI.md`; nog niets gebouwd.

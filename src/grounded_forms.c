@@ -50,20 +50,21 @@ enum Month GetSieloMonth(void)
     return month + MONTH_JAN;
 }
 
+// Zuidelijk halfrond: januari is zomer (Jordi, 30 dec).
 static u32 GetSeason(void)
 {
     switch (GetSieloMonth())
     {
     case MONTH_MAR: case MONTH_APR: case MONTH_MAY:
-        return SEASON_SPRING;
-    case MONTH_JUN: case MONTH_JUL: case MONTH_AUG:
-        return SEASON_SUMMER;
-    case MONTH_SEP: case MONTH_OCT: case MONTH_NOV:
         return SEASON_AUTUMN;
-    case MONTH_DEC: case MONTH_JAN: case MONTH_FEB:
+    case MONTH_JUN: case MONTH_JUL: case MONTH_AUG:
         return SEASON_WINTER;
-    default:
+    case MONTH_SEP: case MONTH_OCT: case MONTH_NOV:
         return SEASON_SPRING;
+    case MONTH_DEC: case MONTH_JAN: case MONTH_FEB:
+        return SEASON_SUMMER;
+    default:
+        return SEASON_SUMMER;
     }
 }
 

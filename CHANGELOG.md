@@ -10400,3 +10400,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2329] - Eén seizoensklok
 - Elke dag op de klok is in heel Sielo een maand (Jordi). Deerling en Sawsbuck volgden nog de echte kalender en lopen nu gelijk met Salterra; in de game en de sim. Gebouwd, niet in de emulator bekeken.
+
+### [v.0.0.2330] - Januari is zomer
+- De seizoenen in Sielo lopen zoals op het zuidelijk halfrond (Jordi): Deerling en Sawsbuck dragen in december-februari hun zomerkleed, in juni-augustus hun wintervacht. In de game en de sim.

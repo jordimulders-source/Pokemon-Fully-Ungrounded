@@ -91,7 +91,7 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
   - **Besloten (Jordi, 30 dec):** "en pokemon die maar op 1 plek zitten en waarvan het logisch is dat ze ergens heen trekken met een bepaald seizoen dat mag wel, of dat ze in de nacht er niet zijn bijv".
   - **Vaste bewoners (Jordi, 30 dec):** "maar swablu en altaria regional blijven in het donderwolk gebied wat er ook gebeurt", "als voorbeeld". Welke soorten nog meer altijd op hun plek blijven, is open: aan Jordi voorleggen.
   - **Besloten (Jordi, 30 dec), hoe snel de seizoenen gaan:** "Elke dag een maand". Eén klok voor alles: `GetSieloMonth` (`src/grounded_forms.c`); dag 1 van een nieuw spel is januari.
-  - Open: is januari in Sielo zomer (zoals in Zuid-Amerika) of winter? Deerling en Sawsbuck staan nu op winter in december-februari.
+  - **Besloten (Jordi, 30 dec), januari is zomer:** "akkoord, zomer". Zomer december-februari, herfst maart-mei, winter juni-augustus, lente september-november.
   - Gevolg (telling 30 dec, `src/data/wild_encounters.json`): 198 van de 477 wilde soorten en vormen staan op maar één plek en kunnen daar dus alleen zeldzaam worden, tenzij ze ergens anders heen trekken.
   - Voorstel Claude (open): eerst een proef op een paar routes. Basis zijn de tabellen van `VINDPLAATSEN.md`. Kappen en herstellen wacht op Jordi's verhaal.
 - **Hard mode:** kampioen die jou kent, en mogelijk een zelflerende AI: `SPELMODI.md`.

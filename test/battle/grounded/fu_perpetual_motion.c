@@ -234,3 +234,38 @@ SINGLE_BATTLE_TEST("Perpetual Motion also blocks Speed drops from the holder's o
             EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
     }
 }
+
+// Jordi, 30 dec: "als de ability van cryomet verdwijnt of wordt uitgeschakeld dan dus wel he"
+SINGLE_BATTLE_TEST("Perpetual Motion no longer protects Speed once the ability is suppressed or replaced")
+{
+    enum Move remove, move;
+    s32 stage;
+    PARAMETRIZE { remove = MOVE_GASTRO_ACID; move = MOVE_SKUNK_SPRAY; stage = 0; }
+    PARAMETRIZE { remove = MOVE_GASTRO_ACID; move = MOVE_TWIN_TAILS;  stage = 1; }
+    PARAMETRIZE { remove = MOVE_GASTRO_ACID; move = MOVE_SCARY_FACE;  stage = 0; }
+    PARAMETRIZE { remove = MOVE_WORRY_SEED;  move = MOVE_SKUNK_SPRAY; stage = 0; }
+    PARAMETRIZE { remove = MOVE_WORRY_SEED;  move = MOVE_TWIN_TAILS;  stage = 1; }
+    PARAMETRIZE { remove = MOVE_WORRY_SEED;  move = MOVE_SCARY_FACE;  stage = 0; }
+    GIVEN {
+        PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); Speed(10); }
+        OPPONENT(SPECIES_MACHAMP) { Speed(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_AGILITY); MOVE(opponent, remove); }
+        TURN { MOVE(opponent, move); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + stage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Perpetual Motion does not protect Speed under Neutralizing Gas")
+{
+    GIVEN {
+        PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
+        OPPONENT(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SCARY_FACE); }
+        TURN { MOVE(player, MOVE_HAMMER_ARM); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 3);
+    }
+}

@@ -387,6 +387,49 @@ def steiger(s, ho, sp, gl, g):
             s.img[y0 - h:y0 + 1, x0:x0 + b] = ho + 2; s.img[y0 - h:y0 + 1, x0] = ho + 1; s.img[y0 - h, x0:x0 + b] = ho
 
 
+def loopbrug(s, ho, g):
+    """loopbrug (ronde 4): ligt recht in beeld, op gelijke hoogte met het verre platform en in precies hetzelfde hout: licht randje, voegen om de
+    zeven beeldpunten die doorlopen in de zijkant (5 dik), schaduw eronder (3) en dezelfde poten. Komt aan op een grasveldje"""
+    x0, voor, achter = 80, 70, 62; ex, ey, ea, eb = 71, 65, 18, 6; e = lambda k=0, u=0: ((xx - ex) / (ea + u)) ** 2 + ((yy - ey - k) / (eb + u * .3)) ** 2 < 1
+    s.img[e(4, 1)] = g + 4; s.img[e(3)] = ho + 3; s.img[e(2)] = ho + 2; s.img[e(1)] = ho + 1                       # zandrand van de kaart, met schaduw op het water
+    s.img[e()] = g + 1; s.img[e() & ~np.roll(e(), 1, 0)] = g; s.img[e() & ~np.roll(e(), -1, 0) & (xx > ex - 8)] = g + 2
+    for x, y in ((59, 66), (66, 68), (73, 66)):                              # drie graspolletjes
+        for dx, dy, c in ((-1, -1, g), (0, 0, g + 2), (1, -2, g), (1, -1, g + 2), (2, 0, g + 2), (3, -1, g)): s.img[y + dy, x + dx] = c
+    for p in (87, 106): s.img[voor + 9:voor + 12, p:p + 4] = [ho + 2, ho + 2, ho + 3, ho + 3]
+    X = slice(x0, 122); naad = (xx % 7 == 0) & (xx > x0 + 2); na = np.roll(naad, 1, 1)
+    vak = np.zeros((H, W), bool); vak[achter:voor + 1, X] = True; zij = np.zeros((H, W), bool); zij[voor + 1:voor + 6, X] = True
+    s.img[voor + 6:voor + 9, X] = g + 4; s.img[zij] = ho + 2; s.img[zij & naad] = ho + 3
+    s.img[vak] = ho + 1; s.img[vak & na] = ho; s.img[vak & naad] = ho + 2; s.img[achter, X] = s.img[voor, X] = ho; s.img[achter:voor + 1, x0] = ho
+
+
+def golven(s, gl, seed=74):
+    """bewegend water (ronde 4): het vlak zelf staat stil. Gebogen golflijntjes gaan twee beeldlijnen op en neer (rij 0, 1, 2, 1, om en om in tegenfase),
+    in drie zones omdat het water naar voren donkerder wordt; onder het licht liggen streepjes die glinsteren"""
+    r = np.random.default_rng(seed); zone = []
+    bij = lambda y, t: np.array([np.interp(y, [h[0] for h in s.helling], [h[1 + t][i] for h in s.helling]) for i in range(3)])
+    for y0, y1 in ((56, 72), (72, 88), (88, 112)):
+        uit = [bij((y0 + y1) / 2, t) * .97 for t in range(3)]; aan = [bij((y0 + y1) / 2, t) * .46 + np.array(s.kleur[gl + 1][t]) * .54 for t in range(3)]
+        a = s.k(*[[aan[t], uit[t], uit[t], uit[t]] for t in range(3)]); b = s.k(*[[uit[t], aan[t]] for t in range(3)]); s.kring(a, 4, TEMPO4); s.kring(b, 2, TEMPO4); zone.append((y0, y1, a, b))
+    vol = lambda y, x, n: len(set(np.unique(s.img[y // 8 * 8:y // 8 * 8 + 8, x // 8 * 8:x // 8 * 8 + 8])) | set(n)) <= 14
+    vrij_ = lambda y0, y1, x0, x1: y1 <= H and (s.img[y0:y1, np.arange(x0, x1) % W] == L).all() and not PLAT[y0:y1, np.arange(x0, x1) % W].any()
+    n = 0
+    for y0, y1, a, b in zone:
+        for k in range(1500):
+            y = int(r.integers(y0 + (y0 == 56) * 3, min(y1, 110) - 3)); u = (y - 56) / 55; l = int(r.integers(6, 9) + 5 * u); x = int(r.integers(0, W)); m = 1
+            if not vrij_(y - m, min(y + 4 + m, H), x - 2, x + l + 2): continue
+            if not all(vol(y + j, (x + i) % W, (a, a + 1, a + 2, a + 3, b, b + 1)) for i in (0, l) for j in (0, 3)): continue
+            fase = n % 2; n += 1
+            for i in range(l):
+                Y, X = y + (i < l * .25 or i >= l * .75), (x + i) % W; s.img[Y, X] = a + 2 * fase; s.img[Y + 1, X] = b; s.img[Y + 2, X] = a + 2 - 2 * fase
+    for k in range(150):                                                                   # glinstering in de lichtbaan
+        y = int(56 + r.random() * 52); l = 3 + (y > 70) + 2 * (y > 88); x = int(80 + r.normal() * (9 + (y - 56) * .2))
+        if vrij_(y - 1, y + 2, x - 2, x + l + 2) and all(vol(y, q % W, range(gl, gl + 4)) for q in (x, x + l)): s.img[y, x:x + l] = gl + k % 4
+    return n
+
+
+TEMPO4 = 26
+
+
 def verdronkenwoud(ronde=1):
     s = Scene('verdronkenwoud'); s.schaduw = [(118, 80, 62), (118, 66, 66), (40, 40, 68)]
     s.helling = [(0, (120, 196, 226), (110, 86, 164), (12, 22, 62)), (26, (212, 238, 214), (246, 160, 130), (36, 62, 112)), (47, (255, 250, 202), (255, 224, 142), (84, 122, 156)),
@@ -411,9 +454,9 @@ def verdronkenwoud(ronde=1):
     for y in range(HOR, 64):
         k = y - HOR; e = np.roll(di, int(5 * np.sin(k * 2.1))) + 2.6 * np.sin(X * 2 * np.pi / W * 11 + k // 2 * 2.4)
         s.img[y] = np.where((k < di * .7) | (k % 2 == 0) & (k < e * 1.25), sp + min(k // 5, 2), L)
-    if ronde > 2: gl = s.k([(244, 252, 222), (206, 240, 208), (166, 224, 194), (206, 240, 208)], [(255, 240, 190), (255, 210, 146), (236, 172, 132), (255, 210, 146)], [(200, 222, 248), (140, 178, 218), (92, 134, 180), (140, 178, 218)])
+    if ronde == 3: gl = s.k([(244, 252, 222), (206, 240, 208), (166, 224, 194), (206, 240, 208)], [(255, 240, 190), (255, 210, 146), (236, 172, 132), (255, 210, 146)], [(200, 222, 248), (140, 178, 218), (92, 134, 180), (140, 178, 218)])
     else: gl = s.k([(255, 255, 236), (204, 240, 206), (130, 206, 180), (204, 240, 206)], [(255, 250, 206), (255, 206, 140), (214, 134, 118), (255, 206, 140)], [(222, 238, 255), (120, 160, 206), (56, 96, 142), (120, 160, 206)])
-    s.kring(gl, 4, 11 if ronde < 3 else 26)
+    s.kring(gl, 4, 11 if ronde < 3 else 26 if ronde == 3 else TEMPO4)
     # bomen die in het water staan, met spiegelbeeld
     def boom(x, voet, w_, top, a, b, sd, kl=0):
         for y in range(voet, min(H, voet + int((voet - top) * .55))):                       # spiegelbeeld van de stam
@@ -423,7 +466,18 @@ def verdronkenwoud(ronde=1):
         stam(s, x, top, voet, w_, st, 1.5, sd, .8, w_ > 6, 4)
         for g_ in (-1, 1):
             m_, fx, wa = tak([(x, top + b * 1.7), (x + g_ * a * .35, top + b), (x + g_ * a * .55, top + b * .4)], w_ * .5, w_ * .3); schors(s, m_, fx, st)
-        ra = (np.abs((dxw(x) / (w_ * 1.55)) ** 2 + ((yy - voet) / (w_ * .28 + .8)) ** 2 - 1) < .30) & (yy >= voet) & ~PLAT; s.img[ra] = gl + 1       # kring in het water rond de stam
+        if ronde > 3:                                                                       # kringen die vanaf de stam uitdijen: de lichte ring loopt door drie banen
+            for k in range(2 + (w_ > 9)):
+                if w_ < 9:                                                                  # verre stammen: korte liggende streepjes die naar buiten lopen
+                    for g_ in (-1, 1):
+                        for i in range(4):
+                            X = int(round(x + g_ * (w_ * 1.05 + 1 + k * 3.4 + i))) % W
+                            if not PLAT[voet + k, X]: s.img[voet + k, X] = gl + (4 - k) % 4
+                    continue
+                a_, b_ = w_ * 1.35 + k * 4.5, w_ * .26 + .8 + k * 1.9
+                e = (dxw(x) / a_) ** 2 + ((yy - voet) / b_) ** 2; e2 = (dxw(x) / (a_ - 1.6)) ** 2 + ((yy - voet) / (b_ - .95)) ** 2
+                s.img[(e < 1) & (e2 >= 1) & (yy >= voet) & (np.abs(dxw(x)) > w_ * .75) & ~PLAT] = gl + (4 - k) % 4
+        ra = (ronde < 4) & (np.abs((dxw(x) / (w_ * 1.55)) ** 2 + ((yy - voet) / (w_ * .28 + .8)) ** 2 - 1) < .30) & (yy >= voet) & ~PLAT; s.img[ra] = gl + 1       # kring in het water rond de stam
         t = bollen(kruin(x, top, a, b, sd, .40, .4), 5, 30 + sd, .95); m_ = t > 0; s.img[m_] = (g + t - 1)[m_]
     boom(128, 51, 4, 30, 13, 7, 3); boom(220, 52, 5, 22, 19, 10, 5); boom(166, 50, 3.4, 33, 11, 6, 8); boom(50, 57, 6, 17, 21, 11, 6); boom(6, 84, 15, 6, 33, 14, 4)
     # vlonder in perspectief: planken, balk, palen met spiegelbeeld
@@ -432,7 +486,8 @@ def verdronkenwoud(ronde=1):
     y = 111.
     voegen = []; z_ = 63.
     while z_ > 3.2: voegen.append(48 + z_); z_ *= .925
-    if ronde > 2: steiger(s, ho, sp, gl, g)
+    if ronde == 3: steiger(s, ho, sp, gl, g)
+    if ronde > 3: loopbrug(s, ho, g)
     for y in range(49, H if ronde < 3 else 0):
         dik = max(1, round((y - 48) * .085))
         X = np.arange(int(round(lx[y])), int(round(rx[y])) + 1)
@@ -458,15 +513,16 @@ def verdronkenwoud(ronde=1):
                 Y = yp + int(h * .9) + j
                 if Y < H and j % 3 and not PLAT[Y, x0:x0 + b].any() and s.img[Y, x0] == L: s.img[Y, x0:x0 + b] = sp + 2
     # schittering: liggende streepjes, dicht onder het licht en verder verspreid
-    for k in range(420):
+    for k in range(420 if ronde < 4 else 0):
         y = int(HOR + 1 + r.random() ** 1.5 * 60); br = 7 + (y - HOR) * .35; x_ = int(80 + r.normal() * br) if k % 3 else int(r.integers(2, 250)); l = 2 + (y > 58) * 2 + (y > 78) * 3
         if y > 109 or not 2 < x_ < 244 or PLAT[max(0, y - 1):y + 2, x_ - 2:x_ + l + 2].any() or not (s.img[y - 1:y + 2, x_ - 1:x_ + l + 1] == L).all(): continue
         s.img[y, x_:x_ + l] = gl + k % 4
     # plukken lelieblad, zoals op de kaart
-    for x_, y, a in ((30, 73, 6), (60, 90, 8), (30, 97, 9), (170, 97, 9), (222, 103, 11), (196, 108, 8), (74, 66, 4) if ronde < 3 else (62, 68, 5)):
+    for x_, y, a in ((30, 73, 6), (60, 90, 8), (30, 97, 9), (170, 97, 9), (222, 103, 11), (196, 108, 8), (74, 66, 4) if ronde < 3 else (62, 68, 5) if ronde == 3 else (107, 91, 8)):
         for o, p_, q_ in ((-.8, 0, .55), (.75, .3, .6), (0, -.35, .6), (.1, .9, .5)):
             e = np.hypot(dxw(x_ + o * a) / (a * q_), (yy - y - p_ * a * .3) / (a * q_ * .36)); hoek = np.arctan2((yy - y - p_ * a * .3) * 2.6, dxw(x_ + o * a)); m = (e < 1) & (np.abs(hoek + .7) > .28) & ~PLAT
             s.img[np.roll(m, 1, 0) & ~PLAT & ~m & (yy > 60)] = g + 4; s.img[m] = g + 1; s.img[m & (e > .62) & (yy < y + p_ * a * .3)] = g; s.img[m & (e > .72) & (yy > y + p_ * a * .3)] = g + 2
+    if ronde > 3: golven(s, gl)
     # platforms: ronde vlonders van planken op palen
     for p, sd in ((FOE, 9), (ME, 12)):
         for dx in (-50, -32, -11, 11, 32, 50)[ronde > 2 and p is FOE:]:               # ronde 3: geen poot vlak achter de vlonder
@@ -477,6 +533,7 @@ def verdronkenwoud(ronde=1):
         vo = ((yy - p[1]) * 1.0 + 40.5) % 4.0; rij_ = ((yy - p[1] + 40.5) // 4).astype(int); s.img[(f < .93) & (vo < 1)] = ho + 2; s.img[(f < .93) & (vo >= 1) & (vo < 2) & (rij_ % 3 != 1)] = ho
         kop = (xx - p[0] + rij_ * 37) % 58 < 1; s.img[(f < .93) & kop] = ho + 2
         s.img[(f >= 1) & (np.roll(f, 5, 0) < 1) & (xx % 7 == 0) & (yy > p[1])] = ho + 3
+    if ronde > 3: m = (s.img == g + 4) & (yy > 70) & (yy < 76) & (xx > 80) & (xx < 119) & (schijf(FOE) > 1); s.img[m] = np.where(xx % 7 == 0, ho + 3, ho + 2)[m]      # zijkant loopt door tot aan het platform
     s.banden = [(0, 0, 0)]                                                                   # de wolken staan stil: op dezelfde lijnen staan boomkruinen
     s.deeltjes = (5, 2, 1, 4, [(170, 210, 90), (250, 180, 84), (90, 140, 130)])
     return s
@@ -488,4 +545,10 @@ def verdronkenwoud_3():
     return s
 
 
-SCENES = [kruinwoud, vrij(kruinwoud, 20), astrazonas, nevelwoud, nevelwoud_2, verdronkenwoud, vrij(verdronkenwoud), verdronkenwoud_3]
+def verdronkenwoud_4():
+    """versie 3 met een nieuwe loopbrug in het hout van de platforms en water dat zichtbaar golft"""
+    s = vrij(lambda: verdronkenwoud(4))(); s.naam = 'verdronkenwoud_4'; s.zacht = True; s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3)
+    return s
+
+
+SCENES = [kruinwoud, vrij(kruinwoud, 20), astrazonas, nevelwoud, nevelwoud_2, verdronkenwoud, vrij(verdronkenwoud), verdronkenwoud_3, verdronkenwoud_4]

@@ -11,7 +11,7 @@
 | 1 Ground, Salterra | De Zandloper | zand dat je boven weglaat, ligt beneden als trap | "goed" |
 | 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Ontdooien oke, maar wat gebeurt er als je de verkeerde ontdooit?" (30 dec): antwoord hieronder |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
-| 4 Dragon, Las Ruincas | nog open | De Slapende Draak is eruit | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
+| 4 Dragon, Las Ruincas | De Waaghals (voorstel) | Bagon springt van elke rand; wat hij breekt, wordt jouw weg | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
 | 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit; vol is hij een Swalot | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec) |
 | 6 Bug, Rio de Saudade | De Stoet | wie je verslaat, sluit achter je aan in een lange rups | "klinkt goed" |
 | 7 Grass, Switi Moksi City | Het Dakraam | planten groeien waar jij het zonlicht laat vallen | "ook tof" |
@@ -41,6 +41,15 @@ Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/
 - **Trainers:** ze doen een dutje naast de route. Komt de vlam langs, dan zijn ze wakker en boos. Je kiest dus zelf wie je bevecht; er is altijd een route langs iedereen voor wie EXP wil.
 - **Lijkt op:** de brekende ijsvloer (je eigen pad telt), maar dan is het pad het gereedschap.
 - **Techniek:** middel. Spoor bijhouden als lijst van tegels, vlam als object dat die lijst afloopt.
+
+## 4. Dragon: De Waaghals (voorstel van Claude, 30 dec, wacht op Jordi)
+- **Zo speelt het:** Bagon wil vliegen en springt dus overal vanaf. De gym is een ruïne in terrassen. Zet je hem neer en moedig je hem aan, dan rent hij die kant op, springt van de rand en landt een terras lager op zijn keiharde kop.
+- **Wat hij stukmaakt, is jouw weg:** een zwakke vloer breekt open tot een trapgat, een pilaar valt om en wordt een brug, een losse steen schiet in zijn sleuf.
+- **De denkstap:** hij kan alleen naar beneden. Elke sprong kost hoogte, dus je kiest welke rand eerst komt en vanaf welke plek hij springt. Beneden raakt hij iets wat je boven nog nodig had.
+- **Terugzetten:** een hijsmand brengt hem en de zaal terug naar het begin.
+- **Einde:** bij de leader vliegt een Salamence over, en Bagon kijkt.
+- **Lijkt op:** stenen door gaten duwen (Victory Road), maar hier telt van welke rand en in welke richting hij springt.
+- **Techniek:** middel. Een object met een vaste sprong, en vloer, pilaar en sleuf als tegelwissels zoals in De Zandloper.
 
 ## 4. Dragon: De Slapende Draak (vervallen)
 **Vervallen (Jordi, 30 dec):** generieke draak, meer iets voor een fantasy-RPG. Nieuw idee met echte Pokémon volgt. Oude uitwerking:
@@ -85,6 +94,6 @@ Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/
 - **Techniek:** hoog. Planeten als grote objecten waar de speler op meebeweegt; eerst een proefzaal met twee planeten bouwen.
 
 ## Aan Jordi
-1. Dragon: welk nieuw idee?
+1. Dragon: is De Waaghals met Bagon wat?
 
 Bouwvolgorde: eerst de vijf die goed zijn (De Zandloper, De Lont, De Stoet, Het Dakraam, De Planeten).

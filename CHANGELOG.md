@@ -10448,3 +10448,26 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
 - De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.
 - Nog niet te zien in het gewone spel: de gymleiders bestaan nog niet als trainer. Geluid volgt.
+
+### [v.0.0.2343] - Gymleaders: Siouxsie en Nieves
+- Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
+- Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.
+
+### [v.0.0.2344] - Gymleaders in hun gyms
+- Salvador, Ignacio, Joaninha, Ray en Cosmo staan op het podium van hun gym en zeggen wie ze zijn (plaatshouder, nog geen gevecht).
+- De sprites van Amara en Siouxsie zitten in de ROM en wachten op hun gymzaal.
+- Tweede overworld van Nieves omgezet; wacht op Jordi.
+
+### [v.0.0.2345] - Overworlds van Pokémon: ronde 1 binnen
+- Acht modellen van Gemini bekeken op ware grootte (`docs/concept/sprites/extra_sprites/vel_eerst_r1.png`); wachten op Jordi.
+- Scrapstack, Mamallpa en Yakuray staan opnieuw klaar in de balie, nu met een echte overworld als tweede bijlage (idee van Jordi).
+
+### [v.0.0.2346] - Gymleaders: Nieves en Salvador opnieuw
+- Nieves krijgt een vol, rond kapsel en Salvador nieuwe schaduwen: twee prompts in de Gemini-balie.
+
+### [v.0.0.2347] - Salvador: nieuwe tinten
+- Licht en schaduw op gezicht, haar, armen en hemd van zijn overworld; de vorm is gelijk gebleven.
+
+### [v.0.0.2348] - Nieves in haar gym
+- Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
+- Salvadors nieuwe tinten zijn goedgekeurd.

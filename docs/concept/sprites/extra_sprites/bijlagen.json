@@ -87,5 +87,17 @@
  "md-knuffel-palpaca": "6d81bad67d0588b5dcc65a8ef5dbdd56",
  "md-knuffel-gumfish": "19afa82401dd726943228aebb8580493",
  "md-arcanine-finale": "fc734d20c1cc373e74b8ef18d0627daa",
- "md-hydreigon-finale": "c28b09e2fdeba70ecd2600c4637f45b2"
+ "md-hydreigon-finale": "c28b09e2fdeba70ecd2600c4637f45b2",
+ "ow-scrapstack-r2": [
+  "8d367ca13f77aab4476fc0af6660a4da",
+  "f37e1fd15f927a49a99bd93c00d0d9f8"
+ ],
+ "ow-mamallpa-r2": [
+  "af3d5aad8ed4b5a8c61b389798e19f3b",
+  "1ba26044d25e1cee5415cc2a1dfc9cc7"
+ ],
+ "ow-yakuray-r2": [
+  "cd2ce41a0356fb03661e08d7f9c6bd92",
+  "cc145b51ff1199c283feea0e65f77f7d"
+ ]
 }

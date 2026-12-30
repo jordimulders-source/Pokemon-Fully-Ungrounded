@@ -373,6 +373,7 @@ def gymtrainer(N,kl,nm,team,intro=None,verlies='',na=None,x=0,y=0,mv='MOVEMENT_T
     return tid,obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,s,flag=flag,mv=mv,tr=zicht),f'{s}::\n\ttrainerbattle_single {tid}, {N}_Text_{nm}Intro, {N}_Text_{nm}Defeat\n\tmsgbox {N}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n',t
 for k,(n_,fn) in gymzalen.GYM.items():
     naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst,trainer=gymtrainer)); FL+=vl_
+    ob,bg,scr=gymzalen.leider(k,naam+'_Gym',ob,bg,scr)
     kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):

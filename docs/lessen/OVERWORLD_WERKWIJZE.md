@@ -24,6 +24,11 @@ Nieuw gesprek, alleen de bijlage met onze sprites op 8× naast elkaar (geen voor
 
 Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in plaats van alleen de front, de bouw expliciet in woorden, en een AVOID-regel. Volledige tekst en rondes: `docs/concept/sprites/zapacha/overworld/PROMPT_OW.md`.
 
+## Tweede bijlage als hij niet draait (Jordi, 31 dec: "ik denk dat we bijlagen erbij moeten doen")
+- Vogels, viervoeters en symmetrische vormen draaide Gemini goed met alleen front + rug (Pumakay, Kunturay, Regiaqua, Regicosmo). Een hoop, berg of figuur zonder duidelijke voorkant (Scrapstack, Mamallpa) kwam drie keer in de schuine gevechtsstand terug.
+- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (Varoom, Jynx, Serperior), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Nog niet bewezen bij Pokémon; bij de gymleaders werkte het.
+- Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
+
 ## Lat (Jordi, 19 nov)
 "ik vind hem ook gewoon af, de overworld sprites hoeven allemaal niet perfect te zijn, ze moeten herkenbaar zijn en consistent". Dus weinig rondes: zodra hij herkenbaar is en consistent met de bestaande overworldsprites, is hij af.
 
@@ -63,3 +68,6 @@ Jordi: kop "verschrikkelijk", ogen "wederom gewoon niet goed", heupen te dik, st
 - **Eerst groot kijken wat de houding ís (Jordi, 31 dec: "Brendan zit, hij staat niet", "Kijk nou eens goed"):** zet het voorbeeldframe op 14x naast het staande frame en mét de blob erachter voordat je iets overneemt, en meet per frame ook de ogen (hij kijkt niet steeds hetzelfde).
 - **Overnemen = kopiëren, niet natekenen (Jordi, 31 dec: "Zucht doe dat dan", "lekker weer opnieuw tekenen wat je niet kan"):** neem een houding pixel voor pixel over uit het voorbeeldframe en verander alleen de kleur per deel (`tools/grounded/protagonist/brendan.py`), en controleer met een script dat elke pixel klopt. Een gedraaid hoofd bij de worp is maar een klein stukje (Jordi, 31 dec: "zo ver draait het hoofd ook weer niet"), dus niet het zijhoofd: gezicht 2 pixels opzij, muts of haar 1, linkeroor weg, rechteroor 1 breder, ogen 1 rij omhoog (`kwartslag()` in `standen.py`). Alleen de ogen verschuiven is te weinig. Schrijf nooit "overgezet" als het nagetekend is.
 - **Gymleader-prompt werkt (Jordi, 31 dec: "design is bij allemaal goed"):** alleen het front plus een originele Emerald-sprite als mal gaf acht van de acht keer een zuiver raster (`gymleaders/ow/maak.py`). Hoge kapsels en brede lijven worden 22 tot 25 hoog: het maximum is 21. Haal hele rijen weg die op hun buur lijken, nooit kolommen (`gymleaders/ow/r2.py`), en meet met `gymleaders/ow/meet.py`.
+- **Niet inkorten in het haar (Jordi, 31 dec, over Nieves: "deflated doordat uit haar kapsel gesneden is"):** rijen weghalen kost volume en schaduw. Is een model te lang, vraag dan een nieuw model met vakken van precies 16x21 cellen (`gymleaders/ow/maak_r3.py`); rijen weghalen mag hooguit bij 1 rij. Controleer daarna gezicht en haar op drie tinten (licht midden, schaduw onder het haar, donkere kaak).
+- **Klopt alleen de tint niet, doe het dan zelf (Jordi, 31 dec: "dat kan jij toch zelf?"):** geen nieuwe Gemini-ronde. Leg een Emerald-sprite ernaast en verander per pixel alleen de tint, met een controle dat het silhouet gelijk blijft (`gymleaders/ow/r3_salvador.py`).
+- **Vakken van 16x21 werken (31 dec):** Nieves kwam meteen precies 21 hoog terug. In kleine details tekent Gemini soms halve pixels: neem dan de kleur met het grootste oppervlak in de cel (`gymleaders/ow/r4_nieves.py`), niet het gemiddelde.

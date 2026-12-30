@@ -3043,6 +3043,7 @@ BattleScript_FaintedMonTryChoose:
 	setbyte sSHIFT_SWITCHED, 1
 BattleScript_FaintedMonSendOutNew:
 	fufinale FU_FINALE_TALK
+	fufinale FU_FINALE_START
 	drawpartystatussummary BS_FAINTED
 	getswitchedmondata BS_FAINTED
 	switchindataupdate BS_FAINTED
@@ -3082,6 +3083,7 @@ BattleScript_HandleFaintedMonMultipleStart::
 BattleScript_HandleFaintedMonLoop::
 	switchhandleorder BS_FAINTED, 3
 	fufinale FU_FINALE_TALK
+	fufinale FU_FINALE_START
 	drawpartystatussummary BS_FAINTED
 	getswitchedmondata BS_FAINTED
 	switchindataupdate BS_FAINTED

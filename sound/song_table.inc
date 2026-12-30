@@ -357,179 +357,179 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_littleroot_test weg (ongebruikt, v0.9.231)
-	song mus_gsc_route38, MUSIC_PLAYER_BGM, 0
-	song mus_caught, MUSIC_PLAYER_BGM, 0
-	song mus_victory_wild, MUSIC_PLAYER_BGM, 0
-	song mus_victory_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_victory_league, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 351; was mus_gsc_route38 (uit de ROM)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 352; was mus_caught (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 353; was mus_victory_wild (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 354; was mus_victory_gym_leader (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 355; was mus_victory_league (plaatshouder)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_c_comm_center weg (ongebruikt, v0.9.231)
-	song mus_gsc_pewter, MUSIC_PLAYER_BGM, 0
-	song mus_c_vs_legend_beast, MUSIC_PLAYER_BGM, 0
-	song mus_route101, MUSIC_PLAYER_BGM, 0
-	song mus_route110, MUSIC_PLAYER_BGM, 0
-	song mus_route120, MUSIC_PLAYER_BGM, 0
-	song mus_petalburg, MUSIC_PLAYER_BGM, 0
-	song mus_oldale, MUSIC_PLAYER_BGM, 0
-	song mus_gym, MUSIC_PLAYER_BGM, 0
-	song mus_surf, MUSIC_PLAYER_BGM, 0
-	song mus_petalburg_woods, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 357; was mus_gsc_pewter (uit de ROM)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 358; was mus_c_vs_legend_beast (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 359; was mus_route101 (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 360; was mus_route110 (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 361; was mus_route120 (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 362; was mus_petalburg (uit de ROM)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 363; was mus_oldale (plaatshouder)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 364; was mus_gym (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 365; was mus_surf (plaatshouder)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 366; was mus_petalburg_woods (plaatshouder)
 	song mus_level_up, MUSIC_PLAYER_SE2, 2
 	song mus_heal, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_badge, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_item, MUSIC_PLAYER_SE2, 2
 	song mus_evolved, MUSIC_PLAYER_SE2, 2
 	song mus_obtain_tmhm, MUSIC_PLAYER_SE2, 2
-	song mus_lilycove_museum, MUSIC_PLAYER_BGM, 0
-	song mus_route122, MUSIC_PLAYER_BGM, 0
-	song mus_oceanic_museum, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 373; was mus_lilycove_museum (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 374; was mus_route122 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 375; was mus_oceanic_museum (uit de ROM)
 	song mus_evolution_intro, MUSIC_PLAYER_SE2, 2
-	song mus_evolution, MUSIC_PLAYER_BGM, 0
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 377; was mus_evolution (plaatshouder)
 	song mus_move_deleted, MUSIC_PLAYER_SE2, 2
-	song mus_encounter_girl, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_male, MUSIC_PLAYER_BGM, 0
-	song mus_abandoned_ship, MUSIC_PLAYER_BGM, 0
-	song mus_fortree, MUSIC_PLAYER_BGM, 0
-	song mus_birch_lab, MUSIC_PLAYER_BGM, 0
-	song mus_b_tower_rs, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_swimmer, MUSIC_PLAYER_BGM, 0
-	song mus_cave_of_origin, MUSIC_PLAYER_BGM, 0
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 379; was mus_encounter_girl (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 380; was mus_encounter_male (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 381; was mus_abandoned_ship (uit de ROM)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 382; was mus_fortree (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 383; was mus_birch_lab (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 384; was mus_b_tower_rs (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 385; was mus_encounter_swimmer (plaatshouder)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 386; was mus_cave_of_origin (plaatshouder)
 	song mus_obtain_berry, MUSIC_PLAYER_SE2, 2
 	song mus_awaken_legend, MUSIC_PLAYER_SE2, 2
 	song mus_slots_jackpot, MUSIC_PLAYER_SE2, 2
 	song mus_slots_win, MUSIC_PLAYER_SE2, 2
 	song mus_too_bad, MUSIC_PLAYER_SE2, 2
-	song mus_roulette, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p1, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p2, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p3, MUSIC_PLAYER_BGM, 0
-	song mus_link_contest_p4, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_rich, MUSIC_PLAYER_BGM, 0
-	song mus_verdanturf, MUSIC_PLAYER_BGM, 0
-	song mus_rustboro, MUSIC_PLAYER_BGM, 0
-	song mus_poke_center, MUSIC_PLAYER_BGM, 0
-	song mus_route104, MUSIC_PLAYER_BGM, 0
-	song mus_route119, MUSIC_PLAYER_BGM, 0
-	song mus_cycling, MUSIC_PLAYER_BGM, 0
-	song mus_poke_mart, MUSIC_PLAYER_BGM, 0
-	song mus_littleroot, MUSIC_PLAYER_BGM, 0
-	song mus_mt_chimney, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_female, MUSIC_PLAYER_BGM, 0
-	song mus_lilycove, MUSIC_PLAYER_BGM, 0
-	song mus_route111, MUSIC_PLAYER_BGM, 0
-	song mus_help, MUSIC_PLAYER_BGM, 0
-	song mus_underwater, MUSIC_PLAYER_BGM, 0
-	song mus_victory_trainer, MUSIC_PLAYER_BGM, 0
-	song mus_title, MUSIC_PLAYER_BGM, 0
-	song mus_intro, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_may, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_intense, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_cool, MUSIC_PLAYER_BGM, 0
-	song mus_route113, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_aqua, MUSIC_PLAYER_BGM, 0
-	song mus_follow_me, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_brendan, MUSIC_PLAYER_BGM, 0
-	song mus_ever_grande, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_suspicious, MUSIC_PLAYER_BGM, 0
-	song mus_victory_aqua_magma, MUSIC_PLAYER_BGM, 0
-	song mus_cable_car, MUSIC_PLAYER_BGM, 0
-	song mus_game_corner, MUSIC_PLAYER_BGM, 0
-	song mus_dewford, MUSIC_PLAYER_BGM, 0
-	song mus_safari_zone, MUSIC_PLAYER_BGM, 0
-	song mus_victory_road, MUSIC_PLAYER_BGM, 0
-	song mus_aqua_magma_hideout, MUSIC_PLAYER_BGM, 0
-	song mus_sailing, MUSIC_PLAYER_BGM, 0
-	song mus_mt_pyre, MUSIC_PLAYER_BGM, 0
-	song mus_slateport, MUSIC_PLAYER_BGM, 0
-	song mus_mt_pyre_exterior, MUSIC_PLAYER_BGM, 0
-	song mus_school, MUSIC_PLAYER_BGM, 0
-	song mus_hall_of_fame, MUSIC_PLAYER_BGM, 0
-	song mus_fallarbor, MUSIC_PLAYER_BGM, 0
-	song mus_sealed_chamber, MUSIC_PLAYER_BGM, 0
-	song mus_contest_winner, MUSIC_PLAYER_BGM, 0
-	song mus_contest, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_magma, MUSIC_PLAYER_BGM, 0
-	song mus_intro_battle, MUSIC_PLAYER_BGM, 0
-	song mus_abnormal_weather, MUSIC_PLAYER_BGM, 0
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 392; was mus_roulette (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 393; was mus_link_contest_p1 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 394; was mus_link_contest_p2 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 395; was mus_link_contest_p3 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 396; was mus_link_contest_p4 (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 397; was mus_encounter_rich (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 398; was mus_verdanturf (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 399; was mus_rustboro (uit de ROM)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 400; was mus_poke_center (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 401; was mus_route104 (plaatshouder)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 402; was mus_route119 (plaatshouder)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 403; was mus_cycling (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 404; was mus_poke_mart (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 405; was mus_littleroot (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 406; was mus_mt_chimney (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 407; was mus_encounter_female (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 408; was mus_lilycove (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 409; was mus_desert (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 410; was mus_help (uit de ROM)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 411; was mus_underwater (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 412; was mus_victory_trainer (plaatshouder)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 413; was mus_title (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 414; was mus_intro (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 415; was mus_encounter_may (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 416; was mus_encounter_intense (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 417; was mus_encounter_cool (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 418; was mus_route113 (plaatshouder)
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 419; was mus_encounter_aqua (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 420; was mus_follow_me (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 421; was mus_encounter_brendan (uit de ROM)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 422; was mus_ever_grande (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 423; was mus_encounter_suspicious (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 424; was mus_victory_aqua_magma (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 425; was mus_cable_car (plaatshouder)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 426; was mus_game_corner (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 427; was mus_dewford (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 428; was mus_safari_zone (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 429; was mus_victory_road (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 430; was mus_aqua_magma_hideout (uit de ROM)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 431; was mus_sailing (plaatshouder)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 432; was mus_mt_pyre (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 433; was mus_slateport (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 434; was mus_mt_pyre_exterior (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 435; was mus_school (uit de ROM)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 436; was mus_hall_of_fame (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 437; was mus_fallarbor (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 438; was mus_sealed_chamber (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 439; was mus_contest_winner (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 440; was mus_contest (uit de ROM)
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 441; was mus_encounter_magma (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 442; was mus_intro_battle (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 443; was mus_abnormal_weather (plaatshouder)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_weather_groudon weg (ongebruikt, v0.9.231)
-	song mus_sootopolis, MUSIC_PLAYER_BGM, 0
-	song mus_contest_results, MUSIC_PLAYER_BGM, 0
-	song mus_hall_of_fame_room, MUSIC_PLAYER_BGM, 0
-	song mus_trick_house, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_twins, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_elite_four, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_hiker, MUSIC_PLAYER_BGM, 0
-	song mus_contest_lobby, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_interviewer, MUSIC_PLAYER_BGM, 0
-	song mus_encounter_champion, MUSIC_PLAYER_BGM, 0
-	song mus_credits, MUSIC_PLAYER_BGM, 0
-	song mus_end, MUSIC_PLAYER_BGM, 0
-	song mus_b_frontier, MUSIC_PLAYER_BGM, 0
-	song mus_b_arena, MUSIC_PLAYER_BGM, 0
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 445; was mus_sootopolis (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 446; was mus_contest_results (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 447; was mus_hall_of_fame_room (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 448; was mus_trick_house (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 449; was mus_encounter_twins (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 450; was mus_encounter_elite_four (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 451; was mus_encounter_hiker (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 452; was mus_contest_lobby (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 453; was mus_encounter_interviewer (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 454; was mus_encounter_champion (uit de ROM)
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 455; was mus_credits (plaatshouder)
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 456; was mus_end (plaatshouder)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 457; was mus_b_frontier (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 458; was mus_b_arena (uit de ROM)
 	song mus_obtain_b_points, MUSIC_PLAYER_SE2, 2
 	song mus_register_match_call, MUSIC_PLAYER_SE2, 2
-	song mus_b_pyramid, MUSIC_PLAYER_BGM, 0
-	song mus_b_pyramid_top, MUSIC_PLAYER_BGM, 0
-	song mus_b_palace, MUSIC_PLAYER_BGM, 0
-	song mus_rayquaza_appears, MUSIC_PLAYER_BGM, 0
-	song mus_b_tower, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 461; was mus_b_pyramid (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 462; was mus_b_pyramid_top (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 463; was mus_b_palace (uit de ROM)
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 464; was mus_rayquaza_appears (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 465; was mus_b_tower (uit de ROM)
 	song mus_obtain_symbol, MUSIC_PLAYER_SE2, 2
-	song mus_b_dome, MUSIC_PLAYER_BGM, 0
-	song mus_b_pike, MUSIC_PLAYER_BGM, 0
-	song mus_b_factory, MUSIC_PLAYER_BGM, 0
-	song mus_vs_rayquaza, MUSIC_PLAYER_BGM, 0
-	song mus_vs_frontier_brain, MUSIC_PLAYER_BGM, 0
-	song mus_vs_mew, MUSIC_PLAYER_BGM, 0
-	song mus_b_dome_lobby, MUSIC_PLAYER_BGM, 0
-	song mus_vs_wild, MUSIC_PLAYER_BGM, 0
-	song mus_vs_aqua_magma, MUSIC_PLAYER_BGM, 0
-	song mus_vs_trainer, MUSIC_PLAYER_BGM, 0
-	song mus_vs_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_vs_champion, MUSIC_PLAYER_BGM, 0
-	song mus_vs_regi, MUSIC_PLAYER_BGM, 0
-	song mus_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
-	song mus_vs_rival, MUSIC_PLAYER_BGM, 0
-	song mus_vs_elite_four, MUSIC_PLAYER_BGM, 0
-	song mus_vs_aqua_magma_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_follow_me, MUSIC_PLAYER_BGM, 0
-	song mus_rg_game_corner, MUSIC_PLAYER_BGM, 0
-	song mus_rg_rocket_hideout, MUSIC_PLAYER_BGM, 0
-	song mus_rg_gym, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 467; was mus_b_dome (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 468; was mus_b_pike (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 469; was mus_b_factory (uit de ROM)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 470; was mus_vs_rayquaza (plaatshouder)
+	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 471; was mus_vs_frontier_brain (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 472; was mus_vs_mew (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 473; was mus_b_dome_lobby (uit de ROM)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 474; was mus_vs_wild (plaatshouder)
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 475; was mus_vs_aqua_magma (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 476; was mus_vs_trainer (plaatshouder)
+	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 477; was mus_vs_gym_leader (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 478; was mus_vs_champion (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 479; was mus_vs_regi (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 480; was mus_vs_kyogre_groudon (plaatshouder)
+	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 481; was mus_vs_rival (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 482; was mus_vs_elite_four (plaatshouder)
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 483; was mus_vs_aqua_magma_leader (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 484; was mus_rg_follow_me (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 485; was mus_rg_game_corner (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 486; was mus_rg_rocket_hideout (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 487; was mus_rg_gym (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_SE2, 2 @ Project Grounded: mus_rg_jigglypuff weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_intro_fight weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_title weg (ongebruikt, v0.9.231)
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_cinnabar weg (ongebruikt, v0.9.231)
-	song mus_rg_lavender, MUSIC_PLAYER_BGM, 0
+	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 491; was mus_rg_cinnabar (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 492; was mus_rg_lavender (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_heal weg (ongebruikt, v0.9.231)
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_cycling weg (ongebruikt, v0.9.231)
-	song mus_rg_encounter_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 494; was mus_rg_cycling (plaatshouder)
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 495; was mus_rg_encounter_rocket (plaatshouder)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_encounter_girl weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_encounter_boy weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_hall_of_fame weg (ongebruikt, v0.9.231)
-	song mus_rg_viridian_forest, MUSIC_PLAYER_BGM, 0
-	song mus_rg_mt_moon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_poke_mansion, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 499; was mus_rg_viridian_forest (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 500; was mus_rg_mt_moon (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 501; was mus_rg_poke_mansion (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_credits weg (ongebruikt, v0.9.231)
-	song mus_rg_route1, MUSIC_PLAYER_BGM, 0
-	song mus_rg_route24, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 503; was mus_rg_route1 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 504; was mus_rg_route24 (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_route3 weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_route11 weg (ongebruikt, v0.9.231)
-	song mus_rg_victory_road, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_gym_leader, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_trainer, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_wild, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_champion, MUSIC_PLAYER_BGM, 0
-	song mus_rg_pallet, MUSIC_PLAYER_BGM, 0
-	song mus_rg_oak_lab, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 507; was mus_rg_victory_road (uit de ROM)
+	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 508; was mus_rg_vs_gym_leader (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 509; was mus_rg_vs_trainer (plaatshouder)
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 510; was mus_rg_vs_wild (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 511; was mus_rg_vs_champion (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 512; was mus_rg_pallet (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 513; was mus_rg_oak_lab (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_oak weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_poke_center weg (ongebruikt, v0.9.231)
-	song mus_rg_ss_anne, MUSIC_PLAYER_BGM, 0
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_surf weg (ongebruikt, v0.9.231)
-	song mus_rg_poke_tower, MUSIC_PLAYER_BGM, 0
-	song mus_rg_silph, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 516; was mus_rg_ss_anne (uit de ROM)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 517; was mus_rg_surf (plaatshouder)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 518; was mus_rg_poke_tower (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 519; was mus_rg_silph (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_fuchsia weg (ongebruikt, v0.9.231)
-	song mus_rg_celadon, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 521; was mus_rg_celadon (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_victory_trainer weg (ongebruikt, v0.9.231)
-	song mus_rg_victory_wild, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 523; was mus_rg_victory_wild (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_victory_gym_leader weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_vermillion weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_pewter weg (ongebruikt, v0.9.231)
@@ -544,24 +544,24 @@ gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_new_game_instruct weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_new_game_intro weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_new_game_exit weg (ongebruikt, v0.9.231)
-	song mus_rg_poke_jump, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 538; was mus_rg_poke_jump (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_union_room weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_net_center weg (ongebruikt, v0.9.231)
-	song mus_rg_mystery_gift, MUSIC_PLAYER_BGM, 0
-	song mus_rg_berry_pick, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_cave, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 541; was mus_rg_mystery_gift (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 542; was mus_rg_berry_pick (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 543; was mus_rg_sevii_cave (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_teachy_tv_show weg (ongebruikt, v0.9.231)
-	song mus_rg_sevii_route, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_dungeon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_123, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_45, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_67, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 545; was mus_rg_sevii_route (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 546; was mus_rg_sevii_dungeon (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 547; was mus_rg_sevii_123 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 548; was mus_rg_sevii_45 (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 549; was mus_rg_sevii_67 (uit de ROM)
 	song mus_rg_poke_flute, MUSIC_PLAYER_SE2, 2
-	song mus_rg_vs_deoxys, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_mewtwo, MUSIC_PLAYER_BGM, 0
-	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 551; was mus_rg_vs_deoxys (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 552; was mus_rg_vs_mewtwo (plaatshouder)
+	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 553; was mus_rg_vs_legend (plaatshouder)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_encounter_gym_leader weg (ongebruikt, v0.9.231)
-	song mus_rg_encounter_deoxys, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 555; was mus_rg_encounter_deoxys (uit de ROM)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_trainer_tower weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_slow_pallet weg (ongebruikt, v0.9.231)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ Project Grounded: mus_rg_teachy_tv_menu weg (ongebruikt, v0.9.231)
@@ -617,13 +617,13 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_SE2, 2
 	song dummy_song_header, MUSIC_PLAYER_SE2, 2
 	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 610; Fully Ungrounded: de overige eigen Ungrounded-muziek is weg
-	song mus_fu_demo, MUSIC_PLAYER_BGM, 0 @ 611
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 611; was mus_fu_demo (uit de ROM)
 	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 612
 	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 613
-	song mus_fu_vs_gang, MUSIC_PLAYER_BGM, 0 @ 614
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 614; was mus_fu_vs_gang (uit de ROM)
 	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 615
-	song mus_fu_dembow, MUSIC_PLAYER_BGM, 0 @ 616
-	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 616; was mus_fu_dembow (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 617; was mus_fu_vs_trio (uit de ROM)
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
 	song mus_fu_vs_bleb, MUSIC_PLAYER_BGM, 0 @ 619
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 620 (vrij)
@@ -631,40 +631,40 @@ gSongTable::
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 622 (vrij)
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 623 (vrij)
 	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 624
-	song mus_fu_vs_trainer_b, MUSIC_PLAYER_BGM, 0 @ 625
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 625; was mus_fu_vs_trainer_b (uit de ROM)
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 626 (vrij)
 	song se_fu_concerto_1, MUSIC_PLAYER_SE2, 2 @ 627
 	song se_fu_concerto_2, MUSIC_PLAYER_SE2, 2 @ 628
 	song se_fu_concerto_3, MUSIC_PLAYER_SE2, 2 @ 629
-	song mus_fu_vs_trio_a, MUSIC_PLAYER_BGM, 0 @ 630
-	song mus_fu_vs_trio_b, MUSIC_PLAYER_BGM, 0 @ 631
-	song mus_fu_vs_trio_c, MUSIC_PLAYER_BGM, 0 @ 632
-	song mus_fu_vs_trio_kern, MUSIC_PLAYER_BGM, 0 @ 633
-	song mus_fu_vs_trio_d, MUSIC_PLAYER_BGM, 0 @ 634
-	song mus_fu_vs_trio_e, MUSIC_PLAYER_BGM, 0 @ 635
-	song mus_fu_vs_trio_f, MUSIC_PLAYER_BGM, 0 @ 636
-	song mus_fu_vs_trio_g, MUSIC_PLAYER_BGM, 0 @ 637
-	song mus_fu_vs_trio_h, MUSIC_PLAYER_BGM, 0 @ 638
-	song mus_fu_vs_trio_i, MUSIC_PLAYER_BGM, 0 @ 639
-	song mus_fu_vs_trio_j, MUSIC_PLAYER_BGM, 0 @ 640
-	song mus_fu_vs_trio_k, MUSIC_PLAYER_BGM, 0 @ 641
-	song mus_fu_vs_trio_l, MUSIC_PLAYER_BGM, 0 @ 642
-	song mus_fu_vs_trio_m, MUSIC_PLAYER_BGM, 0 @ 643
-	song mus_fu_vs_trio_n, MUSIC_PLAYER_BGM, 0 @ 644
-	song mus_fu_vs_gang_dembow, MUSIC_PLAYER_BGM, 0 @ 645
-	song mus_fu_vs_trio_o, MUSIC_PLAYER_BGM, 0 @ 646
-	song mus_fu_vs_gang_club, MUSIC_PLAYER_BGM, 0 @ 647
-	song mus_fu_vs_gang_kreten, MUSIC_PLAYER_BGM, 0 @ 648
-	song mus_fu_vs_gang_aanval, MUSIC_PLAYER_BGM, 0 @ 649
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 630; was mus_fu_vs_trio_a (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 631; was mus_fu_vs_trio_b (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 632; was mus_fu_vs_trio_c (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 633; was mus_fu_vs_trio_kern (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 634; was mus_fu_vs_trio_d (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 635; was mus_fu_vs_trio_e (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 636; was mus_fu_vs_trio_f (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 637; was mus_fu_vs_trio_g (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 638; was mus_fu_vs_trio_h (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 639; was mus_fu_vs_trio_i (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 640; was mus_fu_vs_trio_j (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 641; was mus_fu_vs_trio_k (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 642; was mus_fu_vs_trio_l (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 643; was mus_fu_vs_trio_m (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 644; was mus_fu_vs_trio_n (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 645; was mus_fu_vs_gang_dembow (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 646; was mus_fu_vs_trio_o (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 647; was mus_fu_vs_gang_club (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 648; was mus_fu_vs_gang_kreten (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 649; was mus_fu_vs_gang_aanval (uit de ROM)
 	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 650
-	song mus_fu_vs_gang_duister, MUSIC_PLAYER_BGM, 0 @ 651
-	song mus_fu_vs_gang_climax, MUSIC_PLAYER_BGM, 0 @ 652
-	song mus_fu_vs_gang_herhaal, MUSIC_PLAYER_BGM, 0 @ 653
-	song mus_fu_vs_gang_drums, MUSIC_PLAYER_BGM, 0 @ 654
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 651; was mus_fu_vs_gang_duister (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 652; was mus_fu_vs_gang_climax (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 653; was mus_fu_vs_gang_herhaal (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 654; was mus_fu_vs_gang_drums (uit de ROM)
 	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 655
-	song mus_fu_title, MUSIC_PLAYER_BGM, 0 @ 656
-	song mus_fu_title_huayno, MUSIC_PLAYER_BGM, 0 @ 657
-	song mus_fu_title_samba, MUSIC_PLAYER_BGM, 0 @ 658
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 656; was mus_fu_title (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 657; was mus_fu_title_huayno (uit de ROM)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 658; was mus_fu_title_samba (uit de ROM)
 	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659
 	song mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660
 

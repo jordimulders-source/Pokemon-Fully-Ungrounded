@@ -770,6 +770,7 @@ enum FuFinaleMoment
     FU_FINALE_ON_FIELD,    // na een uitschakeling: alleen als zijn laatste Pokemon al op het veld staat
     FU_FINALE_END_OF_TURN, // een leider die met een Pokemon begint: na de eerste beurt
     FU_FINALE_TALK,        // vlak voor zijn laatste Pokemon komt: zijn regel, als die er is (src/trainer_slide.c)
+    FU_FINALE_START,       // na zijn regel: een lange finale begint hier al, voor de worp
     FU_FINALE_THROW,       // samen met de worp, zonder te wachten
     FU_FINALE_WAIT,        // tot de Pokemon en de barst allebei klaar zijn
 };

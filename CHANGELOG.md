@@ -10489,5 +10489,20 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
 - De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.
 
-### [v.0.0.2353] - Overworlds ronde 2: vier beelden binnen
+### [v.0.0.2353] - ROM opgeruimd: 2,9 MB erbij
+- Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
+- Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
+- Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.
+- Jukebox: alleen nog de elf eigen nummers. Optiemenu: gevechtsmuziek heeft nog twee keuzes (Standard, Keccles).
+- Wat nergens meer gebruikt wordt, valt voortaan vanzelf uit de ROM.
+- Het gras van de opening blijft zoals het was: gecomprimeerd stond de wind stil.
+
+### [v.0.0.2354] - Gymfinales van Fire, Grass en Cosmic
+- Fire: twee hangende Arcanine-koppen (van Jordi, uit Gemini) worden wakker en spuwen vlammen, met pauzes ertussen.
+- Grass: het dak breekt open, de zon komt binnen en er staat een enorme pan groentesoep te koken.
+- Cosmic: het platform wordt gelanceerd, dwars door de wolken naar de ruimte, met planeten en een zwart gat.
+- Een lange finale kan nu al beginnen vlak na de woorden van de gymleader. Eén zwarte beeldlijn bij het opengaan van een bal is opgelost, in alle gevechten met een eigen achtergrond.
+- Samen 283 KB in de ROM.
+
+### [v.0.0.2355] - Overworlds ronde 2: vier beelden binnen
 - Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.

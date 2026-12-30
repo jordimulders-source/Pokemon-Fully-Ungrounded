@@ -320,6 +320,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for i,n in enumerate(I.get('npc',()),1):
         gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; nat_=gfx in WATERPOKE; c=waterplek(x,y) if nat_ else plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
+        if HENGELS.get(naam,(0,))[0]==i: assert gfx=='fisherman'; scr+=hengel(naam,i); txt+=tekst(f'{naam}_Text_Npc{i}',HENGELS[naam][2])+tekst(f'{naam}_Text_Npc{i}Klaar',HENGELS[naam][3]); continue
         if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
     if 'geef' in I:
         f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')

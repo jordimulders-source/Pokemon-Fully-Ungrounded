@@ -9915,3 +9915,14 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2216] - Gevechtsachtergronden: ronde 2 blijft de basis
 - Jordi over de stijlproef: "Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen". Silhouetten vallen af. De twee versies van de waterval (27 en 28 dec) staan naast elkaar in `r3_stijl/waterval_oud_nieuw.png`; keuze open. Niets in de ROM gewijzigd.
+
+### [v.0.0.2217] - Hengels in de wereld, Pokémon per lijn, open ideeën op een rij
+- **Hengels:** de visser bij Locro Lagoon geeft de Good Rod, de visser bij het Hoog meer de Super Rod. In de emulator nagelopen: je krijgt ze één keer, daarna een korte tip.
+- **`POKEMON.md` gesplitst** (Jordi: akkoord): 65 bestanden in `docs/concept/pokemon/`, één per lijn, met een index op naam. Elke regel is bewaard; de algemene besluiten blijven in `POKEMON.md`. Grimer en Muk (regional) hadden er nog geen stuk en hebben dus geen bestand.
+- **`IDEEEN_OPEN.md`:** welke ideeën van Jordi nog liggen, los van onbeantwoorde voorstellen van Claude, plus wat klaar of geschrapt is. In `TODO.md` capibara weggehaald (af) en yareta en Copiapoa volgens het besluit van 23 nov.
+- **Sprite- en muziekregels ingekort** (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdregels die het belangrijkst zijn, verder wordt het toch itereren en voor muziek telkens individueel een heel plan opstellen"): `SPRITE_KERN.md` heeft tien hoofdregels, `MUZIEK_KERN.md` acht plus een plan per nummer. `GEMINI.md` en `SPRITE_WERKWIJZE.md` houden alleen de werkwijze. De volledige versies staan in `docs/lessen/naslag/`.
+- **Keurslot:** de verwijzingen naar de controle die Jordi op 6 nov liet verwijderen zijn uit de werkwijze.
+
+### [v.0.0.2218] - Regiokaart: routes weer fel
+- Jordi over de donkere kaart: "Het ziet er nu bijna poep achtig uit". De routes zijn nu fel oranjegeel in plaats van bruin; zee, groen, zand en sneeuw liggen qua helderheid tussen v5 en de donkere versie in. Vergelijking: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+- Fly-scherm: Meren krijgt weer een dorpsstip in plaats van een breed stadsicoon.

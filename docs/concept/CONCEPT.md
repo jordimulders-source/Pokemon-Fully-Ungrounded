@@ -14,7 +14,8 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `PRESENTATIE.md`, `GEVECHTSACHTERGRONDEN.md` | interface, titelscherm, opening; achtergronden in gevechten |
 | `SOORTEN_WERKWIJZE.md`, `SOORTEN_IN_ROM.md` | een soort in de game zetten: taakverdeling en uitgangspunten; overzicht van wat erin zit |
 | `NAAMVOORSTELLEN.md` | naslag: naamvoorstellen en hoe de namen gekozen zijn |
-| `POKEMON.md` | starters, legendaries, fakemon en regional forms, met per Pokémon de inspiratie (los van de plek in de regio) |
+| `pokemon/` | **per lijn één bestand** met alles wat besloten is; index: `pokemon/README.md` |
+| `POKEMON.md` | regels voor alle soorten, dex-besluiten en ideeën zonder eigen lijn |
 | `SPRITE_PLAN.md` | hoe we sprites maken (Hoenn-sprites als leidraad) |
 | `MUZIEK.md` | soundtrack: Zuid-Amerikaanse en Latijns-Amerikaanse stijlen |
 | `FAKEMON_PITCH.md` | 100 korte fakemon-pitches om te keuren |
@@ -25,7 +26,8 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
 | `GYMS.md` | gympuzzels: acht voorstellen van Claude, wacht op Jordi; gebouwen in `kaarten/gyms/` |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
-| `IDEEEN.md` | ruwe verzameling van alle ideeën |
+| `IDEEEN_OPEN.md` | **welke ideeën nog open liggen**, wat klaar is en wat geschrapt is |
+| `IDEEEN.md` | ruwe verzameling van alle ideeën (bron) |
 | `VINDPLAATSEN.md` | waar elke Pokémon in Sielo zit (gemaakt door `tools/grounded/vindplaatsen/`) |
 | `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |
 | `STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md` | technische stand van het skelet |

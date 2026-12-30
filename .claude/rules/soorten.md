@@ -6,6 +6,7 @@ paths:
   - "src/data/wild_encounters.json"
   - "tools/grounded/fu_data.json"
   - "docs/concept/POKEMON.md"
+  - "docs/concept/pokemon/**"
   - "docs/lessen/TRAINERS.md"
 ---
 # Vaste regels: Soorten, moves, trainers en balans

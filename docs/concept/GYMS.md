@@ -9,10 +9,10 @@
 | Gym | Puzzel | In één zin | Jordi (26 dec) |
 |---|---|---|---|
 | 1 Ground, Salterra | De Zandloper | zand dat je boven weglaat, ligt beneden als trap | "goed" |
-| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "kan maar zie dat nog niet voor me": voorbeeldzaal hieronder |
+| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Ontdooien oke, maar wat gebeurt er als je de verkeerde ontdooit?" (30 dec): antwoord hieronder |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
-| 4 Dragon, Las Ruincas | De Slapende Draak | waar hij vroeger als jonkie in slaap viel, ligt hij nu als reus | "hoe is dat een puzzel?", "dus door tijd portalen heen?": ja, voorbeeldzaal hieronder |
-| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Grimer slikt alles heel door en spuugt het ergens anders weer uit | nieuw voorstel, wacht op Jordi; De Stank is eruit ("zie ik niet zo in de praktijk") |
+| 4 Dragon, Las Ruincas | nog open | De Slapende Draak is eruit | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
+| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit; vol is hij een Swalot | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec) |
 | 6 Bug, Rio de Saudade | De Stoet | wie je verslaat, sluit achter je aan in een lange rups | "klinkt goed" |
 | 7 Grass, Switi Moksi City | Het Dakraam | planten groeien waar jij het zonlicht laat vallen | "ook tof" |
 | 8 Cosmic, Astrazonas | De Planeten | niets beweegt, tot jij een stap zet | "klinkt goed" |
@@ -29,6 +29,7 @@ Speelbaar in de ROM (26 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** de trainers en hun Pokémon zitten in blokken ijs. Bij de kachel in het midden vul je een ketel, goed voor één blok. Wie je ontdooit, doet meteen wat hij van plan was: de een vecht met je, een ander loopt naar een hendel, een Pokémon duwt een kist opzij.
 - **De denkstap:** aan hun houding zie je wat ze gaan doen. Sommige blokken laat je beter staan, want je kunt eroverheen als brug.
 - **Voorbeeldzaal:** een kloof, daarvoor drie blokken ijs. Man 1 staat met één hand naar een hendel; Pokémon 2 staat schrap tegen een kist; vrouw 3 houdt een Poké Ball omhoog. Je hebt twee ketels water. Ontdooi je 3, dan heb je een gevecht en verder niets. Ontdooi je 2, dan duwt hij de kist in de kloof en kun je oversteken. Maar de hendel zit aan jouw kant en opent de deur aan de overkant, dus 1 moet ook. Twee ketels, twee goede keuzes.
+- **De verkeerde ontdooid (antwoord aan Jordi, 30 dec):** je ketel is op, en diegene doet toch wat hij van plan was: een trainer vecht met je, een ander gaat in de weg staan, een Pokémon duwt de kist de verkeerde kant op. Vastlopen kan niet: bij de kachel begint de zaal opnieuw en vriest iedereen weer vast. Wie je al versloeg, vecht niet nog eens.
 - **Humor:** iedereen gaat verder midden in de zin waarin hij bevroor.
 - **Geen glijvloer**, die kennen we wel.
 - **Techniek:** laag tot middel. Een vast loopscript per figuur; één grafisch ijsblok over een gewone sprite.
@@ -41,7 +42,8 @@ Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/
 - **Lijkt op:** de brekende ijsvloer (je eigen pad telt), maar dan is het pad het gereedschap.
 - **Techniek:** middel. Spoor bijhouden als lijst van tegels, vlam als object dat die lijst afloopt.
 
-## 4. Dragon: De Slapende Draak
+## 4. Dragon: De Slapende Draak (vervallen)
+**Vervallen (Jordi, 30 dec):** generieke draak, meer iets voor een fantasy-RPG. Nieuw idee met echte Pokémon volgt. Oude uitwerking:
 - **Zo speelt het:** de hal bestaat twee keer: vroeger (nieuw, vol kleur) en nu (ruïne). Een poort brengt je heen en weer. Vroeger loopt er een klein draakje rond, dat je met bessen lokt tot het in een nis in slaap valt. Nu ligt daar een reus, op dezelfde plek.
 - **Voorbeeldzaal:** nu ligt er een kloof tussen jou en de deur. Stap door de poort: je staat in dezelfde zaal, honderden jaren eerder, en er is nog geen kloof maar een beekje. Het jonkie loopt achter je bes aan. Leg de bes naast de deur en hij slaapt daar: terug in het nu ligt er een reus vóór de deur, dicht. Leg hem op het bruggetje over de beek en hij slaapt daar: nu ligt zijn rug over de kloof en loop je eroverheen.
 - **De denkstap:** zijn rug is een brug, zijn staart een trap en zijn lijf een muur. Je zoekt per zaal de goede slaapplek.
@@ -50,7 +52,8 @@ Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/
 - **Techniek:** middel tot hoog. Twee kaarten per zaal en een grote draak uit tegels, drie of vier vaste slaapplekken.
 
 ## 5. Poison: De Veelvraat
-- **Zo speelt het:** in de stokerij loopt een tamme Grimer met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.
+- **Zo speelt het:** in de stokerij loopt een tamme Gulpin met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.
+- **Gulpin of Swalot (Jordi, 30 dec):** leeg is hij een Gulpin, vol een Swalot, zodat je ziet hoe dik hij is.
 - **De denkstap:** hoe voller, hoe dikker. Leeg past hij door een kier, met één ding erin is hij zwaar genoeg voor een drukplaat, met twee stopt hij een gat in de vloer. Je hebt hem dus soms dik nodig en soms dun.
 - **Humor:** wie wordt ingeslikt, praat gewoon door vanuit zijn buik.
 - **Lijkt op:** blokken duwen, maar hier draagt iemand ze en telt zijn omvang.
@@ -82,7 +85,6 @@ Speelbaar in de ROM (26 dec), zonder trainers: `docs/concept/kaarten/gyms/zalen/
 - **Techniek:** hoog. Planeten als grote objecten waar de speler op meebeweegt; eerst een proefzaal met twee planeten bouwen.
 
 ## Aan Jordi
-1. Is De Veelvraat iets voor Poison?
-2. Zie je De Ontdooiers en De Slapende Draak nu voor je, met de voorbeeldzaal erbij?
+1. Dragon: welk nieuw idee?
 
 Bouwvolgorde: eerst de vijf die goed zijn (De Zandloper, De Lont, De Stoet, Het Dakraam, De Planeten).

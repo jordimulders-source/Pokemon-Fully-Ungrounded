@@ -31,9 +31,11 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - Alles wat recht naast het spoor staat, vat vlam. Alle korven van een zaal moeten in één keer branden (dan gaat de deur open), anders doven ze. Een touw blijft door: het laat een brug zakken of een hek omhoogspringen; het teken op de paal staat ook bij de brug of het hek.
 - **Wat kan branden, hangt aan het pad (Jordi, 30 dec: "niet meteen intuitief wat je specifiek in de fik moet zetten", "lijkt ook alsof er iets tussen het vuur zit"):** van elke korf en elk touw hangt een touwtje over de rand tot op de gang (`eindje()` in `lont.py`). Daar springt een vlammetje over; leg je er kruit langs, dan klikt het. A op een korf, touw, brug of hek zegt wat eraan vastzit en wat er gebeurt als het brandt.
 - Kom je op je eigen spoor, dan vervalt de lus ertussen (die blijft als losse korrels liggen); recht teruglopen veegt het spoor op. De emmer zet de zaal terug.
+- **Trainers (30 dec):** Crisanto, Herminia en Nando staan in een nis en zien alleen de cel recht voor zich; ze lopen dus nooit en je moet langs alle drie. Een gevecht midden in je spoor laat het spoor precies liggen. `TRAINERS` in `gymzaal_lont.py`.
+- **Eén tekenstijl (30 dec: "mogen nog net wat consistenter, beetje lo-fi"):** alles heeft dezelfde buitenlijn (`LIJN`, `een_lijn()`), kolen in korf en kuil hebben hetzelfde patroon (`brok()`), touw heeft schone slagen.
 - Zaal 1: twee keer aansteken, zaal 2: drie keer, zaal 3: vier keer; elk met precies één winnende ronde. `lont.py` rekent dat bij elke bouw na. Zalen zoeken: `lont_zoek.py`.
 - De standen wisselen alleen terwijl je bij de oven staat, met de emmer ernaast: vastlopen kan dus niet.
-- Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad|uitleg [film.mp4]`.
+- Spoor, vlam en camera: `src/gym_lont.c` (tabellen uit `gymzaal_lont.py`). Testen: `python3.11 tools/grounded/maptools/lonttest.py <uitmap> oplossing|rand|stad|uitleg|verlies [film.mp4]`.
 
 ## Het Dakraam
 - Drie moestuinen in een schemerige kas, elk met terrassen boven elkaar; per zaal staat er steeds één dakluik open (zaal 1 twee luiken, zaal 2 drie, zaal 3 vier). Elk luik schijnt op een vast vlak van 6x6 cellen; op de hoeken ligt hetzelfde teken (kleur en vorm) als op het bordje aan het touw.

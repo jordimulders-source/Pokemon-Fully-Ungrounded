@@ -1,5 +1,5 @@
 """Speelt De Lont (gym 3) uit in de emulator volgens de oplosser en test de randgevallen.
-python3.11 lonttest.py <map met test.gba en intro.bin> oplossing|rand|stad|uitleg [uit.mp4]
+python3.11 lonttest.py <map met test.gba en intro.bin> oplossing|rand|stad|uitleg|verlies [uit.mp4]
 Debugscripts in de test-ROM (testrom.py): 1 = warp naar de mat, 2 = voor de deur in de stad, 3 = zaal 3 met zaal 1 en 2 gehaald."""
 import sys,json,subprocess
 sys.argv,A=[sys.argv[0]],sys.argv
@@ -23,6 +23,21 @@ def wacht(lim=3000):
         if not vast(): return i
         e.run(1)
     return lim
+won=0
+def vecht(uit=False):
+    """er staat een trainer in de weg: tekst weg, echt vechten (Mewtwo, eerste move) en terug op de kaart. uit = verliezen verwacht"""
+    global won; n0=l.plek(); sp=[lengte(),draagt()]
+    for i in range(400):
+        a_(1,30)
+        if not l.veld(): break
+    else: return ok('gevecht begint',False)
+    if len(A)<=3: e.run(300); shot(f'gevecht{won+1}')
+    for i in range(500):
+        a_(1,24)
+        if l.veld() and not vast(): e.run(30)
+        if l.veld() and not vast(): break
+    won+=1; e.run(20)
+    if not uit: ok(f'gevecht {won} klaar, zelfde plek, spoor {sp} -> {[lengte(),draagt()]}',l.plek()==n0 and lengte()-sp[0] in (0,1) and sp[1]==draagt())      # de cel waar je staat telt pas mee als het script klaar is; shot(f'na_gevecht{won}')
 def ga(pad,ren=True):
     """tegel voor tegel, met B ingedrukt"""
     for a,b in zip(pad,pad[1:]):
@@ -32,6 +47,7 @@ def ga(pad,ren=True):
             if l.plek()[1]==b: break
         if l.plek()[1]!=b: e.core.set_keys(); ok(f'stap {a}->{b}',False); return False
         e.run(6 if ren else 12)
+        if vast() and any((m[1]+(m[0]=='expert_f'),m[2]+(m[0]!='expert_f'))==b for m in Z['mensen'][1:]): e.core.set_keys(); vecht()
     e.core.set_keys(); e.run(12); return True
 def naar(b):
     """kortste weg over de kaart zoals hij nu in het geheugen staat"""
@@ -71,10 +87,14 @@ if A[2]=='oplossing':
             r=lontpad(p); k+=1; ok(f'lont {k} gelegd, lengte {lengte()} van {len(p)}',r and lengte()==len(p)); shot(f'{k:02d}a')
             if not r: break
             omhoog(); a_(1,10); e.run(80); shot(f'{k:02d}b'); n=wacht(); e.run(20); shot(f'{k:02d}c'); print('     vlam klaar na',n+90,'beeldjes')
-    ok('bij het podium',l.plek()[1]==(Z['leader'][0],Z['leader'][1]+1)); shot('eind'); e.run(60)
+    ok('drie gevechten gehad',won==3); ok('bij het podium',l.plek()[1]==(Z['leader'][0],Z['leader'][1]+1)); shot('eind'); e.run(60)
     if len(A)>3: ff.stdin.close(); ff.wait(); e.run=_r
     ux,uy=Z['lift_uit']; naar((ux,uy+1)); omhoog(); a_(1,200); ok('lift naar de ingang',l.plek()[1]==(Z['lift_in'][0],Z['lift_in'][1]+1)); shot('lift'); vlammen('na de lift')
     omhoog(); a_(1,200); ok('lift weer omhoog',l.plek()[1]==(ux,uy+1))
+if A[2]=='verlies':                                             # script 5: zwakke Pokémon; na verlies is de zaal vers, na winst blijft de trainer verslagen
+    l.stap('s5'); e.run(120); z=Z['zalen'][0]; S=tuple(z['S']); naar(S); vat(); x,y=Z['mensen'][1][1],Z['mensen'][1][2]+1; van=(S[0]+1,S[1]); rij=[S]
+    while rij[-1]!=(x-1,y): p=rij[-1]; rij.append((p[0]+1,p[1]))
+    ga(rij); e.core.set_keys(KEYS['RIGHT']); e.run(20); e.core.set_keys(); e.run(30); ok('trainer ziet je midden in het spoor',vast()); vecht(True); ok('verloren: kaart uit of zaal vers',not draagt() or l.plek()[0]!='Woestijndorp_Gym'); print('na verlies op',l.plek()); shot('verlies')
 if A[2]=='uitleg':                                              # A op touw, korf en brug (zaal 1), hek (zaal 3): komt er tekst en kun je daarna weer lopen?
     def lees(n,plek,r):
         ok(n+': plek bereikt',naar(plek)); e.press(r,hold=6,after=16); a_(1,150); ok(n+': tekst',vast()); shot(n+'1'); a_(1,150); shot(n+'2'); dicht(); ok(n+': weer vrij',not vast())

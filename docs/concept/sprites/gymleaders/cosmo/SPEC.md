@@ -9,5 +9,6 @@
 - **Model r2 (30 dec), Jordi:** "Cosmo wel geinig, maar de bril lijkt niet helemaal goed en het kapsel is toch een beetje gek nog". Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: donkerpaars haar met één zwevende lok, twee gelijke ronde glazen, jong gezicht. `PROMPT_FRONT_R3.txt`, balietaak `tr-cosmo-r3`.
 - **Leeftijd (Jordi, 30 dec):** "Cosmo is idd van een jong ventje naar een oude man gegaan, dan was de vorige leuker". Dus jong; r1 is leuker dan r2. "Teenage genius" in prompt r3 is van Claude.
-- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: jong, pak boller en stijlvoller; haar valt over de bril.
+- **Model r3 (30 dec):** in `r3/`. Mening van Claude: jong, pak boller en stijlvoller; haar valt over de bril.
+- **Oordeel r3, Jordi (30 dec):** "Cosmo vind ik tof, ziet er in game goed uit, klaar". **AF:** `af/cosmo.png` (r3, met drie paarse pixels in zijn gezicht terug naar huidkleur, `af.py`).
 - Overworld pas als de front goed is.

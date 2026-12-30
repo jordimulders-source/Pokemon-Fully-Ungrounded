@@ -9,5 +9,6 @@
 - **Hoofd (Jordi, 30 dec):** Andes-uiterlijk "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Dus geen hoofdband, zonneplaat of oorschijven; alleen haar zilveren haar met vlecht. De gouden hoofdband uit ronde 1 vervalt.
 - **Model r2 (30 dec), Jordi:** "Totaal mislukt". Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: hamer als één stuk staal in de vorm van een Garchomp-kop, niets op haar hoofd, zonneschijf en getrapte schouderplaten. `PROMPT_FRONT_R3.txt`, balietaak `tr-amara-r3`.
-- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: hamer hoort nu bij haar, niets op het hoofd; 272 van de 1541 pixels (18%) te fijn, vooral het gezicht; hamer leest niet duidelijk als Garchomp.
+- **Model r3 (30 dec):** in `r3/`. Mening van Claude: hamer hoort nu bij haar, niets op het hoofd; 272 van de 1541 pixels (18%) te fijn, vooral het gezicht; hamer leest niet duidelijk als Garchomp.
+- **Oordeel r3, Jordi (30 dec):** "Amara vertaalt idd niet naar een sprite. Ik vind de hamer dan wel weer sterk persoonlijk"; daarna "als joaninha lukt dan moet amara ook lukken, is echt alleen detail werk nog", "lijnen, gezicht, schaduw". Met de hand gedaan in `r4/`: A = zonder detailwerk, B = gezicht, zonneschijf en vlecht, C = B met zwarte schaduwlijn langs haar en vlecht. Advies van Claude: C; wacht op Jordi.
 - Overworld pas als de front goed is.

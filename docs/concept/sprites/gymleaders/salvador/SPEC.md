@@ -9,5 +9,6 @@
 - **Ronde 2 (invulling van Claude):** wilde kuif van dikke punten recht omhoog; geen vest maar brede turquoise bretels van een werkoverall en een geknoopte witte sjaal tegen de zon. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-salvador-r2`, bijlage: het eigen model uit r1.
 - **Model r2 (30 dec), Jordi:** "Nee belachelijk slecht". Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: kuif als een brekende golf opzij, mouwloze turquoise top, werkjas om zijn middel geknoopt, blok zout op de schouder en een vuist. `PROMPT_FRONT_R3.txt`, balietaak `tr-salvador-r3`.
-- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: sterkste houding tot nu toe; topje te kort, armen minder gespierd dan in r1, hoofd kijkt naar rechts.
+- **Model r3 (30 dec):** in `r3/`. Mening van Claude: sterkste houding tot nu toe; topje te kort, armen minder gespierd dan in r1, hoofd kijkt naar rechts.
+- **Oordeel r3, Jordi (30 dec):** "salvadors sportbeha ook geen fan van idd en hij moet echt komisch gespierd". **Ronde 4 (invulling van Claude):** witte werkjas met afgescheurde mouwen, hoge kraag en brede turquoise riem; komische omgekeerde driehoek. Prompt `PROMPT_FRONT_R4.txt`, balietaak `tr-salvador-r4`.
 - Overworld pas als de front goed is.

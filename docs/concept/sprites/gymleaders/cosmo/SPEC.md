@@ -8,4 +8,5 @@
 - **Ronde 2 (invulling van Claude):** zilverwit haar als een kometenstaart, bril twee keer zo groot en rond, pak boller en extremer; School Kid gaat niet meer mee als bijlage. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-cosmo-r2`, bijlage: het eigen model uit r1.
 - **Model r2 (30 dec), Jordi:** "Cosmo wel geinig, maar de bril lijkt niet helemaal goed en het kapsel is toch een beetje gek nog". Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: donkerpaars haar met één zwevende lok, twee gelijke ronde glazen, jong gezicht. `PROMPT_FRONT_R3.txt`, balietaak `tr-cosmo-r3`.
+- **Leeftijd (Jordi, 30 dec):** "Cosmo is idd van een jong ventje naar een oude man gegaan, dan was de vorige leuker". Dus jong; r1 is leuker dan r2. "Teenage genius" in prompt r3 is van Claude.
 - Overworld pas als de front goed is.

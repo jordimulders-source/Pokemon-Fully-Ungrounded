@@ -8,5 +8,6 @@
 - **Ronde 2 (invulling van Claude):** alleen het gezicht: twee gelijke ogen, bredere lach, haarrand onder het petje. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-ray-r2`, bijlage: het eigen model uit r1.
 - **Model r2 (30 dec), Jordi:** "Ray is denk ik wel oke? Mits die consistent is en past". Nagemeten: stijl en maat passen, maar zijn benen vallen voor 90% samen met die van de Pokémon Breeder en de houding is dezelfde. De omzetting met handgekozen kleuren staat klaar als keuze: `r2/front.png`. Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: zelfde ontwerp met een eigen houding. `PROMPT_FRONT_R3.txt`, balietaak `tr-ray-r3`.
+- **Houding (Jordi, 30 dec):** "Ja Ray doen we nieuwe houding".
 - Overworld pas als de front goed is.
 - **Stijl (Jordi, 30 dec):** "Ray blijft gewoon": geen extra animestijl zoals bij de andere gymleaders.

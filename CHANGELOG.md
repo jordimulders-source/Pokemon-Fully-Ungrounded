@@ -10239,3 +10239,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi over ronde 2: "je hebt teveel gestuurd op weinig veranderen en daar kan Gemini niet goed mee omgaan". Alleen Ignacio is goed ("Prima") en af.
 - Salvador, Nieves, Amara, Siouxsie, Joaninha, Ray en Cosmo krijgen een volledige nieuwe prompt zonder hun oude beeld. Bij Nieves blijft het ontwerp gelijk ("qua design idee is perfect").
 - Rays benen bleken voor 90% overgetrokken van de Pokémon Breeder.
+
+### [v.0.0.2287] - Gymleaders: afspraken voor ronde 3
+- Ray krijgt een nieuwe houding, Cosmo moet jong zijn (ronde 1 was leuker dan ronde 2), en Nieves ronde 2 wordt de eindversie als ronde 3 niet beter is (Jordi).

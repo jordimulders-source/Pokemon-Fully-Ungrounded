@@ -10,6 +10,12 @@ enum FuBattleBg
     FU_BG_HELADO,
     FU_BG_KOSMOS,
     FU_BG_SALTERRA_NAT, // Salterra in de regentijd
+    FU_BG_KRUINWOUD,    // Canopia
+    FU_BG_ASTRAZONAS,
+    FU_BG_NEVELWOUD,    // Shady Woods
+    FU_BG_RODELAGUNE,   // Locro Lagoon
+    FU_BG_MEERROUTE,    // Orilla Walk
+    FU_BG_ZEEROUTE,     // Azul Strait
     FU_BG_COUNT,
 };
 

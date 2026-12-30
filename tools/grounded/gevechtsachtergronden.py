@@ -617,8 +617,13 @@ def op_tijd(img, t):
     return img[t * H:t * H + H] if len(img) > H else img
 
 
-def maak(f):
-    s = f()
+def maak(i):
+    if i < len(SCENES): s = SCENES[i]()
+    else:
+        import importlib
+        sys.modules.setdefault('gevechtsachtergronden', sys.modules[__name__]); sys.path.insert(0, os.path.join(REPO, 'docs/concept/gevechtsachtergronden/r6'))
+        groep, versie, naam = R6[i - len(SCENES)]
+        s = next(f for f in importlib.import_module(groep).SCENES if f.__name__ == versie)(); s.naam = naam
     return s, inpakken(s)
 
 
@@ -636,7 +641,7 @@ def main():
     tab = []
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:
-        klaar = list(ex.map(maak, SCENES))
+        klaar = list(ex.map(maak, range(len(SCENES) + len(R6))))
     for s, (img, pals, waar) in klaar:
         kl = np.array(s.kleur)
         if prev:
@@ -681,5 +686,8 @@ def main():
 
 
 SCENES = (salterra, jungle, helado, kosmos, salterra_nat)
+# door Jordi goedgekeurde schetsen uit docs/concept/gevechtsachtergronden/r6: (groepsbestand, versie, naam in de ROM). Volgorde = enum in include/fu_battle_bg.h, na SCENES
+R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), ('bos', 'nevelwoud_2', 'nevelwoud'), ('droog', 'rodelagune_2', 'rodelagune'),
+      ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'))
 if __name__ == '__main__':
     main()

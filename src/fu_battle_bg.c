@@ -82,8 +82,12 @@ static const struct { u16 mapsec; u8 scene; } sSceneByMapsec[] =
 {
     { MAPSEC_ZOUTVLAKTE,       FU_BG_SALTERRA },
     { MAPSEC_JUNGLE_AFDALING,  FU_BG_JUNGLE },
-    { MAPSEC_DIEPE_JUNGLE,     FU_BG_JUNGLE },
-    { MAPSEC_KRUINWOUD,        FU_BG_JUNGLE },
+    { MAPSEC_DIEPE_JUNGLE,     FU_BG_ASTRAZONAS },
+    { MAPSEC_KRUINWOUD,        FU_BG_KRUINWOUD },
+    { MAPSEC_NEVELWOUD,        FU_BG_NEVELWOUD },
+    { MAPSEC_RODE_LAGUNE,      FU_BG_RODELAGUNE },
+    { MAPSEC_MEERROUTE,        FU_BG_MEERROUTE },
+    { MAPSEC_ZEEROUTE,         FU_BG_ZEEROUTE },
     { MAPSEC_SNEEUWBERGEN,     FU_BG_HELADO },
     { MAPSEC_SNEEUWTOPPEN,     FU_BG_HELADO },
 };
@@ -150,7 +154,8 @@ static u32 ChooseScene(void)
         return (gMapHeader.regionMapSectionId == MAPSEC_DIEPE_JUNGLE && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)) ? FU_BG_KOSMOS : FU_BG_NONE;
     if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND || gMapHeader.mapType == MAP_TYPE_UNDERWATER)
         return FU_BG_NONE;
-    if (gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND)
+    if ((gBattleEnvironment == BATTLE_ENVIRONMENT_WATER || gBattleEnvironment == BATTLE_ENVIRONMENT_POND)
+     && gMapHeader.regionMapSectionId != MAPSEC_ZEEROUTE) // de enige scene die op open water speelt
         return FU_BG_NONE;
     for (i = 0; i < ARRAY_COUNT(sSceneByMapsec); i++)
     {

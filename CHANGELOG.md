@@ -10424,3 +10424,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2336] - Gymleaders: overworlds gestart
 - Acht prompts met bijlagen staan klaar in de Gemini-balie, elk met een echte Emerald-sprite als mal.
+
+### [v.0.0.2337] - Frame 2: Sunova, Dundragoon, Abra (regional) en Mr. Prime af
+- Goedgekeurd door Jordi, in de game en de sim. 19 van de 89 zijn nu af.

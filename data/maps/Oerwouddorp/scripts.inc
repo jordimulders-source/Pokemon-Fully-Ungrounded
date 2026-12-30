@@ -90,10 +90,10 @@ Oerwouddorp_Text_GeefKlaar:
 	.string "practice.$"
 
 Oerwouddorp_Text_Sign1:
-	.string "Oerwouddorp\n"
+	.string "Copa Cabaña\n"
 	.string "North: Liana Drop$"
 
 Oerwouddorp_Text_Sign2:
-	.string "Oerwouddorp\n"
+	.string "Copa Cabaña\n"
 	.string "South: Rio de Saudade$"
 

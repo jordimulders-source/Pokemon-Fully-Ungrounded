@@ -1,0 +1,23 @@
+[
+{"id":"salterra","naam":"Salterra","werk":"Zoutvlakte, droog","groep":"In de game","v":["salterra"],"kaart":null},
+{"id":"salterra_nat","naam":"Salterra in de regentijd","werk":"Zoutvlakte, met water","groep":"In de game","v":["salterra_nat"],"kaart":null},
+{"id":"jungle","naam":"Liana Drop","werk":"Jungle-afdaling","groep":"In de game","v":["jungle"],"kaart":null},
+{"id":"helado","naam":"Helado Heights","werk":"Sneeuwbergen","groep":"In de game","v":["helado"],"kaart":null},
+{"id":"kosmos","naam":"Cosmic-gym","werk":"Astrazonas, binnen","groep":"In de game","v":["kosmos"],"kaart":null},
+{"id":"kruinwoud","naam":"Canopia","werk":"Kruinwoud, in de kruinen","groep":"Bos","v":["kruinwoud"],"kaart":"Kruinen"},
+{"id":"astrazonas","naam":"Astrazonas","werk":"Diepe jungle","groep":"Bos","v":["astrazonas"],"kaart":"Diepejungle"},
+{"id":"nevelwoud","naam":"Shady Woods","werk":"Nevelwoud","groep":"Bos","v":["nevelwoud"],"kaart":"Nevelwoud"},
+{"id":"verdronkenwoud","naam":"Igapo Forest","werk":"Verdronken woud","groep":"Bos","v":["verdronkenwoud"],"kaart":"Verdronkenwoud"},
+{"id":"sneeuwtoppen","naam":"Dientes Blancos","werk":"Sneeuwtoppen","groep":"Hoogte","v":["sneeuwtoppen"],"kaart":"Sneeuwtoppen"},
+{"id":"hoogvlakte","naam":"Altiplano Trail","werk":"Hoogvlakte","groep":"Hoogte","v":["hoogvlakte"],"kaart":"Hoogvlakte"},
+{"id":"bergroute","naam":"Nevado Pass","werk":"Bergroute","groep":"Hoogte","v":["bergroute"],"kaart":"Bergroute"},
+{"id":"kleurenberg","naam":"Painted Mountains","werk":"Kleurenberg","groep":"Hoogte","v":["kleurenberg"],"kaart":"Kleurenberg"},
+{"id":"woestijnroute","naam":"Dulce Dunes","werk":"Woestijnroute","groep":"Droog","v":["woestijnroute"],"kaart":"Woestijnroute"},
+{"id":"cactuswoestijn","naam":"Pincho Road","werk":"Cactuswoestijn","groep":"Droog","v":["cactuswoestijn"],"kaart":"Cactuswoestijn"},
+{"id":"kloven","naam":"Kloven","werk":"diepe rotskloof","groep":"Droog","v":["kloven"],"kaart":"Kloven"},
+{"id":"rodelagune","naam":"Locro Lagoon","werk":"Rode lagune","groep":"Droog","v":["rodelagune"],"kaart":"RodeLagune"},
+{"id":"strandroute","naam":"Marea Coast","werk":"Strandroute","groep":"Water","v":["strandroute"],"kaart":"Strandroute"},
+{"id":"zeeroute","naam":"Azul Strait","werk":"Zeeroute","groep":"Water","v":["zeeroute"],"kaart":"Zeeroute"},
+{"id":"meerroute","naam":"Orilla Walk","werk":"Meerroute","groep":"Water","v":["meerroute"],"kaart":"Meerroute"},
+{"id":"waterval","naam":"Garganta Falls","werk":"Waterval","groep":"Water","v":["waterval"],"kaart":"Waterval"}
+]

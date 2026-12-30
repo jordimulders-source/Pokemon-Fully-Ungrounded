@@ -73,6 +73,6 @@ Vissersdorp_Text_GeefKlaar:
 	.string "it were already frozen.$"
 
 Vissersdorp_Text_Sign1:
-	.string "Vissersdorp\n"
-	.string "North: Rivierdorp$"
+	.string "Último Puerto\n"
+	.string "North: Mercanoa$"
 

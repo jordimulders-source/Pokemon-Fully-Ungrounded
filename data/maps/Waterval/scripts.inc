@@ -68,6 +68,6 @@ Waterval_Text_YolandaPost:
 	.string "best views.$"
 
 Waterval_Text_Sign1:
-	.string "Waterval\n"
-	.string "West: Watervalstad$"
+	.string "Garganta Falls\n"
+	.string "West: Aguarriba$"
 

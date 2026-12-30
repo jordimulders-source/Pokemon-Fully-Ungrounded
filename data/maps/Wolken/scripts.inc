@@ -43,6 +43,6 @@ Wolken_Text_CelestePost:
 	.string "holes.$"
 
 Wolken_Text_Sign1:
-	.string "Wolken\n"
-	.string "South: Kleurenberg$"
+	.string "Cloud Concourse\n"
+	.string "South: Painted Mountains$"
 

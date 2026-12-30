@@ -14,6 +14,7 @@ Letterlijk uit Jordi's afspraken; geef ze mee aan agents die aan dit onderwerp w
 
 - **Kaarten versieren en vol zetten: filosofie van de hele game (Jordi, 25 dec):** "ik wil meer decoratie van dat soort dingen" (over vlaggenmasten en vlaggetjes), "dat wordt sowieso een filosofie van de hele game", "pokemon is altijd relatief kaal, wij gaan meer versieren en vol zetten". Techniek: `docs/lessen/KAARTEN.md` (onderaan).
 - **Kaart-assets elke ronde samen met een agent keuren (Jordi, 26 dec: "controleer alle assets daarop vanaf nu samen met een agent"):** op onafgemaakt, 2D en vlekjes, vóór Jordi het ziet; werkwijze `docs/lessen/KAARTEN.md` (onderaan, `assets_vel.py`). "Alles wat je gebruitk moet wel netjes zijn, dus geen vlekjes." De keuring is blind: de agent krijgt geen uitleg en zegt per voorwerp wat het is en of het daar hoort ("het moet allemaal goed zijn, niet 80%", Jordi, 27 dec).
+- **Aankleding is regionaal (Jordi, 30 dec, over de kramen, was, cactussen, bank en parasol van La Caltura):** "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch".
 - Emulatortests en screenshots alleen voor wat echt nieuw of riskant is (warps, scripts, nieuwe mechanics); niet voor elke kleine kaartwijziging. Eén render van de hele kaart aan het eind is genoeg; stuur die zonder ze zelf eerst vaak te bekijken.
 
 ## Kaartenwerkbank

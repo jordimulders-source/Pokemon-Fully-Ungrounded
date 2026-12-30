@@ -68,5 +68,5 @@ Meerroute_Text_Sign1:
 
 Meerroute_Text_Sign2:
 	.string "Orilla Walk\n"
-	.string "North: Hoog Meer$"
+	.string "North: Alto Bay$"
 

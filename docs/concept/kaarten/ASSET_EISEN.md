@@ -14,9 +14,11 @@ python3 -B kamercheck.py           # hoe alles in de kamer staat
 | HERKOMST | Een staand voorwerp komt uit de 3D-camera (`meubels.py`, `volume.py`) of uit de game. Niet met de hand frontaal getekend. | alleen wat Jordi zelf goedkeurde is vrij (`OK_JORDI`, met zijn woorden) |
 | BAL | Poké Balls alleen via `spelbal()`: vorm uit de game. | altijd |
 | LIJN | De buitenlijn is rondom dicht. | 97% |
+| BINNEN | Donkere lijnen binnen het voorwerp, om elk onderdeel en op de vouw. Jordi: "je hebt nu veel lijnen uitgegumd", "Te overdreven 'zacht'". | 5% (Emerald gemiddeld 15%); alleen de zoutberg is vrij, die heeft geen onderdelen |
 | VLAK | Geen groot leeg vlak in één kleur. | 45% van het voorwerp |
 | TINT | Genoeg tinten. | 5 kleuren |
 | KRUIMEL | Geen losse pixels. | 10% |
+| VLEK | Geen vlekjes: weinig kleurvlakjes van 1 tot 4 pixels. Jordi: "veel te vlekkerig". Liever drie grote potten dan acht kleine. | 9% (Emerald midden 12%) |
 | KNIP | Niets loopt open af op de rand van zijn plaatje. | 3 px |
 | SPIEGEL | Natuurdingen zijn links en rechts niet gelijk. | 80% |
 | KOPIE | Hetzelfde natuurding staat niet twee keer in een kamer. | altijd |

@@ -213,6 +213,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
 - **Interieurs meten vóór kijken:** `kamercheck.py` op 0 (poppetjes, overlap, kleedranden, onbereikbare cellen). Keurders en ik misten samen 126 fouten die een pixelmeting in 2 seconden vindt.
 - **Voorwerpen in kamers: eerst `docs/concept/kaarten/ASSET_EISEN.md`.** `assetkeur.py` keurt elk voorwerp, `kamercheck.py` de plaatsing. Met de hand frontaal getekende meubels werden elke ronde afgekeurd; `meubels.py` in één keer goed op de meeste punten.
+- **Lijnen horen ook binnen een meubel** (Jordi: "Te overdreven 'zacht'"): om elk onderdeel en op de vouw, in de kleur van de buitenrand. Een opruimfilter voor losse pixels gumt schuine lijnen uit: lijnen altijd overslaan.
 - **Een uitzondering in `k.mag` zo smal mogelijk:** "zuster mag" verborg dat de machine over haar gezicht werd getekend.
 - **Poké Balls, pc, kaart en Pokémon bestaan al in de game:** eerst daar zoeken, dan pas tekenen.
 - **Meubels als volume door één camera (`volume.py`)**, niet los tekenen: dan kan de kijkhoek niet verschillen. Ronde stapels (rok op paspop) lezen als vaas; schuin gedraaide dingen worden onleesbaar: recht van voren zetten.
@@ -283,6 +284,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Dorpen worden vanzelf aangekleed** vanaf zes gebouwen (`dorp.py`; thema via `dorp=` in `wereld.py`). Zit een kaart al vol tegels, neem `krap` of `sober`, anders gaan het embleem van het Center en de letters van de Mart kapot (`zout.sielo_embleem` beschermt ze).
 - **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Strandstad naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
 
+- **Eén voorwerp, één kijkhoek:** bij samengestelde dingen (parasol met tafel en krukjes) elk rond vlak even plat maken. `parasol.py` zet 3D-vormen met één hoek `s` op het scherm; dat kan ook voor andere ronde dingen.
+
 ## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
 - **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
 - **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.
@@ -296,4 +299,5 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Figuren in decor zijn altijd echte Pokémon uit onze game (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** ook op schilden en borden.
 - **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
 - **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.
+- **Vlekkerig komt vooral van te veel kleine details** (Jordi, 30 dec: "veel te vlekkerig"): minder en grotere vormen, tintvlakken van minstens 6 pixels, banden als vlak in plaats van als dunne ring. Binnenlijnen niet mee uitgummen. Een patroon (draden, nerven) pas na het opschonen tekenen.
 - **Pokémon als figuur op decor (praalwagen, toneel): overworldsprite als object, geen frontsprite in de tegels** (Jordi, 30 dec). Zet hoogte 4 in de cel van de vloer zelf (een object neemt de hoogte van zijn cel over; met 3 knipt de bovenlaag de kop of staart af) en controleer dat op een echt screenshot. Kijk eerst of de sprite van voren leesbaar is; anders opzij zetten.

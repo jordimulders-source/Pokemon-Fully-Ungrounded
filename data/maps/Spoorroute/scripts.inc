@@ -49,5 +49,5 @@ Spoorroute_Text_Sign1:
 
 Spoorroute_Text_Sign2:
 	.string "Riel Road\n"
-	.string "South: Schroothoop$"
+	.string "South: Station Unknown$"
 

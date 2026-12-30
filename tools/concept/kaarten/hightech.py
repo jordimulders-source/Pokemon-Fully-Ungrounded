@@ -17,6 +17,26 @@ def schijf(c,cx,cy,rx,ry,K):
 def scherm(c,x,y,w,h,K=None):
     """beeldscherm met witte rand en donker glas"""
     c.r(x,y,x+w-1,y+h-1,UIT); c.r(x+1,y+1,x+w-2,y+h-2,WT[2]); c.r(x+1,y+1,x+w-2,y+1,WT[0]); c.r(x+1,y+1,x+1,y+h-2,WT[0]); c.r(x+2,y+2,x+w-3,y+h-3,UIT); c.r(x+3,y+3,x+w-4,y+h-4,K or NV[3])
+def rustig(R,n=10):
+    """kaartje zonder spikkels: eerst de meerderheid van 3x3, daarna gaan eilandjes van een kleur onder n pixels op in hun omgeving"""
+    a=[list(r) for r in R]; H_,W_=len(a),len(a[0]); buur=lambda y,x:[(y+j,x+i) for j in (-1,0,1) for i in (-1,0,1) if 0<=y+j<H_ and 0<=x+i<W_]
+    for _ in range(2): a=[[max('zgb.',key=lambda k:sum(a[j][i]==k for j,i in buur(y,x))+(a[y][x]==k)) for x in range(W_)] for y in range(H_)]
+    for _ in range(2):
+        gezien=set()
+        for y in range(H_):
+            for x in range(W_):
+                if (y,x) in gezien: continue
+                k=a[y][x]; st=[(y,x)]; deel={(y,x)}; om=[]
+                while st:
+                    p=st.pop()
+                    for q in ((p[0]+1,p[1]),(p[0]-1,p[1]),(p[0],p[1]+1),(p[0],p[1]-1)):
+                        if 0<=q[0]<H_ and 0<=q[1]<W_:
+                            if a[q[0]][q[1]]!=k: om.append(a[q[0]][q[1]])
+                            elif q not in deel: deel.add(q); st.append(q)
+                gezien|=deel
+                if len(deel)<n and om:
+                    for j,i in deel: a[j][i]=max(set(om),key=om.count)
+    return a
 SIELO=('.............................b............', '.............................gbb..........', '................zz..zzz...zzzb...bggbb....', '...............zzzzzzzzzzzzzzzzzzzzzzbbb..', '...........zzzzzzzzzzzzzzzzzzggggzzzzzbzb.', '........bzzzzzzzzzzzgggb.ggzzggggzgzzzzzz.', '........bzzzzzzzzzzzzg...ggzggzzzzzzgbbzb.', '.....bbggzzz.zzzzzzzz..zzzzzzzggggzzggbzb.', '....b..gggzzzzzzzzzz..zzgzzgggggbggzzzzzz.', '..b...ggggzzzzzzzzzzzzzzgzz.ggg.bggggzzzbb', '....bbzggggzzzzzzzzzzbzzggb.bbbbbbbgzzzgb.', '..bbbggbbbzzgzzzzzgggzzzggg.bbb.b.b.bzzbb.', '..bbbggggbzzbbgzzggggzzzzbb.bb.bb.bbbzzbb.', '..bbggzzgzzzbbgzbggggzzzzb...bbbb.bbbzzbb.', '.zzzzzzzbzzzzzzzzbbgbgbzz.....zzzbzz...bb.', '.zzzzzzbbbbbbbzzzzbbbgbzzzzb...bbzzbbb....', '..zzzzzzbbbbbbgbzzz...bzzzzgbbbggzbbbbbbb.', '......zzzzzzzzzbzbbbbbzbgggggggggzbbbbbb..', '.........z....bbzzzzzzzzzzzzggggbbgzbb....', '......................bbzzzbbgbbbbbbb.....')
 class Center:
     def __init__(s):
@@ -75,7 +95,7 @@ class Center:
         for x in (X0+SCH,X1-SCH): c.r(x-1,WY,x+1,WY+HO-1,UIT); c.r(x,WY+1,x,WY+HO-3,WT[1])
         # wandschermen
         scherm(c,49,17,48,26)                                       # de echte kaart van Sielo, verkleind uit de regiokaart in de game
-        for y,rij in enumerate(SIELO):
+        for y,rij in enumerate(rustig(SIELO)):
             for x,q in enumerate(rij): c.p(52+x,20+y,{'.':(NV[2] if (x+1)%8==0 or (y+1)%8==0 else NV[3]),'b':GR[2],'g':GR[1],'z':OK[1]}[q])
         for x,y in ((60,31),(75,33),(83,25)): c.r(x,y,x+1,y+1,RD[1])
         # schuine hoeken: lichtpaneel
@@ -99,7 +119,7 @@ def center():
     k=Center(); z=k.zet
     import meubels as M
     z(M.heler(),CX,80,(7,4,13,4)); z(M.balie(),CX,128,(6,4,14,7)); z(M.boekenrek(),114,76); z(M.automaat(),220,77); z(M.pc(),267,88)
-    z(M.plant(0,'cwit','cyaan'),36,102); z(M.plant(1,'cwit','cyaan'),300,142); z(M.bank(64),50,143)
+    z(M.plant(0,'cwit','cyaan'),36,102); z(M.plant(1,'cwit','cyaan'),300,142); z(M.bank_d(64),50,143)
     z(M.wereldbol(),72,202); z(M.poef('rood'),32,202); z(M.poef('rood'),112,202); z(M.projector(),263,202); z(M.poef('oker'),219,202); z(M.poef('oker'),307,202)
     for x in (3,4,5): k.gedrag[3,x]=MBN['MB_REGION_MAP']                          # kaart aan de wand: druk op A en de kaart van Sielo gaat open, zoals in Hoenn
     k.achter=[(x,5) for x in range(9,12)]; k.mag={('RAND','heler'),('POP','nurse'),('MUUR',(9,5)),('MUUR',(10,5)),('MUUR',(11,5))}                      # zuster staat in de afgesloten ruimte achter de balie

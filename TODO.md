@@ -28,6 +28,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
+| Levend Sielo: proef op drie routes (tempo van leegraken en terugkomen) | `docs/concept/ecologie/README.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
@@ -65,7 +66,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
 - **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
-- **Levend Sielo** (`docs/concept/IDEEEN_OPEN.md` → Gameplay): een soort mag van een route verdwijnen, nooit uit de hele game (Jordi, 30 dec). Volgende stap: proef op een paar routes.
+- **Levend Sielo:** na Jordi's oordeel over de proef: lijst voorleggen van soorten voor seizoenstrek en nachtritme en van vaste bewoners, daarna de rest van de regio (`docs/concept/ecologie/README.md`).
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten

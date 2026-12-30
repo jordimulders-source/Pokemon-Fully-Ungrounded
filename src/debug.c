@@ -11,6 +11,7 @@
 #include "debug.h"
 #include "battle_sim.h"
 #include "event_data.h"
+#include "fu_ecologie.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_message_box.h"
@@ -248,6 +249,8 @@ static void DebugAction_Util_Weather(u8 taskId);
 static void DebugAction_Util_Weather_SelectId(u8 taskId);
 static void DebugAction_Util_WatchCredits(u8 taskId);
 static void DebugAction_Util_CheatStart(u8 taskId);
+static void DebugAction_Util_EcoEmptyNext(u8 taskId);
+static void DebugAction_Util_EcoRest(u8 taskId);
 
 static void DebugAction_TimeMenu_ChangeTimeOfDay(u8 taskId);
 static void DebugAction_TimeMenu_ChangeWeekdays(u8 taskId);
@@ -575,6 +578,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
     { COMPOUND_STRING("Wild battle (map)"), DebugAction_ExecuteScript, Debug_EventScript_WildFromMap },
     { COMPOUND_STRING("Force encounter…"),  DebugAction_Util_ForceEncounter },
     { COMPOUND_STRING("Force encounter: off"), DebugAction_ExecuteScript, Debug_EventScript_ForcedEncounterOff },
+    { COMPOUND_STRING("Eco: empty next"),   DebugAction_Util_EcoEmptyNext },
+    { COMPOUND_STRING("Eco: rest 1 day"),   DebugAction_Util_EcoRest },
     { NULL }
 };
 
@@ -1612,6 +1617,22 @@ static void DebugAction_Player_Id(u8 taskId)
 {
     u32 trainerId = Random32();
     SetTrainerId(trainerId, gSaveBlock2Ptr->playerTrainerId);
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+// Levend Sielo (src/fu_ecologie.c): de volgende soort van deze route leegjagen, of één dag rust geven
+static void DebugAction_Util_EcoEmptyNext(u8 taskId)
+{
+    FuEco_DebugEmptyNext();
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+static void DebugAction_Util_EcoRest(u8 taskId)
+{
+    gSaveBlock1Ptr->fuEcology.hunted = 0;
+    FuEco_Rest(1);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
 }

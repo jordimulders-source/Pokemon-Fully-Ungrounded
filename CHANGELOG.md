@@ -10346,3 +10346,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
 - Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
 - Gyms laden bij de laatste Pokémon hun eigen beeld.
+
+### [v.0.0.2317] - Gevechtsachtergronden reeks 2: twaalf plekken opnieuw getekend
+- Vier gyms, vier grotten en vier spannende plekken staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
+- Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.
+- Gnometopia, Hormiga Fields, Shroomville en Cloud Concourse krijgen nog een laatste ronde.

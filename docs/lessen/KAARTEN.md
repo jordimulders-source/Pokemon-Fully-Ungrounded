@@ -263,3 +263,12 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Items horen aan het eind van een doodlopend pad** (`doodlopend()` in `bouwer.py`).
 - **Volgorde naar de ROM:** `spel.py` per groep (vier tegelijk) → `sielo_wereld.py` → `tools/grounded/debug_zone_warps.py`; op een verse checkout eerst een keer `make`, anders valt `vindplaatsen.py` om.
 - **Rondreis over de hele wereld:** drie of vier emulators tegelijk met elk een eigen beginkaart, en `VAR_SIELO_STARTER`, `VAR_SIELO_PAS` en `VAR_SIELO_JUNGLE` op 1, anders houden de verhaalpoorten je tegen. "GEEN WEG" in een grot is de puzzel; die test je met `dungeontest.py`.
+
+## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
+- **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
+- **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.
+- **Wandtegels besparen:** `vastrots=True` plus treden op even kolommen (stenen herhalen per twee cellen): 1396 -> ±1020 metatiles. Een trede nooit hoger dan de wand, anders valt er een gat in de wand.
+- **Diepte:** effen bijna zwart en een wand die in drie stappen donkerder wordt. Een patroon van ovalen las als water.
+- **Voorwerpen in een grot** automatisch op de dichtstbijzijnde plek met vloer erboven en eronder zetten (`spullen_`), anders staan ze half op een rand.
+- **`sielo_wereld.py`:** trainer met `dict(kijk='UP',zicht=4)` achteraan = vaste kijkrichting; `verborgen=[...]` = verborgen items (plekken in `S['verborgen']` of `Dungeon(verborgen=)`); npc met `cry='WOOLOO'` = Pokémon met roep. Dubbele trainernamen geven nu een duidelijke fout.
+- **A in de emulator** minstens 6 frames vasthouden bij een voorwerp of verborgen item, anders mist hij.

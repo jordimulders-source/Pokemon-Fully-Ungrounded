@@ -9915,3 +9915,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2216] - Gevechtsachtergronden: ronde 2 blijft de basis
 - Jordi over de stijlproef: "Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen". Silhouetten vallen af. De twee versies van de waterval (27 en 28 dec) staan naast elkaar in `r3_stijl/waterval_oud_nieuw.png`; keuze open. Niets in de ROM gewijzigd.
+
+### [v.0.0.2217] - Proef: Nevado Pass en Spoortunnel met een eigen vorm
+- Nevado Pass is nu één berghelling (66x108): van droog gras via groen naar sneeuw, met trappen omhoog en acht aardverschuivingen waar je alleen omlaag springt. Zes trainers met een eigen plek, acht items, vijf verborgen items, een schaapskraal met Wooloo, een beek met watervallen en een zijpad naar de top.
+- Eén plank in de wand (met een Rare Candy) bereik je alleen door op de goede plek te springen.
+- Spoortunnel: de losse eilanden zijn weg; alle zalen liggen rond één diepe put, met de oude mijn en een zoutzaal eronder. Spoor, wissels en oplossing zijn gelijk gebleven.
+- Ben je één keer aan de overkant geweest, dan is het puin in het schaftlokaal weg en loop je er zo doorheen. Op het dode spoor blijkt een van de schroothopen een Scrapstack.
+- Nieuw in de kaartentools: verborgen items, trainers met een vaste kijkrichting, en springbanen in rotswanden.

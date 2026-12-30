@@ -118,13 +118,12 @@ def gedrag(k,extra,hoger=0):
 def boom(): return [tree(1,None,R=QUE),tree(2,None,R=QUE)]
 def rots(R): return [kei(R,0,32,32),kei(R,1,32,32)]
 def kaarten():
-    import jungle,waterval,terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,zout
+    import jungle,waterval,terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,laguneroute,zout
     global D_; W_,E_,S_,D_='MB_WEST_ARROW_WARP','MB_EAST_ARROW_WARP','MB_SOUTH_ARROW_WARP','MB_NON_ANIMATED_DOOR'
     D0={
      'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)],pas=[(0,20,W_),(0,21,W_)],meer=[(55,17,E_),(55,18,E_)],jungle=[(27,59,S_),(28,59,S_)]),start=(28,53)),
      'hoogvlakte':dict(f=hoogvlakte.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(oost=[(67,27,E_),(67,28,E_)],west=[(0,29,W_),(0,30,W_)],grot=[(31,8,D_)]),start=(57,28)),
      'zoutvlakte':dict(zuinig=True,diep=0,f=zout.bouw,m=(8,8,0,6),obj=[kei(Z,0,32,32),kei(Z,1,32,32)],open=[(47,9,48,13),(-8,17,0,23),(15,41,20,48)],uit=dict(oost=[(47,10,E_),(47,11,E_)],west=[(0,20,W_),(0,21,W_)],tunnel=[(43,7,D_),(44,7,D_)],zuid=[(17,41,S_),(18,41,S_)]),start=(20,26)),
-     'bergroute':dict(f=bergroute.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],obj2=[den(1)],uit=dict(west=[(0,40,W_),(0,41,W_)],oost=[(63,10,E_),(63,11,E_)],grot=[(57,None,D_)]),start=(10,33)),
      'sneeuwbergen':dict(f=sneeuwdorp.bouw,m=(8,8,0,6),obj=[den(1)],uit=dict(west=[(0,43,W_),(0,44,W_)],grot=[(5,None,D_)],oost=[(51,22,E_),(51,23,E_)],zuid=[(25,53,S_),(26,53,S_)]),start=(25,47)),
      'rode_lagune':dict(zuinig=True,diep=0,hoger=1,f=lagune.bouw,m=(8,8,0,0),obj=rots(VULK),uit=dict(grot=[(33,None,D_)],west=[(0,24,W_),(0,25,W_)]),blok=[(57,31),(57,32)],start=(11,25)),
      'laguneroute':dict(zuinig=True,diep=0,f=laguneroute.bouw,m=(8,8,0,6),obj=rots(VULK),uit=dict(oost=[(57,36,E_),(57,37,E_)]),start=(30,33)),
@@ -137,7 +136,7 @@ def kaarten():
     for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
     D0['strandstad']['extra']=dict(zee=([(30,46),(31,46)],S_))    # aanlegplaats van de zeeroute
     return D0
-GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'],rivierdorp=['rivierdorp'],watervalstad=['watervalstad'])
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'],rivierdorp=['rivierdorp'],watervalstad=['watervalstad'])
 from wereld import PLEK
 GROEP.update({n:[n] for n in PLEK})
 from nieuw7 import NAMEN,PLEKVAN
@@ -221,7 +220,7 @@ def groep(naam,leden,uit,defs,ks=None):
         rc=getattr(k,'randc',None)
         if rc: ry=int(np.clip(rc[1]-k.a0,0,k.H-2))//2*2; rx=rc[0]//2*2; rand=[int(m[ry+i//2,rx+i%2])&1023 for i in range(4)]
         (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k) if not hasattr(k,'nr7') else {(x,y) for x in range(k.W) for y in range(k.H)}; L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
-        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,bedekt=bedekt(k),gebouwen=k.gebouwen,**(dict(richt=k.richt,naar=k.naar,bordnaar=k.bordnaar,ook=k.ook) if hasattr(k,'nr7') else {})); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
+        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,bedekt=bedekt(k),gebouwen=k.gebouwen,**(dict(richt=k.richt,naar=k.naar,bordnaar=k.bordnaar,ook=k.ook,verborgen=getattr(k,'verborgen',[])) if hasattr(k,'nr7') else {})); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
         im=Image.fromarray(beeld[k.y0*P:(k.y0+k.H)*P,:k.pw]); im.save(f'{uit}/{n}.png')
     levend(naam,uit); json.dump(info,open(f'{uit}/{naam}.json','w'),default=int); return r
 if __name__=='__main__':

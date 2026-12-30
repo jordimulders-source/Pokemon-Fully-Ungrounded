@@ -158,8 +158,8 @@
     {
       "id": "LAYOUT_BERGROUTE",
       "name": "Bergroute_Layout",
-      "width": 80,
-      "height": 62,
+      "width": 66,
+      "height": 108,
       "primary_tileset": "gTileset_Sielo_bergroute0",
       "secondary_tileset": "gTileset_Sielo_bergroute1",
       "border_filepath": "data/layouts/Bergroute/border.bin",
@@ -202,8 +202,8 @@
     {
       "id": "LAYOUT_SPOORTUNNEL",
       "name": "Spoortunnel_Layout",
-      "width": 62,
-      "height": 98,
+      "width": 98,
+      "height": 58,
       "primary_tileset": "gTileset_Sielo_spoortunnel0",
       "secondary_tileset": "gTileset_Sielo_spoortunnel1",
       "border_filepath": "data/layouts/Spoortunnel/border.bin",

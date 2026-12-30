@@ -10452,3 +10452,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2343] - Gymleaders: Siouxsie en Nieves
 - Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
 - Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.
+
+### [v.0.0.2344] - Gymleaders in hun gyms
+- Salvador, Ignacio, Joaninha, Ray en Cosmo staan op het podium van hun gym en zeggen wie ze zijn (plaatshouder, nog geen gevecht).
+- De sprites van Amara en Siouxsie zitten in de ROM en wachten op hun gymzaal.
+- Tweede overworld van Nieves omgezet; wacht op Jordi.

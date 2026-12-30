@@ -4,7 +4,8 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu de nieuwe tekeningen in de kijkhoek van Emerald (30 dec, op dezelfde plekken); welke spullen in welke streek horen wacht op Jordi.
-- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
+- **Switi Moksi City (Smeltkroes):** Jordi (30 dec, bij het zien van de kaart): "ik zie dat daar nog veel werk aan de winkel is". Keuring gaf een 5: "een dorp in een weiland, geen City" (`docs/concept/kaarten/keuring_27dec/README.md`).
+- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura naar natuurstijl A (let op: r10 is op 30 dec "voor nu" goedgekeurd met de ronde keitjes; eerst Jordi vragen), daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Hormiga Fields (Krimpwereld), Placeholder Town (Glitch City), Cloud Concourse (Wolken), Shroomville (Zwammenrijk)). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
   - **Cloud Concourse (Wolken):** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
@@ -23,7 +24,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: ronde 2 van acht fronts door Gemini halen (balie) | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
-| La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |

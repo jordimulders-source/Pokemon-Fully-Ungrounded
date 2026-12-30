@@ -30,7 +30,7 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `IDEEEN_OPEN.md` | **welke ideeën nog open liggen**, wat klaar is en wat geschrapt is |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën (bron) |
 | `VINDPLAATSEN.md` | waar elke Pokémon in Sielo zit (gemaakt door `tools/grounded/vindplaatsen/`) |
-| `ecologie/` | levend Sielo: soorten die van een route verdwijnen en terugkomen (proef) |
+| `ecologie/` | levend Sielo: soorten die met seizoen en nacht bewegen (nog niet gebouwd) |
 | `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |
 | `STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md` | technische stand van het skelet |
 | `sprites/` | per soort een map met `SPEC.md` (naam bovenaan) en `af/`; overzichtsvel in `sprites/showcase/`; oude lange stand in `sprites/STAND_ARCHIEF.md` |

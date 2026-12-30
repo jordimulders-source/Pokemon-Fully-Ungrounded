@@ -4,7 +4,6 @@
 #include "fieldmap.h"
 #include "fishing.h"
 #include "follower_npc.h"
-#include "fu_ecologie.h"
 #include "item.h"
 #include "random.h"
 #include "field_player_avatar.h"
@@ -54,7 +53,7 @@ void DisableWildEncounters(bool8 disabled)
 }
 
 // LAND_WILD_COUNT
-static u32 RollWildMonIndex_Land(void)
+u32 ChooseWildMonIndex_Land(void)
 {
     u8 wildMonIndex = 0;
     bool8 swap = FALSE;
@@ -92,18 +91,6 @@ static u32 RollWildMonIndex_Land(void)
         wildMonIndex = 11 - wildMonIndex;
 
     return wildMonIndex;
-}
-
-// Levend Sielo: een schaarse soort wordt vaker opnieuw getrokken, een verdwenen soort altijd (src/fu_ecologie.c)
-u32 ChooseWildMonIndex_Land(void)
-{
-    u32 slot, tries = 0;
-
-    do
-    {
-        slot = RollWildMonIndex_Land();
-    } while (!FuEco_AcceptSlot(slot) && ++tries < 500); // de grens is alleen voor een kapotte save
-    return slot;
 }
 
 // Mostly equivalent to ChooseWildMonIndex_Land
@@ -921,8 +908,6 @@ static bool8 TryGetRandomWildMonIndexByType(const struct WildPokemon *wildMon, e
 
     for (validMonCount = 0, i = 0; i < numMon; i++)
     {
-        if (FuEco_IsSlotGone(wildMon, i))
-            continue;
         if (GetSpeciesType(wildMon[i].species, 0) == type || GetSpeciesType(wildMon[i].species, 1) == type)
             validIndexes[validMonCount++] = i;
     }

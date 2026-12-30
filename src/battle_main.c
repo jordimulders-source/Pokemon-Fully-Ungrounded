@@ -23,7 +23,6 @@
 #include "dma3.h"
 #include "event_data.h"
 #include "fu_battle_bg.h"
-#include "fu_ecologie.h"
 #include "overworld.h"
 #include "evolution_scene.h"
 #include "field_weather.h"
@@ -5364,7 +5363,6 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
         // The ZeroEnemyPartyMons() call happens in SaveXXXChallenge function (eg. SaveFactoryChallenge)
         if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_ROAMER)))
         {
-            FuEco_AfterWildBattle(); // hier, want hierna is het team van de vijand leeg
             ZeroEnemyPartyMons();
         }
         ResetDynamicAiFunctions();

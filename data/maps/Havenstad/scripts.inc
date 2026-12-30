@@ -110,14 +110,14 @@ Havenstad_Text_GeefKlaar:
 	.string "Come back up where the light is.$"
 
 Havenstad_Text_Sign1:
-	.string "Havenstad\n"
+	.string "Malos Aires\n"
 	.string "West: Kustpad$"
 
 Havenstad_Text_Sign2:
-	.string "Havenstad\n"
+	.string "Malos Aires\n"
 	.string "East: Watervalroute$"
 
 Havenstad_Text_Sign3:
-	.string "Havenstad\n"
+	.string "Malos Aires\n"
 	.string "South: Azul Strait$"
 

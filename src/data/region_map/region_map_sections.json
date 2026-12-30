@@ -387,7 +387,7 @@
     },
     {
       "id": "MAPSEC_WOESTIJNROUTE",
-      "name": "Woestijnroute",
+      "name": "Dulce Dunes",
       "x": 8,
       "y": 4,
       "width": 2,
@@ -454,7 +454,7 @@
     },
     {
       "id": "MAPSEC_CACTUSWOESTIJN",
-      "name": "Cactuswoestijn",
+      "name": "Pincho Road",
       "x": 7,
       "y": 5,
       "width": 1,
@@ -574,7 +574,7 @@
     },
     {
       "id": "MAPSEC_HAVENSTAD",
-      "name": "Havenstad",
+      "name": "Malos Aires",
       "x": 6,
       "y": 12,
       "width": 2,

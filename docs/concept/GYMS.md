@@ -12,7 +12,7 @@
 | 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "kan maar zie dat nog niet voor me": voorbeeldzaal hieronder |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
 | 4 Dragon, Las Ruincas | De Slapende Draak | waar hij vroeger als jonkie in slaap viel, ligt hij nu als reus | "hoe is dat een puzzel?", "dus door tijd portalen heen?": ja, voorbeeldzaal hieronder |
-| 5 Poison, Havenstad | De Veelvraat | een Grimer slikt alles heel door en spuugt het ergens anders weer uit | nieuw voorstel, wacht op Jordi; De Stank is eruit ("zie ik niet zo in de praktijk") |
+| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Grimer slikt alles heel door en spuugt het ergens anders weer uit | nieuw voorstel, wacht op Jordi; De Stank is eruit ("zie ik niet zo in de praktijk") |
 | 6 Bug, Rio de Saudade | De Stoet | wie je verslaat, sluit achter je aan in een lange rups | "klinkt goed" |
 | 7 Grass, Switi Moksi City | Het Dakraam | planten groeien waar jij het zonlicht laat vallen | "ook tof" |
 | 8 Cosmic, Astrazonas | De Planeten | niets beweegt, tot jij een stap zet | "klinkt goed" |

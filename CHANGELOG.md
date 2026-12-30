@@ -9895,3 +9895,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **De AI kent nu** Fungal Control, Transmutation en Machine Learning.
 - **Teksten:** veertien gevechtsteksten pasten niet in het tekstvak en zijn anders afgebroken of iets korter.
 - **Wacht op Jordi** (`TODO.md` deel 2): Pain Split onder Lower Realm, Perpetual Motion tegen Twin Tails en Skunk Spray, en twee onduidelijke movebeschrijvingen.
+
+### [v.0.0.2212] - Malos Aires, Dulce Dunes en Pincho Road
+- Jordi: Malos Aires (Havenstad) "is eigenlijk wel geniaal hoe meer ik erover nadenk", Dulce Dunes (Woestijnroute) "eigenlijk wel tof", Pincho Road (Cactuswoestijn) "ook". Op de regiokaart, in de naambalk en op de borden. Alle acht gymsteden hebben nu een naam.
+- Eco Canyon valt af ("klinkt meer als ecologisch"); Cape Quechua krijgt een plek, uitwerking open (`LOCATIENAMEN.md`).

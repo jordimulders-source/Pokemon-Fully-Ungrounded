@@ -61,7 +61,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Rocoto Road (Laguneroute) | zout, vulkaan | 12–15 | **Vulpix**, **Nacli**, **Silicobra (regional)**, **Flamigo**, **Dustly**, **Torkoal**, **Salandit**, **Sizzlipede**, **Gligar**, **Baltoy (regional)**, **Castform**, **Charcadet** | – | Magikarp, **Gumfish**, Poliwag (regional) |
 | Locro Lagoon (Rode lagune) | zout, vulkaan, zoetwater (water) | 14–17 | **Nacli**, **Vulpix**, **Flamigo**, **Silicobra (regional)**, **Slugma**, **Dustly**, **Torkoal**, **Gligar**, **Baltoy (regional)**, **Castform**, **Impyre**, **Charcadet** | Poliwag, Wooper, **Gumfish** | Magikarp, Poliwag, Barboach, Wooper, **Gumfish**, Poliwag (regional) |
 | Lagunegrot | vulkaan, grot, zout | 16–18 | Rolycoly, **Slugma**, Drilbur, Houndour, **Torkoal**, **Salandit**, **Cubone**, **Carbink**, **Impyre**, **Orthworm**, **Charcadet**, **Dunsparce** | – | – |
-| Woestijnroute | woestijn | 19–22 | **Trapinch**, **Hippopotas**, **Cacnea**, **Skorupi**, **Sigilyph**, **Yamask**, **Silicobra**, **Bramblin**, **Capsakid**, **Sizzlipede**, **Maractus**, **Gible** | – | Magikarp, Barboach |
+| Dulce Dunes (Woestijnroute) | woestijn | 19–22 | **Trapinch**, **Hippopotas**, **Cacnea**, **Skorupi**, **Sigilyph**, **Yamask**, **Silicobra**, **Bramblin**, **Capsakid**, **Sizzlipede**, **Maractus**, **Gible** | – | Magikarp, Barboach |
 | Kratervallei | krater, woestijn | 22–25 | **Skorupi**, **Sandile**, **Lunatone**, **Solrock**, **Sputnot**, **Elgyem**, **Staryu (regional)**, **Cleffa**, **Dottler**, **Grainglass**, **Stellet**, **Metang** | – | – |
 | Kratergrot | krater, grot | 24–27 | Geodude, **Naclstack**, **Carkol**, **Staryu (regional)**, **Sputnot**, **Solrock**, **Lunatone**, **Clefairy**, **Lairon**, **Tyrogue**, **Beldum**, **Minior (Meteor Red)** | – | – |
 
@@ -79,7 +79,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Cactuswoestijn | woestijn | 36–38 | **Hippowdon**, **Cacturne**, **Krokorok**, **Vibrava**, Bramblin, **Durant**, **Sandaconda**, **Centiskorch**, **Kudoro**, **Larvesta**, **Gabite**, **Brainglass** | – | Magikarp, Barboach, Whiscash, Gyarados |
+| Pincho Road (Cactuswoestijn) | woestijn | 36–38 | **Hippowdon**, **Cacturne**, **Krokorok**, **Vibrava**, Bramblin, **Durant**, **Sandaconda**, **Centiskorch**, **Kudoro**, **Larvesta**, **Gabite**, **Brainglass** | – | Magikarp, Barboach, Whiscash, Gyarados |
 | Sneeuwtoppen | sneeuw, vrieskou, berg | 38–41 | **Saunowman**, **Piloswine**, **Abomasnow**, Bergmite, **Eiscue**, Sneasel, **Sealeo**, **Sawsbuck (Winter)**, **Clionice**, **Ninetales (Alola)**, Frigibax, **Jynx (regional)** | – | – |
 | Kloven | berg, grot, woestijn | 38–40 | **Gurdurr**, **Spinarak**, **Graveler**, **Machoke**, **Ferroseed**, **Glimmet**, **Braviary**, **Mosaguar**, **Marowak**, Absol, **Hitmonchan (regional)**, **Pupitar** | – | Magikarp, Whiscash, Barboach, Gyarados |
 | Wijnvallei | grasland, zoetwater (water) | 39–41 | **Doduo**, **Hornlet**, **Deerling (Summer)**, **Flabébé (Red)**, **Bouffalant**, **Ponyta**, **Miltank**, **Flabébé (Yellow)**, **Heatmor**, **Tauros**, **Poltchageist**, **Heracross** | – | Palpitoad, Gyarados, Poliwhirl, **Basculin (White Striped)**, Gumfish, **Slowbro**, Feebas, **Dragonair** |
@@ -252,8 +252,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Jynx (regional) | Fairy/Dark | Gletsjer 1%; Sneeuwtoppen 1%; Jungle-afdaling 1 1% · evolutie: Smoochum, lv 30 |
 | Pinsir | Bug/Ground | Krimpwereld 1%; Corriente Walk (Rivierroute) 1%; Kruinwoud 1% |
 | Tauros | Normal | Wijnvallei 4% |
-| Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Woestijnroute 84% (Super Rod); en 4 meer |
-| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Cactuswoestijn 20% (Good Rod); Kloven 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
+| Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Dulce Dunes (Woestijnroute) 84% (Super Rod); en 4 meer |
+| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); Kloven 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
 | Lapras | Water/Ice | Gletsjer 1% (surfen); Psychic tempel 1% (surfen); Corriente Walk (Rivierroute) 1% (surfen) |
 | Ditto | Normal | Watervalroute 1%; Glitch city 1% |
 | Eevee | Normal | Altiplano Trail (Hoogvlakte) 1%; Kloofdorp 4% |
@@ -366,11 +366,11 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Wailord | Water | Marea Coast (Strandroute) 15% (Super Rod); Vissersdorp 5% (surfen) · evolutie: Wailmer, lv 40 |
 | Torkoal | Fire | Lagunegrot 10%; Rocoto Road (Laguneroute) 10%; Locro Lagoon (Rode lagune) 5% |
 | Spinda | Normal/Fighting | Discogrot 20% |
-| Trapinch | Bug/Ground | Woestijnroute 20% |
-| Vibrava | Bug/Dragon | Cactuswoestijn 10% · evolutie: Trapinch, lv 25 |
+| Trapinch | Bug/Ground | Dulce Dunes (Woestijnroute) 20% |
+| Vibrava | Bug/Dragon | Pincho Road (Cactuswoestijn) 10% · evolutie: Trapinch, lv 25 |
 | Flygon | Bug/Dragon | evolutie: Vibrava, lv 40 |
-| Cacnea | Grass | Woestijnroute 10% |
-| Cacturne | Grass/Dark | Cactuswoestijn 20% · evolutie: Cacnea, lv 30 |
+| Cacnea | Grass | Dulce Dunes (Woestijnroute) 10% |
+| Cacturne | Grass/Dark | Pincho Road (Cactuswoestijn) 20% · evolutie: Cacnea, lv 30 |
 | Swablu | Normal/Flying | Kleurenberg 20%; Wolken 20% |
 | Swablu (regional) | Electric/Flying | Nevado Pass (Bergroute) 5%; Wolken 10% |
 | Altaria | Dragon/Flying | Wolken 20%; Tafelberg 20% · evolutie: Swablu, lv 30 |
@@ -380,7 +380,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Lunatone | Rock/Cosmic | Kratervallei 10%; Kratergrot 5%; Ruimte 20% |
 | Solrock | Rock/Cosmic | Kratergrot 10%; Kratervallei 10%; Ruimte 10% |
 | Barboach | Water/Ground | Altiplano Trail (Hoogvlakte) 41% (Super Rod); Nevado Pass (Bergroute) 60% (Good Rod); Riel Road (Spoorroute) 30% (Old Rod); Locro Lagoon (Rode lagune) 60% (Good Rod); en 3 meer |
-| Whiscash | Water/Ground | Hoog meer 60% (Good Rod); Orilla Walk (Meerroute) 20% (Good Rod); Cactuswoestijn 60% (Good Rod); Kloven 30% (Old Rod); en 3 meer · evolutie: Barboach, lv 28 |
+| Whiscash | Water/Ground | Hoog meer 60% (Good Rod); Orilla Walk (Meerroute) 20% (Good Rod); Pincho Road (Cactuswoestijn) 60% (Good Rod); Kloven 30% (Old Rod); en 3 meer · evolutie: Barboach, lv 28 |
 | Baltoy | Ground/Cosmic | Kleurenberg 4% |
 | Baltoy (regional) | Rock/Psychic | Locro Lagoon (Rode lagune) 4%; Rocoto Road (Laguneroute) 4% |
 | Claydol | Ground/Cosmic | Inkapad 2 5%; Verlaten ruïnes 5% · evolutie: Baltoy, lv 32 |
@@ -425,13 +425,13 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Happiny | Normal | Orilla Walk (Meerroute) 1% |
 | Chatot | Normal/Flying | Marea Coast (Strandroute) 10%; Jungle-afdaling 4 5%; Kruinwoud 5% |
 | Spiritomb | Ghost/Dark | Spooktunnel 1%; Verlaten ruïnes 1% |
-| Gible | Dragon/Ground | Woestijnroute 1% |
-| Gabite | Dragon/Ground | Cactuswoestijn 1% · evolutie: Gible, lv 24 |
+| Gible | Dragon/Ground | Dulce Dunes (Woestijnroute) 1% |
+| Gabite | Dragon/Ground | Pincho Road (Cactuswoestijn) 1% · evolutie: Gible, lv 24 |
 | Garchomp | Dragon/Ground | evolutie: Gabite, lv 48 |
 | Munchlax | Normal | Orilla Walk (Meerroute) 4% |
-| Hippopotas | Ground | Woestijnroute 20% |
-| Hippowdon | Ground | Cactuswoestijn 20% · evolutie: Hippopotas, lv 34 |
-| Skorupi | Poison/Bug | Kratervallei 20%; Woestijnroute 10% |
+| Hippopotas | Ground | Dulce Dunes (Woestijnroute) 20% |
+| Hippowdon | Ground | Pincho Road (Cactuswoestijn) 20% · evolutie: Hippopotas, lv 34 |
+| Skorupi | Poison/Bug | Kratervallei 20%; Dulce Dunes (Woestijnroute) 10% |
 | Drapion | Poison/Dark | evolutie: Skorupi, lv 40 |
 | Croagunk | Poison/Fighting | Marea Coast (Strandroute) 10% |
 | Toxicroak | Poison/Fighting | Onweersmoeras 4%; Verdronken woud 5% · evolutie: Croagunk, lv 31 |
@@ -466,13 +466,13 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Scolipede | Bug/Poison | Astrazonas (Diepe jungle) 4%; Jungle-afdaling 3 4%; Kruinwoud 4% · evolutie: Whirlipede, lv 30 |
 | Basculin (Red Striped) | Water | Meren 60% (Good Rod); Waterval 30% (Old Rod); Watervalroute 30% (Old Rod); Nevelwoud 70% (Old Rod); en 5 meer |
 | Sandile | Ground/Dark | Kratervallei 20% |
-| Krokorok | Ground/Dark | Cactuswoestijn 10% · evolutie: Sandile, lv 24 |
+| Krokorok | Ground/Dark | Pincho Road (Cactuswoestijn) 10% · evolutie: Sandile, lv 24 |
 | Krookodile | Ground/Dark | evolutie: Krokorok, lv 35 |
-| Maractus | Grass | Woestijnroute 1% |
+| Maractus | Grass | Dulce Dunes (Woestijnroute) 1% |
 | Scraggy | Dark/Fighting | Riel Road (Spoorroute) 5%; Schroothoop 5% |
 | Scrafty | Dark/Fighting | Watervalroute 5% · evolutie: Scraggy, lv 31 |
-| Sigilyph | Cosmic/Flying | Woestijnroute 10%; Inkapad 2 10% |
-| Yamask | Ghost | Woestijnroute 10% |
+| Sigilyph | Cosmic/Flying | Dulce Dunes (Woestijnroute) 10%; Inkapad 2 10% |
+| Yamask | Ghost | Dulce Dunes (Woestijnroute) 10% |
 | Cofagrigus | Ghost | Psychic tempel 5%; Verlaten ruïnes 10%; Inkapad 2 5% · evolutie: Yamask, lv 27 |
 | Trubbish | Poison | Schroothoop 10% |
 | Garbodor | Poison | Watervalroute 20% · evolutie: Trubbish, lv 28 |
@@ -513,11 +513,11 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Rufflet (regional) | Flying | Nevado Pass (Bergroute) 4% |
 | Braviary | Normal/Flying | Kloven 5%; Inkapad 3 5% · evolutie: Rufflet, lv 34 |
 | Heatmor | Fire | Wijnvallei 4%; Jungle-afdaling 3 10%; Kruinwoud 10% |
-| Durant | Bug/Steel | Cactuswoestijn 10%; Astrazonas (Diepe jungle) 10%; Jungle-afdaling 3 5% |
+| Durant | Bug/Steel | Pincho Road (Cactuswoestijn) 10%; Astrazonas (Diepe jungle) 10%; Jungle-afdaling 3 5% |
 | Deino | Dark/Dragon | Hoge pas 1%; Inkapad 1 1% |
 | Zweilous | Dark/Dragon | Nevelwoud 1%; Jungle-afdaling 2 1%; Kruinwoud, in de kruinen 1% · evolutie: Deino, lv 32 |
 | Hydreigon | Dark/Dragon | evolutie: Zweilous, lv 64 |
-| Larvesta | Bug/Fire | Cactuswoestijn 4%; Galápagos 4% |
+| Larvesta | Bug/Fire | Pincho Road (Cactuswoestijn) 4%; Galápagos 4% |
 | Volcarona | Bug/Fire | evolutie: Larvesta, lv 59 |
 | Scatterbug | Bug | Meren 5% |
 | Spewpa | Bug | evolutie: Scatterbug, lv 9 |
@@ -579,16 +579,16 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Rolycoly | Rock | Spoortunnel 10%; Lagunegrot 20% |
 | Carkol | Rock/Fire | Kratergrot 10% · evolutie: Rolycoly, lv 18 |
 | Coalossal | Rock/Fire | Galápagos 4% · evolutie: Carkol, lv 34 |
-| Silicobra | Ground | Woestijnroute 5% |
+| Silicobra | Ground | Dulce Dunes (Woestijnroute) 5% |
 | Silicobra (regional) | Ground/Electric | Locro Lagoon (Rode lagune) 10%; Rocoto Road (Laguneroute) 10% |
-| Sandaconda | Ground | Cactuswoestijn 5% · evolutie: Silicobra, lv 32 |
+| Sandaconda | Ground | Pincho Road (Cactuswoestijn) 5% · evolutie: Silicobra, lv 32 |
 | Cramorant | Flying/Water | Kustpad 1%; Azul Strait (Zeeroute) 10%; Marea Coast (Strandroute) 4%; Vissersdorp 5% |
 | Arrokuda | Water | Kustpad 30% (Old Rod) |
 | Barraskewda | Water | Azul Strait (Zeeroute) 70% (Old Rod); Vissersdorp 70% (Old Rod) · evolutie: Arrokuda, lv 26 |
 | Toxel | Electric/Poison | Riel Road (Spoorroute) 1% |
 | Toxtricity (Amped) | Electric/Poison | Onweersmoeras 1%; Verdronken woud 1% · evolutie: Toxel, lv 30, naar nature |
-| Sizzlipede | Fire/Bug | Rocoto Road (Laguneroute) 5%; Woestijnroute 4% |
-| Centiskorch | Fire/Bug | Cactuswoestijn 5%; Galápagos 5% · evolutie: Sizzlipede, lv 28 |
+| Sizzlipede | Fire/Bug | Rocoto Road (Laguneroute) 5%; Dulce Dunes (Woestijnroute) 4% |
+| Centiskorch | Fire/Bug | Pincho Road (Cactuswoestijn) 5%; Galápagos 5% · evolutie: Sizzlipede, lv 28 |
 | Impidimp | Dark/Fairy | Meren 5% |
 | Morgrem | Dark/Fairy | evolutie: Impidimp, lv 32 |
 | Grimmsnarl | Dark/Fairy | Fairy wereld 1% · evolutie: Morgrem, lv 42 |
@@ -619,9 +619,9 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Ceruledge | Fire/Ghost | evolutie: Charcadet, Dusk Stone |
 | Wattrel | Electric/Flying | Kustpad 10%; Galápagos 20% |
 | Kilowattrel | Electric/Flying | Azul Strait (Zeeroute) 10%; Marea Coast (Strandroute) 10%; Vissersdorp 20% · evolutie: Wattrel, lv 25 |
-| Bramblin | Grass/Ghost | Woestijnroute 5%; Cactuswoestijn 10% |
+| Bramblin | Grass/Ghost | Dulce Dunes (Woestijnroute) 5%; Pincho Road (Cactuswoestijn) 10% |
 | Brambleghast | Grass/Ghost | evolutie: Bramblin, level-up, na 1000 stappen |
-| Capsakid | Grass | Woestijnroute 4%; Koffiedorp 10%; Nevelwoud 5% |
+| Capsakid | Grass | Dulce Dunes (Woestijnroute) 4%; Koffiedorp 10%; Nevelwoud 5% |
 | Scovillain | Grass/Fire | evolutie: Capsakid, Fire Stone |
 | Tinkatink | Fairy/Steel | Riel Road (Spoorroute) 4%; Schroothoop 1% |
 | Tinkatuff | Fairy/Steel | evolutie: Tinkatink, lv 24 |
@@ -705,7 +705,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Huacasa | Ghost/Rock | apart: static |
 | Hornlet | Normal | Wijnvallei 20% |
 | Impalar | Normal/Steel | evolutie: Hornlet, lv 18 |
-| Kudoro | Normal/Steel | Cactuswoestijn 4% · evolutie: Impalar, lv 36 |
+| Kudoro | Normal/Steel | Pincho Road (Cactuswoestijn) 4% · evolutie: Impalar, lv 36 |
 | Missingraph. | Electric | Glitch city 5% |
 | Errorlog | Electric/Bug | Glitch city 4% · evolutie: Missingraph., lv 28 |
 | Malhydra | Electric/Bug | evolutie: Errorlog, lv 40, Errorlog in het team |
@@ -717,7 +717,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Stinkling | Poison/Dark | Waterval 5% |
 | Hoatoxin | Poison/Dark | Onweersmoeras 5%; Verdronken woud 4% · evolutie: Stinkling, lv 32 |
 | Grainglass | Ground/Psychic | Kratervallei 4% |
-| Brainglass | Ground/Psychic | Cactuswoestijn 1% · evolutie: Grainglass, lv 25 |
+| Brainglass | Ground/Psychic | Pincho Road (Cactuswoestijn) 1% · evolutie: Grainglass, lv 25 |
 | Mainglass | Ground/Psychic | evolutie: Brainglass, lv 45 |
 | Pecklith | Rock/Fighting | apart: fossielen |
 | Terroraxe | Rock/Fighting | evolutie: Pecklith, lv 35 |

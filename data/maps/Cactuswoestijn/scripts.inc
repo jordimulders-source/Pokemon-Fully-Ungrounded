@@ -66,14 +66,14 @@ Cactuswoestijn_Text_IsidroPost:
 	.string "it. Politely.$"
 
 Cactuswoestijn_Text_Sign1:
-	.string "Cactuswoestijn\n"
+	.string "Pincho Road\n"
 	.string "North: San Picante$"
 
 Cactuswoestijn_Text_Sign2:
-	.string "Cactuswoestijn\n"
+	.string "Pincho Road\n"
 	.string "South: Kloven$"
 
 Cactuswoestijn_Text_Sign3:
-	.string "Cactuswoestijn\n"
+	.string "Pincho Road\n"
 	.string "West: Sneeuwtoppen$"
 

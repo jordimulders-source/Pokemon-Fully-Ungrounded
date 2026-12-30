@@ -11,6 +11,7 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **San Picante** | Woestijndorp (gym 3 Fire) | *picante* = pittig, met San zoals San Pedro |
 | **Las Ruincas** | Ruïnestad (gym 4 Dragon) | *ruinas* + Inca; "Las" van Jordi |
 | **Astrazonas** | Diepe jungle (gym 8 Cosmic) | *astra* (sterren) + Amazonas |
+| **Malos Aires** | Havenstad (gym 5 Poison, inspiratie Buenos Aires) | Buenos Aires, maar dan *malos* (slecht): slechte lucht |
 | **Switi Moksi City** (met City, Jordi 25 dec) | Smeltkroes (gym 7 Grass, inspiratie Paramaribo) | Sranantongo: *switi* (fijn, lekker) + *moksi* (gemengd) |
 | **Locro Lagoon** (naam van Jordi) | Rode lagune | *locro* = oranjerode stoofpot uit de Andes |
 
@@ -34,6 +35,8 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **Marea Coast** | Strandroute | *marea* = getij |
 | **Rocoto Road** (naam van Jordi) | Laguneroute | *rocoto* = scherpe rode peper uit de Andes |
 | **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
+| **Dulce Dunes** | Woestijnroute | *dulce de leche*, zandkleurig ("is eigenlijk wel tof", 30 dec) |
+| **Pincho Road** | Cactuswoestijn | *pincho* = stekel ("Pincho Road ook", 30 dec) |
 
 **Bajada Path (Jordi, 25 dec):** "ik moet nog wennen aan de namen en sowieso is dit nog een werknaam die ik nog niet eens expliciet had goedgekeurd, dus daarom blijft die sws nog niet hangen". Noem in gesprekken met Jordi altijd de werktitel erbij, zodat hij weet welke plek het is.
 
@@ -41,36 +44,23 @@ In de game wijzigen: `src/data/region_map/region_map_sections.json` (naam), de b
 
 ## Cape Quechua (naam van Jordi)
 - "Cape Quechua zou ook een toffe naam zijn trouwens"; Cape Cocha (voorstel Claude) "vind ik niet goed. Je zou niet een cape kunnen verstoppen in de bergen?"
-- Voorstel Claude: een landtong in het **Hoog meer** (hoog in de Andes, waar het Quechua vandaan komt), verstopt en pas later bereikbaar. Wacht op Jordi.
+- Voorstel Claude: een landtong in het **Hoog meer** (hoog in de Andes, waar het Quechua vandaan komt), verstopt en pas later bereikbaar. Jordi (30 dec): "Cape Quechua moeten we wel iets mee doen ja". Uitwerking open.
 
-## Routes die nog een naam nodig hebben
-Ronde 1 (Claude) vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail, Espina Road, Quebrada Road, Faro Walk, Brisa Coast, Garua Way, Rocio Walk, Chasqui Trail, Tambo Trail; Jordi: "voor de rest nog niet overtuigd".
-
-Ronde 2 (Claude, 23 dec, wacht op Jordi), in de stijl van Jordi's eigen Rocoto Road en Locro Lagoon (eten of drinken + zelfde beginklank):
-
-| Werktitel | Suggestie | Betekenis |
-|---|---|---|
-| Woestijnroute | Dulce Dunes | *dulce de leche*, zandkleurig |
-| Hoge pas | Pisco Pass | *pisco*, druivendrank uit Peru en Chili |
-| Cactuswoestijn | Tuna Trail | *tuna* = cactusvijg |
-| Kloven | Canela Canyon | *canela* = kaneel, roodbruin |
-| Kustpad | Ceviche Coast | *ceviche*, visgerecht |
-| Watervalroute | Guava Grove | guave |
-| Inkapad | Choclo Climb | *choclo* = Andesmais (Quechua) |
-
-## Gymsteden: stand 23 dec
+## Gymsteden: stand 30 dec
 - Jordi: "Salterra, Helado Heights, San Picante, Las Ruincas, Astrazonas vind ik goed."
 - **Smeltkroes (gym 7 Grass) = Switi Moksi City (Jordi, 25 dec).** Uitgangspunt was "Moksi maar iets erbij". Betekenis, letterlijk: "Het moet vooral een teken in de game zijn voor een melting pot die goed werkt ondanks dat dit irl in suriname mogelijk anders is politiek, zijn de mensen daar goed van elkaar". *Moksi patu* = "melting pot", ook gezegd van een gemengde gemeenschap (Google, via Jordi). Afgevallen: Moksi Wiri ("Wiri is slang voor wiet haha"), Paramoksi, Moksi Alesi, Moksi Patu, Nieuw Moksi, Moksiana, Moksi Foto.
-- **Havenstad (gym 5 Poison): Malos Aires nog niet zeker:** "is wel grappig, maar dan moeten we er wel echt een smerige stad van maken en daar ben ik nog niet 100% zeker van". Nog niet in de game.
+- **Havenstad (gym 5 Poison) = Malos Aires (Jordi, 30 dec: "is eigenlijk wel geniaal hoe meer ik erover nadenk").** Eerder (23 dec): "is wel grappig, maar dan moeten we er wel echt een smerige stad van maken en daar ben ik nog niet 100% zeker van".
 - **Alliteratie:** "Daarnaast hoeven niet alles alliteratie".
 
-## Routes ronde 3 (voorstellen Claude, wachten op Jordi)
+## Routes die nog een naam nodig hebben
+Vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail, Espina Road, Quebrada Road, Faro Walk, Brisa Coast, Garua Way, Rocio Walk, Chasqui Trail, Tambo Trail (Jordi, 23 dec: "voor de rest nog niet overtuigd"); Eco Canyon (Jordi, 30 dec: "klinkt meer als ecologisch"). Bij Dulce Dunes en Pincho Road vervielen Mirage Trail en Tuna Trail.
+
+Nog open (Claude, 23 dec; Jordi heeft hier nog niets over gezegd):
+
 | Werktitel | Suggesties |
 |---|---|
-| Woestijnroute | Dulce Dunes, Mirage Trail |
 | Hoge pas | Pisco Pass, Soroche Pass (*soroche* = hoogteziekte) |
-| Cactuswoestijn | Tuna Trail, Pincho Road (*pincho* = stekel) |
-| Kloven | Canela Canyon, Eco Canyon (*eco* = echo) |
+| Kloven | Canela Canyon (*canela* = kaneel, roodbruin) |
 | Kustpad | Ceviche Coast, Pampero Coast (*pampero* = koude wind over de pampa) |
 | Watervalroute | Guava Grove, Rugido Way (*rugido* = gebrul, van de waterval) |
-| Inkapad | Choclo Climb, Chaski Road (*chaski* = Inca-koerier) |
+| Inkapad | Choclo Climb (*choclo* = Andesmais), Chaski Road (*chaski* = Inca-koerier) |

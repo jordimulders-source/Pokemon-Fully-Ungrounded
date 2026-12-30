@@ -19,14 +19,14 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | vrouw met de baret | **Ophélie** |
 | man met de gele muts | **Juninho** |
 | alien | **Xzoyc** (Jordi, 30 dec) |
-| vrouw met de vlechten | open, Zuid-Amerikaanse vrouwennaam (Jordi) |
+| vrouw met de vlechten | **Selena** (Jordi, 30 dec) |
 | man met de sombrero | **Eduardo** (Jordi, 30 dec) |
 | man met het vissershoedje | **Carlos** (Jordi, 30 dec) |
 | vrouw met de rugzak | **Donna** (Jordi, 30 dec) |
 | blonde vrouw | **Kylie** (Jordi, 30 dec) |
 | blonde man | **Mads** (Jordi, 30 dec, naar Mads Mikkelsen) |
 
-De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra de lijst rond is. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.
+De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra Jordi de keuzelijst goedkeurt. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.
 
 ## Oordeel ronde 1 (Jordi, 22 dec; beelden in `r1/`)
 M2: "die gast lijkt echt 100% op een andere game character en kan mn vinger niet erop leggen wie, maar teveel." V1 en M2: "Zijn ook beide een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion". De ontwerpen van ronde 1 (gewone kleding met een accessoire) zijn vervallen.

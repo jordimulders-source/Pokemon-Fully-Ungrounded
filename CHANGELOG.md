@@ -10165,3 +10165,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2271] - Klep van Mads terug naar de eerste versie
 - Jordi: "de klep was eerst goed", "nu weer fout", "pak gewoon de eerste". Het hoofd van Mads (blonde man) is van achteren en opzij weer exact de allereerste versie, ook in de loopframes.
+
+### [v.0.0.2270] - Alle negen protagonisten hebben een naam
+- Jordi: de vrouw met de vlechten heet Selena. Compleet: Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena, Ophélie en Xzoyc. Nog niet in de ROM.

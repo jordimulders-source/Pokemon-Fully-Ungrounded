@@ -53,6 +53,6 @@ Het donkere aandeel (0,60) ligt boven Jigglypuff. Dat komt door het zwarte vlak:
 
 ## Bestanden
 - `anim_front.png` (64×128), `normal.pal`, `compare.png`
-- `bron/cuyby.py`: raster en palet. Draaien vanuit de repo-root: `python3 docs/concept/sprites/cuyby/ronde3/bron/cuyby.py docs/concept/sprites/cuyby/ronde3`. Het script gebruikt `lib.py` uit `nachtaap/ronde7/bron/`.
+- `bron/cuyby.py`: raster en palet. Draaien vanuit de repo-root: `python3 docs/concept/sprites/cuyby/ronde3/bron/cuyby.py docs/concept/sprites/cuyby/ronde3`. Het script gebruikt `lib.py` uit `nocticue/ronde7/bron/`.
 - `bron/raster_f1.txt` en `raster_f2.txt`: het eindraster per frame
-- Het vergelijkingsvel maakt `nachtaap/ronde7/bron/vellen.py`.
+- Het vergelijkingsvel maakt `nocticue/ronde7/bron/vellen.py`.

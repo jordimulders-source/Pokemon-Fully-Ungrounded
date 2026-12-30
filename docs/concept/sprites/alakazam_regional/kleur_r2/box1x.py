@@ -1,4 +1,4 @@
-# box1x.py out [x0 y0 x1 y1 zoom]: BOX-verkleind model | sprite, op 1x-niveau vergroot (naar poedelmot/kleur_r20/stappen/box1x.py)
+# box1x.py out [x0 y0 x1 y1 zoom]: BOX-verkleind model | sprite, op 1x-niveau vergroot (naar lanymph/kleur_r20/stappen/box1x.py)
 import sys,os
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/../silhouet')
 from PIL import Image

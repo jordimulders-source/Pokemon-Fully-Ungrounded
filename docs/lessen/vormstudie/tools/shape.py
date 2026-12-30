@@ -49,5 +49,5 @@ if __name__=='__main__':
         print('   head links (head<-0.02):',sum(r['head']<-0.02 for r in sel),' rechts(>0.02):',sum(r['head']>0.02 for r in sel))
         print('   holes>0:',sum(r['holes']>0 for r in sel))
     P=R+'docs/concept/sprites/'
-    for s in ['alpaca/ronde15','olinguito/ronde18','nachtaap/ronde10','cuyby/ronde3','cuyby_evo/ronde4']:
+    for s in ['palpaca/ronde15','olinguito/ronde18','nocticue/ronde10','cuyby/ronde3','cuychu/ronde4']:
         print(s,shape(load(None,p=P+s+'/anim_front.png')))

@@ -21,10 +21,10 @@ for j,(n,s,f,p) in enumerate(SOORT):
     ims=[Image.open(S+f'{s}/af/{f}').convert('RGBA').crop((0,0,64,64)).resize((C,C),Image.NEAREST)]
     ims.append(Image.open(S+f'{s}/icoon/gemini/r1_compact.png').convert('RGBA').resize((C,C),Image.LANCZOS))
     ims.append(ic(S+f'{s}/icoon/{p}/icon.png').resize((C,C),Image.NEAREST))
-    if s=='viscacha': ims.append(ic(S+'viscacha/icoon/af/icon.png').resize((C,C),Image.NEAREST))
+    if s=='viscacha': ims.append(ic(S+'zapacha/icoon/af/icon.png').resize((C,C),Image.NEAREST))
     for i,im in enumerate(ims): v.paste(im,(G+i*(C+G),y),im)
 echt=['yungoos','nickit','skwovet','rockruff','pikipek','trumbeak','rookidee','corvisquire']
-rij=[ic(R+f'graphics/pokemon/{e}/icon.png') for e in echt[:4]]+[ic(S+'viscacha/icoon/af/icon.png')]+[ic(S+f'{s}/icoon/{p}/icon.png') for _,s,_,p in SOORT]+[ic(R+f'graphics/pokemon/{e}/icon.png') for e in echt[4:]]
+rij=[ic(R+f'graphics/pokemon/{e}/icon.png') for e in echt[:4]]+[ic(S+'zapacha/icoon/af/icon.png')]+[ic(S+f'{s}/icoon/{p}/icon.png') for _,s,_,p in SOORT]+[ic(R+f'graphics/pokemon/{e}/icon.png') for e in echt[4:]]
 y0=40+3*(C+40); d.text((G,y0),'1x en 3x: yungoos nickit skwovet rockruff | Zapacha goedgekeurd | Zapacha, Coathief, Princadee (test P) | pikipek trumbeak rookidee corvisquire',fill=(0,0,0))
 for i,im in enumerate(rij):
     v.paste(im,(G+i*34,y0+20),im); b=im.resize((96,96),Image.NEAREST); v.paste(b,(G+(i%9)*100,y0+60+(i//9)*100),b)

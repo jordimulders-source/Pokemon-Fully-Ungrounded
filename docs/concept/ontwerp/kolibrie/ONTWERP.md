@@ -20,14 +20,14 @@ Naar Jordi's posetekening + foto's (velvet-purple kroonkolibrie, langstaartsylfe
 - Transparantie: dekkend tot het midden, dan lineair tot ±90% doorzichtig aan de punt. Vel op een groene achtergrond zodat dat zichtbaar is.
 
 ## Schets v4 (24 okt): vleugels naar Jordi's vleugelfoto's
-- Referenties: `docs/concept/sprites/kolibrie/referenties/jordi_vleugel_*.webp` + `jordi_pose_schets.png`.
+- Referenties: `docs/concept/sprites/soulibri/referenties/jordi_vleugel_*.webp` + `jordi_pose_schets.png`.
 - Vleugel = korte arm + waaier van 7–8 lange, smalle slagpennen met ronde punt, trapsgewijs over elkaar (voorste het langst), geschubde dekveren in lijfkleur aan de basis (zoals de illustratie). Transparantie ongewijzigd (vanaf het midden, tot ±90%).
 
 ## Schets v5 (24 okt): gewone vleugel
 - Jordi: geen waaier, een normale vleugel; v4 was te klein en de vorm klopte niet. Nu één groot lemmet (±1:2,7): smalle wortel aan de schouder, breedst rond het midden, licht bolle voorrand, punt iets naar voren; lichtere schouder (dekveren) en drie pennenlijnen in de lengte. Groter (nabije vleugel ±55% van de boxhoogte). Transparantie ongewijzigd.
 
 ## Schets v6 (24 okt): vleugelvorm naar Jordi's close-up
-- Referentie: `docs/concept/sprites/kolibrie/referenties/jordi_vleugel_closeup.png`. Lange driehoek/sikkel: breedst aan de schouder, rechte voorrand naar een scherpe punt, rechte achterrand met kleine zaagtandjes (de punten van de slagpennen, strak parallel, geen waaier), pennenlijnen parallel aan de voorrand, smalle dekverenrand in lijfkleur.
+- Referentie: `docs/concept/sprites/soulibri/referenties/jordi_vleugel_closeup.png`. Lange driehoek/sikkel: breedst aan de schouder, rechte voorrand naar een scherpe punt, rechte achterrand met kleine zaagtandjes (de punten van de slagpennen, strak parallel, geen waaier), pennenlijnen parallel aan de voorrand, smalle dekverenrand in lijfkleur.
 - Hele figuur 84% en lager in de box gezet zodat de grotere vleugels passen (`KCanvas` in het script). Oranje vlekje vervallen.
 
 ## Schets v7 (24 okt): opnieuw opgebouwd
@@ -41,7 +41,7 @@ Naar Jordi's posetekening + foto's (velvet-purple kroonkolibrie, langstaartsylfe
 
 ## Stap 2: silhouet op een echt skelet (24 okt)
 - Jordi: modeltekeningen liepen vast (horizontaal, vleugels fout; "Pokémon designen is geen cirkels-en-driehoekenwerk"). Gekozen onderdelen uit `referenties/skelet_kandidaten.png`: **vleugels Talonflame**, vleugeleffect (doorzichtig) **Venomoth**, staartdynamiek **Articuno**, kop **Ho-Oh of Fearow**.
-- `docs/concept/sprites/kolibrie/silhouet/silhouet.py` → `silhouet_v1.png`: Talonflame als skelet (pose + vleugels), haviksnavel → lange dunne snavel, poten weg (ronde buik), Talonflame-staart → franje + drie slierten met Articuno-krul en racketpunt. De jeguaka valt in het silhouet binnen de nabije vleugel.
+- `docs/concept/sprites/soulibri/silhouet/silhouet.py` → `silhouet_v1.png`: Talonflame als skelet (pose + vleugels), haviksnavel → lange dunne snavel, poten weg (ronde buik), Talonflame-staart → franje + drie slierten met Articuno-krul en racketpunt. De jeguaka valt in het silhouet binnen de nabije vleugel.
 
 ### Verhoudingen silhouet vs. foto's (24 okt; maat = lijflengte B, keel tot staartwortel; foto's geschat uit pixelcoördinaten)
 | | foto's (illustratie, blauwe sabelvleugel, Costa, fluweel) | silhouet v1 (B = 25 px) |

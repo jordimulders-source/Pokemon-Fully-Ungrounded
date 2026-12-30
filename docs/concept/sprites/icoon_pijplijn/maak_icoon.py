@@ -7,7 +7,7 @@ Gebruik (vanuit de repo-root):
 Wat het doet:
  1. zoekt de soort op in icoon_pijplijn/WACHTRIJ.md (front, route) en hoek_fiches.json (veld "model");
  2. route F  -> route_f.py (recept Cryomet um2: front verkleinen + alle afwerkstappen);
-    route H/G+ met een vastgelegd model -> o_naar_icoon.py met het recept van Princadee (awki/icoon/h_ijk2/
+    route H/G+ met een vastgelegd model -> o_naar_icoon.py met het recept van Princadee (princadee/icoon/h_ijk2/
     config_basis_h_ijk.json) en Cholucha: palet met de hand, donker_marge 90, verdikken, hele rand 15, frame2.py;
     zonder model -> STOP: eerst een Gemini-kijkhoekmodel (route H, stap 1; HOEK_REGELS.md);
  3. config per soort: <soortmap>/icoon/config_maak.json (<soortmap> = de map van de front vóór /af/, of de map zonder

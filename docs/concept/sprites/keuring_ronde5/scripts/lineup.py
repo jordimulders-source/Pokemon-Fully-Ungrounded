@@ -3,7 +3,7 @@ import sys, random
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from sheet import *
 O = sys.argv[1]
-c = [S + 'alpaca/ronde5/anim_front.png', S + 'olinguito/ronde5/anim_front.png', S + 'nachtaap/ronde5/anim_front.png',
+c = [S + 'palpaca/ronde5/anim_front.png', S + 'olinguito/ronde5/anim_front.png', S + 'nocticue/ronde5/anim_front.png',
      S + 'cuyby/ronde1/anim_front.png']
 names = ['treecko', 'torchic', 'mudkip', 'mareep', 'zigzagoon', 'aipom', 'skitty', 'teddiursa', 'poochyena', 'sentret', 'whismur', 'electrike']
 items = [(p, 'K') for p in c] + [(G + n + '/anim_front_gba.png', n) for n in names]

@@ -1,5 +1,5 @@
 """Icoon-onderlaag Gumfish uit onderdelen van de front, met vaste factoren per groep
-(kopie van viscacha/icoon/onderdelen/bouw.py, aangepast aan REGELS_PER_BOUW.md 'Vis / zwemmer':
+(kopie van zapacha/icoon/onderdelen/bouw.py, aangepast aan REGELS_PER_BOUW.md 'Vis / zwemmer':
  lijf 1,3xS in de lengte en 1,0xS in de hoogte, kop 1,3-1,5xS vast aan de voorkant, vinnen/staart 1,0xS aan hun aanhechting).
 python3 bouw.py naam S kop [lijflengte staart]  -> <naam>.png (32x32, pal0, ruwe onderlaag)
 Kleur per icoonpixel = meest voorkomende frontkleur in het bronvak (les 27 nov), via MAP naar pal0 (zie pal.txt)."""

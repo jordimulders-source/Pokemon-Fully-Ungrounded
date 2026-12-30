@@ -36,4 +36,4 @@ Eigen inschatting (niet blind): Cuyby valt minder op dan de nachtaap. Het formaa
 ## Volgende stap
 Laat Jordi eerst kiezen of C2 de modeltekening wordt. Daarna, als de blinde test hem aanwijst, een schaduw- en textuurronde: strengen in de zoom, een lichtere rand om het linkeroog en meer clusters in de crème. Het silhouet blijft dan staan.
 
-Bestanden: `anim_front.png` (64×128, 2 frames), `normal.pal`, `compare.png`, `blindtest.png`, `bron/` (`cuyby_grid.py` tekent, `cuyby.py` bevat het palet, `lib.py`). De vellen maakt `docs/concept/sprites/nachtaap/ronde6/bron/vellen.py`.
+Bestanden: `anim_front.png` (64×128, 2 frames), `normal.pal`, `compare.png`, `blindtest.png`, `bron/` (`cuyby_grid.py` tekent, `cuyby.py` bevat het palet, `lib.py`). De vellen maakt `docs/concept/sprites/nocticue/ronde6/bron/vellen.py`.

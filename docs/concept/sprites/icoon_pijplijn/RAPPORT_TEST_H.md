@@ -2,7 +2,7 @@
 
 > **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
 
-Branch: `claude/kind-keller-73bjc1`. Log: `awki/icoon/gemini/HOEK_LOG.md`. Vel: `awki/icoon/gemini/h_vel_r2.png`.
+Branch: `claude/kind-keller-73bjc1`. Log: `princadee/icoon/gemini/HOEK_LOG.md`. Vel: `princadee/icoon/gemini/h_vel_r2.png`.
 
 ## Uitkomst: geslaagd
 Jordi: "Je mag in elk geval alvast een rapport maken voor het hoofdgesprek dat deze test met de hoek voor r2b met vlag en wimpel is geslaagd". Op de keuze r2b/r2c: "voor het blote oog is het ook B."
@@ -19,7 +19,7 @@ Gemini kan een slanke soort in de icoonhoek (veel meer van bovenaf, §0 nr. 28) 
 Sjabloon in `HOEK_LOG.md` → "Sjabloon"; les in `docs/lessen/GEMINI.md` (onderaan).
 
 ## Loopt nog (A/B-test van de ijkpunten)
-Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die we al hebben vastgesteld; 1 gaat de ijkpunten negeren en gaat vooral zijn best doen om r2b zo goed mogelijk te vertalen naar een icoon volgens wat die agent zelf denkt dat een icoon goed maakt" · "ook om te a/b testen of onze ijkpunten wel goed zijn". Uitvoer: `awki/icoon/h_ijk/` (G+-recept + C0–C8) en `awki/icoon/h_vrij/` (vrije vertaling; alleen niet tekenen en in-game paletten). Vel: `awki/icoon/gemini/h_vel_icoon_ab.png` (Pidgeotto, A, B, model; 8× en 1×).
+Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die we al hebben vastgesteld; 1 gaat de ijkpunten negeren en gaat vooral zijn best doen om r2b zo goed mogelijk te vertalen naar een icoon volgens wat die agent zelf denkt dat een icoon goed maakt" · "ook om te a/b testen of onze ijkpunten wel goed zijn". Uitvoer: `princadee/icoon/h_ijk/` (G+-recept + C0–C8) en `princadee/icoon/h_vrij/` (vrije vertaling; alleen niet tekenen en in-game paletten). Vel: `princadee/icoon/gemini/h_vel_icoon_ab.png` (Pidgeotto, A, B, model; 8× en 1×).
 
 | | A: ijkpunten (`h_ijk`) | B: vrij (`h_vrij`) |
 |---|---|---|
@@ -38,7 +38,7 @@ Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b. Ik vind alleen
 - Welke van de twee iconen (ijkpunten of vrij) wint, en wat zegt dat over C0–C8?
 
 ## A afgewerkt: h_ijk2 (Jordi's drie punten)
-- `awki/icoon/h_ijk2/`: 13 gelogde pixelfixes op frame 1 (snavel als wig, gele oogring naast de pupil, tenen met klauw), `fix.py`. Vel: `awki/icoon/gemini/h_vel_icoon_a2.png` (Pidgeotto, Fletchinder, A, A2).
+- `princadee/icoon/h_ijk2/`: 13 gelogde pixelfixes op frame 1 (snavel als wig, gele oogring naast de pupil, tenen met klauw), `fix.py`. Vel: `princadee/icoon/gemini/h_vel_icoon_a2.png` (Pidgeotto, Fletchinder, A, A2).
 - Jordi: "frame 1 vind ik goedgekeurd. Frame 2 knip je alleen de onderste pixelrij weg, hoort dat? Is dat bij andere iconen ook zo?" Nagekeken: in-game iconen laten de voeten (onderste 3-4 rijen) staan en laten een rij op de overgang buik/poten vallen; ons script liet alleen de laatste rij staan, zodat de klauwrij verdween. Varianten: `h_ijk2/frame2_varianten.png`. Jordi: "zoals tranquill". Nieuwe regel `icoon_pijplijn/frame2.py` (onderste 4 rijen blijven), nu in `o_naar_icoon.py`, `model_naar_icoon.py` en `h_ijk2/fix.py`; ICOON_WERKWIJZE §0 nr. 30.
 - Verse keurder (kwam binnen na Jordi's akkoord op frame 1, dus niet toegepast): pupil PASS; snavel nog "een symmetrisch ruitje", voorstel 4 px naar een wig met lichte tip; rechtervoet mengt bruin en donkergrijs, voorstel alles bruin 6. Ter info; frame 1 blijft zoals Jordi het goedkeurde.
 - **Stand:** h_ijk2 = frame 1 goedgekeurd, frame 2 volgens de Tranquill-regel. Jordi: "uitstekend, flinke doorbraak".

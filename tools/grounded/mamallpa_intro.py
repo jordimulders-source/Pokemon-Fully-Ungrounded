@@ -243,7 +243,7 @@ def make_petal():
 
 
 # ---------------------------------------------------------------- Mamallpa zelf: het gekozen model (r7), 1:1 op zijn eigen raster (199 breed)
-MODEL = os.path.join(REPO, 'docs/concept/sprites/pachamama/referenties/gemini_gekozen_r7.png')
+MODEL = os.path.join(REPO, 'docs/concept/sprites/mamallpa/referenties/gemini_gekozen_r7.png')
 HX, HY = 120 - 97, 21                                  # kap precies onder de top van de berg
 ARM_LOW = 11                                           # zoveel lager liggen de armen als ze nog bij de berg horen
 ARM_R = [(69, 101), (80, 92), (92, 81), (107, 80), (117, 70), (124, 61), (132, 64), (139, 74), (143, 90), (143, 108), (136, 118),

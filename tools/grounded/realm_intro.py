@@ -496,7 +496,7 @@ def pack(layers, limit, name):
 def main():
     P = {}                                             # paletten: naam -> standen
     # ---- schaduwen, uit de gekozen modellen
-    KM, PM, YM = 'hanan_pacha/gemini/r7.png', 'kay_pacha/referenties/gemini_gekozen_r10a.png', 'uku_pacha/gemini/r2.png'
+    KM, PM, YM = 'kunturay/gemini/r7.png', 'pumakay/referenties/gemini_gekozen_r10a.png', 'yakuray/gemini/r2.png'
     ki, kun_up, kun_flat = silhouette(KM, 138, 157), silhouette(KM, 141, 160), silhouette(KM, 190, 92)
     pum_sil, yak_sil = silhouette(PM, 116, 127), silhouette(YM, 110, 124, True)
 

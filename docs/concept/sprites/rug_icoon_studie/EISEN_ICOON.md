@@ -10,7 +10,7 @@ Jordi: "eigenlijk moeten we een soort eisenlijst maken op basis van de al bestaa
 
 ## Stand 19 nov: viscacha-icoon AF (frame 1 en 2)
 Frame 2 (`26_frame2_8x.gif`, 15 buren gemeten): bovenkant 1 px omlaag, voeten blijven (13/15), de poten vangen het op (één pootrij minder), plus een kleine beweging (pluim/oren); niets mag verdwijnen. Jordi: "alle sprites doen hetzelfde!". Vergelijk altijd op gelijke maat (8×) als Jordi moet beoordelen.
-`viscacha/icoon/af/icon.png` (a13). Route die werkte: onderdelen-methode (`onderdelen/bouw.py`, a2) → maker poetst zones → meetstudie-regels (kop, snuit, oog) → Jordi's krabbels pixel voor pixel. Paletten niet aanpassen (Jordi: "ik wil niet met de paletten gaan klooien"): kleuren die niet in het gedeelde icoonpalet staan, worden de dichtstbijzijnde (zoals Wailord paars, Sinistcha's kom grijs).
+`zapacha/icoon/af/icon.png` (a13). Route die werkte: onderdelen-methode (`onderdelen/bouw.py`, a2) → maker poetst zones → meetstudie-regels (kop, snuit, oog) → Jordi's krabbels pixel voor pixel. Paletten niet aanpassen (Jordi: "ik wil niet met de paletten gaan klooien"): kleuren die niet in het gedeelde icoonpalet staan, worden de dichtstbijzijnde (zoals Wailord paars, Sinistcha's kom grijs).
 
 ## Stand 18 nov: iconen geparkeerd (achterhaald)
 Jordi: "want het is nog steeds compleet giswerk waar ik van alles moet verbeteren" · "dus we zijn al uren geen stap verder". Na ±12 rondes (Gemini, verkleinen, handwerk, chibi-model, onderdelen-methode) geen icoon dat af is. Wat werkte: onderdelen-methode voor lijf/verhoudingen/plaatsing (a2), de eisenlijst als maat. Wat niet werkte: kleine kenmerken in de kop (oog, kraag, wang) laten ontstaan door verkleinen of door makers; dat is herontwerpen in het klein, en dat kunnen wij niet zonder Jordi's krabbel. Iconen staan stil tot de fase voor alle soorten; dan eerst een nieuwe aanpak voor het gezicht bedenken, niet dezelfde rondes herhalen. Jordi: "iconen zijn minder belangrijk maar ze moeten wel herkenbaar zijn" (de ondergrens blijft eis 0).
@@ -21,7 +21,7 @@ Map `advies_vormpunten/` (scripts + vellen). Kern: elke pixel in het gezicht kom
 ## Lessen viscacha-icoon in één lijst (afvinken bij elk nieuw icoon en elke ronde)
 Jordi (18 nov): "het zou zonde zijn als je weer alles compleet anders gaat doen dan eerst, dus probeer die lessen mee te nemen".
 1. Lijkt op de front: vormen en gebaren uit de front, niets verzinnen (eis 0).
-2. Werkwijze: onderdelen van de front apart verkleinen met vaste factoren (`viscacha/icoon/onderdelen/bouw2.py`); feedback = factor aanpassen, varianten naast elkaar.
+2. Werkwijze: onderdelen van de front apart verkleinen met vaste factoren (`zapacha/icoon/onderdelen/bouw2.py`); feedback = factor aanpassen, varianten naast elkaar.
 3. Aanhechtingen vast: oren op de kop, poten aan het lijf; niets zweeft ("1 oor vliegt ook").
 4. Oog = opbouw van de front, kleiner: viscacha = zwart blok met 1 witte glanspixel in de bovenste rij + bruin ooglid; nooit andersom (wit met zwarte pupil), nooit het oog van een andere soort.
 5. Oog op de plek van de front: viscacha = direct naast de wang (gele pluk), kleiner dan in de front ("het oog zit naast de wang maar kleiner"); plek berekenen met de transformatie, niet gokken.
@@ -170,7 +170,7 @@ Jordi over viscacha v4: "kijk het type ontwerp is uitstekend, dit is super consi
 Jordi: "we hebben namelijk ook een aantal complexe designs en die moeten we ook kunnen omzetten". De smokkelregels van §1e zijn daarvoor bedoeld (naar Gen 9: Kingambit, Skeledirge, Tinkaton, Spidops, Grafaiai). Na de viscacha de werkwijze testen op één complex ontwerp (voorstel: spooktrein fase 3 of Krassault).
 
 ## Stand viscacha-icoon
-`viscacha/icoon/maker/icon_v2.png`: 13/14; alleen detail te laag (binnenlijnen 9%, minimum 10%, mediaan 18%). Vorm: 13 kleurvlakken (norm 10–28, mediaan 18), 0,20 van de front (aan de lage kant), silhouet 0,60 (goed), 0 gaten.
+`zapacha/icoon/maker/icon_v2.png`: 13/14; alleen detail te laag (binnenlijnen 9%, minimum 10%, mediaan 18%). Vorm: 13 kleurvlakken (norm 10–28, mediaan 18), 0,20 van de front (aan de lage kant), silhouet 0,60 (goed), 0 gaten.
 - **Proef 27 nov afgekeurd (Jordi: "Die zijn gewoon verkleind maar dat was de regel helemaal niet"):** het algemene script (onderdelen schalen) gaf verkleinde fronts, zonder de chibi-stap (kop 40–50 %, alles boller/ronder, grote vlakke vlakken, kleine details weg). Een icoon is geen verkleining.
 - **Kleur per pixel (27 nov, graphics_proef/icoon):** neem de meest voorkomende frontkleur per icoonpixel, niet het gemiddelde: voorkomt modder en blur. Algemeen script: `graphics_proef/icoon/icoon_bouw.py` + `icoon_af.py` (JSON per soort; vereist scipy).
 

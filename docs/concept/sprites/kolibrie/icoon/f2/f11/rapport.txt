@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/kolibrie/af/soulibri.png 32x27 oy1 ox1 pal0 (eerste tabel kleurtabel.py)

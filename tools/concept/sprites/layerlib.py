@@ -1,7 +1,7 @@
 """layerlib: sprites opbouwen uit lagen van eenvoudige vormen (Pokémon-stijl:
 grote egale vlakken, 1 px omlijning, selout linksboven, licht van linksboven).
 
-Gebruik (zie docs/concept/sprites/nachtaap/ronde2/bron/build.py):
+Gebruik (zie docs/concept/sprites/nocticue/ronde2/bron/build.py):
     C = Canvas()
     C.layer(ellipse(30, 24, 15, 12), 'vacht', light=(30, 24, 15, 12))
     ...

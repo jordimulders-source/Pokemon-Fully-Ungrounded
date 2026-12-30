@@ -1,4 +1,4 @@
-# px.py x,y x,y ... : modelhelderheid per spritepixel (gem / 15e pct / max) + spritewaarde (naar poedelmot/kleur_r19/stappen/px.py)
+# px.py x,y x,y ... : modelhelderheid per spritepixel (gem / 15e pct / max) + spritewaarde (naar lanymph/kleur_r19/stappen/px.py)
 import sys,os,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/../silhouet')
 from geo import *

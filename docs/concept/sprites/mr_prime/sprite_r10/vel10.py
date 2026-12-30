@@ -31,7 +31,7 @@ def blad(rows,titels,path):
         y+=max(i.height for i in r)
     V.save(path)
 R8,R7P,RIMEP,MIME='mr_prime.png','r7_uit.png',G%'mr_rime/front',G%'mr_mime/anim_front_gba'
-ALPH='../../mightyena_evo/af/alphyena.png'
+ALPH='../../alphyena/af/alphyena.png'
 L,D=(232,236,240),(40,44,52)
 R9P='r9_uit.png'
 rows=[[rgbgroot(R8,8),rgbgroot(R9P,8),model(8)],

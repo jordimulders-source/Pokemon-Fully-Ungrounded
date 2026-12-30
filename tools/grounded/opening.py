@@ -722,7 +722,7 @@ def projectiles():
 P0 = (122, 80)                                        # hier komen de drie breuken samen
 ENDS = [(-1, 58), (240, 34), (96, 160)]                # links, rechts, onder
 SPR = os.path.join(REPO, 'docs/concept/sprites')
-MODELS = ['hanan_pacha/gemini/r7.png', 'kay_pacha/referenties/gemini_gekozen_r10a.png', 'uku_pacha/gemini/r2.png']
+MODELS = ['kunturay/gemini/r7.png', 'pumakay/referenties/gemini_gekozen_r10a.png', 'yakuray/gemini/r2.png']
 
 
 def model_box(path):

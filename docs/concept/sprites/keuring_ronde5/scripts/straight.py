@@ -29,9 +29,9 @@ def straight(p, run=5):
     return round(float(inrun.sum() / edge.sum()), 2)
 
 
-items = [('alpaca r4', S + 'alpaca/ronde4/anim_front.png'), ('alpaca r5', S + 'alpaca/ronde5/anim_front.png'),
+items = [('alpaca r4', S + 'palpaca/ronde4/anim_front.png'), ('alpaca r5', S + 'palpaca/ronde5/anim_front.png'),
          ('olinguito r4', S + 'olinguito/ronde4/anim_front.png'), ('olinguito r5', S + 'olinguito/ronde5/anim_front.png'),
-         ('nachtaap r3', S + 'nachtaap/ronde3/anim_front.png'), ('nachtaap r4', S + 'nachtaap/ronde4/anim_front.png'), ('nachtaap r5', S + 'nachtaap/ronde5/anim_front.png'),
+         ('nachtaap r3', S + 'nocticue/ronde3/anim_front.png'), ('nachtaap r4', S + 'nocticue/ronde4/anim_front.png'), ('nachtaap r5', S + 'nocticue/ronde5/anim_front.png'),
          ('cuyby A', S + 'cuyby/ronde1/anim_front.png'), ('dj rotom', S + 'dj_rotom/ronde1/anim_front.png')]
 refs = [(n, G + n + '/anim_front_gba.png') for n in ['treecko', 'torchic', 'mudkip', 'chikorita', 'cyndaquil', 'totodile', 'bulbasaur', 'charmander', 'squirtle', 'mareep', 'ponyta', 'growlithe', 'zigzagoon', 'teddiursa', 'aipom', 'skitty', 'sentret']]
 rot = [('rotom ' + f, G + 'rotom/' + f + '/anim_front.png') for f in ['heat', 'wash', 'frost', 'fan', 'mow']]

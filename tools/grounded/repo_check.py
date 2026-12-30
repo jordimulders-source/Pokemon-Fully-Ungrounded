@@ -70,8 +70,8 @@ def index_sprites():
     per = {}
     for m, n, t, p in soorten():
         per.setdefault(m, []).append((n, t, p))
-    o = [KOP, '# Sprites: welke map hoort bij welke Pokémon\n',
-         'De mappen heten naar het dier of de werktitel, niet naar de Pokémon. Zoek hier de naam op; namen en types komen uit '
+    o = [KOP, '# Sprites: overzicht van de mappen\n',
+         'Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij `<eerste soort>_lijn`. Namen en types komen uit '
          '`../NAMEN.md`. In elke map: `SPEC.md` (besluiten) en `af/` (eindversie). Al het andere (`sprite_r*`, `kleur_*`, `icoon`, '
          '`gemini`, `silhouet`) zijn tussenrondes: alleen openen als je die nodig hebt.\n',
          '| Pokémon | Type | Map | Eindsprite |', '|---|---|---|---|']

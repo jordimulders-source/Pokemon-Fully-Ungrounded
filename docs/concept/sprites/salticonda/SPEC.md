@@ -2,7 +2,7 @@
 
 # Salticonda – SPEC
 
-Nieuwe regionale evolutie van de Uyuni-Silicobra (frontsprite: `../silicobra_uyuni/af/`). Achtergrond: `../silicobra_uyuni/ONTWERP.md` (evolutie en naam).
+Nieuwe regionale evolutie van de Uyuni-Silicobra (frontsprite: `../silicobra_regional/af/`). Achtergrond: `../silicobra_regional/ONTWERP.md` (evolutie en naam).
 
 ## Besloten (Jordi, 3 nov)
 - Naam **Salticonda** ("vind ik net wat lekkerder bekken").

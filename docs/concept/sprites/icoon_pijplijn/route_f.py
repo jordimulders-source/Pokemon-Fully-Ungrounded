@@ -1,5 +1,5 @@
 """Route F (front + afwerking) als algemeen gereedschap (ICOON_WERKWIJZE §2, route F; §0 nr. 38).
-Precies de stappen van het goedgekeurde Cryomet-voorbeeld `ijskomeet/icoon/um2/afwerk.py` (Jordi 9 dec: "Ja prima zo"),
+Precies de stappen van het goedgekeurde Cryomet-voorbeeld `cryomet/icoon/um2/afwerk.py` (Jordi 9 dec: "Ja prima zo"),
 maar alles wat soortspecifiek is komt uit de config. Niets getekend (§0 nr. 1): elke wijziging is gemeten tegen de
 front of een gelogde pixelfix uit fixes.json.
  1. basis = onderzoek_um1.py met de config (front, kop-lens, ogen, kleurcfg) -> <uit>/basis/;

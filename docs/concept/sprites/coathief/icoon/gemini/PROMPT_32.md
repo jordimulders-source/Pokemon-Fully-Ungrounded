@@ -1,5 +1,5 @@
 # Gemini-opdracht route G32 (icoon direct op 32 px) — gegenereerd door `icoon_pijplijn/prompt.py`
-Front 62 px hoog → figuur ±24 px in 32×32. Basis: viscacha-prompt r1 van 18 nov (`viscacha/icoon/PROMPT_ICOON.md`), met driekwart (§0 nr. 19).
+Front 62 px hoog → figuur ±24 px in 32×32. Basis: viscacha-prompt r1 van 18 nov (`zapacha/icoon/PROMPT_ICOON.md`), met driekwart (§0 nr. 19).
 Nieuw gesprek, één bijlage: `front_8x.png` (geen voorbeeldicoon: dat liep er bij r2 in door). Resultaat opslaan als `r1_32.png` in deze map.
 
 > This is a Pokémon battle sprite of my creature. Draw its party menu icon, the tiny 32×32 pixel icon that Pokémon Ruby/Sapphire/Emerald show in the party screen and the PC boxes.

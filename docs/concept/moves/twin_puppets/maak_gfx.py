@@ -1,7 +1,7 @@
 """Twin Puppets: knipt de twee mini-Shuppets 1-op-1 uit de frontsprite van Shuppetto (geen hertekening) en maakt een stuk touw.
 Gebruik (vanuit de repo): python3 docs/concept/moves/twin_puppets/maak_gfx.py"""
 from PIL import Image
-im = Image.open('docs/concept/sprites/banette_evo/af/shuppetto.png'); pal = im.getpalette()[:48]
+im = Image.open('docs/concept/sprites/shuppetto/af/shuppetto.png'); pal = im.getpalette()[:48]
 TOUW = 13  # kleur van de touwtjes; de losse touwtjes tekent de animatie zelf
 def nieuw(w, h): n = Image.new('P', (w, h), 0); n.putpalette(pal); return n
 p = nieuw(16, 64)

@@ -5,7 +5,7 @@ from PIL import Image
 import scipy.ndimage as nd
 sys.path.insert(0, '../..'); from f2lib import save_anim_front, render_gif
 S = '../../../../'
-F = dict(princadee='awki/af/princadee.png', vigiloot='wasbeer/af/vigiloot.png', kiskiddo='hatun_runa/af/kiskiddo.png')
+F = dict(princadee='princadee/af/princadee.png', vigiloot='vigiloot/af/vigiloot.png', kiskiddo='kiskiddo/af/kiskiddo.png')
 ANIMS = dict()
 for n, p in F.items():
     im = Image.open(S+p); a = np.array(im)[:64]; pal = im.getpalette()

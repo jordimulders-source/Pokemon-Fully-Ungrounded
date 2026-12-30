@@ -34,7 +34,7 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Harpiary (rechtop)
-Bijlage: `harpij_braviary/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
+Bijlage: `harpiary/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
 ```
 This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its dark spiky crest standing up on it; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the dark spiky crest on its head, the dark band across its chest, the white belly and the grey feet with dark claws, and the dark grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 

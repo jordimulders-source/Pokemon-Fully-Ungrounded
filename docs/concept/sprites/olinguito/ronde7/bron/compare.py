@@ -1,6 +1,6 @@
 """Vergelijkingsvel ronde 7 (alpaca en olinguito). Vanuit de repo-root:
-    python3 docs/concept/sprites/alpaca/ronde7/bron/compare.py alpaca
-    python3 docs/concept/sprites/alpaca/ronde7/bron/compare.py olinguito
+    python3 docs/concept/sprites/palpaca/ronde7/bron/compare.py alpaca
+    python3 docs/concept/sprites/palpaca/ronde7/bron/compare.py olinguito
 Rij 1: modeltekening, ronde 6, ronde 7 (frame 1 en 2) en echte Gen 3-sprites op 3x.
 Rij 2: dezelfde sprites op 1x. Rij 3: de ogen op 6x naast echte Gen 3-ogen (pixelniveau)."""
 import sys

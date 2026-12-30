@@ -34,7 +34,7 @@ with open(S + 'olinguito/ronde9/bron/palet.txt', 'w') as f:
         f.write('%s %d %d %d\n' % ((CH[i],) + tuple(c)))
 
 # nachtaap
-sys.path.insert(0, S + 'nachtaap/ronde8/bron')
+sys.path.insert(0, S + 'nocticue/ronde8/bron')
 sp = importlib.import_module('sprite')
 
 
@@ -51,8 +51,8 @@ def laag(grid, ox, oy):
 delen = [('staart', laag(sp.TAIL, sp.TAIL_X, sp.TAIL_Y), -1),
          ('lijf', laag(sp.BODY, sp.BODY_X, sp.BODY_Y), 0),
          ('kop', laag(sp.HEAD, sp.HEAD_X, sp.HEAD_Y), 1)]
-schrijf(S + 'nachtaap/ronde9/bron/delen.txt',
+schrijf(S + 'nocticue/ronde9/bron/delen.txt',
         '# Nachtaap ronde 9: delen (achter naar voor). "## naam x y dy2" (dy2 = verschuiving in frame 2).\n', delen)
-with open(S + 'nachtaap/ronde9/bron/palet.txt', 'w') as f:
+with open(S + 'nocticue/ronde9/bron/palet.txt', 'w') as f:
     for ch, c in sp.PAL:
         f.write('%s %d %d %d\n' % ((ch,) + c))

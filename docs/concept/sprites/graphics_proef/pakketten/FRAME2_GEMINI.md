@@ -1,6 +1,6 @@
 # Frame 2 via Gemini: de open soorten (18 dec)
 
-Soulibri (nr. 12) staat er niet meer in: frame 2 is al af (`kolibrie/af/anim_front.png`, 19 nov). De nummers blijven gelijk aan de bijlagen.
+Soulibri (nr. 12) staat er niet meer in: frame 2 is al af (`soulibri/af/anim_front.png`, 19 nov). De nummers blijven gelijk aan de bijlagen.
 Per soort: bijlage = de `*_front_8x.png` in de genoemde pakketmap. Uit `batch_NN/PROMPTS.md` (### Frame 2) verzameld.
 
 ## 1. Palpaca (batch_01/palpaca_front_8x.png)

@@ -2,22 +2,22 @@
  {
   "soort": "Princadee",
   "blok": "liggend",
-  "model": "awki/icoon/gemini/h_r2b.png"
+  "model": "princadee/icoon/gemini/h_r2b.png"
  },
  {
   "soort": "Curiqui",
   "blok": "zwevend",
-  "model": "nachtaap_fase3/icoon/gemini/h_r2b.png"
+  "model": "curiqui/icoon/gemini/h_r2b.png"
  },
  {
   "soort": "Sunperor",
   "blok": "rechtop",
-  "model": "koningstiran/icoon/gemini/h_r3a.png"
+  "model": "sunperor/icoon/gemini/h_r3a.png"
  },
  {
   "soort": "Sputnot",
   "blok": "voorwerp",
-  "model": "satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png"
+  "model": "sputnot/fase1/icoon/gemini/h3_v2_a.png"
  },
  {
   "soort": "Kudoro",
@@ -26,7 +26,7 @@
   "rug": "with the white stripes on it",
   "attributen": "the two big metal spiral horns behind its head, the mane over its shoulders and the fringe under its throat",
   "gezicht": "the white V between its eyes",
-  "model": "impala_lijn/kudu/icoon/gemini/h3_a.png"
+  "model": "hornlet_lijn/kudu/icoon/gemini/h3_a.png"
  },
  {
   "soort": "Yakuray",
@@ -36,7 +36,7 @@
   "attributen": "the two small wings where the neck splits, the ghostly tail rising behind its coils on the right",
   "gezicht": "the two different faces (the left head with its open mouth, the right head with its closed mouth)",
   "mv": true,
-  "model": "uku_pacha/icoon/gemini/h3_a.png"
+  "model": "yakuray/icoon/gemini/h3_a.png"
  },
  {
   "soort": "Palpaca",
@@ -45,7 +45,7 @@
   "attributen": "the red tassels on its ears, the small bead collar around its neck and the red shoes with colored bands on its feet",
   "gezicht": "the white face",
   "notitie": "Lange nek; het viervoeterblok verstopt de nek achter de kop (zoals Kudoro). Telgang-pas mag blijven.",
-  "model": "alpaca/icoon/gemini/h_a.png"
+  "model": "palpaca/icoon/gemini/h_a.png"
  },
  {
   "soort": "Llamauler",
@@ -55,7 +55,7 @@
   "attributen": "the red blanket on its back, the striped collar in red, yellow, green and blue around its neck and the red shoes on its feet",
   "gezicht": "the half-closed eyelid over its eye",
   "notitie": "Lange nek; zie Palpaca.",
-  "model": "lama/fase2/icoon/gemini/h_p2a.png"
+  "model": "llamauler_lijn/fase2/icoon/gemini/h_p2a.png"
  },
  {
   "soort": "Bandolingo",
@@ -203,7 +203,7 @@
   "attributen": "the ice plates of its body and the purple fire tail with its pale blue edge",
   "gezicht": "the two glowing blue eyes",
   "mv": true,
-  "model": "ijskomeet/af/cryomet.png",
+  "model": "cryomet/af/cryomet.png",
   "model_crop": [
    0,
    0,
@@ -248,7 +248,7 @@
   "mv": true,
   "houding": "It sits on the ground; it does not tilt over or roll.",
   "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt. Model = G+ r1 (houding zelfde), 7 dec. Jordi: \"en scrapstack is prima ja\". Icoon later via G+-recept (o_naar_icoon.py + kleur.py), zoals Hexpress.",
-  "model": "spooktrein_fase1/icoon/gemini/r1.png"
+  "model": "scrapstack/icoon/gemini/r1.png"
  },
  {
   "soort": "Wagogogon",

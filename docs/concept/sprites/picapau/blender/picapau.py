@@ -1,5 +1,5 @@
 """Picapau (Electric/Flying) als 3D-model in Blender (bpy). Opzet en hulpfuncties overgenomen van
-docs/concept/sprites/kolibrie_pre/blender/kolibrie_pre.py (tak claude/fervent-keller-4cfbrk).
+docs/concept/sprites/hummlet/blender/kolibrie_pre.py (tak claude/fervent-keller-4cfbrk).
 Eenheden = spritepixels: Blender (X, Z) = (x - 32, 32 - y) van de 64x64-sprite, Y = diepte; de vogel kijkt naar -X.
 Bron: Jordi's foto's (referenties/, vooral foto 4: rechtop, vleugels dicht, snavel omhoog) + Pikipek-houding.
 Jordi: "vleugels dicht, snavel wat meer omhoog, en maak het nog iets meer pikachu dan de echte vogel";

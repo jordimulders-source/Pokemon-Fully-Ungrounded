@@ -2,7 +2,7 @@
 import sys
 from PIL import Image
 D='docs/concept/sprites/graphics_proef/rug_werk/picaraio/'
-fr=Image.open('docs/concept/sprites/picapau_evo/af/picaraio.png').convert('RGBA')
+fr=Image.open('docs/concept/sprites/picaraio/af/picaraio.png').convert('RGBA')
 rug=Image.open(D+'picaraio_nat.png').convert('RGBA')
 dx,dy=int(sys.argv[1]),int(sys.argv[2])   # verschuiving van de gespiegelde kop
 # kopmasker op de front (x 9..27, y 1..19), zonder het staartkoord bovenop

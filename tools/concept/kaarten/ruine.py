@@ -1,7 +1,7 @@
 """Testkaart 4: verlaten ruines in het nevelwoud, met de slapende Huacasa als één van de ruines. python3 tools/concept/kaarten/ruine.py"""
 from terras import *
-_h=np.array(Image.open(REPO+'docs/concept/sprites/tempel/overworld/af/huacasa_slaapt.png').convert('RGBA')); _h[...,:3]&=0xF8
-HU=[tuple(int(v) for v in np.array(Image.open(REPO+'docs/concept/sprites/tempel/overworld/af/huacasa_slaapt.png').getpalette()[:48]).reshape(-1,3)[i]&0xF8) for i in (3,4,5,6,14)]; ZW=tuple(int(v) for v in np.array(Image.open(REPO+'docs/concept/sprites/tempel/overworld/af/huacasa_slaapt.png').getpalette()[:48]).reshape(-1,3)[1]&0xF8)
+_h=np.array(Image.open(REPO+'docs/concept/sprites/huacasa/overworld/af/huacasa_slaapt.png').convert('RGBA')); _h[...,:3]&=0xF8
+HU=[tuple(int(v) for v in np.array(Image.open(REPO+'docs/concept/sprites/huacasa/overworld/af/huacasa_slaapt.png').getpalette()[:48]).reshape(-1,3)[i]&0xF8) for i in (3,4,5,6,14)]; ZW=tuple(int(v) for v in np.array(Image.open(REPO+'docs/concept/sprites/huacasa/overworld/af/huacasa_slaapt.png').getpalette()[:48]).reshape(-1,3)[1]&0xF8)
 RG=hx('d0e080','98c058','70a048','487848','2c4038'); NB=hx('c0e080','78b058','488850','2c6050','1c3838'); RP=hx('e8d8b0','c8b088','a08c70','706458','403c40')
 def huacasa():
     c=C(152,146); c.a[:]=np.where(_h[...,3:]>0,_h,0); return c

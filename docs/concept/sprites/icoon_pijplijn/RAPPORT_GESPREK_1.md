@@ -5,10 +5,10 @@ Soorten: Palpaca, Llamauler (viervoeter), Cryomet, Scrapstack, Baltoy (regional)
 
 | Soort | Model | Gemini-prompts |
 |---|---|---|
-| Palpaca | `alpaca/icoon/gemini/h_a.png` (route H) | 1 |
-| Llamauler | `lama/fase2/icoon/gemini/h_p2a.png` (route H) | 2 |
+| Palpaca | `palpaca/icoon/gemini/h_a.png` (route H) | 1 |
+| Llamauler | `llamauler_lijn/fase2/icoon/gemini/h_p2a.png` (route H) | 2 |
 | Baltoy (regional) | de front (HOEK_REGELS §5) | 1 |
-| Scrapstack | `spooktrein_fase1/icoon/gemini/r1.png` (G+, houding zelfde) | 3 hoek + 1 G+ |
+| Scrapstack | `scrapstack/icoon/gemini/r1.png` (G+, houding zelfde) | 3 hoek + 1 G+ |
 | Cryomet | de front (Jordi: "we houden cryomet gewoon als model") | 5 hoek + 2 G+ |
 Totaal 15 prompts (elk 1–2 pogingen).
 

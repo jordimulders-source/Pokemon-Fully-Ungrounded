@@ -1,32 +1,32 @@
 [
  [
   "Blobble",
-  "blobfish_fase2/af/blobble.png",
-  "blobfish_fase2/icoon",
+  "blobble/af/blobble.png",
+  "blobble/icoon",
   1
  ],
  [
   "Wagogogon",
-  "spooktrein_fase2/af/wagogogon.png",
-  "spooktrein_fase2/icoon",
+  "wagogogon/af/wagogogon.png",
+  "wagogogon/icoon",
   0
  ],
  [
   "Rowmate",
-  "mate_fase2/af/rowmate.png",
-  "mate_fase2/icoon",
+  "rowmate/af/rowmate.png",
+  "rowmate/icoon",
   0
  ],
  [
   "Sputnot",
-  "satelliet_lijn/fase1/af/sputnot.png",
-  "satelliet_lijn/fase1/icoon",
+  "sputnot/fase1/af/sputnot.png",
+  "sputnot/fase1/icoon",
   1
  ],
  [
   "Orbiwatch",
-  "satelliet_fase2/af/orbiwatch.png",
-  "satelliet_fase2/icoon",
+  "orbiwatch/af/orbiwatch.png",
+  "orbiwatch/icoon",
   0
  ],
  [
@@ -37,14 +37,14 @@
  ],
  [
   "Grainglass",
-  "zandloper/fase1/af/grainglass.png",
-  "zandloper/fase1/icoon",
+  "grainglass_lijn/fase1/af/grainglass.png",
+  "grainglass_lijn/fase1/icoon",
   1
  ],
  [
   "Lunacrim (Lunatone)",
-  "lunatone_evo/af/lunacrim.png",
-  "lunatone_evo/icoon",
+  "lunacrim/af/lunacrim.png",
+  "lunacrim/icoon",
   1
  ],
  [

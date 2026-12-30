@@ -1,5 +1,5 @@
 """Olinguito v2 sprite (64x64, Gen 3). Basis: pixel-over van het 3D-poppetje (52°, ±850 px) als letterraster,
-daarna handwerk als overlay-rijen in docs/concept/sprites/olinguito_v2/hand.txt (`y x pixels`, '.' = laat staan,
+daarna handwerk als overlay-rijen in docs/concept/sprites/bandolingo/hand.txt (`y x pixels`, '.' = laat staan,
 '_' = transparant). Controleert: kleuren <= 15, oppervlak, open randen, rechte randstukken, zwart-aandeel.
 Draaien vanuit de repo-root: python3 docs/concept/ontwerp/olinguito_v2/scripts/sprite.py"""
 import os

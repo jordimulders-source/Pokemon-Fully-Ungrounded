@@ -5,7 +5,7 @@ from PIL import Image
 import scipy.ndimage as nd
 sys.path.insert(0, '../..'); from f2lib import save_anim_front, render_gif
 S = '../../../../'
-F = dict(ludicolo_gaucho='lotad_regional/ludicolo/af/ludicolo_gaucho.png', bibuilder='bibarel_evo/af/bibuilder.png', alphyena='mightyena_evo/af/alphyena.png', silicobra_regional='silicobra_uyuni/af/silicobra_regional.png', krickestro='kricketune_evo/af/krickestro.png', salticonda='salticonda/af/salticonda.png', harpiary='harpij_braviary/af/harpiary.png', poliwhirl_regional='poliwhirl_regional/af/poliwhirl_regional.png', poliwrath_regional='poliwrath_regional/af/poliwrath_regional.png')
+F = dict(ludicolo_gaucho='lotad_regional/ludicolo/af/ludicolo_gaucho.png', bibuilder='bibuilder/af/bibuilder.png', alphyena='alphyena/af/alphyena.png', silicobra_regional='silicobra_regional/af/silicobra_regional.png', krickestro='krickestro/af/krickestro.png', salticonda='salticonda/af/salticonda.png', harpiary='harpiary/af/harpiary.png', poliwhirl_regional='poliwhirl_regional/af/poliwhirl_regional.png', poliwrath_regional='poliwrath_regional/af/poliwrath_regional.png')
 ANIMS = dict()
 for n, p in F.items():
     im = Image.open(S+p); a = np.array(im)[:64]; pal = im.getpalette()

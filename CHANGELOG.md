@@ -10403,3 +10403,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2330] - Januari is zomer
 - De seizoenen in Sielo lopen zoals op het zuidelijk halfrond (Jordi): Deerling en Sawsbuck dragen in december-februari hun zomerkleed, in juni-augustus hun wintervacht. In de game en de sim.
+
+### [v.0.0.2331] - Protagonisten: alle bewegingen goedgekeurd
+- Jordi heeft surfen en de Poké Ball goedgekeurd; lopen, rennen en vissen waren dat al.

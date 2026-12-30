@@ -10242,3 +10242,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2287] - Gymleaders: afspraken voor ronde 3
 - Ray krijgt een nieuwe houding, Cosmo moet jong zijn (ronde 1 was leuker dan ronde 2), en Nieves ronde 2 wordt de eindversie als ronde 3 niet beter is (Jordi).
+
+### [v.0.0.2288] - De Ontdooiers: zes soorten ijs ter keuze
+- Jordi: "de ijsblokken zijn nog niet mooi". Zes versies naast elkaar, ook in de zaal met de kleuren die de game aankan; F is het voorstel. Nog niet in de ROM.

@@ -69,5 +69,5 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
 | Cosmo | Cosmodome | – |
 
 - **Jordi (30 dec, letterlijk):** "Nieves krijgt sowieso Frosmoth, Hitmonchan, Clionice, Saunowman en Siouxsie sowieso hoatoxin, poliwrath en pincurchin". Hitmonchan en Poliwrath gelezen als de regionale vormen (Ice en Ice/Poison); Pincurchin ook.
-- **Zwaktes (berekend uit `types_info.h`):** Nieves: alle vijf zwak voor Rock (Frosmoth en Saunowman vier keer). Siouxsie: alle vier zwak voor Ground (Buzzquito en Pincurchin vier keer). Voorstel van Claude: Gengas met Levitate erbij bij Siouxsie; wacht op Jordi.
+- **Zwaktes (berekend uit `types_info.h`):** Nieves: alle vijf zwak voor Rock (Frosmoth en Saunowman vier keer). Siouxsie: alle vier zwak voor Ground (Buzzquito en Pincurchin vier keer). Voorstel van Claude: Gengas met Levitate erbij bij Siouxsie. **Open (Jordi, 30 dec, letterlijk):** "Siouxsie werken we nog wel aan, gengas twijfel ik nog over, want die kan Cosmo ook goed gebruiken".
 - Frosmoth evolueert pas op 25; op 24 of lager dus onder zijn evolutielevel, zoals Blasphlamous.

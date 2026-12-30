@@ -10127,3 +10127,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2260] - Kabouter ronde 4 omgezet, vier oogversies
 - Jordi: "Deze kabouter is beter, alleen kloppen de ogen?". Ze zijn te klein: één losse pixel, waar oude mannen uit Emerald een pupil met oogwit hebben. Omgezet naar 15 kleuren met vier versies van de ogen; wacht op keuze.
+
+### [v.0.0.2261] - Protagonisten: kleren in vlakken, handen bij het lopen
+- Blonde man, sombrero, vissershoedje, rugzak, vlechten en baret: kleren in hele vlakken in plaats van losse pixels.
+- Jordi: "Bij een paar van de protags zie ik pixels uit de hand steken bij het lopen". Weg bij rugzak en vlechten, en bij de tas van het vissershoedje.
+- Korte Gemini-prompt om alleen de ogen van de kabouter te herstellen.

@@ -109,6 +109,5 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 ## Aan Jordi
 1. Poison: Gulpin en Swalot aan de dex toevoegen (voorstel van Claude), of een andere Pokémon uit de dex?
 2. Zijn de nieuwe voorwerpen van de Ice-gym de lat voor de andere gyms?
-3. IJsblokken Ice-gym: A t/m F (`kaarten/gyms/zalen/ontdooiers/ijs_varianten.png`), voorstel F.
 
 Bouwvolgorde: eerst de vijf die goed zijn (De Zandloper, De Lont, De Stoet, Het Dakraam, De Planeten).

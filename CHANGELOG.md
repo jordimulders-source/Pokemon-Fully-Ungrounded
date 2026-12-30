@@ -10316,6 +10316,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Galerij: getypte feedback wordt nu vanzelf bewaard.
 - Reeks 2 is begonnen: dromerige werelden, grotten, spannende plekken en gyms.
 
-### [v.0.0.2310] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
+### [v.0.0.2310] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
+- Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
+- Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
+
+### [v.0.0.2311] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
 - Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
 - Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.

@@ -631,4 +631,11 @@ const u32 gObjectEventPic_Lorelei[] = INCGFX_U32("graphics/object_events/pics/pe
 const u32 gObjectEventPic_Bruno[] = INCGFX_U32("graphics/object_events/pics/people/grounded_kanto/bruno.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project Grounded (FRLG)
 const u32 gObjectEventPic_Agatha[] = INCGFX_U32("graphics/object_events/pics/people/grounded_kanto/agatha.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project Grounded (FRLG)
 const u32 gObjectEventPic_Lance[] = INCGFX_U32("graphics/object_events/pics/people/grounded_kanto/lance.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project Grounded (FRLG)
+// Fully Ungrounded: FireRed-personages die onze kaarten gebruiken
+const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_OldMan1[] = INCGFX_U16("graphics/object_events/pics/people/old_man_1.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/people/worker_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_SwimmerMLand[] = INCGFX_U16("graphics/object_events/pics/people/swimmer_m_land.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NpcPink[] = INCGFX_U16("graphics/object_events/palettes/npc_pink.pal", ".gbapal");
+const u16 gObjectEventPal_NpcWhite[] = INCGFX_U16("graphics/object_events/palettes/npc_white.pal", ".gbapal");
 #endif // !IS_FRLG

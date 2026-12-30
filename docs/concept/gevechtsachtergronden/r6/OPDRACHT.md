@@ -62,3 +62,4 @@ Reeks 1 is helemaal goedgekeurd ("ontzettend goed"). Dit is nu de lat; bekijk de
 
 **Binnen en onder de grond** is er geen dag en nacht: gebruik in alle drie de standen dezelfde kleuren, dus het verloop en elke kleur drie keer gelijk. Uitzondering gyms: daar is stand 2 ("avond") de kleurstelling bij de LAATSTE Pokemon van de trainer, zoals bij `kosmos` (kijk hoe die functie dat instelt). Maak die spannender, met dezelfde vormen. De horizonregel (lijn 48) geldt dan voor de rand tussen achterwand en vloer; een gebouw heeft een echte achterwand en een vloer in perspectief.
 **Geen mensen of Pokemon in beeld.** Verzin geen dingen die niet op de kaart staan; de kaart is de bron. Geen tekst of letters.
+- Galerij niet bijwerken terwijl Jordi aan het beoordelen is: de pagina herlaadt dan en zijn zin breekt af (30 dec, Gnometopia).

@@ -163,7 +163,7 @@ _P = [(-9, 2, 5, 2.4), (-2, -.6, 6, 4), (6, 1.4, 6, 3.4), (1, 3, 5, 2.6), (13, 3
 _m = lambda q: [(-a, *r) for a, *r in q]
 WOLK_VRIJ = {(34, 10): [(30, 9, _T)], (98, 10): [(92, 12, _S), (124, 5, _K)], (150, 9): [(158, 8, _H)], (208, 10): [(213, 9, _B)],                       # Canopia
              (30, 10): [(26, 9, _m(_B))], (106, 10): [(84, 12, _P), (118, 8, _m(_H))], (160, 10): [(168, 12, _m(_S)), (150, 4, _K)], (214, 10): [(222, 9, _m(_T))],   # Salterra
-             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapo Forest
+             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapó Forest
 
 
 def wolk(s, x, y, w, vorm, spiegel=1):
@@ -279,8 +279,10 @@ def zout(nat):
     return s
 
 
-def salterra(): return zout(False)
-def salterra_nat(): return zout(True)
+def _salterra(nat):                                    # Jordi, 30 dec: "nee bij salterra mogen de wolken ook veranderen"
+    s = vrij(lambda: zout(nat), 20)(); s.naam = s.naam[:-2]; return s
+def salterra(): return _salterra(False)
+def salterra_nat(): return _salterra(True)
 
 
 def jungle():

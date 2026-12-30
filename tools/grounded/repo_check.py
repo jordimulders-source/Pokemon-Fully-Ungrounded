@@ -33,7 +33,7 @@ GROEPEN = [
     ('Battle sim', r'^battle_sim'),
     ('Soorten, vindplaatsen en balans', r'^(fu_soorten|levelcurve\w*|typen_per_lijn|check_levels|dex_\w+|proefpop|pokemon_video|berry_tree_locations|trainers_eruit)$'),
     ('Intro\'s, schermen en effecten', r'(intro|introsync|transition|^film|^opening|titelscherm|gevechts|^pc_|^tas_tabs|evolutielicht|wolkenschaduw|glitch_types|regiokaart_rom)'),
-    ('Controle en opruimen', r'^(audit|dode_scripts|ongebruikte_teksten|namen_hoofdletters|ruimte|repo_check|debug_zone_warps|ow_species_keep)$'),
+    ('Controle en opruimen', r'^(audit|dode_scripts|ongebruikte_teksten|namen_hoofdletters|plaatsnamen|ruimte|repo_check|debug_zone_warps|ow_species_keep)$'),
 ]
 GEEN_MUZIEK = {'dex_check', 'item_check', 'klasse_check', 'repo_check', 'stijlmeting', 'klunp_intro_check'}
 SUBMAPPEN = [

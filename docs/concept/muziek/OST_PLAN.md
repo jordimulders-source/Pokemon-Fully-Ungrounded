@@ -42,7 +42,7 @@ Jordi: "we moetne ook iets in de soundtrack geinspireerd door hen toevoegen". Vo
 - **Taquirari (Jordi, 25 dec): "geinig voor een kleine village of route, lekker vrolijk en upbeat"**; plek open. Niet de waterval: die is op Iguazú gebaseerd
   (Jordi), taquirari komt uit het Boliviaanse laagland. Voorstel Claude: de jungle-afdaling (gaat pas laat open); bij de waterval
   past chamamé (accordeon) of Paraguayaanse harp.
-- **Cueca (Jordi, 25 dec): "vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk"**; plek open, voorstel Claude: Wijnvallei.
+- **Cueca (Jordi, 25 dec): "vergelijkbaar, die is iets minder whimsical, maar nog steeds wel upbeat en vrolijk"**; plek open, voorstel Claude: Malbeca (Wijnvallei).
 - **Altiplano is geen Kjarkas-stijl:** wel huayno, maar instrumentaal en door fluiten gedragen.
 
 ## Leitmotif: het thema van Mamallpa (besloten)
@@ -59,7 +59,7 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
 | Hoge sneeuw | eerste keer: heel zacht in het koor op de achtergrond |
 | Las Ruincas | herkenbaar, op de Andesharp |
 | Jungle | in de baslijn, traag |
-| Inkapad | het patroon waaruit het hele nummer is opgebouwd |
+| Inti Trail (Inkapad) | het patroon waaruit het hele nummer is opgebouwd |
 | Een nieuwe natuurskill | kort deuntje van een paar seconden |
 | Einde van het verhaal | haar warme deel, voluit |
 
@@ -81,12 +81,12 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
 | Hoogvlakte | Altiplano Trail, Nevado Pass, Orilla Walk, hoog meer | **af: Altiplano** | |
 | Woestijn | Rocoto Road, woestijnroute, kloven, cactuswoestijn | leeg en heet, western-achtig | bas en losse gitaartonen, met veel stilte |
 | Jungle | Bajada Path, Corriente Walk, watervalroute | chicha (Amazone-cumbia uit Peru) | orgel, met korte surfgitaarriffs als antwoord |
-| Hoge sneeuw | Hoge pas, sneeuwtoppen, gletsjer | helder en koud | piano- en belarpeggio met wisselende akkoorden, koor op afstand |
+| Hoge sneeuw | Poncho Pass (Hoge pas), sneeuwtoppen, gletsjer | helder en koud | piano- en belarpeggio met wisselende akkoorden, koor op afstand |
 | Zuiden | wijnvallei, meren | pastoraal, herfstig | nylongitaar en strijkers als duet |
 | Strand | Marea Coast, kustpad | samba | de batucada zelf; koor en cavaquinho erbovenop |
 | Zee (surfen) | Azul Strait | Pokémon-surfwals, driekwart | wiegende strijkers en harp |
 | Spoor | Riel Road, schroothoop | treinritme | slagwerk dat op gang komt, ruis als stoom |
-| Inkapad (Victory Road) | | sikuri | één patroon dat steeds voller wordt tot aan de League |
+| Inti Trail (Victory Road) | | sikuri | één patroon dat steeds voller wordt tot aan de League |
 
 ## Steden
 | Stad | Stijl | Gedragen door | Idee |
@@ -96,19 +96,19 @@ Jordi (23 dec): "mamallpa's theme als leitmotif in de game vind ik dan wel weer 
 | **Helado Heights** | wals | celesta en pizzicato | warm binnen, koud buiten |
 | **San Picante** | loom en stoffig | gitaar en contrabas | stil woestijnstadje |
 | **Las Ruincas** | huayno uit Cuzco | Andesharp met viool | tussen stad en mystiek |
-| **Havenstad** | milonga (voorloper van de tango) | bandoneon en contrabas | nachtelijke haven; familie van het thema van el presidente |
+| **Malos Aires (Havenstad)** | milonga (voorloper van de tango) | bandoneon en contrabas | nachtelijke haven; familie van het thema van el presidente |
 | **Rio de Saudade** | **af: bossa nova** | | |
 | **Switi Moksi City** (Smeltkroes) | kaseko (Suriname) | snaredrum en blazers | het drukste en vrolijkste stadsthema |
 | **Astrazonas** | **af: regenwoud (615)** | |  |
 
 ## Waar het Latijnse blijft (voorstel)
-La Caltura, Las Ruincas, Havenstad, Smeltkroes, de jungle, het strand, het Inkapad en el presidente, naast wat al goedgekeurd is.
+La Caltura, Las Ruincas, Malos Aires, Switi Moksi City, de jungle, het strand, Inti Trail en el presidente, naast wat al goedgekeurd is.
 De rest is vrij.
 
 ## Volgorde
 1. **Wild gevecht:** hoor je het vaakst, en de eerste versie is afgekeurd.
 2. **La Caltura:** eerste stad, waar je steeds terugkomt; het motief is nodig voor de League en de kampioen.
-3. **Woestijnroute:** ligt vroeg in de game en verschilt het meest van Altiplano.
+3. **Dulce Dunes (Woestijnroute):** ligt vroeg in de game en verschilt het meest van Altiplano.
 Daarna gym leader, jungle, sneeuw, en de rest in de volgorde van de regio. Corporatie, el presidente en kampioen wachten op het verhaal.
 
 ## Risico's

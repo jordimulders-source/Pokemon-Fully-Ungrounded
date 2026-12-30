@@ -51,6 +51,8 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
   - Keuze uit de echte Dragon-pseudo's van de game: Dragonite, Salamence, Garchomp, Hydreigon, Goodra, Dragapult, Baxcalibur. Voorstel: Dragonite, Garchomp, Hydreigon.
 - **Techniek:** zwaarder dan de andere gyms door de grote tekeningen; de stukken wisselen als tegels, zoals de luiken in Het Dakraam. Eerst één beeld als proef.
 
+- **Proef (30 dec):** Dragonite als standbeeld, in stukken en heel: `kaarten/gyms/zalen/standbeelden/dragonite_vel.png` en twee gifs. Wacht op Jordi: steen of verf.
+
 ## Reserve voor Dragon: De Waaghals (voorstel van Claude, 30 dec; Jordi: "wel humor, maar is dat te animeren?")
 - **Zo speelt het:** Bagon wil vliegen en springt dus overal vanaf. De gym is een ruïne in terrassen. Zet je hem neer en moedig je hem aan, dan rent hij die kant op, springt van de rand en landt een terras lager op zijn keiharde kop.
 - **Wat hij stukmaakt, is jouw weg:** een zwakke vloer breekt open tot een trapgat, een pilaar valt om en wordt een brug, een losse steen schiet in zijn sleuf.

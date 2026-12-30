@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; UIT=R+'docs/concept/kaarten/gyms/zalen/veelvraat/'
 K={'.':None,'1':(112,88,40),'2':(0,0,0),'3':(232,184,64),'4':(56,96,16),'5':(168,128,56),'6':(32,48,16),'7':(104,152,64),'8':(136,192,112),'9':(72,88,96),'a':(80,120,40),'b':(176,224,144),'c':(96,32,48),'d':(216,96,112)}
+LIP1=['.444.','4bb84','.444.','48874','.444.']; LIP2=['..4444..','.4bbb84.','.488884.','..4444..','.4bb884.','.488874.','..4444..']      # getuite lippen, zoals op zijn frontsprite
 VEER=['...21','..232','..132','22332']                          # veer van de echte sprite, van voren
 VEER_G=['....21','...232','..2332','..232.','..132.','.22332']; VEER_GZ=['....221','...2332','..23332','.23332.','.2332..','625552.']
 VEER_Z=['..221','21332','23332','625552'[:5]]
@@ -30,7 +31,7 @@ def lijf(w,h,kijk='voor',mond=0,ogen=True,buil=0,wip=0):
             g[y][x]=c
     n=3 if w<27 else 4                                           # golvende onderrand: n plooien
     for i in range(1,n): X=cx-half[y1]+round(i*2*half[y1]/n); g[y1][X]='.'; g[y1-1][X]='2'; g[y1-2][X]='4'
-    yo=y0+int(h*.60); d=max(4,int(w*.30))
+    yo=y0+int(h*.40); d=max(3,int(w*.17))+(w>=27)
     if kijk=='voor':
         if mond:
             mw=max(2,int(w*.36*(.55+.45*mond))); mh=max(2,int(h*.62*mond/1.4)); my=y0+int(h*.56)
@@ -38,14 +39,18 @@ def lijf(w,h,kijk='voor',mond=0,ogen=True,buil=0,wip=0):
                 for x in range(B):
                     r=math.hypot((x-cx)/(mw+.4),(y-my)/(mh+.4))
                     if r<=1 and vol(x,y): g[y][x]='2' if r>.8 else 'd' if y>my+mh*.35 else 'c'
-            yo=max(y0+2,my-mh-2)
+            yo=max(y0+1,my-mh-3); d=int(w*.24)
         for s in (-1,1):
             X=cx+s*d
-            if ogen and mond<.2:
-                for i,j in ((-2,0),(-1,1),(0,1),(1,1),(2,0)): g[yo+j][X+i]='2'
-            elif ogen:
-                for i in (-1,0,1): g[yo+(i*s<0)][X+i]='2'
-        if mond<.2: g[yo+3][cx-1]=g[yo+3][cx]=g[yo+3][cx+1]='4'
+            if ogen:                                             # zijn echte ogen: korte schuine streepjes / \\, dicht bij de mond (Jordi, 30 dec: "ogen zijn niet meer herkenbaar bij groei")
+                q=3 if w>21 else 2
+                for i in range(q):
+                    for t in range(1 if w<27 else 2): g[yo+i][X+s*(i+t)]='2'
+        if mond<.2:
+            L=LIP2 if w>=27 and h>18 else LIP1; ly=yo+1 if w>21 else yo
+            for a,rij_ in enumerate(L):
+                for b_,c in enumerate(rij_):
+                    if c!='.' and ly+a<y1: g[ly+a][cx-len(rij_)//2+b_]=c
         for s in (-1,1):                                         # handjes
             X,Y=cx+s*int(w*.40),y1-3; g[Y][X]='2'; g[Y+1][X-s]='2'
         v,vx=(VEER_G if w>21 else VEER),cx-3+wip
@@ -56,9 +61,13 @@ def lijf(w,h,kijk='voor',mond=0,ogen=True,buil=0,wip=0):
                 if abs(x-cx)+abs(y-(y0+int(h*.55)))<=n: g[y][x]='9'
         v,vx=(VEER_G if w>21 else VEER),cx-3+wip
     else:
-        X=cx-int(w*.27)
-        for i,j in ((-2,0),(-1,1),(0,1),(1,1)): g[yo+j][X+i]='2'
-        for i in range(3): g[yo+4][cx-half[yo+4]+1+i]='4'
+        X=cx-int(w*.20); q=3 if w>21 else 2
+        for i in range(q):
+            for t in range(1 if w<27 else 2): g[yo+i][X+i+t]='2'
+        L=LIP2 if w>=27 else LIP1; ly=yo+1; lx=cx-half[ly+len(L)//2]-1
+        for a,rij_ in enumerate(L):
+            for b_,c in enumerate(rij_):
+                if c!='.': g[ly+a][lx+b_]=c
         n=max(1,w//11); mx=cx+int(w*.33)
         for y in range(H):
             for x in range(B):
@@ -130,7 +139,7 @@ def vel():
         for o,t in l: schaduw(b,x,44,int((o[...,3]>0).any(0).sum())); plak(b,o,x,44); d.text((24+(x-20)*S,y+52+52*S+4),t,font=F(15),fill='white'); x+=39
         v.paste(b.resize((290*S,52*S),0),(24,y+52))
     G,W=lambda k:echt('gulpin',k),lambda k:echt('swalot',k)
-    rij(58,'A. Eén Gulpin die opzwelt (mijn keuze)',[(G(0),'leeg (echt)'),(lijf(*M1),'1 ding erin'),(lijf(*M2),'2 dingen erin'),(lijf(*M1,'achter'),'1, achter'),(lijf(*M2,'achter'),'2, achter'),(lijf(*M1,'zij'),'1, zij'),(lijf(*M2,'zij'),'2, zij')],'Leeg = de sprite die al in de game zit. De twee dikke maten zijn nieuw getekend, in dezelfde kleuren.')
+    rij(58,'A. Eén Gulpin die opzwelt (r2: zijn eigen ogen en lippen)',[(G(0),'leeg (echt)'),(lijf(*M1),'1 ding erin'),(lijf(*M2),'2 dingen erin'),(lijf(*M1,'achter'),'1, achter'),(lijf(*M2,'achter'),'2, achter'),(lijf(*M1,'zij'),'1, zij'),(lijf(*M2,'zij'),'2, zij')],'Leeg = de sprite die al in de game zit. De twee dikke maten zijn nieuw getekend, in dezelfde kleuren.')
     rij(395,'B. Vol = Swalot',[(G(0),'leeg (echt)'),(lijf(*M1),'1 ding erin'),(W(0),'2 dingen (echt)'),(W(2),'achter (echt)'),(W(4),'zij (echt)')],'Meer bestaande sprites, maar het lijkt of hij evolueert en bij het spugen weer terug, en dat kan een Pokémon niet.')
     rij(732,'C. Twee Pokémon: Gulpin en Swalot',[(G(0),'Gulpin leeg'),(lijf(*M1),'Gulpin vol'),(W(0),'Swalot'),(W(4),'Swalot, zij')],'Gulpin past door een kier en slikt één ding; Swalot is te breed voor een kier, maar zwaar genoeg voor een plaat.')
     d.text((24,1066),'Happen (nieuw getekend): het vat gaat in zijn bek, hij schrokt en is een maat dikker',font=F(21),fill=(255,220,120)); b=vloer(290,44)

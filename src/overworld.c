@@ -1041,6 +1041,17 @@ void Overworld_ResetMapMusic(void)
     ResetMapMusic();
 }
 
+// Fully Ungrounded: oude nummers wijzen in song_table.inc naar een eigen nummer als plaatshouder. Twee kaarten met een
+// andere MUS_-naam kunnen dus hetzelfde nummer hebben: dan loopt de muziek door in plaats van opnieuw te beginnen.
+static bool32 IsSameMapSong(u16 a, u16 b)
+{
+    if (a == b)
+        return TRUE;
+    if (a == MUS_DUMMY || b == MUS_DUMMY || a == MUS_NONE || b == MUS_NONE)
+        return FALSE;
+    return gSongTable[a].header == gSongTable[b].header;
+}
+
 void Overworld_PlaySpecialMapMusic(void)
 {
     u16 music = GetCurrLocationDefaultMusic();
@@ -1065,7 +1076,7 @@ void Overworld_PlaySpecialMapMusic(void)
 
     music = Jukebox_OverrideMusic(GetNightMusicFromTrack(music));
 
-    if (music != GetCurrentMapMusic())
+    if (!IsSameMapSong(music, GetCurrentMapMusic()))
         PlayNewMapMusic(music);
 }
 
@@ -1101,7 +1112,7 @@ static void TransitionMapMusic(void)
                 newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
         }
         newMusic = Jukebox_OverrideMusic(GetNightMusicFromTrack(newMusic));
-        if (newMusic != currentMusic)
+        if (!IsSameMapSong(newMusic, currentMusic))
         {
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
                 FadeOutAndFadeInNewMapMusic(newMusic, 4, 4);
@@ -1115,14 +1126,14 @@ void Overworld_ChangeMusicToDefault(void)
 {
     u16 currentMusic = GetCurrentMapMusic();
     u16 newMusic = Jukebox_OverrideMusic(GetCurrLocationDefaultMusic());
-    if (currentMusic != newMusic)
+    if (!IsSameMapSong(currentMusic, newMusic))
         FadeOutAndPlayNewMapMusic(newMusic, 8);
 }
 
 void Overworld_ChangeMusicTo(u16 newMusic)
 {
     u16 currentMusic = GetCurrentMapMusic();
-    if (currentMusic != newMusic && currentMusic != MUS_ABNORMAL_WEATHER)
+    if (!IsSameMapSong(currentMusic, newMusic) && currentMusic != MUS_ABNORMAL_WEATHER)
         FadeOutAndPlayNewMapMusic(newMusic, 8);
 }
 
@@ -1137,7 +1148,7 @@ void TryFadeOutOldMapMusic(void)
 {
     u16 currentMusic = GetCurrentMapMusic();
     u16 warpMusic = Jukebox_OverrideMusic(GetNightMusicFromTrack(GetWarpDestinationMusic()));
-    if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE && warpMusic != currentMusic)
+    if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE && !IsSameMapSong(warpMusic, currentMusic))
         FadeOutMapMusic(GetMapMusicFadeoutSpeed());
 }
 

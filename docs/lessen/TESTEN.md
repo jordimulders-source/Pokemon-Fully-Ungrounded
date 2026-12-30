@@ -77,3 +77,4 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **`NOT MESSAGE` stopt bij de eerste misser (30 dec):** in een test met `PARAMETRIZE` zie je alleen de eerste variant die faalt; zet de variant waar het om gaat vooraan.
 - **Twee Pokémon in het team:** alleen A indrukken blijft hangen in het wisselscherm; elke derde toets B lost dat op (`ontdooierstest.py`).
 - **Vijandelijk team na een gevecht (30 dec):** `gParties[B_TRAINER_OPPONENT_A]` is al leeg vóór `CB2_EndWildBattle`; lees soort en HP in `FreeResetData_ReturnToOvOrDoEvolutions` (`src/battle_main.c`).
+- **Overworld bekijken in de game (31 dec):** script 1 `warp MAP_TEST_MAP, 20, 21; waitstate`, script 2 `createvobject OBJ_EVENT_GFX_SPECIES(X), 1, 18, 21, 3, DIR_SOUTH` (na een warp stopt het script, dus niet in één). Overdag zetten: `r=e.core._core.rtc; r.override=2; r.value=<ms>`. Een groene pop = de soort staat uit of heeft geen overworld.

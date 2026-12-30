@@ -194,6 +194,14 @@ ifneq ($(LTO),0)
   endif
 endif
 
+# Fully Ungrounded: elke functie en array een eigen sectie, zodat --gc-sections alles wat nergens meer gebruikt wordt
+# (oude Hoenn-tilesets, Frontier, enz.) vanzelf uit de ROM laat. Niet in de testbuild: ld_script_test.ld kent .bss.* niet.
+SECTIES :=
+ifneq ($(TEST),1)
+  SECTIES := -ffunction-sections -fdata-sections
+  override CFLAGS += $(SECTIES)
+endif
+
 ifeq ($(ANALYZE),1)
   override CFLAGS += -fanalyzer
 endif
@@ -495,11 +503,13 @@ clean-teachables: clean-teachables_intermediates
 	rm -f $(ALL_LEARNABLES_JSON)
 	@touch $(C_SUBDIR)/pokemon.c
 
-$(C_BUILDDIR)/agb_flash.o: override CFLAGS += -fno-toplevel-reorder
+# Deze bestanden kopiëren functies naar RAM en rekenen met hun volgorde: die moet vast blijven.
+$(C_BUILDDIR)/agb_flash.o: override CFLAGS += -fno-toplevel-reorder -fno-function-sections
+$(C_BUILDDIR)/agb_flash_1m.o $(C_BUILDDIR)/agb_flash_mx.o $(C_BUILDDIR)/agb_flash_le.o $(C_BUILDDIR)/decompress.o: override CFLAGS += -fno-function-sections
 # Fully Ungrounded: elke array in pokemon.c een eigen sectie, zodat --gc-sections de sprites van
 # uitgezette soorten/vormen (zie include/config/species_enabled.h) uit de ROM laat.
 $(C_BUILDDIR)/pokemon.o: override CFLAGS += -fdata-sections
-$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init
+$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init $(SECTIES)
 # Annoyingly we can't turn this on just for src/data/trainers.h
 $(C_BUILDDIR)/data.o: CFLAGS += -fno-show-column -fno-diagnostics-show-caret
 

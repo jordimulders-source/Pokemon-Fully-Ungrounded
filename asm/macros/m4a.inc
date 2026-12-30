@@ -13,6 +13,7 @@
 	.endm
 
 	.macro voice_group label:req, starting_note
+	.section .rodata.voicegroup_\label, "a" @ eigen sectie: ongebruikte groepen vallen uit de ROM
 	.align 2
 	.ifb \starting_note
 		.global voicegroup_\label
@@ -48,4 +49,9 @@
 	.endif
 	.set _last_note, \ending_note
 	.set _last_split, 1
+	.endm
+
+@ Fully Ungrounded: zet voor elke sample in direct_sound_data.inc, dan valt een ongebruikte sample vanzelf uit de ROM
+	.macro sample_sectie label:req
+	.section .rodata.\label, "a"
 	.endm

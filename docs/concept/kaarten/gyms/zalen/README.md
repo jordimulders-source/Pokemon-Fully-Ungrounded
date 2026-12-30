@@ -4,7 +4,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 
 | Gym | Plek | Stand |
 |---|---|---|
-| 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing uitgespeeld) |
+| 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
 | 3 Fire, De Lont | San Picante | speelbaar in de ROM, wacht op Jordi: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
@@ -14,10 +14,13 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - De Zandloper = zoutmijn; De Lont = pottenbakkerij (deurvuur, kolen en ovens gloeien via `lont/data/levend.json`); De Stoet = opstelplaats van de optocht (zaal 3 heeft een nieuwe indeling, `stoet_indeling.cpp`); Het Dakraam = nette kas met touwkasten; De Planeten = sterrenwacht met weinig meubels.
 
 ## De Zandloper
-- Twee ringen naast elkaar op één kaart: links boven, rechts beneden, plek voor plek boven elkaar. Zes stoppen; de oplossing trekt er vier, twee zijn een valkuil.
+- Twee ringen naast elkaar op één kaart: links boven, rechts beneden, plek voor plek boven elkaar. Twaalf stoppen (3, 4 en 5 per zaal); de oplossing trekt er negen, in elke zaal is er één die moet blijven zitten.
 - Een stop eruit: het zand zakt naar dezelfde plek beneden. Boven bult → vlak → kuil, beneden kuil → vlak → bult; alleen vlak is begaanbaar. De camera kijkt eerst naar de bak en dan een ring lager.
-- De zandlift zet één zaal terug. De lift in de leaderzaal gaat naar de ingang en blijft daarna open, dus de puzzel hoeft maar één keer.
-- `zandloper.py` bewijst bij elke bouw dat je nooit vast kunt lopen (alle 5530 standen).
+- **Zwaarder (30 dec, Jordi: "toffe puzzel maar ook erg simpel"):** zaal 1 = zorg dat je nog terug kunt voordat je trekt; zaal 2 = de eerste hendel die je ziet sluit je op, en één stop maakt boven een doorgang maar bedelft de weg beneden; zaal 3 = de uitgang ligt beneden achter vier kuilen, dus de verste hendel eerst. Keuzes die een willekeurige speler nodig heeft: 1 / 3,5 / 12 werd 9 / 32 / 87. Zoeken en meten: `zandloper_zoek.cpp` (`./zoek meet`).
+- Gevechten: Placido (begin zaal 2), Salome (begin zaal 3) en Eusebio (midden in zaal 3). Ze kijken één cel ver en lopen dus nooit; `controle()` bewijst dat je niet om ze heen kunt. Ze staan in `TRAINERS` in `zandloper.py`.
+- De zandlift zet één zaal terug. De lift bij de ingang brengt je na een verloren gevecht naar de verste zaal die je al haalde, en na de leaderzaal meteen naar het podium.
+- **De ladder viel over de speler heen (Jordi, 30 dec):** hij stond in de laag vóór de speler, terwijl je er zelf op staat. Alles waar de speler op staat hoort in de vloerlaag (`zet(...,vloer=True)`); de bouw stopt nu als een voorwerp over een cel valt waar de speler op de voet ervan staat.
+- `zandloper.py` bewijst bij elke bouw op de echte cellen dat je nooit vast kunt lopen (±710.000 standen, ook na verlies of weglopen met half gezakt zand). Test: `zaaltest.py rom <uitmap>`, daarna `zaaltest.py <uitmap> oplossing [film.mp4]|verlies|ladders <beeld.png>`.
 
 ## De Stoet
 - Vier zalen op één kaart. Wie je aanspreekt, sluit direct achter je aan (vooraan in de rij); de rest loopt precies jouw pad na. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
@@ -68,7 +71,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - **Zuil, podium en uitgangsmat komen altijd uit `gymdelen.py`** (zelfde tekening, maat, plek en schaduw in elke gym; alleen kleur en teken wisselen). Voor en na: `podium_voor_na.png`.
 1. Tekenen en puzzel controleren: `cd tools/concept/kaarten; python3 -B zandloper.py` (de zaal zelf: klasse `Zaal` in `gymzaal.py`).
 2. In de ROM: functie per gym in `tools/grounded/maptools/gymzalen.py` (staat een plek in `GYM`, dan gaat de deur in de stad vanzelf open), dan `sielo_wereld.py <w>` en `debug_zone_warps.py`.
-3. Uitspelen in de emulator volgens de oplosser: `python3.11 tools/grounded/maptools/zaaltest.py <uitmap> zandloper 1 [film.mp4]` (script 1 van `testrom.py` = `warp MAP_ZOUTVLAKTE_GYM, 7, 45; waitstate`).
+3. Uitspelen in de emulator volgens de oplosser: eerst `python3.11 tools/grounded/maptools/zaaltest.py rom <uitmap>`, dan `zaaltest.py <uitmap> oplossing [film.mp4]` (elke gym heeft een eigen testscript).
 
 Sneller: `OMP_NUM_THREADS=1` voor de tekenscripts als er meer tegelijk draaien; `lont.py snel uit.png` en `stoet.py snel uit.png` tonen alleen het beeld.
 

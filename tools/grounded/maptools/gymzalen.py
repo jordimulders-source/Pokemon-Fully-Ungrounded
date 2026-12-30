@@ -31,7 +31,14 @@ def zandloper(Z,N,ID,h):
         bg.append(sign(*l['plek'],f'{N}_EventScript_Lift{z}'))
     s+=f'{N}_EventScript_Niet::\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_Lift','A sand lift. It carries all of the sand in this room back up, and you to the start of the room.|Use it?')
     (ix,iy),(ux,uy)=Z['lift_in'],Z['lift_uit']
-    s+=f'{N}_EventScript_LiftIn::\n\tlockall\n\tgoto_if_unset {KL}, {N}_EventScript_Vast\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ux-1}, {uy+1}\n\twaitstate\n\treleaseall\n\tend\n\n{N}_EventScript_Vast::\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
+    # trainers; de laatste twee zalen beginnen met een trainer waar je niet omheen kunt: verslagen = zo ver was je al, dus daar brengt de lift bij de ingang je heen (na verlies of weglopen)
+    ver={}
+    for q in Z['trainers']:
+        tid,o,sc,te=h['trainer'](N,q['kl'],q['naam'],q['team'],q['intro'],q['verlies'],q['na'],q['x'],q['y'],'MOVEMENT_TYPE_FACE_'+q['kijk'],1); ob.append(o); s+=sc; t+=te
+        for z in (1,2):
+            if abs(q['x']-Z['start'][z][0])+abs(q['y']-Z['start'][z][1])==1: ver[z]=tid
+    s+=f'{N}_EventScript_LiftIn::\n\tlockall\n\tgoto_if_set {KL}, {N}_EventScript_LiftNaar3\n\tgoto_if_defeated {ver[2]}, {N}_EventScript_LiftNaar2\n\tgoto_if_defeated {ver[1]}, {N}_EventScript_LiftNaar1\n\tmsgbox {N}_Text_Vast, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'
+    for z,(x,y) in ((1,Z['start'][1]),(2,Z['start'][2]),(3,(ux-1,uy+1))): s+=f'{N}_EventScript_LiftNaar{z}::\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {x}, {y}\n\twaitstate\n\treleaseall\n\tend\n\n'
     s+=f'{N}_EventScript_LiftUit::\n\tlockall\n\tsetflag {KL}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ix+1}, {iy}\n\twaitstate\n\treleaseall\n\tend\n\n'
     bg+=[sign(ix,iy,f'{N}_EventScript_LiftIn'),sign(ux,uy,f'{N}_EventScript_LiftUit')]; t+=tekst(f'{N}_Text_Vast','A lift to the very bottom. There is no sand down there to pull it up. Not yet.')
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1): ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,f'{N}_EventScript_Npc{i}',mv='MOVEMENT_TYPE_LOOK_AROUND')); s+=f'{N}_EventScript_Npc{i}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)

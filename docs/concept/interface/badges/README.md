@@ -29,3 +29,8 @@
 
 ## Ronde 3 (Claude; wacht op Jordi)
 `r3/vel.png`, `r3/badges.py`. Salvador: Shaker (zoutvaatje), Sack (zak zout), Shovel (schep in een berg zout). Siouxsie: dezelfde drie als in ronde 2.
+- **Salvador = Shaker Badge (Jordi, 30 dec, letterlijk):** "shaker badge is wel humor ja".
+- **Siouxsie (Jordi, 30 dec, letterlijk):** "de poison badges weet ik nog net niet, thorn is meer grass, vial is een beetje gek, kiss iets te flirterig voor een goth personage".
+
+## Ronde 4 (Claude; wacht op Jordi)
+`r4/vel.png`, `r4/badges.py`. Siouxsie: Plague (pestmasker), Mascara (oog met zware oogmake-up en een giftraan, naar Siouxsie Sioux), Chalice (gifbeker).

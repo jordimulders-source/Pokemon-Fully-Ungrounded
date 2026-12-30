@@ -2,9 +2,9 @@
 
 Vraag van Jordi: "zijn de graphics, belijning, pixelgebruik allemaal volledig consistent?", "doe het sowieso voor de hele game ook", "het moet echt 1 geheel zijn". Vier agents, elk een deel; de zwaarste punten zijn door Claude op beeld nagekeken, de rest niet. Bouwt voort op de keuring van 27 dec (`../kaarten/keuring_27dec/`). Meetlat: `../ARTSTIJL.md`.
 
-**Stand: alleen gecontroleerd, niets gerepareerd.** Volledige tekst per punt (waar, norm, oplossing): `bevindingen.json`. Niet in de emulator gekeurd.
+**Stand (30 dec):** gerepareerd: binnen2, binnen3, binnen4, binnen5, binnen6 en binnen14 (De Stoet); de rest nog niet. Volledige tekst per punt (waar, norm, oplossing): `bevindingen.json`. Niet in de emulator gekeurd.
 
-**Keuzes die bij Jordi liggen:** 1. rotswand, gras en padrand (`keuze1_natuur.png`); 2. hoe huizen diepte tonen (`keuze2_huizen.png`); 3. interieur ronde 3 als stijl voor alle huizen, Center en Mart; daarna de kleinere "keuze"-regels hieronder.
+**Keuzes van Jordi (30 dec):** rotswand, padrand en gras worden A, met gras dat zo min mogelijk hoekig is (staat sinds ronde 1 van de kaarten al zo in de game); huizen mogen alle drie de vormen houden, mits netjes; binnen is interieur ronde 3 de stijl (28 dec). Vastgelegd in `../ARTSTIJL.md`. La Caltura r9 moet dus naar A (buiten1, buiten4, buiten8, buiten9). De kleinere "keuze"-regels hieronder staan nog open.
 
 | Id | Ernst | Soort | Werk | Wat |
 |---|---|---|---|---|

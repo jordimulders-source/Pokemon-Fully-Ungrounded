@@ -8,6 +8,7 @@ from collections import deque
 from gymzaal import *
 from zandloper_decor import *
 import binnen as bn
+import gymdelen as gd
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/zandloper/'
 POORT=[(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]               # kamers 0 1 2 / 3 4 5 (rij 0 = noord)
 # b/o: poorten boven/beneden: w wand, o open, (stop, vlak-in-welke-stand). boven (p,0): vlak -> kuil, (p,1): bult -> vlak; beneden (p,1): kuil -> vlak, (p,0): vlak -> bult
@@ -172,23 +173,17 @@ def teken():
     # ---- zaal van de leader: het uurglas op de kop, een podium ervoor, en aan beide kanten het zand dat van boven komt
     x0,y0=VX(0),OY(3); cx=x0+7
     for k in range(3):
-        c=K.g[k]; X,Y=(cx-2)*P-4,(y0+5)*P; S=STEEN; PL[k].append(('podium',vlak(X+4,Y,80,48))); m=np.zeros((H*P,W*P),bool); m[Y+4:Y+50,X+6:X+88]=True; donker(c,m)
+        c=K.g[k]; X,Y=(cx-2)*P-4,(y0+5)*P; S=STEEN; PL[k].append(('podium',vlak(X+4,Y,80,40))); m=np.zeros((H*P,W*P),bool); m[Y+4:Y+43,X+7:X+87]=True; donker(c,m)
         X+=4
-        c.r(X,Y,X+79,Y+47,S[4]); c.r(X+1,Y+1,X+78,Y+35,S[1]); c.r(X+1,Y+1,X+78,Y+2,S[0]); c.r(X+1,Y+36,X+78,Y+46,S[2]); c.r(X+1,Y+36,X+78,Y+36,S[0]); c.r(X+1,Y+44,X+78,Y+46,S[3])
-        for i in range(12,78,11): c.r(X+i,Y+38,X+i,Y+46,S[3]); c.r(X+i,Y+1,X+i,Y+4,S[2]); c.r(X+i,Y+32,X+i,Y+35,S[2])
-        c.r(X+23,Y+33,X+56,Y+47,S[4])                          # trap van drie treden midden voor het podium
-        for j in range(3): c.r(X+24,Y+33+j*5,X+55,Y+35+j*5,S[0] if j else S[1]); c.r(X+24,Y+36+j*5,X+55,Y+37+j*5,S[2]); c.r(X+24,Y+37+j*5,X+55,Y+37+j*5,S[3])
-        c.r(X+3,Y+5,X+76,Y+30,ROOD[4]); c.r(X+4,Y+6,X+75,Y+29,AARDE[1]); c.r(X+4,Y+6,X+75,Y+6,AARDE[0]); weave(c,X+4,Y+7,72,ROOD); weave(c,X+4,Y+24,72,ROOD); gymschild(c,X+40,Y+18,AARDE,t_berg,8)
+        c.at(gd.podium(AARDE,t_berg),X,Y)
         for x in (cx-6,cx+5):
             zandbak(k,x,y0+2,2,None,False,True); leg(k,straal(24),x,y0+1,8,0); K.dicht[k][y0+2:y0+4,x:x+2]=True
         zet(k,zandloper_(),cx,y0+4,0,-1,h=20); K.dicht[k][y0+2:y0+5,cx-2:cx+3]=True
         # ingang: mat met de geweven band
-        X,Y=ix*P,iy*P+16; c.r(X,Y,X+15,Y+15,ROOD[1])
-        for j,q in ((0,ROOD[4]),(1,GOUD[1]),(2,GOUD[1]),(3,ROOD[3]),(11,ROOD[3]),(12,GOUD[1]),(13,GOUD[1]),(14,ROOD[3]),(15,ROOD[4])): c.r(X,Y+j,X+15,Y+j,q)
-        for i in (3,11): [c.p(X+i+a,Y+7+b,WIT) for a,b in ((0,-2),(-1,-1),(0,-1),(1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-1,1),(0,1),(1,1),(0,2))]
-    for x in (cx-3,cx+3): staat(zuil(),x,y0+5)
+        X,Y=ix*P,iy*P+16; c.at(gd.mat(),X,Y)
+    for x in (cx-3,cx+3): staat(gd.zuil(AARDE),x,y0+6)
     staat(zandlift(),cx+6,y0+7)
-    for x,d in ((ix-1,1),(ix+1,-1)): staat(zuil(15,1.5),x,iy-1,dx=d,dy=-2)
+    for x,d in ((ix-1,1),(ix+1,-1)): staat(gd.zuil(AARDE),x,iy-1,dx=d,dy=-2)
     lx,ly=VX(1)+KX(3),OY(0)+7; staat(zandlift(),lx,ly)
     # ---- waar de mijn voor dient: per ring een of twee hoekjes
     def aan(o,x,y,dx=0,dy=0): [zet(k,o,x,y,dx,dy,muur=True) for k in range(3)]

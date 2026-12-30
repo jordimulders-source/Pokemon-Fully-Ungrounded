@@ -108,6 +108,13 @@ Hoogvlakte_EventScript_FishermanDone::
 	end
 
 '''
+# Hengels (30 dec): kaart → (hoeveelste npc, item, tekst met cadeau, tekst daarna). Die npc geeft de hengel in plaats van zijn gewone tekst.
+HENGELS=dict(
+ RodeLagune=(3,'GOOD_ROD',"Things do live in there. I caught one. It looked as surprised as I was.|I brought two rods today. My wife says nobody needs two rods. Take this one, and she is right again.","That one sinks a little deeper than an Old Rod. Different things live down there."),
+ Hoogmeer=(2,'SUPER_ROD',"The walkways are new. Before that we shouted.|This is the best rod on the lake, and that is the problem. Last week something pulled back and I was in the water. You have it.","The big ones are right at the bottom. Hold on with both hands."))
+def hengel(naam,i):
+    s=f'{naam}_EventScript_Npc{i}'; r=HENGELS[naam][1]
+    return f'{s}::\n\tlock\n\tfaceplayer\n\tcheckitem ITEM_{r}\n\tgoto_if_eq VAR_RESULT, TRUE, {s}Klaar\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_DEFAULT\n\tgiveitem ITEM_{r}\n{s}Klaar:\n\tmsgbox {naam}_Text_Npc{i}Klaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
 INHOUD=dict(
  startstad=dict(
   uit=dict(west=('HOOGVLAKTE','oost'),oost=('BERGROUTE','west')),script=STARTER,

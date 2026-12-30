@@ -9907,7 +9907,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2214] - Cosmic-moves ook in de bron van de soorten
 - Orbit (lv 18) en Solar Flare (lv 34) van Solclipse en Shooting Star (lv 17) van Ledinaut staan nu ook in `tools/grounded/fu_data.json`. `fu_soorten.py` haalde ze anders weer uit de learnsets. Aan de game verandert niets.
 
-
 ### [v.0.0.2215] - Keuzes van Jordi na de bugjacht
 - **Perpetual Motion** (Jordi: "nee zeker niet, perpetual motion kan nooit speed drops krijgne"): de Speed van Cryomet kan door niets meer omlaag. Skunk Spray, Clear Smog, Haze en Black Hole wissen zijn Speed-boosts niet; Twin Tails en Spectral Thief kunnen ze niet stelen (Twin Tails pakt dan een andere boost); Topsy-Turvy, Heart Swap en Psych Up verlagen ze niet. Ook een eigen move (Hammer Arm, Curse) of Room Service verlaagt zijn Speed niet. Drie nieuwe tests.
 - **Pain Split onder Lower Realm blijft werken** (Jordi: "pain split is imo niet echt hp teruggeven toch? Er wordt niks recovered"). Niets veranderd.
@@ -9915,3 +9914,26 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2216] - Gevechtsachtergronden: ronde 2 blijft de basis
 - Jordi over de stijlproef: "Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen". Silhouetten vallen af. De twee versies van de waterval (27 en 28 dec) staan naast elkaar in `r3_stijl/waterval_oud_nieuw.png`; keuze open. Niets in de ROM gewijzigd.
+
+### [v.0.0.2217] - Hengels in de wereld, Pokémon per lijn, open ideeën op een rij
+- **Hengels:** de visser bij Locro Lagoon geeft de Good Rod, de visser bij het Hoog meer de Super Rod. In de emulator nagelopen: je krijgt ze één keer, daarna een korte tip.
+- **`POKEMON.md` gesplitst** (Jordi: akkoord): 65 bestanden in `docs/concept/pokemon/`, één per lijn, met een index op naam. Elke regel is bewaard; de algemene besluiten blijven in `POKEMON.md`. Grimer en Muk (regional) hadden er nog geen stuk en hebben dus geen bestand.
+- **`IDEEEN_OPEN.md`:** welke ideeën van Jordi nog liggen, los van onbeantwoorde voorstellen van Claude, plus wat klaar of geschrapt is. In `TODO.md` capibara weggehaald (af) en yareta en Copiapoa volgens het besluit van 23 nov.
+- **Sprite- en muziekregels ingekort** (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdregels die het belangrijkst zijn, verder wordt het toch itereren en voor muziek telkens individueel een heel plan opstellen"): `SPRITE_KERN.md` heeft tien hoofdregels, `MUZIEK_KERN.md` acht plus een plan per nummer. `GEMINI.md` en `SPRITE_WERKWIJZE.md` houden alleen de werkwijze. De volledige versies staan in `docs/lessen/naslag/`.
+- **Keurslot:** de verwijzingen naar de controle die Jordi op 6 nov liet verwijderen zijn uit de werkwijze.
+
+### [v.0.0.2218] - Regiokaart: routes weer fel
+- Jordi over de donkere kaart: "Het ziet er nu bijna poep achtig uit". De routes zijn nu fel oranjegeel in plaats van bruin; zee, groen, zand en sneeuw liggen qua helderheid tussen v5 en de donkere versie in. Vergelijking: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+- Fly-scherm: Meren krijgt weer een dorpsstip in plaats van een breed stadsicoon.
+
+### [v.0.0.2219] - Hiker met meer contrast
+- De front van de Hiker heeft sterkere kleuren: bijna zwarte rand en haar, fellere poncho, lichtere hoed en broek; zijn getinte huid is gelijk gebleven (Jordi: "C, met getinte huid"). Geen pixel verplaatst. Ook in de battle sim; getest in een gevecht.
+
+### [v.0.0.2220] - Gyms gelijkgetrokken en De Lont duidelijker
+- Jordi: "de zuilen zijn telkens anders getekend". Zuil, podium en uitgangsmat zijn nu in alle vijf gyms dezelfde tekening, op dezelfde plek en met schaduw. Alleen de kleur en het teken van de gym wisselen (`tools/concept/kaarten/gymdelen.py`; voor en na: `docs/concept/kaarten/gyms/zalen/podium_voor_na.png`).
+- **De Lont**, Jordi: "niet meteen intuitief wat je specifiek in de fik moet zetten". Van alles wat kan branden hangt nu een touwtje over de rand tot op het pad. Daar springt het vuur zichtbaar over, en je hoort een klik als je kruit erlangs legt. A op een touw, korf, brug of hek vertelt wat eraan vastzit en wat er gebeurt als het brandt. De puzzels zelf zijn gelijk.
+- **Stijlkeuzes van Jordi vastgelegd** in `docs/concept/ARTSTIJL.md`: rotswand, padrand en gras zoals nu in de game (het gras "zo min mogelijk hoekerig"), en drie soorten huizen, zolang ze netjes zijn.
+
+### [v.0.0.2221] - Waterval in de jungle: breed water, nieuwe poel
+- Keuze van Jordi: het brede water van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt door tot in het water. In het gevecht en bij de evolutie, dag en nacht getest in de emulator; game en battle sim bouwen.
+- Voorstellen voor de lucht van Salterra en Helado Heights in `docs/concept/gevechtsachtergronden/r4/`, nog niet in de ROM.

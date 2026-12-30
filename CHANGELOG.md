@@ -10417,3 +10417,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2334] - Protagonisten: duiken goedgekeurd
 - Daarmee zijn alle bewegingen van de negen protagonisten af.
+
+### [v.0.0.2342] - Gymfinale: de zaal van Ground gaat los
+- Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
+- De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.
+- Nog niet te zien in het gewone spel: de gymleiders bestaan nog niet als trainer. Geluid volgt.

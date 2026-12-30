@@ -10108,3 +10108,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2255] - Gemini-balie: prompt kopiëren met één tik
 - Op verzoek van Jordi ("Kan je nog een knopje toevoegen dat ik prompts met 1 klik kan copy pasten"): knop "Kopieer prompt" bij elke taak in de lijst en naast de prompt zelf. De knoppen onderin heten nu "Kopieer beeld" en "Kopieer prompt".
+
+### [v.0.0.2256] - Protagonisten met vlechten en baret lopen, kabouter opnieuw
+- Jordi over de Gemini-modellen: "Kabouter niet blij mee, andere twee wel". De vrouw met de vlechten en de vrouw met de baret zijn omgezet naar overworlds met loopframes; die loopframes wachten op Jordi.
+- Kabouter ronde 3 vervallen ("te vies"). Nieuwe prompt naar Jordi's omschrijving: overdreven klein, groene puntmuts, grijze baard, Poké Balls in de knapzak en bijna omvallend door het gewicht. Staat klaar in de Gemini-balie.

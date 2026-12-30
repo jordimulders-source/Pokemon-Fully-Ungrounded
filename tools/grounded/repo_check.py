@@ -18,7 +18,7 @@ OVERIG = {
     'graphics_proef': 'overige graphics van alle soorten: frame 2, ruggen, shiny, positie, voetafdruk (begin bij `OVERDRACHT.md`)',
     'icoon_pijplijn': 'party-iconen: werkvoorraad en keuringen (`WACHTRIJ.md`)',
     'icoon_proefrit': 'naslag: proeven met icoonroutes', 'rug_icoon_studie': 'studie ruggen en iconen (`STUDIE.md`)',
-    'frame2_studie': 'studie frame 2 (`STUDIE.md`)', 'showcase': 'overzichtsvel van alle fronts (`maak_vel.py`)',
+    'extra_sprites': 'welke Pokémon nog een overworld, scène of model nodig hebben (`LIJST.md`)', 'frame2_studie': 'studie frame 2 (`STUDIE.md`)', 'showcase': 'overzichtsvel van alle fronts (`maak_vel.py`)',
     'protagonist': 'de negen protagonisten', 'trainers_sielo': 'trainers van Sielo', 'gymleaders': 'gymleaders van Sielo', 'trainers_proef': 'naslag: eerste trainerproef',
     'dada_team': 'Bleb Florp', 'datol_berry': 'item Datol Berry', 'overzichten': 'naslag: oude overzichtsvellen per ronde',
     'olinguito': 'naslag: eerste, afgekeurde versie van Bandolingo (zie `olinguito_v2`)',

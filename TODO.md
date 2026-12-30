@@ -16,7 +16,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
-| La Caltura r9 | `docs/concept/kaarten/lacaltura/r9/` |
+| La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Kruinwoud, regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm (proef: Nevado Pass en Spoortunnel) | `docs/concept/kaarten/vergelijking/README.md` |

@@ -286,6 +286,7 @@ def kabel(k,pts,cab=(),bak=False,zak=6):
         lijn+=doorhang(p,q,zak)
     for x,y,st in lijn:
         for d in ((0,) if bak else (-8,8) if st else (-8,8)):
+            if st and any(abs(x+d-cx)<16 and cy-3<=y<=cy+4 for cx,cy in M): continue      # niet over de balk zelf: de kabel begint aan de rand ervan
             if st: k.lood=getattr(k,'lood',set())|{(x+d,y)} if not isinstance(getattr(k,'lood',None),set) else (k.lood.add((x+d,y)) or k.lood)
             a,b=(x+d,y) if st else (x,y+(d>0)*8); k.kab.p(a,b,IJZER[4]); bak and k.goed.update({(a,b):IJZER[4],(a,b+1):KEI[2],(a,b+2):IJZER[4]}); k.kab.p(a+(1 if st else 0),b+(0 if st else 1),KEI[2]); bak and k.kab.p(a,b+2,IJZER[4])
     for q,K in cab:
@@ -308,7 +309,7 @@ def bakje(K):
         z=q//3; a,b=3+z,28-z; c.r(a,17+q,b,17+q,I[4]); c.r(a+1,17+q,b-1,17+q,I[0] if q in(1,2) else I[4] if q in(3,11) else I[1] if q<8 else I[2])
     return c
 # ---- wensplekken; zoekplek() zoekt de dichtstbijzijnde plek op dat terras die vlak en vrij is
-HUIS=[('paleis',19,88,2),('kabel',11,29,5),('cholet',48,34,5),('j2',4,22,5),('j3',40,26,5),('j3',24,20,5),('chalet',36,10,6),('chalet',50,8,6),
+HUIS=[('paleis',19,88,2),('kabel',12,29,5),('cholet',48,34,5),('j2',4,22,5),('j3',40,26,5),('j3',24,20,5),('chalet',36,10,6),('chalet',50,8,6),
  ('r1',14,54,4),('b1',23,54,4),('r1',31,55,4),('r1',38,53,4),('b1',46,55,4),
  ('kabel',12,71,3),('r1',17,63,3),('b1',34,65,3),('kabel3',40,73,3),
  ('pc_missie',12,89,2),('mart',39,88,2),('kabel2',46,99,2),('b1',8,90,2),('r1',47,87,2),
@@ -321,10 +322,10 @@ MARKT=[(ST(ROOD,'bes',64),20,30,5,(4,3)),(ST(ROOD,'bes',48,'punt',1),25,30,5,(3,
  (ST(ROOD,'bes',48,'punt'),18,95,2,(3,3)),(ST(OKER,'deken',48,'punt'),14,95,2,(3,3)),(ST(ROOD,'bes',48,'punt'),27,95,2,(3,3)),(ST(OKER,'deken',48,'punt'),31,95,2,(3,3)),
  (ST(BLW,'steen',64),30,133,0,(4,3)),(ST(BLW,'steen',48,'punt',2),25,133,0,(3,3)),(ST(BLW,'steen',48,'punt'),35,133,0,(3,3))]
 # losse spullen, elk met een reden: terras bij de markt, banken en bakken op de pleinen
-SPUL=[(parasol9,43,36,5,(3,2)),(parasol9,42,41,5,(3,2)),(zitbank,25,39,5,(2,1)),(zitbank,31,40,5,(2,1)),(zitbank,26,137,0,(2,1)),(zitbank,35,137,0,(2,1))]
+SPUL=[(parasol9,43,36,5,(3,2)),(parasol9,42,41,5,(3,2)),(zitbank,25,39,5,(2,1)),(zitbank,31,40,5,(2,1)),(zitbank,24,138,0,(2,1)),(zitbank,36,138,0,(2,1))]
 LAMP=[(18,37,5),(36,37,5)]
 SLING=[]
-VLAG=[(ROOD,18,96,2,0),(ROOD,37,98,2,0),(ROOD,18,33,5,0),(ROOD,40,34,5,0),(ROOD,23,140,0,0),(ROOD,39,140,0,0),(ROOD,42,12,6,0)]
+VLAG=[(ROOD,18,96,2,0),(ROOD,37,98,2,0),(ROOD,17,33,5,0),(ROOD,40,34,5,0),(ROOD,23,140,0,0),(ROOD,39,140,0,0),(ROOD,42,12,6,0)]
 SLING2=[]      # vlaggetjes alleen boven de markten
 LOK=[43,41]                                                        # terrasje op de lip van de rand: zichtbaar vanaf het midden
 S=dict(deel=[(0,49),(43,109),(106,154)],breed=[(0,60),(5,55),(0,60)],m=(60,155),buiten='lucht',zij=True,hf=hf,seed=5,erf=True,
@@ -452,7 +453,7 @@ def plan():
     rij=sorted((y,x,d[0]) for x,y,d in b_)                      # vlaggetjes: tussen twee kramen op dezelfde rij, en over de straat
     for (y,x,w),(y2,x2,w2) in zip(rij,rij[1:]):
         g=x2-x-w
-        if y==y2 and 4<=g<=6 and not bez[y,x+w:x2].any(): sl.append((x+w,y,g))
+        if y==y2 and 7<=g<=8 and not bez[y,x+w:x2].any(): sl.append((x+w,y,g))
     vast_vol=bez&~res
     for a,b in S['deel']:
         n_=0
@@ -484,6 +485,7 @@ def na(k):
     for f,x,y,d in S['o']:
         o=f(); weg(k,x*P,(y+1)*P-o.h,x*P+o.w+8,(y+1)*P)
     k.ob[:]=[(q[0],q[1],q[2],q[3],'rond') if getattr(q[3],'merk','')=='parasol' else q for q in k.ob]      # ronde schaduw onder een rond terrasje
+    k.ramps=list(k.ramps)+[KEI] if KEI not in k.ramps else k.ramps      # ook op het plein valt schaduw
     P_={n:[(x,y) for m,x,y in S['h'] if m==n] for n in('kabel','kabel2')}; wiel=lambda q:(q[0]*P+56,(q[1]+1)*P-104+22)
     vrij_=lambda X,Y: 0<X<57 and not k.dicht[Y,X:X+2].any() and S['zijc'][Y,X:X+2].all() and not k.p[Y,X:X+2].any()
     def lood(q0,q1,xs):                                         # twee masten recht boven elkaar: dezelfde kolom
@@ -503,11 +505,11 @@ def na(k):
                 b_.append((abs(c[1]-a[1]-mik*(b[1]-a[1]))/16-abs(u)/12-(3 if u*kant>0 else 0),X,Y))
         print('  tussenmast',len(b_),sorted(b_)[:3]); return m(*min(b_)[1:],True)
     (ra,rb),(ba,bb)=P_['kabel'],P_['kabel2']; g=[(x,y) for m_,x,y in S['h'] if m_=='kabel3'][0]
-    q=lood((ra[0]-3,ra[1]),(rb[0]-3,rb[1]),range(5,10)); m1=m(*q[0],True); m2=m(*q[1],True); kabel(k,[wiel(ra),m1,tussen(m1,m2,-1,.66),m2,wiel(rb)],((.29,ROOD),(.72,ROOD)))
+    q=lood((ra[0]-3,ra[1]),(rb[0]-3,rb[1]),range(5,11)); m1=m(*q[0],True); m2=m(*q[1],True); kabel(k,[wiel(ra),m1,tussen(m1,m2,-1,.66),m2,wiel(rb)],((.2,ROOD),(.72,ROOD)))
     q=lood((ba[0]+7,ba[1]),(bb[0]+8,bb[1]),range(50,55)); m3=m(*q[0],True); m4=m(*q[1],True); kabel(k,[wiel(ba),m3,tussen(m3,m4,1),m4,wiel(bb)],((.27,BLW),))
     m5=m(min(55,g[0]+8),g[1]-1); kabel(k,[wiel(g),m5,(60*P,m5[1]+16)],((.62,OKER),))                     # gele lijn: sluiproute, verdwijnt de kaart uit
     for x,y,w in SLING+S['sl']: k.zetob(slinger(w*P),x,y,'palen'); k.dicht[y,x]=k.dicht[y,x+w-1]=True
-    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]-16),t,(60*P,t[1]-24)],c,bak=True,zak=20)      # beneden boven de rivier langs: nergens over huizen, masten of een Poke Ball      # goederenlijnen: van kaartrand naar kaartrand, geen station
+    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]-16),t,(60*P,t[1]-(44 if y<60 else 24))],c,bak=True,zak=20)      # beneden boven de rivier langs: nergens over huizen, masten of een Poke Ball      # goederenlijnen: van kaartrand naar kaartrand, geen station
     x,y=S['grot']; o=grotmond(BIO['regenw']['K']); o.merk='fruit'; k.zetob(o,x-1,y,None,(3,2)); k.dicht[y,x]=False; k.mond=(x,y)
     for f,x,y,d in S['o']: k.dicht[y-d[1]+1:y+1,x:x+d[0]]=True   # niemand loopt door de spullen heen
 def effen_grond(k):

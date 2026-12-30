@@ -171,7 +171,7 @@ def rollen(c,x,y,A):
     for n,q in enumerate((P1,O3,P2)):                           # drie vouwen
         Y=y-6+n*2; c.r(x+1,Y,x+12,Y,q[0]); c.r(x+1,Y+1,x+12,Y+1,q[2]); c.r(x+10,Y,x+12,Y,q[1])
         c.p(x,Y+1,D)
-WAAR10=dict(bes=(mandje,(R3+[h1('905840')],O3+[h1('905840')],hx('f8e8a0','80d058','48a050','287050'))),drank=(flesje,(R3,B3,O3)),steen=(edelsteen,(VUUR_,WATER_,DONDER_)),deken=(rollen,((R3,N3),(N3,R3))))
+WAAR10=dict(bes=(mandje,(R3+[h1('905840')],O3+[h1('905840')],hx('f8e8a0','80d058','48a050','287050'))),drank=(flesje,(R3,B3,O3)),steen=(edelsteen,(VUUR_,WATER_,DONDER_)),deken=(rollen,((R3,K3),(O3,R3))))
 def kraam10(K=ROOD,s='bes',W=48,vorm='luifel',n=0):
     """het zeil van r9; eronder een tafel met een kleed: groot blad waar je op kijkt, het kleed valt over de voorkant"""
     WAAR['leeg']=lambda *a:None; o=spullen.kraam(K,'leeg',W,vorm); boven=o.a[:38].copy(); c=o; c.a[37:]=0

@@ -10256,3 +10256,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2291] - Switi Moksi City: eerste schets
 - Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
 - Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).
+
+### [v.0.0.2292] - Gymleaders: Amara af
+- Front van Amara af (versie C); riem van Nieves afgewerkt; Joaninha A met huidtinten en drie soorten ogen (`docs/concept/sprites/gymleaders/vel_r5.png`).
+- Prompt van Ray (ronde 4) heeft nu de Sailor als stijlbijlage in plaats van onze eigen Hiker.

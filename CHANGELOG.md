@@ -10116,3 +10116,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2257] - Vlechten bijgewerkt, negen protagonisten vergeleken
 - Jordi: "Shading, haren aan de achterkant te rechte lijn". Drie versies van de vrouw met de vlechten: glans in het haar, licht op het gezicht en een nieuwe haarlijn van achteren.
 - Alle negen overworlds naast Emerald gelegd en gemeten (`ow/vergelijk_alle.py`): maat en ogen kloppen, vier vallen op in contrast of rand. Nog niets aan gewijzigd.
+
+### [v.0.0.2258] - Negen protagonisten consistent
+- Jordi: "pas allemaal maar aan indien nodig. Zodat ze consistent zijn". Gele muts, rugzak, blonde vrouw en baret hebben meer contrast en een donkerdere rand; vlechten is versie C geworden. De silhouetten zijn gelijk gebleven.
+- Alle negen overworlds met loopframes staan nu in `af/`; ze zitten nog niet in de ROM.

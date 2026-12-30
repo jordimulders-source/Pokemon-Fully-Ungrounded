@@ -52,3 +52,7 @@ Alleen voor soorten die in de wereld staan (`OBJ_EVENT_GFX_SPECIES`); volgers bl
 
 ## Wat niet werkte (eigen route B, cijfer hooguit 4)
 Jordi: kop "verschrikkelijk", ogen "wederom gewoon niet goed", heupen te dik, staartvorm klopt niet (staartpositie misschien beter). Zonder model, uit front/icoon/rug + rekenregels: rechtopstaande kat (r1), daarna hoekig en stijf (r2). Rekenregels alleen zijn geen ontwerp: een nieuw aanzicht (recht van voren/achteren) heeft een model nodig. Gemini r1 zonder bouw in woorden faalde ook.
+
+## Serie consistent houden (Jordi, 30 dec, protagonisten)
+- Een serie altijd samen op één vel onder Emerald leggen en meten vóór je hem laat zien (`docs/concept/sprites/protagonist/ow/vergelijk_alle.py`): hoogte, ogen, voeten, spreiding van de helderheid (Emerald 59-90) en randhelderheid (28-71). Dat had het vlakke haar van de vlechten meteen laten zien.
+- Donker haar: minstens drie tinten (zwart, basis, glans); van achteren nooit een rechte balk als onderkant.

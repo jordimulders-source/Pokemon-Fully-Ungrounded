@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 B='docs/concept/sprites/protagonist/'; G='graphics/object_events/pics/people/'; BG=(136,192,112)
 L=[('Brendan',G+'brendan/walking.png'),('May',G+'may/walking.png'),('Lass',G+'lass.png'),('School Kid',G+'school_kid_m.png'),('Bug Catcher',G+'bug_catcher.png'),('Rocket grunt',G+'rocket_f.png'),
- ('Blonde man',B+'af/m1_overworld.png'),('Sombrero',B+'af/m2_overworld.png'),('Gele muts',B+'af/m3_overworld.png'),('Vissershoedje',B+'af/m4_overworld.png'),('Blonde vrouw',B+'af/v1_overworld.png'),('Rugzak',B+'af/v2_overworld.png'),('Vlechten A',B+'ow/v3_overworld_r3a.png'),('Vlechten B',B+'ow/v3_overworld_r3b.png'),('Vlechten C',B+'ow/v3_overworld_r3c.png'),('Baret',B+'ow/v4_overworld_r2.png'),('Alien',B+'af/alien_overworld.png')]
+ ('Blonde man',B+'af/m1_overworld.png'),('Sombrero',B+'af/m2_overworld.png'),('Gele muts',B+'af/m3_overworld.png'),('Vissershoedje',B+'af/m4_overworld.png'),('Blonde vrouw',B+'af/v1_overworld.png'),('Rugzak',B+'af/v2_overworld.png'),('Vlechten',B+'af/v3_overworld.png'),('Baret',B+'af/v4_overworld.png'),('Alien',B+'af/alien_overworld.png')]
 f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15); s=6; k=6; w=3*17*s+14; h=24*s+28
 W=Image.new('RGB',(k*w,-(-len(L)//k)*h),BG); d=ImageDraw.Draw(W)
 print('%-14s %-9s %-9s %-5s %-6s %-5s %-5s %-5s %s'%('','hoog','breed','onder','spreid','licht','rand','tint','ogen voor | opzij | voetrijen voor'))

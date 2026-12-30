@@ -1425,6 +1425,11 @@
 	.byte \battler
 	.endm
 
+	.macro fufinale, endOfTurn:req @ FU: de zaal gaat los bij de laatste Pokemon van een gymleider (src/fu_battle_bg.c)
+	callnative BS_FuFinale
+	.byte \endOfTurn
+	.endm
+
 	.macro tryreturntoearthrevive, failInstr:req @ FU: Mamallpa
 	callnative BS_TryReturnToEarthRevive
 	.4byte \failInstr

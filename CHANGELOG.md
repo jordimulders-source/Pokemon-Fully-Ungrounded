@@ -10443,3 +10443,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2341] - Gymleaders: overworlds ronde 2
 - Ontwerp van alle acht goedgekeurd. Niemand is nog langer dan 21 pixels, net als in Emerald.
 - Tinten en randen van zeven van de acht dichter bij Emerald; wacht op Jordi.
+
+### [v.0.0.2342] - Gymfinale: de zaal van Ground gaat los
+- Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
+- De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.
+- Nog niet te zien in het gewone spel: de gymleiders bestaan nog niet als trainer. Geluid volgt.

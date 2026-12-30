@@ -2986,6 +2986,7 @@ BattleScript_GiveExp::
 
 BattleScript_HandleFaintedMon::
 	setbyte sSHIFT_SWITCHED, 0
+	fufinale FALSE
 	checkteamslost BattleScript_HandleFaintedMonMultiple
 	jumpifbyte CMP_NOT_EQUAL, gBattleOutcome, 0, BattleScript_FaintedMonEnd
 	jumpifbattletype BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE, BattleScript_FaintedMonTryChoose
@@ -3103,6 +3104,7 @@ BattleScript_FirstTurnSwitchInEvents::
 
 BattleScript_EndTurnEvents::
 	endturnevents
+	fufinale TRUE @ een leider die met een Pokemon begint: na de eerste beurt
 	end
 
 BattleScript_LocalTrainerBattleWon::

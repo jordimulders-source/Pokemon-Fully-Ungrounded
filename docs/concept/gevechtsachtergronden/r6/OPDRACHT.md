@@ -91,3 +91,10 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 - **Beste aanpak voor binnen (gyms, 30 dec):** de zaal als 3D-ruimte per pixel doorrekenen (camera, licht linksboven, slagschaduw) en daarna terugbrengen tot 3-6 vaste tinten per materiaal: zie `gym_bug_2` in `gym.py`.
 - Platforms: niet in elke scene dezelfde zijkant en dezelfde krasjes; elke plek zijn eigen rand en gesteente.
 - Terugkerende missers uit reeks 2: loof als losse kleurhoekjes (5-7 leesbare trossen), een filmvak dat de beweging afsnijdt, voorwerpen die uit een platform groeien, een waterval als rechte balk, uiteinden die recht zijn afgezaagd.
+
+## Lessen uit de gymfinale van Ground (30 dec)
+- Zand (sneeuw, lava) wordt vlekkerig als elk duintje eigen licht krijgt: bijna vlak in een middentint, licht en schaduw alleen op echte hopen en in de lichtbaan.
+- Een zaal die volloopt lees je pas als het zand ophoopt onder de bron, schuin tegen de wanden oploopt met een doorlopende rand, en dingen bedelft. Alleen de vloer geel maken is een woestijn.
+- Een ontploffing = stralen en scherven van verschillende maat die van het midden wegvliegen, niet een klomp met punten erop.
+- Beoordeel elke stand in het gevechtsscherm: tekstvakken en Pokémon dekken de helft af.
+- Eerst `python3 bouw.py finale`, dan `python3 finale.py` (anders overschrijft bouw.py het vel).

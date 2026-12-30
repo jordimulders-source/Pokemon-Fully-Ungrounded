@@ -39,6 +39,7 @@
 #include "m4a.h"
 #include "mail.h"
 #include "event_data.h"
+#include "fu_battle_bg.h"
 #include "pokemon_storage_system.h"
 #include "task.h"
 #include "naming_screen.h"
@@ -10254,6 +10255,16 @@ void BS_TryRevivalBlessing(void)
         BtlController_EmitChoosePokemon(gBattlerAttacker, B_COMM_TO_CONTROLLER, PARTY_ACTION_CHOOSE_FAINTED_MON, PARTY_SIZE, ABILITY_NONE, 0, gBattleStruct->battlerPartyOrders[gBattlerAttacker]);
         MarkBattlerForControllerExec(gBattlerAttacker);
     }
+}
+
+// FU: gymfinale. Wacht tot de zaal van de gymleider is opengebarsten (src/fu_battle_bg.c).
+void BS_FuFinale(void)
+{
+    NATIVE_ARGS(u8 endOfTurn);
+
+    if (gBattleControllerExecFlags || FuBattleBg_RunFinale(cmd->endOfTurn))
+        return;
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 // FU: Return to Earth (Mamallpa). De eerste uitgeschakelde teamgenoot komt terug met de helft van zijn HP, zonder keuzemenu.

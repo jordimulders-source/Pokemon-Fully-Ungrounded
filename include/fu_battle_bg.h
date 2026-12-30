@@ -53,5 +53,6 @@ void FuBattleBg_Update(void);
 void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked);
 void FuBattleBg_VBlank(void);
 void FuBattleBg_End(void);
+bool32 FuBattleBg_RunFinale(bool32 endOfTurn);
 
 #endif // GUARD_FU_BATTLE_BG_H

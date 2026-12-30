@@ -11,6 +11,20 @@
 
 Vast uit `VERHAAL.md`: dertiger uit Castelia City, kantoorbaan opgezegd, nooit gereisd, weet weinig van natuur; alle keuzes dezelfde achtergrond.
 
+## Namen (gestart 30 dec)
+Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de baret noemen we Ophélie. De man met de gele muts zat ik aan Juninho te denken. De alien krijgt een niet-mensen naam. Vlechten een latina naam, sombrero ook een spaanstalige naam"
+
+| Protagonist | Naam |
+|---|---|
+| vrouw met de baret | **Ophélie** |
+| man met de gele muts | Juninho (idee van Jordi) |
+| alien | open, geen mensennaam; voorstellen Claude: Iqqo, Zuvo, Oolu |
+| vrouw met de vlechten | open, latina naam; voorstellen Claude: Marisol, Ximena, Luz |
+| man met de sombrero | open, Spaanstalig; voorstellen Claude: Facundo, Ramiro, Nacho |
+| blonde man, man met het vissershoedje, blonde vrouw, vrouw met de rugzak | open; voorstellen Claude: Dylan, Finn, Daisy, Nadia |
+
+De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra de lijst rond is. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.
+
 ## Oordeel ronde 1 (Jordi, 22 dec; beelden in `r1/`)
 M2: "die gast lijkt echt 100% op een andere game character en kan mn vinger niet erop leggen wie, maar teveel." V1 en M2: "Zijn ook beide een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion". De ontwerpen van ronde 1 (gewone kleding met een accessoire) zijn vervallen.
 

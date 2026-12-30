@@ -10137,3 +10137,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: gym 7 (Grass) wordt Ray, een altijd vrolijke Hindustaans-Surinaamse kok met een zwart petje en kouseband en pepers in zijn schort. Prompt voor de front staat klaar, ook in de Gemini-balie.
 - Gym 8 (Cosmic) heet Cosmo ("het zou bizar zijn als we de gym leader niet Cosmo noemen"). Gym 4 (Dragon) wordt een oude vrouw.
 - De Koffer en De Jetlag worden geen gymleader.
+
+### [v.0.0.2263] - Eerste namen voor de protagonisten
+- Jordi: de vrouw met de baret heet Ophélie; voor de man met de gele muts denkt hij aan Juninho. De alien krijgt geen mensennaam, de vlechten een latina naam en de sombrero een Spaanstalige. De rest is nog open.

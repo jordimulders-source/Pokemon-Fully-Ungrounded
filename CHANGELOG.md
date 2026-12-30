@@ -10448,3 +10448,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
 - De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.
 - Nog niet te zien in het gewone spel: de gymleiders bestaan nog niet als trainer. Geluid volgt.
+
+### [v.0.0.2343] - Gymleaders: Siouxsie en Nieves
+- Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
+- Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.

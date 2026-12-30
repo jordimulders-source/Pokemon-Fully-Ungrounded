@@ -279,8 +279,10 @@ def zout(nat):
     return s
 
 
-def salterra(): return zout(False)
-def salterra_nat(): return zout(True)
+def _salterra(nat):                                    # Jordi, 30 dec: "nee bij salterra mogen de wolken ook veranderen"
+    s = vrij(lambda: zout(nat), 20)(); s.naam = s.naam[:-2]; return s
+def salterra(): return _salterra(False)
+def salterra_nat(): return _salterra(True)
 
 
 def jungle():

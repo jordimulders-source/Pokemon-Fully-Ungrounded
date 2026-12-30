@@ -12,7 +12,8 @@ TIJD = ('dag', 'avond', 'nacht')
 
 def main():
     groep, kies = sys.argv[1], sys.argv[2:]
-    lijst = list(g.SCENES) + [g.vrij(g.salterra, 20), g.vrij(g.salterra_nat, 20)] if groep == 'rom' else importlib.import_module(groep).SCENES
+    # Salterra staat vast in data/: versie 1 = oude wolken, versie 2 = in de ROM
+    lijst = [f for f in g.SCENES if not f.__name__.startswith('salterra')] if groep == 'rom' else importlib.import_module(groep).SCENES
     uit = HIER + '/beeld'; os.makedirs(uit, exist_ok=True); os.makedirs(HIER + '/data', exist_ok=True)
     g.OUT = os.environ.get('TMPDIR', '/tmp') + f'/fu_bg_{groep}'; os.makedirs(g.OUT, exist_ok=True)       # tegels van een schets niet in de repo
     for f in lijst:

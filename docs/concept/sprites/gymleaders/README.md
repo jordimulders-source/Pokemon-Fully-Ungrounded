@@ -28,7 +28,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 ## Overworlds (31 dec)
 - **Ronde 1: prompts klaar in de Gemini-balie** (`ow-<naam>-r1`, acht taken "<Naam>, overworld"); teksten `ow/<naam>.txt`, script `ow/maak.py`, vel met front en mal `ow/vel_bijlagen.png`. Opzet = de protagonisten ronde 2: een originele Emerald-sprite omkleden, 20 hoog (Cosmo 19), lijf 8 rijen.
 - **Mallen:** Salvador = Black Belt, Nieves = Glacia, Ignacio = Brawly, Amara = Juan, Siouxsie = Hex Maniac, Joaninha = Girl 3, Ray = Camper, Cosmo = Psychic.
-- **Van Claude, niet van Jordi:** alle rugkanten; Salvador zonder blok zout en Amara met de hamer op haar rug (het vak is 16 breed).
+- **Akkoord van Jordi (31 dec, "Beide akkoord"):** Salvador zonder blok zout en Amara met de hamer op haar rug (het vak is 16 breed). **Van Claude, nog niet beoordeeld:** alle rugkanten.
 - **Na het model:** pixels overnemen, de loopframes met de benen en armen van de mal (zie de lessen over Brendan in `docs/lessen/OVERWORLD_WERKWIJZE.md`), dan op een vel naast Emerald.
 
 ## Aces (30 dec; alle acht gekozen, zie de tabel bovenaan; hieronder de voorstellen)

@@ -10105,3 +10105,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vier trainers (level 20 tot 22): Casimiro, Ofelia, Remigio en Leocadia. Het podium is leeg: de leader komt later.
 - Delibird, Teddiursa, Sneasel en Mudbray duwen de sleeën; Spheal is een brug zolang hij bevroren is.
 - In de emulator helemaal uitgespeeld, ook met foute keuzes, verlies, opslaan en de lift: 0 fouten.
+
+### [v.0.0.2255] - Gemini-balie: prompt kopiëren met één tik
+- Op verzoek van Jordi ("Kan je nog een knopje toevoegen dat ik prompts met 1 klik kan copy pasten"): knop "Kopieer prompt" bij elke taak in de lijst en naast de prompt zelf. De knoppen onderin heten nu "Kopieer beeld" en "Kopieer prompt".

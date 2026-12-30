@@ -28,8 +28,10 @@ header h1{font-size:32px}
 .filt{padding:12px 16px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:3px}.chips button{flex:none;padding:0 12px}
 [aria-pressed=true]{background:var(--geel);color:var(--op);border-color:var(--geel)}
-#rijen button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 16px;justify-content:stretch;font-weight:600}
-#rijen button[aria-current=true]{background:var(--vak)}
+#rijen>div{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-inline-end:16px}
+#rijen .kp{flex:none;padding:0 10px;font-size:14px}
+#rijen .rij{flex:1;background:none;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;width:100%;text-align:start;border:0;border-radius:0;padding:8px 12px 8px 16px;justify-content:stretch;font-weight:600}
+#rijen>[aria-current=true]{background:var(--vak)}
 #rijen img,#rijen .leeg{width:52px;height:52px;background:#fff;border-radius:8px;object-fit:contain;image-rendering:pixelated;border:1px solid var(--line)}
 #rijen small{font-weight:400;color:var(--mut);display:block;font-size:14px}
 .st{font-size:13px;font-weight:600}.st-af{color:var(--ok)}.st-lastig{color:var(--rood)}.st-open{color:var(--mut)}
@@ -51,7 +53,7 @@ figcaption{font-size:14px;color:var(--mut)}
 .hulp{font-size:14px;color:var(--mut)}
 #prompt{font-size:16px;min-height:190px}
 #actie{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;z-index:4}
-#actie>*{padding:0 6px;min-height:52px}
+#actie>*{padding:4px;min-height:56px;line-height:1.2;font-size:15px;display:block;text-align:center;align-content:center}
 .klaar::after{content:"✓"}
 #meld{position:fixed;left:12px;right:12px;bottom:84px;margin:auto;max-width:460px;background:var(--op);color:#fff;border:1px solid #fff4;border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:30;min-height:52px}
 #meld button{background:var(--geel);color:var(--op);border:0;flex:none}
@@ -82,11 +84,11 @@ dialog .stuk:first-of-type{margin-top:12px}
 <div id="plak" contenteditable="true" inputmode="none" role="textbox" aria-label="Plakvak voor het resultaat"></div>
 <div class="kn"><button id="fotos">Kies uit foto's</button></div><input type="file" id="bestand" accept="image/*" multiple hidden></div>
 <div class="stuk" id="clvak"><h3>Verwerkt door Claude</h3><div id="cl"></div></div>
-<div class="stuk"><div class="sr"><h3><label for="prompt">Prompt</label></h3><button id="auto" hidden>Automatische prompt terug</button></div><textarea id="prompt" rows="8" spellcheck="false"></textarea><p class="hulp" id="prhulp"></p></div>
+<div class="stuk"><div class="sr"><h3><label for="prompt">Prompt</label></h3><button id="kp2" class="vol">Kopieer prompt</button><button id="auto" hidden>Automatische prompt terug</button></div><textarea id="prompt" rows="8" spellcheck="false"></textarea><p class="hulp" id="prhulp"></p></div>
 <div class="stuk"><h3><label for="note">Notitie voor Claude</label></h3><textarea id="note" rows="2"></textarea></div>
 <div class="stuk"><h3><label for="stand">Stand</label></h3><select id="stand"></select><button id="weg">Verwijder deze taak</button></div>
 </section></main>
-<div id="actie"><button id="a1" class="vol">Beeld</button><button id="a2" class="vol">Prompt</button><a id="a3" class="knop vol" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><button id="a4">Plak</button></div>
+<div id="actie"><button id="a1" class="vol">Kopieer beeld</button><button id="a2" class="vol">Kopieer prompt</button><a id="a3" class="knop vol" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><button id="a4">Plak</button></div>
 <div id="meld" role="status" hidden><span></span><button hidden></button></div>
 <dialog id="dnieuw" aria-labelledby="dn"><div class="sr"><h2 id="dn">Nieuwe taak</h2><button data-dicht>Sluiten</button></div>
 <div class="stuk"><label for="nnaam"><b>Naam</b></label><input id="nnaam" autocomplete="off" placeholder="Bijvoorbeeld: Sailor"></div>
@@ -195,9 +197,9 @@ const lijst=()=>{const al=ids().map(taak),gr=['',...new Set(al.map(t=>t.groep||'
  $('standen').innerHTML=[...Object.entries(ST),['alles','alles']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===st.stand}">${l} ${k==='alles'?ing.length:n[k]||0}</button>`).join('');
  const ged=(n.bezig||0)+(n.af||0);$('tel').textContent=`${ged} van ${ing.length} gedaan`;$('balk').style.width=ing.length?ged/ing.length*100+'%':0;
  const L=inlijst(),box=$('rijen'),oud=new Map([...box.children].map(b=>[b.dataset.id,b]));
- L.forEach((id,i)=>{const t=taak(id);let b=oud.get(id);if(!b){b=document.createElement('button');b.dataset.id=id;b.innerHTML='<img alt=""><span><span></span><small></small></span><span class="st"></span>'}oud.delete(id);
-  const [img,m,s]=b.children,r=(t.bij||[])[0]||'';if(r!==(img.dataset.r||'')){if(r)vulbeeld(img,r);else{img.removeAttribute('src');img.dataset.r=''}}
-  m.firstChild.textContent=t.naam||'Zonder naam';m.lastChild.textContent=(SJ[t.sj]||SJ.eigen).kort;s.textContent=ST[stand(t)];s.className='st st-'+stand(t);b.setAttribute('aria-current',id===st.cur);
+ L.forEach((id,i)=>{const t=taak(id);let b=oud.get(id);if(!b){b=document.createElement('div');b.dataset.id=id;b.innerHTML='<button class="rij"><img alt=""><span><span></span><small></small></span></button><button class="kp">Kopieer prompt</button>'}oud.delete(id);
+  const [img,m]=b.firstChild.children,kp=b.lastChild,r=(t.bij||[])[0]||'';if(r!==(img.dataset.r||'')){if(r)vulbeeld(img,r);else{img.removeAttribute('src');img.dataset.r=''}}
+  m.firstChild.textContent=t.naam||'Zonder naam';m.lastChild.innerHTML=esc((SJ[t.sj]||SJ.eigen).kort)+`, <span class="st st-${stand(t)}">${ST[stand(t)]}</span>`;kp.disabled=!prompt(t);kp.textContent=st['pr_'+id]?'Gekopieerd ✓':'Kopieer prompt';kp.setAttribute('aria-label','Kopieer de prompt van '+t.naam);b.setAttribute('aria-current',id===st.cur);
   if(box.children[i]!==b)box.insertBefore(b,box.children[i]||null)});
  oud.forEach(b=>b.remove());$('niets').hidden=L.length>0;$('niets').textContent=geladen?'Niets in deze lijst.':'Laden…'};
 
@@ -214,7 +216,7 @@ const toon=()=>{const t=st.cur&&taak(st.cur);document.body.classList.toggle('t',
  beelden($('res'),res,(r,i)=>`<figure><img src="/_blob/${esc(r.id)}" alt="Resultaat ${i+1}"><figcaption>Poging ${i+1}</figcaption><div class="kn"><button data-resweg="${i}">Weg</button></div></figure>`);
  $('clvak').hidden=!cl.length;beelden($('cl'),cl,(r,i)=>`<figure><img src="/_blob/${esc(r.id)}" alt="Verwerkt ${i+1}"><figcaption>${esc(r.label||'Versie '+(i+1))}</figcaption></figure>`);
  veld('note',t.note||'');$('stand').innerHTML||=Object.entries(ST).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('stand').value=stand(t);$('weg').hidden=!!vast[t.id];
- const s=st.stap[t.id]||0,n=bij.length;$('a1').disabled=!n;$('a1').textContent=n>1?`Beeld ${Math.min(s,n-1)+1}/${n}`:'Beeld';$('a1').classList.toggle('klaar',n>0&&s>=n);$('a2').disabled=!p;$('a2').classList.toggle('klaar',!!st['pr_'+t.id]);
+ const s=st.stap[t.id]||0,n=bij.length;$('a1').disabled=!n;$('a1').textContent=n>1?`Kopieer beeld ${Math.min(s,n-1)+1}/${n}`:'Kopieer beeld';$('a1').classList.toggle('klaar',n>0&&s>=n);$('a2').disabled=$('kp2').disabled=!p;$('a2').classList.toggle('klaar',!!st['pr_'+t.id]);
  $('vorige').disabled=!buur(-1);$('volgende').disabled=!buur(1)};
 const buur=r=>{const L=ids().filter(i=>{const t=taak(i);return !st.groep||t.groep===st.groep}),i=L.indexOf(st.cur);for(let j=i+r;j>=0&&j<L.length;j+=r)if(st.stand==='alles'||stand(taak(L[j]))===(st.stand==='bezig'||st.stand==='af'||st.stand==='lastig'?st.stand:'open'))return L[j];return null};
 const alles=()=>{lijst();toon()};
@@ -225,7 +227,7 @@ const nu=()=>taak(st.cur);
 $('groepen').onclick=e=>{const b=e.target.closest('button');if(b){st.groep=b.dataset.g;onthoud();alles()}};
 $('standen').onclick=e=>{const b=e.target.closest('button');if(b){st.stand=b.dataset.s;onthoud();alles()}};
 $('zoek').oninput=lijst;
-$('rijen').onclick=e=>{const b=e.target.closest('button');if(b)naar(b.dataset.id)};
+$('rijen').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.parentNode.dataset.id;b.className==='kp'?kopieerprompt(id):naar(id)};
 $('terug').onclick=()=>naar('');$('vorige').onclick=()=>naar(buur(-1),true);$('volgende').onclick=()=>naar(buur(1),true);
 $('naam').oninput=e=>{zet(st.cur,{naam:e.target.value});lijst()};
 $('wens').oninput=e=>{zet(st.cur,{wens:e.target.value});toon()};
@@ -236,7 +238,8 @@ $('stand').onchange=e=>{zet(st.cur,{status:e.target.value},1);alles()};
 
 const kopie=async i=>{const t=nu(),n=t.bij.length;if(await kopieerbeeld(t.bij[i])){st.stap[t.id]=i+1;onthoud();toon();meld(n>1?`Beeld ${i+1} van ${n} gekopieerd`:'Beeld gekopieerd')}};
 $('a1').onclick=()=>{const n=nu().bij.length,s=st.stap[st.cur]||0;kopie(s>=n?0:s)};
-$('a2').onclick=async()=>{const t=nu();try{await navigator.clipboard.writeText(prompt(t));st['pr_'+t.id]=1;onthoud();toon();meld('Prompt gekopieerd')}catch{$('prompt').focus();$('prompt').select();meld('Kopiëren mag hier niet. De prompt is geselecteerd: kies Kopiëren.')}};
+const kopieerprompt=async id=>{const t=taak(id);try{await navigator.clipboard.writeText(prompt(t));st['pr_'+id]=1;onthoud();alles();meld('Prompt van '+t.naam+' gekopieerd')}catch{if(st.cur!==id)naar(id);$('prompt').focus();$('prompt').select();meld('Kopiëren mag hier niet. De prompt is geselecteerd: kies Kopiëren.')}};
+$('a2').onclick=$('kp2').onclick=()=>kopieerprompt(st.cur);
 $('a4').onclick=()=>$('resvak').scrollIntoView({block:'center'});
 $('bij').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=nu(),d=b.dataset;
  if(d.kop)kopie(+d.kop);else if(d.bew)bewaar(t.bij[+d.bew]);

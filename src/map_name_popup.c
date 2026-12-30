@@ -1,440 +1,102 @@
 #include "global.h"
 #include "bg.h"
 #include "event_data.h"
-#include "field_weather.h"
+#include "fu_ui.h"
 #include "gpu_regs.h"
-#include "graphics.h"
-#include "international_string_util.h"
+#include "item.h"
 #include "main.h"
-#include "menu.h"
+#include "malloc.h"
 #include "map_name_popup.h"
+#include "menu.h"
+#include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
-#include "rtc.h"
-#include "start_menu.h"
-#include "strings.h"
 #include "string_util.h"
+#include "strings.h"
 #include "task.h"
 #include "text.h"
-#include "constants/battle_frontier.h"
-#include "item.h"
-#include "overworld.h"
-#include "constants/layouts.h"
-#include "constants/map_types.h"
+#include "window.h"
 #include "constants/region_map_sections.h"
-#include "constants/weather.h"
-#include "config/general.h"
-#include "config/overworld.h"
+#include "constants/rgb.h"
 
-// enums
-enum MapPopUp_Themes
-{
-    MAPPOPUP_THEME_WOOD,
-    MAPPOPUP_THEME_MARBLE,
-    MAPPOPUP_THEME_STONE,
-    MAPPOPUP_THEME_BRICK,
-    MAPPOPUP_THEME_UNDERWATER,
-    MAPPOPUP_THEME_STONE2,
+// Fully Ungrounded: de naam van de plek waar je binnenkomt.
+// Eerste bezoek: grote naam op een doorschijnende band over het hele beeld (schets 3 in
+// docs/concept/interface/visueel_r1/). Daarna: klein bordje linksboven in dezelfde stijl.
+// De speler kan gewoon doorlopen; HideMapNamePopUpWindow ruimt alles in één keer op.
+
+#define POPUP_PAL        BG_PLTT_ID(14)
+#define POPUP_BASE_BLOCK 0x107
+#define FRAME_TILE       0x21D // drie losse tegels van de band
+
+enum { C_NONE, C_BAND, C_TEXT, C_SHADOW, C_LINE };
+
+// De band wordt opgeteld bij 6/16 van het beeld eronder: wit blijft wit, de rest wordt blauw getint.
+#define BAND_BLEND       BLDALPHA_BLEND(16, 6)
+static const u16 sBandPal[] = {0, RGB(2, 3, 8), RGB_WHITE, RGB(0, 3, 13), RGB(20, 24, 31)};
+static const u16 sSignPal[] = {0, RGB(3, 3, 5), RGB_WHITE, RGB(1, 1, 3), RGB(24, 27, 31)};
+
+// band: BG0 staat 4 pixels lager, dus tegelrij 2 begint op beeldlijn 20
+#define BAND_TOP         20
+#define BAND_H           48
+#define BAND_ROW         2
+#define BAND_VOFS        (BAND_ROW * 8 - BAND_TOP)
+#define BAND_BLANK_VOFS  (8 * 8) // alleen lege rijen in beeld
+#define BAND_OPEN_SPEED  2
+#define BAND_HOLD        130
+
+#define SIGN_H           18
+#define SIGN_Y           4
+#define SIGN_OFFSCREEN   24
+#define SIGN_SPEED       2
+#define SIGN_HOLD        120
+#define SIGN_MAX_WIDTH   20 // in tegels
+
+#define START_DELAY      30
+
+enum {
+    STATE_PRINT,
+    STATE_BAND_OPEN,
+    STATE_BAND_TEXT,
+    STATE_BAND_WAIT,
+    STATE_BAND_CLOSE,
+    STATE_SIGN_IN,
+    STATE_SIGN_WAIT,
+    STATE_SIGN_OUT,
 };
 
-enum MapPopUp_Themes_BW
-{
-    MAPPOPUP_THEME_BW_DEFAULT,
-};
+#define tState     data[0]
+#define tTimer     data[1]
+#define tPos       data[2] // hoogte van de band, of hoe ver het bordje nog buiten beeld staat
+#define tNext      data[3] // er wacht al een volgende naam
+#define tTextCol   data[4]
+#define tTextWidth data[5]
 
-// static functions
-static void Task_MapNamePopUpWindow(u8 taskId);
-static void UpdateSecondaryPopUpWindow(u8 secondaryPopUpWindowId);
-static void ShowMapNamePopUpWindow(void);
-static void LoadMapNamePopUpWindowBg(void);
-
-// EWRAM
 EWRAM_DATA u8 gPopupTaskId = 0;
 
-// .rodata
-static const u8 sMapPopUp_Table[][960] =
+// gelezen in de H-blank, daarom in IWRAM
+static u32 sBandCut;       // vanaf deze beeldlijn alleen nog de onderrand
+static u32 sBandBlendEnd;  // laatste beeldlijn die gemengd wordt (0 = geen)
+static u16 sBandCutVofs;
+static bool8 sBandRegsActive;
+static u16 sSavedRegs[3];
+
+static void Task_MapNamePopUpWindow(u8 taskId);
+
+STATIC_ASSERT(MAPSEC_COUNT <= sizeof(((struct SaveBlock1 *)0)->fuPlacesSeen) * 8, FuPlacesSeenTooSmall);
+
+static bool32 IsPlaceSeen(u32 mapSec)
 {
-    [MAPPOPUP_THEME_WOOD]       = INCGFX_U8("graphics/map_popup/wood.png", ".4bpp"),
-    [MAPPOPUP_THEME_MARBLE]     = INCGFX_U8("graphics/map_popup/marble.png", ".4bpp"),
-    [MAPPOPUP_THEME_STONE]      = INCGFX_U8("graphics/map_popup/stone.png", ".4bpp"),
-    [MAPPOPUP_THEME_BRICK]      = INCGFX_U8("graphics/map_popup/brick.png", ".4bpp"),
-    [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U8("graphics/map_popup/underwater.png", ".4bpp"),
-    [MAPPOPUP_THEME_STONE2]     = INCGFX_U8("graphics/map_popup/stone2.png", ".4bpp"),
-};
-
-static const u8 sMapPopUp_OutlineTable[][960] =
-{
-    [MAPPOPUP_THEME_WOOD]       = INCGFX_U8("graphics/map_popup/wood_outline.png", ".4bpp"),
-    [MAPPOPUP_THEME_MARBLE]     = INCGFX_U8("graphics/map_popup/marble_outline.png", ".4bpp"),
-    [MAPPOPUP_THEME_STONE]      = INCGFX_U8("graphics/map_popup/stone_outline.png", ".4bpp"),
-    [MAPPOPUP_THEME_BRICK]      = INCGFX_U8("graphics/map_popup/brick_outline.png", ".4bpp"),
-    [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U8("graphics/map_popup/underwater_outline.png", ".4bpp"),
-    [MAPPOPUP_THEME_STONE2]     = INCGFX_U8("graphics/map_popup/stone2_outline.png", ".4bpp"),
-};
-
-static const u16 sMapPopUp_PaletteTable[][16] =
-{
-    [MAPPOPUP_THEME_WOOD]       = INCGFX_U16("graphics/map_popup/wood.png", ".gbapal"),
-    [MAPPOPUP_THEME_MARBLE]     = INCGFX_U16("graphics/map_popup/marble_outline.png", ".gbapal"),
-    [MAPPOPUP_THEME_STONE]      = INCGFX_U16("graphics/map_popup/stone_outline.png", ".gbapal"),
-    [MAPPOPUP_THEME_BRICK]      = INCGFX_U16("graphics/map_popup/brick_outline.png", ".gbapal"),
-    [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U16("graphics/map_popup/underwater_outline.png", ".gbapal"),
-    [MAPPOPUP_THEME_STONE2]     = INCGFX_U16("graphics/map_popup/stone2_outline.png", ".gbapal"),
-};
-
-static const u16 sMapPopUp_Palette_Underwater[16] = INCGFX_U16("graphics/map_popup/underwater.pal", ".gbapal");
-
-// -1 in the size excludes MAPSEC_NONE.
-// The MAPSEC values for Kanto (between MAPSEC_DYNAMIC and MAPSEC_AQUA_HIDEOUT) are also excluded,
-// and this is then handled by subtracting KANTO_MAPSEC_COUNT here and in LoadMapNamePopUpWindowBg.
-static const u8 sMapSectionToThemeId[MAPSEC_COUNT - KANTO_MAPSEC_COUNT - 1] =
-{
-    [MAPSEC_LITTLEROOT_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_OLDALE_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_DEWFORD_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_LAVARIDGE_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_FALLARBOR_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_VERDANTURF_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_PACIFIDLOG_TOWN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_PETALBURG_CITY] = MAPPOPUP_THEME_BRICK,
-    [MAPSEC_SLATEPORT_CITY] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_MAUVILLE_CITY] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_RUSTBORO_CITY] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_FORTREE_CITY] = MAPPOPUP_THEME_BRICK,
-    [MAPSEC_LILYCOVE_CITY] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_MOSSDEEP_CITY] = MAPPOPUP_THEME_BRICK,
-    [MAPSEC_SOOTOPOLIS_CITY] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_EVER_GRANDE_CITY] = MAPPOPUP_THEME_BRICK,
-    [MAPSEC_ROUTE_101] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_102] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_103] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_104] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_105] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_106] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_107] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_108] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_109] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_110] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_111] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_112] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_113] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_114] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_115] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_116] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_117] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_118] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_119] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_120] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_121] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_122] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_123] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ROUTE_124] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_125] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_126] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_127] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_128] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_129] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_130] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_131] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_132] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_133] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_ROUTE_134] = MAPPOPUP_THEME_UNDERWATER,
-    [MAPSEC_UNDERWATER_124] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_126] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_127] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_128] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_SOOTOPOLIS] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_WOESTIJNROUTE] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_MT_CHIMNEY] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_SAFARI_ZONE] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_BATTLE_FRONTIER] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_PETALBURG_WOODS] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_WOESTIJNDORP] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_ABANDONED_SHIP] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_KRATERVALLEI] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_HOGE_PAS] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_CACTUSWOESTIJN] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_MT_PYRE] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_AQUA_HIDEOUT_OLD] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_SNEEUWTOPPEN] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_SEAFLOOR_CAVERN] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_UNDERWATER_SEAFLOOR_CAVERN] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_VICTORY_ROAD] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_KLOVEN] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_WIJNVALLEI] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_SOUTHERN_ISLAND] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_MEREN] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_GLETSJER] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_JAGGED_PASS] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_GLETSJERGROT] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_KUSTPAD] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_UNDERWATER_SEALED_CHAMBER] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_HAVENSTAD] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_WATERVALROUTE] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_WATERVAL] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_KRIMPWERELD] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_INSIDE_OF_TRUCK] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_SKY_PILLAR] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_SECRET_BASE] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_DYNAMIC] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_AQUA_HIDEOUT - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_MAGMA_HIDEOUT - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_MIRAGE_TOWER - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_FARAWAY_ISLAND - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD,
-    [MAPSEC_ARTISAN_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_MARINE_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_UNDERWATER_MARINE_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_TERRA_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_UNDERWATER_105 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_125 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_UNDERWATER_129 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE2,
-    [MAPSEC_DESERT_UNDERPASS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_ALTERING_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_NAVEL_ROCK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE,
-    [MAPSEC_RIVIERDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE,
-    [MAPSEC_ZWAMMENRIJK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded
-    [MAPSEC_KRUINWOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded
-    [MAPSEC_WATERVALSTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded
-    [MAPSEC_KLOOFDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded
-    [MAPSEC_JUNGLE_AFDALING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded
-    [MAPSEC_ZEEROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Project Grounded: Calyrex-quest
-    [MAPSEC_RUIMTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Deoxys-meteoriet
-    [MAPSEC_STRANDROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Shaymin
-    [MAPSEC_STRANDSTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Victini-eiland
-    [MAPSEC_OERWOUDDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: jungle onder Fortree
-    [MAPSEC_GLITCH_CITY - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: verborgen paddenstoelenbos
-    [MAPSEC_TAFELBERG - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Safari Zone
-    [MAPSEC_RIVIERROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Safari Zone
-    [MAPSEC_VERDRONKEN_WOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Safari Zone
-    [MAPSEC_KOFFIEDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: mangrovemoeras
-    [MAPSEC_SPOORROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Neo Plasma (Genesect)
-    [MAPSEC_VISSERSDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: scheepswrakkenkerkhof
-    [MAPSEC_SCHROOTHOOP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: spookschip
-    [MAPSEC_SPOOKTUNNEL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: drijvende markt
-    [MAPSEC_HOOG_MEER - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: stoomeiland
-    [MAPSEC_HAVEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Chargestone Cave (Spacetime)
-    [MAPSEC_PSYCHIC_TEMPEL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Spacetime Cave
-    [MAPSEC_LAGUNEROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Sielo-testkaart (werknaam)
-    [MAPSEC_RODE_LAGUNE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Sielo-testkaart (werknaam)
-    [MAPSEC_ZOUTVLAKTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Sielo-testkaart (werknaam)
-    [MAPSEC_HOOGVLAKTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Sielo-testkaart (werknaam)
-    [MAPSEC_BERGROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Sielo-testkaart (werknaam)
-    [MAPSEC_SNEEUWBERGEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Sielo-testkaart (werknaam)
-    [MAPSEC_SMELTKROES - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Area Zero (Spacetime Cave)
-    [MAPSEC_START_TOWN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Fully Ungrounded: plaatshouder-startstad (was Yoshi's Island)
-    [MAPSEC_FAIRY_WERELD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Glimwood Tangle (Spacetime Cave)
-    [MAPSEC_ONWEERSMOERAS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Ballonlea (Spacetime Cave)
-    [MAPSEC_GALAPAGOS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: National Park (Spacetime Cave)
-    [MAPSEC_NEVELWOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Ilex Forest (Spacetime Cave)
-    [MAPSEC_DIEPE_JUNGLE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Keldeo-eiland ("???")
-    [MAPSEC_LEAGUE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Tao-eiland
-    [MAPSEC_VERLATEN_RUINES - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Project Grounded: vuurtoreneiland
-    [MAPSEC_KLEURENBERG - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_MARBLE, // Project Grounded: strandresort
-    [MAPSEC_MEERROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: zeetempel (Manaphy)
-    [MAPSEC_WOLKEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Whirl Island (Lugia)
-    [MAPSEC_RUINESTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_WOOD, // Project Grounded: Tapu-eiland
-    [MAPSEC_INKAPAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_STONE, // Project Grounded: Cresselia-eiland
-};
-
-#if OW_POPUP_GENERATION == GEN_5
-// Gen5 assets
-static const u8 sMapPopUpTilesPrimary_BW[] = INCGFX_U8("graphics/map_popup/bw/bw_primary.png", ".4bpp");
-static const u8 sMapPopUpTilesSecondary_BW[] = INCGFX_U8("graphics/map_popup/bw/bw_secondary.png", ".4bpp");
-static const u16 sMapPopUpTilesPalette_BW_Black[16] = INCGFX_U16("graphics/map_popup/bw/black.pal", ".gbapal");
-static const u16 sMapPopUpTilesPalette_BW_White[16] = INCGFX_U16("graphics/map_popup/bw/white.pal", ".gbapal");
-#else
-static const u8 sMapPopUpTilesPrimary_BW[] = {0};
-static const u8 sMapPopUpTilesSecondary_BW[] = {0};
-static const u16 sMapPopUpTilesPalette_BW_Black[] = {0};
-static const u16 sMapPopUpTilesPalette_BW_White[] = {0};
-#endif
-
-static const u8 sRegionMapSectionId_To_PopUpThemeIdMapping_BW[] =
-{
-    [MAPSEC_LITTLEROOT_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_OLDALE_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_DEWFORD_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_LAVARIDGE_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_FALLARBOR_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_VERDANTURF_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_PACIFIDLOG_TOWN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_PETALBURG_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SLATEPORT_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MAUVILLE_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_RUSTBORO_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_FORTREE_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_LILYCOVE_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MOSSDEEP_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SOOTOPOLIS_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_EVER_GRANDE_CITY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_101] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_102] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_103] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_104] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_105] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_106] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_107] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_108] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_109] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_110] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_111] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_112] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_113] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_114] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_115] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_116] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_117] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_118] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_119] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_120] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_121] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_122] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_123] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_124] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_125] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_126] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_127] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_128] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_129] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_130] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_131] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_132] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_133] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ROUTE_134] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_124] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_126] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_127] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_128] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_SOOTOPOLIS] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_WOESTIJNROUTE] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MT_CHIMNEY] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SAFARI_ZONE] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_BATTLE_FRONTIER] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_PETALBURG_WOODS] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_WOESTIJNDORP] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ABANDONED_SHIP] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_KRATERVALLEI] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_HOGE_PAS] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_CACTUSWOESTIJN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MT_PYRE] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_AQUA_HIDEOUT_OLD] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SNEEUWTOPPEN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SEAFLOOR_CAVERN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_SEAFLOOR_CAVERN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_VICTORY_ROAD] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_KLOVEN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_WIJNVALLEI] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SOUTHERN_ISLAND] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MEREN] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_GLETSJER] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_JAGGED_PASS] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_GLETSJERGROT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_KUSTPAD] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_SEALED_CHAMBER] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_HAVENSTAD] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_WATERVALROUTE] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_WATERVAL] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_KRIMPWERELD] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_INSIDE_OF_TRUCK] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SKY_PILLAR] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_SECRET_BASE] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_DYNAMIC] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_AQUA_HIDEOUT - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MAGMA_HIDEOUT - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MIRAGE_TOWER - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_FARAWAY_ISLAND - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ARTISAN_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_MARINE_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_MARINE_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_TERRA_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_105 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_125 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_UNDERWATER_129 - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_DESERT_UNDERPASS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ALTERING_CAVE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_NAVEL_ROCK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_RIVIERDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
-    [MAPSEC_ZWAMMENRIJK - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded
-    [MAPSEC_KRUINWOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded
-    [MAPSEC_WATERVALSTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded
-    [MAPSEC_KLOOFDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded
-    [MAPSEC_JUNGLE_AFDALING - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded
-    [MAPSEC_ZEEROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Calyrex-quest
-    [MAPSEC_RUIMTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Deoxys-meteoriet
-    [MAPSEC_STRANDROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Shaymin
-    [MAPSEC_STRANDSTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Victini-eiland
-    [MAPSEC_OERWOUDDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: jungle onder Fortree
-    [MAPSEC_GLITCH_CITY - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: verborgen paddenstoelenbos
-    [MAPSEC_TAFELBERG - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Safari Zone
-    [MAPSEC_RIVIERROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Safari Zone
-    [MAPSEC_VERDRONKEN_WOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Safari Zone
-    [MAPSEC_KOFFIEDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: mangrovemoeras
-    [MAPSEC_SPOORROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Neo Plasma (Genesect)
-    [MAPSEC_VISSERSDORP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: scheepswrakkenkerkhof
-    [MAPSEC_SCHROOTHOOP - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: spookschip
-    [MAPSEC_SPOOKTUNNEL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: drijvende markt
-    [MAPSEC_HOOG_MEER - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: stoomeiland
-    [MAPSEC_HAVEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Chargestone Cave (Spacetime)
-    [MAPSEC_PSYCHIC_TEMPEL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Spacetime Cave
-    [MAPSEC_LAGUNEROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_RODE_LAGUNE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_ZOUTVLAKTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_HOOGVLAKTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_BERGROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_SNEEUWBERGEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Sielo-testkaart (werknaam)
-    [MAPSEC_SMELTKROES - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Area Zero (Spacetime Cave)
-    [MAPSEC_START_TOWN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Fully Ungrounded: plaatshouder-startstad (was Yoshi's Island)
-    [MAPSEC_FAIRY_WERELD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Glimwood Tangle (Spacetime Cave)
-    [MAPSEC_ONWEERSMOERAS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Ballonlea (Spacetime Cave)
-    [MAPSEC_GALAPAGOS - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: National Park (Spacetime Cave)
-    [MAPSEC_NEVELWOUD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Ilex Forest (Spacetime Cave)
-    [MAPSEC_DIEPE_JUNGLE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Keldeo-eiland ("???")
-    [MAPSEC_LEAGUE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Tao-eiland
-    [MAPSEC_VERLATEN_RUINES - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: vuurtoreneiland
-    [MAPSEC_KLEURENBERG - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: strandresort
-    [MAPSEC_MEERROUTE - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: zeetempel (Manaphy)
-    [MAPSEC_WOLKEN - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Whirl Island (Lugia)
-    [MAPSEC_RUINESTAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Tapu-eiland
-    [MAPSEC_INKAPAD - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT, // Project Grounded: Cresselia-eiland
-};
-
-static bool8 UNUSED StartMenu_ShowMapNamePopup(void)
-{
-    HideStartMenu();
-    ShowMapNamePopup();
-    return TRUE;
+    return (gSaveBlock1Ptr->fuPlacesSeen[mapSec / 8] >> (mapSec % 8)) & 1;
 }
 
-// States and data defines for Task_MapNamePopUpWindow
-enum {
-    STATE_SLIDE_IN,
-    STATE_WAIT,
-    STATE_SLIDE_OUT,
-    STATE_UNUSED,
-    STATE_ERASE,
-    STATE_END,
-    STATE_PRINT, // For some reason the first state is numerically last.
-};
-
-#define POPUP_OFFSCREEN_Y  ((OW_POPUP_GENERATION == GEN_5) ? 24 : 40)
-#define POPUP_SLIDE_SPEED  2
-
-#define tState         data[0]
-#define tOnscreenTimer data[1]
-#define tYOffset       data[2]
-#define tIncomingPopUp data[3]
-#define tPrintTimer    data[4]
-
-// Project Grounded: korte pop-up bij het oppakken van een item dat je al eens gevonden hebt.
-// Gebruikt de kaartnaam-pop-up, maar met de itemnaam als tekst (gSpecialVar_0x8006 = item, 0x8007 = aantal).
-static EWRAM_DATA u8 sItemPopupText[32] = {0};
-static EWRAM_DATA bool8 sItemPopupPending = FALSE;
-static void StartMapNamePopup(void);
+static void SetPlaceSeen(u32 mapSec)
+{
+    gSaveBlock1Ptr->fuPlacesSeen[mapSec / 8] |= 1 << (mapSec % 8);
+}
 
 void ShowItemPickupPopup(void)
 {
-    // Sinds 12 okt: geen kaartnaam-pop-up meer, maar een korte melding in het tekstvak onderin.
-    // Zet de itemnaam (+ aantal) in gStringVar1; het script toont gText_QuickPickedUpItem.
+    // Zet de itemnaam (+ aantal) in gStringVar1; het script toont gText_QuickPickedUpItem in het tekstvak.
     u8 *end = StringCopy(gStringVar1, GetItemName(gSpecialVar_0x8006));
     if (gSpecialVar_0x8007 > 1)
     {
@@ -450,164 +112,115 @@ bool8 IsItemObtainedBefore(void)
 
 void ShowMapNamePopup(void)
 {
-    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE)
-        StartMapNamePopup();
-}
-
-static void StartMapNamePopup(void)
-{
-    {
-        if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
-        {
-            // New pop up window
-            if (OW_POPUP_GENERATION == GEN_5)
-            {
-                gPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 100);
-
-                if (OW_POPUP_BW_ALPHA_BLEND && !IsWeatherAlphaBlend())
-                    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND);
-            }
-            else
-            {
-                gPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 90);
-                SetGpuReg(REG_OFFSET_BG0VOFS, POPUP_OFFSCREEN_Y);
-            }
-
-            gTasks[gPopupTaskId].tState = STATE_PRINT;
-            gTasks[gPopupTaskId].tYOffset = POPUP_OFFSCREEN_Y;
-        }
-        else
-        {
-            // There's already a pop up window running.
-            // Hurry the old pop up offscreen so the new one can appear.
-            if (gTasks[gPopupTaskId].tState != STATE_SLIDE_OUT)
-                gTasks[gPopupTaskId].tState = STATE_SLIDE_OUT;
-            gTasks[gPopupTaskId].tIncomingPopUp = TRUE;
-        }
-    }
-}
-
-static void Task_MapNamePopUpWindow(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-
-    switch (task->tState)
-    {
-    case STATE_PRINT:
-        // Wait, then create and print the pop up window
-        if (++task->tPrintTimer > 30)
-        {
-            task->tState = STATE_SLIDE_IN;
-            task->tPrintTimer = 0;
-            ShowMapNamePopUpWindow();
-            if (OW_POPUP_GENERATION == GEN_5)
-            {
-                EnableInterrupts(INTR_FLAG_HBLANK);
-                SetHBlankCallback(HBlankCB_DoublePopupWindow);
-            }
-        }
-        break;
-    case STATE_SLIDE_IN:
-        // Slide the window onscreen.
-        task->tYOffset -= POPUP_SLIDE_SPEED;
-        if (task->tYOffset <= 0 )
-        {
-            task->tYOffset = 0;
-            task->tState = STATE_WAIT;
-            gTasks[gPopupTaskId].tOnscreenTimer = 0;
-        }
-        break;
-    case STATE_WAIT:
-        // Wait while the window is fully onscreen.
-        if (++task->tOnscreenTimer > 120)
-        {
-            task->tOnscreenTimer = 0;
-            task->tState = STATE_SLIDE_OUT;
-        }
-        break;
-    case STATE_SLIDE_OUT:
-        // Slide the window offscreen.
-        task->tYOffset += POPUP_SLIDE_SPEED;
-        if (task->tYOffset >= POPUP_OFFSCREEN_Y)
-        {
-            task->tYOffset = POPUP_OFFSCREEN_Y;
-            if (task->tIncomingPopUp)
-            {
-                // A new pop up window is incoming,
-                // return to the first state to show it.
-                task->tState = STATE_PRINT;
-                task->tPrintTimer = 0;
-                task->tIncomingPopUp = FALSE;
-            }
-            else
-            {
-                task->tState = STATE_ERASE;
-                return;
-            }
-        }
-        break;
-    case STATE_ERASE:
-        ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
-        if (OW_POPUP_GENERATION == GEN_5)
-            ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), TRUE);
-        task->tState = STATE_END;
-        break;
-    case STATE_END:
-        HideMapNamePopUpWindow();
+    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) == TRUE)
         return;
+
+    if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
+    {
+        gPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 90); // data begint op nul: STATE_PRINT
     }
-    if (OW_POPUP_GENERATION != GEN_5)
-        SetGpuReg(REG_OFFSET_BG0VOFS, task->tYOffset);
+    else
+    {
+        // de vorige naam eerst weg laten schuiven
+        struct Task *task = &gTasks[gPopupTaskId];
+
+        task->tNext = TRUE;
+        if (task->tState == STATE_BAND_OPEN || task->tState == STATE_BAND_TEXT || task->tState == STATE_BAND_WAIT)
+            task->tState = STATE_BAND_CLOSE;
+        else if (task->tState == STATE_SIGN_IN || task->tState == STATE_SIGN_WAIT)
+            task->tState = STATE_SIGN_OUT;
+        else if (task->tState == STATE_PRINT)
+            task->tTimer = 0, task->tNext = FALSE;
+    }
+}
+
+static void RestoreBandRegs(void)
+{
+    REG_BLDCNT = sSavedRegs[0];
+    REG_BLDALPHA = sSavedRegs[1];
+    REG_WININ = sSavedRegs[2];
+    sBandRegsActive = FALSE;
+}
+
+// Alleen op de beeldlijnen van de band mengen, zodat schaduwen, wolken en weer eromheen hun eigen instelling houden.
+// In IWRAM, want alles moet klaar zijn voordat de volgende beeldlijn begint.
+IWRAM_INIT ARM_FUNC static void HBlankCB_MapNameBand(void)
+{
+    u32 line = REG_VCOUNT + 1;
+
+    // één beeldlijn eerder, voor als een andere interrupt deze H-blank ophoudt
+    if (line >= BAND_TOP - 1 && line <= sBandBlendEnd && !sBandRegsActive)
+    {
+        u32 cnt = REG_BLDCNT, alpha = REG_BLDALPHA, win = REG_WININ;
+
+        REG_BLDCNT = BLDCNT_TGT1_BG0 | (BLDCNT_TGT2_ALL & ~BLDCNT_TGT2_BG0) | BLDCNT_EFFECT_BLEND;
+        REG_BLDALPHA = BAND_BLEND;
+        REG_WININ = win | WININ_WIN0_CLR;
+        sSavedRegs[0] = cnt;
+        sSavedRegs[1] = alpha;
+        sSavedRegs[2] = win;
+        sBandRegsActive = TRUE;
+    }
+    REG_BG0VOFS = (line >= sBandCut && line < DISPLAY_HEIGHT) ? sBandCutVofs : (u16)BAND_VOFS;
+    if (line > sBandBlendEnd && sBandRegsActive)
+    {
+        REG_BLDCNT = sSavedRegs[0];
+        REG_BLDALPHA = sSavedRegs[1];
+        REG_WININ = sSavedRegs[2];
+        sBandRegsActive = FALSE;
+    }
+}
+
+static void SetBandHeight(u32 height)
+{
+    u32 effect = GetGpuReg(REG_OFFSET_BLDCNT) & BLDCNT_EFFECT_EFF_MASK;
+
+    // tijdens een overgang van het hele beeld (BLDY) niet mengen
+    sBandBlendEnd = (height != 0 && (effect == BLDCNT_EFFECT_BLEND || effect == BLDCNT_EFFECT_NONE)) ? BAND_TOP + height - 1 : 0;
+    if (height == 0)
+    {
+        sBandCut = BAND_TOP;
+        sBandCutVofs = BAND_BLANK_VOFS;
+    }
+    else
+    {
+        sBandCut = BAND_TOP + height - 1;
+        sBandCutVofs = BAND_VOFS + BAND_H - height;
+    }
+}
+
+static void StopBand(void)
+{
+    if (gMain.hblankCallback != HBlankCB_MapNameBand)
+        return;
+    DisableInterrupts(INTR_FLAG_HBLANK);
+    SetHBlankCallback(NULL);
+    if (sBandRegsActive)
+        RestoreBandRegs();
+}
+
+static void ClearPopup(void)
+{
+    if (GetMapNamePopUpWindowId() != WINDOW_NONE)
+    {
+        // ook meteen in VRAM, anders staat de hele band er nog één beeldje als de H-blank al uit is
+        CpuFill16(0, (void *)BG_SCREEN_ADDR(GetBgAttribute(0, BG_ATTR_MAPBASEINDEX)), (BAND_ROW + BAND_H / 8) * 32 * sizeof(u16));
+        FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, BAND_ROW + BAND_H / 8);
+        CopyBgTilemapBufferToVram(0);
+        RemoveMapNamePopUpWindow();
+    }
+    StopBand();
+    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
 }
 
 void HideMapNamePopUpWindow(void)
 {
     if (FuncIsActiveTask(Task_MapNamePopUpWindow))
     {
-    #ifdef UBFIX
-        if (GetMapNamePopUpWindowId() != WINDOW_NONE)
-    #endif // UBFIX
-        {
-            ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
-            RemoveMapNamePopUpWindow();
-        }
-
-        if (OW_POPUP_GENERATION == GEN_5)
-        {
-            if (GetSecondaryPopUpWindowId() != WINDOW_NONE)
-            {
-                ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), TRUE);
-                RemoveSecondaryPopUpWindow();
-            }
-
-            DisableInterrupts(INTR_FLAG_HBLANK);
-            SetHBlankCallback(NULL);
-
-            if (OW_POPUP_BW_ALPHA_BLEND && !IsWeatherAlphaBlend())
-            {
-                SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ);
-                SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_EFFECT_BLEND);
-                SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 10));
-            }
-        }
-
+        ClearPopup();
         SetGpuReg_ForcedBlank(REG_OFFSET_BG0VOFS, 0);
         DestroyTask(gPopupTaskId);
     }
-}
-
-static void UpdateSecondaryPopUpWindow(u8 secondaryPopUpWindowId)
-{
-    u8 mapDisplayHeader[24];
-    u8 *withoutPrefixPtr = &(mapDisplayHeader[0]);
-
-    if (OW_POPUP_BW_TIME_MODE != OW_POPUP_BW_TIME_NONE)
-    {
-        RtcCalcLocalTime();
-        FormatDecimalTimeWithoutSeconds(withoutPrefixPtr, gLocalTime.hours, gLocalTime.minutes, OW_POPUP_BW_TIME_MODE == OW_POPUP_BW_TIME_24_HR);
-        AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, mapDisplayHeader, GetStringRightAlignXOffset(FONT_SMALL, mapDisplayHeader, DISPLAY_WIDTH) - 5, 8, TEXT_SKIP_DRAW, NULL);
-    }
-    CopyWindowToVram(secondaryPopUpWindowId, COPYWIN_FULL);
 }
 
 static void MapNamePopupAppendFloorNum(u8 *map_name, s8 floorNum)
@@ -633,159 +246,196 @@ static void MapNamePopupAppendFloorNum(u8 *map_name, s8 floorNum)
     *dest = EOS;
 }
 
-static bool32 IsCeladonDeptStore(const struct MapHeader *mapHeader)
-{
-    return FALSE; // Fully Ungrounded: geen Kanto-kaarten in de ROM
-}
-
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
-    if (IsCeladonDeptStore(mapHeader))
-        StringCopy(dest, COMPOUND_STRING("CELADON DEPT."));
-    else
-        GetMapName(dest, mapHeader->regionMapSectionId, 0);
-    if (mapHeader->floorNumber == 0)
-        return dest;
+    GetMapName(dest, mapHeader->regionMapSectionId, 0);
     MapNamePopupAppendFloorNum(dest, mapHeader->floorNumber);
     return dest;
 }
 
-static void ShowMapNamePopUpWindow(void)
+static void PrintName(u32 win, u32 font, u32 x, u32 y, const u8 *name)
 {
-    u8 mapDisplayHeader[36];
-    u8 *withoutPrefixPtr;
-    u8 x;
-    u8 mapNamePopUpWindowId, secondaryPopUpWindowId;
-
-    if (sItemPopupPending) // Project Grounded: item-pop-up
-    {
-        sItemPopupPending = FALSE;
-        withoutPrefixPtr = &(mapDisplayHeader[3]);
-        StringCopy(withoutPrefixPtr, sItemPopupText);
-    }
-    else
-    {
-        withoutPrefixPtr = &(mapDisplayHeader[MAP_POPUP_PREFIX_BUFFER_LENGTH]);
-        GetPopUpMapName(withoutPrefixPtr, &gMapHeader);
-    }
-
-    if (OW_POPUP_GENERATION == GEN_5)
-    {
-        if (OW_POPUP_BW_ALPHA_BLEND && !IsWeatherAlphaBlend())
-            SetGpuRegBits(REG_OFFSET_WININ, WININ_WIN0_CLR);
-
-        mapNamePopUpWindowId = AddMapNamePopUpWindow();
-        secondaryPopUpWindowId = AddSecondaryPopUpWindow();
-    }
-    else
-    {
-        AddMapNamePopUpWindow();
-    }
-
-    LoadMapNamePopUpWindowBg();
-
-    mapDisplayHeader[0] = EXT_CTRL_CODE_BEGIN;
-    mapDisplayHeader[1] = EXT_CTRL_CODE_BACKGROUND;
-    mapDisplayHeader[2] = TEXT_COLOR_TRANSPARENT;
-    mapDisplayHeader[3] = EXT_CTRL_CODE_BEGIN;
-    mapDisplayHeader[4] = EXT_CTRL_CODE_ACCENT;
-    mapDisplayHeader[5] = TEXT_COLOR_TRANSPARENT;
-
-    if (OW_POPUP_GENERATION == GEN_5)
-    {
-        AddTextPrinterParameterized(mapNamePopUpWindowId, FONT_SHORT, mapDisplayHeader, 8, 2, TEXT_SKIP_DRAW, NULL);
-        CopyWindowToVram(mapNamePopUpWindowId, COPYWIN_FULL);
-        UpdateSecondaryPopUpWindow(secondaryPopUpWindowId);
-    }
-    else
-    {
-        u32 fontId = GetFontIdToFit(withoutPrefixPtr, FONT_NORMAL, -1, 80);
-        x = GetStringCenterAlignXOffset(fontId, withoutPrefixPtr, 80);
-        AddTextPrinterParameterized(GetMapNamePopUpWindowId(), fontId, mapDisplayHeader, x, 3, TEXT_SKIP_DRAW, NULL);
-        CopyWindowToVram(GetMapNamePopUpWindowId(), COPYWIN_FULL);
-    }
+    FuPrint(win, font, x, y, C_TEXT, C_SHADOW, name);
 }
 
-#define TILE_TOP_EDGE_START 0x21D
-#define TILE_TOP_EDGE_END   0x228
-#define TILE_LEFT_EDGE_TOP  0x229
-#define TILE_RIGHT_EDGE_TOP 0x22A
-#define TILE_LEFT_EDGE_MID  0x22B
-#define TILE_RIGHT_EDGE_MID 0x22C
-#define TILE_LEFT_EDGE_BOT  0x22D
-#define TILE_RIGHT_EDGE_BOT 0x22E
-#define TILE_BOT_EDGE_START 0x22F
-#define TILE_BOT_EDGE_END   0x23A
-
-static void DrawMapNamePopUpFrame(u8 bg, u8 x, u8 y, u8 deltaX, u8 deltaY, u8 unused)
+// Tekent de naam op gewone grootte en verdubbelt hem daarna in het venster.
+static void ShowBand(struct Task *task)
 {
-    s32 i;
-
-    // Draw top edge
-    for (i = 0; i < 1 + TILE_TOP_EDGE_END - TILE_TOP_EDGE_START; i++)
-        FillBgTilemapBufferRect(bg, TILE_TOP_EDGE_START + i, i - 1 + x, y - 1, 1, 1, 14);
-
-    // Draw sides
-    FillBgTilemapBufferRect(bg, TILE_LEFT_EDGE_TOP,       x - 1,     y, 1, 1, 14);
-    FillBgTilemapBufferRect(bg, TILE_RIGHT_EDGE_TOP, deltaX + x,     y, 1, 1, 14);
-    FillBgTilemapBufferRect(bg, TILE_LEFT_EDGE_MID,       x - 1, y + 1, 1, 1, 14);
-    FillBgTilemapBufferRect(bg, TILE_RIGHT_EDGE_MID, deltaX + x, y + 1, 1, 1, 14);
-    FillBgTilemapBufferRect(bg, TILE_LEFT_EDGE_BOT,       x - 1, y + 2, 1, 1, 14);
-    FillBgTilemapBufferRect(bg, TILE_RIGHT_EDGE_BOT, deltaX + x, y + 2, 1, 1, 14);
-
-    // Draw bottom edge
-    for (i = 0; i < 1 + TILE_BOT_EDGE_END - TILE_BOT_EDGE_START; i++)
-        FillBgTilemapBufferRect(bg, TILE_BOT_EDGE_START + i, i - 1 + x, y + deltaY, 1, 1, 14);
-}
-
-static void LoadMapNamePopUpWindowBg(void)
-{
-    u8 popUpThemeId;
-    u8 popupWindowId = GetMapNamePopUpWindowId();
-    mapsec_u16_t regionMapSectionId = gMapHeader.regionMapSectionId;
-    u8 secondaryPopUpWindowId;
-
-    if (OW_POPUP_GENERATION == GEN_5)
-        secondaryPopUpWindowId = GetSecondaryPopUpWindowId();
-
-    if (regionMapSectionId >= KANTO_MAPSEC_START)
+    static const u32 sEdges[3][8] =
     {
-        if (regionMapSectionId > KANTO_MAPSEC_END)
-            regionMapSectionId -= KANTO_MAPSEC_COUNT;
-        else
-            regionMapSectionId = 0; // Discard kanto region sections;
-    }
+        {0x44444444, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111},
+        {[0 ... 7] = 0x11111111},
+        {0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x44444444},
+    };
+    u8 name[MAP_POPUP_STRING_BUFFER_LENGTH];
+    u32 win = AddMapNamePopUpWindow(1, BAND_ROW + 1, MAP_NAME_BAND_WIDTH, 4, POPUP_BASE_BLOCK);
+    u32 *tiles = (u32 *)gWindows[win].tileData;
+    u32 *small = Alloc(MAP_NAME_BAND_WIDTH / 2 * 2 * TILE_SIZE_4BPP);
+    u32 font, width;
 
-    if (OW_POPUP_GENERATION == GEN_5)
+    GetMapName(name, gMapHeader.regionMapSectionId, 0);
+    font = GetFontIdToFit(name, FONT_NORMAL, 0, MAP_NAME_BAND_WIDTH * 4 - 2);
+    width = min(GetStringWidth(font, name, 0) + 1, MAP_NAME_BAND_WIDTH * 4);
+    FillWindowPixelBuffer(win, PIXEL_FILL(C_BAND));
+    if (small != NULL)
     {
-        popUpThemeId = sRegionMapSectionId_To_PopUpThemeIdMapping_BW[regionMapSectionId];
-        switch (popUpThemeId)
+        PrintName(win, font, (MAP_NAME_BAND_WIDTH * 4 - width) / 2, 0, name);
+        for (u32 row = 0; row < 2; row++)
+            CpuCopy32(&tiles[row * MAP_NAME_BAND_WIDTH * 8], &small[row * MAP_NAME_BAND_WIDTH / 2 * 8], MAP_NAME_BAND_WIDTH / 2 * TILE_SIZE_4BPP);
+        for (u32 y = 0; y < 32; y++)
         {
-        // add additional gen 5-style pop-up themes as cases here
-        default: // MAPPOPUP_THEME_BW_DEFAULT
-            if (OW_POPUP_BW_COLOR == OW_POPUP_BW_COLOR_WHITE)
-                LoadPalette(sMapPopUpTilesPalette_BW_White, BG_PLTT_ID(14), sizeof(sMapPopUpTilesPalette_BW_White));
-            else
-                LoadPalette(sMapPopUpTilesPalette_BW_Black, BG_PLTT_ID(14), sizeof(sMapPopUpTilesPalette_BW_Black));
+            for (u32 col = 0; col < MAP_NAME_BAND_WIDTH; col++)
+            {
+                u32 src = small[(y / 16 * (MAP_NAME_BAND_WIDTH / 2) + col / 2) * 8 + y / 2 % 8] >> (col % 2 * 16);
+                u32 dst = 0;
 
-            CopyToWindowPixelBuffer(popupWindowId, sMapPopUpTilesPrimary_BW, sizeof(sMapPopUpTilesPrimary_BW), 0);
-            CopyToWindowPixelBuffer(secondaryPopUpWindowId, sMapPopUpTilesSecondary_BW, sizeof(sMapPopUpTilesSecondary_BW), 0);
-            break;
+                for (u32 x = 0; x < 4; x++)
+                    dst |= ((src >> (x * 4)) & 0xF) * 0x11 << (x * 8);
+                tiles[(y / 8 * MAP_NAME_BAND_WIDTH + col) * 8 + y % 8] = dst;
+            }
         }
-
-        PutWindowTilemap(popupWindowId);
-        PutWindowTilemap(secondaryPopUpWindowId);
+        Free(small);
     }
     else
     {
-        popUpThemeId = sMapSectionToThemeId[regionMapSectionId];
-        LoadBgTiles(GetWindowAttribute(popupWindowId, WINDOW_BG), sMapPopUp_OutlineTable[popUpThemeId], 0x400, 0x21D);
-        CallWindowFunction(popupWindowId, DrawMapNamePopUpFrame);
-        PutWindowTilemap(popupWindowId);
-        if (gMapHeader.weather == WEATHER_UNDERWATER_BUBBLES)
-            LoadPalette(&sMapPopUp_Palette_Underwater, BG_PLTT_ID(14), sizeof(sMapPopUp_Palette_Underwater));
-        else
-            LoadPalette(sMapPopUp_PaletteTable[popUpThemeId], BG_PLTT_ID(14), sizeof(sMapPopUp_PaletteTable[0]));
-        BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
+        PrintName(win, font, (MAP_NAME_BAND_WIDTH * 8 - width) / 2, 8, name);
     }
+    task->tTextCol = (MAP_NAME_BAND_WIDTH * 4 - width) / 8;
+    task->tTextWidth = (MAP_NAME_BAND_WIDTH * 4 + width + 7) / 8 - task->tTextCol;
+
+    LoadPalette(sBandPal, POPUP_PAL, sizeof(sBandPal));
+    LoadBgTiles(0, sEdges, sizeof(sEdges), FRAME_TILE);
+    FillBgTilemapBufferRect(0, FRAME_TILE, 0, BAND_ROW, DISPLAY_TILE_WIDTH, 1, 14);
+    FillBgTilemapBufferRect(0, FRAME_TILE + 1, 0, BAND_ROW + 1, DISPLAY_TILE_WIDTH, 4, 14);
+    FillBgTilemapBufferRect(0, FRAME_TILE + 2, 0, BAND_ROW + 5, DISPLAY_TILE_WIDTH, 1, 14);
+    CopyWindowToVram(win, COPYWIN_FULL);
+
+    SetBandHeight(0);
+    SetHBlankCallback(HBlankCB_MapNameBand);
+    EnableInterrupts(INTR_FLAG_HBLANK);
+}
+
+// zet kolom voor kolom de tegels van de naam in de band
+static void RevealBandColumn(struct Task *task, u32 col)
+{
+    for (u32 row = 0; row < 4; row++)
+        FillBgTilemapBufferRect(0, POPUP_BASE_BLOCK + row * MAP_NAME_BAND_WIDTH + task->tTextCol + col, 1 + task->tTextCol + col, BAND_ROW + 1 + row, 1, 1, 14);
+}
+
+static void ShowSign(void)
+{
+    u8 name[MAP_POPUP_STRING_BUFFER_LENGTH];
+    u32 font, textWidth, win;
+
+    GetPopUpMapName(name, &gMapHeader);
+    font = GetFontIdToFit(name, FONT_NORMAL, 0, SIGN_MAX_WIDTH * 8 - 8 - SIGN_H - 4);
+    textWidth = GetStringWidth(font, name, 0);
+    win = AddMapNamePopUpWindow(0, 0, (8 + textWidth + 4 + SIGN_H + 7) / 8, 3, POPUP_BASE_BLOCK);
+    FillWindowPixelBuffer(win, PIXEL_FILL(C_NONE));
+    for (u32 y = 0; y < SIGN_H; y++)
+        FuPx(win, (y == 0 || y == SIGN_H - 1) ? C_LINE : C_BAND, 0, SIGN_Y + y, 8 + textWidth + 4 + SIGN_H - y, 1);
+    PrintName(win, font, 8, SIGN_Y + 1, name);
+    LoadPalette(sSignPal, POPUP_PAL, sizeof(sSignPal));
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_FULL);
+}
+
+static void EndPopup(struct Task *task)
+{
+    if (task->tNext)
+    {
+        ClearPopup();
+        task->tNext = FALSE;
+        task->tTimer = 0;
+        task->tState = STATE_PRINT;
+    }
+    else
+    {
+        HideMapNamePopUpWindow();
+    }
+}
+
+static void Task_MapNamePopUpWindow(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    switch (task->tState)
+    {
+    case STATE_PRINT:
+        if (++task->tTimer <= START_DELAY)
+            return;
+        task->tTimer = 0;
+        if (IsPlaceSeen(gMapHeader.regionMapSectionId))
+        {
+            ShowSign();
+            task->tPos = SIGN_OFFSCREEN;
+            task->tState = STATE_SIGN_IN;
+        }
+        else
+        {
+            SetPlaceSeen(gMapHeader.regionMapSectionId);
+            ShowBand(task);
+            task->tPos = 0;
+            task->tState = STATE_BAND_OPEN;
+        }
+        break;
+    case STATE_BAND_OPEN:
+        task->tPos += BAND_OPEN_SPEED;
+        if (task->tPos >= BAND_H)
+        {
+            task->tPos = BAND_H;
+            task->tState = STATE_BAND_TEXT;
+        }
+        break;
+    case STATE_BAND_TEXT:
+        // drie kolommen per vier beeldjes
+        if (++task->tTimer % 4 != 0)
+        {
+            RevealBandColumn(task, task->tTimer - task->tTimer / 4 - 1);
+            CopyBgTilemapBufferToVram(0);
+            if (task->tTimer - task->tTimer / 4 >= task->tTextWidth)
+            {
+                task->tTimer = 0;
+                task->tState = STATE_BAND_WAIT;
+            }
+        }
+        break;
+    case STATE_BAND_WAIT:
+        if (++task->tTimer > BAND_HOLD)
+            task->tState = STATE_BAND_CLOSE;
+        break;
+    case STATE_BAND_CLOSE:
+        task->tPos -= BAND_OPEN_SPEED;
+        if (task->tPos <= 0)
+        {
+            EndPopup(task);
+            return;
+        }
+        break;
+    case STATE_SIGN_IN:
+        task->tPos -= SIGN_SPEED;
+        if (task->tPos <= 0)
+        {
+            task->tPos = 0;
+            task->tState = STATE_SIGN_WAIT;
+        }
+        break;
+    case STATE_SIGN_WAIT:
+        if (++task->tTimer > SIGN_HOLD)
+            task->tState = STATE_SIGN_OUT;
+        break;
+    case STATE_SIGN_OUT:
+        task->tPos += SIGN_SPEED;
+        if (task->tPos >= SIGN_OFFSCREEN)
+        {
+            EndPopup(task);
+            return;
+        }
+        break;
+    }
+
+    if (task->tState < STATE_SIGN_IN)
+        SetBandHeight(task->tPos);
+    else
+        SetGpuReg(REG_OFFSET_BG0VOFS, task->tPos);
 }

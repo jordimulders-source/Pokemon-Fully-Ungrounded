@@ -14,18 +14,26 @@
 #include "event_data.h"
 #include "match_call.h"
 #include "malloc.h"
+#include "fu_ui.h"
 #include "constants/speaker_names.h"
 #include "data/speaker_names.h"
 
 static EWRAM_INIT u8 sNameboxWindowId = WINDOW_NONE;
 EWRAM_DATA const u8 *gSpeakerName = NULL;
 
-static const u32 sNameBoxDefaultGfx[] = INCGFX_U32("graphics/text_window/name_box.png", ".4bpp");
+// Fully Ungrounded: het naamvlak ligt als rood vlak met een schuine kant op de lijn van dialoogvak A
+#define NAME_TAB_TEXT_X  8
+#define NAME_TAB_SLANT   20 // ruimte rechts van de naam, met de schuine kant
+#define NAME_TAB_H       13 // tot aan de lijn (tools/grounded/dialoogvak.py)
+#define COLOR_LINE       13
+#define COLOR_LINE_DARK  14
+
 static const u32 sNameBoxPokenavGfx[] = INCGFX_U32("graphics/pokenav/name_box.png", ".4bpp");
 
 static void DestroyNameboxFrame(void);
 static void WindowFunc_DrawNamebox(u32, u32, u32, u32, u32, u32, u32);
 static void WindowFunc_ClearNamebox(u8, u8, u8, u8, u8, u8);
+static void FillNameTab(u32);
 
 void PrepareNamebox(u32 tileNum)
 {
@@ -60,20 +68,33 @@ void PrepareNamebox(u32 tileNum)
     }
 
     bool32 matchCall = IsMatchCallTaskActive();
+    u32 nameWidth = 0;
+
+    if (!matchCall)
+    {
+        u32 maxWidth = OW_NAME_BOX_DEFAULT_WIDTH * 8 - NAME_TAB_TEXT_X - NAME_TAB_SLANT;
+
+        fontId = GetFontIdToFit(strbuf, FONT_NORMAL, 0, maxWidth);
+        nameWidth = min(GetStringWidth(fontId, strbuf, 0), maxWidth);
+        winWidth = ConvertPixelWidthToTileWidth(NAME_TAB_TEXT_X + nameWidth + NAME_TAB_SLANT);
+    }
 
     struct WindowTemplate template =
     {
         .bg = 0,
-        .tilemapLeft = 2,
+        .tilemapLeft = matchCall ? 2 : 0,
         .tilemapTop = 13,
         .width = winWidth,
         .height = OW_NAME_BOX_DEFAULT_HEIGHT,
-        .paletteNum = matchCall ? 14 : DLG_WINDOW_PALETTE_NUM,
+        .paletteNum = matchCall ? STD_WINDOW_PALETTE_NUM : DLG_WINDOW_PALETTE_NUM,
         .baseBlock = tileNum,
     };
 
     sNameboxWindowId = AddWindow(&template);
-    FillNamebox();
+    if (matchCall)
+        FillNamebox();
+    else
+        FillNameTab(nameWidth);
 
     u8 colors[3] = {TEXT_COLOR_TRANSPARENT, OW_NAME_BOX_FOREGROUND_COLOR, OW_NAME_BOX_SHADOW_COLOR};
     int strX = GetStringCenterAlignXOffset(fontId, strbuf, (winWidth * 8));
@@ -81,6 +102,10 @@ void PrepareNamebox(u32 tileNum)
     {
         colors[1] = 1;
         colors[2] = 0;
+    }
+    else
+    {
+        strX = NAME_TAB_TEXT_X;
     }
 
     union TextColor savedTextColors = SaveTextColors();
@@ -121,18 +146,24 @@ u32 GetNameboxWidth(void)
     return gWindows[sNameboxWindowId].window.width;
 }
 
-static const u32 *GetNameboxGraphics(void)
+static void FillNameTab(u32 nameWidth)
 {
-    if (IsMatchCallTaskActive())
-        return sNameBoxPokenavGfx;
-    else
-        return sNameBoxDefaultGfx;
+    u32 win = sNameboxWindowId;
+    u32 width = GetNameboxWidth() * 8;
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(0));
+    for (u32 y = 0; y < NAME_TAB_H; y++)
+        FuPx(win, COLOR_LINE, 0, y, NAME_TAB_TEXT_X + nameWidth + NAME_TAB_SLANT - y, 1);
+    FuPx(win, COLOR_LINE, 0, NAME_TAB_H, width, 1);
+    FuPx(win, COLOR_LINE_DARK, 0, NAME_TAB_H + 1, width, 1);
+    FuPx(win, TEXT_COLOR_WHITE, 0, NAME_TAB_H + 2, width, 1); // kleur 1 = de achtergrond van het vak
 }
 
+// alleen nog voor het gesprek via de PokéNav
 void FillNamebox(void)
 {
     u32 winSize = GetNameboxWidth();
-    const u32 *gfx = GetNameboxGraphics();
+    const u32 *gfx = sNameBoxPokenavGfx;
 
     for (u32 i = 0; i < winSize; i++)
     {
@@ -149,8 +180,11 @@ void DrawNamebox(u32 windowId, u32 tileNum, bool32 copyToVram)
     struct WindowTemplate *w = &gWindows[windowId].window;
     u32 size = TILE_OFFSET_4BPP(NAME_BOX_BASE_TILES_TOTAL);
 
-    LoadBgTiles(GetWindowAttribute(sNameboxWindowId, WINDOW_BG), GetNameboxGraphics(), size, tileNum);
-    WindowFunc_DrawNamebox(w->bg, w->tilemapLeft, w->tilemapTop, w->width, w->height, w->paletteNum, tileNum);
+    if (IsMatchCallTaskActive())
+    {
+        LoadBgTiles(GetWindowAttribute(sNameboxWindowId, WINDOW_BG), sNameBoxPokenavGfx, size, tileNum);
+        WindowFunc_DrawNamebox(w->bg, w->tilemapLeft, w->tilemapTop, w->width, w->height, w->paletteNum, tileNum);
+    }
     PutWindowTilemap(windowId);
     if (copyToVram == TRUE)
         CopyWindowToVram(windowId, COPYWIN_FULL);
@@ -177,7 +211,10 @@ static void WindowFunc_DrawNamebox(u32 bg, u32 L, u32 T, u32 w, u32 h, u32 p, u3
 
 static void WindowFunc_ClearNamebox(u8 bg, u8 L, u8 T, u8 w, u8 h, u8 p)
 {
-    FillBgTilemapBufferRect(bg, 0, L - 1, T, w + 2, h, 0); // palette doesn't matter
+    if (L == 0) // naamvlak: geen randtegels links en rechts
+        FillBgTilemapBufferRect(bg, 0, 0, T, w, h, 0);
+    else
+        FillBgTilemapBufferRect(bg, 0, L - 1, T, w + 2, h, 0); // palette doesn't matter
 }
 
 void SetSpeaker(struct ScriptContext *ctx)

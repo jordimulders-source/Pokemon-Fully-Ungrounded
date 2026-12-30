@@ -10306,3 +10306,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2307] - Badges in de ROM
 - De acht badges van Sielo staan in kleur op de trainerkaart: Shaker, Cone, Fuse, Gong, Plague, Spot, Stew en Orbit.
 - Overzicht van alle gymleaders met ace, level, type en badge: `docs/concept/sprites/gymleaders/overzicht.png`.
+
+### [v.0.0.2308] - De negen protagonisten in de game
+- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Xzoyc zit erin, maar is alleen via het debugmenu te kiezen tot zijn geheim vastligt.
+- Alle negen hebben eigen sprites voor lopen, rennen, surfen, duiken, vissen, field moves, gevecht, trainerkaart en wereldkaart. De armen volgen de houding van Brendan.
+- Ophélie zwaait nu met haar armen; de losse handpixels van Donna en Selena zijn weg.
+- Oude saves krijgen Mads of Kylie; wisselen kan in het debugmenu.
+- Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.

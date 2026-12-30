@@ -211,6 +211,15 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FLOYL, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
     TRAINER_PIC_SLUNK, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
     TRAINER_PIC_OOUMP, // Fully Ungrounded: Bleb Florp (docs/concept/sprites/dada_team)
+    TRAINER_PIC_MADS, // Fully Ungrounded: de negen protagonisten, volgorde van enum Protagonist (fu_protagonist.h)
+    TRAINER_PIC_EDUARDO,
+    TRAINER_PIC_JUNINHO,
+    TRAINER_PIC_CARLOS,
+    TRAINER_PIC_KYLIE,
+    TRAINER_PIC_DONNA,
+    TRAINER_PIC_SELENA,
+    TRAINER_PIC_OPHELIE,
+    TRAINER_PIC_XZOYC,
     TRAINER_PIC_COUNT,
 };
 

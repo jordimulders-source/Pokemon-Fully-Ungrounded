@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_protagonist.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "berry.h"
@@ -1601,12 +1602,10 @@ static void DebugAction_Player_Name(u8 taskId)
 
 static void DebugAction_Player_Gender(u8 taskId)
 {
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        gSaveBlock2Ptr->playerGender = FEMALE;
-    else
-        gSaveBlock2Ptr->playerGender = MALE;
+    // Fully Ungrounded: loopt langs alle negen protagonisten
+    SetProtagonist((GetProtagonist() + 1) % PROTAGONIST_COUNT);
     Debug_DestroyMenu_Full(taskId);
-    ScriptContext_Enable();
+    SetMainCallback2(CB2_ReturnToFieldContinueScript);
 }
 
 static void DebugAction_Player_Id(u8 taskId)

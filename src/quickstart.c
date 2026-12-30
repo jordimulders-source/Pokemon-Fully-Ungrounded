@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_protagonist.h"
 #include "config/general.h"
 #include "constants/global.h"
 #include "constants/rgb.h"
@@ -78,15 +79,17 @@ static void CB2_SkipToNewGame(void)
     static const u8 sText_PlayerMale[] = _("Red");
     static const u8 sText_PlayerFemale[] = _("Leaf");
     static const u8 sText_Rival[] = _("BLUE");
-#else
-    static const u8 sText_PlayerMale[] = _("Brendan");
-    static const u8 sText_PlayerFemale[] = _("May");
 #endif  // IS_FRLG
 
     if (!UpdatePaletteFade())
     {
         gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
+#if IS_FRLG
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
+#else
+        SetProtagonist(Random() % 4 + (gSaveBlock2Ptr->playerGender == FEMALE ? PROTAGONIST_KYLIE : PROTAGONIST_MADS));
+        const u8 *textPtr = GetProtagonistName(GetProtagonist(), 0);
+#endif
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);
 
 #if IS_FRLG

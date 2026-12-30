@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_protagonist.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_util.h"
@@ -177,6 +178,7 @@ static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct 
 static void ResetObjectEventFldEffData(struct ObjectEvent *);
 static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *);
 static u8 FindObjectEventPaletteIndexByTag(u16);
+static const struct SpritePalette *GetObjectEventSpritePalette(u32 index);
 static bool8 ObjectEventDoesElevationMatch(struct ObjectEvent *, u8);
 static void SpriteCB_CameraObject(struct Sprite *);
 static void CameraObject_Init(struct Sprite *);
@@ -242,6 +244,7 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 };
 
 #include "data/object_events/object_event_graphics.h"
+#include "data/object_events/fu_protagonist_graphics.h"
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
@@ -478,6 +481,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/fu_protagonist.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
@@ -488,7 +492,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
-    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
+    {gObjectEventPal_PlayerEffects,         OBJ_EVENT_PAL_TAG_BRENDAN}, // plaatshouder: GetObjectEventSpritePalette geeft het palet van de protagonist
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
@@ -497,7 +501,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Truck,                 OBJ_EVENT_PAL_TAG_TRUCK},
     {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
     {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
-    {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
+    {gObjectEventPal_PlayerEffects,         OBJ_EVENT_PAL_TAG_PLAYER_EFFECTS},
     {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
     {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
     {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
@@ -513,8 +517,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_DeoxysTriangle,      OBJ_EVENT_PAL_TAG_DEOXYS_TRIANGLE},
     {gObjectEventPal_HoOh,                  OBJ_EVENT_PAL_TAG_HO_OH},
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
-    {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
-    {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},
@@ -579,6 +581,33 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #endif
 };
 
+// Fully Ungrounded: de speler heeft het palet van de gekozen protagonist
+static const struct SpritePalette sProtagonistPalettes[PROTAGONIST_COUNT][2] =
+{
+    [PROTAGONIST_MADS] = {{sPal_MadsWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_MadsUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_EDUARDO] = {{sPal_EduardoWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_EduardoUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_JUNINHO] = {{sPal_JuninhoWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_JuninhoUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_CARLOS] = {{sPal_CarlosWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_CarlosUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_KYLIE] = {{sPal_KylieWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_KylieUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_DONNA] = {{sPal_DonnaWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_DonnaUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_SELENA] = {{sPal_SelenaWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_SelenaUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_OPHELIE] = {{sPal_OphelieWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_OphelieUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+    [PROTAGONIST_XZOYC] = {{sPal_XzoycWalk, OBJ_EVENT_PAL_TAG_BRENDAN}, {sPal_XzoycUnderwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER}},
+};
+
+static const struct SpritePalette *GetObjectEventSpritePalette(u32 index)
+{
+    switch (sObjectEventSpritePalettes[index].tag)
+    {
+    case OBJ_EVENT_PAL_TAG_BRENDAN:
+        return &sProtagonistPalettes[GetProtagonist()][0];
+    case OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER:
+        return &sProtagonistPalettes[GetProtagonist()][1];
+    default:
+        return &sObjectEventSpritePalettes[index];
+    }
+}
+
 static const u16 sReflectionPaletteTags_Brendan[] = {
     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
@@ -602,7 +631,7 @@ static const u16 sReflectionPaletteTags_PlayerUnderwater[] = {
 
 static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_BRENDAN,           sReflectionPaletteTags_Brendan},
-    {OBJ_EVENT_PAL_TAG_MAY,               sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_PLAYER_EFFECTS,               sReflectionPaletteTags_May},
     {OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, sReflectionPaletteTags_PlayerUnderwater},
     {OBJ_EVENT_PAL_TAG_NONE,              NULL},
 };
@@ -686,7 +715,7 @@ static const u16 sReflectionPaletteTags_RedLeaf[] = {
 
 static const struct PairedPalettes sSpecialObjectReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_BRENDAN,          sReflectionPaletteTags_Brendan},
-    {OBJ_EVENT_PAL_TAG_MAY,              sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_PLAYER_EFFECTS,              sReflectionPaletteTags_May},
     {OBJ_EVENT_PAL_TAG_QUINTY_PLUMP,     sReflectionPaletteTags_QuintyPlump},
     {OBJ_EVENT_PAL_TAG_TRUCK,            sReflectionPaletteTags_Truck},
     {OBJ_EVENT_PAL_TAG_VIGOROTH,         sReflectionPaletteTags_VigorothMover},
@@ -2626,7 +2655,7 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
     u8 i = FindObjectEventPaletteIndexByTag(template->paletteTag);
     if (i == 0xFF)
         return i;
-    return UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+    return UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 }
 
 // Set graphics *by info*
@@ -2635,7 +2664,7 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
     if (i != 0xFF)
-        UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+        UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 
     // If frame size changes, we need to reallocate tiles.
     if (OW_LARGE_OW_SUPPORT && !OW_GFX_COMPRESS && graphicsInfo->images->size != sprite->images->size)
@@ -2737,6 +2766,10 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
 
+    u32 state = GraphicsIdToProtagonistState(graphicsId);
+    if (state != PLAYER_AVATAR_STATE_COUNT) // Fully Ungrounded: Brendan en May bestaan niet meer
+        return &sProtagonistGraphicsInfo[GetProtagonist()][state];
+
     if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL) // NULL: evil teams zijn uit de game
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
@@ -2829,30 +2862,20 @@ u8 LoadObjectEventPalette(u16 paletteTag)
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
     if (i == 0xFF)
         return i;
-    return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+    return LoadSpritePaletteIfTagExists(GetObjectEventSpritePalette(i));
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
 {
     u32 i = FindObjectEventPaletteIndexByTag(originalTag);
-    const struct SpritePalette palette = {sObjectEventSpritePalettes[i].data, copyTag};
+    const struct SpritePalette palette = {GetObjectEventSpritePalette(i)->data, copyTag};
     return LoadSpritePalette(&palette);
 }
 
-u8 LoadPlayerObjectEventPalette(enum Gender gender)
+// Palet voor effecten die vroeger dat van Brendan of May leenden
+u8 LoadPlayerEffectsPalette(void)
 {
-    u16 paletteTag;
-    switch (gender)
-    {
-    default:
-    case MALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
-        break;
-    case FEMALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_MAY;
-        break;
-    }
-    return LoadObjectEventPalette(paletteTag);
+    return LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_PLAYER_EFFECTS);
 }
 
 static void UNUSED LoadObjectEventPaletteSet(u16 *paletteTags)
@@ -2880,7 +2903,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     // paletteTag is assumed to exist in sObjectEventSpritePalettes
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
-    LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    LoadPalette(GetObjectEventSpritePalette(paletteIndex)->data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
 }
 
 void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)
@@ -9893,7 +9916,7 @@ void SetVirtualObjectGraphics(u8 virtualObjId, u16 graphicsId)
         u16 tileNum = sprite->oam.tileNum;
         u8 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
         if (i != 0xFF)
-            UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+            UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 
         sprite->oam = *graphicsInfo->oam;
         sprite->oam.tileNum = tileNum;

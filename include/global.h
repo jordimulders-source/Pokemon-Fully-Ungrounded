@@ -1210,6 +1210,7 @@ struct SaveBlock1
     struct ItemSlot bagTMsHMs[BAG_TMHM_COUNT]; // TM/HM-pocket (was bag.TMsHMs met 64 plekken; TM60-TM100 erbij, 108 plekken)
     u32 fuDungeons[8]; // stand van de dungeons van Sielo, zie src/fu_dungeons.c
     u8 fuPlacesSeen[40]; // één bit per MAPSEC: plaatsnaam al groot gezien (src/map_name_popup.c)
+    u8 fuProtagonist; // wie de speler is + 1 (0 = oude save), zie src/fu_protagonist.c
 #if FREE_TRAINER_TOWER == FALSE && IS_FRLG
     u32 towerChallengeId;
     struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];

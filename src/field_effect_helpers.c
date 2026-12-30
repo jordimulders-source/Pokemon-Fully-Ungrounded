@@ -282,9 +282,7 @@ u8 CreateWarpArrowSprite(void)
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
-        // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
-        sprite->oam.priority = 1;
+        sprite->oam.priority = 1; // palet pas laden als de pijl verschijnt (ShowWarpArrowSprite)
         sprite->coordOffsetEnabled = TRUE;
         sprite->invisible = TRUE;
     }
@@ -306,6 +304,7 @@ void ShowWarpArrowSprite(u8 spriteId, enum Direction direction, s16 x, s16 y)
         sprite = &gSprites[spriteId];
         sprite->x = x2 + 8;
         sprite->y = y2 + 8;
+        sprite->oam.paletteNum = LoadPlayerEffectsPalette();
         sprite->invisible = FALSE;
         sprite->sPrevX = x;
         sprite->sPrevY = y;
@@ -1252,8 +1251,7 @@ u32 FldEff_SurfBlob(void)
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
-        // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        sprite->oam.paletteNum = LoadPlayerEffectsPalette();
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

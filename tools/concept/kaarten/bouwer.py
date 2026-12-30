@@ -24,7 +24,7 @@ GEELG=ICHU; GROENG=BLAD
 # biome: grond, gras(n,spik), pad, padsoort, klif, water, bomen, hoog gras, kleur bewegend gras, strooisel, stenen, boomdichtheid
 def b_(G,PP,K,W_,bm,gr,so,st,ro,dicht=.5,pad='aarde',n=(6,5),tex=None): return dict(G=G,PP=PP,K=K,W=W_,bm=bm,gr=gr,so=so,st=st,ro=ro,dicht=dicht,pad=pad,n=n)
 T_=lambda R:(lambda:[tree(1,None,R=R),tree(2,None,R=R)])
-CA_=lambda:[cactus(),cactus(40,((1,14,12),),True),cactus(32,(),False)]
+CA_=lambda:[cactus(),cactus(40,((1,9,8),)),cactus(32,(),False)]
 from zout import cactus
 BIO=dict(
  puna=b_(PUNA,PUPAD,KLEI,MEERW,T_(QUE),ICHU,1,lambda:[kei(KLEI),kei(KLEI,1),bush(1),bush(2,MAG)],KLEI,.5,n=(8,5)),

@@ -17,7 +17,7 @@ def bouw():
     for x,y,R in ((10,26,KLEI),(38,31,KLEI),(12,12,BROTS),(44,18,BROTS)): trapop(k,x,y,R)
     y=next(q for q in range(24,40) if k.dicht[q,57]); k.zetob(grotmond(KLEI),56,y+1,None,(3,2)); k.dicht[y+1,57]=False; k.grot=(57,y+1)
     for x,y in ((55,44),(30,20),(4,5),(57,6)): k.zetob(item(),x,y,None,(1,1))
-    k.zetob(bordje(),3,39,None,(1,1)); k.zetob(bordje(),60,9,None,(1,1)); k.zetob(apacheta(),7,27,'rond',(2,1)); k.zetob(apacheta(),47,14,'rond',(2,1)); k.zetob(chullpa(),20,23,'gebouw',(3,2))
+    k.zetob(bordje(),3,39,None,(1,1)); k.zetob(bordje(),60,9,None,(1,1)); k.zetob(apacheta(),6,28,'rond',(2,1)); k.zetob(apacheta(),47,14,'rond',(2,1)); k.zetob(chullpa(),20,23,'gebouw',(3,2))
     BM=[tree(1,None,R=QUE),tree(2,None,R=QUE)]; bomen(k,p,((2,35),(6,33),(15,34),(17,45),(9,47),(22,47),(31,36),(33,46),(44,38),(49,46),(60,44),(61,38),(3,29),(28,46),(41,47),(51,38),(4,46),(19,32),(33,34)),BM)
     DN=[den(1)]; bomen(k,p,((3,20),(6,17),(17,22),(27,18),(34,21),(48,28),(55,29),(60,27),(49,23),(61,22),(24,22),(35,17),(2,15)),DN)
     bomen(k,p,((1,4),(7,3),(9,6),(16,3),(24,3),(31,3),(38,5),(47,7),(53,7),(61,6),(17,10),(24,11),(31,11),(39,10),(48,15),(55,15),(61,14),(41,3),(50,3),(57,3),(1,8),(36,13) if 0 else (20,10)),DN)

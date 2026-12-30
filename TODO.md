@@ -13,7 +13,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Lucht van Salterra (ronde wolken) en Helado Heights (noorderlicht): voorstel of houden | `docs/concept/gevechtsachtergronden/r4/` |
-| Interieurs ronde 4 (sambaschool, boomhut, berghut) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r9 | `docs/concept/kaarten/lacaltura/r9/` |
@@ -21,7 +21,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Kruinwoud, regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm (proef: Nevado Pass en Spoortunnel) | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
-| Opening r6, wolkenschaduw, evolutie in het landschap | `docs/stand/PRESENTATIE.md` |
+| Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |

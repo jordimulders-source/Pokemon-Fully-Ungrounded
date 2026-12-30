@@ -254,7 +254,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pinsir | Bug/Ground | Krimpwereld 1%; Corriente Walk (Rivierroute) 1%; Kruinwoud 1% |
 | Tauros | Normal | Wijnvallei 4% |
 | Magikarp | Water | Altiplano Trail (Hoogvlakte) 70% (Old Rod); Nevado Pass (Bergroute) 70% (Old Rod); Riel Road (Spoorroute) 70% (Old Rod); Dulce Dunes (Woestijnroute) 84% (Super Rod); en 4 meer |
-| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); Kloven 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
+| Gyarados | Water/Flying | Hoog meer 20% (Good Rod); Wijnvallei 30% (Old Rod); Kloven 20% (Good Rod); Pincho Road (Cactuswoestijn) 20% (Good Rod); en 3 meer · evolutie: Magikarp, lv 20 |
 | Lapras | Water/Ice | Gletsjer 1% (surfen); Psychic tempel 1% (surfen); Corriente Walk (Rivierroute) 1% (surfen) |
 | Ditto | Normal | Watervalroute 1%; Glitch city 1% |
 | Eevee | Normal | Altiplano Trail (Hoogvlakte) 1%; Kloofdorp 4% |

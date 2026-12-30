@@ -9,4 +9,5 @@
 - **Model r2 (30 dec), Jordi:** "Ice heeft nog wat andere dingetjes in de sprite die ik niet top vind, hoofd en haren kloppen niet goed vgm", "nieves qua design idee is perfect, alleen de uitvoering qua spritewerk niet, gewoon wat nettere belijning en vormen enzo". Het ontwerp (ook de nieuwe jurk) staat dus vast. Model en omzetting in `r2/`.
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: zelfde ontwerp, hoofd en haar als één geheel beschreven. `PROMPT_FRONT_R3.txt`, balietaak `tr-nieves-r3`.
 - **Terugval (Jordi, 30 dec):** "Nieves is zeker niet slecht, mocht er nu niet iets beters komen dan committen we deze" (= r2).
+- **Model r3 (30 dec):** in `r3/`, wacht op het oordeel van Jordi. Mening van Claude: haar recht op het hoofd, gezicht en lijnen netter dan r2; kroontje valt bijna weg en het haar is wat puntig.
 - Overworld pas als de front goed is.

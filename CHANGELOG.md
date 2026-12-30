@@ -10208,3 +10208,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: "De 8 gym steden en een aantal van de belangrijkste routes en dungeons", "of degene waarvan je denkt hierbij helpt een filmpje echt". Lijst van 22 plekken met een idee per plek in `docs/concept/interface/sfeerbeeld/README.md`.
 - Ruimte gemeten: ±89 KB per filmpje, dus ±1,9 MB voor alle 22.
 - Proef Salterra: over de oude rails de zoutvlakte op, langs de roestige locomotief, naar het dorp. Nog niet in de ROM.
+
+### [v.0.0.2280] - Sfeerfilmpjes gepauzeerd
+- Jordi over Salterra: "salterra prima, maar houd rekening met het perspectief, dat moet dus van iets hoger zijn". Drie hogere camerastanden gemaakt (`docs/concept/interface/sfeerbeeld/salterra_hoogtes.png`); daarna op zijn verzoek gepauzeerd.

@@ -10053,7 +10053,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Pc, wereldbol, wandkaart, sokkels, poefen en zoutberg opnieuw; de andere meubels in alle zes de kamers rustiger, met de donkere binnenlijnen erin.
 - Nieuwe vaste eis VLEK in de asset-controle. Nog niet in de ROM.
 
-### [v.0.0.2245] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
+### [v.0.0.2245] - Gevechtsachtergronden: wolken zonder rechte onderkant
+- Jordi over Canopia: "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof", en: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 in de galerij, alleen de wolken zijn anders. Nog niet in de ROM.
+
+### [v.0.0.2246] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
 - Jordi: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie", "die bugs heb je nu deels afgeknipt aan de achterkant, bij durant en yanma", "gulpins ogen zijn niet meer herkenbaar bij groei", "maak voor de dragon maar eerst een standbeeld".
 - **De Stoet:** op de praalwagens staan levende Pokémon met hun eigen overworldsprite; ze bewegen en roepen als je ze aanspreekt. De afgeknipte achterkant is gerepareerd en Durant, Venipede en Whirlipede staan opzij. Snom en Ledyba vervangen Pupoodle en Purrpillar (die hebben geen overworldsprite).
 - **Proef Gulpin:** bij elke maat zijn eigen schuine oogjes en getuite lippen.

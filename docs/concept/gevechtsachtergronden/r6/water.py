@@ -1,7 +1,7 @@
 """Ronde 6, waterkant: strandroute (Marea Coast), zeeroute (Azul Strait), meerroute (Orilla Walk), waterval (Waterval).
 Elke plek een eigen opbouw: schuine kustlijn, reuzenboog om de tegenstander, spiegelende plassen in goudgeel gras, halve kring van vallen."""
 import numpy as np
-from gevechtsachtergronden import (Scene, W, H, L, HOR, FOE, ME, yy, xx, schijf, platform, heel, onder, noise, wn, fbm, puffs, clean)
+from gevechtsachtergronden import (Scene, W, H, L, HOR, FOE, ME, yy, xx, schijf, platform, heel, onder, noise, wn, fbm, puffs, clean, vrij, bodem, VRIJ)
 
 
 # ================================================================ gereedschap
@@ -74,10 +74,12 @@ def kei(img, cx, voet, a, h, c, seed=1, boven=None):
 
 def cumulus(s, w, bollen, voet, links=None):
     """wolk uit ronde bollen (x, y, straal), van achter naar voren; w = licht, midden, schaduw, onderrand"""
+    if VRIJ[0] and voet == 12: bollen = [(a, b + 1.5 + 1.2 * np.sin(a * .13), q) for a, b, q in bollen]; voet = 17                       # losse, scheve wolk: de bollen zelf vormen de onderkant
     m = np.zeros((H, W), bool); t = np.zeros((H, W), int)
     for a, b, q in bollen:
         dx = ((xx - a + 128) % W - 128); e = np.hypot(dx, (yy - b) * 1.08) < q; l_ = np.hypot(dx + q * .26, (yy - b) * 1.08 + q * .30) < q * .80; k = np.hypot(dx + q * .12, (yy - b) * 1.08 + q * .16) < q * .93
         t[e] = 2; t[e & k] = 1; t[e & l_] = 0; m |= e
+    if VRIJ[0] and voet < 60: voet = bodem(min(voet, 45), 3 + voet, 4.5 if voet > 20 else 5)
     m &= yy <= voet; t[m & (yy > voet - 2)] = np.maximum(t, 2)[m & (yy > voet - 2)]; s.img[m] = (w + t)[m]
     return m
 
@@ -429,4 +431,4 @@ def waterval():
     return s
 
 
-SCENES = [strandroute, zeeroute, meerroute, waterval]
+SCENES = [strandroute, vrij(strandroute), zeeroute, vrij(zeeroute), meerroute, waterval]

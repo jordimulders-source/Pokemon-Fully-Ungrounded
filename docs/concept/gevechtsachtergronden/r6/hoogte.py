@@ -2,7 +2,7 @@
 """Ronde 6, groep hoogte: sneeuwtoppen, hoogvlakte, bergroute, kleurenberg. Bouwen: python3 bouw.py hoogte [scene]"""
 import numpy as np
 from PIL import Image, ImageDraw
-from gevechtsachtergronden import (Scene, schijf, platform, heel, grens, onder, puffs, pine, fbm, wn, noise, voronoi, clean, xx, yy, DI,
+from gevechtsachtergronden import (Scene, schijf, platform, heel, grens, onder, puffs, pine, fbm, wn, noise, voronoi, clean, xx, yy, DI, vrij, bodem, VRIJ,
                                    W, H, L, HOR, FOE, ME)
 X_ = np.arange(W)
 GOLF = lambda n, f=0.: np.sin(X_ * 2 * np.pi / W * n + f)
@@ -122,10 +122,20 @@ def sneeuwtoppen():
         env = np.round(np.minimum(env, basis)); d = yy - env[None]; m = (d >= 0) & (yy >= van) & (yy < eind)
         kop = d < (ry * (.42 - .40 * u))[None]; s.img[m] = wo + 1 + laag; s.img[m & kop] = wo; s.img[m & (d > (ry * (1.0 - .45 * u))[None])] = wo + 2
         return m
-    deken(37, 0, 39, (6, 13), 5, 0)
-    s.img[(yy >= 39) & (yy < 54)] = wo + 2
-    deken(43, 39, 54, (6, 12), 6); deken(48, 39, 54, (8, 16), 7); deken(53, 39, 54, (12, 22), 8, 1)
-    dal = yy > 52 - GOLF(3, 2)[None] - GOLF(8)[None]; s.img[dal & (yy < 54) & (s.img >= wo) & (s.img < wo + 4)] = wo + 3   # achter de rand gaat het steil omlaag
+    def zee(y, ry, br, van, eind, sd, mist=0):           # een rij ronde koppen van ongelijke hoogte; mist = de voet lost licht op in plaats van donker te worden
+        q = np.random.default_rng(sd); rij = []; X = q.uniform(0, 9); e_ = X + W - br[0] * .6
+        while X < e_: rx = q.uniform(*br); rij.append((X, y + q.uniform(-1, 1), rx, ry * q.uniform(.5, 1.1))); rij.append((X + rx * .55, y + 1, rx * .6, ry * q.uniform(.4, .8))); X += rx * q.uniform(1.1, 1.5)
+        for X, Y, rx, r_ in sorted(rij, key=lambda k_: k_[1] - k_[3]):
+            a, b = ((xx - X + 128) % W - 128) / rx, (yy - Y) / r_; bol = (a * a + np.where(b > 0, b * .4, b) ** 2 < 1) & (yy >= van) & (yy < eind); li = -a * .75 - b * .5
+            s.img[bol] = np.where(li > .1, wo, np.where((li > -.45) | (mist & (b > .1)), wo + 1, wo + 2))[bol]
+    if VRIJ[0]:                                          # geen harde rand onderaan: de voorste wolken lossen op in de sneeuw
+        s.img[(yy >= 38) & (yy < 54)] = wo + 2; zee(38, 6, (6, 13), 0, 39, 5); zee(44, 5.5, (8, 15), 39, 54, 6); zee(50, 6, (12, 22), 39, 54, 8, 1)
+        s.img[(yy < 54) & (yy > 51 + GOLF(5, 1)[None] + .8 * GOLF(11)[None])] = wo
+    else: deken(37, 0, 39, (6, 13), 5, 0)
+    if not VRIJ[0]:
+        s.img[(yy >= 39) & (yy < 54)] = wo + 2
+        deken(43, 39, 54, (6, 12), 6); deken(48, 39, 54, (8, 16), 7); deken(53, 39, 54, (12, 22), 8, 1)
+    dal = (not VRIJ[0]) & (yy > 52 - GOLF(3, 2)[None] - GOLF(8)[None]); s.img[dal & (yy < 54) & (s.img >= wo) & (s.img < wo + 4)] = wo + 3   # achter de rand gaat het steil omlaag
     # sneeuwvaan: de wind blaast sneeuw van de top
     va = s.k([(255, 255, 255), (234, 238, 252), (206, 216, 244), (234, 238, 252)], [(255, 236, 214), (252, 190, 170), (222, 130, 150), (252, 190, 170)], [(206, 216, 252), (140, 154, 214), (86, 98, 168), (140, 154, 214)]); s.kring(va, 4, 7)
     for x in range(132, 206):
@@ -175,7 +185,11 @@ def stapel(s, bollen, c, onder_):
         dx = (xx - X + 128) % W - 128; dy = yy - Y; bol = np.hypot(dx, dy) < R; m |= bol
         a = np.hypot(dx + R * .26, dy + R * .30) < R * .82; b = np.hypot(dx + R * .10, dy + R * .16) < R * .92
         to = np.where(bol, np.where(a, 0, np.where(b, 1, 2)), to)
-    m &= yy < onder_ + np.round(.8 * GOLF(9))[None]; s.img[m] = c + to[m]
+    if VRIJ[0]: onder_ = bodem(onder_ + 1, onder_ + 6, 4.)
+    m &= yy < onder_ + (0 if VRIJ[0] else np.round(.8 * GOLF(9))[None])
+    if VRIJ[0]:                                          # geen dunne staartjes: een wolk is overal minstens 4 lijnen dik
+        dun = m.sum(0) < 4; m[:, dun] = False
+    s.img[m] = c + to[m]
     s.img[m & (yy >= onder_ - 3)] = c + 2; s.img[m & (yy >= onder_ - 5) & (yy < onder_ - 3) & (to == 0)] = c + 1
 
 
@@ -387,4 +401,4 @@ def kleurenberg():
     return s
 
 
-SCENES = [sneeuwtoppen, hoogvlakte, bergroute, kleurenberg]
+SCENES = [sneeuwtoppen, vrij(sneeuwtoppen), hoogvlakte, vrij(hoogvlakte), bergroute, kleurenberg]

@@ -119,8 +119,58 @@ def platform(s, p, pl, seed, e=None, dik=5):
 
 
 # ================================================================ 1. Salterra: de zoutvlakte onder een laag water, een spiegel
+def wolk_vrij(s, w, x, y, bollen_):
+    """losse stapelwolk zonder rechte onderkant: elke bol (dx, dy, rx, ry) wordt van achter naar voren getekend, met licht linksboven.
+    De onderkant volgt de bollen zelf, dus geef de onderste bollen ongelijke hoogtes"""
+    m = np.zeros((H, W), bool); t = np.zeros((H, W), int)
+    for dx, dy, rx, ry in sorted(bollen_, key=lambda q: q[1]):
+        a, b = ((xx - x - dx + W / 2) % W - W / 2) / rx, (yy - y - dy) / ry; bol = a * a + b * b < 1
+        li = -a * .45 - b * .85
+        t[bol] = np.where(li > -.18, 0, 1)[bol]; m |= bol
+    onder = m & ~np.roll(m, -1, 0)
+    t[onder] = 2; t[m & (t > 0) & np.roll(onder, -1, 0) & ~np.roll(m, -1, 1)] = 2
+    s.img[m] = (w + t)[m]
+
+
+VRIJ = [False]                                         # True = wolken zonder rechte onderkant (Jordi, 30 dec: "Onderkant wolken is 1 rechte lijn")
+def vrij(f, band=None):
+    """versie 2 van een scene waarin alleen de wolken anders zijn. band = beeldlijn waar de drijvende wolkenband voortaan ophoudt"""
+    def g():
+        VRIJ[0] = True
+        try: s = f()
+        finally: VRIJ[0] = False
+        s.naam += '_2'
+        if band: s.banden = [s.banden[0], (band, 0, 0)] + s.banden[2:]
+        return s
+    g.__name__ = f.__name__ + '_2'; return g
+
+
+def bodem(voet, seed, diep=4.):
+    """ongelijke onderkant voor een stapelwolk: per kolom de laagste lijn, uit ronde lobben van verschillende breedte en hoogte"""
+    r = np.random.default_rng(seed); u = np.full(W, -99.); x = r.uniform(0, 8)
+    while x < W + 6:
+        q = r.uniform(5, 11); d = ((np.arange(W) - x + W / 2) % W - W / 2) / q
+        u = np.maximum(u, np.where(np.abs(d) < 1, voet - r.uniform(0, diep) - q * .34 * (1 - np.sqrt(np.clip(1 - d * d, 0, 1))), -99)); x += q * 1.25
+    return np.round(u)[None]
+
+
+_T = [(-19, 3, 5, 2.4), (-12, 1, 7, 4.2), (-3, -3, 8, 5.4), (6, 0, 8, 5), (1, 3.5, 8, 3.6), (14, 2.4, 6, 3.4), (-8, 4.6, 5, 2.6), (21, 1.4, 3.6, 1.8)]     # toren
+_S = [(-17, 0, 5, 1.8), (-9, -.6, 7, 3), (1, .8, 8, 2.8), (10, -1.6, 6, 3.2), (18, .4, 5, 2), (5, 2.6, 5, 2)]                                             # sliert
+_H = [(-14, 3.4, 6, 3), (-6, 1.4, 7, 4.4), (4, -1, 7, 5), (12, 2.6, 7, 4), (2, 4.4, 7, 3.4), (20, 5, 4.4, 2.2)]                                             # scheve stapel
+_B = [(-22, 1.6, 4, 2), (-14, -.6, 7, 4), (-4, 2, 8, 4.6), (6, -3.2, 8, 5.2), (15, .6, 8, 5), (9, 4.4, 7, 3.4), (24, 3.4, 5, 2.6), (-11, 3.6, 5, 2.4)]     # brede
+_K = [(-4, 0, 4, 1.8), (2, -.8, 4.6, 2.4), (7, .8, 3, 1.4)]                                                                                               # klein
+_P = [(-9, 2, 5, 2.4), (-2, -.6, 6, 4), (6, 1.4, 6, 3.4), (1, 3, 5, 2.6), (13, 3, 4, 1.8)]                                                                # plukje
+_m = lambda q: [(-a, *r) for a, *r in q]
+WOLK_VRIJ = {(34, 10): [(30, 9, _T)], (98, 10): [(92, 12, _S), (124, 5, _K)], (150, 9): [(158, 8, _H)], (208, 10): [(213, 9, _B)],                       # Canopia
+             (30, 10): [(26, 9, _m(_B))], (106, 10): [(84, 12, _P), (118, 8, _m(_H))], (160, 10): [(168, 12, _m(_S)), (150, 4, _K)], (214, 10): [(222, 9, _m(_T))],   # Salterra
+             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapo Forest
+
+
 def wolk(s, x, y, w, vorm, spiegel=1):
     """stapelwolk uit ronde bollen met een vlakke onderkant (ronde 4)"""
+    if VRIJ[0]:
+        for a, c, b in WOLK_VRIJ[x, y]: wolk_vrij(s, w, a, c, b)
+        return
     b = ([(-15, 1, 6, 4), (-8, -2, 7, 6), (1, -4, 8, 7), (10, -1, 7, 5), (17, 2, 6, 3.5), (5, 2, 9, 4), (-6, 2, 8, 4)],
          [(-20, 2, 6, 3), (-13, -1, 6, 5), (-6, -4, 6, 6), (2, -1, 6, 5), (9, -5, 7, 7), (17, 0, 7, 4.5), (24, 3, 5, 2.6), (0, 3, 14, 3.4), (12, 3, 9, 3.6)],
          [(-10, 2, 5, 2.6), (-3, 0, 6, 4), (5, 1, 6, 3.6), (11, 3, 5, 2)])[vorm]

@@ -442,6 +442,40 @@ def hoogvlakte():
 
 
 # ---------------------------------------------------------------- 3. Nevado Pass: een berghelling van sneeuw naar goud gras, met een rivier in watervallen
+def sneeuwberg3(s, T, gs, sn):
+    """besneeuwde toppen boven de bovenste rotsrand: lichte flanken links, blauwe schaduwflanken rechts van de graat, plooien die de helling volgen en sneeuw die over de rots hangt"""
+    voet = np.round(T[1][0])[None]; top, dik = np.round(T[0][0]), np.round(T[0][1]); klif_ = (s.img >= gs) & (s.img < gs + 4) & (yy < voet)
+    # de bovenste rotsrand zakt een paar lijnen, zodat er boven ruimte is voor de toppen en de rand toch dik blijft
+    ruim = np.clip(np.round(np.convolve(np.pad(voet[0] - top - np.maximum(dik, 4) - 3, 4, mode='wrap'), np.ones(9) / 9, 'valid')), 0, 4).astype(int); steen = np.full((H, W), -1)
+    for x in range(W):
+        ys = np.nonzero(klif_[:, x])[0]; steen[np.minimum(ys + ruim[x], 40), x] = s.img[ys, x]
+    steen[yy >= voet - 1] = -1; rots = steen >= 0; top = top + ruim
+    b = np.full((H, W), -1); lucht = np.ones((H, W), bool); graat = np.array([0, 0, 1, 1, 0, 0, 1, 2, 3, 3, 2, 2, 3, 4, 5, 5, 5, 6, 7, 7, 8, 8, 9, 9, 9])
+    # (top x, y, helling links, helling rechts, plooien links, plooien rechts); achterste eerst
+    for X, Y, l_, r_, pl, pr in ((44, 0, .34, .30, (9, 19), (6, 15)), (191, 0, .30, .34, (8, 19), (6, 15)), (151, 1, .46, .50, (7, 15), (6, 13)), (238, 1, .42, .46, (6, 14), (6, 12)), (14, 3, .46, .44, (7,), (6, 13)),
+                                 (98, 5, .34, .32, (7, 15), (6, 14)), (72, 4, .50, .48, (7,), (6,)), (169, 5, .56, .50, (), (6,)), (215, 4, .54, .50, (), (6,)), (126, 7, .36, .40, (6,), (6,))):
+        dx = (xx - X + 128) % W - 128; diep = yy - Y; knik = 1. * np.interp(np.abs(dx) % 11, [0, 4, 7, 11], [0, .9, -.5, 0]); d = yy - np.round(Y + np.where(dx < 0, -dx * l_, dx * r_) + knik * (np.abs(dx) > 1)); m = d >= 0
+        g = graat[np.clip(diep, 0, 24)]; re = dx > g; b[m] = np.where(re, sn + 1, sn)[m]; lucht &= ~m
+        # plooien: wiggen die op de kam smal beginnen en naar beneden toe breder worden
+        for o in pr: h0 = o * r_; u = dx - o - (diep - h0) * .9; b[m & re & (u >= 0) & (u < np.minimum(3.2, (diep - h0) * .55))] = gs
+        for o in pl: h0 = o * l_; u = -dx - o - (diep - h0) * .7; b[m & ~re & (u >= 0) & (u < np.minimum(3.4, (diep - h0) * .6))] = sn + 1
+    veld = (yy < voet) & ~lucht
+    # de sneeuw hangt met tongen van ongelijke lengte over de rots
+    kam = np.argmax(~lucht, 0); q = np.random.default_rng(5); hang = np.zeros(W); x = 0
+    while x < W:
+        w = int(q.integers(6, 13)); l_ = q.uniform(.6, 3.2); k = np.arange(w); hang[x:x + w] = (l_ * np.sqrt(np.clip(1 - ((k - (w - 1) / 2) / (w / 2 + .2)) ** 2, 0, 1)))[:max(0, W - x)]; x += w
+    zoom = np.round(np.maximum(top, kam + 3.5) + hang * 1.1)[None]; open_ = rots & (yy >= zoom); n_ = open_.sum(0); open_ &= ((n_ > 2) | ((np.maximum(np.roll(n_, 1), np.roll(n_, 2)) > 2) & (np.maximum(np.roll(n_, -1), np.roll(n_, -2)) > 2)))[None]; open_ = heel(open_, 26); onder = (yy >= (top + dik)[None]) & (dik > 1)[None]
+    m = veld & ~open_ & ~onder; s.img[lucht & (yy < voet)] = L; s.img[m] = b[m]; s.img[open_] = steen[open_]
+    s.img[m & np.roll(open_, -1, 0)] = sn + 1; s.img[open_ & ~np.roll(open_, 1, 0)] = gs + 2
+    for X, Y, br, h in ((156, 8, 4, 5), (147, 11, 3, 4), (163, 13, 4, 3), (241, 8, 4, 5), (235, 12, 3, 3), (101, 9, 3, 3)):      # rotspunten die door de sneeuw steken: licht links, donker rechts, voet schuin in de sneeuw
+        dx = xx - X; d = yy - Y; p = (d >= 0) & (d < h + np.round(dx * .35)) & (dx >= -d * .8 - .5) & (dx <= d * .9 + .5) & (np.abs(dx) <= br) & ~open_; s.img[p] = np.where(dx < d * .15, gs + 1, gs + 2)[p]
+    # het sneeuwveld onder de rots: lage duinen met een zachte schaduwkant
+    f = veld & (onder | (yy > 15)) & ~open_ & ~((s.img > gs) & (s.img < gs + 3)); s.img[f] = sn
+    for X, Y, l_, r_ in ((30, 16, 30, 26), (112, 19, 34, 18), (196, 13, 24, 26)):
+        dx = (xx - X + 128) % W - 128; u = np.where(dx < 0, -dx / l_, dx / r_); d = yy - (Y + 6 * u ** 1.4); s.img[f & (u < 1) & (d >= 0)] = sn; s.img[f & (dx > 0) & (u < 1) & (d >= 0) & (d < 2.6 * np.sin(np.pi * np.clip(u, 0, 1)))] = sn + 1
+    s.img[f & np.roll(open_, 1, 0)] = sn + 1
+
+
 def bergroute():
     s = Scene('bergroute'); K = Sfeer(s, (1.0, .68, .60, .15, 14, 0, 20), (.44, .56, .74, .40, -6, 0, 24))
     s.schaduw = [(176, 146, 78), (150, 84, 70), (40, 56, 88)]
@@ -469,6 +503,8 @@ def bergroute():
     k_ = s.img[24:40, 104:128]; k_[k_ == go + 1] = L
     kam = lijn([(0, 5), (20, 5), (32, 1), (60, 1), (72, 5), (90, 4), (104, 8), (132, 8), (146, 4), (164, 5), (178, 0), (210, 0), (222, 4)], .5, 9); d = yy - kam[None]
     s.img[(d >= 0) & (yy < 14) & (s.img == L)] = sn; s.img[(d < 0)] = L
+    if VER[0] == 3:                                      # de lucht loopt gewoon door tot achter de bergen, zodat de witte kam afsteekt
+        s.helling[1:4] = [(8, (170, 218, 244), (255, 176, 116), (40, 54, 112)), (24, (196, 228, 246), (255, 190, 130), (56, 72, 130))]; sneeuwberg3(s, T, gs, sn)
     # de rivier: beek over elke trede, waterval over elke wand
     val = s.k([(250, 254, 255), (206, 234, 250), (150, 206, 240), (180, 220, 246)], [(255, 240, 214), (246, 196, 190), (186, 132, 170), (216, 162, 180)], [(190, 216, 255), (128, 164, 222), (70, 102, 172), (98, 134, 198)]); s.kring(val, 4, 9 if DET[0] else 5)
     wa = s.k([(76, 174, 224), (90, 184, 230), (166, 224, 246), (90, 184, 230)], [(142, 92, 146), (160, 104, 150), (255, 196, 160), (160, 104, 150)], [(46, 74, 140), (54, 84, 150), (116, 152, 216), (54, 84, 150)]); s.kring(wa, 4, 18 if DET[0] else 6)
@@ -588,4 +624,4 @@ def kleurenberg():
 
 SCENES = [sneeuwtoppen, vrij(sneeuwtoppen), detail(sneeuwtoppen, 'sneeuwtoppen_3', True),
           detail(sneeuwtoppen, 'sneeuwtoppen_4', True, 4), detail(sneeuwtoppen, 'sneeuwtoppen_5', True, 5), hoogvlakte, vrij(hoogvlakte), detail(hoogvlakte, 'hoogvlakte_3', True), detail(hoogvlakte, 'hoogvlakte_4', True, 4),
-          bergroute, detail(bergroute, 'bergroute_2'), kleurenberg, detail(kleurenberg, 'kleurenberg_2')]
+          bergroute, detail(bergroute, 'bergroute_2'), detail(bergroute, 'bergroute_3', False, 3), kleurenberg, detail(kleurenberg, 'kleurenberg_2')]

@@ -19,8 +19,8 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | vrouw met de baret | **Ophélie** |
 | man met de gele muts | Juninho (idee van Jordi) |
 | alien | open, geen mensennaam; voorstellen Claude: Iqqo, Zuvo, Oolu |
-| vrouw met de vlechten | open, latina naam; voorstellen Claude: Marisol, Ximena, Luz |
-| man met de sombrero | open, Spaanstalig; voorstellen Claude: Facundo, Ramiro, Nacho |
+| vrouw met de vlechten | open, latina naam; voorstellen Claude: Ximena, Yesenia, Luz |
+| man met de sombrero | open, Spaanstalig; voorstellen Claude: Facundo, Nacho, Chucho |
 | blonde man, man met het vissershoedje, blonde vrouw, vrouw met de rugzak | open; voorstellen Claude: Dylan, Finn, Daisy, Nadia |
 
 De standaardnamen in `src/main_menu.c` zijn nog de oude (willekeurig, in caps); die gaan eruit zodra de lijst rond is. Voorstel Claude, wacht op Jordi: per personage een keuzelijst met de eigen naam en drie suggesties.

@@ -62,7 +62,7 @@ Diepejungle_Text_Npc6:
 
 Diepejungle_Text_Sign1:
 	.string "Astrazonas\n"
-	.string "East: Verdronken Woud$"
+	.string "East: Igapo Forest$"
 
 Diepejungle_Text_Sign2:
 	.string "Astrazonas\n"

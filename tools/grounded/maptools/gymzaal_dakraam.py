@@ -2,20 +2,20 @@
 Een vlag per luik (luik 0 = geen vlag). Een touw: het oude luik gaat dicht en de planten krimpen, dan kijkt de camera naar het nieuwe luik en groeit alles daar in twee stappen.
 Wie op een liftblad staat, gaat mee omhoog of omlaag."""
 def dakraam(Z,N,ID,h):
-    obj,sign,tekst=h['obj'],h['sign'],h['tekst']; ob=[];bg=[];s='';t=''; KL='FLAG_DAKRAAM_KLAAR'; n=[len(l) for l in Z['luiken']]
-    F=lambda z,w:f'FLAG_DAKRAAM_ZAAL{z+1}_LUIK{w+1}'; vl=[F(z,w) for z in range(3) for w in range(1,n[z])]+[KL]; wa=[('stad',*Z['mat'])]
-    s+=f'{N}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_LOAD, {N}_OnLoad\n\t.byte 0\n\n{N}_OnLoad:\n'+''.join(f'\tcall_if_set {F(z,w)}, {N}_Laad{z}_{w}\n' for z in range(3) for w in range(1,n[z]))+'\tend\n\n'
+    obj,sign,tekst=h['obj'],h['sign'],h['tekst']; ob=[];bg=[];s='';t=''; KL='FLAG_DAKRAAM_KLAAR'; GR=Z['groepen']; n=[len(l) for _,l in GR]; gz=lambda z:[g for g,(zz,_) in enumerate(GR) if zz==z]      # groep = luiken waarvan er steeds één open staat; zaal 3 heeft er twee
+    F=lambda g,w:f'FLAG_DAKRAAM_ZAAL{GR[g][0]+1}_LUIK{GR[g][1][w]+1}'; vl=[F(z,w) for z in range(len(GR)) for w in range(1,n[z])]+[KL]; wa=[('stad',*Z['mat'])]
+    s+=f'{N}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_LOAD, {N}_OnLoad\n\t.byte 0\n\n{N}_OnLoad:\n'+''.join(f'\tcall_if_set {F(z,w)}, {N}_Laad{z}_{w}\n' for z in range(len(GR)) for w in range(1,n[z]))+'\tend\n\n'
     def zet(label,z,van,naar):
         """cellen van zaal z die tussen twee standen verschillen"""
         c=[(x,y,m[naar]) for x,y,m in Z['wissels'][str(z)] if m[van]!=m[naar]]; assert c,label
         return f'{label}:\n'+''.join(f'\tsetmetatile {x}, {y}, {m[0]}, {("FALSE","TRUE")[m[1]]}\n' for x,y,m in c)+'\treturn\n\n'
-    for z in range(3):
+    for z in range(len(GR)):
         for w in range(n[z]):
             s+=zet(f'{N}_Dicht{z}_{w}',z,w,4)+zet(f'{N}_Half{z}_{w}',z,4,5+w)+zet(f'{N}_Vol{z}_{w}',z,5+w,w)
             if w: s+=zet(f'{N}_Laad{z}_{w}',z,0,w)
     # het oude luik dicht: gedeeld per zaal; wie op het grote blad staat, zakt mee
-    lift=lambda z,w:[l for l in Z['liften'] if l['zaal']==z and l['luik']==w]
-    for z in range(3):
+    lift=lambda z,w:[l for l in Z['liften'] if l['groep']==[z,w]]
+    for z in range(len(GR)):
         s+=f'{N}_Sluit{z}:\n'+''.join(f'\tgoto_if_set {F(z,w)}, {N}_Sluit{z}_{w}\n' for w in range(1,n[z]))+f'\tgoto {N}_Sluit{z}_0\n\n'
         for w in range(n[z]):
             s+=f'{N}_Sluit{z}_{w}:\n'+(f'\tclearflag {F(z,w)}\n' if w else '')+f'\tcall {N}_Dicht{z}_{w}\n\tplayse SE_M_ABSORB_2\n\tspecial DrawWholeMapView\n'
@@ -26,7 +26,7 @@ def dakraam(Z,N,ID,h):
     # touwen
     kn=lambda v,r:0 if abs(v)<=r else v-r if v>0 else v+r; mv=lambda x,y:'\twalk_faster_right\n'*max(0,x)+'\twalk_faster_left\n'*max(0,-x)+'\twalk_faster_down\n'*max(0,y)+'\twalk_faster_up\n'*max(0,-y)
     for i,q in enumerate(Z['touwen']):
-        z,w=q['zaal'],q['luik']; x,y=q['plek']; e=f'{N}_EventScript_Touw{i}'; a,b=Z['luiken'][z][w]; mx,my=a+2.5,b+2.5
+        z,w=q['groep']; x,y=q['plek']; e=f'{N}_EventScript_Touw{i}'; a,b=Z['luiken'][q['zaal']][q['luik']]; mx,my=a+2.5,b+2.5
         dx,dy=[int(v) for v in (kn(round(mx-x),3),kn(round(my-y-1),1))]                       # het hele vlak van 6x6 in beeld (scherm 15x10)
         s+=f'{e}::\n\tlockall\n'+(f'\tgoto_if_set {F(z,w)}, {N}_EventScript_AlOpen\n' if w else ''.join(f'\tgoto_if_set {F(z,j)}, {e}Trek\n' for j in range(1,n[z]))+f'\tgoto {N}_EventScript_AlOpen\n{e}Trek:\n')
         s+=f'\tgetplayerxy VAR_TEMP_0, VAR_TEMP_1\n\tcall {N}_Plaats\n\tplayse SE_SWITCH\n\tdelay 12\n\tcall {N}_Sluit{z}\n'
@@ -49,7 +49,7 @@ def dakraam(Z,N,ID,h):
     s+=f'{N}_EventScript_AlOpen::\n\tmsgbox {N}_Text_AlOpen, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_AlOpen','This window is already open. The sun has nothing to add.')
     # bellen: de zaal terug naar het begin
     for z in range(3):
-        x,y=Z['start'][z]; s+=f'{N}_EventScript_Bel{z}::\n\tlockall\n\tmsgbox {N}_Text_Bel, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {N}_EventScript_Niet\n\tplayse SE_M_HEAL_BELL\n\tdelay 30\n'+''.join(f'\tclearflag {F(z,w)}\n' for w in range(1,n[z]))+f'\twarp MAP_{ID}, {x}, {y}\n\twaitstate\n\treleaseall\n\tend\n\n'
+        x,y=Z['start'][z]; s+=f'{N}_EventScript_Bel{z}::\n\tlockall\n\tmsgbox {N}_Text_Bel, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {N}_EventScript_Niet\n\tplayse SE_M_HEAL_BELL\n\tdelay 30\n'+''.join(f'\tclearflag {F(g,w)}\n' for g in gz(z) for w in range(1,n[g]))+f'\twarp MAP_{ID}, {x}, {y}\n\twaitstate\n\treleaseall\n\tend\n\n'
     bg+=[sign(*b['plek'],f'{N}_EventScript_Bel{b["zaal"]}') for b in Z['bellen']]
     s+=f'{N}_EventScript_Niet::\n\treleaseall\n\tend\n\n'; t+=tekst(f'{N}_Text_Bel','A garden bell. Ring it, and the family puts every window in this garden back the way it was, and you back at the gate.|Ring it?')
     # holle wortel: korte weg
@@ -62,6 +62,8 @@ def dakraam(Z,N,ID,h):
         e=f'{N}_EventScript_Npc{i}'; so=gfx[5:] if gfx.startswith('poke:') else None; ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({so})' if so else 'OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,e,mv='MOVEMENT_TYPE_'+(kijkt if kijkt[:4]=='LOOK' else 'FACE_'+kijkt.replace('FACE_',''))))
         if so: s+=f'{e}::\n\tlock\n\twaitse\n\tplaymoncry SPECIES_{so}, CRY_MODE_NORMAL\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)
         else: s+=f'{e}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=tekst(f'{N}_Text_Npc{i}',txt)
+    for q in Z['trainers']:                                       # zicht 1: ze spreken je aan op de cel ernaast en lopen dus nooit
+        _,o,a,b=h['trainer'](N,q['kl'],q['naam'],q['team'],q['intro'],q['verlies'],q['na'],*q['plek'],'MOVEMENT_TYPE_FACE_'+q['kijkt'],1); ob.append(o); s+=a; t+=b
     for i,(x,y,txt) in enumerate(Z['borden'],1): bg.append(sign(x,y,f'{N}_EventScript_Bord{i}')); s+=f'{N}_EventScript_Bord{i}::\n\tmsgbox {N}_Text_Bord{i}, MSGBOX_SIGN\n\tend\n\n'; t+=tekst(f'{N}_Text_Bord{i}',txt)
     lx,ly=Z['leader']; bg.append(sign(lx,ly-1,f'{N}_EventScript_Podium')); s+=f'{N}_EventScript_Podium::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=tekst(f'{N}_Text_Podium','Reserved for the Gym Leader. Someone has started growing cress on it.')
     return ob,wa,bg,s+t,vl

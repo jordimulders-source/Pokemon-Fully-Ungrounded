@@ -49,14 +49,14 @@ Tafelberg_Text_EmperatrizPost:
 	.string "as if I was the rare one.$"
 
 Tafelberg_Text_Sign1:
-	.string "Tafelberg\n"
-	.string "North: Nevelwoud$"
+	.string "Mesa Perdida\n"
+	.string "North: Shady Woods$"
 
 Tafelberg_Text_Sign2:
-	.string "Tafelberg\n"
+	.string "Mesa Perdida\n"
 	.string "East: Switi Moksi City$"
 
 Tafelberg_Text_Sign3:
-	.string "Tafelberg\n"
-	.string "South: Kruinwoud$"
+	.string "Mesa Perdida\n"
+	.string "South: Canopia$"
 

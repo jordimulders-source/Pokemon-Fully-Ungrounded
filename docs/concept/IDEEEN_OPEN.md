@@ -65,27 +65,25 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 
 ### Plekken en dungeons
 De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog niet (`kaarten/proto6/README.md`, `kaarten/keuring_27dec/README.md`).
-- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Wolken bestaat. r1039
-- **Industriële facility** met "kapotte machines en mogelijk zuurbaden of atomic spul". Alleen het gebouw staat er, deur op slot. r1040
-- **Psychic tempel** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041
-- **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042
-- **Glitch city en krimpwereld** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052
+- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Wolken bestaat. r1039 **Besluit (Jordi, 30 dec):** "ja het wolken gebied moet uit meerdere zones bestaan en uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu". Staat in `TODO.md`.
+- **Industriële facility** met "kapotte machines en mogelijk zuurbaden of atomic spul". Alleen het gebouw staat er, deur op slot. r1040 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
+- **Psychic tempel** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
+- **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
+- **Glitch city en krimpwereld** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Spooktunnel met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof".
 - **Ruimte en diepe zee als mysterieuze gebieden** (12 nov): "twee van de grootste mysteries in ons bestaan". Eerste kaarten en Regicosmo/Regiaqua bestaan; hoe je de ruimte in gaat is open (`MAPPING.md`). r664 Jordi (30 dec) over de ruimte in gaan: "moeten we nog doen".
 - **Dood koraal** als plek voor Corsola/Cursola. r583 Jordi (30 dec): "om meer variatie te creëren onder water".
 - **Huacasa als nep-ingang:** "De speler denkt dat het een ingang is in game en dan blijkt de hele tempel tot leven te komen" (23 nov). Pokémon is af, nog niet geplaatst. r595
-- **Vroeg een klein randje van de Amazone bezoeken** (9 nov). De Jungle-afdaling bestaat, maar gaat pas van de andere kant open. r603
+- **Vroeg een klein randje van de Amazone bezoeken** (9 nov). De Jungle-afdaling bestaat, maar gaat pas van de andere kant open. r603 **Akkoord (Jordi, 30 dec):** "en ja vroeg in de game een stukje jungle". Staat in `TODO.md`.
 
 ### Verhaal en personages
 De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 - **Meerdere gangs**, van bijna komisch tot echt gevaarlijk, en een **overheid die de natuur vernietigt**, waardoor legendaries woedend worden (22 okt). r279-282 Jordi (30 dec), gangs: "zijn we ook al mee bezig, maar komen er nog meer"; overheid: "komt erin".
-- **Galápagos-spotlijster** voor het verhaal. r570
-- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475 Jordi (30 dec): "ja lijkt me een goed idee, in de bossen ergens? wat is logisch?" Voorstel Claude: het Oerwouddorp (bestaat al, Picapau leeft op de route erboven, Liana Drop 4); wacht op Jordi.
+- **Picapau-gemeenschap:** Picapau wekt stroom door op droog hout uit bliksembomen te roffelen en een hele gemeenschap draait daarop (5 nov). De uitwerking als dorp is van Claude. r473-475 Jordi (30 dec): "ja lijkt me een goed idee, in de bossen ergens? wat is logisch?" Voorstel Claude: het Oerwouddorp (bestaat al, Picapau leeft op de route erboven, Liana Drop 4); **akkoord (30 dec).**
 - **Een paar cameo's** zijn leuk; wie en waar is open. r239 Jordi (30 dec): "komt organisch".
 
 ### Gameplay
-- **Voetbal-minigame in de Argentinië-regio**, als het technisch kan (22 okt). r284
-- **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650
+- **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650 Jordi (30 dec): "voorlopig goed, maar blijven monitoren".
 
 ### Muziek en presentatie
 In `IDEEEN.md` staat hierover vrijwel niets van Jordi. Wat open is: `docs/stand/MUZIEK.md`, `docs/stand/PRESENTATIE.md` en `TODO.md`. Uit `MUZIEK.md`: een van de gangs krijgt reggaeton (eerste versies afgekeurd of nog bezig).
@@ -134,6 +132,7 @@ Door Jordi, tenzij anders vermeld.
   - De gewone Sableye blijft Rock/Ghost: terug naar Ghost/Dark was alleen een idee voor als de regionale vorm er kwam.
   - De rest van de Pokémon-ideeën blijft staan: niet opnieuw voorleggen zonder aanleiding.
 - **30 dec, ronde 2 (de rest), letterlijk:** "We hebben wel al mate als pokemon, dus die mag verder weg"; over de voorstellen van Claude zonder reactie: "mag weg idd".
+  - Ook weg (30 dec): "spotlijster mag weg. Voetbal minigame eruit."
   - Weg: mate als item, move of ability, en deze voorstellen van Claude (niet opnieuw voorstellen):
     - **Plekken:** ruïne waar de tijd stilstaat, omgekeerde wereld. r1049-1050, r1052
     - **Convergente soorten:** Doduo-nandoe, Swinub-pekari, Relicanth-longvis, Ekans-koraalslang, Lickitung-miereneter, Phanpy-tapir. r627-633

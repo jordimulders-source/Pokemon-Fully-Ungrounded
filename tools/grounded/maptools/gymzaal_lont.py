@@ -31,6 +31,10 @@ def uitleg(Z,vlag,sign,T,E,N):
             if hek: bord(f'Hek{g}',[d['plaat']],vlag[g],f'There is a gate in the floor here. The rope with {m} holds it down.',f'The gate is up. The rope with {m} is gone.')
             else: bord(f'Brug{g}',[d['cel'][0],d['cel'][-1]],vlag[g],f'The bridge is up. The rope with {m} is holding it.',None)
     return bg,s,t
+# wie in een nis staat, vecht: (uiterlijk, naam, team, begin, verloren). Zij zien alleen de cel recht voor zich, dus ze lopen nooit en blokkeren niets; hun oude tip (MENSEN in lont.py) komt na het gevecht
+TRAINERS=dict(hiker=('hik','Crisanto','SLUGMA 26,TORKOAL 27',"You there, with the leaky bag! Nobody walks past my corner for free!","Burnt out."),
+ expert_f=('exf','Herminia','HOUNDOOM 27,CARKOL 28',"I have been baking pots for fifty years. You look a little raw to me.","Well done. And I mean that as a cook."),
+ camper=('cam','Nando','SALANDIT 27,CHARCADET 28',"Zzz... I sleep with my eyes open... And I battle that way too... Zzz...","Zzz... Good match... Zzz..."))
 def lont(Z,N,ID,h):
     obj,sign,tekst=h['obj'],h['sign'],h['tekst']; ob=[];bg=[];t='';s=''; KL='FLAG_LONT_KLAAR'; vlag={}
     for i,z in enumerate(Z['zalen'],1):
@@ -51,6 +55,7 @@ def lont(Z,N,ID,h):
     s+=f'{E("LiftUit")}::\n\tlockall\n\tsetflag {KL}\n\tplayse SE_ELEVATOR\n\twarp MAP_{ID}, {ix}, {iy+1}\n\twaitstate\n\treleaseall\n\tend\n\n'
     bg+=[sign(ix,iy,E('LiftIn')),sign(ux,uy,E('LiftUit'))]; t+=T('Vast','A lift for finished pots. It is parked at the top, and nobody up there is sending it down.')
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1):
+        if gfx in TRAINERS: kl,nm,team,in_,uit_=TRAINERS[gfx]; _,o_,s_,t_=h['trainer'](N,kl,nm,team,in_,uit_,txt,x,y,'MOVEMENT_TYPE_FACE_RIGHT' if gfx=='expert_f' else 'MOVEMENT_TYPE_FACE_DOWN'); ob.append(o_); s+=s_; t+=t_; continue
         slaapt=txt.startswith('Zzz'); ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,E(f'Npc{i}'),mv='MOVEMENT_TYPE_FACE_DOWN' if slaapt or i>1 else 'MOVEMENT_TYPE_LOOK_AROUND'))
         s+=f'{E(f"Npc{i}")}::\n'+(f'\tlockall\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_DEFAULT\n\treleaseall\n' if slaapt else f'\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n')+'\tend\n\n'; t+=T(f'Npc{i}',txt)
     lx,ly=Z['leader']; bg.append(sign(lx,ly-1,E('Podium'))); s+=f'{E("Podium")}::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=T('Podium','Reserved for the Gym Leader. The seat is still warm. So is everything else in here.')

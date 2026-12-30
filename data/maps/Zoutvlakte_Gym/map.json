@@ -16,9 +16,48 @@
   "connections": null,
   "object_events": [
     {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 36,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Zoutvlakte_Gym_EventScript_Placido",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "x": 24,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Zoutvlakte_Gym_EventScript_Salome",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 11,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Zoutvlakte_Gym_EventScript_Eusebio",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
-      "x": 9,
-      "y": 42,
+      "x": 4,
+      "y": 43,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -26,19 +65,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Zoutvlakte_Gym_EventScript_Npc1",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 13,
-      "y": 27,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Zoutvlakte_Gym_EventScript_Npc2",
       "flag": "0"
     }
   ],
@@ -52,28 +78,28 @@
     },
     {
       "x": 3,
-      "y": 41,
+      "y": 36,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE_GYM",
       "dest_warp_id": "2"
     },
     {
       "x": 26,
-      "y": 41,
+      "y": 36,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE_GYM",
       "dest_warp_id": "1"
     },
     {
-      "x": 3,
-      "y": 30,
+      "x": 13,
+      "y": 41,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE_GYM",
       "dest_warp_id": "4"
     },
     {
-      "x": 26,
-      "y": 30,
+      "x": 36,
+      "y": 41,
       "elevation": 0,
       "dest_map": "MAP_ZOUTVLAKTE_GYM",
       "dest_warp_id": "3"
@@ -111,7 +137,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 7,
+      "x": 1,
       "y": 36,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -120,7 +146,7 @@
     {
       "type": "sign",
       "x": 13,
-      "y": 25,
+      "y": 36,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Zoutvlakte_Gym_EventScript_Stop1"
@@ -128,7 +154,7 @@
     {
       "type": "sign",
       "x": 11,
-      "y": 25,
+      "y": 36,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Zoutvlakte_Gym_EventScript_Stop2"
@@ -136,7 +162,7 @@
     {
       "type": "sign",
       "x": 13,
-      "y": 14,
+      "y": 25,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Zoutvlakte_Gym_EventScript_Stop3"
@@ -144,10 +170,58 @@
     {
       "type": "sign",
       "x": 11,
-      "y": 14,
+      "y": 25,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Zoutvlakte_Gym_EventScript_Stop4"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop5"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop6"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop7"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop8"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop9"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Stop10"
     },
     {
       "type": "sign",
@@ -155,19 +229,19 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Zoutvlakte_Gym_EventScript_Stop5"
+      "script": "Zoutvlakte_Gym_EventScript_Stop11"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Zoutvlakte_Gym_EventScript_Lift0"
     },
     {
       "type": "sign",
       "x": 1,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Zoutvlakte_Gym_EventScript_Lift1"
-    },
-    {
-      "type": "sign",
-      "x": 24,
       "y": 32,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -175,15 +249,7 @@
     },
     {
       "type": "sign",
-      "x": 24,
-      "y": 21,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Zoutvlakte_Gym_EventScript_Lift2"
-    },
-    {
-      "type": "sign",
-      "x": 13,
+      "x": 1,
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -192,7 +258,7 @@
     {
       "type": "sign",
       "x": 1,
-      "y": 41,
+      "y": 43,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Zoutvlakte_Gym_EventScript_LiftIn"

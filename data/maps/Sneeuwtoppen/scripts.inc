@@ -42,10 +42,10 @@ Sneeuwtoppen_Text_IgnacioPost:
 	.string "I rebuilt him. We are fine now.$"
 
 Sneeuwtoppen_Text_Sign1:
-	.string "Sneeuwtoppen\n"
+	.string "Dientes Blancos\n"
 	.string "East: Pincho Road$"
 
 Sneeuwtoppen_Text_Sign2:
-	.string "Sneeuwtoppen\n"
-	.string "South: Meren$"
+	.string "Dientes Blancos\n"
+	.string "South: Chocolago$"
 

@@ -66,14 +66,14 @@ Kloven_Text_MarisolPost:
 	.string "day.$"
 
 Kloven_Text_Sign1:
-	.string "Kloven\n"
+	.string "Cumbia Canyon\n"
 	.string "North: Pincho Road$"
 
 Kloven_Text_Sign2:
-	.string "Kloven\n"
-	.string "West: Kloofdorp$"
+	.string "Cumbia Canyon\n"
+	.string "West: Terrazul$"
 
 Kloven_Text_Sign3:
-	.string "Kloven\n"
-	.string "East: Schroothoop$"
+	.string "Cumbia Canyon\n"
+	.string "East: Station Unknown$"
 

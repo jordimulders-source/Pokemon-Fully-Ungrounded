@@ -1,17 +1,22 @@
 """Gym 6 (Bug, Rio de Saudade): De Stoet in de ROM. Aangeroepen via GYM in gymzalen.py; tekening en puzzel: tools/concept/kaarten/stoet.py, spelregels: src/gym_stoet.c.
 Schrijft ook src/data/gym_stoet.h (trommels en poorten). De dansers staan vooraan in de objectenlijst: local id 1..STOET_DANSERS."""
 import os
+from sielo_regio import KL
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
 ZK=[f'FLAG_STOET_ZAAL{i}' for i in (1,2,3)]; HEK='FLAG_STOET_HEK'
-# per danser: aanspreken, tekst als zijn zaal gehaald is
-TEKST=[("Finally, somebody to follow! I have been standing here dressed as a leg.","We'll keep the drums warm. Go on!"),
- ("I'm the smallest, so I get to be anywhere. Right behind you!","That was only two of us. Imagine six!"),
- ("I danced in from the harbor. The wrong harbor, but the right party.","A sailor always knows his way out. This time somebody else did."),
- ("Watch the wings, honey. They took me a week.","Not a single feather lost. Well, scale. Bugs have scales."),
- ("Is there food at the end of this line? No? Oh well. I'm in.","I have found the food. It was behind the float."),
- ("I was hiding behind the bee. He's a good listener.","I told the bee everything."),
- ("Art is a line. Today it is a line with legs.",""),("I wore the wrong shoes. Let's go before I notice.",""),("I have been in this line since 1974. It has moved a little.",""),
- ("My float is around my waist. Budget cuts.",""),("Hands on shoulders, right? I practiced on my brother.",""),("If anyone asks, I'm segment six.","")]
+# per danser: sleutel uit KL (uiterlijk, klasse en foto; het uiterlijk staat ook in SPELERS van stoet.py), naam, team, aanspreken, verliestekst, tekst als zijn zaal gehaald is
+DANS=[('bug','Joao','ARIADOS 50,PINSIR 50',"Finally, somebody to follow! I have been standing here dressed as a leg.|But I only follow people who can win.","Good. A leg should not lead.","We'll keep the drums warm. Go on!"),
+ ('par','Bia','VIVILLON 51',"The line follows the parasol. That is how a parade works.|Show me you can keep up with it.","The parasol goes down.","That was only two of us. Imagine six!"),
+ ('sai','Caetano','ARAQUANID 50,GOLISOPOD 50',"I danced in from the harbor. The wrong harbor, but the right party.|My crew has sea legs. A lot of legs.","Man overboard.","A sailor always knows his way out. This time somebody else did."),
+ ('bea','Iracema','MASQUERAIN 50,FROSMOTH 51',"Watch the wings, honey. They took me a week.|Let's see what yours can do.","One feather loose. I can live with that.","Bugs have scales, not feathers. I found out after I glued them on."),
+ ('hik','Zeca','FORRETRESS 51,HARVESTILT 50',"Is there food at the end of this line? No?|Then at least help me work up an appetite.","Now I'm hungry and beaten.","I have found the food. It was behind the float."),
+ ('las','Luana','PURRPILLAR 50,ILLUMISE 51',"I was hiding by the Yanma. It's a good listener.|It says I can take you.","The Yanma was wrong.","I told the Yanma everything."),
+ ('gen','Otavio','ORBEETLE 51,VESPIQUEN 50',"Art is a line. Today it is a line with legs.|Let us see whether yours is worth standing in.","A strong line. Hardly a smudge.",""),
+ ('cof','Dalva','LEDINAUT 52',"I wore the wrong shoes. I did bring the right Pokémon.","It wasn't the shoes.",""),
+ ('exp','Tino','HERACROSS 52',"I have been in this line since 1974. It has moved a little.|Nobody has gotten me out of it yet.","There. It moved again.",""),
+ ('hex','Nina','SHEDINJA 51,GALVANTULA 51',"They gave me the back of the costume. I can't see a thing in there.|My Pokémon can.","That one I felt.",""),
+ ('you','Rafinha','YANMEGA 50,BUZZQUITO 51',"Hands on shoulders, right? I practiced on my brother.|Battling too. He won.","Don't tell my brother.",""),
+ ('pic','Celia','KRICKESTRO 52',"If anyone asks, I'm segment six.|Segment six also conducts the band.","Segment six is out of tune.","")]
 def stoet(Z,N,ID,h):
     obj,warp,sign,tekst=h['obj'],h['warp'],h['sign'],h['tekst']; ob=[];wa=[];bg=[];s='';t=''
     DA=Z['dansers']; PO=sorted(Z['poorten'],key=lambda p:p['groep']); TR=Z['trommels']; NG=len(PO); vlag=[ZK[p['zaal']] if p['deur'] else HEK for p in PO]; wis=lambda e:Z['wissels'][str(e)]
@@ -39,14 +44,13 @@ def stoet(Z,N,ID,h):
     t+=tekst(f'{N}_Text_Liggen','The caterpillar is complete. It lies down on the floor.|Nobody told you about this part.')+tekst(f'{N}_Text_Weg','They have been working on those wings since last carnival.')
     # ---- dansers
     for i,d in enumerate(DA,1):
-        z=d['zaal']; ob.append(obj('OBJ_EVENT_GFX_'+d['gfx'].upper(),*d['plek'],3,f'{N}_EventScript_Danser{i}',flag=ZK[2] if z==2 else '0',mv='MOVEMENT_TYPE_WALK_IN_PLACE_DOWN'))
+        z=d['zaal']; kl,nm,team,praat,verlies,klaar=DANS[i-1]; tid,_,_,tt=h['trainer'](N,kl,nm,team,verlies=verlies); t+=tt; assert KL[kl][0]==d['gfx'],(nm,d['gfx'])
+        ob.append(obj('OBJ_EVENT_GFX_'+d['gfx'].upper(),*d['plek'],3,f'{N}_EventScript_Danser{i}',flag=ZK[2] if z==2 else '0',mv='MOVEMENT_TYPE_WALK_IN_PLACE_DOWN'))
         s+=f'{N}_EventScript_Danser{i}::\n\tlock\n\tfaceplayer\n'+(f'\tgoto_if_set {ZK[z]}, {N}_EventScript_Klaar{i}\n' if z<2 else '')
-        s+=f'\tspecial Stoet_InStoet\n\tgoto_if_eq VAR_RESULT, TRUE, {N}_EventScript_Loslaten{z}\n\tmsgbox {N}_Text_Danser{i}, MSGBOX_DEFAULT\n'
-        s+=f'\tcall {N}_EventScript_Gevecht{i}\n\tgoto {N}_EventScript_SluitAan\n\n'
-        # HIER KOMT HET GEVECHT zodra er trainernummers vrij zijn: één regel vóór de return, bijv. trainerbattle_no_intro TRAINER_STOET_<i>, <verliestekst>
-        s+=f'@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)\n{N}_EventScript_Gevecht{i}:\n\treturn\n\n'
-        if z<2: s+=f'{N}_EventScript_Klaar{i}:\n\tmsgbox {N}_Text_Klaar{i}, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; t+=tekst(f'{N}_Text_Klaar{i}',TEKST[i-1][1])
-        t+=tekst(f'{N}_Text_Danser{i}',TEKST[i-1][0])
+        # eerst vechten, dan aansluiten; al verslagen = meteen aansluiten, dus opnieuw beginnen kost nooit een tweede gevecht
+        s+=f'\tspecial Stoet_InStoet\n\tgoto_if_eq VAR_RESULT, TRUE, {N}_EventScript_Loslaten{z}\n\tgoto_if_defeated {tid}, {N}_EventScript_SluitAan\n\tmsgbox {N}_Text_Danser{i}, MSGBOX_DEFAULT\n\ttrainerbattle_no_intro {tid}, {N}_Text_{nm}Defeat\n\tgoto {N}_EventScript_SluitAan\n\n'
+        if z<2: s+=f'{N}_EventScript_Klaar{i}:\n\tmsgbox {N}_Text_Klaar{i}, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; t+=tekst(f'{N}_Text_Klaar{i}',klaar)
+        t+=tekst(f'{N}_Text_Danser{i}',praat)
     s+=f'{N}_EventScript_SluitAan:\n\tclosemessage\n\tplayse SE_M_CHARM\n\tapplymovement VAR_LAST_TALKED, {N}_Movement_Hop\n\twaitmovement 0\n\tspecial Stoet_SluitAan\n\trelease\n\tend\n\n{N}_Movement_Hop:\n\tjump_in_place_down\n\tstep_end\n\n'
     # ---- opnieuw beginnen: aan de staart of aan het bordje naast de mat
     t+=tekst(f'{N}_Text_Loslaten','Stuck? We can all let go and start this room over.')+tekst(f'{N}_Text_Bord','A sign with an arrow going in a circle. The line lets go and everyone returns to their spot.|Start this room over?')

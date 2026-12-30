@@ -93,6 +93,14 @@ def merk(c,x,y,p,groot=1):
         for i in range(7):
             a,b=abs(i-3),abs(j-3); q=dict(driehoek=a<=(j+1)/2 and j<6,rond=math.hypot(a,b)<3.2,blok=a<3 and b<3,ruit=a+b<=3,kruis=(a<1.5 or b<1.5) and max(a,b)<=3)[v]
             if q: c.p(x+i,y+j,WIT)
+LIJN=hx('502c2c')[0]                                            # één buitenlijn voor alles wat in deze gym staat (Jordi, 30 dec: "mogen nog net wat consistenter, beetje lo-fi"); zelfde als de rand van de muurtjes
+def een_lijn(o):
+    """donkere buitenrand van een voorwerp krijgt de lijnkleur van de zaal"""
+    a=o.a; al=np.pad(a[...,3]>0,1); rand=(a[...,3]>0)&~(al[:-2,1:-1]&al[2:,1:-1]&al[1:-1,:-2]&al[1:-1,2:]); l=a[...,:3].astype(int)@np.array([3,6,1])//10; a[rand&(l<85),:3]=LIJN; return o
+def brok(x,y):
+    """steenkooltjes van 6x5 in verband: 0 = gloeiende kier, 1 = brok, 2 = licht op de bovenkant van het brok"""
+    r_=y//5; i,j=(x+r_%2*3)%6,y%5
+    return 0 if i==5 or j==4 or (i in(0,4) and j in(0,3)) else 2 if j==0 or (i==0 and j==1) else 1
 # ---- voorwerpen: elk met bovenvlak, voorkant en (via `schim`) een schaduw op de vloer
 def korf():
     """vuurschaal op een voet: gouden rand, een bult kooltjes erin; 14 breed, zodat er rondom lucht blijft. De vlam zelf is een sprite"""
@@ -102,7 +110,7 @@ def korf():
             i=(x-7.5)/6.3; d=math.hypot(i,(y-6)/4.1)
             if d<=1:
                 g=math.hypot((x-7.5)/5.1,(y-6)/3)
-                c.p(x,y,(GOUD[0] if y<6 and x<9 else GOUD[1] if x<12 else GOUD[2]) if g>1 else KRUIT[4] if g>.86 else KOOL[2] if (x,y) in ((5,6),(9,5),(10,7),(7,7)) else KOOL[3] if (x,y) in ((6,6),(10,5),(9,7),(8,7)) else KRUIT[0] if (x+y)%3==0 else KRUIT[1])
+                c.p(x,y,(GOUD[0] if y<6 and x<9 else GOUD[1] if x<12 else GOUD[2]) if g>1 else KRUIT[4] if g>.86 else (KOOL[3],KRUIT[2],KRUIT[0])[brok(x+3,y+1)])
             elif y>6 and abs(i)<=1 and y<=8+6.6*math.sqrt(1-i*i): c.p(x,y,GOUD[3] if y<7+3.7*math.sqrt(1-i*i) else J[0] if x<5 else J[1] if x<9 else J[2] if x<12 else J[3])
     c.outline(J[4]); return c
 NACHTIJZER=hx('c0a8b0','887080','605060','443848','281c28')
@@ -121,7 +129,7 @@ def touwpaal(p,om):
         for i,(y,a,b) in enumerate(((18,2,13),(21,1,14),(24,1,14))):
             c.r(a+1,y-1,b-1,y+3,TOUW[4]); c.r(a,y,b,y+2,TOUW[4])
             for x in range(a+1,b):
-                for j in range(3): t=(x+j*2+i)%5; c.p(x,y+j,TOUW[3] if t==0 or j==2 and t==1 else TOUW[0] if j==0 and x<9 else TOUW[1] if j<2 and x<11 else TOUW[2])
+                for j in range(3): c.p(x,y+j,TOUW[3] if (x+j)%5==0 else TOUW[2] if j==2 or x>11 else TOUW[0] if j==0 and x<9 else TOUW[1])
         c.r(9,26,13,29,TOUW[4]); c.r(10,26,11,28,TOUW[1]); c.r(11,28,12,28,TOUW[2]); c.p(10,27,TOUW[3])
     bord(c,p,2,3); return c
 def merksteen(p):
@@ -158,7 +166,8 @@ def hek(op):
     J=NACHTIJZER
     if not op:
         c=C(16,16); c.r(0,3,15,12,STEEN[4]); c.r(0,4,15,9,STEEN[1]); c.r(0,4,15,4,STEEN[0]); c.r(0,10,15,11,STEEN[3]); c.r(0,6,15,8,J[4])
-        for x in range(2,16,4): c.r(x-1,4,x+1,8,J[4]); c.r(x,4,x,7,J[0]); c.p(x+1,6,J[2]); c.p(x,3,J[4])
+        c.r(0,5,15,8,J[4])
+        for x in range(1,16,4): c.r(x,6,x,8,J[0]); c.r(x+1,5,x+1,8,WIT); c.r(x+2,6,x+2,8,J[2])
         return c
     c=C(16,31)
     for x in range(2,16,4): c.r(x-1,4,x+1,30,J[4]); c.r(x-1,5,x-1,29,J[0]); c.r(x,3,x,29,J[1]); c.p(x,2,J[4]); c.p(x,4,WIT)
@@ -294,7 +303,7 @@ def eindje(K,k,q,g=None):
     u,v=pts[-1]; B(u,v,3)
     for i,(u,v) in enumerate(pts):                              # drie strengen breed, schuin gedraaid; de laatste drie px zijn een rafel van vijf breed
         n=2 if i>=len(pts)-3 else 1
-        for t in range(-n,n+1): R=TOUW[3] if (n==1 and (i+t)%4==0) or (n==2 and t%2 and i==len(pts)-1) else TOUW[0] if t<=0 else TOUW[1]; c.p(u+(0 if h else t),v+(t if h else 0),R)
+        for t in range(-n,n+1): R=TOUW[3] if (n==1 and (i+t)%5==0) or (n==2 and t%2 and i==len(pts)-1) else TOUW[0] if t<0 else TOUW[1] if t==0 else TOUW[2]; c.p(u+(0 if h else t),v+(t if h else 0),R)
 def teken():
     K=Zaal(W,H,2,'lont'); vl=np.zeros((H,W),bool); D=dict(zalen=[]); niche=[]; nis_=[]; mat=(DEURX,FY+2)
     vl[LY:LY+8,OX:OX+15]=True; vl[FY:FY+2,OX+3:OX+12]=True; vl[FY+2,DEURX]=True
@@ -321,7 +330,7 @@ def teken():
     for z,info in enumerate(D['zalen']):
         info['dg']=g; g+=1; x,y=info['deur']; vl[y-2:y+1,x]=True
     x=DEURX; vl[FY-3:FY,x]=True; vl|=gang
-    ALK=[(OX+11,OY[0]+3),(OX+10,OY[1]+3),(OX+4,OY[2]+3)]             # alkoven voor mensen
+    ALK=[(OX+11,OY[0]+3),(OX+4,OY[1]+6),(OX+4,OY[2]+3)]             # alkoven voor mensen
     ALK=[a for a in ALK if not vl[a[1],a[0]]]; D['alk']=ALK
     for x,y in ALK: vl[y,x]=True
     # kamer = vloer plus de muurtjes ertussen; haard = stenen plaat onder de oven; werk = de werkplaats in zaal 2
@@ -448,6 +457,7 @@ def teken():
         for q in D['zalen']:
             for x in (OX+2,OX+12):
                 if (x,q['o']-1) not in nis_: hang(k,c,raam(),x*P-6,q['o']*P-29)
+    for k in range(2): [een_lijn(o) for _,_,_,o in K.ob[k] if NAAM(o)!='zuil']
     D.update(mat=mat,leader=(cx,y0+4),lift_in=(OX+10,FY-1),lift_uit=(LX,LY-1),leiderkorven=[(cx-5,y0+4),(cx+5,y0+4)],leidermond=(cx,y0+2)); K.gedrag[mat[1],mat[0]]=MBN['MB_SOUTH_ARROW_WARP']; K.gang=gang; K.vl=vl; K.kant=bm&((af<=1)|voor|rand); K.los=LOS
     return K,D
 def overlap(K,D,lucht=1):
@@ -476,7 +486,7 @@ for _n in 'korf touwpaal merksteen brugplank hek emmer kruitvat stookoven deur_d
 def raam(): return bn.raam_(uit='bergen',gord=ROOD)
 def plaatvloer(c,X,Y,w,h):
     """stenen plaat waar de oven op staat: bovenvlak van grote tegels, voorrand van 4 px"""
-    R=PLAAT; c.r(X,Y,X+w-1,Y+h-1,R[4]); c.r(X+1,Y+1,X+w-2,Y+h-6,R[1]); c.r(X+1,Y+1,X+w-2,Y+1,R[0]); c.r(X+1,Y+1,X+1,Y+h-6,R[0]); c.r(X+1,Y+h-5,X+w-2,Y+h-5,R[0]); c.r(X+1,Y+h-4,X+w-2,Y+h-2,R[2])
+    R=PLAAT; c.r(X,Y,X+w-1,Y+h-1,LIJN); c.r(X+1,Y+1,X+w-2,Y+h-6,R[1]); c.r(X+1,Y+1,X+w-2,Y+1,R[0]); c.r(X+1,Y+1,X+1,Y+h-6,R[0]); c.r(X+1,Y+h-5,X+w-2,Y+h-5,R[0]); c.r(X+1,Y+h-4,X+w-2,Y+h-2,R[2])
     for i in range(X+11,X+w-4,11): c.r(i,Y+2,i,Y+h-6,R[2]); c.r(i,Y+h-4,i,Y+h-2,R[3])
     for j in range(Y+10,Y+h-8,10): c.r(X+2,j,X+w-3,j,R[2])
 PLAAT=STEEN
@@ -492,10 +502,8 @@ def kuil(c,X,Y,w,h):
             rand=r==2 or x in(0,w-1) or y in(0,h-1); a,b=X+x,Y+y
             if rand: c.p(a,b,MUUR[4])
             elif y<6: c.p(a,b,MUUR[4] if y==5 or (y==3 or (a+(y>3)*3)%6==0) else MUUR[3] if y>1 else KOOL[4])
-            else: q=pircat_(a,b); c.p(a,b,KOOL[4] if x in(1,w-2) or q==4 else KOLEN[(a//6+b//5)%2][q-1])
+            else: q=brok(x+(5-w%6)//2,y-6); K_=KOLEN[(x//6+y//5)%2]; c.p(a,b,KOOL[4] if x in(1,w-2) else (K_[0] if (x+y*2)%7<3 else K_[1],KOOL[4],K_[2])[q])
     c.r(X+2,Y+h,X+w-3,Y+h,VLOER_[0])
-_k=pircatex(32,32,60,5)
-def pircat_(x,y): v=_k[y%32,x%32]; return (4,4,3,3,2)[v] if (x//5+y//7)%3 else (3,4,4,2,1)[v]      # donkere brokken met gloed in de kieren
 def bouw(K,uit,log=print):
     """als Zaal.bouw, met onderaan een strook met alle stukjes kruit: die staan niet op de kaart, alleen in de tegelset"""
     s=K; EX=6
@@ -589,7 +597,7 @@ def controle(K,D,wissels):
     pad.append(['loop',loop(af,hier,(D['leader'][0],D['leader'][1]+1))]); return pad
 MENSEN+=[('gym_guy',OX+5,FY+1,"Welcome to the kiln Gym! See the barrel next to the fire? Yes, it is powder. Yes, next to the fire.|Grab a bag, walk a lap and come back to the kiln. Anything with a bit of rope hanging into the path will catch fire.|Bowls light up. Posts lose their rope, and then a bridge drops or a gate jumps up.|All the bowls in a room have to burn in one go, or they fizzle out."),
          ('hiker',OX+11,OY[0]+3,"Do not cross your own trail! The flame is lazy. It takes the shortcut and skips the whole loop.|I have relit this place eleven times. Ask me how I know."),
-         ('expert_f',OX+10,OY[1]+3,"Each rope holds something. The sign on the post tells you what.|Some ropes hold up a bridge. Some hold down a gate. I would look before I burn."),
+         ('expert_f',OX+4,OY[1]+6,"Each rope holds something. The sign on the post tells you what.|Some ropes hold up a bridge. Some hold down a gate. I would look before I burn."),
          ('camper',OX+4,OY[2]+3,"Zzz... I sleep with my eyes open. It is a gift. Mind the bowls... Zzz...")]
 def schets(K,D,uit):
     """`lont.py snel uit.png`: beide standen naast elkaar zoals getekend, met mensen en vlammen, zonder om te zetten naar tegels"""

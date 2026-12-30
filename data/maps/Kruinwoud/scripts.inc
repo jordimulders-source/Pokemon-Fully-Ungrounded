@@ -68,10 +68,10 @@ Kruinwoud_Text_Npc4:
 	.string "Slakoth: ...Slaaa.$"
 
 Kruinwoud_Text_Sign1:
-	.string "Kruinwoud\n"
-	.string "South: Verdronken Woud$"
+	.string "Canopia\n"
+	.string "South: Igapo Forest$"
 
 Kruinwoud_Text_Sign2:
-	.string "Kruinwoud\n"
-	.string "North: Tafelberg$"
+	.string "Canopia\n"
+	.string "North: Mesa Perdida$"
 

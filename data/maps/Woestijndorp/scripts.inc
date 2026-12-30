@@ -72,7 +72,7 @@ Woestijndorp_Text_Sign1:
 
 Woestijndorp_Text_Sign2:
 	.string "San Picante\n"
-	.string "North: Kratervallei$"
+	.string "North: Luna Seca$"
 
 Woestijndorp_Text_Sign3:
 	.string "San Picante\n"

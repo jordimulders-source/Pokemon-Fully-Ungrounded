@@ -3,16 +3,18 @@ De zaal komt uit tools/concept/kaarten/planeten.py, de bollen uit planeten_bolle
 import os
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
 FL=['FLAG_PLANETEN_ZAAL1','FLAG_PLANETEN_ZAAL2','FLAG_PLANETEN_KLAAR']   # zaal 1, 2 en 3 gehaald
+VL=lambda b:f'FLAG_PLANETEN_{b["naam"].upper()}_WEG'                       # bewoner verslagen: zijn planeet is vrij
 def tabellen(Z,N):
     GZ=['aarde','zand','ijs','gas','lava','goud','snoep','jungle','stad']; s='// Gemaakt door tools/grounded/maptools/gymzaal_planeten.py; niet met de hand wijzigen.\n'
-    s+=f'#define PLANETEN_KLOK {Z["klok"]}\n#define PLATEAU_BREED {Z["plateau"]}\n#define GAT_X {Z["W"]//2}\n\n'+''.join(f'extern const u8 {N}_EventScript_Gat{z}[];\n' for z in range(3))+f'extern const u8 {N}_EventScript_Bewoner[];\n\n'
+    s+=f'#define PLANETEN_KLOK {Z["klok"]}\n#define PLATEAU_BREED {Z["plateau"]}\n#define GAT_X {Z["W"]//2}\n\n'+''.join(f'extern const u8 {N}_EventScript_Gat{z}[];\n' for z in range(3))+''.join(f'extern const u8 {N}_EventScript_{b["naam"]}[];\n' for b in Z['trainers'] if 'x' not in b)+'\n'
     for i,b in enumerate(Z['banen']): s+=f'static const s8 sBaan{i}[][2] =\n{{\n'+''.join('    '+' '.join('{%d, %d},'%tuple(c) for c in b[k:k+10])+'\n' for k in range(0,len(b),10))+'};\n'
     s+='\nstatic const struct PlBaan sBanen[] =\n{\n'+''.join(f'    {{sBaan{i}, ARRAY_COUNT(sBaan{i})}},\n' for i in range(3))+'};\n\nenum\n{\n'+''.join(f'    GEZICHT_{g.upper()},\n' for g in GZ)+'};\n\n'
     s+=''.join(f'static const u8 sTextuur_{g}[] = INCBIN_U8("graphics/gym_planeten/{g}.bin");\nstatic const u16 ALIGNED(4) sPalet_{g}[] = INCBIN_U16("graphics/gym_planeten/{g}.gbapal.bin");\n' for g in GZ)+'\nstatic const struct PlGezicht sGezichten[] =\n{\n'+''.join(f'    [GEZICHT_{g.upper()}] = {{sTextuur_{g}, sPalet_{g}}},\n' for g in GZ)+'};\n\n'
-    B=Z['bewoner']; s+='static const struct PlZaal sZalen[] =\n{\n'
+    s+='static const struct PlZaal sZalen[] =\n{\n'
     for z,q in enumerate(Z['zalen']):
         s+=f'    {{\n        .gatY = {q["y"]}, .plateauY = {q["py"]}, .buiten = {q["buiten"]}, .aantal = {len(q["p"])}, .aantalPuin = {len(q["puin"])},\n        .richting = {{{", ".join(map(str,q["dir"]))}}},\n        .planeten =\n        {{\n'
-        for i,p in enumerate(q['p']): s+=f'            {{.baan = {p[0]}, .begin = {p[1]}, .gezicht = GEZICHT_{p[2].upper()}'+(f', .bewoner = OBJ_EVENT_GFX_{B["gfx"].upper()}, .script = {N}_EventScript_Bewoner' if len(p)>3 else '')+'},\n'
+        B=next((b for b in Z['trainers'] if b['zaal']==z and 'x' not in b),None)
+        for i,p in enumerate(q['p']): s+=f'            {{.baan = {p[0]}, .begin = {p[1]}, .gezicht = GEZICHT_{p[2].upper()}'+(f', .bewoner = OBJ_EVENT_GFX_{B["gfx"].upper()}, .vlag = {VL(B)}, .script = {N}_EventScript_{B["naam"]}' if len(p)>3 else '')+'},\n'
         s+='        },\n        .puin = {'+', '.join('{%d, %d}'%tuple(c) for c in q['puin'])+f'}},\n        .script = {N}_EventScript_Gat{z},\n    }},\n'
     s+='};\n\n// de schijf van het zwarte gat: zes stappen in twee tinten, als plek in de achtergrondpaletten\nstatic const u8 sSchijf[12] = {'+', '.join(f'{p*16+i}' for p,i in Z['schijf'])+'};\n'
     open(R+'src/data/gym_planeten.h','w').write(s)
@@ -31,9 +33,14 @@ def planeten(Z,N,ID,h):
     for z,q in enumerate(Z['zalen']):
         bg+=[sign(Z['model'][z][0]+d,Z['model'][z][1],E(f'Model{z}')) for d in (0,1)]+[sign(Z['kijker'][z][0]+d,Z['kijker'][z][1],E(f'Kijker{z}')) for d in (0,1)]
         s+=f'{E(f"Model{z}")}::\n\tlockall\n\tmsgbox {N}_Text_Model, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {E("Niet")}\n\tclosemessage\n\tplayse SE_SWITCH\n\tdelay 10\n'+naar(*A[z])
-        n=q['py']+4-q['y']; s+=f'{E(f"Kijker{z}")}::\n\tlockall\n\tmsgbox {N}_Text_Kijker, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {E("Niet")}\n\tclosemessage\n\tspecial SpawnCameraObject\n\tapplymovement LOCALID_CAMERA, {N}_Movement_Kijk{z}\n\twaitmovement 0\n\tspecial RemoveCameraObject\n\treleaseall\n\tend\n\n{N}_Movement_Kijk{z}:\n'+'\twalk_fast_up\n'*n+'\tdelay_16\n'*7+'\twalk_fast_down\n'*n+'\tstep_end\n\n'
+        n=q['py']+4-q['y']; s+=f'{E(f"Kijker{z}")}::\n\tlockall\n\tmsgbox {N}_Text_Kijker, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, {E("Niet")}\n\tclosemessage\n\tspecial SpawnCameraObject\n\tapplymovement LOCALID_CAMERA, {N}_Movement_Kijk{z}\n\twaitmovement 0\n\tspecial RemoveCameraObject\n\treleaseall\n\tend\n\n{N}_Movement_Kijk{z}:\n'+'\twalk_fast_up\n'*n+'\tdelay_16\n'*6+('\twalk_fast_up\n'*3+'\tdelay_16\n'*4+'\twalk_fast_down\n'*3)*(z>0)+'\twalk_fast_down\n'*n+'\tstep_end\n\n'
     t+=T('Model','A little model of this room. Turn the crank and every planet goes back to where it started.|Turn it?')+T('Kijker','A big brass telescope. It takes coins, but somebody has jammed the slot open.|Look at the black hole?')
     for i,(gfx,x,y,txt) in enumerate(Z['mensen'],1): ob.append(obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,E(f'Npc{i}'),mv='MOVEMENT_TYPE_LOOK_AROUND')); s+=f'{E(f"Npc{i}")}::\n\tmsgbox {N}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; t+=T(f'Npc{i}',txt)
-    s+=f'{E("Bewoner")}::\n\tlockall\n\tplayse SE_SELECT\n\tmsgbox {N}_Text_Bewoner, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n'; t+=T('Bewoner',Z['bewoner']['tekst'])
+    for b in Z['trainers']:
+        nm=b['naam']
+        if 'x' in b: _,o,c,x_=h['trainer'](N,b['kl'],nm,b['team'],b['intro'],b['verlies'],b['na'],b['x'],b['y'],b['mv'],b['zicht']); ob.append(o); s+=c; t+=x_; continue
+        # bewoner van een planeet: vecht vanaf de planeet (of het plateau) ernaast, daarna zweeft hij weg en is zijn planeet vrij (src/gym_planeten.c kijkt naar de vlag)
+        tid,_,_,x_=h['trainer'](N,b['kl'],nm,b['team'],verlies=b['verlies']); t+=x_+T(nm+'Intro',b['intro'])+T(nm+'Post',b['na'])
+        s+=f'{E(nm)}::\n\tlockall\n\tplayse SE_SELECT\n\tmsgbox {N}_Text_{nm}Intro, MSGBOX_DEFAULT\n\tclosemessage\n\ttrainerbattle_no_intro {tid}, {N}_Text_{nm}Defeat\n\tmsgbox {N}_Text_{nm}Post, MSGBOX_DEFAULT\n\tclosemessage\n\tsetflag {VL(b)}\n\tplayse SE_M_ROCK_THROW\n\tdelay 50\n\treleaseall\n\tend\n\n'
     lx,ly=Z['leader']; bg.append(sign(lx,ly-1,E('Podium'))); s+=f'{E("Podium")}::\n\tmsgbox {N}_Text_Podium, MSGBOX_SIGN\n\tend\n\n'; t+=T('Podium','Reserved for the Gym Leader. Back in five minutes, says a note. The date on it is next year.')
-    return ob,[('stad',*Z['mat'])],bg,s+t,list(FL)
+    return ob,[('stad',*Z['mat'])],bg,s+t,FL+[VL(b) for b in Z['trainers'] if 'x' not in b]

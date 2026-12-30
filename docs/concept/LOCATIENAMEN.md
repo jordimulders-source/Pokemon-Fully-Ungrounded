@@ -37,6 +37,7 @@ Elke locatienaam staat hier; de werktitels ("Startstad") blijven alleen in ouder
 | **Azul Strait** | Zeeroute | *azul* = blauw ("Azul strait goed") |
 | **Dulce Dunes** | Woestijnroute | *dulce de leche*, zandkleurig ("is eigenlijk wel tof", 30 dec) |
 | **Pincho Road** | Cactuswoestijn | *pincho* = stekel ("Pincho Road ook", 30 dec) |
+| **Cumbia Canyon** | Kloven | *cumbia*, de dans (ook het titelthema) |
 | **Poncho Pass** | Hoge pas | poncho, tegen de kou |
 | **Tango Coast** | Kustpad | op weg naar Malos Aires |
 | **Yerba Road** | Watervalroute | *yerba* = het blad van mate |
@@ -62,4 +63,45 @@ Vervallen: Duna Trail, Camanchaca Way, Apacheta Pass, Condor Pass, Cardon Trail,
 
 Op 30 dec niet gekozen: Pisco Pass, Soroche Pass, Wayra Pass, Siesta Pass, Ceviche Coast, Pampero Coast, Alfajor Shore, Viento Walk, Guava Grove, Rugido Way, Tereré Trail, Tucano Way, Choclo Climb, Chaski Road, Quipu Trail, Quinoa Climb, Caipora Path, Cacao Descent.
 
-**Kloven, open** (Jordi: "kloven meer suggesties"; niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge). Ronde 3 (Claude): Bandido Gulch, Guanaco Gulch, Grito Gorge (*grito* = schreeuw), Cumbia Canyon, Rojo Ravine.
+Kloven = Cumbia Canyon (Jordi, 30 dec). Niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge, Bandido Gulch (Jordi: "ik heb nog niet besloten wat ik met La Banda doe"), Guanaco Gulch, Grito Gorge, Rojo Ravine.
+
+## Dorpen en bijzondere plekken (Jordi, 30 dec)
+De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m Station Unknown) zei Jordi "dacht ik aan". Alles in de game; het blijven werknamen.
+
+| Naam | Werktitel | Betekenis |
+|---|---|---|
+| **Copa Cabaña** | Oerwouddorp | *copa* (boomkruin) + *cabaña* (hut), Copacabana |
+| **Buenas Tazas** | Koffiedorp | *buenas tardes* + *taza* (kopje); Jordi typte "Buenes" |
+| **Chocolago** | Meren | chocola + *lago* (meer) |
+| **Mercanoa** | Rivierdorp | *mercado* (markt) + *canoa* |
+| **Ultimo Puerto** | Vissersdorp | laatste haven |
+| **Puerto Siesta** | Haven | haven waar niets gebeurt |
+| **Alto Bay** | Hoog meer | *alto* = hoog; naam van Jordi |
+| **Terrazul** | Kloofdorp | *terraza* + *azul* |
+| **Aguarriba** | Watervalstad | *agua* + *arriba* (boven) |
+| **Malbeca** | Wijnvallei | malbec (wijn) |
+| **Islas Curiosas** | Galápagos | nieuwsgierige/merkwaardige eilanden |
+| **Machu Pikachu** | League | Machu Picchu + Pikachu |
+| **Luna Seca** | Kratervallei | droge maan |
+| **Mesa Perdida** | Tafelberg | verloren tafel |
+| **Dientes Blancos** | Sneeuwtoppen | witte tanden |
+| **Hielo Viejo** | Gletsjer | oud ijs |
+| **Garganta Falls** | Waterval | *garganta* = keel; naam van Jordi |
+| **Painted Mountains** | Kleurenberg | naam van Jordi |
+| **Shady Woods** | Nevelwoud | naam van Jordi |
+| **Igapo Forest** | Verdronken woud | *igapó* = overstroomd bos in de Amazone |
+| **Canopia** | Kruinwoud | canopy + utopia |
+| **Hormiga Fields** | Krimpwereld | *hormiga* = mier |
+| **Shroomville** | Zwammenrijk | naam van Jordi |
+| **Gnometopia** | Fairy wereld | naam van Jordi |
+| **Cloud Concourse** | Wolken | naam van Jordi; past (84 van de 96 pixels) |
+| **Silent Ruins** | Verlaten ruïnes | naam van Jordi |
+| **Temple of Change** | Psychic tempel | naam van Jordi |
+| **Station Unknown** | Schroothoop | naam van Jordi |
+
+Een naam mag hooguit 96 pixels breed zijn (regiokaart); Painted Mountains is met 95 het breedst.
+
+**Nog open:**
+- **Onweersmoeras:** Relámpantano en Trueno Marsh "geen geschikte" (Jordi). Ronde 2 (Claude): Blackout Bog, Stormy Swamp, Static Marsh, Tormenta Swamp.
+- **Glitch City:** "moeten we iets veranderen gezien de move" (Jordi; de move Glitch City van de Missingraph.-lijn). Voorstellen Claude: Rio de Nada (kapotte kopie van Rio de Saudade, dat ernaast ligt), Copy of Rio, Placeholder, Dataville.
+- **Grotten en overige (voorstellen Claude):** Spoortunnel: Mina Vieja, Rusty Rails; IJsgrot: Mirror Cave, Espejo Cave; Lagunegrot: Pressure Cave, Geyser Grotto; Kratergrot: Stargazer Cave, Starlight Cave; Spooktunnel: Ghost Line, Midnight Line; Gletsjergrot: Meltwater Cave, Drift Cave; Discogrot: Boogie Cave, Cueva Club; Ruimte: Outer Sielo, Zero Gravity.

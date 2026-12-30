@@ -29,45 +29,6 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 8,
-      "y": 62,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Smeltkroes_Gym_EventScript_Npc2",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
-      "x": 8,
-      "y": 49,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Smeltkroes_Gym_EventScript_Npc3",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 9,
-      "y": 30,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Smeltkroes_Gym_EventScript_Npc4",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SUNFLORA)",
       "x": 15,
       "y": 24,
@@ -77,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Smeltkroes_Gym_EventScript_Npc5",
+      "script": "Smeltkroes_Gym_EventScript_Npc2",
       "flag": "0"
     },
     {
@@ -90,7 +51,72 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Smeltkroes_Gym_EventScript_Npc6",
+      "script": "Smeltkroes_Gym_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 4,
+      "y": 55,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Smeltkroes_Gym_EventScript_Wilhelmina",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 13,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Smeltkroes_Gym_EventScript_Soeki",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 4,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Smeltkroes_Gym_EventScript_Maikel",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 7,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Smeltkroes_Gym_EventScript_Radjesh",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Smeltkroes_Gym_EventScript_Tjon",
       "flag": "0"
     }
   ],
@@ -131,35 +157,75 @@
     },
     {
       "type": "sign",
-      "x": 3,
-      "y": 53,
+      "x": 9,
+      "y": 59,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Smeltkroes_Gym_EventScript_Touw3"
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 53,
+      "x": 14,
+      "y": 59,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Smeltkroes_Gym_EventScript_Touw4"
     },
     {
       "type": "sign",
       "x": 14,
-      "y": 53,
+      "y": 57,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Smeltkroes_Gym_EventScript_Touw4"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 59,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Smeltkroes_Gym_EventScript_Touw5"
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 46,
+      "x": 3,
+      "y": 53,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Smeltkroes_Gym_EventScript_Touw6"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 53,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw7"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw8"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "Smeltkroes_Gym_EventScript_Touw8"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw9"
     },
     {
       "type": "sign",
@@ -167,15 +233,39 @@
       "y": 46,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw7"
+      "script": "Smeltkroes_Gym_EventScript_Touw10"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw11"
     },
     {
       "type": "sign",
       "x": 14,
       "y": 46,
       "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw12"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Smeltkroes_Gym_EventScript_Touw12"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 46,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw8"
+      "script": "Smeltkroes_Gym_EventScript_Touw13"
     },
     {
       "type": "sign",
@@ -183,7 +273,7 @@
       "y": 40,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Smeltkroes_Gym_EventScript_Touw9"
+      "script": "Smeltkroes_Gym_EventScript_Touw14"
     },
     {
       "type": "sign",
@@ -191,87 +281,111 @@
       "y": 38,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
-      "script": "Smeltkroes_Gym_EventScript_Touw9"
+      "script": "Smeltkroes_Gym_EventScript_Touw14"
     },
     {
       "type": "sign",
-      "x": 2,
+      "x": 9,
       "y": 40,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw10"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw15"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "Smeltkroes_Gym_EventScript_Touw15"
     },
     {
       "type": "sign",
       "x": 8,
       "y": 40,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw11"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 34,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw12"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 34,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw13"
-    },
-    {
-      "type": "sign",
-      "x": 15,
-      "y": 34,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw14"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw15"
-    },
-    {
-      "type": "sign",
-      "x": 2,
-      "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Smeltkroes_Gym_EventScript_Touw16"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 27,
+      "x": 14,
+      "y": 40,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Smeltkroes_Gym_EventScript_Touw17"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 25,
+      "x": 14,
+      "y": 38,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
       "script": "Smeltkroes_Gym_EventScript_Touw17"
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 27,
+      "x": 15,
+      "y": 40,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Smeltkroes_Gym_EventScript_Touw18"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw19"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw20"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw21"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw22"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw23"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw24"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Smeltkroes_Gym_EventScript_Touw24"
     },
     {
       "type": "sign",
@@ -279,23 +393,23 @@
       "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw19"
-    },
-    {
-      "type": "sign",
-      "x": 14,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw20"
+      "script": "Smeltkroes_Gym_EventScript_Touw25"
     },
     {
       "type": "sign",
       "x": 3,
       "y": 21,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw21"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw26"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "Smeltkroes_Gym_EventScript_Touw26"
     },
     {
       "type": "sign",
@@ -303,7 +417,23 @@
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw22"
+      "script": "Smeltkroes_Gym_EventScript_Touw27"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 21,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_Gym_EventScript_Touw28"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
+      "script": "Smeltkroes_Gym_EventScript_Touw28"
     },
     {
       "type": "sign",
@@ -311,15 +441,7 @@
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw23"
-    },
-    {
-      "type": "sign",
-      "x": 8,
-      "y": 21,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw24"
+      "script": "Smeltkroes_Gym_EventScript_Touw29"
     },
     {
       "type": "sign",
@@ -327,7 +449,7 @@
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Smeltkroes_Gym_EventScript_Touw25"
+      "script": "Smeltkroes_Gym_EventScript_Touw30"
     },
     {
       "type": "sign",
@@ -335,7 +457,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_EAST",
-      "script": "Smeltkroes_Gym_EventScript_Touw25"
+      "script": "Smeltkroes_Gym_EventScript_Touw30"
     },
     {
       "type": "sign",
@@ -343,7 +465,7 @@
       "y": 21,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw26"
+      "script": "Smeltkroes_Gym_EventScript_Touw31"
     },
     {
       "type": "sign",
@@ -351,7 +473,15 @@
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw27"
+      "script": "Smeltkroes_Gym_EventScript_Touw32"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_Gym_EventScript_Touw33"
     },
     {
       "type": "sign",
@@ -359,7 +489,7 @@
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw28"
+      "script": "Smeltkroes_Gym_EventScript_Touw34"
     },
     {
       "type": "sign",
@@ -367,15 +497,7 @@
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw29"
-    },
-    {
-      "type": "sign",
-      "x": 15,
-      "y": 15,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Smeltkroes_Gym_EventScript_Touw30"
+      "script": "Smeltkroes_Gym_EventScript_Touw35"
     },
     {
       "type": "sign",
@@ -419,7 +541,7 @@
     },
     {
       "type": "sign",
-      "x": 1,
+      "x": 16,
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

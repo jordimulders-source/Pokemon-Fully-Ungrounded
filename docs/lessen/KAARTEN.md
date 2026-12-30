@@ -212,6 +212,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Niet hetzelfde voorwerp in elke kamer** (één plant stond in drie kamers): geef elke plek een eigen versie (spar, kleipot, vaandel).
 - **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
 - **Interieurs meten vóór kijken:** `kamercheck.py` op 0 (poppetjes, overlap, kleedranden, onbereikbare cellen). Keurders en ik misten samen 126 fouten die een pixelmeting in 2 seconden vindt.
+- **Voorwerpen in kamers: eerst `docs/concept/kaarten/ASSET_EISEN.md`.** `assetkeur.py` keurt elk voorwerp, `kamercheck.py` de plaatsing. Met de hand frontaal getekende meubels werden elke ronde afgekeurd; `meubels.py` in één keer goed op de meeste punten.
+- **Een uitzondering in `k.mag` zo smal mogelijk:** "zuster mag" verborg dat de machine over haar gezicht werd getekend.
+- **Poké Balls, pc, kaart en Pokémon bestaan al in de game:** eerst daar zoeken, dan pas tekenen.
 - **Meubels als volume door één camera (`volume.py`)**, niet los tekenen: dan kan de kijkhoek niet verschillen. Ronde stapels (rok op paspop) lezen als vaas; schuin gedraaide dingen worden onleesbaar: recht van voren zetten.
 - **Een berekende dichte cel kan een onbereikbaar gebied verbergen:** onbereikbare lege cellen altijd als fout melden.
 - **Niet zelf een symbool verzinnen:** Pokémon-wagen of vaandel = het hoofd uit de echte sprite (`sunflorahoofd()`).
@@ -288,3 +291,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Voorwerpen in een grot** automatisch op de dichtstbijzijnde plek met vloer erboven en eronder zetten (`spullen_`), anders staan ze half op een rand.
 - **`sielo_wereld.py`:** trainer met `dict(kijk='UP',zicht=4)` achteraan = vaste kijkrichting; `verborgen=[...]` = verborgen items (plekken in `S['verborgen']` of `Dungeon(verborgen=)`); npc met `cry='WOOLOO'` = Pokémon met roep. Dubbele trainernamen geven nu een duidelijke fout.
 - **A in de emulator** minstens 6 frames vasthouden bij een voorwerp of verborgen item, anders mist hij.
+- **Is een puzzel zwaar genoeg? Meet het (Jordi, 30 dec: "dat je echt ff moet puzzelen"):** laat een domme speler (willekeurig, of altijd wat het meeste opent) spelen en tel zijn keuzes; komt hij er vanzelf, dan is het geen puzzel. In De Planeten won je op elk moment door bij elke pijl te springen.
+- **Gymtrainers:** `h['trainer'](...)` in `gymzaal_*`; zicht 1 vanuit een nis of vaste plek, zodat ze nooit de puzzel dichtzetten. Vul in de emulatortest elke beurt de HP aan (`gBattleMons`), anders verliest de testmon soms en lijkt de gym stuk. Geef hem een move die niemand in het team immuun is.
+- **Figuren in decor zijn altijd echte Pokémon uit onze game (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** ook op schilden en borden.
+- **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
+- **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.

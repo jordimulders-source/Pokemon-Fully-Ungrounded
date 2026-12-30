@@ -57,10 +57,10 @@ Psychictempel_Text_TeofiloPost:
 	.string "that badly.$"
 
 Psychictempel_Text_Sign1:
-	.string "Psychic Tempel\n"
+	.string "Temple of Change\n"
 	.string "South: Las Ruincas$"
 
 Psychictempel_Text_Sign2:
-	.string "Psychic Tempel\n"
-	.string "East: Haven$"
+	.string "Temple of Change\n"
+	.string "East: Puerto Siesta$"
 

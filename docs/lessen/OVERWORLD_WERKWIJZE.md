@@ -24,6 +24,11 @@ Nieuw gesprek, alleen de bijlage met onze sprites op 8× naast elkaar (geen voor
 
 Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in plaats van alleen de front, de bouw expliciet in woorden, en een AVOID-regel. Volledige tekst en rondes: `docs/concept/sprites/zapacha/overworld/PROMPT_OW.md`.
 
+## Tweede bijlage als hij niet draait (Jordi, 31 dec: "ik denk dat we bijlagen erbij moeten doen")
+- Vogels, viervoeters en symmetrische vormen draaide Gemini goed met alleen front + rug (Pumakay, Kunturay, Regiaqua, Regicosmo). Een hoop, berg of figuur zonder duidelijke voorkant (Scrapstack, Mamallpa) kwam drie keer in de schuine gevechtsstand terug.
+- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (Varoom, Jynx, Serperior), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Nog niet bewezen bij Pokémon; bij de gymleaders werkte het.
+- Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
+
 ## Lat (Jordi, 19 nov)
 "ik vind hem ook gewoon af, de overworld sprites hoeven allemaal niet perfect te zijn, ze moeten herkenbaar zijn en consistent". Dus weinig rondes: zodra hij herkenbaar is en consistent met de bestaande overworldsprites, is hij af.
 

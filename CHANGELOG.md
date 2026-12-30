@@ -10171,3 +10171,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2271] - Keuzelijst voor het naammenu
 - Per protagonist de eigen naam en drie suggesties. Jordi: "zuri mag nog vervangen worden"; dat wordt Naomi ("Naomi is goed"). Nog niet in de ROM.
+
+### [v.0.0.2272] - Gym 1 wordt een zoutgraver
+- Jordi: een super grote, gespierde harde werker die geobsedeerd is met zout, met een opgeschoren kapsel, een overdreven kuif en een stylish werkoutfit, "wel echt anders dan een Clay". Prompt voor de front staat in de Gemini-balie. Naam nog open.

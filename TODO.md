@@ -21,7 +21,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Tien gevechtsachtergronden na de detailronde: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Ice (De Ontdooiers) speelbaar; Poison: Gulpin met betere ogen (`zalen/veelvraat/`); Dragon: proefstandbeeld Dragonite, steen of verf (`zalen/standbeelden/`) | `docs/concept/GYMS.md` |
-| Gymleaders: Ray door Gemini halen (balie), uiterlijk van Cosmo, naam van de vrouw van gym 4, voorstellen voor gym 1, 3, 5 en 6, idee voor gym 2 | `docs/concept/sprites/gymleaders/README.md` |
+| Gymleaders: Ray en de zoutgraver door Gemini halen (balie), uiterlijk van Cosmo, naam van de vrouw van gym 4, front en naam van de zoutgraver (gym 1), voorstellen voor gym 3, 5 en 6, idee voor gym 2 | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |

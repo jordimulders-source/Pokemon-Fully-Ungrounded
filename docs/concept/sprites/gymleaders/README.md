@@ -3,7 +3,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 
 | Gym | Leader | Stand |
 |---|---|---|
-| 1 Ground, Salterra | open | voorstel Claude: zoutwinner, poncho als een berg zout; ace Silicobra (regional) |
+| 1 Ground, Salterra | een reusachtige, gespierde zoutgraver (Jordi), naam open (voorstel Claude: Salvador) | prompt klaar: `zoutgraver/`; voorstel ace Silicobra (regional) |
 | 2 Ice, Helado Heights | open | – |
 | 3 Fire, San Picante | open | voorstel Claude: glasblazer en oud-voetballer; ace Hitmonlee (regional) |
 | 4 Dragon, Las Ruincas | een oude vrouw (Jordi: "zie ik ook zitten ja"), naam open | invulling Claude, nog niet bevestigd: piepklein, 75, restaureert de standbeelden, hamer groter dan zij; ace Dundragoon |

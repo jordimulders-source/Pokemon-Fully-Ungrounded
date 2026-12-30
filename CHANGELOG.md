@@ -10245,3 +10245,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2288] - Gymleaders ronde 3 binnen
 - Zeven nieuwe modellen omgezet en met alle eerdere rondes op één vel: `docs/concept/sprites/gymleaders/vel_r3.png`. Wacht op Jordi.
+
+### [v.0.0.2289] - Switi Moksi City: eerste schets
+- Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
+- Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).

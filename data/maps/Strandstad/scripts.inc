@@ -82,7 +82,7 @@ Strandstad_Text_Sign1:
 
 Strandstad_Text_Sign2:
 	.string "Rio de Saudade\n"
-	.string "East: Glitch City$"
+	.string "East: Placeholder Town$"
 
 Strandstad_Text_Sign3:
 	.string "Rio de Saudade\n"

@@ -62,7 +62,7 @@ Kustpad_Text_RocioPost:
 
 Kustpad_Text_Sign1:
 	.string "Tango Coast\n"
-	.string "West: Gletsjergrot$"
+	.string "West: Meltwater Cave$"
 
 Kustpad_Text_Sign2:
 	.string "Tango Coast\n"

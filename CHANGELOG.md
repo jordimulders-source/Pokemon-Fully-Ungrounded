@@ -10034,3 +10034,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Oorzaak: alleen de buitenrand kreeg een lijn, en het filter tegen losse pixels gumde schuine lijnen uit.
 - Nieuwe eis BINNEN in `assetkeur.py`: te weinig binnenlijnen = afgekeurd.
 - Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2241] - De laatste namen: heel Sielo benoemd
+- Jordi koos: Placeholder Town (Glitch City, die naam is al een move), Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel), Mirror Cave (IJsgrot), Geyser Grotto (Lagunegrot), The Stargazer (Kratergrot), Midnight Line (Spooktunnel), Meltwater Cave (Gletsjergrot), Cueva Club (Discogrot) en Outer Sielo (Ruimte). Accenten terug: Último Puerto en Igapó Forest.
+- Vijf grotten hebben nu een eigen naam in plaats van die van de plek ernaast (vijf ongebruikte Hoenn-MAPSEC's hergebruikt; er kan er nog hooguit één bij).
+- Grotten, Shroomville en Outer Sielo tonen hun naam nu ook bij binnenkomst; dat stond uit voor alles wat ondergronds is.

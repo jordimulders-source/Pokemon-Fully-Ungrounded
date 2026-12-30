@@ -89,5 +89,5 @@ Koffiedorp_Text_Sign1:
 
 Koffiedorp_Text_Sign2:
 	.string "Buenas Tazas\n"
-	.string "East: Onweersmoeras$"
+	.string "East: Blackout Bog$"
 

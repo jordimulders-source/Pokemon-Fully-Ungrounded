@@ -30,6 +30,8 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 - **Mallen:** Salvador = Black Belt, Nieves = Glacia, Ignacio = Brawly, Amara = Juan, Siouxsie = Hex Maniac, Joaninha = Girl 3, Ray = Camper, Cosmo = Psychic.
 - **Akkoord van Jordi (31 dec, "Beide akkoord"):** Salvador zonder blok zout en Amara met de hamer op haar rug (het vak is 16 breed). **Van Claude, nog niet beoordeeld:** alle rugkanten.
 - **Modellen ronde 1 binnen (31 dec):** alle acht op een zuiver raster, één op één overgenomen (`ow/omzet_r1.py`, `ow/r1/`, vel `ow/vel_r1.png`); wacht op Jordi. Hoogte: Amara, Ignacio, Siouxsie en Ray 20, Joaninha en Cosmo 22 (haar), Nieves 24, Salvador 25 (Emerald-leaders 20 tot 21).
+- **Oordeel (Jordi, 31 dec):** "is er ook maar 1 trainer die zo lang is in emerald? Zo niet dan moet die toch kleiner ben ik bang, design is bij allemaal goed, dus het is puur kijken naar lengte, shading en kleurtinten en belijning". Gemeten (`ow/meet.py`, 115 mensen): 19 tot 21 hoog, langste 21.
+- **Ronde 2 (31 dec):** `ow/r2.py`, `ow/r2/`, vel `ow/vel_r2.png` (boven r1, onder r2): Salvador, Nieves, Joaninha en Cosmo naar 21 door dubbele rijen weg te halen; tinten alleen in het palet; Siouxsie's zwarte halsband van voren werd een gewone donkere kinlijn. Wacht op Jordi.
 - **Na het model:** pixels overnemen, de loopframes met de benen en armen van de mal (zie de lessen over Brendan in `docs/lessen/OVERWORLD_WERKWIJZE.md`), dan op een vel naast Emerald.
 
 ## Aces (30 dec; alle acht gekozen, zie de tabel bovenaan; hieronder de voorstellen)

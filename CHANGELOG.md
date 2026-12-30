@@ -10457,3 +10457,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Salvador, Ignacio, Joaninha, Ray en Cosmo staan op het podium van hun gym en zeggen wie ze zijn (plaatshouder, nog geen gevecht).
 - De sprites van Amara en Siouxsie zitten in de ROM en wachten op hun gymzaal.
 - Tweede overworld van Nieves omgezet; wacht op Jordi.
+
+### [v.0.0.2345] - Overworlds van Pokémon: ronde 1 binnen
+- Acht modellen van Gemini bekeken op ware grootte (`docs/concept/sprites/extra_sprites/vel_eerst_r1.png`); wachten op Jordi.
+- Scrapstack, Mamallpa en Yakuray staan opnieuw klaar in de balie, nu met een echte overworld als tweede bijlage (idee van Jordi).

@@ -10140,3 +10140,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2263] - Eerste namen voor de protagonisten
 - Jordi: de vrouw met de baret heet Ophélie; voor de man met de gele muts denkt hij aan Juninho. De alien krijgt geen mensennaam, de vlechten een latina naam en de sombrero een Spaanstalige. De rest is nog open.
+
+### [v.0.0.2264] - Prompts voortaan alleen in de app
+- Jordi: Gemini-prompts komen "voortaan allemaal alleen in de app" (de Gemini-balie), niet meer in de chat. Regels aangepast.
+- Ray krijgt een zwart shirt met lange mouwen; prompt bijgewerkt.

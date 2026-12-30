@@ -46,7 +46,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Alle versies tonen (Jordi, 16 dec: "ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt"; "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar"):** toon elke gemaakte versie op één vel (ook wat Claude of een keurder afkeurt) en pas daarna alleen aan wat hij noemt.
 - **Goedgekeurd = afblijven:** wat Jordi heeft goedgekeurd, wijzig je niet meer zonder dat hij erom vraagt.
 - **Designprincipes** (smaak, spelregels, humor) eerst aan Jordi voorstellen en pas na bevestiging vastleggen. Technische en werkwijzelessen mag je direct opschrijven.
-- **Prompts en cries in de chat:** elke Gemini-prompt volledig in het chatbericht (behalve rugprompts: die alleen in de werkbank), en elke ronde cries als wav-bestanden.
+- **Prompts alleen in de Gemini-balie (Jordi, 30 dec: "voortaan allemaal alleen in de app"), nooit in de chat** (rugprompts: in de werkbank); in de chat alleen de naam van de taak. Cries wel in de chat: elke ronde als wav-bestanden.
 - **Korte statusberichten**; niet herhalen wat al in de changelog staat.
 - **Max. 3–4 agents tegelijk**, met het relevante regel- en lessenbestand in hun opdracht (zie `docs/lessen/AGENTS.md`).
 

@@ -3,7 +3,13 @@ Jordi maakt de frames in de Gemini-balie met zijn eigen houdingen; Claude zet ze
 
 Per ronde een map: `in/` (Gemini), `omzet.py` (naar 64×64 in het palet van de front, met de reparaties per soort), `out/` (frame 1 + 2), `maak_gif.py` (vel met de beweging en het tempo uit de game). Nieuwe ronde: map kopiëren, `in/` vervangen, `HOUD` en `REP` nalopen. Nodig: `pip install scipy`.
 
-## Ronde 1 (30 dec), wacht op Jordi
+## Oordeel ronde 1 (Jordi, 30 dec)
+"moonkey A is goed, alleen de ogen moeten iets langer glimmen, anders is het effect er niet. Llamauler en Bandolingo moeten gewoon opnieuw, de rest wel prima"
+- **Goedgekeurd, in de ROM en de sim:** Cholucha, Cuychu, Tillegs, Princadee, Sunperor en Moonkey A (frame 2 staat 36 tikken in plaats van 15: `frame2/af/animids.txt`, veld frametabel).
+- **Opnieuw via Gemini:** Llamauler en Bandolingo, taken `f2-llamauler-r2` en `f2-bandolingo-r2`. Llamauler B (script) is dus afgewezen.
+- **In de ROM zetten:** `out/<soort>_anim_front.png` naar `frame2/af/`, dan `python3 tools/grounded/fu_soorten.py`.
+
+## Ronde 1 (30 dec)
 | Soort | Jordi in de balie | Gedaan |
 |---|---|---|
 | Cholucha, Cuychu | – | alleen omgezet |

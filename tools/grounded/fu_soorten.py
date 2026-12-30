@@ -112,7 +112,7 @@ for p in glob.glob(f'{F2}/batch_*/*.py'):
 for p in glob.glob(f'{F2}/batch_*/*_anim_front.png'):
     k = os.path.basename(p)[:-len('_anim_front.png')]
     f2.setdefault(oud2stam.get(k, k), p)
-f2.update(cuyby=f'{SP}/cuyby/af/cuyby.png', cuychu=f'{SP}/cuychu/af/cuychu.png',
+f2.update(cuyby=f'{SP}/cuyby/af/cuyby.png',
           zapacha=f'{SP}/zapacha/frame2/viscacha_anim_front.png', gengas=f'{SP}/gengas/frame2/gengas_anim_front.png',
           soulibri=f'{SP}/soulibri/af/anim_front.png')
 

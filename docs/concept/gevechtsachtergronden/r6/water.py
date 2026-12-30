@@ -1,7 +1,7 @@
 """Ronde 6, waterkant: strandroute (Marea Coast), zeeroute (Azul Strait), meerroute (Orilla Walk), waterval (Waterval).
 Elke plek een eigen opbouw: schuine kustlijn, reuzenboog om de tegenstander, spiegelende plassen in goudgeel gras, halve kring van vallen."""
 import numpy as np
-from gevechtsachtergronden import (Scene, W, H, L, HOR, FOE, ME, yy, xx, schijf, platform, heel, onder, noise, wn, fbm, puffs, clean)
+from gevechtsachtergronden import (Scene, W, H, L, HOR, FOE, ME, yy, xx, schijf, platform, heel, onder, noise, wn, fbm, puffs, clean, vrij, bodem, VRIJ)
 
 
 # ================================================================ gereedschap
@@ -14,6 +14,21 @@ def kls(s, dag, av, na):
 def flits(s, reeks, tempo):
     """een vak met een eigen filmpje: elk vak kost een kleur, de andere standen van de kring komen niet in het beeld. reeks = [(dag, avond, nacht), ...]"""
     n = s.k(*[[q[t] for q in reeks] for t in range(3)]); s.kring(n, len(reeks), tempo); return n
+
+
+def rustig(s, tempo):
+    """detailronde: geen deeltjes, kringen vloeien, en per kring (eerste kleur) een nieuw tempo"""
+    s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3); s.zacht = True; s.kringen = [(r, tempo.get(r[0], t_)) for r, t_ in s.kringen]
+
+
+def versie(f, n, wolken=False):
+    """scene f in versie n (detailronde); wolken = met de wolken zonder rechte onderkant"""
+    def g():
+        VRIJ[0] = wolken
+        try: s = f(n)
+        finally: VRIJ[0] = False
+        s.naam = f'{f.__name__}_{n}'; return s
+    g.__name__ = f'{f.__name__}_{n}'; return g
 
 
 def lus(punten):
@@ -55,10 +70,10 @@ def stam(img, x0, y0, x1, y1, bol, dik, c):
             zet(img, x + j, y, c + (2 if f > .45 or ring and f > -.3 else 0 if f < -.25 and not ring else 1))
 
 
-def palm(img, x0, y0, x1, y1, bol, dik, maat, st, bl, hoeken=None):
+def palm(img, x0, y0, x1, y1, bol, dik, maat, st, bl, hoeken=None, breed=.27):
     stam(img, x0, y0, x1, y1, bol, dik, st)
     for h, l_ in hoeken or ((-2.75, .85), (-.45, .85), (-1.95, .7), (-1.15, .7), (3.05, 1), (.1, 1), (-2.45, 1), (-.75, 1), (2.7, .72), (.5, .72)):
-        blad(img, x1, y1, maat * l_, h, .062 * 26 / maat, maat * .27, bl)
+        blad(img, x1, y1, maat * l_, h, .062 * 26 / maat, maat * breed, bl)
 
 
 def kei(img, cx, voet, a, h, c, seed=1, boven=None):
@@ -74,10 +89,12 @@ def kei(img, cx, voet, a, h, c, seed=1, boven=None):
 
 def cumulus(s, w, bollen, voet, links=None):
     """wolk uit ronde bollen (x, y, straal), van achter naar voren; w = licht, midden, schaduw, onderrand"""
+    if VRIJ[0] and voet == 12: bollen = [(a, b + 1.5 + 1.2 * np.sin(a * .13), q) for a, b, q in bollen]; voet = 17                       # losse, scheve wolk: de bollen zelf vormen de onderkant
     m = np.zeros((H, W), bool); t = np.zeros((H, W), int)
     for a, b, q in bollen:
         dx = ((xx - a + 128) % W - 128); e = np.hypot(dx, (yy - b) * 1.08) < q; l_ = np.hypot(dx + q * .26, (yy - b) * 1.08 + q * .30) < q * .80; k = np.hypot(dx + q * .12, (yy - b) * 1.08 + q * .16) < q * .93
         t[e] = 2; t[e & k] = 1; t[e & l_] = 0; m |= e
+    if VRIJ[0] and voet < 60: voet = bodem(min(voet, 45), 3 + voet, 4.5 if voet > 20 else 5)
     m &= yy <= voet; t[m & (yy > voet - 2)] = np.maximum(t, 2)[m & (yy > voet - 2)]; s.img[m] = (w + t)[m]
     return m
 
@@ -101,8 +118,38 @@ def rots(m, seed, cel=9., plat=.75, tonen=4, zacht=5, spreiding=.55):
     return t
 
 
+def steiger(s, dek, ho, licht, strook):
+    """steiger met losse planken, een zijbalk met dikte en ronde palen; ho = vier houtkleuren, licht = bovenkant in de zon"""
+    u, v = dek(.16); de = (u > 0) & (u < 41) & (np.abs(v) < 2.1) & (yy > 48)
+    rnd = [0.]
+    while rnd[-1] < 44: rnd.append(rnd[-1] + max(3.5, 4.4 / (484 / (17.6 + .64 * rnd[-1]) ** 2)))        # verder weg bredere planken: zo blijft elke kier een hele lijn
+    nr = np.searchsorted(rnd, u, 'right'); r = np.random.default_rng(3)
+    kier = de & (nr != np.roll(nr, -1, 0)) & np.roll(de, -1, 0); rug = de & np.roll(kier, 1, 0) & ~kier
+    nerf = wn(H, W, 6.4, 88)[(nr * 7) % H, ((v + 3) * 12).astype(int) % W]
+    s.img[de] = ho + (r.random(60)[np.minimum(nr, 59)][de] < .25)
+    s.img[heel(de & (nerf > .70) & ~rug & np.roll(~kier, -1, 0) & (yy > 70), 3)] = ho + 1; s.img[rug & (yy > 62)] = licht; s.img[kier] = ho + 2
+    for i in range(3):                                  # spijkers, alleen op de voorste planken
+        for v_ in (-1.45, 1.6):
+            q = np.where(de, np.hypot((u - (rnd[i] + rnd[i + 1]) / 2) * 1.2, (v - v_) * 4), 99); s.img[np.unravel_index(q.argmin(), q.shape)] = ho + 3
+    onderkant = [max(np.nonzero(de[:, x])[0], default=-1) for x in range(W)]
+    for x, Y in enumerate(onderkant):                   # zijkant: koppen van de planken, dan een doorlopende balk
+        if Y < 0: continue
+        T = 2 + int((Y - 46.5) * .085); s.img[Y, x] = licht if Y > 58 and not kier[Y, x] else ho + 1
+        for q in range(1, T + 1): zet(s.img, x, Y + q, ho + (3 if q == T else 1 if q == 1 and nr[Y, x] % 2 else 2))
+    for a in (36.5, 26.5, 17.5, 9.5, 2.6):                       # palen, van ver naar dichtbij: kop boven het dek, voet in het water
+        for kant in (1.9, -1.9):
+            q = np.where(de, np.hypot((u - a) * .7, v - kant), 99); Y, X = np.unravel_index(q.argmin(), q.shape); g_ = (Y - 46.5) / 43
+            br = max(2, round(4.4 * g_)); top = int(Y - 1 - 5 * g_); voet = int(Y + ((8 if a < 3 else 11) * g_ if kant < 0 else 0)); X -= br // 2
+            if kant < 0 and a > 3:                          # schuim om de voet
+                for x in range(X - 2, X + br + 2):
+                    i = min(x - X + 2, X + br + 1 - x); zet(s.img, x, voet + (i > 0), strook[4]); zet(s.img, x, voet, strook[3])
+            for x in range(br):
+                for y in range(top, voet + 1): zet(s.img, X + x, y, ho + (1 if x == 0 else 3 if x == br - 1 and br > 2 else 2))
+                zet(s.img, X + x, top, licht if x < br - 1 or br < 3 else ho)
+
+
 # ================================================================ 1. Marea Coast: schuine kustlijn, golven lopen op en af
-def strandroute():
+def strandroute(versie_=1):
     s = Scene('strandroute'); r = np.random.default_rng(4)
     s.schaduw = [(214, 180, 128), (190, 112, 96), (54, 64, 104)]
     s.helling = [(0, (30, 142, 222), (92, 58, 148), (6, 14, 48)), (18, (86, 190, 240), (214, 92, 138), (14, 34, 84)), (36, (164, 226, 246), (255, 158, 112), (34, 72, 124)), (47, (222, 246, 240), (255, 222, 140), (72, 122, 158)),
@@ -147,6 +194,7 @@ def strandroute():
     for z, (a, b) in enumerate(((-3.4, -2.4), (-2.4, -1.4), (-1.4, -.4), (-.4, .6), (.6, 1.6), (1.6, 2.9))):
         m = (lob >= a) & (lob < b) & (yy > 52) & (xx < 107 + 200 * (xx > 245)) & ((d > 2.6) == False); s.img[m] = strook[z]
     m = zee & (yy <= 52) & (golf < 4); s.img[m] = rol + 2
+    if versie_ > 2: s.img[zee & (yy > 52) & (golf < 5) & (s.img == ze)] = strook[5]    # geen losse puntjes tussen roller en oploop
     # platforms
     zd = kls(s, [(255, 250, 226), (250, 228, 178), (222, 178, 122), (196, 146, 100)], av, na)
     for p, sd in ((FOE, 9), (ME, 12)):
@@ -156,19 +204,25 @@ def strandroute():
     def dek(h):
         Z = 900 * (1 - h) / np.maximum(yy - 46.5, 2); X = (xl - 128) * Z / 128; p0 = (-11.2, 17.6); ri = np.array((-.77, .64))
         return (X - p0[0]) * ri[0] + (Z - p0[1]) * ri[1], (X - p0[0]) * ri[1] - (Z - p0[1]) * ri[0]
-    u, v = dek(.16); de = (u > 0) & (u < 41) & (np.abs(v) < 2.1) & (yy > 48)
-    for a in range(7, 42, 8):                           # palen aan de kant van de kijker
-        q = de & (np.abs(u - a) < .5) & ~np.roll(de, -1, 0)
-        if q.any():
-            Y, X = [int(np.median(k_)) for k_ in np.nonzero(q)]; l_ = int((Y - 46.5) * .24) + 2; br = 2 if Y < 74 else 3
-            s.img[Y:Y + l_ + 1, X:X + br] = ho + 3; s.img[Y:Y + l_, X] = ho + 2; s.img[Y + l_, max(0, X - 1):X + br + 1] = strook[3]
-    for k_ in (3, 2, 1): s.img[np.roll(de, k_, 0) & ~de & ((yy > 66) | (k_ < 3))] = ho + 3 if k_ == 1 else ho + 2
-    s.img[de] = np.where((u[de] % 3.4) < .5, ho + 2, np.where((u[de] // 3.4).astype(int) % 3 == 1, ho + 1, ho))
+    if versie_ < 3:
+        u, v = dek(.16); de = (u > 0) & (u < 41) & (np.abs(v) < 2.1) & (yy > 48)
+        for a in range(7, 42, 8):                           # palen aan de kant van de kijker
+            q = de & (np.abs(u - a) < .5) & ~np.roll(de, -1, 0)
+            if q.any():
+                Y, X = [int(np.median(k_)) for k_ in np.nonzero(q)]; l_ = int((Y - 46.5) * .24) + 2; br = 2 if Y < 74 else 3
+                s.img[Y:Y + l_ + 1, X:X + br] = ho + 3; s.img[Y:Y + l_, X] = ho + 2; s.img[Y + l_, max(0, X - 1):X + br + 1] = strook[3]
+        for k_ in (3, 2, 1): s.img[np.roll(de, k_, 0) & ~de & ((yy > 66) | (k_ < 3))] = ho + 3 if k_ == 1 else ho + 2
+        s.img[de] = np.where((u[de] % 3.4) < .5, ho + 2, np.where((u[de] // 3.4).astype(int) % 3 == 1, ho + 1, ho))
+    else: steiger(s, dek, ho, kls(s, [(246, 192, 134)], av, na), strook)
     # palm
     st = ro = ho
     bl = kls(s, [(156, 214, 86), (62, 160, 84), (22, 98, 80)], av, na)
-    for x, v_, h, b_ in ((156, 49, 9, 1), (166, 50, 12, -1), (178, 49, 10, 1), (187, 50, 13, 1), (198, 50, 11, -1), (207, 51, 15, 1), (218, 50, 12, -1), (227, 52, 17, 1), (238, 52, 14, -1), (247, 52, 16, 1)):
+    for x, v_, h, b_ in () if versie_ > 2 else ((156, 49, 9, 1), (166, 50, 12, -1), (178, 49, 10, 1), (187, 50, 13, 1), (198, 50, 11, -1), (207, 51, 15, 1), (218, 50, 12, -1), (227, 52, 17, 1), (238, 52, 14, -1), (247, 52, 16, 1)):
         palm(s.img, x, v_, x + 2 * b_, v_ - h, b_, 1.6, h * .62, st, bl, ((-2.6, 1), (-.5, 1), (-1.9, .8), (-1.2, .8), (2.9, 1), (.2, 1)))
+    if versie_ > 2:                                     # vier palmen, elk met een eigen hoogte en buiging
+        for x, v_, tx, ty, b_, mt in ((161, 50, 165, 34, -2, 11), (184, 50, 179, 27, 3, 13), (204, 51, 208, 33, -3, 12), (231, 53, 226, 24, 4, 15)):
+            s.img[(np.hypot((xx - x - 4) / 8, (yy - v_ - .3) / 1.5) < 1) & (yy >= HOR + 1)] = zd + 2
+            palm(s.img, x, v_, tx, ty, b_, 3.6, mt, st, bl, ((2.5, .75), (.65, .75), (-1.9, .8), (-1.2, .8), (3.05, 1), (.1, 1), (-2.55, 1), (-.6, 1)), .46)
     for x, y, a, h, sd in ((143, 93, 9, 8, 5), (133, 97, 5, 4, 7), (238, 93, 8, 8, 8), (133, 52, 5, 4, 2)):
         s.img[(np.hypot(((xx - x - 2 + 128) % W - 128) / a, (yy - y) / 2.2) < 1.1) & (yy >= y - 1)] = zd + 2
         kei(s.img, x, y, a, h, ro, sd)
@@ -182,11 +236,14 @@ def strandroute():
     s.img[s.img == ze] = rol + 2; s.paletten = None
     s.deeltjes = (10, 2, 2, 5, [(255, 250, 230), (255, 226, 180), (170, 240, 236)])
     s.banden = [(0, 0, 0)]
+    if versie_ > 2:
+        rustig(s, {rol: 22, **{q: 20 for q in strook}})
+        s.paletten = [[1, 2, 3, 5, 14, 22, 62, 63, 66, 67, 68, 71, 72, 73], [5, 6, 7, 10, 11, 62, 63, 64, 65, 66, 67, 68, 69, 70], [5, 6, 8, 9, 10, 11, 12, 13, 38, 46, 54, 64, 67, 68], [8, 9, 10, 14, 22, 30, 38, 46, 54, 66, 67, 68, 69, 70]]   # gezocht: minste vervangen pixels
     return s
 
 
 # ================================================================ 2. Azul Strait: open zee, een reusachtige rotsboog om de tegenstander heen
-def zeeroute():
+def zeeroute(versie_=1):
     s = Scene('zeeroute')
     s.schaduw = [(196, 160, 116), (170, 96, 96), (50, 60, 104)]
     s.helling = [(0, (22, 74, 184), (44, 34, 104), (4, 8, 34)), (20, (62, 136, 222), (142, 58, 122), (10, 24, 70)), (38, (146, 204, 240), (244, 122, 92), (28, 56, 116)), (47, (226, 240, 236), (255, 212, 112), (70, 108, 164)),
@@ -257,6 +314,7 @@ def zeeroute():
     s.paletten = [[*range(ro, ro + 4), *range(gr, gr + 3), *range(wo, wo + 3), zd, zd + 1, lp], [*range(ro, ro + 4), *range(ver, ver + 6), *range(sc, sc + 3)],
                   [*range(ver, ver + 6), *range(sc, sc + 3), *range(zd, zd + 4), rif], [*range(dicht, dicht + 6), *range(sc, sc + 3), *range(zd, zd + 4), rif]]
     s.deeltjes = (18, -2, 2, 6, [(255, 255, 255), (255, 226, 190), (180, 220, 255)])
+    if versie_ > 2: rustig(s, {ver: 16, dicht: 16, sc: 20})
     return s
 
 
@@ -266,7 +324,7 @@ def kroon(img, bollen, c, tonen, seed, ruw=.45, dark=.82):
     t = puffs(160, [(x, y + 40, q) for x, y, q in bollen], tonen, 1, seed, rough=ruw, dark=dark)[40:40 + H]; img[t > 0] = c + t[t > 0] - 1
 
 
-def meerroute():
+def meerroute(versie_=1):
     s = Scene('meerroute'); r = np.random.default_rng(12)
     s.schaduw = [(176, 134, 66), (146, 78, 60), (34, 50, 84)]
     s.helling = [(0, (150, 206, 226), (186, 96, 110), (12, 22, 56)), (20, (246, 240, 204), (255, 190, 112), (44, 74, 118)), (47, (250, 226, 160), (255, 214, 130), (60, 92, 126)),
@@ -356,12 +414,31 @@ def meerroute():
     s.paletten = [[*range(bo, bo + 4), *range(ve, ve + 3), *range(ro, ro + 4), pl, pl + 1, vl], [*range(wa, wa + 5), *range(ri, ri + 3), bo, bo + 1, bo + 2, ro + 2, ro + 3, pl],
                   [*range(gk, gk + 4), *range(pl, pl + 4), ro, ro + 1, ro + 2, bo, bo + 1, bo + 2], [*range(pl, pl + 4), *range(wa, wa + 5), *range(gk, gk + 4), bo + 1]]
     s.deeltjes = (5, 2, 2, 8, [(255, 246, 190), (255, 220, 140), (226, 255, 130)])
+    if versie_ > 1:                                     # gras: bijna stil, standen vlak bij elkaar; 's nachts blijven alleen de vuurvliegjes
+        rustig(s, {gk: 40, ri: 30, vl: 40})
+        s.kleur[gk:gk + 4] = [((255, 240, 162), (255, 200, 118), (124, 144, 138)), ((250, 230, 146), (250, 186, 106), (112, 132, 130)), ((244, 220, 132), (244, 172, 96), (100, 120, 122)), ((250, 230, 146), (250, 186, 106), (112, 132, 130))]
     s.banden = [(0, 0, 0)]
     return s
 
 
 # ================================================================ 4. Waterval: een halve kring van vallen in twee trappen
-def waterval():
+def schuimrand(s, voet):
+    """kolkend schuim aan de voet van de vallen: onregelmatige pluimen waarvan de ringen naar buiten lopen, met slierten over het water. Geeft de kleurkring"""
+    sk = s.k([(255, 255, 255), (238, 250, 253), (176, 224, 240), (222, 244, 250)], [(255, 244, 218), (255, 228, 198), (232, 168, 162), (250, 208, 182)], [(210, 230, 255), (176, 206, 244), (92, 138, 202), (146, 182, 230)]); s.kring(sk, 4, 10)
+    r = np.random.default_rng(21); G = np.interp(np.arange(W), [0, 60, 96, 126, 156, 230, 244, 255], [10, 6.5, 5, 9, 4.6, 4.4, 7, 10]); pl = []; x = 0.
+    while x < W - 2:
+        g_ = G[int(x)]; q = g_ * r.uniform(.45, 1.2); pl.append((x, voet[int(x)] - q * .35 + r.uniform(-.25, .25) * g_, q * (1.35 if g_ > 5 else 2.1), q)); x += g_ * r.uniform(.45, 1.25)
+    pl += [(117, 42, 9, 8), (127, 45, 10, 6), (108, 47, 8, 5), (138, 47, 9, 5), (15, 81, 11, 6.5)]
+    n = (wn(H, W, 5.12, 23) - .5) * .7 + (wn(H, W, 2.56, 24) - .5) * .24
+    for i, (a, b, rx, ry) in enumerate(sorted(pl, key=lambda q: q[1] + q[3] * .3)):
+        dx = (xx - a + 128) % W - 128; e = np.hypot(dx / rx, (yy - b) / ry) + n; m = (e < 1) & ((yy >= 40) | (xx < 128))
+        s.img[m] = (sk + (400 - np.floor(np.hypot(dx / rx + .25, (yy - b) / ry + .35) * 2.1 + n * 2.6 + i * 1.7)).astype(int) % 4)[m]
+    af = yy - voet[None]; sl = wn(H * 2, W, 5.12, 25)[(yy * .7).astype(int), (xx + af * .5).astype(int) % W] * .7 + wn(H, W, 10.67, 26) * .3; g_ = G[None] * 2.4                   # slierten die voor de pluimen uitlopen
+    m = heel((af >= 0) & (af < g_) & (sl > .33 + .36 * af / g_) & (s.img == L), 14); gat = (af >= 0) & (s.img == L) & ~m; m |= gat & ~heel(gat, 12); s.img[m] = (sk + (400 - np.floor(np.sqrt(np.maximum(af, 0) + 1) * 2.4 + n * 2)).astype(int) % 4)[m]
+    return sk
+
+
+def waterval(versie_=1):
     s = Scene('waterval'); r = np.random.default_rng(9)
     s.schaduw = [(60, 128, 110), (120, 76, 92), (22, 48, 90)]
     s.helling = [(0, (96, 186, 240), (142, 80, 150), (10, 18, 58)), (14, (214, 242, 246), (255, 196, 150), (54, 84, 146)), (47, (196, 240, 244), (255, 206, 166), (64, 100, 160)),
@@ -406,27 +483,41 @@ def waterval():
     while x < W - 2:
         g_ = np.interp(x, [0, 60, 96, 126, 156, 230, 244, 255], [9, 5.5, 4, 7, 4, 3.6, 6, 9]); bol.append((x, voet[int(x)] - g_ * .3 + r.uniform(-1, 1) * g_ * .3, g_ * r.uniform(.75, 1.05))); x += g_ * r.uniform(.7, 1.05)
     bol += [(109, 47, 5), (117, 43, 6), (125, 40, 7), (134, 42, 6.5), (142, 46, 5)]
-    bol.sort(key=lambda q: q[1] + q[2] * .3); nev = cumulus(s, mi, bol, 111)
+    bol.sort(key=lambda q: q[1] + q[2] * .3)
+    if versie_ < 2: nev = cumulus(s, mi, bol, 111)
+    else: sk = schuimrand(s, voet)
     # bekken: kringen die van de voet weglopen, en schuimvlokken
     be = s.k([(196, 246, 242), (112, 222, 226), (84, 206, 216)], [(255, 214, 186), (232, 148, 150), (214, 130, 148)], [(150, 200, 236), (56, 116, 172), (44, 100, 160)]); s.kring(be, 3, 13)
     af = np.maximum(yy - voet[None], 0); n = wn(H * 3, W, 25.6, 33)[(yy * 2.6).astype(int), xx] - .5; n2 = wn(H * 3, W, 12.8, 34)[(yy * 3) % 330, xx]
     q = np.sqrt(af + 1) * 1.9 + n * .9; lijn = (q % 1 < np.interp(yy, [50, 80, 111], [.5, .4, .28])) & (n2 > .36 + af * .004) & (yy > voet[None]) & (s.img == L)
     lijn = heel(lijn, 5); s.img[lijn] = (be + (400 - np.floor(q)).astype(int) % 3)[lijn]
+    zonder = None
     # regenboog
     rg = s.k([(250, 142, 138), (255, 214, 120), (150, 224, 140), (150, 170, 240)], [(255, 120, 110), (255, 220, 130), (206, 214, 130), (190, 140, 210)], [(150, 150, 214), (176, 190, 224), (120, 190, 206), (100, 126, 214)])
-    a_ = np.hypot(xx - 104, yy - 82); k_ = np.floor((62 - a_) / 1.5).astype(int); m = (k_ >= 0) & (k_ < 4) & (yy < 76) & ((xx < 104) | (yy < 47)); s.img[m] = (rg + k_)[m]
+    a_ = np.hypot(xx - 104, yy - 82); k_ = np.floor((62 - a_) / 1.5).astype(int); m = (k_ >= 0) & (k_ < 4) & (yy < 76) & ((xx < 104) | (yy < 47))
+    if versie_ > 1:                                     # zachter, en de uiteinden lossen op in de nevel; 's nachts is er geen regenboog
+        s.kleur[rg:rg + 4] = [((255, 198, 196), (255, 188, 160), (0, 0, 0)), ((255, 234, 190), (255, 230, 180), (0, 0, 0)), ((206, 242, 214), (250, 226, 190), (0, 0, 0)), ((190, 212, 250), (232, 186, 204), (0, 0, 0))]
+        eind = np.where(xx < 104, 47 - yy, 39 - yy) - np.array([5, 2, 0, 3, 0])[np.clip(k_, 0, 4)]; m &= (eind > 9) | (eind > 0) & ((yy + k_ * 2) % 5 < 3); zonder = s.img.copy()   # de vier banen houden om de beurt op
+    s.img[m] = (rg + k_)[m]
     sc_ = lambda f, a, b: (f < a) & (f >= b)
-    for p, sd in ((FOE, 9), (ME, 12)):
-        hoek = np.arctan2((yy - p[1] - 4) / p[3], ((xx - p[0] + 128) % W - 128) / p[2]); f2 = schijf((p[0], p[1] + 4, p[2] + 8, p[3] + 6)) - .02 * np.sin(hoek * 11 + sd) - .02 * np.sin(hoek * 19)
-        s.img[(f2 < 1) & (yy > 50)] = mi + 1; s.img[sc_(f2, 1, .97) & (yy > 50)] = mi
-        f = platform(s, p, (gr, gr + 1, ro + 1, ro + 3), sd)
-        rand = (f < 1) & (np.roll(f, -1, 0) >= 1) & (yy > p[1]) & (np.sin(xx * 1.9) + np.sin(xx * .7) > 0); s.img[np.roll(rand, 1, 0)] = gr + 1
-    s.img[s.img == gr + 3] = ro + 3; rs = range(ro, ro + 4)
+    def eilanden():
+        for p, sd in ((FOE, 9), (ME, 12)):
+            hoek = np.arctan2((yy - p[1] - 4) / p[3], ((xx - p[0] + 128) % W - 128) / p[2]); f2 = schijf((p[0], p[1] + 4, p[2] + 8, p[3] + 6)) - .02 * np.sin(hoek * 11 + sd) - .02 * np.sin(hoek * 19)
+            if versie_ < 2: s.img[(f2 < 1) & (yy > 50)] = mi + 1; s.img[sc_(f2, 1, .97) & (yy > 50)] = mi
+            else: m = (f2 < 1.03) & (yy > 50); s.img[m] = (sk + (400 - np.floor(f2 * 26 + 1.2 * np.sin(hoek * 13 + sd))).astype(int) % 4)[m]
+            f = platform(s, p, (gr, gr + 1, ro + 1, ro + 3), sd)
+            rand = (f < 1) & (np.roll(f, -1, 0) >= 1) & (yy > p[1]) & (np.sin(xx * 1.9) + np.sin(xx * .7) > 0); s.img[np.roll(rand, 1, 0)] = gr + 1
+        s.img[s.img == gr + 3] = ro + 3
+    eilanden(); rs = range(ro, ro + 4)
+    if zonder is not None: s.img, zonder = zonder, s.img; eilanden(); s.anders = {2: s.img}; s.img = zonder
     s.paletten = [[gr, gr + 1, gr + 2, *rs, *range(vat, vat + 3), *range(val, val + 4)], [*range(rg, rg + 4), *range(val, val + 4), *range(vat, vat + 3), mi, ro + 1, ro + 2],
                   [*range(mi, mi + 3), *range(val, val + 4), *rs, *range(be, be + 3)], [*range(rg, rg + 4), *range(mi, mi + 3), *range(be, be + 3), gr, gr + 1, ro + 1, ro + 3]]
     s.banden = [(0, 0, 0)]
     s.deeltjes = (3, -7, 2, 12, [(255, 255, 255), (255, 232, 200), (190, 220, 255)])
+    if versie_ > 1:
+        rustig(s, {val: 9, vat: 11, be: 18}); s.deeltjes = (3, -5, 2, 4, [(255, 255, 255), (255, 232, 200), (190, 220, 255)])
+        s.paletten = [[1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 26, 27, 28, 29], [5, 6, 7, 8, 9, 10, 11, 12, 19, 20, 21, 22, 27, 29], [1, 2, 5, 6, 7, 8, 19, 20, 21, 22, 23, 24, 25, 26]]   # gezocht: minste vervangen pixels
     return s
 
 
-SCENES = [strandroute, zeeroute, meerroute, waterval]
+SCENES = [strandroute, vrij(strandroute), versie(strandroute, 3, True), zeeroute, vrij(zeeroute), versie(zeeroute, 3, True), meerroute, versie(meerroute, 2), waterval, versie(waterval, 2)]

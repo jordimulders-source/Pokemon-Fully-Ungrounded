@@ -10047,6 +10047,54 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2243] - La Caltura: onderste goederenlijn weg
 - De kabelbaan boven de rivier op de bodem was alleen decoratie en is weg (Jordi: "die onderste lijkt namelijk wat gek"). Beelden in `docs/concept/kaarten/lacaltura/r10/` vernieuwd.
 
-### [v.0.0.2244] - Filmpje bij je eerste bezoek aan La Caltura, in de ROM
+### [v.0.0.2244] - Interieurs ronde 8: minder vlekkerig, vier banken
+- Jordi over ronde 7: "de bank is nog steeds niet mooi, de rest wel nu", "daar is ook veel te vlekkerig nu", "de pc en de wereldbol zijnook nog niet netjes bijv".
+- Vier nieuwe banken naast elkaar in het Pokémon Center (`docs/concept/kaarten/interieur/r8/banken.png`); Jordi kiest.
+- Pc, wereldbol, wandkaart, sokkels, poefen en zoutberg opnieuw; de andere meubels in alle zes de kamers rustiger, met de donkere binnenlijnen erin.
+- Nieuwe vaste eis VLEK in de asset-controle. Nog niet in de ROM.
+
+### [v.0.0.2245] - Gevechtsachtergronden: wolken zonder rechte onderkant
+- Jordi over Canopia: "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof", en: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 in de galerij, alleen de wolken zijn anders. Nog niet in de ROM.
+
+### [v.0.0.2246] - Plaatsnamen overal in de documentatie
+- Jordi: "zorg dat de namen overal goed in de documentatie staat". Bijna 800 werktitels omgezet in de documenten waar we nog uit werken; de eerste keer per document staat de werktitel er tussen haakjes bij. Logboeken, SPEC's, oude proeven en Jordi's eigen woorden blijven zoals ze waren.
+- De regiokaart (`regiokaart6_namen.png`) opnieuw getekend met de echte namen.
+- Nieuw: `tools/grounded/plaatsnamen.py` vindt en vervangt achtergebleven werktitels.
+- Ongebruikte plekken van Hoenn en Kanto mogen worden hergebruikt voor nieuwe plaatsen in Sielo.
+
+### [v.0.0.2247] - Interieurs: wereldbol rond, bank gekozen
+- Wereldbol in het Pokémon Center is nu echt een cirkel (Jordi: "de wereldbol is ook niet rond"); de voet hapte er een stuk af en de beugel liep eroverheen.
+- Bank D blijft in de kamer (Jordi: "de nieuwe bank is goed").
+
+### [v.0.0.2248] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
+- Jordi: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie", "die bugs heb je nu deels afgeknipt aan de achterkant, bij durant en yanma", "gulpins ogen zijn niet meer herkenbaar bij groei", "maak voor de dragon maar eerst een standbeeld".
+- **De Stoet:** op de praalwagens staan levende Pokémon met hun eigen overworldsprite; ze bewegen en roepen als je ze aanspreekt. De afgeknipte achterkant is gerepareerd en Durant, Venipede en Whirlipede staan opzij. Snom en Ledyba vervangen Pupoodle en Purrpillar (die hebben geen overworldsprite).
+- **Proef Gulpin:** bij elke maat zijn eigen schuine oogjes en getuite lippen.
+- **Proef Dragon:** Dragonite als standbeeld in acht stukken, die met een knop in elkaar schuiven; in steen en met verf. Nog niet in de ROM.
+
+### [v.0.0.2249] - Salterra: nieuwe wolken in de game
+- Jordi: "nee bij salterra mogen de wolken ook veranderen". De droge en de natte Salterra hebben nu onregelmatige wolken zonder rechte onderkant. Bekeken in de emulator, dag en nacht.
+
+### [v.0.0.2250] - Spoortunnel: één mijnkar en alle spullen in dezelfde kijkhoek
+- Jordi: "de kar verandert helemaal als je erin zit opeens, verder vind ik ook hier het perspectief van de assets niet allemaal even netjes".
+- De kar op het spoor en de kar waarin je rijdt zijn nu dezelfde tekening. Je zit er echt in (achterkant achter je, voorkant voor je) en in bochten draait hij mee.
+- Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
+- Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.
+
+### [v.0.0.2251] - Zes nieuwe gevechtsachtergronden in de game
+- Goedgekeurd door Jordi en nu in de game: Canopia, Astrazonas, Shady Woods, Locro Lagoon, Orilla Walk en Azul Strait (ook bij surfen). Bekeken in de emulator.
+- Jordi: "verandert alles te furieus en te snel van kleur". Kleuren vloeien nu rustig over, en er vliegt alleen nog iets door de lucht waar dat past.
+- De avondzon staat laag en op een andere plek dan overdag; 's nachts staat er een maan (Shady Woods).
+- Tien andere plekken kregen een detailronde en wachten in de galerij op zijn oordeel.
+
+### [v.0.0.2252] - Buitenspullen in de kijkhoek van Emerald
+- Jordi: "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed".
+- Parasol met de hoek van Route 109, een vlakke ronde tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2` in `parasol.py`).
+- Bank, kratten, bloembak en handkar opnieuw getekend: je kijkt erin in plaats van ertegenaan (`spullen10.py`).
+- De parasol heeft in de dorpen nu ook een ronde schaduw in plaats van een vierkante.
+- La Caltura r10 bijgewerkt; dertien plekken in de ROM gebruiken nu dezelfde tekeningen, op dezelfde plaats (in Hoogmeer, Koffiedorp en Woestijndorp verschoven alleen losse stenen en begroeiing). Welke spullen bij welke streek horen, staat nog open.
+- Vellen: `docs/concept/kaarten/parasol/kijkhoek_oud_en_nieuw.png`, `emerald_naast_versies.png`, `stoeltjes.png`.
+
+### [v.0.0.2253] - Filmpje bij je eerste bezoek aan La Caltura, in de ROM
 - De eerste keer dat je La Caltura binnenkomt (of je huis uitstapt) trekken er wolken over het scherm en daal je met de kabelbaan af naar de stad; daarna trekken de wolken weg en sta je er. Met A, B of START sla je het over. Overdag, 's avonds en 's nachts met eigen kleuren.
 - Jordi: "Ja B is echt super tof", "En alleen voor de grote plekken", "de rest zoals A". Opname: `docs/concept/interface/sfeerbeeld/B_in_de_game.mp4`.

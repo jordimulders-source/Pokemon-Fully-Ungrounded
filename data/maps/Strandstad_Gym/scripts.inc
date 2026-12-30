@@ -34,11 +34,11 @@ Strandstad_Gym_OnLoad:
 	end
 
 Strandstad_Gym_Poort0_Open:
-	setmetatile 7, 22, 410, TRUE
-	setmetatile 7, 23, 411, FALSE
-	setmetatile 7, 24, 412, FALSE
-	setmetatile 7, 25, 413, FALSE
-	setmetatile 7, 26, 414, FALSE
+	setmetatile 7, 22, 346, TRUE
+	setmetatile 7, 23, 347, FALSE
+	setmetatile 7, 24, 348, FALSE
+	setmetatile 7, 25, 349, FALSE
+	setmetatile 7, 26, 350, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort0::
@@ -47,19 +47,19 @@ Strandstad_Gym_EventScript_Poort0::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 7, 22, 410, TRUE
-	setmetatile 7, 23, 411, FALSE
+	setmetatile 7, 22, 346, TRUE
+	setmetatile 7, 23, 347, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort1_Open:
-	setmetatile 9, 1, 397, TRUE
-	setmetatile 9, 2, 399, FALSE
-	setmetatile 12, 6, 402, FALSE
-	setmetatile 11, 7, 404, FALSE
-	setmetatile 10, 8, 406, FALSE
+	setmetatile 9, 1, 333, TRUE
+	setmetatile 9, 2, 335, FALSE
+	setmetatile 12, 6, 338, FALSE
+	setmetatile 11, 7, 340, FALSE
+	setmetatile 10, 8, 342, FALSE
 	return
 
 Strandstad_Gym_Movement_Kijk1:
@@ -83,8 +83,8 @@ Strandstad_Gym_EventScript_Poort1::
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Kijk1
 	waitmovement 0
 	playse SE_UNLOCK
-	setmetatile 9, 1, 397, TRUE
-	setmetatile 9, 2, 399, FALSE
+	setmetatile 9, 1, 333, TRUE
+	setmetatile 9, 2, 335, FALSE
 	special DrawWholeMapView
 	delay 30
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Terug1
@@ -94,11 +94,11 @@ Strandstad_Gym_EventScript_Poort1::
 	end
 
 Strandstad_Gym_Poort2_Open:
-	setmetatile 26, 7, 102, FALSE
-	setmetatile 26, 8, 184, FALSE
-	setmetatile 24, 9, 407, FALSE
-	setmetatile 26, 9, 408, FALSE
-	setmetatile 25, 10, 409, FALSE
+	setmetatile 26, 7, 89, FALSE
+	setmetatile 26, 8, 163, FALSE
+	setmetatile 24, 9, 343, FALSE
+	setmetatile 26, 9, 344, FALSE
+	setmetatile 25, 10, 345, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort2::
@@ -107,20 +107,20 @@ Strandstad_Gym_EventScript_Poort2::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 26, 7, 102, FALSE
-	setmetatile 26, 8, 184, FALSE
+	setmetatile 26, 7, 89, FALSE
+	setmetatile 26, 8, 163, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort3_Open:
-	setmetatile 31, 1, 398, TRUE
-	setmetatile 31, 2, 400, FALSE
-	setmetatile 35, 5, 401, FALSE
-	setmetatile 34, 6, 403, FALSE
-	setmetatile 36, 6, 403, FALSE
-	setmetatile 35, 7, 405, FALSE
+	setmetatile 31, 1, 334, TRUE
+	setmetatile 31, 2, 336, FALSE
+	setmetatile 35, 5, 337, FALSE
+	setmetatile 34, 6, 339, FALSE
+	setmetatile 36, 6, 339, FALSE
+	setmetatile 35, 7, 341, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort3::
@@ -129,8 +129,8 @@ Strandstad_Gym_EventScript_Poort3::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 31, 1, 398, TRUE
-	setmetatile 31, 2, 400, FALSE
+	setmetatile 31, 1, 334, TRUE
+	setmetatile 31, 2, 336, FALSE
 	special DrawWholeMapView
 	delay 30
 	goto Strandstad_Gym_EventScript_Vlinders
@@ -500,6 +500,111 @@ Strandstad_Gym_EventScript_Uitgang::
 
 Strandstad_Gym_EventScript_Npc1::
 	msgbox Strandstad_Gym_Text_Npc1, MSGBOX_NPC
+	end
+
+Strandstad_Gym_EventScript_Wagen1::
+	lockall
+	playmoncry SPECIES_SNOM, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen2::
+	lockall
+	playmoncry SPECIES_COMBEE, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen3::
+	lockall
+	playmoncry SPECIES_CATERPIE, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen4::
+	lockall
+	playmoncry SPECIES_YANMA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen5::
+	lockall
+	playmoncry SPECIES_DURANT, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen6::
+	lockall
+	playmoncry SPECIES_VENIPEDE, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen7::
+	lockall
+	playmoncry SPECIES_WHIRLIPEDE, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen8::
+	lockall
+	playmoncry SPECIES_PARAS, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen9::
+	lockall
+	playmoncry SPECIES_KRICKETOT, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen10::
+	lockall
+	playmoncry SPECIES_LEDYBA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen11::
+	lockall
+	playmoncry SPECIES_LEDYBA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen12::
+	lockall
+	playmoncry SPECIES_LARVESTA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen13::
+	lockall
+	playmoncry SPECIES_VOLCARONA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen14::
+	lockall
+	playmoncry SPECIES_LARVESTA, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
+	end
+
+Strandstad_Gym_EventScript_Wagen15::
+	lockall
+	playmoncry SPECIES_LEDIAN, CRY_MODE_NORMAL
+	waitmoncry
+	releaseall
 	end
 
 Strandstad_Gym_EventScript_Podium::

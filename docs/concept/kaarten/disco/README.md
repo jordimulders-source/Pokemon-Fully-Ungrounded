@@ -1,4 +1,4 @@
-# Discogrot (proef, 22 dec)
+# Cueva Club (Discogrot; proef, 22 dec)
 Jordi: "Ik had net iets raars bedacht en wil kijken of zoiets echt gaat werken, een disco cave, met disco lampen, ballen en wilde pokemon in dans themas". Over de eerste versie: "Vind het ook nog niet kleurrijk genoeg".
 
 **Uitkomst: het werkt op de GBA.** In de emulator belopen, met dansende Pokémon op de kaart en een wild gevecht. De kaart staat niet in de ROM; plek in de regio, naam en vindlijst zijn geen besluit.

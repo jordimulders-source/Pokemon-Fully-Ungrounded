@@ -12,7 +12,8 @@ TIJD = ('dag', 'avond', 'nacht')
 
 def main():
     groep, kies = sys.argv[1], sys.argv[2:]
-    lijst = g.SCENES if groep == 'rom' else importlib.import_module(groep).SCENES
+    # Salterra staat vast in data/: versie 1 = oude wolken, versie 2 = in de ROM
+    lijst = [f for f in g.SCENES if not f.__name__.startswith('salterra')] if groep == 'rom' else importlib.import_module(groep).SCENES
     uit = HIER + '/beeld'; os.makedirs(uit, exist_ok=True); os.makedirs(HIER + '/data', exist_ok=True)
     g.OUT = os.environ.get('TMPDIR', '/tmp') + f'/fu_bg_{groep}'; os.makedirs(g.OUT, exist_ok=True)       # tegels van een schets niet in de repo
     for f in lijst:
@@ -20,10 +21,10 @@ def main():
         s = f(); assert s.naam == f.__name__, (s.naam, f.__name__); assert len(s.helling) <= 15
         img = np.asarray(g.inpakken(s)[0]); kl = np.array(s.kleur); assert len(kl) < 256
         for t, nm in enumerate(TIJD):
-            b = kl[:, t].astype(np.uint8)[img]; m = img == 0; b[m] = s.verloop(t).astype(np.uint8)[np.nonzero(m)[0]]
+            i_ = g.op_tijd(img, t); b = kl[:, t].astype(np.uint8)[i_]; m = i_ == 0; b[m] = s.verloop(t).astype(np.uint8)[np.nonzero(m)[0]]
             Image.fromarray(b[:, :240]).save(f'{uit}/{s.naam}_{nm}.png')
         json.dump(dict(img=base64.b64encode(img.astype(np.uint8).tobytes()).decode(), kleur=[kl[:, t].tolist() for t in range(3)],
-                       verloop=[s.verloop(t).astype(int).tolist() for t in range(3)], kring=s.kringen, banden=s.banden, deeltjes=s.deeltjes,
+                       verloop=[s.verloop(t).astype(int).tolist() for t in range(3)], zacht=s.zacht, kring=s.kringen, banden=s.banden, deeltjes=s.deeltjes,
                        bundel=s.bundel if s.vlag & 2 else None), open(f'{HIER}/data/{s.naam}.json', 'w'), separators=(',', ':'))
     namen = [f.__name__ for f in lijst if os.path.exists(f'{uit}/{f.__name__}_dag.png')]
     v = Image.new('RGB', (3 * 728 + 8, len(namen) * 368), (24, 24, 32)); d = ImageDraw.Draw(v); ft = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)

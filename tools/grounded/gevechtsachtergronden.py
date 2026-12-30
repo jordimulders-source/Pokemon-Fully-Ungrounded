@@ -32,6 +32,8 @@ class Scene:
         s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3)     # vx, vy (zestiende pixels), soort (0 vlok, 1 blad, 2 stof), aantal, kleur
         s.bundel = [(0, 0, 0)] * 3
         s.img = np.zeros((H, W), int)
+        s.anders = {}                                  # {1: beeld, 2: beeld}: eigen beeld voor avond of nacht (bijv. een zon die lager staat); weglaten = zelfde als overdag
+        s.zacht = False                                # True: kringen met tempo 8 of trager vloeien in elkaar over in plaats van te springen
         s.paletten = None                             # drie lijsten kleurnummers; None = zelf laten zoeken
         s.schaduw = None                               # kleur van de schaduw onder zwevers, per tijd
 
@@ -119,8 +121,58 @@ def platform(s, p, pl, seed, e=None, dik=5):
 
 
 # ================================================================ 1. Salterra: de zoutvlakte onder een laag water, een spiegel
+def wolk_vrij(s, w, x, y, bollen_):
+    """losse stapelwolk zonder rechte onderkant: elke bol (dx, dy, rx, ry) wordt van achter naar voren getekend, met licht linksboven.
+    De onderkant volgt de bollen zelf, dus geef de onderste bollen ongelijke hoogtes"""
+    m = np.zeros((H, W), bool); t = np.zeros((H, W), int)
+    for dx, dy, rx, ry in sorted(bollen_, key=lambda q: q[1]):
+        a, b = ((xx - x - dx + W / 2) % W - W / 2) / rx, (yy - y - dy) / ry; bol = a * a + b * b < 1
+        li = -a * .45 - b * .85
+        t[bol] = np.where(li > -.18, 0, 1)[bol]; m |= bol
+    onder = m & ~np.roll(m, -1, 0)
+    t[onder] = 2; t[m & (t > 0) & np.roll(onder, -1, 0) & ~np.roll(m, -1, 1)] = 2
+    s.img[m] = (w + t)[m]
+
+
+VRIJ = [False]                                         # True = wolken zonder rechte onderkant (Jordi, 30 dec: "Onderkant wolken is 1 rechte lijn")
+def vrij(f, band=None):
+    """versie 2 van een scene waarin alleen de wolken anders zijn. band = beeldlijn waar de drijvende wolkenband voortaan ophoudt"""
+    def g():
+        VRIJ[0] = True
+        try: s = f()
+        finally: VRIJ[0] = False
+        s.naam += '_2'
+        if band: s.banden = [s.banden[0], (band, 0, 0)] + s.banden[2:]
+        return s
+    g.__name__ = f.__name__ + '_2'; return g
+
+
+def bodem(voet, seed, diep=4.):
+    """ongelijke onderkant voor een stapelwolk: per kolom de laagste lijn, uit ronde lobben van verschillende breedte en hoogte"""
+    r = np.random.default_rng(seed); u = np.full(W, -99.); x = r.uniform(0, 8)
+    while x < W + 6:
+        q = r.uniform(5, 11); d = ((np.arange(W) - x + W / 2) % W - W / 2) / q
+        u = np.maximum(u, np.where(np.abs(d) < 1, voet - r.uniform(0, diep) - q * .34 * (1 - np.sqrt(np.clip(1 - d * d, 0, 1))), -99)); x += q * 1.25
+    return np.round(u)[None]
+
+
+_T = [(-19, 3, 5, 2.4), (-12, 1, 7, 4.2), (-3, -3, 8, 5.4), (6, 0, 8, 5), (1, 3.5, 8, 3.6), (14, 2.4, 6, 3.4), (-8, 4.6, 5, 2.6), (21, 1.4, 3.6, 1.8)]     # toren
+_S = [(-17, 0, 5, 1.8), (-9, -.6, 7, 3), (1, .8, 8, 2.8), (10, -1.6, 6, 3.2), (18, .4, 5, 2), (5, 2.6, 5, 2)]                                             # sliert
+_H = [(-14, 3.4, 6, 3), (-6, 1.4, 7, 4.4), (4, -1, 7, 5), (12, 2.6, 7, 4), (2, 4.4, 7, 3.4), (20, 5, 4.4, 2.2)]                                             # scheve stapel
+_B = [(-22, 1.6, 4, 2), (-14, -.6, 7, 4), (-4, 2, 8, 4.6), (6, -3.2, 8, 5.2), (15, .6, 8, 5), (9, 4.4, 7, 3.4), (24, 3.4, 5, 2.6), (-11, 3.6, 5, 2.4)]     # brede
+_K = [(-4, 0, 4, 1.8), (2, -.8, 4.6, 2.4), (7, .8, 3, 1.4)]                                                                                               # klein
+_P = [(-9, 2, 5, 2.4), (-2, -.6, 6, 4), (6, 1.4, 6, 3.4), (1, 3, 5, 2.6), (13, 3, 4, 1.8)]                                                                # plukje
+_m = lambda q: [(-a, *r) for a, *r in q]
+WOLK_VRIJ = {(34, 10): [(30, 9, _T)], (98, 10): [(92, 12, _S), (124, 5, _K)], (150, 9): [(158, 8, _H)], (208, 10): [(213, 9, _B)],                       # Canopia
+             (30, 10): [(26, 9, _m(_B))], (106, 10): [(84, 12, _P), (118, 8, _m(_H))], (160, 10): [(168, 12, _m(_S)), (150, 4, _K)], (214, 10): [(222, 9, _m(_T))],   # Salterra
+             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapó Forest
+
+
 def wolk(s, x, y, w, vorm, spiegel=1):
     """stapelwolk uit ronde bollen met een vlakke onderkant (ronde 4)"""
+    if VRIJ[0]:
+        for a, c, b in WOLK_VRIJ[x, y]: wolk_vrij(s, w, a, c, b)
+        return
     b = ([(-15, 1, 6, 4), (-8, -2, 7, 6), (1, -4, 8, 7), (10, -1, 7, 5), (17, 2, 6, 3.5), (5, 2, 9, 4), (-6, 2, 8, 4)],
          [(-20, 2, 6, 3), (-13, -1, 6, 5), (-6, -4, 6, 6), (2, -1, 6, 5), (9, -5, 7, 7), (17, 0, 7, 4.5), (24, 3, 5, 2.6), (0, 3, 14, 3.4), (12, 3, 9, 3.6)],
          [(-10, 2, 5, 2.6), (-3, 0, 6, 4), (5, 1, 6, 3.6), (11, 3, 5, 2)])[vorm]
@@ -229,8 +281,10 @@ def zout(nat):
     return s
 
 
-def salterra(): return zout(False)
-def salterra_nat(): return zout(True)
+def _salterra(nat):                                    # Jordi, 30 dec: "nee bij salterra mogen de wolken ook veranderen"
+    s = vrij(lambda: zout(nat), 20)(); s.naam = s.naam[:-2]; return s
+def salterra(): return _salterra(False)
+def salterra_nat(): return _salterra(True)
 
 
 def jungle():
@@ -480,7 +534,7 @@ def inpakken(s):
     kl = np.array(s.kleur, float)                      # n x 3 tijden x rgb
     afst_ = ((kl[:, None] - kl[None]) ** 2).sum(-1).max(-1).tolist()
     afst = lambda a, b: afst_[a][b]
-    img = s.img.copy()
+    img = np.concatenate([s.img] + [s.anders.get(t, s.img) for t in (1, 2)]) if s.anders else s.img.copy()
     afst_[L] = [9e5] * len(kl)                         # het verloop laat zich niet vervangen
     for q in afst_: q[L] = 9e5
     vast = {k for r, _ in s.kringen for k in r} | {L}
@@ -491,7 +545,7 @@ def inpakken(s):
         if i in vast: continue
         if key in eerst: img[img == i] = eerst[key]
         else: eerst[key] = i
-    tegels = [(ty, tx) for ty in range(H // 8) for tx in range(W // 8)]
+    tegels = [(ty, tx) for ty in range(len(img) // 8) for tx in range(W // 8)]
     cel = lambda t: img[t[0] * 8:t[0] * 8 + 8, t[1] * 8:t[1] * 8 + 8]
     sets = {t: frozenset(np.unique(cel(t)).tolist()) for t in tegels}
     aantal = {}
@@ -528,7 +582,7 @@ def inpakken(s):
             if '-v' in sys.argv: print(s.naam, 'tegel', t[1] * 8, t[0] * 8, 'kleur', a, '->', b, int((oud == a).sum()))
     pals = [[L] + sorted(p - {L}) for p in pals]          # oplopend: gespiegelde kleuren staan zo op dezelfde plek
     plek = [{c: i + 1 for i, c in enumerate(p)} for p in pals]
-    sheet, idx, kaart = [np.zeros((8, 8), np.uint8)], {}, np.zeros((32, 64), int)
+    sheet, idx, kaarten = [np.zeros((8, 8), np.uint8)], {}, [np.zeros((32, 64), int) for _ in range(len(img) // H)]
     for t in tegels:
         c = cel(t); p = next(i for i in range(4) if set(np.unique(c).tolist()) <= set(pals[i]))
         q = np.vectorize(plek[p].get)(c).astype(np.uint8)
@@ -541,14 +595,16 @@ def inpakken(s):
         else:
             hf = vf = 0; idx[q.tobytes()] = len(sheet); sheet.append(q); z = q
         e = idx[z.tobytes()] | hf << 10 | vf << 11 | (2, 3, 4, 7)[p] << 12
-        kaart[t[0], t[1]] = kaart[t[0], t[1] + 32] = e
-    for y in range(14, 32): kaart[y] = kaart[0] if y > 24 else kaart[13]     # schudden: randen doortrekken
+        kaart = kaarten[t[0] // 14]; kaart[t[0] % 14, t[1]] = kaart[t[0] % 14, t[1] + 32] = e
     os.makedirs(OUT, exist_ok=True)
     assert len(sheet) <= 640, len(sheet)
     vel = np.zeros((-(-len(sheet) // 16) * 8, 128), np.uint8)
     for i, t in enumerate(sheet): vel[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = t
     b = Image.fromarray(vel, 'P'); b.putpalette([v for i in range(16) for v in (i * 17,) * 3]); b.save(f'{OUT}/{s.naam}.png', bits=4)
-    np.concatenate([kaart[:, :32], kaart[:, 32:]]).astype('<u2').tofile(f'{OUT}/{s.naam}_map.bin')
+    for t, kaart in enumerate(kaarten):
+        if t and t not in s.anders: continue
+        for y in range(14, 32): kaart[y] = kaart[0] if y > 24 else kaart[13]     # schudden: randen doortrekken
+        np.concatenate([kaart[:, :32], kaart[:, 32:]]).astype('<u2').tofile(f'{OUT}/{s.naam}{("", "_avond", "_nacht")[t]}_map.bin')
     waar = {}
     for i, p in enumerate(pals):
         for c in p[1:]: waar.setdefault(c, []).append(i * 16 + plek[i][c])
@@ -556,8 +612,18 @@ def inpakken(s):
     return img, pals, waar
 
 
-def maak(f):
-    s = f()
+def op_tijd(img, t):
+    """beeld (112 x 256) op tijd t uit de uitvoer van inpakken"""
+    return img[t * H:t * H + H] if len(img) > H else img
+
+
+def maak(i):
+    if i < len(SCENES): s = SCENES[i]()
+    else:
+        import importlib
+        sys.modules.setdefault('gevechtsachtergronden', sys.modules[__name__]); sys.path.insert(0, os.path.join(REPO, 'docs/concept/gevechtsachtergronden/r6'))
+        groep, versie, naam = R6[i - len(SCENES)]
+        s = next(f for f in importlib.import_module(groep).SCENES if f.__name__ == versie)(); s.naam = naam
     return s, inpakken(s)
 
 
@@ -575,16 +641,17 @@ def main():
     tab = []
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:
-        klaar = list(ex.map(maak, SCENES))
+        klaar = list(ex.map(maak, range(len(SCENES) + len(R6))))
     for s, (img, pals, waar) in klaar:
         kl = np.array(s.kleur)
         if prev:
             for t, nm in enumerate(('dag', 'avond', 'nacht')):
-                b = kl[:, t].astype(np.uint8)[img]; b[img == L] = s.verloop(t).astype(np.uint8)[np.nonzero(img == L)[0]]
+                i_ = op_tijd(img, t); b = kl[:, t].astype(np.uint8)[i_]; b[i_ == L] = s.verloop(t).astype(np.uint8)[np.nonzero(i_ == L)[0]]
                 Image.fromarray(b[:, :240]).resize((720, 336), 0).save(f'{prev}/{s.naam}_{nm}.png')
         N = s.naam.capitalize()
         o.append(f'static const u32 sFuBgTiles_{N}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}.png", ".4bpp.smol");')
         o.append(f'static const u32 sFuBgMap_{N}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}_map.bin", ".smolTM");')
+        for t in sorted(s.anders): o.append(f'static const u32 sFuBgMap_{N}{t}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{("", "_avond", "_nacht")[t]}_map.bin", ".smolTM");')
         o.append(f'static const u16 sFuBgPal_{N}[3][PAL_COUNT] =\n{{')
         for t in range(3):
             r = []
@@ -607,9 +674,9 @@ def main():
         d3 = lambda c: '{' + ', '.join('0x%04X' % rgb15(v) for v in c) + '}'
         tab.append(f'''    [FU_BG_{s.naam.upper()}] =
     {{
-        .tiles = sFuBgTiles_{N}, .map = sFuBgMap_{N}, .pal = sFuBgPal_{N}, .cycles = sFuBgCycles_{N},
+        .tiles = sFuBgTiles_{N}, .map = {{{", ".join(f"sFuBgMap_{N}{t if t in s.anders else ''}" for t in range(3))}}}, .pal = sFuBgPal_{N}, .cycles = sFuBgCycles_{N},
         .bandCount = {len(s.banden)}, .bands = {{{", ".join("{%d, %d, %d}" % b for b in s.banden)}}},
-        .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag},
+        .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag | 4 * s.zacht},
         .mirrorAxis = {s.spiegel[0]}, .mirrorFrom = {s.spiegel[1]}, .mirrorTo = {s.spiegel[2]}, .mirrorAlpha = {s.spiegel[3]},
         .flakeX = {s.deeltjes[0]}, .flakeY = {s.deeltjes[1]}, .flakeKind = {s.deeltjes[2]}, .flakeCount = {s.deeltjes[3]}, .flakeColor = {d3(s.deeltjes[4])},
         .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},
@@ -619,5 +686,8 @@ def main():
 
 
 SCENES = (salterra, jungle, helado, kosmos, salterra_nat)
+# door Jordi goedgekeurde schetsen uit docs/concept/gevechtsachtergronden/r6: (groepsbestand, versie, naam in de ROM). Volgorde = enum in include/fu_battle_bg.h, na SCENES
+R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), ('bos', 'nevelwoud_2', 'nevelwoud'), ('droog', 'rodelagune_2', 'rodelagune'),
+      ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'))
 if __name__ == '__main__':
     main()

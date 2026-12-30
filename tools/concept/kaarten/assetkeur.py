@@ -5,6 +5,7 @@ Gebruik: python3 -B assetkeur.py [kamer ...] [--vel map]    0 fouten = mag naar 
 Eisen (uitleg: docs/concept/kaarten/ASSET_EISEN.md):
  HERKOMST staand voorwerp komt uit de 3D-camera (volume.py/meubels.py), uit de game zelf, of is door Jordi goedgekeurd (OK_JORDI)
  BINNEN   donkere lijnen om de onderdelen, zoals Emerald (Jordi, 30 dec: "je hebt nu veel lijnen uitgegumd", "Te overdreven 'zacht'")
+ VLEK     te veel kleurvlekjes van 1 tot 4 pixels (Jordi, 30 dec: "veel te vlekkerig")
  LIJN     buitenlijn gesloten   VLAK  te groot stuk van een kleur   TINT  te weinig tinten   KRUIMEL losse pixels
  KNIP     voorwerp loopt recht af op de rand van zijn plaatje   SPIEGEL natuurding dat links en rechts gelijk is   KOPIE natuurding dat twee keer precies zo in de kamer staat
  ZWEEF    voet raakt de vloer te smal of heeft geen schaduw   BAL  Poke Ball die niet uit de game komt"""
@@ -30,21 +31,21 @@ def comp(m):
     return uit
 def meet(a):
     m=a[...,3]>0; k=a[...,:3].astype(int); p=np.pad(m,1); rand=m&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]); licht=k.max(-1)
-    lijn=float((licht[rand]<=DONKER).mean()); code=(k[...,0]<<16)|(k[...,1]<<8)|k[...,2]; kl,n=np.unique(code[m],return_counts=True); vlak=0; kr=0
+    lijn=float((licht[rand]<=DONKER).mean()); code=(k[...,0]<<16)|(k[...,1]<<8)|k[...,2]; kl,n=np.unique(code[m],return_counts=True); vlak=0; kr=0; vlek=0
     for c in kl:
         q=comp(m&(code==c)); vlak=max(vlak,max(q)) if ((c>>16)&255)+((c>>8)&255)+(c&255)>330 else vlak
-        kr+=sum(1 for v in q if v==1)
+        kr+=sum(1 for v in q if v==1); vlek+=sum(v for v in q if v<=4) if max((c>>16)&255,(c>>8)&255,c&255)>DONKER else 0
     kern=m&~rand; kp=np.pad(kern,1); kern&=kp[:-2,1:-1]&kp[2:,1:-1]&kp[1:-1,:-2]&kp[1:-1,2:]; binnen=float((licht[kern]<=DONKER).mean()) if kern.any() else 0
     xs=np.flatnonzero(m.any(0)); ys=np.flatnonzero(m.any(1)); t=code[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; mm=m[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; sp=mm[:,::-1]
     zij=lambda r:(m[r] if isinstance(r,int) else m[:,r[0]])
     knip=max(int((m[:,i]&(licht[:,i]>DONKER)).sum()) for i in (0,-1)); knip=max(knip,max(int((m[i]&(licht[i]>DONKER)).sum()) for i in (0,-1)))
     lum=(k@np.array([3,6,1]))//10; L=np.where(mm,lum[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1],0); gelijk=float(((mm&sp)&(np.abs(L-L[:,::-1])<26)).sum()/max(1,(mm|sp).sum()))
     f=np.flatnonzero(m[-5:].any(0)); voet=(f[-1]-f[0]+1)/max(1,m.any(0).sum())
-    return dict(px=int(m.sum()),lijn=round(lijn,2),binnen=round(binnen,3),vlak=vlak,vlakdeel=round(vlak/m.sum(),2),tint=len(kl),kruimel=round(kr/m.sum(),3),knip=knip,spiegel=round(gelijk,2),voet=round(voet,2))
+    return dict(px=int(m.sum()),lijn=round(lijn,2),binnen=round(binnen,3),vlek=round(vlek/m.sum(),3),vlak=vlak,vlakdeel=round(vlak/m.sum(),2),tint=len(kl),kruimel=round(kr/m.sum(),3),knip=knip,spiegel=round(gelijk,2),voet=round(voet,2))
 def ijk():
     R=[(n,meet(echt.stuk(n).a)) for n in echt.ST]
-    for s in ('lijn','binnen','vlakdeel','tint','kruimel','spiegel','voet'): v=np.array([r[s] for _,r in R]); print(f'{s:9} 5%={np.quantile(v,.05):.2f}  midden={np.median(v):.2f}  95%={np.quantile(v,.95):.2f}')
-GR=dict(lijn=.97,binnen=.05,vlakdeel=.45,tint=5,kruimel=.10,spiegel=.80,voet=.45)             # vlakdeel, kruimel en voet strenger dan de 95%-grens van Emerald (--ijk)
+    for s in ('lijn','binnen','vlek','vlakdeel','tint','kruimel','spiegel','voet'): v=np.array([r[s] for _,r in R]); print(f'{s:9} 5%={np.quantile(v,.05):.2f}  midden={np.median(v):.2f}  95%={np.quantile(v,.95):.2f}')
+GR=dict(lijn=.97,binnen=.05,vlek=.09,vlakdeel=.45,tint=5,kruimel=.10,spiegel=.80,voet=.45)             # vlakdeel, kruimel en voet strenger dan de 95%-grens van Emerald (--ijk)
 def keur(o,naam,staat,vloer=None):
     q=meet(o.a); F=[]; bron=getattr(o,'bron',None); vrij=naam in OK_JORDI
     if staat and not vrij and bron not in ('volume','game'): F.append('HERKOMST met de hand getekend: maak hem in meubels.py/volume.py of neem het stuk uit de game')
@@ -53,6 +54,7 @@ def keur(o,naam,staat,vloer=None):
     if bron!='game':
         if q['lijn']<GR['lijn']: F.append(f"LIJN     {q['lijn']:.0%} van de buitenrand is dicht")
         if q['binnen']<GR['binnen'] and q['px']>250 and naam!='zoutberg': F.append(f"BINNEN   maar {q['binnen']:.1%} donkere lijnen binnen het voorwerp (Emerald: 15%): te zacht")     # zoutberg: een hoop heeft geen onderdelen
+        if q['vlek']>GR['vlek']: F.append(f"VLEK     {q['vlek']:.1%} bestaat uit vlekjes van 1 tot 4 px: minder en grotere details")
         if q['vlakdeel']>GR['vlakdeel'] and q['vlak']>60: F.append(f"VLAK     {q['vlak']} px ({q['vlakdeel']:.0%}) in een kleur")
         if q['tint']<GR['tint']: F.append(f"TINT     maar {q['tint']} kleuren")
         if q['kruimel']>GR['kruimel']: F.append(f"KRUIMEL  {q['kruimel']:.1%} losse pixels")

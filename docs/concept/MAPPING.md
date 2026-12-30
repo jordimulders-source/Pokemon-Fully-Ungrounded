@@ -98,7 +98,7 @@ Bronnen: eigen sets (`tilesets/eigen/`: Andes-primary, La Paz r2, altiplano r2),
 |---|---|---|
 | Hoge hoofdstad | **La Paz r2** (huizen, markt, cholets, kabelbaan, Illimani) | ronde 2 wacht op Jordi; tweede huismodel |
 | Altiplano, Lípez | **altiplano r2**, Andes-primary; Lavaridge (hot springs), Fallarbor (as/droog) | geisers, rood lagunewater (palet) |
-| Zoutvlakte, treinkerkhof | Ekat *Cattle Car* (wagon), Hoenn-spoor ontbreekt | **zoutkorst + spiegel, rails, locomotief: zelf** |
+| Salterra (Zoutvlakte), treinkerkhof | Ekat *Cattle Car* (wagon), Hoenn-spoor ontbreekt | **zoutkorst + spiegel, rails, locomotief: zelf** |
 | Mijnstad | Hoenn-grotten, Rusturf; Ekat *Volcano Set* | mijnbalken/rails/karretjes; carnavalsversiering |
 | IJsgym, gletsjers | Ungrounded-sneeuwsets, *Gen 3 Snow*, *Snowpoint Temple*, snow_temple, ruin_ice | gletsjerwand (ook Perito Moreno) |
 | Atacama, woestijnen | sandstream desert, *Cacti*, *Wild West*, *Egypt*, scorched_slab | maanlandschap (zoutrotsen): omkleuren |
@@ -129,7 +129,7 @@ Op vraag van Jordi ("Wat voor originele plekken maken staan onze tilesets toe?")
 | IJstempel / gletsjergrot | snow, snow_temple, ruin_ice, coronet_snow, Gen 3 Snow, Snowpoint Temple | glijpuzzel op ijs |
 | Ruïnes tussen stad en mystiek | ruin_earth/fire/ice/moss, Fall Ruins, More Ruins, Egypt | ruïnedungeons met puzzels |
 | Boven de wolken | Clouds (Ekat), sky_pillar_reverse | bergtop boven de wolkengrens |
-| Cactuswoestijn + spookdorp | sandstream desert, Cacti, Wild West | zandstorm, verlaten dorp |
+| Pincho Road (Cactuswoestijn) + spookdorp | sandstream desert, Cacti, Wild West | zandstorm, verlaten dorp |
 | Moerasdoolhof in de jungle | mangrove_mire, Swamp Tiles, haunted swamp | waterstand die paden opent/sluit |
 | Getijdengrot | underwater, Deep Sea, Coral Tiles, shipwreck_shoals, Costal Cave | Shoal Cave-achtig: eb en vloed |
 | Boomtoppendorp / drijvend dorp | fortree_jungle, flower_paradise, pacifidlog | huizen op palen/vlotten, in te gaan |
@@ -162,7 +162,7 @@ Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `ID
 **Van Jordi (besloten of uit zijn schets):** de gyms en hun volgorde (6 Bug, 8 Cosmic), hoge beginstad met teleféricos, sneeuwbergen/jungle-afdaling/zoutvlaktes eromheen, schroothoop, meren en droogte, Atacama-stadje met kratervallei + Cosmic-hint-dungeon, later de ruimte, later meer sneeuw en een cactuswoestijn, na gym 3 via een andere route terug, Cuzco-stad met ruïnes en de deels geblokkeerde Victory Road, Fly na gym 4, lang middenstuk naar gym 5, enorme waterval oversteken, Galápagos, Mew na gym 7, de jungle in naar gym 8, verdronken woud (twee toestanden), meer met verzonken stad, wolkendungeon, industriële facility, psychic tempel, Magicant-achtige fairy wereld, glitch city, spooktrein, krimpwereld.
 **Van Claude (plaatsing, verbindingen):**
 - Begin als ring: start → hoogvlakte → gym 1 → rode lagune → gym 3 → terug via een hoge pas (andere route) → start → gym 2. Wolkendungeon boven de Ice-gym, later open.
-- Hoog meer (verzonken stad, drijvende eilanden) en een kleurenberg tussen start en Cuzco-stad; psychic tempel en ruïnes bij Cuzco.
+- Alto Bay (Hoog meer; verzonken stad, drijvende eilanden) en een kleurenberg tussen start en Cuzco-stad; psychic tempel en ruïnes bij Cuzco.
 - Middenstuk: cactuswoestijn (gaat na gym 4 open) → gekleurde kloven (met een verbinding terug naar de schroothoop: lus) → wijnvallei → zuidelijke meren → bewegende gletsjer / grotten → kust → gym 5. De industriële facility bij de Poison-gym.
 - Na gym 5: waterval → krimpwereld in het subtropisch bos (past bij de Bug-gym) → gym 6; glitch city off the beaten path bij de strandmetropool; spooktrein over een verlaten spoor van de schroothoop naar de waterval (later open, verbindt begin en midden).
 - Na gym 6 met Fly naar het noorden: nevelwoud → onweersmoeras → haven (boot naar de Galápagos) → gym 7; fairy wereld als zijpad in het nevelwoud; tafelberg (Mew) na gym 7.
@@ -170,9 +170,9 @@ Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `ID
 - Open: waar en hoe je de ruimte in gaat; Dark.
 
 ## 9. Regiokaart v4 (9 dec)
-`regiokaart4_namen.png` / `regiokaart4.png` (`tools/concept/regiokaart4.py`): vorm van v3, plaatsen en routes volgens §8, korte werktitels in plaats van echte namen (Jordi: "Ja, maak regiokaart v4. De nieuwe dungeons mag je ergens neerzetten maar zijn eigenlijk nog onbepaald. Stedennamen aanpassen maar houd het kort"). Nieuwe dungeons met * = voorlopig neergezet. Gyms: Startstad (geen gym), 1 Zoutvlakte, 2 Sneeuwbergen, 3 Woestijndorp, 4 Ruïnestad, 5 Havenstad, 6 Strandstad, 7 Smeltkroes, 8 Diepe jungle, League. De spooktrein rijdt over het oude spoor (rails); de trein Uyuni–Oruro–La Paz uit v3 is eruit.
+`regiokaart4_namen.png` / `regiokaart4.png` (`tools/concept/regiokaart4.py`): vorm van v3, plaatsen en routes volgens §8, korte werktitels in plaats van echte namen (Jordi: "Ja, maak regiokaart v4. De nieuwe dungeons mag je ergens neerzetten maar zijn eigenlijk nog onbepaald. Stedennamen aanpassen maar houd het kort"). Nieuwe dungeons met * = voorlopig neergezet. Gyms: La Caltura (Startstad; geen gym), 1 Salterra, 2 Helado Heights (Sneeuwbergen), 3 San Picante (Woestijndorp), 4 Las Ruincas (Ruïnestad), 5 Malos Aires (Havenstad), 6 Rio de Saudade (Strandstad), 7 Switi Moksi City (Smeltkroes), 8 Astrazonas (Diepe jungle), League. De spooktrein rijdt over het oude spoor (rails); de trein Uyuni–Oruro–La Paz uit v3 is eruit.
 
-Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie ook" ("als in waar op de map"): Startstad op (20,9), midden op de hoogvlakte.
+Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie ook" ("als in waar op de map"): La Caltura op (20,9), midden op de hoogvlakte.
 
 ## 10. Regiokaart v5: maat van de game (15 dec)
 - Kan v4 zo naar de game? Nee: de regiokaart in de game toont 28×15 vakken van 8×8 px (`src/region_map.c`, `MAP_WIDTH`/`MAP_HEIGHT`); v4 is 48×28 en past niet op het GBA-scherm (240×160). Keuze tussen krimpen of scrollen; Jordi: "liever krimpen voor het overzicht".
@@ -180,7 +180,7 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 - **In de game (26 dec, Jordi: "Zet kaart v5 erin"):** `tools/grounded/regiokaart_rom.py` zet v5 om; beeld uit de game: `kaarten/regiokaart/in_de_game.png`. Van 313 naar 256 tegels (de grens van de GBA): 1,9% van de pixels wijkt af, iconen niet. De kaart zit in de Town Map, Fly, de PokéNav en het gebiedsscherm van de Pokédex.
 - **Kleuren (26 dec):** Jordi: "de map lijkt wat overbelicht op bepaalde plekken", "helemaal met die magikarp area", "dan kan de kaart toch ook donkerder toch? belangrijk is dat het goed eruit ziet". Daarna (30 dec), over de routes: "Het ziet er nu bijna poep achtig uit", "de helderheid kan misschien ietsje meer ertussen? Met wel nog het contrast dat er is". In de game zijn de routes fel oranjegeel en ligt de rest tussen `regiokaart5.png` en de eerste donkere versie in (tabellen `TINT` en `ROUTE` in `regiokaart_rom.py`), de gloed in de Pokédex is paars; oud en nieuw: `kaarten/regiokaart/oud_nieuw.png`.
 - **Fly:** de elf steden; een stad telt als bezocht zodra je er binnenkomt (`SetCityVisitedFlag`), onbezochte steden zijn grijs.
-- **Voorlopig geplaatst door Claude (geen icoon op v5):** Verlaten Ruïnes op (20,3) naast de League, Azul Strait op zee tussen Havenstad en Rio de Saudade (8-14,14), Inkapad op (19,5). De ruimte en het zwammenrijk hebben geen eigen vak (naam van de wolken en van Bajada Path). Grotten van v5 = de gletsjergrot. De Facility heeft nog geen kaart: dat vak hoort bij de watervalroute. De post-game kustroute (16-26,14) heeft nog geen naam.
+- **Voorlopig geplaatst door Claude (geen icoon op v5):** Silent Ruins (Verlaten Ruïnes) op (20,3) naast Machu Pikachu (League), Azul Strait op zee tussen Malos Aires en Rio de Saudade (8-14,14), Inti Trail (Inkapad) op (19,5). De ruimte en het zwammenrijk hebben geen eigen vak (destijds nog de naam van de wolken en de jungle-afdaling; nu Outer Sielo en Shroomville). Grotten van v5 = de gletsjergrot. De Facility heeft nog geen kaart: dat vak hoort bij de watervalroute. De post-game kustroute (16-26,14) heeft nog geen naam.
 - Een plek verplaatsen of toevoegen: tabel `PLEK` in `regiokaart_rom.py`; een nieuwe Fly-stad ook in `sFlyLocations` en `sMapHealLocations` (`src/region_map.c`).
 
 ## Speelbare testkaarten (22 dec)
@@ -188,15 +188,15 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 
 Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: zie `kaarten/proto5/README.md`. Volgorde en verbindingen zijn voorlopig.
 
-## Discogrot (22 dec)
+## Cueva Club (Discogrot; 22 dec)
 - **Besloten (Jordi):** "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Dansvloer D, zie `kaarten/disco/README.md`.
-- **Plek (Jordi, 22 dec): "Aan de Hoge pas"**, de terugweg van Woestijndorp (gym 3) naar Startstad.
-- **Voorlopig (Claude):** zijingang; wilde Pokémon rond lv 28-32 (ace gym 3 ±30, gym 4 ±36). De kaart van de Hoge pas moet nog gemaakt worden.
+- **Plek (Jordi, 22 dec): "Aan de Hoge pas"**, de terugweg van San Picante (gym 3) naar La Caltura.
+- **Voorlopig (Claude):** zijingang; wilde Pokémon rond lv 28-32 (ace gym 3 ±30, gym 4 ±36). De kaart van Poncho Pass (Hoge pas) moet nog gemaakt worden.
 
 ## La Caltura: drie kaarten in een kloof (23 dec, brainstorm)
 - **Jordi (letterlijk):** "die wil ik uit drie maps laten bestaan verbonden met een kabelkar, je komt in het verhaal meermaals daar terug en dan unlock je dus de mogelijkheid om naar een andere plek in de stad te gaan"; "Hier mogen early game best al wat hints voor zijn, plus ik wil dat de gehele stad in een kloof zit, met flink wat hoogteverschillen".
 - **Gym: besloten (Jordi, 24 dec): "Geen gym in de stad".** De Ice-gym (gym 2) blijft in Helado Heights.
-- **Voorstel Claude (open):** start in het midden; na gym 1 de rand boven (uitgang naar Nevado Pass); na gym 3 kom je via de Hoge pas op de rand aan en gaat de bodem open (uitgang Bajada Path, zelf pas later open).
+- **Voorstel Claude (open):** start in het midden; na gym 1 de rand boven (uitgang naar Nevado Pass); na gym 3 kom je via Poncho Pass op de rand aan en gaat de bodem open (uitgang Bajada Path, zelf pas later open).
 - **Jordi (24 dec, letterlijk):** "je hebt een kabelkar nodig om de kant op te kunnen waar helado heights is, je kan voordat je de kabelkar naar een ander gedeelte kan pakken wel alvast een stukje zien van de gedeelten waar je nog niet terecht kan komen."
 - **Uitwerking Claude, akkoord van Jordi (24 dec: "helemaal akkoord"):** de lijn naar boven gaat na gym 1 open; de weg naar Nevado Pass begint alleen op de rand. Aan de boven- en onderkant van de middenkaart ligt een echt stuk van de rand en de bodem (huizen, bewoners, kabelstation), afgesneden door de kloofwand; op de andere kaart komt datzelfde stuk herkenbaar terug. Boven een opvallend item en beneden een grotingang als lokkertje; van boven zie je het plein waar je begon.
 - **Jordi (24 dec, letterlijk):** "We kunnen die markt geaoon een soort outdoor mall maken met spulletjes. Miniaturen echt geen idee wat je bedoelt. Optionele dungeon prima en bodem na gym 3 open akkoord. Daar kan je dan evolutiestenen kopen"
@@ -225,9 +225,10 @@ Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: 
 - **Schets r9 (27 dec, opgevolgd door r10):** `kaarten/lacaltura/r9/` (`geheel`, `rand`, `midden`, `bodem`, `schermen`, `spullen`, `oud_en_nieuw` = r8 naast r9), nieuwe spullen in `tools/concept/kaarten/spullen9.py`. Niets wordt nog door het script gestrooid: bloempotten, kratten, kar, kleden en banieren zijn weg; bloemen staan langs gevels, moestuin of was naast een huis, lantaarns langs paden, cactussen op de hoogte, struiken in het groen, hoog gras in aaneengesloten velden, rotsblokken als kaartgrens. Eén soort waar per kraam: rood = bessen, geel = geweven doeken, blauw = drankjes op de rand en evolutiestenen op de bodem. Deuren ongewijzigd; bij de gebouwen zijn alleen onduidelijke aanhangsels weg (plantenpaneel, oven, los trapje en was op het terras). Kabels hangen nu zichtbaar aan de mastbalk en vóór de voet langs. Budget: metatiles 704 / 734 / 689; samengevoegde tegels 0 / 35 / 0 (hooguit 9 van de 64 pixels anders). Niet in de ROM.
 - **Oordeel r9 (Jordi, 30 dec):** "de cactussen en bankjes, de parasol, de kleding is allemaal teveel 2d plaatjes wat niet bij de rest past. Het perspectief in de kraampjes is ook gek, waar de spullen die verkocht worden niet meer passen bij het kraampje qua hoe je het bekijkt", "misschien is het netter als de kabelbanen niet rechte lijnen zijn en dus niet een volledig recht pad afleggen".
 - **Schets r10 (30 dec, wacht op Jordi):** `kaarten/lacaltura/r10/` (`geheel`, `rand`, `midden`, `bodem`, `schermen`, `spullen`, `oud_en_nieuw` en `kabels_oud_en_nieuw` = r9 naast r10), spullen in `tools/concept/kaarten/spullen10.py`. Kraamwaar, parasol, bank, cactus en was opnieuw in de kijkhoek van de gebouwen, evolutiestenen naar de iconen van de game, schaduw nu ook op de pleinen. Rode en blauwe kabelbaan maken een bocht via een extra mast, de goederenkabel in de sneeuw hangt door (decoratie). De onderste goederenlijn is weg (Jordi, 30 dec: "die onderste lijkt namelijk wat gek", "weghalen idd dan ja"). Station en geel huis op de rand iets verschoven voor de mast. Geen was meer op de middelste kaart (tegelmaximum). Samengevoegde tegels 56 / 81 / 0 (één met meer dan 9 pixels verschil).
+- **Parasol en stoeltjes (30 dec):** Jordi: "A lijkt denk ik het meest op pokemon? Hoe doet emerald dat", "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed". Gekozen door Claude: doek in de hoek van Route 109, vlakke tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2('kruk')` in `parasol.py`). Bank, kratten, bloembak en kar ook zo opnieuw getekend; La Caltura r10 en de dorpen in de ROM gebruiken dezelfde tekeningen. Vellen: `kaarten/parasol/` (`emerald_naast_versies`, `stoeltjes` = eerste ronde, `kijkhoek_oud_en_nieuw`).
 
 ## Minder lineair en grotere jungle (26 dec)
-- Jordi wil de wereld minder lineair, met optionele routes, puzzels en een veel grotere jungle: zijn woorden en het voorstel in `WERELDPLAN.md`, kaart `regiokaart6_namen.png` (voorstel). Proefstuk in de ROM: Kruinwoud, `kaarten/proto8/README.md`. Wacht op Jordi. De regiokaart in de game blijft v5 tot hij kiest.
+- Jordi wil de wereld minder lineair, met optionele routes, puzzels en een veel grotere jungle: zijn woorden en het voorstel in `WERELDPLAN.md`, kaart `regiokaart6_namen.png` (voorstel). Proefstuk in de ROM: Canopia (Kruinwoud), `kaarten/proto8/README.md`. Wacht op Jordi. De regiokaart in de game blijft v5 tot hij kiest.
 
 ## Grotten die twee plekken verbinden (26 dec)
-- Nieuw: Lagunegrot (Rode lagune ↔ Woestijnroute), Kratergrot (Kratervallei ↔ Hoge pas), Zwammenrijk (Jungle-afdaling ↔ Verdronken woud). De andere vier verbonden al twee plekken. Puzzels: `kaarten/dungeons/README.md`.
+- Nieuw: Geyser Grotto (Lagunegrot; Locro Lagoon (Rode lagune) ↔ Dulce Dunes (Woestijnroute)), The Stargazer (Kratergrot; Luna Seca (Kratervallei) ↔ Poncho Pass), Shroomville (Zwammenrijk; Liana Drop (Jungle-afdaling) ↔ Igapó Forest (Verdronken woud)). De andere vier verbonden al twee plekken. Puzzels: `kaarten/dungeons/README.md`.

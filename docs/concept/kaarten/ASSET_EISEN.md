@@ -18,6 +18,7 @@ python3 -B kamercheck.py           # hoe alles in de kamer staat
 | VLAK | Geen groot leeg vlak in één kleur. | 45% van het voorwerp |
 | TINT | Genoeg tinten. | 5 kleuren |
 | KRUIMEL | Geen losse pixels. | 10% |
+| VLEK | Geen vlekjes: weinig kleurvlakjes van 1 tot 4 pixels. Jordi: "veel te vlekkerig". Liever drie grote potten dan acht kleine. | 9% (Emerald midden 12%) |
 | KNIP | Niets loopt open af op de rand van zijn plaatje. | 3 px |
 | SPIEGEL | Natuurdingen zijn links en rechts niet gelijk. | 80% |
 | KOPIE | Hetzelfde natuurding staat niet twee keer in een kamer. | altijd |

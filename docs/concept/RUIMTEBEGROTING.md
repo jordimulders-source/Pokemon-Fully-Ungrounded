@@ -2,14 +2,14 @@
 
 **Jordi:** "houd er rekening mee qua budget met wat er nog ook moet komen, qua schatting, plus dat we qua muziek ook echt nog heel veel vets en origineels gaan maken"; "qua pokemon zullen er maar max 40 nog bij komen nieuwe"; "40 is geen harde grens hoor, maar dat is wat ik denk".
 
-ROM 32 MB. **Gebruikt 20,44 MB, vrij 11,56 MB** (met het Kruinwoud erin). Opnieuw meten: `make -j8`, dan `python3 tools/grounded/ruimte.py`.
+ROM 32 MB. **Gebruikt 20,44 MB, vrij 11,56 MB** (met Canopia (Kruinwoud) erin). Opnieuw meten: `make -j8`, dan `python3 tools/grounded/ruimte.py`.
 
 ## Verdeling van wat vrij is
 | Pot | MB | Waar het voor is | Hoe geschat |
 |---|---|---|---|
 | **Muziek (vast)** | **4,0** | ±60 nieuwe nummers met veel eigen instrumenten | 60 × ±10 KB = 0,6 MB aan noten; 3,4 MB aan samples, meer dan alle samples van nu samen (2,4 MB) |
 | Kaarten: nieuw | 1,1 | ±20 grote kaarten (jungle en optionele plekken) | gemeten: ±53 KB per grote kaart |
-| Kaarten: bestaande verbeteren | 1,8 | de beta-kaarten naar het niveau van Kruinwoud, plus binnenruimtes | nu 2,5 MB voor 77 kaarten; naar ±53 KB per kaart, plus ruimte voor interieurs |
+| Kaarten: bestaande verbeteren | 1,8 | de beta-kaarten naar het niveau van Canopia, plus binnenruimtes | nu 2,5 MB voor 77 kaarten; naar ±53 KB per kaart, plus ruimte voor interieurs |
 | Pokémon | 1,2 | 40 nieuwe, met speling tot ±60 | gemeten: ±17 KB per stuk (cry 13,7; graphics 2,7; data ±1); 40 = 0,7 MB. Extra voor overworlds en eigen move-animaties |
 | Gevechtsintro's en films | 1,2 | ±6 grote (League, el presidente, grote momenten) | 180–220 KB per film-intro; een intro van vormen en paletten kost veel minder |
 | Trainers, verhaal, achtergronden, menu's | 0,9 | sprites, dialogen, scripts, gevechtsachtergronden | schatting, niet gemeten |

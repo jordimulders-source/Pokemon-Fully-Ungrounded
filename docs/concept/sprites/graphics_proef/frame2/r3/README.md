@@ -33,3 +33,9 @@ Per ronde een map: `in/` (Gemini), `omzet.py` (naar 64×64 in het palet van de f
 | Bandolingo | "Te weinig beweging?" | klopt: alleen de voorpoten, 22%. Nieuwe Gemini-taak `f2-bandolingo-r2` |
 
 De prompts van de r2-taken staan in de balie (veld `prompt`) en in `PROMPTS.md`.
+
+## Zonder Gemini (30 dec), map `script/`
+Jordi: "krickestro was toch gewoon goed? alleen jij moet ff dat witte vlak fixen" en "check ff of er nog verder sprites zijn waar gemini niet nodig is".
+- **Krickestro:** wit vlak tussen de voelsprieten doorzichtig; in de ROM en de sim.
+- **Wachten op Jordi:** Blasphlamous (witte vlakken weg), Mr. Prime (ogen uit frame 1), Harpiary (veer uit frame 1), Sunova (hele bloem uit frame 1, 2 px omhoog), Abra (regional) (staart uit frame 1), Gumfish (6 px ingedrukt), Blobble (ingedrukt en golvend), Dundragoon (hele lijf 2 px omlaag), Scrapstack (spaken van het wiel 20 graden gedraaid).
+- `wit_vlak.py <soort>` toont witte vlakken en maakt ze doorzichtig; `zonder_gemini.py` maakt de rest; `maak_gif.py` het vel.

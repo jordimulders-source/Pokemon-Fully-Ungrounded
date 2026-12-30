@@ -28,3 +28,9 @@ De modi die Jordi noemde: Story, Quick, Nuzlocke en Randomizer.
 - Vooraf een menu: "bepalen wat je allemaal wil randomizen".
 - Open: welke onderdelen in het menu komen.
 - Techniek (voorstel Claude): een vast willekeurig getal per save, zodat dezelfde plek steeds dezelfde uitkomst geeft; items die je nodig hebt om verder te komen blijven op hun plek, zodat je nooit vastzit.
+
+### Hard mode
+Jordi (30 dec), over twee ideeën van Claude (1 = zelflerende AI, 2 = een kampioen die jou kent): "2, 3 en mogelijk 1 zie ik wel zitten. 1 en 2 is dan wel een soort hard mode, dus die moet je wel uit en aan kunnen zetten voordat je een game start denk ik".
+- **Kampioen die jou kent (ziet Jordi zitten):** de game houdt bij hoe je speelt (met wie je opent, wanneer je wisselt, welke moves je vaak gebruikt) en de tegenstanders in de League spelen daarop in.
+- **Zelflerende AI (mogelijk):** een klein neuraal netwerk dat buiten de game traint op gevechten in onze eigen motor (`tools/grounded/toernooi/`) en in de ROM meedraait. Eerst een proef tegen de huidige AI; onbekend of hij wint en hoeveel ruimte en rekentijd hij kost.
+- **Voorstel Claude (open):** één schakelaar Hard mode naast Nuzlocke en Randomizer, dus met alles te combineren. De game houdt je speelstijl ook bij als Hard mode uit staat.

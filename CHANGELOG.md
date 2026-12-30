@@ -10375,3 +10375,17 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2323] - Protagonisten: surfen en Poké Ball ronde 4
 - Armen, handen, benen en voeten bij het surfen en de Poké Ball zijn nu Brendans eigen pixels, omgekleurd per personage.
 - Het hoofd kantelt en draait mee: hoed en haarlijn zakken bij het kijken naar de bal, bij de worp kijkt het hele hoofd opzij.
+
+### [v.0.0.2324] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
+- Krickestro: het witte vlak tussen de voelsprieten is weg, in de game en de sim. 10 van de 89 zijn nu af.
+- Blasphlamous, Mr. Prime, Harpiary, Sunova, Abra (regional), Gumfish, Blobble, Dundragoon en Scrapstack met een script gerepareerd uit frame 1; wachten op Jordi's oordeel.
+
+### [v.0.0.2325] - Ideeën: Hard mode en levend Sielo
+- Hard mode vastgelegd in `SPELMODI.md`: een kampioen die jouw speelstijl kent, en mogelijk een zelflerende AI; aan of uit vóór je een spel begint.
+- Levend Sielo (soorten die wegtrekken en terugkomen) staat bij de open ideeën, muziek in lagen ook, zonder besluit. Alleen documenten.
+
+### [v.0.0.2326] - Levend Sielo: wat mag verdwijnen
+- Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.
+- De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
+- Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
+- Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).

@@ -455,6 +455,7 @@ enum
     OBJ_EVENT_GFX_LEADER_JOANINHA, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     OBJ_EVENT_GFX_LEADER_RAY, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     OBJ_EVENT_GFX_LEADER_COSMO, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_LEADER_NIEVES, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -650,6 +651,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LEADER_JOANINHA         0x11A6 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_LEADER_RAY              0x11A7 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_LEADER_COSMO            0x11A8 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_LEADER_NIEVES           0x11A9 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 
 // Used as a placeholder follower graphic

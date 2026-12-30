@@ -724,10 +724,6 @@ Sneeuwbergen_Gym_EventScript_Npc1::
 	msgbox Sneeuwbergen_Gym_Text_Npc1, MSGBOX_NPC
 	end
 
-Sneeuwbergen_Gym_EventScript_Podium::
-	msgbox Sneeuwbergen_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Sneeuwbergen_Gym_Text_Wie1_0:
 	.string "A hiker, frozen mid-step. He has\n"
 	.string "his eye on the lever.$"
@@ -982,8 +978,11 @@ Sneeuwbergen_Gym_Text_Npc1:
 	.string "first. Some of them are more\l"
 	.string "useful frozen.$"
 
-Sneeuwbergen_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader.\n"
-	.string "Someone has left a pair of mittens\l"
-	.string "on it.$"
+Sneeuwbergen_Gym_EventScript_Leader::
+	msgbox Sneeuwbergen_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Sneeuwbergen_Gym_Text_Leader:
+	.string "I am Nieves, the Gym Leader of\n"
+	.string "Helado Heights.$"
 

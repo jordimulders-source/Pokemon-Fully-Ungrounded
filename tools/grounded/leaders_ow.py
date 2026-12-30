@@ -3,7 +3,7 @@ Bron: docs/concept/sprites/gymleaders/<naam>/af/<naam>_overworld.png. Opnieuw dr
 Hun plek op het podium: LEIDERS in tools/grounded/maptools/gymzalen.py."""
 import os, shutil
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'; os.chdir(R)
-L='salvador ignacio amara siouxsie joaninha ray cosmo'.split()   # volgorde vast: palettags tellen door
+L='salvador ignacio amara siouxsie joaninha ray cosmo nieves'.split()   # volgorde vast: palettags tellen door
 P='graphics/object_events/pics/people/gym_leaders/'; S='src/data/object_events/'
 def erbij(f,merk,tekst,voor):
     s=open(f).read()

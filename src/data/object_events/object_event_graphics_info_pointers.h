@@ -53,6 +53,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSioux
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderJoaninha;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderRay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderCosmo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderNieves;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Klunp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Floyl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Slunk;
@@ -443,6 +444,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEADER_JOANINHA] = &gObjectEventGraphicsInfo_LeaderJoaninha,
     [OBJ_EVENT_GFX_LEADER_RAY] = &gObjectEventGraphicsInfo_LeaderRay,
     [OBJ_EVENT_GFX_LEADER_COSMO] = &gObjectEventGraphicsInfo_LeaderCosmo,
+    [OBJ_EVENT_GFX_LEADER_NIEVES] = &gObjectEventGraphicsInfo_LeaderNieves,
     [OBJ_EVENT_GFX_KLUNP] =                   &gObjectEventGraphicsInfo_Klunp,
     [OBJ_EVENT_GFX_FLOYL] =                   &gObjectEventGraphicsInfo_Floyl,
     [OBJ_EVENT_GFX_SLUNK] =                   &gObjectEventGraphicsInfo_Slunk,

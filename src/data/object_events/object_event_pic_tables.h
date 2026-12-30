@@ -274,6 +274,17 @@ static const struct SpriteFrameImage sPicTable_LeaderCosmo[] = {
     overworld_frame(gObjectEventPic_LeaderCosmo, 2, 4, 2),
     overworld_frame(gObjectEventPic_LeaderCosmo, 2, 4, 2),
 };
+static const struct SpriteFrameImage sPicTable_LeaderNieves[] = {
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 0),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 1),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 2),
+    overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 2),
+};
 static const struct SpriteFrameImage sPicTable_Klunp[] = {
     overworld_ascending_frames(gObjectEventPic_Klunp, 2, 4),
 };

@@ -10112,3 +10112,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2256] - Protagonisten met vlechten en baret lopen, kabouter opnieuw
 - Jordi over de Gemini-modellen: "Kabouter niet blij mee, andere twee wel". De vrouw met de vlechten en de vrouw met de baret zijn omgezet naar overworlds met loopframes; die loopframes wachten op Jordi.
 - Kabouter ronde 3 vervallen ("te vies"). Nieuwe prompt naar Jordi's omschrijving: overdreven klein, groene puntmuts, grijze baard, Poké Balls in de knapzak en bijna omvallend door het gewicht. Staat klaar in de Gemini-balie.
+
+### [v.0.0.2257] - Vlechten bijgewerkt, negen protagonisten vergeleken
+- Jordi: "Shading, haren aan de achterkant te rechte lijn". Drie versies van de vrouw met de vlechten: glans in het haar, licht op het gezicht en een nieuwe haarlijn van achteren.
+- Alle negen overworlds naast Emerald gelegd en gemeten (`ow/vergelijk_alle.py`): maat en ogen kloppen, vier vallen op in contrast of rand. Nog niets aan gewijzigd.

@@ -26,6 +26,7 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `RUIMTEBEGROTING.md` | verdeling van de vrije ROM-ruimte over muziek, kaarten, Pokémon en de rest |
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
 | `GYMS.md` | gympuzzels: acht voorstellen van Claude, wacht op Jordi; gebouwen in `kaarten/gyms/` |
+| `GYM_FINALES.md` | de zaal gaat los bij de laatste Pokémon van de leader (Jordi, 30 dec) |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
 | `IDEEEN_OPEN.md` | **welke ideeën nog open liggen**, wat klaar is en wat geschrapt is |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën (bron) |

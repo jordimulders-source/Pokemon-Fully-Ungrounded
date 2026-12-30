@@ -9960,7 +9960,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2226] - Vijf routes met een naam
 - Jordi: Poncho Pass (Hoge pas), Tango Coast (Kustpad), Yerba Road (Watervalroute), Inti Trail (Inkapad) en Liana Drop (Jungle-afdaling, was Bajada Path). Op de regiokaart, in de naambalk en op de borden. De Kloven zijn nog open.
 
-### [v.0.0.2227] - Proef: Nevado Pass en Spoortunnel met een eigen vorm
+### [v.0.0.2227] - Gevechtsachtergrond Salterra: twee versies als echte zoutvlakte
+- Jordi: "Salterra lijkt meer op een ijszee dan echt een zoutvlakte?" Twee nieuwe versies zonder losse schotsen: droge zoutkorst, en dezelfde korst met een laagje water. Alleen beelden (`docs/concept/gevechtsachtergronden/r5/`), wacht op zijn keuze.
+- Noorderlicht van Helado Heights blijft zoals het is.
+
+### [v.0.0.2228] - Proef: Nevado Pass en Spoortunnel met een eigen vorm
 - Nevado Pass is nu één berghelling (66x108): van droog gras via groen naar sneeuw, met trappen omhoog en acht aardverschuivingen waar je alleen omlaag springt. Zes trainers met een eigen plek, acht items, vijf verborgen items, een schaapskraal met Wooloo, een beek met watervallen en een zijpad naar de top.
 - Eén plank in de wand (met een Rare Candy) bereik je alleen door op de goede plek te springen.
 - Spoortunnel: de losse eilanden zijn weg; alle zalen liggen rond één diepe put, met de oude mijn en een zoutzaal eronder. Spoor, wissels en oplossing zijn gelijk gebleven.

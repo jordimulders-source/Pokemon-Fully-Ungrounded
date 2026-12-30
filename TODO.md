@@ -12,7 +12,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Lucht van Salterra (ronde wolken) en Helado Heights (noorderlicht): voorstel of houden | `docs/concept/gevechtsachtergronden/r4/` |
+| Gevechtsachtergrond Salterra: A droog, B met water, of beide | `docs/concept/gevechtsachtergronden/r5/` |
 | Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

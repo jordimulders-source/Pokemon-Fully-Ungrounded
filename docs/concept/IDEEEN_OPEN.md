@@ -109,9 +109,6 @@ In `IDEEEN.md` staat hierover vrijwel niets van Jordi. Wat open is: `docs/stand/
 - **Overig:** rotshaan, parasolvogel, zonneral, incastern r427-435; Forced Perspective-move r412; koffie-Snorlax, badeend-Golduck, ijscokar-Miltank r532-537; Nederlands pratende NPC's in Switi Moksi City r252
 
 ## 3. Twijfel
-- **Nazca-astronaut** (r190): als Pokémon gepauzeerd op 22 nov ("we stoppen even, ik krijg dit design niet mooi voorlopig helaas"). De geheime alien-protagonist (22 dec) is er los op geïnspireerd; of de Pokémon daarmee vervalt, zei Jordi niet.
-- **Voetbal-Pokémon** (22 okt): voetbalthema, niet de bal zelf, anders dan Scorbunny. r283. De regionale Hitmonlee is een glazen voetballer (`NAMEN.md`), maar nergens staat dat die dit idee vervangt.
-- **Waterbeertje:** voorstel van Claude; Jordi: "de beste optie" (29 nov). Tillegs werd daarna de early route bug. Nergens geschrapt. r962, r968
 - **Darwinvinken-Pikipek:** voorstel van Claude; Jordi denkt erover na, maar dan vallen Trumbeak en Toucannon af (9 nov). r552-553
 - **Poesrups:** optie (9 nov), "heerlijk vaag", misschien als tussenevolutie. De Pupoodle-lijn is nu af; niet gevonden of het idee daarin is opgegaan. r606
 - **Vicuña/guanaco:** "alleen als we iets leuks ervoor kunnen bedenken" (16 nov), een week later geschrapt (23 nov). Het latere besluit geldt hier; oude regels noemen hem nog. r234, r271, r622
@@ -146,6 +143,7 @@ Soorten hieronder staan met sprite in `NAMEN.md`; `docs/stand/POKEMON.md` meldt 
 
 ## 5. Geschrapt
 Door Jordi, tenzij anders vermeld.
+- **30 dec, letterlijk:** "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Voetbal-Pokémon (r283) en waterbeertje (r962) dus voorlopig niet; de Nazca-astronaut (r190) is geen Pokémon meer maar de geheime alien-protagonist (`sprites/protagonist/SPEC.md`).
 - **Lijnen:** wilde vicuña → guanaco en carnavalspauw (23 nov); condor-vogellijn, brandweerhond-Growlithe en opossum (20 nov; opossum zit in Abra); vleermuislijn als aparte lijn (23 nov); Raitora voorlopig niet (9 nov).
 - **Evoluties:** Lanturn, "lanturn wil ik die horror niet aan doen" (17 nov, niet opnieuw voorstellen); Pinsir, "we stoppen" (23 nov); Cryogonal (25 nov); Minior, "we skippen de evolutie" (27 nov); Dudunsparce (8 nov); Smeargle en Chatot hoeven niet per se (8 nov).
 - **Regional forms:** Torkoal-reuzenschildpad, lavacactus-Cacnea en Sharpedo-hamerhaai (9 nov); jiujitsu-Mr. Mime (22 nov); tweede Oddish-lijn op het land (25 nov); Tangela/Medusa en carambola-Staryu (27 nov); cueca- en marinera-Oricorio (9 nov); tank-Octillery (10 nov).

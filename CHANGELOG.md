@@ -9950,3 +9950,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Wevershuis, zouthuis en Pokémon Center: spinnewiel, droogrek, bedden en krukjes opnieuw, voorwerpen en poppetjes vrij van elkaar.
 - Nieuw: `kamercheck.py` (controle per pixel, van 126 naar 0 fouten) en `volume.py` (meubels door één camera).
 - Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2224] - Drie ideeën afgehandeld
+- Jordi: "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Bijgewerkt in `IDEEEN_OPEN.md`, `POKEMON.md`, `TODO.md` en de SPEC van de astronaut.

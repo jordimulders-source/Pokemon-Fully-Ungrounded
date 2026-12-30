@@ -1,5 +1,7 @@
 # Nazca-astronaut – SPEC
 
+> **Vervallen als Pokémon (Jordi, 30 dec: "nazca astronaut wordt idd de protag").** Zie `../protagonist/SPEC.md`.
+
 Nieuwe Pokémon naast Sigilyph (Cosmic/Flying).
 
 ## Jordi letterlijk

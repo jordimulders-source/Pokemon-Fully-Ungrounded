@@ -10248,3 +10248,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2289] - De Ontdooiers: zes soorten ijs ter keuze
 - Jordi: "de ijsblokken zijn nog niet mooi". Zes versies naast elkaar, ook in de zaal met de kleuren die de game aankan; F is het voorstel. Nog niet in de ROM.
+
+### [v.0.0.2290] - Gymleaders: Nieves en Cosmo af
+- Fronts van Nieves en Cosmo af. Joaninha en Amara met de hand bijgewerkt (ogen, mond, lijnen, schaduw), drie versies elk op `docs/concept/sprites/gymleaders/vel_r4.png`.
+- Salvador, Ray en Siouxsie: nieuwe prompts (ronde 4) in de Gemini-balie.

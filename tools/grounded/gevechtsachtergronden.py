@@ -219,29 +219,33 @@ def jungle():
     mid = 87
     lip = 13
     l = mid - 13 + (n[:, 10] - .5) * 7 - yy[:, 0] * .08; q = mid + 9 + (n[:, 60] - .5) * 7 + yy[:, 0] * .06
-    for y in range(lip - 5, 60):
+    voetr = 60.5 + 5.5 * wn(160, W, 5, 71)[9] + 2 * (np.arange(W) % 3 == 1)   # grillige voet, loopt door tot achter de poelrand
+    for y in range(lip - 5, 68):
         for x in range(int(l[y] - 11 - y * .10), int(q[y] + 7 + y * .04)):
             rand = min(x - (l[y] - 11 - y * .10), (q[y] + 7 + y * .04) - x)
-            if rand < 3.5 * n2[y, x]: continue
+            if rand < 3.5 * n2[y, x] or y > voetr[x] - 1.6 * max(0, 3 - rand) or (x < 56 and y > 47): continue
             f = n2[y, x] * .6 + n[y, x] * .55 + (.15 if (y + int(7 * n[y, x])) % 9 < 3 else 0) + (.14 if x < mid else -.05) - (.16 if (y + int(7 * n[y, x])) % 9 > 6 else 0)
             s.img[y, x] = ro if f > .72 else ro + 1 if f > .50 else ro + 2
     straal = np.repeat(r.random(256), r.integers(1, 4, 256))[:256]; rafel = r.random(256)
     for _ in range(34): r.uniform(), r.normal(), r.uniform()   # houdt de rest van het beeld (bomen, bladeren) gelijk
     # poel: rustig water, met kringen die vanaf de inslag naar buiten lopen en steeds verder uit elkaar liggen
-    ix, iy = mid - 2, 64                                # waar het water inslaat
-    oever = np.sqrt(((xx - ix) / 25.) ** 2 + ((yy - 69) / 10.5) ** 2) + (n - .5) * .22
+    ix, iy = int(l[59] + q[59]) // 2, 64                # waar het water inslaat
+    br = (q[59] - l[59]) / 2                            # halve breedte van het water: het volle gordijn van ronde 1 (Jordi, 30 dec)
+    oever = np.sqrt(((xx - ix + 5) / 23.5) ** 2 + ((yy - 69) / 10.5) ** 2) + (n - .5) * .22
     poel = (oever < 1) & (yy >= 59)
     ver_ = np.sqrt((xx - ix) ** 2 + ((yy - iy) * 2.3) ** 2)  # afstand tot de inslag, plat gezien
     s.img[poel] = (rim + np.floor(400 - np.sqrt(ver_ + 1) * 2.7 + (n2 - .5) * .5).astype(int) % 4)[poel]
     s.img[np.roll(poel, 1, 0) & ~poel & (yy > 62)] = ro + 2
     # het vallende water: strengen die naar beneden toe versnellen (steeds langere strepen)
-    voet_ = iy + 1 - 3 * np.abs((np.arange(W) - ix) / 11.) ** 2
+    voet_ = iy + 1 - 3.5 * np.abs((np.arange(W) - ix) / br) ** 2
+    lr, qr = [np.array([f_(a_[np.clip(np.arange(y - 3, y + 4), lip, 59)]) for y in range(H)]) for f_, a_ in ((np.max, l), (np.min, q))]   # gladde zijkant, geen losse spatten op de rots
+    boven = lip + np.round(2.5 * np.abs((np.arange(W) - ix) / br) ** 2 + (straal > .6))                                                       # het water buigt over de rotsrand
     for y in range(lip, 67):
-        for x in range(int(l[min(y, 59)]) + 3, int(q[min(y, 59)]) - 2):
-            if y < voet_[x] + 1: s.img[y, x] = val + int(60 - np.sqrt(y - lip + 3) * 2.1 + straal[x] * 5 + rafel[x] * .9) % 5
+        for x in range(int(lr[y]), int(qr[y]) + 1):
+            if boven[x] <= y < voet_[x] + 1: s.img[y, x] = val + int(60 - np.sqrt(y - lip + 3) * 1.1 + straal[x] * 5 + rafel[x] * .9) % 5
     # schuim: een kolkende rand waar het water de poel raakt, daaromheen losse vlokken op het water
     r2 = np.random.default_rng(12)
-    bol = [(ix + u * 11, voet_[int(ix + u * 11)] + r2.uniform(-1.4, 1.6), r2.uniform(2.0, 3.6) * (1.15 - .3 * abs(u))) for u in np.linspace(-1, 1, 15)]
+    bol = [(ix + u * (br - 1), voet_[int(ix + u * (br - 1))] + r2.uniform(-1.4, 1.6), r2.uniform(2.0, 3.6) * (1.15 - .3 * abs(u))) for u in np.linspace(-1, 1, 21)]
     bol.sort(key=lambda b_: b_[1])
     for a, b, q_ in bol:
         w_ = np.hypot(xx - a, (yy - b) * 1.25)
@@ -252,12 +256,13 @@ def jungle():
     vlok = np.zeros((H, W), bool)                        # platte vlokken: een beeldlijn hoog, twee of drie breed
     for _ in range(26):
         x, y, b = int(r2.integers(ix - 22, ix + 21)), int(r2.integers(65, 74)), int(r2.integers(1, 4))
-        if 13 < ver_[y, x] < 23 and not vlok[y - 1:y + 2, x - 1:x + b + 1].any(): vlok[y, x:x + b] = True
+        if br + 2 < ver_[y, x] < 25 and not vlok[y - 1:y + 2, x - 1:x + b + 1].any(): vlok[y, x:x + b] = True
     vlok &= poel & ~np.isin(s.img, (sc, sc + 1))
     s.img[vlok] = sc
-    for x, y, q_ in ((66, 63, 5), (61, 70, 4), (70, 78, 6), (84, 81, 4), (98, 77, 5), (106, 67, 3)):
+    for x, y, q_ in ((66, 63, 5), (61, 70, 4), (70, 78, 6), (84, 81, 4), (95, 77, 5), (103, 68, 3)):
         m = puffs(160, [(x, y, q_)], 3, 1, 40 + x, rough=.3)[:H]; m[int(y + q_ * .6):] = 0
         s.img[m > 0] = ro + m[m > 0] - 1
+    for a_, b_ in ((56, 64), (96, 112)): s.img[72:80, a_:b_][np.isin(s.img[72:80, a_:b_], range(gr, gr + 4))] = L      # rond de poel effen gras: anders past het palet niet
     # stammen: dichtbij links, dunne in de verte rechts (voet boven het platform)
     for tx, w_, voet in ((166, 5, 49), (204, 6, 50), (143, 4, 48), (226, 4, 48), (16, 14, 76), (43, 8, 60)):
         for y in range(0, voet + 3):

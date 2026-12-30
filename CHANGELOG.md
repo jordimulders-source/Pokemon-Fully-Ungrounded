@@ -9934,7 +9934,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **De Lont**, Jordi: "niet meteen intuitief wat je specifiek in de fik moet zetten". Van alles wat kan branden hangt nu een touwtje over de rand tot op het pad. Daar springt het vuur zichtbaar over, en je hoort een klik als je kruit erlangs legt. A op een touw, korf, brug of hek vertelt wat eraan vastzit en wat er gebeurt als het brandt. De puzzels zelf zijn gelijk.
 - **Stijlkeuzes van Jordi vastgelegd** in `docs/concept/ARTSTIJL.md`: rotswand, padrand en gras zoals nu in de game (het gras "zo min mogelijk hoekerig"), en drie soorten huizen, zolang ze netjes zijn.
 
-### [v.0.0.2221] - Cactus en steenstapel met volume
+### [v.0.0.2221] - Waterval in de jungle: breed water, nieuwe poel
+- Keuze van Jordi: het brede water van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt door tot in het water. In het gevecht en bij de evolutie, dag en nacht getest in de emulator; game en battle sim bouwen.
+- Voorstellen voor de lucht van Salterra en Helado Heights in `docs/concept/gevechtsachtergronden/r4/`, nog niet in de ROM.
+
+### [v.0.0.2222] - Cactus en steenstapel met volume
 - Jordi over het filmpje van de Hoogvlakte: "de cactus en het stukje rots met de vlaggen out of place, zijn 2d, perspectief klopt niet etc." en "De wolken zijn wel gelukt"; daarna "evolutie ook prima".
 - Beide opnieuw gemaakt als vorm in 3D, bekeken in de kijkhoek van de kaart: cactus met ronde top, ribben, gebogen armen en slagschaduw; steenstapel van losse keien met een stok en twee lijnen vlaggetjes naar de grond (`tools/concept/kaarten/hoogland.py`). Op alle kaarten waar ze staan; oud naast nieuw: `docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`.
 - Op Bergroute staat de steenstapel iets lager, vrij van de rotswand. Klein strooiwerk (struikjes, keitjes) op deze kaarten is daardoor verschoven, en op Hogepas staan drie mensen ergens anders.

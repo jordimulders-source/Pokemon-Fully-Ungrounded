@@ -1481,19 +1481,19 @@ AVOID: a living fish, water, a plate, a label.
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors, taken from the attached image. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no ground, no shadow, no text.
 ```
 
-## Arcanine, vuurspuwend beeld (`md-arcanine-finale`)
+## Arcanine, vuurspuwende kop (`md-arcanine-finale`)
 ```
 The image shows the battle sprites (front and back) of the Pokémon Arcanine. Use it only to see what the creature looks like: the design, the body parts, the markings and the colors. The back sprite is a close-up that is cut off at the bottom: take the proportions from the front sprite and use the back sprite only to see what the rear side looks like.
 
 Draw something NEW with this same creature:
 
-TWO frames side by side of one guardian statue carved from one block of weathered light grey-beige stone, one stone color with 4 shades and dark carved lines, no painted colors. Side view facing right, sitting upright like a temple guardian, mane and tail as thick carved curls. Frame 1: asleep, mouth closed, eyes dark. Frame 2: identical, but the mouth is wide open and mouth and eyes glow orange.
+TWO frames side by side of one carved wall ornament: only the HEAD of the creature with its mane, cut off cleanly at the neck, like a carved fountain spout that hangs on a wall. Carved from one block of warm golden-tan stone, one stone color with 4 shades and dark carved lines, no painted colors. Pure side view facing right. Broad heavy muzzle, round ears, the big swept-up tuft on the forehead and the thick mane as a few large carved locks, the dark markings around the eye as deep carved grooves. Frame 1: mouth closed, eyes dark. Frame 2: identical, but the mouth is wide open with visible fangs, and the eyes and the inside of the mouth glow orange.
 
-SIZE: each frame about 48 pixels wide and 64 pixels tall. Show it enlarged.
+SIZE: each frame about 48 pixels wide and 48 pixels tall. Show it enlarged.
 
 KEEP the design of the creature exactly: the same number of limbs, the same markings and accessories, nothing added and nothing left out, except what the text above asks for.
 
-AVOID: a pedestal, flames outside the mouth, a lion, a front view.
+AVOID: a body, legs, paws, a tail, a pedestal, flames outside the mouth, a lion, a fox with a narrow snout, a front view.
 
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no ground, no shadow, no text.
 ```

@@ -14,7 +14,10 @@ def lijnen(r,contour,fijn=False):
     Kleine deeltjes (kopje, bol wol) krijgen de donkerste tint van hun eigen kleur; stil=True blijft zonder lijn"""
     I,t,img,Ny=r['id'],r['t'],r['img'],r['N'][...,1]; H,W_=I.shape; DL=r['delen']; stil=np.array([d.stil for d in DL]+[True]); vol=I>=0
     p=lambda a,j,i,c:np.pad(a,2,constant_values=c)[2+j:H+2+j,2+i:W_+2+i]
-    buiten=np.zeros((H,W_),bool); binnen=buiten.copy()
+    buiten=np.zeros((H,W_),bool); binnen=buiten.copy(); kaal=img.copy(); tinten(r,kaal)
+    for k,d in enumerate(DL):
+        if hasattr(d,'draad'): kaal[d.draad(r)&(I==k),:3]=d.R[2]           # draden van een bol wol: na het opschonen, als dunne hele bogen
+    img[:]=kaal
     for j,i in ((-1,0),(1,0),(0,-1),(0,1)):
         n=p(I,j,i,-1); dt=t-p(np.where(vol,t,1e4),j,i,1e4); buiten|=vol&(n<0); ander=vol&(n>=0)&(n!=I)&~stil[n]
         binnen|=ander&((dt>.6)|((np.abs(dt)<=.6)&(n>I)))|(vol&(n==I)&(dt>5))|(vol&~stil[I]&(n>=0)&(n!=I)&stil[n]&(dt<-2.5))      # voor een stille achtergrond (kast, gat) draagt het ding zelf de lijn
@@ -29,8 +32,29 @@ def lijnen(r,contour,fijn=False):
                 q=m&~top&~dicht&(p(top,-1,0,False)|(~opzij&(p(top,0,-1,False)|p(top,0,1,False)))); 
                 if q.any(0).sum()>=.7*top.any(0).sum(): vouw|=q; img[q]=c+(255,)                       # alleen hele lijnen, geen streepjes
         img[m&buiten]=(d.lijn or contour)+(255,)
-    r['rand']=buiten|(binnen&~stil[I])|(vouw&~stil[I])
+    L=buiten|(binnen&~stil[I])|(vouw&~stil[I])
+    for y,x in zip(*np.nonzero(L&~buiten)):                               # geen klonten: waar lijnen samenkomen blijft de lijn een pixel dik
+        if any(L[y+j:y+j+2,x+i:x+i+2].all() for j in (-1,0) for i in (-1,0) if 0<=y+j<H-1 and 0<=x+i<W_-1): L[y,x]=False; img[y,x]=kaal[y,x]
+    r['rand']=L
 B.lijnen=lijnen
+def tinten(r,img,n=6):
+    """tintvlekjes kleiner dan n pixels gaan op in het vlak eromheen (binnen hetzelfde onderdeel)"""
+    I=r['id']; H,W_=I.shape
+    for _ in range(2):
+        code=(img[...,0].astype(int)<<16)|(img[...,1].astype(int)<<8)|img[...,2]; gezien=I<0
+        for y0,x0 in zip(*np.nonzero(I>=0)):
+            if gezien[y0,x0]: continue
+            st=[(y0,x0)]; gezien[y0,x0]=True; vlak=[]; om={}
+            while st:
+                y,x=st.pop(); vlak.append((y,x))
+                for a,b in ((y+1,x),(y-1,x),(y,x+1),(y,x-1)):
+                    if 0<=a<H and 0<=b<W_ and I[a,b]==I[y0,x0]:
+                        if code[a,b]==code[y0,x0]:
+                            if not gezien[a,b]: gezien[a,b]=True; st.append((a,b))
+                        else: om[code[a,b]]=om.get(code[a,b],0)+1
+            if len(vlak)<n and om:
+                k=max(om,key=om.get)
+                for y,x in vlak: img[y,x,:3]=(k>>16,k>>8&255,k&255); code[y,x]=k
 def D(f,r,tex=None,**k): return Deel(f,W[r] if isinstance(r,str) else r,tex,**k)
 def schoon(r):
     """losse pixels binnen een deel krijgen de kleur van de meeste buren (geen vlekjes); lijnen blijven staan"""
@@ -90,7 +114,7 @@ def droogrek(KL):
     for i,k in enumerate(KL): x=-18+i*12; l=(29,32,30,31)[i]; d+=[D(B.samen(doos((x,34-l/2,2.6),(4.6,l/2,.8),.4),buis([(x-4,34,0),(x+4,34,0)],[2.9,2.9]),doos((x,34-l/2+3,-2.6),(4.6,l/2-3,.8),.4)),k,groeven('x',5,1,d=1)),D(doos((x,34-l+3,2.8),(4.8,.9,.9),.2),'room'),D(doos((x,34-l+11,3),(4.7,2.2,.8),.2),'room')]
     return beeld(78,64,d,22)
 def hangmat():
-    """hangmat van geweven banen tussen twee palen, met kussen; het doek zakt in het midden en krult aan de randen"""
+    """hangmat van geweven banen tussen twee palen; het doek zakt in het midden en krult aan de randen"""
     d=[D(buis([(s*36,0,0),(s*36,36,0)],[2.6,2.4]),'warm') for s in (-1,1)]+[D(cil((s*36,28,0),3.1,4,.6),'room') for s in (-1,1)]
     g=lambda x,z:11+19*(x/33)**2+.05*z*z
     def baan(x0,x1,dik=1.1):
@@ -100,7 +124,6 @@ def hangmat():
     B_=[-31,-24,-16,-8,0,8,16,24,31]
     for i,(a,b) in enumerate(zip(B_,B_[1:])): d.append(D(baan(a,b),('turk','roze','turk','room','turk','roze','turk','roze')[i]))
     for s in (-1,1): d+=[D(buis([(s*35,30,0),(s*31,g(31,0),z)],[1.2,1.2]),'warm',vlak=1) for z in (-5,5)]
-    d+=[D(draai(doos((-18,g(-18,0)+3.4,0),(6,3.4,7.8),2.2),(-18,g(-18,0)+4,0),'z',-24),'rood')]
     return beeld(100,72,d,24)
 def lage_kast():
     """laag boekenkastje, bovenop een radio en een schemerlamp"""

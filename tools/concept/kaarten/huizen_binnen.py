@@ -132,7 +132,7 @@ def vlakte(w=92,h=31):
     c=C(w,h); c.r(0,0,w-1,h-1,UIT); c.r(1,1,w-2,h-2,Z_[1]); c.r(1,1,w-2,1,Z_[0]); c.r(3,3,w-4,h-7,UIT); c.r(0,h-5,w-1,h-1,UIT); c.r(1,h-4,w-2,h-2,Z_[0]); c.r(1,h-2,w-2,h-2,Z_[2]); L=hx('88a8e8','b0b0f0','e0b8e8','f8c0d0','ffd8b0','ffeca8'); m=w//2
     for y in range(4,h-7):
         for x in range(4,w-4):
-            q=y-4; hor=11; s=q if q<hor else 2*hor-q-1; k=L[max(0,min(5,s//2+(1 if (x+y)%2 and s%2 else 0)))]; berg=8.6-2.8*abs(math.sin(x*.075+.6))
+            q=y-4; hor=11; s=q if q<hor else 2*hor-q-1; k=L[max(0,min(5,s//2))]; berg=8.6-2.8*abs(math.sin(x*.075+.6))
             if s>=berg and s<hor: k=hx('9080c0')[0] if q<hor else hx('b098d0')[0]
             if q<hor and math.hypot(x-m,q-7.5)<4.4 or q>=hor and q%2==1 and abs(x-m)<4.6-(q-hor)*.35: k=hx('fff8d0')[0]
             if q>=hor and q%3==2 and (x+q*7)%19<5: k=Z_[0]
@@ -149,7 +149,7 @@ def spiegelvijver(w=112,h=56):
             d=D[y,x]; bin2=lambda q:D[max(0,y-q),x]>=.8
             if d<.8:
                 k=UIT if bin2(1) else Z_[3] if bin2(3) else Z_[2] if bin2(5) else UIT if any(D[min(h-1,max(0,y+b)),min(w-1,max(0,x+a))]>=.8 for a,b in ((1,0),(-1,0),(0,1))) else None
-                if k is None: k=L[min(3,max(0,int(((y-8)/(h-16)*4)+(.5 if (x+y)%2 else 0)*.9)))]; k=Z_[0] if (y*5+x)%41<6 and y%7==3 else k
+                if k is None: k=L[min(3,max(0,int(((y-8)/(h-16)*4))))]; k=Z_[0] if (y*5+x)%41<6 and y%7==3 else k
                 c.p(x,y,k)
             elif d<.96: hob=math.sin(x*.8)+math.sin(y*1.1+x*.3); c.p(x,y,Z_[0] if (y<h/2 and d>.88) or (y>=h/2 and d<.88) or hob>1.3 else Z_[1])
     c.outline(UIT); return c
@@ -304,11 +304,10 @@ def kruiden():
     for i,(A,B) in enumerate((('blad','roze'),('blad','paars'))):
         m=7+i*16; b=C(16,25); R=W[A]
         for y in range(2,15):
-            q=1 if y<6 else 1+(y-6)*.5; [b.p(x,y,R[0] if (x-8)*6==0 or x==round(8-q) else R[1] if (x+y//3)%3 else R[2]) for x in range(round(8-q),round(8+q)+1)]
+            q=1 if y<6 else 1+(y-6)*.5; [b.p(x,y,R[0] if x<8 else R[1]) for x in range(round(8-q),round(8+q)+1)]
         for x,y in ((4,14),(12,14),(8,13),(6,18),(10,18)):
             for v in range(-2,3):
                 for u in range(-2,3): u*u+v*v<6 and b.p(x+u,y+v,W[B][0] if u+v<-1 else W[B][1] if u+v<2 else W[B][2])
-            b.p(x,y,W['oker'][0] if B!='oker' else W['rood'][1])
         b.outline(UIT); b.r(6,6,10,7,RO[1]); c.at(b,m-8,1)
     return c
 def matje(w=84,h=60):

@@ -3,7 +3,7 @@
 Poke Balls komen altijd uit de game (spelbal). Vel: python3 -B meubels.py uit.png [naam ...]"""
 import math,random,sys,functools
 import numpy as np
-from PIL import Image
+from PIL import Image,ImageDraw
 import echt
 from eigen import C
 from interieur import W
@@ -39,16 +39,14 @@ def bovenkant(r,P,k,K,in_=2):
     m=(r['id']==k)&(r['N'][...,1]>.75); a=B.krimp(m,in_); r['img'][a&~B.krimp(a),:3]=W[K][2]; b=B.krimp(a)&~B.krimp(a,2); u=np.roll(b,1,0)&~b&B.krimp(a,2); r['img'][u,:3]=W[K][0]
 def poten(xs,zs,h,r,K): return [D(doos((x,h/2,z),(r,h/2,r),.3),K,vlak=1 if z>0 else 2) for x in xs for z in zs]
 def fles(x,y,z,K,h=6,r=2.2,dop='wit',bol=False):
-    if bol: return [D(ell((x,y+r,z),(r,r,r)),K),D(cil((x,y+r*1.7,z),.8,h-r*1.7,.2),dop)]
+    if bol: return [D(ell((x,y+r*.8,z),(r,r*.8,r*.8)),K),D(cil((x,y+r*1.4,z),1.3,h-r*1.6,.2),dop)]
     return [D(cil((x,y,z),r,h-1.6,.6),K),D(cil((x,y+h-1.8,z),r*.62,1.8,.2),dop)]
 def bord(x,y,z,K): return [D(cil((x,y,z),5,1.2,.4),'wit'),D(ell((x-.6,y+1.2,z),(2.8,1.5,2.1)),K),D(ell((x+2,y+1.2,z+.9),(1.2,1.1,1)),'blad')]
 def mok(x,y,z,K): return [D(cil((x,y,z),3,5.4,.5),K),D(cil((x,y+5,z),2.1,.5),'donker',vlak=2,stil=True),D(buis([(x+2.8,y+4.2,z),(x+4.9,y+3.8,z),(x+4.7,y+1.7,z),(x+2.8,y+1.4,z)],[.75]*4),K,vlak=1)]
 def bol(x,y,z,r,K):
     """bol wol: rond op het scherm, met draden in bogen om een punt linksonder en een kruisende bundel"""
-    def draad(q,m):
-        P=q['P']; X=P[...,0]-x; Y=((P[...,1]/1.32-y-r*.76)*1.32-(P[...,2]-z))*.707; a=np.hypot(X+r*.8,Y+r*.9); b=np.hypot(X-r*1.2,Y+r*.5)
-        o=np.zeros(m.shape,int); o[m&np.where(b<r*1.15,(b%2.6)<.9,(a%2.6)<.9)]=1; return o
-    return D(ell((x,y+r*.76,z),(r,r*.76,r)),K,draad,dr=(.7,.3,.1,.02))
+    def draad(q): P=q['P']; X=P[...,0]-x; Y=((P[...,1]/1.32-y-r*.76)*1.32-(P[...,2]-z))*.707; a=np.hypot(X+r*.9,Y+r*.9); return (np.abs(a-r*.95)<.5)|(np.abs(a-r*1.75)<.5)
+    e=D(ell((x,y+r*.76,z),(r,r*.76,r)),K,dr=(.7,.3,.1,.02)); e.draad=draad; return e
 def leg(w,y,d,items):
     o=[]
     for i in items: o+=i if isinstance(i,list) else [i]
@@ -72,14 +70,15 @@ def plant(n=0,pot='teja',band='turk',h=33,N=11):
     c=beeld(74,104,d,30); c.smal=1; return c                          # een pot is smaller dan zijn blad
 @vast
 def pot(K='teja',n=0):
-    d=[D(cil((0,0,0),5.4,2.4,.4),K,vlak=1),D(ell((0,6.4,0),(6.8,6,6.8)),K),D(cil((0,10.4,0),3.4,3.4,.4,4.6),K),D(cil((0,13.5,0),2.9,.6),'roet',vlak=1,stil=True)]+([D(ring((0,6.4,0),6.3,.9),'oker')] if n==0 else [D(ring((0,8.6,0),5.7,.7),'room'),D(ring((0,3.4,0),5.8,.7),'room')])
+    """kruik met een band"""
+    d=[D(cil((0,0,0),5.4,2.4,.4),K,vlak=1),D(ell((0,6.4,0),(6.8,6,6.8)),K),D(cil((0,10.4,0),3.4,3.4,.4,4.6),K),D(cil((0,13.5,0),2.9,.6),'roet',vlak=1,stil=True),D(cil((0,5.2,0),6.86,2.2),'oker' if n==0 else 'room',stil=True)]
     return beeld(30,40,d,14)
 @vast
 def mand(K,n=0):
     """gevlochten mand met bollen wol of vruchten"""
-    def vlecht(r,m): P=r['P']; a=np.arctan2(P[...,0],P[...,2])*4; j=np.floor(P[...,1]/3.7); return np.where(m,((np.floor(a+j)%2)==0).astype(int),0)
+    def vlecht(r,m): P=r['P']; return np.where(m,(np.floor(P[...,1]/3.3)%2).astype(int),0)
     d=[D(cil((0,0,0),8.4,8.6,.6,10.4),'hout',vlecht),D(ring((0,8.8,0),10.2,1.3),'hout'),D(cil((0,7.4,0),8.8,1),'donker',vlak=2,stil=True)]
-    for (x,z,r,y),k in zip(((-4.6,-2.6,4.3,7),(4.4,-3.2,4.6,7),(-1,3.6,4.4,7),(5.4,3,3.4,7.4)) if n==0 else ((-4,2.8,4.6,7),(4.6,1.8,4,7),(.6,-3.8,4.5,8),(-6,-3,3.3,7)),K): d.append(bol(x,y,z,r,k))
+    for (x,z,r,y),k in zip(((-4.6,-2.6,4.3,7),(4.4,-3.2,4.6,7),(-1,3.6,4.4,7),(5.4,3,3.4,7.4)) if n==0 else ((-4,2.8,4.6,7),(4.6,1.8,4,7),(.6,-3.8,4.5,8),(-6,-3,3.3,7)),K): d.append(bol(x,y,z,r,k)); n and delattr(d[-1],'draad')          # n=1: fruit, dus zonder draden
     return beeld(40,46,d,18)
 @vast
 def houtkruk(K='warm',n=0):
@@ -115,17 +114,17 @@ def wolkast():
 @vast
 def kruidenkast():
     """hoge kast: flessen, potten, boeken en schelpen, geen twee planken gelijk"""
-    KL=['blad','roze','oker','turk','paars','teja','blauw','rood']; R=[['b','p','B','f'],['B','f','b','p'],['p','b','f','B'],['f','B','p','b']]
+    KL=['blad','roze','oker','turk','paars','teja','blauw','rood']; R=[['b','p','B'],['B','f','b'],['p','B','f']]
     def vul(j,y,z,H):
         o=[]
         for i,s in enumerate(R[j]):
-            x=-15.6+i*10.4; k=KL[(i*3+j*5)%8]
-            if s=='b': o+=fles(x,y,z,k,8.4,3.3,'wit',True)
-            elif s=='f': o+=fles(x,y,z,k,8.2,2.5,'hout')
-            elif s=='p': o+=[D(cil((x,y,z),3.1,6.4,1),k),D(cil((x,y+6,z),3.3,1.6,.4),'room')]
-            else: o+=[D(doos((x-2.4+q*2.3,y+3.8+(q%2)*.5,z-.4),(1.05,3.8+(q%2)*.5,2.4),.2),KL[(i+q*3+j)%8]) for q in range(3)]
+            x=-13.4+i*13.4; k=KL[(i*3+j*5)%8]
+            if s=='b': o+=fles(x,y,z,k,11,4.6,'wit',True)
+            elif s=='f': o+=[D(doos((x,y+4,z),(3.2,4,2.4),1),k),D(doos((x,y+9.2,z),(1.7,1.6,1.4),.3),'hout')]
+            elif s=='p': o+=[D(doos((x,y+3.8,z),(4.2,3.8,2.8),1),k),D(doos((x,y+8.4,z),(4.6,1.2,3.2),.4),'room')]
+            else: o+=[D(doos((x-3.4+q*3.4,y+5+(q%2)*.6,z-.4),(1.6,5+(q%2)*.6,2.4),.2),KL[(i+q*3+j)%8]) for q in range(3)]
         return o
-    d=kast(46,56,11,4,vul)+[D(ell((-11,62.4,0),(4.6,4,4.6)),'turk'),D(cil((-11,65,0),2.6,2.2,.3),'turk'),D(cil((-11,66.8,0),1.9,.6),'roet',vlak=1,stil=True)]+[D(ell((8,63.5,0),(5,4.4,5)),'teja'),D(cil((8,66,0),2.8,2.4,.3),'teja'),D(cil((8,68,0),2.1,.6),'roet',vlak=2,stil=True)]
+    d=kast(46,56,11,3,vul)+[D(ell((-11,62.4,0),(4.6,4,4.6)),'turk'),D(cil((-11,65,0),2.6,2.2,.3),'turk'),D(cil((-11,66.8,0),1.9,.6),'roet',vlak=1,stil=True)]+[D(ell((8,63.5,0),(5,4.4,5)),'teja'),D(cil((8,66,0),2.8,2.4,.3),'teja'),D(cil((8,68,0),2.1,.6),'roet',vlak=2,stil=True)]
     return beeld(66,108,d,26)
 # ---- ovens
 def vlam(r,P,k,x0,y0,b,h):
@@ -174,18 +173,17 @@ def kristal(K='roze',seed=1,n=8,h=44,b=26):
     # vaste, scheve opbouw: een hoofdkristal opzij van het midden, een tweede dat er schuin tegenaan staat, de rest waaiert weg
     basis=[(-.22,-.2,1,.25,-.06),(.24,-.3,.74,.21,.2),(-.62,-.1,.6,.18,-.34),(.02,.24,.5,.19,.08),(.62,.02,.46,.17,.44),(-.42,.34,.34,.15,-.3),(.4,.38,.28,.14,.34),(-.84,.22,.22,.11,-.5)][:n]
     for x,z,H,r,k in basis: x=x if seed%2 else -x; k=k if seed%2 else -k; d.append(D(pr(x*b+rnd.uniform(-1,1),z*b*.8,h*H*rnd.uniform(.86,1.08),b*r*rnd.uniform(.92,1.1),k*rnd.uniform(.7,1.1),rnd.uniform(-.04,.1),rnd.uniform(.1,.9)),K,dr=(.74,.5,.33,.16)))
-    d.append(D(ell((0,-1,0),(b*1.08,4.4,b*.72)),'zout',B.cellen(6,seed)))
+    d.append(D(ell((0,-1,0),(b*1.08,4.4,b*.72)),'zout'))
     for i in range(3): a=rnd.uniform(.2,2.9); d.append(D(ell((math.cos(a)*b*1.02,1,math.sin(a)*b*.7),(2.4,2.6,2)),K))
     def facet(r,P):
         for q in range(len(basis)):
             def f(x,y,z,nm):
                 a=math.atan2(nm[0],max(.05,nm[2])); t=0 if a<-.42 else 1 if a<.36 else 2
                 if nm[1]>.34: t=max(0,t-1)
-                if t==1 and (x*.7+y)%23<2.2 and h*basis[q][2]>20: t=0
                 return W[K][t] if t or nm[1]>.34 or a>-.9 else W[K][1]
             verf(r,P,q,f)
             m=(r['id']==q)&~r['rand']; n=r['N']; v=np.where(n[...,1]>.34,3,0)+np.digitize(np.arctan2(n[...,0],np.maximum(.05,n[...,2])),(-.42,.36))      # ribbe tussen twee facetten = lijn
-            if m.sum()>60: g=m&(((v!=np.roll(v,1,1))&np.roll(m,1,1))|((v!=np.roll(v,1,0))&np.roll(m,1,0))); r['img'][g,:3]=W[K][3]
+            if m.sum()>130: g=m&(((v!=np.roll(v,1,1))&np.roll(m,1,1))|((v!=np.roll(v,1,0))&np.roll(m,1,0))); r['img'][g,:3]=W[K][3]
     return beeld(round(b*2.6)+26,h+34,d,round(b*.8)+10,1.2,na=facet)
 @vast
 def nisbed(K='roze'):
@@ -210,10 +208,9 @@ def zouttafel():
 @vast
 def zoutberg():
     """hoop los zout met een schep die erin steekt"""
-    def h(p): r=np.hypot(p[:,0]*.92,p[:,2]*1.12); return (p[:,1]-(26*np.exp(-(r/10.6)**1.5)+1.2*np.sin(p[:,0]*.7)*np.sin(p[:,2]*.6)-1.6))*.42
+    def h(p): r=np.hypot(p[:,0]*.92,p[:,2]*1.12); return (p[:,1]-(22*np.exp(-(r/12.4)**2)-1.2))*.42
     f=lambda p:np.maximum(h(p),np.maximum(-p[:,1],np.hypot(p[:,0],p[:,2]*1.15)-20)*.7)
-    d=[D(f,'zoutroze',dr=(.7,.42,.22,.02)),D(buis([(7,13,3),(17,30,-6)],[1.5,1.5]),'warm'),D(buis([(13.4,31.6,-6),(21,28.4,-6)],[1.7,1.7]),'hout'),D(draai(doos((6,12.6,4),(4,5,1),.8),(6,12.6,4),'z',-28),'steen')]
-    d+=[D(ell((x,1.2,z),(2,1.6,1.8)),'zoutroze') for x,z in ((-19,9),(17,12),(21,4))]
+    d=[D(f,'zoutroze',dr=(.62,.34,.12,.02)),D(ell((-11,-1,10),(12,6,6.6)),'zoutroze'),D(ell((12,-1,8),(10.6,5,6)),'zoutroze'),D(buis([(7,13,3),(17,30,-6)],[1.5,1.5]),'warm'),D(buis([(13.4,31.6,-6),(21,28.4,-6)],[1.7,1.7]),'hout'),D(draai(doos((6,12.6,4),(4,5,1),.8),(6,12.6,4),'z',-28),'steen')]
     return beeld(66,66,d,28)
 @vast
 def zoutkruk(K='roze'):
@@ -241,8 +238,8 @@ def rolzx(x0,x1,y,z,r): return buis([(x0,y,z),(x1,y,z)],[r,r])
 @vast
 def kuip(K='blauw'):
     """verfkuip van duigen met banden, verf erin, een doek half over de rand"""
-    d=[D(cil((0,0,0),12.4,15,.6,14.2),'hout',groeven('a',11,1.3)),D(ring((0,3.4,0),13,.9),'steen'),D(ring((0,11,0),13.9,.9),'steen'),D(ring((0,15,0),13.2,1.4),'hout'),D(cil((0,14.4,0),12.4,1,.2),K,vlak=1,stil=True)]
-    d+=[D(ell((-4,15.4,1),(4.4,.6,2.4)),K,vlak=-1,stil=True),D(buis([(3,14.6,3),(5,17,9.6),(6,15.6,13.4),(6.4,9.4,14.6)],[3.2,3.6,4,4.4]),'room',groeven('x',3,1)),D(cil((6.4,5.4,14.6),4.6,3.4,.8,4.4),K,groeven('x',3,1))]
+    d=[D(cil((0,0,0),12.4,15,.6,14.2),'hout'),D(cil((0,5,0),13.2,3,.3,13.6),'steen'),D(ring((0,15,0),13.2,1.4),'hout'),D(cil((0,14.4,0),12.4,1,.2),K,vlak=1,stil=True)]
+    d+=[D(ell((-4,15.4,1),(4.4,.6,2.4)),K,vlak=-1,stil=True),D(buis([(3,14.6,3),(5,17,9.6),(6,15.6,13.4),(6.4,9.4,14.6)],[3.2,3.6,4,4.4]),'room'),D(cil((6.4,5.4,14.6),4.6,3.4,.8,4.4),K)]
     return beeld(44,48,d,20)
 # ---- samba
 @vast
@@ -299,7 +296,7 @@ def praalwagen():
     def veer(a,L,z0):
         s,k=math.sin(a),math.cos(a)
         def f(p):
-            x,y=p[:,0]-ax[0],(p[:,1]-ax[1]); u=x*s+y*k; v=x*k-y*s; t=np.clip(u/L,0,1); b=(1.6+5.6*t**1.15)*np.where(t>.8,np.sqrt(np.clip(1-((t-.8)/.215)**2,0,1)),1)+.55*np.sin(u*1.5+np.sign(v)*.8)*(t>.3); return np.maximum((np.abs(v)-b)*.75,np.maximum(np.maximum(-u,u-L)*.8,np.abs(p[:,2]-z0-t*-2)-1.2))
+            x,y=p[:,0]-ax[0],(p[:,1]-ax[1]); u=x*s+y*k; v=x*k-y*s; t=np.clip(u/L,0,1); b=(1.6+5.6*t**1.15)*np.where(t>.8,np.sqrt(np.clip(1-((t-.8)/.215)**2,0,1)),1); return np.maximum((np.abs(v)-b)*.75,np.maximum(np.maximum(-u,u-L)*.8,np.abs(p[:,2]-z0-t*-2)-1.2))
         return f
     n0=len(d)
     for i in range(N):
@@ -310,11 +307,9 @@ def praalwagen():
             a=math.radians(-80+160*i/(N-1)); L=(38,42)[i%2]; s,k=math.sin(a),math.cos(a); R=W[K[min(i,N-1-i)%3]]
             def f(x,y,z,n):
                 X,Y=x-ax[0],y-ax[1]; u=X*s+Y*k; v=X*k-Y*s; o=math.hypot(v,(u-L+8.6))
-                if o<1.5: return W['nacht'][3]
-                if o<3: return W['turk'][1] if K[min(i,N-1-i)%3]!='turk' else W['roze'][1]
-                if o<4.4: return W['oker'][1]
-                if abs(v)<.7: return W['room'][1]
-                return R[2] if (u+abs(v)*1.3)%4.2<1.25 else R[0] if v*(1 if a>0 else -1)<0 and (u+abs(v)*1.3)%4.2>3 else R[1]
+                if o<1.7: return W['nacht'][3]
+                if o<3.6: return W['turk'][1] if K[min(i,N-1-i)%3]!='turk' else W['roze'][1]
+                return R[1] if v>0 else R[0]
             verf(r,P,n0+i,f)
     def na(r,P): baard(r,P); bovenkant(r,P,1,'rood',3)
     c=beeld(136,120,d,28,na=na); X,Y=c.plek(0,38.6,10.6); gezicht(c,X,Y); return c
@@ -324,7 +319,7 @@ def vaandel():
     d=[D(cil((0,0,0),9,2,.8),'warm'),D(cil((0,1.8,0),3,1.6,.4),'oker'),D(buis([(0,2,0),(0,53,0)],[1.5,1.5]),'warm'),D(buis([(-14,50,1),(14,50,1)],[1.5,1.5]),'oker')]+[D(ell((x,y,1),(2,2.2,2)),'oker') for x,y in ((-15,50),(15,50),(0,54))]
     def doek(p): x=p[:,0]; y0=25+np.abs(x)*.42; return np.maximum(np.maximum(np.abs(x)-12.6,np.maximum(y0-p[:,1],p[:,1]-49))*.7,(np.abs(p[:,2]-3-1.1*np.sin(x*.55))-.8)*.7)
     def rand(p): x=p[:,0]; y0=25+np.abs(x)*.42; return np.maximum(np.maximum(np.abs(x)-12.8,np.maximum(y0-3.4-p[:,1],p[:,1]-y0))*.7,(np.abs(p[:,2]-3-1.1*np.sin(x*.55))-1.1)*.7)
-    d+=[D(doek,'turk'),D(rand,'oker',groeven('x',2,1))]+zonnekop(0,37.6,5.4,.54)
+    d+=[D(doek,'turk'),D(rand,'oker')]+zonnekop(0,37.6,5.4,.54)
     c=beeld(48,86,d,20); X,Y=c.plek(0,37.6,7.4); gezicht(c,X,Y+1,(".b.....b.","b.b...b.b",".........","..mmmmm..","..mrrrm..","...mmm...")); return c
 # ---- berghut
 @vast
@@ -342,7 +337,7 @@ def houtstapel():
             if hasattr(q,'ringen'):
                 cx,cy,r,e=q.ringen; ys,xs=np.nonzero(r_['id']==k)
                 if not len(ys): continue
-                verf(r_,P,k,lambda x,y,z,n:(W['bleek'][2] if n[2]>.5 and (abs(math.hypot(x-cx-e,(y-cy)*1.)-r*.52)<.55 or math.hypot(x-cx-e,y-cy)<.8) else W['bleek'][1] if n[2]>.5 else None))
+                verf(r_,P,k,lambda x,y,z,n:(W['bleek'][2] if n[2]>.5 and r>3.6 and math.hypot(x-cx,(y-cy)*1.2)<r*.32 else W['bleek'][1] if n[2]>.5 else None))
     return beeld(64,80,d,28,na=jaar)
 def ski_(x0,x1,z,kl,hel,L=62):
     """lange smalle ski met taille: ronde, bredere punt die naar voren krult, streep, kleine binding halverwege"""
@@ -366,23 +361,22 @@ def skis():
 def dun(r,P,k,K): verf(r,P,k,K)
 @vast
 def pc():
-    """de pc: bureau met kniegat, toetsenbord, muis, diep beeldscherm op een voet met de opslagbox in beeld, computerkast met lampje"""
-    d=[D(B.min_(doos((0,8.6,0),(24,8.6,12),1),doos((-3,6,10),(11,8,14))),'cwit'),D(doos((0,17.8,0),(25.4,1.5,13.4),.7),'cwit'),D(doos((-3,7,-4),(11,7,.6)),'nacht',vlak=2,stil=True,schaduw=0),D(doos((16,8.6,12.2),(6,6,.7),.3),'cwit',vlak=1),D(ell((16,11,13.2),(1.4,1.3,.8)),'rood')]
-    d+=[D(cil((-3,19,-4),7,1.6,.5),'cwit',vlak=1),D(cil((-3,20,-4),3,4,.3),'cwit',vlak=1),D(doos((-3,36,-5),(18,13,5.6),2.2),'cwit'),D(doos((-3,36,.4),(15,10.4,.9),.8),'nacht',vlak=2,stil=True),D(doos((-4,20,7.4),(12.4,1,4.2),.5),'cwit'),D(ell((13.4,20.2,8),(2.4,1.6,3.2)),'cwit',vlak=1)]
-    d+=[D(doos((19.6,29,-4),(4,10,6),.8),'cwit'),D(ell((19.6,34,2.2),(1.2,1.2,.6)),'cyaan',stil=True),D(doos((19.6,26,2),(2.4,.8,.6)),'nacht',vlak=1,stil=True)]
-    KL=['oker','turk','rood','blad','paars','cyaan']
+    """de pc: bureau met kniegat, toetsenbord, muis, groot beeldscherm op een voet met de opslagbox in beeld, computerkast"""
+    d=[D(B.min_(doos((0,8.6,0),(25,8.6,12),1),doos((-3,6,10),(12,8,14))),'cwit'),D(doos((0,17.8,0),(26,1.5,13.4),.7),'cwit'),D(doos((-3,7,-4),(12,7,.6)),'nacht',vlak=2,stil=True,schaduw=0)]
+    d+=[D(doos((-3,20.4,-2),(8,2,4),.3),'cwit',vlak=2,stil=True),D(doos((-3,36,-5),(18.6,14,5.6),1.6),'cwit'),D(doos((-3,35.4,.6),(15.6,10.8,.8),.3),'nacht',vlak=3,stil=True),D(doos((-4,20,8),(12.6,.9,3.8),.3),'cwit'),D(ell((14.4,20.2,8),(2.6,1.6,3.2)),'cwit')]
+    d+=[D(doos((20.6,29,-4),(4.4,10,6),.6),'cwit')]
     def f(r,P):
-        def s(x,y,z,n):
-            X=x+3+14; Y=46-y
-            if n[2]<.5: return None
-            if Y<3.6: return W['cyaan'][2] if not 1<X<9 else W['cyaan'][0]
-            i,u=divmod(X-1.6,5.2); j,v=divmod(Y-4.8,5.2)
-            if 0<=i<5 and 0<=j<3 and u<4.2 and v<4.2:
-                q=int(i*2+j*3)%7
-                return (W[KL[q]][0] if u<2 else W[KL[q]][1]) if q<6 and 1<=u<3.2 and 1<=v<3.2 else W['nacht'][1]
-            return W['nacht'][3]
-        bovenkant(r,P,7,'cwit'); verf(r,P,8,s); verf(r,P,9,lambda x,y,z,n:W['nacht'][1] if n[1]>.6 and (int(x+40)%3!=0) and int((z+20))%3!=0 else None)
-    return beeld(64,84,d,28,na=f)
+        bovenkant(r,P,4,'cwit'); I=r['img']
+        def vak(k): ys,xs=np.nonzero(r['id']==k); return xs.min(),ys.min(),xs.max(),ys.max()
+        def b(x0,y0,x1,y1,k): I[y0:y1+1,x0:x1+1,:3]=k
+        x0,y0,x1,y1=vak(5); m=(x0+x1+1)//2; N=W['nacht']; b(x0,y0,x1,y1,N[3]); b(x0,y0,x1,y0+2,W['cyaan'][2]); b(x0+1,y0+1,x0+9,y0+1,W['cyaan'][0])
+        for j,rij in enumerate((('rood','oker','blad','turk'),('paars','cyaan','rood','oker'))):                # acht vakken, elk een effen blokje met een lichtkantje
+            for i,K in enumerate(rij): x=m-14+i*7; y=y0+5+j*7; b(x,y,x+5,y+5,N[1]); b(x+1,y+1,x+4,y+4,W[K][1]); b(x+1,y+1,x+4,y+1,W[K][0])
+        x0,y0,x1,y1=vak(6); 
+        for y in (y0+2,y0+4): b(x0+2,y,x1-2,y,W['cwit'][3])
+        x0,y0,x1,y1=vak(8); b(x0+3,y1-9,x1-2,y1-8,W['cyaan'][2]); b(x0+3,y1-5,x1-2,y1-5,N[1])
+        ys,xs=np.nonzero((r['id']==0)&(r['P'][...,0]>10)); a,z=xs.min()+4,xs.max()-3; y=ys.min()+5; b(a,y,z,y+1,N[1])
+    return beeld(66,84,d,28,na=f)
 @vast
 def automaat():
     """drankautomaat: kast met diepte, verlicht vak met rijen blikjes, muntpaneel, uitgifteklep"""
@@ -396,9 +390,9 @@ def automaat():
 def poef(K='rood',n=0):
     """poef: bol kussen met naden naar een knoop, bies, plint"""
     def naad(q,m): a=np.degrees(np.arctan2(q['P'][...,0],q['P'][...,2])); return np.where(m&(np.abs((a+30)%60-30)<4),3,0)
-    def zit(q,m):                                                              # korte plooien rond de knoop, schaduwkant rechtsonder
-        x,z=q['P'][...,0],q['P'][...,2]; r=np.hypot(x,z); o=np.where(m&(np.hypot(x+3,z+3)>10),1,0); o[m&(r<5.4)&(np.min([np.abs(x*math.cos(a)+z*math.sin(a)) for a in (0,math.pi/3,2*math.pi/3)],0)<.6)]=2; return o
-    d=[D(cil((0,1.4,0),11.2,8.4,2.4),K,naad,vlak=1,dr=(.8,.4,.2,.02)),D(cil((0,8.8,0),10.8,3,1.4),K,zit,dr=(.5,.3,.1,.02)),D(cil((0,0,0),10,2.4,.4),K,vlak=2),D(ell((0,11.8,0),(1.6,.7,1.6)),K,vlak=3,stil=True)]
+    def zit(q,m):                                                              # schaduwkant rechtsonder
+        x,z=q['P'][...,0],q['P'][...,2]; r=np.hypot(x,z); o=np.where(m&(np.hypot(x+3,z+3)>10),1,0); return o
+    d=[D(cil((0,1.4,0),11.2,8.4,2.4),K,naad,vlak=1,dr=(.8,.4,.2,.02)),D(cil((0,8.8,0),10.8,3,2.6),K,zit,dr=(.5,.3,.1,.02)),D(cil((0,0,0),10,2.4,.4),K,vlak=2),D(cil((0,11.6,0),2.9,.7,.2),K,vlak=3,stil=True),D(cil((-.4,12.2,-.4),1.7,.5,.1),K,vlak=1,stil=True,schaduw=0)]
     return beeld(38,42,d,17)
 @vast
 def bank(w=62,K='turk'):
@@ -408,6 +402,36 @@ def bank(w=62,K='turk'):
     for i in range(n): x=-b+7.5+q*(i+.5); d+=[D(doos((x,11.4,2.2),(q/2-.1,2.8,9),2),K,vlak=0),D(draai(doos((x,18.4,-4),(q/2-.4,6.4,2.8),2.4),(x,12,-4),'x',-10),K)]
     for s in (-1,1): d+=[D(B.samen(doos((s*(b-3.6),8.6,1),(3.4,6,10.6),1),buis([(s*(b-3.6),14.6,-8),(s*(b-3.6),14.6,10)],[4,4]),k=1.5),K)]
     return beeld(w+14,62,d,26)
+# keuze voor de bank (30 dec, Jordi: "de bank is nog steeds niet mooi, de rest wel nu"): lage rug en lichte zitting, zoals de banken van Emerald
+def bank_arm(s,b,K,hoog=13,dik=4.4,z0=-9,z1=11):
+    x=s*(b-dik); return [D(B.samen(doos((x,hoog/2+1,1),(dik-.8,hoog/2,(z1-z0)/2),1),buis([(x,hoog,z0),(x,hoog,z1)],[dik,dik]),k=1.2),K,dr=(.9,.4,.2,.02))]
+def bank_rug(b,K,h=23,n=1):
+    if n==1: return [D(doos((0,h/2+3,-9.5),(b-5,h/2,3.6),3),K,vlak=0)]
+    q=(b-6)*2/n; return [D(doos((-b+6+q*(i+.5),h/2+3,-9.5),(q/2-.1,h/2,3.6),3),K) for i in range(n)]
+def bank_onder(b,K): return poten((-b+4,b-4),(-7,9),3,1.6,'donker')+[D(doos((0,5.4,0),(b-4,3,10.6),1),K,vlak=1)]
+def bank_zit(b,K,n,dik=4.6,dr=(.66,.4,.2,.02),vl=0):
+    q=(b-8.4)*2/n; return [D(doos((-b+8.4+q*(i+.5)+(.3 if n==3 else 0),11.6,2.4),(q/2-.1,dik*.72,9.6),2.4),K,dr=dr,vlak=vl) for i in range(n)]
+@vast
+def bank_a(w=62,K='turk'):
+    """lage rug uit een stuk, twee lichte zitkussens"""
+    b=w/2; return beeld(w+14,62,bank_onder(b,K)+bank_rug(b,K,17)+bank_zit(b,K,2)+bank_arm(-1,b,K)+bank_arm(1,b,K),26)
+@vast
+def bank_b(w=62,K='turk'):
+    """als A, met cremekleurige zitting en twee sierkussens"""
+    b=w/2; d=bank_onder(b,K)+bank_rug(b,K,17)+bank_zit(b,'room',2)+bank_arm(-1,b,K)+bank_arm(1,b,K)
+    for x,k,h in ((-14.6,'rood',10),(14.6,'oker',-10)): d.append(D(draai(doos((x,19,-2.6),(5.4,5,2.2),2.2),(x,19,-2.6),'z',h),k))
+    return beeld(w+14,62,d,26)
+@vast
+def bank_c(w=62,K='rood'):
+    """rood met wit onderstel, drie zitkussens"""
+    b=w/2; d=poten((-b+4,b-4),(-7,9),3,1.6,'nacht')+[D(doos((0,5.2,0),(b-4,2.8,10.6),1),'cwit',vlak=1)]+bank_rug(b,K,16)+bank_zit(b,K,3)+bank_arm(-1,b,'cwit',12,3.6)+bank_arm(1,b,'cwit',12,3.6)
+    return beeld(w+14,62,d,26)
+@vast
+def bank_d(w=62,K='turk'):
+    """ronde loungebank: de rug loopt met een boog door in de armleuningen"""
+    b=w/2; boog=[(-b+5,11,11),(-b+5,14,-1),(-b+9,16,-8),(-b+17,17,-10),(b-17,17,-10),(b-9,16,-8),(b-5,14,-1),(b-5,11,11)]
+    d=poten((-b+6,b-6),(-6,9),3,1.6,'donker')+[D(doos((0,6,0),(b-3,3.4,11),3),K,vlak=1),D(buis(boog,[5]*8),K)]+bank_zit(b+1,K,2)
+    return beeld(w+14,62,d,26)
 @vast
 def boekenrek():
     """boekenrek zoals in de Centers van Hoenn, wit met boeken in twee rijen"""
@@ -415,32 +439,32 @@ def boekenrek():
     def vul(j,y,z,H):
         o=[]; x=-14.6
         while x<13.6:
-            b=rnd.uniform(1.1,1.8); h=rnd.uniform(4.2,5.6); 
-            if rnd.random()<.1: x+=2.4; continue
+            b=rnd.choice((1.5,2,2)); h=rnd.choice((4.8,5.6))
             o.append(D(doos((x+b,y+h,z),(b,h,2.6),.2),KL[rnd.randrange(7)],schaduw=0)); x+=2*b+.2
         return o
     return beeld(52,72,kast(35,32,12,2,vul,'cwit'),24)
-def sokkel(r,h,extra=None): return [D(cil((0,0,0),r-3,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),r,h-2.4,1.8),'cwit'),D(ring((0,h*.45,0),r-.1,1.1),'cyaan'),D(cil((0,h-.7,0),r-4,1.1,.3),'nacht',vlak=2,stil=True)]
+def sokkel(r,h,extra=None): return [D(cil((0,0,0),r-3,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),r,h-2.4,1.8),'cwit'),D(cil((0,h*.36,0),r+.15,1.7),'cyaan',stil=True),D(cil((0,h-.7,0),r-4,1.1,.3),'nacht',vlak=2,stil=True)]
 def ringlicht(r,P,k,R,b=1.6,c=None): verf(r,P,k,lambda x,y,z,n:W['cyaan'][1] if abs(math.hypot(x,z)-R)<b/2 else W['cyaan'][0] if c and math.hypot(x,z)<c else None)
 LAND=((.2,.5,.55,.5),(-.9,.1,.5,.62),(1.5,-.35,.5,.4),(2.6,.55,.6,.4),(-2.2,-.45,.55,.42),(.55,-.5,.35,.4),(-1.2,.95,.7,.3))
 @vast
 def wereldbol():
-    """projector met een wereldbol op een steel: echte bol met landen in een beugel"""
-    y0=33; R=14.6; d=sokkel(24,9)+[D(ell((0,y0,0),(R,R/1.0,R)),'cyaan',dr=(.72,.4,.18,.02)),D(buis([(math.cos(a)*17.6,y0+math.sin(a)*17.6,0) for a in [math.radians(q) for q in range(75,-96,-15)]],[1.5]*12),'metaal'),D(cil((0,9,0),5,2,.5),'cwit'),D(cil((0,10,0),2.2,8,.3),'metaal')]
+    """projector met een wereldbol in een beugel: ronde bol, twee rustige landen, lage voet"""
+    k=1.12; y0=25; R=14.6; q=R+1.7
+    d=sokkel(24,9)+[D(ell((0,y0,0),(R,R/k,R)),'cyaan'),D(buis([(math.cos(a)*q,y0+math.sin(a)*q/k*1.05,0) for a in [math.radians(v) for v in range(80,-81,-16)]],[1.7]*11),'steen'),D(cil((0,8.6,0),6.4,4,.8),'steen')]
+    LANDEN=[[(-9,-8),(-6,-11),(-1,-11),(0,-8),(-4,-6),(-5,-4),(-9,-5)],[(-6,-2),(-2,-2),(1,1),(0,4),(-3,6),(-4,10),(-6,8),(-7,3)],[(5,-9),(9,-7),(12,-3),(11,1),(9,5),(7,5),(6,0),(4,-2),(3,-6)]]
     def f(r,P):
-        ringlicht(r,P,3,15,1.8,7)
-        for j,i in zip(*np.nonzero((r['id']==4)&~r['rand'])):
-            x,y,z=P[j,i]; y=(y-y0)/R; lo=math.atan2(x,z)-.25; la=math.asin(max(-1,min(1,y))); t=min(3,r['tint'][j,i]); land=any(((( lo-a+math.pi)%(2*math.pi)-math.pi)/u)**2+((la-b)/v)**2<1+.22*math.sin(lo*7+la*5) for a,b,u,v in LAND)
-            r['img'][j,i,:3]=W['blad'][t] if land else W['cyaan'][max(1,t)]
-    c=beeld(66,86,d,28,1.32/1.32*1.0+.12,na=f); return c
+        ringlicht(r,P,3,17.4,2)
+        m=(r['id']==4); ys,xs=np.nonzero(m); cx,cy=(xs.min()+xs.max())/2,(ys.min()+ys.max())/2 ; L_=Image.new('1',(r['W'],r['H'])); t=ImageDraw.Draw(L_)
+        for p in LANDEN: t.polygon([(cx+a,cy+b) for a,b in p],fill=1)
+        L_=np.array(L_)
+        for y,x in zip(*np.nonzero(m&~r['rand'])):
+            u=math.hypot(x-cx+3.6,y-cy+3.6); t_=0 if u<5.4 else 1 if u<14.4 else 2; r['img'][y,x,:3]=W['blad'][t_] if L_[y,x] else W['cyaan'][t_+1 if t_ else 1]
+    return beeld(66,86,d,28,k,na=f)
 @vast
 def projector():
     """projector met het gevecht tussen twee Pokemon (goedgekeurd: "De blauwe pokemon in dat cyber ding dan wel weer tof")"""
-    def f(r,P): ringlicht(r,P,3,20,1.8,10)
+    def f(r,P): ringlicht(r,P,3,21,2,9)
     b=beeld(74,60,sokkel(29,9),28,na=f); c=C(b.w,b.h+22); c.at(b,0,22); c.bron='volume'; pl=b.plek; c.plek=lambda x,y,z:(pl(x,y,z)[0],pl(x,y,z)[1]+22); X,Y=c.plek(0,9,0); m=X
-    for y in range(Y-9,Y+3):
-        q=17*math.sqrt(max(0,1-max(0,(y-Y+4)/7)**2))+max(0,Y-4-y)*.42
-        for x in range(math.ceil(m-q),math.floor(m+q)+1): (x+y)%2==0 and c.p(x,y,W['cyaan'][1])
     for s,x0,sp in ((-1,m-29,'zapacha'),(1,m-2,'palpaca')):                      # plek zoals in ronde 5, die Jordi goed vond
         q=Image.open(echt.REPO+f'graphics/pokemon/{sp}/icon.png'); a=np.array(q)[:32]; pal=np.array(q.getpalette()).reshape(-1,3); l=pal@np.array([.3,.59,.11]); a=a[:,::-1] if s<0 else a
         for y,x in zip(*np.nonzero(a)): v=l[a[y,x]]; c.p(x0+x,Y-32+y,W['cyaan'][1] if v>170 else W['cyaan'][2] if v>90 else W['cyaan'][3])
@@ -448,8 +472,8 @@ def projector():
 @vast
 def heler():
     """genezingsmachine: ronde sokkel met zes ballen uit de game, lichtzuil in een poort van twee pilaren met dwarsbalk"""
-    d=[D(cil((0,0,0),31,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),33,6,1.8),'cwit'),D(ring((0,4.6,0),32.8,1.1),'cyaan'),D(cil((0,7.8,0),27,1,.3),'nacht',vlak=1,stil=True),D(cil((0,8,0),15,3,1),'cwit'),D(cil((0,11,-1),11,29,.2,9.4),'cyaan',dr=(.62,.4,-1,-1),schaduw=0,stil=True)]
-    for s in (-1,1): d+=[D(cil((s*27,7,-4),5,3,.6),'cwit'),D(cil((s*27,9,-4),3.7,31,.3),'cwit')]+[D(ring((s*27,14+q*8,-4),3.7,1),'cyaan') for q in range(4)]
+    d=[D(cil((0,0,0),31,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),33,6,1.8),'cwit'),D(cil((0,3.4,0),33.15,1.8),'cyaan',stil=True),D(cil((0,7.8,0),27,1,.3),'nacht',vlak=1,stil=True),D(cil((0,8,0),15,3,1),'cwit'),D(cil((0,11,-1),11,29,.2,9.4),'cyaan',dr=(.62,.4,-1,-1),schaduw=0,stil=True)]
+    for s in (-1,1): d+=[D(cil((s*27,7,-4),5,3,.6),'cwit'),D(cil((s*27,9,-4),3.7,31,.3),'cwit')]+[D(cil((s*27,h_,-4),3.9,2.6),'cyaan',stil=True) for h_ in (17,30)]
     d+=[D(doos((0,44,-4),(33,4.6,6.4),1.6),'cwit'),D(doos((0,44,2.4),(27,2,.6),.3),'rood'),D(cil((0,38,-4),12,2,.5),'cwit',vlak=1)]
     c=beeld(84,100,d,34,na=lambda r,P:(ringlicht(r,P,3,21,2),bovenkant(r,P,len(d)-3,'cwit')))
     for i in (0,5,1,4,2,3): a=math.pi*(.1+i*.16); bal_op(c,-math.cos(a)*21.6,8.4,math.sin(a)*21.6)

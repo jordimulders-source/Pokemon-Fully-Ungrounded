@@ -3,7 +3,7 @@ De ruimte staat stil tot jij een stap zet: dan schuift elke planeet één plek o
 Regels (dezelfde in src/gym_planeten.c): ligt er precies twee cellen verderop (recht) een planeet of het plateau, dan spring je met A; springen kost geen tik.
 Vaart je planeet door puin, dan zweef je terug naar het plateau van die zaal. Vanaf de binnenste baan spring je recht het zwarte gat in: de uitgang.
 controle() bewijst op alle standen (klok + plek) dat elke zaal op te lossen is en dat je nooit vast zit. Zalen zoeken: planeten_zoek.cpp. Decor: planeten_decor.py. In de ROM: tools/grounded/maptools/gymzaal_planeten.py."""
-import sys,os,json
+import sys,os,json,heapq
 from collections import deque,Counter
 from gymzaal import *
 from planeten_decor import *
@@ -18,12 +18,12 @@ def baan(r,s):
             for _ in range(q): p=(-p[1],p[0])
             u.append(p)
     return u
-BANEN=[baan(3,1),baan(5,1),baan(7,3)]; KLOK=math.lcm(*map(len,BANEN)); BREED=(1,1,3)
+BANEN=[baan(3,1),baan(5,1),baan(7,5)]; KLOK=math.lcm(*map(len,BANEN))      # 16, 24 en 48 plekken: elke zaal komt na 48 tikken weer gelijk uit
 W,H,CX=31,100,15
-# per zaal: midden van het gat, buitenste baan, richting per baan, planeten (baan, beginplek, gezicht, bewoner), puin (baan, plek)
-ZALEN=[dict(y=77,buiten=1,dir=(1,-1,1),p=[(0,7,'zand'),(1,17,'aarde')],puin=[],hop=2),
-       dict(y=53,buiten=2,dir=(-1,1,1),p=[(0,12,'lava'),(1,10,'gas'),(1,2,'snoep'),(2,4,'ijs'),(2,24,'aarde')],puin=[(2,35),(2,6)],hop=3),
-       dict(y=27,buiten=2,dir=(1,-1,-1),p=[(0,1,'lava'),(0,9,'goud'),(1,5,'gas'),(1,23,'jungle'),(1,9,'snoep'),(2,34,'ijs'),(2,30,'stad','m'),(2,21,'aarde')],puin=[(0,1),(0,7),(1,3),(0,5),(0,13)],hop=5)]
+# per zaal: midden van het gat, buitenste baan, richting per baan, planeten (baan, beginplek, gezicht, 'm' = er woont een trainer op), puin (baan, plek)
+ZALEN=[dict(y=77,buiten=1,dir=(1,1,1),p=[(0,0,'zand'),(1,8,'aarde'),(1,4,'snoep')],puin=[(1,11)],hop=3),
+       dict(y=53,buiten=2,dir=(1,1,-1),p=[(0,6,'lava','m'),(1,12,'jungle'),(1,0,'snoep'),(2,21,'aarde'),(2,26,'ijs')],puin=[(2,3),(0,5),(1,5)],hop=6),
+       dict(y=27,buiten=2,dir=(-1,1,1),p=[(0,15,'lava'),(0,3,'goud','m'),(1,19,'gas'),(1,1,'snoep'),(2,11,'stad'),(2,16,'ijs')],puin=[(2,24),(1,13),(0,5)],hop=8)]
 for q in ZALEN: q['py']=q['y']+(7 if q['buiten']==1 else 9)       # voorste rij van het plateau
 LD=dict(y0=8,y1=14); HAL=dict(wand=90,y0=92,y1=95)
 PL_B=5                                                            # plateau: CX-5 .. CX+5, vijf rijen: voorrand, vloer, vloer, meubels, looppad ervoor
@@ -73,7 +73,7 @@ def teken():
     vrij=lambda x,y,w,h: x+w<=W and y+h<=H and all(K.donker[j,i] and leeg[j,i] and not rust(i,j) for j in range(y,y+h) for i in range(x,x+w)); n=0
     for _ in range(4000):                                         # fonkelsterren en een paar melkwegen, met afstand
         soort=n%6==5; x,y=r.randrange(W),r.randrange(H); w=2 if soort else 1
-        if n<44 and vrij(x,y,w,1) and not(any(math.hypot(x-CX,y-q['y'])<9 for q in ZALEN)) and all(abs(x-a)+abs(y-c)>5+4*soort for a,c in D.setdefault('_',[])): g.r(x*P,y*P,x*P+w*16-1,y*P+15,RUIMTE[4]); g.at(melkweg() if soort else STER[10],x*P,y*P); D['_'].append((x,y)); n+=1
+        if n<44 and vrij(x,y,w,1) and not(any(math.hypot(x-CX,y-q['y'])<9 or soort and abs(x+.5-CX)<9 and abs(y-q['y'])<10 for q in ZALEN)) and all(abs(x-a)+abs(y-c)>5+4*soort for a,c in D.setdefault('_',[])): g.r(x*P,y*P,x*P+w*16-1,y*P+15,RUIMTE[4]); g.at(melkweg() if soort else STER[10],x*P,y*P); D['_'].append((x,y)); n+=1
     del D['_']
     # per zaal: gat, banen, puin
     G_=gat(); PN=puin(); PS=C(PN.w,PN.h); PS.a[:]=PN.a[:,::-1]; K.over=np.zeros((H,W),bool); K.puin=C(W*P,H*P); D['gat']=[]
@@ -241,30 +241,17 @@ def sprongen(q,t,s,puin):
     if aan(x,y): u.append('P')
     if q['p'][s][0]==0 and 0 in (x,y): u.append('GAT')
     return u
+def bewoner(q): return next((i for i,p in enumerate(q['p']) if len(p)>3),None)
+def vrij_(q): return dict(q,p=[p[:3] for p in q['p']])            # na het gevecht: de bewoner is weg, zijn planeet is gewoon een planeet
 def controle(D):
     D['oplossing']=[]
-    for z,q in enumerate(ZALEN):
-        puin=set(q['puin']); n=len(q['p']); tik=lambda t,s:((t+1)%KLOK,'P' if s!='P' and (q['p'][s][0],plek(q,s,(t+1)%KLOK)) in puin else s); vol=lambda t,s:[(t,j) for j in sprongen(q,t,s,puin)]
+    for z,q0 in enumerate(ZALEN):
+        q=vrij_(q0); puin=set(q['puin']); n=len(q['p']); tik=lambda t,s:((t+1)%KLOK,'P' if s!='P' and (q['p'][s][0],plek(q,s,(t+1)%KLOK)) in puin else s); vol=lambda t,s:[(t,j) for j in sprongen(q,t,s,puin)]
         # planeten raken elkaar nooit en varen nooit over het plateau
         for t in range(KLOK):
             ps=[BANEN[q['p'][i][0]][plek(q,i,t)] for i in range(n)]
             assert all((ps[i][0]-ps[j][0])**2+(ps[i][1]-ps[j][1])**2>=4 for i in range(n) for j in range(i)),('botsing',z,t); assert all(y<=(3,5,7)[q['buiten']] for _,y in ps)
-        # vanaf het plateau, elke klokstand; elke bereikbare stand moet zowel het gat als het plateau kunnen halen
-        st={(t,'P') for t in range(KLOK)}; qu=deque(st); terug={}
-        while qu:
-            s=qu.popleft()
-            for m in [tik(*s)]+vol(*s):
-                terug.setdefault(m,set()).add(s)
-                if m[1]!='GAT' and m not in st: st.add(m); qu.append(m)
-        def kan(doel):
-            o=set(doel); k=deque(o)
-            while k:
-                for v in terug.get(k.popleft(),()):
-                    if v not in o: o.add(v); k.append(v)
-            return o
-        uit=kan([(t,'GAT') for t in range(KLOK)]); pl=kan([(t,'P') for t in range(KLOK)]); assert st<=uit,('vast',z,len(st-uit)); assert st<=pl|uit
         # kortste oplossing: eerst zo min mogelijk sprongen, dan zo min mogelijk stappen, vanaf klok 0
-        import heapq
         d={(0,'P'):(0,0)}; vo={}; h=[((0,0),0,(0,'P'))]; c=0; eind=None
         while h:
             w,_,s=heapq.heappop(h)
@@ -275,45 +262,73 @@ def controle(D):
                 if nw<d.get(m,(99,0)): d[m]=nw; vo[m]=s; c+=1; heapq.heappush(h,(nw,c,m))
         weg=[eind]
         while weg[-1] in vo: weg.append(vo[weg[-1]])
-        weg=weg[::-1]; D['oplossing'].append(weg); w=d[eind]; opstap=[(t,j) for t in range(KLOK) for j in sprongen(q,t,'P',puin)]; plan=0
-        for s in opstap:                                          # van hoeveel opstapmomenten kom je er zonder terug te zweven?
-            gez={s}; k=[s]
-            for a_ in k:
-                if a_[1]=='GAT': plan+=1; break
-                for m in [tik(*a_)]+vol(*a_):
-                    if m[1]!='P' and m not in gez: gez.add(m); k.append(m)
-        print(f'zaal {z+1}: {len(st)} standen, allemaal met uitweg; minst {w[0]-1} planeten/overstappen + het gat, {w[1]} stappen; goede opstapmomenten {plan} van {len(opstap)}'); assert w[0]-1==q['hop'],w
-def echt(K,D,hoogst=(20,40,45)):
-    """hetzelfde bewijs op de echte cellen: de speler loopt stap voor stap over het plateau (meubels en mensen staan in de weg), moet recht voor de planeet staan en elke stap telt."""
-    import heapq
-    d,NP=K.dicht[0],{(m[1],m[2]) for m in MENSEN}
+        weg=weg[::-1]; D['oplossing'].append(weg); w=d[eind]
+        # domme speler: springt bij elke nieuwe pijl (het gat eerst, dan zo ver mogelijk naar binnen), vanaf elk moment
+        raak=0; baan_=lambda j:q['p'][j][0] if j not in('P','GAT') else 9 if j=='P' else -1
+        for t0 in range(KLOK):
+            t,s,oud=t0,'P',None
+            for _ in range(KLOK*8):
+                u=vol(t,s); a=[j for _,j in u if j not in('P',oud)]; oud=oud if oud in [j for _,j in u] else None
+                if 'GAT' in a: raak+=1; break
+                if a: oud,s=(None if s=='P' else s),min(a,key=baan_)
+                else: t,s=tik(t,s)
+        print(f'zaal {z+1}: {w[0]} sprongen, {w[1]} tikken; springen bij elke pijl haalt het vanaf {raak} van de {KLOK} momenten'); assert w[0]==q['hop'],w; assert z==0 or raak==0
+def lopen(K,z,q,NP,terug,begin):
+    """alle standen op de echte cellen: de speler loopt stap voor stap over het plateau (meubels en mensen staan in de weg), moet recht voor de planeet staan en elke stap telt. Geeft {stand: [(vorige, stappen)]}; 'MENS' = naast de bewoner"""
+    d=K.dicht[0]; puin=set(q['puin']); n=len(q['p']); PO=[[(CX+BANEN[p[0]][plek(q,i,t)][0],q['y']+BANEN[p[0]][plek(q,i,t)][1]) for t in range(KLOK)] for i,p in enumerate(q['p'])]; pos=lambda i,t:PO[i][t]; VU=[[(p[0],plek(q,i,t)) in puin for t in range(KLOK)] for i,p in enumerate(q['p'])]; vuil=lambda i,t:VU[i][t]; mens=bewoner(q)
+    al=set(begin); st=list(begin); van={}
+    while st:
+        s=t,p,(x,y)=st.pop(); t1=(t+1)%KLOK; rand=lambda x,y:y==q['py'] and abs(x-CX)<=PL_B
+        if p=='P':
+            u=[((t1,'P',(x+i,y+j)),1) for i,j in ((0,1),(0,-1),(1,0),(-1,0)) if q['py']<=y+j<=q['py']+4 and not d[y+j,x+i] and (x+i,y+j) not in NP]
+            if rand(x,y): u+=[((t1,'P',(x,y)),1)]+[('MENS' if i==mens else (t,i,(x,y-2)),0) for i in range(n) if pos(i,t)==(x,y-2) and not vuil(i,t)]
+        else:
+            u=[((t1,'P',terug) if vuil(p,t1) else (t1,p,pos(p,t1)),1)]+[('MENS' if i==mens else (t,i,pos(i,t)),0) for i in range(n) if i!=p and not vuil(i,t) and sorted((abs(pos(i,t)[0]-x),abs(pos(i,t)[1]-y)))==[0,2]]
+            if rand(x,y+2): assert (x,y+2) not in NP; u.append(((t,'P',(x,y+2)),0))
+            if q['p'][p][0]==0 and 0 in (x-CX,y-q['y']): u.append(('GAT',0))
+        for m,w in u:
+            van.setdefault(m,[]).append((s,w))
+            if m not in al: al.add(m); m not in('GAT','MENS') and st.append(m)
+    return al,van
+def ver_van(van,doel):
+    ver={doel:0}; h=[(0,0,doel)]; k=0
+    while h:
+        w,_,s=heapq.heappop(h)
+        if w>ver[s]: continue
+        for v,g in van.get(s,()):
+            if w+g<ver.get(v,1e9): ver[v]=w+g; k+=1; heapq.heappush(h,(w+g,k,v))
+    return ver
+def echt(K,D,hoogst=60):
+    """hetzelfde bewijs op de echte cellen, voor elke plek waar de trainer van het plateau kan eindigen (hij loopt langs zijn rij naar je toe en blijft staan) en met en zonder bewoner.
+    Met bewoner: het gat is niet te halen (het gevecht kun je niet ontlopen) en je komt van overal bij hem. Zonder: van overal naar het gat."""
+    vast={(m[1],m[2]) for m in MENSEN}
     for z,q in enumerate(ZALEN):
-        puin=set(q['puin']); n=len(q['p']); pos=lambda i,t:(CX+BANEN[q['p'][i][0]][plek(q,i,t)][0],q['y']+BANEN[q['p'][i][0]][plek(q,i,t)][1]); vuil=lambda i,t:(q['p'][i][0],plek(q,i,t)) in puin
-        begin=(0,'P',tuple(D['aankomst'][z])); al={begin}; st=[begin]; van={}
-        while st:
-            s=t,p,(x,y)=st.pop(); t1=(t+1)%KLOK; u=[]; rand=lambda x,y:y==q['py'] and abs(x-CX)<=PL_B
-            if p=='P':
-                u=[((t1,'P',(x+i,y+j)),1) for i,j in ((0,1),(0,-1),(1,0),(-1,0)) if q['py']<=y+j<=q['py']+4 and not d[y+j,x+i] and (x+i,y+j) not in NP]
-                if rand(x,y): u+=[((t1,'P',(x,y)),1)]+[((t,i,(x,y-2)),0) for i in range(n) if pos(i,t)==(x,y-2) and len(q['p'][i])<4 and not vuil(i,t)]
-            else:
-                u=[((t1,'P',(CX,q['py']+1)) if vuil(p,t1) else (t1,p,pos(p,t1)),1)]+[((t,i,pos(i,t)),0) for i in range(n) if i!=p and len(q['p'][i])<4 and not vuil(i,t) and sorted((abs(pos(i,t)[0]-x),abs(pos(i,t)[1]-y)))==[0,2]]
-                if rand(x,y+2): u.append(((t,'P',(x,y+2)),0))
-                if q['p'][p][0]==0 and 0 in (x-CX,y-q['y']): u.append(('GAT',0))
-            for m,w in u:
-                van.setdefault(m,[]).append((s,w))
-                if m not in al: al.add(m); m!='GAT' and st.append(m)
-        ver={'GAT':0}; h=[(0,0,'GAT')]; k=0
-        while h:
-            w,_,s=heapq.heappop(h)
-            if w>ver[s]: continue
-            for v,g in van.get(s,()):
-                if w+g<ver.get(v,1e9): ver[v]=w+g; k+=1; heapq.heappush(h,(w+g,k,v))
-        fr=sorted(ver[t,'P',(CX,q['py']+1)] for t in range(KLOK) if (t,'P',(CX,q['py']+1)) in ver); print(f'zaal {z+1} op de echte cellen: {len(al)} standen, vast {len(al-set(ver))}; kortste weg {ver[begin]} stappen vanaf het begin, vanaf een willekeurig moment {fr[0]}-{fr[-1]}'); assert al<=set(ver) and ver[begin]<=hoogst[z]
-MENSEN=[('gym_guy',CX-2,HAL['y0']+2,"Welcome to the Gym at the end of the jungle! It's bigger on the inside. We stopped asking.|Out there nothing moves until you do. Every step you take, every planet moves up one spot on its orbit.|Stand still and the universe waits for you. Take all the time you need. Then use it."),
-        ('scientist_1',CX+2,ZALEN[0]['py']+1,"Is a planet right in front of you? Face it and press A to hop on.|Then just keep walking. You go around your planet, and your planet goes around the hole.|The exit? In the middle. Management says it's perfectly safe. Management has never used it."),
-        ('psychic_m',CX+2,ZALEN[1]['py']+1,"See the rocks on the outer orbit? A planet sails right through. A person does not.|You'd float back here, unharmed and slightly embarrassed. So hop off in time.|I knew you were going to ask that."),
-        ('hex_maniac',CX+2,ZALEN[2]['py']+1,"Three of the four ways in are full of rocks. So where is the open side, and who is going there?|Sometimes the way in goes back out for a bit.|I've been standing here since spring. It is still spring, as long as I don't move.")]
-BEWONER=dict(z=2,i=6,gfx='expert_m',tekst="Get your own planet!|...Sorry. It's one room, it's rent-free, and the view changes every step you take. I'm not sharing it.")
+        T=next(t for t in TRAINERS if t['zaal']==z and 'x' in t); y,s=T['y'],1 if T['x']<CX else -1; rij=[T['x']+s*i for i in range(2*PL_B+1)]; assert T['zicht']>=2*PL_B and abs(T['x']-CX)==PL_B and y==q['py']+1 and not K.dicht[0][y,CX-PL_B:CX+PL_B+1].any()      # hij kijkt over de hele rij: je komt er niet langs
+        n=0; lang=[]; verst=0
+        for x in rij[:-1]:
+            NP=vast|{(x,y)}; terug=next((a,y) for a in (CX,CX+1) if (a,y) not in NP); a0=tuple(D['aankomst'][z]); assert a0 not in NP
+            begin=[(t,'P',a0) for t in range(KLOK)]; al,van=lopen(K,z,vrij_(q),NP,terug,begin); ver=ver_van(van,'GAT'); assert al<=set(ver),('vast',z,x); n+=len(al); lang.append(ver[begin[0]]); verst=max(verst,*(ver[a] for a in al))
+            if bewoner(q) is not None:
+                al,van=lopen(K,z,q,NP,terug,begin); assert 'GAT' not in al,('zonder gevecht erdoor',z); assert al<=set(ver_van(van,'MENS')),('bewoner niet te halen',z,x); n+=len(al)
+        print(f'zaal {z+1} op de echte cellen: {n} standen over {len(rij)-1} plekken van de trainer, vast 0; kortste weg {min(lang)}-{max(lang)} stappen vanaf het begin, van de verste stand {verst}'); assert max(lang)<=hoogst
+# trainers: x = op het plateau, rechts (kijkt over de hele rij waar je langs moet; van links zou hij achter de kijker eindigen), zonder x = woont op de planeet met 'm' van die zaal
+MENSEN=[('gym_guy',CX-2,HAL['y0']+2,"Welcome to the Gym at the end of the jungle! It's bigger on the inside. We stopped asking.|Out there nothing moves until you do. Every step you take, every planet moves up one spot on its orbit.|Stand still and the universe waits for you. Take all the time you need. Then use it.")]
+Y_=lambda z:ZALEN[z]['py']+1
+TRAINERS=[dict(zaal=0,naam='Quillen',kl='sci',x=CX+PL_B,y=Y_(0),mv='MOVEMENT_TYPE_FACE_LEFT',zicht=10,team='BEHEEYEM 71,MAGNEZONE 71',
+               intro="A visitor! Everybody here already knows how it ends. You, I can still test things on.",verlies="Interesting. I will write that down in pencil.",
+               na="Is a planet right in front of you? Face it and press A to hop on. Then just keep walking.|Your planet sails through the rocks. You don't. So look where it is going before you get on.|The first one to come by is not always the right one. The exit is the hole in the middle."),
+          dict(zaal=1,naam='Nova',kl='psf',x=CX+PL_B,y=Y_(1),mv='MOVEMENT_TYPE_FACE_LEFT',zicht=10,team='CLAYDOL 71,STARMIE 72',
+               intro="I saw you coming. You were on the stairs of my mind.",verlies="I saw that coming too. I had hoped to be wrong.",
+               na="Two planets that travel side by side never meet the same rocks at the same time.|So when yours is in trouble, step over to the neighbor. You can always step back.|Cosimo lives on the inside. He says he likes the quiet."),
+          dict(zaal=1,naam='Cosimo',kl='exp',gfx='expert_m',team='LUNACRIM 72,SOLCLIPSE 72',
+               intro="Get your own planet!|...Fine. If you can beat me, you can have a turn on it.",verlies="Hmph. It was getting small anyway.",
+               na="It's yours. Mind the rocks, it goes straight through them every time.|I'll float home and put the kettle on."),
+          dict(zaal=2,naam='Lucero',kl='coo',x=CX+PL_B,y=Y_(2),mv='MOVEMENT_TYPE_FACE_LEFT',zicht=10,team='ORBEETLE 72,SUNOVA 72,METAGROSS 73',
+               intro="Nobody walks past me. The floor is not wide enough.",verlies="All right. You may walk past me.",
+               na="Almost every planet here is heading for a rock. What counts is who is next to you just before it hits.|And if the only one next to you is farther out? Then you go farther out.|I've been standing here since spring. It is still spring, as long as I don't move."),
+          dict(zaal=2,naam='Estrella',kl='cof',gfx='woman_5',team='GENGAS 72,CRYOMET 73,CLEFABLE 73',
+               intro="You came all this way in, just to stand on my doorstep?|Then we battle. The planet waits. So does everything else.",verlies="You burn brighter than I thought.",
+               na="Take my planet, I know the way home by heart.|Don't unpack, though. There is a rock on this orbit too.")]
 if __name__=='__main__':
-    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); overlap(K); controle(D); echt(K,D); bouw(K,U); D['mensen']=MENSEN; D['bewoner']=BEWONER; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
+    ZT=int(os.environ.get('ZT','0')); U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); aankleden(K,D); overlap(K); controle(D); echt(K,D); bouw(K,U); D['mensen']=MENSEN; D['trainers']=TRAINERS; D['schijf']=schijf(U,K); D['ld']=LD; D['plateau']=PL_B; D['zalen']=ZALEN; D['banen']=BANEN; D['klok']=KLOK
     json.dump(dict(K.uit,**D),open(U+'zaal.json','w')); Image.fromarray(met_planeten(K)).resize((W*P*2,H*P*2),0).save(sys.argv[1] if len(sys.argv)>1 else UIT+'zaal.png')

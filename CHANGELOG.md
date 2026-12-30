@@ -9990,3 +9990,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Dialoogvak A:** donkere strook over de volle breedte met een rode lijn, wit pijltje en bij trainers hun naam op een rood vlak. Borden hebben een lijn in houtkleur. Ja/nee, keuzelijsten, geldvak, spelers-pc en de andere schermen die hetzelfde kader delen gaan mee; de twintig Emerald-kaders zijn weg, de optie Frame kiest nu de lijnkleur van de kleine vakjes.
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
+
+### [v.0.0.2233] - Interieurs ronde 6: elk meubel met volume, en een keuringstool
+- Alle staande meubels in de zes proefkamers opnieuw gemaakt als 3D-vorm in één kijkhoek (`meubels.py`): pc, bank, balie, ovens, kasten, kaptafel, ski's, houtstapel, kristallen en meer. De oude platte tekeningen zijn uit de code.
+- Pokémon Center: Pokémon in buizen weg, Poké Balls uit de game, wandkaart is de echte kaart van Sielo.
+- Sambaschool: Sunflora recht van voren, veren afgewerkt, DJ Rotom op het podium.
+- Nieuw: `assetkeur.py` en de vaste eisenlijst `docs/concept/kaarten/ASSET_EISEN.md` (van 153 naar 0 fouten).
+- Nog niet in de ROM; wacht op Jordi.

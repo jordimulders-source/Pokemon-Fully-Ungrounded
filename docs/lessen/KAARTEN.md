@@ -212,6 +212,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Niet hetzelfde voorwerp in elke kamer** (één plant stond in drie kamers): geef elke plek een eigen versie (spar, kleipot, vaandel).
 - **Gebogen of schuine staven met `buis()` tekenen** (één omlijning voor de hele lijn, `huizen_binnen.py`); losse segmenten wissen elkaars rand en worden rafelig.
 - **Interieurs meten vóór kijken:** `kamercheck.py` op 0 (poppetjes, overlap, kleedranden, onbereikbare cellen). Keurders en ik misten samen 126 fouten die een pixelmeting in 2 seconden vindt.
+- **Voorwerpen in kamers: eerst `docs/concept/kaarten/ASSET_EISEN.md`.** `assetkeur.py` keurt elk voorwerp, `kamercheck.py` de plaatsing. Met de hand frontaal getekende meubels werden elke ronde afgekeurd; `meubels.py` in één keer goed op de meeste punten.
+- **Een uitzondering in `k.mag` zo smal mogelijk:** "zuster mag" verborg dat de machine over haar gezicht werd getekend.
+- **Poké Balls, pc, kaart en Pokémon bestaan al in de game:** eerst daar zoeken, dan pas tekenen.
 - **Meubels als volume door één camera (`volume.py`)**, niet los tekenen: dan kan de kijkhoek niet verschillen. Ronde stapels (rok op paspop) lezen als vaas; schuin gedraaide dingen worden onleesbaar: recht van voren zetten.
 - **Een berekende dichte cel kan een onbereikbaar gebied verbergen:** onbereikbare lege cellen altijd als fout melden.
 - **Niet zelf een symbool verzinnen:** Pokémon-wagen of vaandel = het hoofd uit de echte sprite (`sunflorahoofd()`).

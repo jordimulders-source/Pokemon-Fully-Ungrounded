@@ -44,8 +44,11 @@ def fles(x,y,z,K,h=6,r=2.2,dop='wit',bol=False):
 def bord(x,y,z,K): return [D(cil((x,y,z),5,1.2,.4),'wit'),D(ell((x-.6,y+1.2,z),(2.8,1.5,2.1)),K),D(ell((x+2,y+1.2,z+.9),(1.2,1.1,1)),'blad')]
 def mok(x,y,z,K): return [D(cil((x,y,z),3,5.4,.5),K),D(cil((x,y+5,z),2.1,.5),'donker',vlak=2,stil=True),D(buis([(x+2.8,y+4.2,z),(x+4.9,y+3.8,z),(x+4.7,y+1.7,z),(x+2.8,y+1.4,z)],[.75]*4),K,vlak=1)]
 def bol(x,y,z,r,K):
-    def draad(q,m): P=q['P']; u=(P[...,0]-x)*.8+(P[...,1]/1.32-y)*.7; o=np.zeros(m.shape,int); o[m&(np.abs(u%3.1)<.95)]=1; return o
-    return D(ell((x,y+r,z),(r,r,r)),K,draad,dr=(.66,.3,.12,.02))
+    """bol wol: rond op het scherm, met draden in bogen om een punt linksonder en een kruisende bundel"""
+    def draad(q,m):
+        P=q['P']; X=P[...,0]-x; Y=((P[...,1]/1.32-y-r*.76)*1.32-(P[...,2]-z))*.707; a=np.hypot(X+r*.8,Y+r*.9); b=np.hypot(X-r*1.2,Y+r*.5)
+        o=np.zeros(m.shape,int); o[m&np.where(b<r*1.15,(b%2.6)<.9,(a%2.6)<.9)]=1; return o
+    return D(ell((x,y+r*.76,z),(r,r*.76,r)),K,draad,dr=(.7,.3,.1,.02))
 def leg(w,y,d,items):
     o=[]
     for i in items: o+=i if isinstance(i,list) else [i]
@@ -155,7 +158,8 @@ def ketel():
     mond=B.poort(0,17,15,2,30,y=1); S='metaal'
     d=[D(B.min_(doos((0,9,0),(18,9,13),2.4),mond),'teja'),D(doos((0,9,2.4),(9.4,8,.5)),'roet',vlak=3,stil=True,schaduw=0),D(B.min_(B.poort(0,23,18.6,10,13.8,y=0),mond),'steen'),D(en_onder(ell((0,27,-1),(17,11,14)),30),S),D(cil((0,29,-1),16.4,3.6,1.2,17.4),S),D(cil((0,31.8,-1),14.8,1.2,.2),'blad',vlak=1,stil=True)]
     d+=[D(ell((x,32.8,z),(r,r*.7,r)),'blad',vlak=-1,stil=True) for x,z,r in ((-8,1,2.6),(3,6,2),(-1,-7,1.8),(-5,7,1.4))]+[D(buis([(4,32,-1),(14,47,-6)],[1.4,1.5]),'hout')]+[D(ell((s*17.6,28,1),(1.8,3.4,2.4)),S,vlak=1) for s in (-1,1)]
-    return beeld(58,78,d,26,na=lambda r,P:(holte(r,P,1,(0,2),8.4,-1,3,14.4),vlam(r,P,1,0,0,5.6,11)))
+    d+=[D(doos((0,1.4,0),(20,1.6,15),.5),'steen')]; v=len(d)-1                    # plint: sluit de stookplaats van onderen
+    return beeld(58,78,d,26,na=lambda r,P:(holte(r,P,1,(0,2,v),8.4,-1,4,11.5),vlam(r,P,1,0,0,6.4,13)))
 def en_onder(f,y): return lambda p:np.maximum(f(p),p[:,1]-y)
 # ---- zout
 @vast
@@ -339,22 +343,21 @@ def houtstapel():
                 verf(r_,P,k,lambda x,y,z,n:(W['bleek'][2] if n[2]>.5 and (abs(math.hypot(x-cx-e,(y-cy)*1.)-r*.52)<.55 or math.hypot(x-cx-e,y-cy)<.8) else W['bleek'][1] if n[2]>.5 else None))
     return beeld(64,80,d,28,na=jaar)
 def ski_(x0,x1,z,kl,hel,L=62):
-    """lange smalle ski met taille: spitse punt die naar voren krult, streep, kleine binding halverwege"""
+    """lange smalle ski met taille: ronde, bredere punt die naar voren krult, streep, kleine binding halverwege"""
     k=lambda f:draai(draai(f,(x0,0,z),'x',-hel),(x0,0,z),'z',-(x1-x0))
-    zc=lambda t:np.where(t>.84,((t-.84)*L)**2*.09,0)
+    zc=lambda t:np.where(t>.84,((t-.84)*L)**2*.035,0)
     def plank(b0,dik,uit=0):
         def f(p):
-            t=np.clip(p[:,1]/L,0,1); b=np.where(t>.82,(b0+.3)*np.clip((1-t)/.18,0,1)**.6,b0-.1+.2*np.abs(t-.42)); return np.maximum(np.maximum(np.abs(p[:,0]-x0)-b,np.abs(p[:,2]-z-uit-zc(t))-dik),np.maximum(-p[:,1],p[:,1]-L))*.7
+            t=np.clip(p[:,1]/L,0,1); b=np.where(t>.86,(b0+.7)*np.clip(1-((t-.86)/.14)**2,0,1)**.75,b0-.1+np.clip((t-.7)/.16,0,1)*.8); return np.maximum(np.maximum(np.abs(p[:,0]-x0)-b,np.abs(p[:,2]-z-uit-zc(t))-dik),np.maximum(-p[:,1],p[:,1]-L))*.7
         return f
-    punt=lambda p:np.maximum(plank(2.5,1)(p),(L*.86-p[:,1])*.7)
-    return [D(k(plank(2.4,.8)),kl),D(k(punt),'room'),D(k(doos((x0,L*.72,z+.7),(1.7,1,.6),.1)),'room',stil=True),D(k(doos((x0,25,z+1.4),(1.7,2.6,1.2),.4)),'roet'),D(k(doos((x0,29.6,z+1.4),(1.5,.9,1.1),.3)),'metaal')]
+    return [D(k(plank(2.4,.8)),kl),D(k(doos((x0,L*.76,z+.7),(2,1.1,.6),.1)),'room',stil=True),D(k(doos((x0,25,z+1.4),(1.7,2.6,1.2),.4)),'roet'),D(k(doos((x0,29.6,z+1.4),(1.5,.9,1.1),.3)),'metaal')]
 def stok(x0,x1,z,kl):
     k=lambda y:(x0,y+7,z+3-6*y/44); return [D(buis([k(0),k(34)],[1,1]),'metaal'),D(buis([k(32),k(39)],[1.7,1.8]),kl),D(cil(k(3),3,1.2,.3),'metaal')]
 @vast
 def skis():
     """twee paar ski's met een stok ernaast: onderkant in een lage bak, punten tegen een lat aan de achterkant"""
     d=[D(doos((s*25,20,-10),(1.8,20,1.8),.4),'warm') for s in (-1,1)]+[D(doos((0,37,-9.6),(27.4,2.4,1.8),.5),'hout'),D(doos((0,3,0),(27,3,8.4),.6),'warm'),D(doos((0,6,0),(24.6,.5,6.4)),'donker',vlak=2,stil=True)]
-    for x,kl in ((-19,'rood'),(5.6,'blauw')): d+=ski_(x,x-.8,1,kl,8)+ski_(x+6.8,x+7.6,1,kl,8)
+    for x,kl in ((-19,'rood'),(5.6,'blauw')): d+=ski_(x-.5,x-.5,1,kl,8)+ski_(x+7.5,x+7.5,1,kl,8)
     d+=stok(-5.4,-4.6,2,'rood')+stok(19,19.8,2,'blauw')
     return beeld(76,116,d,26)
 # ---- Center

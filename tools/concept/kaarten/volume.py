@@ -38,11 +38,13 @@ def spar():
     for i,(y,h,r,n) in enumerate(((27,18,16.5,11),(37,17,13.5,10),(47,16,10.5,8),(56,16,7,7))): d.append(D(kegelkrans(y,h,r,n,i*.5),SPAR,dr=(.86,.5,.22,.05)))
     return beeld(64,84,d,30,1.08)
 def slee():
-    """houten slee: lage zitting van drie latten met een donkere voorrand, twee glij-ijzers die voor omkrullen, gevouwen deken"""
+    """houten slee overdwars: open onder de zitting, twee losse glij-ijzers met een ronde krul voorbij de zitting, deken erover"""
     d=[]
-    for z in (-7.5,7.5): d+=[D(buis([(-25,1.4,z),(19,1.4,z),(25,3.4,z),(28.4,8,z),(27,12.6,z)],[1.5]*5),'steen')]+[D(doos((x,5,z),(1.6,3.6,1.3),.3),'warm',vlak=1) for x in (-17,0,15)]
-    d+=[D(doos((-1,9.8,z),(22,1.4,2.5),.5),'hout') for z in (-6,0,6)]+[D(doos((-1,8.4,8.9),(22,1.9,.8),.3),'warm',vlak=1),D(doos((22,9.6,0),(1.6,1.7,9.4),.4),'warm')]
-    d+=[D(doos((-6,11.6,0),(7,1.4,9.2),.7),'rood'),D(doos((-6,8.8,10.2),(7,3.4,.8),.4),'rood',vlak=1)]+[D(doos((-6+x,11.9,0),(1.1,1.4,9.3),.2),'room') for x in (-4,4)]+[D(doos((-6+x,8.8,10.6),(1.1,3.3,.7),.2),'room',vlak=1) for x in (-4,4)]
+    for z in (-9,9):
+        krul=[(19+math.sin(a)*7.5,8.9-math.cos(a)*7.5,z) for a in [math.radians(q) for q in range(0,211,30)]]
+        d+=[D(buis([(-25 if z>0 else -16,1.4,z)]+krul,[1.3]*(len(krul)+1)),'steen')]+[D(doos((x,6,z),(1.5,4.6,1.2),.3),'warm',vlak=1) for x in (-18,-2,11)]
+    d+=[D(doos((-4,11.4,z),(19,1,2.3),.5),'hout') for z in (-8,-2.7,2.7,8)]+[D(doos((x,10,0),(1.3,.9,10),.3),'warm') for x in (-18,11)]
+    d+=[D(doos((-7,12.6,0),(6,1,10.8),.6),'rood')]+[D(doos((-7+x,12.9,0),(1,1,10.9),.2),'room') for x in (-3.4,3.4)]
     return beeld(76,60,d,24)
 def kleed_(x,kl,soort):
     """kledingstuk aan een knaapje, plat zoals het hangt: jurk met bandjes, hemd met mouwen, broek"""

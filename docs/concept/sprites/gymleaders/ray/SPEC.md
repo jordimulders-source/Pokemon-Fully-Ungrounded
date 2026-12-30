@@ -5,3 +5,4 @@
 - **Shirt (Jordi, 30 dec):** "Ray krijgt een lange mouwen zwart shirt"; verwerkt in de prompt en de balie.
 - **Van Claude, niet van Jordi:** houding (uitgestoken arm met Poké Ball, hand in de zij), jeans als "normale kleding", een lichte kleur voor het schort, rode en gele pepers, kouseband die uit de zak hangt.
 - Overworld pas als de front goed is.
+- **Stijl (Jordi, 30 dec):** "Ray blijft gewoon": geen extra animestijl zoals bij de andere gymleaders.

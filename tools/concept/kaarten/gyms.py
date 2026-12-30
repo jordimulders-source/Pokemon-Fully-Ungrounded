@@ -75,10 +75,14 @@ def t_gif(i,j):
     for a,b,r in ((-1,1,5.2),(5.6,-4.4,2.4),(-6,-5,1.9),(1.5,-7,1.5)):
         d=math.hypot(i-a,j-b)
         if d<r: return WIT if math.hypot(i-a+r*.4,j-b+r*.45)<r*.28 else PAARS[0] if d>r-1.1 else PAARS[1]
-def t_kever(i,j):
-    if (i/6.4)**2+((j-1.6)/6.6)**2<1 and j>-3: return KALK[4] if abs(i)<.8 or math.hypot(abs(i)-3,j)<1.3 or math.hypot(abs(i)-3,j-4.4)<1.2 else ROOD[1 if i<1 else 2]
-    if math.hypot(i,j+4.4)<3.2: return WIT if abs(abs(i)-1.5)<.6 and -6<j<-5 else KALK[4]
-    if abs(abs(i)-(2+(-j-7)*.9))<.8 and -9.5<j<-6.5: return KALK[4]
+def _rups():
+    """Caterpie uit de game (overworldsprite van voren), gecentreerd: ook het teken op het podium binnen"""
+    d=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/graphics/pokemon/caterpie/'; a=np.array(Image.open(d+'overworld.png'))[:32,:32]%16; a=a*(a>0); k=np.argwhere(a>0); (y0,x0),(y1,x1)=k.min(0),k.max(0)+1
+    return a[y0:y1,x0:x1],[tuple(map(int,q.split())) for q in open(d+'overworld_normal.pal').read().split('\n')[3:19]]
+_RU,_RP=_rups()
+def t_rups(i,j):                                                 # Caterpie i.p.v. het getekende lieveheersbeestje (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet")
+    x,y=int(i+_RU.shape[1]/2),int(j+_RU.shape[0]/2)
+    if i>=-_RU.shape[1]/2 and j>=-_RU.shape[0]/2 and y<_RU.shape[0] and x<_RU.shape[1] and _RU[y,x]: return _RP[_RU[y,x]]
 def t_blad(i,j):
     a,b=(i+j)/1.41,(i-j)/1.41
     if abs(b)<8.6 and abs(a)<4.6*math.cos(b/8.8*1.57): return BLAD[0] if abs(a)<.75 else BLAD[1] if a<0 else BLAD[2]
@@ -237,7 +241,7 @@ def g_kever():
     T.zet(bol(cx,Yc+30,64,22,13,15),snuit,HERA,x=(cx-24,cx+24),z=(48,80))
     for P in ([(cx,Yc+30,72,17),(cx,Yc+26,90,11.5),(cx,Yc+20,116,7.6),(cx,Yc+17,143,7.4)],)+tuple([(cx,Yc+17,142,8.5),(cx+s*13,Yc+16,150,9.5),(cx+s*24,Yc+14,164,7),(cx+s*32,Yc+12,182,3.4)] for s in (-1,1))+tuple([(cx+s*10,Yc+17,147,8),(cx+s*25,Yc+18,142,6.5),(cx+s*33,Yc+20,129,2.6)] for s in (-1,1)):
         f,X,Z=kabel(P,4); T.zet(f,None,HERA,x=X,z=Z)
-    c=T.teken(); c.outline(HERA[4]); gympoort(c,cx,yb,KALK,BLAD,t_kever,14,HERA,h=62); return c
+    c=T.teken(); c.outline(HERA[4]); gympoort(c,cx,yb,KALK,BLAD,t_rups,14,HERA,h=62); return c
 def kogel_(c,cx,cy,r,R):
     for y in range(-r,r+1):
         for x in range(-r,r+1):

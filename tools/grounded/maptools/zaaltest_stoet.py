@@ -1,21 +1,27 @@
 """Speelt gym 6 (De Stoet) uit in de emulator volgens het pad van de zoeker en vergelijkt na elke stap de hele staart met de regels.
 python3.11 zaaltest_stoet.py <map met test.gba en intro.bin> <deel ...> [film=uit.mp4]
-Debugscript 1 en 2 van testrom.py: "setflag FLAG_SYS_B_DASH; warp MAP_STRANDSTAD_GYM, 7, 30; waitstate" (2 wist eerst de drie FLAG_STOET_ZAAL-vlaggen).
-Delen: oplossing (alle drie de zalen tot het podium, in looppas), klem (insluiten en loslaten), bord, menu, deur (stad in en uit), save"""
-import sys,json,random
+Debugscripts van testrom.py maakt deze regel zelf: python3.11 zaaltest_stoet.py rom <map>  (1 = zaal 1 met alle vlaggen gewist, 2 = idem maar alle dansers al verslagen, 3 = zaal 2 met een Caterpie lv 2).
+Delen: oplossing (alle drie de zalen tot het podium, in looppas, twaalf echte gevechten), klem (insluiten en loslaten), bord, menu, deur (stad in en uit), save, verlies (verliezen midden in zaal 2, opnieuw beginnen; in een eigen run, anders zit Mewtwo ook in het team)"""
+import sys,json,random,os,subprocess
+NAAM='JOAO BIA CAETANO IRACEMA ZECA LUANA OTAVIO DALVA TINO NINA RAFINHA CELIA'.split()
+if sys.argv[1]=='rom':
+    TV=lambda q,n=NAAM:''.join(f'{q}trainerflag TRAINER_SIELO_{t}; ' for t in n); WIS='clearflag FLAG_STOET_ZAAL1; clearflag FLAG_STOET_ZAAL2; clearflag FLAG_STOET_ZAAL3; setflag FLAG_SYS_B_DASH; setflag FLAG_SYS_POKEMON_GET; '; MT='givemon SPECIES_MEWTWO, 100, move1=MOVE_DARK_PULSE, move2=MOVE_PSYCHIC, move3=MOVE_THUNDERBOLT, move4=MOVE_ICE_BEAM; '
+    sys.exit(subprocess.run([sys.executable,os.path.dirname(os.path.abspath(__file__))+'/testrom.py',sys.argv[2],WIS+TV('clear')+MT+'warp MAP_STRANDSTAD_GYM, 7, 30; waitstate',WIS+TV('set')+MT+'warp MAP_STRANDSTAD_GYM, 7, 30; waitstate',
+        WIS+TV('clear')+TV('set',['JOAO','BIA','ZECA'])+'setflag FLAG_STOET_ZAAL1; setrespawn HEAL_LOCATION_STRANDSTAD; givemon SPECIES_CATERPIE, 2; warp MAP_STRANDSTAD_GYM, 7, 11; waitstate','warp MAP_STRANDSTAD_GYM, 7, 11; waitstate']).returncode)
 A=[a for a in sys.argv[1:] if not a.startswith('film=')]; FILM=[a[5:] for a in sys.argv if a.startswith('film=')]; sys.argv=[sys.argv[0]]
 from looptest import *
-KANT={(0,-1):'UP',(0,1):'DOWN',(-1,0):'LEFT',(1,0):'RIGHT'}; Z=json.load(open(R+'docs/concept/kaarten/gyms/zalen/stoet/data/zaal.json')); GYM_='Strandstad_Gym'; OBJ=sym('gObjectEvents'); DA=[tuple(d['plek']) for d in Z['dansers']]
+KANT={(0,-1):'UP',(0,1):'DOWN',(-1,0):'LEFT',(1,0):'RIGHT'}; Z=json.load(open(R+'docs/concept/kaarten/gyms/zalen/stoet/data/zaal.json')); GYM_='Strandstad_Gym'; OBJ=sym('gObjectEvents'); DA=[tuple(d['plek']) for d in Z['dansers']]; BM,UITSLAG,CTRL=sym('gBattleMons'),sym('gBattleOutcome'),sym('gBattlerControllerFuncs')
+KIES={int(l.split()[0],16)&~1 for l in subprocess.run(['arm-none-eabi-nm',R+'pokeemerald.elf'],capture_output=True,text=True).stdout.split('\n') if l.split()[-1:] and l.split()[-1] in('HandleInputChooseAction','HandleInputChooseMove')}
 class Test:
     def __init__(s,m):
-        s.l=Loper(m,'stoet'); s.e=s.l.e; s.m=m; s.f=0; s.n=0; s.staart=[]; s.film()
+        s.l=Loper(m,'stoet'); s.gevechten=0; s.snel=False; s.e=s.l.e; s.m=m; s.f=0; s.n=0; s.staart=[]; s.film()
     def film(s):
         if not FILM: return
         import subprocess; s.ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','240x160','-r','30','-i','-','-vf','scale=480:320:flags=neighbor','-pix_fmt','yuv420p','-crf','24','-preset','slow',FILM[0]],stdin=subprocess.PIPE); r=s.e.run; t=[0]
         def run(n):
             for _ in range(n):
                 r(1); t[0]+=1
-                if t[0]%2==0 and s.aan: s.ff.stdin.write(s.e.img.to_pil().convert('RGB').tobytes())
+                if t[0]%(16 if s.snel else 2)==0 and s.aan: s.ff.stdin.write(s.e.img.to_pil().convert('RGB').tobytes())
         s.aan=False; s.e.run=run
     def zeg(s,*a): print(*a,flush=True)
     def fout(s,*a): s.f+=1; s.zeg('FOUT',*a); s.e.shot(f'{s.m}/fout{s.f}.png')
@@ -48,15 +54,41 @@ class Test:
         a=s.plek(); s.stil(); s.e.press(KANT[c[0]-a[0],c[1]-a[1]],hold=3,after=22)
     def spreek(s,c):
         s.naar(c); s.e.press('A',after=50)
+    def vecht(s,verlies=False):
+        """een echt gevecht: steeds de eerste move die nog PP heeft, teksten weg met B; geeft de uitslag"""
+        m=s.l.mem(); m.u8[UITSLAG]=0; n=0; s.gevechten+=1; s.snel=s.gevechten>1      # film: alleen het eerste gevecht op gewone snelheid, de rest 8x
+        while not s.l.veld() and n<4000:
+            n+=1; c=m.u32[CTRL]&~1
+            if c in KIES:
+                m.u8[BM+37]=15
+                if not verlies: m.u16[BM+42]=m.u16[BM+46]          # twaalf gevechten zonder Pokémon Center
+                s.e.press('A',hold=3,after=9)
+            elif n>60: s.e.press('B',hold=3,after=9)
+            else: s.e.run(12)
+            s.uit=m.u8[UITSLAG] or getattr(s,'uit',0)
+        if s.uit!=(2 if verlies else 1): s.fout('gevecht',s.gevechten,'uitslag',s.uit)
+        u=s.uit; s.uit=0; s.snel=False; return u
+    def tegels(s,wat):
+        """elke trom: ingetrapt als er iemand op staat of zijn poort open is"""
+        m=s.l.mem(); g=sym('gBackupMapLayout'); w=m.u32[g]; p=m.u32[g+8]; op={s.plek()}|{tuple(q[0]) for q in s.staart}; f=[]
+        for i,q in enumerate(Z['trommels']):
+            if q['groep'] in getattr(s,'gehad',set()): continue
+            x,y=q['plek']; t=m.u16[p+2*((y+7)*w+x+7)]&0x3FF
+            if t!=Z['wissels'][str(i)][0][2][(x,y) in op][0]: f.append((x,y))
+        if f: s.fout(wat,'trommels kloppen niet',f)
     def door(s,n=8):
         """tekst wegdrukken tot de speler weer vrij is"""
         for _ in range(n): s.e.press('A',after=24)
     def danser(s,i):
-        s.spreek(DA[i]); s.shot(f'praat{i+1}') if i in (0,2) else None
-        for _ in range(14):
+        s.spreek(DA[i]); s.shot(f'praat{i+1}'); voor=[(tuple(a),b) for a,b in s.staart]; al=s.gevechten
+        for _ in range(40):
             if len(s.rij())>len(s.staart): break
+            if not s.l.veld():
+                s.vecht(); s.e.run(30); r=s.rij()
+                if len(r)==len(voor) and r!=voor: s.fout('staart na gevecht',r,voor)
+                s.shot(f'na{i+1}')
             s.e.press('A',after=16)
-        s.e.run(40); s.staart.insert(0,[DA[i],1]); s.klopt(f'danser {i+1} erbij')
+        s.e.run(40); s.staart.insert(0,[DA[i],1]); s.klopt(f'danser {i+1} erbij'); s.tegels(f'danser {i+1}'); s.zeg('danser',i+1,NAAM[i],'gevecht' if s.gevechten>al else 'zonder gevecht','staart',len(s.staart))
     def begin(s,k):
         if FILM: s.aan=False
         s.l.stap(f's{k}'); s.e.run(100); s.staart=[]
@@ -79,7 +111,7 @@ class Test:
                 if g==3:
                     s.shot('liggen0'); s.e.press('A',after=60); s.e.press('A',after=60); s.shot('liggen1'); s.e.run(110); s.shot('vlinder1'); s.e.run(110); s.shot('vlinder2'); s.e.run(100); s.shot('vlinder3'); s.e.run(170); s.shot('vlinder4'); s.door(4); s.staart=[]; s.klopt('na de vlinders')
     def oplossing(s,ren=True):
-        s.begin(2); s.gehad=set(); s.shot('begin')
+        s.begin(1); s.gehad=set(); s.shot('begin')
         for z in range(3):
             s.zaal(z,ren if z else False); s.zeg('zaal',z+1,'klaar, op',s.l.plek(),'fouten',s.f)
         s.stil(); s.shot('deur3'); 
@@ -140,7 +172,7 @@ class Test:
         s.zeg('losgelaten, terug op',s.plek())
     def bord(s):
         s.begin(2); s.loop((DA[0][0],DA[0][1]+1)); s.danser(0); 
-        for c in ((3,28),(4,28),(4,29),(5,29),(6,29),(7,29)): 
+        for c in ((2,29),(3,29),(4,29),(5,29),(6,29),(7,29)): 
             p=s.plek()
             while s.plek()!=c and s.f<5:
                 a=s.plek(); n=(a[0]+(c[0]>a[0])-(c[0]<a[0]),a[1]) if a[0]!=c[0] else (a[0],a[1]+(c[1]>a[1])-(c[1]<a[1])); 
@@ -163,7 +195,7 @@ class Test:
         for x,y,n in pad[:h]:
             if n>=0: s.danser(n)
             elif (x,y)!=s.plek(): s.stap((x,y),True)
-        s.stil(); voor=s.rij(); w=s.plek(); s.e.press('START',after=60); s.e.press('RIGHT',after=20); s.e.press('RIGHT',after=20); s.shot('save0'); s.e.press('A',after=90)
+        s.stil(); voor=s.rij(); w=s.plek(); s.e.press('START',after=60); [s.e.press('RIGHT',after=20) for _ in range(3)]; s.shot('save0'); s.e.press('A',after=90)
         for i in range(6): s.e.press('A',after=90)
         s.shot('save1'); s.e.press('B',after=60); s.e.core.reset(); s.e.run(400)
         for i in range(60):
@@ -174,6 +206,32 @@ class Test:
         for x,y,n in pad[h:h+3]:
             if (x,y)!=s.plek(): s.stap((x,y),True)
         s.stil()
+    def verlies(s):
+        """Caterpie lv 2: Zeca was al verslagen en sluit meteen aan; Luana wint. Daarna is de zaal weer nieuw en hoeft Zeca niet nog eens"""
+        s.l.stap('s3'); s.e.run(100); s.staart=[]; s.gehad={0}
+        if s.plek()!=(7,11): s.fout('begin',s.l.plek()); return
+        def loop(i):
+            x,y=DA[i]; b=s.kaart(); M=[(x+a,y+c) for a,c in KANT if not b(x+a,y+c) and (x+a,y+c) not in DA]; import collections
+            a=s.plek(); van={a:None}; q=[a]; bez={tuple(k[0]) for k in s.staart}|set(DA)
+            for c in q:
+                for d in KANT:
+                    n=(c[0]+d[0],c[1]+d[1])
+                    if n not in van and n not in bez and not b(*n) and n not in map(tuple,Z['matten']): van[n]=c; q.append(n)
+            z=next(c for c in q if c in M); w=[]
+            while z!=a: w.append(z); z=van[z]
+            [s.stap(c) for c in w[::-1]]; s.stil()
+        n=s.gevechten; loop(4); s.danser(4); s.gevechten==n or s.fout('Zeca vocht nog eens')
+        loop(5); s.spreek(DA[5]); 
+        for _ in range(12):
+            if not s.l.veld(): break
+            s.e.press('A',after=16)
+        s.vecht(True); 
+        for _ in range(60):
+            if s.l.veld() and s.l.plek()[0]!=GYM_: break
+            s.e.press('A',after=30)
+        s.door(14); s.e.run(200); s.shot('verloren'); s.zeg('na verlies op',s.l.plek())
+        if s.l.plek()[0]==GYM_: s.fout('geen white-out')
+        s.l.stap('s4'); s.e.run(100); s.staart=[]; s.gehad={0}; s.plek()==(7,11) or s.fout('niet terug in de zaal',s.l.plek()); s.klopt('zaal opnieuw'); s.tegels('zaal opnieuw'); s.shot('opnieuw'); n=s.gevechten; loop(4); s.danser(4); s.gevechten==n or s.fout('Zeca vocht nog eens'); s.zeg('opnieuw: staart',s.rij())
     def deur(s):
         s.begin(2); s.loop((DA[0][0],DA[0][1]+1)); s.danser(0); w=[(DA[0][0],29),(DA[0][0]+1,29)]+[(x,29) for x in range(DA[0][0]+2,8)]+[(7,30),(7,31)]
         for c in w: s.stap(c) if c!=s.plek() else None
@@ -183,5 +241,5 @@ class Test:
 if __name__=='__main__':
     t=Test(A[0])
     for d in A[1:]: t.zeg('==',d); getattr(t,d)()
-    print('stappen',t.n,'FOUTEN',t.f)
+    print('stappen',t.n,'gevechten',t.gevechten,'FOUTEN',t.f)
     if FILM: t.ff.stdin.close(); t.ff.wait()

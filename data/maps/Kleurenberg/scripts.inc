@@ -66,14 +66,14 @@ Kleurenberg_Text_JoaquinPost:
 	.string "though. Odd.$"
 
 Kleurenberg_Text_Sign1:
-	.string "Kleurenberg\n"
+	.string "Painted Mountains\n"
 	.string "West: Helado Heights$"
 
 Kleurenberg_Text_Sign2:
-	.string "Kleurenberg\n"
+	.string "Painted Mountains\n"
 	.string "East: Las Ruincas$"
 
 Kleurenberg_Text_Sign3:
-	.string "Kleurenberg\n"
-	.string "North: Wolken$"
+	.string "Painted Mountains\n"
+	.string "North: Cloud Concourse$"
 

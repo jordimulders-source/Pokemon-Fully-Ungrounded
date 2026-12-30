@@ -71,7 +71,7 @@ Smeltkroes_Text_Sign1:
 
 Smeltkroes_Text_Sign2:
 	.string "Switi Moksi City\n"
-	.string "West: Tafelberg$"
+	.string "West: Mesa Perdida$"
 
 Smeltkroes_Text_Sign3:
 	.string "Switi Moksi City\n"

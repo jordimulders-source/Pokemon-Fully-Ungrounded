@@ -20,13 +20,13 @@ def lijnen(r,contour,fijn=False):
         binnen|=ander&((dt>.6)|((np.abs(dt)<=.6)&(n>I)))|(vol&(n==I)&(dt>5))|(vol&~stil[I]&(n>=0)&(n!=I)&stil[n]&(dt<-2.5))      # voor een stille achtergrond (kast, gat) draagt het ding zelf de lijn
     alles=buiten|binnen; binnen&=np.any([p(alles,j,i,False) for j in (-1,0,1) for i in (-1,0,1) if j or i],0)      # losse stip is geen lijn
     vouw=np.zeros((H,W_),bool); dicht=buiten.copy()
-    z=dicht|binnen; dicht=np.any([p(z,j,0,False) for j in (0,-1,1,-2,2)],0)      # geen vouwlijn pal boven of onder een andere lijn: dat wordt rommel; opzij loopt hij door tot de rand
+    z=dicht|binnen; opzij=np.any([p(z,0,i,False) for i in (0,-1,1,-2,2)],0); dicht=np.any([p(z,j,0,False) for j in (0,-1,1,-2,2)],0)      # geen vouwlijn pal boven of onder een andere lijn: dat wordt rommel; opzij loopt hij door tot de rand
     for k,d in enumerate(DL):
         m=I==k; top=m&(Ny>.7); groot=m.sum()>=34; c=d.lijn or (contour if groot else d.R[-1])
         if not d.stil:
             img[m&binnen]=c+(255,)
             if groot and top.sum()>40 and (m&(Ny>.93)).sum()>.55*top.sum() and (m&~top).sum()>30:      # echt plat bovenvlak (geen bol): rand rondom doortrekken
-                q=m&~top&~dicht&(p(top,-1,0,False)|p(top,0,-1,False)|p(top,0,1,False)); 
+                q=m&~top&~dicht&(p(top,-1,0,False)|(~opzij&(p(top,0,-1,False)|p(top,0,1,False)))); 
                 if q.any(0).sum()>=.7*top.any(0).sum(): vouw|=q; img[q]=c+(255,)                       # alleen hele lijnen, geen streepjes
         img[m&buiten]=(d.lijn or contour)+(255,)
     r['rand']=buiten|(binnen&~stil[I])|(vouw&~stil[I])

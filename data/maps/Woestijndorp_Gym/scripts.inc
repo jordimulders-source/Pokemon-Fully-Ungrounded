@@ -341,18 +341,19 @@ Woestijndorp_Gym_EventScript_Npc1::
 	msgbox Woestijndorp_Gym_Text_Npc1, MSGBOX_NPC
 	end
 
-Woestijndorp_Gym_EventScript_Npc2::
-	msgbox Woestijndorp_Gym_Text_Npc2, MSGBOX_NPC
+Woestijndorp_Gym_EventScript_Crisanto::
+	trainerbattle_single TRAINER_SIELO_CRISANTO, Woestijndorp_Gym_Text_CrisantoIntro, Woestijndorp_Gym_Text_CrisantoDefeat
+	msgbox Woestijndorp_Gym_Text_CrisantoPost, MSGBOX_AUTOCLOSE
 	end
 
-Woestijndorp_Gym_EventScript_Npc3::
-	msgbox Woestijndorp_Gym_Text_Npc3, MSGBOX_NPC
+Woestijndorp_Gym_EventScript_Herminia::
+	trainerbattle_single TRAINER_SIELO_HERMINIA, Woestijndorp_Gym_Text_HerminiaIntro, Woestijndorp_Gym_Text_HerminiaDefeat
+	msgbox Woestijndorp_Gym_Text_HerminiaPost, MSGBOX_AUTOCLOSE
 	end
 
-Woestijndorp_Gym_EventScript_Npc4::
-	lockall
-	msgbox Woestijndorp_Gym_Text_Npc4, MSGBOX_DEFAULT
-	releaseall
+Woestijndorp_Gym_EventScript_Nando::
+	trainerbattle_single TRAINER_SIELO_NANDO, Woestijndorp_Gym_Text_NandoIntro, Woestijndorp_Gym_Text_NandoDefeat
+	msgbox Woestijndorp_Gym_Text_NandoPost, MSGBOX_AUTOCLOSE
 	end
 
 Woestijndorp_Gym_EventScript_Podium::
@@ -581,21 +582,46 @@ Woestijndorp_Gym_Text_Npc1:
 	.string "burn in one go, or they fizzle\l"
 	.string "out.$"
 
-Woestijndorp_Gym_Text_Npc2:
+Woestijndorp_Gym_Text_CrisantoDefeat:
+	.string "Burnt out.$"
+
+Woestijndorp_Gym_Text_CrisantoIntro:
+	.string "You there, with the leaky bag!\n"
+	.string "Nobody walks past my corner for\l"
+	.string "free!$"
+
+Woestijndorp_Gym_Text_CrisantoPost:
 	.string "Do not cross your own trail! The\n"
 	.string "flame is lazy. It takes the\l"
 	.string "shortcut and skips the whole loop.\p"
 	.string "I have relit this place eleven\n"
 	.string "times. Ask me how I know.$"
 
-Woestijndorp_Gym_Text_Npc3:
+Woestijndorp_Gym_Text_HerminiaDefeat:
+	.string "Well done. And I mean that as a\n"
+	.string "cook.$"
+
+Woestijndorp_Gym_Text_HerminiaIntro:
+	.string "I have been baking pots for fifty\n"
+	.string "years. You look a little raw to\l"
+	.string "me.$"
+
+Woestijndorp_Gym_Text_HerminiaPost:
 	.string "Each rope holds something. The\n"
 	.string "sign on the post tells you what.\p"
 	.string "Some ropes hold up a bridge. Some\n"
 	.string "hold down a gate. I would look\l"
 	.string "before I burn.$"
 
-Woestijndorp_Gym_Text_Npc4:
+Woestijndorp_Gym_Text_NandoDefeat:
+	.string "Zzz... Good match... Zzz...$"
+
+Woestijndorp_Gym_Text_NandoIntro:
+	.string "Zzz... I sleep with my eyes\n"
+	.string "open... And I battle that way\l"
+	.string "too... Zzz...$"
+
+Woestijndorp_Gym_Text_NandoPost:
 	.string "Zzz... I sleep with my eyes open.\n"
 	.string "It is a gift. Mind the bowls...\l"
 	.string "Zzz...$"

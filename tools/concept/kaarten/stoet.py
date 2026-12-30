@@ -8,13 +8,14 @@ from gymzaal import *
 from stoet_decor import *
 from binnen import slingers
 import gymdelen as gd
+import gymzaal; gymzaal.palet_zoeken.__defaults__=(print,None,.01,6)     # met elf Pokémon op de wagens geeft deze loting de schoonste paletten (uit 9 geprobeerd)
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/stoet/'
 Z1="""######A######
-####..1..####
-####..1..####
+###...1..####
+###...1..####
 ......1......
-.a..##.##..b.
-....##.##....
+.a.###.###.b.
+...###.###...
 .............
 ......s......"""
 Z2="""########A####
@@ -42,14 +43,15 @@ Z3="""#######B#####
 ......s......"""
 # decor per zaal: (naam, cel linksachter, breed, diep, tekening); samen precies de dichte cellen. Een schot is (naam, lijst cellen).
 W_=lambda n,b,*k:lambda:wagen(n,b,*k)
-D1=[('vlinderwagen',0,1,4,2,W_(4,vlinder,TURK,KALK)),('rupswagen',9,1,4,2,W_(4,rups,MAGR,GEEL5)),('bijwagen',4,4,2,2,W_(2,bij,MAGR,GEEL5)),('bloemwagen',7,4,2,2,W_(2,bloemen,TURK,KALK))]
-D2=[('bijwagen',2,2,5,2,W_(5,groteBij,TURK,KALK)),('keverwagen',8,2,4,2,W_(4,kever(),MAGR,GEEL5)),('vlinderwagen',4,7,5,2,W_(5,vlinder,MAGR,GEEL5)),('schot',[(0,5),(1,5),(2,5),(3,5)]),('naaitafel',11,8,2,1,naaimachine)]
-D3=[('bloemwagen',10,1,3,2,W_(3,bloemen,TURK,KALK)),('keverwagen',4,2,3,2,W_(3,kever(HERA),MAGR,GEEL5)),('vlinderwagen',0,3,3,2,W_(3,vlinder,TURK,KALK)),('rupswagen',7,8,6,2,W_(6,rups,MAGR,GEEL5)),('verftafel',9,11,2,1,verftafel),
+P_=lambda s,c,r:(s,c,r,PRAAL[s][0],2,lambda:pronk(s))                                      # praalwagen met een Pokémon
+D1=[P_('pupoodle',0,1),P_('combee',9,1),P_('caterpie',3,4),('bloemwagen',7,4,3,2,W_(3,bloemen,TURK,KALK))]
+D2=[P_('yanma',2,2),P_('durant',8,2),P_('venipede',4,7),('schot',[(0,5),(1,5),(2,5),(3,5)]),('naaitafel',11,8,2,1,naaimachine)]
+D3=[('bloemwagen',10,1,3,2,W_(3,bloemen,TURK,KALK)),P_('paras',4,2),P_('kricketot',0,3),P_('purrpillar',7,8),('verftafel',9,11,2,1,verftafel),
     ('schot',[(0,6),(1,6)]),('schot',[(c,6) for c in range(3,13)]+[(8,3),(8,4),(8,5)]),('schot',[(3,8),(4,8),(5,8),(3,9),(3,10),(2,10),(1,10)])]
 ZALEN=[dict(t=Z1,x=0,y=21,decor=D1,kleur=[(ROOD,0)]),dict(t=Z2,x=0,y=0,decor=D2,kleur=[(HERA,1)]),dict(t=Z3,x=23,y=0,decor=D3,kleur=[(TURK,0),(MAGR,2)])]
 RAMEN=[[],[(40,0),(88,0),(184,0)],[(24,0),(72,0)],[(28,1)]]      # midden van elk raam in px vanaf de linkerwand, en of hij licht op de vloer geeft
 SLINGERS=[[(0,4),(9,4)],[],[],[(0,13)]]                         # vlaggetjes (cel, aantal cellen): waar ramen hangen niet, behalve in de hoge zaal van de leader
-SPELERS=['bug_catcher twin','sailor beauty fat_man lass','artist woman_5 expert_m tuber_f boy_1 picnicker']
+SPELERS=['bug_catcher woman_1','sailor beauty hiker lass','gentleman woman_5 expert_m hex_maniac youngster picnicker']   # uiterlijk hoort bij de trainer in gymzaal_stoet.py
 B=13                                                             # binnenbreedte; (x,y) = hoek van de bovenrand. rij y: dak, y+1 en y+2: wand (tekstrij 0 = y+2), daarna de vloer
 for q in ZALEN: q['t']=q['t'].split('\n'); q['h']=len(q['t'])+3   # dak, extra wandrij, tekst, onderrand
 HAL=dict(x=23,y=21,h=14); W,H=38,37
@@ -135,10 +137,10 @@ def teken():
         for a in (() if i<3 else (x-1,x+1)): schaduw(a*P+3,y*P+9,a*P+15,y*P+15); staat('bloempot',bloempot(),a,y+1,1,dy=-1)
         X,Y=x*P,y*P; K.gedrag[y,x]=MBN['MB_SOUTH_ARROW_WARP']; mat=gd.mat(); grond('mat',mat,X,Y)
     K.poort_uit=groep
-    # ---- zaal van de leader: de koningin van de optocht staat achter het podium, links en rechts nog een wagen
+    # ---- zaal van de leader: de pronkwagen met Volcarona staat achter het podium, links en rechts nog een wagen
     x0,y0=HAL['x']+1,HAL['y']; cx=x0+6; D['matten'].append(mats[3])
-    pod=gd.podium(BLAD,t_kever); schaduw((cx-2)*P+4,(y0+8)*P,(cx+3)*P+3,(y0+9)*P+9); grond('podium',pod,(cx-2)*P,(y0+7)*P)
-    for naam,c,r_,b,d,f,dx in (('koningsvlinder',3,4,7,3,koningsvlinder,0),('zuil',3,8,1,1,lambda:gd.zuil(BLAD),-2),('zuil',9,8,1,1,lambda:gd.zuil(BLAD),2),('bloemwagen',0,11,3,2,W_(3,bloemen,TURK,KALK),0),('keverwagen',10,11,3,2,W_(3,kever(HERA),MAGR,GEEL5),0)):
+    pod=gd.podium(BLAD,lambda i,j:KALK[1 if i+j<3 else 2]); m_=poke('caterpie',ow=True); pod.at(m_,40-m_.w//2,18-m_.h//2); schaduw((cx-2)*P+4,(y0+8)*P,(cx+3)*P+3,(y0+9)*P+9); grond('podium',pod,(cx-2)*P,(y0+7)*P)
+    for naam,c,r_,b,d,f,dx in (('volcarona',3,4,7,3,lambda:pronk('volcarona'),0),('zuil',3,8,1,1,lambda:gd.zuil(BLAD),-2),('zuil',9,8,1,1,lambda:gd.zuil(BLAD),2),('bloemwagen',0,11,3,2,W_(3,bloemen,TURK,KALK),0),('ledian',10,11,3,2,lambda:pronk('ledian'),0)):
         schaduw((x0+c)*P+3+dx,(y0+r_)*P+6,(x0+c+b)*P+3+dx,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b,dx=dx); K.dicht[:,y0+r_:y0+r_+d,x0+c:x0+c+b]=True
     D['leader']=(cx,y0+8)
     # ---- deuren achterom, ramen en slingers
@@ -170,7 +172,7 @@ MAG=set()                                                       # paren die elka
 SAMEN=dict(l201030='202048 181828 301828 402030 283858 281838 283068 283868 482050 502838 183840 282840 581840 382848 404060 403858 582850',l887898='8890a8 9890a0 687088 a0a8b8 b8a0a0',l584868='585878 706880 685070 683838',l48a0a0='387088',lf8f0d8='f8e8c8 f8f8f8',
     lf8f8b0='f8f8c0 f8e8a0',lf8e050='f8d858 f8d848',le8b030='d8a038',la87030='986030 905840',ld8f880='c8f078',l98d848='80d058',l307850='287050 58a848 48a050',lf8c8e8='f8d8d0 f8a8a8',lf080c0='e07890',lc84898='a85078 883078',lb87890='804868',l70c0e8='50b0e8',l6078d0='485090 3880d0 4078b8',lb8f0f8='98e0f8',le0d0b8='d0d8e0')
 GELIJK={v:n[1:] for n,l in SAMEN.items() for v in l.split()}
-MENSEN=[('gym_guy',ZALEN[0]['x']+1+9,ZALEN[0]['y']+2+6,"Happy carnival! Talk to a dancer and they will join your line.|Every drum of a color has to be stepped on at the same time. The curtain does the rest.|And you cannot walk through your own line. People have tried. There was a lot of apologizing.")]
+MENSEN=[('gym_guy',ZALEN[0]['x']+1+9,ZALEN[0]['y']+2+6,"Happy carnival! Beat a dancer and they will join your line. Beat them once and they stay beaten.|Every drum of a color has to be stepped on at the same time. The curtain does the rest.|And you cannot walk through your own line. People have tried. There was a lot of apologizing.")]
 def feest(K,D):
     """zaal gehaald: de dansers vieren het op een plek waar alles bereikbaar blijft (weg terug voor de speler)"""
     for z in (0,1):

@@ -63,10 +63,10 @@ Schroothoop_Text_EladioPost:
 	.string "is the fastest thing in this yard.$"
 
 Schroothoop_Text_Sign1:
-	.string "Schroothoop\n"
+	.string "Station Unknown\n"
 	.string "North: Riel Road$"
 
 Schroothoop_Text_Sign2:
-	.string "Schroothoop\n"
-	.string "West: Kloven$"
+	.string "Station Unknown\n"
+	.string "West: Cumbia Canyon$"
 

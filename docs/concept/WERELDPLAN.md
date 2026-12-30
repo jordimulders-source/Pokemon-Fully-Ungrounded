@@ -60,7 +60,7 @@ Nu is de jungle één lijn van Smeltkroes naar de Diepe jungle. In het voorstel 
 | Plek | Bereikbaar | De vondst | Beloning (voorlopig) | Uitzicht |
 |---|---|---|---|---|
 | **Kruinwoud** (staat in de ROM, `kaarten/proto8/`) | rond gym 7 | twee lagen die precies boven elkaar liggen: door een gat in de kruinen val je op een plek die je van beneden niet bereikt | TM Energy Ball, Dragonair in het dal | bloesemdal met regenboog, lichtgevend water |
-| **Oerwouddorp** | na gym 4, via de Jungle-afdaling | dorp op palen en in de bomen; de hangbruggen verbinden het met de kruinen van drie andere plekken | rustpunt en winkel; ruilt vondsten uit de jungle | avondlicht tussen de huizen |
+| **Oerwouddorp** | na gym 4, via de Jungle-afdaling | dorp op palen en in de bomen; de hangbruggen verbinden het met de kruinen van drie andere plekken | rustpunt en winkel; **de gemeenschap draait op de stroom van Picapau** (Jordi, 30 dec: "Picapau akkoord"; hij roffelt op droog hout uit bliksembomen); ruilt vondsten uit de jungle | avondlicht tussen de huizen |
 | **Lianenkloof** | na gym 4, vanaf de Kloven | lianen slingeren heen en weer; op het goede moment springen bepaalt op welke richel je landt | TM Wood Hammer | kloof vol watervalletjes |
 | **Nachtwoud** | na gym 4, vanaf de Schroothoop | het bladerdak laat geen licht door; planten lichten op waar je loopt en doven weer, dus je onthoudt je pad | Phantump, TM Hex | gloeiend bos |
 | **Mierenheuvels** | na gym 6, vanaf Strandstad | tunnels die van boven te zien zijn: colonnes Durant dragen bladeren en wijzen zo de weg naar de koninginnekamer | TM Bug Buzz | bladerstroom over de hele kaart |
@@ -85,7 +85,7 @@ De kruinen van Kruinwoud lopen door tot het Oerwouddorp: een bovenwereld waarove
 | **Stoomgrot** (Rode lagune ↔ Kratervallei) | rond gym 3 | geisers op een vast ritme tillen je een richel hoger | TM Heat Wave |
 | **Drijvende eilanden** op het Hoog meer | na gym 4 | eilanden verschuiven tot een pad (DUNGEONS nr. 5) | Feebas |
 | **Lijnen in het zand** bij de Hoge pas | na gym 4 | loop een figuur precies na (DUNGEONS nr. 6) | TM Dragon Dance |
-| **Kleurenberg ↔ Wolken ↔ Ruïnestad** | na gym 4 | kleurlagen (DUNGEONS nr. 8); bovenaan loop je boven de wolken verder naar de stad | Noibat |
+| **Kleurenberg ↔ Wolken ↔ Ruïnestad** | na gym 4 | kleurlagen (DUNGEONS nr. 8); bovenaan loop je boven de wolken verder naar de stad; **Wolken krijgt meerdere zones en eindigt in donderwolken** met meer Electric en Swablu (regional) (Jordi, 30 dec) | Noibat |
 | **Wijnrivier** (Wijnvallei → Havenstad) | na gym 4 | per vlot de rivier af, met drie aanlegplaatsen die je anders niet bereikt; slaat Meren en Gletsjer niet over voor wie alles wil zien | TM Vintage Spill |
 | **Bewegende gletsjer** | rond gym 5 | de tunnels liggen na elk bezoek anders (DUNGEONS nr. 7) | TM Blizzard |
 | **Onweersmoeras** | rond gym 7 | het pad is alleen bij een bliksemflits te zien (DUNGEONS nr. 1) | TM Thunder, Joltik |

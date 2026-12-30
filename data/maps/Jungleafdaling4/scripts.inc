@@ -35,5 +35,5 @@ Jungleafdaling4_Text_Sign1:
 
 Jungleafdaling4_Text_Sign2:
 	.string "Liana Drop\n"
-	.string "South: Oerwouddorp$"
+	.string "South: Copa Cabaña$"
 

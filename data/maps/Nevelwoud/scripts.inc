@@ -84,14 +84,14 @@ Nevelwoud_Text_RamiroPost:
 	.string "It was blue, or it was a leaf.$"
 
 Nevelwoud_Text_Sign1:
-	.string "Nevelwoud\n"
-	.string "North: Haven$"
+	.string "Shady Woods\n"
+	.string "North: Puerto Siesta$"
 
 Nevelwoud_Text_Sign2:
-	.string "Nevelwoud\n"
-	.string "East: Koffiedorp$"
+	.string "Shady Woods\n"
+	.string "East: Buenas Tazas$"
 
 Nevelwoud_Text_Sign3:
-	.string "Nevelwoud\n"
-	.string "South: Tafelberg$"
+	.string "Shady Woods\n"
+	.string "South: Mesa Perdida$"
 

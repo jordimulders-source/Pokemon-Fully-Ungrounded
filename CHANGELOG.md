@@ -10002,3 +10002,35 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Sambaschool: Sunflora recht van voren, veren afgewerkt, DJ Rotom op het podium.
 - Nieuw: `assetkeur.py` en de vaste eisenlijst `docs/concept/kaarten/ASSET_EISEN.md` (van 153 naar 0 fouten).
 - Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2235] - Proef: sfeerbeeld bij het eerste bezoek (La Caltura)
+- Jordi: "ja en ik twijfel of we dat dan kort animeren, dus dat je bijv een rivier ziet stromen of dat we een kort filmpje maken wat iets avontuurlijker is".
+- Twee varianten gemaakt om uit te kiezen: een beeld waarin dingen bewegen (3,6 s) en een filmpje met de kabelbaan mee de stad in (5,4 s). Blind gekeurd door een agent en daarna bijgewerkt. Niet in de ROM. `docs/concept/interface/sfeerbeeld/`.
+
+### [v.0.0.2236] - Cumbia Canyon
+- Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
+- Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.
+
+### [v.0.0.2237] - Ideeën doorgenomen: besluiten over plekken
+- Jordi: Wolken krijgt meerdere zones en eindigt in donderwolken (meer Electric, Swablu (regional)); het Oerwouddorp draait op de stroom van Picapau; vroeg in de game komt een stukje jungle; de ontbrekende onderdelen van de andere plekken worden aangevuld. Weg: spotlijster en voetbal-minigame. Type chart "voorlopig goed, maar blijven monitoren". Werk staat in `TODO.md`.
+
+### [v.0.0.2238] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
+- Jordi: "ik zie nog geen battles in de gyms? Die moeten er wel komen", "lijkt super simpel", "generieke insecten in een pokemon game kan niet", "in de ground gym overlapt de trap over de protag heen", "Alleen de assets darbinnen mogen nog net wat consistenter".
+- **28 gymtrainers** in vijf gyms: Zandloper 3, Lont 3, Stoet 12, Dakraam 5, Planeten 5.
+- **De Zandloper:** twaalf stoppen in plaats van zes, in elke zaal moet er één blijven zitten; de ladders vallen niet meer over de speler; de lift bij de ingang brengt je na een nederlaag naar de verste zaal.
+- **De Lont:** alles met dezelfde lijn getekend, kolen, touw en hekken gelijk en netter.
+- **De Stoet:** echte Bug-Pokémon op de wagens (Volcarona bij de leader); de dansers sluiten pas aan na een gevecht. Het lieveheersbeestje op het gebouw is een Caterpie.
+- **Het Dakraam:** 5, 10 en 11 keer trekken (was 4, 6 en 8); in zaal 3 staan twee dakluiken tegelijk open.
+- **De Planeten:** bij elke pijl springen werkt niet meer; in zaal 2 en 3 woont een trainer op een planeet die je nodig hebt.
+- Proef voor Poison: sprites van een Gulpin die dingen inslikt en opzwelt. Dragon: idee van Jordi (standbeelden van pseudo's) uitgewerkt in `docs/concept/GYMS.md`. Ice is akkoord en in aanbouw.
+
+### [v.0.0.2239] - 28 dorpen en bijzondere plekken met een naam
+- Jordi koos: Copa Cabaña (Oerwouddorp), Buenas Tazas (Koffiedorp), Chocolago (Meren), Mercanoa (Rivierdorp), Ultimo Puerto (Vissersdorp), Puerto Siesta (Haven), Alto Bay (Hoog meer), Terrazul (Kloofdorp), Aguarriba (Watervalstad), Malbeca (Wijnvallei), Islas Curiosas (Galápagos), Machu Pikachu (League), Luna Seca (Kratervallei), Mesa Perdida (Tafelberg), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer), Garganta Falls (Waterval), Painted Mountains (Kleurenberg), Shady Woods (Nevelwoud), Igapo Forest (Verdronken woud), Canopia (Kruinwoud), Hormiga Fields (Krimpwereld), Shroomville (Zwammenrijk), Gnometopia (Fairy wereld), Cloud Concourse (Wolken), Silent Ruins (Verlaten ruïnes), Temple of Change (Psychic tempel), Station Unknown (Schroothoop). Op de regiokaart, in de naambalk en op de borden; betekenis in `LOCATIENAMEN.md`.
+- Opgelost: zes dorpen (Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp, Kloofdorp, Watervalstad) hadden nog een lege naam op de regiokaart.
+- Nog open: Onweersmoeras, Glitch City (Jordi: "moeten we iets veranderen gezien de move"), de grotten en de Ruimte.
+
+### [v.0.0.2240] - Interieurs ronde 7: de lijnen terug
+- Jordi over ronde 6: "je hebt nu veel lijnen uitgegumd", "Te overdreven 'zacht'". Alle 3D-meubels hebben nu binnenin dezelfde donkere lijnen als aan de buitenkant, zoals in Emerald.
+- Oorzaak: alleen de buitenrand kreeg een lijn, en het filter tegen losse pixels gumde schuine lijnen uit.
+- Nieuwe eis BINNEN in `assetkeur.py`: te weinig binnenlijnen = afgekeurd.
+- Nog niet in de ROM; wacht op Jordi.

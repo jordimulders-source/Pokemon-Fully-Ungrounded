@@ -34,11 +34,11 @@ Strandstad_Gym_OnLoad:
 	end
 
 Strandstad_Gym_Poort0_Open:
-	setmetatile 7, 22, 391, TRUE
-	setmetatile 7, 23, 392, FALSE
-	setmetatile 7, 24, 393, FALSE
-	setmetatile 7, 25, 394, FALSE
-	setmetatile 7, 26, 395, FALSE
+	setmetatile 7, 22, 410, TRUE
+	setmetatile 7, 23, 411, FALSE
+	setmetatile 7, 24, 412, FALSE
+	setmetatile 7, 25, 413, FALSE
+	setmetatile 7, 26, 414, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort0::
@@ -47,19 +47,19 @@ Strandstad_Gym_EventScript_Poort0::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 7, 22, 391, TRUE
-	setmetatile 7, 23, 392, FALSE
+	setmetatile 7, 22, 410, TRUE
+	setmetatile 7, 23, 411, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort1_Open:
-	setmetatile 9, 1, 378, TRUE
-	setmetatile 9, 2, 380, FALSE
-	setmetatile 12, 6, 383, FALSE
-	setmetatile 11, 7, 385, FALSE
-	setmetatile 10, 8, 387, FALSE
+	setmetatile 9, 1, 397, TRUE
+	setmetatile 9, 2, 399, FALSE
+	setmetatile 12, 6, 402, FALSE
+	setmetatile 11, 7, 404, FALSE
+	setmetatile 10, 8, 406, FALSE
 	return
 
 Strandstad_Gym_Movement_Kijk1:
@@ -83,8 +83,8 @@ Strandstad_Gym_EventScript_Poort1::
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Kijk1
 	waitmovement 0
 	playse SE_UNLOCK
-	setmetatile 9, 1, 378, TRUE
-	setmetatile 9, 2, 380, FALSE
+	setmetatile 9, 1, 397, TRUE
+	setmetatile 9, 2, 399, FALSE
 	special DrawWholeMapView
 	delay 30
 	applymovement LOCALID_CAMERA, Strandstad_Gym_Movement_Terug1
@@ -94,11 +94,11 @@ Strandstad_Gym_EventScript_Poort1::
 	end
 
 Strandstad_Gym_Poort2_Open:
-	setmetatile 26, 7, 94, FALSE
-	setmetatile 26, 8, 176, FALSE
-	setmetatile 24, 9, 388, FALSE
-	setmetatile 26, 9, 389, FALSE
-	setmetatile 25, 10, 390, FALSE
+	setmetatile 26, 7, 102, FALSE
+	setmetatile 26, 8, 184, FALSE
+	setmetatile 24, 9, 407, FALSE
+	setmetatile 26, 9, 408, FALSE
+	setmetatile 25, 10, 409, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort2::
@@ -107,20 +107,20 @@ Strandstad_Gym_EventScript_Poort2::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 26, 7, 94, FALSE
-	setmetatile 26, 8, 176, FALSE
+	setmetatile 26, 7, 102, FALSE
+	setmetatile 26, 8, 184, FALSE
 	special DrawWholeMapView
 	delay 30
 	releaseall
 	end
 
 Strandstad_Gym_Poort3_Open:
-	setmetatile 31, 1, 379, TRUE
-	setmetatile 31, 2, 381, FALSE
-	setmetatile 35, 5, 382, FALSE
-	setmetatile 34, 6, 384, FALSE
-	setmetatile 36, 6, 384, FALSE
-	setmetatile 35, 7, 386, FALSE
+	setmetatile 31, 1, 398, TRUE
+	setmetatile 31, 2, 400, FALSE
+	setmetatile 35, 5, 401, FALSE
+	setmetatile 34, 6, 403, FALSE
+	setmetatile 36, 6, 403, FALSE
+	setmetatile 35, 7, 405, FALSE
 	return
 
 Strandstad_Gym_EventScript_Poort3::
@@ -129,8 +129,8 @@ Strandstad_Gym_EventScript_Poort3::
 	playse SE_SUCCESS
 	delay 20
 	playse SE_UNLOCK
-	setmetatile 31, 1, 379, TRUE
-	setmetatile 31, 2, 381, FALSE
+	setmetatile 31, 1, 398, TRUE
+	setmetatile 31, 2, 400, FALSE
 	special DrawWholeMapView
 	delay 30
 	goto Strandstad_Gym_EventScript_Vlinders
@@ -261,13 +261,10 @@ Strandstad_Gym_EventScript_Danser1::
 	goto_if_set FLAG_STOET_ZAAL1, Strandstad_Gym_EventScript_Klaar1
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten0
+	goto_if_defeated TRAINER_SIELO_JOAO, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser1, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht1
+	trainerbattle_no_intro TRAINER_SIELO_JOAO, Strandstad_Gym_Text_JoaoDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht1:
-	return
 
 Strandstad_Gym_EventScript_Klaar1:
 	msgbox Strandstad_Gym_Text_Klaar1, MSGBOX_DEFAULT
@@ -280,13 +277,10 @@ Strandstad_Gym_EventScript_Danser2::
 	goto_if_set FLAG_STOET_ZAAL1, Strandstad_Gym_EventScript_Klaar2
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten0
+	goto_if_defeated TRAINER_SIELO_BIA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser2, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht2
+	trainerbattle_no_intro TRAINER_SIELO_BIA, Strandstad_Gym_Text_BiaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht2:
-	return
 
 Strandstad_Gym_EventScript_Klaar2:
 	msgbox Strandstad_Gym_Text_Klaar2, MSGBOX_DEFAULT
@@ -299,13 +293,10 @@ Strandstad_Gym_EventScript_Danser3::
 	goto_if_set FLAG_STOET_ZAAL2, Strandstad_Gym_EventScript_Klaar3
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten1
+	goto_if_defeated TRAINER_SIELO_CAETANO, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser3, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht3
+	trainerbattle_no_intro TRAINER_SIELO_CAETANO, Strandstad_Gym_Text_CaetanoDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht3:
-	return
 
 Strandstad_Gym_EventScript_Klaar3:
 	msgbox Strandstad_Gym_Text_Klaar3, MSGBOX_DEFAULT
@@ -318,13 +309,10 @@ Strandstad_Gym_EventScript_Danser4::
 	goto_if_set FLAG_STOET_ZAAL2, Strandstad_Gym_EventScript_Klaar4
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten1
+	goto_if_defeated TRAINER_SIELO_IRACEMA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser4, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht4
+	trainerbattle_no_intro TRAINER_SIELO_IRACEMA, Strandstad_Gym_Text_IracemaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht4:
-	return
 
 Strandstad_Gym_EventScript_Klaar4:
 	msgbox Strandstad_Gym_Text_Klaar4, MSGBOX_DEFAULT
@@ -337,13 +325,10 @@ Strandstad_Gym_EventScript_Danser5::
 	goto_if_set FLAG_STOET_ZAAL2, Strandstad_Gym_EventScript_Klaar5
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten1
+	goto_if_defeated TRAINER_SIELO_ZECA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser5, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht5
+	trainerbattle_no_intro TRAINER_SIELO_ZECA, Strandstad_Gym_Text_ZecaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht5:
-	return
 
 Strandstad_Gym_EventScript_Klaar5:
 	msgbox Strandstad_Gym_Text_Klaar5, MSGBOX_DEFAULT
@@ -356,13 +341,10 @@ Strandstad_Gym_EventScript_Danser6::
 	goto_if_set FLAG_STOET_ZAAL2, Strandstad_Gym_EventScript_Klaar6
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten1
+	goto_if_defeated TRAINER_SIELO_LUANA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser6, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht6
+	trainerbattle_no_intro TRAINER_SIELO_LUANA, Strandstad_Gym_Text_LuanaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht6:
-	return
 
 Strandstad_Gym_EventScript_Klaar6:
 	msgbox Strandstad_Gym_Text_Klaar6, MSGBOX_DEFAULT
@@ -374,78 +356,60 @@ Strandstad_Gym_EventScript_Danser7::
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_OTAVIO, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser7, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht7
+	trainerbattle_no_intro TRAINER_SIELO_OTAVIO, Strandstad_Gym_Text_OtavioDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht7:
-	return
 
 Strandstad_Gym_EventScript_Danser8::
 	lock
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_DALVA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser8, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht8
+	trainerbattle_no_intro TRAINER_SIELO_DALVA, Strandstad_Gym_Text_DalvaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht8:
-	return
 
 Strandstad_Gym_EventScript_Danser9::
 	lock
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_TINO, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser9, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht9
+	trainerbattle_no_intro TRAINER_SIELO_TINO, Strandstad_Gym_Text_TinoDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht9:
-	return
 
 Strandstad_Gym_EventScript_Danser10::
 	lock
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_NINA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser10, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht10
+	trainerbattle_no_intro TRAINER_SIELO_NINA, Strandstad_Gym_Text_NinaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht10:
-	return
 
 Strandstad_Gym_EventScript_Danser11::
 	lock
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_RAFINHA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser11, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht11
+	trainerbattle_no_intro TRAINER_SIELO_RAFINHA, Strandstad_Gym_Text_RafinhaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht11:
-	return
 
 Strandstad_Gym_EventScript_Danser12::
 	lock
 	faceplayer
 	special Stoet_InStoet
 	goto_if_eq VAR_RESULT, TRUE, Strandstad_Gym_EventScript_Loslaten2
+	goto_if_defeated TRAINER_SIELO_CELIA, Strandstad_Gym_EventScript_SluitAan
 	msgbox Strandstad_Gym_Text_Danser12, MSGBOX_DEFAULT
-	call Strandstad_Gym_EventScript_Gevecht12
+	trainerbattle_no_intro TRAINER_SIELO_CELIA, Strandstad_Gym_Text_CeliaDefeat
 	goto Strandstad_Gym_EventScript_SluitAan
-
-@ later: trainerbattle_no_intro vóór de return (gymzaal_stoet.py)
-Strandstad_Gym_EventScript_Gevecht12:
-	return
 
 Strandstad_Gym_EventScript_SluitAan:
 	closemessage
@@ -551,21 +515,33 @@ Strandstad_Gym_Text_Weg:
 	.string "They have been working on those\n"
 	.string "wings since last carnival.$"
 
+Strandstad_Gym_Text_JoaoDefeat:
+	.string "Good. A leg should not lead.$"
+
 Strandstad_Gym_Text_Klaar1:
 	.string "We'll keep the drums warm. Go on!$"
 
 Strandstad_Gym_Text_Danser1:
 	.string "Finally, somebody to follow! I\n"
 	.string "have been standing here dressed as\l"
-	.string "a leg.$"
+	.string "a leg.\p"
+	.string "But I only follow people who can\n"
+	.string "win.$"
+
+Strandstad_Gym_Text_BiaDefeat:
+	.string "The parasol goes down.$"
 
 Strandstad_Gym_Text_Klaar2:
 	.string "That was only two of us. Imagine\n"
 	.string "six!$"
 
 Strandstad_Gym_Text_Danser2:
-	.string "I'm the smallest, so I get to be\n"
-	.string "anywhere. Right behind you!$"
+	.string "The line follows the parasol. That\n"
+	.string "is how a parade works.\p"
+	.string "Show me you can keep up with it.$"
+
+Strandstad_Gym_Text_CaetanoDefeat:
+	.string "Man overboard.$"
 
 Strandstad_Gym_Text_Klaar3:
 	.string "A sailor always knows his way out.\n"
@@ -573,15 +549,25 @@ Strandstad_Gym_Text_Klaar3:
 
 Strandstad_Gym_Text_Danser3:
 	.string "I danced in from the harbor. The\n"
-	.string "wrong harbor, but the right party.$"
+	.string "wrong harbor, but the right party.\p"
+	.string "My crew has sea legs. A lot of\n"
+	.string "legs.$"
+
+Strandstad_Gym_Text_IracemaDefeat:
+	.string "One feather loose. I can live with\n"
+	.string "that.$"
 
 Strandstad_Gym_Text_Klaar4:
-	.string "Not a single feather lost. Well,\n"
-	.string "scale. Bugs have scales.$"
+	.string "Bugs have scales, not feathers. I\n"
+	.string "found out after I glued them on.$"
 
 Strandstad_Gym_Text_Danser4:
 	.string "Watch the wings, honey. They took\n"
-	.string "me a week.$"
+	.string "me a week.\p"
+	.string "Let's see what yours can do.$"
+
+Strandstad_Gym_Text_ZecaDefeat:
+	.string "Now I'm hungry and beaten.$"
 
 Strandstad_Gym_Text_Klaar5:
 	.string "I have found the food. It was\n"
@@ -589,37 +575,70 @@ Strandstad_Gym_Text_Klaar5:
 
 Strandstad_Gym_Text_Danser5:
 	.string "Is there food at the end of this\n"
-	.string "line? No? Oh well. I'm in.$"
+	.string "line? No?\p"
+	.string "Then at least help me work up an\n"
+	.string "appetite.$"
+
+Strandstad_Gym_Text_LuanaDefeat:
+	.string "The Yanma was wrong.$"
 
 Strandstad_Gym_Text_Klaar6:
-	.string "I told the bee everything.$"
+	.string "I told the Yanma everything.$"
 
 Strandstad_Gym_Text_Danser6:
-	.string "I was hiding behind the bee. He's\n"
-	.string "a good listener.$"
+	.string "I was hiding by the Yanma. It's a\n"
+	.string "good listener.\p"
+	.string "It says I can take you.$"
+
+Strandstad_Gym_Text_OtavioDefeat:
+	.string "A strong line. Hardly a smudge.$"
 
 Strandstad_Gym_Text_Danser7:
 	.string "Art is a line. Today it is a line\n"
-	.string "with legs.$"
+	.string "with legs.\p"
+	.string "Let us see whether yours is worth\n"
+	.string "standing in.$"
+
+Strandstad_Gym_Text_DalvaDefeat:
+	.string "It wasn't the shoes.$"
 
 Strandstad_Gym_Text_Danser8:
-	.string "I wore the wrong shoes. Let's go\n"
-	.string "before I notice.$"
+	.string "I wore the wrong shoes. I did\n"
+	.string "bring the right Pokémon.$"
+
+Strandstad_Gym_Text_TinoDefeat:
+	.string "There. It moved again.$"
 
 Strandstad_Gym_Text_Danser9:
 	.string "I have been in this line since\n"
-	.string "1974. It has moved a little.$"
+	.string "1974. It has moved a little.\p"
+	.string "Nobody has gotten me out of it\n"
+	.string "yet.$"
+
+Strandstad_Gym_Text_NinaDefeat:
+	.string "That one I felt.$"
 
 Strandstad_Gym_Text_Danser10:
-	.string "My float is around my waist.\n"
-	.string "Budget cuts.$"
+	.string "They gave me the back of the\n"
+	.string "costume. I can't see a thing in\l"
+	.string "there.\p"
+	.string "My Pokémon can.$"
+
+Strandstad_Gym_Text_RafinhaDefeat:
+	.string "Don't tell my brother.$"
 
 Strandstad_Gym_Text_Danser11:
 	.string "Hands on shoulders, right? I\n"
-	.string "practiced on my brother.$"
+	.string "practiced on my brother.\p"
+	.string "Battling too. He won.$"
+
+Strandstad_Gym_Text_CeliaDefeat:
+	.string "Segment six is out of tune.$"
 
 Strandstad_Gym_Text_Danser12:
-	.string "If anyone asks, I'm segment six.$"
+	.string "If anyone asks, I'm segment six.\p"
+	.string "Segment six also conducts the\n"
+	.string "band.$"
 
 Strandstad_Gym_Text_Loslaten:
 	.string "Stuck? We can all let go and start\n"
@@ -636,8 +655,9 @@ Strandstad_Gym_Text_Dicht:
 	.string "Butterflies only.$"
 
 Strandstad_Gym_Text_Npc1:
-	.string "Happy carnival! Talk to a dancer\n"
-	.string "and they will join your line.\p"
+	.string "Happy carnival! Beat a dancer and\n"
+	.string "they will join your line. Beat\l"
+	.string "them once and they stay beaten.\p"
 	.string "Every drum of a color has to be\n"
 	.string "stepped on at the same time. The\l"
 	.string "curtain does the rest.\p"

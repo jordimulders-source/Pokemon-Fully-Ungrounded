@@ -2,7 +2,7 @@
 Eén kaart, twee ringen naast elkaar: boven (links) en beneden (rechts) hebben dezelfde plattegrond. Trek je boven een stop los, dan zakt al het zand op die plek één ring.
 Eén regel voor alles: boven gaat het zand één stand omlaag (bult -> vlak -> kuil), beneden één stand omhoog (kuil -> vlak -> bult). Alleen vlak zand is begaanbaar.
 De inrichting (een zoutmijn) staat in zandloper_decor.py; overlap() meldt elk paar voorwerpen dat getekende pixels deelt.
-De zalen komen uit een zoeker (zandloper_zoek.py) die bewijst dat je nooit vast kunt zitten; `controle()` doet dat hier opnieuw op de echte cellen."""
+De zalen komen uit een zoeker (zandloper_zoek.cpp) die bewijst dat je nooit vast kunt zitten; `controle()` doet dat hier opnieuw op de echte cellen."""
 import sys,os
 from collections import deque
 from gymzaal import *
@@ -12,9 +12,10 @@ import gymdelen as gd
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/zandloper/'
 POORT=[(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]               # kamers 0 1 2 / 3 4 5 (rij 0 = noord)
 # b/o: poorten boven/beneden: w wand, o open, (stop, vlak-in-welke-stand). boven (p,0): vlak -> kuil, (p,1): bult -> vlak; beneden (p,1): kuil -> vlak, (p,0): vlak -> bult
-ZALEN=[dict(b=['o','o',(0,0),'o','o','o','o'],o=['w','w',(0,1),'o','w','w','o'],L={3},H={0:1},Z=set(),start=(1,4),doel=(0,2)),
-       dict(b=[(0,0),'w','w','o','w',(1,1),'o'],o=[(0,1),'w','o','o','o',(1,0),'o'],L={3,5},H={0:2,1:2},Z={(1,0),(0,3)},start=(0,5),doel=(1,0)),
-       dict(b=['o','o',(2,0),(0,1),(1,0),'w','o'],o=['w','w',(2,1),(0,1),(1,1),'o','o'],L={3},H={0:5,1:2,2:2},Z={(0,3),(1,5)},start=(1,3),doel=(0,0))]
+# L: ladders, H: stop -> kamer van de hendel (altijd boven), Z: zandliften (ring, kamer), start en doel (ring, kamer). Gezocht en gemeten met zandloper_zoek.cpp
+ZALEN=[dict(b=[(1,1),'o','o',(0,0),'o','w',(2,0)],o=[(1,0),'w','w',(0,1),'o','o',(2,1)],L={0,5},H={0:0,1:2,2:2},Z={(1,2)},start=(1,4),doel=(0,2)),
+       dict(b=['o',(2,0),'o','o',(1,0),(0,1),(3,1)],o=['w',(2,1),'o','w',(1,1),(0,1),(3,0)],L={5},H={0:2,1:2,2:4,3:3},Z={(1,3)},start=(0,5),doel=(0,0)),
+       dict(b=[(4,1),(1,1),(0,1),(3,0),'o','o',(2,0)],o=[(4,1),(1,0),(0,1),(3,1),'w','w',(2,1)],L={3},H={0:0,1:5,2:1,3:1,4:2},Z={(1,3)},start=(0,3),doel=(0,0))]
 B_,O_X=15,23; HZ=11; W,H=O_X+B_,HZ*4+4                          # breedte van een ring, verschuiving naar beneden, hoogte van een zaal
 OY=lambda z:HZ*(3-z)+1                                            # zaal 0 onderaan, de zaal van de leader (3) bovenaan
 VX=lambda v:0 if v else O_X
@@ -62,16 +63,20 @@ def donker(c,m): _tint(c,m,SCHADUW)
 def licht_(c,m): _tint(c,m,LICHT)
 def poortcellen(z,v,i):
     a,b=POORT[i]; x,y=VX(v)+KX(a),KY(z,a); return (x+3,y+1,x+4,y+2) if i<4 else (x,y+3,x+1,y+4)
+def hoek(q,v,k):
+    """vrije hoek onderaan een kamer: aan die kant geen doorgang, en geen bak die eronder begint"""
+    p=(q['o'],q['b'])[v]; r=k%3; li=r>0 and p[r-1 if k<3 else r+1]!='w'; re=r<2 and p[r if k<3 else r+2]!='w'
+    return [c for c,d in (((0,2),li or k<3 and p[4+r]!='w'),((2,2),re)) if not d]
 def plekken(z,q):
-    """vaste plek van ladder, hendels en lift in een kamer. Ladder rechtsboven, lift in een hoek onderaan, twee hendels nooit naast elkaar"""
+    """vaste plek van ladder, hendels en lift in een kamer. Ladder rechtsboven, lift in een vrije hoek onderaan, twee hendels nooit naast elkaar"""
     uit={}
     for k in q['L']: uit['L',k]=(2,0)
     for k in set(q['H'].values()):
         ps=[p for p,c in q['H'].items() if c==k]
-        for p,c in zip(ps,[(1,0)] if k==1 else [(2,0),(0,0)]): uit['H',p]=c
-    for v,k in q['Z']: uit['Z',v]=(2,2) if k==5 else (0,2)
+        for p,c in zip(ps,[(0,0)] if k in q['L'] else [(2,0),(0,0)]): uit['H',p]=c
+    for v,k in q['Z']: uit['Z',v]=hoek(q,v,k)[0]
     return uit
-MAG={('mijnkar','spoor')}                                      # hoort op elkaar: de kar staat op zijn rails
+MAG=set()                                                       # paren die op elkaar horen (nu geen)
 def overlap(PL,muur):
     """meldt elk paar voorwerpen dat in een van de standen getekende pixels deelt, en alles wat over de bovenkant van een muur valt"""
     uit={}
@@ -129,17 +134,18 @@ def teken():
         for dx in range(1,4): s_|=np.roll(mu,dx,1)
         donker(g,s_&~mu)
     PL=[[] for _ in range(3)]; MUUR=top.copy()                  # alles wat geplaatst is, als pixelmasker: voor overlap()
+    BOVEN=[]
     def vlak(X,Y,w,h): m=np.zeros((H*P,W*P),bool); m[Y:Y+h,X:X+w]=True; return m
     def zandbak(k,x,y,st,p,v,wand=False):
         Z=bak(K.g[k],x*P,y*P,st,p,v,ZTEX,wand); x0,x1,y0_,y1=binnen_(x*P,y*P,wand); z=np.zeros((H*P,W*P),bool); z[[q[1] for q in Z],[q[0] for q in Z]]=True
         r_=vlak(x*P,y*P,32,32); r_[y0_:y1+1,x0:x1+1]=False; PL[k]+=[('bakrand',r_)]+[('zand',z)]*bool(Z)      # rand en zand apart: zand mag alleen op het binnenvlak
-    def leg(k,o,x,y,dx=0,dy=0,muur=False):
-        X=x*P+8-o.w//2+dx; Y=y*P+P+dy-o.h; m=np.zeros((H*P,W*P),bool); b=o.a[max(0,-Y):,:,3]>0; m[max(0,Y):Y+o.h,X:X+o.w]=b; PL[k].append((o.naam,m)); muur or K.ding(k,o,x,y,dx,dy)
-    def zet(k,o,x,y,dx=0,dy=0,h=12,muur=False):
-        """voorwerp op de onderrand van cel (x,y), met een schaduw van h px diep eronder; muur = hangt aan de wand (achter alles wat staat)"""
+    def leg(k,o,x,y,dx=0,dy=0,vloer=False):
+        X=x*P+8-o.w//2+dx; Y=y*P+P+dy-o.h; m=np.zeros((H*P,W*P),bool); b=o.a[max(0,-Y):,:,3]>0; m[max(0,Y):Y+o.h,X:X+o.w]=b; PL[k].append((o.naam,m)); BOVEN.append((o.naam,k,m,(y*P+P+dy-1)//P)) if not vloer else 0; vloer or K.ding(k,o,x,y,dx,dy)
+    def zet(k,o,x,y,dx=0,dy=0,h=12,muur=False,vloer=False):
+        """voorwerp op de onderrand van cel (x,y), met een schaduw van h px diep eronder; muur = hangt aan de wand (achter alles wat staat); vloer = in de laag onder de speler, voor iets waar hij zelf op staat (ladder)"""
         X=x*P+8-o.w//2+dx; yb=y*P+P+dy; m=np.zeros((H*P,W*P),bool)
         if muur: hier=o.a[...,3]>0; m[yb-o.h+2:yb+2,X+2:X+2+o.w]=hier; donker(K.g[k],m); K.g[k].at(o,X,yb-o.h); leg(k,o,x,y,dx,dy,True); return
-        leg(k,o,x,y,dx,dy); q=np.flatnonzero(o.a[-10:,:,3].any(0)); m[yb-h:yb+1,X+q[0]+2:X+q[-1]+4]=True; donker(K.g[k],m)
+        leg(k,o,x,y,dx,dy,vloer); q=np.flatnonzero(o.a[-10:,:,3].any(0)); m[yb-h:yb+1,X+q[0]+2:X+q[-1]+4]=True; donker(K.g[k],m); vloer and K.g[k].at(o,X,yb-o.h)
     def staat(o,x,y,w=1,d=1,**k_):
         """hetzelfde voorwerp in alle standen; maakt w x d cellen dicht (linkerbovenhoek is de achterste rij)"""
         for k in range(3): zet(k,o,x,y,dx=k_.get('dx',0)+(w-1)*8,dy=k_.get('dy',0),h=k_.get('h',12)); K.dicht[k][y-d+1:y+1,x:x+w]=True
@@ -159,7 +165,7 @@ def teken():
         for (s,a),c in pl.items():
             if s=='L':
                 o=[cel(a,v,c) for v in (1,0)]; D['ladders'].append(o)
-                for k in range(3): K.g[k].at(laddergat(),o[0][0]*P,o[0][1]*P); PL[k].append(('luik',vlak(o[0][0]*P,o[0][1]*P,16,16))); zet(k,ladderop(),*o[1],h=3)
+                for k in range(3): K.g[k].at(laddergat(),o[0][0]*P,o[0][1]*P); PL[k].append(('luik',vlak(o[0][0]*P,o[0][1]*P,16,16))); zet(k,ladderop(),*o[1],h=3,vloer=True)
                 for x,y in o: K.gedrag[y,x]=MBN['MB_LADDER']
             if s=='H':
                 x,y=cel(q['H'][a],1,c); N=nr[z,a]; pc=[(w,j) for w in (1,0) for j in range(7) if isinstance((q['o'],q['b'])[w][j],tuple) and (q['o'],q['b'])[w][j][0]==a]
@@ -184,63 +190,85 @@ def teken():
     for x in (cx-3,cx+3): staat(gd.zuil(AARDE),x,y0+6)
     staat(zandlift(),cx+6,y0+7)
     for x,d in ((ix-1,1),(ix+1,-1)): staat(gd.zuil(AARDE),x,iy-1,dx=d,dy=-2)
-    lx,ly=VX(1)+KX(3),OY(0)+7; staat(zandlift(),lx,ly)
+    lx,ly=VX(1)+KX(3),KY(0,3)+2; staat(zandlift(),lx,ly)
     # ---- waar de mijn voor dient: per ring een of twee hoekjes
     def aan(o,x,y,dx=0,dy=0): [zet(k,o,x,y,dx,dy,muur=True) for k in range(3)]
-    bx,ox=VX(1),VX(0); y=OY(0)                                  # zaal 0 boven: weegkamer en verzending
-    staat(weegtafel(),bx+12,y+2,2); staat(zakken(),bx+12,y+9,2); lamp(bx+2,y)
-    for k in range(3):                                          # zaal 0 beneden: de mijngang, alleen te zien
-        zet(k,mijngang(),ox+4,y+1,dx=8,muur=True); K.g[k].at(spoor(3),(ox+5)*P-14,(y+2)*P); PL[k].append(('spoor',vlak((ox+5)*P-14,(y+2)*P,28,48)))
-    K.dicht[:,y+2:y+5,ox+1:ox+9]=True; staat(kristal(),ox+1,y+3,2,dx=2); staat(kristal(),ox+7,y+3,2,dx=-2); staat(mijnkar(),ox+4,y+4,2,dy=-10)
-    y=OY(1)                                                     # zaal 1 boven: werkplaats; beneden: pomphuis
-    staat(werkbank(),bx+7,y+2,2); aan(pikhouweel(),bx+6,y+1,dy=-6)
-    staat(pomp(),ox+7,y+2,2); lamp(ox+2,y); staat(vaten(),ox+12,y+2,2,dx=-2)
-    y=OY(2)                                                     # zaal 2 boven: opslag; beneden: het oudste stuk van de mijn
-    staat(kast(),bx+2,y+2,2); staat(kratten(),bx+6,y+2,3)
-    lamp(ox+7,y); staat(kristal(),ox+12,y+2,2,dx=-2,dy=2)
-    D.update(lift_in=(lx,ly),lift_uit=(cx+6,y0+7) if 0 else (cx+6,OY(3)+7),leader=(cx,OY(3)+6)); K.gedrag[iy+1,ix]=MBN['MB_SOUTH_ARROW_WARP']
-    overlap([p+[('mens',vlak(m[1]*P,m[2]*P-5,16,21)) for m in MENSEN]+[('mat',vlak(ix*P,iy*P+16,16,16))] for p in PL],MUUR)
+    def in_(z,v,k,c=0,r=0): return VX(v)+KX(k)+c,KY(z,k)+r
+    staat(weegtafel(),*in_(0,1,1),2); staat(zakken(),*in_(0,1,5,1,2),2); lamp(VX(1)+KX(0)+1,OY(0))          # zaal 0 boven: weegkamer en verzending
+    x,y=in_(0,0,1,1)                                            # zaal 0 beneden: de mijngang, met het spoor
+    for k in range(3): zet(k,mijngang(),x,y-1,muur=True); K.g[k].at(spoor(3),x*P-6,y*P); PL[k].append(('spoor',vlak(x*P-6,y*P,28,48)))
+    staat(werkbank(),*in_(1,1,0,1),2); aan(pikhouweel(),VX(1)+KX(0),OY(1)+1,dy=-6); lamp(VX(1)+KX(1)+1,OY(1))  # zaal 1 boven: werkplaats; beneden: pomphuis
+    staat(pomp(),*in_(1,0,1,1),2); staat(vaten(),*in_(1,0,2,1),2,dx=-1)
+    lamp(VX(1)+KX(0),OY(2)); staat(kast(),*in_(2,0,1,1),2)       # zaal 2 boven: opslag; beneden: het oudste stuk van de mijn
+    staat(kratten(),*in_(2,0,4),2); staat(kristal(),*in_(2,0,2,1),2,dx=-2,dy=2)
+    for n_,k,m,yb in BOVEN:                                     # wat voor de speler langs getekend wordt, moet ook echt vóór hem staan: nooit op een cel waar hij zelf op de voet van het ding staat (de buitenste 2 px van een cel raken hem niet: stijl van een doorgang)
+        for ry,rx in zip(*np.nonzero(m.reshape(H,P,W,P)[...,2:14].any((1,3))&~K.dicht[k])): assert ry<yb,('valt over de speler',n_,int(rx),int(ry))
+    D.update(lift_in=(lx,ly),lift_uit=(cx+6,OY(3)+7),leader=(cx,OY(3)+6)); K.gedrag[iy+1,ix]=MBN['MB_SOUTH_ARROW_WARP']
+    overlap([p+[('mens',vlak(m[1]*P,m[2]*P-5,16,21)) for m in [*MENSEN,*[('',t['x'],t['y']) for t in TRAINERS]]]+[('mat',vlak(ix*P,iy*P+16,16,16))] for p in PL],MUUR)
     for c in K.g+[q[3] for l in K.ob for q in l]:                # zelfde stof = zelfde tinten: eigen reeksen van voorwerpen naar die van het gebouw, en overal één donkere rand
         if getattr(c,'om',0): continue
         a=c.a; w=a[...,3]>0; k=(a[...,0].astype(int)<<16)|(a[...,1].astype(int)<<8)|a[...,2]; n=a[...,:3].copy(); c.om=1
         for v,q in STOF.items(): n[(k==v)&w]=q
         a[...,:3]=n
     return K,D
-MENSEN=[('gym_guy',VX(1)+9,OY(0)+8,"Welcome, traveler! This Gym is one big hourglass.|Pull a plug, and the sand up here falls to the very same spot one ring down.|A pit gets filled. A path gets buried. And what was sand up here is now a hole."),
-        ('hiker',VX(1)+13,OY(1)+4,"Sand is honest. It is either up here or down there. It has never once been in between.")]
+MENSEN=[('gym_guy',VX(1)+4,OY(0)+9,"Welcome, traveler! This Gym is one big hourglass.|Pull a plug, and the sand up here falls to the very same spot one ring down.|A pit gets filled. A path gets buried. And what was sand up here is now a hole.|So look at the road back before you pull. A plug does not go back in.")]
+def _tr(z,v,k,c,r,kijk,**kw): return dict(x=VX(v)+KX(k)+c,y=KY(z,k)+r,kijk=kijk,**kw)
+# trainers kijken één cel ver: ze lopen dus nooit en zetten niets dicht. ZIEN bewijst dat je er niet omheen kunt.
+TRAINERS=[_tr(1,0,5,2,2,'LEFT',naam='Placido',kl='hik',team='GEODUDE 14,HIPPOPOTAS 14',
+              intro="Sand is honest. It is either up there or down here. Which one are you?",verlies="Down here, then. That was me.",na="The lever closest to you is not always the one to pull first. I sat in this ring for a whole afternoon."),
+          _tr(2,0,3,0,2,'RIGHT',naam='Salome',kl='pic',team='SANDSHREW 14,SILICOBRA 15',
+              intro="I came for the salt and stayed for the battles!",verlies="And now I have salt in my eyes.",na="Before you climb up, look across this ring. Something down here is still open. I would keep it that way."),
+          _tr(2,1,5,0,2,'UP',naam='Eusebio',kl='rui',team='DRILBUR 15,GRAINGLASS 16',
+              intro="Shh! I am listening to the sand. It says you are in trouble!",verlies="It said nothing about me.",na="Count the pits below. Each of them needs its own plug, and one plug up here does more harm than good.")]
+KIJK=dict(LEFT=(-1,0),RIGHT=(1,0),UP=(0,-1),DOWN=(0,1))
 def controle(K,D):
-    """loopt alle standen na op de echte cellen: van elke bereikbare stand is het einde haalbaar"""
+    """loopt alle standen na op de echte cellen, met trainers en meubels: van elke bereikbare stand is het einde haalbaar. Verlies je een gevecht (of loop je weg), dan begin je bij de mat met het zand zoals het lag;
+    de lift bij de ingang brengt je dan naar het begin van de verste zaal. Ook die standen horen erbij."""
     S=D['stoppen']; lad={}; [lad.update({tuple(a):tuple(b),tuple(b):tuple(a)}) for a,b in D['ladders']]; hd={}; lift={tuple(l['plek']):l['zaal'] for l in D['liften']}
-    base=K.dicht[0]; eig=K.eigenaar; n=len(S); zaal={s['n']:s['zaal'] for s in S}
+    eig=K.eigenaar; n=len(S); zaal={s['n']:s['zaal'] for s in S}; wis=[~sum(1<<i for i in zaal if zaal[i]==z) for z in range(3)]
     for s in S: hd[tuple(s['hendel'])]=s['n']
-    base=base.copy(); mens={(m[1],m[2]) for m in MENSEN}
-    def dicht(x,y,m): e=eig[y,x]; return (x,y) in mens or K.dicht[2 if e>=0 and m>>e&1 else 0][y,x]
-    start=((D['mat'][0],D['mat'][1]),0); dist={start:0}; vor={}; q=deque([start]); rug={}; eind=[]
-    while q:
-        s=q.popleft(); (x,y),m=s; N=[]
-        if (x,y)==tuple(D['leader']): eind.append(s)
-        for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)):
-            a,b=x+dx,y+dy
-            if not(0<=a<K.W and 0<=b<K.H): continue
-            if (a,b) in hd and not m>>hd[a,b]&1: N.append(((x,y),m|1<<hd[a,b]))
-            if (a,b) in lift: z=lift[a,b]; N.append((tuple(D['start'][z]),m&~sum(1<<i for i in zaal if zaal[i]==z)))
-            if not dicht(a,b,m): N.append((lad.get((a,b),(a,b)),m))
-        for t in N:
-            rug.setdefault(t,[]).append(s)
-            if t not in dist: dist[t]=dist[s]+1; vor[t]=s; q.append(t)
-    ok=set(eind); l=list(eind)
+    mens={(m[1],m[2]) for m in MENSEN}|{(t['x'],t['y']) for t in TRAINERS}; mat=(D['mat'][0],D['mat'][1]); eis=[]
+    for y in range(K.H):                                        # per cel: dicht (True/False) of (stop, dicht voor, dicht na)
+        eis.append([True if (x,y) in mens else bool(K.dicht[0][y,x]) if eig[y,x]<0 or K.dicht[0][y,x]==K.dicht[2][y,x] else (int(eig[y,x]),bool(K.dicht[0][y,x]),bool(K.dicht[2][y,x])) for x in range(K.W)])
+    BU={}
+    for y in range(K.H):
+        for x in range(K.W):
+            if eis[y][x] is True: continue
+            BU[x,y]=[(a,b,eis[b][a],hd.get((a,b)),lift.get((a,b)),lad.get((a,b),(a,b))) for a,b in ((x,y+1),(x,y-1),(x+1,y),(x-1,y)) if 0<=a<K.W and 0<=b<K.H and (eis[b][a] is not True or (a,b) in hd or (a,b) in lift)]
+    def zoek(weg=(),extra=True):
+        """weg = cellen die je niet mag betreden; extra = ook opnieuw binnenkomen met elke stand"""
+        start=(mat,0); dist={start:0}; vor={}; rug={}; eind=[]; q=deque([start]); gez={0}
+        while q:
+            s=q.popleft(); p,m=s; N=[]
+            if p==tuple(D['leader']): eind.append(s)
+            for a,b,e,h,l,naar in BU[p]:
+                if h is not None: m>>h&1 or N.append((p,m|1<<h))
+                elif l is not None: N.append((tuple(D['start'][l]),m&wis[l]))
+                elif not (e if e is True or e is False else e[1+(m>>e[0]&1)]) and (a,b) not in weg: N.append((naar,m))
+            for t in N:
+                rug.setdefault(t,[]).append(s)
+                if t not in dist: dist[t]=dist[s]+1; vor[t]=s; q.append(t)
+                if extra and t[1] not in gez:
+                    gez.add(t[1])
+                    for u in [(mat,t[1])]+[(tuple(D['start'][z]),t[1]) for z in (1,2)]:
+                        if u not in dist: dist[u]=10**6; q.append(u)
+        return dist,vor,rug,eind
+    dist,vor,rug,eind=zoek(); ok=set(eind); l=list(eind)
     for s in l:
         for t in rug.get(s,[]):
             if t not in ok: ok.add(t); l.append(t)
-    assert eind,'niet oplosbaar'; e=min(eind,key=dist.get); pad=[e]
+    vast=len(dist)-len(ok); d2,vor,_,eind=zoek(extra=False); assert eind,'niet oplosbaar'; e=min(eind,key=d2.get); pad=[e]
     while pad[-1] in vor: pad.append(vor[pad[-1]])
-    pad=pad[::-1]; vast=len(dist)-len(ok); trek=[[i for i in range(n) if (b[1]&~a[1])>>i&1][0] for a,b in zip(pad,pad[1:]) if b[1]&~a[1]]
-    print('standen',len(dist),'vast',vast,'stappen',dist[e],'stoppen in volgorde',trek); 
-    if vast: import collections; print(collections.Counter((m,[z for z in range(4) if OY(z)<=y<OY(z)+HZ],x>=O_X-4).__repr__() for (x,y),m in dist if ((x,y),m) not in ok).most_common(12))
-    assert vast==0; return pad,{s[0] for s in dist}
+    pad=pad[::-1]; trek=[[i for i in range(n) if (b[1]&~a[1])>>i&1][0] for a,b in zip(pad,pad[1:]) if b[1]&~a[1]]
+    print('standen',len(dist),'vast',vast,'stappen',d2[e],'stoppen in volgorde',trek)
+    if vast: import collections; print(collections.Counter((bin(m),[z for z in range(4) if OY(z)<=y<OY(z)+HZ],x>=O_X-4).__repr__() for (x,y),m in dist if ((x,y),m) not in ok).most_common(12))
+    assert vast==0
+    for t in TRAINERS:                                          # om geen enkele trainer kun je heen
+        c=(t['x']+KIJK[t['kijk']][0],t['y']+KIJK[t['kijk']][1]); assert not zoek({c},False)[3],('ontwijkbaar',t['naam']); print('  trainer',t['naam'],'niet te ontwijken; eerste keer met stoppen',next(([i for i in range(n) if m>>i&1] for p,m in pad if p==c),None))
+    return pad,{s[0] for s in dist}
 if __name__=='__main__':
-    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); pad,ok=controle(K,D); los=[(x,y) for y,x in zip(*np.nonzero(~K.dicht.all(0))) if (x,y) not in ok|{tuple(m[1:3]) for m in MENSEN}|{tuple(a) for p in D['ladders'] for a in p}]; assert not los,('open maar onbereikbaar',los)
+    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); pad,ok=controle(K,D); los=[(x,y) for y,x in zip(*np.nonzero(~K.dicht.all(0))) if (x,y) not in ok|{tuple(m[1:3]) for m in MENSEN}|{(t['x'],t['y']) for t in TRAINERS}|{tuple(a) for p in D['ladders'] for a in p}]; assert not los,('open maar onbereikbaar',los)
     if 'snel' in sys.argv:                                      # alleen kijken: zonder omzetting naar tegels
         for k in range(3): [K.g[k].at(o,x,y) for v,x,y,o in sorted(K.ob[k],key=lambda t:t[0])]
         Image.fromarray(np.vstack([g.a[...,:3] for g in K.g])).save(sys.argv[1]); sys.exit()
-    K.bouw(U); D['mensen']=MENSEN; im=K.klaar(U,**D,pad=[(a,m) for a,m in pad]).convert('RGB'); im.crop((0,0,W*P,H*P)).resize((W*P*2,H*P*2),0).save(UIT+'zaal.png'); len(sys.argv)>1 and im.save(sys.argv[1])
+    K.bouw(U); D['mensen']=MENSEN; D['trainers']=TRAINERS; im=K.klaar(U,**D,pad=[(a,m) for a,m in pad]).convert('RGB'); im.crop((0,0,W*P,H*P)).resize((W*P*2,H*P*2),0).save(UIT+'zaal.png'); len(sys.argv)>1 and im.save(sys.argv[1])

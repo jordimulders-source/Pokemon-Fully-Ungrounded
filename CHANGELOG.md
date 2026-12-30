@@ -10269,3 +10269,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2295] - Gymleaders: Salvador af
 - Front van Salvador af (ronde 5). Alle rondes van Siouxsie en de hele groep naast Emerald: `docs/concept/sprites/gymleaders/vel_r8.png`.
+
+### [v.0.0.2296] - Gymleaders: alle acht fronts af
+- Siouxsie (ronde 1 bijgewerkt) en Ray (ronde 4) af. Voorstel voor de ace van elke gymleader: `docs/concept/sprites/gymleaders/vel_aces.png`.

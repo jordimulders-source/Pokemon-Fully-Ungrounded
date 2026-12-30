@@ -7,9 +7,9 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 2 Ice, Helado Heights | **Nieves**, ijsprinses die op een lopend ijsje lijkt | **front af**: `nieves/af/nieves.png`; voorstel ace Saunowman |
 | 3 Fire, San Picante | **Ignacio**, wilde, berekenende gek met vurig haar | **front af**: `ignacio/af/ignacio.png`; voorstel ace Hitmonlee (regional) |
 | 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; voorstel ace Dundragoon |
-| 5 Poison, Malos Aires | **Siouxsie**, goth girl | ronde 1 bijgewerkt, wacht op Jordi: `siouxsie/r1b/`; voorstel ace Hoatoxin |
-| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; voorstel ace Krickestro |
-| 7 Grass, Switi Moksi City | **Ray**, de kok | sprite r4 klaar, wacht op Jordi: `ray/r4/` |
+| 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; voorstel ace Hoatoxin |
+| 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; voorstel ace Ledinaut |
+| 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; voorstel ace Scovillain |
 | 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; voorstel ace Singulord |
 
 - **Stijl (Jordi, 30 dec):** "Iedereen behalve Ray ziet er echt als een anime character uit", "als in pokemon game anime stijl he". Staat als blok STYLE in alle prompts behalve die van Ray.
@@ -23,3 +23,18 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 - **Ronde 6 (30 dec):** `vel_r6.png` (`kleur_r6.py`, `vel_r6.py`). Les: zegt Jordi dat een versie de juiste richting is, dan blijven de ogen van die versie staan; alleen tinten en randen afwerken, geen nieuwe oogvormen.
 - **Modellen ronde 4 (30 dec):** `vel_r7.png` (`model_r4.py`, `vel_r7.py`). Les: veel kleine details in de prompt (voering, rafels, veters, gespen) duwen Gemini naar een illustratie op half zo grote pixels. Hooguit vier ontwerpdingen, en het gezicht letterlijk in pixels beschrijven (oog 1 bij 2 met een wit pixel ernaast); dat werkte bij Ray.
 - **Ronde 5 (30 dec):** `vel_r8.png` (`model_r5.py`, `vel_r8.py`): alle rondes van Siouxsie en de hele groep naast Emerald. De korte prompt gaf bij Salvador meteen echte spritestijl (5 van de 1783 cellen te fijn, tegen 850 van de 1826 in ronde 4).
+- **Alle acht fronts af (Jordi, 30 dec):** "siouxsie ronde 1 bijgewerkt en salvador sprite zijn goed, dan hebben we ze he". Ray r4 noemt hij niet apart; op grond van "dan hebben we ze" als af gelezen.
+
+## Aces (voorstel van Claude, 30 dec; wacht op Jordi)
+Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en moves nagekeken in de repo.
+
+| Leader | Lv | Voorstel | Alternatieven |
+|---|---|---|---|
+| Salvador | 18 | Silicobra (regional) | Sandygast, Tillegs (alleen Bug, wordt pas op 22 Bug/Ground) |
+| Nieves | 24 | Saunowman (sinds 20) | Clionice, Frosmoth |
+| Ignacio | 30 | Hitmonlee (regional) | Centiskorch, Impyre |
+| Amara | 36 | Dundragoon (Dunsparce leert Dragon Rush op 35) | Altaria (regional), Gabite (Garchomp pas op 48) |
+| Siouxsie | 47 | Hoatoxin | Gengas, Toxtricity |
+| Joaninha | 54 | Ledinaut ("joaninha" = lieveheersbeestje in het Portugees) | Krickestro (eerder voorstel), Lanymph |
+| Ray | 63 | Scovillain (pepers in zijn schort) | Rowmate, Victreebel |
+| Cosmo | 75 | Singulord | Cosmodome, Solclipse |

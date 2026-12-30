@@ -14,3 +14,4 @@
 - **Model r4 (30 dec):** `r4/` (`front_r4.py`). Mening van Claude: raak, vertaalt bijna een op een; de gele peper is rood geworden (geen kleur over). Wacht op Jordi.
 - Overworld pas als de front goed is.
 - **Stijl (Jordi, 30 dec):** "Ray blijft gewoon": geen extra animestijl zoals bij de andere gymleaders.
+- **AF (30 dec):** Jordi: "dan hebben we ze he" (Ray niet apart genoemd): `af/ray.png`.

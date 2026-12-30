@@ -10159,3 +10159,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2269] - Mads en Eduardo vastgelegd
 - Jordi: de blonde man heet Mads (naar Mads Mikkelsen), de man met de sombrero Eduardo. Alleen de vlechten hebben nog geen naam.
+
+### [v.0.0.2270] - Klep van de blonde man
+- Jordi: "de klep is niet goed gekleurd". Nu als op zijn rugsprite: lichtblauw met een donker randje tegen de pet en een zwarte, ronde onderrand; van achteren, van opzij en in de loopframes.

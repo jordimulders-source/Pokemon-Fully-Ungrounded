@@ -968,6 +968,17 @@
       "border_filepath": "data/layouts/Vissersdorp/border.bin",
       "blockdata_filepath": "data/layouts/Vissersdorp/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SNEEUWBERGEN_GYM",
+      "name": "Sneeuwbergen_Gym_Layout",
+      "width": 15,
+      "height": 55,
+      "primary_tileset": "gTileset_Sielo_gym_ontdooiers0",
+      "secondary_tileset": "gTileset_Sielo_gym_ontdooiers1",
+      "border_filepath": "data/layouts/Sneeuwbergen_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Sneeuwbergen_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

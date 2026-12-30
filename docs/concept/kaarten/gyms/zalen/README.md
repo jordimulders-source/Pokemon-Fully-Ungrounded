@@ -5,6 +5,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
+| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
 | 3 Fire, De Lont | San Picante | akkoord van Jordi (30 dec), daarna eenduidiger getekend en gevechten erin: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
@@ -21,6 +22,19 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - De zandlift zet één zaal terug. De lift bij de ingang brengt je na een verloren gevecht naar de verste zaal die je al haalde, en na de leaderzaal meteen naar het podium.
 - **De ladder viel over de speler heen (Jordi, 30 dec):** hij stond in de laag vóór de speler, terwijl je er zelf op staat. Alles waar de speler op staat hoort in de vloerlaag (`zet(...,vloer=True)`); de bouw stopt nu als een voorwerp over een cel valt waar de speler op de voet ervan staat.
 - `zandloper.py` bewijst bij elke bouw op de echte cellen dat je nooit vast kunt lopen (±710.000 standen, ook na verlies of weglopen met half gezakt zand). Test: `zaaltest.py rom <uitmap>`, daarna `zaaltest.py <uitmap> oplossing [film.mp4]|verlies|ladders <beeld.png>`.
+
+## De Ontdooiers
+- Een berghut met drie zalen en een leaderzaal zonder leader (die komt later). In elke zaal een kachel, en trainers, wandelaars en Pokémon die midden in een beweging zijn bevroren. Een volle ketel van de kachel ontdooit één blok; de ketels op de kachel zijn de teller (2, 3 en 4).
+- **Eén regel voor iedereen:** wie ontdooit loopt rechtdoor in zijn kijkrichting tot iets hem tegenhoudt. Een mens trekt de hendel waar hij tegenaan loopt, een Pokémon duwt de slee die hij raakt, een trainer vecht eerst. Een slee in het water is een brug. Een Spheal in een schots is ook een brug, tot je hem ontdooit: dan zwemt hij weg. Met A lees je wat iemand van plan is; de kijkrichting zie je in het ijs.
+- De verkeerde ontdooid: de ketel is op en hij doet het toch. Opnieuw beginnen bij de kachel bevriest iedereen in die zaal weer; wie je hebt verslagen loopt dan alleen nog en vecht niet meer.
+  - Zaal 1 (2 ketels, 10 standen, op goed geluk ±6 keuzes): de wandelaar opent de balk, Delibird legt de brug. De vergissing is de trainer: die blijft voor de slee staan.
+  - Zaal 2 (3 ketels, 86 standen, ±90 keuzes): de oude man moet bij de hendel komen, maar er staan er twee in zijn baan. Eerst die twee, dan hij. Teddiursa duwt de slee juist door die baan heen, en Spheal moet je laten staan: zijn schots is de enige weg naar de balk.
+  - Zaal 3 (4 ketels, 218 standen, ±276 keuzes, één volgorde): Spheal sluit een balk, zodat de slee van Mudbray precies voor Sneasel stopt; die duwt hem het water in. Aan de overkant staat de trainer voor de brug. Drie anderen zijn er om je op het verkeerde been te zetten.
+- "Op goed geluk" = het gemiddelde aantal keer schenken van iemand die maar wat doet, opnieuw beginnen meegerekend.
+- Vier trainers (lv 20-22): Casimiro (zaal 1, te vermijden), Ofelia (zaal 2, verplicht), Remigio (zaal 3, te vermijden) en Leocadia (zaal 3, verplicht). Teams en teksten: `tools/grounded/maptools/gymzaal_ontdooiers.py`.
+- De skilift bij de ingang gaat naar de zaal na de verste die je gehaald hebt, die in de leaderzaal gaat terug. Een gehaalde zaal blijft opgelost; een half opgeloste zaal niet als je het gebouw verlaat, wel na opslaan.
+- `ontdooiers.py` bewijst bij elke bouw op de echte cellen, voor elke volgorde: vanuit elke stand is de kachel bereikbaar (nooit vast), de oplossing klopt en de genoemde trainers zijn verplicht. Zalen zoeken en meten: `ontdooiers_zoek.cpp`; decor `ontdooiers_decor.py`; ijsblokken en stoom `ontdooiers_ijs.py` (na `ontdooiers.py` draaien).
+- ROM: `src/gym_ontdooiers.c`, de volgorde staat in tijdelijke variabelen. Test: `python3.11 tools/grounded/maptools/ontdooierstest.py <uitmap> oplossing|fout|rand|verlies|save|stad [film.mp4]`.
 
 ## De Stoet
 - Vier zalen op één kaart. Elke danser vecht eerst (Jordi, 30 dec: "dat ze je pas joinen na een battle"); na jouw winst sluit hij direct achter je aan (vooraan in de rij) en de rest loopt precies jouw pad na. Wie al verslagen is, sluit meteen aan, ook na verliezen of opnieuw beginnen. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.

@@ -9,7 +9,7 @@
 | Gym | Puzzel | In één zin | Jordi (26 dec) |
 |---|---|---|---|
 | 1 Ground, Salterra | De Zandloper | zand dat je boven weglaat, ligt beneden als trap | "goed" |
-| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); wordt gebouwd |
+| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); speelbaar in de ROM, wacht op Jordi |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
 | 4 Dragon, Las Ruincas | De Standbeelden (idee Jordi) | reusachtige pseudo's in stukken, die je met knoppen weer heel maakt | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
 | 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec) |

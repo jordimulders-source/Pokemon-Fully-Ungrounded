@@ -75,3 +75,4 @@ Lees vóór emulatortests (mGBA, testrom.py, saves). Opgesplitst uit CLAUDE.md (
 - **Willekeurige gevechten vinden wat gerichte tests missen (30 dec):** `tools/grounded/gevechtsfuzz/`, 50.000 gevechten in ±13 min, dezelfde seed is hetzelfde gevecht. Draai hem na wijzigingen aan de gevechtsmotor of nieuwe moves en abilities.
 - **Elke vondst eerst namaken in `test/battle/grounded/bugjacht.c` (30 dec)** en pas dan repareren: een seed geeft na een nieuwe build een ander verloop, een test niet.
 - **`NOT MESSAGE` stopt bij de eerste misser (30 dec):** in een test met `PARAMETRIZE` zie je alleen de eerste variant die faalt; zet de variant waar het om gaat vooraan.
+- **Twee Pokémon in het team:** alleen A indrukken blijft hangen in het wisselscherm; elke derde toets B lost dat op (`ontdooierstest.py`).

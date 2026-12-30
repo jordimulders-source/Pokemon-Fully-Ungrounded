@@ -228,7 +228,7 @@ INHOUD=dict(
    ('BED','boy_1',"The lake is frozen all year. We play on it. Nobody has won yet, we lost the ball."),
    ('BED','pokefan_m',"An Ice POKéMON is lovely in summer. We do not have summer."),
    ('HOUSE1','old_man',"There is a cave up on the ledge. It comes out halfway down the mountain. Good for going home early.")],
-  npc=[('expert_m',28,22,"The LEADER has gone out. The door froze behind them. We are all being very polite about it."),
+  npc=[('expert_m',28,22,"The leader has gone out. The gym froze behind them, with people in it. We are all being very polite about it."),
    ('little_boy',23,46,"Do not eat the snow by the trees. Do not ask me why."),('hiker',40,23,"I climbed all the way up here for the view. It is white."),
    ('girl_1',25,34,"The ice holds. I checked. Then I checked again from the side."),('old_woman',32,41,"Warm yourself up in the CENTER, dear. It is the big house with the chimney.")],
   items=['HYPER_POTION'],borden=["HELADO HEIGHTS|A small village with a large amount of snow.","HELADO HEIGHTS GYM"],

@@ -210,6 +210,8 @@ extern const struct Tileset gTileset_Sielo_gym_stoet0;
 extern const struct Tileset gTileset_Sielo_gym_stoet1;
 extern const struct Tileset gTileset_Sielo_gym_lont0;
 extern const struct Tileset gTileset_Sielo_gym_lont1;
+extern const struct Tileset gTileset_Sielo_gym_ontdooiers0;
+extern const struct Tileset gTileset_Sielo_gym_ontdooiers1;
 extern const struct Tileset gTileset_Sielo_gym_dakraam0;
 extern const struct Tileset gTileset_Sielo_gym_dakraam1;
 extern const struct Tileset gTileset_Sielo_gym_planeten0;

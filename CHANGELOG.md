@@ -10098,3 +10098,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2253] - Filmpje bij je eerste bezoek aan La Caltura, in de ROM
 - De eerste keer dat je La Caltura binnenkomt (of je huis uitstapt) trekken er wolken over het scherm en daal je met de kabelbaan af naar de stad; daarna trekken de wolken weg en sta je er. Met A, B of START sla je het over. Overdag, 's avonds en 's nachts met eigen kleuren.
 - Jordi: "Ja B is echt super tof", "En alleen voor de grote plekken", "de rest zoals A". Opname: `docs/concept/interface/sfeerbeeld/B_in_de_game.mp4`.
+
+### [v.0.0.2254] - Gym 2: De Ontdooiers (Ice) speelbaar
+- Jordi: "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat", "wat gebeurt er als je de verkeerde ontdooit?"
+- Berghut in Helado Heights met drie zalen: iedereen zit bevroren in het ijs en jij kiest met een paar ketels heet water wie je ontdooit. Wie los is loopt rechtdoor: een mens trekt de hendel, een Pokémon duwt een slee, een trainer vecht eerst. De verkeerde doet het ook; bij de kachel begin je opnieuw.
+- Vier trainers (level 20 tot 22): Casimiro, Ofelia, Remigio en Leocadia. Het podium is leeg: de leader komt later.
+- Delibird, Teddiursa, Sneasel en Mudbray duwen de sleeën; Spheal is een brug zolang hij bevroren is.
+- In de emulator helemaal uitgespeeld, ook met foute keuzes, verlies, opslaan en de lift: 0 fouten.

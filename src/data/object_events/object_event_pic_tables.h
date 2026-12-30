@@ -2358,4 +2358,17 @@ static const struct SpriteFrameImage sPicTable_Agatha[] = {
 static const struct SpriteFrameImage sPicTable_Lance[] = {
     overworld_ascending_frames(gObjectEventPic_Lance, 2, 4),
 };
+// Fully Ungrounded: FireRed-personages die onze kaarten gebruiken
+static const struct SpriteFrameImage sPicTable_GymGuy[] = {
+    overworld_ascending_frames(gObjectEventPic_GymGuy, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_OldMan1[] = {
+    overworld_ascending_frames(gObjectEventPic_OldMan1, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_WorkerM[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_SwimmerMLand[] = {
+    overworld_ascending_frames(gObjectEventPic_SwimmerMLand, 2, 4),
+};
 #endif // !IS_FRLG

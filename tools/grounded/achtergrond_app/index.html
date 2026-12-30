@@ -99,15 +99,21 @@ function lus(ts){
 const zeg=t=>$('stand').textContent=t;
 function tekenOordeel(){$('oordeel').replaceChildren(...OORDEEL.map(([w,t,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c+(gekozen?' gekozen':'');b.setAttribute('aria-pressed',gekozen==w);b.disabled=!db;b.onclick=()=>{gekozen=gekozen==w?'':w;tekenOordeel();bewaar()};return b}))}
 function toonFeedback(){const f=feedback[sleutel()],c=mem.get('concept:'+sleutel());gekozen=f?.oordeel||'';$('tekst').value=c??f?.tekst??'';tekenOordeel();zeg(!db?'Even laden':c!=null&&c!=(f?.tekst??'')?'Nog niet bewaard':f?'Bewaard':'')}
-let bezig=false,nogeens=false;
+let bezig=false,nogeens=false,wacht=0;
 async function bewaar(){
+  clearTimeout(wacht);wacht=0;
   if(!db)return;if(bezig){nogeens=true;return}bezig=true;const s=sleutel(),tekst=$('tekst').value.trim();zeg('Bewaren');
   try{const doc={plek:nu.naam,scene:s,oordeel:gekozen,tekst,tijd:new Date().toISOString()};await db.doc('feedback/'+s).set(doc);feedback[s]=doc;if($('tekst').value.trim()==tekst||sleutel()!=s)mem.set('concept:'+s,null);if(sleutel()==s)zeg('Bewaard');merk()}
   catch{if(sleutel()==s)zeg('Bewaren lukte niet, je tekst staat nog hier. Probeer het nog eens.')}
   bezig=false;if(nogeens){nogeens=false;bewaar()}
 }
+// typte Jordi iets en ging hij binnen een seconde naar een andere plek: alsnog bewaren onder de oude plek
+async function nabewaar(p,s,tekst,oordeel){if(!db)return;try{const doc={plek:p.naam,scene:s,oordeel,tekst,tijd:new Date().toISOString()};await db.doc('feedback/'+s).set(doc);feedback[s]=doc;if((mem.get('concept:'+s)??'').trim()==tekst)mem.set('concept:'+s,null);merk()}catch{}}
+// concepten die ooit niet bewaard zijn (tekst na het oordeel getypt) alsnog opsturen
+function inhalen(){for(const p of lijst)for(const s of p.v){const c=mem.get('concept:'+s);if(c!=null&&c.trim()&&c.trim()!=(feedback[s]?.tekst??''))nabewaar(p,s,c.trim(),feedback[s]?.oordeel||'')}}
 function merk(){for(const k of document.querySelectorAll('.plek')){const p=lijst[k.dataset.i],f=feedback[p.v.at(-1)];k.querySelector('i').className=f?.oordeel||'';k.setAttribute('aria-current',p==nu)}}
 async function kies(p,v,scroll){
+  if(wacht){clearTimeout(wacht);wacht=0;nabewaar(nu,sleutel(),$('tekst').value.trim(),gekozen)}
   nu=p;ver=v??p.v.length-1;$('naam').textContent=p.naam;$('werk').textContent=p.werk;$('kaart').hidden=!p.kaart;$('kaart').setAttribute('aria-pressed',false);$('kaartbeeld').hidden=true;
   $('versies').replaceChildren(...(p.v.length>1?p.v.map((q,i)=>{const b=document.createElement('button');b.textContent='Versie '+(i+1);b.setAttribute('aria-pressed',i==ver);b.onclick=()=>kies(p,i);return b}):[]));
   toonFeedback();merk();if(scroll)scrollTo({top:0,behavior:stil?'auto':'smooth'});
@@ -129,7 +135,8 @@ $('tijd').replaceChildren(...TIJD.map((t,i)=>{const b=document.createElement('bu
 $('mon').onclick=e=>e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!='true');
 $('kaart').onclick=e=>{const a=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',a);$('kaartbeeld').hidden=!a;if(a)$('kaartbeeld').src='kaart/'+nu.kaart+'.png'};
 $('vorig').onclick=()=>stap(-1);$('volgend').onclick=()=>stap(1);$('bewaar').onclick=bewaar;
-$('tekst').oninput=()=>{mem.set('concept:'+sleutel(),$('tekst').value);zeg('Nog niet bewaard')};
+$('tekst').oninput=()=>{mem.set('concept:'+sleutel(),$('tekst').value);zeg('Nog niet bewaard');clearTimeout(wacht);wacht=setTimeout(bewaar,1000)};
+addEventListener('visibilitychange',()=>{if(document.hidden&&wacht)bewaar()});
 const uitHash=()=>klaar().find(p=>p.id==location.hash.slice(1));
 addEventListener('hashchange',()=>{const p=uitHash();if(p&&p!=nu)kies(p)});
 fetch('lijst.json').then(r=>r.json()).then(l=>{
@@ -137,7 +144,7 @@ fetch('lijst.json').then(r=>r.json()).then(l=>{
   const traag=setTimeout(()=>{if(!db)zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')},10000);
   (window.claude?.use?window.claude.use('db'):Promise.resolve(null)).then(d=>{
     if(!d){clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.');return}
-    d.collection('feedback').onSnapshot(s=>{clearTimeout(traag);const eerste=!db;for(const q of s.docs)feedback[q.id]=q.data();db=d;$('bewaar').disabled=false;merk();if(eerste)toonFeedback()},()=>{clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')});
+    d.collection('feedback').onSnapshot(s=>{clearTimeout(traag);const eerste=!db;for(const q of s.docs)feedback[q.id]=q.data();db=d;$('bewaar').disabled=false;merk();if(eerste){toonFeedback();inhalen()}},()=>{clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')});
   }).catch(()=>{clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')});
 }).catch(()=>zeg('De lijst kon niet laden.'));
 }

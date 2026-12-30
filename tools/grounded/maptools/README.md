@@ -6,6 +6,7 @@ Hulpscripts waarmee Claude kaarten bouwt, rendert en test. Draai alles vanuit de
 |---|---|
 | `sielo_wereld.py`, `sielo_regio.py`, `sielo_inhoud.py` | De wereld van Sielo in de ROM: bouwen, plekken en verbindingen, en de teksten/trainers/items. Volgorde na een wijziging: `docs/lessen/KAARTEN.md`. |
 | `gymzalen.py`, `gymzaal_*.py` | Binnenkanten van de gyms. |
+| `sprite_bestaat.py` | Zoekt personages waarvan de sprite niet in de ROM zit (die staan er dan als Ninja Boy). Draaien na `make`. |
 | `rondreis.py`, `sweep.py`, `looptest.py`, `looprom_test.py`, `zaaltest*.py`, `*test.py` | Emulatortests per onderdeel (`docs/lessen/TESTEN.md`). |
 | `recaudio.py`, `recpcm.py`, `batchrec.py`, `audiocheck.py`, `stemcheck.py` | Muziek opnemen en controleren (`docs/lessen/MUZIEK.md`). |
 | `movegif.py`, `movevideo.py`, `introvideo.py`, `sendoutvideo.py`, `titelvideo.py` | Beeldopnames uit het spel. |

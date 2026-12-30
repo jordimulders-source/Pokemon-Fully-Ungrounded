@@ -23,6 +23,9 @@ enum FuBattleBg
     FU_BG_WATERVAL,     // Garganta Falls
     FU_BG_HOOGVLAKTE,   // Altiplano Trail
     FU_BG_SNEEUWTOPPEN, // Dientes Blancos
+    FU_BG_KLEURENBERG,  // Painted Mountains
+    FU_BG_BERGROUTE,    // Nevado Pass
+    FU_BG_VERDRONKENWOUD, // Igapó Forest
     FU_BG_COUNT,
 };
 

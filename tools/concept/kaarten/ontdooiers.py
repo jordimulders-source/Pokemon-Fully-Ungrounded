@@ -229,7 +229,7 @@ def schotsje(f):
     return c
 def schuif(x,y):
     """een blok is breder dan zijn cel: tegen de wand en naast de kachel schuift het een paar pixels op"""
-    return 4 if x==0 else -4 if x==B-1 or x==4 and 3<y<7 else 4 if x==8 and 3<y<7 else 0
+    return -4 if (x,y)==(8,8) else 4 if x==0 else -4 if x==B-1 or x==4 and 3<y<7 else 4 if x==8 and 3<y<7 else 0
 def poppen(K,D):
     """de figuren zoals ze in de ROM als sprite staan: (naam, plaatje, x, y) in pixels, voor zaal.png en de overlapcontrole"""
     L=[]

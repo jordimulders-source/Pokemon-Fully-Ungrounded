@@ -5,7 +5,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
-| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, alle voorwerpen 30 dec opnieuw als volume (Jordi: "spuuglelijk 2d"), wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
+| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, alle voorwerpen 30 dec opnieuw als volume (Jordi: "spuuglelijk 2d"); ijs = versie B in acht vormen (Jordi: "met afstand het beste"), wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
 | 3 Fire, De Lont | San Picante | akkoord van Jordi (30 dec), daarna eenduidiger getekend en gevechten erin: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |

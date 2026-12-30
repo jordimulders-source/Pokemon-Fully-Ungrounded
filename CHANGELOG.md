@@ -10302,3 +10302,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2306] - Badges, ronde 5
 - Plague Badge van Siouxsie opnieuw getekend, in twee versies: `docs/concept/interface/badges/r5/vel.png`.
+
+### [v.0.0.2307] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
+- Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.

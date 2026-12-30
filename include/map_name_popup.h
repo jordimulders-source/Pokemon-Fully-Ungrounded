@@ -15,4 +15,6 @@ u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader);
 #define MAP_POPUP_STRING_BUFFER_LENGTH 27
 #define MAP_POPUP_PREFIX_BUFFER_LENGTH 6
 
+#define MAP_NAME_BAND_WIDTH 28 // breedte in tegels van de grote plaatsnaam (letters op dubbele grootte)
+
 #endif //GUARD_MAP_NAME_POPUP_H

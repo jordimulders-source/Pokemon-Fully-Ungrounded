@@ -11,6 +11,7 @@
 #include "window.h"
 #include "string_util.h"
 #include "text.h"
+#include "text_window.h"
 #include "overworld.h"
 #include "menu.h"
 #include "pokedex.h"
@@ -196,7 +197,7 @@ static void InitDiplomaWindow(void)
 {
     InitWindows(sDiplomaWinTemplates);
     DeactivateAllTextPrinters();
-    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(GetTextWindowPalette(0), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     PutWindowTilemap(0);
 }

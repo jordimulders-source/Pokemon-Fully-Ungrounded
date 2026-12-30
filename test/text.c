@@ -587,9 +587,8 @@ TEST("Type names fit on Pokedex Search Screen")
 
 TEST("Map names fit in popup")
 {
-    ASSUME(OW_POPUP_GENERATION == GEN_3);
-    const u32 fontId = FONT_NARROWER;
-    u32 widthPx = 80;
+    const u32 fontId = FONT_NORMAL; // Fully Ungrounded: past op dubbele grootte in de band van het eerste bezoek
+    u32 widthPx = MAP_NAME_BAND_WIDTH * 4 - 2;
     s8 mapGroup = 0;
     s8 mapNum = 0;
     u8 mapName[MAP_POPUP_STRING_BUFFER_LENGTH - MAP_POPUP_PREFIX_BUFFER_LENGTH];

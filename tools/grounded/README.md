@@ -211,6 +211,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 
 | Script | Wat |
 |---|---|
+| `dialoogvak.py` | Dialoogvak A en de keuzevakjes ernaast (Fully Ungrounded). Schrijft de tegels en paletten in graphics/text_window/ en … |
 | `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |
 | `gbagfx_render.py` | kleine hulpjes om bestaande game-graphics als RGB-beeld te tekenen (voor filmtransities): gevechtsachtergronden (tiles + tilemap + palet), Pokémon- … |
 | `item_check.py` | welke items zijn in deze rom te krijgen, en welke nuttige items nog niet? |

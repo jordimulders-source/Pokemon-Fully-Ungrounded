@@ -211,11 +211,13 @@ def plaatje(im,D):
     im=im.crop((0,0,W*P,H*P)).convert('RGBA'); L=[(*d['plek'],d['gfx']) for d in D['dansers']]+[(m[1],m[2],m[0]) for m in MENSEN]
     for x,y,n in sorted(L,key=lambda t:t[1]):
         s=Image.open(REPO+f'graphics/object_events/pics/people/{n}.png'); w=16; a=np.array(s.crop((0,0,w,s.height))); q=np.array(s.getpalette()[:48]).reshape(-1,3).astype(np.uint8); o=np.zeros((*a.shape,4),np.uint8); o[...,:3]=q[a%16]; o[...,3]=(a>0)*255; o=Image.fromarray(o); im.paste(o,(x*P,y*P+P-s.height),o)
-    for n,x,y in sorted(D['levend'],key=lambda t:t[2]): m=Image.fromarray(poke(n.lower(),None,True,False).a); im.paste(m,(x*P-8,y*P-16),m)      # als in de ROM: na de vloer, vóór de wagen
+    for n,x,y in sorted(D['levend'],key=lambda t:t[2]): m=Image.fromarray(poke(n.lower(),None,True,False,4 if n in KANT else 0).a); m=m.transpose(0) if KANT.get(n)=='RIGHT' else m; im.paste(m,(x*P-8,y*P-16),m)      # als in de ROM: na de vloer, vóór de wagen
     return im.convert('RGB').resize((W*P*2,H*P*2),0)
 if __name__=='__main__':
     K,D=teken(); f=overlap(K,D); pad=controle(K,D); feest(K,D)
     if len(sys.argv)>2 and sys.argv[1]=='snel':                  # alleen kijken, zonder omzetten: stoet.py snel uit.png
         for v,x,y,o in sorted(K.ob[0],key=lambda t:t[0]): K.g[0].at(o,x,y)
         plaatje(Image.fromarray(K.g[0].a),D).save(sys.argv[2]); sys.exit()
-    assert not f; U=UIT+'data/'; os.makedirs(U,exist_ok=True); K.bouw(U); D['mensen']=MENSEN; im=K.klaar(U,**D,pad=pad); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')
+    assert not f; U=UIT+'data/'; os.makedirs(U,exist_ok=True); K.bouw(U); D['mensen']=MENSEN; D['kant']=KANT; im=K.klaar(U,**D,pad=pad); m_=np.fromfile(U+'zaal.bin','<u2')
+    for _,x,y in D['levend']: m_[y*W+x]=m_[y*W+x]&0xFFF|4<<12               # hoogte 4 in de vloer zelf: een object neemt de hoogte van zijn cel over, met 3 valt de achterrand van de wagen over hem heen
+    m_.tofile(U+'zaal.bin'); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')

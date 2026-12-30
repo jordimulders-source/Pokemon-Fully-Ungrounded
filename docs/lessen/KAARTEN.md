@@ -296,3 +296,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Figuren in decor zijn altijd echte Pokémon uit onze game (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** ook op schilden en borden.
 - **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
 - **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.
+- **Pokémon als figuur op decor (praalwagen, toneel): overworldsprite als object, geen frontsprite in de tegels** (Jordi, 30 dec). Zet hoogte 4 in de cel van de vloer zelf (een object neemt de hoogte van zijn cel over; met 3 knipt de bovenlaag de kop of staart af) en controleer dat op een echt screenshot. Kijk eerst of de sprite van voren leesbaar is; anders opzij zetten.

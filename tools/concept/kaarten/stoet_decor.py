@@ -38,9 +38,9 @@ def passen(q,nrs,grens=38):
     for d,i,j in sorted((D[i,j]+30*(vaal(q[n[i]])!=vaal(Z[j])),i,j) for i in range(len(n)) for j in range(len(Z))):
         if d<=grens and n[i]>=0 and Z[j] not in vol: q[n[i]]=Z[j]; vol.add(Z[j]); n[i]=-1
     return q
-def poke(soort,lijn=LIJN,ow=False,snij=True):
+def poke(soort,lijn=LIJN,ow=False,snij=True,beeldje=0):
     """de frontsprite (eerste beeldje) of de overworld-sprite, bijgesneden; het zwart van de buitenlijn wordt de donkere lijn van deze kaart"""
-    d=REPO+f'graphics/pokemon/{soort}/'; a=np.array(Image.open(d+('overworld.png' if ow else 'anim_front.png' if os.path.exists(d+'anim_front.png') else 'front.png'))); a=(a[:32,:32] if ow else a[:64,:64])%16; k=np.argwhere(a>0); (y0,x0),(y1,x1)=k.min(0),k.max(0)+1; a=a[y0:y1,x0:x1] if snij else a; c=C(a.shape[1],a.shape[0])
+    d=REPO+f'graphics/pokemon/{soort}/'; a=np.array(Image.open(d+('overworld.png' if ow else 'anim_front.png' if os.path.exists(d+'anim_front.png') else 'front.png'))); a=(a[:32,beeldje*32:beeldje*32+32] if ow else a[:64,:64])%16; k=np.argwhere(a>0); (y0,x0),(y1,x1)=k.min(0),k.max(0)+1; a=a[y0:y1,x0:x1] if snij else a; c=C(a.shape[1],a.shape[0])
     q=[lijn if lijn and .3*r+.59*g+.11*b<27 else (r,g,b) for r,g,b in _pal(d+('overworld_normal.pal' if ow else 'normal.pal'))]
     if lijn: q=passen(q,np.unique(a[a>0]).tolist())
     for y,x in np.argwhere(a>0): c.p(int(x),int(y),q[a[y,x]])
@@ -51,6 +51,7 @@ LEVEND=dict(snom=(3,[('SNOM',1)],TURK,KALK,()),combee=(4,[('COMBEE',1)],MAGR,GEE
     yanma=(5,[('YANMA',2)],TURK,KALK,(12,66)),durant=(4,[('DURANT',2)],MAGR,GEEL5,(14,)),venipede=(5,[('VENIPEDE',1),('WHIRLIPEDE',3)],MAGR,GEEL5,()),
     paras=(3,[('PARAS',1)],MAGR,GEEL5,()),kricketot=(3,[('KRICKETOT',1)],TURK,KALK,()),ledyba=(6,[('LEDYBA',1),('LEDYBA',4)],MAGR,GEEL5,(47,)),
     volcarona=(7,[('LARVESTA',1),('VOLCARONA',3),('LARVESTA',5)],MAGR,KALK,()),ledian=(3,[('LEDIAN',1)],MAGR,GEEL5,()))
+KANT=dict(DURANT='LEFT',VENIPEDE='RIGHT',WHIRLIPEDE='LEFT')            # van voren onleesbaar op 32x32, opzij meteen herkenbaar
 def pronk(naam):
     n,wie,R,R2,bl=LEVEND[naam]; c=wagen(n,lambda v,w,d:perk(v,bl),R,R2,40 if n==7 else 24)
     for _,k in wie:                                              # slagschaduw onder de voeten: 18 px boven de onderrand, want het object staat op de achterste cel

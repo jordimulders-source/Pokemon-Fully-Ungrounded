@@ -10461,3 +10461,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2345] - Overworlds van Pokémon: ronde 1 binnen
 - Acht modellen van Gemini bekeken op ware grootte (`docs/concept/sprites/extra_sprites/vel_eerst_r1.png`); wachten op Jordi.
 - Scrapstack, Mamallpa en Yakuray staan opnieuw klaar in de balie, nu met een echte overworld als tweede bijlage (idee van Jordi).
+
+### [v.0.0.2346] - Gymleaders: Nieves en Salvador opnieuw
+- Nieves krijgt een vol, rond kapsel en Salvador nieuwe schaduwen: twee prompts in de Gemini-balie.

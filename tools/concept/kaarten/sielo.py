@@ -56,7 +56,10 @@ def strooi(k,verb,objs,kans,seed=1,waar=None):
     r=random.Random(seed); v=leeg(k,verb)
     for y in range(1,k.H):
         for x in range(k.W):
-            if v[y,x] and (waar is None or waar[y,x]) and r.random()<kans: k.zetob(objs[r.randrange(len(objs))],x,y,None); k.dicht[y,x]=True
+            if v[y,x] and (waar is None or waar[y,x]) and r.random()<kans:
+                o=objs[r.randrange(len(objs))]
+                if k.nat[y*P:y*P+P,x*P:x*P+P].any() or k.wand[y:y+2,x].any() or k.wand[y,max(0,x-1):x+2].any(): continue      # niet over een oever of de rand van een klif (30 dec)
+                k.zetob(o,x,y,None); k.dicht[y,x]=True
 def grasveld(k,m,verb,o,soort=1):
     v=leeg(k,verb)&m; rand=None if getattr(k,'grasvlak',False) else getattr(o,'rand',None)
     for _ in range(3): v&=(sh(v,1,0).astype(int)+sh(v,-1,0)+sh(v,0,1)+sh(v,0,-1))>=2     # geen losse plukjes of sliertjes

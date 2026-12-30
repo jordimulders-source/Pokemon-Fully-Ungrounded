@@ -52,8 +52,6 @@ struct Menu
 
 static u16 AddWindowParameterized(u8, u8, u8, u8, u8, u8, u16);
 static void WindowFunc_DrawStandardFrame(u8, u8, u8, u8, u8, u8);
-static void WindowFunc_DrawSignFrame(u8, u8, u8, u8, u8, u8);
-static inline void *GetWindowFunc_DialogueFrame(void);
 static void WindowFunc_DrawDialogueFrame(u8, u8, u8, u8, u8, u8);
 static void WindowFunc_ClearStdWindowAndFrame(u8, u8, u8, u8, u8, u8);
 static void WindowFunc_ClearDialogWindowAndFrame(u8, u8, u8, u8, u8, u8);
@@ -65,7 +63,6 @@ static void Task_SmoothBlendLayers(u8 taskId);
 
 static EWRAM_DATA u8 sStartMenuWindowId = 0;
 static EWRAM_DATA u8 sMapNamePopupWindowId = 0;
-static EWRAM_DATA u8 sSecondaryPopupWindowId = 0;
 static EWRAM_DATA struct Menu sMenu = {0};
 static EWRAM_DATA u16 sTileNum = 0;
 static EWRAM_DATA u8 sPaletteNum = 0;
@@ -146,8 +143,6 @@ void InitStandardTextBoxWindows(void)
     InitWindows(sStandardTextBox_WindowTemplates);
     sStartMenuWindowId = WINDOW_NONE;
     sMapNamePopupWindowId = WINDOW_NONE;
-    if (OW_POPUP_GENERATION == GEN_5)
-        sSecondaryPopupWindowId = WINDOW_NONE;
 }
 
 void FreeAllOverworldWindowBuffers(void)
@@ -222,34 +217,11 @@ static void FillMenuTilemapBufferRect(u32 bg, u16 tileNum, u8 x, u8 y, u8 width,
     WriteSequenceToBgTilemapBuffer(bg, tileNum + sTileNum, x, y, width, height, sPaletteNum, 0);
 }
 
-static void WindowFunc_DrawSignFrame(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
-{
-    FillMenuTilemapBufferRect(bg, 0, left - 2, top - 1,  1, 1);
-    FillMenuTilemapBufferRect(bg, 1, left - 1, top - 1,  1, 1);
-    FillMenuTilemapBufferRect(bg, 2, left - 2, top,      1, 4);
-    FillMenuTilemapBufferRect(bg, 3, left - 1, top,      1, 4);
-    FillMenuTilemapBufferRect(bg, 4, left,     top - 1, 26, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(0), left - 2,  top + 4,  1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(1), left - 1,  top + 4,  1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_H_FLIP(0), left + 27, top - 1,  1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_H_FLIP(1), left + 26, top - 1,  1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_H_FLIP(2), left + 27, top,      1, 4);
-    FillMenuTilemapBufferRect(bg, BG_TILE_H_FLIP(3), left + 26, top,      1, 4);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(4), left,      top + 4, 26, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(BG_TILE_H_FLIP(0)), left + 27, top + 4, 1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(BG_TILE_H_FLIP(1)), left + 26, top + 4, 1, 1);
-}
-
-static inline void *GetWindowFunc_DialogueFrame(void)
-{
-    return (gMsgIsSignPost ? WindowFunc_DrawSignFrame : WindowFunc_DrawDialogueFrame);
-}
-
 void DrawDialogueFrame(u8 windowId, bool8 copyToVram)
 {
     sTileNum = DLG_WINDOW_BASE_TILE_NUM;
     sPaletteNum = DLG_WINDOW_PALETTE_NUM;
-    CallWindowFunction(windowId, GetWindowFunc_DialogueFrame());
+    CallWindowFunction(windowId, WindowFunc_DrawDialogueFrame);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     PutWindowTilemap(windowId);
     if (copyToVram == TRUE)
@@ -258,11 +230,7 @@ void DrawDialogueFrame(u8 windowId, bool8 copyToVram)
 
 static void WindowFunc_RedrawDialogueFrame(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
 {
-    FillMenuTilemapBufferRect(bg,  1, left - 2,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  3, left - 1,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  4, left,             top - 1, width - 1, 1);
-    FillMenuTilemapBufferRect(bg,  5, left + width - 1, top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  6, left + width,     top - 1,         1, 1);
+    FillMenuTilemapBufferRect(bg, 1, 0, top - 1, DISPLAY_TILE_WIDTH, 1);
 }
 
 void RedrawDialogueFrame(void)
@@ -315,21 +283,11 @@ static void WindowFunc_DrawStandardFrame(u8 bg, u8 left, u8 top, u8 width, u8 he
     FillMenuTilemapBufferRect(bg, 8, left + width, top + height, 1,          1);
 }
 
+// Fully Ungrounded: dialoogvak A, een strook over de hele breedte met één lijn erboven (tools/grounded/dialoogvak.py)
 static void WindowFunc_DrawDialogueFrame(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
 {
-    FillMenuTilemapBufferRect(bg,  1, left - 2,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  3, left - 1,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  4, left,             top - 1, width - 1, 1);
-    FillMenuTilemapBufferRect(bg,  5, left + width - 1, top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  6, left + width,     top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  7, left - 2,         top,             1, 5);
-    FillMenuTilemapBufferRect(bg,  9, left - 1,         top,     width + 1, 5);
-    FillMenuTilemapBufferRect(bg, 10, left + width,     top,             1, 5);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(1), left - 2,         top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(3), left - 1,         top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(4), left,             top + height, width - 1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(5), left + width - 1, top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(6), left + width,     top + height,         1, 1);
+    FillMenuTilemapBufferRect(bg, 1, 0, top - 1, DISPLAY_TILE_WIDTH, 1);
+    FillMenuTilemapBufferRect(bg, 2, 0, top, DISPLAY_TILE_WIDTH, height + 1);
 }
 
 static void WindowFunc_ClearStdWindowAndFrame(u8 bg, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 paletteNum)
@@ -413,15 +371,10 @@ void RemoveStartMenuWindow(void)
     }
 }
 
-u8 AddMapNamePopUpWindow(void)
+u8 AddMapNamePopUpWindow(u32 left, u32 top, u32 width, u32 height, u32 baseBlock)
 {
     if (sMapNamePopupWindowId == WINDOW_NONE)
-    {
-        if (OW_POPUP_GENERATION == GEN_5)
-            sMapNamePopupWindowId = AddWindowParameterized(0, 0, 0, 30, 3, 14, 0x107);
-        else
-            sMapNamePopupWindowId = AddWindowParameterized(0, 1, 1, 10, 3, 14, 0x107);
-    }
+        sMapNamePopupWindowId = AddWindowParameterized(0, left, top, width, height, 14, baseBlock);
     return sMapNamePopupWindowId;
 }
 
@@ -1866,45 +1819,6 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
         *string = flagCount + CHAR_0;
         *endOfString = EOS;
         break;
-    }
-}
-
-// BW map pop-ups
-u8 AddSecondaryPopUpWindow(void)
-{
-    if (sSecondaryPopupWindowId == WINDOW_NONE)
-        sSecondaryPopupWindowId = AddWindowParameterized(0, 0, 17, 30, 3, 14, 0x161);
-    return sSecondaryPopupWindowId;
-}
-
-u8 GetSecondaryPopUpWindowId(void)
-{
-    return sSecondaryPopupWindowId;
-}
-
-void RemoveSecondaryPopUpWindow(void)
-{
-    if (sSecondaryPopupWindowId != WINDOW_NONE)
-    {
-        RemoveWindow(sSecondaryPopupWindowId);
-        sSecondaryPopupWindowId = WINDOW_NONE;
-    }
-}
-
-void HBlankCB_DoublePopupWindow(void)
-{
-    u16 offset = gTasks[gPopupTaskId].data[2];
-    u16 scanline = REG_VCOUNT;
-
-    if (scanline < 80 || scanline > 160)
-    {
-        REG_BG0VOFS = offset;
-        if (OW_POPUP_BW_ALPHA_BLEND && !IsWeatherAlphaBlend())
-            REG_BLDALPHA = BLDALPHA_BLEND(15, 5);
-    }
-    else
-    {
-        REG_BG0VOFS = 512 - offset;
     }
 }
 

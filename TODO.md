@@ -3,7 +3,7 @@
 Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets ervoor staat, staat in `docs/stand/`. Oude, afgeronde lijsten: `docs/stand/TODO_ARCHIEF.md`.
 
 # 1. Kan Claude zelf (van boven naar beneden)
-- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 is klaar; volgorde van de rest: open lijst, dorpen aankleden (punt 11), huizen (5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14). Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
+- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Kramen, parasols, banken en was in de dorpen (`dorp.py`) komen uit `spullen9.py`, dat Jordi te 2D vond: vervangen door `spullen10.py` zodra hij die goedkeurt. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
@@ -12,15 +12,16 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Lucht van Salterra (ronde wolken) en Helado Heights (noorderlicht): voorstel of houden | `docs/concept/gevechtsachtergronden/r4/` |
+| Gevechtsachtergrond Salterra: A droog, B met water, of beide | `docs/concept/gevechtsachtergronden/r5/` |
 | Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
-| La Caltura r9 | `docs/concept/kaarten/lacaltura/r9/` |
+| La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Kruinwoud, regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
-| Routes en dungeons een eigen vorm (proef: Nevado Pass en Spoortunnel) | `docs/concept/kaarten/vergelijking/README.md` |
+| Routes en dungeons een eigen vorm: proef Nevado Pass en Spoortunnel staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
+| Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |

@@ -70,7 +70,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 ### Een stad bouwen
 - Gebouwen en stadsgrond komen uit de stads-tileset `snow_town` (`python3 tools/grounded/snow_tileset.py --town`; bouwscript `ashfrost.py`). Controleer in de bronsheet waar een gebouw echt begint (sommige daken beginnen halverwege een rij).
 - Pokémon Center: `*_PokemonCenter_1F/2F` op de standaard layouts, heal location in `src/data/heal_locations.json`, `setrespawn` in de 1F. Mart en huizen op de vanilla layouts.
-- Nieuwe mapsec: `region_map_sections.json`, beide popup-tabellen in `src/map_name_popup.c`, en op de Town Map (`docs/stand/KAARTEN.md`).
+- Nieuwe mapsec: `region_map_sections.json`, en op de Town Map (`docs/stand/KAARTEN.md`).
 
 ### Nieuwe NPC's en trainers
 - Teams en levels: zie "Trainer parties". Teksten: **meteen een placeholder in de toon van dit project** (serieuzer verhaal, droge humor waar het past; zie Toon) (Jordi, 5 okt: "dat mag je voortaan doen"): droog, absurd, donker, self-aware, popcultuur, soms de vierde wand doorbrekend. Lees eerst wat bestaande teksten van Jordi en de humor-entries in de changelog (v0.6.x). Kort houden. Geldt ook voor teksten die subagents schrijven: geef ze deze opdracht mee. Jordi herschrijft wat hij wil via de Dialoogstudio.
@@ -273,3 +273,18 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Alleen gyms gewijzigd en toch `sielo_wereld.py` nodig:** eerst alle plekken vers tekenen in een lege werkmap (`spel.py` per plek, vier tegelijk, ±2 min). Dan verandert alleen de gym; een oude werkmap zet oude buitenkaarten terug.
 - **Een puzzel moet laten zien wat reageert:** staat iets hoger dan het pad, laat er dan iets van op het pad hangen (De Lont: touwtjes), en geef elk onderdeel een tekst op A.
 - **Kleur die verspringt door te weinig paletten:** tegels met die kleur zwaarder laten wegen in `palet_zoeken` (`keren`), zoals het rood van de Poké Ball in `dakraam.py`.
+- **Losse spullen in dezelfde kijkhoek als de gebouwen (Jordi, 30 dec: "teveel 2d plaatjes"):** groot bovenvlak, smalle voorkant, schaduw op de grond (ook op plaveisel: `KEI` in `k.ramps`). Rond = banen of ribbels naar één punt bovenop. Kraamwaar staat op een tafelblad waar je op kijkt. Begin bij de tegels van Slateport en Route 109; voorbeelden in `spullen10.py`.
+- **Kabelbanen:** bocht via een mast opzij van de rechte lijn (`tussen()`), niet over huizen of vreemde masten; cabineklem precies op één kabel; de twee kabels een veelvoud van 8 px uit elkaar, dan delen ze tegels.
+
+- **Paden minstens 3 rijen van de kaartrand laten afbuigen:** de laatste twee rijen worden in de marge herhaald, dus een padhoek daar geeft losse hoektegels.
+- **Dorpen worden vanzelf aangekleed** vanaf zes gebouwen (`dorp.py`; thema via `dorp=` in `wereld.py`). Zit een kaart al vol tegels, neem `krap` of `sober`, anders gaan het embleem van het Center en de letters van de Mart kapot (`zout.sielo_embleem` beschermt ze).
+- **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Strandstad naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
+
+## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
+- **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
+- **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.
+- **Wandtegels besparen:** `vastrots=True` plus treden op even kolommen (stenen herhalen per twee cellen): 1396 -> ±1020 metatiles. Een trede nooit hoger dan de wand, anders valt er een gat in de wand.
+- **Diepte:** effen bijna zwart en een wand die in drie stappen donkerder wordt. Een patroon van ovalen las als water.
+- **Voorwerpen in een grot** automatisch op de dichtstbijzijnde plek met vloer erboven en eronder zetten (`spullen_`), anders staan ze half op een rand.
+- **`sielo_wereld.py`:** trainer met `dict(kijk='UP',zicht=4)` achteraan = vaste kijkrichting; `verborgen=[...]` = verborgen items (plekken in `S['verborgen']` of `Dungeon(verborgen=)`); npc met `cry='WOOLOO'` = Pokémon met roep. Dubbele trainernamen geven nu een duidelijke fout.
+- **A in de emulator** minstens 6 frames vasthouden bij een voorwerp of verborgen item, anders mist hij.

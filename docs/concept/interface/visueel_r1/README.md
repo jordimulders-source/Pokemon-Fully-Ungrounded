@@ -20,7 +20,8 @@ Vraag van Jordi: "Het moet visueel eigenlijk vrijwel niks meer weg hebben van po
 - **Hitte (Jordi, 27 dec):** "ja maar hitte moet ook bijv niet vervelend worden". Uitwerking Claude: geen beeld dat de hele tijd golft; hooguit kort of af en toe, anders weglaten.
 - **8 evolutie in het landschap:** goed als idee.
 - **7 surfen op je eigen Pokémon:** geschrapt.
-- Nog geen oordeel: 3 (schets), 5, 6a-6c, 9 (A, B, C).
+- **3 en 9:** Jordi, 30 dec: "laat een agent dialoogvak A en de plaatsnaam inbouwen"; in de ROM.
+- Nog geen oordeel: 5, 6a-6c.
 
 ## In de ROM (27 dec, "Bouw allebei in")
 Filmpjes uit de emulator: `rom/wolkenschaduw.mp4` (drie verschillende dagen), `rom/evolutie.mp4`, `rom/evolutie_waterval.mp4`.

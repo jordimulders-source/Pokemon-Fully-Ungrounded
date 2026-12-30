@@ -42,21 +42,70 @@ BIO=dict(
  gletsjer=b_(SN,SPAD,IJS,IJSW,lambda:[ijspegel(1),den(1)],SGR,2,lambda:[kei(IJS),kei(BROTS,1)],BROTS,.4,n=(4,8)),
  stad=b_(STAD_,GPAD,KLEI,WV,T_(BLAD),BLAD,0,lambda:[bush(1),bush(2,MAG)],KLEI,.35,pad='keienvol',n=(3,3)),
  wolk=b_(WOLK,WPD,WOLK,LUCHTB,lambda:[ijspegel(1)],SGR,2,lambda:[kei(WOLK),kei(WOLK,1)],WOLK,.15,n=(0,4)),
- schroot=b_(SCHR,SPAD2,VULK,MWAT,lambda:[schroot(0),schroot(1),schroot(2)],ICHU,1,lambda:[kei(ROEST),kei(IJZER,1),kei(ROEST,1)],ROEST,.9,n=(6,6)),
+ schroot=b_(SCHR,SPAD2,VULK,MWAT,lambda:[schroot(0),schroot(2),schroot(1),schroot(0),schroot(2)],ICHU,1,lambda:[kei(ROEST),kei(IJZER,1),kei(ROEST,1)],ROEST,.9,n=(6,6)),
  ruine=b_(ruine.RG,ruine.RP,ruine.HU,hx('d8f8e8','90d8c8','50a8a0','307880','204858'),T_(ruine.NB),BLAD,0,lambda:[ruine.puin(0),ruine.puin(1),jungle.varen(),bush(1)],STEEN,1.0,pad='inca',n=(8,4)))
 def steen_(b): R=BIO[b]['ro']; return [kei(R,0,32,32),kei(R,1,32,32)]
 def schroot(s=0):
-    """hoop oud ijzer: platen, wielen en pijpen"""
+    """hoop oud ijzer (30 dec: een dichte hoop in plaats van losse latjes): 0 = berg platen en pijpen, 1 = stapel banden, 2 = geperste autowrakken"""
     c=C(32,32); r=random.Random(s+4)
-    for i in range(16):
-        y=28-i*22//16; b=14-(28-y)//2; x=16+r.randint(-b,max(-b,b-9)); R=[ROEST,IJZER,ROEST,STEEN][r.randrange(4)]; w,h=r.randint(5,10),r.randint(3,6)
-        c.r(x,y-h,x+w,y,R[4]); c.r(x+1,y-h+1,x+w-1,y-1,R[1]); c.r(x+1,y-h+1,x+w-1,y-h+1,R[0]); c.r(x+w-1,y-h+2,x+w-1,y-1,R[2])
-    x=(9,20,14)[s%3]
-    for j in range(-5,6):
-        for i in range(-5,6):
-            d=math.hypot(i,j)
-            if d<=5.3: c.p(x+i,24+j,IJZER[4] if d>4.4 or d<1.4 else IJZER[1] if d>3 else IJZER[3])
+    if s%3==1:
+        for x,y in ((10,8),(9,14),(10,20),(9,26),(22,17),(23,23),(22,28)):      # banden, van achter naar voren
+            for j in range(-5,6):
+                for i in range(-8,9):
+                    d=(i/8)**2+(j/4.6)**2; g=(i/3.4)**2+((j+1)/1.7)**2
+                    if d<=1: c.p(x+i,y+j-1,IJZER[4] if g<1 or d>.8 else IJZER[1] if j<-1 and i<3 else IJZER[2] if j<2 else IJZER[3])
+        return c
+    if s%3==2:
+        for x,y,w,R in ((3,30,26,ROEST),(5,21,23,IJZER),(4,12,20,ROEST)):         # blokken geperst blik
+            c.r(x,y-10,x+w,y,R[4]); c.r(x+1,y-9,x+w-1,y-7,R[0]); c.r(x+1,y-6,x+w-1,y-1,R[2]); c.r(x+1,y-6,x+w//2,y-1,R[1])
+            for q in range(x+4,x+w-2,6): c.r(q,y-6,q,y-2,R[3]); c.r(q+1,y-9,q+2,y-8,R[1])
+            c.r(x+w-5,y-5,x+w-3,y-3,GLAS[2])
+        return c
+    for y in range(3,31):                                         # berg: vaste massa met platen erop
+        b=int(3+12*math.sqrt((y-2)/28))
+        for x in range(16-b,16+b): c.p(x,y,ROEST[1 if x<13 and y<20 else 2 if x<21 else 3])
+    for y in range(7,30,4):
+        b=int(2+10*math.sqrt((y-2)/28))
+        for _ in range(3):
+            x=16+r.randint(-b,b-6); w,h=r.randint(5,8),r.randint(3,5); R=(ROEST,IJZER,STEEN)[r.randrange(3)]
+            c.r(x,y-h,x+w,y,R[4]); c.r(x+1,y-h+1,x+w-1,y-1,R[1]); c.r(x+1,y-h+1,x+w-1,y-h+1,R[0])
+    c.r(20,1,22,9,IJZER[4]); c.r(21,2,21,9,IJZER[0]); c.outline(ROEST[4]); return c
+def wijnrank():
+    """een cel wijngaard: rank langs een draad, met trossen druiven; sluit links en rechts aan"""
+    c=C(16,16); c.r(7,1,8,14,HOUT[4]); c.r(7,2,7,13,HOUT[1])
+    for x in range(16):
+        y=(3,2,2,3,4,3,2,2)[x%8]; c.r(x,y,x,10+(x*5)%3,BLAD[2]); c.r(x,y,x,y+2,BLAD[1]); (x%4==1) and c.p(x,y,BLAD[0]); c.p(x,11+(x*5)%3,BLAD[4]); (x%3==0) and c.p(x,8,BLAD[3])
+    for x in (2,11):
+        for j,b in enumerate((3,3,2,1)): c.r(x+(3-b)//2,7+j,x+(3-b)//2+b-1,7+j,PAARS[2]); 
+        c.p(x,7,PAARS[0]); c.p(x+1,8,PAARS[1]); c.p(x+1,11,PAARS[4])
     return c
+PAARS=hx('d8b0f0','a868d0','784098','583078','382048')
+def schrootberg():
+    """grote berg schroot (30 dec, tweede versie): platen, balken en wielen liggen schots en scheef, licht van linksboven"""
+    W_,H_=96,64; c=C(W_,H_); r=random.Random(5)
+    top=[int(8+44*abs((x-44)/47)**1.6+3*math.sin(x*.35)) for x in range(W_)]
+    for x in range(2,W_-2):
+        for y in range(top[x],H_-2): c.p(x,y,ROEST[2 if x+y*.4<56 else 3])
+    def stuk(cx,cy,w,h,hoek,R):
+        ca,sa=math.cos(hoek),math.sin(hoek); m=int(math.hypot(w,h)/2)+2
+        for j in range(-m,m+1):
+            for i in range(-m,m+1):
+                u=i*ca+j*sa; v=-i*sa+j*ca; X,Y=cx+i,cy+j
+                if abs(u)>w/2+1 or abs(v)>h/2+1 or not(2<=X<W_-2 and Y<H_-2): continue
+                rand=abs(u)>w/2 or abs(v)>h/2
+                c.p(X,Y,R[4] if rand else R[0] if v<-h/2+1.6 else R[2] if v>h/2-1.6 or X>66 else R[1])
+    P_=[(x,y) for y in range(14,62,7) for x in range(8,92,11)]
+    for x,y in P_:
+        x+=r.randint(-4,4); y+=r.randint(-2,2)
+        if not 4<x<W_-4 or y<top[x]+4: continue
+        s=r.random(); R=(ROEST,IJZER,ROEST,STEEN,OKER)[r.randrange(5)]; h_=r.uniform(-.8,.8)
+        stuk(x,y,*((r.randint(20,28),3) if s<.3 else (r.randint(11,16),r.randint(7,10))),h_,R)
+    for X,Y in ((20,52),(63,54),(42,30)):
+        for j in range(-7,8):
+            for i in range(-7,8):
+                d=math.hypot(i,j*1.15)
+                if d<=7: c.p(X+i,Y+j,IJZER[4] if d>5.4 or d<1.6 else IJZER[0] if d>3.8 and i+j<-2 else IJZER[2] if d>3.8 else ROEST[4])
+    c.outline(ROEST[4]); return c
 def boot(R=ROOD):
     """veerboot met loopplank; onderkant = de plank"""
     c=C(96,96)
@@ -175,8 +224,8 @@ def bol_():
 def gb(f): return lru_cache(None)(f)
 HUTG=hx('fff0b8','f8e8a0','e0c070','b89048','483028')
 GEB=dict(
- pc_missie=lambda:zout.sielo_embleem(missie()),pc_hoog=lambda:hoogland(),pc_paal=lambda:afwerk(centers3.paal()),pc_stad=lambda:afwerk(centers2.stad()),pc_dorp=lambda:afwerk(centers2.dorp()),pc_koepel=lambda:afwerk(centers2.koepel()),pc_sneeuw=lambda:afwerk(sneeuw()),
- mart=lambda:bescherm(koloniaal(BLW,KALK,BLW,mart=True)),mart_steen=lambda:steenhuis(BLW,mart=True),mart_hut=lambda:jungle.hut(RIET,HUTG,BLW,mart=True),mart_sneeuw=lambda:chalet(BLW,True),
+ pc_missie=lambda:zout.sielo_embleem(missie()),pc_hoog=lambda:hoogland(),pc_paal=lambda:zout.sielo_embleem(afwerk(centers3.paal())),pc_stad=lambda:afwerk(centers2.stad()),pc_dorp=lambda:afwerk(centers2.dorp()),pc_koepel=lambda:afwerk(centers2.koepel()),pc_sneeuw=lambda:afwerk(sneeuw()),
+ mart=lambda:bescherm(koloniaal(BLW,KALK,BLW,mart=True)),mart_steen=lambda:steenhuis(BLW,mart=True),mart_hut=lambda:zout.sielo_embleem(jungle.hut(RIET,HUTG,BLW,mart=True),.2,.8),mart_sneeuw=lambda:chalet(BLW,True),
  k_rood=lambda:koloniaal(TEJA,KALK,TURK),k_blauw=lambda:koloniaal(TEJA,BLW,ROOD),k_geel=lambda:koloniaal(TEJA,OKER,TURK,True),k_roze=lambda:koloniaal(TEJA,ROZE,BLW),k_turk=lambda:koloniaal(TEJA,TURK,ROOD,True),k_wit=lambda:koloniaal(BLW,KALK,BLW),
  steen=lambda:steenhuis(TURK),steen2=lambda:steenhuis(ROOD),steen3=lambda:steenhuis(OKER),
  adobe=lambda:bergwoning(ADOBE_,TURK,dak_='luik'),adobe2=lambda:bergwoning(ADOBE_,ROOD,2,dak_='was'),adobe3=lambda:bergwoning(KALK,BLW),flat=lambda:bergwoning(KALK,TURK,2,dak_='was'),flat2=lambda:bergwoning(ROZE,BLW,2,dak_='luik'),flat3=lambda:bergwoning(OKER,ROOD,2),
@@ -337,7 +386,11 @@ def plek(S,naam):
     for y,x in zip(*np.nonzero(extra)):                         # tweede cel breed waar ruimte is
         for a in (x-1,x+1):
             if 0<=a<W and not(wand|nat|reserve)[y,a]: e2[y,a]=True; break
-    p=(p|e2)&~(nat&~brug); land=p&~brug
+        if (p|extra)[y,max(0,x-1):x+2].all():                    # een zijpaadje opzij is ook twee cellen hoog
+            for b in (y+1,y-1):
+                if 0<=b<H-3 and not(wand|nat|reserve)[b,x]: e2[b,x]=True; break
+    gat=p|e2; gat=(np.roll(gat,1,1)&np.roll(gat,-1,1)|np.roll(gat,1,0)&np.roll(gat,-1,0))&~(wand|nat|reserve|gat); gat[:2]=gat[-2:]=gat[:,:2]=gat[:,-2:]=False      # geen spleet van een cel tussen twee paden
+    p=(p|e2|gat)&~(nat&~brug); land=p&~brug
     # tekenen
     k.pad(land|brug,PP,G,B['pad'],) ; pm=rond(p)
     if nat.any():
@@ -365,10 +418,14 @@ def plek(S,naam):
         dpt=6 if n in gyms.GYMS else min(5,max(3,(o.h-24)//16)); k.zetob(o,X,Y,'gebouw' if n not in('boot','pc_paal') and not n.startswith('hut') and n!='mart_hut' else None,(w,dpt) if n!='boot' else (w,5),deur=X+w//2,dx=0); k.gebouwen.append((n,X+w//2,Y))
     for o,X,Y,d in ob:
         k.zetob(o,X,Y,'rond' if o.w<=64 else 'gebouw',d if d[0] else None)
-    for x0,y0,x1,y1,s_ in S.get('akker',()):
+    for x0,y0,x1,y1,s_ in S.get('akker',()):                    # omgeploegde grond met voren en een ronde rand, dan pas de planten (30 dec)
+        am=leegm.copy()
+        for y in range(max(2,y0),y1+1):
+            for x in range(x0,x1+1): am[y,x]=not(k.dicht[y,x] or k.bezet[y,x] or p[y,x] or wand[max(0,y-1):y+2,x].any() or nat[y,x])
+        akm=rond(am); vy=np.arange(k.ph)[:,None]%8; k.zet(akm,MODD[1]); k.zet(akm&(vy>=5),MODD[2]); k.zet(akm&edge(akm,1),MODD[3])
         for y in range(y0,y1+1):
             for x in range(x0,x1+1):
-                if not(k.dicht[y,x] or k.bezet[y,x] or p[y,x]): k.zetob(terras.gewas(s_),x,y,None); k.dicht[y,x]=True
+                if am[y,x]: k.zetob(wijnrank() if s_==3 else terras.gewas(s_),x,y,None); k.dicht[y,x]=True
     # borden bij de uitgangen, items ver van de weg
     k.houd=[]; los=~(wand|nat|p|reserve); los[:2]=False
     def dichtbij(m,x,y):
@@ -399,11 +456,19 @@ def plek(S,naam):
         if not cs: break
         x,y=max(cs[:160],key=lambda c:min([abs(c[0]-a)+abs(c[1]-b) for a,b in k.mens+[q[1:] for q in k.gebouwen if 0]] or [r.random()*9])); k.mens.append((x,y)); cs=[c for c in cs if abs(c[0]-x)+abs(c[1]-y)>4]
     k.houd+=k.mens
+    if S.get('dorp',len(k.gebouwen)>=6 and S['b']):                       # dorpen aankleden: dorp.py
+        import dorp; q=S.get('plein'); mid=q[0][:2] if q else next(((x,y+2) for n,x,y in k.gebouwen if n.startswith('mart')),k.gebouwen[0][1:])
+        st=tuple(k.uitgang[next(iter(k.uitgang))][0][0]) if k.uitgang else S['start']
+        k.dorp=dorp.aankleden(k,S.get('dorp') or S['b'],p,st,mid,[(X+w//2,Y,X,w) for n,o,X,Y,w,h in huizen if n!='boot' and n not in gyms.GYMS and not n.startswith(('pc','mart'))],nat)
     # begroeiing
     BM=B['bm'](); verb=p|nat
     for cx,cy,a,b in S.get('bos',()): m=vlek(W,H,cx,cy,a,b,int(cx),.3)&leeg(k,verb); bosrand(k,m,BM[:1]) if S['b']!='woestijn' else bomen(k,verb,[(x,y) for y,x in zip(*np.nonzero(m)) if (x+y)%3==0],BM)
+    vb=verb.copy()                                              # geen boom voor een grot of over een bouwsel heen
+    for gx,gy in grot.values(): vb[gy:gy+6,max(0,gx-3):gx+4]=True
+    for o,X,Y,_ in ob: vb[max(0,Y-1):Y+4,max(0,X-2):X+(o.w+15)//16+1]=True
+    for n_,X,Y in getattr(k,'dorp',()): vb[max(0,Y-1):Y+4,max(0,X-2):X+dorp.DING[n_][1]+1]=True
     ro=steen_(S['b']); pts=[(r.randrange(W-1),r.randrange(2,H)) for _ in range(int(W*H*.045*B['dicht']*S.get('boom',1)))]
-    bomen(k,verb,pts,BM); bomen(k,verb,[(r.randrange(W-1),r.randrange(2,H)) for _ in range(W*H//130)],ro)
+    bomen(k,vb,pts,BM); bomen(k,vb,[(r.randrange(W-1),r.randrange(2,H)) for _ in range(W*H//(300 if hasattr(k,'dorp') else 130))],ro)
     gm=leegm.copy(); ruimte=[(int(x),int(y)) for y,x in zip(*np.nonzero(bm&(d>2)&(d<6)))]; k.graspl=[]
     for q in range(S.get('g',0)):
         for _ in range(60):
@@ -413,7 +478,7 @@ def plek(S,naam):
     gm&=~reserve; near=nat.copy()
     for s_ in ((0,1),(0,-1)): near|=np.roll(nat,s_[1],1)
     bij=sh(brug,1,0)|sh(brug,-1,0)|sh(brug,0,1)|sh(brug,0,-1)|sh(brug,2,0)|sh(brug,-2,0)
-    grasveld(k,gm,verb|near,pol(B['gr']),B['so']); strooi(k,verb|bij,B['st'](),S.get('strooi',.045),S.get('seed',7))
+    grasveld(k,gm,verb|near,pol(B['gr']),B['so']); strooi(k,verb|bij,B['st'](),S.get('strooi',.045)*(.5 if hasattr(k,'dorp') else 1),S.get('seed',7))
     in_water(k,nat&~brug&~waterwand&~k.bezet,waterspul(S['b'],B),S.get('seed',7))
     if S.get('na'): S['na'](k)
     k.extra=[c for cs,_ in k.uitgang.values() for c in cs[:1]]; k.p=p; return k

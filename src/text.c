@@ -72,6 +72,7 @@ EWRAM_DATA TextFlags gTextFlags = {0};
 IWRAM_DATA struct TextGlyph gCurGlyph = {0};
 
 static const u8 sDownArrowTiles[] = INCGFX_U8("graphics/fonts/down_arrow.png", ".4bpp");
+static const u8 sFuDownArrowTiles[] = INCGFX_U8("graphics/text_window/fu_down_arrow.png", ".4bpp");
 static const u8 sDarkDownArrowTiles[] = INCGFX_U8("graphics/fonts/down_arrow_alt.png", ".4bpp");
 static const u8 sUnusedFRLGBlankedDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_blanked_down_arrow.png", ".4bpp");
 static const u8 sUnusedFRLGDownArrow[] = INCGFX_U8("graphics/fonts/unused_frlg_down_arrow.png", ".4bpp");
@@ -1225,6 +1226,24 @@ void TextPrinterInitDownArrowCounters(struct TextPrinter *textPrinter)
     }
 }
 
+// Fully Ungrounded: in het dialoogvak staat het pijltje vast rechtsonder, elders na de tekst
+static bool32 IsDialogueBoxPrinter(const struct TextPrinter *textPrinter)
+{
+    const struct WindowTemplate *window = &gWindows[textPrinter->printerTemplate.windowId].window;
+
+    return textPrinter->printerTemplate.color.background == TEXT_COLOR_WHITE && window->width == 27 && window->height == 4;
+}
+
+static u32 GetDownArrowX(const struct TextPrinter *textPrinter)
+{
+    return IsDialogueBoxPrinter(textPrinter) ? max(textPrinter->printerTemplate.currentX, 26 * 8) : textPrinter->printerTemplate.currentX;
+}
+
+static u32 GetDownArrowY(const struct TextPrinter *textPrinter)
+{
+    return IsDialogueBoxPrinter(textPrinter) ? 16 : textPrinter->printerTemplate.currentY;
+}
+
 void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
 {
     const u8 *arrowTiles;
@@ -1240,8 +1259,8 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
             FillWindowPixelRect(
                 textPrinter->printerTemplate.windowId,
                 textPrinter->printerTemplate.color.background << 4 | textPrinter->printerTemplate.color.background,
-                textPrinter->printerTemplate.currentX,
-                textPrinter->printerTemplate.currentY,
+                GetDownArrowX(textPrinter),
+                GetDownArrowY(textPrinter),
                 8,
                 16);
 
@@ -1249,7 +1268,7 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
             {
             case FALSE:
             default:
-                arrowTiles = sDownArrowTiles;
+                arrowTiles = textPrinter->printerTemplate.color.background == TEXT_COLOR_WHITE ? sFuDownArrowTiles : sDownArrowTiles;
                 break;
             case TRUE:
                 arrowTiles = sDarkDownArrowTiles;
@@ -1263,8 +1282,8 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
                 sDownArrowYCoords[textPrinter->downArrowYPosIdx],
                 8,
                 16,
-                textPrinter->printerTemplate.currentX,
-                textPrinter->printerTemplate.currentY,
+                GetDownArrowX(textPrinter),
+                GetDownArrowY(textPrinter),
                 8,
                 16);
             CopyWindowToVram(textPrinter->printerTemplate.windowId, COPYWIN_GFX);
@@ -1280,8 +1299,8 @@ void TextPrinterClearDownArrow(struct TextPrinter *textPrinter)
     FillWindowPixelRect(
         textPrinter->printerTemplate.windowId,
         textPrinter->printerTemplate.color.background << 4 | textPrinter->printerTemplate.color.background,
-        textPrinter->printerTemplate.currentX,
-        textPrinter->printerTemplate.currentY,
+        GetDownArrowX(textPrinter),
+        GetDownArrowY(textPrinter),
         8,
         16);
     CopyWindowToVram(textPrinter->printerTemplate.windowId, COPYWIN_GFX);

@@ -277,6 +277,7 @@ def standplaats(soort,n):
     ok,el=STAN[soort]; c=ok[(n*7+2)%len(ok)]; return c,el[c[1],c[0]]
 FL=[]                                                         # items die op de grond liggen: vlagnaam
 GYMTR=set()                                                   # gymtrainers spelen iets slimmer
+VB=[]                                                         # verborgen items: eigen nummers vanaf FLAG_HIDDEN_ITEMS_START (de oude Hoenn-namen gebruikt niemand meer)
 TR=[]                                                         # trainers
 GRFX=lambda s:f'OBJ_EVENT_GFX_SPECIES({s[5:]})' if s.startswith('poke:') else 'OBJ_EVENT_GFX_'+s.upper()
 for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
@@ -321,9 +322,10 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     if any('FLAMIGO' in o['graphics_id'] for o in ob): scr+=f'{naam}_EventScript_Flamigo::\n\tlock\n\twaitse\n\tplaymoncry SPECIES_FLAMIGO, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Flamigo, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Flamigo','FLAMIGO: Miiigo!')
     for i,n in enumerate(I.get('npc',()),1):
         gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; nat_=gfx in WATERPOKE; c=waterplek(x,y) if nat_ else plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
-        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
+        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid'),rx=int('WANDER' in ex.get('mv','')),ry=int('WANDER' in ex.get('mv',''))))
         if HENGELS.get(naam,(0,))[0]==i: assert gfx=='fisherman'; scr+=hengel(naam,i); txt+=tekst(f'{naam}_Text_Npc{i}',HENGELS[naam][2])+tekst(f'{naam}_Text_Npc{i}Klaar',HENGELS[naam][3]); continue
-        if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+        if t and 'cry' in ex: scr+=f'{s}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{ex["cry"]}, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+        elif t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
     if 'geef' in I:
         f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')
         scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\tgoto_if_set FLAG_SIELO_{f}, {n_}Klaar\n\tmsgbox {naam}_Text_Geef, MSGBOX_DEFAULT\n'+''.join(f'\tgiveitem ITEM_{i}\n' for i in its.split())+f'\tsetflag FLAG_SIELO_{f}\n{n_}Klaar:\n\tmsgbox {naam}_Text_GeefKlaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Geef',t1)+tekst(f'{naam}_Text_GeefKlaar',t2)
@@ -331,13 +333,15 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         so,lvl,x,y,f=I['wild']; c=plek(x,y); f='FLAG_SIELO_'+f; FL.append(f); n_=f'{naam}_EventScript_Wild'; ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({so})',*c,E(*c),n_,f,mv='MOVEMENT_TYPE_LOOK_AROUND'))
         scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{so}, CRY_MODE_ENCOUNTER\n\tdelay 40\n\twaitmoncry\n\tsetwildbattle SPECIES_{so}, {lvl}\n\tdowildbattle\n\tspecialvar VAR_RESULT, GetBattleOutcome\n\tgoto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, {n_}Klaar\n\tsetflag {f}\n\tremoveobject VAR_LAST_TALKED\n{n_}Klaar:\n\trelease\n\tend\n\n'
     if k=='discogrot': ob+=[obj(f'OBJ_EVENT_GFX_SPECIES({s})',x,y,3,'0x0',mv='MOVEMENT_TYPE_'+t) for s,x,y,t in DANSERS]; bezet|={(x,y) for s,x,y,t in DANSERS}
-    for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
-        c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
-        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv='MOVEMENT_TYPE_LOOK_AROUND',tr=3)); scr+=f'{s}::\n\ttrainerbattle_single {tid}, {naam}_Text_{nm}Intro, {naam}_Text_{nm}Defeat\n\tmsgbox {naam}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n'
+    for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3,*ex in I.get('trainers',()):      # achteraan mag dict(kijk='UP',zicht=4): vaste kijkrichting
+        ex=ex[0] if ex else {}; c=plek(x,y); ex and c!=T(x,y) and print('  LET OP: trainer verschoven',k,nm,(x,y),c); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
+        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv='MOVEMENT_TYPE_'+('FACE_'+ex['kijk'] if 'kijk' in ex else 'LOOK_AROUND'),tr=ex.get('zicht',3))); scr+=f'{s}::\n\ttrainerbattle_single {tid}, {naam}_Text_{nm}Intro, {naam}_Text_{nm}Defeat\n\tmsgbox {naam}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n'
         for a,t in zip(('Intro','Defeat','Post'),(t1,t2,t3)): txt+=tekst(f'{naam}_Text_{nm}{a}',t)
     assert len(q['items'])==len(I.get('items',())),(k,'items',q['items'])
     for (x,y),it in zip(q['items'],I.get('items',())):
         f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los or [x,y] in q.get('alles',()),(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
+    vb=q.get('verborgen',[]); assert len(vb)==len(I.get('verborgen',())),(k,'verborgen',vb)
+    for (x,y),it in zip(vb,I.get('verborgen',())): f=f'FLAG_HIDDEN_ITEM_SIELO_{len(VB)}'; VB.append(f'{ID} {it}'); bg.append(dict(type='hidden_item',x=x,y=y,elevation=0,item='ITEM_'+it,flag=f))
     assert len(q['borden'])==len(I.get('borden',())),(k,'borden',q['borden'])
     for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t,True)
     for lb,t in I.get('teksten',{}).items(): txt+=tekst(lb,t)
@@ -408,8 +412,9 @@ for a,b in ((G1,G2),(G2,G3),(G3,G4)):
 print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3,G4))); assert max(len(j[q]) for q in (G1,G2,G3,G4))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
 vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
-blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL)),'#endif')
+blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL))+''.join(f'#define FLAG_HIDDEN_ITEM_SIELO_{i:<23} (FLAG_HIDDEN_ITEMS_START + {i}) // {t}\n' for i,t in enumerate(VB)),'#endif'); assert len(VB)<=112
 vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('include/constants/opponents.h'))}; vrij=[n for n in rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,6)[::-1] if n not in vast.values()]
+assert len({t[0] for t in TR})==len(TR),('trainernaam dubbel',[a for a in {t[0] for t in TR} if [t[0] for t in TR].count(a)>1])
 nrs=[vast.get(t[0]) or vrij.pop(0) for t in TR]; assert len(set(nrs))==len(TR); print('trainernummers over',len(vrij),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
 IV=lambda tm:min(31,8+max(l for _,l in tm)//4)

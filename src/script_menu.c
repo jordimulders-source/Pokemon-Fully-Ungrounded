@@ -857,6 +857,10 @@ static bool8 IsPicboxClosed(void)
 
 u8 CreateWindowFromRect(u8 x, u8 y, u8 width, u8 height)
 {
+    // Fully Ungrounded: lange keuzelijsten schuiven omhoog, zodat ze geen gat in het dialoogvak maken
+    if (y + height > 12)
+        y = height < 12 ? 12 - height : 0;
+
     struct WindowTemplate template = CreateWindowTemplate(0, x + 1, y + 1, width, height, 15, 100);
     u8 windowId = AddWindow(&template);
     PutWindowTilemap(windowId);

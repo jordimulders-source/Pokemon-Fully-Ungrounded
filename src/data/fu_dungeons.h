@@ -1,29 +1,31 @@
 // Gemaakt door tools/grounded/maptools/sielo_wereld.py uit tools/concept/kaarten/dungeons.py; niet met de hand wijzigen.
 
 // ---- Spoortunnel
-static const u8 sSpoorPad0[] = {4, 10, 2, 24, 3, 10, 0};
-static const u8 sSpoorPad1[] = {4, 18, 2, 16, 4, 7, 0};
-static const u8 sSpoorPad2[] = {4, 26, 0};
-static const u8 sSpoorPad3[] = {4, 10, 2, 13, 3, 11, 0};
-static const u8 sSpoorPad4[] = {4, 18, 2, 25, 4, 7, 0};
-static const u8 sSpoorPad5[] = {3, 26, 0};
-static const u8 sSpoorPad6[] = {4, 9, 1, 24, 3, 11, 0};
-static const u8 sSpoorPad7[] = {3, 6, 1, 25, 3, 19, 0};
-static const u8 sSpoorPad8[] = {4, 10, 1, 13, 3, 11, 0};
-static const u8 sSpoorPad9[] = {4, 13, 1, 11, 0};
-static const u8 sSpoorPad10[] = {2, 10, 3, 14, 0};
-static const u8 sSpoorPad11[] = {3, 6, 1, 16, 3, 19, 0};
+static const u8 sSpoorPad0[] = {4, 9, 2, 24, 3, 11, 0};
+static const u8 sSpoorPad1[] = {4, 18, 2, 15, 4, 12, 0};
+static const u8 sSpoorPad2[] = {4, 31, 0};
+static const u8 sSpoorPad3[] = {4, 9, 2, 12, 3, 12, 0};
+static const u8 sSpoorPad4[] = {4, 18, 2, 28, 4, 12, 0};
+static const u8 sSpoorPad5[] = {3, 31, 0};
+static const u8 sSpoorPad6[] = {4, 10, 1, 24, 3, 10, 0};
+static const u8 sSpoorPad7[] = {3, 11, 1, 28, 3, 19, 0};
+static const u8 sSpoorPad8[] = {4, 11, 1, 12, 3, 10, 0};
+static const u8 sSpoorPad9[] = {4, 7, 1, 14, 0};
+static const u8 sSpoorPad10[] = {4, 14, 0};
+static const u8 sSpoorPad11[] = {3, 14, 0};
+static const u8 sSpoorPad12[] = {2, 13, 3, 8, 0};
+static const u8 sSpoorPad13[] = {3, 11, 1, 15, 3, 19, 0};
 static const u8 sHaltes[][2] =
 {
-    {18, 84},
-    {43, 84},
-    {19, 60},
-    {42, 59},
-    {18, 71},
-    {18, 11},
-    {43, 11},
-    {31, 21},
-    {42, 68},
+    {18, 38},
+    {48, 38},
+    {17, 14},
+    {47, 10},
+    {16, 26},
+    {75, 12},
+    {88, 12},
+    {82, 25},
+    {47, 23},
 };
 static const struct FuSpoorRit sSpoorRitten[][8] =
 {
@@ -32,40 +34,41 @@ static const struct FuSpoorRit sSpoorRitten[][8] =
     {{0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}, {0, sSpoorPad6}},
     {{0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}, {0, sSpoorPad7}},
     {{0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}, {0, sSpoorPad8}},
-    {{7, sSpoorPad9}, {7, sSpoorPad9}, {7, sSpoorPad9}, {7, sSpoorPad9}, {6, sSpoorPad2}, {6, sSpoorPad2}, {6, sSpoorPad2}, {6, sSpoorPad2}},
-    {{5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}, {5, sSpoorPad5}},
-    {{5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}, {5, sSpoorPad10}},
-    {{0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}, {0, sSpoorPad11}},
+    {{7, sSpoorPad9}, {7, sSpoorPad9}, {7, sSpoorPad9}, {7, sSpoorPad9}, {6, sSpoorPad10}, {6, sSpoorPad10}, {6, sSpoorPad10}, {6, sSpoorPad10}},
+    {{5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}, {5, sSpoorPad11}},
+    {{5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}, {5, sSpoorPad12}},
+    {{0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}, {0, sSpoorPad13}},
 };
 static const struct FuPatch sPatches_Spoortunnel[] =
 {
-    {0, 0, 28, 84, 1, 1},
-    {1, 0, 36, 84, 1, 1},
-    {2, 0, 28, 71, 1, 1},
-    {2, 0, 31, 11, 1, 1},
-    {2, 0, 36, 68, 1, 1},
-    {0, 0, 14, 79, 1, 1},
-    {1, 0, 49, 82, 1, 1},
-    {1, 0, 51, 54, 1, 1},
-    {2, 0, 10, 70, 1, 1},
-    {2, 0, 37, 27, 1, 1},
-    {8, 0, 18, 84, 1, 1},
-    {9, 0, 43, 84, 1, 1},
-    {10, 0, 19, 60, 1, 1},
-    {11, 0, 42, 59, 1, 1},
-    {12, 0, 18, 71, 1, 1},
-    {13, 0, 18, 11, 1, 1},
-    {14, 0, 43, 11, 1, 1},
-    {15, 0, 31, 21, 1, 1},
-    {16, 0, 42, 68, 1, 1},
+    {0, 0, 27, 38, 1, 1},
+    {1, 0, 36, 38, 1, 1},
+    {2, 0, 27, 26, 1, 1},
+    {2, 0, 82, 12, 1, 1},
+    {2, 0, 36, 23, 1, 1},
+    {0, 0, 12, 36, 1, 1},
+    {1, 0, 52, 35, 1, 1},
+    {1, 0, 52, 8, 1, 1},
+    {2, 0, 9, 24, 1, 1},
+    {2, 0, 85, 28, 1, 1},
+    {5, 0, 39, 45, 2, 6},
+    {8, 0, 18, 38, 1, 1},
+    {9, 0, 48, 38, 1, 1},
+    {10, 0, 17, 14, 1, 1},
+    {11, 0, 47, 10, 1, 1},
+    {12, 0, 16, 26, 1, 1},
+    {13, 0, 75, 12, 1, 1},
+    {14, 0, 88, 12, 1, 1},
+    {15, 0, 82, 25, 1, 1},
+    {16, 0, 47, 23, 1, 1},
 };
 static const struct FuPunt sPunten_Spoortunnel[] =
 {
-    {14, 79, 0},
-    {49, 82, 1},
-    {51, 54, 1},
-    {10, 70, 2},
-    {37, 27, 2},
+    {12, 36, 0},
+    {52, 35, 1},
+    {52, 8, 1},
+    {9, 24, 2},
+    {85, 28, 2},
 };
 static const u16 sAlt_Spoortunnel0[] = INCBIN_U16("data/layouts/Spoortunnel/alt0.bin");
 
@@ -384,8 +387,8 @@ static const struct FuDungeon sDungeons[] =
     {
         .map = MAP_SPOORTUNNEL, .soort = FU_SPOOR,
         .aantalPatches = ARRAY_COUNT(sPatches_Spoortunnel), .aantalPunten = ARRAY_COUNT(sPunten_Spoortunnel),
-        .beginX = 7, .beginY = 95, .verX = 53, .verY = 97,
-        .start = 0x0, .opgelost = 0x7, .blijft = 0x0,
+        .beginX = 8, .beginY = 54, .verX = 54, .verY = 57,
+        .start = 0x0, .opgelost = 0x27, .blijft = 0x0,
         .patches = sPatches_Spoortunnel, .punten = sPunten_Spoortunnel,
         .alt = {sAlt_Spoortunnel0},
     },

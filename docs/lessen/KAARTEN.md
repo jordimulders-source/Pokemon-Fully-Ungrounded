@@ -274,6 +274,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Een puzzel moet laten zien wat reageert:** staat iets hoger dan het pad, laat er dan iets van op het pad hangen (De Lont: touwtjes), en geef elk onderdeel een tekst op A.
 - **Kleur die verspringt door te weinig paletten:** tegels met die kleur zwaarder laten wegen in `palet_zoeken` (`keren`), zoals het rood van de Poké Ball in `dakraam.py`.
 
+- **Paden minstens 3 rijen van de kaartrand laten afbuigen:** de laatste twee rijen worden in de marge herhaald, dus een padhoek daar geeft losse hoektegels.
+- **Dorpen worden vanzelf aangekleed** vanaf zes gebouwen (`dorp.py`; thema via `dorp=` in `wereld.py`). Zit een kaart al vol tegels, neem `krap` of `sober`, anders gaan het embleem van het Center en de letters van de Mart kapot (`zout.sielo_embleem` beschermt ze).
+- **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Strandstad naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
+
 ## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
 - **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
 - **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.

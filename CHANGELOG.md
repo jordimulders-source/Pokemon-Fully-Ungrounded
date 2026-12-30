@@ -9970,3 +9970,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Spoortunnel: de losse eilanden zijn weg; alle zalen liggen rond één diepe put, met de oude mijn en een zoutzaal eronder. Spoor, wissels en oplossing zijn gelijk gebleven.
 - Ben je één keer aan de overkant geweest, dan is het puin in het schaftlokaal weg en loop je er zo doorheen. Op het dode spoor blijkt een van de schroothopen een Scrapstack.
 - Nieuw in de kaartentools: verborgen items, trainers met een vaste kijkrichting, en springbanen in rotswanden.
+
+### [v.0.0.2229] - Kaarten opgeknapt, ronde 2: dorpen aangekleed
+- Dorpen hebben nu kramen, parasols, was aan de lijn, banken, moestuinen, vaten en kratten, per landschap anders. Rivierdorp en La Caltura zijn zo gebleven.
+- Schroothoop bestaat uit echte schroothopen, bandenstapels, geperste wrakken en schrootbergen in plaats van rijen met steeds hetzelfde karretje.
+- Akkers liggen in omgeploegde grond; in de Wijnvallei staan wijnranken.
+- Afgekapte paden, losse roosters, zouthopen op het pad, zeerotsen en struiken over oevers en kliffen hersteld. Het pad op het Inkapad loopt nu recht naar de tempel.
+- Alle uitgangen in de emulator belopen. Nog open: huizen, kliffen en oevers, gebouwen met volume, figuren (`docs/concept/kaarten/keuring_27dec/README.md`).

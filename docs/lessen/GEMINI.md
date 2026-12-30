@@ -17,6 +17,7 @@ Wanneer Jordi een ontwerp in Gemini laat maken en kiest, gelden deze regels **in
 - "Meer Pokémon"/"cuter" laat Gemini naar bekende soorten glijden (Pikachu/Raichu); noem expliciet wat níet mag lijken.
 - Jordi's keuze = **bevroren ontwerp**: pose, verhoudingen (kopgrootte, oren), kenmerken en kleuren. Opslaan als `referenties/gemini_gekozen_*.png`, feedback per ronde in `gemini/README.md`, Jordi letterlijk in SPEC.
 - Een bestaande frame laten verbeteren: noem de houding die moet blijven als uitgangspunt. "Alles zoals in frame 1" laat Gemini de beweging terugdraaien (Hummlet, 30 dec: de hoge vleugel werd weer dichtgevouwen).
+- Eerst kijken of Gemini nodig is: wit vlak, ogen, een los onderdeel terug uit frame 1, indrukken of verschuiven kan met een script (Krickestro, 30 dec).
 
 ## Van Gemini-plaatje naar sprite
 - De sprite is een **vertaling** van het Gemini-plaatje naar 64×64, geen nieuw ontwerp. Silhouet = masker van het plaatje verkleind (massa heilig), kleuren = de Gemini-kleuren.

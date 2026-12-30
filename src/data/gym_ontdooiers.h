@@ -190,19 +190,19 @@ static const struct OntZaal sZalen[ZALEN] =
     {
         .kaart = ".............######A######.............~~~~~~~~~~~~~....#...........S.OOO..........OOO.................1.............",
         .wie = sWie0, .aantal = ARRAY_COUNT(sWie0), .y0 = 38, .ketels = 2, .sleeen = 1, .sleeId = {4},
-        .ketelGroep = 0, .hendelGroep = 1, .kijkX = 6, .kijkY = 1, .kijkBreed = 6,
+        .ketelGroep = 0, .hendelGroep = 1, .kijkX = 6, .kijkY = 1, .kijkBreed = 6, .gevechten = 1,
         .brug = {3, 3, 2}, .schots = {0, 0, GEEN}, .oplossing = 0x2008, .vlag = FLAG_ONTDOOIERS_ZAAL1,
     },
     {
         .kaart = ".............############A...........~...........1~............~......OOO...~......OOO.S.~............~............~.",
         .wie = sWie1, .aantal = ARRAY_COUNT(sWie1), .y0 = 26, .ketels = 3, .sleeen = 1, .sleeId = {9},
-        .ketelGroep = 3, .hendelGroep = 4, .kijkX = 12, .kijkY = 1, .kijkBreed = 6,
+        .ketelGroep = 3, .hendelGroep = 4, .kijkX = 12, .kijkY = 1, .kijkBreed = 6, .gevechten = 1,
         .brug = {0, 0, GEEN}, .schots = {11, 6, 5}, .oplossing = 0x3118, .vlag = FLAG_ONTDOOIERS_ZAAL2,
     },
     {
         .kaart = "....#.....#............#......#........~~~~~~~~~~~~1..S......a........OOO.#........OOO.#............#............#...",
         .wie = sWie2, .aantal = ARRAY_COUNT(sWie2), .y0 = 14, .ketels = 4, .sleeen = 1, .sleeId = {16},
-        .ketelGroep = 6, .hendelGroep = 7, .kijkX = 9, .kijkY = 4, .kijkBreed = 6,
+        .ketelGroep = 6, .hendelGroep = 7, .kijkX = 9, .kijkY = 4, .kijkBreed = 6, .gevechten = 2,
         .brug = {8, 3, 8}, .schots = {4, 3, 9}, .oplossing = 0x4CA9, .vlag = FLAG_ONTDOOIERS_ZAAL3,
     },
 };

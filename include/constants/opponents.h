@@ -107,9 +107,13 @@
 #define TRAINER_SIELO_CRISANTO                     1178
 #define TRAINER_SIELO_HERMINIA                     1177
 #define TRAINER_SIELO_NANDO                        1176
+#define TRAINER_SIELO_HERNANDO                     1137
 #define TRAINER_SIELO_CASIMIRO                     1141
 #define TRAINER_SIELO_OFELIA                       1140
+#define TRAINER_SIELO_TEODULO                      1136
 #define TRAINER_SIELO_REMIGIO                      1139
+#define TRAINER_SIELO_MARTINA                      1135
+#define TRAINER_SIELO_ANACLETO                     1134
 #define TRAINER_SIELO_LEOCADIA                     1138
 #define TRAINER_SIELO_WILHELMINA                   1175
 #define TRAINER_SIELO_SOEKI                        1174

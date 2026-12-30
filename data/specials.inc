@@ -332,6 +332,7 @@ gSpecials::
 	def_special Ontdooi_Kachel
 	def_special Ontdooi_Terug
 	def_special Ontdooi_Mag
+	def_special Ontdooi_Vecht
 	def_special Ontdooi_Smelt
 	def_special Ontdooi_Loop
 	def_special PlanetenHervat

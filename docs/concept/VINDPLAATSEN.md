@@ -14,6 +14,7 @@
 
 - **De kaart verandert:** pas de regel van die plek aan in `plekken.txt` (of voeg er een toe) en draai `python3 tools/grounded/vindplaatsen/vindplaatsen.py`. De tabellen in de ROM en dit document worden opnieuw gemaakt; daarna `make -j4`. Met `--proef` wordt er niets geschreven.
 - **Een soort hoort ergens anders:** pas zijn regel aan in `soorten.txt`.
+- **Hengels:** Old Rod op Altiplano Trail (Hoogvlakte), Good Rod bij Locro Lagoon (Rode lagune), Super Rod bij het Hoog meer; steeds van de visser.
 - **Regels:** elke eerste fase krijgt een plek, zo vroeg en passend mogelijk. Een evolutie komt pas in het wild voor als het level van die plek het toelaat. Een grastabel heeft twaalf verschillende soorten. Wie door een steen, een move of iets bijzonders evolueert, komt niet in het wild voor, net als eindfases vanaf lv 45 en de veertien nieuwe evoluties van bestaande Pokémon.
 - **Fase** = vóór welke gym je een plek hoort te bereiken, volgens het hoofdpad van regiokaart v5; 9 = League.
 - **Levels** komen uit de beta-wereld en zijn nog niet doorgerekend. De levelcurve komt pas als de kaart vaststaat. Nu al zichtbaar: het Inkapad en de Verlaten ruïnes (lv 34–38) horen bij de League maar zijn veel te laag.

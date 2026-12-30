@@ -1,0 +1,24 @@
+# Stinkling → Hoatoxin
+
+Soorten: Stinkling; Hoatoxin
+
+## Stinkling-lijn (hoatzin; Poison/Dark → Poison/Dark)
+- **Al besloten (26 nov, `sprites/stinkling_lijn/SPEC.md`, `IDEEEN.md` → "Originele Poison-lijn"):** Stinkling = "de hoatzin kuiken, die lelijke"; "klauwtjes ja, zuur nog niet". Hoatoxin = snavelmasker is de kop zelf; het gif is "een soort zuur"; "gewoon de uiteindes van de veren die vlekken hebben in die kleur"; aanvallende vleugel. Lelijk "op een pokemon manier, dat je hem niet vertrouwt". 2 fases.
+- **Technische velden (Claude, 21 dec, naar Stunky/Skuntank, de andere Poison/Dark-lijn in 2 fases):** catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):** categorie Stinkling A "Stinkbird", B "Ugly Chick"; Hoatoxin A "Plague Mask", B "Acid Plume". Abilities Stinkling A Stench / Tough Claws, B Stench / Run Away; Hoatoxin A Corrosion / Merciless, B Corrosion / Stench, C Corrosion / Intimidate. Stats Stinkling 50/60/45/50/45/65 (315); Hoatoxin A 75/65/65/115/75/105 (500, speciaal: zuur), B 75/110/70/65/75/105 (500, fysiek: snavel en vleugels) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 32, B lv 28 (zoals Stunky). Egg group A Flying, B Flying/Field; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
+- **Lore Stinkling (Jordi, 21 dec, letterlijk):** "Stinkling is een onhandig vogeltje met een enorme smerige geur. Hij wordt amper bedreigd omdat niemand in de buurt durft te komen van de geur die je lichaam actief in de problemen brengt."
+- **Lore Hoatoxin (Jordi, 21 dec, letterlijk):** "Hoatoxin weet door fermentatieprocessen enorm sterke giffen te creëren dat alles kan vergiftigen"
+- **Voorstel Pokédex (Claude, 21 dec; keuze open):**
+  - Stinkling A: "A clumsy chick with a terrible smell. / Few foes dare come near, as the odor / actively harms the body." B: "It is rarely hunted. Its foul stench / makes the body ill, so nothing dares / to approach this clumsy bird."
+  - Hoatoxin A: "Through fermentation, it brews toxins / so strong that there is nothing they / cannot poison." B: "It has mastered fermentation to make / extremely strong poisons. Not even / steel is safe from them." (steel = Corrosion, toevoeging Claude)
+- **Bij de lore (Claude):** Corrosion past letterlijk bij "alles kan vergiftigen"; Stench bij de geur van Stinkling.
+- **Extra voorstel abilities Stinkling (Claude, 21 dec):** C Stench / Poison Point (wie hem aanraakt kan vergiftigd raken).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "A, B, C akkoord, corrosion ook idd, akkoord" (in de volgorde van het bericht: Pokédex Stinkling A, Pokédex Hoatoxin B, abilities Stinkling C, Corrosion bij Hoatoxin, en de rest van het voorstel). In de ROM: categorie Stinkbird / Plague Mask; Stinkling Stench / Poison Point, 50/60/45/50/45/65 (315), EV Speed 1 (Claude); Hoatoxin Corrosion / Merciless, 75/65/65/115/75/105 (500), EV Sp. Atk 2 (Claude) (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 32; egg group Flying; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg (Pokédex-schaal als andere soorten van die lengte, Claude).
+- **Voorstel learnset (Claude, 21 dec; open).** Stinkling krijgt gas en geen zuur ("zuur nog niet"); zuur begint bij Hoatoxin.
+  - Stinkling (16): 1 Peck · 1 Poison Gas · 4 Leer · 7 Smog · 10 Scratch · 13 Flail (onhandig) · 16 Snarl · 19 Fury Swipes · 22 Clear Smog · 25 Venoshock · 28 Toxic · 31 Sludge · 35 Sucker Punch · 39 Dark Pulse · 44 Belch · 48 Sludge Bomb.
+  - Hoatoxin (25): 0 Acid Spray · 1 Acid Spray · 1 Acid · 1 Wing Attack · de moves van Stinkling op dezelfde levels · 37 Nasty Plot · 41 Gastro Acid · 46 Acid Rain · 52 Air Slash · 56 Sludge Wave.
+- **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "learnsets, TM's en egg moves akkoord, geen Fly". In de ROM zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
+- **Updraft (Jordi, 21 dec, letterlijk):** "updraft vind ik niet logisch nee". Hoatoxin kreeg die TM automatisch (regel: wie Tailwind of Air Slash kent); eraf gehaald. Stinkling idem voor Acid Rain, Overkill en Disco Inferno (stonden niet in de goedgekeurde lijst).
+- **TM's van alle eigen lijnen nagelopen (21 dec):** automatisch toegevoegde TM's buiten de goedgekeurde lijsten eraf. Jordi, letterlijk: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord". Gebleven: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice), Return (algemeen).

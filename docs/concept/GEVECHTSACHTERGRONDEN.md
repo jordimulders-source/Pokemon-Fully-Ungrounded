@@ -2,7 +2,11 @@
 
 **Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
 
-## Ronde 3: stijlproef (28 dec), wacht op Jordi
+## Ronde 3: stijlproef (28 dec): ronde 2 blijft de basis
+**Oordeel Jordi (30 dec):** "de silhouetten vind ik niet zo mooi. Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen gek genoeg. Daar zijn de bergen grootser, de bomen het mooist (al is C ook prima) en is de waterval het meest indrukwekkend." ("nu" = het vakje NU, ronde 2.) Dus: ronde 2 blijft, A valt af, C "ook prima" voor de bomen. Nog open uit zijn eerdere oordeel: te rechte lijnen in de lucht en te geometrische vormen.
+
+**Twee watervallen:** het vel toonde de versie van 27 dec; in de game staat sinds 28 dec de versie uit het gesprek "Minder Emerald" (gevecht en evolutie delen een tekening). Naast elkaar: `r3_stijl/waterval_oud_nieuw.png`. Keuze wacht op Jordi.
+
 **Jordi over ronde 2:** "de ideeën zijn goed, maar de graphics zijn nog niet allemaal even consistent, het lijkt soms een niet gedefinieerd genoeg als je snapt wat ik zeg, plus soms te rechte lijnen in de lucht, of teveel geometrische vormen"; "beetje vlekkerig, bijv de boom"; "ja de boom zelf is vlekkerig he als vorm bedoel ik"; "de manier waarop die getekend is bedoel ik vooral"; "maar het is een artstijl keuze"; "die ik niet zoals pokemon vind".
 
 Dezelfde jungle en sneeuwberg in drie tekenstijlen uit echte Pokémon-games (`gevechtsachtergronden/r3_stijl/`, `stijlproef.py`; vel_jungle.png en vel_sneeuw.png). Alleen beelden, niet in de ROM:

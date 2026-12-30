@@ -3062,7 +3062,7 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
             gBattleMons[battler].statStages[STAT_SPDEF] += 1;
         break;
     case HOLD_EFFECT_ROOM_SERVICE:
-        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && aiAbility != ABILITY_PERPETUAL_MOTION) // FU: Cryomet
             gBattleMons[battler].statStages[STAT_SPEED] -= 1;
     case HOLD_EFFECT_MIRROR_HERB:
         if (opponentStatDrop && gAiLogicData->abilities[opposingBattler] == ABILITY_DEFIANT)

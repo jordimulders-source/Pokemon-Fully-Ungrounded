@@ -1,4 +1,4 @@
-# Pokémon Fully Ungrounded – ideeën (ruwe verzameling)
+# Pokémon Fully Ungrounded – ideeën (ruwe verzameling; wat nog open ligt: `IDEEEN_OPEN.md`)
 
 Alles wat Jordi tijdens het brainstormen noemt, in steekwoorden. Het concept (`docs/concept/CONCEPT.md`) wordt hieruit opgebouwd.
 

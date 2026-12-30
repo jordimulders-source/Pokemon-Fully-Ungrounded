@@ -10,7 +10,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 | Onderwerp | Vaste regels | Stand | Werkwijze en lessen |
 |---|---|---|---|
 | Sprites, iconen, overworlds, Pokémon ontwerpen | `.claude/rules/sprites.md` | `docs/stand/SPRITES.md` | **altijd eerst `docs/lessen/SPRITE_KERN.md`** (meegeven aan elke sprite-agent); iconen `ICOON_WERKWIJZE.md`; overworlds `OVERWORLD_WERKWIJZE.md`; model van Gemini `SPRITE_WERKWIJZE.md` + `GEMINI.md`; trainerfoto's, vormen, kleurvarianten `GRAPHICS.md`; naslag bij twijfel: `SPRITE_NORM.md`, `SPRITE_OPDRACHT.md`, `SPRITE_REVIEW.md`, `SPRITING.md`, `FAKEMON_DESIGN.md`, `FAKEMON_CHECKLIST.md` |
-| Muziek en cries | `.claude/rules/muziek.md` | `docs/stand/MUZIEK.md` | **altijd eerst `docs/lessen/MUZIEK_KERN.md`**, daarna `MUZIEK_MELODIE.md`; cries `CRIES.md`; naslag `MUZIEK.md`, `tools/grounded/MUZIEK.md` |
+| Muziek en cries | `.claude/rules/muziek.md` | `docs/stand/MUZIEK.md` | **altijd eerst `docs/lessen/MUZIEK_KERN.md`** (hoofdregels + een eigen plan per nummer); melodie `MUZIEK_MELODIE.md`; cries `CRIES.md`; naslag `MUZIEK.md`, `tools/grounded/MUZIEK.md` |
 | Kaarten, dungeons, gyms, gebouwen, tilesets | `.claude/rules/kaarten.md` | `docs/stand/KAARTEN.md` | `docs/lessen/KAARTEN.md`, `docs/concept/ARTSTIJL.md` |
 | Teksten, dialogen, verhaal, humor | `.claude/rules/teksten.md` | `docs/stand/VERHAAL.md` | `docs/concept/VERHAAL.md`, `docs/lessen/NAASLAG.md` (Dialoogstudio) |
 | Soorten, moves, trainers, vindplaatsen, balans | `.claude/rules/soorten.md` | `docs/stand/POKEMON.md` | `docs/lessen/TRAINERS.md`, `docs/concept/SOORTEN_WERKWIJZE.md` |
@@ -22,7 +22,8 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 ## Waar staat wat
 | Plek | Inhoud |
 |---|---|
-| `docs/concept/` | wat er besloten is; index: `CONCEPT.md`; ruwe ideeën van Jordi: `IDEEEN.md` |
+| `docs/concept/` | wat er besloten is; index: `CONCEPT.md`; open ideeën: `IDEEEN_OPEN.md` (ruwe bron: `IDEEEN.md`) |
+| `docs/concept/pokemon/` | alles over één Pokémon: een bestand per lijn; index: `README.md` daar |
 | `docs/concept/NAMEN.md`, `LOCATIENAMEN.md` | de enige naamlijsten (Pokémon met spritepad; plaatsen) |
 | `docs/concept/sprites/` | per soort een map met `SPEC.md` en `af/` (eindversie); mappen heten naar de Pokémon; meer fases in één map = `<eerste soort>_lijn` (index: `README.md` daar) |
 | `docs/stand/` | hoe elk onderwerp ervoor staat |
@@ -32,7 +33,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 | `docs/tutorials`, `docs/changelogs`, `docs/install`, `migration_scripts`, `dev_scripts` | van upstream (expansion): niet verplaatsen of wijzigen, dan blijven updates te mergen |
 | `bronnen/`, `tilesets/` | bronmateriaal; niet in de ROM |
 
-- **Grote bestanden nooit in zijn geheel lezen:** `CHANGELOG.md` (1,2 MB), `docs/concept/POKEMON.md` (410 KB), `IDEEEN.md` (230 KB), `docs/lessen/GEMINI.md` (145 KB), `docs/concept/MUZIEK.md`, `cries/README.md`. Eerst `grep -n '^#'` of zoeken op de naam, dan het stuk lezen.
+- **Grote bestanden nooit in zijn geheel lezen:** `CHANGELOG.md` (1,2 MB), `docs/concept/IDEEEN.md` (230 KB), `docs/lessen/naslag/GEMINI_lessen.md` (145 KB), `docs/lessen/MUZIEK.md`, `tools/grounded/MUZIEK.md`, `docs/concept/MUZIEK.md`, `cries/README.md`. Eerst `grep -n '^#'` of zoeken op de naam, dan het stuk lezen.
 - `docs/concept/sprites/` heeft ±44.000 bestanden: zoek altijd in één soortmap, nooit in alles.
 
 ## Hoe we samenwerken
@@ -85,5 +86,5 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
 | Gyms en dungeons | acht gebouwen, vijf speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel |
 | Muziek | titelthema en battle themes van Mamallpa, Realm Trio, La Banda, trainer en Bleb Florp goedgekeurd; meerdere proeven wachten op Jordi |
-| Presentatie | eigen menu's, titelscherm en opening in de ROM; stijlproef gevechtsachtergronden wacht op Jordi |
+| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: ronde 2 blijft de basis, keuze waterval wacht op Jordi |
 | Verhaal | richting bekend, uitwerking open |

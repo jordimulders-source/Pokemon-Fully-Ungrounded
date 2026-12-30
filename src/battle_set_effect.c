@@ -379,13 +379,15 @@ static void HandleSetEffectClearSmog(struct BattleCalcValues *cv, struct SetEffe
     enum Stat stat;
     for (stat = 0; stat < NUM_BATTLE_STATS; stat++)
     {
-        if (gBattleMons[se->effectBattler].statStages[stat] != DEFAULT_STAT_STAGE)
+        if (gBattleMons[se->effectBattler].statStages[stat] != DEFAULT_STAT_STAGE
+         && !IsStatStageDropImpossible(se->effectBattler, stat, DEFAULT_STAT_STAGE)) // FU: Cryomet
             break;
     }
     if (IsBattlerTurnDamaged(se->effectBattler, EXCLUDING_SUBSTITUTES) && stat != NUM_BATTLE_STATS)
     {
         for (u32 i = 0; i < NUM_BATTLE_STATS; i++)
-            gBattleMons[se->effectBattler].statStages[i] = DEFAULT_STAT_STAGE;
+            if (!IsStatStageDropImpossible(se->effectBattler, i, DEFAULT_STAT_STAGE)) // FU: Cryomet
+                gBattleMons[se->effectBattler].statStages[i] = DEFAULT_STAT_STAGE;
         BattleScriptPush(se->script);
         gBattlescriptCurrInstr = BattleScript_MoveEffectClearSmog;
     }
@@ -856,7 +858,8 @@ static void HandleSetEffectTwinTails(struct BattleCalcValues *cv, struct SetEffe
     {
         for (stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
-            if (gBattleMons[battler].statStages[stat] > bestStage)
+            if (gBattleMons[battler].statStages[stat] > bestStage
+             && !IsStatStageDropImpossible(battler, stat, DEFAULT_STAT_STAGE)) // FU: Cryomet
             {
                 bestStage = gBattleMons[battler].statStages[stat];
                 bestStat = stat;
@@ -1465,6 +1468,8 @@ static void HandleSetEffectStealStats(struct BattleCalcValues *cv, struct SetEff
 
         if (IsUpperRealmBlockingBoosts(cv->battlerAtk)) // FU: Kunturay
             break;
+        if (IsStatStageDropImpossible(se->effectBattler, stat, DEFAULT_STAT_STAGE)) // FU: Cryomet
+            continue;
         if (stageToSteal > DEFAULT_STAT_STAGE && gBattleMons[cv->battlerAtk].statStages[stat] != MAX_STAT_STAGE)
         {
             atLeastOneStatStolen = TRUE;

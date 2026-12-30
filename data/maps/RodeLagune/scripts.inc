@@ -20,7 +20,15 @@ RodeLagune_EventScript_Npc2::
 	end
 
 RodeLagune_EventScript_Npc3::
-	msgbox RodeLagune_Text_Npc3, MSGBOX_NPC
+	lock
+	faceplayer
+	checkitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, TRUE, RodeLagune_EventScript_Npc3Klaar
+	msgbox RodeLagune_Text_Npc3, MSGBOX_DEFAULT
+	giveitem ITEM_GOOD_ROD
+RodeLagune_EventScript_Npc3Klaar:
+	msgbox RodeLagune_Text_Npc3Klaar, MSGBOX_DEFAULT
+	release
 	end
 
 RodeLagune_EventScript_Rufino::
@@ -49,7 +57,15 @@ RodeLagune_Text_Npc2:
 RodeLagune_Text_Npc3:
 	.string "Things do live in there. I caught\n"
 	.string "one. It looked as surprised as I\l"
-	.string "was.$"
+	.string "was.\p"
+	.string "I brought two rods today. My wife\n"
+	.string "says nobody needs two rods. Take\l"
+	.string "this one, and she is right again.$"
+
+RodeLagune_Text_Npc3Klaar:
+	.string "That one sinks a little deeper\n"
+	.string "than an Old Rod. Different things\l"
+	.string "live down there.$"
 
 RodeLagune_Text_RufinoIntro:
 	.string "The ground is warm here! Good for\n"

@@ -1275,6 +1275,15 @@ bool32 IsBattlerHealBlocked(enum BattlerId battler)
 }
 
 // FU: Upper Realm (Kunturay). Zolang hij op het veld staat kan de overkant geen stats verhogen.
+// FU: Perpetual Motion (Jordi, 30 dec: "perpetual motion kan nooit speed drops krijgen")
+// Voor effecten die een stand rechtstreeks overschrijven (wissen, stelen, omdraaien, ruilen, overnemen)
+bool32 IsStatStageDropImpossible(enum BattlerId battler, enum Stat stat, s32 newStage)
+{
+    return stat == STAT_SPEED
+        && newStage < gBattleMons[battler].statStages[stat]
+        && GetBattlerAbility(battler) == ABILITY_PERPETUAL_MOTION;
+}
+
 bool32 IsUpperRealmBlockingBoosts(enum BattlerId battler)
 {
     return IsAbilityOnSide(GetOppositeBattler(battler), ABILITY_UPPER_REALM) != 0;
@@ -4980,6 +4989,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 {
                     if (gBattleMons[partner].statStages[i] > gBattleMons[battler].statStages[i] && IsUpperRealmBlockingBoosts(battler))
                         continue; // FU: Kunturay
+                    if (IsStatStageDropImpossible(battler, i, gBattleMons[partner].statStages[i]))
+                        continue; // FU: Cryomet
                     gBattleMons[battler].statStages[i] = gBattleMons[partner].statStages[i];
                 }
                 // Copy crit boosts (Focus Energy, Dragon Cheer, G-Max Chi Strike)

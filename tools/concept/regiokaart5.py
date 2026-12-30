@@ -5,7 +5,7 @@
 # Stijlregels (afgekeken van Hoenn): alleen Hoenn-kleuren; hoogte = geneste vlekken die naar binnen lichter worden
 # (lichtste groen zeldzaam), donkergroene rand van 2-7 px langs elke kust en elk meer, geen spikkels (eilandjes >= 24 px,
 # licht midden), vlakke oppervlakken (zee, zand, zout) in strepen van 1 px, routes lichter boven hoger terrein.
-# v4 (9 dec): vorm van v3, plaatsen/routes volgens MAPPING.md §8, werktitels. Uitvoer v5: docs/concept/regiokaart5.png (kaal) en regiokaart5_namen.png (met namen en legenda).
+# v4 (9 dec): vorm van v3, plaatsen/routes volgens MAPPING.md §8, werktitels. Uitvoer v5: docs/concept/regiokaart/regiokaart5.png (kaal) en regiokaart5_namen.png (met namen en legenda).
 # v5 (15 dec): v4 gekrompen naar 28x15 vakken, de maat van de kaart in de game (Jordi: "liever krimpen voor het overzicht").
 #   Alle vormen blijven in v4-coördinaten (48x28) en worden via SX/SY omgerekend; plaatsen en routes in v5-vakken.
 # Draaien vanuit de repo-root: python3 tools/concept/regiokaart5.py  (--grid drukt een vakkenraster af)
@@ -521,7 +521,7 @@ for name, x, y, kind, side, gym in PLACES:
             blk[m] = tile[m]
 
 out = Image.fromarray(img)
-out.resize((PW * 3, PH * 3), Image.NEAREST).save('docs/concept/regiokaart5.png')
+out.resize((PW * 3, PH * 3), Image.NEAREST).save('docs/concept/regiokaart/regiokaart5.png')
 
 # ---------- versie met namen en legenda (onder de kaart) ----------
 S = 7
@@ -590,7 +590,7 @@ for ci, col in enumerate(cols):
     for text, f in col:
         dr.text((24 + ci * 512, yy), text, font=f, fill=(255, 255, 255))
         yy += 23 if f is head else 22
-canvas.save('docs/concept/regiokaart5_namen.png')
+canvas.save('docs/concept/regiokaart/regiokaart5_namen.png')
 import sys
 if '--grid' in sys.argv:
     print('   ' + ''.join(str(x % 10) for x in range(W)))

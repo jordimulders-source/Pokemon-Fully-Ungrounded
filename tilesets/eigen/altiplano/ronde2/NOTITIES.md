@@ -1,6 +1,6 @@
 # Altiplano, ronde 2
 
-Secondary op de Andes-primary. Opnieuw maken: `python3 tools/concept/tiles/altiplano_r2.py`.
+Secondary op de Andes-primary. Opnieuw maken: `python3 tools/concept/archief/tiles/altiplano_r2.py`.
 Bestanden zoals in ronde 1, plus `vergelijking_1x.png` / `vergelijking_2x.png` (ronde 1 | ronde 2 | Route 113).
 
 ## Hoenn-basis (Fallarbor-secondary, omgekleurd)

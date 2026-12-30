@@ -1,8 +1,8 @@
 # Andes-primary (ronde 2)
 
 Gedeelde primary voor La Paz, de altiplano en later andere Andes-gebieden (door Jordi bevestigd, 22 okt).
-Opnieuw maken: `python3 tools/concept/tiles/andes_primary.py`. Voorbeelden: `voorbeeld_*.png` (echte Hoenn-kaarten
-met deze primary: `python3 tools/concept/tiles/r2_preview.py <Kaart> <uit.png> [x0 y0 x1 y1]`).
+Opnieuw maken: `python3 tools/concept/archief/tiles/andes_primary.py`. Voorbeelden: `voorbeeld_*.png` (echte Hoenn-kaarten
+met deze primary: `python3 tools/concept/archief/tiles/r2_preview.py <Kaart> <uit.png> [x0 y0 x1 y1]`).
 
 ## Opbouw
 - **Kopie van General**: zelfde 512 tegels, metatiles, gedrag en animaties (water, bloemen, watervallen; de

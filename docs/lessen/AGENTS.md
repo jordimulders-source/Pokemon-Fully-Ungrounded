@@ -18,6 +18,7 @@ Lees vóór het starten of samenvoegen van agents en bij git-werk. Opgesplitst u
 - **Schijf vol** (8 okt–10 okt): oude agent-worktrees (±585 MB elk) na het samenvoegen weghalen (`git worktree remove --force`, branch blijft); controleer eerst `git status` en `merge-base --is-ancestor`. **Nooit de worktree van een agent die nog (of weer) aan het werk is** (v0.9.292: een agent die na v1 een v2-opdracht kreeg, verloor zijn worktree; `-f -f` negeert het slot). Alleen agents die klaar zijn én geen vervolgopdracht hebben.
 - **Parallelle sessies:** check bij een nieuwe opdracht eerst of een andere `claude/*`-branch dezelfde punten al deed (`TESTRUN.md`, `git log HEAD..origin/<branch>`); anders dubbel werk en conflicten (Leftovers, Johnson, Colress-levels op 15 okt).
 - **Nooit `cd <map>; rm *`** in één Bash-regel: de veiligheidscheck blokkeert het hele commando (ook de commits ervoor). Gebruik volledige paden.
+- **Documenten verplaatst of gesplitst (30 dec):** `python3 tools/grounded/repo_check.py` vindt kapotte verwijzingen in CLAUDE.md, regels, stand en TODO; `--index` ververst de twee indexen. Scripts niet verwijderen maar naar `archief/`, en eerst kijken wie ze importeert.
 
 ## Upstream-merge (expansion 1.14.4 → 1.17.1, 23 okt)
 - Zet eerst hernoemde API's mechanisch om; los pas daarna conflicten op. Bij sterk herschreven bestanden upstream als basis nemen en onze blokken erin porten ('ours' geeft oude API in nieuwe code).

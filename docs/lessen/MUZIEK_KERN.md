@@ -3,6 +3,8 @@
 Samenvatting van alle muzieklessen (26 dec, na Battle! Klunp). Naslag bij twijfel: `MUZIEK.md` (alle lessen met Jordi's woorden), `MUZIEK_MELODIE.md`
 (melodie verdelen), `tools/grounded/MUZIEK.md` (techniek), `docs/concept/MUZIEK.md` (status en oordelen per nummer). Spreekt iets elkaar tegen, dan geldt deze pagina.
 
+**Eerst ook `docs/concept/muziek/GO_NOGO.md`** (wat Jordi goed en fout vindt, op een rij) en de meettabel in `THEMA_ONDERZOEK.md` (hoe Emerald een route, stad en gevecht opbouwt).
+
 ## 0. Vóór de eerste noot (Jordi, 27 dec: "je doet weer hetzelfde als altijd, weer een instrument de hele melodie laten bepalen")
 Ging mis bij Discogrot ronde 1: `MUZIEK_MELODIE.md` niet gelezen, en gemiddelde metingen ("genoeg lijnen") als goedkeuring gebruikt. Daarom, ook voor korte clips en ook bij een genre:
 1. Lees **eerst** `MUZIEK_MELODIE.md` en `docs/concept/muziek/LAGEN_STUDIE.md`.

@@ -9858,3 +9858,22 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Binnen:** de boomhut met de stam door de kamer zit alleen nog in de jungle.
 - Blind gekeurd door drie agents en daarna nog een keer hersteld. In de emulator: alle 71 kaarten bezocht, alle zeven dungeons nagespeeld (26 routes). Vrij: ±10,6 MB.
 - Nog open: `docs/concept/kaarten/keuring_27dec/README.md`.
+
+### [v.0.0.2209] - Repo opgeruimd en geordend
+- Jordi: "Ga de repo eens netjes ordenen, opruimen, sorteren, Claude proof maken". Niets weggegooid, alleen verplaatst; aan de game verandert niets.
+- **`CLAUDE.md`** van 86 KB naar ±12 KB. Dat bestand laadt in elke sessie; de rest staat nu per onderwerp:
+  - `.claude/rules/` (sprites, muziek, kaarten, teksten, soorten): Jordi's vaste regels, letterlijk;
+  - `docs/stand/`: hoe elk onderwerp ervoor staat, met een README over bijwerken.
+- **`TODO.md`** in drie delen: kan Claude zelf, wacht op Jordi, later. Afgeronde onderdelen staan in `docs/stand/TODO_ARCHIEF.md`; de werkwijze voor een nieuwe soort in `docs/concept/SOORTEN_WERKWIJZE.md`.
+- **Indexen:** `docs/concept/sprites/README.md` (welke map hoort bij welke Pokémon), `tools/grounded/README.md` (alle scripts per groep), en een kop met wegwijzer in de README.
+- **Archief:** scripts voor verdwenen Ungrounded-kaarten en -personages naar `tools/grounded/archief/`, de afgekeurde tegelproeven naar `tools/concept/archief/`.
+- **Gesorteerd:** regiokaarten in `docs/concept/regiokaart/`, oude spritevellen in `docs/concept/sprites/overzichten/`, geneuriede opnames in `docs/concept/muziek/neurie/`. Verwijzingen zijn meegegaan.
+- **Verouderd rechtgezet:** cries stonden nog als "niet in de ROM", stats en evoluties als "nog te bespreken".
+- Nieuw: `tools/grounded/repo_check.py` controleert de grootte van deze bestanden, kapotte verwijzingen en de indexen; `--index` maakt de indexen opnieuw.
+
+### [v.0.0.2210] - Muziek: go's en no-go's, onderzoek en acht mogelijke nummers
+- Jordi: "Ga op basis van de muzieksessies goed analyseren wat gos en no gos zijn voor de soundtrack en ga alvast wat mogelijke nummers componeren".
+- **Analyse:** `docs/concept/muziek/GO_NOGO.md`, met Jordi's eigen woorden per punt en wat dan wel werkt.
+- **Onderzoek:** `docs/concept/muziek/THEMA_ONDERZOEK.md`. 45 nummers uit Emerald en FireRed/LeafGreen gemeten (route, stad, gevecht) en genres opgezocht; bronnen van internet alleen via zoekresultaten gelezen.
+- **Acht mogelijke nummers** (`docs/concept/muziek/kandidaten/`): wild gevecht (chicha), La Caltura (morenada), eerste route (taquirari), woestijn (western), jungle (kawina), gym leader (maracatu), Helado Heights (wals) en el presidente (tango nuevo). Hele lussen, elk door iets anders gedragen, geen weggevallen noten. Niet in de ROM; wachten op Jordi.
+- Nieuw gereedschap: `fu_kandidaten.py`, `thema_studie.py`, `wrijving.py`; `motief_opnemen.py` kan de kandidaten opnemen.

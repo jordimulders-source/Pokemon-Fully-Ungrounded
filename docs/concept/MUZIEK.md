@@ -1,5 +1,7 @@
 # Muziek
 
+**Go's en no-go's op een rij (30 dec): `muziek/GO_NOGO.md`** · onderzoek naar themes en genres: `muziek/THEMA_ONDERZOEK.md` · acht mogelijke nummers, wachten op Jordi: `muziek/kandidaten/README.md`.
+
 **Plan voor de hele OST (voorstel, 23 dec): `muziek/OST_PLAN.md`** (gevechten, routes, steden).
 
 ## Besloten

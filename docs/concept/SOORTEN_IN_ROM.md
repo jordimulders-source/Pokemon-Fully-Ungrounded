@@ -14,8 +14,6 @@ Alle 137 soorten uit `NAMEN.md` zitten in de ROM: 135 via de generator, Grimer e
 - Eigen animaties aan: Kunturay, Pumakay, Yakuray, Mamallpa (front + rug), Regicosmo, Hitmonchan (regional) (shoryuken).
 
 ## Nog open (VOORLOPIG of nog niet gedaan)
-- Base stats (nu 60 overal, legendaries 90), abilities (nu Ball Fetch als plaatshouder), moves (Tackle/Growl), geslacht (50%, starters 87,5% man, legendaries geen), catch rate, EXP, EV's, groei, egg groups: samen bespreken, met de hele dex in beeld (`TODO.md`).
-- Pokédex: categorie ("Unknown"), lengte/gewicht (1,0 m / 10 kg), tekst ("still being gathered") en dus ook de lengte/gewicht-sortering.
-- Evoluties: zodra stats en methodes besproken zijn.
+- Stats, abilities, moves, Pokédex en evoluties: **af voor alle lijnen** (20–22 dec; `docs/stand/POKEMON.md`).
 - Regionale vormen zijn nog niet als vorm in de Pokédex te bekijken (geen vormtabel); de Pokédex toont de basissoort.
 - Kleurvarianten (6 skins), overworld-sprites (later; nu de vervangsprite).

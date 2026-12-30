@@ -54,7 +54,7 @@ Lees vóór je een kaart, route, grot, stad of tileset bouwt. Opgesplitst uit CL
 ## Werkwijzen
 
 ### Een route bouwen
-Blauwdruk: **Route 135 en 136** (`tools/grounded/maptools/route135.py`, `route136.py`). Bouw elke kaart met een script (vaste seed), nooit met de hand.
+Blauwdruk: **Route 135 en 136** (`tools/grounded/archief/maptools/route135.py`, `route136.py`). Bouw elke kaart met een script (vaste seed), nooit met de hand.
 - Grootte: gemiddeld of net onder gemiddeld (2400–3200 tiles, bijv. 60×40).
 - Hoogteverschillen met `terrace(..., face=...)`; trappen = stenen Hoenn-trap (General 175 links / 207 rechts, 2 breed, per rij in de klifwand), zoals Route 119.
 - Randen: vaste Hoenn-randbomen (`hforest`, op sneeuw `htree_*`), ook in `border.bin`. Geen losse overlappende bomen; bomen sluiten aan op bestaande bomen.
@@ -70,7 +70,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 ### Een stad bouwen
 - Gebouwen en stadsgrond komen uit de stads-tileset `snow_town` (`python3 tools/grounded/snow_tileset.py --town`; bouwscript `ashfrost.py`). Controleer in de bronsheet waar een gebouw echt begint (sommige daken beginnen halverwege een rij).
 - Pokémon Center: `*_PokemonCenter_1F/2F` op de standaard layouts, heal location in `src/data/heal_locations.json`, `setrespawn` in de 1F. Mart en huizen op de vanilla layouts.
-- Nieuwe mapsec: `region_map_sections.json`, beide popup-tabellen in `src/map_name_popup.c`, en op de Town Map (zie Stand van zaken).
+- Nieuwe mapsec: `region_map_sections.json`, beide popup-tabellen in `src/map_name_popup.c`, en op de Town Map (`docs/stand/KAARTEN.md`).
 
 ### Nieuwe NPC's en trainers
 - Teams en levels: zie "Trainer parties". Teksten: **meteen een placeholder in de toon van dit project** (serieuzer verhaal, droge humor waar het past; zie Toon) (Jordi, 5 okt: "dat mag je voortaan doen"): droog, absurd, donker, self-aware, popcultuur, soms de vierde wand doorbrekend. Lees eerst wat bestaande teksten van Jordi en de humor-entries in de changelog (v0.6.x). Kort houden. Geldt ook voor teksten die subagents schrijven: geef ze deze opdracht mee. Jordi herschrijft wat hij wil via de Dialoogstudio.
@@ -81,7 +81,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - Valkuilen: savestates zijn ongeldig na een rebuild; `data/scripts/debug.inc` nooit committen; grote JSON-bestanden (`wild_encounters.json`, `layouts.json`, `map_groups.json`) tekstueel bewerken, niet via `json.dump`; trainer-AI in `trainers.party` met bestaande namen (bijv. `Check Bad Move / Try To Faint`); nieuwe kaarten achteraan hun groep in `map_groups.json` (nieuwe eigen kaarten in `gMapGroup_Grounded`).
 
 ### Afronden van een stuk werk
-`make -j4` slaagt → changelogsectie → **Stand van zaken** bijwerken (kort) → commit en push. Bij een kaart: één render van de hele kaart naar Jordi (plus emulatorbeelden als er iets te zien valt). Geen ROM tenzij gevraagd.
+`make -j4` slaagt → changelogsectie → de **stand** bijwerken (`docs/stand/`, kort) → commit en push. Bij een kaart: één render van de hele kaart naar Jordi (plus emulatorbeelden als er iets te zien valt). Geen ROM tenzij gevraagd.
 - **Gebouwen: van voren én van bovenaf (Jordi, 22 dec: "te frontaal"):** vloeren, terrassen en daken krijgen echte diepte (12+ px per bovenvlak), muren worden lager; een randje van 3–5 px leest als plat.
 - **Gebouw op pixelmaat bouwen, niet een tekening verkleinen (Jordi, 22 dec: "nog teveel een tekening en nog niet genoeg een sprite/een gebouw"):** losse blokken van 8 px hoog met lichtkant, schaduwkant en voeg, dikke lichte dekranden, slagschaduw; geen dunne zwarte lijnen om gladde vlakken. Geldt ook voor Huacasa in de overworld (`huacasa_bouw.py`).
 - **Inca-bouw leest westers met rechte banken en nette bakstenen (Jordi, 22 dec: "te hoekig", "te westers"):** ongelijke stapelstenen (`pirca()` in `huacasa_terras.py`), terrassen in een lichte bocht met gras, dakloze huisjes zonder doorlopende lichte daklijst.

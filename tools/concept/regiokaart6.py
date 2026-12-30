@@ -2,7 +2,7 @@
 Gebruikt het land en de tekenstijl van regiokaart5.py; alleen biomen, plaatsen, routes en legenda verschillen.
 Regel van de Hoenn-kaart (Jordi, 27 dec: iconen "wat druk", gele vlakken "was op de Hoenn map niet toch?"): alleen steden en
 dorpen een icoon, elke weg een gewone doorlopende baan met groen ertussen, jungle als vlekken.
-python3 tools/concept/regiokaart6.py -> docs/concept/regiokaart6_namen.png + telling van lussen en doodlopende plekken."""
+python3 tools/concept/regiokaart6.py -> docs/concept/regiokaart/regiokaart6_namen.png + telling van lussen en doodlopende plekken."""
 import re
 s = open('tools/concept/regiokaart5.py').read()
 def ruil(a, b, n=1):
@@ -52,7 +52,7 @@ blok("SEALINES = [", "\nriver_route", "[(25, 10), (19, 10)], [(16, 14), (26, 14)
 ruil("river_route = np.zeros((H, W), bool)", "river_route = np.zeros((H, W), bool)\nriver_route[10, 19:25] = True; river_route[10:12, 5] = True   # bevaarbaar: verdronken woud en Wijnrivier")
 ruil("ICONS[kind]):\n        for c, tile", "ICONS[kind] if kind != 'spot' else []):\n        for c, tile")
 ruil("dr.text((tx, ty), name, font=font, fill=(255, 255, 255)", "dr.text((tx, ty), name, font=font if kind != 'spot' else small, fill=(255, 255, 255) if kind != 'spot' else (214, 226, 240)")
-ruil("regiokaart5.png'", "regiokaart6.png'"); s = s.replace("canvas.save('docs/concept/regiokaart5_namen.png')", "canvas.save('docs/concept/regiokaart6_namen.png')")
+ruil("regiokaart5.png'", "regiokaart6.png'"); s = s.replace("canvas.save('docs/concept/regiokaart/regiokaart5_namen.png')", "canvas.save('docs/concept/regiokaart/regiokaart6_namen.png')")
 a = s.index("cols = [\n"); b = s.index("for ci, col in enumerate(cols):")
 s = s[:a] + '''cols = [
     [('Regiokaart v6 – VOORSTEL Claude, 27 dec (r3)', head), ('v5 met grotere jungle, minder woestijn, meer lussen', small), ('', small),

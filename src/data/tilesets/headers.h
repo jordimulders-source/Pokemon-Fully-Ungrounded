@@ -911,7 +911,7 @@ const struct Tileset gTileset_SkyPillarReverse = // Project Grounded: omgekeerde
 };
 
 // Project Grounded: Darkrai's nachtmerrie (MtPyre_Nightmare): tiles en metatiles van General/Facility met donkerpaarse
-// paletten (tools/grounded/maptools/darkrai_nightmare.py)
+// paletten (tools/grounded/archief/maptools/darkrai_nightmare.py)
 const struct Tileset gTileset_NightmareGeneral =
 {
     .isCompressed = TRUE,
@@ -957,7 +957,7 @@ const struct Tileset gTileset_ToadstoolHollow = // Project Grounded: Toadstool H
 };
 
 
-// Project Grounded: Safari Zone, fairy (tools/grounded/maptools/safari_tilesets.py)
+// Project Grounded: Safari Zone, fairy (tools/grounded/archief/maptools/safari_tilesets.py)
 const struct Tileset gTileset_SafariFairyGeneral =
 {
     .isCompressed = TRUE,
@@ -980,7 +980,7 @@ const struct Tileset gTileset_SafariFairy =
     .callback = InitTilesetAnim_Fortree,
 };
 
-// Project Grounded: Safari Zone, thunder (tools/grounded/maptools/safari_tilesets.py)
+// Project Grounded: Safari Zone, thunder (tools/grounded/archief/maptools/safari_tilesets.py)
 const struct Tileset gTileset_SafariThunderGeneral =
 {
     .isCompressed = TRUE,
@@ -1003,7 +1003,7 @@ const struct Tileset gTileset_SafariThunder =
     .callback = InitTilesetAnim_Fallarbor,
 };
 
-// Project Grounded: Safari Zone, spook (tools/grounded/maptools/safari_tilesets.py)
+// Project Grounded: Safari Zone, spook (tools/grounded/archief/maptools/safari_tilesets.py)
 const struct Tileset gTileset_SafariSpookGeneral =
 {
     .isCompressed = TRUE,
@@ -1027,7 +1027,7 @@ const struct Tileset gTileset_SafariSpook =
 };
 
 // Project Grounded: Rocket-hideout onder Fortree Jungle. Tiles/metatiles van General en Facility, eigen (Rocket-)paletten
-// (tools/grounded/maptools/rocket_hideout.py)
+// (tools/grounded/archief/maptools/rocket_hideout.py)
 const struct Tileset gTileset_RocketGeneral =
 {
     .isCompressed = TRUE,
@@ -1159,18 +1159,18 @@ const struct Tileset gTileset_UnchartedIsle = // Project Grounded: Keldeo-eiland
 // Project Grounded: Glimwood Tangle (tools/grounded/maptools/glimwood.py)
 // Project Grounded: Glimwood Tangle (tools/grounded/maptools/glimwood.py)
 // Project Grounded: Glimwood Tangle (tools/grounded/maptools/glimwood.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
-// Project Grounded: Area Zero (tools/grounded/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
+// Project Grounded: Area Zero (tools/grounded/archief/maptools/area_zero_tiles.py)
 
 // ultra_space { (tools/grounded/maptools/ultra_space.py: Ultra Space, tiles/metatiles van de basistileset met eigen paletten)
 // }

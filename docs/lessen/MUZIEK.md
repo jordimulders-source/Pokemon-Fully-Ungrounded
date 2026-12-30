@@ -194,3 +194,6 @@
 - **Charango op een gevecht (27 dec):** geen akkoorden van drie noten in korte slagen (de naklank vult alle tien stemmen); gebroken akkoord op programma 25 kost een of twee stemmen. Shaker op PSG-ruis (122) kost er geen.
 - **`music_lint.py` en `dominant_check.py` op proefclips (27 dec, Discogrot):** zonder regel in `midi.cfg` kent de lint de voicegroup niet en meldt hij onterecht te veel noten; zet MIDI en regel er tijdelijk in en haal ze weer weg.
 - **Open hihat op een eigen drumspoor (27 dec):** in het kick-spoor kwam hij niet boven de mix uit (5-12 kHz ±4 dB te laag); disco staat of valt met die hihat tussen de tellen.
+- **Hele lussen binnen de stemmen krijgen (30 dec):** shaker en hihat op PSG (122) en een lopende motor op blokgolf (82/83) kosten geen DirectSound-stem; daarmee kwamen gym en tango van 4 naar 6-9 inzetten per seconde zonder dat er noten wegvielen.
+- **`wrijving.py` (30 dec):** meldt lange halve-toonsbotsingen tussen partijen en het bereik per partij; vangt valse noten vóór de opname. In 3/4 `--bl 12` meegeven.
+- **Energie per deel meten, niet over het hele nummer (30 dec):** een stil middenstuk trekt het gemiddelde omlaag en laat een goed gevecht traag lijken.

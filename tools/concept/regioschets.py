@@ -1,5 +1,5 @@
 """Schematische regioschets v1 (9 dec). Blokjes en lijnen, werktitels, geen echte plaatsnamen.
-Uitvoer: docs/concept/regioschets1.png"""
+Uitvoer: docs/concept/regiokaart/regioschets1.png"""
 from PIL import Image, ImageDraw, ImageFont
 import math, os
 
@@ -119,5 +119,5 @@ for lab,k in [("route","route"),("later open / blokkade","later"),("water/boot",
     d.text((lx+48,ly),lab,fill=(30,30,30),font=fs); lx+=60+d.textlength(lab,font=fs)
 for lab,c in [("gymstad",(220,60,50)),("hub/dorp",(70,120,200)),("plek/dungeon",(250,232,180)),("later bereikbaar",(245,245,245))]:
     d.rectangle([lx,ly,lx+22,ly+16],fill=c,outline=(80,80,80)); d.text((lx+28,ly),lab,fill=(30,30,30),font=fs); lx+=40+d.textlength(lab,font=fs)
-out=os.path.join(os.path.dirname(__file__),"../../docs/concept/regioschets1.png")
+out=os.path.join(os.path.dirname(__file__),"../../docs/concept/regiokaart/regioschets1.png")
 img.save(out); print(out)

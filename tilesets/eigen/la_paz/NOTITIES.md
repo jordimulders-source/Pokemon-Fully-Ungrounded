@@ -1,7 +1,7 @@
 # La Paz (startstad): concept-tileset
 
-Secondary bij de General-primary (paletten 6–12). Opnieuw maken: `python3 tools/concept/tiles/la_paz_tiles.py`
-(vaste seed, gedeelde hulpjes in `tools/concept/tiles/tilelib.py`). Nog niet in de game; geen kaarten.
+Secondary bij de General-primary (paletten 6–12). Opnieuw maken: `python3 tools/concept/archief/tiles/la_paz_tiles.py`
+(vaste seed, gedeelde hulpjes in `tools/concept/archief/tiles/tilelib.py`). Nog niet in de game; geen kaarten.
 
 ## Bestanden
 - `tiles.png`, `palettes/06–12.pal`, `metatiles.bin`, `metatile_attributes.bin`: zoals een GBA-secondary ze heeft.

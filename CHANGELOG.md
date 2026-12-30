@@ -10275,3 +10275,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2297] - Gymleaders: drie aces vast
 - Silicobra (regional) voor Salvador, Ledinaut voor Joaninha (met Lanymph in het team), Cosmodome voor Cosmo. Nieuwe kandidaten voor de andere vijf: `docs/concept/sprites/gymleaders/vel_aces_r2.png`.
+
+### [v.0.0.2298] - Gymleaders: Pitarex voor Ray
+- Pitarex is de ace van Ray. Eigen ontwerpen voor Nieves, Amara en Siouxsie: `docs/concept/sprites/gymleaders/vel_aces_r3.png`.

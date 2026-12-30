@@ -9,7 +9,7 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 4 Dragon, Las Ruincas | **Amara**, sterke oude vrouw met hamer (kop van Garchomp) en Inca-ridderharnas | **front af**: `amara/af/amara.png`; ace open |
 | 5 Poison, Malos Aires | **Siouxsie**, goth girl | **front af**: `siouxsie/af/siouxsie.png`; ace open |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | **front af**: `joaninha/af/joaninha.png`; **ace Ledinaut**, Lanymph in het team |
-| 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; ace open |
+| 7 Grass, Switi Moksi City | **Ray**, de kok | **front af**: `ray/af/ray.png`; **ace Pitarex** |
 | 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | **front af**: `cosmo/af/cosmo.png`; **ace Cosmodome** |
 
 - **Stijl (Jordi, 30 dec):** "Iedereen behalve Ray ziet er echt als een anime character uit", "als in pokemon game anime stijl he". Staat als blok STYLE in alle prompts behalve die van Ray.
@@ -48,3 +48,8 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
   - Siouxsie: Salazzle, Drapion, Venomoth, Roserade, Seviper
   - Ray: Ludicolo, Pitarex, Tangrowth, Exeggutor, Guarangle
 - **Ignacio (Jordi, 30 dec, letterlijk):** "ik dacht aan blasphlamous voor ignacio, maar vraag me af of dat niet net te vroeg is, hitmonlee moet sws ook in zijn team". Hitmonlee (regional) zit dus vast in het team. Blasphlamous evolueert op 32, de ace van gym 3 staat op ±30. Voorstel van Claude: ace Blasphlamous op lv 32, de rest van het team rond 30; evolutielevel (keuze van Jordi) blijft 32. Wacht op Jordi.
+- **Ray = Pitarex (Jordi, 30 dec, letterlijk):** "Ray krijgt Pitarex. Hebben we voor de rest geen origineel ontworpen pokemon meer als ace?"
+- **Ronde 3 (Claude, wacht op Jordi):** alle eigen ontwerpen die op het gymlevel kunnen, `vel_aces_r3.png` (`vel_aces_r3.py`); eerste = voorkeur van Claude.
+  - Nieves (24): Gnometrotter (Ice), Saunowman, Clionice, Hitmonchan (regional), Poliwhirl (regional; pas vanaf 25)
+  - Amara (36): Altaria (regional), Dundragoon, Supernyx
+  - Siouxsie (47): Buzzquito, Hoatoxin, Poliwrath (regional), Gengas, Pincurchin (regional)

@@ -10053,7 +10053,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Pc, wereldbol, wandkaart, sokkels, poefen en zoutberg opnieuw; de andere meubels in alle zes de kamers rustiger, met de donkere binnenlijnen erin.
 - Nieuwe vaste eis VLEK in de asset-controle. Nog niet in de ROM.
 
-### [v.0.0.2245] - Plaatsnamen overal in de documentatie
+### [v.0.0.2245] - Gevechtsachtergronden: wolken zonder rechte onderkant
+- Jordi over Canopia: "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof", en: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 in de galerij, alleen de wolken zijn anders. Nog niet in de ROM.
+
+### [v.0.0.2246] - Plaatsnamen overal in de documentatie
 - Jordi: "zorg dat de namen overal goed in de documentatie staat". Bijna 800 werktitels omgezet in de documenten waar we nog uit werken; de eerste keer per document staat de werktitel er tussen haakjes bij. Logboeken, SPEC's, oude proeven en Jordi's eigen woorden blijven zoals ze waren.
 - De regiokaart (`regiokaart6_namen.png`) opnieuw getekend met de echte namen.
 - Nieuw: `tools/grounded/plaatsnamen.py` vindt en vervangt achtergebleven werktitels.

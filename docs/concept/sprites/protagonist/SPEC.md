@@ -27,7 +27,7 @@ Max. 7 tekens (`PLAYER_NAME_LENGTH`). Jordi, 30 dec, letterlijk: "Vrouw met de b
 | blonde man | **Mads** (Jordi, 30 dec, naar Mads Mikkelsen) |
 
 ### Keuzelijst in het naammenu
-Voorstel Claude; Jordi (30 dec): "zuri mag nog vervangen worden", verder geen wijzigingen. Volgorde: "New name", de eigen naam, drie suggesties; leeg invoerscherm = de eigen naam.
+Voorstel Claude; Jordi (30 dec): "zuri mag nog vervangen worden", daarna "Naomi is goed". Volgorde: "New name", de eigen naam, drie suggesties; leeg invoerscherm = de eigen naam.
 
 | Eigen naam | Suggesties |
 |---|---|
@@ -36,7 +36,7 @@ Voorstel Claude; Jordi (30 dec): "zuri mag nog vervangen worden", verder geen wi
 | Juninho | Thiago, Caio, Romário |
 | Carlos | Diego, Rafa, Hugo |
 | Kylie | Britt, Daisy, Tess |
-| Donna | Imani, Naomi (in plaats van Zuri, nog te bevestigen), Cleo |
+| Donna | Imani, Naomi, Cleo |
 | Selena | Nayra, Camila, Ximena |
 | Ophélie | Colette, Margot, Amélie |
 | Xzoyc | Zuvo, Oolu, Human |

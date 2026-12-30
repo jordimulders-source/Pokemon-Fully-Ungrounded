@@ -10,6 +10,8 @@ Elke leader heeft een front en een overworld nodig, geen werpbeweging (Jordi, 22
 | 5 Poison, Malos Aires | **Siouxsie**, goth girl | prompt klaar: `siouxsie/`; voorstel ace Hoatoxin |
 | 6 Bug, Rio de Saudade | **Joaninha**, Afro-Braziliaanse insectenonderzoekster | prompt klaar: `joaninha/`; voorstel ace Krickestro |
 | 7 Grass, Switi Moksi City | **Ray**, de kok | prompt klaar: `ray/` |
-| 8 Cosmic, Astrazonas | **Cosmo** | naam vast, uiterlijk open; voorstel ace Singulord |
+| 8 Cosmic, Astrazonas | **Cosmo**, klein ventje met grote bril, astronautenpak in Master Ball-kleuren | prompt klaar: `cosmo/`; voorstel ace Singulord |
+
+- **Stijl (Jordi, 30 dec):** "Iedereen behalve Ray ziet er echt als een anime character uit", "als in pokemon game anime stijl he". Staat als blok STYLE in alle prompts behalve die van Ray.
 
 - **De Koffer en De Jetlag worden geen gymleader** (Jordi, 30 dec: "De koffer en jetlag hoeven we geen gymelader te maken"). De ontwerpen blijven bewaard in `../protagonist/r2/`.

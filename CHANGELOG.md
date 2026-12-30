@@ -10174,3 +10174,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2272] - Gym 1 wordt een zoutgraver
 - Jordi: een super grote, gespierde harde werker die geobsedeerd is met zout, met een opgeschoren kapsel, een overdreven kuif en een stylish werkoutfit, "wel echt anders dan een Clay". Prompt voor de front staat in de Gemini-balie. Naam nog open.
+
+### [v.0.0.2273] - Gymleaders 1 tot en met 6
+- Jordi: "Salvador is geniaal" (Ground). Verder: een ijsprinses als lopend ijsje (Ice), een wilde maar berekenende gek met vurig haar (Fire), een sterke oude vrouw met drakenhamer en Inca-ridderharnas (Dragon), een goth girl (Poison) en een Afro-Braziliaanse insectenonderzoekster (Bug).
+- Vijf nieuwe prompts voor de fronts in de Gemini-balie. Alleen Cosmo heeft nog geen uiterlijk.

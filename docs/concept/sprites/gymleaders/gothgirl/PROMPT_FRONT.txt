@@ -1,0 +1,23 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Use it for the drawing style only. Draw a NEW character in exactly the same style: a Poison-type gym leader, a goth woman from the alternative scene of a big, dirty harbor city. The result must look as if the same Game Freak artist drew it for the same game.
+
+WHO SHE IS: a woman of about 23 from the alternative culture of a city like Buenos Aires. Real, excellent goth fashion: she has thought about every detail of her look. Pale skin. Dry, cool and slightly bored, with a sharp sense of humor. A person with style, not a Halloween costume.
+
+SILHOUETTE: big hair, a wide, layered, uneven skirt and very chunky platform boots. Recognizable from her black outline alone.
+
+DESIGN:
+1. HAIR: long, voluminous black hair with straight bangs, real anime style. A few broad, clearly visible streaks run through it: some bright purple, some toxic green. The locks flare outward at the ends.
+2. FACE: cool and unimpressed. Heavy black eyeliner, half-closed green eyes, dark purple lips in a tiny one-sided smile. Simple, made of a few pixels.
+3. TOP: a fitted black corset top over a loose, off-shoulder black sleeve on each arm. The sleeves are wide and flare out at the wrist.
+4. SKIRT: a knee-length black skirt in three uneven, pointed layers, longer at the back.
+5. PATTERN: the clothes repeat the hair. The same broad purple and green streaks run through the black sleeves and the layers of the skirt, as if the hair and the clothes are one design.
+6. BOOTS: very chunky black platform boots up to the knee, with two or three big silver buckles and thick purple soles.
+7. CHOKER: one black choker with a single round silver ring.
+8. POSE: relaxed and self-assured, her weight on the leg on the right side of the picture, the other leg turned outward with the heavy boot in full view. The hand on the left side of the picture dangles a Poké Ball loosely between two fingers at chest height, as if it bores her. The other hand rests on her hip.
+
+BLACK stays readable: draw all black parts in very dark blue-gray with clearly lighter highlights, so the hair, top and skirt stay separate shapes.
+
+SHAPE: all contours are curves and diagonals that keep changing direction. No straight edge longer than 5 pixels. The arms taper toward the wrist, the legs bend at the knee. Cloth and hair move in large, uneven, clearly readable shapes, not in thin strands.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 58 to 61 pixels tall including the hair, and everything fits inside the square. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoes. No gradients, no anti-aliasing. Full body, three-quarter view facing left. The Poké Ball is a full round ball, 7 pixels wide, red on top, white below. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the bare stomach, golden belt, trousers, red eyes and snake-like scarf of the person in the attachment; a witch hat, a cape, vampire teeth, bat wings, a skull print, crosses, spider webs, fishnet or other tiny patterns, a gas mask, a parasol, a bottle of poison; a cute or sad schoolgirl, a child, a revealing outfit; any other accessories than the ones listed; bulging eyes, clenched teeth, a realistic face; any animal or Pokémon; a square head, a straight back, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.

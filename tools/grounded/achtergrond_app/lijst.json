@@ -1,4 +1,20 @@
 [
+{"id":"feewereld","naam":"Gnometopia","werk":"Fairy wereld","groep":"Dromerige werelden","kaart":"Feewereld","v":["feewereld"]},
+{"id":"krimpwereld","naam":"Hormiga Fields","werk":"Krimpwereld","groep":"Dromerige werelden","kaart":"Krimpwereld","v":["krimpwereld"]},
+{"id":"zwammenrijk","naam":"Shroomville","werk":"Zwammenrijk","groep":"Dromerige werelden","kaart":"Zwammenrijk","v":["zwammenrijk"]},
+{"id":"wolken","naam":"Cloud Concourse","werk":"Wolken","groep":"Dromerige werelden","kaart":"Wolken","v":["wolken"]},
+{"id":"discogrot","naam":"Cueva Club","werk":"Discogrot","groep":"Grotten","kaart":"Discogrot","v":["discogrot"]},
+{"id":"ijsgrot","naam":"Mirror Cave","werk":"IJsgrot","groep":"Grotten","kaart":"Ijsgrot","v":["ijsgrot"]},
+{"id":"lagunegrot","naam":"Geyser Grotto","werk":"Lagunegrot","groep":"Grotten","kaart":"Lagunegrot","v":["lagunegrot"]},
+{"id":"kratergrot","naam":"The Stargazer","werk":"Kratergrot","groep":"Grotten","kaart":"Kratergrot","v":["kratergrot"]},
+{"id":"spooktunnel","naam":"Midnight Line","werk":"Spooktunnel","groep":"Spannende plekken","kaart":"Spooktunnel","v":["spooktunnel"]},
+{"id":"onweersmoeras","naam":"Blackout Bog","werk":"Onweersmoeras","groep":"Spannende plekken","kaart":"Onweersmoeras","v":["onweersmoeras"]},
+{"id":"ruimte","naam":"Outer Sielo","werk":"Ruimte","groep":"Spannende plekken","kaart":"Ruimte","v":["ruimte"]},
+{"id":"schroothoop","naam":"Station Unknown","werk":"Schroothoop","groep":"Spannende plekken","kaart":"Schroothoop","v":["schroothoop"]},
+{"id":"gym_ground","naam":"Ground-gym","werk":"Salterra (avond = laatste Pokémon)","groep":"Gyms","kaart":"Zoutvlakte_Gym","v":["gym_ground"]},
+{"id":"gym_fire","naam":"Fire-gym","werk":"San Picante (avond = laatste Pokémon)","groep":"Gyms","kaart":"Woestijndorp_Gym","v":["gym_fire"]},
+{"id":"gym_bug","naam":"Bug-gym","werk":"Rio de Saudade (avond = laatste Pokémon)","groep":"Gyms","kaart":"Strandstad_Gym","v":["gym_bug"]},
+{"id":"gym_grass","naam":"Grass-gym","werk":"Switi Moksi City (avond = laatste Pokémon)","groep":"Gyms","kaart":"Smeltkroes_Gym","v":["gym_grass"]},
 {"id":"salterra","naam":"Salterra","werk":"Zoutvlakte, droog","groep":"In de game","v":["salterra","salterra_2"],"kaart":null},
 {"id":"salterra_nat","naam":"Salterra in de regentijd","werk":"Zoutvlakte, met water","groep":"In de game","v":["salterra_nat","salterra_nat_2"],"kaart":null},
 {"id":"jungle","naam":"Liana Drop","werk":"Jungle-afdaling","groep":"In de game","v":["jungle"],"kaart":null},
@@ -17,7 +33,7 @@
 {"id":"waterval","naam":"Garganta Falls","werk":"Waterval","groep":"In de game","v":["waterval","waterval_2"],"kaart":"Waterval"},
 {"id":"sneeuwtoppen","naam":"Dientes Blancos","werk":"Sneeuwtoppen","groep":"In de game","v":["sneeuwtoppen","sneeuwtoppen_2","sneeuwtoppen_3","sneeuwtoppen_4","sneeuwtoppen_5"],"kaart":"Sneeuwtoppen"},
 {"id":"hoogvlakte","naam":"Altiplano Trail","werk":"Hoogvlakte","groep":"In de game","v":["hoogvlakte","hoogvlakte_2","hoogvlakte_3","hoogvlakte_4"],"kaart":"Hoogvlakte"},
-{"id":"verdronkenwoud","naam":"Igapó Forest","werk":"Verdronken woud","groep":"Bos","v":["verdronkenwoud","verdronkenwoud_2","verdronkenwoud_3","verdronkenwoud_4"],"kaart":"Verdronkenwoud"},
-{"id":"bergroute","naam":"Nevado Pass","werk":"Bergroute","groep":"Hoogte","v":["bergroute","bergroute_2","bergroute_3"],"kaart":"Bergroute"},
-{"id":"kleurenberg","naam":"Painted Mountains","werk":"Kleurenberg","groep":"Hoogte","v":["kleurenberg","kleurenberg_2","kleurenberg_3","kleurenberg_4"],"kaart":"Kleurenberg"}
+{"id":"verdronkenwoud","naam":"Igapó Forest","werk":"Verdronken woud","groep":"In de game","v":["verdronkenwoud","verdronkenwoud_2","verdronkenwoud_3","verdronkenwoud_4"],"kaart":"Verdronkenwoud"},
+{"id":"bergroute","naam":"Nevado Pass","werk":"Bergroute","groep":"In de game","v":["bergroute","bergroute_2","bergroute_3"],"kaart":"Bergroute"},
+{"id":"kleurenberg","naam":"Painted Mountains","werk":"Kleurenberg","groep":"In de game","v":["kleurenberg","kleurenberg_2","kleurenberg_3","kleurenberg_4"],"kaart":"Kleurenberg"}
 ]

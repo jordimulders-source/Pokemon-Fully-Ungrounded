@@ -690,6 +690,7 @@ SCENES = (salterra, jungle, helado, kosmos, salterra_nat)
 R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), ('bos', 'nevelwoud_2', 'nevelwoud'), ('droog', 'rodelagune_2', 'rodelagune'),
       ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'),
       ('droog', 'cactuswoestijn_2', 'cactuswoestijn'), ('droog', 'kloven_2', 'kloven'), ('droog', 'woestijnroute_2', 'woestijnroute'), ('water', 'strandroute_3', 'strandroute'), ('water', 'waterval_2', 'waterval'),
-      ('hoogte', 'hoogvlakte_4', 'hoogvlakte'), ('hoogte', 'sneeuwtoppen_5', 'sneeuwtoppen'))
+      ('hoogte', 'hoogvlakte_4', 'hoogvlakte'), ('hoogte', 'sneeuwtoppen_5', 'sneeuwtoppen'),
+      ('kleur', 'kleurenberg_4', 'kleurenberg'), ('hoogte', 'bergroute_3', 'bergroute'), ('bos', 'verdronkenwoud_4', 'verdronkenwoud'))
 if __name__ == '__main__':
     main()

@@ -10311,6 +10311,33 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi over ronde 1: "beetje saai he, niet echt het idee van Paramaribo irl", de pan gek, huisjes "vrij vergelijkbaar", groen "saai en veilig", "de rivier lijkt stil, bootjes doods".
 - Ronde 2 met Paramaribo als uitgangspunt: zeven soorten huizen, Waterkant, klokkentoren, beschilderde bussen, een echte buitenkeuken in plaats van de reuzenpan, reuzenbomen, palmen, bananenplanten, riet en reuzenlelies, en een stromende rivier met varende taxiboten, een roeier en Pokémon. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r2/` (`switimoksi2.py`, `switi_geb2.py`).
 
-### [v.0.0.2309] - Switi Moksi City: ronde 3
+### [v.0.0.2309] - Painted Mountains, Nevado Pass en Igapó Forest als gevechtsachtergrond
+- Goedgekeurd door Jordi ("ontzettend goed") en in de game; daarmee is de eerste reeks van zestien af. In de emulator bekeken, dag, avond en nacht.
+- Galerij: getypte feedback wordt nu vanzelf bewaard.
+- Reeks 2 is begonnen: dromerige werelden, grotten, spannende plekken en gyms.
+
+### [v.0.0.2310] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
+- Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
+- Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
+
+### [v.0.0.2311] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
+- Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
+- Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.
+
+### [v.0.0.2312] - Frame 2 opnieuw: ronde 1
+- Acht nieuwe frame 2's van Jordi uit de Gemini-balie omgezet: Llamauler, Cholucha, Bandolingo, Moonkey, Cuychu, Tillegs, Princadee en Sunperor. Princadee heeft het oog van frame 1 terug, dichte witte gaten zijn doorzichtig. Llamauler en Moonkey in twee versies.
+- Llamauler en Bandolingo bewogen te weinig: nieuwe taken in de balie. Nog niet in de ROM; wacht op Jordi. `docs/concept/sprites/graphics_proef/frame2/r3/`.
+
+### [v.0.0.2313] - De Ontdooiers: geen Poké Ball meer, en loten wie er vecht
+- Jordi: "die pokeball met dat stokje komt niet over", "trainer is gewoon een trainer", "dan maar willekeurig wie er gaat vechten". De bal is weg; alle acht mensen in het ijs kunnen een trainer zijn (nieuw: Hernando, Teodulo, Martina en Anacleto). Per zaal vechten er 1, 1 en 2, per speelstand anders geloot, en de tekst verraadt het niet. Zeven emulatortests zonder fouten.
+
+### [v.0.0.2314] - De negen protagonisten in de game
+- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Eduardo en Selena zijn de standaard en staan vooraan. Xzoyc zit verstopt in het keuzescherm.
+- Alle negen hebben eigen sprites voor lopen, rennen, surfen, duiken, vissen, field moves, gevecht, trainerkaart en wereldkaart. De armen volgen de houding van Brendan.
+- Ophélie zwaait nu met haar armen; de losse handpixels van Donna en Selena zijn weg.
+- Oude saves krijgen Eduardo of Selena; wisselen kan in het debugmenu.
+- Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.
+
+### [v.0.0.2315] - Switi Moksi City: ronde 3
 - Jordi over ronde 2: "ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek".
 - Nieuwe boten met echte punten, gym met kloppend dak en een boom die door de nok groeit, fornuis met het vuur onder de pan, een nieuw soort huis, eigen deuren per huis, minder herhaling en een vollere zandwijk. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r3/` (`switimoksi3.py`, `switi_geb3.py`).

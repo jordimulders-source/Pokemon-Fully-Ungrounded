@@ -75,6 +75,7 @@ struct OntZaal
     u8 ketelGroep, hendelGroep;
     u8 kijkX, kijkBreed;    // midden van de balken die de hendel beweegt
     u8 kijkY;
+    u8 gevechten;           // zoveel van de mensen in deze zaal willen vechten
     struct OntPlek brug;    // de enige plek waar een slee in het water kan komen; groep GEEN = kan hier niet
     struct OntPlek schots;
     u16 oplossing;
@@ -691,6 +692,35 @@ void Ontdooi_Mag(void)
         gSpecialVar_Result = 2;
     else
         gSpecialVar_Result = 1;
+}
+
+// VAR_0x8004 = wie. VAR_RESULT: TRUE als deze persoon wil vechten. De loting hangt aan het trainernummer van de speler:
+// elke speelstand heeft andere trainers, maar binnen een speelstand blijven het dezelfde.
+void Ontdooi_Vecht(void)
+{
+    u32 z = ZaalVanSpeler(), i, mensen = 0, nog, loting;
+
+    gSpecialVar_Result = FALSE;
+    if (z == ZALEN)
+        return;
+    for (i = 0; i < sZalen[z].aantal; i++)
+        if (sZalen[z].wie[i].soort == MENS || sZalen[z].wie[i].soort == TRAINER)
+            mensen++;
+    nog = sZalen[z].gevechten;
+    loting = ((T1_READ_32(gSaveBlock2Ptr->playerTrainerId) ^ ((z + 1) * 0x9E3779B9)) * 0x41C64E6D + 0x6073) >> 12;
+    for (i = 0; i < sZalen[z].aantal; i++)
+    {
+        bool32 vecht;
+
+        if (sZalen[z].wie[i].soort != MENS && sZalen[z].wie[i].soort != TRAINER)
+            continue;
+        vecht = loting % mensen < nog;
+        loting /= mensen;
+        mensen--;
+        nog -= vecht;
+        if (i == gSpecialVar_0x8004)
+            gSpecialVar_Result = vecht;
+    }
 }
 
 #define tFase    data[0]

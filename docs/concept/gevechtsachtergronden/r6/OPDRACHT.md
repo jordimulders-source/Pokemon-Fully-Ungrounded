@@ -44,3 +44,22 @@ Eerdere oordelen van Jordi, letterlijk; dit is de lat:
 - **Deeltjes:** alleen als er op die plek echt iets vliegt. Weg: `s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3)`. Zachtjes blijven: zand in Dulce Dunes, sneeuw op Dientes Blancos, opspattende nevel bij Garganta Falls. Verder nergens in de scenes van deze ronde.
 - **Zon:** 's avonds laag bij de horizon, op een andere plek dan overdag en deels achter het landschap; groter en warmer. 's Nachts een maan, weer elders. Zo: `s.anders = {1: avondbeeld, 2: nachtbeeld}`, elk een volledig beeld (112x256) met dezelfde kleurnummers. Bouw de scene met de zon als parameter, zodat alleen de hemellichamen verschillen. Tegels samen onder 640.
 - **Nieuwe versie = nieuwe scenenaam** (`kloven_2`, `hoogvlakte_3`) en een nieuwe functie; de vorige versies moeten bit voor bit hetzelfde blijven (vergelijk `beeld/` voor en na).
+
+## Reeks 2 (30 dec): dromerige werelden, grotten, spannende plekken en gyms
+Reeks 1 is helemaal goedgekeurd ("ontzettend goed"). Dit is nu de lat; bekijk deze beelden vergroot voordat je begint: `beeld/kloven_2_dag.png`, `cactuswoestijn_2_dag.png`, `waterval_2_dag.png`, `kleurenberg_4_dag.png`, `sneeuwtoppen_5_dag.png`, `verdronkenwoud_4_dag.png`, `kosmos_dag.png`. Alles hierboven blijft gelden (ook tempo, deeltjes en zon uit de Detailronde).
+
+**Wat Jordi afkeurde en wat hielp. Voorkom dit meteen in versie 1:**
+- Rechte onderkant of bovenkant van wolken: altijd golvend en onregelmatig. Grens tussen een stilstaand en een bewegend stuk verstoppen: aan beide kanten 2-3 lijnen in precies dezelfde effen kleur.
+- "wolken die deels bewegen en deels stil staan is een beetje gek".
+- "te furieus en te snel van kleur" en daarna "water beweegt helemaal niet meer". Dus: grote vlakken houden een vaste kleur; alleen losse golflijntjes, glansjes of lampjes bewegen, met genoeg contrast, tempo 24-38 (waterval 8-11), `s.zacht = True`. Rustig water = golfjes die 2 pixels op en neer gaan (`hoogvlakte_4`, `verdronkenwoud_4`).
+- "te effen" (vloer, platform, sneeuw) en ook "te vlekkerig": ingetogen tekening in 2-3 tinten dicht bij de grondkleur, met vormen die iets voorstellen (scheurtjes, kiezels, naden), nooit ruis of vegen.
+- "teveel geometrische vormen", "te rechthoekig": geen blokjespatroon, geen bakstenen stenen, geen schaduw als blokje per laag.
+- "berg in het midden is een vlek geworden": elk ding heeft een duidelijke vorm, lichtkant, schaduwkant en voet.
+- "de bergen lijken nu teveel los", "de lijn sluit niet echt goed aan": achtergrond, midden en grond lopen in elkaar over; geen donkere afsnijlijn waar iets op de grond komt.
+- "niet consistent qua hout om de brug heen": hetzelfde materiaal overal dezelfde tinten, randen en dikte.
+- "niet overal hoeft er iets door de lucht te vliegen": deeltjes alleen als het bij de plek hoort.
+- Randen op x 255/0 laten aansluiten.
+
+**Binnen en onder de grond** is er geen dag en nacht: gebruik in alle drie de standen dezelfde kleuren, dus het verloop en elke kleur drie keer gelijk. Uitzondering gyms: daar is stand 2 ("avond") de kleurstelling bij de LAATSTE Pokemon van de trainer, zoals bij `kosmos` (kijk hoe die functie dat instelt). Maak die spannender, met dezelfde vormen. De horizonregel (lijn 48) geldt dan voor de rand tussen achterwand en vloer; een gebouw heeft een echte achterwand en een vloer in perspectief.
+**Geen mensen of Pokemon in beeld.** Verzin geen dingen die niet op de kaart staan; de kaart is de bron. Geen tekst of letters.
+- Galerij niet bijwerken terwijl Jordi aan het beoordelen is: de pagina herlaadt dan en zijn zin breekt af (30 dec, Gnometopia).

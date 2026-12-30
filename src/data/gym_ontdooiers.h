@@ -112,6 +112,10 @@ static const struct SpriteFrameImage sBeelden_Blok[] =
     overworld_frame(sBlok0, 4, 8, 5),
     overworld_frame(sBlok0, 4, 8, 6),
     overworld_frame(sBlok0, 4, 8, 7),
+    overworld_frame(sBlok0, 4, 8, 8),
+    overworld_frame(sBlok0, 4, 8, 9),
+    overworld_frame(sBlok0, 4, 8, 10),
+    overworld_frame(sBlok0, 4, 8, 11),
     overworld_frame(sBlok1, 4, 8, 0),
     overworld_frame(sBlok1, 4, 8, 1),
     overworld_frame(sBlok1, 4, 8, 2),
@@ -136,10 +140,6 @@ static const struct SpriteFrameImage sBeelden_Blok[] =
     overworld_frame(sBlok2, 4, 8, 9),
     overworld_frame(sBlok2, 4, 8, 10),
     overworld_frame(sBlok2, 4, 8, 11),
-    overworld_frame(sBlok2, 4, 8, 12),
-    overworld_frame(sBlok2, 4, 8, 13),
-    overworld_frame(sBlok2, 4, 8, 14),
-    overworld_frame(sBlok2, 4, 8, 15),
     overworld_frame(sBlok3, 4, 8, 0),
     overworld_frame(sBlok3, 4, 8, 1),
     overworld_frame(sBlok3, 4, 8, 2),
@@ -161,28 +161,28 @@ static const struct SpriteFrameImage sBeelden_Blok[] =
 static const struct OntWie sWie0[] =
 {
     {MENS, 9, 7, DIR_EAST, 1, 0, 0, 0, OBJ_EVENT_GFX_HIKER},
-    {DUWER, 3, 7, DIR_NORTH, 2, 3, 36, 0, OBJ_EVENT_GFX_SPECIES(DELIBIRD)},
-    {TRAINER, 0, 4, DIR_EAST, 3, 3, 40, 4, OBJ_EVENT_GFX_CAMPER},
+    {DUWER, 3, 7, DIR_NORTH, 2, 1, 12, 0, OBJ_EVENT_GFX_SPECIES(DELIBIRD)},
+    {TRAINER, 0, 4, DIR_EAST, 3, 0, 4, 4, OBJ_EVENT_GFX_CAMPER},
 };
 
 static const struct OntWie sWie1[] =
 {
-    {TRAINER, 2, 3, DIR_NORTH, 5, 3, 44, 0, OBJ_EVENT_GFX_PICNICKER},
+    {TRAINER, 2, 3, DIR_NORTH, 5, 0, 8, 0, OBJ_EVENT_GFX_PICNICKER},
     {ZWEMMER, 11, 6, DIR_NORTH, 0, 0, 0, 0, OBJ_EVENT_GFX_SPECIES(SPHEAL)},
-    {DUWER, 9, 8, DIR_NORTH, 6, 1, 8, 0, OBJ_EVENT_GFX_SPECIES(TEDDIURSA)},
-    {DUWER, 4, 3, DIR_SOUTH, 7, 0, 4, 0, OBJ_EVENT_GFX_SPECIES(SNOVER)},
-    {MENS, 0, 3, DIR_EAST, 8, 2, 20, 4, OBJ_EVENT_GFX_OLD_MAN_1},
+    {DUWER, 9, 8, DIR_NORTH, 6, 2, 24, 0, OBJ_EVENT_GFX_SPECIES(TEDDIURSA)},
+    {DUWER, 4, 3, DIR_SOUTH, 7, 1, 16, 0, OBJ_EVENT_GFX_SPECIES(SNOVER)},
+    {MENS, 0, 3, DIR_EAST, 8, 3, 36, 4, OBJ_EVENT_GFX_OLD_MAN_1},
 };
 
 static const struct OntWie sWie2[] =
 {
-    {TRAINER, 4, 8, DIR_NORTH, 10, 2, 24, 0, OBJ_EVENT_GFX_MAN_4},
+    {TRAINER, 4, 8, DIR_NORTH, 10, 3, 40, 0, OBJ_EVENT_GFX_MAN_4},
     {ZWEMMER, 4, 3, DIR_EAST, 0, 0, 0, 0, OBJ_EVENT_GFX_SPECIES(SPHEAL)},
-    {DUWER, 8, 8, DIR_NORTH, 11, 3, 48, 0, OBJ_EVENT_GFX_SPECIES(SNEASEL)},
-    {MENS, 11, 6, DIR_NORTH, 12, 1, 12, 0, OBJ_EVENT_GFX_GIRL_3},
-    {MENS, 12, 8, DIR_WEST, 13, 2, 28, -4, OBJ_EVENT_GFX_EXPERT_M},
-    {DUWER, 0, 4, DIR_EAST, 14, 2, 32, 4, OBJ_EVENT_GFX_SPECIES(MUDBRAY)},
-    {TRAINER, 8, 2, DIR_NORTH, 15, 1, 16, 0, OBJ_EVENT_GFX_WOMAN_5},
+    {DUWER, 8, 8, DIR_NORTH, 11, 1, 20, -4, OBJ_EVENT_GFX_SPECIES(SNEASEL)},
+    {MENS, 11, 6, DIR_NORTH, 12, 2, 28, 0, OBJ_EVENT_GFX_GIRL_3},
+    {MENS, 12, 8, DIR_WEST, 13, 3, 44, -4, OBJ_EVENT_GFX_EXPERT_M},
+    {DUWER, 0, 4, DIR_EAST, 14, 3, 48, 4, OBJ_EVENT_GFX_SPECIES(MUDBRAY)},
+    {TRAINER, 8, 2, DIR_NORTH, 15, 2, 32, 0, OBJ_EVENT_GFX_WOMAN_5},
 };
 
 static const struct OntZaal sZalen[ZALEN] =
@@ -190,19 +190,19 @@ static const struct OntZaal sZalen[ZALEN] =
     {
         .kaart = ".............######A######.............~~~~~~~~~~~~~....#...........S.OOO..........OOO.................1.............",
         .wie = sWie0, .aantal = ARRAY_COUNT(sWie0), .y0 = 38, .ketels = 2, .sleeen = 1, .sleeId = {4},
-        .ketelGroep = 0, .hendelGroep = 1, .kijkX = 6, .kijkY = 1, .kijkBreed = 6,
+        .ketelGroep = 0, .hendelGroep = 1, .kijkX = 6, .kijkY = 1, .kijkBreed = 6, .gevechten = 1,
         .brug = {3, 3, 2}, .schots = {0, 0, GEEN}, .oplossing = 0x2008, .vlag = FLAG_ONTDOOIERS_ZAAL1,
     },
     {
         .kaart = ".............############A...........~...........1~............~......OOO...~......OOO.S.~............~............~.",
         .wie = sWie1, .aantal = ARRAY_COUNT(sWie1), .y0 = 26, .ketels = 3, .sleeen = 1, .sleeId = {9},
-        .ketelGroep = 3, .hendelGroep = 4, .kijkX = 12, .kijkY = 1, .kijkBreed = 6,
+        .ketelGroep = 3, .hendelGroep = 4, .kijkX = 12, .kijkY = 1, .kijkBreed = 6, .gevechten = 1,
         .brug = {0, 0, GEEN}, .schots = {11, 6, 5}, .oplossing = 0x3118, .vlag = FLAG_ONTDOOIERS_ZAAL2,
     },
     {
         .kaart = "....#.....#............#......#........~~~~~~~~~~~~1..S......a........OOO.#........OOO.#............#............#...",
         .wie = sWie2, .aantal = ARRAY_COUNT(sWie2), .y0 = 14, .ketels = 4, .sleeen = 1, .sleeId = {16},
-        .ketelGroep = 6, .hendelGroep = 7, .kijkX = 9, .kijkY = 4, .kijkBreed = 6,
+        .ketelGroep = 6, .hendelGroep = 7, .kijkX = 9, .kijkY = 4, .kijkBreed = 6, .gevechten = 2,
         .brug = {8, 3, 8}, .schots = {4, 3, 9}, .oplossing = 0x4CA9, .vlag = FLAG_ONTDOOIERS_ZAAL3,
     },
 };

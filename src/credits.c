@@ -1233,6 +1233,9 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             gSprites[spriteId].callback = SpriteCB_Rival;
             gSprites[spriteId].anims = sAnims_Rival;
         };
+        // Fully Ungrounded: Brendan en May zijn uit de game; tot er een eigen aftiteling is fietst er niemand
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = TRUE;
+        gSprites[gTasks[taskId].tRivalSpriteId].invisible = TRUE;
         gMain.state++;
         break;
     case 3:

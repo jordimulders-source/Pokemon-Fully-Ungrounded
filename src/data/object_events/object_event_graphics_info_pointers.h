@@ -833,6 +833,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BRUNO] = &gObjectEventGraphicsInfo_Bruno,
     [OBJ_EVENT_GFX_AGATHA] = &gObjectEventGraphicsInfo_Agatha,
     [OBJ_EVENT_GFX_LANCE] = &gObjectEventGraphicsInfo_Lance,
+    // Fully Ungrounded: FireRed-personages die onze kaarten gebruiken
+    [OBJ_EVENT_GFX_GYM_GUY] = &gObjectEventGraphicsInfo_GymGuy,
+    [OBJ_EVENT_GFX_OLD_MAN_1] = &gObjectEventGraphicsInfo_OldMan1,
+    [OBJ_EVENT_GFX_WORKER_M] = &gObjectEventGraphicsInfo_WorkerM,
+    [OBJ_EVENT_GFX_SWIMMER_M_LAND] = &gObjectEventGraphicsInfo_SwimmerMLand,
 #endif // !IS_FRLG
 };
 

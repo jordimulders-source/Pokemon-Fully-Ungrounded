@@ -10284,3 +10284,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2300] - Gymleaders: teams van Nieves en Siouxsie
 - Altaria (regional) is de ace van Amara; alle acht aces zijn gekozen. Vaste teamleden van Nieves en Siouxsie vastgelegd, met de zwaktes erbij: `docs/concept/sprites/gymleaders/README.md` (Teams).
+
+### [v.0.0.2301] - Idee: Amara opent het wolkenpad
+- Na de overwinning slaat Amara met haar hamer op een gong en gaat Cloud Concourse open (`docs/concept/GYMS.md`, `WERELDPLAN.md`).

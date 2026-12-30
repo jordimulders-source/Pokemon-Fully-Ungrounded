@@ -13,3 +13,4 @@
 - **Oordeel r3, Jordi (30 dec):** "Amara vertaalt idd niet naar een sprite. Ik vind de hamer dan wel weer sterk persoonlijk"; daarna "als joaninha lukt dan moet amara ook lukken, is echt alleen detail werk nog", "lijnen, gezicht, schaduw". Met de hand gedaan in `r4/`: A = zonder detailwerk, B = gezicht, zonneschijf en vlecht, C = B met zwarte schaduwlijn langs haar en vlecht. Advies van Claude: C; wacht op Jordi.
 - **AF (Jordi, 30 dec):** "Amara C af zou ik zeggen": `af/amara.png`.
 - Overworld pas als de front goed is.
+- **Na de overwinning (Jordi, 30 dec, letterlijk):** "Amara nadat je haar verslagen hebt met haar hamer op een gong oid slaat en daardoor het wolkenpad opent". Wolkenpad = Cloud Concourse, dat uitkomt in Las Ruincas en na gym 4 opengaat (`../../../WERELDPLAN.md`). Nog te bouwen; plek en vorm van de gong zijn open.

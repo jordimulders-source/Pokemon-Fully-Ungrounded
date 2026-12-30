@@ -10290,3 +10290,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2302] - Badges, ronde 1
 - Acht badges voor Sielo met de hand getekend, met naamvoorstellen: `docs/concept/interface/badges/r1/vel.png`. Nog niet in de ROM.
+
+### [v.0.0.2303] - Badges, ronde 2
+- Zes badges goedgekeurd (Cone, Fuse, Gong, Spot, Stew, Orbit); drie nieuwe opties voor Salvador en Siouxsie: `docs/concept/interface/badges/r2/vel.png`.

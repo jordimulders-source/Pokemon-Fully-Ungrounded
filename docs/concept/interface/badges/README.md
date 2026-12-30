@@ -18,3 +18,10 @@
 | 8 Cosmic, Cosmo | Orbit Badge | planeet met ring in Master Ball-kleuren |
 
 - Afgevallen eerste versies (onderaan het vel): kist las als een slak, wok als een vergrootglas.
+
+- **Oordeel ronde 1 (Jordi, 30 dec, letterlijk):** "salt is te voor de hand liggend, wok is meer aziatisch voor mijn gevoel, coffin meer ghost, rest akkoord", "ah je doet al stew dat is prima".
+- **Goedgekeurd, niet meer wijzigen:** Cone, Fuse, Gong, Spot, Stew, Orbit (`r1/badges.png`).
+- Kleur of zilver heeft Jordi niet apart beantwoord; Claude gaat uit van kleur (zo stonden ze groot op het vel).
+
+## Ronde 2 (Claude; wacht op Jordi)
+`r2/vel.png`, `r2/badges.py`. Salvador: Hourglass (zijn gympuzzel De Zandloper), Pickaxe, Flex. Siouxsie: Thorn (paarse roos met doorns), Kiss (lippen met hoektanden en een druppel gif), Vial (gifflesje).

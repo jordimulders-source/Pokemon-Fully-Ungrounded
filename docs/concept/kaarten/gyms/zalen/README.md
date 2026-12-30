@@ -20,11 +20,13 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - `zandloper.py` bewijst bij elke bouw dat je nooit vast kunt lopen (alle 5530 standen).
 
 ## De Stoet
-- Vier zalen op één kaart. Wie je aanspreekt, sluit direct achter je aan (vooraan in de rij); de rest loopt precies jouw pad na. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
+- Vier zalen op één kaart. Elke danser vecht eerst (Jordi, 30 dec: "dat ze je pas joinen na een battle"); na jouw winst sluit hij direct achter je aan (vooraan in de rij) en de rest loopt precies jouw pad na. Wie al verslagen is, sluit meteen aan, ook na verliezen of opnieuw beginnen. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
+- **Trainers (level 50 tot 52), tabel `DANS` in `gymzaal_stoet.py`:** zaal 1 Joao en Bia; zaal 2 Caetano, Iracema, Zeca en Luana; zaal 3 Otavio, Dalva, Tino, Nina, Rafinha en Celia.
+- **Praalwagens (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** op elke wagen staat een echte Pokémon van de game, 1:1 uit `graphics/pokemon` (tabel `PRAAL` in `stoet_decor.py`), met kleuren en lijn van de zaal en een schaduw op het dek. Zaal 1 Pupoodle, Combee, Caterpie; zaal 2 Yanma, Durant, Venipede; zaal 3 Paras, Kricketot, Purrpillar; leader Volcarona en Ledian. Schild op het podium: Caterpie. Alle geprobeerde versies: `stoet/wagens_proef.png`. Vrijstaande wagens dragen lage Pokémon, zodat de vloer erachter zichtbaar blijft; na een andere keuze de paletten nameten met `zaal_vel.py`.
 - Zaal 1 (twee dansers): drie trommels op een rij, hoe het werkt. Zaal 2 (vier): de volgorde waarin je ze ophaalt bepaalt of je er nog uit komt. Zaal 3 (zes): halverwege een hek met drie trommels, daarna vier trommels in een ruit; dan worden ze Metapod en Butterfree en vliegen ze weg.
 - Vast of opnieuw beginnen: praat met iemand uit de rij of met het bordje naast de mat. Een gehaalde zaal blijft open. Na zaal 3 is de deur achterom bij de ingang open.
-- `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 28, 64 en 124 stappen.
-- Gevechten: één plek, `HIER KOMT HET GEVECHT` in `tools/grounded/maptools/gymzaal_stoet.py`. Spelregels in de ROM: `src/gym_stoet.c`; decor: `stoet_decor.py`; test: `zaaltest_stoet.py`.
+- `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 32, 64 en 124 stappen (zaal 1 was 28; de wagens daar kregen de maat van hun Pokémon).
+- Spelregels in de ROM: `src/gym_stoet.c`; decor: `stoet_decor.py`; test: `zaaltest_stoet.py` (`rom` bouwt de test-ROM; `oplossing` speelt alles uit met twaalf echte gevechten, `verlies` verliest midden in zaal 2).
 
 ## De Lont
 - In elke zaal staan bij de oven een kruitvat, de vuurmond en een emmer. Pak een zak, loop een ronde en steek het spoor bij de vuurmond aan: de vlam rent je route na, met de camera erachteraan.

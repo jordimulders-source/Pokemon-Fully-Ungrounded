@@ -62,12 +62,14 @@ const mem={get:k=>{try{return JSON.parse(localStorage.getItem('fubg:'+k))}catch{
 const foto=n=>{const i=new Image();i.src=n;return i},voor=foto('voor.png'),achter=foto('achter.png');
 const sleutel=()=>nu.v[ver];
 
-async function haal(n){return doos[n]??=fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d.pix=Uint8Array.from(atob(d.img),c=>c.charCodeAt(0));return d})}
+async function haal(n){return doos[n]??=fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d.pix=Uint8Array.from(atob(d.img),c=>c.charCodeAt(0));for(const m of d.films||[])for(const t in m.beelden)m.beelden[t]=m.beelden[t].map(b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)));return d})}
 
 function teken(d,t,f,uit){                     // zoals src/fu_battle_bg.c: kleurkringen, verloop per lijn, schuivende banden
   const k=d.kleur[t].slice(),p=uit.data;
   for(const [r,tempo] of d.kring){const s=Math.floor(f/tempo)%r.length,e=d.zacht&&tempo>=8?Math.floor(f%tempo*16/tempo)/16:0;r.forEach((c,i)=>{const a=d.kleur[t][r[(i+s)%r.length]],b=d.kleur[t][r[(i+s+1)%r.length]];k[c]=e?a.map((v,j)=>v+(b[j]-v)*e):a})}
   const o0=d.pix.length>W*H?t*W*H:0;
+  for(const m of d.films||[]){const [x,y,b,h]=m.vak,n=m.volgorde.length*m.tempo,q=(f+m.fase)%(n+m.wacht),l=m.beelden[t]||m.beelden[0],z=l[q<n?m.volgorde[Math.floor(q/m.tempo)]:0];   // filmpjes: een vak met echte beeldjes
+    if(m.nu!==z||m.tijd!==t){m.nu=z;m.tijd=t;for(let j=0;j<h;j++)d.pix.set(z.subarray(j*b,j*b+b),o0+(y+j)*W+x)}}
   d.banden.forEach(([y0,snel,golf],b)=>{
     const y1=b+1<d.banden.length?d.banden[b+1][0]:H,x0=Math.floor(f*snel/16);
     for(let y=y0;y<y1;y++){

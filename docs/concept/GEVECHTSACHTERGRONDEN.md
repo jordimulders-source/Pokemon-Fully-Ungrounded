@@ -25,10 +25,11 @@
 - **Vierde ronde, goedgekeurd (Jordi, 30 dec: "ontzettend goed") en in de ROM:** Painted Mountains v4 (doorlopende aardlagen, geen rand, getekende vloer; Jordi over de lijn: "ik bedoelde allebei, de strepen en de rand"), Nevado Pass v3 (sneeuwtoppen met vorm) en Igapó Forest v4 (golfjes, tempo 26; brug in het hout van de platforms).
   In het gevecht bekeken: `r6/in_game_4.png`. Een gevecht begint met openklappen, niet met schuiven: een naad op x 255/0 is dan niet te zien.
 
-## Reeks 2 (30 dec): zestien nieuwe plekken, versie 1 wacht op Jordi in de galerij
+## Reeks 2 (30 dec): zestien nieuwe plekken, versie 2 wordt getekend
 **Jordi:** "fantastisch, door naar de volgende batch". Keuze van Claude: dromerige werelden (Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse; `r6/droom.py`), grotten (Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer; `grot.py`), spannende plekken (Midnight Line, Blackout Bog, Outer Sielo, Station Unknown; `duister.py`) en gyms (Ground, Fire, Bug, Grass; `gym.py`).
+- **Versie 1 afgekeurd (Jordi, 30 dec):** "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig, in alle backgrounds", "dat moet gewoon goed zijn vanaf nu, dat hoef ik niet te keuren". Sindsdien geldt "De poort" in `r6/OPDRACHT.md`: Claude keurt elke scene vergroot op volume, vlekken, gelijkheid en echte beweging; wat zakt gaat terug naar de tekenaar en komt niet in de galerij. Versie 2 van alle zestien wordt getekend.
+- **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest binnen 640 tegels; in de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
 - **Vellen:** `r6/vel_droom.png`, `vel_grot.png`, `vel_duister.png`, `vel_gym.png`. Niet op onze kaart: de ronde poort in Mirror Cave en de bladplatforms in Hormiga Fields; uit andere zalen van het gymgebouw: mijnpoort (Ground), poort met trom (Bug), beek (Grass).
-- **Gyms, laatste Pokémon:** Fire en Grass hebben dan een eigen beeld (`s.anders`), maar `src/fu_battle_bg.c` laadt bij `FLAG_LAST_MON` altijd kaart 0. Voor de ROM: dan kaart 1 laden.
 - **Voor de ROM nog doen:** `ChooseScene` slaat binnen en onder de grond nu over (behalve de Cosmic-gym); gyms per kaartgebouw kiezen, want de stad buiten deelt dezelfde mapsec.
 - **Daarna, reeks 3:** Hielo Viejo, Poncho Pass, Alto Bay, Inti Trail, Luna Seca, Tango Coast, Rocoto Road, Chocolago, Temple of Change, Corriente Walk, Riel Road, Mesa Perdida, Silent Ruins, Yerba Road, Malbeca, Placeholder Town, Meltwater Cave, Rusty Rails, Islas Curiosas, La Caltura, de dorpen, onder water en de andere gyms.
 

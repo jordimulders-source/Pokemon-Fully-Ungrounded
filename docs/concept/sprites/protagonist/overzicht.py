@@ -2,7 +2,7 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 H=os.path.dirname(os.path.abspath(__file__)); G=os.path.join(H,'../../../../graphics/protagonist/')
-N=[('mads','Mads',(238,120,60)),('eduardo','Eduardo',(196,72,72)),('juninho','Juninho',(214,160,52)),('carlos','Carlos',(236,130,50)),('kylie','Kylie',(236,110,160)),('donna','Donna',(140,72,166)),('selena','Selena',(86,132,186)),('ophelie','Ophélie',(56,122,94)),('xzoyc','Xzoyc',(60,52,96))]
+N=[('eduardo', 'Eduardo', (196, 72, 72)), ('selena', 'Selena', (86, 132, 186)), ('mads', 'Mads', (238, 120, 60)), ('juninho', 'Juninho', (214, 160, 52)), ('carlos', 'Carlos', (236, 130, 50)), ('kylie', 'Kylie', (236, 110, 160)), ('donna', 'Donna', (140, 72, 166)), ('ophelie', 'Ophélie', (56, 122, 94)), ('xzoyc', 'Xzoyc', (60, 52, 96))]
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',34)
 def los(p,vak=None):
     i=Image.open(p); i=i.crop(vak) if vak else i; m=Image.new('L',i.size); m.putdata([255 if v else 0 for v in i.get_flattened_data()]); b=m.getbbox(); r=i.convert('RGBA'); r.putalpha(m); return r.crop(b)

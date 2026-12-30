@@ -1,6 +1,32 @@
+# Switi Moksi City: ronde 3 (30 dec)
+
+**Status: wacht op Jordi, niet in de ROM.**
+
+- `r3/`: `geheel.png`, `noord.png`, `zuid.png`, `schermen.png`, `rivier.gif`, `gebouwen.png`, `alle_versies.png` (ronde 2, alle tussenversies en de eindversie).
+- Maken: `python3 tools/concept/kaarten/switimoksi3.py <uitmap>`; nieuwe onderdelen in `switi_geb3.py`.
+
+## Jordi over ronde 2
+"eens met wat je zwak vindt, ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek". (Zwak volgens Claude: zes gelijke balkonhuizen, overal dezelfde boogdeur, vier gelijke kramen, rustige zandwijk, noordkaart vol.)
+
+## Wat er veranderd is
+- **Boten:** nieuwe romp met aan beide kanten een echte punt; taxiboten met motor achterop, bol zeil en passagiers op een bank; roeier in de boot.
+- **Gym:** dak loopt naar achteren smaller toe, muren hoger, de boom heeft een stam die door de nok komt, wortels met tenen; kroon van hetzelfde blad als de reuzenboom.
+- **Keuken:** gemetseld fornuis met het vuur onder de pan, tent met nok en zijkanten.
+- **Huizen:** nieuw laag huis op bakstenen neuten met galerij; balkonhuis van zes naar vier, half met rood dak; dakterrassen met rood of blauw zeil; bijna elke soort een eigen deur. Trapgevel van de kaart (leek op Willemstad).
+- **Kramen:** aan de Waterkant om en om rood en geel. **Zandwijk:** reuzenboom, banken, waslijnen, kratten, meer mensen.
+- **Weg om ruimte:** twee reuzenbomen op het plein (nu palmen), de vlaggen bij de gym.
+
+## Gecontroleerd
+Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen. Twee blinde keuringen: 6,5 en 6, daarna 7 (noord) en 7,5 (zuid), beide keren herkend als Paramaribo. Wat daarna nog veranderd is (motor, stamvoet, deuren van klokkentoren en moskee, tentkleur, kraamkleuren) is niet opnieuw blind gekeurd. Niet in de emulator getest.
+
+## Bekend
+Huizen staan nog in rechte rijen; drie gelijke huizen met galerij en vier dakterrashuizen in noord; daken van het groene winkelhuis en de klokkentoren zijn het frontaalst; kroon van de gymboom is gespiegeld.
+
+---
+
 # Switi Moksi City: ronde 2 (30 dec)
 
-**Status: wacht op Jordi, niet in de ROM.** Ronde 1 is afgekeurd; de uitleg daarvan staat onderaan.
+**Status: vervangen door ronde 3.** Ronde 1 is afgekeurd; de uitleg daarvan staat onderaan.
 
 - `r2/`: `geheel.png`, `noord.png`, `zuid.png`, `schermen.png` (zoals in de game), `rivier.gif` (stroming en varende boten), `gebouwen.png`, `alle_versies.png` (ronde 1 naast ronde 2). Tussenstanden van ronde 2 zijn niet bewaard.
 - Maken: `python3 tools/concept/kaarten/switimoksi2.py <uitmap>`; gebouwen en spullen in `switi_geb2.py`.

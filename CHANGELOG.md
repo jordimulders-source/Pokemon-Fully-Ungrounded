@@ -9991,7 +9991,12 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
 
-### [v.0.0.2233] - Interieurs ronde 6: elk meubel met volume, en een keuringstool
+### [v.0.0.2233] - Salterra als echte zoutvlakte in de gevechten, met seizoenen
+- Jordi: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "de seizoenen mogen in game sneller lopen dan irl". De droge zoutkorst en dezelfde korst met een laagje water staan in de ROM en de battle sim.
+- Elke dag op de klok is een maand: december tot en met april staat er water (5 dagen), de rest van het jaar is het droog (7 dagen).
+- Jordi: "Het is vet om de achtergronden zoveel mogelijk uniek te maken". Eén achtergrond kost 4 tot 7 KB, dus daar is ruimte voor. Volgende stap: schetsen voor de andere plekken.
+
+### [v.0.0.2234] - Interieurs ronde 6: elk meubel met volume, en een keuringstool
 - Alle staande meubels in de zes proefkamers opnieuw gemaakt als 3D-vorm in één kijkhoek (`meubels.py`): pc, bank, balie, ovens, kasten, kaptafel, ski's, houtstapel, kristallen en meer. De oude platte tekeningen zijn uit de code.
 - Pokémon Center: Pokémon in buizen weg, Poké Balls uit de game, wandkaart is de echte kaart van Sielo.
 - Sambaschool: Sunflora recht van voren, veren afgewerkt, DJ Rotom op het podium.

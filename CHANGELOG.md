@@ -10187,5 +10187,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2275] - Spelmodi en meerdere saves vastgelegd
 - Idee van Jordi: Story, Quick, Nuzlocke en Randomizer kiezen bij een nieuw spel, en meerdere saves (reservekopie mag vervallen). Uitgeschreven in `docs/concept/SPELMODI.md`; nog niets gebouwd.
 
+### [v.0.0.2275] - Siouxsie, gymleader Poison
+- Jordi: "Ja Siouxsie kan ik bijna geen nee tegen zeggen, te goede callback". Alle acht gymleaders hebben nu een naam: Salvador, Nieves, Ignacio, Amara, Siouxsie, Joaninha, Ray en Cosmo.
+
 ### [v.0.0.2276] - Spelmodi combineerbaar
 - Jordi: Nuzlocke en Randomizer zijn samen te kiezen, bovenop Story of Quick.

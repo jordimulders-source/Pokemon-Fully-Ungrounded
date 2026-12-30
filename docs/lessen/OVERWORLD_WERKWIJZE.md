@@ -30,6 +30,7 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (bijvoorbeeld Varoom bij Scrapstack, Dialga bij Pumakay), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Bewezen bij Regiaqua ronde 2 (31 dec): meteen de bouw en pixelmaat van de Regi's; let op het aantal stippen (6 in plaats van 7) en hij tekent iets te groot (35x27 in plaats van 29x24).
 - Nooit automatisch rijen en kolommen weglaten om op maat te komen (Jordi, 31 dec: "hij werd erg matig in de versie"): neem het raster van Gemini pixel voor pixel over, of teken hem op maat opnieuw uit; altijd naast echte overworlds tonen.
 - Stippen van een Regi: 1 pixel per stip in twee of drie tinten; de binnenste of bovenste licht, de buitenste en onderste donkerder (gemeten bij Regirock, Regice, Registeel; Jordi, 31 dec).
+- Eigen soort aansluiten (voorbeeld Regiaqua): `overworld.png` (192×32) en twee paletten in `graphics/pokemon/<soort>/`, regels in `graphics/pokemon.h`, `object_event_pic_tables_followers.h` en `OVERWORLD(...)` in `fu_families.h`. Hij gaat pas mee in de ROM als een kaart of script hem gebruikt (`ow_species_keep.py`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
 ## Lat (Jordi, 19 nov)

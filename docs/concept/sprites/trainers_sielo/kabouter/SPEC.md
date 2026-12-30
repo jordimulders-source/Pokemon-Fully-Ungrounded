@@ -21,4 +21,4 @@ Meting tegen Emerald: hoogte, contrast en helderheid erbinnen; verzadiging (53, 
 
 **Jordi, letterlijk (23 dec), over r2** (`r2/gemini_front.jpg`): "Hij is saai, geen karakter, ook niet echt een kabouter". R2 vervalt. Daarna, letterlijk: "Echt een man in een outfit", "Maar dan jiet grappig", "Het moet echt een comic relief trainer zijn".
 
-**Stand:** frontprompt ronde 3 klaar (`PROMPTS.md`, bijlage Pokémaniac: `bijlage_front_r3.png`), wacht op Gemini-model van Jordi. Nog niet in de ROM.
+**Stand (30 dec): front af.** Jordi: "ja kabouter is imo goed". `af/kabouter.png` = r4 versie A met de ogen uit zijn Gemini-model r5; precies 12 pixels anders, allemaal in de ogen (`front_r5.py`). Overworld nog maken; nog niet in de ROM.

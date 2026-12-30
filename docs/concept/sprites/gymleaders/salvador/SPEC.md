@@ -1,8 +1,10 @@
 # Salvador – gymleader 1 (Ground), Salterra
 **Jordi, 30 dec, letterlijk:** "Ground wordt idd een zoutgraver, maar wel echt anders dan een Clay. Een super harde werker die helemaal geobsedeerd met zout is. Super groot en gespierd, maar wel een beetje een domme kracht, andes uiterlijk, opgeschoren kapsel, maar wel met een soort overdreven kuif (het blijft pokemon he dus het moet een beetje een anime look worden), zoutwerkers outfit, maar dan echt overdreven stylish met genoeg ruimte om de spieren te tonen"
 
-- **Front r1 (30 dec):** prompt in `PROMPT_FRONT.txt`, bijlage `bijlage_front.png` (Sailor uit Emerald: de spieren). Taak in de Gemini-balie: `tr-zoutgraver-front`. Wacht op het model van Jordi.
+- **Front r1 (30 dec):** prompt in `PROMPT_FRONT.txt`, bijlage `bijlage_front.png` (Sailor uit Emerald: de spieren). Taak in de Gemini-balie: `tr-zoutgraver-front`.
 - **Van Claude, niet van Jordi:** het blok zout op zijn schouder, de houding, open vest zonder shirt, de kleuren (turquoise, wit, oranjegeel), jong, vriendelijke lach.
 - **Anders dan Clay (Unova, ook Ground):** geen hoed, lange jas, stropdas of oudere mijnbaas.
 - Naam (Jordi, 30 dec: "Salvador is geniaal"): *sal* = zout.
+- **Model r1 (30 dec), Jordi:** "Met kuif bedoelde ik niet een pompadour. Verder twijfel ik over of de sprite kopieerbaar is naar de game. Aladdin jasje ook raar". Model en omzetting in `r1/`.
+- **Ronde 2 (invulling van Claude):** wilde kuif van dikke punten recht omhoog; geen vest maar brede turquoise bretels van een werkoverall en een geknoopte witte sjaal tegen de zon. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-salvador-r2`, bijlage: het eigen model uit r1.
 - Overworld pas als de front goed is.

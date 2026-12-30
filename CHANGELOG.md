@@ -10299,3 +10299,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2305] - Badges, ronde 4
 - Shaker Badge voor Salvador goedgekeurd; drie nieuwe opties voor Siouxsie: `docs/concept/interface/badges/r4/vel.png`.
+
+### [v.0.0.2306] - Badges, ronde 5
+- Plague Badge van Siouxsie opnieuw getekend, in twee versies: `docs/concept/interface/badges/r5/vel.png`.

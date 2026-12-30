@@ -34,3 +34,7 @@
 
 ## Ronde 4 (Claude; wacht op Jordi)
 `r4/vel.png`, `r4/badges.py`. Siouxsie: Plague (pestmasker), Mascara (oog met zware oogmake-up en een giftraan, naar Siouxsie Sioux), Chalice (gifbeker).
+- **Siouxsie = Plague Badge (Jordi, 30 dec, letterlijk):** "plague badge maar iets beter design".
+
+## Ronde 5 (Claude; wacht op Jordi)
+`r5/vel.png`, `r5/badges.py`: Plague Badge met pestdokterhoed, A van opzij, B van voren, naast de eerste versie.

@@ -9938,7 +9938,12 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Keuze van Jordi: het brede water van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt door tot in het water. In het gevecht en bij de evolutie, dag en nacht getest in de emulator; game en battle sim bouwen.
 - Voorstellen voor de lucht van Salterra en Helado Heights in `docs/concept/gevechtsachtergronden/r4/`, nog niet in de ROM.
 
-### [v.0.0.2222] - Interieurs ronde 5: gemeten en in één kijkhoek
+### [v.0.0.2222] - Cactus en steenstapel met volume
+- Jordi over het filmpje van de Hoogvlakte: "de cactus en het stukje rots met de vlaggen out of place, zijn 2d, perspectief klopt niet etc." en "De wolken zijn wel gelukt"; daarna "evolutie ook prima".
+- Beide opnieuw gemaakt als vorm in 3D, bekeken in de kijkhoek van de kaart: cactus met ronde top, ribben, gebogen armen en slagschaduw; steenstapel van losse keien met een stok en twee lijnen vlaggetjes naar de grond (`tools/concept/kaarten/hoogland.py`). Op alle kaarten waar ze staan; oud naast nieuw: `docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`.
+- Op Bergroute staat de steenstapel iets lager, vrij van de rotswand. Klein strooiwerk (struikjes, keitjes) op deze kaarten is daardoor verschoven, en op Hogepas staan drie mensen ergens anders.
+
+### [v.0.0.2223] - Interieurs ronde 5: gemeten en in één kijkhoek
 - Sambaschool: de zon is nu Sunflora, op de praalwagen en op het vaandel; kledingrek met diepte.
 - Boomhut: de boom is één geheel, van kruin tot wortels.
 - Berghut: de spar, het skirek, de slee, het houtrek, het bed en de boekenkast zijn echte volumes; winterkrans in plaats van gekruiste ski's.

@@ -8,10 +8,13 @@
 - **Stand:** Liana Drop, Astrazonas en Kruinwoud delen nog een beeld, en Helado Heights en de Sneeuwtoppen ook. De goedgekeurde jungle blijft voor een van de drie; de andere twee krijgen een eigen beeld. Alle andere plekken hebben nog Emerald.
 - **Volgende stap (Claude):** schetsen per plek, gebaseerd op onze eigen kaarten, op vellen naast elkaar; pas na Jordi's oordeel in de ROM.
 
-## Ronde 6 (30 dec, loopt): zestien nieuwe plekken als schets
+## Ronde 6 (30 dec): zestien nieuwe plekken als schets, wacht op Jordi
 **Jordi:** "Nice, dan wil ik echt ontzettend veel backgrounds. Pokemon games draaien om de battles en romhacks die dat dynamisch doen worden vaak zeer goed ontvangen"; "Ja en maak een appje die ik in mijn zijscherm kan zien waar je ze verzamelt"; "waar ik dan ook feedback kan geven". De jungle met de waterval hoort bij Liana Drop (voorstel Claude, Jordi: "Nice").
 - **Galerij met feedback:** https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy (bewegend, dag/avond/nacht, met Pokemon ervoor). Bron: `tools/grounded/achtergrond_app/` (`lijst.json` = plekken en versies, `klaarzetten.py` = uitvoer maken). Feedback lezen: verzameling `feedback` in de database van de galerij, per scene een document (oordeel goed/bijna/opnieuw + tekst). Een nieuwe versie krijgt een eigen scenenaam (`kruinwoud_2`) achteraan in `v`; oude versies blijven te zien.
-- **Schetsen:** `gevechtsachtergronden/r6/` (`OPDRACHT.md` = de lat, `bouw.py <groep>`). Eerste zestien: bos, hoogte, droog, water. Daarna steden, grotten, gyms, dromerige plekken.
+- **Schetsen:** `gevechtsachtergronden/r6/` (`OPDRACHT.md` = de lat, `bouw.py <groep>`). Eerste zestien: bos, hoogte, droog, water, alle in de galerij, niets in de ROM.
+- **Keuring (agent):** sterkste waterval, kloven, zeeroute; zwakste hoogvlakte (leest als Noord-Amerikaanse woestijn, lijkt op Pincho Road), meerroute (vijver, geen hoofdmotief) en sneeuwtoppen (den, rotsrand en platform komen samen bij x 95-120; wolkenzee wit op wit). Klein: verre bomen Nevelwoud afgekapt, kruinenzee Kruinwoud leest als rots, sterstipjes in de daglucht, regenboog ook 's nachts, verre punt van de vlonder in Verdronken woud. Pas aanpassen na Jordi's oordeel.
+- **Voor de ROM nog doen:** intro van het gevecht controleren bij scenes die op x 255/0 niet aansluiten (strandroute, kloven, kleurenberg).
+- **Daarna:** steden, grotten, gyms, dromerige plekken.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
 **Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed". Over de nieuwe versies: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "ja maar de seizoenen mogen in game sneller lopen dan irl"; "aangezien eimand meestal niet een jaar lang een run doet".

@@ -9990,3 +9990,13 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Dialoogvak A:** donkere strook over de volle breedte met een rode lijn, wit pijltje en bij trainers hun naam op een rood vlak. Borden hebben een lijn in houtkleur. Ja/nee, keuzelijsten, geldvak, spelers-pc en de andere schermen die hetzelfde kader delen gaan mee; de twintig Emerald-kaders zijn weg, de optie Frame kiest nu de lijnkleur van de kleine vakjes.
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
+
+### [v.0.0.2233] - Gyms: gevechten, zwaardere puzzels en echte Pokémon op de praalwagens
+- Jordi: "ik zie nog geen battles in de gyms? Die moeten er wel komen", "lijkt super simpel", "generieke insecten in een pokemon game kan niet", "in de ground gym overlapt de trap over de protag heen", "Alleen de assets darbinnen mogen nog net wat consistenter".
+- **28 gymtrainers** in vijf gyms: Zandloper 3, Lont 3, Stoet 12, Dakraam 5, Planeten 5.
+- **De Zandloper:** twaalf stoppen in plaats van zes, in elke zaal moet er één blijven zitten; de ladders vallen niet meer over de speler; de lift bij de ingang brengt je na een nederlaag naar de verste zaal.
+- **De Lont:** alles met dezelfde lijn getekend, kolen, touw en hekken gelijk en netter.
+- **De Stoet:** echte Bug-Pokémon op de wagens (Volcarona bij de leader); de dansers sluiten pas aan na een gevecht. Het lieveheersbeestje op het gebouw is een Caterpie.
+- **Het Dakraam:** 5, 10 en 11 keer trekken (was 4, 6 en 8); in zaal 3 staan twee dakluiken tegelijk open.
+- **De Planeten:** bij elke pijl springen werkt niet meer; in zaal 2 en 3 woont een trainer op een planeet die je nodig hebt.
+- Proef voor Poison: sprites van een Gulpin die dingen inslikt en opzwelt. Dragon: idee van Jordi (standbeelden van pseudo's) uitgewerkt in `docs/concept/GYMS.md`. Ice is akkoord en in aanbouw.

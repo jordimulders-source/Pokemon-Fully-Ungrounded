@@ -14,7 +14,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 |---|---|
 | Gevechtsachtergrond Salterra: A droog, B met water, of beide | `docs/concept/gevechtsachtergronden/r5/` |
 | Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
-| Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
+| Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin A, B of C; Dragon: De Standbeelden | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |

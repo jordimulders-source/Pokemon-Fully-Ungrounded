@@ -288,3 +288,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Voorwerpen in een grot** automatisch op de dichtstbijzijnde plek met vloer erboven en eronder zetten (`spullen_`), anders staan ze half op een rand.
 - **`sielo_wereld.py`:** trainer met `dict(kijk='UP',zicht=4)` achteraan = vaste kijkrichting; `verborgen=[...]` = verborgen items (plekken in `S['verborgen']` of `Dungeon(verborgen=)`); npc met `cry='WOOLOO'` = Pokémon met roep. Dubbele trainernamen geven nu een duidelijke fout.
 - **A in de emulator** minstens 6 frames vasthouden bij een voorwerp of verborgen item, anders mist hij.
+- **Is een puzzel zwaar genoeg? Meet het (Jordi, 30 dec: "dat je echt ff moet puzzelen"):** laat een domme speler (willekeurig, of altijd wat het meeste opent) spelen en tel zijn keuzes; komt hij er vanzelf, dan is het geen puzzel. In De Planeten won je op elk moment door bij elke pijl te springen.
+- **Gymtrainers:** `h['trainer'](...)` in `gymzaal_*`; zicht 1 vanuit een nis of vaste plek, zodat ze nooit de puzzel dichtzetten. Vul in de emulatortest elke beurt de HP aan (`gBattleMons`), anders verliest de testmon soms en lijkt de gym stuk. Geef hem een move die niemand in het team immuun is.
+- **Figuren in decor zijn altijd echte Pokémon uit onze game (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** ook op schilden en borden.
+- **Waar de speler op staat, hoort in de vloerlaag** (ladders): anders valt het over hem heen.
+- **Na een merge kunnen twee trainers hetzelfde nummer hebben:** `sielo_wereld.py` geeft de tweede vanzelf een nieuw.

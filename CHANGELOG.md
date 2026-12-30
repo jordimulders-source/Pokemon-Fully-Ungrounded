@@ -10414,3 +10414,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2333] - Protagonisten: duiken
 - Alle negen liggen nu op de duik-Pokémon zoals Brendan, in zijn onderwaterkleuren en met hun eigen hoofd.
+
+### [v.0.0.2334] - Protagonisten: duiken goedgekeurd
+- Daarmee zijn alle bewegingen van de negen protagonisten af.

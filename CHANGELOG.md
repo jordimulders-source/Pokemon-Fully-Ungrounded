@@ -10287,3 +10287,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2301] - Idee: Amara opent het wolkenpad
 - Na de overwinning slaat Amara met haar hamer op een gong en gaat Cloud Concourse open (`docs/concept/GYMS.md`, `WERELDPLAN.md`).
+
+### [v.0.0.2302] - Badges, ronde 1
+- Acht badges voor Sielo met de hand getekend, met naamvoorstellen: `docs/concept/interface/badges/r1/vel.png`. Nog niet in de ROM.

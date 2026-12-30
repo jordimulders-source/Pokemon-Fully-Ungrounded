@@ -1,0 +1,20 @@
+# Badges van Sielo (gestart 30 dec)
+- **Jordi (30 dec, letterlijk):** "we moeten nog badges ontwerpen", "dat moet wel zonder gemini kunnen he".
+- **Daarna:** plaatje van elke gymleader met ace, level, namen en type van de gym (Jordi, 30 dec); wacht op de badges.
+- **Techniek:** 16×16 per badge, samen één palet van 15 kleuren; `graphics/trainer_card/badges.png` (128×16), getoond door `src/fu_trainer_card.c`. Kleur kan zonder codewijziging.
+
+## Ronde 1 (Claude, met de hand; wacht op Jordi)
+`r1/vel.png`, `r1/badges.png`, tekeningen als pixelraster in `r1/badges.py`. Motieven en namen zijn voorstellen van Claude.
+
+| Gym | Naam | Motief |
+|---|---|---|
+| 1 Ground, Salvador | Salt Badge | zoutkristal |
+| 2 Ice, Nieves | Cone Badge | ijsje |
+| 3 Fire, Ignacio | Fuse Badge | chilipeper met een brandende lont (gympuzzel De Lont) |
+| 4 Dragon, Amara | Gong Badge | gouden gong in de vorm van een chakana (Andeskruis) |
+| 5 Poison, Siouxsie | Coffin Badge | doodskist met een druppel gif |
+| 6 Bug, Joaninha | Spot Badge | lieveheersbeestje |
+| 7 Grass, Ray | Stew Badge | kookpan waar een plant uit groeit |
+| 8 Cosmic, Cosmo | Orbit Badge | planeet met ring in Master Ball-kleuren |
+
+- Afgevallen eerste versies (onderaan het vel): kist las als een slak, wok als een vergrootglas.

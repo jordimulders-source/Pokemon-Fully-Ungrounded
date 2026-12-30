@@ -10256,3 +10256,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2291] - Switi Moksi City: eerste schets
 - Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
 - Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).
+
+### [v.0.0.2292] - Switi Moksi City: ronde 2
+- Jordi over ronde 1: "beetje saai he, niet echt het idee van Paramaribo irl", de pan gek, huisjes "vrij vergelijkbaar", groen "saai en veilig", "de rivier lijkt stil, bootjes doods".
+- Ronde 2 met Paramaribo als uitgangspunt: zeven soorten huizen, Waterkant, klokkentoren, beschilderde bussen, een echte buitenkeuken in plaats van de reuzenpan, reuzenbomen, palmen, bananenplanten, riet en reuzenlelies, en een stromende rivier met varende taxiboten, een roeier en Pokémon. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r2/` (`switimoksi2.py`, `switi_geb2.py`).

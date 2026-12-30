@@ -10260,3 +10260,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2292] - Gymleaders: Amara af
 - Front van Amara af (versie C); riem van Nieves afgewerkt; Joaninha A met huidtinten en drie soorten ogen (`docs/concept/sprites/gymleaders/vel_r5.png`).
 - Prompt van Ray (ronde 4) heeft nu de Sailor als stijlbijlage in plaats van onze eigen Hiker.
+
+### [v.0.0.2293] - Gymleaders: afwerking Joaninha en Nieves
+- Joaninha A met haar eigen ogen in drie stappen afgewerkt; zoomlijn onder het lijfje van Nieves (`docs/concept/sprites/gymleaders/vel_r6.png`).

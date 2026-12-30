@@ -16,6 +16,21 @@ ROM 32 MB. **Gebruikt 20,44 MB, vrij 11,56 MB** (met Canopia (Kruinwoud) erin). 
 | **Niet ingedeeld** | **1,36** | tegenvallers; hiervan blijft 0,5 MB altijd leeg (doel van Jordi: minstens 512 KB vrij bij de 1.0) | |
 | **Totaal** | **11,56** | | |
 
+## Tussenstand (30 dec, gemeten: 22,12 MB gebruikt, 9,88 MB vrij)
+Vraag van Jordi: past alles nog met de gymfinales, "mogelijk nog 30 pokemon erbij, extra maps, veel muziek [...] transitie schermen, dialogen en nieuwe trainers"?
+
+| Nog te komen | MB | Basis |
+|---|---|---|
+| Muziek (vaste pot) | 4,0 | hierboven |
+| Kaarten | ±2,3 | pot van 2,9, er is sinds 26 dec ±0,6 van gebruikt |
+| 30 Pokémon | 0,5-0,9 | ±17 KB per stuk, plus overworlds en move-animaties |
+| Intro's, overgangen, trainers, dialogen | ±1,0 | schatting |
+| Zeven gymfinales en achtergronden reeks 3 | ±0,9 | 105 KB per finale, 5-7 KB per achtergrond |
+| Altijd leeg | 0,5 | doel bij de 1.0 |
+| **Samen** | **9,2-9,6** | past, met weinig speling |
+
+**Muziek beslist het:** de twee nummers van Bleb Florp kosten samen ±575 KB (noten 24, eigen klanken 550). Bij 4 MB passen er ±7 van zulke klanksets, of ±60 nummers van gemiddeld ±65 KB die klanken delen.
+
 ## Regels
 - De muziekpot is vast: kaarten, intro's en Pokémon mogen er niet uit eten. Andersom mag muziek wel uit "niet ingedeeld".
 - Loopt een pot leeg, dan eerst melden en schuiven, niet stil doorgaan.

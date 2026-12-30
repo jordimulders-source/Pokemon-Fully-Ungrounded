@@ -69,7 +69,7 @@ Kruinwoud_Text_Npc4:
 
 Kruinwoud_Text_Sign1:
 	.string "Canopia\n"
-	.string "South: Igapo Forest$"
+	.string "South: Igapó Forest$"
 
 Kruinwoud_Text_Sign2:
 	.string "Canopia\n"

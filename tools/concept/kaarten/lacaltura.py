@@ -378,7 +378,7 @@ def plan():
     bez[30:49,8:10]=True                                        # kolom van de kabelbaan boven: mast en kabels blijven vrij
     bez|=res; zet(MARKT,True); bez&=~res
     S['route']=lambda: S['w']
-    S['goed']=[(zoekplek(44,8,6,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER))),(zoekplek(38,151,0,2,3),-64,-40,((.24,OKER),(.76,OKER)))]
+    S['goed']=[(zoekplek(44,8,6,2,3),-40,-72,((.2,OKER),(.47,OKER),(.8,OKER)))]      # alleen boven in de sneeuw; de lijn over de rivier is weg (Jordi, 30 dec: 'die onderste lijkt namelijk wat gek')
     for q in S['goed']: bez[q[0][1]-1:q[0][1]+1,q[0][0]:q[0][0]+2]=True; bez[q[0][1]-6:q[0][1]-4]=True      # onder de goederenkabel geen spullen
     huis=bez.copy()
     def punt(x,y,n):
@@ -509,7 +509,7 @@ def na(k):
     q=lood((ba[0]+7,ba[1]),(bb[0]+8,bb[1]),range(50,55)); m3=m(*q[0],True); m4=m(*q[1],True); kabel(k,[wiel(ba),m3,tussen(m3,m4,1),m4,wiel(bb)],((.27,BLW),))
     m5=m(min(55,g[0]+8),g[1]-1); kabel(k,[wiel(g),m5,(60*P,m5[1]+16)],((.62,OKER),))                     # gele lijn: sluiproute, verdwijnt de kaart uit
     for x,y,w in SLING+S['sl']: k.zetob(slinger(w*P),x,y,'palen'); k.dicht[y,x]=k.dicht[y,x+w-1]=True
-    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]-16),t,(60*P,t[1]-(44 if y<60 else 24))],c,bak=True,zak=20)      # beneden boven de rivier langs: nergens over huizen, masten of een Poke Ball      # goederenlijnen: van kaartrand naar kaartrand, geen station
+    for (x,y),l,r,c in S['goed']: t=m(x,y); kabel(k,[(0,t[1]-16),t,(60*P,t[1]-(44 if y<60 else 24))],c,bak=True,zak=20)      # goederenlijnen: van kaartrand naar kaartrand, geen station
     x,y=S['grot']; o=grotmond(BIO['regenw']['K']); o.merk='fruit'; k.zetob(o,x-1,y,None,(3,2)); k.dicht[y,x]=False; k.mond=(x,y)
     for f,x,y,d in S['o']: k.dicht[y-d[1]+1:y+1,x:x+d[0]]=True   # niemand loopt door de spullen heen
 def effen_grond(k):

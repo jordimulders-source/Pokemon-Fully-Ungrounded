@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gevechtsachtergronden</title>
+<meta name="claude:search" content="Galerij met bewegende gevechtsachtergronden van een GBA-game. Je kiest een plek, bekijkt hem overdag, in de avond en 's nachts, met of zonder Pokémon ervoor, en geeft een oordeel met tekst. Ziet eruit als het gevechtsscherm van de game: donkerblauw met een rode lijn en gekleurde knoppen. Battle background viewer, pixel art gallery.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#23253a;--veld:#2f3250;--lijn:#464a70;--ink:#f6f6fb;--zacht:#b9bdd8;--rood:#d9404a;--groen:#3f9f68;--oranje:#d98a2b;--blauw:#4a78cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:"Jersey 20",system-ui,sans-serif}
+button{min-height:44px;padding:6px 14px;border:2px solid var(--lijn);border-radius:8px;background:var(--veld);color:var(--ink);font-size:21px;font-weight:400;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1100px;margin:auto}
+#toneel{position:relative;background:#111;line-height:0;border-bottom:4px solid var(--rood)}
+canvas{width:100%;height:auto;image-rendering:pixelated;display:block}
+#kaartbeeld{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111;image-rendering:auto}
+[hidden]{display:none!important}
+.vak{padding:14px max(16px,env(safe-area-inset-left,0px))}
+.kop{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
+h1{font-weight:400;font-size:40px;line-height:1.05;margin:0}
+.kop span{color:var(--zacht)}
+.rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rij button[aria-pressed=true]{background:var(--ink);color:#1a1c2e;border-color:var(--ink)}
+.oordeel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.oordeel button{border-color:transparent;padding:6px}
+.g{background:var(--groen)}.o{background:var(--oranje);color:#1a1200}.r{background:var(--rood)}
+.oordeel button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.oordeel button[aria-pressed=false].gekozen{opacity:.55}
+label{display:block;margin:16px 0 6px;font-weight:700}
+textarea{width:100%;min-height:92px;padding:10px 12px;border:2px solid var(--lijn);border-radius:8px;background:#191b2c;color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif;resize:vertical}
+#bewaar{background:var(--blauw);border-color:transparent}
+#stand{align-self:center;color:var(--zacht);margin:0}
+h2{font-weight:400;font-size:27px;margin:22px 0 8px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.plek{padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;font:15px/1.3 "Nunito Sans",system-ui,sans-serif}
+.plek[aria-current=true]{border-color:#fff}
+.plek b{display:block;padding:7px 9px 0;font-size:16px}
+.plek small{display:block;padding:0 9px 8px;font-size:13px;color:var(--zacht)}
+.plek i{height:5px;background:transparent;margin-top:auto}
+.plek i.goed{background:var(--groen)}.plek i.bijna{background:var(--oranje)}.plek i.opnieuw{background:var(--rood)}
+.leeg{aspect-ratio:240/112;display:grid;place-items:center;background:#191b2c;color:var(--zacht);font-size:14px}
+</style></head><body><main>
+<div id="toneel"><canvas id="c" width="240" height="112" aria-label="De gekozen gevechtsachtergrond, bewegend"></canvas><img id="kaartbeeld" alt="Onze kaart van deze plek" hidden></div>
+<section class="vak">
+<div class="kop"><h1 id="naam">Gevechtsachtergronden</h1><span id="werk"></span></div>
+<div class="rij" id="tijd"></div>
+<div class="rij"><button id="mon" aria-pressed="true">Pokémon</button><button id="kaart" aria-pressed="false">Onze kaart</button><button id="vorig">Vorige</button><button id="volgend">Volgende</button></div>
+<div class="rij" id="versies"></div>
+<label for="tekst">Jouw feedback</label>
+<div class="oordeel" id="oordeel"></div>
+<textarea id="tekst" style="margin-top:10px" placeholder="Wat is er goed, wat moet anders?"></textarea>
+<div class="rij"><button id="bewaar" disabled>Bewaar</button><p id="stand" role="status">Even laden</p></div>
+</section>
+<section class="vak" id="lijst" style="padding-top:0"></section>
+</main><script>
+{
+const $=i=>document.getElementById(i),TIJD=['Dag','Avond','Nacht'],OORDEEL=[['goed','Goed zo','g'],['bijna','Bijna','o'],['opnieuw','Opnieuw','r']];
+const W=256,H=112,ctx=$('c').getContext('2d'),beeld=ctx.createImageData(240,H),stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const doos={};let lijst=[],nu=null,ver=0,tijd=0,db=null,feedback={},frame=0,laatst=0,gekozen='',vol=null;
+const mem={get:k=>{try{return JSON.parse(localStorage.getItem('fubg:'+k))}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('fubg:'+k):localStorage.setItem('fubg:'+k,JSON.stringify(v))}catch{}}};
+const foto=n=>{const i=new Image();i.src=n;return i},voor=foto('voor.png'),achter=foto('achter.png');
+const sleutel=()=>nu.v[ver];
+
+async function haal(n){return doos[n]??=fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d.pix=Uint8Array.from(atob(d.img),c=>c.charCodeAt(0));return d})}
+
+function teken(d,t,f,uit){                     // zoals src/fu_battle_bg.c: kleurkringen, verloop per lijn, schuivende banden
+  const k=d.kleur[t].slice(),p=uit.data;
+  for(const [r,tempo] of d.kring){const s=Math.floor(f/tempo)%r.length;r.forEach((c,i)=>k[c]=d.kleur[t][r[(i+s)%r.length]])}
+  d.banden.forEach(([y0,snel,golf],b)=>{
+    const y1=b+1<d.banden.length?d.banden[b+1][0]:H,x0=Math.floor(f*snel/16);
+    for(let y=y0;y<y1;y++){
+      const w=golf?Math.floor(Math.sin(((y*(golf>2?7:19)+f*2)&255)*Math.PI/128)*256*golf/512):0,L=d.verloop[t][y];
+      for(let x=0;x<240;x++){
+        const c=d.pix[y*W+((x+x0+w)&255)],q=c?k[c]:L,o=(y*240+x)*4;let [a,g,z]=q;
+        if(d.bundel&&y<96){for(const X of [12,86]){const u=x-X-y/2;if((u>2&&u<13)||(u>16&&u<20)||(u>24&&u<30)){const e=(y<32?6:6-(y-32)/11)/16;a+=d.bundel[t][0]*e;g+=d.bundel[t][1]*e;z+=d.bundel[t][2]*e}}}
+        p[o]=a;p[o+1]=g;p[o+2]=z;p[o+3]=255}}});
+}
+function stof(d,t,f){
+  const [vx,vy,soort,n,kl]=d.deeltjes;if(!n)return;
+  const vorm=[[[2,1,2,1],[1,2,4,2],[2,3,2,1]],[[2,1,2,1],[1,2,4,1],[0,3,3,1]],[[1,2,3,1],[2,1,1,3]]][soort];ctx.fillStyle='rgb('+kl[t]+')';
+  for(let i=0;i<n;i++){const e=i%4*2,s=vy+(vy>0?e:-e),y=((((i*53%112)*16+f*s)%1920+1920)%1920>>4)-8,x=((i*61*16+f*vx)>>4&255)-12+Math.round(Math.sin((i*37+f&255)*Math.PI/128)*6);
+    if(y>H-8)continue;if(i&1)ctx.fillRect(x+2,y+2,2,soort==2?1:2);else for(const [a,b,w,h] of vorm)ctx.fillRect(x+a,y+b,w,h)}
+}
+function balk(x,y,w,h,naam,hp){ctx.fillStyle='#23253a';ctx.fillRect(x,y,w,h);ctx.fillStyle='#d9404a';ctx.fillRect(x,y+h-2,w,2);ctx.fillStyle='#4ec07a';ctx.fillRect(x+6,y+h-7,w-12,3);letters(naam,x+6,y+2)}
+// Namen in ons eigen pixellettertype (graphics/fonts/latin_small.png): fillText geeft zachte randjes die bij vergroten vaag worden.
+const NAAM={"Hoatoxin":["#+.#+..........................#+","#+.#+...........#+.............+","#+.#+.##+..###+####+.##+.#+.#+.#+###+","####+#++#+#++#++#+++#++#+#+.#+.#+#++#+","#++#+#+.#+#+.#+.#+..#+.#+.##+..#+#+.#+","#+.#+#+.#+#+##+.#+..#+.#+#++#+.#+#+.#+","#+.#++##+++#+#+.+##++##++#+.#+.#+#+.#+","++.++.+++..+.++..+++.+++.++.++.++++.++"],"Glyptitan":[".##+..##+................#+","#++#+.+#+...........#+...+..#+","#+.+...#+#+.#+###+.####+.#+####+.###+###+","#+##+..#+#+.#+#++#++#+++.#++#+++#++#+#++#+","#++#+..#+#+.#+#+.#+.#+...#+.#+..#+.#+#+.#+","#+.#+..#++###+###++.#+...#+.#+..#+##+#+.#+","+##++..#+.++#+#+++..+##+.#+.+##++#+#+#+.#+",".+++...++.##++#+.....+++.++..+++.+.++++.++","..........+++.++"]};
+function letters(naam,x,y){NAAM[naam].forEach((r,j)=>[...r].forEach((p,i)=>{if(p!='.'){ctx.fillStyle=p=='#'?'#fff':'#5b5f80';ctx.fillRect(x+i,y+j,1,1)}}))}
+function lus(ts){
+  requestAnimationFrame(lus);if(!vol||ts-laatst<33)return;laatst=ts;if(!stil)frame+=2;
+  teken(vol,tijd,frame,beeld);ctx.putImageData(beeld,0,0);
+  if($('mon').getAttribute('aria-pressed')=='true'){
+    if(voor.naturalWidth)ctx.drawImage(voor,0,0,64,64,144,8,64,64);if(achter.naturalWidth)ctx.drawImage(achter,32,112-achter.naturalHeight);
+  }
+  stof(vol,tijd,frame);
+  if($('mon').getAttribute('aria-pressed')=='true'){balk(0,15,116,21,'Hoatoxin');balk(128,77,112,25,'Glyptitan')}
+}
+const zeg=t=>$('stand').textContent=t;
+function tekenOordeel(){$('oordeel').replaceChildren(...OORDEEL.map(([w,t,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c+(gekozen?' gekozen':'');b.setAttribute('aria-pressed',gekozen==w);b.disabled=!db;b.onclick=()=>{gekozen=gekozen==w?'':w;tekenOordeel();bewaar()};return b}))}
+function toonFeedback(){const f=feedback[sleutel()],c=mem.get('concept:'+sleutel());gekozen=f?.oordeel||'';$('tekst').value=c??f?.tekst??'';tekenOordeel();zeg(!db?'Even laden':c!=null&&c!=(f?.tekst??'')?'Nog niet bewaard':f?'Bewaard':'')}
+let bezig=false,nogeens=false;
+async function bewaar(){
+  if(!db)return;if(bezig){nogeens=true;return}bezig=true;const s=sleutel(),tekst=$('tekst').value.trim();zeg('Bewaren');
+  try{const doc={plek:nu.naam,scene:s,oordeel:gekozen,tekst,tijd:new Date().toISOString()};await db.doc('feedback/'+s).set(doc);feedback[s]=doc;if($('tekst').value.trim()==tekst||sleutel()!=s)mem.set('concept:'+s,null);if(sleutel()==s)zeg('Bewaard');merk()}
+  catch{if(sleutel()==s)zeg('Bewaren lukte niet, je tekst staat nog hier. Probeer het nog eens.')}
+  bezig=false;if(nogeens){nogeens=false;bewaar()}
+}
+function merk(){for(const k of document.querySelectorAll('.plek')){const p=lijst[k.dataset.i],f=feedback[p.v.at(-1)];k.querySelector('i').className=f?.oordeel||'';k.setAttribute('aria-current',p==nu)}}
+async function kies(p,v,scroll){
+  nu=p;ver=v??p.v.length-1;$('naam').textContent=p.naam;$('werk').textContent=p.werk;$('kaart').hidden=!p.kaart;$('kaart').setAttribute('aria-pressed',false);$('kaartbeeld').hidden=true;
+  $('versies').replaceChildren(...(p.v.length>1?p.v.map((q,i)=>{const b=document.createElement('button');b.textContent='Versie '+(i+1);b.setAttribute('aria-pressed',i==ver);b.onclick=()=>kies(p,i);return b}):[]));
+  toonFeedback();merk();if(scroll)scrollTo({top:0,behavior:stil?'auto':'smooth'});
+  if(location.hash.slice(1)!=p.id)history.replaceState(null,'','#'+p.id);
+  const s=sleutel();try{const d=await haal(s);if(sleutel()==s)vol=d}catch{zeg('Deze achtergrond kon niet laden.')}
+}
+const klaar=()=>lijst.filter(p=>p.af),stap=n=>{const k=klaar();kies(k[(k.indexOf(nu)+n+k.length)%k.length])};
+function duim(p,c){haal(p.v.at(-1)).then(d=>{const x=c.getContext('2d'),b=x.createImageData(240,H);teken(d,tijd,0,b);x.putImageData(b,0,0)}).catch(()=>{})}
+function tekenLijst(){
+  const uit=[];for(const g of new Set(lijst.map(p=>p.groep))){
+    const h=document.createElement('h2');h.textContent=g;const r=document.createElement('div');r.className='raster';
+    lijst.forEach((p,i)=>{if(p.groep!=g)return;const b=document.createElement('button');b.className='plek';b.dataset.i=i;
+      let c;if(p.af){c=document.createElement('canvas');c.width=240;c.height=H;duim(p,c)}else{c=document.createElement('div');c.className='leeg';c.textContent='Wordt getekend';b.disabled=true}
+      const n=document.createElement('b'),w=document.createElement('small');n.textContent=p.naam;w.textContent=p.werk;b.append(c,n,w,document.createElement('i'));b.onclick=()=>kies(p,null,true);r.append(b)});
+    uit.push(h,r)}
+  $('lijst').replaceChildren(...uit);
+}
+$('tijd').replaceChildren(...TIJD.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i==0);b.onclick=()=>{tijd=i;[...$('tijd').children].forEach((q,j)=>q.setAttribute('aria-pressed',j==i));document.querySelectorAll('.plek canvas').forEach(c=>duim(lijst[c.parentNode.dataset.i],c))};return b}));
+$('mon').onclick=e=>e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!='true');
+$('kaart').onclick=e=>{const a=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',a);$('kaartbeeld').hidden=!a;if(a)$('kaartbeeld').src='kaart/'+nu.kaart+'.png'};
+$('vorig').onclick=()=>stap(-1);$('volgend').onclick=()=>stap(1);$('bewaar').onclick=bewaar;
+$('tekst').oninput=()=>{mem.set('concept:'+sleutel(),$('tekst').value);zeg('Nog niet bewaard')};
+const uitHash=()=>klaar().find(p=>p.id==location.hash.slice(1));
+addEventListener('hashchange',()=>{const p=uitHash();if(p&&p!=nu)kies(p)});
+fetch('lijst.json').then(r=>r.json()).then(l=>{
+  lijst=l;tekenLijst();kies(uitHash()||klaar().find(p=>p.groep!='In de game')||klaar()[0]);requestAnimationFrame(lus);
+  const traag=setTimeout(()=>{if(!db)zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')},10000);
+  (window.claude?.use?window.claude.use('db'):Promise.resolve(null)).then(d=>{
+    if(!d){clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.');return}
+    d.collection('feedback').onSnapshot(s=>{clearTimeout(traag);const eerste=!db;for(const q of s.docs)feedback[q.id]=q.data();db=d;$('bewaar').disabled=false;merk();if(eerste)toonFeedback()},()=>{clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')});
+  }).catch(()=>{clearTimeout(traag);zeg('Bewaren kan nu niet. Wat je typt blijft hier staan.')});
+}).catch(()=>zeg('De lijst kon niet laden.'));
+}
+</script></body></html>

@@ -3,9 +3,9 @@
 Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets ervoor staat, staat in `docs/stand/`. Oude, afgeronde lijsten: `docs/stand/TODO_ARCHIEF.md`.
 
 # 1. Kan Claude zelf (van boven naar beneden)
-- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Kramen, parasols, banken en was in de dorpen (`dorp.py`) komen uit `spullen9.py`, dat Jordi te 2D vond: vervangen door `spullen10.py` zodra hij die goedkeurt. Schermen (13) wachten op Jordi.
+- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu overal de oude tekeningen uit `spullen9.py`; verdeling per dorp wacht op Jordi. Parasol in één kijkhoek: `parasol.py`, versies A-F naast die van Emerald in `docs/concept/kaarten/parasol/emerald_naast_versies.png`, keuze Jordi. Schermen (13) wachten op Jordi.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
-- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "zoveel mogelijk uniek"): schetsen per plek op vellen, eerst de jungles (Liana Drop, Astrazonas, Kruinwoud) en de Sneeuwtoppen; daarna tonen. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`.
+- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Krimpwereld, Glitch City, Wolken, Zwammenrijk). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
   - **Wolken:** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
   - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
@@ -19,6 +19,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Interieurs ronde 8 (welke bank: A, B, C of D; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Zestien nieuwe gevechtsachtergronden: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin A, B of C; Dragon: De Standbeelden | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |

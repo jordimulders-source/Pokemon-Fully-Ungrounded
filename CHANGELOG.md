@@ -9971,7 +9971,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Ben je één keer aan de overkant geweest, dan is het puin in het schaftlokaal weg en loop je er zo doorheen. Op het dode spoor blijkt een van de schroothopen een Scrapstack.
 - Nieuw in de kaartentools: verborgen items, trainers met een vaste kijkrichting, en springbanen in rotswanden.
 
-### [v.0.0.2229] - Kaarten opgeknapt, ronde 2: dorpen aangekleed
+### [v.0.0.2229] - La Caltura r10: spullen met volume en kabelbanen met een bocht
+- Kraamwaar, parasols, banken, cactussen en was opnieuw getekend in de kijkhoek van de gebouwen (`spullen10.py`); evolutiestenen lijken op de iconen van de game; schaduw ook op de pleinen.
+- Rode en blauwe kabelbaan met een bocht via een extra mast, goederenkabels hangen door, cabines hangen echt aan de kabel. Twee keer blind gekeurd; de belangrijkste punten hersteld. Beelden: `docs/concept/kaarten/lacaltura/r10/`. Wacht op Jordi.
+
+### [v.0.0.2230] - Kaarten opgeknapt, ronde 2: dorpen aangekleed
 - Dorpen hebben nu kramen, parasols, was aan de lijn, banken, moestuinen, vaten en kratten, per landschap anders. Rivierdorp en La Caltura zijn zo gebleven.
 - Schroothoop bestaat uit echte schroothopen, bandenstapels, geperste wrakken en schrootbergen in plaats van rijen met steeds hetzelfde karretje.
 - Akkers liggen in omgeploegde grond; in de Wijnvallei staan wijnranken.

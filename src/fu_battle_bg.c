@@ -34,6 +34,8 @@
 #define MAX_BANDS  6
 #define MAX_CYCLE  8
 #define MAX_STOPS  15
+#define MAX_FILMS  8
+#define MAX_FILM_STEPS 16
 #define TILE_PALS  4               // paletten 2, 3, 4 en 7 (7 is in een gewoon gevecht vrij)
 #define PAL_COUNT  (TILE_PALS * 16 + 16) // de laatste 16 zijn de ankers van het kleurverloop: palet 15, geen enkele tegel gebruikt ze
 #define RAMP_SLOT  1               // kleur 1 van elk tegelpalet wordt per beeldlijn overschreven
@@ -56,6 +58,16 @@ struct FuBgCycle
     u8 slot[MAX_CYCLE];            // plek in de paletten; 0 = komt in dit palet niet voor
     u16 color[3][MAX_CYCLE];
 };
+struct FuBgFilm                    // een vak van de tilemap dat echt van beeld wisselt
+{
+    const u16 *map[3];             // per tijd: alle beelden achter elkaar
+    u8 x, y, width, height;        // in tegels
+    u8 speed;                      // beeldjes per stap
+    u8 stepCount;
+    u8 steps[MAX_FILM_STEPS];      // beeldnummer per stap
+    u16 wait;                      // daarna zo lang op beeld 0
+    u16 phase;
+};
 struct FuBgScene
 {
     const u32 *tiles;
@@ -73,6 +85,8 @@ struct FuBgScene
     u16 flakeColor[3];
     u16 beamColor[3];
     u16 shadow[3];                 // schaduw onder zwevende tegenstanders
+    const struct FuBgFilm *films;
+    u8 filmCount;
 };
 struct FuBgLine { u32 scroll; u16 color; u16 alpha; };
 
@@ -120,6 +134,7 @@ static EWRAM_DATA u16 sRampFrom[16] = {0}; // ankers waaruit sRamp is berekend
 static EWRAM_DATA u8 sBack = 0;        // tabel waarin wordt geschreven; de andere staat in beeld
 static EWRAM_DATA bool8 sReady = FALSE;
 static EWRAM_DATA bool8 sBlendOn = FALSE;
+static EWRAM_DATA u8 sFilmShown[MAX_FILMS] = {0}; // beeld dat nu in de tilemap staat
 // gelezen in de interrupt
 static IWRAM_DATA const struct FuBgLine *sShown;
 static IWRAM_DATA bool32 sShowScroll, sShowAlpha;
@@ -257,6 +272,12 @@ static u32 CountOpponentsLeft(void)
     return count;
 }
 
+static void LoadMap(void)
+{
+    DecompressDataWithHeaderVram(sFuBgScenes[sScene].map[sTone], (void *)BG_SCREEN_ADDR(26));
+    memset(sFilmShown, 0, sizeof(sFilmShown));
+}
+
 // Kleuren die stap voor stap meegaan met het weer en de laatste Pokemon
 static void UpdateMood(void)
 {
@@ -284,8 +305,13 @@ static void UpdateMood(void)
         sWeatherMix--;
     }
 
-    if ((sFuBgScenes[sScene].flags & FLAG_LAST_MON) && sFrame % 32 == 0)
-        sTone = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && CountOpponentsLeft() == 1;
+    if ((sFuBgScenes[sScene].flags & FLAG_LAST_MON) && sFrame % 32 == 0 && sTone == 0
+     && (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && CountOpponentsLeft() == 1)
+    {
+        sTone = 1;
+        if (sFuBgScenes[sScene].map[1] != sFuBgScenes[sScene].map[0]) // eigen beeld (hogere vlammen, een tweede luik open)
+            LoadMap();
+    }
     if ((sFuBgScenes[sScene].flags & FLAG_LAST_MON) && sTone && sToneMix < 16)
         sToneMix++;
 }
@@ -704,7 +730,7 @@ bool32 FuBattleBg_Load(void)
     if (!(sFuBgScenes[sScene].flags & FLAG_LAST_MON))
         sTone = ToneByClock();
     DecompressDataWithHeaderVram(sFuBgScenes[sScene].tiles, (void *)BG_CHAR_ADDR(2));
-    DecompressDataWithHeaderVram(sFuBgScenes[sScene].map[(sFuBgScenes[sScene].flags & FLAG_LAST_MON) ? 0 : sTone], (void *)BG_SCREEN_ADDR(26));
+    LoadMap();
     BuildPalette();
     LoadPalette(sPal, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     LoadPalette(&sPal[48], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -794,6 +820,34 @@ void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked)
     sReady = TRUE;
 }
 
+// Hoogstens een filmpje per beeldje bijwerken: zo blijft het binnen de VBlank
+static void UpdateFilms(void)
+{
+    const struct FuBgScene *scene = &sFuBgScenes[sScene];
+    u32 i, x, y;
+
+    for (i = 0; i < scene->filmCount; i++)
+    {
+        const struct FuBgFilm *film = &scene->films[i];
+        u32 length = film->stepCount * film->speed, at = (sFrame + film->phase) % (length + film->wait);
+        u32 frame = at < length ? film->steps[at / film->speed] : 0;
+        const u16 *src;
+        vu16 *dst;
+
+        if (sFilmShown[i] == frame)
+            continue;
+        sFilmShown[i] = frame;
+        src = film->map[sTone] + frame * film->width * film->height;
+        dst = (vu16 *)BG_SCREEN_ADDR(26) + film->y * 32 + film->x;
+        for (y = 0; y < film->height; y++, dst += 32)
+        {
+            for (x = 0; x < film->width; x++)
+                dst[x] = dst[x + 32 * 32] = *src++; // het beeld staat twee keer naast elkaar
+        }
+        return;
+    }
+}
+
 // Na het zetten van de gewone registers: lijn 0 zelf, de rest doet de interrupt
 void FuBattleBg_VBlank(void)
 {
@@ -810,6 +864,8 @@ void FuBattleBg_VBlank(void)
         sShown = NULL;
         return;
     }
+    if (sScene != FU_BG_NONE)
+        UpdateFilms();
     line = sShown;
     sShowScroll = !(gScanlineEffect.state != 0 && gScanlineEffect.dmaDest == &REG_BG3HOFS); // een move laat de achtergrond al golven
     sShowAlpha = sBlendOn;

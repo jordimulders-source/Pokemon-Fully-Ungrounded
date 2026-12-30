@@ -10323,3 +10323,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2311] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
 - Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
 - Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.
+
+### [v.0.0.2312] - Gevechtsachtergronden: echte beweging en een strengere keuring
+- Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
+- Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
+- Gyms laden bij de laatste Pokémon hun eigen beeld.

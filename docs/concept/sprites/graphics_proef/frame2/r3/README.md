@@ -3,12 +3,17 @@ Jordi maakt de frames in de Gemini-balie met zijn eigen houdingen; Claude zet ze
 
 Per ronde een map: `in/` (Gemini), `omzet.py` (naar 64×64 in het palet van de front, met de reparaties per soort), `out/` (frame 1 + 2), `maak_gif.py` (vel met de beweging en het tempo uit de game). Nieuwe ronde: map kopiëren, `in/` vervangen, `HOUD` en `REP` nalopen. Nodig: `pip install scipy`.
 
-## Ronde 2 (30 dec), wacht op Jordi
+## Oordeel ronde 2 (Jordi, 30 dec)
+"als picaraio, bootoo en picario kloppend zijn ben ik akkoord, dat is wat ik vroeg bij alle 3" en "Hummlet moest de hoge vleugel gefixed worden"
+- **Goedgekeurd, in de ROM en de sim:** Picaraio, Bootoo en Lanymph (de derde van "alle 3").
+- **Hummlet opnieuw** (`f2-hummlet-r2`): vleugel blijft hoog, met de grootte en kleuren van frame 1. Oorzaak was onze prompt: die zei dat alles moest blijven als in frame 1, dus vouwde Gemini de vleugel weer dicht. Het sjabloon `f2b` in de balie neemt sindsdien de houding van de huidige frame 2 als uitgangspunt.
+
+## Ronde 2 (30 dec)
 | Soort | Jordi in de balie | Gedaan |
 |---|---|---|
 | Picaraio | – | alleen omgezet; gaten bij de vleugel en de staartdraad doorzichtig |
 | Lanymph, Bootoo | – | alleen omgezet; wit lijf blijft dicht (`HOUD`) |
-| Hummlet | "Niet wat we vroegen" | klopt: vleugel nu gelijk aan frame 1, maar alleen de snavel beweegt (6%). Gevraagd aan Jordi of de vleugel omhoog moet of dicht blijft |
+| Hummlet | "Niet wat we vroegen" | klopt: vleugel nu gelijk aan frame 1, maar alleen de snavel beweegt (6%). Vleugel moet omhoog, zie boven |
 
 ## Oordeel ronde 1 (Jordi, 30 dec)
 "moonkey A is goed, alleen de ogen moeten iets langer glimmen, anders is het effect er niet. Llamauler en Bandolingo moeten gewoon opnieuw, de rest wel prima"

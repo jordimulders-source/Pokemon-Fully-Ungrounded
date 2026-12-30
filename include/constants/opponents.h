@@ -89,9 +89,22 @@
 #define TRAINER_SIELO_PERPETUA                     1086
 #define TRAINER_SIELO_HIPOLITO                     1087
 #define TRAINER_SIELO_MAXIMO                       1088
-#define TRAINER_SIELO_CRISANTO                     1194
-#define TRAINER_SIELO_HERMINIA                     1193
-#define TRAINER_SIELO_NANDO                        1192
+#define TRAINER_SIELO_PLACIDO                      1186
+#define TRAINER_SIELO_SALOME                       1184
+#define TRAINER_SIELO_EUSEBIO                      1179
+#define TRAINER_SIELO_CRISANTO                     1178
+#define TRAINER_SIELO_HERMINIA                     1177
+#define TRAINER_SIELO_NANDO                        1176
+#define TRAINER_SIELO_WILHELMINA                   1175
+#define TRAINER_SIELO_SOEKI                        1174
+#define TRAINER_SIELO_MAIKEL                       1173
+#define TRAINER_SIELO_RADJESH                      1172
+#define TRAINER_SIELO_TJON                         1171
+#define TRAINER_SIELO_QUILLEN                      1170
+#define TRAINER_SIELO_NOVA                         1158
+#define TRAINER_SIELO_COSIMO                       1157
+#define TRAINER_SIELO_LUCERO                       1156
+#define TRAINER_SIELO_ESTRELLA                     1155
 // SIELO-TESTKAARTEN EIND
 
 // Er is een vlag per trainer; MAX_TRAINERS_COUNT verhogen kost extra ruimte in de save.

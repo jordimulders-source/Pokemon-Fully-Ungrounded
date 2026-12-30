@@ -413,7 +413,8 @@ print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3,G4))); assert max(len(
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
 vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
 blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL))+''.join(f'#define FLAG_HIDDEN_ITEM_SIELO_{i:<23} (FLAG_HIDDEN_ITEMS_START + {i}) // {t}\n' for i,t in enumerate(VB)),'#endif'); assert len(VB)<=112
-vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('include/constants/opponents.h'))}; vrij=[n for n in rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,6)[::-1] if n not in vast.values()]
+vast={a:int(b) for a,b in re.findall(r'#define (TRAINER_\w+)\s+(\d+)',rd('include/constants/opponents.h'))}; _n=list(vast.values()); vast={a:b for i,(a,b) in enumerate(vast.items()) if b not in _n[:i]}   # na een merge kunnen twee trainers hetzelfde nummer hebben: de tweede krijgt een nieuw
+vrij=[n for n in rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,6)[::-1] if n not in vast.values()]
 assert len({t[0] for t in TR})==len(TR),('trainernaam dubbel',[a for a in {t[0] for t in TR} if [t[0] for t in TR].count(a)>1])
 nrs=[vast.get(t[0]) or vrij.pop(0) for t in TR]; assert len(set(nrs))==len(TR); print('trainernummers over',len(vrij),'vlaggen over',len(vl)-len(FL))
 blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')

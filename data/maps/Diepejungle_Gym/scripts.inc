@@ -133,7 +133,6 @@ Diepejungle_Gym_Movement_Kijk0:
 	delay_16
 	delay_16
 	delay_16
-	delay_16
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -191,7 +190,16 @@ Diepejungle_Gym_Movement_Kijk1:
 	delay_16
 	delay_16
 	delay_16
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -251,7 +259,16 @@ Diepejungle_Gym_Movement_Kijk2:
 	delay_16
 	delay_16
 	delay_16
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -271,22 +288,46 @@ Diepejungle_Gym_EventScript_Npc1::
 	msgbox Diepejungle_Gym_Text_Npc1, MSGBOX_NPC
 	end
 
-Diepejungle_Gym_EventScript_Npc2::
-	msgbox Diepejungle_Gym_Text_Npc2, MSGBOX_NPC
+Diepejungle_Gym_EventScript_Quillen::
+	trainerbattle_single TRAINER_SIELO_QUILLEN, Diepejungle_Gym_Text_QuillenIntro, Diepejungle_Gym_Text_QuillenDefeat
+	msgbox Diepejungle_Gym_Text_QuillenPost, MSGBOX_AUTOCLOSE
 	end
 
-Diepejungle_Gym_EventScript_Npc3::
-	msgbox Diepejungle_Gym_Text_Npc3, MSGBOX_NPC
+Diepejungle_Gym_EventScript_Nova::
+	trainerbattle_single TRAINER_SIELO_NOVA, Diepejungle_Gym_Text_NovaIntro, Diepejungle_Gym_Text_NovaDefeat
+	msgbox Diepejungle_Gym_Text_NovaPost, MSGBOX_AUTOCLOSE
 	end
 
-Diepejungle_Gym_EventScript_Npc4::
-	msgbox Diepejungle_Gym_Text_Npc4, MSGBOX_NPC
-	end
-
-Diepejungle_Gym_EventScript_Bewoner::
+Diepejungle_Gym_EventScript_Cosimo::
 	lockall
 	playse SE_SELECT
-	msgbox Diepejungle_Gym_Text_Bewoner, MSGBOX_DEFAULT
+	msgbox Diepejungle_Gym_Text_CosimoIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SIELO_COSIMO, Diepejungle_Gym_Text_CosimoDefeat
+	msgbox Diepejungle_Gym_Text_CosimoPost, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PLANETEN_COSIMO_WEG
+	playse SE_M_ROCK_THROW
+	delay 50
+	releaseall
+	end
+
+Diepejungle_Gym_EventScript_Lucero::
+	trainerbattle_single TRAINER_SIELO_LUCERO, Diepejungle_Gym_Text_LuceroIntro, Diepejungle_Gym_Text_LuceroDefeat
+	msgbox Diepejungle_Gym_Text_LuceroPost, MSGBOX_AUTOCLOSE
+	end
+
+Diepejungle_Gym_EventScript_Estrella::
+	lockall
+	playse SE_SELECT
+	msgbox Diepejungle_Gym_Text_EstrellaIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SIELO_ESTRELLA, Diepejungle_Gym_Text_EstrellaDefeat
+	msgbox Diepejungle_Gym_Text_EstrellaPost, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_PLANETEN_ESTRELLA_WEG
+	playse SE_M_ROCK_THROW
+	delay 50
 	releaseall
 	end
 
@@ -336,42 +377,92 @@ Diepejungle_Gym_Text_Npc1:
 	.string "for you. Take all the time you\l"
 	.string "need. Then use it.$"
 
-Diepejungle_Gym_Text_Npc2:
+Diepejungle_Gym_Text_QuillenDefeat:
+	.string "Interesting. I will write that\n"
+	.string "down in pencil.$"
+
+Diepejungle_Gym_Text_QuillenIntro:
+	.string "A visitor! Everybody here already\n"
+	.string "knows how it ends. You, I can\l"
+	.string "still test things on.$"
+
+Diepejungle_Gym_Text_QuillenPost:
 	.string "Is a planet right in front of you?\n"
-	.string "Face it and press A to hop on.\p"
-	.string "Then just keep walking. You go\n"
-	.string "around your planet, and your\l"
-	.string "planet goes around the hole.\p"
-	.string "The exit? In the middle.\n"
-	.string "Management says it's perfectly\l"
-	.string "safe. Management has never used\l"
-	.string "it.$"
+	.string "Face it and press A to hop on.\l"
+	.string "Then just keep walking.\p"
+	.string "Your planet sails through the\n"
+	.string "rocks. You don't. So look where it\l"
+	.string "is going before you get on.\p"
+	.string "The first one to come by is not\n"
+	.string "always the right one. The exit is\l"
+	.string "the hole in the middle.$"
 
-Diepejungle_Gym_Text_Npc3:
-	.string "See the rocks on the outer orbit?\n"
-	.string "A planet sails right through. A\l"
-	.string "person does not.\p"
-	.string "You'd float back here, unharmed\n"
-	.string "and slightly embarrassed. So hop\l"
-	.string "off in time.\p"
-	.string "I knew you were going to ask that.$"
+Diepejungle_Gym_Text_NovaDefeat:
+	.string "I saw that coming too. I had hoped\n"
+	.string "to be wrong.$"
 
-Diepejungle_Gym_Text_Npc4:
-	.string "Three of the four ways in are full\n"
-	.string "of rocks. So where is the open\l"
-	.string "side, and who is going there?\p"
-	.string "Sometimes the way in goes back out\n"
-	.string "for a bit.\p"
+Diepejungle_Gym_Text_NovaIntro:
+	.string "I saw you coming. You were on the\n"
+	.string "stairs of my mind.$"
+
+Diepejungle_Gym_Text_NovaPost:
+	.string "Two planets that travel side by\n"
+	.string "side never meet the same rocks at\l"
+	.string "the same time.\p"
+	.string "So when yours is in trouble, step\n"
+	.string "over to the neighbor. You can\l"
+	.string "always step back.\p"
+	.string "Cosimo lives on the inside. He\n"
+	.string "says he likes the quiet.$"
+
+Diepejungle_Gym_Text_CosimoDefeat:
+	.string "Hmph. It was getting small anyway.$"
+
+Diepejungle_Gym_Text_CosimoIntro:
+	.string "Get your own planet!\p"
+	.string "...Fine. If you can beat me, you\n"
+	.string "can have a turn on it.$"
+
+Diepejungle_Gym_Text_CosimoPost:
+	.string "It's yours. Mind the rocks, it\n"
+	.string "goes straight through them every\l"
+	.string "time.\p"
+	.string "I'll float home and put the kettle\n"
+	.string "on.$"
+
+Diepejungle_Gym_Text_LuceroDefeat:
+	.string "All right. You may walk past me.$"
+
+Diepejungle_Gym_Text_LuceroIntro:
+	.string "Nobody walks past me. The floor is\n"
+	.string "not wide enough.$"
+
+Diepejungle_Gym_Text_LuceroPost:
+	.string "Almost every planet here is\n"
+	.string "heading for a rock. What counts is\l"
+	.string "who is next to you just before it\l"
+	.string "hits.\p"
+	.string "And if the only one next to you is\n"
+	.string "farther out? Then you go farther\l"
+	.string "out.\p"
 	.string "I've been standing here since\n"
 	.string "spring. It is still spring, as\l"
 	.string "long as I don't move.$"
 
-Diepejungle_Gym_Text_Bewoner:
-	.string "Get your own planet!\p"
-	.string "...Sorry. It's one room, it's\n"
-	.string "rent-free, and the view changes\l"
-	.string "every step you take. I'm not\l"
-	.string "sharing it.$"
+Diepejungle_Gym_Text_EstrellaDefeat:
+	.string "You burn brighter than I thought.$"
+
+Diepejungle_Gym_Text_EstrellaIntro:
+	.string "You came all this way in, just to\n"
+	.string "stand on my doorstep?\p"
+	.string "Then we battle. The planet waits.\n"
+	.string "So does everything else.$"
+
+Diepejungle_Gym_Text_EstrellaPost:
+	.string "Take my planet, I know the way\n"
+	.string "home by heart.\p"
+	.string "Don't unpack, though. There is a\n"
+	.string "rock on this orbit too.$"
 
 Diepejungle_Gym_Text_Podium:
 	.string "Reserved for the Gym Leader. Back\n"

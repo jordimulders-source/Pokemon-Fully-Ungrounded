@@ -82,7 +82,7 @@ Kloofdorp_Text_GeefKlaar:
 
 Kloofdorp_Text_Sign1:
 	.string "Kloofdorp\n"
-	.string "East: Kloven$"
+	.string "East: Cumbia Canyon$"
 
 Kloofdorp_Text_Sign2:
 	.string "Kloofdorp\n"

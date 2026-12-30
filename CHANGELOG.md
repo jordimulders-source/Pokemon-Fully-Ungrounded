@@ -10002,3 +10002,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Sambaschool: Sunflora recht van voren, veren afgewerkt, DJ Rotom op het podium.
 - Nieuw: `assetkeur.py` en de vaste eisenlijst `docs/concept/kaarten/ASSET_EISEN.md` (van 153 naar 0 fouten).
 - Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2235] - Cumbia Canyon
+- Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
+- Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.

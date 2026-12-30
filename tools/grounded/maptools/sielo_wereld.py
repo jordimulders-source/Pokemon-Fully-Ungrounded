@@ -66,7 +66,7 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
-    hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
+    kloven='CUMBIA CANYON',hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
     havenstad='MALOS AIRES',havenstad2='MALOS AIRES',woestijnroute='DULCE DUNES',cactuswoestijn='PINCHO ROAD',
     **{k:'LIANA DROP' for k in REGIO if k.startswith('jungleafdaling')},**{k:'INTI TRAIL' for k in REGIO if k.startswith('inkapad')})
 for k,q in REGIO.items():

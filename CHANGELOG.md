@@ -10091,5 +10091,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed".
 - Parasol met de hoek van Route 109, een vlakke ronde tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2` in `parasol.py`).
 - Bank, kratten, bloembak en handkar opnieuw getekend: je kijkt erin in plaats van ertegenaan (`spullen10.py`).
+- De parasol heeft in de dorpen nu ook een ronde schaduw in plaats van een vierkante.
 - La Caltura r10 bijgewerkt; dertien plekken in de ROM gebruiken nu dezelfde tekeningen, op dezelfde plaats (in Hoogmeer, Koffiedorp en Woestijndorp verschoven alleen losse stenen en begroeiing). Welke spullen bij welke streek horen, staat nog open.
 - Vellen: `docs/concept/kaarten/parasol/kijkhoek_oud_en_nieuw.png`, `emerald_naast_versies.png`, `stoeltjes.png`.

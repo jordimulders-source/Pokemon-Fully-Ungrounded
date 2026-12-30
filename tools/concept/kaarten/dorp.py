@@ -29,7 +29,7 @@ def aankleden(k,thema,pad,start,midden,huizen,verb=None,max_=99):
         oud=k.dicht.copy(); k.dicht[y-d+1:y+1,x:x+w]=True; z=set(k.bereik(start))
         weg_=len(basis)-len(z)
         if any(c not in z for c in moet) or weg_>w*d+sum(DING[q][1]*DING[q][2] for q,_,_ in klaar)+3: k.dicht=oud; return False
-        k.dicht=oud; k.zetob(_o(n,f),x,y,'gebouw' if h>2 else 'rond',(w,d)); klaar.append((n,x,y)); return True
+        k.dicht=oud; k.zetob(_o(n,f),x,y,'gebouw' if h>2 and not n.startswith('parasol') else 'rond',(w,d)); klaar.append((n,x,y)); return True
     def ver(x,y,n,r): return all(abs(x-a)+abs(y-b)>(r if m!=n else r*2) for m,a,b in klaar)
     mx,my=midden; T=0
     for n in plein:                                             # voorkant aan de weg, dicht bij het midden

@@ -13,35 +13,35 @@ Zoutvlakte_Gym_OnLoad:
 	end
 
 Zoutvlakte_Gym_Zand0B_1:
-	setmetatile 7, 34, 104, TRUE
-	setmetatile 7, 35, 450, TRUE
-	setmetatile 4, 42, 435, TRUE
-	setmetatile 5, 42, 436, TRUE
-	setmetatile 4, 43, 448, TRUE
-	setmetatile 5, 43, 449, TRUE
+	setmetatile 7, 34, 99, TRUE
+	setmetatile 7, 35, 446, TRUE
+	setmetatile 4, 42, 431, TRUE
+	setmetatile 5, 42, 432, TRUE
+	setmetatile 4, 43, 444, TRUE
+	setmetatile 5, 43, 445, TRUE
 	return
 
 Zoutvlakte_Gym_Zand0O_1:
-	setmetatile 27, 42, 437, TRUE
-	setmetatile 28, 42, 438, TRUE
-	setmetatile 27, 43, 448, TRUE
-	setmetatile 28, 43, 449, TRUE
+	setmetatile 27, 42, 433, TRUE
+	setmetatile 28, 42, 434, TRUE
+	setmetatile 27, 43, 444, TRUE
+	setmetatile 28, 43, 445, TRUE
 	return
 
 Zoutvlakte_Gym_Zand0B_2:
-	setmetatile 7, 34, 104, TRUE
-	setmetatile 7, 35, 450, TRUE
-	setmetatile 4, 42, 453, TRUE
-	setmetatile 5, 42, 454, TRUE
-	setmetatile 4, 43, 246, TRUE
-	setmetatile 5, 43, 247, TRUE
+	setmetatile 7, 34, 99, TRUE
+	setmetatile 7, 35, 446, TRUE
+	setmetatile 4, 42, 449, TRUE
+	setmetatile 5, 42, 450, TRUE
+	setmetatile 4, 43, 241, TRUE
+	setmetatile 5, 43, 242, TRUE
 	return
 
 Zoutvlakte_Gym_Zand0O_2:
-	setmetatile 27, 42, 184, FALSE
-	setmetatile 28, 42, 185, FALSE
-	setmetatile 27, 43, 314, FALSE
-	setmetatile 28, 43, 315, FALSE
+	setmetatile 27, 42, 179, FALSE
+	setmetatile 28, 42, 180, FALSE
+	setmetatile 27, 43, 309, FALSE
+	setmetatile 28, 43, 310, FALSE
 	return
 
 Zoutvlakte_Gym_Zand0_2:
@@ -117,35 +117,35 @@ Zoutvlakte_Gym_EventScript_Stop0::
 	end
 
 Zoutvlakte_Gym_Zand1B_1:
-	setmetatile 13, 23, 104, TRUE
-	setmetatile 13, 24, 450, TRUE
-	setmetatile 4, 26, 435, TRUE
-	setmetatile 5, 26, 436, TRUE
-	setmetatile 4, 27, 448, TRUE
-	setmetatile 5, 27, 449, TRUE
+	setmetatile 13, 23, 99, TRUE
+	setmetatile 13, 24, 446, TRUE
+	setmetatile 4, 26, 431, TRUE
+	setmetatile 5, 26, 432, TRUE
+	setmetatile 4, 27, 444, TRUE
+	setmetatile 5, 27, 445, TRUE
 	return
 
 Zoutvlakte_Gym_Zand1O_1:
-	setmetatile 27, 26, 437, TRUE
-	setmetatile 28, 26, 438, TRUE
-	setmetatile 27, 27, 448, TRUE
-	setmetatile 28, 27, 449, TRUE
+	setmetatile 27, 26, 433, TRUE
+	setmetatile 28, 26, 434, TRUE
+	setmetatile 27, 27, 444, TRUE
+	setmetatile 28, 27, 445, TRUE
 	return
 
 Zoutvlakte_Gym_Zand1B_2:
-	setmetatile 13, 23, 104, TRUE
-	setmetatile 13, 24, 450, TRUE
-	setmetatile 4, 26, 453, TRUE
-	setmetatile 5, 26, 454, TRUE
-	setmetatile 4, 27, 246, TRUE
-	setmetatile 5, 27, 247, TRUE
+	setmetatile 13, 23, 99, TRUE
+	setmetatile 13, 24, 446, TRUE
+	setmetatile 4, 26, 449, TRUE
+	setmetatile 5, 26, 450, TRUE
+	setmetatile 4, 27, 241, TRUE
+	setmetatile 5, 27, 242, TRUE
 	return
 
 Zoutvlakte_Gym_Zand1O_2:
-	setmetatile 27, 26, 184, FALSE
-	setmetatile 28, 26, 185, FALSE
-	setmetatile 27, 27, 314, FALSE
-	setmetatile 28, 27, 315, FALSE
+	setmetatile 27, 26, 179, FALSE
+	setmetatile 28, 26, 180, FALSE
+	setmetatile 27, 27, 309, FALSE
+	setmetatile 28, 27, 310, FALSE
 	return
 
 Zoutvlakte_Gym_Zand1_2:
@@ -223,35 +223,35 @@ Zoutvlakte_Gym_EventScript_Stop1::
 	end
 
 Zoutvlakte_Gym_Zand2B_1:
-	setmetatile 11, 23, 104, TRUE
-	setmetatile 11, 24, 434, TRUE
-	setmetatile 6, 28, 442, TRUE
-	setmetatile 7, 28, 443, TRUE
-	setmetatile 6, 29, 451, TRUE
-	setmetatile 7, 29, 452, TRUE
+	setmetatile 11, 23, 99, TRUE
+	setmetatile 11, 24, 430, TRUE
+	setmetatile 6, 28, 438, TRUE
+	setmetatile 7, 28, 439, TRUE
+	setmetatile 6, 29, 447, TRUE
+	setmetatile 7, 29, 448, TRUE
 	return
 
 Zoutvlakte_Gym_Zand2O_1:
-	setmetatile 29, 28, 442, TRUE
-	setmetatile 30, 28, 443, TRUE
-	setmetatile 29, 29, 451, TRUE
-	setmetatile 30, 29, 452, TRUE
+	setmetatile 29, 28, 438, TRUE
+	setmetatile 30, 28, 439, TRUE
+	setmetatile 29, 29, 447, TRUE
+	setmetatile 30, 29, 448, TRUE
 	return
 
 Zoutvlakte_Gym_Zand2B_2:
-	setmetatile 11, 23, 104, TRUE
-	setmetatile 11, 24, 434, TRUE
-	setmetatile 6, 28, 184, FALSE
-	setmetatile 7, 28, 185, FALSE
-	setmetatile 6, 29, 203, FALSE
-	setmetatile 7, 29, 204, FALSE
+	setmetatile 11, 23, 99, TRUE
+	setmetatile 11, 24, 430, TRUE
+	setmetatile 6, 28, 179, FALSE
+	setmetatile 7, 28, 180, FALSE
+	setmetatile 6, 29, 198, FALSE
+	setmetatile 7, 29, 199, FALSE
 	return
 
 Zoutvlakte_Gym_Zand2O_2:
-	setmetatile 29, 28, 230, TRUE
-	setmetatile 30, 28, 231, TRUE
-	setmetatile 29, 29, 330, TRUE
-	setmetatile 30, 29, 331, TRUE
+	setmetatile 29, 28, 225, TRUE
+	setmetatile 30, 28, 226, TRUE
+	setmetatile 29, 29, 325, TRUE
+	setmetatile 30, 29, 326, TRUE
 	return
 
 Zoutvlakte_Gym_Zand2_2:
@@ -323,35 +323,35 @@ Zoutvlakte_Gym_EventScript_Stop2::
 	end
 
 Zoutvlakte_Gym_Zand3B_1:
-	setmetatile 13, 12, 104, TRUE
-	setmetatile 13, 13, 434, TRUE
-	setmetatile 1, 17, 435, TRUE
-	setmetatile 2, 17, 436, TRUE
-	setmetatile 1, 18, 439, TRUE
-	setmetatile 2, 18, 440, TRUE
+	setmetatile 13, 12, 99, TRUE
+	setmetatile 13, 13, 430, TRUE
+	setmetatile 1, 17, 431, TRUE
+	setmetatile 2, 17, 432, TRUE
+	setmetatile 1, 18, 435, TRUE
+	setmetatile 2, 18, 436, TRUE
 	return
 
 Zoutvlakte_Gym_Zand3O_1:
-	setmetatile 24, 17, 437, TRUE
-	setmetatile 25, 17, 438, TRUE
-	setmetatile 24, 18, 439, TRUE
-	setmetatile 25, 18, 440, TRUE
+	setmetatile 24, 17, 433, TRUE
+	setmetatile 25, 17, 434, TRUE
+	setmetatile 24, 18, 435, TRUE
+	setmetatile 25, 18, 436, TRUE
 	return
 
 Zoutvlakte_Gym_Zand3B_2:
-	setmetatile 13, 12, 104, TRUE
-	setmetatile 13, 13, 434, TRUE
-	setmetatile 1, 17, 453, TRUE
-	setmetatile 2, 17, 454, TRUE
-	setmetatile 1, 18, 212, TRUE
-	setmetatile 2, 18, 213, TRUE
+	setmetatile 13, 12, 99, TRUE
+	setmetatile 13, 13, 430, TRUE
+	setmetatile 1, 17, 449, TRUE
+	setmetatile 2, 17, 450, TRUE
+	setmetatile 1, 18, 207, TRUE
+	setmetatile 2, 18, 208, TRUE
 	return
 
 Zoutvlakte_Gym_Zand3O_2:
-	setmetatile 24, 17, 184, FALSE
-	setmetatile 25, 17, 185, FALSE
-	setmetatile 24, 18, 203, FALSE
-	setmetatile 25, 18, 204, FALSE
+	setmetatile 24, 17, 179, FALSE
+	setmetatile 25, 17, 180, FALSE
+	setmetatile 24, 18, 198, FALSE
+	setmetatile 25, 18, 199, FALSE
 	return
 
 Zoutvlakte_Gym_Zand3_2:
@@ -437,35 +437,35 @@ Zoutvlakte_Gym_EventScript_Stop3::
 	end
 
 Zoutvlakte_Gym_Zand4B_1:
-	setmetatile 11, 12, 104, TRUE
-	setmetatile 11, 13, 433, TRUE
-	setmetatile 4, 20, 435, TRUE
-	setmetatile 5, 20, 436, TRUE
-	setmetatile 4, 21, 444, TRUE
-	setmetatile 5, 21, 445, TRUE
+	setmetatile 11, 12, 99, TRUE
+	setmetatile 11, 13, 429, TRUE
+	setmetatile 4, 20, 431, TRUE
+	setmetatile 5, 20, 432, TRUE
+	setmetatile 4, 21, 440, TRUE
+	setmetatile 5, 21, 441, TRUE
 	return
 
 Zoutvlakte_Gym_Zand4O_1:
-	setmetatile 27, 20, 437, TRUE
-	setmetatile 28, 20, 438, TRUE
-	setmetatile 27, 21, 444, TRUE
-	setmetatile 28, 21, 445, TRUE
+	setmetatile 27, 20, 433, TRUE
+	setmetatile 28, 20, 434, TRUE
+	setmetatile 27, 21, 440, TRUE
+	setmetatile 28, 21, 441, TRUE
 	return
 
 Zoutvlakte_Gym_Zand4B_2:
-	setmetatile 11, 12, 104, TRUE
-	setmetatile 11, 13, 433, TRUE
-	setmetatile 4, 20, 453, TRUE
-	setmetatile 5, 20, 454, TRUE
-	setmetatile 4, 21, 244, TRUE
-	setmetatile 5, 21, 245, TRUE
+	setmetatile 11, 12, 99, TRUE
+	setmetatile 11, 13, 429, TRUE
+	setmetatile 4, 20, 449, TRUE
+	setmetatile 5, 20, 450, TRUE
+	setmetatile 4, 21, 239, TRUE
+	setmetatile 5, 21, 240, TRUE
 	return
 
 Zoutvlakte_Gym_Zand4O_2:
-	setmetatile 27, 20, 184, FALSE
-	setmetatile 28, 20, 185, FALSE
-	setmetatile 27, 21, 237, FALSE
-	setmetatile 28, 21, 238, FALSE
+	setmetatile 27, 20, 179, FALSE
+	setmetatile 28, 20, 180, FALSE
+	setmetatile 27, 21, 232, FALSE
+	setmetatile 28, 21, 233, FALSE
 	return
 
 Zoutvlakte_Gym_Zand4_2:
@@ -547,35 +547,35 @@ Zoutvlakte_Gym_EventScript_Stop4::
 	end
 
 Zoutvlakte_Gym_Zand5B_1:
-	setmetatile 13, 17, 186, TRUE
-	setmetatile 13, 18, 441, TRUE
-	setmetatile 9, 20, 442, TRUE
-	setmetatile 10, 20, 443, TRUE
-	setmetatile 9, 21, 446, TRUE
-	setmetatile 10, 21, 447, TRUE
+	setmetatile 13, 17, 181, TRUE
+	setmetatile 13, 18, 437, TRUE
+	setmetatile 9, 20, 438, TRUE
+	setmetatile 10, 20, 439, TRUE
+	setmetatile 9, 21, 442, TRUE
+	setmetatile 10, 21, 443, TRUE
 	return
 
 Zoutvlakte_Gym_Zand5O_1:
-	setmetatile 32, 20, 437, TRUE
-	setmetatile 33, 20, 438, TRUE
-	setmetatile 32, 21, 448, TRUE
-	setmetatile 33, 21, 449, TRUE
+	setmetatile 32, 20, 433, TRUE
+	setmetatile 33, 20, 434, TRUE
+	setmetatile 32, 21, 444, TRUE
+	setmetatile 33, 21, 445, TRUE
 	return
 
 Zoutvlakte_Gym_Zand5B_2:
-	setmetatile 13, 17, 186, TRUE
-	setmetatile 13, 18, 441, TRUE
-	setmetatile 9, 20, 184, FALSE
-	setmetatile 10, 20, 185, FALSE
-	setmetatile 9, 21, 314, FALSE
-	setmetatile 10, 21, 315, FALSE
+	setmetatile 13, 17, 181, TRUE
+	setmetatile 13, 18, 437, TRUE
+	setmetatile 9, 20, 179, FALSE
+	setmetatile 10, 20, 180, FALSE
+	setmetatile 9, 21, 309, FALSE
+	setmetatile 10, 21, 310, FALSE
 	return
 
 Zoutvlakte_Gym_Zand5O_2:
-	setmetatile 32, 20, 184, FALSE
-	setmetatile 33, 20, 185, FALSE
-	setmetatile 32, 21, 314, FALSE
-	setmetatile 33, 21, 315, FALSE
+	setmetatile 32, 20, 179, FALSE
+	setmetatile 33, 20, 180, FALSE
+	setmetatile 32, 21, 309, FALSE
+	setmetatile 33, 21, 310, FALSE
 	return
 
 Zoutvlakte_Gym_Zand5_2:

@@ -1,5 +1,5 @@
 """Speelt De Lont (gym 3) uit in de emulator volgens de oplosser en test de randgevallen.
-python3.11 lonttest.py <map met test.gba en intro.bin> oplossing|rand|stad [uit.mp4]
+python3.11 lonttest.py <map met test.gba en intro.bin> oplossing|rand|stad|uitleg [uit.mp4]
 Debugscripts in de test-ROM (testrom.py): 1 = warp naar de mat, 2 = voor de deur in de stad, 3 = zaal 3 met zaal 1 en 2 gehaald."""
 import sys,json,subprocess
 sys.argv,A=[sys.argv[0]],sys.argv
@@ -75,6 +75,10 @@ if A[2]=='oplossing':
     if len(A)>3: ff.stdin.close(); ff.wait(); e.run=_r
     ux,uy=Z['lift_uit']; naar((ux,uy+1)); omhoog(); a_(1,200); ok('lift naar de ingang',l.plek()[1]==(Z['lift_in'][0],Z['lift_in'][1]+1)); shot('lift'); vlammen('na de lift')
     omhoog(); a_(1,200); ok('lift weer omhoog',l.plek()[1]==(ux,uy+1))
+if A[2]=='uitleg':                                              # A op touw, korf en brug (zaal 1), hek (zaal 3): komt er tekst en kun je daarna weer lopen?
+    def lees(n,plek,r):
+        ok(n+': plek bereikt',naar(plek)); e.press(r,hold=6,after=16); a_(1,150); ok(n+': tekst',vast()); shot(n+'1'); a_(1,150); shot(n+'2'); dicht(); ok(n+': weer vrij',not vast())
+    l.stap('s1'); e.run(120); lees('touw',(7,40),'LEFT'); lees('korf',(4,42),'UP'); lees('brug',(16,42),'UP'); l.stap('s3'); e.run(120); lees('hek',(7,20),'LEFT')
 if A[2]=='rand':
     z=Z['zalen'][2]; S,E_=tuple(z['S']),tuple(z['E']); P_=[p for t,p in Z['pad'] if t=='kruit']; deur=tuple(z['deur'])
     l.stap('s3'); e.run(120); shot('r0'); ok('drie zalen: start bij oven 3',l.plek()[1]==(9,22)); omhoog(); a_(1,40); ok('vuurmond geeft tekst',bool(vast())); shot('mond'); dicht(); ok('vuurmond zonder kruit: alleen tekst',not vast())

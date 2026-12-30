@@ -269,3 +269,6 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Items horen aan het eind van een doodlopend pad** (`doodlopend()` in `bouwer.py`).
 - **Volgorde naar de ROM:** `spel.py` per groep (vier tegelijk) → `sielo_wereld.py` → `tools/grounded/debug_zone_warps.py`; op een verse checkout eerst een keer `make`, anders valt `vindplaatsen.py` om.
 - **Rondreis over de hele wereld:** drie of vier emulators tegelijk met elk een eigen beginkaart, en `VAR_SIELO_STARTER`, `VAR_SIELO_PAS` en `VAR_SIELO_JUNGLE` op 1, anders houden de verhaalpoorten je tegen. "GEEN WEG" in een grot is de puzzel; die test je met `dungeontest.py`.
+- **Alleen gyms gewijzigd en toch `sielo_wereld.py` nodig:** eerst alle plekken vers tekenen in een lege werkmap (`spel.py` per plek, vier tegelijk, ±2 min). Dan verandert alleen de gym; een oude werkmap zet oude buitenkaarten terug.
+- **Een puzzel moet laten zien wat reageert:** staat iets hoger dan het pad, laat er dan iets van op het pad hangen (De Lont: touwtjes), en geef elk onderdeel een tekst op A.
+- **Kleur die verspringt door te weinig paletten:** tegels met die kleur zwaarder laten wegen in `palet_zoeken` (`keren`), zoals het rood van de Poké Ball in `dakraam.py`.

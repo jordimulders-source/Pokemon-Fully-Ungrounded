@@ -2,10 +2,14 @@
 
 **Jordi (27 dec):** "Ik wil de achtergronden in fights leuker, mooier en dynamischer maken, wat kunnen we allemaal doen en hoeveel zou het kosten qua geheugen"; daarna: "probeer maar een aantal dingen". Eerder (22 dec): "wil ik zeker doen, gebaseerd ook op onze maps"; over beweging: "leuk zolang het niet teveel afleidt".
 
+## Ronde 4 (30 dec): waterval in de ROM, lucht wacht op Jordi
+- **Waterval:** Jordi koos "Breed water, nieuwe poel": het brede gordijn van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt nu door tot in het water en de poel staat los van de cirkel. In de ROM, gevecht en evolutie. Beeld en film: `gevechtsachtergronden/r4/`.
+- **Voorstel lucht (niet in de ROM):** `r4/vel_salterra.png` (ronde wolken in plaats van platte strepen; advies: doen) en `r4/vel_helado.png` (gebogen noorderlicht; de keurder en Claude vinden de huidige versie beter; advies: niet doen). Maken: `r4/luchtproef.py`.
+
 ## Ronde 3: stijlproef (28 dec): ronde 2 blijft de basis
 **Oordeel Jordi (30 dec):** "de silhouetten vind ik niet zo mooi. Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen gek genoeg. Daar zijn de bergen grootser, de bomen het mooist (al is C ook prima) en is de waterval het meest indrukwekkend." ("nu" = het vakje NU, ronde 2.) Dus: ronde 2 blijft, A valt af, C "ook prima" voor de bomen. Nog open uit zijn eerdere oordeel: te rechte lijnen in de lucht en te geometrische vormen.
 
-**Twee watervallen:** het vel toonde de versie van 27 dec; in de game staat sinds 28 dec de versie uit het gesprek "Minder Emerald" (gevecht en evolutie delen een tekening). Naast elkaar: `r3_stijl/waterval_oud_nieuw.png`. Keuze wacht op Jordi.
+**Twee watervallen:** het vel toonde de versie van 27 dec; in de game staat sinds 28 dec de versie uit het gesprek "Minder Emerald" (gevecht en evolutie delen een tekening). Naast elkaar: `r3_stijl/waterval_oud_nieuw.png`. Uitkomst: ronde 4.
 
 **Jordi over ronde 2:** "de ideeën zijn goed, maar de graphics zijn nog niet allemaal even consistent, het lijkt soms een niet gedefinieerd genoeg als je snapt wat ik zeg, plus soms te rechte lijnen in de lucht, of teveel geometrische vormen"; "beetje vlekkerig, bijv de boom"; "ja de boom zelf is vlekkerig he als vorm bedoel ik"; "de manier waarop die getekend is bedoel ik vooral"; "maar het is een artstijl keuze"; "die ik niet zoals pokemon vind".
 

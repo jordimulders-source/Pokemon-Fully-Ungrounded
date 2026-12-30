@@ -32,6 +32,8 @@ def kolom(z,c,r):
 # ---- kleuren
 from dakraam_decor import VL,MUUR,GR,DG,WA,AA,RD,GL,RZ,WT,PT,BL,VORM
 import dakraam_decor as dd
+import gymdelen as gd
+schaduw_podium=[]
 def donker(a):
     """hetzelfde beeld in de schemer"""
     f=a.astype(float); q=f*(.46,.58,.64)+(4,8,34); w=f*(.62,.60,.62)+(4,4,10)
@@ -132,8 +134,6 @@ def raam():
         c.r(x0,1,x0+7,21,DG[2]); c.r(x0,1,x0,21,DG[1])
         for y in range(3,20,3): c.r(x0+1,y,x0+6,y,DG[3]); c.r(x0+1,y+1,x0+6,y+1,DG[1])
     c.r(8,21,23,23,WT[4]); c.r(9,21,22,22,WT[0]); return c
-def zuil():
-    c=C(16,34); c.r(2,14,13,32,WT[4]); c.r(3,15,12,31,WT[2]); c.r(3,15,4,31,WT[0]); c.r(10,15,12,31,WT[3]); c.r(1,12,14,17,WT[4]); c.r(2,13,13,16,WT[1]); c.r(1,29,14,33,WT[4]); c.r(2,30,13,32,WT[2]); c.r(3,22,12,24,GR[2]); c.r(3,22,12,22,GR[1]); kogel(c,8,12,6); return c
 def boom():
     """de stam van de reuzenboom die buiten door het dak komt, met wortels over de vloer (128x112)"""
     T=Toneel(144,112,120); cx,cy=72,92
@@ -217,7 +217,8 @@ class Dak(Zaal):
         vol=[i for i in range(len(un)) if un[i][...,3].any()]
         # zes paletten zoeken op alle verschillende tegels; elke tegel komt meteen in zijn palet
         q=np.stack([un[i] for i in vol]); G2=np.zeros((-(-len(q)//64)*64,8,8,4),np.uint8); G2[:len(q)]=q; vl2=lambda a:a.reshape(-1,64,8,8,4).transpose(0,2,1,3,4).reshape(-1,512,4).copy(); G2=vl2(G2); leeg=np.zeros_like(G2)
-        Pl=palet_zoeken(G2,leeg,LP,BEURTEN,log,np.maximum(1,cnt[vol]//n)*np.where((q==0xF8).all(-1).sum((1,2))>3,60,1)); q2=G2.reshape(-1,8,64,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4)[:len(q)]; ke=[]
+        # tegels met wit (borden) en met echt rood (Poké Ball op de zuil) wegen zwaar: daar valt een verkeerde tint het meest op
+        Pl=palet_zoeken(G2,leeg,LP,BEURTEN,log,np.maximum(1,cnt[vol]//n)*np.where((q==0xF8).all(-1).sum((1,2))>3,60,1)*np.where(sum((q[...,:3]==np.array(r[:3],np.uint8)&0xF8).all(-1).sum((1,2)) for r in RD[:3])>5,25,1)); q2=G2.reshape(-1,8,64,8,4).transpose(0,2,1,3,4).reshape(-1,8,8,4)[:len(q)]; ke=[]
         for i,t in zip(vol,q2): un[i]=t; m=t[...,3]>0; ke.append(int(np.argmin([gba._d(t[m][:,:3].astype(float),p.astype(float)).min(1).sum() for p in Pl])))
         # schemerkleur per paletkleur, zonder dubbelen (anders is de donkere tegel een andere tekening)
         pk=np.zeros(len(un),int); pk[vol]=ke; DK=[]
@@ -325,10 +326,9 @@ def teken():
         X,Y=D['deuren'][z]*P,OY[z]*P; g.r(X,Y+16,X+1,Y+47,AA[4]); g.r(X+14,Y+16,X+15,Y+47,AA[4]); g.shade(X,Y+8,X+15,Y+30,[VL]); g.r(X,Y+8,X+15,Y+15,VL[3])
     K.g[0]=g
     # ---- zaal van de leader
-    cx=8; X,Y=(cx-2)*P,6*P; c=g; c.r(X-8,Y,X+87,Y+39,WT[4]); c.r(X-7,Y+1,X+86,Y+32,WT[2]); c.r(X-7,Y+1,X+86,Y+2,WT[0]); c.r(X-7,Y+33,X+86,Y+38,WT[3]); c.r(X-7,Y+33,X+86,Y+33,WT[1])
-    K.vlak('podium',X-8,Y,X+87,Y+39); c.r(X-1,Y+5,X+80,Y+29,GR[4]); c.r(X,Y+6,X+79,Y+28,GR[2]); weave(c,X,Y+7,80,ROOD); weave(c,X,Y+24,80,ROOD); gymschild(c,X+40,Y+17,GR,t_blad,9); D['leader']=(cx,7)
+    cx=8; X,Y=(cx-2)*P,6*P; c=g; c.at(gd.podium(GR,t_blad),X,Y); K.vlak('podium',X,Y,X+79,Y+39); schaduw_podium.append((X,Y)); D['leader']=(cx,7)
     for x in (3,12): c.at(dd.bak(2,2),x*P,9*P); K.vlak('bak',x*P,9*P,x*P+31,11*P-1); K.schaduw.append((x,9,2,2))
-    X,Y=mx*P,(H-2)*P; c.r(X,Y+16,X+15,Y+31,RD[4]); c.r(X+1,Y+17,X+14,Y+30,RD[2]); weave(c,X,Y+20,16,ROOD)
+    X,Y=mx*P,(H-2)*P; c.at(gd.mat(),X,Y+16)
     for k in range(1,STANDEN): K.g[k].a=g.a.copy()
     # ---- per stand: planten, touwen
     TW=[(z,*t) for z in range(3) for t in touwen(z)]; PL={}
@@ -429,7 +429,7 @@ def aankleden(K,D,vast,muurdeco,TW):
     def dichtmaken(x,y): assert not K.dicht[:,y,x].any() and (x,y) not in merk_ and (x,y) not in bz,('cel is al bezet',x,y); K.dicht[:,y,x]=True
     # zaal van de leader: boom, zuilen, twee bakken en twee grote planten, gespiegeld rond het podium
     cx=D['leader'][0]; O.append(('boom',boom(),cx,5,0,-8)); K.dicht[:,3:6,cx-3:cx+4]=True; K.dicht[:,3:5,cx-5:cx+6]=True
-    for x in (cx-4,cx+4): O.append(('zuil',zuil(),x,7,0,0)); dichtmaken(x,7)          # naast het podium, niet erop
+    for x in (cx-3,cx+3): O.append(('zuil',gd.zuil(GR),x,7,0,0)); dichtmaken(x,7); K.schaduw.append((x,7,1,1))          # naast het podium, niet erop
     for x,st in ((3,'kool'),(12,'bloem')):
         for y in (9,10):
             for u in (0,1): O.append(('plant',gw(st),x+u,y,0,-8)); dichtmaken(x+u,y)
@@ -450,6 +450,7 @@ def afmaken(K):
     """slagschaduw rechts van alles wat staat en langs de linkerwand, daarna de schaduw van de roeden in elke lichtplek"""
     m=np.zeros((H*P,W*P),bool); m[3*P:(H-2)*P,P:P+3]=True
     for x,y,b,h in K.schaduw: X,Y=(x+b)*P,y*P; m[Y+5:Y+h*P-1,X:X+3]=True; m[Y+5+3:Y+h*P-3,X+3]=False
+    for X,Y in schaduw_podium: m[Y+4:Y+43,X+3:X+83]=True
     for k in range(STANDEN):
         a=K.g[k].a; o=a[...,:3].copy()
         for i in (0,1,2): a[m&(o==np.array(VL[i],np.uint8)).all(-1),:3]=VL[min(3,i+1)]

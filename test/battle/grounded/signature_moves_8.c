@@ -2,7 +2,7 @@
 #include "test/battle.h"
 #include "text.h"
 
-// Project Grounded: achtste ronde signature moves (Accelgor, Pyukumuku, Hitmonchan, Beheeyem/Orbeetle).
+// Project Grounded: achtste ronde signature moves (Accelgor, Pyukumuku, Hitmontop, Beheeyem/Orbeetle).
 // Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves round 8 have the agreed data")

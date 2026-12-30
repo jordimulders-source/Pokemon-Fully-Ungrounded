@@ -214,7 +214,7 @@ SINGLE_BATTLE_TEST("Eject Button activates after Wandering Spirit")
     GIVEN {
         PLAYER(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
         OPPONENT(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_YAMASK_GALAR) { Item(ITEM_EJECT_BUTTON); Ability(ABILITY_WANDERING_SPIRIT); }
+        OPPONENT(SPECIES_YAMASK) { Item(ITEM_EJECT_BUTTON); Ability(ABILITY_WANDERING_SPIRIT); }
     } WHEN {
         TURN {
             SWITCH(opponent, 1);

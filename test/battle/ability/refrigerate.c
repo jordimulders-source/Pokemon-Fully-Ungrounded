@@ -57,9 +57,9 @@ SINGLE_BATTLE_TEST("Refrigerate doesn't affect Weather Ball's type", s16 damage)
     GIVEN {
         WITH_CONFIG(B_SNOW_WARNING, GEN_9); //To prevent capturing hail damage
         ASSUME(GetMoveEffect(MOVE_WEATHER_BALL) == EFFECT_WEATHER_BALL);
-        ASSUME(GetSpeciesType(SPECIES_PINSIR, 0) == TYPE_BUG);
+        ASSUME(GetSpeciesType(SPECIES_KRICKETUNE, 0) == TYPE_BUG);
         PLAYER(SPECIES_AMAURA) { Ability(ability); }
-        OPPONENT(SPECIES_PINSIR);
+        OPPONENT(SPECIES_KRICKETUNE);
     } WHEN {
         TURN { MOVE(player, move); }
         TURN { MOVE(player, MOVE_WEATHER_BALL); }

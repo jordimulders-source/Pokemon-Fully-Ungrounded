@@ -307,12 +307,12 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot have their ability swapped
 {
     GIVEN {
         PLAYER(SPECIES_MILTANK) { Ability(ABILITY_SCRAPPY); }
-        OPPONENT(SPECIES_RUNERIGUS) { Ability(ABILITY_WANDERING_SPIRIT); }
+        OPPONENT(SPECIES_COFAGRIGUS) { Ability(ABILITY_WANDERING_SPIRIT); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SKILL_SWAP); }
     } SCENE {
         MESSAGE("Miltank used Max Strike!");
-        MESSAGE("The opposing Runerigus used Skill Swap!");
+        MESSAGE("The opposing Cofagrigus used Skill Swap!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_SCRAPPY);
@@ -909,7 +909,7 @@ SINGLE_BATTLE_TEST("Dynamax: Max Starfall sets up Misty Terrain")
         OPPONENT(SPECIES_MOONKEY);
         PLAYER(SPECIES_MOONKEY);
     } WHEN {
-        TURN { MOVE(player, MOVE_MOONBLAST, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_TOXIC); }
+        TURN { MOVE(player, MOVE_PLAY_ROUGH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_TOXIC); }
     } SCENE {
         MESSAGE("Moonkey used Max Starfall!");
         MESSAGE("The opposing Moonkey used Toxic!");
@@ -1130,6 +1130,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Befuddle paralyzes, poisons, or sleeps both o
 DOUBLE_BATTLE_TEST("Dynamax: G-Max Gold Rush confuses both opponents and generates money")
 {
     GIVEN {
+        ASSUME(IsSpeciesEnabled(SPECIES_MEOWTH));
         ASSUME(MoveHasAdditionalEffect(MOVE_G_MAX_GOLD_RUSH, MOVE_EFFECT_CONFUSE_PAY_DAY_SIDE));
         PLAYER(SPECIES_MEOWTH) { GigantamaxFactor(TRUE); }
         PLAYER(SPECIES_PERSIAN);
@@ -1156,7 +1157,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Smite confuses both opponents")
         OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
+        TURN { MOVE(playerLeft, MOVE_PLAY_ROUGH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
         MESSAGE("Hatterene used G-Max Smite!");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponentLeft);
@@ -1370,7 +1371,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Finale heals allies by 1/6 of their health")
         OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
+        TURN { MOVE(playerLeft, MOVE_PLAY_ROUGH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
         MESSAGE("Alcremie used G-Max Finale!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_FINALE, playerLeft);
@@ -1740,7 +1741,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Finale heals allies by 1/6 of their health, e
         OPPONENT(SPECIES_MOONKEY)  { HP(1); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponentLeft, 2); }
+        TURN { MOVE(playerLeft, MOVE_PLAY_ROUGH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponentLeft, 2); }
     } SCENE {
         MESSAGE("Alcremie used G-Max Finale!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_FINALE, playerLeft);

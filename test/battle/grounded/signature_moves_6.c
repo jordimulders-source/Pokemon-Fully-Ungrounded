@@ -220,7 +220,7 @@ SINGLE_BATTLE_TEST("Praise Helix: the HELIX decides")
     } WHEN {
         TURN { MOVE(player, MOVE_PRAISE_HELIX, WITH_RNG(RNG_PRAISE_HELIX, roll)); }
     } SCENE {
-        MESSAGE("Omastar consulted the HELIX FOSSIL!");
+        MESSAGE("Omastar consulted the Helix Fossil!");
         if (roll == 0)
             MESSAGE("DEMOCRACY!");
         else if (roll == 1)
@@ -228,7 +228,7 @@ SINGLE_BATTLE_TEST("Praise Helix: the HELIX decides")
         else if (roll == 2)
             MESSAGE("BIRD JESUS!");
         else
-            MESSAGE("The HELIX is silent.");
+            MESSAGE("The Helix is silent.");
     } THEN {
         if (roll == 0) {
             EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);

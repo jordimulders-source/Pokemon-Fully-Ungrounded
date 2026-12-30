@@ -114,7 +114,7 @@ static const struct FormChange sClefableFormChangeTable[] =
 };
 #endif //P_FAMILY_CLEFAIRY
 
-#if P_FAMILY_MEOWTH
+#if P_FAMILY_MEOWTH && FU_MEOWTH_KANTO
 static const struct FormChange sMeowthFormChangeTable[] =
 {
 #if P_GIGANTAMAX_FORMS
@@ -1275,6 +1275,7 @@ static const struct FormChange sPyroarFormChangeTable[] =
 #endif //P_FAMILY_LITLEO
 
 #if P_FAMILY_FLABEBE
+#if FU_FLOETTE_ETERNAL
 static const struct FormChange sFloetteEternalFormChangeTable[] =
 {
 #if P_GEN_9_MEGA_EVOLUTIONS
@@ -1284,6 +1285,7 @@ static const struct FormChange sFloetteEternalFormChangeTable[] =
     {FORM_CHANGE_END_BATTLE,                    SPECIES_FLOETTE_ETERNAL},
     {FORM_CHANGE_TERMINATOR},
 };
+#endif //FU_FLOETTE_ETERNAL
 #endif //P_FAMILY_FLABEBE
 
 #if P_FAMILY_FURFROU

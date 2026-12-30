@@ -771,6 +771,13 @@ struct BattleStruct
     u8 bubbleDomeSides; // Project Grounded: Bubble Dome, bit 0/1 per kant met schermen van Bubble Dome, bit 4/5 = net geknapt (melding)
     bool8 counterfeitMasterBall; // Project Grounded: Counterfeit Ball, de laatste bal is een nep-Master Ball
     u32 windChimeHealKey[MAX_BATTLERS_COUNT]; // Project Grounded: Wind Chime heelt elke Pokémon één keer per zet
+    // Project Grounded: Beaver Dam. Breekt er een dam tijdens de vloed van een andere, dan wacht hij op zijn beurt.
+    u8 beaverDamPending[MAX_BATTLERS_COUNT]; // aantal lagen
+    u8 beaverDamOwner;
+    u8 beaverDamLayers;
+    u8 beaverDamNext;
+    u8 beaverDamFainted; // wie er flauwviel toen de eerste vloed begon
+    bool8 beaverDamActive;
 };
 
 struct AiBattleData

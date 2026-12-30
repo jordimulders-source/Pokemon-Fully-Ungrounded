@@ -112,7 +112,8 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
 {
     // Compare with Cut, which does receive normal-type STAB
     ASSUME(GetSpeciesType(SPECIES_ZANGOOSE, 0) == TYPE_NORMAL);
-    ASSUME(GetMovePower(MOVE_CUT) == GetMovePower(MOVE_STRUGGLE));
+    ASSUME(GetMovePower(MOVE_CUT) == 70);
+    ASSUME(GetMovePower(MOVE_STRUGGLE) == 50);
     ASSUME(GetMoveCategory(MOVE_CUT) == GetMoveCategory(MOVE_STRUGGLE));
     ASSUME(GetMoveType(MOVE_CUT) == TYPE_NORMAL);
     if (GetConfig(B_UPDATED_MOVE_FLAGS) >= GEN_2)
@@ -135,7 +136,7 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
         HP_BAR(opponent, captureDamage: &struggleDamage);
     } THEN {
-        EXPECT_MUL_EQ(struggleDamage, Q_4_12(1.5), cutDamage);
+        EXPECT_MUL_EQ(struggleDamage, Q_4_12(1.5 * 70 / 50), cutDamage);
     }
 }
 

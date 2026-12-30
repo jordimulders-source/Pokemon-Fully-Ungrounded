@@ -397,6 +397,17 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
         case MOVE_GYRO_BALL:
         case MOVE_SYNCHRONOISE:
         case MOVE_ELECTRO_BALL:
+        // Project Grounded / Fully Ungrounded: kracht hangt van snelheid, beurt of voorgaande acties af
+        case MOVE_CAVITATION:
+        case MOVE_OMEN_STRIKE:
+        case MOVE_GRAVITY_ASSIST:
+        case MOVE_JOUST:
+        case MOVE_TUSK_TUMBLE:
+        case MOVE_COMBINATION:
+        case MOVE_SKI_JUMP:
+        case MOVE_FULL_STEAM:
+        case MOVE_CONCERTO:
+        case MOVE_WEATHER_REPORT:
         case MOVE_ROUND:
         case MOVE_BELCH:
         case MOVE_HYPERSPACE_FURY:
@@ -422,6 +433,41 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 {
     switch (move) {
         case MOVE_AIR_SLASH:
+        case MOVE_STRENGTH:      // Project Grounded: verlaagt Defense
+        case MOVE_LAGER_LAGOON:  // Project Grounded
+        // Project Grounded / Fully Ungrounded: eigen moves en moves die er een bijeffect bij kregen
+        case MOVE_ROCK_THROW:
+        case MOVE_VINTAGE_SPILL:
+        case MOVE_ZAP_TRAP:
+        case MOVE_STEEL_TRAP:
+        case MOVE_WHALE_SONG:
+        case MOVE_HEARTBREAK:
+        case MOVE_TIPSY_WALTZ:
+        case MOVE_TWIN_LANCE:
+        case MOVE_TYRANT_HORN:
+        case MOVE_SKUNK_SPRAY:
+        case MOVE_BRAIN_FREEZE:
+        case MOVE_REV_UP:
+        case MOVE_FROSTY_TAP_DANCE:
+        case MOVE_JUMP_SCARE:
+        case MOVE_DIM_MAK:
+        case MOVE_HOT_TAKE:
+        case MOVE_DISCO_INFERNO:
+        case MOVE_STARDUST:
+        case MOVE_SOLAR_FLARE:
+        case MOVE_ORBIT:
+        case MOVE_EVENT_HORIZON:
+        case MOVE_RE_ENTRY:
+        case MOVE_CROWN_FLARE:
+        case MOVE_CALAMITY:
+        case MOVE_TIME_STOP:
+        case MOVE_BONE_CRUSHER:
+        case MOVE_CRUSH_DEPTH:
+        case MOVE_MALAMBO:
+        case MOVE_SIREN_SONG:
+        case MOVE_PETRIFY:
+        case MOVE_VISE_GRIP:     // Project Grounded: houdt het doelwit vast
+        case MOVE_SELTZER_SURGE: // Project Grounded
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:
         case MOVE_BITE:

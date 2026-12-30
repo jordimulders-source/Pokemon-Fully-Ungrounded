@@ -1964,6 +1964,13 @@ static enum CancelerResult CancelerSnatch(struct BattleCalcValues *cv)
                 gBattlerAttacker = snatchBattler;
             }
 
+            // De doelwitten zijn nog die van de oorspronkelijke gebruiker; anders mislukt een gestolen Howl in een dubbelgevecht
+            for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+            {
+                gBattleStruct->moveResultFlags[battler] = 0;
+                gBattleStruct->battlerState[snatchBattler].targetsDone[battler] = FALSE;
+            }
+
             gBattleStruct->eventState.atkCanceler = CANCELER_VOLATILE_BLOCKED;
             BattleScriptCall(BattleScript_SnatchedMove);
             return CANCELER_RESULT_RUN_SCRIPT;
@@ -3942,12 +3949,6 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
     if (!IsOnPlayerSide(cv->battlerAtk))
         UpdateStallMons(cv);
 
-    if (gBattleStruct->snatchedMoveIsUsed)
-    {
-        RestoreAttacker();
-        RestoreTarget();
-    }
-
     enum BattleMoveEffects originalEffect = GetMoveEffect(GetOriginallyUsedMove(gChosenMove));
     if (IsBattlerAlive(cv->battlerAtk) // Why do we need to check if user fainted? We just want to set with what move the target got hit
      && originalEffect != EFFECT_BATON_PASS
@@ -4088,6 +4089,13 @@ static enum MoveEndResult MoveEndNextTarget(struct BattleCalcValues *cv)
             gBattlescriptCurrInstr = BattleScript_FlushMessageBox;
             return MOVEEND_RESULT_BREAK;
         }
+    }
+
+    // Pas na het laatste doelwit: bij Howl in een dubbelgevecht komt deze functie twee keer langs
+    if (gBattleStruct->snatchedMoveIsUsed)
+    {
+        RestoreAttacker();
+        RestoreTarget();
     }
 
     RecordLastUsedMoveBy(gBattlerAttacker, gCurrentMove);
@@ -5258,6 +5266,7 @@ static enum MoveEndResult MoveEndHitEscape(struct BattleCalcValues *cv)
      && GetMoveEffect(cv->move) != EFFECT_HIT_ESCAPE
      && cv->abilities[cv->battlerAtk] == ABILITY_HOLE_UP
      && !HasAnyBattlerQueuedSwitch()
+     && CanBattlerSwitch(cv->battlerAtk) // geen teamgenoot over: dan blijft hij gewoon staan
      && !gBattleStruct->unableToUseMove
      && !IsBattleMoveStatus(cv->move)
      && cv->battlerAtk != cv->battlerDef

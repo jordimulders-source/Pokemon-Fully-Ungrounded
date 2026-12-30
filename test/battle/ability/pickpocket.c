@@ -102,14 +102,14 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if the user faints")
 SINGLE_BATTLE_TEST("Pickpocket cannot steal from Sticky Hold")
 {
     GIVEN {
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_MAGOST_BERRY); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
         ABILITY_POPUP(player, ABILITY_STICKY_HOLD);
-        MESSAGE("Grimer's item cannot be removed!");
+        MESSAGE("Gulpin's item cannot be removed!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
         EXPECT(player->item == ITEM_MAGOST_BERRY);

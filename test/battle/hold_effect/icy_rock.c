@@ -38,15 +38,15 @@ SINGLE_BATTLE_TEST("Icy Rock extends hail created by compatible moves to 8 turns
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("It started to hail!");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail stopped.");
+        MESSAGE("A snow storm started!");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm rages on.");
+        MESSAGE("The snow storm stopped.");
     }
 }
 #endif

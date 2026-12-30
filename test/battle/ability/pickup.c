@@ -203,7 +203,7 @@ SINGLE_BATTLE_TEST("Pickup doesn't grant an used item if its user already restor
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_RECYCLE) == EFFECT_RECYCLE);
-        PLAYER(SPECIES_ZIGZAGOON) { Ability(ABILITY_PICKUP); }
+        PLAYER(SPECIES_ZIGZAGOON) { Attack(1); Ability(ABILITY_PICKUP); }
         OPPONENT(SPECIES_MOONKEY) { MaxHP(100); HP(51); Item(ITEM_SITRUS_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_RECYCLE); }

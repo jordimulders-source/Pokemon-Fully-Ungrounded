@@ -108,7 +108,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
             MESSAGE("A sandstorm kicked up!");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY:
-            MESSAGE("It started to hail!");
+            MESSAGE("A snow storm started!");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY:
             MESSAGE("It started to snow!");
@@ -134,7 +134,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
             MESSAGE("The sandstorm is raging.");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY: 
-            MESSAGE("The hail is crashing down.");
+            MESSAGE("The snow storm rages on.");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY: 
             MESSAGE("Snow continues to fall.");
@@ -206,7 +206,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
             MESSAGE("The sandstorm subsided.");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY: 
-            MESSAGE("The hail stopped.");
+            MESSAGE("The snow storm stopped.");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY: 
             MESSAGE("The snow stopped.");

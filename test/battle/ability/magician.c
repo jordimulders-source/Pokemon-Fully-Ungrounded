@@ -107,7 +107,7 @@ DOUBLE_BATTLE_TEST("Magician is blocked by Sticky Hold unless the target faints"
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_DELPHOX) { Speed(1); Ability(ABILITY_MAGICIAN); }
         PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_POKE_BALL); }
-        OPPONENT(SPECIES_MUK) { Speed(4); HP(stickyHoldTargetFaints ? 1 : 600); Ability(ABILITY_STICKY_HOLD); Item(ITEM_GREAT_BALL); }
+        OPPONENT(SPECIES_SWALOT) { Speed(4); HP(stickyHoldTargetFaints ? 1 : 600); Ability(ABILITY_STICKY_HOLD); Item(ITEM_GREAT_BALL); }
         OPPONENT(SPECIES_MOONKEY) { Speed(3); Item(ITEM_ULTRA_BALL); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SURF); }

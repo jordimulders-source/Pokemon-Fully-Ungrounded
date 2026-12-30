@@ -428,6 +428,13 @@ static void DoublesScene(enum Move move, struct BattlePokemon *attacker)
     { // Recorded battles always use BATTLE_ENVIRONMENT_BUILDING
         ANIMATION(ANIM_TYPE_MOVE, B_NATURE_POWER_MOVES >= GEN_4 ? MOVE_TRI_ATTACK : MOVE_SWIFT, attacker);
     }
+    else if (effect == EFFECT_TRANSMUTATION)
+    { // Fully Ungrounded: de animatie speelt op het doelwit
+        ANIMATION(ANIM_TYPE_MOVE, move);
+    }
+    else if (effect == EFFECT_MACHINE_LEARNING)
+    { // Project Grounded: kan een willekeurige andere move worden
+    }
     else
     { // All other moves
         ANIMATION(ANIM_TYPE_MOVE, move, attacker);
@@ -1688,7 +1695,7 @@ SINGLE_BATTLE_TEST("Move Animations occur before their stat change animations - 
     PARAMETRIZE { zmove = MOVE_DEVASTATING_DRAKE; species = SPECIES_MOONKEY; move = MOVE_DRAGON_PULSE; item = ITEM_DRAGONIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_BLACK_HOLE_ECLIPSE; species = SPECIES_MOONKEY; move = MOVE_BITE; item = ITEM_DARKINIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_CORKSCREW_CRASH; species = SPECIES_MOONKEY; move = MOVE_METAL_CLAW; item = ITEM_STEELIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_TWINKLE_TACKLE; species = SPECIES_MOONKEY; move = MOVE_MOONBLAST; item = ITEM_FAIRIUM_Z; } \
+    PARAMETRIZE { zmove = MOVE_TWINKLE_TACKLE; species = SPECIES_MOONKEY; move = MOVE_PLAY_ROUGH; item = ITEM_FAIRIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_CATASTROPIKA; species = SPECIES_PIKACHU; move = MOVE_VOLT_TACKLE; item = ITEM_PIKANIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_EXTREME_EVOBOOST; species = SPECIES_EEVEE; move = MOVE_LAST_RESORT; item = ITEM_EEVIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_PULVERIZING_PANCAKE; species = SPECIES_SNORLAX; move = MOVE_GIGA_IMPACT; item = ITEM_SNORLIUM_Z; } \
@@ -1705,7 +1712,7 @@ SINGLE_BATTLE_TEST("Move Animations occur before their stat change animations - 
     PARAMETRIZE { zmove = MOVE_SEARING_SUNRAZE_SMASH; species = SPECIES_SOLGALEO; move = MOVE_SUNSTEEL_STRIKE; item = ITEM_SOLGANIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_MENACING_MOONRAZE_MAELSTROM; species = SPECIES_LUNALA; move = MOVE_MOONGEIST_BEAM; item = ITEM_LUNALIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_SOUL_STEALING_7_STAR_STRIKE; species = SPECIES_MARSHADOW; move = MOVE_SPECTRAL_THIEF; item = ITEM_MARSHADIUM_Z; } \
-    PARAMETRIZE { zmove = MOVE_STOKED_SPARKSURFER; species = SPECIES_RAICHU_ALOLA; move = MOVE_THUNDERBOLT; item = ITEM_ALORAICHIUM_Z; } \
+    if (IsSpeciesEnabled(SPECIES_RAICHU_ALOLA)) PARAMETRIZE { zmove = MOVE_STOKED_SPARKSURFER; species = SPECIES_RAICHU_ALOLA; move = MOVE_THUNDERBOLT; item = ITEM_ALORAICHIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_10_000_000_VOLT_THUNDERBOLT; species = SPECIES_PIKACHU_ALOLA; move = MOVE_THUNDERBOLT; item = ITEM_PIKASHUNIUM_Z; } \
     PARAMETRIZE { zmove = MOVE_LIGHT_THAT_BURNS_THE_SKY; species = SPECIES_NECROZMA_DAWN_WINGS; move = MOVE_PHOTON_GEYSER; item = ITEM_ULTRANECROZIUM_Z; }
 

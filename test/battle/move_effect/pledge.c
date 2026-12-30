@@ -222,9 +222,9 @@ DOUBLE_BATTLE_TEST("The base power of a combined pledge move effect is 150")
     GIVEN {
         ASSUME(GetMovePower(MOVE_HYPER_BEAM) == 150);
         PLAYER(SPECIES_MOONKEY) { Speed(4); }
-        PLAYER(SPECIES_WYNAUT) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_MOONKEY) { Speed(8); }
-        OPPONENT(SPECIES_WYNAUT) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_HYPER_BEAM, target: playerRight);
                MOVE(playerLeft, MOVE_WATER_PLEDGE, target: opponentLeft);

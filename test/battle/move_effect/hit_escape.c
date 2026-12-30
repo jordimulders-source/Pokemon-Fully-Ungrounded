@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Hit Escape: U-turn triggers before Eject Pack")
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_GOODRA_HISUI) { Ability(ABILITY_GOOEY); }
+        OPPONENT(SPECIES_GOODRA) { Ability(ABILITY_GOOEY); }
     } WHEN {
         TURN { MOVE(player, MOVE_U_TURN); SEND_OUT(player, 1); }
     } SCENE {

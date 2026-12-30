@@ -2,6 +2,13 @@
 #include "test/battle.h"
 #include "battle_ai_util.h"
 
+// De verwachte keuzes zijn berekend op deze waarden, los van de base stats die Zigzagoon in dit project heeft
+#define ZIGZAGOON_STAT(base, level) ((base) * 2 * (level) / 100 + 5)
+#define ZIGZAGOON_STATS(level) \
+    MaxHP(ZIGZAGOON_STAT(38, level) + (level) + 5); HP(ZIGZAGOON_STAT(38, level) + (level) + 5); \
+    Attack(ZIGZAGOON_STAT(30, level)); Defense(ZIGZAGOON_STAT(41, level)); \
+    SpAttack(ZIGZAGOON_STAT(30, level)); SpDefense(ZIGZAGOON_STAT(41, level))
+
 AI_DOUBLE_BATTLE_TEST("AI_FLAG_ATTACKS_PARTNER is willing to kill either the partner or the player")
 {
     ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
@@ -20,16 +27,11 @@ AI_DOUBLE_BATTLE_TEST("AI_FLAG_ATTACKS_PARTNER is willing to kill either the par
         ASSUME(GetMovePower(MOVE_OVERDRIVE) == 80);
         ASSUME(GetMovePower(MOVE_BRUTAL_SWING) == 60);
         ASSUME(GetMovePower(MOVE_MIGHTY_CLEAVE) == 95);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseAttack == gSpeciesInfo[SPECIES_ZIGZAGOON].baseSpAttack);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseDefense == gSpeciesInfo[SPECIES_ZIGZAGOON].baseSpDefense);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseHP == 38);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseAttack == 30);
-        ASSUME(gSpeciesInfo[SPECIES_ZIGZAGOON].baseDefense == 41);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_ATTACKS_PARTNER);
-        PLAYER(SPECIES_ZIGZAGOON) { Level(50); }
-        PLAYER(SPECIES_ZIGZAGOON) { Level(16); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Moves(move, MOVE_OVERDRIVE, MOVE_TACKLE); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Level(level); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_ZIGZAGOON) { Level(50); ZIGZAGOON_STATS(50); }
+        PLAYER(SPECIES_ZIGZAGOON) { Level(16); ZIGZAGOON_STATS(16); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); ZIGZAGOON_STATS(50); Moves(move, MOVE_OVERDRIVE, MOVE_TACKLE); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(level); ZIGZAGOON_STATS(level); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN {
             if (move == MOVE_MIGHTY_CLEAVE)

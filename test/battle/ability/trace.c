@@ -117,7 +117,7 @@ SINGLE_BATTLE_TEST("Trace doesn't try to reactivate if activation was prevented 
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         ASSUME(GetItemHoldEffect(ITEM_ABILITY_SHIELD) == HOLD_EFFECT_ABILITY_SHIELD);
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeTraced);
-        PLAYER(SPECIES_RALTS) { Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
+        PLAYER(SPECIES_RALTS) { MaxHP(999); HP(999); Ability(ABILITY_TRACE); Item(ITEM_ABILITY_SHIELD); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); }
     } WHEN {

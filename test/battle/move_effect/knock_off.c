@@ -435,7 +435,7 @@ SINGLE_BATTLE_TEST("Knock Off doesn't remove item if it's prevented by Sticky Ho
 {
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_MUK) { MaxHP(100); HP(51); Item(ITEM_ORAN_BERRY); Ability(ABILITY_STICKY_HOLD); }
+        OPPONENT(SPECIES_SWALOT) { MaxHP(100); HP(51); Item(ITEM_ORAN_BERRY); Ability(ABILITY_STICKY_HOLD); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -453,7 +453,7 @@ SINGLE_BATTLE_TEST("Knock Off is boosted against targets with Sticky Hold", s16 
 
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_MUK) { MaxHP(100); Item(ITEM_MASTER_BALL); Ability(ability); }
+        OPPONENT(SPECIES_SWALOT) { MaxHP(100); Item(ITEM_MASTER_BALL); Ability(ability); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } FINALLY {

@@ -176,9 +176,9 @@ DOUBLE_BATTLE_TEST("Transform copies a target's Flying type but not its active R
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROOST) == EFFECT_ROOST);
         ASSUME(GetMoveType(MOVE_MUD_SHOT) == TYPE_GROUND);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_SWELLOW) { Speed(4); HP(1); }
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 0) == TYPE_NORMAL);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 1) == TYPE_FLYING);
+        PLAYER(SPECIES_PIDGEOT) { Speed(4); HP(1); }
         PLAYER(SPECIES_MOONKEY) { Speed(2); }
         OPPONENT(SPECIES_DITTO) { Ability(ABILITY_LIMBER); Speed(3); HP(100); MaxHP(100); }
         OPPONENT(SPECIES_WYNAUT) { Speed(1); }
@@ -191,7 +191,7 @@ DOUBLE_BATTLE_TEST("Transform copies a target's Flying type but not its active R
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROOST, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRANSFORM, opponentLeft);
-        MESSAGE("The opposing Ditto transformed into Swellow!");
+        MESSAGE("The opposing Ditto transformed into Pidgeot!");
         MESSAGE("It doesn't affect the opposing Ditto…");
     } THEN {
         EXPECT_EQ(opponentLeft->types[0], TYPE_NORMAL);
@@ -203,15 +203,15 @@ DOUBLE_BATTLE_TEST("Transform copies a target's Flying type but not its active R
 SINGLE_BATTLE_TEST("Transform copies the target's species, stats, types, Ability, and moves but retains the user's HP")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 0) == TYPE_NORMAL);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 1) == TYPE_FLYING);
         PLAYER(SPECIES_DITTO) {
             MaxHP(100); HP(80);
             Attack(10); Defense(20); SpAttack(30); SpDefense(40); Speed(50);
             Ability(ABILITY_LIMBER);
             Moves(MOVE_TRANSFORM);
         }
-        OPPONENT(SPECIES_SWELLOW) {
+        OPPONENT(SPECIES_PIDGEOT) {
             MaxHP(300); HP(200);
             Attack(110); Defense(120); SpAttack(130); SpDefense(140); Speed(150);
             Ability(ABILITY_GUTS);
@@ -220,7 +220,7 @@ SINGLE_BATTLE_TEST("Transform copies the target's species, stats, types, Ability
     } WHEN {
         TURN { MOVE(player, MOVE_TRANSFORM); }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_SWELLOW);
+        EXPECT_EQ(player->species, SPECIES_PIDGEOT);
         EXPECT_EQ(player->attack, 110);
         EXPECT_EQ(player->defense, 120);
         EXPECT_EQ(player->spAttack, 130);

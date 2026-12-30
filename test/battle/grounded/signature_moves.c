@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-// Project Grounded: signature moves van Cofagrigus, Stunfisk, Galar-Stunfisk, Mightyena, Wailord en Luvdisc.
+// Project Grounded: signature moves van Cofagrigus, Excadrill, Galar-Excadrill, Mightyena, Wailord en Luvdisc.
 
 // Mummy's Curse: Ghost 60, bindt het doelwit 4-5 beurten (1/8 per beurt) en zijn ability wordt Mummy.
 // Moonkey is in deze rom Psychic/Normal (immuun voor Ghost), daarom Abra als doelwit.
@@ -99,14 +99,14 @@ SINGLE_BATTLE_TEST("Steel Trap binds the target and lowers its Speed")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_STEEL_TRAP, MOVE_EFFECT_WRAP));
         ASSUME(MoveHasAdditionalEffect(MOVE_STEEL_TRAP, MOVE_EFFECT_STAT_MINUS));
-        PLAYER(SPECIES_STUNFISK_GALAR);
+        PLAYER(SPECIES_EXCADRILL);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STEEL_TRAP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEEL_TRAP, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Moonkey stepped right into Stunfisk's steel trap!");
+        MESSAGE("The opposing Moonkey stepped right into Excadrill's steel trap!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         MESSAGE("The opposing Moonkey's Speed fell!");
         HP_BAR(opponent); // binding damage at end of turn

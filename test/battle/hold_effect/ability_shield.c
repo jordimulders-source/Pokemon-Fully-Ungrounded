@@ -299,7 +299,7 @@ DOUBLE_BATTLE_TEST("Ability Shield prevents Receiver/Power of Alchemy holder fro
     enum Ability ability;
 
     PARAMETRIZE { species = SPECIES_PASSIMIAN; ability = ABILITY_RECEIVER; }
-    PARAMETRIZE { species = SPECIES_MUK_ALOLA; ability = ABILITY_POWER_OF_ALCHEMY; }
+    PARAMETRIZE { species = SPECIES_SWALOT; ability = ABILITY_POWER_OF_ALCHEMY; }
 
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
@@ -329,7 +329,7 @@ DOUBLE_BATTLE_TEST("Ability Shield on fainted ally does not block Receiver/Power
     enum Ability ability;
 
     PARAMETRIZE { species = SPECIES_PASSIMIAN; ability = ABILITY_RECEIVER; }
-    PARAMETRIZE { species = SPECIES_MUK_ALOLA; ability = ABILITY_POWER_OF_ALCHEMY; }
+    PARAMETRIZE { species = SPECIES_SWALOT; ability = ABILITY_POWER_OF_ALCHEMY; }
 
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
@@ -388,7 +388,7 @@ SINGLE_BATTLE_TEST("Ability Shield protects either holder against Wandering Spir
         ASSUME(MoveMakesContact(MOVE_AQUA_JET));
         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeSwapped);
         PLAYER(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); Item(playerItem); }
-        OPPONENT(SPECIES_YAMASK_GALAR) { Ability(ABILITY_WANDERING_SPIRIT); Item(opponentItem); }
+        OPPONENT(SPECIES_YAMASK) { Ability(ABILITY_WANDERING_SPIRIT); Item(opponentItem); }
     } WHEN {
         TURN { MOVE(player, MOVE_AQUA_JET); }
     } SCENE {

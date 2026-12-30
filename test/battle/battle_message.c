@@ -95,8 +95,8 @@ AI_DOUBLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT,
         PLAYER(SPECIES_HAUNTER);
         OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_TACKLE);  }
         OPPONENT(SPECIES_WYNAUT)    { Moves(MOVE_TACKLE);  }
-        OPPONENT(SPECIES_GIRAFARIG) { Moves(MOVE_PSYCHIC); }
         OPPONENT(SPECIES_FARIGIRAF) { Moves(MOVE_PSYCHIC); }
+        OPPONENT(SPECIES_GIRAFARIG) { Moves(MOVE_PSYCHIC); }
     } WHEN {
         TURN {
             EXPECT_SWITCH(opponentLeft, 3);
@@ -107,9 +107,9 @@ AI_DOUBLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT,
         MESSAGE(AI_TRAINER_NAME " sent out Moonkey and Wynaut!");
         MESSAGE("Go! Gastly and Haunter!");
         MESSAGE(AI_TRAINER_NAME " withdrew Moonkey!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
         MESSAGE(AI_TRAINER_NAME " sent out Girafarig!");
+        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
+        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
     }
 }
 
@@ -210,8 +210,8 @@ AI_TWO_VS_ONE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSEND
         PARTNER(SPECIES_GENGAR);
         OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_TACKLE);  }
         OPPONENT(SPECIES_WYNAUT)    { Moves(MOVE_TACKLE);  }
-        OPPONENT(SPECIES_GIRAFARIG) { Moves(MOVE_PSYCHIC); }
         OPPONENT(SPECIES_FARIGIRAF) { Moves(MOVE_PSYCHIC); }
+        OPPONENT(SPECIES_GIRAFARIG) { Moves(MOVE_PSYCHIC); }
     } WHEN {
         TURN {
             EXPECT_SWITCH(opponentLeft, 3);
@@ -223,9 +223,9 @@ AI_TWO_VS_ONE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSEND
         MESSAGE(AI_TRAINER_NAME " sent out Moonkey and Wynaut!");
         MESSAGE(AI_PARTNER_NAME " sent out Haunter! Go, Gastly!");
         MESSAGE(AI_TRAINER_NAME " withdrew Moonkey!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
         MESSAGE(AI_TRAINER_NAME " sent out Girafarig!");
+        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
+        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
         MESSAGE(AI_PARTNER_NAME " withdrew Haunter!");
         MESSAGE(AI_PARTNER_NAME " sent out Gengar!");
     }

@@ -664,9 +664,9 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         ASSUME(MoveHasAdditionalEffect(MOVE_WAKE_UP_SLAP, MOVE_EFFECT_REMOVE_STATUS));
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_ZIGZAGOON);
+        OPPONENT(SPECIES_ZIGZAGOON) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_ZIGZAGOON) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_ZIGZAGOON) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SPORE, target:opponentLeft); }
         TURN { SWITCH(opponentLeft, 2); MOVE(playerLeft, MOVE_SPORE, target:opponentRight); }

@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Spectral Thief can't steal opponent's boost if target is imm
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_MEOWTH);
+        PLAYER(SPECIES_MINCCINO);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
             TURN { MOVE(player, MOVE_SWORDS_DANCE); MOVE(opponent, MOVE_SPECTRAL_THIEF); }

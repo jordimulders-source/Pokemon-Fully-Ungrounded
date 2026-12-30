@@ -680,14 +680,14 @@ AI_DOUBLE_BATTLE_TEST("AI will only Beat Up for Rage Fist if it can hit at least
     enum Species species;
     bool32 shouldBeatUp;
 
-    PARAMETRIZE { species = SPECIES_MEOWTH;    shouldBeatUp = FALSE; }
+    PARAMETRIZE { species = SPECIES_MINCCINO;    shouldBeatUp = FALSE; }
     PARAMETRIZE { species = SPECIES_MOONKEY; shouldBeatUp = TRUE; }
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BEAT_UP) == EFFECT_BEAT_UP);
         ASSUME(GetMoveEffect(MOVE_RAGE_FIST) == EFFECT_RAGE_FIST);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_MEOWTH);
+        PLAYER(SPECIES_MINCCINO);
         PLAYER(species);
         OPPONENT(SPECIES_WHIMSICOTT) { Moves(MOVE_BEAT_UP); }
         OPPONENT(SPECIES_ANNIHILAPE) { MovesWithPP({MOVE_RAGE_FIST, 10}, {MOVE_CELEBRATE, 10}); HP(400); }
@@ -921,19 +921,19 @@ AI_DOUBLE_BATTLE_TEST("AI sees corresponding absorbing abilities on partners")
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_SLAKING) { Moves(move, MOVE_CONSTRICT); }
+        OPPONENT(SPECIES_SLAKING) { Moves(move, MOVE_POUND); }
         OPPONENT(species) { HP(1); Ability(ability); Moves(MOVE_POUND, MOVE_EMBER, MOVE_ROUND); }
     } WHEN {
         if (ability != ABILITY_CLOUD_NINE)
             TURN { EXPECT_MOVE(opponentLeft, move); }
         else
-            TURN { EXPECT_MOVE(opponentLeft, MOVE_CONSTRICT); }
+            TURN { EXPECT_MOVE(opponentLeft, MOVE_POUND); }
     }
 }
 
 AI_DOUBLE_BATTLE_TEST("AI sees random rolls correctly")
 {
-    PASSES_RANDOMLY(3, 15, RNG_AI_DMG_ROLL_RANDOM); // Slaking KOs with 3 rolls
+    PASSES_RANDOMLY(10, 16, RNG_AI_DMG_ROLL_RANDOM); // Discharge wint in 10 van de 16 rolls, Scratch in de andere 6
     GIVEN {
         WITH_CONFIG(AI_ROLL_ATTACKING, AI_ROLL_RANDOM);
         ASSUME(GetMoveTarget(MOVE_DISCHARGE) == TARGET_FOES_AND_ALLY);
@@ -944,7 +944,7 @@ AI_DOUBLE_BATTLE_TEST("AI sees random rolls correctly")
         OPPONENT(SPECIES_SLAKING) { Moves(MOVE_DISCHARGE, MOVE_SCRATCH); }
         OPPONENT(SPECIES_PIKACHU) { HP(1); Ability(ABILITY_LIGHTNING_ROD); Moves(MOVE_SCRATCH); }
     } WHEN {
-        TURN { EXPECT_MOVE(opponentLeft, MOVE_SCRATCH); }
+        TURN { EXPECT_MOVE(opponentLeft, MOVE_DISCHARGE); }
     }
 }
 
@@ -1400,23 +1400,23 @@ AI_DOUBLE_BATTLE_TEST("AI uses Magnetic Flux")
 AI_DOUBLE_BATTLE_TEST("AI can choose a status move that boosts the attack by two (doubles)")
 {
     GIVEN {
-        ASSUME(GetMoveCategory(MOVE_STRENGTH) == DAMAGE_CATEGORY_PHYSICAL);
+        ASSUME(GetMoveCategory(MOVE_CHIP_AWAY) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_HORN_ATTACK) == DAMAGE_CATEGORY_PHYSICAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_MOONKEY) { HP(277); }
-        PLAYER(SPECIES_MOONKEY) { HP(277); }
+        PLAYER(SPECIES_MOONKEY) { HP(243); }
+        PLAYER(SPECIES_MOONKEY) { HP(243); }
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_KANGASKHAN) { Moves(MOVE_STRENGTH, MOVE_HORN_ATTACK, MOVE_SWORDS_DANCE); }
-        OPPONENT(SPECIES_KANGASKHAN) { Moves(MOVE_STRENGTH, MOVE_HORN_ATTACK, MOVE_SWORDS_DANCE); }
+        OPPONENT(SPECIES_KANGASKHAN) { Moves(MOVE_CHIP_AWAY, MOVE_HORN_ATTACK, MOVE_SWORDS_DANCE); }
+        OPPONENT(SPECIES_KANGASKHAN) { Moves(MOVE_CHIP_AWAY, MOVE_HORN_ATTACK, MOVE_SWORDS_DANCE); }
     } WHEN {
         TURN {
-            EXPECT_MOVES(opponentLeft, MOVE_STRENGTH, MOVE_SWORDS_DANCE);
-            EXPECT_MOVES(opponentRight, MOVE_STRENGTH, MOVE_SWORDS_DANCE);
+            EXPECT_MOVES(opponentLeft, MOVE_CHIP_AWAY, MOVE_SWORDS_DANCE);
+            EXPECT_MOVES(opponentRight, MOVE_CHIP_AWAY, MOVE_SWORDS_DANCE);
         }
         TURN {
-            EXPECT_MOVE(opponentLeft, MOVE_STRENGTH);
-            EXPECT_MOVE(opponentRight, MOVE_STRENGTH);
+            EXPECT_MOVE(opponentLeft, MOVE_CHIP_AWAY);
+            EXPECT_MOVE(opponentRight, MOVE_CHIP_AWAY);
             SEND_OUT(playerLeft, 2);
             SEND_OUT(playerRight, 3);
         }

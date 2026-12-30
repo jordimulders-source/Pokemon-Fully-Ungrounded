@@ -137,21 +137,21 @@ SINGLE_BATTLE_TEST("Future Sight is not affected by type effectiveness (Gen 2-4)
 
     PARAMETRIZE { genConfig = GEN_2; species = SPECIES_DITTO; }
     PARAMETRIZE { genConfig = GEN_2; species = SPECIES_MACHOP; }
-    PARAMETRIZE { genConfig = GEN_2; species = SPECIES_STARMIE; }
+    PARAMETRIZE { genConfig = GEN_2; species = SPECIES_MOONKEY; }
     PARAMETRIZE { genConfig = GEN_2; species = SPECIES_HOUNDOOM; }
     PARAMETRIZE { genConfig = GEN_3; species = SPECIES_DITTO; }
     PARAMETRIZE { genConfig = GEN_3; species = SPECIES_MACHOP; }
-    PARAMETRIZE { genConfig = GEN_3; species = SPECIES_STARMIE; }
+    PARAMETRIZE { genConfig = GEN_3; species = SPECIES_MOONKEY; }
     PARAMETRIZE { genConfig = GEN_3; species = SPECIES_HOUNDOOM; }
     PARAMETRIZE { genConfig = GEN_4; species = SPECIES_DITTO; }
     PARAMETRIZE { genConfig = GEN_4; species = SPECIES_MACHOP; }
-    PARAMETRIZE { genConfig = GEN_4; species = SPECIES_STARMIE; }
+    PARAMETRIZE { genConfig = GEN_4; species = SPECIES_MOONKEY; }
     PARAMETRIZE { genConfig = GEN_4; species = SPECIES_HOUNDOOM; }
     GIVEN {
         WITH_CONFIG(B_UPDATED_MOVE_TYPES, genConfig);
         ASSUME(GetSpeciesType(SPECIES_DITTO, 0) == TYPE_NORMAL);
         ASSUME(GetSpeciesType(SPECIES_MACHOP, 0) == TYPE_FIGHTING);
-        ASSUME(GetSpeciesType(SPECIES_STARMIE, 1) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
         ASSUME(GetSpeciesType(SPECIES_HOUNDOOM, 0) == TYPE_DARK);
         PLAYER(SPECIES_PIKACHU);
         OPPONENT(species) { HP(1000); MaxHP(1000); SpDefense(100); }
@@ -199,7 +199,7 @@ SINGLE_BATTLE_TEST("Future Sight ignores Wonder Guard (Gen 2-4)")
     GIVEN {
         WITH_CONFIG(B_UPDATED_MOVE_TYPES, genConfig);
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+        OPPONENT(SPECIES_SHEDINJA) { HP(1); Ability(ABILITY_WONDER_GUARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}

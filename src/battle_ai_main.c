@@ -498,6 +498,21 @@ static void SetupRandomRollsForAIMoveSelection(enum BattlerId battler)
     gAiLogicData->shouldConsiderFinalGambit = RandomPercentage(RNG_AI_FINAL_GAMBIT, FINAL_GAMBIT_CHANCE);
 }
 
+// Heeft de partner de laatste reserve al gekozen, dan is er niemand meer om naar te wisselen (de keuze bleef dan eindeloos terugkomen).
+static bool32 IsAnySwitchInLeft(enum BattlerId battler)
+{
+    struct Pokemon *party = GetBattlerParty(battler);
+    enum BattlerId partner = IsDoubleBattle() ? GetPartnerBattler(battler) : battler;
+    s32 lastId = GetAILastPartyIndex(battler); // + 1
+
+    for (s32 i = 0; i < lastId; i++)
+    {
+        if (IsValidForBattle(&party[i]) && !IsPartyMonOnFieldOrChosenToSwitch(battler, i, battler, partner))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 void AI_TrySwitchOrUseItem(enum BattlerId battler)
 {
     struct Pokemon *party;
@@ -507,7 +522,7 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
-        if (gAiLogicData->shouldSwitch & (1u << battler) && IsSwitchinValid(battler))
+        if (gAiLogicData->shouldSwitch & (1u << battler) && IsSwitchinValid(battler) && IsAnySwitchInLeft(battler))
         {
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
             SetAIUsingGimmick(battler, NO_GIMMICK);
@@ -1649,6 +1664,29 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_NINE_LIVES: // Project Grounded: maar één keer per gevecht
         if (gBattleStruct->nineLivesUsed[GetBattlerSide(battlerAtk)] & (1u << gBattlerPartyIndexes[battlerAtk]))
+            ADJUST_SCORE(-20);
+        break;
+    case EFFECT_FUNGAL_CONTROL: // Project Grounded
+        if (gBattleMons[battlerDef].volatiles.encoredMove != MOVE_NONE
+         || aiData->abilities[battlerDef] == ABILITY_AROMA_VEIL
+         || aiData->abilities[battlerDef] == ABILITY_OVERCOAT
+         || aiData->holdEffects[battlerDef] == HOLD_EFFECT_SAFETY_GOGGLES
+         || GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX
+         || (IsDoubleBattle() && aiData->abilities[GetPartnerBattler(battlerDef)] == ABILITY_AROMA_VEIL))
+            ADJUST_SCORE(-20);
+        break;
+    case EFFECT_TRANSMUTATION: // Fully Ungrounded: zelfde eisen als BS_TryTransmutation (Illusion niet, daar mag de AI in trappen)
+        if (gBattleMons[battlerAtk].volatiles.transformed
+         || gBattleMons[battlerDef].volatiles.transformed
+         || DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+         || GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+            ADJUST_SCORE(-20);
+        break;
+    case EFFECT_MACHINE_LEARNING: // Project Grounded
+        if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK)
+         && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK)
+         && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF)
+         && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
             ADJUST_SCORE(-20);
         break;
     case EFFECT_PRIMEVAL_WARD: // Project Grounded
@@ -5479,6 +5517,22 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(GOOD_EFFECT);
         else if (gBattleMons[battlerAtk].volatiles.burrowMaze < BURROW_MAZE_MAX)
             ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_FUNGAL_CONTROL: // Project Grounded: de AI legt de zwakste move van het doelwit vast
+        ADJUST_SCORE(AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) ? GOOD_EFFECT : DECENT_EFFECT);
+        break;
+    case EFFECT_TRANSMUTATION: // Fully Ungrounded: loont als het doelwit sterker of flink opgebouwd is
+        if (IsBattlerAlly(battlerAtk, battlerDef))
+            break;
+        if (CountPositiveStatStages(battlerDef) > CountPositiveStatStages(battlerAtk))
+            ADJUST_SCORE(GOOD_EFFECT);
+        if (GetSpeciesBaseStatTotal(gBattleMons[battlerDef].species) > GetSpeciesBaseStatTotal(gBattleMons[battlerAtk].species))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_MACHINE_LEARNING: // Project Grounded: doorgaan is steeds meer waard
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, GetHighestStatId(battlerAtk), 1));
+        if (gBattleMons[battlerAtk].volatiles.machineLearningCount != 0)
+            ADJUST_SCORE(WEAK_EFFECT);
         break;
     case EFFECT_PRAISE_HELIX: // Project Grounded: gemiddeld een flinke boost, soms een heal
         ADJUST_SCORE(DECENT_EFFECT);

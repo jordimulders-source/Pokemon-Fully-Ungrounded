@@ -6,7 +6,7 @@
 #include "text.h"
 
 // Project Grounded: signature moves Twin Tails (Ambipom), Life Buoy (Floatzel), Keystone Curse (Spiritomb),
-// Frosty Tap Dance (Mr. Rime) en Rolling Thunder (Hitmonlee).
+// Frosty Tap Dance (Mr. Rime) en Rolling Thunder (Hitmontop).
 // Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves 910-914 have the agreed data")

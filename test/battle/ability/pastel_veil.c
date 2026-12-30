@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Pastel Veil prevents Poison Sting poison")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_POISON_STING, MOVE_EFFECT_POISON) == TRUE);
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_POISON_STING); }
     } SCENE {
@@ -27,7 +27,7 @@ DOUBLE_BATTLE_TEST("Pastel Veil prevents Poison Sting poison on partner")
         ASSUME(MoveHasAdditionalEffect(MOVE_POISON_STING, MOVE_EFFECT_POISON) == TRUE);
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_POISON_STING, target: opponentRight); }
@@ -41,14 +41,14 @@ SINGLE_BATTLE_TEST("Pastel Veil immediately cures Mold Breaker poison")
 {
     GIVEN {
         PLAYER(SPECIES_PINSIR) { Ability(ABILITY_MOLD_BREAKER); }
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, player);
         STATUS_ICON(opponent, badPoison: TRUE);
         ABILITY_POPUP(opponent, ABILITY_PASTEL_VEIL);
-        MESSAGE("The opposing Ponyta was cured of its poisoning!");
+        MESSAGE("The opposing Espurr was cured of its poisoning!");
         STATUS_ICON(opponent, none: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -59,7 +59,7 @@ DOUBLE_BATTLE_TEST("Pastel Veil does not cure Mold Breaker poison on partner")
     GIVEN {
         PLAYER(SPECIES_PINSIR) { Ability(ABILITY_MOLD_BREAKER); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TOXIC, target: opponentRight); }
@@ -74,13 +74,13 @@ SINGLE_BATTLE_TEST("Pastel Veil prevents Toxic bad poison")
 {
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC); }
     } SCENE {
         MESSAGE("Moonkey used Toxic!");
         ABILITY_POPUP(opponent, ABILITY_PASTEL_VEIL);
-        MESSAGE("It doesn't affect the opposing Ponyta…");
+        MESSAGE("It doesn't affect the opposing Espurr…");
         NOT STATUS_ICON(opponent, badPoison: TRUE);
     }
 }
@@ -90,7 +90,7 @@ DOUBLE_BATTLE_TEST("Pastel Veil prevents Toxic bad poison on partner - right tar
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TOXIC, target: opponentRight); }
@@ -108,7 +108,7 @@ DOUBLE_BATTLE_TEST("Pastel Veil prevents Toxic bad poison on partner - left targ
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TOXIC, target: opponentLeft); }
     } SCENE {
@@ -125,12 +125,12 @@ SINGLE_BATTLE_TEST("Pastel Veil prevents Toxic Spikes poison")
         ASSUME(GetMoveEffect(MOVE_TOXIC_SPIKES) == EFFECT_TOXIC_SPIKES);
         PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC_SPIKES); }
         TURN { SWITCH(opponent, 1); }
     } SCENE {
-        MESSAGE("2 sent out Ponyta!");
+        MESSAGE("2 sent out Espurr!");
         NOT STATUS_ICON(opponent, poison: TRUE);
     }
 }
@@ -141,7 +141,7 @@ DOUBLE_BATTLE_TEST("Pastel Veil prevents Toxic Spikes poison on partner")
         ASSUME(GetMoveEffect(MOVE_TOXIC_SPIKES) == EFFECT_TOXIC_SPIKES);
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
         OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -159,11 +159,11 @@ DOUBLE_BATTLE_TEST("Pastel Veil cures partner's poison on initial switch in")
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN {}
     } SCENE {
-        MESSAGE("2 sent out Moonkey and Ponyta!");
+        MESSAGE("2 sent out Moonkey and Espurr!");
         ABILITY_POPUP(opponentRight, ABILITY_PASTEL_VEIL);
         MESSAGE("The opposing Moonkey was cured of its poisoning!");
         STATUS_ICON(opponentLeft, none: TRUE);
@@ -177,11 +177,11 @@ DOUBLE_BATTLE_TEST("Pastel Veil cures partner's poison on switch in")
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_PONYTA_GALAR) { Ability(ABILITY_PASTEL_VEIL); }
+        OPPONENT(SPECIES_ESPURR) { Ability(ABILITY_PASTEL_VEIL); }
     } WHEN {
         TURN { SWITCH(opponentRight, 2); }
     } SCENE {
-        MESSAGE("2 sent out Ponyta!");
+        MESSAGE("2 sent out Espurr!");
         ABILITY_POPUP(opponentRight, ABILITY_PASTEL_VEIL);
         MESSAGE("The opposing Moonkey was cured of its poisoning!");
         STATUS_ICON(opponentLeft, none: TRUE);

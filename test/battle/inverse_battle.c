@@ -27,10 +27,10 @@ ASSUMPTIONS
     ASSUME(IsSpeciesMonotypeOf(SPECIES_EEVEE,    TYPE_NORMAL));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_MACHAMP,  TYPE_FIGHTING));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_TORNADUS, TYPE_FLYING));
-    ASSUME(IsSpeciesMonotypeOf(SPECIES_ARBOK,    TYPE_POISON));
+    ASSUME(IsSpeciesMonotypeOf(SPECIES_NIDORINO,    TYPE_POISON));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_DUGTRIO,  TYPE_GROUND));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_SUDOWOODO,TYPE_ROCK));
-    ASSUME(IsSpeciesMonotypeOf(SPECIES_PINSIR,   TYPE_BUG));
+    ASSUME(IsSpeciesMonotypeOf(SPECIES_ACCELGOR, TYPE_BUG));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_DUSKULL,  TYPE_GHOST));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_REGISTEEL,TYPE_STEEL));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_FLAREON,  TYPE_FIRE));
@@ -42,6 +42,7 @@ ASSUMPTIONS
     ASSUME(IsSpeciesMonotypeOf(SPECIES_DRUDDIGON,TYPE_DRAGON));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_UMBREON,  TYPE_DARK));
     ASSUME(IsSpeciesMonotypeOf(SPECIES_SYLVEON,  TYPE_FAIRY));
+    ASSUME(IsSpeciesMonotypeOf(SPECIES_ELGYEM,   TYPE_COSMIC));
 
     // Move types
     ASSUME(GetMoveType(MOVE_TACKLE)        == TYPE_NORMAL);
@@ -62,6 +63,7 @@ ASSUMPTIONS
     ASSUME(GetMoveType(MOVE_DRAGON_BREATH) == TYPE_DRAGON);
     ASSUME(GetMoveType(MOVE_BITE)          == TYPE_DARK);
     ASSUME(GetMoveType(MOVE_FAIRY_WIND)    == TYPE_FAIRY);
+    ASSUME(GetMoveType(MOVE_STARDUST)      == TYPE_COSMIC);
 
     // Move power
     ASSUME(GetMovePower(MOVE_TACKLE)        > 0);
@@ -93,10 +95,10 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         SPECIES_EEVEE,
         SPECIES_MACHAMP,
         SPECIES_TORNADUS,
-        SPECIES_ARBOK,
+        SPECIES_NIDORINO,
         SPECIES_DUGTRIO,
         SPECIES_SUDOWOODO,
-        SPECIES_PINSIR,
+        SPECIES_ACCELGOR,
         SPECIES_DUSKULL,
         SPECIES_REGISTEEL,
         SPECIES_FLAREON,
@@ -108,6 +110,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         SPECIES_DRUDDIGON,
         SPECIES_UMBREON,
         SPECIES_SYLVEON,
+        SPECIES_ELGYEM,
     };
 
     static const u16 typeMoves[] = {
@@ -129,6 +132,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         MOVE_DRAGON_BREATH,
         MOVE_BITE,
         MOVE_FAIRY_WIND,
+        MOVE_STARDUST,
     };
 
     for (u32 monIdx = 0; monIdx < ARRAY_COUNT(monotypeMons); monIdx++)
@@ -143,7 +147,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         ASSUME(GetMoveEffect(MOVE_WORRY_SEED) == EFFECT_OVERWRITE_ABILITY);
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(species);
+        OPPONENT(species) { MaxHP(999); HP(999); }
     }
     WHEN {
         TURN { MOVE(player, MOVE_WORRY_SEED); }

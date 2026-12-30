@@ -69,7 +69,7 @@ SINGLE_BATTLE_TEST("Galvanize activates Cell Battery unless the Ability is suppr
         ASSUME(GetMoveType(MOVE_HYPER_VOICE) == TYPE_NORMAL);
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         PLAYER(SPECIES_MOONKEY) { Speed(2); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_CELL_BATTERY); }
-        OPPONENT(SPECIES_GEODUDE_ALOLA) { Speed(1); SpAttack(1); Ability(ABILITY_GALVANIZE); }
+        OPPONENT(SPECIES_NOSEPASS) { Speed(1); SpAttack(1); Ability(ABILITY_GALVANIZE); }
     } WHEN {
         TURN { MOVE(player, setupMove); MOVE(opponent, MOVE_HYPER_VOICE); }
     } THEN {

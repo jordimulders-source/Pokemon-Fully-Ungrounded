@@ -2300,7 +2300,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
             "many different colors."),
     },
 
-#if P_GEN_9_MEGA_EVOLUTIONS
+#if P_GEN_9_MEGA_EVOLUTIONS && FU_FLOETTE_ETERNAL // FU: alleen als de Eternal-vorm er ook is
     [SPECIES_FLOETTE_MEGA] =
     {
         .baseHP        = 74,

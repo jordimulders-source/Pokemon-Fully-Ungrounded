@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Counterfeit Ball's fake Master Ball always crits on the last
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COUNTERFEIT_BALL, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COUNTERFEIT_BALL, player);
         MESSAGE("A critical hit!");
-        MESSAGE("It was a fake MASTER BALL! It still hurt.");
+        MESSAGE("It was a fake Master Ball! It still hurt.");
         MESSAGE("The Pokémon was hit 5 times!");
     }
 }
@@ -189,7 +189,7 @@ SINGLE_BATTLE_TEST("Counterfeit Ball without the fake Master Ball has no message
         TURN { MOVE(player, MOVE_COUNTERFEIT_BALL, WITH_RNG(RNG_COUNTERFEIT_BALL, FALSE), criticalHit: FALSE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COUNTERFEIT_BALL, player);
-        NONE_OF { MESSAGE("It was a fake MASTER BALL! It still hurt."); }
+        NONE_OF { MESSAGE("It was a fake Master Ball! It still hurt."); }
         MESSAGE("The Pokémon was hit 5 times!");
     }
 }

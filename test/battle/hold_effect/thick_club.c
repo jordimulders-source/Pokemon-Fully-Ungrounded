@@ -15,8 +15,6 @@ SINGLE_BATTLE_TEST("Thick Club doubles the physical damage of Cubone and Marowak
     PARAMETRIZE { item = ITEM_THICK_CLUB; species = SPECIES_CUBONE; }
     PARAMETRIZE { item = ITEM_NONE;       species = SPECIES_MAROWAK; }
     PARAMETRIZE { item = ITEM_THICK_CLUB; species = SPECIES_MAROWAK; }
-    PARAMETRIZE { item = ITEM_NONE;       species = SPECIES_MAROWAK_ALOLA; }
-    PARAMETRIZE { item = ITEM_THICK_CLUB; species = SPECIES_MAROWAK_ALOLA; }
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);

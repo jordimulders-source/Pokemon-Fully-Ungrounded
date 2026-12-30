@@ -70,7 +70,6 @@ void RecordedBattle_RecordAllBattlerData(u8 *src);
 bool32 MoveRecordedBattleToSaveData(void);
 void SetPartiesFromRecordedSave(struct RecordedBattleSave *src);
 void SetVariablesForRecordedBattle(struct RecordedBattleSave *);
-void RecordedBattle_SaveParties(void);
 u8 GetBattlerLinkPlayerGender(enum BattlerId battler);
 void RecordedBattle_ClearFrontierPassFlag(void);
 void RecordedBattle_SetFrontierPassFlagFromHword(u16 flags);

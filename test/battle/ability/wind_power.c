@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for player when hit by a wind move
 
     GIVEN {
         PLAYER(SPECIES_WATTREL) { Ability(ABILITY_WIND_POWER); Speed(10); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(5); } // Limber, so it doesn't get paralyzed.
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(5); } // Limber, so it doesn't get paralyzed.
     } WHEN {
         TURN { MOVE(player, MOVE_NUZZLE), MOVE(opponent, move); }
         TURN { MOVE(player, MOVE_NUZZLE), MOVE(opponent, move); }
@@ -69,7 +69,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for opponent when hit by a wind mo
     PARAMETRIZE { move = MOVE_AIR_CUTTER; }
 
     GIVEN {
-        PLAYER(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(5); } // Limber, so it doesn't get paralyzed.
+        PLAYER(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(5); } // Limber, so it doesn't get paralyzed.
         OPPONENT(SPECIES_WATTREL) { Ability(ABILITY_WIND_POWER); Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_NUZZLE), MOVE(player, move); }
@@ -115,7 +115,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for only one attack when hit by a 
 
     GIVEN {
         PLAYER(SPECIES_WATTREL) { Ability(ABILITY_WIND_POWER); Speed(5); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(10); } // Limber, so it doesn't get paralyzed.
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(10); } // Limber, so it doesn't get paralyzed.
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_NUZZLE); }
         TURN { MOVE(player, MOVE_NUZZLE); }
@@ -154,8 +154,8 @@ DOUBLE_BATTLE_TEST("Wind Power activates correctly for every battler with the ab
     GIVEN {
         PLAYER(SPECIES_WATTREL) { Ability(abilityLeft); Speed(10); }
         PLAYER(SPECIES_WATTREL) { Ability(abilityRight); Speed(5); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(20); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(15); }
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(20); }
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(15); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_AIR_CUTTER); MOVE(opponentRight, MOVE_AIR_CUTTER); }
     } SCENE {
@@ -195,8 +195,8 @@ DOUBLE_BATTLE_TEST("Wind Power activates correctly for every battler with the ab
     GIVEN {
         PLAYER(SPECIES_WATTREL) { Ability(abilityLeft); Speed(10); }
         PLAYER(SPECIES_WATTREL) { Ability(abilityRight); Speed(5); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(20); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(15); }
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(20); }
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(15); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_PETAL_BLIZZARD); }
     } SCENE {

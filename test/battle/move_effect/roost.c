@@ -274,20 +274,20 @@ SINGLE_BATTLE_TEST("Roost prevents a Flying-type user from being protected by De
 SINGLE_BATTLE_TEST("Roost does not undo other type-changing effects at the end of the turn")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_SWELLOW) { HP(1); }
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 0) == TYPE_NORMAL);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 1) == TYPE_FLYING);
+        PLAYER(SPECIES_PIDGEOT) { HP(1); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ROOST); MOVE(opponent, MOVE_SOAK); }
         TURN { MOVE(opponent, MOVE_VINE_WHIP); }
     } SCENE {
-        MESSAGE("Swellow used Roost!");
+        MESSAGE("Pidgeot used Roost!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROOST, player);
-        MESSAGE("Swellow's HP was restored.");
+        MESSAGE("Pidgeot's HP was restored.");
         MESSAGE("The opposing Moonkey used Soak!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SOAK, opponent);
-        MESSAGE("Swellow transformed into the Water type!");
+        MESSAGE("Pidgeot transformed into the Water type!");
         MESSAGE("The opposing Moonkey used Vine Whip!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, opponent);
         MESSAGE("It's super effective!");
@@ -298,17 +298,17 @@ SINGLE_BATTLE_TEST("Roost does not undo other type-changing effects at the end o
 SINGLE_BATTLE_TEST("Roost's effect is lifted after Grassy Terrain's healing")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_SWELLOW) { HP(1); Ability(ABILITY_GRASSY_SURGE); }
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 0) == TYPE_NORMAL);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 1) == TYPE_FLYING);
+        PLAYER(SPECIES_PIDGEOT) { HP(1); Ability(ABILITY_GRASSY_SURGE); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ROOST); }
     } SCENE {
-        MESSAGE("Swellow used Roost!");
+        MESSAGE("Pidgeot used Roost!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROOST, player);
-        MESSAGE("Swellow's HP was restored.");
-        MESSAGE("Swellow is healed by the grassy terrain!");
+        MESSAGE("Pidgeot's HP was restored.");
+        MESSAGE("Pidgeot is healed by the grassy terrain!");
         HP_BAR(player);
     }
 }
@@ -317,11 +317,11 @@ SINGLE_BATTLE_TEST("Roost's effect is lifted after Grassy Terrain's healing")
 SINGLE_BATTLE_TEST("Roost's suppression prevents Reflect Type from copying any Flying typing")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
-        ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 0) == TYPE_NORMAL);
+        ASSUME(GetSpeciesType(SPECIES_PIDGEOT, 1) == TYPE_FLYING);
         ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
         ASSUME(GetSpeciesType(SPECIES_MOONKEY, 1) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_SWELLOW) { HP(1); }
+        PLAYER(SPECIES_PIDGEOT) { HP(1); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ROOST); MOVE(opponent, MOVE_REFLECT_TYPE); }
@@ -329,21 +329,21 @@ SINGLE_BATTLE_TEST("Roost's suppression prevents Reflect Type from copying any F
         TURN { MOVE(player, MOVE_EARTHQUAKE); }
     } SCENE {
         // Turn 1: Reflect Type on Roosted Normal/Flying
-        MESSAGE("Swellow used Roost!");
+        MESSAGE("Pidgeot used Roost!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROOST, player);
-        MESSAGE("Swellow's HP was restored.");
+        MESSAGE("Pidgeot's HP was restored.");
         MESSAGE("The opposing Moonkey used Reflect Type!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT_TYPE, opponent);
-        MESSAGE("The opposing Moonkey became the same type as Swellow!");
+        MESSAGE("The opposing Moonkey became the same type as Pidgeot!");
         // Turn 2: EQ hits, Reflect Type on non-Roosted Normal/Flying
-        MESSAGE("Swellow used Earthquake!");
+        MESSAGE("Pidgeot used Earthquake!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
         HP_BAR(opponent);
         MESSAGE("The opposing Moonkey used Reflect Type!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT_TYPE, opponent);
-        MESSAGE("The opposing Moonkey became the same type as Swellow!");
+        MESSAGE("The opposing Moonkey became the same type as Pidgeot!");
         // Turn 3: EQ has no effect
-        MESSAGE("Swellow used Earthquake!");
+        MESSAGE("Pidgeot used Earthquake!");
         MESSAGE("It doesn't affect the opposing Moonkey…");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);

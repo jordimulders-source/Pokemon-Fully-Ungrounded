@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-// Fully Ungrounded: Hitmonlee en Hitmonchan (regional) (Jordi, 22 dec).
+// Fully Ungrounded: Hitmontop en Hitmontop (regional) (Jordi, 22 dec).
 
 SINGLE_BATTLE_TEST("FU Hitmons: Bicycle Kick: the user loses half its max HP if it misses")
 {

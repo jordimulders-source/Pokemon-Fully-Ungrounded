@@ -153,8 +153,11 @@ SINGLE_BATTLE_TEST("Protect: King's Shield, Silk Trap and Obstruct don't lower s
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         NONE_OF {
             HP_BAR(player);
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         }
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
+        EXPECT_GE(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE); // Project Grounded: Dig verhoogt in de eerste beurt zijn Defense
     }
 }
 

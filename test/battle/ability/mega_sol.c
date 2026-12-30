@@ -56,9 +56,9 @@ SINGLE_BATTLE_TEST("Weather Ball stays Fire-type under real weather if user has 
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_WEATHER_BALL) == EFFECT_WEATHER_BALL);
-        ASSUME(GetSpeciesType(SPECIES_BELDUM, 0) == TYPE_STEEL || GetSpeciesType(SPECIES_BELDUM, 1) == TYPE_STEEL);
+        ASSUME(GetSpeciesType(SPECIES_ARON, 0) == TYPE_STEEL || GetSpeciesType(SPECIES_ARON, 1) == TYPE_STEEL);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); }
-        OPPONENT(SPECIES_BELDUM);
+        OPPONENT(SPECIES_ARON) { Ability(ABILITY_HEAVY_METAL); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
         TURN { MOVE(opponent, weatherMove); }

@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Poison Touch has a 30% chance to poison when attacking with 
     GIVEN {
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Poison Touch is checked after the move's additional effect")
         ASSUME(GetMovePower(MOVE_NUZZLE) > 0);
         ASSUME(MoveMakesContact(MOVE_NUZZLE));
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_NUZZLE, MOVE_EFFECT_PARALYSIS, 100) == TRUE);
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_NUZZLE, WITH_RNG(RNG_POISON_TOUCH, TRUE)); }
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Poison Touch only applies when using contact moves")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
@@ -80,7 +80,7 @@ SINGLE_BATTLE_TEST("Poison Touch applies between multi-hit move hits")
         ASSUME(IsMultiHitMove(MOVE_ARM_THRUST));
         ASSUME(MoveMakesContact(MOVE_ARM_THRUST));
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY) { Item(ITEM_PECHA_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_ARM_THRUST); }
@@ -111,7 +111,7 @@ SINGLE_BATTLE_TEST("Poison Touch activates when user has Protective Pads, but no
         ASSUME(IsPunchingMove(MOVE_MACH_PUNCH));
         ASSUME(GetItemHoldEffect(ITEM_PROTECTIVE_PADS) == HOLD_EFFECT_PROTECTIVE_PADS);
         ASSUME(GetItemHoldEffect(ITEM_PUNCHING_GLOVE) == HOLD_EFFECT_PUNCHING_GLOVE);
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); Item(item); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); Item(item); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MACH_PUNCH); }
@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Poison Touch does not trigger if attack is blocked by Substi
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) != DAMAGE_CATEGORY_STATUS);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); }
@@ -162,7 +162,7 @@ SINGLE_BATTLE_TEST("Poison Touch is blocked by Shield Dust")
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) != DAMAGE_CATEGORY_STATUS);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_VIVILLON) { Ability(ABILITY_SHIELD_DUST); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_POISON_TOUCH, TRUE)); }
@@ -185,7 +185,7 @@ SINGLE_BATTLE_TEST("Poison Touch is blocked by Covert Cloak")
         ASSUME(gItemsInfo[ITEM_COVERT_CLOAK].holdEffect == HOLD_EFFECT_COVERT_CLOAK);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) != DAMAGE_CATEGORY_STATUS);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_MOONKEY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_POISON_TOUCH, TRUE)); }

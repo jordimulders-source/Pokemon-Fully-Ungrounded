@@ -12299,9 +12299,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_RESIST_BERRY,
         .holdEffectParam = TYPE_COSMIC,
         .description = COMPOUND_STRING(
-            "Weakens a\n"
+            "Weakens one\n"
             "supereffective\n"
-            "Cosmic-type attack."),
+            "Cosmic-type move."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,

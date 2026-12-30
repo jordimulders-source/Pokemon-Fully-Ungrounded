@@ -135,7 +135,7 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
 
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_SABLEYE);
+        OPPONENT(SPECIES_SPIRITOMB);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); }
         TURN { MOVE(opponent, move); MOVE(player, breakingMove); }

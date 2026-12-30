@@ -127,6 +127,7 @@ TEST("Item names fit on Bag Screen (list)")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     //DebugPrintf("Item %d: %S", GetStringWidth(fontId, gItemsInfo[item].name, 0), gItemsInfo[item].name);
@@ -145,6 +146,7 @@ TEST("Item plural names fit on Bag Screen (left box)")
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     CopyItemNameHandlePlural(item, pluralName, 2);
@@ -158,6 +160,7 @@ TEST("Item names fit on PC Storage (list)")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
@@ -172,6 +175,7 @@ TEST("Item plural names fit on PC storage (left box)")
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     CopyItemNameHandlePlural(item, pluralName, 2);
@@ -186,6 +190,7 @@ TEST("Item names fit on Pokemon Storage System")
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     // All items explicitly listed here are too big to fit.
@@ -213,6 +218,7 @@ TEST("Item names fit on Pokemon Summary Screen")
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     // All items explicitly listed here are too big to fit.
@@ -234,6 +240,7 @@ TEST("Item names fit on Shop Screen")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].name == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
@@ -246,6 +253,7 @@ TEST("Item descriptions fit on Bag and Shop Screen")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
+        if (gItemsInfo[i].description == NULL) continue; // FU: item uit de game gehaald
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].description) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].description, 0), widthPx);

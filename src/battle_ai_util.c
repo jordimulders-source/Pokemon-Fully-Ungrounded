@@ -714,15 +714,26 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
 
     if (effect == EFFECT_BEAT_UP && GetConfig(B_BEAT_UP) >= GEN_5)
     {
-        u32 partyCount = CalculatePartyCount(GetBattlerTrainer(ctx->battlerAtk));
+        struct Pokemon *party = GetBattlerParty(ctx->battlerAtk);
+        u32 partyCount = 0;
         u32 i;
+        // Zelf invullen: de lijst in gBattleStruct is van de laatst gebruikte Beat Up, misschien van de tegenstander
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            enum Species species = GetMonData(&party[i], MON_DATA_SPECIES);
+            if (species != SPECIES_NONE
+             && GetMonData(&party[i], MON_DATA_HP)
+             && !GetMonData(&party[i], MON_DATA_IS_EGG)
+             && !GetMonData(&party[i], MON_DATA_STATUS))
+                gBattleStruct->beatUpSpecies[partyCount++] = species;
+        }
         gBattleStruct->beatUpSlot = 0;
         ctx->isCrit = FALSE;
         ctx->fixedBasePower = 0;
         median = 0;
         for (i = 0; i < partyCount; i++)
             median += CalculateMoveDamage(ctx);
-        maximum = minimum = median = random;
+        maximum = minimum = random = median;
         gBattleStruct->beatUpSlot = 0;
     }
     else if (strikeCount > 1)
@@ -1323,8 +1334,13 @@ u32 GetNoOfHitsToKOBattlerDmg(u32 dmg, enum BattlerId battlerDef)
 
 u32 GetNoOfHitsToKOBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveIndex, enum DamageCalcContext calcContext, enum AiConsiderEndure considerEndure)
 {
-    u32 hitsToKO = GetNoOfHitsToKOBattlerDmg(AI_GetDamage(battlerAtk, battlerDef, moveIndex, calcContext, gAiLogicData), battlerDef);
+    u32 hitsToKO;
     enum Move *moves = GetMovesArray(battlerAtk);
+
+    if (moveIndex >= MAX_MON_MOVES) // de verwachte move zit niet in zijn moveset (bijv. aangeroepen door een andere move)
+        return 0;
+
+    hitsToKO = GetNoOfHitsToKOBattlerDmg(AI_GetDamage(battlerAtk, battlerDef, moveIndex, calcContext, gAiLogicData), battlerDef);
 
     if (CanEndureHit(battlerAtk, battlerDef, moves[moveIndex]) && hitsToKO == 1 && considerEndure == CONSIDER_ENDURE)
         hitsToKO += 1;

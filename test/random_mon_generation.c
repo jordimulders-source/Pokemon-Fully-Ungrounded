@@ -48,7 +48,7 @@ TEST("Random mon generation rejects disallowed mythical species")
 
 TEST("Random mon generation allows species within BST vars")
 {
-    const struct FilterFuncArgs filterFuncArgs = {400, 10};
+    const struct FilterFuncArgs filterFuncArgs = {435, 10};
     enum Species species = GetRandomSpecies(TEST_SPECIES_GENERATOR_BST_FILTER, &filterFuncArgs);
 
     EXPECT_EQ(species, SPECIES_WOBBUFFET);
@@ -146,7 +146,7 @@ TEST("Random mon generation commands set vars for createmon")
 TEST("Random mon generation command forwards filter args")
 {
     RUN_OVERWORLD_SCRIPT(
-        getrandomspecies VAR_0x8000, TEST_SPECIES_GENERATOR_BST_FILTER, arg1=400, arg2=10;
+        getrandomspecies VAR_0x8000, TEST_SPECIES_GENERATOR_BST_FILTER, arg1=435, arg2=10;
     );
 
     EXPECT_EQ(VarGet(VAR_0x8000), SPECIES_WOBBUFFET);

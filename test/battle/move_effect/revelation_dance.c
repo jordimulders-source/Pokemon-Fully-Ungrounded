@@ -17,9 +17,9 @@ SINGLE_BATTLE_TEST("Revelation Dance changes its type depending on the user's 1s
     enum Species speciesOpponent;
 
     PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_POM_POM; speciesOpponent = SPECIES_DUGTRIO; }
-    PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_BAILE; speciesOpponent = SPECIES_BLASTOISE; }
+    PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_BAILE; speciesOpponent = SPECIES_VAPOREON; }
     PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_PAU; speciesOpponent = SPECIES_LIEPARD; }
-    PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_SENSU; speciesOpponent = SPECIES_PERSIAN; }
+    PARAMETRIZE { speciesPlayer = SPECIES_ORICORIO_SENSU; speciesOpponent = SPECIES_LINOONE; }
 
     GIVEN {
         PLAYER(speciesPlayer);
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Revelation Dance becomes Normal type if used by a Typeless P
     enum Species speciesOpponent;
 
     PARAMETRIZE { speciesOpponent = SPECIES_SABLEYE; }
-    PARAMETRIZE { speciesOpponent = SPECIES_AGGRON; }
+    PARAMETRIZE { speciesOpponent = SPECIES_BASTIODON; }
 
     ASSUME(B_ROOST_PURE_FLYING >= GEN_5);
 
@@ -133,7 +133,7 @@ SINGLE_BATTLE_TEST("Revelation Dance becomes Normal type if used by a Typeless P
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVELATION_DANCE, opponent);
         HP_BAR(player);
         ABILITY_POPUP(player, ABILITY_DANCER);
-        if (speciesOpponent == SPECIES_AGGRON) {
+        if (speciesOpponent == SPECIES_BASTIODON) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REVELATION_DANCE, player);
             HP_BAR(opponent);
             MESSAGE("It's mostly ineffective…");

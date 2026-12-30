@@ -101,7 +101,7 @@ DOUBLE_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO swi
         PLAYER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
         OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
+        OPPONENT(SPECIES_WEEZING) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 2); SEND_OUT(opponentLeft, 2); SEND_OUT(playerRight, 3); SEND_OUT(opponentRight, 3); }
@@ -141,7 +141,7 @@ MULTI_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO swit
         PARTNER(SPECIES_MOONKEY) { HP(1); Speed(1); }
         PARTNER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
         OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
-        OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
+        OPPONENT_A(SPECIES_WEEZING) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT_B(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_B(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
@@ -183,7 +183,7 @@ TWO_VS_ONE_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO
         PARTNER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
         OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
         OPPONENT_A(SPECIES_WYNAUT) { HP(1); Speed(1); }
-        OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
+        OPPONENT_A(SPECIES_WEEZING) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT_A(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); SEND_OUT(playerLeft, 1); SEND_OUT(opponentLeft, 2); SEND_OUT(playerRight, 1); SEND_OUT(opponentRight, 3); }
@@ -222,7 +222,7 @@ ONE_VS_TWO_BATTLE_TEST("Switch-in abilities trigger in Speed Order after post-KO
         PLAYER(SPECIES_TYRANITAR) { Speed(spdPlayer1); Ability(ABILITY_SAND_STREAM); }
         PLAYER(SPECIES_GYARADOS) { Speed(spdPlayer2); Ability(ABILITY_INTIMIDATE); }
         OPPONENT_A(SPECIES_MOONKEY) { HP(1); Speed(1); }
-        OPPONENT_A(SPECIES_WEEZING_GALAR) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
+        OPPONENT_A(SPECIES_WEEZING) { Speed(spdOpponent1); Ability(ABILITY_MISTY_SURGE); }
         OPPONENT_B(SPECIES_WYNAUT) { HP(1); Speed(1); }
         OPPONENT_B(SPECIES_VULPIX_ALOLA) { Speed(spdOpponent2); Ability(ABILITY_SNOW_WARNING); }
     } WHEN {

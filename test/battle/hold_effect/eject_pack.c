@@ -388,7 +388,7 @@ SINGLE_BATTLE_TEST("Eject Pack will trigger after a Mega Evolution")
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { Item(ITEM_EJECT_PACK); }
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_MANECTRIC) { Item(ITEM_MANECTITE); }
+        OPPONENT(SPECIES_MANECTRIC) { Ability(ABILITY_MINUS); Item(ITEM_MANECTITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); SEND_OUT(player, 1); }
     } SCENE {

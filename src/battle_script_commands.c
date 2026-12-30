@@ -9823,7 +9823,7 @@ void BS_TryHealPulse(void)
             healAmount = GetNonDynamaxMaxHP(gBattlerTarget) * 75 / 100;
         else if (GetMoveEffect(gCurrentMove) == EFFECT_HIT_ENEMY_HEAL_ALLY && GetWeather() & B_WEATHER_POLLEN_HAZE) // Project Grounded
             healAmount = GetNonDynamaxMaxHP(gBattlerTarget) * 75 / 100;
-        else if (gFieldTimers.terrain == B_TERRAIN_GRASSY && GetMoveEffectArg_MoveProperty(gCurrentMove) == MOVE_EFFECT_FLORAL_HEALING)
+        else if (gFieldTimers.terrain == B_TERRAIN_GRASSY && GetMoveEffect(gCurrentMove) == EFFECT_HEAL_PULSE && GetMoveEffectArg_MoveProperty(gCurrentMove) == MOVE_EFFECT_FLORAL_HEALING)
             healAmount = GetNonDynamaxMaxHP(gBattlerTarget) * 2 / 3;
         else
             healAmount = GetNonDynamaxMaxHP(gBattlerTarget) / 2;
@@ -9893,9 +9893,10 @@ void BS_TryTidyUp(void)
 void BS_TryTriggerStatusForm(void)
 {
     NATIVE_ARGS();
-    if (TryBattleFormChange(gBattlerTarget, FORM_CHANGE_STATUS, GetBattlerAbility(gBattlerTarget)))
+    // gEffectBattler krijgt de status; gBattlerTarget kan een ander zijn (Toxic Orb) of ongeldig
+    if (TryBattleFormChange(gEffectBattler, FORM_CHANGE_STATUS, GetBattlerAbility(gEffectBattler)))
     {
-        gBattleScripting.battler = gBattlerTarget;
+        gBattleScripting.battler = gEffectBattler;
         BattleScriptPush(cmd->nextInstr);
         gBattlescriptCurrInstr = BattleScript_TargetFormChangeWithStringNoPopup;
         return;
@@ -10227,6 +10228,7 @@ void BS_TryRevivalBlessing(void)
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_SPECIES));
 
         // If an on-field battler is revived, it needs to be sent out again.
+        gBattleCommunication[MULTIUSE_STATE] = FALSE; // kan nog van een eerdere wissel gevuld zijn
         if (IsDoubleBattle() &&
             gBattlerPartyIndexes[GetPartnerBattler(gBattlerAttacker)] == gSelectedMonPartyId)
         {
@@ -13183,28 +13185,38 @@ void BS_GroundedObedienceWarnCaught(void)
 
 // Project Grounded: Beaver Dam. Valt Bibarel flauw met een dam (stockpile-lagen), dan breekt de dam
 // en krijgt elke tegenstander 1/6 van zijn max. HP per laag (Magic Guard beschermt).
-static u8 sBeaverDamOwner, sBeaverDamLayers, sBeaverDamNext;
-
-void BeaverDam_PrepareFlood(u32 owner, u32 layers)
+// Valt er in de vloed iemand flauw die zelf een dam heeft, dan breekt die pas als deze vloed iedereen heeft gehad.
+static void StartBeaverDamFlood(u32 owner, u32 layers)
 {
-    sBeaverDamOwner = owner;
-    sBeaverDamLayers = layers;
-    sBeaverDamNext = 0;
+    gBattleStruct->beaverDamOwner = owner;
+    gBattleStruct->beaverDamLayers = layers;
+    gBattleStruct->beaverDamNext = 0;
+    gBattleMons[owner].volatiles.stockpileCounter = layers; // voor de animatie
+    gBattleScripting.battler = owner;
+    gBattlescriptCurrInstr = BattleScript_BeaverDamBreak;
 }
 
 void BS_TryBeaverDamBreak(void)
 {
     NATIVE_ARGS();
     u32 battler = gBattlerFainted;
+    u32 layers = gBattleMons[battler].volatiles.stockpileCounter;
 
-    if (gBattleMons[battler].volatiles.beaverDam && gBattleMons[battler].volatiles.stockpileCounter > 0)
+    if (gBattleMons[battler].volatiles.beaverDam && layers > 0)
     {
-        BeaverDam_PrepareFlood(battler, gBattleMons[battler].volatiles.stockpileCounter);
         gBattleMons[battler].volatiles.beaverDam = FALSE;
-        gBattleScripting.battler = battler;
-        BattleScriptPush(cmd->nextInstr);
-        gBattlescriptCurrInstr = BattleScript_BeaverDamBreak;
-        return;
+        if (gBattleStruct->beaverDamActive)
+        {
+            gBattleStruct->beaverDamPending[battler] = layers;
+        }
+        else
+        {
+            gBattleStruct->beaverDamActive = TRUE;
+            gBattleStruct->beaverDamFainted = battler;
+            BattleScriptPush(cmd->nextInstr);
+            StartBeaverDamFlood(battler, layers);
+            return;
+        }
     }
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
@@ -13212,22 +13224,38 @@ void BS_TryBeaverDamBreak(void)
 void BS_BeaverDamFloodNext(void)
 {
     NATIVE_ARGS(const u8 *endInstr);
+    u32 owner = gBattleStruct->beaverDamOwner;
 
-    while (sBeaverDamNext < gBattlersCount)
+    while (gBattleStruct->beaverDamNext < gBattlersCount)
     {
-        u32 battler = sBeaverDamNext++;
+        u32 battler = gBattleStruct->beaverDamNext++;
         if (IsBattlerAlive(battler)
-         && !IsBattlerAlly(battler, sBeaverDamOwner)
+         && !IsBattlerAlly(battler, owner)
          && GetBattlerAbility(battler) != ABILITY_MAGIC_GUARD)
         {
-            s32 dmg = GetNonDynamaxMaxHP(battler) * sBeaverDamLayers / 6;
+            s32 dmg = GetNonDynamaxMaxHP(battler) * gBattleStruct->beaverDamLayers / 6;
             gBattleScripting.battler = battler;
             SetPassiveDamageAmount(battler, dmg > 0 ? dmg : 1);
             gBattlescriptCurrInstr = cmd->nextInstr;
             return;
         }
     }
-    gBattleScripting.battler = sBeaverDamOwner;
+
+    gBattleMons[owner].volatiles.stockpileCounter = 0;
+    for (u32 battler = 0; battler < gBattlersCount; battler++)
+    {
+        u32 layers = gBattleStruct->beaverDamPending[battler];
+        if (layers > 0)
+        {
+            gBattleStruct->beaverDamPending[battler] = 0;
+            StartBeaverDamFlood(battler, layers);
+            return;
+        }
+    }
+
+    gBattleStruct->beaverDamActive = FALSE;
+    gBattlerFainted = gBattleStruct->beaverDamFainted; // de rest van BattleScript_FaintBattler gaat over deze Pokémon
+    gBattleScripting.battler = gBattlerFainted;
     gBattlescriptCurrInstr = cmd->endInstr;
 }
 

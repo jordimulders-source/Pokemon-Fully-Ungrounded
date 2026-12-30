@@ -6,7 +6,7 @@ SINGLE_BATTLE_TEST("Stench has a 10% chance to flinch")
     PASSES_RANDOMLY(1, 10, RNG_STENCH);
     GIVEN {
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_STENCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_CELEBRATE); }
@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Stench does not stack with King's Rock")
         ASSUME(gItemsInfo[ITEM_KINGS_ROCK].holdEffect == HOLD_EFFECT_FLINCH);
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
 
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); Item(ITEM_KINGS_ROCK); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_STENCH); Item(ITEM_KINGS_ROCK); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_CELEBRATE); }
@@ -38,7 +38,7 @@ DOUBLE_BATTLE_TEST("Stench only triggers if target takes damage")
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
+        OPPONENT(SPECIES_GULPIN) { Ability(ABILITY_STENCH); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
@@ -62,7 +62,7 @@ DOUBLE_BATTLE_TEST("Stench doesn't trigger if partner uses a move")
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
         PLAYER(SPECIES_MOONKEY) { Speed(20); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); }
-        OPPONENT(SPECIES_GRIMER) { Speed(100); Ability(ABILITY_STENCH); }
+        OPPONENT(SPECIES_GULPIN) { Speed(100); Ability(ABILITY_STENCH); }
         OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN {
@@ -72,7 +72,7 @@ DOUBLE_BATTLE_TEST("Stench doesn't trigger if partner uses a move")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, playerLeft);
-        MESSAGE("The opposing Grimer flinched and couldn't move!");
+        MESSAGE("The opposing Gulpin flinched and couldn't move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         NOT MESSAGE("Wynaut flinched and couldn't move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
@@ -82,7 +82,7 @@ DOUBLE_BATTLE_TEST("Stench doesn't trigger if partner uses a move")
 SINGLE_BATTLE_TEST("Stench is blocked by Shield Dust")
 {
     GIVEN {
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_STENCH); }
         OPPONENT(SPECIES_VIVILLON) { Ability(ABILITY_SHIELD_DUST); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_STENCH, TRUE)); MOVE(opponent, MOVE_CELEBRATE); }
@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("Stench is blocked by Covert Cloak")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_COVERT_CLOAK].holdEffect == HOLD_EFFECT_COVERT_CLOAK);
-        PLAYER(SPECIES_GRIMER) { Ability(ABILITY_STENCH); }
+        PLAYER(SPECIES_GULPIN) { Ability(ABILITY_STENCH); }
         OPPONENT(SPECIES_MOONKEY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_STENCH, TRUE)); MOVE(opponent, MOVE_CELEBRATE); }

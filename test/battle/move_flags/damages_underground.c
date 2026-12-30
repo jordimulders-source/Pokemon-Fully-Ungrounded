@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Being underground causes the target to take double damage fr
     PARAMETRIZE { useDig = TRUE; }
     GIVEN {
         ASSUME(MoveDamagesUnderground(MOVE_EARTHQUAKE));
-        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Ability(ABILITY_UNAWARE); } // Project Grounded: Dig en Dive verhogen in de eerste beurt een verdediging; Unaware rekent die weg
         OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         if (useDig)

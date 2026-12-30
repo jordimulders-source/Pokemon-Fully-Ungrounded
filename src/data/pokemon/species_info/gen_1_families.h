@@ -7549,7 +7549,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     },
 #endif //P_GALARIAN_FORMS
 
-#if P_GIGANTAMAX_FORMS
+#if P_GIGANTAMAX_FORMS && FU_MEOWTH_KANTO // FU: alleen als de gewone Meowth er ook is
     [SPECIES_MEOWTH_GMAX] =
     {
         .baseHP        = 40,

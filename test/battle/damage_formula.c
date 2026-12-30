@@ -104,7 +104,7 @@ SINGLE_BATTLE_TEST("Damage calculation matches Gen5+ (Marshadow vs Mawile)")
         ASSUME(GetMoveCategory(MOVE_SPECTRAL_THIEF) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(B_UPDATED_TYPE_MATCHUPS >= GEN_6); // Steel resists Ghost in Gen2-5
         PLAYER(SPECIES_MARSHADOW) { Level(100); Attack(286); }
-        OPPONENT(SPECIES_MAWILE) { Level(100); Defense(226); HP(241); }
+        OPPONENT(SPECIES_MAWILE) { Level(100); Defense(226); HP(241); Ability(ABILITY_HYPER_CUTTER); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_SPECTRAL_THIEF, WITH_RNG(RNG_DAMAGE_MODIFIER, i), criticalHit: FALSE);
@@ -276,8 +276,8 @@ SINGLE_BATTLE_TEST("Punching Glove vs Muscle Band Damage calculation")
     PARAMETRIZE { expectedDamagePlayer = 174, expectedDamageOpponent = 172; }
     PARAMETRIZE { expectedDamagePlayer = 172, expectedDamageOpponent = 169; }
     GIVEN {
-        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_PUNCHING_GLOVE); }
-        OPPONENT(SPECIES_MAKUHITA) { Item(ITEM_MUSCLE_BAND); }
+        PLAYER(SPECIES_MAKUHITA) { Attack(125); Defense(65); Ability(ABILITY_GUTS); Item(ITEM_PUNCHING_GLOVE); }
+        OPPONENT(SPECIES_MAKUHITA) { Attack(125); Defense(65); Ability(ABILITY_GUTS); Item(ITEM_MUSCLE_BAND); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_DRAIN_PUNCH, WITH_RNG(RNG_DAMAGE_MODIFIER, i));
@@ -336,8 +336,8 @@ SINGLE_BATTLE_TEST("Gem boosted Damage calculation")
     PARAMETRIZE { expectedDamage = 231; }
 #endif
     GIVEN {
-        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_FIGHTING_GEM); }
-        OPPONENT(SPECIES_MAKUHITA) { MaxHP(999); HP(999); }
+        PLAYER(SPECIES_MAKUHITA) { Attack(125); Ability(ABILITY_GUTS); Item(ITEM_FIGHTING_GEM); }
+        OPPONENT(SPECIES_MAKUHITA) { Defense(65); MaxHP(999); HP(999); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_DRAIN_PUNCH, WITH_RNG(RNG_DAMAGE_MODIFIER, i));

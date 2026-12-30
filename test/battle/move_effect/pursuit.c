@@ -140,7 +140,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks switching foes even if not targetting them (
         ASSUME(B_PURSUIT_TARGET >= GEN_4);
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_LINOONE);
     } WHEN {
@@ -151,7 +151,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks switching foes even if not targetting them (
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         HP_BAR(playerLeft);
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
     }
 }
@@ -164,7 +164,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe from fastest to slowest")
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PLAYER(SPECIES_ZIGZAGOON) { Speed(4); }
-        PLAYER(SPECIES_GRIMER) { Speed(2); }
+        PLAYER(SPECIES_GULPIN) { Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { Speed(speedLeft); }
         OPPONENT(SPECIES_LINOONE) { Speed(speedRight); }
     } WHEN {
@@ -182,7 +182,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe from fastest to slowest")
             ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
             HP_BAR(playerLeft);
         }
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
     }
 }
@@ -192,7 +192,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but not switching allies")
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_LINOONE);
         OPPONENT(SPECIES_ABRA);
@@ -202,7 +202,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but not switching allies")
         SWITCH_OUT_MESSAGE("Moonkey");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
         MESSAGE("2 withdrew Linoone!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, playerRight);
         MESSAGE("2 sent out Abra!");
@@ -215,7 +215,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks the first switching foe")
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         PLAYER(SPECIES_SUNKERN);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_LINOONE);
@@ -227,7 +227,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks the first switching foe")
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         HP_BAR(playerLeft);
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
         SWITCH_OUT_MESSAGE("Zigzagoon");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
@@ -244,7 +244,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if foe is alive")
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         PLAYER(SPECIES_SUNKERN);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_LINOONE);
@@ -257,7 +257,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if foe is alive")
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         MESSAGE("Moonkey fainted!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
     }
 }
 
@@ -267,7 +267,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks the second switching foe if the first faints
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         PLAYER(SPECIES_SUNKERN);
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_LINOONE);
@@ -283,7 +283,7 @@ DOUBLE_BATTLE_TEST("Pursuit attacks the second switching foe if the first faints
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         HP_BAR(playerRight);
         SEND_IN_MESSAGE("Sunkern");
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
     }
 }
 
@@ -292,7 +292,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if user is alive")
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZIGZAGOON);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
         OPPONENT(SPECIES_LINOONE);
         OPPONENT(SPECIES_SUNKERN);
@@ -302,7 +302,7 @@ DOUBLE_BATTLE_TEST("Pursuit only attacks a switching foe if user is alive")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VOLT_SWITCH, playerLeft);
         MESSAGE("The opposing Wynaut fainted!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
-        SEND_IN_MESSAGE("Grimer");
+        SEND_IN_MESSAGE("Gulpin");
     }
 }
 

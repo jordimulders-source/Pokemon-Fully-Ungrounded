@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Machine Learning can hallucinate into a random move")
         TURN { MOVE(player, MOVE_MACHINE_LEARNING, WITH_RNG(RNG_MACHINE_LEARNING, TRUE)); }
     } SCENE {
         MESSAGE("Porygon used Machine Learning!");
-        MESSAGE("Porygon hallucinated!\nIt confidently did something else!");
+        MESSAGE("Porygon\nconfidently hallucinated!");
         NOT MESSAGE("Porygon finished\ntraining epoch 1!");
     }
 }

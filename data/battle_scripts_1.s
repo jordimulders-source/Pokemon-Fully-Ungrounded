@@ -2066,8 +2066,8 @@ BattleScript_EffectFungalControl::
 	attackcanceler
 	jumpifability BS_TARGET_SIDE, ABILITY_AROMA_VEIL, BattleScript_AromaVeilProtects
 	@ Jordi: geen poedermove meer (Grass is niet immuun), maar Overcoat en Safety Goggles houden de sporen tegen
-	jumpifability BS_TARGET, ABILITY_OVERCOAT, BattleScript_PowderMoveNoEffect
-	jumpifholdeffect BS_TARGET, HOLD_EFFECT_SAFETY_GOGGLES, BattleScript_PowderMoveNoEffect, TRUE
+	jumpifability BS_TARGET, ABILITY_OVERCOAT, BattleScript_FungalControlBlocked
+	jumpifholdeffect BS_TARGET, HOLD_EFFECT_SAFETY_GOGGLES, BattleScript_FungalControlBlocked, TRUE
 	callnative BS_TryFungalControl
 	.4byte BattleScript_ButItFailed
 	attackanimation
@@ -2077,6 +2077,10 @@ BattleScript_EffectFungalControl::
 	callnative BS_FungalControlChooseMove
 	printstring STRINGID_FUNGALCONTROLLED
 	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+BattleScript_FungalControlBlocked:
+	copybyte sBATTLER, gBattlerTarget
+	call BattleScript_PowderMoveNoEffect @ eindigt met return, dus altijd aanroepen
 	goto BattleScript_MoveEnd
 
 @ Project Grounded: Transmutation, een omgekeerde Transform. Het doelwit wordt een kopie van de gebruiker (moves met 5 PP).

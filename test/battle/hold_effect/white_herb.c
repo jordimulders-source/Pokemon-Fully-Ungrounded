@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("White Herb restores stats after all hits of a multi hit move
     enum Species species;
     enum Ability ability;
 
-    PARAMETRIZE { species = SPECIES_SLIGGOO_HISUI; ability = ABILITY_GOOEY; }
+    PARAMETRIZE { species = SPECIES_SLIGGOO; ability = ABILITY_GOOEY; }
     PARAMETRIZE { species = SPECIES_DUGTRIO_ALOLA; ability = ABILITY_TANGLING_HAIR; }
 
     GIVEN {
@@ -238,7 +238,7 @@ DOUBLE_BATTLE_TEST("White Herb is correctly displayed")
 SINGLE_BATTLE_TEST("White Herb activates after a Mega Evolution")
 {
     GIVEN {
-        PLAYER(SPECIES_MANECTRIC) { Item(ITEM_MANECTITE); }
+        PLAYER(SPECIES_MANECTRIC) { Ability(ABILITY_MINUS); Item(ITEM_MANECTITE); }
         OPPONENT(SPECIES_MOONKEY) { Item(ITEM_WHITE_HERB); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }

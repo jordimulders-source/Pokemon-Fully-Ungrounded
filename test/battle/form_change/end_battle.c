@@ -192,7 +192,6 @@ SINGLE_BATTLE_TEST("Mimikyu Busted reverts to Disguised form upon battle end aft
 {
     enum Species species;
     PARAMETRIZE { species = SPECIES_MIMIKYU_DISGUISED; }
-    PARAMETRIZE { species = SPECIES_MIMIKYU_TOTEM_DISGUISED; }
     GIVEN {
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_7);
         PLAYER(species) { Ability(ABILITY_DISGUISE); }

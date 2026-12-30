@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Last Respects power is multiplied by the amount of fainted m
     PARAMETRIZE { faintCount = 1; }
     PARAMETRIZE { faintCount = 2; }
     GIVEN {
-        PLAYER(SPECIES_HITMONLEE); // Not Moonkey to omit type effectiveness
+        PLAYER(SPECIES_HITMONTOP); // Not Moonkey to omit type effectiveness
         PLAYER(SPECIES_GEODUDE);
         OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
     } WHEN {
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Last Respects power is multiplied by the amount of fainted m
     PARAMETRIZE { faintCount = 2; }
     GIVEN {
         PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_RECYCLE, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
-        OPPONENT(SPECIES_HITMONLEE); // Not Moonkey to omit type effectiveness
+        OPPONENT(SPECIES_HITMONTOP); // Not Moonkey to omit type effectiveness
         OPPONENT(SPECIES_GEODUDE);
     } WHEN {
         for (j = 0; j < faintCount; j++)

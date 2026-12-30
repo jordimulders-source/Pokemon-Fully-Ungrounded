@@ -141,15 +141,15 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_TRANSFORM_BATTLE_REWARDS, gen);
-        PLAYER(SPECIES_BLISSEY) { Level(1); Moves(MOVE_MEMENTO);}
-        OPPONENT(SPECIES_DITTO) { Level(7); Ability(ABILITY_IMPOSTER); }
+        PLAYER(SPECIES_BLISSEY) { Level(60); Moves(MOVE_MEMENTO);}
+        OPPONENT(SPECIES_DITTO) { Level(49); Ability(ABILITY_IMPOSTER); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MEMENTO); }
     } SCENE {
         EXPERIENCE_BAR(player, captureGainedExp: &gainedExp);
     } THEN {
-        EXPECT_EQ(gainedExp, gSpeciesInfo[speciesExp].expYield);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + gSpeciesInfo[speciesExp].expYield);
+        EXPECT_EQ(gainedExp, gSpeciesInfo[speciesExp].expYield * 7);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), gExperienceTables[gSpeciesInfo[SPECIES_BLISSEY].growthRate][60] + gSpeciesInfo[speciesExp].expYield * 7);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), gSpeciesInfo[speciesExp].evYield_HP);
     }
 }
@@ -216,18 +216,20 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
 
 AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
 {
-    u32 expectedXp = 1; // level 1 xp
-    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7; // level (100) * scaling multipler (1 / 7)
-    expectedXp += gSpeciesInfo[SPECIES_MOONKEY].expYield * 100 / 7;
+    // Project Grounded: trainers geven B_TRAINER_EXP_PERCENT; de ontvanger staat hoger, zodat de inhaal-EXP niet meetelt
+    u32 expectedXp = gExperienceTables[gSpeciesInfo[SPECIES_METAPOD].growthRate][60];
+    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 50 / 7 * B_TRAINER_EXP_PERCENT / 100; // level (50) * scaling multipler (1 / 7)
+    expectedXp += gSpeciesInfo[SPECIES_MOONKEY].expYield * 50 / 7 * B_TRAINER_EXP_PERCENT / 100;
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        WITH_CONFIG(B_SPLIT_EXP, GEN_6);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
-        PLAYER(SPECIES_METAPOD) { Level(1); Speed(3); }
+        PLAYER(SPECIES_METAPOD) { Level(60); Speed(3); }
         PLAYER(SPECIES_MOONKEY) { Level(100); Speed(3); }
-        OPPONENT_B(SPECIES_WYNAUT) { Moves(MOVE_MEMENTO); Speed(2); }
-        OPPONENT_B(SPECIES_WYNAUT) { Moves(MOVE_CELEBRATE); Speed(1); }
-        OPPONENT_A(SPECIES_MOONKEY) { Moves(MOVE_MEMENTO); Speed(1); }
-        OPPONENT_A(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); Speed(1); }
+        OPPONENT_B(SPECIES_WYNAUT) { Level(50); Moves(MOVE_MEMENTO); Speed(2); }
+        OPPONENT_B(SPECIES_WYNAUT) { Level(50); Moves(MOVE_CELEBRATE); Speed(1); }
+        OPPONENT_A(SPECIES_MOONKEY) { Level(50); Moves(MOVE_MEMENTO); Speed(1); }
+        OPPONENT_A(SPECIES_MOONKEY) { Level(50); Moves(MOVE_CELEBRATE); Speed(1); }
     } WHEN {
         TURN { }
     } THEN {

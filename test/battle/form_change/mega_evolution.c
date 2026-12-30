@@ -109,6 +109,8 @@ SINGLE_BATTLE_TEST("Abilities replaced by Mega Evolution do not affect turn orde
         WITH_CONFIG(B_MEGA_EVO_TURN_ORDER, GEN_7);
         ASSUME(GetSpeciesAbility(SPECIES_SABLEYE_MEGA, 0) != ABILITY_STALL
             && GetSpeciesAbility(SPECIES_SABLEYE_MEGA, 1) != ABILITY_STALL);
+        // Een geforceerde ability blijft in de tests ook na Mega Evolution staan, dus Sableye moet Stall zelf hebben (bij ons niet)
+        ASSUME(GetSpeciesAbility(SPECIES_SABLEYE, 1) == ABILITY_STALL);
         PLAYER(SPECIES_SABLEYE) { Item(ITEM_SABLENITE); Ability(ABILITY_STALL); Speed(105); }
         OPPONENT(SPECIES_MOONKEY) { Speed(44); }
     } WHEN {
@@ -127,7 +129,7 @@ DOUBLE_BATTLE_TEST("Mega Evolution happens after switching, but before Focus Pun
         ASSUME(GetMoveEffect(MOVE_FOCUS_PUNCH) == EFFECT_FOCUS_PUNCH);
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
-        OPPONENT(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WYNAUT) { MaxHP(999); HP(999); Defense(999); }
         OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {

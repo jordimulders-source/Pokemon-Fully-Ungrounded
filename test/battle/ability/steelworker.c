@@ -27,7 +27,7 @@ SINGLE_BATTLE_TEST("Steelworker increases Steel-type move damage", s16 damage)
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage); // Scratch should be unaffected
-        EXPECT_MUL_EQ(results[2].damage, Q_4_12(1.5), results[3].damage); // Anchor Shot should be affected
-        EXPECT_MUL_EQ(results[4].damage, Q_4_12(1.5), results[5].damage); // Flash Cannon should be affected
+        EXPECT_MUL_EQ(results[2].damage, Q_4_12(2.25), results[3].damage); // Anchor Shot: x1.5 en STAB (Project Grounded: voegt het Steel-type toe)
+        EXPECT_MUL_EQ(results[4].damage, Q_4_12(2.25), results[5].damage); // Flash Cannon idem
     }
 }

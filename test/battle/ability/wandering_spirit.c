@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Wandering Spirit copied ability triggers on fainted mon")
     GIVEN {
         PLAYER(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
         PLAYER(SPECIES_MOONKEY)
-        OPPONENT(SPECIES_YAMASK_GALAR) { HP(1); Ability(ABILITY_WANDERING_SPIRIT); }
+        OPPONENT(SPECIES_YAMASK) { HP(1); Ability(ABILITY_WANDERING_SPIRIT); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POISON_FANG); SEND_OUT(opponent, 1); }

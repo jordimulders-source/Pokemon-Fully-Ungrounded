@@ -477,6 +477,20 @@ static void OpponentHandleChooseItem(enum BattlerId battler)
     BtlController_Complete(battler);
 }
 
+// De AI koos aan het begin van de beurt al een vervanger; die kan intussen verslagen zijn of door de partner zijn ingezet.
+static bool32 IsPlannedSwitchInAvailable(enum BattlerId battler)
+{
+    u32 monId = gBattleStruct->AI_monToSwitchIntoId[battler];
+    enum BattlerId partner = GetPartnerBattler(battler);
+
+    if (monId >= PARTY_SIZE || !IsValidForBattle(&GetBattlerParty(battler)[monId]))
+        return FALSE;
+    if (IsDoubleBattle() && BattlersShareParty(battler, partner)
+     && (gBattlerPartyIndexes[partner] == monId || gBattleStruct->monToSwitchIntoId[partner] == monId))
+        return FALSE;
+    return TRUE;
+}
+
 static void OpponentHandleChoosePokemon(enum BattlerId battler)
 {
     s32 chosenMonId;
@@ -491,8 +505,9 @@ static void OpponentHandleChoosePokemon(enum BattlerId battler)
         gSelectedMonPartyId = chosenMonId;
     }
     // Switching out
-    else if (gBattleStruct->AI_monToSwitchIntoId[battler] == PARTY_SIZE)
+    else if (!IsPlannedSwitchInAvailable(battler))
     {
+        gBattleStruct->AI_monToSwitchIntoId[battler] = PARTY_SIZE;
         if (IsSwitchOutEffect(GetMoveEffect(gCurrentMove)) || gAiLogicData->ejectButtonSwitch || gAiLogicData->ejectPackSwitch)
             switchType = SWITCH_MID_BATTLE_FORCED;
 

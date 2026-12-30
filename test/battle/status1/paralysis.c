@@ -111,7 +111,7 @@ SINGLE_BATTLE_TEST("Thunder Wave prints an avoided attack message when it misses
 {
     GIVEN {
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BRIGHT_POWDER); } // Thunder Wave heeft hier 100 accuracy
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDER_WAVE, hit: FALSE); }
     } SCENE {

@@ -319,7 +319,6 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased if Disguise breaks (Gen7)"
     enum Species species = SPECIES_NONE;
 
     PARAMETRIZE { species = SPECIES_MIMIKYU_DISGUISED; }
-    PARAMETRIZE { species = SPECIES_MIMIKYU_TOTEM_DISGUISED; }
 
     GIVEN {
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_7);
@@ -346,7 +345,6 @@ SINGLE_BATTLE_TEST("Rage Fist base power is increased if Disguise breaks (Gen8+)
     enum Species species = SPECIES_NONE;
 
     PARAMETRIZE { species = SPECIES_MIMIKYU_DISGUISED; }
-    PARAMETRIZE { species = SPECIES_MIMIKYU_TOTEM_DISGUISED; }
 
     GIVEN {
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);

@@ -254,15 +254,15 @@ AI_SINGLE_BATTLE_TEST("AI chooses moves with secondary effect that have a 100% c
 
     GIVEN {
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_SHADOW_BALL, MOVE_EFFECT_STAT_MINUS, 20));
-        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_OCTAZOOKA, MOVE_EFFECT_STAT_MINUS, 50));
+        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_LEAF_TORNADO, MOVE_EFFECT_STAT_MINUS, 50));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_REGICE);
-        OPPONENT(SPECIES_REGIROCK) { Ability(ability); Moves(MOVE_SHADOW_BALL, MOVE_OCTAZOOKA); }
+        OPPONENT(SPECIES_REGIROCK) { Ability(ability); Moves(MOVE_SHADOW_BALL, MOVE_LEAF_TORNADO); }
     } WHEN {
         if (ability == ABILITY_NONE)
             TURN { EXPECT_MOVE(opponent, MOVE_SHADOW_BALL); }
         else
-            TURN { EXPECT_MOVES(opponent, MOVE_OCTAZOOKA); }
+            TURN { EXPECT_MOVES(opponent, MOVE_LEAF_TORNADO); }
     }
 }
 
@@ -293,7 +293,7 @@ AI_DOUBLE_BATTLE_TEST("AI chooses moves that cure self or partner")
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_MOONKEY);
-        OPPONENT(SPECIES_REGIROCK) { Moves(MOVE_ROCK_SLIDE, move, MOVE_ACID); Status1(status1_0); }
+        OPPONENT(SPECIES_REGIROCK) { Moves(MOVE_ROCK_SLIDE, move, MOVE_SWIFT); Status1(status1_0); }
         OPPONENT(SPECIES_EXPLOUD) { Status1(status1_1); Ability(partnerAbility); }
     } WHEN {
         if (status1_0 != STATUS1_NONE || (status1_1 != STATUS1_NONE && partnerAbility != ABILITY_SOUNDPROOF))
@@ -439,7 +439,7 @@ AI_SINGLE_BATTLE_TEST("AI uses Skill Swap against Poison Heal")
     GIVEN {
         PLAYER(SPECIES_SHROOMISH) { Ability(ABILITY_POISON_HEAL); Status1(status); }
         AI_FLAGS(aiFlags);
-        OPPONENT(SPECIES_SPINDA) { Moves(MOVE_SKILL_SWAP, MOVE_HEADBUTT); }
+        OPPONENT(SPECIES_SPINDA) { Ability(ABILITY_OWN_TEMPO); Moves(MOVE_SKILL_SWAP, MOVE_HEADBUTT); }
     } WHEN {
         if (status == STATUS1_TOXIC_POISON)
             TURN { EXPECT_MOVE(opponent, MOVE_SKILL_SWAP); }
@@ -562,13 +562,13 @@ AI_DOUBLE_BATTLE_TEST("AI sees type-changing moves as the correct type")
 
     PARAMETRIZE { fieldStatus = MOVE_RAIN_DANCE; species = SPECIES_PRIMARINA; ability = ABILITY_NONE; }
     PARAMETRIZE { fieldStatus = MOVE_RAIN_DANCE; species = SPECIES_PRIMARINA; ability = ABILITY_LIQUID_VOICE; }
-    PARAMETRIZE { fieldStatus = MOVE_ELECTRIC_TERRAIN; species = SPECIES_GEODUDE_ALOLA; ability = ABILITY_GALVANIZE; }
+    PARAMETRIZE { fieldStatus = MOVE_ELECTRIC_TERRAIN; species = SPECIES_NOSEPASS; ability = ABILITY_GALVANIZE; }
     PARAMETRIZE { aiFlags |= AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PP_STALL_PREVENTION;
                   fieldStatus = MOVE_RAIN_DANCE; species = SPECIES_PRIMARINA; ability = ABILITY_NONE; }
     PARAMETRIZE { aiFlags |= AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PP_STALL_PREVENTION;
                   fieldStatus = MOVE_RAIN_DANCE; species = SPECIES_PRIMARINA; ability = ABILITY_LIQUID_VOICE; }
     PARAMETRIZE { aiFlags |= AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PP_STALL_PREVENTION;
-                  fieldStatus = MOVE_ELECTRIC_TERRAIN; species = SPECIES_GEODUDE_ALOLA; ability = ABILITY_GALVANIZE; }
+                  fieldStatus = MOVE_ELECTRIC_TERRAIN; species = SPECIES_NOSEPASS; ability = ABILITY_GALVANIZE; }
 
     GIVEN {
         AI_FLAGS(aiFlags);

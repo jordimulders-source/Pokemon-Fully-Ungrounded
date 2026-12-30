@@ -18,6 +18,7 @@ SINGLE_BATTLE_TEST("Move Raging Bull changes it's type depending on the Tauros F
     PARAMETRIZE { speciesPlayer = SPECIES_TAUROS_PALDEA_AQUA; speciesOpponent = SPECIES_VENUSAUR; }
 
     GIVEN {
+        ASSUME(IsSpeciesEnabled(SPECIES_TAUROS_PALDEA_COMBAT));
         PLAYER(speciesPlayer);
         OPPONENT(speciesOpponent);
     } WHEN {

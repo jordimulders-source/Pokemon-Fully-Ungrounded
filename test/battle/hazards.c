@@ -6,7 +6,7 @@ SINGLE_BATTLE_TEST("Hazards are applied based on order of set up")
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_MOONKEY);
-        PLAYER(SPECIES_GRIMER);
+        PLAYER(SPECIES_GULPIN);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Toxic Spikes can be removed after fainting to other hazards"
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_GRIMER) { HP(1); }
+        PLAYER(SPECIES_GULPIN) { HP(1); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
@@ -79,12 +79,12 @@ SINGLE_BATTLE_TEST("Toxic Spikes can be removed after fainting to other hazards"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, opponent);
-        MESSAGE("Pointed stones dug into Grimer!");
-        MESSAGE("Grimer fainted!");
+        MESSAGE("Pointed stones dug into Gulpin!");
+        MESSAGE("Gulpin fainted!");
         MESSAGE("The toxic spikes disappeared from the ground around your side!");
         NONE_OF {
-            MESSAGE("Grimer was caught in a sticky web!");
-            MESSAGE("Grimer was hurt by the spikes!");
+            MESSAGE("Gulpin was caught in a sticky web!");
+            MESSAGE("Gulpin was hurt by the spikes!");
         }
     } THEN {
         EXPECT_EQ(gBattleStruct->hazardsQueue[0][0], HAZARDS_STEALTH_ROCK);

@@ -454,7 +454,7 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if Ice Face has been broken by at
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ASSURANCE, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &hits[1]);
     } THEN {
-        EXPECT_MUL_EQ(hits[0], Q_4_12(2.0), hits[1]);
+        EXPECT_MUL_EQ(hits[0], Q_4_12(4.0 / 3.0), hits[1]); // x2, en de sneeuwstorm geeft Ice x1.5 Defense
     }
 }
 

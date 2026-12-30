@@ -2,8 +2,8 @@
 #include "pokemon.h"
 #include "test/test.h"
 
-// FU: Tyrogue -> Hitmonlee/Hitmonchan (regional) of Hitmontop op lv 20 (Jordi, 22 dec)
-TEST("FU Hitmons: Tyrogue evolves at level 20 into a regional Hitmonlee or Hitmonchan, or Hitmontop")
+// FU: Tyrogue -> Hitmontop/Hitmontop (regional) of Hitmontop op lv 20 (Jordi, 22 dec)
+TEST("FU Hitmons: Tyrogue evolves at level 20 into a regional Hitmontop or Hitmontop, or Hitmontop")
 {
     u32 atk = 20, def = 20, level = 20;
     enum Species target = SPECIES_NONE;

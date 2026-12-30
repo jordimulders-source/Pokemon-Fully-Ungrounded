@@ -39,7 +39,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus starts a chosen weather at the beginning o
             MESSAGE("A sandstorm kicked up!");
             break;
         case STARTING_STATUS_WEATHER_HAIL:
-            MESSAGE("It started to hail!");
+            MESSAGE("A snow storm started!");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY:
             MESSAGE("It started to snow!");
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("SetStartingStatus starts a chosen weather at the beginning o
                 MESSAGE("The sunlight faded.");
                 MESSAGE("The rain stopped.");
                 MESSAGE("The sandstorm subsided.");
-                MESSAGE("The hail stopped.");
+                MESSAGE("The snow storm stopped.");
             }
         } else {
             MESSAGE("The snow stopped.");

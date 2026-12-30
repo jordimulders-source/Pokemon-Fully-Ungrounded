@@ -386,9 +386,13 @@ bool32 EndOrContinueWeather(void)
 // Gen5+
 static u32 CalcBeatUpPower(void)
 {
-    enum Species species = gBattleStruct->beatUpSpecies[gBattleStruct->beatUpSlot++];
-    // FIXME: Why call CalcBeatUpPower when 'beatUpSlot' is OOB?
-    if (species == 0xFFFF)
+    enum Species species;
+
+    // De AI rekent Beat Up vaker door dan er teamgenoten zijn
+    if (gBattleStruct->beatUpSlot >= PARTY_SIZE)
+        return 0;
+    species = gBattleStruct->beatUpSpecies[gBattleStruct->beatUpSlot++];
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
         return 0;
     return (GetSpeciesBaseAttack(species) / 10) + 5;
 }
@@ -3480,15 +3484,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_FOUNDATION: // FU: Bibuilder, de eerste laag van de dam ligt er al
             if (shouldAbilityTrigger && gBattleMons[battler].volatiles.stockpileCounter == 0)
             {
+                // Onder Upper Realm gaat er niets omhoog, dan mag de sloop later ook niets verlagen
+                bool32 blocked = IsUpperRealmBlockingBoosts(battler);
                 gBattleMons[battler].volatiles.stockpileCounter = 1;
                 gBattleMons[battler].volatiles.beaverDam = TRUE;
                 gEffectBattler = gBattlerAbility = battler;
-                if (gBattleMons[battler].statStages[STAT_DEF] < MAX_STAT_STAGE)
+                if (!blocked && gBattleMons[battler].statStages[STAT_DEF] < MAX_STAT_STAGE)
                 {
                     gBattleMons[battler].volatiles.stockpileDef++;
                     SetStatChange(battler, STAT_DEF, 1);
                 }
-                if (gBattleMons[battler].statStages[STAT_SPDEF] < MAX_STAT_STAGE)
+                if (!blocked && gBattleMons[battler].statStages[STAT_SPDEF] < MAX_STAT_STAGE)
                 {
                     gBattleMons[battler].volatiles.stockpileSpDef++;
                     SetStatChange(battler, STAT_SPDEF, 1);

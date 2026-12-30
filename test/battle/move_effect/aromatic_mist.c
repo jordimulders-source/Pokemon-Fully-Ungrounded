@@ -4,7 +4,7 @@
 DOUBLE_BATTLE_TEST("Aromatic Mist raises Sp. Defense of a target ally by 1 stage")
 {
     GIVEN {
-        PLAYER(SPECIES_WEEZING_GALAR);
+        PLAYER(SPECIES_WEEZING);
         PLAYER(SPECIES_SYLVEON);
         OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
@@ -24,7 +24,7 @@ DOUBLE_BATTLE_TEST("Aromatic Mist raises Sp. Defense of a target ally by 1 stage
 SINGLE_BATTLE_TEST("Aromatic Mist fails in Single Battles")
 {
     GIVEN {
-        PLAYER(SPECIES_WEEZING_GALAR);
+        PLAYER(SPECIES_WEEZING);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AROMATIC_MIST); }

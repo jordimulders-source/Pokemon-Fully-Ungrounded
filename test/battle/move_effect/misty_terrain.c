@@ -26,17 +26,17 @@ SINGLE_BATTLE_TEST("Misty Terrain does not increase the power of Fairy-type move
     PARAMETRIZE { terrain = TRUE; }
 
     GIVEN {
-        ASSUME(GetMoveType(MOVE_MOONBLAST) == TYPE_FAIRY);
+        ASSUME(GetMoveType(MOVE_PLAY_ROUGH) == TYPE_FAIRY);
         PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_MISTY_TERRAIN); }
-        TURN { MOVE(player, MOVE_MOONBLAST); }
+        TURN { MOVE(player, MOVE_PLAY_ROUGH); }
     } SCENE {
         if (terrain)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_TERRAIN, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_MOONBLAST, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PLAY_ROUGH, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);

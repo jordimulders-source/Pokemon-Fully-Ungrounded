@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Transmutation turns the target into a copy of the user")
         TURN { MOVE(player, MOVE_TRANSMUTATION); MOVE(opponent, MOVE_CROSS_CHOP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRANSMUTATION, opponent); // de animatie speelt op het doelwit
-        MESSAGE("The opposing Machamp was transmuted\ninto Alakazam!");
+        MESSAGE("The opposing Machamp\nwas transmuted into Alakazam!");
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_ALAKAZAM);
         EXPECT_EQ(opponent->moves[0], MOVE_TRANSMUTATION);

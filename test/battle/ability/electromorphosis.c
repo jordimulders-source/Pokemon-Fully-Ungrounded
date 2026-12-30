@@ -78,7 +78,7 @@ SINGLE_BATTLE_TEST("Electromorphosis triggers on each multistrike hit but Charge
         ASSUME(GetMoveCategory(MOVE_THUNDER_SHOCK) != DAMAGE_CATEGORY_STATUS);
         ASSUME(GetMoveType(MOVE_THUNDER_SHOCK) == TYPE_ELECTRIC);
         PLAYER(SPECIES_BELLIBOLT) { Ability(ABILITY_ELECTROMORPHOSIS); Speed(10); }
-        OPPONENT(SPECIES_PERSIAN) { Ability(ABILITY_LIMBER); Speed(20); MaxHP(500); HP(500); }
+        OPPONENT(SPECIES_LINOONE) { Ability(ABILITY_LIMBER); Speed(20); MaxHP(500); HP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDER_SHOCK); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }

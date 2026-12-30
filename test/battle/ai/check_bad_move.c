@@ -339,7 +339,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
     enum Species species;
     enum Ability ability;
 
-    PARAMETRIZE { species = SPECIES_HITMONLEE; ability = ABILITY_LIMBER; }
+    PARAMETRIZE { species = SPECIES_HITMONTOP; ability = ABILITY_LIMBER; }
     PARAMETRIZE { species = SPECIES_KOMALA; ability = ABILITY_COMATOSE; }
     PARAMETRIZE { species = SPECIES_NACLI; ability = ABILITY_PURIFYING_SALT; }
     PARAMETRIZE { species = SPECIES_PIKACHU; ability = ABILITY_STATIC; }

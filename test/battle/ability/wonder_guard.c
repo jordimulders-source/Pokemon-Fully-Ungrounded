@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Wonder Guard does not activate when targeted by moves super 
     PARAMETRIZE { move = MOVE_ASTONISH; }
     PARAMETRIZE { move = MOVE_PURSUIT; }
     GIVEN {
-        PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+        PLAYER(SPECIES_SHEDINJA) { HP(1); Ability(ABILITY_WONDER_GUARD); }
         OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }

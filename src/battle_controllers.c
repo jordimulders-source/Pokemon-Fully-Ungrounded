@@ -170,9 +170,6 @@ void InitBattleControllers(void)
     else
         RecordedBattle_Init(B_RECORD_MODE_PLAYBACK);
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
-        RecordedBattle_SaveParties();
-
     InitBtlControllersInternal();
 
     SetBattlePartyIds();
@@ -3089,6 +3086,10 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
 {
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
+
+    // Al teruggeroepen (bijv. Eject Button) terwijl de vervanger er nog niet is: geen sprite, dus de animatie zou nooit eindigen.
+    if (gBattleStruct->battlerState[battlerId].notOnField || !gSprites[spriteId].inUse)
+        return;
 
     EndMonAnimation(&gSprites[spriteId]);
     gBattleStruct->battlerKOAnimsRunning++;

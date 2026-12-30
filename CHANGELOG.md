@@ -10485,3 +10485,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2351] - Regiaqua: overworld af
 - Goedgekeurd door Jordi ("Regiaqua is af"): voor, achter en opzij, met shiny; aangesloten en in de emulator bekeken. Hij gaat mee in de ROM zodra hij op een kaart staat.
+
+### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
+- De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.

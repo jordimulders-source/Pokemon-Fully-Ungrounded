@@ -9990,3 +9990,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Dialoogvak A:** donkere strook over de volle breedte met een rode lijn, wit pijltje en bij trainers hun naam op een rood vlak. Borden hebben een lijn in houtkleur. Ja/nee, keuzelijsten, geldvak, spelers-pc en de andere schermen die hetzelfde kader delen gaan mee; de twintig Emerald-kaders zijn weg, de optie Frame kiest nu de lijnkleur van de kleine vakjes.
 - **Plaatsnaam:** de eerste keer groot op een doorschijnende band (ruim drie seconden, je kunt gewoon doorlopen), daarna een klein bordje linksboven. Wordt per plek onthouden in de save; oude saves blijven werken.
 - Grotten en dungeons tonen geen naam: dat stond daar al uit.
+
+### [v.0.0.2233] - Proef: sfeerbeeld bij het eerste bezoek (La Caltura)
+- Jordi: "ja en ik twijfel of we dat dan kort animeren, dus dat je bijv een rivier ziet stromen of dat we een kort filmpje maken wat iets avontuurlijker is".
+- Twee varianten gemaakt om uit te kiezen: een beeld waarin dingen bewegen (3,6 s) en een filmpje met de kabelbaan mee de stad in (5,4 s). Blind gekeurd door een agent en daarna bijgewerkt. Niet in de ROM. `docs/concept/interface/sfeerbeeld/`.

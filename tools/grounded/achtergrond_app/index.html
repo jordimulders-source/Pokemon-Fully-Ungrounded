@@ -82,7 +82,10 @@ function stof(d,t,f){
   for(let i=0;i<n;i++){const e=i%4*2,s=vy+(vy>0?e:-e),y=((((i*53%112)*16+f*s)%1920+1920)%1920>>4)-8,x=((i*61*16+f*vx)>>4&255)-12+Math.round(Math.sin((i*37+f&255)*Math.PI/128)*6);
     if(y>H-8)continue;if(i&1)ctx.fillRect(x+2,y+2,2,soort==2?1:2);else for(const [a,b,w,h] of vorm)ctx.fillRect(x+a,y+b,w,h)}
 }
-function balk(x,y,w,h,naam,hp){ctx.fillStyle='#23253a';ctx.fillRect(x,y,w,h);ctx.fillStyle='#d9404a';ctx.fillRect(x,y+h-2,w,2);ctx.fillStyle='#4ec07a';ctx.fillRect(x+6,y+h-7,w-12,3);ctx.fillStyle='#fff';ctx.font='11px "Jersey 20",sans-serif';ctx.fillText(naam,x+6,y+10)}
+function balk(x,y,w,h,naam,hp){ctx.fillStyle='#23253a';ctx.fillRect(x,y,w,h);ctx.fillStyle='#d9404a';ctx.fillRect(x,y+h-2,w,2);ctx.fillStyle='#4ec07a';ctx.fillRect(x+6,y+h-7,w-12,3);letters(naam,x+6,y+2)}
+// Namen in ons eigen pixellettertype (graphics/fonts/latin_small.png): fillText geeft zachte randjes die bij vergroten vaag worden.
+const NAAM={"Hoatoxin":["#+.#+..........................#+","#+.#+...........#+.............+","#+.#+.##+..###+####+.##+.#+.#+.#+###+","####+#++#+#++#++#+++#++#+#+.#+.#+#++#+","#++#+#+.#+#+.#+.#+..#+.#+.##+..#+#+.#+","#+.#+#+.#+#+##+.#+..#+.#+#++#+.#+#+.#+","#+.#++##+++#+#+.+##++##++#+.#+.#+#+.#+","++.++.+++..+.++..+++.+++.++.++.++++.++"],"Glyptitan":[".##+..##+................#+","#++#+.+#+...........#+...+..#+","#+.+...#+#+.#+###+.####+.#+####+.###+###+","#+##+..#+#+.#+#++#++#+++.#++#+++#++#+#++#+","#++#+..#+#+.#+#+.#+.#+...#+.#+..#+.#+#+.#+","#+.#+..#++###+###++.#+...#+.#+..#+##+#+.#+","+##++..#+.++#+#+++..+##+.#+.+##++#+#+#+.#+",".+++...++.##++#+.....+++.++..+++.+.++++.++","..........+++.++"]};
+function letters(naam,x,y){NAAM[naam].forEach((r,j)=>[...r].forEach((p,i)=>{if(p!='.'){ctx.fillStyle=p=='#'?'#fff':'#5b5f80';ctx.fillRect(x+i,y+j,1,1)}}))}
 function lus(ts){
   requestAnimationFrame(lus);if(!vol||ts-laatst<33)return;laatst=ts;if(!stil)frame+=2;
   teken(vol,tijd,frame,beeld);ctx.putImageData(beeld,0,0);

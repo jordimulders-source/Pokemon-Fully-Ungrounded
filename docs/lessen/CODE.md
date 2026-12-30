@@ -149,3 +149,12 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Schaduw in de wereld:** een zwarte sprite met `ST_OAM_OBJ_BLEND`, palet `PALTAG_WEATHER` kleur 9 en priority 2 heeft dezelfde donkerte als de schaduw onder personages, zonder eigen palet of menging. Testen op tijdstip: `TZ` zetten vóór de emulator start.
 - **Toeval per dag zonder save-data:** een hash van `gLocalTime.days` en het trainer-id geeft elke dag dezelfde uitkomst en elke save een andere (de wind, `GetWind` in `field_weather_effect.c`). Reken de verdeling na in Python over een heel jaar en vergelijk een paar dagen met de game.
 - **Sprites met wisselende tekening:** een vaste plek in het videogeheugen en `RequestDma3Copy` zodra de sprite buiten beeld is; kost geen extra geheugen per tekening.
+
+## Uit de bugjacht (30 dec)
+- **Geen `static` variabelen voor gevechtsstand:** een tweede gebeurtenis tijdens de eerste (twee Beaver Dams) overschrijft ze; zet ze in `gBattleStruct`.
+- **`end` in een script dat via `BattleScriptCall` draait** slaat de rest van de beurtafhandeling over; eindig met `return`. Andersom: een script dat op `return` eindigt nooit met `jumpif...` binnengaan, maar met `call`.
+- **`dynamicMoveCategory`, `gChosenMove`, `gBattleScripting.battler` en `gSpecialStatuses` blijven staan** tot de volgende aanval; zet ze goed vóór je buiten een aanval om (begin of eind van de beurt) een animatie speelt of een move beoordeelt.
+- **`GetMoveIndex` geeft `MAX_MON_MOVES`** als de move niet in de moveset zit (Copycat, Metronome): altijd controleren voor je er een array mee leest.
+- **Een animatie op een Pokémon zonder sprite eindigt nooit** (al teruggeroepen door Eject Button): eerst `notOnField` en `inUse` controleren.
+- **Nieuwe move = ook de AI:** zonder regel in `battle_ai_main.c` gebruikt de AI hem bijna nooit of eindeloos.
+- **Tekst in gevechten:** begin met `{B_ATK_NAME_WITH_PREFIX}\n`; "The opposing " plus een naam van twaalf letters vult al bijna een regel.

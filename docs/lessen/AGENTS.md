@@ -25,7 +25,7 @@ Lees vóór het starten of samenvoegen van agents en bij git-werk. Opgesplitst u
 - Na de merge per bestand een accoladecheck (git liet gedeelde staarten `}`/`};` vallen) en controleren dat eigen blokken niet in een `#if IS_FRLG`-blok belandden.
 - Naast de regelvergelijking een identifier-check: regels verhuizen naar andere bestanden.
 - Battlescripts draaien in 1.17 per geraakt doelwit, na de schade: 'één keer per zet'-effecten hebben een eigen markering nodig.
-- Een volledige `make check` hangt hier ('Illegal opcode'); draai eigen tests per bestand met een filter (`gTestRunnerArgv` = bestandsnaam), met `tools/` als symlink in de map waar je de test draait.
+- Een volledige `make check` duurt ±15 min en moet 0 FAILED geven (sinds 30 dec); draai hem in de achtergrond met de uitvoer naar een bestand. Eén bestand: `docs/lessen/TESTEN.md`.
 - Een agent die uren draait: laat hem tussenstanden committen en push een back-upbranch (`backup/...` in Pokemon-Fully-Ungrounded) als de limiet nadert.
 - **Parallelle sprite-agents en SPRITING.md:** elke agent voegt "§N" onderaan toe, dus elke merge geeft een conflict op hetzelfde nummer. Oplossen: beide secties houden, de binnenkomende hernummeren; of agents laten schrijven in hun eigen NOTITIES.md en de lessen zelf overzetten.
 - **Changelog nummeren na `main`** (Jordi, 5 nov: "zorg dat je changelog achteraan komt ipv overlappend"): elke sessie werkt op een eigen tak; haal vóór het pushen naar `main` eerst `origin/main` op, merge, en hernummer je eigen secties zodat ze ná de laatste versie van `main` komen (nooit dezelfde nummers als een andere tak).

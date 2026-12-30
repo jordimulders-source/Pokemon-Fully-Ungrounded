@@ -39,7 +39,7 @@ SUBMAPPEN = [
     ('maptools/', 'kaarten bouwen, renderen, emulator en testen (`maptools/README.md`)'),
     ('vindplaatsen/', 'verdeling van alle Pokémon over de regio (`plekken.txt`)'),
     ('gemini_app/', 'Gemini-balie (`README.md`)'), ('jukebox_app/', 'pagina van de jukebox-app'),
-    ('toernooi/', 'singles-toernooi via qemu'), ('variants/', 'kleurvarianten (`AGENT_BRIEF.md`)'),
+    ('toernooi/', 'singles-toernooi via qemu'), ('gevechtsfuzz/', 'willekeurige gevechten om crashes en vastlopers te vinden, via qemu'), ('variants/', 'kleurvarianten (`AGENT_BRIEF.md`)'),
     ('spritegen/', 'model → sprite (`METHODE.md`)'), ('balance/', 'balansberekeningen uit Ungrounded'),
     ('spc/', 'SNES-muziek omzetten'), ('art/', 'losse bronplaatjes'),
     ('archief/', 'scripts voor verdwenen kaarten en personages uit Ungrounded (`archief/README.md`)'),

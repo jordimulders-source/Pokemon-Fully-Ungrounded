@@ -64,7 +64,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - Bouwen: `make -j4`, zonder fouten vóór elke push; uitvoer filteren met `make -j4 2>&1 | grep -i error` (`grep "rror:"` mist linkerfouten). Battle sim: `make battlesim -j8`. Bij alleen documenten mag de build over.
 - **Geen ROM versturen** tenzij Jordi erom vraagt.
 - Emulatortests en screenshots alleen voor wat nieuw of riskant is (warps, scripts, mechanics): `python3 tools/grounded/maptools/testrom.py` (`docs/lessen/TESTEN.md`; emulator draait op `python3.11`). Testkaart: `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
-- `make check` (CI-job `build`) faalt ook op `main`, met honderd-en-zoveel tests die de bewust gewijzigde mechanics niet verwachten. Alleen nieuwe failures ten opzichte van `main` zijn een probleem; de bekende niet melden.
+- `make check` (alle tests, ±15 min, in de achtergrond) moet sinds 30 dec **0 FAILED** geven; een rode test is een bug of een bewuste wijziging: dan de test aanpassen, nooit uitzetten. 15 keer ASSUMPTIONS_FAILED is normaal (dingen die niet in onze game zitten).
 - Gebruik de bestaande tools in plaats van ze opnieuw te schrijven (`tools/grounded/README.md`).
 
 ## Een stuk werk afronden

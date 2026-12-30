@@ -1300,10 +1300,20 @@ void ShowTrainerIntroSpeech(void)
     ShowFieldMessage(GetIntroSpeechOfApproachingTrainer());
 }
 
+// Fully Ungrounded: de tekst na het gevecht krijgt hetzelfde naamvlak als de tekst ervoor
+static void SetSpeakerToTrainer(u32 trainerId)
+{
+    if (OW_NAME_BOX_NPC_TRAINER)
+        gSpeakerName = GetTrainerNameFromId(trainerId);
+}
+
 const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
 {
     if (sTrainerBattleEndScript != NULL)
+    {
+        SetSpeakerToTrainer(TRAINER_BATTLE_PARAM.opponentA);
         return sTrainerBattleEndScript;
+    }
     else
         return EventScript_TestSignpostMsg;
 }
@@ -1316,6 +1326,7 @@ const u8 *BattleSetup_GetTrainerPostBattleScript(void)
         if (TRAINER_BATTLE_PARAM.battleScriptRetAddrB != NULL)
         {
             gWhichTrainerToFaceAfterBattle = 1;
+            SetSpeakerToTrainer(TRAINER_BATTLE_PARAM.opponentB);
             return TRAINER_BATTLE_PARAM.battleScriptRetAddrB;
         }
     }
@@ -1324,6 +1335,7 @@ const u8 *BattleSetup_GetTrainerPostBattleScript(void)
         if (TRAINER_BATTLE_PARAM.battleScriptRetAddrA != NULL)
         {
             gWhichTrainerToFaceAfterBattle = 0;
+            SetSpeakerToTrainer(TRAINER_BATTLE_PARAM.opponentA);
             return TRAINER_BATTLE_PARAM.battleScriptRetAddrA;
         }
     }

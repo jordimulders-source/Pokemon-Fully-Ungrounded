@@ -1,5 +1,6 @@
 #include "global.h"
 #include "script.h"
+#include "field_name_box.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "random.h"
@@ -303,6 +304,7 @@ bool8 ScriptContext_RunScript(void)
 // Sets up a new script in the global context and enables the context
 void ScriptContext_SetupScript(const u8 *ptr)
 {
+    gSpeakerName = NULL; // geen naam van een vorig gesprek op het dialoogvak
     InitScriptContext(&sGlobalScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
     SetupBytecodeScript(&sGlobalScriptContext, ptr);
     LockPlayerFieldControls();

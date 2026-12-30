@@ -144,8 +144,8 @@ static void StartDrawFieldMessage(void)
 void HideFieldMessageBox(void)
 {
     DestroyTask_DrawFieldMessage();
+    DestroyNamebox(); // eerst, anders blijft de bovenste rij van het naamvlak staan
     ClearDialogWindowAndFrame(0, TRUE);
-    DestroyNamebox();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }
 

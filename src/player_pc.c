@@ -346,7 +346,7 @@ static const struct WindowTemplate sWindowTemplates_ItemStorage[ITEMPC_WIN_COUNT
     }
 };
 
-static const u8 sSwapArrowTextColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_DARK_GRAY};
+static const u8 sSwapArrowTextColors[] = {TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_LIGHT_GRAY};
 
 void NewGameInitPCItems(void)
 {

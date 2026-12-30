@@ -9,9 +9,11 @@ Std_MsgboxNPC:
 
 Std_MsgboxSign:
 	lockall
+	signmsg @ Fully Ungrounded: borden krijgen een lijn in houtkleur
 	message NULL
 	waitmessage
 	waitbuttonpress
+	normalmsg
 	releaseall
 	return
 

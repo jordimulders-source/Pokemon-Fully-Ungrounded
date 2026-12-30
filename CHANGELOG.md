@@ -10464,3 +10464,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2346] - Gymleaders: Nieves en Salvador opnieuw
 - Nieves krijgt een vol, rond kapsel en Salvador nieuwe schaduwen: twee prompts in de Gemini-balie.
+
+### [v.0.0.2347] - Salvador: nieuwe tinten
+- Licht en schaduw op gezicht, haar, armen en hemd van zijn overworld; de vorm is gelijk gebleven.

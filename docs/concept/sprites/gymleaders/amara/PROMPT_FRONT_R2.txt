@@ -1,0 +1,15 @@
+Two images are attached. IMAGE 1 is a pixel art sprite of a Pokémon gym leader. IMAGE 2 is a battle sprite of the Pokémon Garchomp. Edit image 1. Change ONLY what is listed under CHANGE. Keep every other pixel exactly the same: same person, same pose, same size, same place in the picture, same colors.
+
+KEEP: the old, strong woman, her face, her silver hair and braid, her pose, the Poké Ball, the hammer's handle and the red, gold and blue-gray colors.
+
+CHANGE:
+1. ARMOR: now she looks like a European knight. She must look like a proud Inca leader from the high Andes in modern armor. One big, round, golden sun disc covers the middle of her chest. The shoulder plates are flat and stepped, like the terraces of Machu Picchu, instead of round.
+2. SKIRT AND CAPE: a straight, woven red Inca tunic that reaches her knees. Along the lower edge runs one broad band of large black, gold and red squares, each at least 3 by 3 pixels. Remove the curly golden scrollwork.
+3. HEAD: a broad, woven red and gold headband with a short red fringe on the forehead and one golden sun plate standing up at the front. A large, round golden disc on her ear.
+4. HAMMER: the head of the hammer is the head of Garchomp from image 2, sculpted in blue-gray metal: the snout is the striking side on the left, with an open mouth, a few large white teeth and a red lower jaw, the angry yellow eye, the yellow star on the forehead and the two rounded, jet-like lobes on the sides of the head. Recognizable at first glance as Garchomp, a little simpler than image 2.
+
+STYLE: a trainer sprite from Pokémon Emerald (Game Boy Advance) and an anime character as in the Pokémon games. Large, clear shapes that read at a very small size.
+
+GRAPHICS: a strict 64×64 pixel grid with pixels of the same size as in the attachment. Every pixel is one flat square of one color: no half pixels, no details, lines or highlights smaller than one pixel. At most 15 flat colors in total. Outline in a darker shade of the material on the light side, black on the shadow side. Light from the upper left. No gradients, no anti-aliasing. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a European knight, a Roman soldier, round shoulder plates, a corset, feathers everywhere, a poncho, a bowler hat, a weak or bent old woman, a complete Garchomp with a body, any new accessories.

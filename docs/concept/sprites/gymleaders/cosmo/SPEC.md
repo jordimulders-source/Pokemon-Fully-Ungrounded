@@ -2,6 +2,8 @@
 **Jordi, 30 dec, letterlijk:** "Cosmo is gewoon een klein ventje met een grote bril in een astronauten pak, met helm onder zijn arm, motief is master ball kleuren en wederom is de fashion overdreven"
 
 - **Naam (Jordi, 30 dec):** "Voor Cosmic zou het bizar zijn als we de gym leader niet Cosmo noemen".
-- **Front r1 (30 dec):** prompt in `PROMPT_FRONT.txt`, bijlage `bijlage_front.png` (School Kid uit Emerald: klein, met bril). Taak in de Gemini-balie: `tr-cosmo-front`. Wacht op het model van Jordi.
+- **Front r1 (30 dec):** prompt in `PROMPT_FRONT.txt`, bijlage `bijlage_front.png` (School Kid uit Emerald: klein, met bril). Taak in de Gemini-balie: `tr-cosmo-front`.
 - **Van Claude, niet van Jordi:** pak boven paars en onder wit met zwarte riem, roze bollen op de schouders, helm in dezelfde kleuren (geen letter M), warrig zwevend haar, houding met een vinger naar de sterren, geen Poké Ball in de hand. Leeftijd is niet genoemd en staat niet in de prompt.
+- **Model r1 (30 dec), Jordi:** "Lijkt nog net wat teveel op de schoolkid". Model en omzetting in `r1/`.
+- **Ronde 2 (invulling van Claude):** zilverwit haar als een kometenstaart, bril twee keer zo groot en rond, pak boller en extremer; School Kid gaat niet meer mee als bijlage. Prompt `PROMPT_FRONT_R2.txt`, balietaak `tr-cosmo-r2`, bijlage: het eigen model uit r1.
 - Overworld pas als de front goed is.

@@ -21,7 +21,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Drie gevechtsachtergronden (Painted Mountains, Nevado Pass, Igapó Forest): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Ice (De Ontdooiers) speelbaar; Poison: Gulpin met betere ogen (`zalen/veelvraat/`); Dragon: proefstandbeeld Dragonite, steen of verf (`zalen/standbeelden/`) | `docs/concept/GYMS.md` |
-| Gymleaders: acht fronts door Gemini halen (balie) | `docs/concept/sprites/gymleaders/README.md` |
+| Gymleaders: ronde 2 van acht fronts door Gemini halen (balie) | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
@@ -32,7 +32,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Trainers: genummerd vel, Kabouter (ogen via Gemini) | `docs/stand/SPRITES.md` |
+| Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
 

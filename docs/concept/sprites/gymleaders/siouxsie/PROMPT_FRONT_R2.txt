@@ -1,0 +1,13 @@
+Edit this pixel art sprite of a Pokémon gym leader. Change ONLY what is listed under CHANGE. Keep every other pixel exactly the same: same person, same pose, same size, same place in the picture, same colors.
+
+KEEP: the face, the makeup, the body, the dress and its colors, the boots, the Poké Ball and the pose.
+
+CHANGE:
+1. HAIR: real 1980s goth hair. Pitch black, backcombed and teased into a huge, wild, spiky crown that stands out in all directions around her head, about twice as wide as her face. Eight to ten large, thick, pointed spikes of different lengths. No straight bangs: two or three pointed locks fall across her forehead. A few whole spikes are purple and a few are green, as solid shapes and not as thin lines. The hair reaches to her shoulders at most.
+2. CHOKER: remove the small metal ring. The choker is one plain black band around her neck, 2 pixels high.
+
+STYLE: a trainer sprite from Pokémon Emerald (Game Boy Advance) and an anime character as in the Pokémon games. Large, clear shapes that read at a very small size.
+
+GRAPHICS: a strict 64×64 pixel grid with pixels of the same size as in the attachment. Every pixel is one flat square of one color: no half pixels, no details, lines or highlights smaller than one pixel. At most 15 flat colors in total. Outline in a darker shade of the material on the light side, black on the shadow side. Light from the upper left. No gradients, no anti-aliasing. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+
+AVOID: long, straight or smooth hair, straight bangs, thin highlights, a ring, a pendant, a chain, a portrait of a real person, any new accessories.

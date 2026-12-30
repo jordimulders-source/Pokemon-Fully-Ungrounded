@@ -10216,3 +10216,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2281] - Sfeerfilmpjes gepauzeerd
 - Jordi over Salterra: "salterra prima, maar houd rekening met het perspectief, dat moet dus van iets hoger zijn". Drie hogere camerastanden gemaakt (`docs/concept/interface/sfeerbeeld/salterra_hoogtes.png`); daarna op zijn verzoek gepauzeerd.
 - Jordi: "eerst wachten tot de mappen compleet en gekeurd zijn", "anders moeten we telkens aanpassen", "heb gezien dat dit leuk is en gaat werken".
+
+### [v.0.0.2282] - Gemini-balie verwerkt: Kabouter af, gymleaders ronde 2
+- Kabouter-front af. Jordi: "ja kabouter is imo goed". Alleen de ogen zijn veranderd (12 pixels).
+- De acht modellen van de gymleaders zijn omgezet naar 64x64 met 15 kleuren en staan samen op `docs/concept/sprites/gymleaders/vel_r1.png`.
+- Ronde 2 staat in de balie, met Jordi's eigen model als bijlage en alleen zijn opmerkingen als wijziging: haar en kleding van Salvador, rok van Nieves, haar van Ignacio, harnas en hamer van Amara, kapsel en ketting van Siouxsie, zuiver raster voor Joaninha, gezicht van Ray, haar, bril en pak van Cosmo.

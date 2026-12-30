@@ -1,0 +1,14 @@
+Edit this pixel art sprite of a Pokémon gym leader. Change ONLY what is listed under CHANGE. Keep every other pixel exactly the same: same person, same pose, same size, same place in the picture, same colors.
+
+KEEP: the cap, the black shirt, the apron, the long beans, the peppers, the jeans, the shoes, the Poké Ball, the hands and the pose.
+
+CHANGE:
+1. EYES: right now the two eyes do not match and look in different directions. Make both eyes the same: each 2 pixels wide and 2 pixels high, a black pupil 1 pixel wide and 2 pixels high, with white next to it on the outer side. No gray. Both at the same height, looking at the opponent on the left. One short black eyebrow of 3 pixels above each eye.
+2. MOUTH: a wide, cheerful, open smile: one row of white on top and dark red below, 4 pixels wide.
+3. HAIR: a clear edge of short black hair under the cap beside his face.
+
+STYLE: a trainer sprite from Pokémon Emerald (Game Boy Advance). Large, clear shapes that read at a very small size.
+
+GRAPHICS: a strict 64×64 pixel grid with pixels of the same size as in the attachment. Every pixel is one flat square of one color: no half pixels, no details, lines or highlights smaller than one pixel. At most 15 flat colors in total. Outline in a darker shade of the material on the light side, black on the shadow side. Light from the upper left. No gradients, no anti-aliasing. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+
+AVOID: half-closed eyes, gray eyes, eyelashes, a nose of more than 2 pixels, a beard, any new accessories.

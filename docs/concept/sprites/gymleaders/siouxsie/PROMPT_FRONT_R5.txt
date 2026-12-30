@@ -1,0 +1,22 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the size of the pixels, the simple face, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in exactly that style: a Poison-type gym leader, a goth girl from the alternative scene of Buenos Aires.
+
+SHE IS: the goth girl every shy metalhead has a hopeless crush on: beautiful, mysterious and bored. A grown woman of about 25 with very pale skin. An anime character from a Pokémon game, not a witch and not a punk.
+
+SILHOUETTE: very long, straight hair with big, pointed tips that flip outward, a small face, a tiny waist, long wide sleeves and a wide skirt.
+
+DESIGN, only four things:
+1. Very long, straight, heavy black hair with a full, blunt fringe that ends in a straight line just above her eyes. It is smooth and a little full at the top and falls down on both sides of her face, over her shoulders, to her waist. The hair ends in a few big, sharp points that flip outward: one pair at her shoulders and one pair at her waist. Only two colors in it: one wide purple lock, two pixels wide, beside her face, and poison-green tips on the lowest points. The rest is black.
+2. A black goth dress with bare shoulders, a tight waist and very wide sleeves that are purple inside. The skirt ends above her knees in big points, with one purple layer under it.
+3. Black tights and big black platform boots with thick purple soles.
+4. A plain black band around her neck.
+The black parts are clearly divided: dark purple-gray where the light falls, black only in the shadow and the outline, so the hair, the sleeves, the dress and the legs stay easy to tell apart.
+
+POSE: she stands with one hip to the side. One hand rests on that hip, the other hand holds up a Poké Ball loosely beside her face, a simple round ball of 7 pixels wide, red on top and white below.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks, thin lines or diagonal lines anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out.
+
+FACE: as simple as the face in the attachment. Each eye is only a small dark block of 1 by 2 pixels with one white pixel beside it, with a short, thick eyebrow above it. The nose is one darker pixel. Her eyes are green, half closed and with one dark row of pixels on top as eyeliner. Her mouth is two dark purple pixels. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the face, the chest and the front foot all point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square, 60 to 62 pixels tall. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a middle or side part, curly or wavy hair, a bun, a round helmet of hair, many thin colored stripes, skin showing through the fringe, lacing, buckles, lace, jewelry, a shaved side, spiky punk hair, a witch, an evil look, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

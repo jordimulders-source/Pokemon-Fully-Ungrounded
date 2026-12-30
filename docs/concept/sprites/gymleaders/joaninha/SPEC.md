@@ -11,4 +11,7 @@
 - **Ronde 3 (invulling van Claude):** volledig nieuwe prompt zonder eigen beeld als bijlage: vijf dikke vlechten, hurkhouding. `PROMPT_FRONT_R3.txt`, balietaak `tr-joaninha-r3`.
 - **Model r3 (30 dec):** in `r3/`. Mening van Claude: zuiver raster (7 van de 1622 te fijn), beste van de drie rondes.
 - **Oordeel r3, Jordi (30 dec):** "bij joaninha is alleen gemini qua stijl de fout in gegaan, waardoor mond en ogen niet goed vertalen". Ogen en mond met de hand in Emerald-vorm in `r4/`: A = model, B = kleine open mond, C = lach met tanden. Advies van Claude: C; wacht op Jordi.
+- **Keuze (Jordi, 30 dec):** "joaninha A de juiste richting, maar de ogen zijn nog niet perfect, gezicht heeft ook geen tinten". In `r5/`: lichte huidtint erbij (zwart en donkerste haar samengevoegd), drie soorten ogen: A1 hoog, A2 twee pixels hoog, A3 kijkt naar links. Afgekeurd: "A1 tm 3 zijn allemaal onnatuurlijker qua ogen. Op zich is de A versie best oke, alleen het mist iets in de afwerking".
+- **Ronde 6:** ogen van A ongewijzigd, alleen afwerking, in `r6/` (`../kleur_r6.py`): A4 huidtinten, A5 ook zachter oogwit, A6 ook mond met diepte. Advies van Claude: A5; wacht op Jordi.
+- **AF (Jordi, 30 dec):** "A6 maar kjijk goed naar de gezichtskleur dat die niet overdone wordt". Lichte tint dichter bij de huid en acht vlekken minder: `af/joaninha.png` (`front_r7.py`).
 - Overworld pas als de front goed is.

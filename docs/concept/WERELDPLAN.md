@@ -85,7 +85,7 @@ De kruinen van Canopia lopen door tot Copa Cabaña: een bovenwereld waarover je 
 | **Stoomgrot** (Locro Lagoon (Rode lagune) ↔ Luna Seca) | rond gym 3 | geisers op een vast ritme tillen je een richel hoger | TM Heat Wave |
 | **Drijvende eilanden** op Alto Bay | na gym 4 | eilanden verschuiven tot een pad (DUNGEONS nr. 5) | Feebas |
 | **Lijnen in het zand** bij Poncho Pass | na gym 4 | loop een figuur precies na (DUNGEONS nr. 6) | TM Dragon Dance |
-| **Painted Mountains (Kleurenberg) ↔ Cloud Concourse (Wolken) ↔ Las Ruincas (Ruïnestad)** | na gym 4 | kleurlagen (DUNGEONS nr. 8); bovenaan loop je boven de wolken verder naar de stad; **Cloud Concourse krijgt meerdere zones en eindigt in donderwolken** met meer Electric en Swablu (regional) (Jordi, 30 dec) | Noibat |
+| **Painted Mountains (Kleurenberg) ↔ Cloud Concourse (Wolken) ↔ Las Ruincas (Ruïnestad)** | na gym 4 | kleurlagen (DUNGEONS nr. 8); bovenaan loop je boven de wolken verder naar de stad; **Cloud Concourse krijgt meerdere zones en eindigt in donderwolken** met meer Electric en Swablu (regional) (Jordi, 30 dec); **opent doordat** "Amara nadat je haar verslagen hebt met haar hamer op een gong oid slaat en daardoor het wolkenpad opent" (Jordi, 30 dec) | Noibat |
 | **Wijnrivier** (Malbeca → Malos Aires (Havenstad)) | na gym 4 | per vlot de rivier af, met drie aanlegplaatsen die je anders niet bereikt; slaat Chocolago en Hielo Viejo (Gletsjer) niet over voor wie alles wil zien | TM Vintage Spill |
 | **Bewegende gletsjer** | rond gym 5 | de tunnels liggen na elk bezoek anders (DUNGEONS nr. 7) | TM Blizzard |
 | **Blackout Bog** | rond gym 7 | het pad is alleen bij een bliksemflits te zien (DUNGEONS nr. 1) | TM Thunder, Joltik |

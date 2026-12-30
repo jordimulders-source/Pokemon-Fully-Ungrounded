@@ -10257,6 +10257,56 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
 - Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).
 
-### [v.0.0.2292] - Switi Moksi City: ronde 2
+### [v.0.0.2292] - Gymleaders: Amara af
+- Front van Amara af (versie C); riem van Nieves afgewerkt; Joaninha A met huidtinten en drie soorten ogen (`docs/concept/sprites/gymleaders/vel_r5.png`).
+- Prompt van Ray (ronde 4) heeft nu de Sailor als stijlbijlage in plaats van onze eigen Hiker.
+
+### [v.0.0.2293] - Gymleaders: afwerking Joaninha en Nieves
+- Joaninha A met haar eigen ogen in drie stappen afgewerkt; zoomlijn onder het lijfje van Nieves (`docs/concept/sprites/gymleaders/vel_r6.png`).
+
+### [v.0.0.2294] - Gymleaders: Joaninha en Nieves af
+- Fronts van Joaninha (A6 met zachtere huidtint) en Nieves (N3) af. Ray ronde 4 omgezet; Salvador en Siouxsie krijgen een eenvoudiger prompt (ronde 5). Vel: `docs/concept/sprites/gymleaders/vel_r7.png`.
+
+### [v.0.0.2295] - Gymleaders: Salvador af
+- Front van Salvador af (ronde 5). Alle rondes van Siouxsie en de hele groep naast Emerald: `docs/concept/sprites/gymleaders/vel_r8.png`.
+
+### [v.0.0.2296] - Gymleaders: alle acht fronts af
+- Siouxsie (ronde 1 bijgewerkt) en Ray (ronde 4) af. Voorstel voor de ace van elke gymleader: `docs/concept/sprites/gymleaders/vel_aces.png`.
+
+### [v.0.0.2297] - Gymleaders: drie aces vast
+- Silicobra (regional) voor Salvador, Ledinaut voor Joaninha (met Lanymph in het team), Cosmodome voor Cosmo. Nieuwe kandidaten voor de andere vijf: `docs/concept/sprites/gymleaders/vel_aces_r2.png`.
+
+### [v.0.0.2298] - Gymleaders: Pitarex voor Ray
+- Pitarex is de ace van Ray, Blasphlamous die van Ignacio (lv 30, onder zijn evolutielevel). Eigen ontwerpen voor Nieves, Amara en Siouxsie: `docs/concept/sprites/gymleaders/vel_aces_r3.png`.
+
+### [v.0.0.2299] - Gymleaders: aces Nieves en Siouxsie
+- Gnometrotter (Ice) is de ace van Nieves, Buzzquito die van Siouxsie.
+
+### [v.0.0.2300] - Gymleaders: teams van Nieves en Siouxsie
+- Altaria (regional) is de ace van Amara; alle acht aces zijn gekozen. Vaste teamleden van Nieves en Siouxsie vastgelegd, met de zwaktes erbij: `docs/concept/sprites/gymleaders/README.md` (Teams).
+
+### [v.0.0.2301] - Idee: Amara opent het wolkenpad
+- Na de overwinning slaat Amara met haar hamer op een gong en gaat Cloud Concourse open (`docs/concept/GYMS.md`, `WERELDPLAN.md`).
+
+### [v.0.0.2302] - Badges, ronde 1
+- Acht badges voor Sielo met de hand getekend, met naamvoorstellen: `docs/concept/interface/badges/r1/vel.png`. Nog niet in de ROM.
+
+### [v.0.0.2303] - Badges, ronde 2
+- Zes badges goedgekeurd (Cone, Fuse, Gong, Spot, Stew, Orbit); drie nieuwe opties voor Salvador en Siouxsie: `docs/concept/interface/badges/r2/vel.png`.
+
+### [v.0.0.2304] - Badges, ronde 3
+- Drie opties met zout voor Salvador: `docs/concept/interface/badges/r3/vel.png`.
+
+### [v.0.0.2305] - Badges, ronde 4
+- Shaker Badge voor Salvador goedgekeurd; drie nieuwe opties voor Siouxsie: `docs/concept/interface/badges/r4/vel.png`.
+
+### [v.0.0.2306] - Badges, ronde 5
+- Plague Badge van Siouxsie opnieuw getekend, in twee versies: `docs/concept/interface/badges/r5/vel.png`.
+
+### [v.0.0.2307] - Badges in de ROM
+- De acht badges van Sielo staan in kleur op de trainerkaart: Shaker, Cone, Fuse, Gong, Plague, Spot, Stew en Orbit.
+- Overzicht van alle gymleaders met ace, level, type en badge: `docs/concept/sprites/gymleaders/overzicht.png`.
+
+### [v.0.0.2308] - Switi Moksi City: ronde 2
 - Jordi over ronde 1: "beetje saai he, niet echt het idee van Paramaribo irl", de pan gek, huisjes "vrij vergelijkbaar", groen "saai en veilig", "de rivier lijkt stil, bootjes doods".
 - Ronde 2 met Paramaribo als uitgangspunt: zeven soorten huizen, Waterkant, klokkentoren, beschilderde bussen, een echte buitenkeuken in plaats van de reuzenpan, reuzenbomen, palmen, bananenplanten, riet en reuzenlelies, en een stromende rivier met varende taxiboten, een roeier en Pokémon. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r2/` (`switimoksi2.py`, `switi_geb2.py`).

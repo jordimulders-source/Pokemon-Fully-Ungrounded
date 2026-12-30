@@ -71,6 +71,7 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Einde:** in de laatste zaal is hij wakker. Hij herkent je nog en laat je door.
 - **Lijkt op:** het verdronken woud in `DUNGEONS.md` heeft ook twee toestanden. Kiest Jordi beide, dan moeten die ver uit elkaar liggen.
 - **Techniek:** middel tot hoog. Twee kaarten per zaal en een grote draak uit tegels, drie of vier vaste slaapplekken.
+- **Na de overwinning (Jordi, 30 dec, letterlijk):** "Amara nadat je haar verslagen hebt met haar hamer op een gong oid slaat en daardoor het wolkenpad opent". Nog te bouwen.
 
 ## 5. Poison: De Veelvraat
 - **Zo speelt het:** in de stokerij loopt een tamme Gulpin met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.

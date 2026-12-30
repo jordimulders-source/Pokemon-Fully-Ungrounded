@@ -40,6 +40,6 @@ Feewereld_Text_AuroraPost:
 	.string "not dangerous. It is somebody's.$"
 
 Feewereld_Text_Sign1:
-	.string "Fairy Wereld\n"
-	.string "South: Nevelwoud$"
+	.string "Gnometopia\n"
+	.string "South: Shady Woods$"
 

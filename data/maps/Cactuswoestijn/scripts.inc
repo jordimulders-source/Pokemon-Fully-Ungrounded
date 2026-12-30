@@ -75,5 +75,5 @@ Cactuswoestijn_Text_Sign2:
 
 Cactuswoestijn_Text_Sign3:
 	.string "Pincho Road\n"
-	.string "West: Sneeuwtoppen$"
+	.string "West: Dientes Blancos$"
 

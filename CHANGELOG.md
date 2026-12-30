@@ -10023,3 +10023,26 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - **Het Dakraam:** 5, 10 en 11 keer trekken (was 4, 6 en 8); in zaal 3 staan twee dakluiken tegelijk open.
 - **De Planeten:** bij elke pijl springen werkt niet meer; in zaal 2 en 3 woont een trainer op een planeet die je nodig hebt.
 - Proef voor Poison: sprites van een Gulpin die dingen inslikt en opzwelt. Dragon: idee van Jordi (standbeelden van pseudo's) uitgewerkt in `docs/concept/GYMS.md`. Ice is akkoord en in aanbouw.
+
+### [v.0.0.2239] - 28 dorpen en bijzondere plekken met een naam
+- Jordi koos: Copa Cabaña (Oerwouddorp), Buenas Tazas (Koffiedorp), Chocolago (Meren), Mercanoa (Rivierdorp), Ultimo Puerto (Vissersdorp), Puerto Siesta (Haven), Alto Bay (Hoog meer), Terrazul (Kloofdorp), Aguarriba (Watervalstad), Malbeca (Wijnvallei), Islas Curiosas (Galápagos), Machu Pikachu (League), Luna Seca (Kratervallei), Mesa Perdida (Tafelberg), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer), Garganta Falls (Waterval), Painted Mountains (Kleurenberg), Shady Woods (Nevelwoud), Igapo Forest (Verdronken woud), Canopia (Kruinwoud), Hormiga Fields (Krimpwereld), Shroomville (Zwammenrijk), Gnometopia (Fairy wereld), Cloud Concourse (Wolken), Silent Ruins (Verlaten ruïnes), Temple of Change (Psychic tempel), Station Unknown (Schroothoop). Op de regiokaart, in de naambalk en op de borden; betekenis in `LOCATIENAMEN.md`.
+- Opgelost: zes dorpen (Oerwouddorp, Koffiedorp, Rivierdorp, Vissersdorp, Kloofdorp, Watervalstad) hadden nog een lege naam op de regiokaart.
+- Nog open: Onweersmoeras, Glitch City (Jordi: "moeten we iets veranderen gezien de move"), de grotten en de Ruimte.
+
+### [v.0.0.2240] - Interieurs ronde 7: de lijnen terug
+- Jordi over ronde 6: "je hebt nu veel lijnen uitgegumd", "Te overdreven 'zacht'". Alle 3D-meubels hebben nu binnenin dezelfde donkere lijnen als aan de buitenkant, zoals in Emerald.
+- Oorzaak: alleen de buitenrand kreeg een lijn, en het filter tegen losse pixels gumde schuine lijnen uit.
+- Nieuwe eis BINNEN in `assetkeur.py`: te weinig binnenlijnen = afgekeurd.
+- Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2241] - Zestien schetsen voor gevechtsachtergronden en een galerij
+- Jordi: "dan wil ik echt ontzettend veel backgrounds". Zestien plekken hebben een eigen schets, gemaakt naar onze kaarten: bos, hoogte, droog en water. Nog niet in de ROM.
+- Galerij waarin ze bewegen (dag, avond, nacht, met Pokémon ervoor) en waar Jordi per achtergrond feedback geeft.
+
+### [v.0.0.2242] - De laatste namen: heel Sielo benoemd
+- Jordi koos: Placeholder Town (Glitch City, die naam is al een move), Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel), Mirror Cave (IJsgrot), Geyser Grotto (Lagunegrot), The Stargazer (Kratergrot), Midnight Line (Spooktunnel), Meltwater Cave (Gletsjergrot), Cueva Club (Discogrot) en Outer Sielo (Ruimte). Accenten terug: Último Puerto en Igapó Forest.
+- Vijf grotten hebben nu een eigen naam in plaats van die van de plek ernaast (vijf ongebruikte Hoenn-MAPSEC's hergebruikt; er kan er nog hooguit één bij).
+- Grotten, Shroomville en Outer Sielo tonen hun naam nu ook bij binnenkomst; dat stond uit voor alles wat ondergronds is.
+
+### [v.0.0.2243] - La Caltura: onderste goederenlijn weg
+- De kabelbaan boven de rivier op de bodem was alleen decoratie en is weg (Jordi: "die onderste lijkt namelijk wat gek"). Beelden in `docs/concept/kaarten/lacaltura/r10/` vernieuwd.

@@ -71,9 +71,9 @@ Kloven_Text_Sign1:
 
 Kloven_Text_Sign2:
 	.string "Cumbia Canyon\n"
-	.string "West: Kloofdorp$"
+	.string "West: Terrazul$"
 
 Kloven_Text_Sign3:
 	.string "Cumbia Canyon\n"
-	.string "East: Schroothoop$"
+	.string "East: Station Unknown$"
 

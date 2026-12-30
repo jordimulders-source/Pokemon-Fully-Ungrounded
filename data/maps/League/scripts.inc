@@ -52,6 +52,6 @@ League_Text_Npc4:
 	.string "checked, very quietly.$"
 
 League_Text_Sign1:
-	.string "League\n"
+	.string "Machu Pikachu\n"
 	.string "West: Inti Trail$"
 

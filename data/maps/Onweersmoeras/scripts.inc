@@ -59,10 +59,10 @@ Onweersmoeras_Text_CrispinPost:
 	.string "The hair is new. It just happened.$"
 
 Onweersmoeras_Text_Sign1:
-	.string "Onweersmoeras\n"
-	.string "West: Koffiedorp$"
+	.string "Blackout Bog\n"
+	.string "West: Buenas Tazas$"
 
 Onweersmoeras_Text_Sign2:
-	.string "Onweersmoeras\n"
+	.string "Blackout Bog\n"
 	.string "East: Switi Moksi City$"
 

@@ -72,14 +72,14 @@ Meren_Text_NoeliaPost:
 	.string "the shortcut, and I do.$"
 
 Meren_Text_Sign1:
-	.string "Meren\n"
-	.string "East: Wijnvallei$"
+	.string "Chocolago\n"
+	.string "East: Malbeca$"
 
 Meren_Text_Sign2:
-	.string "Meren\n"
-	.string "West: Gletsjer$"
+	.string "Chocolago\n"
+	.string "West: Hielo Viejo$"
 
 Meren_Text_Sign3:
-	.string "Meren\n"
-	.string "North: Sneeuwtoppen$"
+	.string "Chocolago\n"
+	.string "North: Dientes Blancos$"
 

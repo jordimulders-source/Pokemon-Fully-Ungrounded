@@ -96,10 +96,10 @@ Hoogmeer_Text_AmparoPost:
 	.string "floors.$"
 
 Hoogmeer_Text_Sign1:
-	.string "Hoog Meer\n"
+	.string "Alto Bay\n"
 	.string "South: Orilla Walk$"
 
 Hoogmeer_Text_Sign2:
-	.string "Hoog Meer\n"
+	.string "Alto Bay\n"
 	.string "East: Las Ruincas$"
 

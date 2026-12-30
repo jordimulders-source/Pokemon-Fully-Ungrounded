@@ -65,37 +65,52 @@ Op 30 dec niet gekozen: Pisco Pass, Soroche Pass, Wayra Pass, Siesta Pass, Cevic
 
 Kloven = Cumbia Canyon (Jordi, 30 dec). Niet gekozen: Canela Canyon, Churro Canyon, Charango Canyon, Zonda Gorge, Bandido Gulch (Jordi: "ik heb nog niet besloten wat ik met La Banda doe"), Guanaco Gulch, Grito Gorge, Rojo Ravine.
 
-## Dorpen en bijzondere plekken (voorstellen Claude, 30 dec, wachten op Jordi)
-Eerste = voorkeur Claude. Kloofdorp, Watervalstad, Oerwouddorp, Koffiedorp, Rivierdorp en Vissersdorp hebben in `region_map_sections.json` nog geen `name`.
+## Dorpen en bijzondere plekken (Jordi, 30 dec)
+De dorpen en natuur kregen een akkoord; bij de laatste zeven (Hormiga Fields t/m Station Unknown) zei Jordi "dacht ik aan". Alles in de game; het blijven werknamen.
 
-| Werktitel | Suggesties |
-|---|---|
-| Oerwouddorp | Copacabaña (*copa* = boomkruin + *cabaña* = hut, Copacabana), Las Copas |
-| Koffiedorp | Buenas Tazas (*buenas tardes* + *taza* = kopje), Tintico (Colombiaans zwart koffietje) |
-| Meren | Chocolago (chocola + *lago*), Lagolinda |
-| Rivierdorp | Mercanoa (*mercado* + *canoa*), Remolino (draaikolk) |
-| Vissersdorp | Calamarina (*calamar* + *marina*), Último Puerto (laatste haven) |
-| Haven | Puerto Adiós, Puerto Siesta |
-| Hoog meer | Titotora (Titicaca + *totora* = riet), Balsa Bay (*balsa* = rietboot) |
-| Kloofdorp | Balconcito (balkonnetje), Terrazul (*terraza* + *azul*) |
-| Watervalstad | Salpica (*salpicar* = spetteren), Aguarriba (*agua* + *arriba*) |
-| Wijnvallei | Malbeca (malbec), Uvita (druifje) |
-| Galápagos | Islas Curiosas, Galapalma |
-| League | Machu Pikachu, Alto Supremo |
-| Onweersmoeras | Relámpantano (*relámpago* = bliksem + *pantano* = moeras), Trueno Marsh |
-| Kratervallei | Valle Lunático, Luna Seca (droge maan) |
-| Tafelberg | Mesa Perdida (verloren tafel), Mesa Nublada |
-| Sneeuwtoppen | Dientes Blancos (witte tanden), Cumbre Blanca |
-| Gletsjer | Crujido Glacier (*crujido* = gekraak), Hielo Viejo (oud ijs) |
-| Waterval | Gran Garganta (grote keel), Trueno Falls |
-| Krimpwereld | Chiquitierra (*chiquita* + *tierra*), Hormiga Fields (mier) |
-| Kleurenberg | Mount Pintado (geverfd), Monte Arcoíris (regenboog) |
-| Schroothoop | Chatarra Yard (*chatarra* = schroot), Óxido Yard (roest) |
-| Nevelwoud | Neblina Woods (mist), Bosque Bruma |
-| Verdronken woud | Igapó Forest (woord uit het Tupi voor overstroomd bos), Raíz Mojada (natte wortel) |
-| Kruinwoud | Canopia (canopy + utopia), Dosel Woods |
-| Zwammenrijk | Hongolandia (*hongo* = paddenstoel), Hongo Hollow |
-| Fairy wereld | Duendia (*duende* = kaboutergeest), Hada Garden (fee) |
-| Wolken | Algodonia (*algodón* = katoen, ook in suikerspin), Nubelandia |
-| Verlaten ruïnes | Ruinas Mudas (zwijgende ruïnes), Las Olvidadas |
-| Psychic tempel | Templo Tranquilo, Mente Temple |
+| Naam | Werktitel | Betekenis |
+|---|---|---|
+| **Copa Cabaña** | Oerwouddorp | *copa* (boomkruin) + *cabaña* (hut), Copacabana |
+| **Buenas Tazas** | Koffiedorp | *buenas tardes* + *taza* (kopje); Jordi typte "Buenes" |
+| **Chocolago** | Meren | chocola + *lago* (meer) |
+| **Mercanoa** | Rivierdorp | *mercado* (markt) + *canoa* |
+| **Último Puerto** | Vissersdorp | laatste haven |
+| **Puerto Siesta** | Haven | haven waar niets gebeurt |
+| **Alto Bay** | Hoog meer | *alto* = hoog; naam van Jordi |
+| **Terrazul** | Kloofdorp | *terraza* + *azul* |
+| **Aguarriba** | Watervalstad | *agua* + *arriba* (boven) |
+| **Malbeca** | Wijnvallei | malbec (wijn) |
+| **Islas Curiosas** | Galápagos | nieuwsgierige/merkwaardige eilanden |
+| **Machu Pikachu** | League | Machu Picchu + Pikachu |
+| **Luna Seca** | Kratervallei | droge maan |
+| **Mesa Perdida** | Tafelberg | verloren tafel |
+| **Dientes Blancos** | Sneeuwtoppen | witte tanden |
+| **Hielo Viejo** | Gletsjer | oud ijs |
+| **Garganta Falls** | Waterval | *garganta* = keel; naam van Jordi |
+| **Painted Mountains** | Kleurenberg | naam van Jordi |
+| **Shady Woods** | Nevelwoud | naam van Jordi |
+| **Igapó Forest** | Verdronken woud | *igapó* = overstroomd bos in de Amazone |
+| **Canopia** | Kruinwoud | canopy + utopia |
+| **Hormiga Fields** | Krimpwereld | *hormiga* = mier |
+| **Shroomville** | Zwammenrijk | naam van Jordi |
+| **Gnometopia** | Fairy wereld | naam van Jordi |
+| **Cloud Concourse** | Wolken | naam van Jordi; past (84 van de 96 pixels) |
+| **Silent Ruins** | Verlaten ruïnes | naam van Jordi |
+| **Temple of Change** | Psychic tempel | naam van Jordi |
+| **Station Unknown** | Schroothoop | naam van Jordi |
+| **Placeholder Town** (naam van Jordi) | Glitch city | alsof iemand vergat de naam in te vullen; "Glitch City" is al een move van de Missingraph.-lijn |
+| **Blackout Bog** | Onweersmoeras | stroomuitval in het moeras ("is tof ja") |
+| **Rusty Rails** | Spoortunnel | de mijnkar |
+| **Mirror Cave** | IJsgrot | je spiegelbeeld loopt mee |
+| **Geyser Grotto** | Lagunegrot | de vier geisers |
+| **The Stargazer** (naam van Jordi) | Kratergrot | sterrenbeelden lopen |
+| **Midnight Line** | Spooktunnel | de trein van toen, begint bij Station Unknown |
+| **Meltwater Cave** | Gletsjergrot | drijvende ijsblokken |
+| **Cueva Club** | Discogrot | *cueva* = grot |
+| **Outer Sielo** | Ruimte | |
+
+Een naam mag hooguit 96 pixels breed zijn (regiokaart); Painted Mountains is met 95 het breedst.
+
+Accenten horen erin (Jordi: "nee mogen best met accenten. ik was lui").
+
+**Nog open:** de Salt Cave (werknaam, nog niet gebouwd) en onder water (heet nu gewoon Azul Strait).

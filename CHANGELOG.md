@@ -10003,6 +10003,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Nieuw: `assetkeur.py` en de vaste eisenlijst `docs/concept/kaarten/ASSET_EISEN.md` (van 153 naar 0 fouten).
 - Nog niet in de ROM; wacht op Jordi.
 
-### [v.0.0.2235] - Cumbia Canyon
+### [v.0.0.2235] - Proef: sfeerbeeld bij het eerste bezoek (La Caltura)
+- Jordi: "ja en ik twijfel of we dat dan kort animeren, dus dat je bijv een rivier ziet stromen of dat we een kort filmpje maken wat iets avontuurlijker is".
+- Twee varianten gemaakt om uit te kiezen: een beeld waarin dingen bewegen (3,6 s) en een filmpje met de kabelbaan mee de stad in (5,4 s). Blind gekeurd door een agent en daarna bijgewerkt. Niet in de ROM. `docs/concept/interface/sfeerbeeld/`.
+
+### [v.0.0.2236] - Cumbia Canyon
 - Jordi: Cumbia Canyon (Kloven). Op de regiokaart, in de naambalk en op de borden. Alle routes van de lijst hebben nu een naam.
 - Voorstellen voor 29 dorpen en bijzondere plekken (`LOCATIENAMEN.md`), wachten op Jordi.

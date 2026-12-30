@@ -66,13 +66,14 @@ async function haal(n){return doos[n]??=fetch('data/'+n+'.json').then(r=>{if(!r.
 
 function teken(d,t,f,uit){                     // zoals src/fu_battle_bg.c: kleurkringen, verloop per lijn, schuivende banden
   const k=d.kleur[t].slice(),p=uit.data;
-  for(const [r,tempo] of d.kring){const s=Math.floor(f/tempo)%r.length;r.forEach((c,i)=>k[c]=d.kleur[t][r[(i+s)%r.length]])}
+  for(const [r,tempo] of d.kring){const s=Math.floor(f/tempo)%r.length,e=d.zacht&&tempo>=8?Math.floor(f%tempo*16/tempo)/16:0;r.forEach((c,i)=>{const a=d.kleur[t][r[(i+s)%r.length]],b=d.kleur[t][r[(i+s+1)%r.length]];k[c]=e?a.map((v,j)=>v+(b[j]-v)*e):a})}
+  const o0=d.pix.length>W*H?t*W*H:0;
   d.banden.forEach(([y0,snel,golf],b)=>{
     const y1=b+1<d.banden.length?d.banden[b+1][0]:H,x0=Math.floor(f*snel/16);
     for(let y=y0;y<y1;y++){
       const w=golf?Math.floor(Math.sin(((y*(golf>2?7:19)+f*2)&255)*Math.PI/128)*256*golf/512):0,L=d.verloop[t][y];
       for(let x=0;x<240;x++){
-        const c=d.pix[y*W+((x+x0+w)&255)],q=c?k[c]:L,o=(y*240+x)*4;let [a,g,z]=q;
+        const c=d.pix[o0+y*W+((x+x0+w)&255)],q=c?k[c]:L,o=(y*240+x)*4;let [a,g,z]=q;
         if(d.bundel&&y<96){for(const X of [12,86]){const u=x-X-y/2;if((u>2&&u<13)||(u>16&&u<20)||(u>24&&u<30)){const e=(y<32?6:6-(y-32)/11)/16;a+=d.bundel[t][0]*e;g+=d.bundel[t][1]*e;z+=d.bundel[t][2]*e}}}
         p[o]=a;p[o+1]=g;p[o+2]=z;p[o+3]=255}}});
 }

@@ -80,7 +80,7 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =
 {
     [FU_BG_SALTERRA] =
     {
-        .tiles = sFuBgTiles_Salterra, .map = sFuBgMap_Salterra, .pal = sFuBgPal_Salterra, .cycles = sFuBgCycles_Salterra,
+        .tiles = sFuBgTiles_Salterra, .map = {sFuBgMap_Salterra, sFuBgMap_Salterra, sFuBgMap_Salterra}, .pal = sFuBgPal_Salterra, .cycles = sFuBgCycles_Salterra,
         .bandCount = 4, .bands = {{0, 4, 0}, {20, 0, 0}, {44, 0, 1}, {50, 0, 0}},
         .stopCount = 7, .stops = {0, 22, 38, 47, 48, 66, 111}, .flags = 0,
         .mirrorAxis = 0, .mirrorFrom = 0, .mirrorTo = 0, .mirrorAlpha = 0,
@@ -89,7 +89,7 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =
     },
     [FU_BG_JUNGLE] =
     {
-        .tiles = sFuBgTiles_Jungle, .map = sFuBgMap_Jungle, .pal = sFuBgPal_Jungle, .cycles = sFuBgCycles_Jungle,
+        .tiles = sFuBgTiles_Jungle, .map = {sFuBgMap_Jungle, sFuBgMap_Jungle, sFuBgMap_Jungle}, .pal = sFuBgPal_Jungle, .cycles = sFuBgCycles_Jungle,
         .bandCount = 1, .bands = {{0, 0, 0}},
         .stopCount = 6, .stops = {0, 20, 47, 48, 76, 111}, .flags = 2,
         .mirrorAxis = 0, .mirrorFrom = 0, .mirrorTo = 0, .mirrorAlpha = 0,
@@ -98,7 +98,7 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =
     },
     [FU_BG_HELADO] =
     {
-        .tiles = sFuBgTiles_Helado, .map = sFuBgMap_Helado, .pal = sFuBgPal_Helado, .cycles = sFuBgCycles_Helado,
+        .tiles = sFuBgTiles_Helado, .map = {sFuBgMap_Helado, sFuBgMap_Helado, sFuBgMap_Helado}, .pal = sFuBgPal_Helado, .cycles = sFuBgCycles_Helado,
         .bandCount = 2, .bands = {{0, 1, 4}, {16, 0, 0}},
         .stopCount = 6, .stops = {0, 24, 47, 48, 74, 111}, .flags = 0,
         .mirrorAxis = 0, .mirrorFrom = 72, .mirrorTo = 82, .mirrorAlpha = 8,
@@ -107,7 +107,7 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =
     },
     [FU_BG_KOSMOS] =
     {
-        .tiles = sFuBgTiles_Kosmos, .map = sFuBgMap_Kosmos, .pal = sFuBgPal_Kosmos, .cycles = sFuBgCycles_Kosmos,
+        .tiles = sFuBgTiles_Kosmos, .map = {sFuBgMap_Kosmos, sFuBgMap_Kosmos, sFuBgMap_Kosmos}, .pal = sFuBgPal_Kosmos, .cycles = sFuBgCycles_Kosmos,
         .bandCount = 3, .bands = {{0, 4, 0}, {27, 2, 0}, {45, 0, 0}},
         .stopCount = 8, .stops = {0, 26, 40, 47, 48, 56, 80, 111}, .flags = 1,
         .mirrorAxis = 0, .mirrorFrom = 72, .mirrorTo = 82, .mirrorAlpha = 9,
@@ -116,7 +116,7 @@ static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =
     },
     [FU_BG_SALTERRA_NAT] =
     {
-        .tiles = sFuBgTiles_Salterra_nat, .map = sFuBgMap_Salterra_nat, .pal = sFuBgPal_Salterra_nat, .cycles = sFuBgCycles_Salterra_nat,
+        .tiles = sFuBgTiles_Salterra_nat, .map = {sFuBgMap_Salterra_nat, sFuBgMap_Salterra_nat, sFuBgMap_Salterra_nat}, .pal = sFuBgPal_Salterra_nat, .cycles = sFuBgCycles_Salterra_nat,
         .bandCount = 4, .bands = {{0, 4, 0}, {20, 0, 0}, {48, 0, 1}, {53, 0, 0}},
         .stopCount = 8, .stops = {0, 22, 38, 47, 48, 60, 80, 111}, .flags = 0,
         .mirrorAxis = 9, .mirrorFrom = 86, .mirrorTo = 112, .mirrorAlpha = 7,

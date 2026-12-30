@@ -40,6 +40,8 @@
 #define WEATHER_MIX_MAX 7
 #define FLAG_LAST_MON   (1 << 0)   // geen dag en nacht; de tweede kleurstelling komt bij de laatste Pokemon van een trainer
 #define FLAG_BEAMS      (1 << 1)
+#define FLAG_SMOOTH     (1 << 2)   // trage kleurkringen vloeien over in plaats van te springen
+#define SMOOTH_MIN_SPEED 8
 #define FLAKE_COUNT 12
 #define BEAM_COUNT  4
 #define TAG_FLAKE   0xF0B6
@@ -57,7 +59,7 @@ struct FuBgCycle
 struct FuBgScene
 {
     const u32 *tiles;
-    const u32 *map;
+    const u32 *map[3];             // dag, avond, nacht
     const u16 (*pal)[PAL_COUNT];
     const struct FuBgCycle *cycles;
     u8 bandCount;
@@ -204,12 +206,21 @@ static void BuildPalette(void)
         sPal[i] = ToneColor(&scene->pal[0][i], &scene->pal[1][i], &scene->pal[2][i]);
     for (cycle = scene->cycles; cycle->count != 0; cycle++)
     {
-        u32 step = (sFrame / cycle->speed) % cycle->count;
+        u32 step = (sFrame / cycle->speed) % cycle->count, mix = 0;
+
+        if ((scene->flags & FLAG_SMOOTH) && cycle->speed >= SMOOTH_MIN_SPEED)
+            mix = (sFrame % cycle->speed) * 16 / cycle->speed;
         for (i = 0; i < cycle->count; i++)
         {
-            u32 from = (i + step) % cycle->count;
+            u32 from = (i + step) % cycle->count, to = (from + 1) % cycle->count;
             if (cycle->slot[i] != 0)
-                sPal[cycle->slot[i]] = ToneColor(&cycle->color[0][from], &cycle->color[1][from], &cycle->color[2][from]);
+            {
+                u16 color = ToneColor(&cycle->color[0][from], &cycle->color[1][from], &cycle->color[2][from]);
+
+                if (mix != 0)
+                    color = MixColor(color, ToneColor(&cycle->color[0][to], &cycle->color[1][to], &cycle->color[2][to]), mix);
+                sPal[cycle->slot[i]] = color;
+            }
         }
     }
     if (sWeatherMix != 0)
@@ -679,7 +690,7 @@ bool32 FuBattleBg_Load(void)
     if (!(sFuBgScenes[sScene].flags & FLAG_LAST_MON))
         sTone = ToneByClock();
     DecompressDataWithHeaderVram(sFuBgScenes[sScene].tiles, (void *)BG_CHAR_ADDR(2));
-    DecompressDataWithHeaderVram(sFuBgScenes[sScene].map, (void *)BG_SCREEN_ADDR(26));
+    DecompressDataWithHeaderVram(sFuBgScenes[sScene].map[(sFuBgScenes[sScene].flags & FLAG_LAST_MON) ? 0 : sTone], (void *)BG_SCREEN_ADDR(26));
     BuildPalette();
     LoadPalette(sPal, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     LoadPalette(&sPal[48], BG_PLTT_ID(7), PLTT_SIZE_4BPP);

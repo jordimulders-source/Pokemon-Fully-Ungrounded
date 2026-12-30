@@ -106,6 +106,7 @@ def gevecht(wat,film=False):
     for _ in range(3000):
         if l.veld(): break
         c=m.u32[CTRL]&~1
+        if c in KEUZE['HandleInputChooseAction'] and A[2]!='verlies': q=stat('gBattleMons'); m.u16[q+42]=m.u16[q+46]      # we testen de gym, niet de balans: elke beurt volle HP
         if c in KEUZE['HandleInputChooseMove']: beurt+=1; e.press(('LEFT','DOWN','RIGHT','UP')[beurt%4],hold=2,after=6)      # elke beurt een andere move, dan raken de PP niet op
         e.press('A' if c in KEUZE['HandleInputChooseAction'] or c in KEUZE['HandleInputChooseMove'] else 'B',hold=2,after=10)
     e.run=f; u=m.u8[UITK]; ok(f'{wat}: gevecht klaar, uitslag {u}',l.veld())

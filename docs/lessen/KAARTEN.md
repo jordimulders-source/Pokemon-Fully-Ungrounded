@@ -284,6 +284,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Dorpen worden vanzelf aangekleed** vanaf zes gebouwen (`dorp.py`; thema via `dorp=` in `wereld.py`). Zit een kaart al vol tegels, neem `krap` of `sober`, anders gaan het embleem van het Center en de letters van de Mart kapot (`zout.sielo_embleem` beschermt ze).
 - **`rondreis.py` meldt "FOUT" bij een uitgang waar je dwars overheen kunt lopen** (Strandstad naar zee): de tester glijdt erlangs. Eerst met losse stappen naar de uitgang lopen voor je de kaart aanpast.
 
+- **Eén voorwerp, één kijkhoek:** bij samengestelde dingen (parasol met tafel en krukjes) elk rond vlak even plat maken. `parasol.py` zet 3D-vormen met één hoek `s` op het scherm; dat kan ook voor andere ronde dingen.
+
 ## Berghelling en mijn als één geheel (30 dec, `nevado.py`, `spoortunnel()`)
 - **Eén geheel in plaats van tunnels:** teken bij een berg de randen van de plateaus als lijnen over de hele breedte (`hf`), en bij een grot één grote gedeelde ruimte (de put) waar alle zalen aan liggen. Pas daarna paden en spullen.
 - **Alleen omlaag:** `landschap.glijbaan()` legt een baan losse aarde in een wand van drie rijen; de rand moet er recht zijn. Omhoog blijkt in de emulator echt niet te kunnen.

@@ -688,6 +688,7 @@ def main():
 SCENES = (salterra, jungle, helado, kosmos, salterra_nat)
 # door Jordi goedgekeurde schetsen uit docs/concept/gevechtsachtergronden/r6: (groepsbestand, versie, naam in de ROM). Volgorde = enum in include/fu_battle_bg.h, na SCENES
 R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), ('bos', 'nevelwoud_2', 'nevelwoud'), ('droog', 'rodelagune_2', 'rodelagune'),
-      ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'))
+      ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'),
+      ('droog', 'cactuswoestijn_2', 'cactuswoestijn'), ('droog', 'kloven_2', 'kloven'), ('droog', 'woestijnroute_2', 'woestijnroute'), ('water', 'strandroute_3', 'strandroute'), ('water', 'waterval_2', 'waterval'))
 if __name__ == '__main__':
     main()

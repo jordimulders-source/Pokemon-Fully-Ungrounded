@@ -47,3 +47,4 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
   - Amara: Turtonator, Kingdra, Exeggutor (Alola), Supernyx, Shelgon
   - Siouxsie: Salazzle, Drapion, Venomoth, Roserade, Seviper
   - Ray: Ludicolo, Pitarex, Tangrowth, Exeggutor, Guarangle
+- **Ignacio (Jordi, 30 dec, letterlijk):** "ik dacht aan blasphlamous voor ignacio, maar vraag me af of dat niet net te vroeg is, hitmonlee moet sws ook in zijn team". Hitmonlee (regional) zit dus vast in het team. Blasphlamous evolueert op 32, de ace van gym 3 staat op ±30. Voorstel van Claude: ace Blasphlamous op lv 32, de rest van het team rond 30; evolutielevel (keuze van Jordi) blijft 32. Wacht op Jordi.

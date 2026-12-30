@@ -2,10 +2,10 @@
 Uit de map gymleaders: python3 ow/omzet_r1.py"""
 import sys, os, numpy as np
 from PIL import Image, ImageDraw
-sys.argv=['omzet','hiker']; H=os.getcwd(); R=os.path.abspath('../../../..'); os.chdir(R); sys.path.insert(0,R+'/docs/concept/sprites/trainers_sielo')
+A=sys.argv[1:]; sys.argv=['omzet','hiker']; H=os.getcwd(); R=os.path.abspath('../../../..'); os.chdir(R); sys.path.insert(0,R+'/docs/concept/sprites/trainers_sielo')
 import omzet as O
 os.chdir(H)
-N='salvador nieves ignacio amara siouxsie joaninha ray cosmo'.split()
+N=A or 'salvador nieves ignacio amara siouxsie joaninha ray cosmo'.split()   # losse namen: alleen die, zonder vel
 def vakken(a):
     """binnenranden van de drie grijze vakken"""
     g=(abs(a-a.mean(2,keepdims=True)).max(2)<14)&(a.mean(2)>150)&(a.mean(2)<225)
@@ -31,6 +31,7 @@ for n in N:
     if G[31].any(): G=np.vstack([G[1:],G[:1]*0])   # voeten op rij 30, zoals alle Emerald-leaders
     print('  hoog',[int(np.ptp(np.nonzero(G[:,k*16:k*16+16].any(1))[0])+1) for k in range(3)],'onder',[int(np.nonzero(G[:,k*16:k*16+16].any(1))[0].max()) for k in range(3)])
     O.bewaar(G,P,f'ow/r1/{n}.png'); uit[n]=1
+if A: sys.exit()
 def rgb(i,bg):
     k=np.array(i); r=np.array(i.convert('RGB')); r[k==0]=bg; return Image.fromarray(r)
 bg=(150,200,140); s=7; W=Image.new('RGB',(4*(48*s+30)+10,2*(26*s+36)+2*(26*5+22)+40),(235,240,232)); d=ImageDraw.Draw(W)

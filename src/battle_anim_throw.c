@@ -5,6 +5,7 @@
 #include "battle_interface.h"
 #include "decompress.h"
 #include "dma3.h"
+#include "fu_battle_bg.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "m4a.h"
@@ -1977,7 +1978,9 @@ u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 spritePalNum, u32 selectedPalette
 {
     u8 taskId;
 
-    if (selectedPalettes == 14) // de gewone achtergrond; eigen scenes hebben meer paletten
+    if (selectedPalettes == 14 && FuBattleBg_FinaleRuns()) // de zaal barst open: het landschap heeft zijn eigen lichtflits
+        selectedPalettes = 0;
+    else if (selectedPalettes == 14) // de gewone achtergrond; eigen scenes hebben meer paletten
         selectedPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
     taskId = CreateTask(Task_FadeMon_ToBallColor, 5);
     gTasks[taskId].tBallId = ballId;

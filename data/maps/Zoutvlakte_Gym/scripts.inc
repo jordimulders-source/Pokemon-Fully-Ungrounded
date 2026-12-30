@@ -1399,10 +1399,6 @@ Zoutvlakte_Gym_EventScript_Npc1::
 	msgbox Zoutvlakte_Gym_Text_Npc1, MSGBOX_NPC
 	end
 
-Zoutvlakte_Gym_EventScript_Podium::
-	msgbox Zoutvlakte_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Zoutvlakte_Gym_Text_Leeg:
 	.string "The plug is out. All of the sand\n"
 	.string "went down.$"
@@ -1470,7 +1466,11 @@ Zoutvlakte_Gym_Text_Npc1:
 	.string "you pull. A plug does not go back\l"
 	.string "in.$"
 
-Zoutvlakte_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader. There\n"
-	.string "is a thin layer of salt on it.$"
+Zoutvlakte_Gym_EventScript_Leader::
+	msgbox Zoutvlakte_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Zoutvlakte_Gym_Text_Leader:
+	.string "I am Salvador, the Gym Leader of\n"
+	.string "Salterra.$"
 

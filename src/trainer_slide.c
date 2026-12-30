@@ -8,6 +8,7 @@
 #include "battle_z_move.h"
 #include "data.h"
 #include "event_data.h"
+#include "fu_battle_bg.h"
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
@@ -206,7 +207,7 @@ static bool32 ShouldRunTrainerSlideLastSwitchIn(enum BattlerId battler, enum Tra
 
         return (CountUsablePartyMons(oppositeBattler) == 0 && CountUsablePartyMons(oppositePartner) == 0);
     }
-    return !CanBattlerSwitch(battler);
+    return FuBattleBg_FinaleDue() || !CanBattlerSwitch(battler); // finale: de leider praat voor de worp
 }
 
 static bool32 ShouldRunTrainerSlideLastHalfHP(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)

@@ -10453,7 +10453,33 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
 - Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.
 
-### [v.0.0.2344] - ROM opgeruimd: 2,9 MB erbij
+### [v.0.0.2344] - Gymleaders in hun gyms
+- Salvador, Ignacio, Joaninha, Ray en Cosmo staan op het podium van hun gym en zeggen wie ze zijn (plaatshouder, nog geen gevecht).
+- De sprites van Amara en Siouxsie zitten in de ROM en wachten op hun gymzaal.
+- Tweede overworld van Nieves omgezet; wacht op Jordi.
+
+### [v.0.0.2345] - Overworlds van Pokémon: ronde 1 binnen
+- Acht modellen van Gemini bekeken op ware grootte (`docs/concept/sprites/extra_sprites/vel_eerst_r1.png`); wachten op Jordi.
+- Scrapstack, Mamallpa en Yakuray staan opnieuw klaar in de balie, nu met een echte overworld als tweede bijlage (idee van Jordi).
+
+### [v.0.0.2346] - Gymleaders: Nieves en Salvador opnieuw
+- Nieves krijgt een vol, rond kapsel en Salvador nieuwe schaduwen: twee prompts in de Gemini-balie.
+
+### [v.0.0.2347] - Salvador: nieuwe tinten
+- Licht en schaduw op gezicht, haar, armen en hemd van zijn overworld; de vorm is gelijk gebleven.
+
+### [v.0.0.2348] - Nieves in haar gym
+- Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
+- Salvadors nieuwe tinten zijn goedgekeurd.
+
+### [v.0.0.2349] - Overworlds van Pokémon: alles opnieuw
+- Jordi: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken" en "laten we gewoon opnieuw doen". Alle acht staan als ronde 2 in de balie, met echte overworlds als voorbeeld voor maat en stijl.
+
+### [v.0.0.2350] - Gymfinale: de leider spreekt eerst
+- Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
+- De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.
+
+### [v.0.0.2351] - ROM opgeruimd: 2,9 MB erbij
 - Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
 - Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
 - Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.

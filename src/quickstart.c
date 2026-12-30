@@ -87,7 +87,7 @@ static void CB2_SkipToNewGame(void)
 #if IS_FRLG
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
 #else
-        SetProtagonist(Random() % 4 + (gSaveBlock2Ptr->playerGender == FEMALE ? PROTAGONIST_KYLIE : PROTAGONIST_MADS));
+        SetProtagonist(gSaveBlock2Ptr->playerGender == FEMALE ? PROTAGONIST_DEFAULT_FEMALE : PROTAGONIST_DEFAULT_MALE);
         const u8 *textPtr = GetProtagonistName(GetProtagonist(), 0);
 #endif
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);

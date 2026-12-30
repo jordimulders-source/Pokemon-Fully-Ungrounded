@@ -10321,8 +10321,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
 
 ### [v.0.0.2311] - De negen protagonisten in de game
-- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Xzoyc zit erin, maar is alleen via het debugmenu te kiezen tot zijn geheim vastligt.
+- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Eduardo en Selena zijn de standaard en staan vooraan. Xzoyc zit verstopt in het keuzescherm.
 - Alle negen hebben eigen sprites voor lopen, rennen, surfen, duiken, vissen, field moves, gevecht, trainerkaart en wereldkaart. De armen volgen de houding van Brendan.
 - Ophélie zwaait nu met haar armen; de losse handpixels van Donna en Selena zijn weg.
-- Oude saves krijgen Mads of Kylie; wisselen kan in het debugmenu.
+- Oude saves krijgen Eduardo of Selena; wisselen kan in het debugmenu.
 - Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.

@@ -43,13 +43,13 @@ static const struct
     [PROTAGONIST_XZOYC] = {{COMPOUND_STRING("Xzoyc"), COMPOUND_STRING("Zuvo"), COMPOUND_STRING("Oolu"), COMPOUND_STRING("Human")}, sIcon_Xzoyc, sPal_Xzoyc, MALE},
 };
 
-// In de save staat protagonist + 1; 0 = oude save, dan de eerste van dat geslacht.
+// In de save staat protagonist + 1; 0 = oude save, dan de standaard van dat geslacht.
 enum Protagonist GetProtagonist(void)
 {
     u32 value = gSaveBlock1Ptr->fuProtagonist;
 
     if (value == 0 || value > PROTAGONIST_COUNT)
-        return gSaveBlock2Ptr->playerGender == FEMALE ? PROTAGONIST_KYLIE : PROTAGONIST_MADS;
+        return gSaveBlock2Ptr->playerGender == FEMALE ? PROTAGONIST_DEFAULT_FEMALE : PROTAGONIST_DEFAULT_MALE;
     return value - 1;
 }
 
@@ -57,6 +57,23 @@ void SetProtagonist(enum Protagonist protagonist)
 {
     gSaveBlock1Ptr->fuProtagonist = protagonist + 1;
     gSaveBlock2Ptr->playerGender = sProtagonists[protagonist].gender;
+}
+
+enum Protagonist GetNextProtagonistChoice(s32 step, bool32 withXzoyc)
+{
+    static const u8 sChoices[PROTAGONIST_COUNT] =
+    {
+        PROTAGONIST_DEFAULT_MALE, PROTAGONIST_DEFAULT_FEMALE, PROTAGONIST_MADS, PROTAGONIST_JUNINHO,
+        PROTAGONIST_CARLOS, PROTAGONIST_KYLIE, PROTAGONIST_DONNA, PROTAGONIST_OPHELIE, PROTAGONIST_XZOYC,
+    };
+    u32 i, count = withXzoyc ? PROTAGONIST_COUNT : PROTAGONIST_CHOICES;
+
+    for (i = 0; i < count - 1; i++)
+    {
+        if (sChoices[i] == GetProtagonist())
+            break;
+    }
+    return sChoices[(i + count + step) % count];
 }
 
 enum TrainerPicID GetProtagonistTrainerPic(void)

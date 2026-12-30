@@ -157,6 +157,16 @@
 // Static RAM declarations
 
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
+// Xzoyc in het keuzescherm (Jordi, 30 dec: "per ongeluk of met goed opletten in het menu"): na een vol rondje in dezelfde
+// richting staat zijn naam even in het vak; druk dan op A of blader terug. Wie drie rondjes doorbladert, komt hem vanzelf tegen.
+#define XZOYC_GLITCH_FRAMES 60
+#define XZOYC_LAPS          3
+static EWRAM_DATA struct
+{
+    s8 steps;    // stappen achter elkaar in dezelfde richting (min = links)
+    u8 glitch;   // frames dat zijn naam nog te zien is
+    bool8 found; // blijft daarna gewoon in het rijtje staan
+} sXzoyc = {0};
 
 static u8 sBirchSpeechMainTaskId;
 
@@ -188,7 +198,7 @@ static void LoadMainMenuWindowFrameTiles(u8, u16);
 static void DrawMainMenuWindowBorder(const struct WindowTemplate *, u16);
 static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8);
 static void Task_NewGameBirchSpeech_ChooseGender(u8);
-static void NewGameBirchSpeech_ShowGenderMenu(void);
+static void NewGameBirchSpeech_ShowGenderMenu(enum Protagonist);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
 static void Task_NewGameBirchSpeech_WhatsYourName(u8);
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8);
@@ -409,6 +419,8 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetAllPicSprites();
+    SetProtagonist(PROTAGONIST_DEFAULT_MALE);
+    memset(&sXzoyc, 0, sizeof(sXzoyc));
     AddBirchSpeechObjects(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
@@ -607,35 +619,83 @@ static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8 taskId)
 {
     if (!RunTextPrintersAndIsPrinter0Active())
     {
-        NewGameBirchSpeech_ShowGenderMenu();
+        NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
         gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender;
     }
 }
 
-// Fully Ungrounded: links/rechts loopt langs de acht protagonisten, A kiest
+// Geeft TRUE als deze stap bij Xzoyc uitkomt
+static bool32 IsStepToXzoyc(s32 step)
+{
+    bool32 wasGlitching = sXzoyc.glitch != 0;
+
+    sXzoyc.glitch = 0;
+    if (sXzoyc.found)
+        return FALSE;
+    if (step * sXzoyc.steps < 0) // omgekeerd
+    {
+        sXzoyc.steps = 0;
+        if (wasGlitching)
+            return TRUE;
+    }
+    sXzoyc.steps += step;
+    if (abs(sXzoyc.steps) == PROTAGONIST_CHOICES * XZOYC_LAPS)
+        return TRUE;
+    if (sXzoyc.steps % PROTAGONIST_CHOICES == 0)
+        sXzoyc.glitch = XZOYC_GLITCH_FRAMES;
+    return FALSE;
+}
+
+// Fully Ungrounded: links/rechts loopt langs de protagonisten, A kiest
 static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
 {
     s32 step = 0;
+    bool32 toXzoyc = FALSE;
+
+    if (sXzoyc.glitch == XZOYC_GLITCH_FRAMES)
+        NewGameBirchSpeech_ShowGenderMenu(PROTAGONIST_XZOYC);
+    if (sXzoyc.glitch != 0 && --sXzoyc.glitch == 0)
+        NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
 
     if (JOY_NEW(A_BUTTON | START_BUTTON))
     {
-        PlaySE(SE_RG_BALL_CLICK);
-        SetProtagonist(GetProtagonist());
-        NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
-        return;
+        if (sXzoyc.glitch == 0)
+        {
+            PlaySE(SE_RG_BALL_CLICK);
+            SetProtagonist(GetProtagonist());
+            NewGameBirchSpeech_ClearGenderWindow(1, 1);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            return;
+        }
+        sXzoyc.glitch = 0;
+        toXzoyc = TRUE;
     }
-    if (JOY_REPEAT(DPAD_RIGHT | DPAD_DOWN))
+    else if (JOY_REPEAT(DPAD_RIGHT | DPAD_DOWN))
+    {
         step = 1;
+    }
     else if (JOY_REPEAT(DPAD_LEFT | DPAD_UP))
-        step = PROTAGONIST_CHOICES - 1;
-    if (step == 0)
+    {
+        step = -1;
+    }
+    if (step != 0)
+        toXzoyc = IsStepToXzoyc(step);
+    else if (!toXzoyc)
         return;
 
-    PlaySE(SE_SELECT);
     gTasks[taskId].tOldPicId = GetProtagonistTrainerPic();
-    SetProtagonist((GetProtagonist() + step) % PROTAGONIST_CHOICES);
-    NewGameBirchSpeech_ShowGenderMenu();
+    if (toXzoyc)
+    {
+        PlaySE(SE_M_TELEPORT);
+        sXzoyc.found = TRUE;
+        SetProtagonist(PROTAGONIST_XZOYC);
+    }
+    else
+    {
+        PlaySE(SE_SELECT);
+        SetProtagonist(GetNextProtagonistChoice(step, sXzoyc.found));
+    }
+    NewGameBirchSpeech_ShowGenderMenu(GetProtagonist());
     gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
     NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 0);
     gTasks[taskId].func = Task_NewGameBirchSpeech_SlideOutOldGenderSprite;
@@ -1217,9 +1277,9 @@ static void NewGameBirchSpeech_StartFadePlatformOut(u8 taskId, u8 delay)
 #undef tDelay
 #undef tDelayTimer
 
-static void NewGameBirchSpeech_ShowGenderMenu(void)
+static void NewGameBirchSpeech_ShowGenderMenu(enum Protagonist protagonist)
 {
-    const u8 *name = GetProtagonistName(GetProtagonist(), 0);
+    const u8 *name = GetProtagonistName(protagonist, 0);
 
     DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[1], 0xF3);
     FillWindowPixelBuffer(1, PIXEL_FILL(1));

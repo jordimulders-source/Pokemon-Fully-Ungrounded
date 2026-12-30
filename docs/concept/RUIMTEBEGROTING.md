@@ -1,6 +1,6 @@
 # Ruimtebegroting (26 dec, bijgewerkt 30 dec)
 
-**Stand 30 dec: gebruikt 19,2 MB, vrij 12,8 MB**, na de opruiming (oude tilesets, oude Pokémon-muziek, afgevallen versies; 2,9 MB). Nog te doen volgens de schatting van 30 dec, zonder muziek: 5,2 tot 5,6 MB (kaarten 2,3; ±30 Pokémon 0,5 tot 0,9; overgangen, intro's, dialogen en trainers 1,0; gymfinales en achtergronden 0,9; altijd leeg 0,5). **Er blijft dus ±7 MB over voor muziek.** De tabel hieronder is de verdeling van 26 dec.
+**Stand 30 dec: gebruikt 19,0 MB, vrij 13,0 MB**, na de opruiming (oude tilesets, oude Pokémon-muziek, afgevallen versies; 2,9 MB). Nog te doen volgens de schatting van 30 dec, zonder muziek: 5,2 tot 5,6 MB (kaarten 2,3; ±30 Pokémon 0,5 tot 0,9; overgangen, intro's, dialogen en trainers 1,0; gymfinales en achtergronden 0,9; altijd leeg 0,5). **Er blijft dus ±7 MB over voor muziek.** De tabel hieronder is de verdeling van 26 dec.
 
 Nog te winnen, wacht op Jordi: oude Hoenn- en Kanto-personages (trainerplaatjes, ruggen, overworlds; ±0,3 MB) en Pokémon-iconen comprimeren (±0,4 MB, kan de pc-boxen trager maken).
 
@@ -20,7 +20,7 @@ ROM 32 MB. **Gebruikt 20,44 MB, vrij 11,56 MB** (met Canopia (Kruinwoud) erin). 
 | **Niet ingedeeld** | **1,36** | tegenvallers; hiervan blijft 0,5 MB altijd leeg (doel van Jordi: minstens 512 KB vrij bij de 1.0) | |
 | **Totaal** | **11,56** | | |
 
-## Tussenstand (30 dec, gemeten: 22,12 MB gebruikt, 9,88 MB vrij)
+## Tussenstand vóór de opruiming (30 dec, gemeten: 22,12 MB gebruikt, 9,88 MB vrij)
 Vraag van Jordi: past alles nog met de gymfinales, "mogelijk nog 30 pokemon erbij, extra maps, veel muziek [...] transitie schermen, dialogen en nieuwe trainers"?
 
 | Nog te komen | MB | Basis |

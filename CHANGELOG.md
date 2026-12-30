@@ -10479,7 +10479,17 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
 - De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.
 
-### [v.0.0.2351] - ROM opgeruimd: 2,9 MB erbij
+### [v.0.0.2347] - Regiaqua: overworld bijna af
+- Op de maat van Regirock, Regice en Registeel, zeven stippen met schaduw; Jordi neigt naar versie B, wacht op zijn akkoord. Nog niet in de ROM.
+- Pokémon krijgen alleen loopframes als ze echt rondlopen (Jordi: "we doen geen following pokemon").
+
+### [v.0.0.2351] - Regiaqua: overworld af
+- Goedgekeurd door Jordi ("Regiaqua is af"): voor, achter en opzij, met shiny; aangesloten en in de emulator bekeken. Hij gaat mee in de ROM zodra hij op een kaart staat.
+
+### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
+- De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.
+
+### [v.0.0.2353] - ROM opgeruimd: 2,9 MB erbij
 - Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
 - Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
 - Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.

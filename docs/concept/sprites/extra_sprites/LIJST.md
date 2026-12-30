@@ -19,7 +19,7 @@ Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Kunturay, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
 | Pumakay, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
 | Yakuray, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
-| Regiaqua, overworld | Legendary. Staat in de wereld als je hem vindt. | besloten |
+| Regiaqua, overworld | Legendary. Staat in de wereld als je hem vindt. | **af** |
 | Regicosmo, overworld | Legendary. Staat in de wereld als je hem vindt. | besloten |
 
 ## Overworld erbij (45)

@@ -7792,6 +7792,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Regiaqua)
+        OVERWORLD(
+            sPicTable_Regiaqua,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Regiaqua,
+            gShinyOverworldPalette_Regiaqua
+        )
         .isSubLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,

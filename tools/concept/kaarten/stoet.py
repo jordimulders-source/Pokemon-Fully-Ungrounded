@@ -7,6 +7,7 @@ import sys,os,subprocess,tempfile
 from gymzaal import *
 from stoet_decor import *
 from binnen import slingers
+import gymdelen as gd
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/stoet/'
 Z1="""######A######
 ####..1..####
@@ -132,16 +133,12 @@ def teken():
     for i,(x,y) in enumerate(mats):
         for a in (x-1,x+1): K.dicht[:,y,a]=True
         for a in (() if i<3 else (x-1,x+1)): schaduw(a*P+3,y*P+9,a*P+15,y*P+15); staat('bloempot',bloempot(),a,y+1,1,dy=-1)
-        X,Y=x*P,y*P; K.gedrag[y,x]=MBN['MB_SOUTH_ARROW_WARP']; mat=C(16,16); mat.r(0,0,15,15,ROOD[1])
-        for j,k in ((0,ROOD[4]),(1,GOUD[1]),(2,GOUD[1]),(3,ROOD[3]),(12,ROOD[3]),(13,GOUD[1]),(14,GOUD[1]),(15,ROOD[4])): mat.r(0,j,15,j,k)
-        [mat.p(e+a,7+b,WIT) for e in (4,11) for a,b in ((0,-2),(-1,-1),(0,-1),(1,-1),(-2,0),(-1,0),(0,0),(1,0),(2,0),(-1,1),(0,1),(1,1),(0,2))]; mat.r(0,0,0,15,ROOD[4]); mat.r(15,0,15,15,ROOD[4]); grond('mat',mat,X,Y)
+        X,Y=x*P,y*P; K.gedrag[y,x]=MBN['MB_SOUTH_ARROW_WARP']; mat=gd.mat(); grond('mat',mat,X,Y)
     K.poort_uit=groep
     # ---- zaal van de leader: de koningin van de optocht staat achter het podium, links en rechts nog een wagen
     x0,y0=HAL['x']+1,HAL['y']; cx=x0+6; D['matten'].append(mats[3])
-    pod=C(80,40); pod.r(0,0,79,39,LIJN); pod.r(1,1,78,31,KALK[1]); pod.r(1,1,78,2,KALK[0]); pod.r(1,1,2,31,KALK[0]); pod.r(77,3,78,31,KALK[2]); pod.r(1,32,78,38,KALK[3]); pod.r(1,32,78,32,GOUD[0]); pod.r(1,33,78,33,GOUD[2])
-    for i in range(6,72,8): pod.r(i,35,i+4,37,MAGR[1]); pod.r(i,35,i+4,35,MAGR[0]); pod.r(i+4,35,i+4,37,MAGR[2])
-    pod.r(6,5,73,28,ROOD[4]); pod.r(7,6,72,27,BLAD[1]); weave(pod,8,6,64,ROOD); weave(pod,8,22,64,ROOD); gymschild(pod,40,17,BLAD,t_kever,12); schaduw((cx-2)*P+4,(y0+8)*P,(cx+3)*P+3,(y0+9)*P+9); grond('podium',pod,(cx-2)*P,(y0+7)*P)
-    for naam,c,r_,b,d,f,dx in (('koningsvlinder',3,4,7,3,koningsvlinder,0),('zuil',2,8,1,1,zuil6,-3),('zuil',10,8,1,1,zuil6,3),('bloemwagen',0,11,3,2,W_(3,bloemen,TURK,KALK),0),('keverwagen',10,11,3,2,W_(3,kever(HERA),MAGR,GEEL5),0)):
+    pod=gd.podium(BLAD,t_kever); schaduw((cx-2)*P+4,(y0+8)*P,(cx+3)*P+3,(y0+9)*P+9); grond('podium',pod,(cx-2)*P,(y0+7)*P)
+    for naam,c,r_,b,d,f,dx in (('koningsvlinder',3,4,7,3,koningsvlinder,0),('zuil',3,8,1,1,lambda:gd.zuil(BLAD),-2),('zuil',9,8,1,1,lambda:gd.zuil(BLAD),2),('bloemwagen',0,11,3,2,W_(3,bloemen,TURK,KALK),0),('keverwagen',10,11,3,2,W_(3,kever(HERA),MAGR,GEEL5),0)):
         schaduw((x0+c)*P+3+dx,(y0+r_)*P+6,(x0+c+b)*P+3+dx,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b,dx=dx); K.dicht[:,y0+r_:y0+r_+d,x0+c:x0+c+b]=True
     D['leader']=(cx,y0+8)
     # ---- deuren achterom, ramen en slingers
@@ -170,7 +167,7 @@ def overlap(K,D):
     print('voorwerpen',sum(q[1]==0 for q,_ in m),'overlappingen',fout); return fout
 MAG=set()                                                       # paren die elkaar mogen raken
 # reeksen die in deze zaal bewust samenvallen, anders verspringen planken, goud en randen per tegel
-SAMEN=dict(l201030='202048 181828 301828 402030 283858 281838 283068 283868 482050 502838 183840 282840 581840 382848 404060 403858 582850',l887898='8890a8 9890a0 687088 c0b8b8 a0a8b8 b8a0a0',l584868='585878 706880 685070 683838',l48a0a0='387088',lf8f0d8='e8e0d8 f8e8c8 f8f8f8',
+SAMEN=dict(l201030='202048 181828 301828 402030 283858 281838 283068 283868 482050 502838 183840 282840 581840 382848 404060 403858 582850',l887898='8890a8 9890a0 687088 a0a8b8 b8a0a0',l584868='585878 706880 685070 683838',l48a0a0='387088',lf8f0d8='f8e8c8 f8f8f8',
     lf8f8b0='f8f8c0 f8e8a0',lf8e050='f8d858 f8d848',le8b030='d8a038',la87030='986030 905840',ld8f880='c8f078',l98d848='80d058',l307850='287050 58a848 48a050',lf8c8e8='f8d8d0 f8a8a8',lf080c0='e07890',lc84898='a85078 883078',lb87890='804868',l70c0e8='50b0e8',l6078d0='485090 3880d0 4078b8',lb8f0f8='98e0f8',le0d0b8='d0d8e0')
 GELIJK={v:n[1:] for n,l in SAMEN.items() for v in l.split()}
 MENSEN=[('gym_guy',ZALEN[0]['x']+1+9,ZALEN[0]['y']+2+6,"Happy carnival! Talk to a dancer and they will join your line.|Every drum of a color has to be stepped on at the same time. The curtain does the rest.|And you cannot walk through your own line. People have tried. There was a lot of apologizing.")]

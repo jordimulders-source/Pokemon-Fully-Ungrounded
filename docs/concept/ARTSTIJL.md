@@ -17,7 +17,11 @@ Dit is de enige bron voor de stijl van de hele game. Verandert de stijl, dan eer
 | Netheid | "dus geen vlekjes"; voorwerpen mogen elkaar "niet onnodig overlappen" | Jordi, 26 en 27 dec |
 | Vulling | "wij gaan meer versieren en vol zetten", maar een kamer niet "erg druk", "logischer, netter" | Jordi, 25 en 27 dec |
 | Eén game | "alle gebouwen moeten overduidelijk uit dezelfde game komen qua artstijl" | Jordi, 22 dec |
-| Vaste onderdelen | Wat overal terugkomt (podium en Poké Ball-zuilen in gyms, deuren, trappen, borden, potten) heeft één vorm en maat; alleen de kleur of het embleem wisselt. | voorstel |
+| Vaste onderdelen | Wat overal terugkomt heeft één vorm en maat; alleen de kleur of het embleem wisselt. "de zuilen zijn telkens anders getekend". In gymzalen: zuil, podium en mat alleen uit `tools/concept/kaarten/gymdelen.py`. | Jordi, 30 dec (zuilen); de rest voorstel |
+| Rotswand en padrand | Hoekige platen en een vloeiende padrand, zoals op alle kaarten in de game (keuze A). | Jordi, 30 dec ("denk ik allemaal A") |
+| Hoog gras | Keuze A, "het gras moet zo min mogelijk hoekerig lijken indien mogelijk": verspringende pollen met een rafelige rand (`pol()` in `sielo.py`). | Jordi, 30 dec |
+| Huizen | Schuin ingesnoerde muur, vol dak en de vorm ertussenin mogen alle drie: "Ze kunnen alle drie wel netjes zijn, maar ook minder netjes". Netheid telt, niet de vorm; de schuine muur "beperkt wel het type huis". | Jordi, 30 dec |
+| Binnenruimtes | Interieur ronde 3 is de stijl voor huizen, Centers en winkels ("Ja, maak de rest"). | Jordi, 28 dec |
 | Schermen | Donker met gekleurde knoppen, het dunne font | Jordi, 22 dec (`PRESENTATIE.md`) |
 | Schermen, kleuren | Achtergrond `212139` met schuine baan `212942`, vak `181829` met rand `4a5273`, balk en letterschaduw `080818`, randen 1 px. | gemeten: alle eigen schermen behalve de jukebox |
 

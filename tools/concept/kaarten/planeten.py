@@ -8,6 +8,7 @@ from collections import deque,Counter
 from gymzaal import *
 from planeten_decor import *
 import planeten_meubels as pm
+import gymdelen as gd
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/planeten/'
 def baan(r,s):
     """gesloten baan rond (0,0), met de klok mee vanaf rechts: rechte stukken en schuine hoeken, elke stap naar een buurcel"""
@@ -143,13 +144,16 @@ def teken():
             if CX*P<=x<CX*P+16: continue
             q_=tuple(int(v) for v in a[y0+32+dy,x,:3])
             if q_ in VLOER8[:3]: g.p(x,y0+32+dy,VLOER8[min(3,VLOER8.index(q_)+1)])
-    X,Y=mat[0]*P,mat[1]*P; g.r(X,Y,X+15,Y+15,ROOD[4]); g.r(X+1,Y+1,X+14,Y+14,ROOD[1]); weave(g,X,Y+4,16,ROOD)
+    X,Y=mat[0]*P,mat[1]*P; g.at(gd.mat(),X,Y)
     D.update(mat=mat); K.gedrag[mat[1],mat[0]]=MBN['MB_SOUTH_ARROW_WARP']; K.vl=vl; return K,D
 def aankleden(K,D):
     def zet(o,x,y,b=1,dx=0,dy=0,achter=False):
         """voorwerp met een voet van b cellen breed vanaf x, achterste vaste rij y"""
         K.ding(0,o,x,y,dx+(b-1)*8,dy); K.dicht[0,y-achter:y+1,x:x+b]=True      # achter: hoog ding, erachter zou de speler verdwijnen
     g=K.g[0]; D['poort']=[]; D['model']=[]; D['kijker']=[]; D['aankomst']=[]
+    def schaduw(X0,Y0,X1,Y1):
+        a=g.a[Y0:Y1+1,X0:X1+1]; q=a[...,:3].copy()
+        for i in (2,1,0): a[(q==np.array(VLOER8[i][:3],np.uint8)).all(-1),:3]=VLOER8[i+1][:3]
     def meubel(o,x,y,b=1,dx=0,achter=False):
         """meubel met een schaduw op de vloer (rechts en onder), voet b cellen vanaf x"""
         X=x*P+b*8+dx; q=np.flatnonzero((o.a[-8:,:,3]>0).any(0)); x0,x1=X-o.w//2+q[0]+2,X-o.w//2+q[-1]+4
@@ -167,13 +171,13 @@ def aankleden(K,D):
     Yl=(y0+3)*P; g.r(CX*P-4,Yl,CX*P+19,(LD['y1']+1)*P-3,ROOD[4]); g.r(CX*P-3,Yl,CX*P+18,(LD['y1']+1)*P-3,NACHT[1]); g.r(CX*P-1,Yl,CX*P+16,(LD['y1']+1)*P-3,NACHT[2])
     for q in range(Yl,(LD['y1']+1)*P-10,16):
         for d in range(4): g.r(CX*P+7-d,q+d,CX*P+8+d,q+d,GOUD[1]); g.r(CX*P+4+d,q+d+4,CX*P+11-d,q+d+4,GOUD[2])
-    g.r(X-4,Y,X+83,Y+39,STEEN[4]); g.r(X-3,Y+1,X+82,Y+32,STEEN[1]); g.r(X-3,Y+1,X+82,Y+2,STEEN[0]); g.r(X-3,Y+33,X+82,Y+38,STEEN[2]); g.r(X-3,Y+33,X+82,Y+33,STEEN[0]); g.r(X+2,Y+5,X+77,Y+29,ROOD[4]); g.r(X+3,Y+6,X+76,Y+28,NACHT[2]); weave(g,X+4,Y+7,72,ROOD); weave(g,X+4,Y+24,72,ROOD); gymschild(g,X+40,Y+17,NACHT,t_ster,10)
-    for x in (CX-4,CX+4): zet(zuil8(),x,y0+1,1,0,-3)
+    schaduw(X+3,Y+4,X+82,Y+42); g.at(gd.podium(NACHT,t_ster),X,Y)
+    for x in (CX-3,CX+3): schaduw(x*P+4,(y0+2)*P+7,x*P+18,(y0+3)*P+1); zet(gd.zuil(NACHT),x,y0+2)
     meubel(pm.orrery3(),CX-5,y0+5,2,0,True); meubel(pm.ring3(),CX+4,y0+5,2,2,True); D['poort'].append((CX+4,y0+5))      # links en rechts van het podium
     D['leader']=(CX,y0+2); D['aankomst'].append((CX,LD['y1']-1))
     # hal
     y=HAL['y0']; meubel(pm.ring3(),CX+3,y,2,0,True); D['poort_hal']=(CX+3,y); meubel(pm.kast3(2),CX-5,y,2,0); meubel(pm.tafel3(),CX-5,HAL['y1'],2,1); meubel(pm.stoel(HOUT,NACHT),CX-3,HAL['y1'],1,1); meubel(pm.plant3(),CX+5,HAL['y1'],1,-6)
-    for x in (CX-1,CX+1): zet(zuil8(),x,y,1,0,0)
+    for x in (CX-1,CX+1): schaduw(x*P+4,y*P+7,x*P+18,(y+1)*P+1); zet(gd.zuil(NACHT),x,y)
 def overlap(K):
     """geen twee voorwerpen over elkaar (Jordi, 27 dec), op de getekende pixels; de schaduw telt niet mee"""
     vol=np.zeros((H*P,W*P),int); fout=[]

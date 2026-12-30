@@ -9906,3 +9906,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2214] - Cosmic-moves ook in de bron van de soorten
 - Orbit (lv 18) en Solar Flare (lv 34) van Solclipse en Shooting Star (lv 17) van Ledinaut staan nu ook in `tools/grounded/fu_data.json`. `fu_soorten.py` haalde ze anders weer uit de learnsets. Aan de game verandert niets.
+
+### [v.0.0.2215] - Gyms gelijkgetrokken en De Lont duidelijker
+- Jordi: "de zuilen zijn telkens anders getekend". Zuil, podium en uitgangsmat zijn nu in alle vijf gyms dezelfde tekening, op dezelfde plek en met schaduw. Alleen de kleur en het teken van de gym wisselen (`tools/concept/kaarten/gymdelen.py`; voor en na: `docs/concept/kaarten/gyms/zalen/podium_voor_na.png`).
+- **De Lont**, Jordi: "niet meteen intuitief wat je specifiek in de fik moet zetten". Van alles wat kan branden hangt nu een touwtje over de rand tot op het pad. Daar springt het vuur zichtbaar over, en je hoort een klik als je kruit erlangs legt. A op een touw, korf, brug of hek vertelt wat eraan vastzit en wat er gebeurt als het brandt. De puzzels zelf zijn gelijk.
+- **Stijlkeuzes van Jordi vastgelegd** in `docs/concept/ARTSTIJL.md`: rotswand, padrand en gras zoals nu in de game (het gras "zo min mogelijk hoekerig"), en drie soorten huizen, zolang ze netjes zijn.

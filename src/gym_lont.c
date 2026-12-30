@@ -264,6 +264,26 @@ static void TekenLont(u32 i, u32 soort)
     ZetVak(sLont.x[i], sLont.y[i], soort << 4 | Verbindingen(i));
 }
 
+static bool32 Naast(const u8 *ding, u32 x, u32 y)
+{
+    return abs(ding[0] - (s32)x) + abs(ding[1] - (s32)y) == 1;
+}
+
+// Ligt het spoor nu langs iets dat vlam kan vatten? Dan klikt het, zodat je het onder het lopen al hoort
+static bool32 RaaktIets(u32 x, u32 y)
+{
+    u32 i;
+    const struct LontZaal *zaal = &sZalen[sLont.zaal];
+
+    for (i = 0; i < zaal->aantalKorven; i++)
+        if (Naast(zaal->korven[i], x, y))
+            return TRUE;
+    for (i = 0; i < zaal->aantalTouwen; i++)
+        if (Naast(zaal->touwen[i], x, y) && !FlagGet(sGroepen[zaal->groepen[i]].vlag))
+            return TRUE;
+    return FALSE;
+}
+
 // Eén tegel erbij. Lag er al kruit, dan vervalt de lus ertussen: de vlam zou toch de kortste weg nemen.
 static void LegKruit(u32 x, u32 y)
 {
@@ -293,6 +313,8 @@ static void LegKruit(u32 x, u32 y)
     sLont.x[sLont.n] = x;
     sLont.y[sLont.n] = y;
     sLont.n++;
+    if (RaaktIets(x, y))
+        PlaySE(SE_CLICK);
     TekenLont(sLont.n - 1, SPOOR_KRUIT);
     if (sLont.n > 1)
         TekenLont(sLont.n - 2, SPOOR_KRUIT);
@@ -497,9 +519,16 @@ static void KiesDoel(struct Task *task, u32 g)
         task->tDoelY = sGroepen[g].y + (sGroepen[g].y > y ? -2 : 2);
 }
 
-static bool32 Naast(const u8 *ding, u32 x, u32 y)
+// Het vuur springt over: een vlammetje op het touwtje tussen het spoor en het ding ernaast
+static void SpringOver(const u8 *ding, u32 x, u32 y)
 {
-    return abs(ding[0] - (s32)x) + abs(ding[1] - (s32)y) == 1;
+    u8 spriteId = MaakVlam(&sTemplate_Vlammetje, x, y, 0);
+
+    if (spriteId == MAX_SPRITES)
+        return;
+    gSprites[spriteId].x += (ding[0] - (s32)x) * 8;
+    gSprites[spriteId].y += (ding[1] - (s32)y) * 8;
+    gSprites[spriteId].sLeven = 26;
 }
 
 static void SteekAan(struct Task *task, const struct LontZaal *zaal, u32 x, u32 y)
@@ -511,6 +540,7 @@ static void SteekAan(struct Task *task, const struct LontZaal *zaal, u32 x, u32 
         if (Naast(zaal->korven[i], x, y) && !(task->tGebrand & (1 << i)))
         {
             task->tGebrand |= 1 << i;
+            SpringOver(zaal->korven[i], x, y);
             sLont.korfSprite[i] = MaakKorfVlam(zaal->korven[i][0], zaal->korven[i][1]);
             PlaySE(SE_M_FLAME_WHEEL2);
         }
@@ -522,6 +552,7 @@ static void SteekAan(struct Task *task, const struct LontZaal *zaal, u32 x, u32 
             u8 spriteId = MaakVlam(&sTemplate_Vlammetje, zaal->touwen[i][0], zaal->touwen[i][1], 0);
             if (spriteId != MAX_SPRITES)
                 gSprites[spriteId].sLeven = 40;
+            SpringOver(zaal->touwen[i], x, y);
             task->tKort |= 1 << i;
         }
     }

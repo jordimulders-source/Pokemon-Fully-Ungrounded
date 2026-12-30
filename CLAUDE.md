@@ -85,5 +85,5 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
 | Gyms en dungeons | acht gebouwen, vijf speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel |
 | Muziek | titelthema en battle themes van Mamallpa, Realm Trio, La Banda, trainer en Bleb Florp goedgekeurd; meerdere proeven wachten op Jordi |
-| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: ronde 2 blijft de basis, keuze waterval wacht op Jordi |
+| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: ronde 2 blijft de basis, voorstel lucht wacht op Jordi |
 | Verhaal | richting bekend, uitwerking open |

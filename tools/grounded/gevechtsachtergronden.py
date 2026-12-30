@@ -709,7 +709,7 @@ def main():
                 i_ = op_tijd(img, t); b = kl[:, t].astype(np.uint8)[i_]; b[i_ == L] = s.verloop(t).astype(np.uint8)[np.nonzero(i_ == L)[0]]
                 Image.fromarray(b[:, :240]).resize((720, 336), 0).save(f'{prev}/{s.naam}_{nm}.png')
         N = s.naam.capitalize()
-        for d in range(len(s.delen)): x = 'abcd'[d] if s.finale else ''; o.append(f'static const u32 sFuBgTiles_{N}{x}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{"_" * bool(x)}{x}.png", ".4bpp.smol");')
+        for d in range(len(s.delen)): x = 'abcd'[d] if s.finale else ''; o.append(f'static const u32 sFuBgTiles_{N}{x}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{"_" * bool(x)}{x}.png", ".4bpp.{"fastSmol" if s.finale else "smol"}");') # finale: sneller uitpakken, anders hapert de worp
         o.append(f'static const u32 sFuBgMap_{N}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}_map.bin", ".smolTM");')
         for t in sorted(s.anders): o.append(f'static const u32 sFuBgMap_{N}{t}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{("", "_avond", "_nacht")[t]}_map.bin", ".smolTM");')
         o.append(f'static const u16 sFuBgPal_{N}[3][PAL_COUNT] =\n{{')
@@ -780,11 +780,11 @@ R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), 
       ('duister', 'spooktunnel_2', 'spooktunnel'), ('duister', 'onweersmoeras_2', 'onweersmoeras'), ('duister', 'schroothoop_2', 'schroothoop'),
       ('gym', 'gym_ground_2', 'gym_ground'), ('gym', 'gym_fire_2', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'))
 # De zaal gaat los bij de laatste Pokemon van een gymleider. groep = bestand in r6 met de standen; beelden = (beeld, beeldjes, schudden 0-6 pixels,
-# lichtflits 0-12); elk beeld en elke stand is een gewone scene uit de groep (mag dus bewegen: banden, kringen, films), minstens 7 beeldjes in beeld;
+# lichtflits 0-12: hooguit een per finale); de eerste zes lopen mee met de worp van de laatste Pokemon (bal open na 20 beeldjes); elk beeld en elke stand is een gewone scene uit de groep (mag dus bewegen: banden, kringen, films), minstens 7 beeldjes in beeld;
 # landing = (beeldjes, schudden, flits) voor de eerste stand, daarna komt de laatste Pokemon het veld op; standen = een per beurt, de laatste blijft.
 FINALES = {
-    'gym_ground': dict(groep='finale', beelden=[('finale_ground_b1', 12, 1, 0), ('finale_ground_b2', 10, 2, 0), ('finale_ground_b3', 9, 3, 0), ('finale_ground_b4', 9, 4, 0),
-                                                ('finale_ground_b5', 10, 3, 0), ('finale_ground_b6', 10, 3, 0), ('finale_ground_b7', 11, 4, 6), ('finale_ground_b8', 12, 2, 0)],
+    'gym_ground': dict(groep='finale', beelden=[('finale_ground_b1', 7, 1, 0), ('finale_ground_b2', 7, 2, 0), ('finale_ground_b3', 7, 3, 0), ('finale_ground_b4', 7, 4, 0),
+                                                ('finale_ground_b5', 7, 3, 0), ('finale_ground_b6', 7, 3, 0), ('finale_ground_b7', 12, 4, 6), ('finale_ground_b8', 14, 2, 0)],
                        landing=(20, 0, 0), standen=['finale_ground_1', 'finale_ground_2', 'finale_ground_3', 'finale_ground_4']),
 }
 if __name__ == '__main__':

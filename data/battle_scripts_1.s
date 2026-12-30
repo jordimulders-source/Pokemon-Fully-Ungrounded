@@ -2986,7 +2986,7 @@ BattleScript_GiveExp::
 
 BattleScript_HandleFaintedMon::
 	setbyte sSHIFT_SWITCHED, 0
-	fufinale FALSE
+	fufinale FU_FINALE_ON_FIELD
 	checkteamslost BattleScript_HandleFaintedMonMultiple
 	jumpifbyte CMP_NOT_EQUAL, gBattleOutcome, 0, BattleScript_FaintedMonEnd
 	jumpifbattletype BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE, BattleScript_FaintedMonTryChoose
@@ -3042,6 +3042,7 @@ BattleScript_FaintedMonTryChoose:
 	waitstate
 	setbyte sSHIFT_SWITCHED, 1
 BattleScript_FaintedMonSendOutNew:
+	fufinale FU_FINALE_TALK
 	drawpartystatussummary BS_FAINTED
 	getswitchedmondata BS_FAINTED
 	switchindataupdate BS_FAINTED
@@ -3050,8 +3051,10 @@ BattleScript_FaintedMonSendOutNew:
 	flushtextbox
 	printstring STRINGID_SWITCHINMON
 	hidepartystatussummary BS_FAINTED
+	fufinale FU_FINALE_THROW
 	switchinanim BS_FAINTED, FALSE, FALSE
 	waitstate
+	fufinale FU_FINALE_WAIT
 	resetplayerfainted
 	trytrainerslidemsglaston BS_FAINTED
 	jumpifbytenotequal sSHIFT_SWITCHED, sZero, BattleScript_FaintedMonShiftSwitched
@@ -3078,6 +3081,7 @@ BattleScript_HandleFaintedMonMultipleStart::
 	switchhandleorder BS_FAINTED, 0
 BattleScript_HandleFaintedMonLoop::
 	switchhandleorder BS_FAINTED, 3
+	fufinale FU_FINALE_TALK
 	drawpartystatussummary BS_FAINTED
 	getswitchedmondata BS_FAINTED
 	switchindataupdate BS_FAINTED
@@ -3086,8 +3090,10 @@ BattleScript_HandleFaintedMonLoop::
 	flushtextbox
 	printstring STRINGID_SWITCHINMON
 	hidepartystatussummary BS_FAINTED
+	fufinale FU_FINALE_THROW
 	switchinanim BS_FAINTED, FALSE, FALSE
 	waitstate
+	fufinale FU_FINALE_WAIT
 	trytrainerslidemsglaston BS_FAINTED
 	switchineffects BS_FAINTED_MULTIPLE_1
 	jumpifbytenotequal gBattlerFainted, gBattlersCount, BattleScript_HandleFaintedMonLoop
@@ -3104,7 +3110,7 @@ BattleScript_FirstTurnSwitchInEvents::
 
 BattleScript_EndTurnEvents::
 	endturnevents
-	fufinale TRUE @ een leider die met een Pokemon begint: na de eerste beurt
+	fufinale FU_FINALE_END_OF_TURN @ een leider die met een Pokemon begint: na de eerste beurt
 	end
 
 BattleScript_LocalTrainerBattleWon::

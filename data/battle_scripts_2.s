@@ -277,6 +277,15 @@ BattleScript_TrainerBSlideMsgEnd::
 	call BattleScript_TrainerBSlideMsgRet
 	end
 
+@ FU: laatste woorden van een gymleider; eerst de vraag en het ja/nee-vakje weg
+BattleScript_FinaleTalkTrainerA::
+	flushtextbox
+	goto BattleScript_TrainerASlideMsgRet
+
+BattleScript_FinaleTalkTrainerB::
+	flushtextbox
+	goto BattleScript_TrainerBSlideMsgRet
+
 BattleScript_TrainerPartnerSlideMsgRet::
 	trainerslidein BS_PLAYER2
 	handletrainerslidemsg BS_SCRIPTING, PRINT_SLIDE_MESSAGE

@@ -27,7 +27,7 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 ## Tweede bijlage als hij niet draait (Jordi, 31 dec: "ik denk dat we bijlagen erbij moeten doen")
 - Vogels, viervoeters en symmetrische vormen draaide Gemini goed met alleen front + rug (Pumakay, Kunturay, Regiaqua, Regicosmo). Een hoop, berg of figuur zonder duidelijke voorkant (Scrapstack, Mamallpa) kwam drie keer in de schuine gevechtsstand terug.
 - **Altijd eerst naast echte overworlds leggen, dan pas oordelen (Jordi, 31 dec: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken"):** ronde 1 vroeg 43-56 px hoog, terwijl echte legendaries 34-40 px zijn in een vak van 64 en de Regi's 29×24 in een vak van 32. Te groot, te veel detail. Maat, vak en pixelgrootte komen dus uit het voorbeeld in bijlage 2; familie bij familie (Regi's bij Regi's).
-- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (bijvoorbeeld Varoom bij Scrapstack, Dialga bij Pumakay), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Nog niet bewezen bij Pokémon; bij de gymleaders werkte het.
+- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (bijvoorbeeld Varoom bij Scrapstack, Dialga bij Pumakay), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Bewezen bij Regiaqua ronde 2 (31 dec): meteen de bouw en pixelmaat van de Regi's; let op het aantal stippen (6 in plaats van 7) en hij tekent iets te groot (35x27 in plaats van 29x24).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
 ## Lat (Jordi, 19 nov)

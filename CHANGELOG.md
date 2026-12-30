@@ -10281,3 +10281,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2299] - Gymleaders: aces Nieves en Siouxsie
 - Gnometrotter (Ice) is de ace van Nieves, Buzzquito die van Siouxsie.
+
+### [v.0.0.2300] - Gymleaders: teams van Nieves en Siouxsie
+- Vaste teamleden van Nieves en Siouxsie vastgelegd, met de zwaktes erbij: `docs/concept/sprites/gymleaders/README.md` (Teams).

@@ -55,3 +55,19 @@ Vel: `vel_aces.png` (`vel_aces.py`). Levels volgens `CONCEPT.md`; evoluties en m
   - Siouxsie (47): Buzzquito, Hoatoxin, Poliwrath (regional), Gengas, Pincurchin (regional)
 - **Ignacio = Blasphlamous (Jordi, 30 dec, letterlijk):** "Ja Blasphlamous krijgt gewoon de Falkner Pidgeotto treatment desnoods". Hij mag dus onder zijn evolutielevel (32) staan; het gymlevel blijft 30.
 - **Nieves = Gnometrotter (Ice), Siouxsie = Buzzquito (Jordi, 30 dec, letterlijk):** "Gnometrotter en Buzzquito akkoord. Altaria klinkt het meest logisch, maar de normale is al de ace van Winona. Zit Amara's gym dicht bij het wolken gebied?" Ja: Cloud Concourse komt uit in Las Ruincas (`WERELDPLAN.md`), open na gym 4, met Altaria (regional) in het wild. Advies van Claude: Altaria (regional); wacht op Jordi.
+
+## Teams (30 dec)
+| Leader | Ace | Vast in het team (Jordi) |
+|---|---|---|
+| Salvador | Silicobra (regional) | – |
+| Nieves | Gnometrotter (Ice) | Frosmoth, Hitmonchan (regional), Clionice, Saunowman |
+| Ignacio | Blasphlamous | Hitmonlee (regional) |
+| Amara | open (advies Altaria (regional)) | – |
+| Siouxsie | Buzzquito | Hoatoxin, Poliwrath (regional), Pincurchin (regional) |
+| Joaninha | Ledinaut | Lanymph |
+| Ray | Pitarex | – |
+| Cosmo | Cosmodome | – |
+
+- **Jordi (30 dec, letterlijk):** "Nieves krijgt sowieso Frosmoth, Hitmonchan, Clionice, Saunowman en Siouxsie sowieso hoatoxin, poliwrath en pincurchin". Hitmonchan en Poliwrath gelezen als de regionale vormen (Ice en Ice/Poison); Pincurchin ook.
+- **Zwaktes (berekend uit `types_info.h`):** Nieves: alle vijf zwak voor Rock (Frosmoth en Saunowman vier keer). Siouxsie: alle vier zwak voor Ground (Buzzquito en Pincurchin vier keer). Voorstel van Claude: Gengas met Levitate erbij bij Siouxsie; wacht op Jordi.
+- Frosmoth evolueert pas op 25; op 24 of lager dus onder zijn evolutielevel, zoals Blasphlamous.

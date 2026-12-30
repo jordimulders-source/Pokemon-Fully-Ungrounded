@@ -66,8 +66,9 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
     zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
+    hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
     havenstad='MALOS AIRES',havenstad2='MALOS AIRES',woestijnroute='DULCE DUNES',cactuswoestijn='PINCHO ROAD',
-    **{k:'BAJADA PATH' for k in REGIO if k.startswith('jungleafdaling')})
+    **{k:'LIANA DROP' for k in REGIO if k.startswith('jungleafdaling')},**{k:'INTI TRAIL' for k in REGIO if k.startswith('inkapad')})
 for k,q in REGIO.items():
     ID=k.upper(); naam=''.join(t.capitalize() for t in k.split('_')); Z=Q[k]; ox,oy=Z['off']; KAART[k]=(naam,ID,'MAPSEC_'+re.sub(r'[^A-Z]+','_',ascii_(q['scherm'])),q['mus'],q['typ'],q.get('weer','WEATHER_NONE' if q['typ']=='UNDERGROUND' else 'WEATHER_SUNNY'))
     I=dict(uit={},items=q.get('i','').split()); INHOUD[k]=I; deur={}; d=q.get('d',{})
@@ -321,6 +322,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for i,n in enumerate(I.get('npc',()),1):
         gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; nat_=gfx in WATERPOKE; c=waterplek(x,y) if nat_ else plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid'),rx=int('WANDER' in ex.get('mv','')),ry=int('WANDER' in ex.get('mv',''))))
+        if HENGELS.get(naam,(0,))[0]==i: assert gfx=='fisherman'; scr+=hengel(naam,i); txt+=tekst(f'{naam}_Text_Npc{i}',HENGELS[naam][2])+tekst(f'{naam}_Text_Npc{i}Klaar',HENGELS[naam][3]); continue
         if t and 'cry' in ex: scr+=f'{s}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{ex["cry"]}, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
         elif t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
     if 'geef' in I:

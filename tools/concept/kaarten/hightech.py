@@ -51,7 +51,7 @@ def capsule(soort,h=66,w=36,K=CY):
 def kern(h=74,w=76):
     """genezingskern: ronde sokkel met zes ballen, lichtzuil met een Poké Ball van licht, kop met schijnwerpers aan het plafond"""
     c=C(w,h); m=(w-1)/2; b=h-22
-    cil(c,m,b+4,h-9,m-1,8,WT,WT,CY); schijf(c,m,b+3,m-7,5.6,UIT); schijf(c,m,b+3,m-8,4.8,NV[2]); schijf(c,m,b+3,22,3.6,CY[2]); schijf(c,m,b+3,18,2.6,CY[0])
+    cil(c,m,b+4,h-10,m-1,8,WT,WT,CY); schijf(c,m,b+3,m-7,5.6,UIT); schijf(c,m,b+3,m-8,4.8,NV[2]); schijf(c,m,b+3,22,3.6,CY[2]); schijf(c,m,b+3,18,2.6,CY[0])
     for y in range(12,b+4):
         q=13+(y-12)/(b-8)*9
         for x in range(math.ceil(m-q),math.floor(m+q)+1): u=abs(x-m)/q; c.p(x,y,CY[2] if u>.84 else CY[1] if u>.5 or (y%6==0 and u>.2) else CY[0])
@@ -74,7 +74,7 @@ def balie(w=144,h=50):
         c.r(x,i-1,x,o+17,UIT); c.r(x,i,x,o-1,WT[1]); c.r(x,i,x,i,WT[0]); c.r(x,o-2,x,o-1,WT[0]); c.r(x,o+1,x,o+15,RD[1] if u<.45 else RD[2]); c.r(x,o+1,x,o+2,RD[0] if u<.45 else RD[1]); c.r(x,o+11,x,o+11,RD[3]); c.r(x,o+12,x,o+13,CY[1]); c.r(x,o+14,x,o+15,NV[3])
         if x%16==8 and abs(x-m)>14: c.r(x,o+3,x,o+10,RD[3])
     for x in (0,w-1): o=round(f(x)); c.r(x,3,x,o+16,UIT)
-    c.r(2,3,3,30,WT[0])
+    c.r(2,3,3,14,WT[0])
     for x in (bi,w-1-bi): c.r(x,2,x,round(f(x)-15),UIT)
     M=round(m); y=h-10
     for j in range(-9,10):
@@ -98,8 +98,8 @@ def terminal(w=52,h=62):
     K=[OK,TK,RD,GR,PC,CY]
     for j in range(3):
         for i in range(5):
-            x,y=13+i*5+i//3,11+j*7; c.r(x,y,x+3,y+4,NV[1]); q=(i*2+j*3)%7; q<6 and (c.r(x+1,y+1,x+2,y+3,K[q][1]),c.p(x+1,y+1,K[q][0]))
-    c.r(24,10,29,16,CY[0]); c.r(25,11,28,15,NV[1]); c.r(26,12,27,14,OK[1])
+            x,y=13+i*5,11+j*7; c.r(x,y,x+3,y+4,NV[1]); q=(i*2+j*3)%7; q<6 and (c.r(x+1,y+1,x+2,y+3,K[q][1]),c.p(x+1,y+1,K[q][0]))
+    c.r(22,10,27,16,CY[0]); c.r(23,11,26,15,NV[1]); c.r(24,12,25,14,OK[1])
     c.r(3,38,w-4,h-1,UIT); c.r(1,42,w-2,h-6,UIT); c.r(4,39,w-5,46,WT[1]); c.r(2,43,w-3,48,WT[1]); c.r(4,39,w-5,39,WT[0]); c.r(2,48,w-3,48,WT[0]); c.r(2,50,w-3,h-7,WT[2]); c.r(4,h-6,w-5,h-2,WT[3]); c.r(2,56,w-3,56,CY[1])
     c.r(9,40,w-19,47,UIT); [c.r(x,y,x+1,y+1,WT[0] if (x+y)%5 else CY[1]) for y in (41,43,45) for x in range(10,w-20,3)]; balletje(c,w-11,43,3)
     c.r(m-5,51,m+4,55,UIT); c.r(m-4,52,m+3,54,RD[1]); return c
@@ -115,7 +115,7 @@ def holotafel(wat,w=54,h=58):
     c=C(w,h); m=(w-1)/2; b=h-20
     cil(c,m,h-7,h-6,m-9,4.5,NV,NV); cil(c,m,b,b+6,m-1,11,WT,WT,CY); schijf(c,m,b,m-5,8.4,UIT); schijf(c,m,b,m-6,7.6,NV[2]); ring(c,m,b,m-9,5.6,1.4,CY[2]); schijf(c,m,b,7,2.4,CY[1])
     for y in range(12,b):                                          # lichtkegel
-        q=8+(b-y)*.42
+        q=(8 if wat=='bol' else 17)+(b-y)*.42
         for x in range(math.ceil(m-q),math.floor(m+q)+1):
             if (x+y)%2==0 and y>b-9: c.p(x,y,CY[1])
     if wat=='bol':                                                 # hologram: wereldbol met breedtelijnen
@@ -125,10 +125,10 @@ def holotafel(wat,w=54,h=58):
                 if d<14.4: land=(math.sin(x*.42+1)+math.cos(y*.5+x*.2))>.55; c.p(round(m)+x,17+y,CY[3] if d>13.2 else (GR[0] if x+y<-6 else GR[1]) if land else CY[1] if (y%6==0) else CY[2])
         ring(c,m,18,22,5,1.2,CY[0])
     else:                                                          # hologram: gevechtsveld met twee Pokémon
-        for s,x0,sp in ((-1,0,'zapacha'),(1,22,'palpaca')):
+        for s,x0,sp in ((-1,1,'zapacha'),(1,24,'palpaca')):
             q=Image.open(echt.REPO+f'graphics/pokemon/{sp}/icon.png').convert('L') if 0 else Image.open(echt.REPO+f'graphics/pokemon/{sp}/icon.png'); a=np.array(q)[:32]; pal=np.array(q.getpalette()).reshape(-1,3); l=(pal@np.array([.3,.59,.11])); 
             if s<0: a=a[:,::-1]
-            for y,x in zip(*np.nonzero(a)): v=l[a[y,x]]; c.p(x0+(2 if s<0 else 4)+x,y+10,CY[0] if v>185 else CY[1] if v>125 else CY[2] if v>70 else CY[3])
+            for y,x in zip(*np.nonzero(a)): v=l[a[y,x]]; c.p(x0+(2 if s<0 else 4)+x,y+10,CY[1] if v>170 else CY[2] if v>90 else CY[3])
     return c
 def zit(K,w=24):
     """ronde poef: kussen met naad en knoop op een witte voet met lichtrand"""
@@ -137,7 +137,7 @@ def zit(K,w=24):
 def bank(w=86,K=TK):
     """lange bank: rug, diep zitvlak in vier kussens, smalle voorkant, zwevende lichtrand"""
     c=C(w,35); c.r(1,0,w-2,31,UIT); c.r(0,6,w-1,29,UIT); c.r(2,1,w-3,5,K[0]); c.r(2,1,w-3,1,WT[0]); c.r(2,6,w-3,10,K[2]); c.r(7,11,w-8,22,UIT); n=4; b=(w-14)//n
-    for i in range(n): x=7+i*b; e=x+b-2 if i<n-1 else w-8; c.r(x,7,e,9,K[1]); c.r(x,12,e,21,K[1]); c.r(x+1,12,e-1,13,K[0]); c.r(x,13,x+1,20,K[0]); c.r(e,14,e,21,K[2]); c.r(x+5,17,e-7,17,K[0]); c.r(e+1,2,e+1,22,K[3]) if i<n-1 else 0
+    for i in range(n): x=7+i*b; e=x+b-2 if i<n-1 else w-8; c.r(x,7,e,9,K[1]); c.r(x,12,e,21,K[1]); c.r(x+1,12,e-1,13,K[0]); c.r(x,13,x+1,20,K[0]); c.r(e,14,e,21,K[2]); e-7>x+6 and c.r(x+5,17,e-7,17,K[0]); c.r(e+1,2,e+1,22,K[3]) if i<n-1 else 0
     c.r(7,23,w-8,27,K[2]); c.r(7,23,w-8,23,K[3]); c.r(2,28,w-3,28,K[3]); c.r(4,30,w-5,31,CY[1]); c.r(3,32,w-4,32,UIT)
     for x in (1,w-7): c.r(x-1,7,x+6,29,UIT); c.r(x,8,x+5,22,WT[1]); c.r(x,8,x+5,9,WT[0]); c.r(x,8,x,22,WT[0]); c.r(x,23,x+5,28,WT[2]); c.r(x,23,x+5,23,WT[3])
     return c
@@ -239,13 +239,14 @@ class Center:
         return s
 def center():
     k=Center(); z=k.zet
-    z(kern(),CX,80,(7,4,13,4)); z(capsule('cuyby'),116,84); z(capsule('sputnot',K=CY),220,84); z(balie(),CX,128,(6,4,14,7)); k.dicht[5,8:13]=True
-    z(automaat(RD,(CY,OK,WT)),62,86,(3,4,4,4)); z(automaat(TK,(RD,OK,GR)),88,86,(5,4,5,4)); z(terminal(),262,90,(14,4,17,4))
-    z(bakplant(),33,106,(1,5,1,5)); z(bakplant(),303,106,(18,5,19,5))
-    z(bank(),72,147,(2,8,6,8)); z(holotafel('bol'),72,196,(3,10,5,11)); z(zit(RD),30,184,(1,10,1,10)); z(zit(RD),114,184,(6,10,7,10))
-    z(holotafel('veld',62,62),264,196,(15,10,17,11)); z(zit(OK),220,184,(13,10,13,10)); z(zit(OK),308,184,(18,10,18,10))
-    k.achter=[(x,5) for x in range(9,12)]
-    k.npc=[('people/nurse',168,96,0),('people/hiker',168,160,1),('people/girl_1',264,112,1),('people/little_boy',216,160,3),('people/expert_m' if 0 else 'people/old_man_1',88,112,1)]
+    z(kern(),CX,80,(7,4,13,4)); z(capsule('cuyby',62),111,78); z(capsule('sputnot',62,K=CY),225,78); z(balie(),CX,128,(6,4,14,7))
+    z(automaat(RD,(CY,OK,WT)),78,86); z(terminal(),269,90); z(bakplant(),34,106); z(bakplant(),301,138)
+    z(bank(64),48,142,(1,7,4,8)); z(holotafel('bol'),72,202,(3,11,5,12)); z(zit(RD),30,202); z(zit(RD),113,202)
+    z(holotafel('veld',62,62),263,202,(15,11,17,12)); z(zit(OK),219,202); z(zit(OK),307,202)
+    k.achter=[(x,5) for x in range(9,12)]; k.mag={('RAND','kern'),('POP','nurse')}
+    k.npc=[('people/nurse',168,96,0),('people/hiker',168,160,1),('people/girl_1',264,112,1),('people/little_boy',216,160,3),('people/old_man_1',88,112,1)]
+    from huizen_binnen import cellen
+    cellen(k)
     return k
 def poppen(k,im,bo):
     for n,cx,yb,r in k.npc:
@@ -253,6 +254,13 @@ def poppen(k,im,bo):
             m=(n.a[...,3]>0)&~bo[yb-n.h:yb,cx-n.w//2:cx-n.w//2+n.w]; im[yb-n.h:yb,cx-n.w//2:cx-n.w//2+n.w][m]=n.a[m][:,:3]; continue
         q=Image.open(echt.REPO+f'graphics/object_events/pics/{n}.png'); ix=np.array(q); pal=np.array(q.getpalette()).reshape(-1,3); h=q.height; b=16 if h==32 else h; f=ix[:,min(r,2)*b:min(r,2)*b+b]; f=f[:,::-1] if r==3 else f; X,Y=cx-b//2,yb-h; m=(f>0)&~bo[Y:Y+h,X:X+b]; im[Y:Y+h,X:X+b][m]=pal[f[m]]
     return im
+def _noem(f):
+    def g(*a,**k):
+        o=f(*a,**k)
+        if isinstance(o,C): o.naam=f.__name__
+        return o
+    return g
+for _n in ('kern','capsule','balie','terminal','automaat','holotafel','zit','bank','bakplant'): globals()[_n]=_noem(globals()[_n])
 if __name__=='__main__':
     uit=sys.argv[1]; os.makedirs(uit,exist_ok=True); k=center()
     if 'snel' in sys.argv:

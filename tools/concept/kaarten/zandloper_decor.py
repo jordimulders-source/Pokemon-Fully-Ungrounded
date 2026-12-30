@@ -83,10 +83,6 @@ def ladderop():
     for x in (2,12): v.buis([(x,3,0),(x,3,31)],1.7,HOUT)
     return v.af(slag=1)
 # ---------------------------------------------------------------- vaste onderdelen van het gebouw
-def zuil(h=26,smal=0):
-    """ronde zuil met voet, kapiteel en Poké Ball: zelfde bouw en balmaat als zuil8() in planeten_decor.py, in steen"""
-    I_=rij; T=Toneel(20,h+26,h+20); T.zet(cil(10,h+16,5.8-smal,3.8-smal*.6,0,h),lambda q:np.where((I_(q.z)==4)|(I_(q.z)==h-5),1.2,np.where(I_(q.x)%4==0,.5,0)),STEEN,z=(0,h)); T.zet(cil(10,h+16,7-smal,4.6-smal*.6,0,3),None,STEEN,z=(0,3)); T.zet(cil(10,h+16,7-smal,4.6-smal*.6,h-3,h),None,STEEN,z=(h-3,h)); c=T.teken(); c.outline(RAND)
-    yy=np.flatnonzero(c.a[...,3].any(1)); n=yy[-1]-yy[0]+1; u=C(20,n+9); u.a[9:]=c.a[yy[0]:yy[-1]+1]; kogel(u,10,13,6); return u
 def lantaarn():
     """mijnlamp: ring, bolle kap, glas met een vlam achter twee spijlen, voetje"""
     c=C(14,19); M=METAAL
@@ -187,9 +183,9 @@ def vaten():
 def _noem(n,f):
     def g(*a,**k): o=f(*a,**k); o.naam=n; return o
     return g
-for _n in 'hendel zandlift ladderop zuil lantaarn stut zandloper_ straal mijngang mijnkar kristal zakken kratten weegtafel werkbank pikhouweel pomp vaten'.split(): globals()[_n]=_noem(_n,globals()[_n])
+for _n in 'hendel zandlift ladderop lantaarn stut zandloper_ straal mijngang mijnkar kristal zakken kratten weegtafel werkbank pikhouweel pomp vaten'.split(): globals()[_n]=_noem(_n,globals()[_n])
 def kast(): o=bn.kast(2,wat='potten'); o.naam='kast'; return o
-ALLES=dict(hendel=lambda:hendel(0,0),hendel2=lambda:hendel(0,1),hendel3=lambda:hendel(1,0),hendel4=lambda:hendel(2,1),lift=zandlift,luik=laddergat,ladder=ladderop,zuil=zuil,zuil2=lambda:zuil(15,1.5),lantaarn=lantaarn,stut=stut,uurglas=zandloper_,straal=lambda:straal(50),gang=mijngang,spoor=lambda:spoor(2),kar=mijnkar,kristal=kristal,zakken=zakken,kratten=kratten,weeg=weegtafel,werkbank=werkbank,pik=pikhouweel,pomp=pomp,vaten=vaten,kast=lambda:bn.kast(2,wat='potten'))
+ALLES=dict(hendel=lambda:hendel(0,0),hendel2=lambda:hendel(0,1),hendel3=lambda:hendel(1,0),hendel4=lambda:hendel(2,1),lift=zandlift,luik=laddergat,ladder=ladderop,lantaarn=lantaarn,stut=stut,uurglas=zandloper_,straal=lambda:straal(50),gang=mijngang,spoor=lambda:spoor(2),kar=mijnkar,kristal=kristal,zakken=zakken,kratten=kratten,weeg=weegtafel,werkbank=werkbank,pik=pikhouweel,pomp=pomp,vaten=vaten,kast=lambda:bn.kast(2,wat='potten'))
 if __name__=='__main__':
     im=C(330,300); x=y=4; r=0; t=np.array([0,1,1,2,2])[pircatex(32,32,8,4)]
     def leg(o):

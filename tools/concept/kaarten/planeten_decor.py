@@ -100,8 +100,6 @@ def pijl(c,X,Y,dx,dy,k,uit):
     elif dx<0: A=A[:,::-1]
     for j,i in zip(*np.nonzero(A)): c.p(X+i-2,Y+j-2,k)
 # ---- de sterrenwacht
-def zuil8(h=26):
-    T=Toneel(20,h+26,h+20); T.zet(cil(10,h+16,6.4,4,0,h),lambda q:np.where((I(q.z)==4)|(I(q.z)==h-5),1.2,np.where(I(q.x)%4==0,.5,0)),STEEN,z=(0,h)); T.zet(cil(10,h+16,8,5,0,3),None,GOUD,z=(0,3)); T.zet(cil(10,h+16,8,5,h-3,h),None,GOUD,z=(h-3,h)); c=T.teken(); c.outline(NACHT[4]); yy=np.flatnonzero(c.a[...,3].any(1)); u=C(20,yy[-1]-yy[0]+10); u.at(_snij(c,yy),0,9); kogel(u,10,13,6); return u
 def _snij(c,yy): u=C(c.w,yy[-1]-yy[0]+1); u.a[:]=c.a[yy[0]:yy[-1]+1]; return u
 def kijker():
     """grote koperen kijker op een houten driepoot, voet 2x1"""
@@ -218,7 +216,7 @@ def reus(r=46):
                     if q in R: c.p(x,y,R[min(3,R.index(q)+1)])
     ring(True); return c
 if __name__=='__main__':
-    O=[gat(),puin(),melkweg(),kijker(),orrery(),poortring(),kast(),tafel(),lamp8(),varen(),maan(),zuil8(),wandkaart(),wandkaart(1),raam8(),raam8(1),raam8(2),reus()]
+    O=[gat(),puin(),melkweg(),kijker(),orrery(),poortring(),kast(),tafel(),lamp8(),varen(),maan(),wandkaart(),wandkaart(1),raam8(),raam8(1),raam8(2),reus()]
     S=C(560,330); S.r(0,0,559,329,RUIMTE[4]); x=y=4; h=0
     for o in O:
         if x+o.w>555: x=4; y+=h+4; h=0

@@ -13,10 +13,11 @@ img, W, H = k5['img'], k5['W'], k5['H']
 # Kleuren in de game (Jordi, 26 dec: "overbelicht", "dan kan de kaart toch ook donkerder"): elke kleur van v5 een tint donkerder;
 # de iconen en de rails houden hun kleur. Routes hebben een eigen tabel, zodat ze afsteken tegen het zand.
 hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
-TINT = {'9cd5ff': '73ace6', 'a4b4ff': '7b9cde', '4a9ce6': '297bc5', '2983e6': '1862b4',                         # zee, zeeroutes
-        '007300': '005a10', '39ac08': '318b10', '62d500': '52ac18', 'acee31': '83c531', 'd5ff7b': 'acd55a',       # groen
-        'eee6ac': 'cdbd83', 'cdcd94': 'b4a46a', 'f6eec5': 'd5c594', 'ffffff': 'e6eef6', 'cdcdcd': 'acb4c5', 'fff6de': 'f6eecd'}
-ROUTE = {'e6a400': 'c57b10', 'eebd39': 'cd8b20', 'f6d552': 'd5a431', 'eee673': 'd5b44a', 'eee6ac': 'dec56a'}
+TINT = {'9cd5ff': '84c6f7', 'a4b4ff': '8cadef', '4a9ce6': '398cd6', '2983e6': '2173ce', '007300': '006308', '39ac08': '319c08'
+       , '62d500': '5ac608', 'acee31': '94de31', 'd5ff7b': 'c6ef6b', 'eee6ac': 'ded694', 'cdcd94': 'c6bd7b', 'f6eec5': 'e7dead'
+       , 'ffffff': 'f7f7ff', 'cdcdcd': 'bdc6ce', 'fff6de': 'fff7d6'}
+# Routes: fel oranjegeel zoals in Hoenn (Jordi over de bruine: "bijna poep achtig"), maar zonder de bleke tinten
+ROUTE = {'e6a400': 'e69c00', 'eebd39': 'eea910', 'f6d552': 'f6b521', 'eee673': 'f6c639', 'eee6ac': 'ffd65a'}
 oud, inroute = img.copy(), np.kron(k5['route'] | k5['sea_route'], np.ones((8, 8), bool))
 icoon = np.zeros(img.shape[:2], bool)
 for naam, x, y, soort, *_ in k5['PLACES']:
@@ -59,7 +60,7 @@ PLEK = {
  'KLOVEN': (rij(6,10,9,10), (6,10,4,1)),
  'KLOOFDORP': ([(6,9)], (6,9,1,1)),
  'WIJNVALLEI': ([(5,9)], (5,9,1,1)),
- 'MEREN': (rij(3,10,4,10) + [(4,9)], (3,10,2,1)),
+ 'MEREN': (rij(3,10,4,10) + [(4,9)], (3,10,1,1)),
  'GLETSJER': (rij(1,10,2,10), (1,10,2,1)),
  'GLETSJERGROT': ([(4,12)], (4,12,1,1)),
  'KUSTPAD': (rij(1,11,4,11) + [(5,12)], (1,11,4,1)),

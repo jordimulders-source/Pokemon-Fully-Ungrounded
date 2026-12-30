@@ -38,6 +38,6 @@ Inkapad_Text_PrudencioPost:
 	.string "still sweeps them.$"
 
 Inkapad_Text_Sign1:
-	.string "Inkapad\n"
+	.string "Inti Trail\n"
 	.string "West: Las Ruincas$"
 

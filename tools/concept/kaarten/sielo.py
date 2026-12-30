@@ -113,16 +113,8 @@ def kei(R,seed=0,W=16,H=16):
     for i in range(int(4*f)): c.p(int((rug+1)*f)+i//2,int(10.5*H/16)-int(4*f)+i,R[2])
     c.outline(R[4]); c.ramp=R; return c
 def apacheta():
-    """steenstapel met wensvlaggetjes"""
-    c=C(32,32)
-    for y,w,x in ((24,12,16),(18,9,15),(13,7,17),(8,5,16),(4,3,16)):
-        for i in range(-w,w+1):
-            d=int(1.6*(i/w)**4*2)
-            for j in range(0,6-d): c.p(x+i,y+j+d//2,KEI[0 if j<2 and i<w*.5 else 1 if j<3 or i<-w*.3 else 2 if i<w*.6 else 3])
-    c.outline(KEI[4])
-    for i in range(4): a=[ROOD,OKER,TURK,BLW][i]; x=4+i*7; y=12+[0,3,3,0][i]; c.r(x,y,x+3,y+4,a[1]); c.r(x+3,y,x+3,y+4,a[3]); c.p(x+1,y+5,a[2]); 
-    for x in range(2,30): y=9+int(3-3*((x-16)/14)**2); (c.a[y+1,x,3]==0 or 1) and c.p(x,y+1,HOUT[4])
-    return c
+    """steenstapel met wensvlaggetjes, sinds 30 dec een vorm in 3D: hoogland.py"""
+    from hoogland import apacheta as a; return a()
 def chullpa():
     """oude graftoren: ronde toren die naar boven breder wordt"""
     W,H=48,80; c=C(W,H)

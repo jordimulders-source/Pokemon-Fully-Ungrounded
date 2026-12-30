@@ -9907,7 +9907,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2214] - Cosmic-moves ook in de bron van de soorten
 - Orbit (lv 18) en Solar Flare (lv 34) van Solclipse en Shooting Star (lv 17) van Ledinaut staan nu ook in `tools/grounded/fu_data.json`. `fu_soorten.py` haalde ze anders weer uit de learnsets. Aan de game verandert niets.
 
-
 ### [v.0.0.2215] - Keuzes van Jordi na de bugjacht
 - **Perpetual Motion** (Jordi: "nee zeker niet, perpetual motion kan nooit speed drops krijgne"): de Speed van Cryomet kan door niets meer omlaag. Skunk Spray, Clear Smog, Haze en Black Hole wissen zijn Speed-boosts niet; Twin Tails en Spectral Thief kunnen ze niet stelen (Twin Tails pakt dan een andere boost); Topsy-Turvy, Heart Swap en Psych Up verlagen ze niet. Ook een eigen move (Hammer Arm, Curse) of Room Service verlaagt zijn Speed niet. Drie nieuwe tests.
 - **Pain Split onder Lower Realm blijft werken** (Jordi: "pain split is imo niet echt hp teruggeven toch? Er wordt niks recovered"). Niets veranderd.
@@ -9916,7 +9915,52 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2216] - Gevechtsachtergronden: ronde 2 blijft de basis
 - Jordi over de stijlproef: "Ik dnek dat ik nu toch het meest de game tot de limiet vind pushen". Silhouetten vallen af. De twee versies van de waterval (27 en 28 dec) staan naast elkaar in `r3_stijl/waterval_oud_nieuw.png`; keuze open. Niets in de ROM gewijzigd.
 
-### [v.0.0.2217] - Proef: Nevado Pass en Spoortunnel met een eigen vorm
+### [v.0.0.2217] - Hengels in de wereld, Pokémon per lijn, open ideeën op een rij
+- **Hengels:** de visser bij Locro Lagoon geeft de Good Rod, de visser bij het Hoog meer de Super Rod. In de emulator nagelopen: je krijgt ze één keer, daarna een korte tip.
+- **`POKEMON.md` gesplitst** (Jordi: akkoord): 65 bestanden in `docs/concept/pokemon/`, één per lijn, met een index op naam. Elke regel is bewaard; de algemene besluiten blijven in `POKEMON.md`. Grimer en Muk (regional) hadden er nog geen stuk en hebben dus geen bestand.
+- **`IDEEEN_OPEN.md`:** welke ideeën van Jordi nog liggen, los van onbeantwoorde voorstellen van Claude, plus wat klaar of geschrapt is. In `TODO.md` capibara weggehaald (af) en yareta en Copiapoa volgens het besluit van 23 nov.
+- **Sprite- en muziekregels ingekort** (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdregels die het belangrijkst zijn, verder wordt het toch itereren en voor muziek telkens individueel een heel plan opstellen"): `SPRITE_KERN.md` heeft tien hoofdregels, `MUZIEK_KERN.md` acht plus een plan per nummer. `GEMINI.md` en `SPRITE_WERKWIJZE.md` houden alleen de werkwijze. De volledige versies staan in `docs/lessen/naslag/`.
+- **Keurslot:** de verwijzingen naar de controle die Jordi op 6 nov liet verwijderen zijn uit de werkwijze.
+
+### [v.0.0.2218] - Regiokaart: routes weer fel
+- Jordi over de donkere kaart: "Het ziet er nu bijna poep achtig uit". De routes zijn nu fel oranjegeel in plaats van bruin; zee, groen, zand en sneeuw liggen qua helderheid tussen v5 en de donkere versie in. Vergelijking: `docs/concept/kaarten/regiokaart/oud_nieuw.png`.
+- Fly-scherm: Meren krijgt weer een dorpsstip in plaats van een breed stadsicoon.
+
+### [v.0.0.2219] - Hiker met meer contrast
+- De front van de Hiker heeft sterkere kleuren: bijna zwarte rand en haar, fellere poncho, lichtere hoed en broek; zijn getinte huid is gelijk gebleven (Jordi: "C, met getinte huid"). Geen pixel verplaatst. Ook in de battle sim; getest in een gevecht.
+
+### [v.0.0.2220] - Gyms gelijkgetrokken en De Lont duidelijker
+- Jordi: "de zuilen zijn telkens anders getekend". Zuil, podium en uitgangsmat zijn nu in alle vijf gyms dezelfde tekening, op dezelfde plek en met schaduw. Alleen de kleur en het teken van de gym wisselen (`tools/concept/kaarten/gymdelen.py`; voor en na: `docs/concept/kaarten/gyms/zalen/podium_voor_na.png`).
+- **De Lont**, Jordi: "niet meteen intuitief wat je specifiek in de fik moet zetten". Van alles wat kan branden hangt nu een touwtje over de rand tot op het pad. Daar springt het vuur zichtbaar over, en je hoort een klik als je kruit erlangs legt. A op een touw, korf, brug of hek vertelt wat eraan vastzit en wat er gebeurt als het brandt. De puzzels zelf zijn gelijk.
+- **Stijlkeuzes van Jordi vastgelegd** in `docs/concept/ARTSTIJL.md`: rotswand, padrand en gras zoals nu in de game (het gras "zo min mogelijk hoekerig"), en drie soorten huizen, zolang ze netjes zijn.
+
+### [v.0.0.2221] - Waterval in de jungle: breed water, nieuwe poel
+- Keuze van Jordi: het brede water van 27 dec met de poel, het schuim en de kringen van 28 dec. De rots loopt door tot in het water. In het gevecht en bij de evolutie, dag en nacht getest in de emulator; game en battle sim bouwen.
+- Voorstellen voor de lucht van Salterra en Helado Heights in `docs/concept/gevechtsachtergronden/r4/`, nog niet in de ROM.
+
+### [v.0.0.2222] - Cactus en steenstapel met volume
+- Jordi over het filmpje van de Hoogvlakte: "de cactus en het stukje rots met de vlaggen out of place, zijn 2d, perspectief klopt niet etc." en "De wolken zijn wel gelukt"; daarna "evolutie ook prima".
+- Beide opnieuw gemaakt als vorm in 3D, bekeken in de kijkhoek van de kaart: cactus met ronde top, ribben, gebogen armen en slagschaduw; steenstapel van losse keien met een stok en twee lijnen vlaggetjes naar de grond (`tools/concept/kaarten/hoogland.py`). Op alle kaarten waar ze staan; oud naast nieuw: `docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`.
+- Op Bergroute staat de steenstapel iets lager, vrij van de rotswand. Klein strooiwerk (struikjes, keitjes) op deze kaarten is daardoor verschoven, en op Hogepas staan drie mensen ergens anders.
+
+### [v.0.0.2223] - Interieurs ronde 5: gemeten en in één kijkhoek
+- Sambaschool: de zon is nu Sunflora, op de praalwagen en op het vaandel; kledingrek met diepte.
+- Boomhut: de boom is één geheel, van kruin tot wortels.
+- Berghut: de spar, het skirek, de slee, het houtrek, het bed en de boekenkast zijn echte volumes; winterkrans in plaats van gekruiste ski's.
+- Wevershuis, zouthuis en Pokémon Center: spinnewiel, droogrek, bedden en krukjes opnieuw, voorwerpen en poppetjes vrij van elkaar.
+- Nieuw: `kamercheck.py` (controle per pixel, van 126 naar 0 fouten) en `volume.py` (meubels door één camera).
+- Nog niet in de ROM; wacht op Jordi.
+
+### [v.0.0.2224] - Drie ideeën afgehandeld
+- Jordi: "er komt voorlopig geen nieuwe voetbal pokemon, noch een waterbeer, nazca astronaut wordt idd de protag". Bijgewerkt in `IDEEEN_OPEN.md`, `POKEMON.md`, `TODO.md` en de SPEC van de astronaut.
+
+### [v.0.0.2225] - Ideeën opgeschoond, ronde 1: Pokémon
+- Geschrapt door Jordi: evoluties van Sableye, Glalie en Shuckle; regionale Cacnea, Tropius en Sableye; nog een Mr. Mime-vorm; Galápagos-kerkuil; BJJ-Pokémon. De rest blijft staan. Citaten in `IDEEEN_OPEN.md`.
+
+### [v.0.0.2226] - Vijf routes met een naam
+- Jordi: Poncho Pass (Hoge pas), Tango Coast (Kustpad), Yerba Road (Watervalroute), Inti Trail (Inkapad) en Liana Drop (Jungle-afdaling, was Bajada Path). Op de regiokaart, in de naambalk en op de borden. De Kloven zijn nog open.
+
+### [v.0.0.2227] - Proef: Nevado Pass en Spoortunnel met een eigen vorm
 - Nevado Pass is nu één berghelling (66x108): van droog gras via groen naar sneeuw, met trappen omhoog en acht aardverschuivingen waar je alleen omlaag springt. Zes trainers met een eigen plek, acht items, vijf verborgen items, een schaapskraal met Wooloo, een beek met watervallen en een zijpad naar de top.
 - Eén plank in de wand (met een Rare Candy) bereik je alleen door op de goede plek te springen.
 - Spoortunnel: de losse eilanden zijn weg; alle zalen liggen rond één diepe put, met de oude mijn en een zoutzaal eronder. Spoor, wissels en oplossing zijn gelijk gebleven.

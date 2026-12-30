@@ -53,5 +53,5 @@ League_Text_Npc4:
 
 League_Text_Sign1:
 	.string "League\n"
-	.string "West: Inkapad$"
+	.string "West: Inti Trail$"
 

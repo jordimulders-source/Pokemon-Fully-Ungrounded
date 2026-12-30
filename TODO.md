@@ -4,7 +4,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 
 # 1. Kan Claude zelf (van boven naar beneden)
 - **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 is klaar; volgorde van de rest: open lijst, dorpen aankleden (punt 11), huizen (5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14). Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Schermen (13) wachten op Jordi.
-- **Good Rod en Super Rod** liggen nergens in de wereld, terwijl de vindplaatsen ze nodig hebben.
+- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Battle sim:** volgende stappen in `docs/battle_sim/BATTLE_SIM.md` → "Nog niet".
 
 # 2. Wacht op Jordi
@@ -12,9 +12,8 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Waterval in de jungle-gevechtsachtergrond: 27 of 28 dec | `docs/concept/gevechtsachtergronden/r3_stijl/waterval_oud_nieuw.png` |
-| Eén artstijl: keuzes 1–3 uit de stijlcontrole | `docs/concept/stijlcontrole_28dec/README.md` |
-| Interieurs ronde 4 (sambaschool, boomhut, berghut) | `docs/concept/kaarten/interieur/README.md` |
+| Lucht van Salterra (ronde wolken) en Helado Heights (noorderlicht): voorstel of houden | `docs/concept/gevechtsachtergronden/r4/` |
+| Interieurs ronde 5 (alle zes de kamers; mogen ze de ROM in?) | `docs/concept/kaarten/interieur/README.md` |
 | Gyms: inrichting ronde 2; puzzels Ice, Dragon en Poison | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | La Caltura r9 | `docs/concept/kaarten/lacaltura/r9/` |
@@ -22,7 +21,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Kruinwoud, regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Spoortunnel staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
-| Opening r6, wolkenschaduw, evolutie in het landschap | `docs/stand/PRESENTATIE.md` |
+| Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
 | Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
@@ -61,12 +60,12 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - Team voor de Cosmic-gym (gym 8, `docs/concept/COSMIC.md`).
 - Coathief: A/B-test kleine kleurreparaties (`docs/concept/sprites/coathief/SPEC.md`).
 
-## Ontwerpen (bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)
+## Ontwerpen (volledige lijst: `docs/concept/IDEEEN_OPEN.md`; bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)
 Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) → Harpiary, vuurwerk-, spooktrein- en Inca-vogellijn, Stinkling → Hoatoxin (originele Poison-lijn), Stellet → Supernyx → Singulord (2e pseudo, Dragon/Cosmic), Tillegs → Harvestilt (early route bug), Sputnot → Orbiwatch → Cosmodome (pseudo), Grainglass → Brainglass → Mainglass, Pecklith → Terroraxe, Glyptot → Glyptitan, Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa), Sunova; regional: Oricorio-dansen, onderwater-Oddish-lijn, Poliwag-lijn (Ice/Poison), Mr. Mime → Mr. Prime, gaucho-Lotad-lijn.
 - **Nieuwe evoluties:** Kecleon → leguaan (Galápagos), Flamigo-evolutie. (Pinsir → tor/kaiju gestopt, 23 nov; zie `docs/concept/sprites/pinsir_evo/SPEC.md`.)
-- **Regional forms:** Tiwanaku-Golett/Golurk, Venomoth-vuurvlieg (Electric/Fire), Heliamphora-Bellsprout-lijn, Combee als carpenter bee, Yanma/Yanmega Dragon, yareta/Copiapoa (Rock-Cacnea?), Spheal/Sealeo + zeeleeuw-eindvorm (neiging), Natu/Xatu Nazca-kolibrie (genomineerd), Galápagos-vormen.
-- **Nieuwe Pokémon:** Rock/Water-lijn fontein ↔ gargoyle (Jordi, 16 nov; richting open, uitwerking niet forceren), Nazca-astronaut, Golofa-kever, aardappel/maïs-lijn, guácharo, rode oeakari + witgezichtsaki, capibara, Norowara en Kyonpan.
+- **Regional forms:** Tiwanaku-Golett/Golurk, Venomoth-vuurvlieg (Electric/Fire), Heliamphora-Bellsprout-lijn, Combee als carpenter bee, Yanma/Yanmega Dragon, Spheal/Sealeo + zeeleeuw-eindvorm (neiging), Natu/Xatu Nazca-kolibrie (genomineerd), Galápagos-vormen.
+- **Nieuwe Pokémon:** Rock/Water-lijn fontein ↔ gargoyle (Jordi, 16 nov; richting open, uitwerking niet forceren), yareta als eigen Rock-lijn (23 nov), Golofa-kever, aardappel/maïs-lijn, guácharo, rode oeakari + witgezichtsaki, Norowara en Kyonpan.
 - **Regionale fossielen:** fossiel-items voor Pecklith en Glyptot (naam, vindplaats); besluiten in `IDEEEN.md` → "Regionale fossielen".
 - **Dragon (Jordi, 27 nov):** "eigenlijk blijft alleen dragon echt achter, dus dat is nog huiswerk voor mij, maar dat ga ik pas doen als ik een goed idee heb" (telling per lijn in `docs/concept/DEX_IN_ROM.md`). Early route insect: "komt misschien nog later".
-- **Brainstorm:** evoluties voor Shuckle, Ninjask, Sableye, Mawile, Manectric, Absol, Glalie; regionale Tropius; nog een Mr. Mime-vorm.
+- **Brainstorm:** evoluties voor Ninjask, Mawile, Manectric en Absol.
 - Geschrapt (Jordi, 23 nov): vicuña → guanaco, carnavalspauw; Fire/Water-Pokémon is gedaan (onderwater-Oddish-lijn). Geschrapt (Jordi, 20 nov): regionale vogel die eindigt als condor, Lanturn-evolutie, brandweerhond-Growlithe, opossum (verwerkt in Abra).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keurvel voor sprites (SPRITE_WERKWIJZE, Checklist): eigen werk naast de bronnen, elk op 8× en 1×, op licht en donker,
 plus optionele close-ups. Schrijft ook een keuringssjabloon <uit>.keuring.md als dat nog niet bestaat
-(het keurslot in .claude/hooks/ eist dat bestand vóór een afbeelding naar Jordi gaat).
+(een hulp voor de eigen controle; niet verplicht).
 
 Gebruik (vanuit de repo-root):
   python3 tools/grounded/keurvel.py -o uit.png --werk eigen.png --bron graphics/pokemon/drowzee/anim_front.png ref.png \

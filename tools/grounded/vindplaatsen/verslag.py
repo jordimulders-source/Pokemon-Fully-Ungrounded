@@ -71,7 +71,9 @@ def schrijf(D, S, P, tab, APART, toon):
     U = controle.uit; N = lambda k: toon(k, D); o = []; w = o.append
     naam = {}
     vast = dict((w_, n) for n, w_ in re.findall(r'^\| \*\*(.+?)\*\*[^|]*\| ([^|(]+?) (?:\([^|]*)?\|', open(os.path.join(REPO, 'docs/concept/LOCATIENAMEN.md'), encoding='utf-8').read(), re.M))
-    for p in P: naam[p['k']] = f"{vast[p['naam']]} ({p['naam']})" if p['naam'] in vast else p['naam']
+    for p in P:                                            # 'Inkapad 2' krijgt de naam van Inkapad, met zijn nummer
+        kaal, nr = re.match(r'(.+?)( \d+)?$', p['naam']).groups()
+        naam[p['k']] = f"{vast[kaal]}{nr or ''} ({kaal})" if kaal in vast else p['naam']
     zoek = collections.defaultdict(list)
     for (i, m), t in tab.items():
         for k, (pr, h) in kansen(i, m, t).items(): zoek[k].append((P[i]['fase'], -pr, naam[P[i]['k']], m, pr, h))
@@ -92,9 +94,10 @@ def schrijf(D, S, P, tab, APART, toon):
     w('## Zo werkt het\n')
     w('- **De kaart verandert:** pas de regel van die plek aan in `plekken.txt` (of voeg er een toe) en draai `python3 tools/grounded/vindplaatsen/vindplaatsen.py`. De tabellen in de ROM en dit document worden opnieuw gemaakt; daarna `make -j4`. Met `--proef` wordt er niets geschreven.')
     w('- **Een soort hoort ergens anders:** pas zijn regel aan in `soorten.txt`.')
+    w('- **Hengels:** Old Rod op Altiplano Trail (Hoogvlakte), Good Rod bij Locro Lagoon (Rode lagune), Super Rod bij het Hoog meer; steeds van de visser.')
     w('- **Regels:** elke eerste fase krijgt een plek, zo vroeg en passend mogelijk. Een evolutie komt pas in het wild voor als het level van die plek het toelaat. Een grastabel heeft twaalf verschillende soorten. Wie door een steen, een move of iets bijzonders evolueert, komt niet in het wild voor, net als eindfases vanaf lv 45 en de veertien nieuwe evoluties van bestaande Pokémon.')
     w('- **Fase** = vóór welke gym je een plek hoort te bereiken, volgens het hoofdpad van regiokaart v5; 9 = League.')
-    w('- **Levels** komen uit de beta-wereld en zijn nog niet doorgerekend. De levelcurve komt pas als de kaart vaststaat. Nu al zichtbaar: het Inkapad en de Verlaten ruïnes (lv 34–38) horen bij de League maar zijn veel te laag.\n')
+    w('- **Levels** komen uit de beta-wereld en zijn nog niet doorgerekend. De levelcurve komt pas als de kaart vaststaat. Nu al zichtbaar: het Inti Trail (Inkapad) en de Verlaten ruïnes (lv 34–38) horen bij de League maar zijn veel te laag.\n')
     nieuw = collections.defaultdict(set)
     for k in S:
         if k in zoek: nieuw[min(zoek[k])[0]].add(k)

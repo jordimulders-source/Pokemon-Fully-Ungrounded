@@ -25,8 +25,8 @@ def bouw():
     ro=[kei(KLEI),kei(KLEI,1)]; gro=[kei(KLEI,0,32,32),kei(KLEI,1,32,32)]
     for i,x,y in ((0,28,33),(1,11,15),(0,53,24),(1,41,24),(0,61,11),(1,5,34),(0,32,23),(1,22,38)): leeg(k,p)[y-1:y+1,x:x+2].all() and k.zetob(gro[i],x,y,'rond',(2,1))
     gr=vlek(W,H,36,32,6,3.5,11,.3)|vlek(W,H,52,27,4,2.2,12,.3)|vlek(W,H,30,24.5,3,1.6,13)|vlek(W,H,4,22,3.4,3.4,14,.3)|vlek(W,H,42,18,3.4,2,15)|vlek(W,H,33,18,2.6,1.4,16)|vlek(W,H,61,15,3,2.6,17,.3)|vlek(W,H,24,34,3,2.6,18,.3)|vlek(W,H,9,38,5,2,19)|vlek(W,H,61,30.5,3,1.5,20)
-    ca=[cactus(),cactus(40,((1,14,12),),True),cactus(32,(),False)]
-    for i,x,y in ((0,2,4),(1,9,5),(2,16,7),(0,23,6),(1,34,5),(2,40,7),(0,47,7),(1,60,38) if 0 else (1,44,4),(2,49,18),(1,19,24),(0,38,39)): leeg(k,p)[y-1:y+1,x:x+2].all() and k.zetob(ca[i],x,y,None,(2,1))
+    ca=[cactus(),cactus(40,((1,9,8),)),cactus(32,(),False)]
+    for i,x,y in ((0,2,4),(1,9,5),(2,16,7),(0,23,6),(1,34,5),(2,40,7),(0,47,7),(1,60,38) if 0 else (1,44,4),(2,49,18),(1,19,24),(0,38,39)): leeg(k,p)[y-1:y+1,x:x+2].all() and k.zetob(ca[i],x,y,'rond',(2,1))
     grasveld(k,gr,p,pol(ICHU)); strooi(k,p,[ro[0],ro[1],bush(1),bush(2,MAG),bush(3,GEEL)],.045,11)
     k.extra=[(66,27),(0,29),(GROT[0],GROT[1]),(12,33),(44,15),(58,4),(37,16)]; return k
 if __name__=='__main__': k=bouw(); toon4(k,'hoogvlakte',(57,28),k.extra)

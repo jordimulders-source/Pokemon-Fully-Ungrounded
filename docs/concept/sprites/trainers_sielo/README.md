@@ -3,7 +3,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 | Klasse | Stand | Map |
 |---|---|---|
-| Hiker | af (22 dec): front r1, overworld C, in de ROM | `hiker/` |
+| Hiker | af, in de ROM: front r1 in kleuren C (30 dec, keuze Jordi), overworld C | `hiker/` |
 | Fisherman | in de ROM (23 dec): af, front en overworld r3 in kleuren B (keuze Jordi) | `fisherman/` |
 | Gaucho (nieuwe klasse, `TRAINER_CLASS_GAUCHO`) | in de ROM (23 dec): front r3 kleuren C, overworld r3 met hoedrand E; Octavio in de Wijnvallei | `gaucho/` |
 | Kabouter (nieuwe klasse, `TRAINER_CLASS_GNOME`) | klasse in de code (23 dec), altijd iemand uit de Gnomini-lijn (`klasse_check.py`); kleine volwassen man verkleed als kabouter; r1 en r2 vervallen; prompt ronde 3 (dansende kabouter, bijlage Pokémaniac) klaar, wacht op Gemini-model van Jordi | `kabouter/` |

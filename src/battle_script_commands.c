@@ -4249,7 +4249,7 @@ static void Cmd_drawpartystatussummary(void)
     party = GetBattlerParty(battler);
 
     // FU: na de laatste woorden van een gymleider komt meteen de worp, zonder anderhalve seconde ballenbalk
-    if (!IsOnPlayerSide(battler) && IsTrainerSlidePlayed(battler, TRAINER_SLIDE_SELF_LAST_SWITCHIN) && FuBattleBg_FinaleDue())
+    if (!IsOnPlayerSide(battler) && (FuBattleBg_FinaleRuns() || (IsTrainerSlidePlayed(battler, TRAINER_SLIDE_SELF_LAST_SWITCHIN) && FuBattleBg_FinaleDue())))
     {
         gBattlescriptCurrInstr = cmd->nextInstr;
         return;
@@ -10290,7 +10290,7 @@ void BS_FuFinale(void)
         }
         return;
     }
-    if (cmd->moment == FU_FINALE_THROW && IsOnPlayerSide(gBattlerFainted)) // allebei verslagen: eerst komt die van de speler
+    if ((cmd->moment == FU_FINALE_START || cmd->moment == FU_FINALE_THROW) && IsOnPlayerSide(gBattlerFainted)) // allebei verslagen: eerst komt die van de speler
     {
         gBattlescriptCurrInstr = cmd->nextInstr;
         return;

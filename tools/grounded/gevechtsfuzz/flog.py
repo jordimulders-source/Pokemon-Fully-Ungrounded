@@ -37,6 +37,7 @@ def SY(x):
 ROM=open(ftour.W+'rom.gba','rb').read()
 def log(seed,mode):
     r,e=ftour.ruw([(seed,mode|0x80)],30); out=[];i=0
+    if r=='STUK77': e=e[:-2064] # daarachter staan de registers (crash.py)
     while i<len(e):
         if e[i]==0xF7:
             t,a,b,c=struct.unpack('<BHHH',e[i+1:i+8]); i+=9
@@ -49,7 +50,9 @@ def log(seed,mode):
             elif t in(90,91,92): out.append('*** %d %s move %s'%(t,hex(a|b<<16),N['MOVE_'].get(c)))
             else: out.append('*** REGEL %d a=%d b=%d c=%d (%s)'%(t,a,b,c,N['MOVE_'].get(c)))
         else:
-            j=e.index(0xFF,i); out.append(dec(e[i:j])); i=j+1
+            j=e.find(0xFF,i)
+            if j<0: break
+            out.append(dec(e[i:j])); i=j+1
     return r,out
 if __name__=='__main__':
     r,o=log(int(av[0],16),int(av[1],16)); n=int(av[2]) if len(av)>2 else 30

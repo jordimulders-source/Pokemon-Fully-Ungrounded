@@ -336,3 +336,39 @@ DOUBLE_BATTLE_TEST("Parting Shot bounced by the user's own ally doesn't break th
         HP_BAR(playerLeft);
     }
 }
+
+// Kan de gebruiker niet wisselen, dan moet de rest van de beurt gewoon doorgaan
+SINGLE_BATTLE_TEST("U-turn without replacements still lets the target's item work")
+{
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); MaxHP(500); HP(251); Item(ITEM_SITRUS_BERRY); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_U_TURN); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN {}
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, player);
+        HP_BAR(opponent);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    }
+}
+
+// De index van Damp overschreef die van de Aftermath-Pokémon; op de vierde plek schreef het spel buiten de lijst
+DOUBLE_BATTLE_TEST("Damp in the last slot stops an ally's Aftermath")
+{
+    GIVEN {
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); HP(1); Ability(ABILITY_AFTERMATH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Ability(ABILITY_DAMP); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
+        ABILITY_POPUP(opponentRight, ABILITY_DAMP);
+        NOT HP_BAR(playerLeft);
+    } THEN {
+        EXPECT_EQ(gAiPartyData->mons[B_SIDE_OPPONENT][0].ability, ABILITY_AFTERMATH);
+    }
+}

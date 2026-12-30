@@ -5246,6 +5246,8 @@ static enum MoveEndResult MoveEndHitEscape(struct BattleCalcValues *cv)
          && !gBattleStruct->unableToUseMove
          && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES)
          && IsBattlerAlive(cv->battlerAtk)
+         && gBattleStruct->battlerState[cv->battlerAtk].commanderSpecies == SPECIES_NONE
+         && CanBattlerSwitch(cv->battlerAtk) // anders blijft queuedSwitch staan zonder dat er iemand kan komen
          && !NoAliveMonsForBattlerSide(cv->battlerDef))
         {
             result = MOVEEND_RESULT_RUN_SCRIPT;

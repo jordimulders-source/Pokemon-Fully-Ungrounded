@@ -2,13 +2,21 @@
 Per gym verschilt alleen de typekleur E (bandje, veld, schild) en het teken F. Teken ze nooit opnieuw in een zaal; een wijziging hier geldt voor alle gyms.
 Plaats: podium 80x40 op 5 cellen, midden op de leader; zuilen 3 cellen links en rechts van het midden, op de tweede rij van het podium."""
 from gyms import *
+def _vol():
+    import volume,meubels; return volume,meubels
 def zuil(E):
-    """stenen koker met bandje in de typekleur en een Poké Ball erop: dezelfde bouw als de zuilen buiten in gympoort()"""
-    S=STEEN; c=C(16,34); c.naam='zuil'; c.r(2,14,13,32,S[4]); c.r(3,15,12,31,S[1]); c.r(3,15,4,31,S[0]); c.r(10,15,12,31,S[2]); c.r(1,12,14,17,S[4]); c.r(2,13,13,16,S[0]); c.r(1,29,14,33,S[4]); c.r(2,30,13,32,S[1]); c.r(3,22,12,24,E[2]); c.r(3,22,12,22,E[1]); kogel(c,8,12,6); return c
+    """stenen zuil met voet, kapiteel en een band in de typekleur, een Poké Ball uit de game erop. Een volume uit dezelfde camera als de interieurs (Jordi, 30 dec: "de assets zijn echt spuuglelijk 2d")"""
+    v,M=_vol(); D,cil,ring=v.D,v.cil,v.ring; R=[E[0],E[1],E[2],E[3]]
+    c=v.beeld(34,70,[D(cil((0,0,0),7,3.4,.8),'steen'),D(cil((0,3,0),4.7,15),'steen'),D(cil((0,8.4,0),5.3,4.6,.5),R),D(cil((0,17.6,0),6.4,2.8,.8),'steen')],16); b=M.spelbal(); X,Y=c.plek(0,20.4,0); h=b.h-3-Y if b.h-3>Y else 0
+    o=C(c.w,c.h+h); o.at(c,0,h); o.at(b,X-b.w//2+1,Y+h+3-b.h); o.naam='zuil'; o.bron='volume'; return o
 def podium(E,F,veld=2,r=10):
-    """stenen plaat met voorrand, geweven banden en het schild van de gym; veld = tint van E of een eigen kleur"""
-    S=STEEN; c=C(80,40); c.r(0,0,79,39,S[4]); c.r(1,1,78,33,S[1]); c.r(1,1,78,2,S[0]); c.r(1,1,1,33,S[0]); c.r(78,3,78,33,S[2]); c.r(1,34,78,38,S[2]); c.r(1,34,78,34,S[0])
-    c.r(3,4,76,31,ROOD[4]); c.r(4,5,75,30,veld if isinstance(veld,tuple) else E[veld]); weave(c,4,6,72,ROOD); weave(c,4,26,72,ROOD); gymschild(c,40,18,E,F,r); return c
+    """verhoging van gehouwen steen: afgeronde rand, een voorkant van losse blokken, en een geweven kleed met franje en het schild van de gym"""
+    v,M=_vol(); c=C(80,40); S=v.W['steen']; U=v.UIT; c.r(1,0,78,39,U); c.r(0,1,79,38,U); c.r(1,1,78,30,S[1]); c.r(1,1,78,2,S[0]); c.r(1,1,2,30,S[0]); c.r(77,3,78,30,S[2]); c.r(1,30,78,30,S[0]); c.r(1,31,78,31,U); c.r(1,32,78,38,S[2]); c.r(1,38,78,38,S[3])
+    for i,x in enumerate(range(1,79,13)): c.r(x,32,min(78,x+11),32,S[1]); x>1 and c.r(x-1,32,x-1,38,U)
+    for x in range(14,79,13): c.r(x-1,1,x-1,2,S[2])
+    for x in range(8,72,3): c.r(x,3,x+1,3,S[2]); c.r(x,28,x+1,29,W_ROOM[1])
+    c.r(5,4,74,28,U); c.r(6,5,73,27,ROOD[3]); c.r(7,6,72,26,veld if isinstance(veld,tuple) else E[veld]); weave(c,7,6,66,ROOD); weave(c,7,23,66,ROOD); gymschild(c,40,16,E,F,r); return c
+W_ROOM=hx('fffcec','f8ecc8')
 def mat():
     c=C(16,16)
     for j,k in enumerate([ROOD[4],GOUD[1],GOUD[1],ROOD[3]]+[ROOD[1]]*7+[ROOD[3],GOUD[1],GOUD[1],ROOD[3],ROOD[4]]): c.r(0,j,15,j,k)

@@ -2,6 +2,8 @@
 
 Aanleiding (Jordi, 30 dec): "Mag echt nog strenger gecheckt worden. Kan je niet een tooltje ervoor maken of gewoon een vaste eisenlijst die assets controleert, want dit is erg veel handmatig werk voor mij." Het is beide geworden. Geen beeld naar Jordi voordat alle drie de stappen klaar zijn.
 
+Geldt sinds 30 dec ook voor gyms en dungeons (Jordi: "daar mag je in het algemeen echt even wat strenger op gaan worden"). Voorbeeld: `python3 -B tools/concept/kaarten/ontdooiers_volume.py uit.png` tekent en keurt alle voorwerpen van de Ice-gym.
+
 ## Stap 1. Automatisch, moet op 0 staan
 ```
 cd tools/concept/kaarten

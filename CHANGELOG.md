@@ -10199,3 +10199,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2277] - Het verhaal komt van Jordi
 - Jordi: "wil het geen ai gegenereerd verhaal laten worden", "suggesties ernaast mogen wel hoor, maar de basis liever niet". Vastgelegd bij de regels voor teksten en in `VERHAAL.md`.
+
+### [v.0.0.2278] - De Ontdooiers opnieuw getekend, zuilen en podium van alle gyms
+- Jordi (30 dec): "ijs gym werkt, alleen het ontwerp is nog helemaal niet mooi, de assets zijn echt spuuglelijk 2d, daar mag je in het algemeen echt even wat strenger op gaan worden". Vastgelegd in de kaartregels en de eisenlijst voor voorwerpen.
+- Alle voorwerpen van de Ice-gym zijn nu volumes uit dezelfde camera als de interieurs (`ontdooiers_volume.py`): kachel met ketels, ijsblokken met schuine kanten en de figuur er echt in, kist op glijders, hek, poorten, hendels, hakblok, stoeltjeslift, gletsjer. Wand, vloer en ramen zijn die van de berghut; houtstapel, ski's en sparren erbij. De puzzel is niet veranderd.
+- Zuilen en podium van alle zes de gyms opnieuw, met echte dikte.
+- Getest in de emulator: Ice helemaal (oplossing, fout, opslaan, rand, verlies, stad) en de andere vijf uitgespeeld: 0 fouten.
+- Dragon-gym: standbeelden in steen (Jordi: "Dragonite in steen"). Gulpin goedgekeurd, maar staat niet in de dex: vraag aan Jordi.

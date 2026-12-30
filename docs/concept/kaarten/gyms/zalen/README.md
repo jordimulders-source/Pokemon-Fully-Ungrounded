@@ -5,7 +5,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
-| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
+| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, alle voorwerpen 30 dec opnieuw als volume (Jordi: "spuuglelijk 2d"), wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
 | 3 Fire, De Lont | San Picante | akkoord van Jordi (30 dec), daarna eenduidiger getekend en gevechten erin: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
@@ -33,7 +33,7 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - "Op goed geluk" = het gemiddelde aantal keer schenken van iemand die maar wat doet, opnieuw beginnen meegerekend.
 - Vier trainers (lv 20-22): Casimiro (zaal 1, te vermijden), Ofelia (zaal 2, verplicht), Remigio (zaal 3, te vermijden) en Leocadia (zaal 3, verplicht). Teams en teksten: `tools/grounded/maptools/gymzaal_ontdooiers.py`.
 - De skilift bij de ingang gaat naar de zaal na de verste die je gehaald hebt, die in de leaderzaal gaat terug. Een gehaalde zaal blijft opgelost; een half opgeloste zaal niet als je het gebouw verlaat, wel na opslaan.
-- `ontdooiers.py` bewijst bij elke bouw op de echte cellen, voor elke volgorde: vanuit elke stand is de kachel bereikbaar (nooit vast), de oplossing klopt en de genoemde trainers zijn verplicht. Zalen zoeken en meten: `ontdooiers_zoek.cpp`; decor `ontdooiers_decor.py`; ijsblokken en stoom `ontdooiers_ijs.py` (na `ontdooiers.py` draaien).
+- `ontdooiers.py` bewijst bij elke bouw op de echte cellen, voor elke volgorde: vanuit elke stand is de kachel bereikbaar (nooit vast), de oplossing klopt en de genoemde trainers zijn verplicht. Zalen zoeken en meten: `ontdooiers_zoek.cpp`; voorwerpen `ontdooiers_volume.py` (3D-camera van de interieurs, met keuring; ijspegels in `ontdooiers_decor.py`); ijsblokken en stoom `ontdooiers_ijs.py` (na `ontdooiers.py` draaien).
 - ROM: `src/gym_ontdooiers.c`, de volgorde staat in tijdelijke variabelen. Test: `python3.11 tools/grounded/maptools/ontdooierstest.py <uitmap> oplossing|fout|rand|verlies|save|stad [film.mp4]`.
 
 ## De Stoet

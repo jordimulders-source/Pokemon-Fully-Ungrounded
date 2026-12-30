@@ -34,6 +34,7 @@ class Scene:
         s.img = np.zeros((H, W), int)
         s.anders = {}                                  # {1: beeld, 2: beeld}: eigen beeld voor avond of nacht (bijv. een zon die lager staat); weglaten = zelfde als overdag
         s.zacht = False                                # True: kringen met tempo 8 of trager vloeien in elkaar over in plaats van te springen
+        s.films = []                                   # echte beweging, zie film()
         s.paletten = None                             # drie lijsten kleurnummers; None = zelf laten zoeken
         s.schaduw = None                               # kleur van de schaduw onder zwevers, per tijd
 
@@ -52,6 +53,23 @@ class Scene:
 
     def kring(s, eerste, n, tempo):
         s.kringen.append((list(range(eerste, eerste + n)), tempo))
+
+
+    def film(s, vak, beelden, tempo, volgorde=None, wacht=0, fase=0):
+        """Laat een vak van het beeld echt bewegen (stoom die stijgt, een bloem die wiegt, een vallende druppel).
+        vak = (x, y, breedte, hoogte) in pixels, veelvouden van 8, binnen het beeld; beelden = lijst van hele beelden (H x W), beeld 0 = s.img zelf.
+        Heeft avond of nacht een eigen beeld in dit vak (s.anders), geef dan {0: [...], 1: [...], 2: [...]}.
+        volgorde = beeldnummers per stap (bijv. [0, 1, 2, 1]); tempo = beeldjes per stap (60 per seconde); daarna `wacht` beeldjes op beeld 0; fase = verschuiving.
+        Alleen tegels die verschillen kosten ruimte (samen met de rest max. 640). Aanroepen als s.img helemaal klaar is."""
+        x, y, b, h = vak; assert not any(v % 8 for v in vak) and x + b <= W and y + h <= H and len(s.films) < 8, vak
+        q = beelden if isinstance(beelden, dict) else {0: beelden}; n = len(q[0]); volgorde = list(volgorde or range(n))
+        assert 1 < n and len(volgorde) <= 16 and max(volgorde) < n and tempo < 256
+        sn = np.s_[y:y + h, x:x + b]
+        for t in range(3):
+            basis = s.anders.get(t, s.img)
+            if t not in q: assert (basis[sn] == s.img[sn]).all(), 'dit vak ziet er op tijd %d anders uit: geef eigen beelden' % t
+            else: assert len(q[t]) == n and (q[t][0][sn] == basis[sn]).all(), 'beeld 0 moet het gewone beeld zijn'
+        s.films.append(dict(vak=vak, beelden={t: [i.copy() for i in l] for t, l in q.items()}, tempo=tempo, volgorde=volgorde, wacht=wacht, fase=fase))
 
 
 def schijf(p, groei=0):
@@ -535,6 +553,10 @@ def inpakken(s):
     afst_ = ((kl[:, None] - kl[None]) ** 2).sum(-1).max(-1).tolist()
     afst = lambda a, b: afst_[a][b]
     img = np.concatenate([s.img] + [s.anders.get(t, s.img) for t in (1, 2)]) if s.anders else s.img.copy()
+    basis_n = len(img); film_plek = []                 # filmbeelden komen onder de gewone beelden; alleen hun vak telt mee
+    for f in s.films:
+        for t, l in f['beelden'].items():
+            for i, b in enumerate(l): film_plek.append((f, t, i, len(img))); img = np.concatenate([img, b])
     afst_[L] = [9e5] * len(kl)                         # het verloop laat zich niet vervangen
     for q in afst_: q[L] = 9e5
     vast = {k for r, _ in s.kringen for k in r} | {L}
@@ -545,7 +567,9 @@ def inpakken(s):
         if i in vast: continue
         if key in eerst: img[img == i] = eerst[key]
         else: eerst[key] = i
-    tegels = [(ty, tx) for ty in range(len(img) // 8) for tx in range(W // 8)]
+    tegels = [(ty, tx) for ty in range(basis_n // 8) for tx in range(W // 8)]
+    for f, t, i, y0 in film_plek:
+        x, y, b, h = f['vak']; tegels += [((y0 + y) // 8 + j, x // 8 + k) for j in range(h // 8) for k in range(b // 8)]
     cel = lambda t: img[t[0] * 8:t[0] * 8 + 8, t[1] * 8:t[1] * 8 + 8]
     sets = {t: frozenset(np.unique(cel(t)).tolist()) for t in tegels}
     aantal = {}
@@ -596,6 +620,14 @@ def inpakken(s):
             hf = vf = 0; idx[q.tobytes()] = len(sheet); sheet.append(q); z = q
         e = idx[z.tobytes()] | hf << 10 | vf << 11 | (2, 3, 4, 7)[p] << 12
         kaart = kaarten[t[0] // 14]; kaart[t[0] % 14, t[1]] = kaart[t[0] % 14, t[1] + 32] = e
+    for f in s.films: f['uit'], f['kaart'] = {}, {}
+    for f, t, i, y0 in film_plek:
+        x, y, b, h = f['vak']; f['uit'].setdefault(t, []).append(img[y0 + y:y0 + y + h, x:x + b].copy())
+        f['kaart'].setdefault(t, []).append(kaarten[y0 // H][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy())
+        if i == 0:                                     # beeld 0 = precies het gewone beeld, ook na het vervangen van kleuren
+            bt = t if basis_n > H else 0; f['uit'][t][0] = img[bt * H + y:bt * H + y + h, x:x + b].copy()
+            f['kaart'][t][0] = kaarten[bt][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy()
+    img, kaarten = img[:basis_n], kaarten[:basis_n // H]
     os.makedirs(OUT, exist_ok=True)
     assert len(sheet) <= 640, len(sheet)
     vel = np.zeros((-(-len(sheet) // 16) * 8, 128), np.uint8)
@@ -671,6 +703,15 @@ def main():
             f = lambda t: '{' + ', '.join('0x%04X' % rgb15(kl[c, t]) for c in r) + '}'
             o.append(f'    {{ .count = {len(r)}, .speed = {tempo}, .slot = {{{", ".join(map(str, q))}}}, .color = {{{f(0)}, {f(1)}, {f(2)}}} }},')
         o.append('    { .count = 0 },\n};')
+        for j, f in enumerate(s.films):
+            for t, l in f['kaart'].items():
+                o.append(f'static const u16 sFuBgFilm_{N}{j}_{t}[] = {{' + ', '.join('0x%04X' % v for b in l for v in b.flatten()) + '};')
+        if s.films:
+            o.append(f'static const struct FuBgFilm sFuBgFilms_{N}[] =\n{{')
+            for j, f in enumerate(s.films):
+                x, y, b, h = f['vak']; m = ', '.join(f'sFuBgFilm_{N}{j}_{t if t in f["kaart"] else 0}' for t in range(3))
+                o.append(f'    {{ .map = {{{m}}}, .x = {x // 8}, .y = {y // 8}, .width = {b // 8}, .height = {h // 8}, .speed = {f["tempo"]}, .stepCount = {len(f["volgorde"])}, .steps = {{{", ".join(map(str, f["volgorde"]))}}}, .wait = {f["wacht"]}, .phase = {f["fase"]} }},')
+            o.append('};')
         d3 = lambda c: '{' + ', '.join('0x%04X' % rgb15(v) for v in c) + '}'
         tab.append(f'''    [FU_BG_{s.naam.upper()}] =
     {{
@@ -679,7 +720,7 @@ def main():
         .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag | 4 * s.zacht},
         .mirrorAxis = {s.spiegel[0]}, .mirrorFrom = {s.spiegel[1]}, .mirrorTo = {s.spiegel[2]}, .mirrorAlpha = {s.spiegel[3]},
         .flakeX = {s.deeltjes[0]}, .flakeY = {s.deeltjes[1]}, .flakeKind = {s.deeltjes[2]}, .flakeCount = {s.deeltjes[3]}, .flakeColor = {d3(s.deeltjes[4])},
-        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},
+        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},{f' .films = sFuBgFilms_{N}, .filmCount = {len(s.films)},' if s.films else ''}
     }},''')
     o.append('static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =\n{\n' + '\n'.join(tab) + '\n};\n')
     open(f'{REPO}/src/data/fu_battle_bg.h', 'w').write('\n'.join(o))

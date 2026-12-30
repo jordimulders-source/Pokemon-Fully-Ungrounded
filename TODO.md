@@ -20,7 +20,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Wat | Waar |
 |---|---|
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
-| Gevechtsachtergronden reeks 2 (zestien plekken, versie 1 in de galerij): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Gevechtsachtergronden reeks 2 (zestien plekken, versie 2 wordt getekend): oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
@@ -54,7 +54,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
-- **Begonnen (30 dec):** ronde 1 (Llamauler, Cholucha, Bandolingo, Moonkey, Cuychu, Tillegs, Princadee, Sunperor) wacht op zijn oordeel, `frame2/r3/README.md`; goedgekeurde frames daarna in ROM en sim. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- **Begonnen (30 dec):** 6 van de 89 af en in de ROM (Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey); Llamauler en Bandolingo staan opnieuw in de balie, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
 - Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)

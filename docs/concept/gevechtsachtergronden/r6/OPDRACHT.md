@@ -63,3 +63,28 @@ Reeks 1 is helemaal goedgekeurd ("ontzettend goed"). Dit is nu de lat; bekijk de
 **Binnen en onder de grond** is er geen dag en nacht: gebruik in alle drie de standen dezelfde kleuren, dus het verloop en elke kleur drie keer gelijk. Uitzondering gyms: daar is stand 2 ("avond") de kleurstelling bij de LAATSTE Pokemon van de trainer, zoals bij `kosmos` (kijk hoe die functie dat instelt). Maak die spannender, met dezelfde vormen. De horizonregel (lijn 48) geldt dan voor de rand tussen achterwand en vloer; een gebouw heeft een echte achterwand en een vloer in perspectief.
 **Geen mensen of Pokemon in beeld.** Verzin geen dingen die niet op de kaart staan; de kaart is de bron. Geen tekst of letters.
 - Galerij niet bijwerken terwijl Jordi aan het beoordelen is: de pagina herlaadt dan en zijn zin breekt af (30 dec, Gnometopia).
+
+## De poort (Jordi, 30 dec): plat en vlekkerig komt niet meer langs hem
+Jordi stopte halverwege reeks 2: "het zijn telkens dezelfde fouten", "wees eens wat strenger", "ja heel veel is 2d of vlekkerig, in alle backgrounds", "dat moet gewoon goed zijn vanaf nu, dat hoef ik niet te keuren".
+Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stukken van 64x56, bekijk elk stuk op 8x, en beantwoord per ding in beeld elke vraag met ja of nee. Een "nee" of een twijfel = overdoen, niet melden als "nog zwak". Leg `beeld/kloven_2_dag.png`, `cactuswoestijn_2_dag.png` en `waterval_2_dag.png` ernaast op dezelfde vergroting: jouw rots, stam en water moeten er net zo rond en af uitzien.
+
+**A. Volume (niet 2D)**
+1. Heeft elk ding minstens vier tinten (glans, licht, basis, schaduw, plus een donkere kern of teruggekaatst licht), waarbij de tinten de ronding VOLGEN? Een cilinder heeft banen in de lengte met de glans op een derde; een bol een sikkelvormige schaduw; een doos drie vlakken met verschillende helderheid. Twee vlakke helften met een rechte scheiding is plat. Een bol zonder schaduwkant is plat.
+2. Zie je van dozen, huizen, trappen, lampen, wagens en platforms ook de bovenkant of zijkant in perspectief? Een recht vooraanzicht met een lijn eromheen is een sticker.
+3. Werpt het ding een slagschaduw op de grond en is er een donkere aanraaklijn waar het de grond raakt?
+4. **Rots is geen netje van vakjes met een donkere lijn eromheen (`cellen`, `voronoi`, "giraffe").** Dat patroon is verboden voor rotswanden, onderkanten van platforms, eilanden en ijs. Rots = een paar grote massa's met een lichtkant en een schaduwkant, daarin doorlopende richels en breuken met licht op de bovenrand en donker eronder, zoals `kloven_2`.
+5. Zijn platforms een echt stuk van de plek (dikte, een onregelmatige rand met lichte bovenrand, een zijkant met licht links en donker rechts)?
+
+**B. Geen vlek**
+6. Dek de rest af: is dit ding op zichzelf te herkennen, ook in de verte? Verre dingen worden eenvoudiger en lichter, maar houden een duidelijke omtrek en een licht- en schaduwkant.
+7. Zijn alle vormen bewust getekend: geen ruis, geen losse pixels, geen gerafelde randen, geen rasterpatroon (dither), geen kluwen van lijntjes? Wat te klein is om te tekenen laat je weg of maak je groter.
+8. Is de achterwand een plek (diepte, lagen, richels, doorgang) en geen egale kleur met willekeurige krasjes?
+9. Vloer: niet effen en geen gelijkmatig gestrooide streepjes. Groepeer details, groter vooraan en kleiner achteraan, met rustige stukken ertussen.
+
+**C. Consistent**
+10. Hebben alle dingen dezelfde lijndikte, dezelfde detaildichtheid, hetzelfde licht van linksboven en hetzelfde materiaal? Een zwarte rand om alles of om niets.
+11. Niets te recht of te geometrisch: stelen, stammen en randen hebben een lichte bocht en verdikking.
+
+**D. Beweging beweegt**
+12. "stoom moet bewegen, niet glimmen": iets dat beweegt verandert van VORM of PLAATS. Gebruik `s.film(...)` (nieuw, zie de uitleg in `gevechtsachtergronden.py`): een vak van 8x8-tegels wisselt van beeld. Voor stoom die stijgt, bellen, vlammen, wiegende bloemen, een draaiende bol, een vallende druppel. Kleurkringen alleen nog voor glans, sterren, lampjes en golflijntjes.
+13. Een filmpje heeft genoeg beelden (4-8) voor een vloeiende beweging, loopt zonder sprong rond, en is rustig: tempo 8-14 per beeld, met `wacht` voor iets dat maar af en toe gebeurt. Bekijk de beelden als strip naast elkaar.

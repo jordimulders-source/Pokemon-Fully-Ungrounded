@@ -25,7 +25,9 @@ def main():
             Image.fromarray(b[:, :240]).save(f'{uit}/{s.naam}_{nm}.png')
         json.dump(dict(img=base64.b64encode(img.astype(np.uint8).tobytes()).decode(), kleur=[kl[:, t].tolist() for t in range(3)],
                        verloop=[s.verloop(t).astype(int).tolist() for t in range(3)], zacht=s.zacht, kring=s.kringen, banden=s.banden, deeltjes=s.deeltjes,
-                       bundel=s.bundel if s.vlag & 2 else None), open(f'{HIER}/data/{s.naam}.json', 'w'), separators=(',', ':'))
+                       bundel=s.bundel if s.vlag & 2 else None,
+                       films=[dict(vak=f['vak'], tempo=f['tempo'], volgorde=f['volgorde'], wacht=f['wacht'], fase=f['fase'],
+                                   beelden={t: [base64.b64encode(b.astype(np.uint8).tobytes()).decode() for b in l] for t, l in f['uit'].items()}) for f in s.films]), open(f'{HIER}/data/{s.naam}.json', 'w'), separators=(',', ':'))
     namen = [f.__name__ for f in lijst if os.path.exists(f'{uit}/{f.__name__}_dag.png')]
     v = Image.new('RGB', (3 * 728 + 8, len(namen) * 368), (24, 24, 32)); d = ImageDraw.Draw(v); ft = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
     for i, n in enumerate(namen):

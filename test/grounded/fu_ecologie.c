@@ -7,6 +7,9 @@
 #include "test/test.h"
 #include "wild_encounter.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
+#include "text.h"
+#include "data.h"
 
 // Levend Sielo (src/fu_ecologie.c): alles volgt uit de klok
 
@@ -172,7 +175,78 @@ TEST("Levend Sielo: de Pokédex zegt wanneer je een soort tegenkomt")
     FuEco_GetWhenText(text, SPECIES_GNOMINI);
     EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Moves daily")), 0);
     FuEco_GetWhenText(text, SPECIES_CASTFORM_NORMAL);
-    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Also in snow, fog, storms")), 0);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Also in bad weather")), 0);
     FuEco_GetWhenText(text, SPECIES_MUDBRAY);
     EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Any time")), 0);
+}
+
+TEST("Levend Sielo: het weer wisselt per dag, en kaarten met vast weer houden dat")
+{
+    u32 day, rain = 0, storm = 0, sand = 0, snow = 0, year = 12 * 40;
+
+    for (day = 0; day < year; day++)
+    {
+        u32 weather;
+
+        SetClock(day, 12);
+        weather = FuEco_GetWeather(MAP_GROUP(MAP_WATERVAL), MAP_NUM(MAP_WATERVAL), WEATHER_SUNNY);
+        rain += weather == WEATHER_RAIN;
+        storm += weather == WEATHER_RAIN_THUNDERSTORM;
+        if (weather == WEATHER_RAIN_THUNDERSTORM)
+            EXPECT_EQ(GetSieloSeason(), SEASON_SUMMER);
+        EXPECT_EQ(FuEco_GetWeather(MAP_GROUP(MAP_KRUINEN), MAP_NUM(MAP_KRUINEN), WEATHER_SUNNY),
+                  FuEco_GetWeather(MAP_GROUP(MAP_KRUINWOUD), MAP_NUM(MAP_KRUINWOUD), WEATHER_SUNNY));
+        sand += FuEco_GetWeather(MAP_GROUP(MAP_WOESTIJNROUTE), MAP_NUM(MAP_WOESTIJNROUTE), WEATHER_SUNNY) == WEATHER_SANDSTORM;
+        if (FuEco_GetWeather(MAP_GROUP(MAP_BERGROUTE), MAP_NUM(MAP_BERGROUTE), WEATHER_SUNNY_CLOUDS) == WEATHER_SNOW)
+        {
+            snow++;
+            EXPECT_EQ(GetSieloSeason(), SEASON_WINTER);
+        }
+        EXPECT_EQ(FuEco_GetWeather(MAP_GROUP(MAP_ONWEERSMOERAS), MAP_NUM(MAP_ONWEERSMOERAS), WEATHER_RAIN_THUNDERSTORM), WEATHER_RAIN_THUNDERSTORM);
+    }
+    // verwacht: 150 regen, 30 onweer waarvan een kwart jaar zomer; 120 zand; 80 sneeuw
+    EXPECT_GT(rain + storm, 140);
+    EXPECT_LT(rain + storm, 215);
+    EXPECT_GT(storm, 15);
+    EXPECT_LT(storm, 50);
+    EXPECT_GT(sand, 90);
+    EXPECT_LT(sand, 150);
+    EXPECT_GT(snow, 60);
+    EXPECT_LT(snow, 100);
+}
+
+TEST("Levend Sielo: bij zandstorm meer Hippopotas en ook Dustly, anders niet; niemand verdwijnt door het weer")
+{
+    u32 day, seen = 0;
+
+    for (day = 0; day < 24; day++)
+    {
+        bool32 storm;
+
+        SetClock(day, 12);
+        storm = FuEco_GetWeather(MAP_GROUP(MAP_WOESTIJNROUTE), MAP_NUM(MAP_WOESTIJNROUTE), WEATHER_SUNNY) == WEATHER_SANDSTORM;
+        seen += storm;
+        EXPECT_EQ(PERCENT(MAP_WOESTIJNROUTE, WILD_AREA_LAND, SPECIES_HIPPOPOTAS), storm ? 150 : 100);
+        EXPECT_EQ(PERCENT(MAP_WOESTIJNROUTE, WILD_AREA_LAND, SPECIES_CAPSAKID), storm ? 33 : 100);
+        EXPECT_EQ(FuEco_IsGuest(HEADER(MAP_WOESTIJNROUTE), SPECIES_DUSTLY), storm);
+        EXPECT_EQ(FuEco_IsGuest(HEADER(MAP_WOESTIJNROUTE), SPECIES_CASTFORM_NORMAL), storm);
+        EXPECT_EQ(FuEco_IsGuest(HEADER(MAP_ONWEERSMOERAS), SPECIES_ABSOL), TRUE);
+    }
+    EXPECT_GT(seen, 0);
+    EXPECT_LT(seen, 24);
+}
+
+TEST("Levend Sielo: de tekst in de Pokédex past naast de naam")
+{
+    u8 text[64];
+    enum Species species;
+
+    for (species = 1; species < NUM_SPECIES; species++)
+    {
+        if (!IsSpeciesEnabled(species))
+            continue;
+        FuEco_GetWhenText(text, species);
+        if (GetStringWidth(FONT_NORMAL, GetSpeciesName(species), 0) + GetStringWidth(FONT_SMALL, text, 0) > 234 - 34)
+            Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, ":L%s:%d: te breed: %S %S", gTestRunnerState.test->filename, __LINE__, GetSpeciesName(species), text);
+    }
 }

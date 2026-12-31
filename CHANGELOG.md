@@ -10623,3 +10623,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2381] - Keccles terug in de battle sim
 - Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.
+
+### [v.0.0.2382] - Levend Sielo: weer dat per dag wisselt
+- Regen, onweer, mist, zandstorm en sneeuw wisselen per dag op twintig kaarten; 36 soorten worden dan gewoner of zeldzamer en 13 duiken extra op (`docs/concept/ecologie/LIJST_WEER.md`).
+- Het weer telt mee in gevechten, maar zandstorm van de kaart doet geen schade; de AI weet dat ook.
+- De Pokédex zegt het erbij ("Best in rain", "Also in bad weather").
+- Thick Club-test vergeleek twee varianten die niet bestaan (toevallig geheugen); regel weg.

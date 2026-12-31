@@ -654,6 +654,26 @@
 "kaart": null
 },
 {
+"id": "bleb_1",
+"naam": "Bleb Florp 1: alles is ingepakt",
+"werk": "Voorstel 1",
+"groep": "Extra's",
+"v": [
+"bleb_1"
+],
+"kaart": null
+},
+{
+"id": "bleb_2",
+"naam": "Bleb Florp 2: op het plafond",
+"werk": "Voorstel 2",
+"groep": "Extra's",
+"v": [
+"bleb_2"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

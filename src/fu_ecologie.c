@@ -4,6 +4,8 @@
 #include "overworld.h"
 #include "random.h"
 #include "rtc.h"
+#include "string_util.h"
+#include "constants/characters.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
 
@@ -43,6 +45,12 @@ struct EcoTime
     u16 species;
     u8 day;
     u8 night;
+};
+
+struct EcoWeather
+{
+    u16 species;
+    const u8 *text;
 };
 
 #include "data/fu_ecologie.h"
@@ -160,6 +168,69 @@ bool32 FuEco_IsGuest(const struct WildPokemonHeader *header, enum Species specie
         }
     }
     return FALSE;
+}
+
+// Voor het gebiedsscherm: wanneer kom je hem tegen? Weer, tijd, en of hij rondtrekt (Jordi, 31 dec: "weer en tijden").
+void FuEco_GetWhenText(u8 *dst, enum Species species)
+{
+    static const u8 *const sBest[] =
+    {
+        [SEASON_SPRING] = COMPOUND_STRING("best in spring"),
+        [SEASON_SUMMER] = COMPOUND_STRING("best in summer"),
+        [SEASON_AUTUMN] = COMPOUND_STRING("best in autumn"),
+        [SEASON_WINTER] = COMPOUND_STRING("best in winter"),
+    };
+    const u8 *moves = NULL;
+    u8 *start = dst;
+    u32 i, season;
+
+    for (i = 0; i < ARRAY_COUNT(sWeathers); i++)
+    {
+        if (sWeathers[i].species == species)
+            dst = StringCopy(StringCopy(dst, COMPOUND_STRING("Also in ")), sWeathers[i].text);
+    }
+    for (i = 0; i < ARRAY_COUNT(sTimes); i++)
+    {
+        if (sTimes[i].species != species)
+            continue;
+        if (sTimes[i].night == 0)
+            dst = StringCopy(dst, COMPOUND_STRING("Only by day"));
+        else if (sTimes[i].night < sTimes[i].day)
+            dst = StringCopy(dst, COMPOUND_STRING("Mostly by day"));
+        else
+            dst = StringCopy(dst, COMPOUND_STRING("Mostly at night"));
+    }
+    for (i = 0; i < ARRAY_COUNT(sPlaces); i++)
+    {
+        if (sPlaces[i].species != species)
+            continue;
+        for (season = 0; season < ARRAY_COUNT(sPlaces[i].percent); season++)
+        {
+            if (sPlaces[i].percent[season] > 100)
+                moves = sBest[season];
+        }
+    }
+    for (i = 0; i < ARRAY_COUNT(sGuests); i++)
+    {
+        if (sGuests[i].species != species)
+            continue;
+        if (sGuests[i].pair != 0)
+            moves = COMPOUND_STRING("moves daily");
+        else if (sGuests[i].seasons != 0xF)
+            moves = COMPOUND_STRING("moves by season");
+    }
+    if (moves != NULL)
+    {
+        if (dst != start)
+            dst = StringCopy(dst, COMPOUND_STRING(", "));
+        StringCopy(dst, moves);
+        if (dst == start)
+            start[0] += CHAR_A - CHAR_a; // hoofdletter vooraan
+    }
+    else if (dst == start)
+    {
+        StringCopy(dst, COMPOUND_STRING("Any time"));
+    }
 }
 
 // Debugmenu: de klok vooruit (24 uur = een maand in Sielo)

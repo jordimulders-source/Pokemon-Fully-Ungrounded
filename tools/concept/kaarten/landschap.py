@@ -19,6 +19,31 @@ def wanden(S,N):
     """rijen wand onder elk vlak"""
     return (list(S.get('wh',[2]*N))+[2]*N)[:N]
 def rechthoek(W,H,x0,y0,x1,y1): m=np.zeros((H,W),bool); m[max(0,y0):y1+1,max(0,x0):x1+1]=True; return m
+def bollig(m,seed):
+    """breekt lange rechte zijkanten en bovenkanten van een wolk: om en om steekt er een koepel uit (Jordi, 31 dec: "de rechte lijnen aan de zijkanten, waardoor de wolken een beetje afgekapt worden", "bovenkanten zien de rechte lijnen er soms ook gek uit"). De voorkant blijft recht: daar staan de trappen."""
+    r=random.Random(seed); o=m.copy(); H,W=m.shape
+    def rand(lijn,zet,maat):
+        n=len(lijn); i=0
+        while i<n:
+            if not lijn[i]: i+=1; continue
+            j=i
+            while j<n and lijn[j]: j+=1
+            if j-i>=maat[0]+2:
+                a=i+r.randrange(0,2)
+                while a+maat[0]<=j-1:
+                    b=min(a+r.choice(maat),j-1)
+                    for c in range(a,b): zet(c,1)
+                    if b-a>=maat[0]+2:
+                        for c in range(a+1,b-1): zet(c,2)
+                    a=b+r.choice((1,2,2,3))
+            i=j
+    def bij(y,x):
+        if 3<=y<H and 1<=x<W-1: o[y,x]=True
+    for y in range(1,H): rand([bool(m[y,x] and not m[y-1,x]) for x in range(W)],lambda c,d,y=y:bij(y-d,c),(3,4,5,6))
+    for x in range(1,W-1):
+        for s in (-1,1): rand([bool(m[y,x] and not m[y,x+s]) for y in range(H)],lambda c,d,x=x,s=s:bij(c,x+s*d),(2,3,4,5))
+    for _ in range(3): o|=sum(sh(o,a,c).astype(int) for a,c in ((1,0),(-1,0),(0,1),(0,-1)))>=3       # geen gaatjes van een vakje tussen twee bulten
+    return o
 def hoogtes(S):
     W,H=S['m']; L=np.full((H,W),-1)
     for q in S['vlak']:
@@ -31,6 +56,7 @@ def hoogtes(S):
     for n in range(N,-1,-1):                                    # onder elk vlak is plaats voor zijn wand en een richel
         m=schoon(L>=n); b=neer(boven,(WH[n+1] if n<N else 2)+1); m|=b if n<N else False
         for _ in range(2): m=~schoon(~m)
+        if S.get('bollig'): m=bollig(m,S.get('seed',5)*31+n)
         T[n]=m; boven=m
     L[:]=-1
     for n in range(N+1): L[T[n]]=n

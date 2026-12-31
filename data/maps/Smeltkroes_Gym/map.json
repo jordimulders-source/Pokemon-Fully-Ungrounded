@@ -138,8 +138,8 @@
       "x": 2,
       "y": 64,
       "elevation": 0,
-      "dest_map": "MAP_SMELTKROES",
-      "dest_warp_id": "11"
+      "dest_map": "MAP_SMELTKROES_ZUID",
+      "dest_warp_id": "12"
     }
   ],
   "coord_events": [],

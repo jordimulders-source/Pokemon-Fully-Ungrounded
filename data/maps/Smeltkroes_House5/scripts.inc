@@ -7,6 +7,7 @@ Smeltkroes_House5_EventScript_Npc::
 	end
 
 Smeltkroes_House5_Text_Npc:
-	.string "A chalet, yes. For the snow. I am\n"
-	.string "an optimist.$"
+	.string "I live on the top floor and my\n"
+	.string "best friend on the ground floor.\l"
+	.string "We talk through the washing.$"
 

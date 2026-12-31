@@ -7,8 +7,6 @@ Smeltkroes_House9_EventScript_Npc::
 	end
 
 Smeltkroes_House9_Text_Npc:
-	.string "The flat mountain west of here has\n"
-	.string "Pokémon nobody has ever described.\l"
-	.string "The people who go up come down and\l"
-	.string "start talking about the view.$"
+	.string "The roof curls up at the corners\n"
+	.string "so the rain has time to think.$"
 

@@ -10687,3 +10687,25 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2396] - Switi Moksi City: bus in de tinten van de stad en nettere deuren
 - De bus heeft de kleuren, het glas en de schaduw van de huizen eromheen. Alle deuren volgen nu het goedgekeurde recept van La Caltura; Center en Mart hebben een echte dubbele deur (`docs/concept/kaarten/switimoksi/r6/bus.png` en `deuren.png`). Nog niet in de ROM.
+
+### [v.0.0.2397] - Cloud Concourse: stapelwolken en een klein wolkgrotje
+- De tempel is weg, en daarmee de deur naar Outer Sielo: de ruimte in gaan komt pas laat in het spel (Jordi).
+- De wolken zijn hoger gestapeld: de grootste heeft nu vijf lagen, vier andere hebben er drie.
+- Boven op de hoogste stapel zit een klein wolkgrotje met een Float Stone. Van binnen sta je tussen gestapelde pluimen.
+
+### [v.0.0.2398] - Switi Moksi City staat in de ROM
+- De goedgekeurde stad (Jordi: "prima voor nu") vervangt de oude versie: twee kaarten, met de brug als verbinding en de gym op de zuidoever.
+- 50 mensen met een eigen tekst, zes soorten Pokémon, 19 huizen om binnen te lopen, een bus en bootjes met echte mensen. Stadhuis, zuilengebouw en koepel zijn nog dicht.
+- In de emulator alle deuren, de brug en de uitgangen heen en terug gelopen. Vrije ruimte in de ROM: 12,2 MB.
+
+### [v.0.0.2399] - Cloud Concourse: bolle randen en een grotje dat uit de wolk groeit
+- Lange rechte zijkanten en bovenkanten van de wolken zijn weg: er steken nu koepels van verschillende breedte uit, ook in de donderwolken.
+- Het kleine grotje is geen los voorwerp meer maar de scheve, bollige top van de hoogste stapel, met een lage opening van twee vakjes recht boven de trap.
+- De vreemde lichtblauwe schaduwrand naast de grotten is weg.
+
+### [v.0.0.2400] - Muziek: pitch voor een western-overworld
+- Onderzoek naar spaghetti western en Red Dead, met de reden waarom de vorige woestijnschets geen western was. Pitch en vier clipideeën in `docs/concept/muziek/western/README.md`; nog geen noten.
+
+### [v.0.0.2401] - Bug-gym met echte Pokémon gevraagd; kleine sprites op maat
+- De vragen voor de Bug-gym in de Gemini-balie gaan nu over echte Pokémon, met bijlagen: praalwagens van Ledyba, Caterpie en Yanma (elk een eigen taak), de hal en de stoet.
+- Batango, Slakoth, Smeargle en Flamigo kwamen precies op maat terug. Kleuren en omlijning aangepast aan de echte overworlds (`extra_sprites/R8.md`); nog niet in de ROM.

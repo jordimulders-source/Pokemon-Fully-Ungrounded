@@ -151,9 +151,9 @@ r('kleurenberg','KLEURENBERG','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='sneeuwberg
  t=[('hik','Candido','LAIRON 32,GRAVELER 32',"Pink, orange, blue, purple! I have climbed them all! You are in the orange!","I am going to lie down in the blue.","They ask me if somebody painted it. I say yes. It is easier."),
     ('coo','Joaquin','XATU 33,ABSOL 33',"The path splits, the mountain does not care, and neither do I!","I care a little.","Straight up from here there is nothing but sky. The path goes on, though. Odd.")],
  n=[('girl_3',"I am painting the mountain. It keeps changing colour when the sun moves, so I have forty paintings."),('poke:SMEARGLE',"SMEARGLE: Smea! Smea!")])
-r('wolken','WOLKEN','MUS_ROUTE120','ROUTE',v=dict(zuid='kleurenberg.noord',ruimte='ruimte.beneden',grot='donderwolken.grot'), i='SKY_PLATE MAX_POTION STAR_PIECE',
+r('wolken','WOLKEN','MUS_ROUTE120','ROUTE',v=dict(zuid='kleurenberg.noord',holte='wolkholte.zuid',grot='donderwolken.grot'), i='SKY_PLATE MAX_POTION STAR_PIECE',
  t=[('bir','Celeste','ALTARIA 48,SKARMORY 47',"Do not look down! I looked down in the beginning, and I am still here!","Now I have to look down.","You get used to the floor being soft. You do not get used to the holes.")],
- n=[('scientist_1',"The temple up there has a door and no back wall. I measured it. Behind the door it is night."),('old_man',"I walked up here to see where the clouds come from. They come from here.")])
+ n=[('scientist_1',"The clouds up there are stacked five high. I asked who stacked them. Nobody. They just got tired."),('old_man',"I walked up here to see where the clouds come from. They come from here.")])
 r('ruinestad','RUÏNESTAD','MUS_FORTREE','TOWN',v=dict(west='hoogmeer.oost',oost='inkapad.west',noord='psychictempel.zuid',zuid='kleurenberg.oost'),tier=2,hand=True,
  n=[('old_woman',"Every ring of the field has its own weather. Potatoes above, maize in the middle, frogs at the bottom.",12,24),('hiker',"The walls have no cement. You cannot get a knife between the stones. I bent four knives.",28,42),
   ('expert_m',"The water comes down from the mountain, past the GYM, into the field. Five hundred years without a plumber.",25,11),('little_girl',"I counted the stones in that wall. I got to nine hundred and then a man asked me the way.",34,33),
@@ -215,20 +215,55 @@ r('onweersmoeras','ONWEERSMOERAS','MUS_ROUTE119','ROUTE',weer='WEATHER_RAIN_THUN
  t=[('par','Filomena','LUDICOLO 60,SEISMITOAD 60',"I have an umbrella and no regrets!","One regret.","It has rained since I left the house. I left the house in April."),
     ('fis','Crispin','EELEKTRIK 60,STUNFISK 60,WHISCASH 61',"Metal rod, standing in water, thunder overhead! I have never felt more alive!","A bit less alive now.","The hair is new. It just happened.")],
  n=[('hiker',"Do not stand under the big trees. Do not stand in the open either. Keep moving, that is what I do. I have not sat since Friday."),('poke:POLITOED',"POLITOED: Croak!")])
-r('smeltkroes','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(noord='onweersmoeras.oost',west='tafelberg.oost',zuid='rivierroute.noord'),tier=5,
- n=[('gentleman',"Seven kinds of houses, nine kinds of bread and one roundabout. That is where it goes wrong."),('girl_1',"My mother is from the coast, my father is from the snow. We keep the window half open."),
-  ('expert_m',"Everyone came here from somewhere else. I came from across the road, and I still get asked about it."),('woman_5',"The market has everything. I went in for salt and I own a drum."),
-  ('youngster',"The GYM LEADER waters the whole town. If you stand still too long, you get done as well."),('poke:LEAFEON',"LEAFEON: Leaf!")],
- h=[('man_1',"I built the house my grandfather had. Then it turned out my grandfather never finished it."),('old_woman',"A hut on poles, in the middle of town. It never floods here. But if it does, I will laugh."),('expert_f',"Stone keeps the heat out. And the neighbours. Mostly the neighbours."),
-  ('lass',"I cook with my grandmother's recipe. It says: enough of everything, until done."),('hiker',"A chalet, yes. For the snow. I am an optimist."),('boy_2',"I live on the top floor and my best friend on the ground floor. We talk through the washing."),
-  ('man_3',"The hut was here first. The town came later. They were very polite."),('beauty',"I moved in for a year. Then the bread happened."),('scientist_1',"The flat mountain west of here has POKéMON nobody has ever described. The people who go up come down and start talking about the view.")],
- i='LEAF_STONE LEFTOVERS',d=dict(g_blad="Roots have grown over the door. A note says: GYM closed for now. The plants made the decision."),
+# Switi Moksi City: eigen tekening in twee kaarten (tools/concept/kaarten/switimoksi_rom.py). volk = teksten in de volgorde van de tekening, h = huizen van onder naar boven; teksten van Claude
+r('smeltkroes','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(noord='onweersmoeras.oost',west='tafelberg.oost'),tier=5,
+ volk=["Everyone brings something for the pot. I brought a spoon.","My mother is from the coast, my father is from the snow. We keep the window half open.",
+  "I have been in this queue since Tuesday. Nobody told me it moves on the other side.","That was my third bowl. I am only tasting.",
+  "The road west goes up a mountain with a flat top. My uncle went to look. He sent a postcard. It was blank.","Every street here celebrates something else. That makes forty holidays a year. I could use a day off.",
+  "Seven kinds of houses, nine kinds of bread and one bridge. That is where it goes wrong.","We are playing hide and seek. I am very good at it. Nobody has come to look in two hours.",
+  "The bus leaves when it is full. I have a good feeling about this week.","I count the boats. Some of them count me back.",
+  "I came for one pineapple. Now I have opinions about pineapples.","Back home we grill everything. Here they boil everything. I am trying to keep an open mind.",
+  "It is quiet on this side of the dome. I come here to think. Mostly about lunch.","Fruit from the forest, fish from the river. The money comes from me.",
+  "Mum said I can play as far as the bridge. She did not say which end.","The market has everything. I went in for salt and I own a drum.",
+  "My boat was here this morning. So was my husband. I am not worried about the boat.","Picked this morning! The tree is right behind the house.",
+  "Red, yellow, sweet, sour. If nobody knows what it is, it is half price.","You may squeeze the fruit. The fruit will remember.",
+  "My grandmother runs this stall. I only carry it.","It all goes in the same pot, and you can still taste every part. That took us a hundred years."],
+ bus="The bus is packed to the roof. On the roof, mostly.",
+ h=[('man_1',"I built the house my grandfather had. Then it turned out my grandfather never finished it."),('beauty',"I moved in for a year. Then the bread happened."),
+  ('expert_f',"Stone keeps the heat out. And the neighbours. Mostly the neighbours."),('old_woman',"We drink tea here at four. At five we drink the other tea."),
+  ('boy_2',"I live on the top floor and my best friend on the ground floor. We talk through the washing."),('lass',"I cook with my grandmother's recipe. It says: enough of everything, until done."),
+  ('pokefan_m',"The porch is for watching the boats. The house is for when it rains."),
+  ('girl_1',"We painted the house pink. The neighbours painted theirs yellow. Nobody has said anything yet."),('gentleman',"The roof curls up at the corners so the rain has time to think."),
+  ('woman_2',"The green shutters are older than I am. They also complain more."),('man_3',"My family built houses on posts because of the floods. There has not been a flood since. You are welcome."),
+  ('scientist_1',"The flat mountain west of here has POKéMON nobody has ever described. The people who go up come down and start talking about the view."),
+  ('old_man',"The bell across the street rings every hour. After forty years I still look up.")],
+ i='LEAF_STONE',d=dict(klok="Town hall. Open from nine to five, according to the clock.",zuilen="A note on the door says: back in five minutes. The paper has turned yellow.",koepel="A list of forty holidays hangs on the door. Today is not one of them."),
  pc=('woman_4',"The nurse speaks every language in town. She says the same thing in all of them: sit down."),mart=('man_2',"I came for one BALL. They only count in local units. I now have a sack."))
+r('smeltkroes_zuid','SMELTKROES','MUS_LILYCOVE','TOWN',v=dict(zuid='rivierroute.noord'),
+ volk=["Three stalls, three prices. The fourth one is my cousin. He is the most expensive.","I always buy the same thing. They always act surprised.",
+  "I am not in the queue. I am the queue.","She lets me taste first. I have never bought anything.",
+  "Everyone came here from somewhere else. I came from across the road, and I still get asked about it.","Over the bridge they have clocks. Here we have lunch.",
+  "The GYM LEADER waters the whole town. If you stand still too long, you get done as well.","The tree was here before the GYM. They built around it. Then it built around them.",
+  "I can smell nine kitchens from here! I have been to eight.","The road south follows the river. Bring something for the bugs. Not food.",
+  "I planted these when my son was born. The plants visit more often.","Everything I hang out to dry comes back smelling of soup. I have stopped fighting it.",
+  "Three chairs, one parasol. The third chair is for people who like the sun.","I am waiting for the boat! Any boat!",
+  "The hammock is mine until noon. After that it is also mine.","I can hear the forest at night. It is mostly frogs. I hope it is mostly frogs.",
+  "We are twins, but not with each other.","That tree is the biggest thing I have ever not been allowed to climb.",
+  "Red sand, green trees, and nobody in a hurry. I came to sell a horse. I forgot the horse.","I tell the children stories under this tree. The tree has heard them all. It is very polite.",
+  "I am guarding the vegetables. Nothing has happened. I am very good.","Two for one! The one is a bit more expensive now.",
+  "This pineapple came by boat. I came by the same boat. We do not talk about it.","I have sold fruit here for sixty years. The secret is to shout.",
+  "I sell what my brother picks. My brother picks what he does not want to eat.","Fish on the left, fruit in the middle, gossip on the right.",
+  "The roof is new. Now it only rains next to us.","You look like someone who needs a melon. Everybody does."],
+ bus="The driver is at the market. The luggage is in charge.",
+ h=[('hiker',"The walls are woven, so the wind can come in. It never knocks."),('boy_1',"My room has no window. My room is a window. That is how it was explained to me."),
+  ('old_woman',"A house on posts, in the middle of town. It never floods here. But if it does, I will laugh."),('man_3',"This house was here first. The town came later. They were very polite."),
+  ('expert_m',"My father painted the front. He told us what every shape means. We remember most of them."),('woman_5',"The roof is new every five years. The people under it are the same every time.")],
+ i='LEFTOVERS',d=dict(g_blad="Roots have grown over the door. A note says: GYM closed for now. The plants made the decision."))
 r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='nevelwoud.zuid',oost='smeltkroes.west',zuid='kruinwoud.noord'),
  i='EARTH_PLATE RARE_CANDY MAX_REVIVE ULTRA_BALL FULL_RESTORE',
  t=[('cof','Emperatriz','VICTREEBEL 65,GLISCOR 65,LANYMPH 65',"Everything up here has been alone for a very long time. Me since Thursday.","Company at last.","I saw something small and pink above the falls. It looked at me as if I was the rare one.")],
  n=[('old_man',"The top is flat. I climbed for two days to stand on something flat. We have flat at home."),('poke:BELLSPROUT',"BELLSPROUT: Bell, bell.")])
-r('rivierroute','RIVIERROUTE','MUS_FU_JUNGLE','ROUTE',v=dict(noord='smeltkroes.zuid',west='rivierdorp.oost'),
+r('rivierroute','RIVIERROUTE','MUS_FU_JUNGLE','ROUTE',v=dict(noord='smeltkroes_zuid.zuid',west='rivierdorp.oost'),
  i='MAX_POTION ULTRA_BALL MYSTIC_WATER REVIVE',
  t=[('fis','Primitivo','GYARADOS 65,DREDNAW 65',"The river took my boat, my hat and my lunch! What do you want?","Take the win. Everything else is gone.","Downstream it is all under water. The trees do not mind."),
     ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest in the village downstream. The nurse there does not ask questions. She does sigh.")],
@@ -332,11 +367,13 @@ r('onderwater','ZEEROUTE','MUS_UNDERWATER','UNDERWATER',weer='WEATHER_UNDERWATER
  dive=[(27,'zeeroute',26,26),(44,'zeeroute',48,28),(62,'zeeroute',66,24),(999,'zeeroute',92,30)])
 r('ruimte','RUIMTE','MUS_RAYQUAZA_APPEARS','UNDERGROUND',v={},
  i='COMET_SHARD METEORITE STAR_PIECE',
- n=[('scientist_1',"We are not lost. We know exactly where we are. We do not know where everything else went."),('man_5',"I came through the temple door to look for my hat. It is out there somewhere. It is still moving."),('poke:CLEFAIRY',"CLEFAIRY: Pippi!")])
+ n=[('scientist_1',"We are not lost. We know exactly where we are. We do not know where everything else went."),('man_5',"I am looking for my hat. It is out there somewhere. It is still moving."),('poke:CLEFAIRY',"CLEFAIRY: Pippi!")])
 # achter de wolkgrot van Cloud Concourse (Jordi, 31 dec); tekening: tools/concept/kaarten/wolkenzones.py
 r('donderwolken','WOLKEN','MUS_ROUTE119','ROUTE',weer='WEATHER_RAIN_THUNDERSTORM',v={}, i='ZAP_PLATE THUNDER_STONE MAGNET MAX_REVIVE',
  t=[('bir','Tormenta','ALTARIA_REGIONAL 49,EMOLGA 48',"You felt that tingle? That was not me! That was the floor!","Now I am grounded.","Rubber shoes. I say it to everyone, and everyone says it afterwards.")],
  n=[('old_man',"I put out a bucket to catch the rain. Up here it falls out of the bottom of the bucket and becomes rain again.")])
+# het kleine grotje boven op de hoogste stapel (Jordi, 31 dec: "een kleine wolk grot voor een encounter of item")
+r('wolkholte','WOLKEN','MUS_ROUTE120','UNDERGROUND',v={}, i='FLOAT_STONE')
 # niet-bestaande of uitgezette soorten worden door sielo_wereld.py gemeld
 SCHERMNAAM={k:v['scherm'] for k,v in R.items()}
 KL=dict(hik=('hiker','Hiker','Hiker','Hiker','Male'),cam=('camper','Camper','Camper','Male','Male'),pic=('picnicker','Picnicker','Picnicker','Female','Female'),fis=('fisherman','Fisherman','Fisherman','Male','Male'),you=('youngster','Youngster','Youngster','Male','Male'),

@@ -13,7 +13,8 @@ T=[ # taak, naam, bron, doek, voorbeeld, beeldje, maat, wat, houden, weglaten
  ('slakoth-hangt-r3','Slakoth, hangt ronde 3 (weinig detail)','slakoth_hangt_r2',32,'slakoth',4,(28,20),'the Pokémon Slakoth hanging upside down from a vine by its four paws','the light brown body, the round head with a dark patch around the eye, the pink nose, two dark stripes on the back, a vine that is a straight bar of 2 squares thick','claws, fur, folds, separate fingers, leaves'),
  ('smeargle-schildert-r3','Smeargle, schildert ronde 3 (weinig detail)','smeargle_schildert_r2',32,'smeargle',2,(22,25),'the Pokémon Smeargle seen from behind, one arm up, painting with the green tip of its tail','the light beret-shaped head, two brown ears, a brown collar of 1 square thick, the green tail tip, one small green spot on the back','the shape of a paw print, fingers, toes, hairs of the brush, folds'),
  ('flamigo-vliegt-r3','Flamigo, vliegt ronde 3 (weinig detail)','flamigo_hoog_r2',48,'flamigo',4,(40,19),'the flamingo Pokémon Flamigo flying to the left, wings up, neck and legs stretched out','the pink body, a straight neck of 2 squares thick, the black beak, one yellow eye square, wings of 3 or 4 broad feathers in two shades of pink, legs that are one straight line','separate small feathers, knees, toes, shine on the feathers')]
-for t,naam,bron,n,v,i,(w,h),wat,hou,weg in T:
+if __name__=='__main__':
+  for t,naam,bron,n,v,i,(w,h),wat,hou,weg in T:
     doek(Image.open(f'r7/{bron}_c.png'),n,t+'_1'); doek(ow(v,i),n,t+'_2')
     p=f'''Image 1 is a rough draft of a tiny map sprite: {wat}. It has the RIGHT SIZE, but it was shrunk by a computer, so it looks messy.
 Image 2 is a finished map sprite from the same game. Look at how SIMPLE it is: a clear dark outline, big flat patches of color, an eye of 1 or 2 squares, almost no detail. Both images use the same big squares.

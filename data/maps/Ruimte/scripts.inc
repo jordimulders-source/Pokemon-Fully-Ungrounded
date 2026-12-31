@@ -20,9 +20,9 @@ Ruimte_Text_Npc1:
 	.string "everything else went.$"
 
 Ruimte_Text_Npc2:
-	.string "I came through the temple door to\n"
-	.string "look for my hat. It is out there\l"
-	.string "somewhere. It is still moving.$"
+	.string "I am looking for my hat. It is out\n"
+	.string "there somewhere. It is still\l"
+	.string "moving.$"
 
 Ruimte_Text_Npc3:
 	.string "Clefairy: Pippi!$"

@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, de hal in rust",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "waarom": "Bug-gym: gevechtsachtergrond en voorbeeld voor de hele gym, meer Bug en minder Fairy (Jordi, 31 dec: \"iets te lieflijk, lijkt meer fairy dan bug. De hele gym ook sowieso\").",
+ "prompt": "Image 1 shows three Bug Pokémon: Ledyba, Caterpie and Yanma. Image 2 is a finished battle background from the same game: use it ONLY for the drawing style, the camera and the place of the two platforms, not for its theme or its things.\n\nDesign an empty battle background for a Pokémon game: a cheerful carnival workshop hall built around BUG POKÉMON: happy, playful and sunny, but clearly about bugs, not about fairies. Parade floats are being built here.\n\nSCENE: a large wooden workshop with a high roof. The beams and windows remind you of a beehive and of insect wings. Along the back wall stand two big half-finished papier-mâché statues of the Pokémon of image 1: Ledyba on the left, with one wing cover still bare wood, and Caterpie next to it. The big clear wings of Yanma hang from the roof beam, waiting to be put on. Paint pots, rolls of cloth and wooden wheels in tidy groups. A wide closed double door in the back wall, a little right of the center. Warm daylight from the windows on the left.\n\nTHE STATUES must be recognizable as those Pokémon, with their colors and shapes, but they are clearly made of paper and wood and stand still on wooden stands.\n\nCOLORS: leaf green, honey yellow, warm wood brown and beetle red, with small turquoise accents. The back wall is calmer and darker than the things in front.\n\nLAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, a wooden floor whose boards follow the perspective. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left, just like image 2. The nicest things are in the middle at the top (x 116 to 144), along the top edge and at the far right.\n\nAVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, invented insects, realistic insects, spiders, webs, people, text, menus, living Pokémon, other Pokémon, clutter, a flat wall seen like wallpaper, tilted camera, the things of image 2.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 50 colors. Fill the whole picture, no border. Show it enlarged.",
+ "bij": [
+  "a:9b31030daad30c5ceed02993ff945310",
+  "a:19f3a279a7833610d6f92ada71694fe9"
+ ],
+ "results": [],
+ "at": 1798724427271
+}

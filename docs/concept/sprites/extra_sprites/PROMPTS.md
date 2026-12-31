@@ -1,6 +1,6 @@
 # Prompts in de Gemini-balie: overworlds, scènes, modellen
 
-Gemaakt door `maak.py`; niet met de hand wijzigen. Bijlage per taak: front en rug van de soort op 8x (de Bug-gym zonder bijlage). Wat Jordi in de balie aanpast, wint.
+Gemaakt door `maak.py`; niet met de hand wijzigen. Bijlage per taak: front en rug van de soort op 8x (Bug-gym: eigen bijlagen, zie `bug_bijlagen`). Wat Jordi in de balie aanpast, wint.
 
 ## Scrapstack, overworld (`ow-scrapstack`)
 ```
@@ -1515,50 +1515,101 @@ AVOID: a pedestal, beams or smoke outside the mouths, four heads, a three-quarte
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no ground, no shadow, no text.
 ```
 
-## Bug-gym, drie praalwagens (`md-bug-wagens`)
+## Bug-gym, praalwagen 1: Ledyba (`md-bug-wagens`)
 ```
-Design THREE carnival parade floats for a Pokémon game, below each other, each one a wagon that is itself shaped like a cheerful insect:
-1. a round red beetle: the lifted wing covers form the back of the stage;
-2. a long green caterpillar of three round segments, each segment on its own pair of wheels;
-3. a slim blue dragonfly: the body is the wagon, four big see-through wings stand up at the back.
+The image shows the Pokémon Ledyba: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
 
-Each float has a flat empty wooden deck in the middle where a creature can stand, at the same height on all three. A friendly simple insect head with two feelers at the front, jointed legs folded along the side, round wooden wheels with spokes, a strip of colored bunting along the lower edge. Handmade look: painted wood and papier-mâché.
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Ledyba built around it. It must be recognizable as Ledyba at first sight, with the colors of A.
 
-VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal ground line. No three-quarter view, no perspective.
+THE FLOAT: the head of Ledyba is the front of the wagon, on the left. The round red body is the wagon. The spotted wing covers stand open and upright at the back, on the right, like a stage wall.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
 
-SIZE: each float about 72 pixels wide and 40 pixels tall. Show them enlarged.
+KEEP from Ledyba: the red wing covers with black spots, the round red head with big white eyes, two thick black feelers, the cream face, the white round hands (three on this side).
 
-AVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, scary or realistic insects, spiders, webs, people, Pokémon, text, menus, creatures on the deck, one float in several poses.
+VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
 
-GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors for all three together. Plain white background, no ground, no shadow.
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: a realistic ladybug, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
+```
+
+## Bug-gym, praalwagen 2: Caterpie (`md-bug-wagen-caterpie`)
+```
+The image shows the Pokémon Caterpie: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
+
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Caterpie built around it. It must be recognizable as Caterpie at first sight, with the colors of A.
+
+THE FLOAT: the big round head of Caterpie is the front of the wagon, on the left. The green body follows in three low round segments, each on its own pair of wheels; the deck lies on the middle segment. The tail curls up at the end, on the right.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
+
+KEEP from Caterpie: the green body with light yellow rings, the big round head with one large dark eye, the red forked horn on its head, the cream belly and tail tip.
+
+VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: a realistic caterpillar, a snake, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
+```
+
+## Bug-gym, praalwagen 3: Yanma (`md-bug-wagen-yanma`)
+```
+The image shows the Pokémon Yanma: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
+
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Yanma built around it. It must be recognizable as Yanma at first sight, with the colors of A.
+
+THE FLOAT: the head of Yanma is the front of the wagon, on the left. The slim red body is the wagon and ends in a long straight tail on the right. The wings stand upright behind the deck, two on this side.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
+
+KEEP from Yanma: the red body, the big green eye that fills most of the head, the red spikes on the head, the clear light blue wings with an orange patch, the dark legs folded along the side.
+
+VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: a blue dragonfly, a realistic dragonfly, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
 ```
 
 ## Bug-gym, de hal in rust (`md-bug-zaal`)
 ```
-Design an empty battle background for a Pokémon game: a cheerful carnival workshop hall built around INSECTS: happy, playful and sunny, but clearly about bugs, not about fairies. Parade floats are being built here.
+Image 1 shows three Bug Pokémon: Ledyba, Caterpie and Yanma. Image 2 is a finished battle background from the same game: use it ONLY for the drawing style, the camera and the place of the two platforms, not for its theme or its things.
 
-SCENE: a large wooden workshop with a high roof. The beams and windows remind you of a beehive and of insect wings, big half-finished papier-mâché insects (a beetle, a caterpillar) stand along the back wall, with paint pots, rolls of cloth and wooden wheels in tidy groups. A wide closed double door in the back wall, a little right of the center. Warm daylight from the windows on the left.
+Design an empty battle background for a Pokémon game: a cheerful carnival workshop hall built around BUG POKÉMON: happy, playful and sunny, but clearly about bugs, not about fairies. Parade floats are being built here.
+
+SCENE: a large wooden workshop with a high roof. The beams and windows remind you of a beehive and of insect wings. Along the back wall stand two big half-finished papier-mâché statues of the Pokémon of image 1: Ledyba on the left, with one wing cover still bare wood, and Caterpie next to it. The big clear wings of Yanma hang from the roof beam, waiting to be put on. Paint pots, rolls of cloth and wooden wheels in tidy groups. A wide closed double door in the back wall, a little right of the center. Warm daylight from the windows on the left.
+
+THE STATUES must be recognizable as those Pokémon, with their colors and shapes, but they are clearly made of paper and wood and stand still on wooden stands.
 
 COLORS: leaf green, honey yellow, warm wood brown and beetle red, with small turquoise accents. The back wall is calmer and darker than the things in front.
 
-LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, a wooden floor whose boards follow the perspective. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left. The nicest things are in the middle at the top (x 116 to 144), along the top edge and at the far right.
+LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, a wooden floor whose boards follow the perspective. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left, just like image 2. The nicest things are in the middle at the top (x 116 to 144), along the top edge and at the far right.
 
-AVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, scary or realistic insects, spiders, webs, people, Pokémon, text, menus, clutter, a flat wall seen like wallpaper, tilted camera.
+AVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, invented insects, realistic insects, spiders, webs, people, text, menus, living Pokémon, other Pokémon, clutter, a flat wall seen like wallpaper, tilted camera, the things of image 2.
 
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 50 colors. Fill the whole picture, no border. Show it enlarged.
 ```
 
 ## Bug-gym, de stoet in de avond (`md-bug-stoet`)
 ```
-Design a battle background for a Pokémon game: a cheerful carnival workshop hall built around INSECTS: happy, playful and sunny, but clearly about bugs, not about fairies. The big doors in the back wall are wide open, it is evening, and a carnival parade drives past outside.
+Image 1 shows three Bug Pokémon: Ledyba, Caterpie and Yanma. Image 2 is a finished battle background from the same game: use it ONLY for the drawing style, the camera and the place of the two platforms, not for its theme or its things.
 
-SCENE: we look from inside the wooden workshop through one wide opening. Outside runs a street, exactly parallel to the picture, with a clear curb in front and a row of small houses with lit windows behind it. Two or three parade floats shaped like cheerful insects (a beetle, a caterpillar, a dragonfly) drive over the street to the left, seen exactly from the side: all wheels stand on the same line on the street, the floats are the same scale as the houses, and each throws a shadow on the street. Strings of round lanterns above the street, some confetti in the air.
+Design a battle background for a Pokémon game: a cheerful carnival workshop hall built around BUG POKÉMON: happy, playful and sunny, but clearly about bugs, not about fairies. The big doors in the back wall are wide open, it is evening, and a carnival parade drives past outside.
 
-COLORS: deep evening blue outside with warm yellow lantern light, leaf green, honey yellow and beetle red for the floats. The inside is a calm dark wooden frame around it.
+SCENE: we look from inside the wooden workshop through one wide opening. Outside runs a street, exactly parallel to the picture, with a clear curb in front and a row of small houses with lit windows behind it. Three parade floats drive over the street to the left, behind each other. Each float is a wooden wagon with a big papier-mâché Pokémon of image 1 built around it: first Ledyba, then Caterpie, then Yanma, recognizable by their colors and shapes. We see them exactly from the side: all wheels stand on the same line on the street, the floats are the same scale as the houses, and each throws a shadow on the street. Strings of round lanterns above the street, some confetti in the air.
 
-LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, inside floor and street share the same horizon. The street with the floats lies between y 12 and y 50 over the full width of the opening. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left.
+COLORS: deep evening blue outside with warm yellow lantern light; the floats have the colors of the Pokémon. The inside is a calm dark wooden frame around it.
 
-AVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, scary or realistic insects, spiders, webs, people, Pokémon, text, menus, floats that turn or come toward us, floats that float above the street, clutter.
+LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, inside floor and street share the same horizon. The street with the floats lies between y 12 and y 50 over the full width of the opening. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left, just like image 2.
+
+AVOID: fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, invented insects, realistic insects, spiders, webs, people, text, menus, living Pokémon, other Pokémon, floats that turn or come toward us, floats that float above the street, clutter, the things of image 2.
 
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 50 colors. Fill the whole picture, no border. Show it enlarged.
 ```

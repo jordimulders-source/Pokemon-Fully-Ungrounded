@@ -15,12 +15,12 @@ UIT=dict(
  inkaklim=dict(west=(R2(0,139),'W'),noord=(R2(57,81),'O'),oost=([(29,17)],'D')),
  jungleafdaling=dict(sneeuw=(R2(28,0,'h'),'N'),noord=(R2(55,38),'O'),oost=(R2(55,120),'O'),zuid=(R2(30,165,'h'),'Z'),zwam=([(17,148)],'D')),
  havenstad=dict(west=(R2(0,42),'W'),oost=(R2(91,43),'O'),zee=(R2(60,66,'h'),'Z')),
- wolken=dict(zuid=(R2(33,79,'h'),'Z'),ruimte=([(61,12)],'D'),grot=([(82,4)],'D')),
+ wolken=dict(zuid=(R2(33,79,'h'),'Z'),holte=([(61,8),(62,8)],'D'),grot=([(82,4)],'D')),
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
- onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
+ onderwater={},ruimte={})
 UIT.update(kruinwoud.UIT7); UIT.update(wolkenzones.UIT7); UIT['bergroute']=nevado.UITG; UIT.update({q:dorpvorm.G7[q]['uitg'] for q in ('woestijndorp','kloofdorp',*dorpen2.NIEUW)}); UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
-RAND=dict(diepejungle=(2,2),strandstad=(40,58),haven=(40,62),vissersdorp=(2,96),meren=(2,2),wijnvallei=(40,2),koffiedorp=(2,2),hoogmeer=(40,2),league=(2,2),bergroute=(2,2),woestijndorp=(2,88),kloofdorp=(2,10),kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),donderwolken=(2,30),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+RAND=dict(wolkholte=(2,2),diepejungle=(2,2),strandstad=(40,58),haven=(40,62),vissersdorp=(2,96),meren=(2,2),wijnvallei=(40,2),koffiedorp=(2,2),hoogmeer=(40,2),league=(2,2),bergroute=(2,2),woestijndorp=(2,88),kloofdorp=(2,10),kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),donderwolken=(2,30),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
 GROT={'kruinen','ruimte','wolken','donderwolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""
@@ -62,7 +62,7 @@ def delen(n):
     from spel import MBN
     S=G7[n]; k=gebied(S,n); uit=UIT[n]; bord=[]
     for u,(cs,r) in uit.items():                                # wegwijzer naast elke uitgang
-        if r in 'DGV' or n in('onderwater','ruimte'): continue
+        if r in 'DGV' or n in('onderwater','ruimte','wolkholte'): continue
         x,y=next((c for c in cs if k.p[c[1],c[0]]),cs[0]); dx,dy=dict(N=(0,1),Z=(0,-1),W=(1,0),O=(-1,0))[r]
         c=[(x+dx*i+q*(dy!=0),y+dy*i+q*(dx!=0)) for i in (3,2,4,5,6,7,8,9) for q in (-1,2)]; c=[(a,b) for a,b in c if 0<=a<k.W and 0<=b<k.H and not(k.bezet|k.dicht|k.p|k.trap)[b,a] and k.L[b,a]>=0]
         if c: k.zetob(bordje(),*c[0],None,(1,1)); bord.append((c[0],u))
@@ -96,6 +96,7 @@ def delen(n):
     for i,q in enumerate(ks):
         nm=NAMEN[n][i]; G_,Dd,E=q.geb; u0=next(iter(q.uit.values()),None)
         if n=='onderwater': st=(18,52)
+        elif n=='ruimte': st=(46,34)                            # nog geen ingang: pas laat in het spel (Jordi, 31 dec)
         else: x,y=u0[0]; st=(x,y+1) if q.richt[next(iter(q.uit))]=='D' else (x,y)
         if len(D)>1:                                            # uitgangen die bij een ander deel horen vervallen hier
             w=next(u for u in q.uit if u in q.naar); st=q.uit[w][0]; z_=loop(*q.geb,st)

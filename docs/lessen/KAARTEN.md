@@ -319,3 +319,8 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Schilddak met diepte:** de nok moet op het scherm hoger komen dan de achterste goot, anders is de omtrek een rechthoek en lijkt het dak plat uitgevouwen.
 - **Vuur hoort onder de pan (Jordi, 30 dec: "vuur dat voor de pan komt is ook gek"):** in een stookgat, met de pan erbovenop.
 - **Bladerdek hergebruiken:** dezelfde boomkroon op het 8-pixelraster plaatsen kost bijna geen tegels; strepen van een zeil recht en 8 breed houden, schuine strepen kosten er ±50.
+- **Lijn van precies 1 pixel (31 dec):** `rand()` uit `switi_natuur4.py` in plaats van `c.outline()`; die tekent om onderdelen met een eigen rand nog een lijn. Bladerkroon: weinig grote bossen (`dome`), geen losse blaadjes.
+- **Dak in één rechte lijn van nok naar goot** (`dakvorm`), daaronder goot, schaduw op de muur, plint en stoep. Een knik naar verticaal leest als afgeknipt.
+- **Keuren in de wereld:** een nieuw voorwerp eerst met `switi_proef4.scene` in een stukje echte kaart met schaduw en speler zetten; los op wit zie je zweven niet.
+- **Verkoper achter de toonbank** = echte sprite één cel erachter. Markthal: palen tot op de grond, anders hangt het dak.
+- **Grondtextuur spaarzaam:** textuur komt alleen in lege cellen; een drukke textuur wordt daardoor een zichtbaar rechthoekig blok.

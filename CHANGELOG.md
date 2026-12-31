@@ -10432,3 +10432,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - 89 taken klaar in de Gemini-balie: 53 overworlds van eigen soorten, 19 scènes (achtergronden, cutscenes, houdingen op de kaart) en 17 modellen (gebouwen, beelden, interieur). Lijst met waarvoor: `docs/concept/sprites/extra_sprites/LIJST.md`. De meeste plekken zijn een voorstel van Claude; wacht op Jordi.
 - De balie toont per taak waarvoor het beeld is en of het een voorstel is.
 - Gevonden: Scrapstack in Rusty Rails is op de kaart nog een plaatshouder, en Grimer en Muk (regional) hebben op de kaart nog het paarse ontwerp uit Ungrounded.
+
+### [v.0.0.2339] - Switi Moksi City ronde 4: alles opnieuw getekend
+- Alle gebouwen, kramen, boten, bomen, palmen en struiken opnieuw, met dunne lijnen in de stijl van La Caltura. Echte overworldsprites in de boten en achter de kramen, bessen uit de game op de toonbank. Wacht op Jordi, nog niet in de ROM.
+- Werkafspraken: niet snel opgeven, kaarten zelf tekenen, per asset keuren met perspectief voorop, goede assets hergebruiken.

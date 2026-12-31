@@ -55,3 +55,6 @@ Zelfde noten; alleen de speelwijze verschilt, telkens opgeteld bij de vorige: 1 
 Het is dus een battle theme; welk gevecht is open. Welke bas uit ronde 4 is ook nog open.
 
 **Voorstel van Claude voor de zaag (wacht op Jordi; basis: `../THEORIE.md`, intro van gevechtsnummers):** A de zaag om de tel verdeeld over saxen (vraag) en trompetten (antwoord); B dezelfde val, met de gaten van zijn baslijn erin; C vraag en antwoord die steeds korter worden. Landing: samen op A, de leidtoon van Bb.
+
+## Bas, ronde 5 (31 dec, wacht op Jordi)
+Jordi over ronde 4: "wat betreft de bas denk ik dat een paar noten wat langer gespeeld moeten worden vooral". Welke noten zei hij niet, dus twee versies op basis van ronde 4 nr. 2: 1 drie noten langer (Bb op tel 1, de C na tel 2, de Ab vlak voor tel 1) · 2 alle noten klinken door tot de volgende.

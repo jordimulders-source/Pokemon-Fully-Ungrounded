@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 4 in de huidige map (RONDE=r1, r2 of r3 ervoor = eerdere rondes)."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 5 in de huidige map (RONDE=r1 t/m r4 ervoor = eerdere rondes)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -123,10 +123,12 @@ GIT2=lus([[(4,.6,[65,70,73],95),(7,.6,[65,70,73],80),(12,.6,[65,70,73],90)],[(4,
 # plek in de maat: (kracht, lengte, glijden) voor maat 1 en maat 2
 SPEEL=[{9:(74,.55,0),10:(106,1.7,-2),12:(84,.8,0),14:(112,1.8,0),0:(127,2.9,0),3:(82,.8,0),5:(108,3.2,0)},
        {9:(68,.5,0),10:(100,1.1,0),12:(94,1.7,0),14:(106,1.2,-2),0:(127,2.6,0),3:(92,1.6,-1),5:(98,2.2,0)}]
-def funk(n,laat=0,glij=False,dood=False):
+# ronde 5, Jordi: 'een paar noten wat langer gespeeld'. Lengte per plek in zestienden, hooguit tot de volgende noot
+LANG1={0:3,5:3.9,14:2}; LANG2={**LANG1,9:.9,10:2,12:2,3:2}
+def funk(n,laat=0,glij=False,dood=False,lang={}):
     o=[]
     for a,d,p,v in n:
-        q=int(a)%16;m=int((a+7)//16)%2;k,l,g=SPEEL[m][q]
+        q=int(a)%16;m=int((a+7)//16)%2;k,l,g=SPEEL[m][q];l=lang.get(q,l)
         o.append([a+(laat if q else 0),l,p,k,g if glij else 0])
     if dood:                                   # dode noten: gedempte tikjes in de gaten, veel zachter
         for m in range(1,8):
@@ -157,5 +159,6 @@ if __name__=='__main__':
         ([bas('vinger')]+Q+[SHTU]+G+[b('trompet',H,.40,.2),b('sax',vraag,.40,-.05),b('bari',laagsax,.60,-.25)],'r3_alles_samen')]
     M=[(1,funk(B)),(2,funk(B,.16,True)),(3,funk(B,.16,True,True))]   # .16 zestiende = 20 ms = 1 tik van de GBA-muziekspeler
     J4=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r4_bas_%d_%s'%(i,x)) for (i,n),x in zip(M,('accenten','leunt_achterover','met_dode_noten'))]
-    if 'r1' not in os.environ.get('RONDE','r4'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4
+    J5=[([b('vinger',funk(B,.16,True,lang=x),.46,0)]+Q+[SHTU]+G,'r5_bas_'+n) for n,x in(('1_drie_noten_langer',LANG1),('2_alles_klinkt_door',LANG2))]
+    if 'r1' not in os.environ.get('RONDE','r5'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

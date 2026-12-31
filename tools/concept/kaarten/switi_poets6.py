@@ -127,9 +127,63 @@ DOE=dict(g_koepel=koepel,g_klok=klok,g_zuilen=zuilen,g_terras_geel=lambda o:(ter
   s_struik=lambda o:loof(o,True,keer=1),s_bougain=lambda o:loof(o,True,keer=1),g_balkon2=huis(91,93),g_balkonr=huis(91,93),g_galerij=huis(67,69,True))
 GELIJK=dict(zip('402030 183838 182830 204838 281838 483858 685070 604048 884860 f8d848 f8d048 f8e060 f8f8b0 f8c868 f8f0a0 f0c890 d09860 b07048 387088 4078b8 385888 283868 283068 581840 b8f0f8 70c0e8 704030 483020 b8b0c0 306870 a0e0c0 c04888'.split(),
                 '482838 183840 183840 205048 403858 403858 403858 482838 a04840 f8d050 f8d050 f8d050 f8e8a0 f8d050 f8e8a0 e8b070 c08050 c08050 409088 3880d0 3058a0 403858 3058a0 482838 c8f0f8 88c8e8 683838 482838 c0c0d0 205048 a8e0c8 e84088'.split()))
+L,W1,W2,W3,T1,T2,T3,G1,GD,R1,R2,Y1,Y2,GR,SCH='403858 f8f8f8 c0c0d0 8888a0 a8e0c8 68b8a8 409088 88c8e8 287050 f06050 d03848 f8d050 d8a038 48a050 c88878'.split()
+def bus(o):
+    """nieuw getekend (Jordi: "duidelijk wat vakken aan elkaar geplakt ipv een geheel"): één romp met ronde hoeken en schuine voorruit, dak dat in de zijkant overloopt,
+    ramen in één band, streep van achter tot neus, wielen onder de romp. 15 kleuren, zelfde maat"""
+    x,y=o.x,o.y; o.a[:]=0; o.vol=np.zeros_like(o.vol)
+    def v(m,k): o.a[m]=(*h(k),255); o.vol|=m
+    B=o.vak; rand=lambda m:m&~np.logical_and.reduce(buur(m))
+    # grondschaduw
+    v(B(6,48,62,51)&~(B(6,51,7,51)|B(62,51,62,51)),SCH)
+    # romp: linker- en rechterrand per rij
+    xl=np.full(o.H,3.); xr=np.full(o.H,61.)
+    for q in range(o.H):
+        if q<15: xl[q]=3+6-np.sqrt(max(0,36-(15-q)**2))
+        if q>=46: xl[q]=3+(q-45)
+        if q<13: xr[q]=48+np.sqrt(max(0,49-(16-q)**2)) if q>=9 else 0
+        elif q<34: xr[q]=54.5+(q-13)*5.5/21
+        elif q<37: xr[q]=60.5
+        if q>=46: xr[q]=61-(q-45)
+    R=(x>=np.round(xl[y]))&(x<=np.round(xr[y]))&(y>=9)&(y<=47); bin=R&~rand(R)
+    v(R,T2)
+    # dak: licht bovenvlak, loopt via een zachte bocht over in de zijkant
+    kant=20
+    v(bin&(y<kant),W1); v(bin&(y>=kant-3)&(y<kant),W2); v(bin&(y==kant),W3); v(bin&(y==kant+1),T1)
+    v(bin&(y<kant)&(x>=xr[y]-2),W2)
+    v(bin&(y>=43),T3); v(bin&(y>kant+1)&(x<=4),T3)
+    # ramen: één band met dunne stijlen; voorruit loopt schuin mee met de neus
+    band=B(7,24,52,34)&~(B(7,24,7,24)|B(7,34,7,34)); v(band,L); glas=B(8,25,51,33)&~B(8,25,8,25)
+    for s in(18,29,40): glas&=x!=s
+    voor=bin&(y>=24)&(y<=34)&(x>=54); v(voor,L); vg=voor&(y>=25)&(y<=33)&(x>=55); glas|=vg
+    v(glas,G1); v(glas&(y==25),T3)
+    d=x+y; v(glas&(((d>=44)&(d<=46))|((d>=74)&(d<=76))|(d==88))&~((x>18)&(x<29))&(y>25),W1)
+    # deur tussen de wielen: alleen een lijn in de rompkleur
+    v((B(29,35,29,46)|B(40,35,40,46)),T3)
+    # streep van achter tot neus
+    g=np.round(38.6-1.3*np.cos((x-15)*2*np.pi/16.)).astype(int); s=bin&(x>=4)&(x<=56); v(s&(y>=g)&(y<=g+1),Y1); v(s&(y>=g+2)&(y<43),R1); v(s&(y==42)&(y>=g+2),R2)
+    # neus: koplamp en bumper lopen mee
+    v(bin&B(57,37,60,42),T3); v(bin&B(57,37,60,41),L); v(bin&B(58,38,60,40),Y1); v(bin&B(58,38,59,38),W1); [v(bin&((x>=55)|(x<=7))&(y==q),k) for q,k in((42,L),(43,W2),(44,W3),(45,L))]
+    v((B(29,38,29,42)|B(40,38,40,42))&(y>=g+2),R2); v((B(29,37,29,42)|B(40,37,40,42))&(y>=g)&(y<=g+1),Y2); v(B(36,36,38,36),L)      # deurlijnen lopen door de streep, met klink
+    v(rand(R),L)
+    # wielen: de romp valt eroverheen (wielkast)
+    for cx in(15,47):
+        d=(x-cx)**2+(y-47)**2; v(((x-cx)**2+(y-46)**2<=44)&R&(y>=40),L)
+        v((d<=34)&(y>=42),L); v((d<=11)&(y>=43),W3); v((d<=11)&(y>=43)&(y<=46)&(x<=cx),W2); v(d==0,L)
+    # bagage: drie verschillende stukken, tegen elkaar aan, achter de dakrail
+    def stuk(m,licht,mid,top): v(m,mid); v(m&(y<=top),licht); v(rand(m),L)
+    groen=B(31,5,46,15)&~(B(31,5,31,5)|B(46,5,46,5)); rood=B(9,4,19,15)&~B(9,4,9,4)
+    zak=((x-26)/7.4)**2+((y-9.5)/7.4)**2<1; zak&=y<=15
+    v(B(8,15,48,17)&bin,W3)
+    stuk(groen,GR,GD,8); v(B(38,6,39,14),Y2); v(B(38,6,39,8),Y1)
+    stuk(rood,R1,R2,8); v(B(13,10,16,10),L)
+    stuk(zak,Y1,Y2,9); v(B(24,2,28,3),L); v(B(25,2,27,2),Y1); v(B(24,4,28,4),R2)
+    v(B(7,14,49,14),W2); v(B(7,15,49,15),L); v(B(7,13,7,17)|B(49,13,49,17)|B(21,15,21,17)|B(35,15,35,17),L)
+    assert len({tuple(q) for q in o.a[o.vol][:,:3]})<=15
 FIGUUR=('s_bus','s_taxi','s_taxi2','s_korjaal','s_korjaal2')
 def poets(n):
     o=A(n)
+    if n=='s_bus': bus(o)
     if n in DOE: DOE[n](o); assert (o.a[...,3]==o.oud[...,3]).all() or n=='g_g_blad' and (o.a[...,3]<=o.oud[...,3]).all(),n
     if n not in FIGUUR:                                          # bijna gelijke kleuren gelijktrekken: minder paletten per tegel, dus geen verkleurde pixels
         if n.startswith('g_terras'): [o.zet(o.is_(a),b) for a,b in(('d8b080','c0c0d0'),('f0d8b0','e8e8e8'),('f8f0d8','f8f8f8'))]

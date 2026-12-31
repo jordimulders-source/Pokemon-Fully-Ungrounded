@@ -218,11 +218,21 @@ def regenbrug(k,x,y,w,h):
             q=(b-Y0 if hor else a-X0); L=(Y1-Y0 if hor else X1-X0); c=WIT if q in(0,1,L-1,L-2) else K[min(5,(q-2)*6//(L-4))]; k.g.p(a,b,c)
     for a in range(X0,X1): (hor and [k.g.p(a,Y1+e,WOLKR[3 if e<3 else 4]) for e in range(4)])
     k.dicht[y:y+h,x:x+w]=False; k.bezet[y:y+h,x:x+w]=True; k.niv[y:y+h,x:x+w]=0
+def pluimen(k,n,seed=3):
+    """grote wolkjes en wolkrotsen op rustige, lege stukken van 2x2 vakken naast de looproute; nooit over een wolkje in de vloer heen"""
+    r=random.Random(seed); a=k.a[...,:3]; H,W=k.H,k.W; pts=[(x,y) for y in range(1,H-1) for x in range(W-1) if k.L[y,x]>=0]; r.shuffle(pts); al=[]; O=[pluis(0),pluis(1),*steen_('wolk')]
+    for x,y in pts:
+        if len(al)>=n: break
+        z=slice(y-1,y+1),slice(x,x+2); q=a[(y-1)*P:(y+1)*P,x*P:(x+2)*P]
+        if (k.L[z]!=k.L[y,x]).any() or k.p[z].any() or k.dicht[z].any() or k.bezet[z].any() or not (q==q[0,0]).all() or any(abs(x-u)+abs(y-v)<9 for u,v in al): continue
+        k.zetob(O[len(al)%len(O)],x,y,'rond',(2,1)); al.append((x,y))
 def wolk_na(k):
     for q in ((27,37,7,2),(39,18,7,2),(17,45,2,6),(33,71,2,9)): regenbrug(k,*q)
     k.dicht[:4,72:]=True                                       # de wolkgrot grenst aan de bovenrand (Jordi, 31 dec); niet erachter langs
+    for x,y,w,h in ((27,37,7,2),(39,18,7,2),(17,45,2,6),(33,71,2,9)): k.p[max(0,y-2):y+h+2,max(0,x-3):x+w+3]=True      # opritten van de bruggen vrij
+    pluimen(k,16)
 from wolkgrot import wolkgrot
-G7['wolken']=dict(m=(92,80),buiten='lucht',seed=6,bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.012,na=wolk_na,
+G7['wolken']=dict(m=(92,80),buiten='lucht',seed=6,bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.02,na=wolk_na,
  vlak=[(0,'v',36,66,13,7),(1,'v',33,63,7,3.4),(0,'v',18,56,9,6),(0,'v',62,58,12,7),(1,'v',65,55,7,4),(2,'v',66,53,4,2.4),(0,'v',18,36,9,8),(1,'v',16,34,6,5),(0,'v',44,40,12,7),(1,'v',45,37,7,4),(0,'v',72,36,11,9),(1,'v',74,33,7,5),(0,'v',30,18,9,6),(1,'v',29,16,6,3.4),(0,'v',60,19,16,12.6),(1,'v',61,15,12,11),(2,'v',61,14,10,6.6),(3,'v',61,12,8,4),(0,'v',82,18,5,4),(0,'v',82,5,5.4,8),(0,'v',84,12,6,4.4),(0,'s',[(82,18),(82,6)],5),(0,'s',[(77,34),(83,20)],5),(0,'s',[(24,60),(32,64)],4),(0,'s',[(54,40),(66,36)],3),(0,'s',[(70,32),(62,22)],4),(0,'v',10,14,4,3),(0,'v',84,68,4,3)],
  recht=[(59,4,10,30),(73,4,28,44),(15,4,30,42),(44,4,34,44),(65,4,50,62),(32,4,58,72),(29,4,14,22)],
  w=[[(80,6),(80,10)],[(82,5),(82,16),(78,32)],[(61,29),(61,24),(61,19),(61,13)],[(74,42),(74,34)],[(16,42),(16,34)],[(45,44),(45,37)],[(66,63),(66,57),(66,53)],[(33,69),(33,63)],[(30,22),(30,16)]],

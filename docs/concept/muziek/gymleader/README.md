@@ -145,3 +145,18 @@ Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij 
 | 2 | met gaten: weinig noten, valt om de andere maat na de tel in |
 | 3 | dalende trap: octaafsprongen over E, D, C, B |
 | 4 | galop: lang-kort-kort, mee met de basdrum |
+
+**Riff gekozen: 3, de dalende trap (Jordi, 31 dec: "dalende trap mee eens").** Noten en ritme niet meer wijzigen.
+
+## Basklank (31 dec, wacht op Jordi)
+Jordi: "moeten we niet voor een echte basgitaar sound gaan die we al hebben? wat vind jij". Advies Claude: ja. `bas/klank/` (`gym_bas_proef.py klank`): zelfde riff op vijf bassen.
+
+| Clip | Bas |
+|---|---|
+| 1 | zoals nu: soundfont-bas door een eigen versterker |
+| 2 | vingerbas uit de game; zit al in zes goedgekeurde nummers |
+| 3 | plectrumbas van Bleb Florp |
+| 4 | echte opnames met plectrum (FreePats `electric-bass-YR`, CC0), onbewerkt; nieuw, kost ROM-ruimte |
+| 5 | 4 met een randje overdrive |
+
+De goedgekeurde intro gebruikt klank 1. Een andere bas daar ook doorvoeren kan alleen met akkoord van Jordi (noten blijven gelijk).

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: basriffs voor onder het gevecht, na de vaste intro (boss/12). Alleen bas en drums, eigen noten, buiten de ROM op GBA-kwaliteit.
-Oordelen: docs/concept/muziek/gymleader/README.md. Gebruik: python3.11 tools/grounded/gym_bas_proef.py"""
+Oordelen: docs/concept/muziek/gymleader/README.md. Gebruik: python3.11 tools/grounded/gym_bas_proef.py [klank]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dada_samples as ds
 import fu_samples as fs
 import gym_drum_proef as d
+import gym_gitaar_proef as g
 from gym_solo_proef import NAAM, crash
 from sample_utils import resample
 
@@ -20,6 +21,43 @@ def bas(z):
         x = fs.fit(fs.render(34, z, 1.6, 118), int(1.6 * SR)); x = np.tanh(3 * ds.piek(x / np.abs(x).max(), 900, 6, .8))
         x = resample(ds.piek(x, 1800, 4, .8), SR, RATE); _z[z] = np.round(x / np.abs(x).max() * 127) / 127
     return _z[z]
+
+
+YR = {28: 'E', 29: 'F', 30: 'F#', 31: 'G', 32: 'G#', 33: 'A', 34: 'A#', 35: 'B', 36: 'C', 37: 'C#', 38: 'D', 39: 'D#', 40: 'E2'}
+_e = {}
+
+
+def echt(z, bewerk):
+    """Opname van een echte basgitaar met plectrum (FreePats electric-bass-YR, CC0), op GBA-kwaliteit; zuiver gestemd."""
+    if (z, bewerk) not in _e:
+        f = g.FP + '/electric-bass-YR/samples/pick/' + YR[z] + '.flac'
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).astype(float); i = np.argmax(np.abs(x) > .05 * np.abs(x).max()); x = x[max(0, i - 60):][:int(1.6 * SR)]; x = x / np.abs(x).max()
+        st = g.stemming(x, z)
+        if bewerk: x = .55 * x / np.abs(x).max() + .45 * np.tanh(4 * ds.filt(x, 'highpass', 180, 1)); x = ds.piek(ds.filt(x, 'lowpass', 6000, 2), 1100, 3, .8)
+        x = resample(x, SR, RATE); _e[z, bewerk] = np.round(x / np.abs(x).max() * 127) / 127, RATE, z + st, None
+    return _e[z, bewerk]
+
+
+def uit_game(naam):
+    (x, sr, u), lus = g.lees_rom(naam); return lambda p: (x / np.abs(x).max(), sr, u, lus)
+
+
+BASSEN = {'1_zoals_nu': lambda p: (bas(min(ZONES, key=lambda q: abs(q - p))), RATE, min(ZONES, key=lambda q: abs(q - p)), None),
+          '2_uit_de_game_vingers': uit_game('sc88pro_fingered_bass'), '3_die_van_bleb_florp': uit_game('fu/fu_dada_bas_38'),
+          '4_echte_opname_plectrum': lambda p: echt(min((28, 31, 35, 38, 40), key=lambda q: abs(q - p)), False),
+          '5_echte_opname_met_randje': lambda p: echt(min((28, 31, 35, 38, 40), key=lambda q: abs(q - p)), True)}
+
+
+def speel_met(ev, n, klank):
+    uit = np.zeros(n)
+    for t, l, p in ev:
+        a, sr, wortel, lus = klank(p); m = int((l * STAP + .012) * SR); pos = np.arange(m) * 2 ** ((p - wortel) / 12) * sr / SR
+        if lus: pos = np.where(pos < lus[1], pos, lus[0] + (pos - lus[0]) % (lus[1] - lus[0]))
+        y = np.interp(pos, np.arange(len(a)), a, right=0); q = int(.012 * SR); y[-q:] *= np.linspace(1, 0, q); y[:40] *= np.linspace(0, 1, 40)
+        if lus: y *= np.exp(-np.arange(m) / SR * 1.2)                       # uitsterven zoals het programma in de game
+        b = int(t * STAP * SR); y = y[:n - b]; uit[b:b + len(y)] += y
+    return uit
 
 
 def lees(txt):
@@ -58,9 +96,10 @@ RIFF = {
 
 if __name__ == '__main__':
     os.makedirs(UIT, exist_ok=True); dr, _ = d.speel(DR, 16, BPM); n = len(dr) + SR // 2; dr = np.pad(dr, (0, n - len(dr))); dr /= np.sqrt((dr ** 2).mean())
-    for naam, txt in RIFF.items():
-        ev = lees(txt); x = speel(ev + [(128, 12, 40)], n); x /= np.sqrt((x ** 2).mean()); mix = dr * .62 + x * .85; mix *= .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', UIT + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
+    klanken = sys.argv[1:] == ['klank']; map_ = UIT + ('klank/' if klanken else ''); os.makedirs(map_, exist_ok=True)
+    for naam, txt in ({k: RIFF['3_dalende_trap'] for k in BASSEN} if klanken else RIFF).items():
+        ev = lees(txt); x = speel_met(ev + [(128, 12, 40)], n, BASSEN[naam]) if klanken else speel(ev + [(128, 12, 40)], n); x /= np.sqrt((x ** 2).mean()); mix = dr * .62 + x * .85; mix *= .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', map_ + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
         S = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(n, 1 / SR); fout = 0
         for t, l, p in ev:
             y = x[int((t * STAP + .01) * SR):int((t + l) * STAP * SR)]; c = np.fft.irfft(np.abs(np.fft.rfft(y * np.hanning(len(y)), 1 << 16)) ** 2); T = SR / (440 * 2 ** ((p - 69) / 12)); q = c[int(T * .94):int(T * 1.06)]

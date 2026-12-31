@@ -15,6 +15,10 @@ Wolken_EventScript_Celeste::
 	msgbox Wolken_Text_CelestePost, MSGBOX_AUTOCLOSE
 	end
 
+Wolken_EventScript_Sign1::
+	msgbox Wolken_Text_Sign1, MSGBOX_SIGN
+	end
+
 Wolken_Text_Npc1:
 	.string "The temple up there has a door and\n"
 	.string "no back wall. I measured it.\l"
@@ -37,4 +41,8 @@ Wolken_Text_CelestePost:
 	.string "You get used to the floor being\n"
 	.string "soft. You do not get used to the\l"
 	.string "holes.$"
+
+Wolken_Text_Sign1:
+	.string "Cloud Concourse\n"
+	.string "South: Painted Mountains$"
 

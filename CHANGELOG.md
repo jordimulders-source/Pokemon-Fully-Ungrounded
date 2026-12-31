@@ -10676,3 +10676,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2393] - Cloud Concourse: de wolkgrot grenst aan de bovenkant van het scherm
 - De wolkgrot staat een tegel hoger en loopt boven door tot buiten beeld; er is geen strook wolk meer boven of achter de grot.
+
+### [v.0.0.2394] - Cloud Concourse: gevarieerde wolken, nieuwe regenbogen, betere bliksem
+- De wolkenvloer bestaat uit twaalf verschillende stukken in plaats van één herhaald tegeltje, ook in de donderwolken. Losse wolkjes en wolkrotsen liggen op de rustige plekken.
+- De rechte regenboogbruggen zijn nu bogen in zachte kleuren die aan beide kanten in de wolk landen; de regenbogen op de achtergrond hebben dezelfde kleuren.
+- De bliksem in de wolkgrot is een vertakte schicht met gloed.

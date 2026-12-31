@@ -674,6 +674,26 @@
 "kaart": null
 },
 {
+"id": "spooktrein",
+"naam": "Rijdende spooktrein",
+"werk": "Spooktrein",
+"groep": "Extra's",
+"v": [
+"spooktrein"
+],
+"kaart": null
+},
+{
+"id": "facility",
+"naam": "Industriële facility",
+"werk": "Facility",
+"groep": "Extra's",
+"v": [
+"facility"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

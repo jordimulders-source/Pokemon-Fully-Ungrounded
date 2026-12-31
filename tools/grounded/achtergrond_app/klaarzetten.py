@@ -10,7 +10,7 @@ l = json.load(open(HIER + '/lijst.json'))
 for p in l:
     p['af'] = all(os.path.exists(f'{B}/data/{v}.json') for v in p['v'])
     if p['af']:
-        for v in p['v']: shutil.copy(f'{B}/data/{v}.json', f'{U}/data/{v}.json')
+        for v in p['v'] + ([p['rust']] + [b[0] for b in p['reeks']] if p.get('reeks') else []): shutil.copy(f'{B}/data/{v}.json', f'{U}/data/{v}.json')
     if p['kaart']: shutil.copy(f"{B}/kaart/{p['kaart']}.png", f"{U}/kaart/{p['kaart']}.png")
 json.dump(l, open(U + '/lijst.json', 'w'), ensure_ascii=False, indent=0)
 shutil.copy(HIER + '/index.html', U + '/index.html')

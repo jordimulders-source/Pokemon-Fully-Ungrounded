@@ -68,3 +68,5 @@ Clips: 1 precies zoals gehumd (lengtes per rondje en accenten uit de opname, str
 Jordi: "en de zaag intros moet ik idd horen om iets nuttigs te kunnen zeggen"; "al is 13 sec misschien te lang voor het effect"; "probeer ook iets wat past bij de lengte van een firered/leafgreen/emerald intro".
 Zaag door saxen (vraag) en trompetten (antwoord), landing op Bb, dan een maat percussie, een maat met gitaren erbij en de groove. Clips: A verdeeld · B met de gaten van zijn bas · C steeds korter · D gaten, dan korter (alle vier 3,9 s zaag, groove op 7,9 s) · E lengte FireRed (zes tellen, 2,95 s; groove op 6,9 s) · F lengte Emerald (vijf tellen, 2,46 s; groove op 6,4 s). Bas = ronde 6 nr. 2, nog niet gekozen.
 Maken: `RONDE=zaag python3.11 tools/grounded/fu_afrobeat_proef.py <map>`.
+
+**Waarvoor:** Jordi (31 dec): "grote kans trouwens dat dit een battle theme wordt voor een unique character zit ik me te bedenken". Nog niet besloten; welk personage zei hij niet.

@@ -744,6 +744,36 @@
 "kaart": null
 },
 {
+"id": "mamallpa",
+"naam": "Mamallpa",
+"werk": "Gevecht met Mamallpa",
+"groep": "Extra's",
+"v": [
+"mamallpa"
+],
+"kaart": null
+},
+{
+"id": "yakuray",
+"naam": "Yakuray",
+"werk": "Gevecht met Yakuray",
+"groep": "Extra's",
+"v": [
+"yakuray"
+],
+"kaart": null
+},
+{
+"id": "regicosmo",
+"naam": "Regicosmo",
+"werk": "Gevecht met Regicosmo",
+"groep": "Extra's",
+"v": [
+"regicosmo"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

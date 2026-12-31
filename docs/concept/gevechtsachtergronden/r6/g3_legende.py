@@ -16,11 +16,16 @@ X_ = np.arange(W)
 
 # PALET-BEGIN: vier groepen kleurnummers per scene, vooraf gezocht zodat er zo min mogelijk pixels van kleur veranderen; wijzigt een scene van kleuren, dan opnieuw zoeken
 PALET = {}
-PALET['mamallpa'] = [[1, 2, 4, 14, 15, 16, 18, 19, 20, 22, 23, 24, 25, 26], [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 29], [1, 2, 3, 6, 7, 8, 11, 12, 14, 15, 16, 17, 18, 29], [2, 3, 11, 12, 15, 16, 23, 30, 31, 32, 34, 35, 36, 37]]
+PALET['mamallpa'] = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 16, 27], [1, 2, 4, 9, 13, 14, 15, 16, 19, 20, 22, 23, 24, 34], [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16], [1, 2, 3, 4, 5, 27, 28, 31, 32, 33, 34, 35, 36, 37]]
 PALET['kunturay'] = [[2, 3, 4, 7, 8, 10, 11, 13, 14, 17, 18, 19, 20, 21], [6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23], [1, 5, 7, 8, 9, 13, 14, 16, 18, 19, 20, 21, 22, 23], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 22, 23]]
-PALET['pumakay'] = [[2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 23, 25, 27], [4, 8, 9, 10, 11, 12, 13, 17, 19, 20, 21, 22, 26, 27], [7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22], [1, 2, 3, 4, 5, 7, 8, 12, 13, 14, 15, 17, 18, 19]]
-PALET['yakuray'] = [[2, 7, 8, 9, 10, 11, 13, 14, 27, 28, 29, 30, 31, 32], [2, 3, 4, 5, 13, 16, 17, 18, 19, 20, 21, 22, 23, 24], [1, 2, 3, 4, 5, 6, 10, 13, 14, 16, 27, 28, 30, 31], [7, 8, 9, 10, 11, 12, 13, 29, 34, 35, 36, 37, 38, 39]]
+PALET['pumakay'] = [[9, 11, 12, 13, 14, 19, 20, 21, 22, 26, 27, 28, 29, 30], [7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 27], [1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 17, 18, 30], [2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 23, 29, 30]]
+PALET['yakuray'] = [[1, 3, 4, 6, 8, 9, 10, 11, 12, 15, 20, 23, 34, 35], [15, 18, 20, 24, 25, 26, 27, 28, 29, 30, 31, 42, 44, 45], [3, 4, 13, 14, 15, 16, 18, 20, 21, 34, 35, 36, 37, 38], [8, 9, 10, 11, 12, 13, 20, 23, 25, 27, 28, 29, 37, 38]]
 # PALET-EIND
+
+
+
+
+
 
 
 
@@ -104,12 +109,18 @@ def pumakay():
     pa = s.k([(255, 226, 255), (232, 156, 246), (178, 92, 214), (112, 52, 150)], [(255, 226, 255), (244, 156, 236), (194, 88, 196), (120, 46, 128)], [(255, 236, 255), (240, 160, 255), (176, 96, 232), (92, 48, 150)])
     ij = kls(s, [(206, 160, 134), (150, 104, 98), (98, 66, 76)], [(248, 170, 112), (180, 98, 82), (110, 56, 68)], [(120, 124, 166), (78, 80, 124), (46, 46, 84)])
     # bos in de verte: drie dieptes stammen, hoe dichterbij hoe donkerder; achter de tegenstander blijft het diep en rustig
-    def stam(x, y1, w, c, zw, y0=-4): buis2(b, [(x + zw, y0), (x + zw * .3, (y0 + y1) / 2), (x, y1 - 5), (x - .5, y1)], [w * .85, w * .82, w, w * 1.5], c, (.62, .10, -.45, -.9))
+    def boomver(i_, x, y1, w, c, zw, sd):
+        """een boom in de nevel: licht gebogen stam met wortelvoet en een paar takken, zonder harde rand"""
+        rn = np.random.default_rng(sd); f_ = rn.uniform(0, 6); u = np.linspace(0, 1, 9); P = [(x + zw * v + 1.3 * w ** .5 * np.sin(v * 4 + f_) * v, y1 - (y1 + 5) * v) for v in u]; g = (.62, .10, -.45, -.9)
+        for kant, l_, h_ in ((-1, 2.6, 4), (1, 2.3, 3.4), (.2, 1.2, 2)): buis2(i_, [(x + kant * w * .3, y1 - h_ * w ** .5 - 1), (x + kant * w * 1.1, y1 - 1.8), (x + kant * w * l_, y1 + .4)], [w * .7, w * .55, .5], c, g)
+        for v, kant, l_ in ((rn.uniform(.40, .52), 1, 3.4), (rn.uniform(.60, .72), -1, 3.9), (rn.uniform(.80, .9), 1, 3.)):
+            j = int(v * 8); X, Y = P[j]; k_t = kant * (1 if sd % 2 else -1); buis2(i_, [(X, Y + 1), (X + k_t * w * l_ * .5, Y - 3.2), (X + k_t * w * l_ * .85, Y - 7), (X + k_t * w * l_, Y - 12)], [w * .5, w * .42, w * .32, .5], c, g)
+        buis2(i_, P, [w * q for q in (1.35, 1.05, .95, .90, .88, .86, .84, .84, .84)], c, g)
     def kroon(rij, c, g=(.72, .22, -.25, -.62)): trossen(b, rij, c, g, (.07, 6), 1)
     b[(yy > 30) & (yy < 49) & (yy > 40 + 2.5 * np.sin(xx * .16) + 1.6 * np.sin(xx * .37 + 1))] = ve
-    for x, w, z in ((8, 1.7, 1), (24, 2.2, -1), (37, 1.6, 1), (55, 2., 1), (71, 1.6, -1), (150, 2., 1), (166, 1.7, -1), (183, 2.2, 1), (199, 1.6, 0), (222, 2.2, -1), (247, 1.8, 1)): stam(x, 47, w, [ve, ve, ve + 1, ve + 1, ve + 1], z)
-    for x, w, z in ((-3, 4.2, 2), (46, 3.6, -2), (160, 4., 2), (194, 3.4, -2), (232, 4.6, -3)): stam(x, 51, w, [ve + 1, ve + 2, ve + 2, ve + 3, ve + 4], z)
-    kroon([(x, y, a, a * .62) for x, y, a in ((2, 49, 9), (16, 50, 7), (30, 49, 8), (62, 49, 7), (150, 50, 7), (163, 49, 8), (178, 50, 7), (192, 49, 9), (208, 50, 7), (222, 49, 8), (238, 50, 9), (250, 50, 7))], [ve + 1, ve + 2, ve + 2, ve + 3, ve + 4])
+    for x, w, z, sd in ((7, 1.5, 2, 1), (52, 1.8, -3, 2), (148, 1.7, 3, 4), (225, 1.7, -3, 7)): boomver(b, x, 47, w, [ve, ve, ve + 1, ve + 1, ve + 1], z, sd)
+    for x, w, z, sd in ((-1, 3.6, 5, 11), (82, 3.0, -4, 12), (167, 3.6, -5, 13), (240, 4.0, 5, 15)): boomver(b, x, 50, w, [ve + 1, ve + 2, ve + 2, ve + 3, ve + 4], z, sd)
+    kroon([(x, y, a, a * .62) for x, y, a in ((12, 50, 8), (27, 49, 9), (46, 50, 7), (63, 49, 8), (150, 50, 7), (181, 49, 8), (195, 50, 9), (212, 49, 8), (225, 50, 7), (253, 50, 6))], [ve + 1, ve + 2, ve + 2, ve + 3, ve + 4])
     # de reus: een stam met plankwortels die over de mijngang heen gegroeid is
     gz = 38.5; px = gz / O.f; cx = (116 - O.cx) * px; fs = np.random.default_rng(8).uniform(0, 6.28, 6); g_ = lambda x, y: O.grond(x, y)
     WT = [((62, 63), .9, 3.4), ((36, 57), 1.0, 4.2), ((80, 72), .85, 2.9), ((142, 58), .8, 3.0), ((160, 53), .8, 3.6), ((92, 54), .7, 3.2)]; SEG = []
@@ -117,15 +128,17 @@ def pumakay():
         g = g_(x, y); a = np.array([cx, 0, gz]); v = g - a; P = [a + v * .10 + (0, ho_ * 1.45, 0), a + v * .34 + (0, ho_ * .80, 0), a + v * .58 + (0, ho_ * .34, 0) + np.array([0, 0, .3]), a + v * .82 + (0, .32, 0), a + v * 1.04 + (0, -.10, 0)]; D_ = [1.5 * r0, 1.15 * r0, .85 * r0, .6 * r0, .3 * r0]
         SEG += [(p, q, d, e) for p, q, d, e in zip(P, P[1:], D_, D_[1:])]
     MX = (121 - O.cx) * px                                     # de mijngang
+    KU = ((-2.45, 5.5, .42, .9), (-1.95, 4.5, .30, .7), (-2.75, 8.6, .40, 1.0), (-2.60, 6.9, .36, 1.2), (-2.55, 10.0, .42, 1.1), (-1.35, 3.95, .55, .55), (-.75, 3.9, .40, .7))
+    def mk(h, y): return np.max([1 - ((h - a) / c) ** 2 - ((y - e) / d) ** 2 + .22 * np.sin(h * 17 + e) + .16 * np.sin(y * 4.6 + a) for a, e, c, d in KU], 0)   # mos in kussens op de stam
     def boom(p):
         x, y, z = p[0] - cx - .25 * np.sin(p[1] * .32), p[1], p[2] - gz; h = np.arctan2(z, x); R = 3.0 + 1.5 * np.exp(-np.maximum(y, 0) / 1.9) + .05 * np.maximum(y - 6, 0) ** 1.5
         d = np.hypot(x, z) - R
         for a, c, q, w in SEG: d = zmin(d, staaf3(p, a, c, q, w), .55)
-        schors = .16 * np.abs(np.sin(h * 6.5 + .35 * np.sin(y * .9 + fs[0]) + fs[1])) + .10 * np.abs(np.sin(h * 11 + .5 * np.sin(y * 1.3 + fs[2]))) + .06 * np.sin(y * 1.1 + h * 3 + fs[3])
-        d = d + schors - .1
+        schors = .34 * np.abs(np.sin(h * 3.5 + .40 * np.sin(y * .7 + fs[0]) + fs[1])) - .55 * np.exp(-((h + 2.05 + .10 * np.sin(y)) / .16) ** 2 - ((y - 7.2) / .55) ** 2) + .30 * np.exp(-((np.hypot((h + 2.05) / .30, (y - 7.2) / .95) - 1) / .28) ** 2) * -1 + .10 * np.abs(np.sin(h * 11 + .5 * np.sin(y * 1.3 + fs[2]))) + .06 * np.sin(y * 1.1 + h * 3 + fs[3])
+        d = d + schors - .1 - .22 * np.clip(mk(h, y) - .15, 0, .6)
         return np.maximum(d, -(np.maximum(np.hypot(np.maximum(np.abs(p[0] - MX) - .55, 0), np.maximum(p[1] - 1.9, 0)) - 1.05, p[2] - gz - 1.5))) * .62
     def mos(p, n, li):
-        f_ = n[1] + .18 * np.sin(p[0] * 1.6 + fs[4]) + .14 * np.sin(p[2] * 2. + p[1] * 1.2); m = (f_ > .70) & (p[1] < 3.7); v = np.full(len(li), -1); v[m] = (gr + np.where(li > .86, 0, np.where(li > .60, 1, np.where(li > .40, 2, 3))))[m]
+        h_ = np.arctan2(p[2] - gz, p[0] - cx); f_ = n[1] + .18 * np.sin(p[0] * 1.6 + fs[4]) + .14 * np.sin(p[2] * 2. + p[1] * 1.2); m = (f_ > .64) & (p[1] < 3.9) | (mk(h_, p[1]) > .30); v = np.full(len(li), -1); v[m] = (gr + np.where(li > .82, 0, np.where(li > .66, 1, np.where(li > .46, 2, 3))))[m]
         binnen = (np.abs(p[0] - MX) < 1.75) & (p[1] < 3.0) & (p[2] > gz - 3.2) & (p[2] < gz + 2.2) & (np.hypot(p[0] - cx, p[2] - gz) < 4.4); v[binnen] = np.where(p[2] < gz - 2.4, ho + 4, np.where(p[2] < gz - .8, ho + 5, k_))[binnen]; return li, v
     B_ = [Ding(boom, (cx, 5, gz), 19., Mat(ho, 6, [.76, .57, .42, .28, .16], tex=mos), groep=1)]
     hm = Mat(ij, 3, [.60, .34]); bl = lambda c, h_, a, sd: Ding(lambda p: (doos3(((p[0] - c[0]) * np.cos(a) - (p[1] - c[1]) * np.sin(a), (p[0] - c[0]) * np.sin(a) + (p[1] - c[1]) * np.cos(a), p[2] - c[2]), (0, 0, 0), h_, .07) + .03 * np.sin(p[1] * 3 + p[0] * 2 + sd)) * .8, c, max(h_) * 1.3, Mat(ho, 6, [.80, .56, .42, .28, .16]))
@@ -138,11 +151,12 @@ def pumakay():
     for i in range(2, len(RP) - 1, 3):
         v = RP[i + 1] - RP[i - 1]; q = norm([v[2], 0, -v[0]]); B_.append(Ding(lambda p, a=RP[i] - q * .95, c=RP[i] + q * .95: np.maximum(staaf3(p, a, c, .17), p[1] - .10), RP[i], 1.4, Mat(ho, 6, [.95, .56, .36, .24, .1]), groep=6))
     r = reken(O, B_, verst=130); q = (r['idn'] == -2) & (r['sch'] < .5) & (yy > 50); rand_ = (yy <= 51.5 + 1.3 * np.sin(xx * .23) + 1. * np.sin(xx * .61 + 2)); b[(yy > 50) & ~rand_] = L; b[(yy > 50) & rand_] = sg; b[q] = sg; zet(b, r, B_, k_, 10)
+    z = (b == k_) & (r['idn'] == 0) & (xx < 110); z &= ~heel(z, 8); b[z] = gr + 1                                                    # losse zwarte stipjes in een oksel van de wortels
     for p_, sd in ((FOE, 4), (ME, 8)): plaat(b, p_, (gr, gr + 1, gr + 2), (ho + 2, ho + 3, ho + 4, ho + 5), sg, sd, 8, .04, ((gr + 1, gr + 2, gr + 3), 5), (124, 145, 170, 190, 215))
     GR = [gr + q for q in range(5)]; LF = [gr, gr + 1, gr + 2, gr + 3, gr + 4]; vloer = lambda: b == L
     plukjes(b, gr)
     # gras in pollen, in groepjes; achteraan klein, vooraan groot
-    for x, y, h in ((18, 55, 4), (24, 56, 4), (48, 72, 6), (55, 74, 6), (30, 82, 6), (92, 87, 7), (99, 89, 8), (106, 88, 7), (84, 86, 6), (112, 60, 4), (134, 96, 8), (142, 99, 7), (166, 98, 7), (206, 97, 8), (214, 100, 8), (232, 60, 5), (238, 57, 4), (186, 106, 8), (246, 104, 9), (128, 109, 8), (72, 92, 7), (52, 97, 7)):
+    for x, y, h in ((18, 55, 4), (24, 56, 4), (48, 72, 6), (55, 74, 6), (92, 87, 7), (99, 89, 8), (106, 88, 7), (84, 86, 6), (112, 60, 4), (134, 96, 8), (142, 99, 7), (206, 97, 8), (214, 100, 8), (232, 60, 5), (238, 57, 4), (186, 106, 8), (246, 104, 9), (128, 109, 8), (72, 92, 7), (52, 97, 7)):
         b[(ell(x + h * .3, y + .3, h * .9, max(1., h * .17)) < 1) & vloer()] = sg; sprietjes(b, x, y, h, (gr, gr + 1, gr + 3), 5)
     # bloemen die gloeien; ze staan in plukjes, als stappen, van de voorgrond naar de strijdplek
     bloem = lambda i_, x, y, m: klokje(i_, x, y, m, pa)
@@ -158,17 +172,22 @@ def pumakay():
     # bladerdak: grote trossen aan de bovenrand, met lianen waar bloemen aan hangen
     KD = [(-6, 2, 16, 9), (14, -2, 15, 9), (33, 0, 13, 8), (50, -4, 14, 8), (66, -3, 10, 6), (212, -4, 13, 8), (229, -1, 14, 9), (247, 2, 15, 10), (22, 5, 9, 6), (238, 7, 9, 6), (2, 9, 10, 7)]
     def dak(i_, zw):
-        for x, y, l_, n, fase in ((17, 6, 30, 2, 0.), (42, 3, 22, 2, 1.4), (150, -3, 25, 2, 2.6), (218, 3, 26, 2, 4.), (239, 10, 28, 3, 5.2)):
+        for x, y, l_, n, fase in ((9, 6, 32, 2, 0.), (56, 2, 22, 2, 1.4), (150, -3, 25, 2, 2.6), (224, 3, 24, 2, 4.), (239, 10, 28, 3, 5.2)):
             P = [(x + 3.2 * np.sin(zw + fase - u * 1.6) * u * u + 1.2 * np.sin(u * 5 + fase), y + l_ * u) for u in np.linspace(0, 1, 7)]; buis2(i_, P, [1.3, 1.2, 1.1, 1., .9, .8, .7], [gr + 2, gr + 3, gr + 3, gr + 4, gr + 4], (.62, .10, -.45, -.9))
             for k in range(1, n + 2):
                 X, Y = boog(P, 14)[int(k / (n + 1) * 14 * 5.9)]; z = 1 if k % 2 else -1; blad(i_, X, Y - 2, X + z * 5.5, Y + 2.5, 1.7, LF, .15 * z)
             X, Y = P[-1]; bloem(i_, int(round(X)) - 2, int(round(Y)) - 1, 2)
         trossen(i_, KD, [gr + 1, gr + 2, gr + 3, gr + 4, gr + 4], (.62, .10, -.45, -.9), (.08, 7), 1); return i_
     ma = s.k([(255, 255, 230), (238, 250, 214)], [(255, 240, 176), (255, 214, 142)], [(246, 246, 236), (196, 204, 226)])
-    hemellicht(s, ((150, 12, 8), (24, 33, 9.5), (213, 20, 8)), (ma, ma + 1), (ma, ma + 1), 40, ())
+    hm_ = (b == L) & (yy < 49); st_ = s.k([(214, 246, 214), (176, 230, 204), (138, 212, 190)], [(255, 224, 160), (255, 190, 134), (250, 160, 124)], [(74, 106, 156), (60, 92, 146), (48, 78, 130)]); vt_ = np.isin(b, (ve, ve + 1)) & (yy < 47)
+    hemellicht(s, ((205, 17, 8), (32, 25, 9), (205, 19, 8)), (ma, ma + 1), (ma, ma + 1), 40, ())
+    for t, (x, y, a, hk) in enumerate(((205, 17, 8, (1.30, 1.70, 2.10, 2.44, 2.72)), (32, 25, 9, (.10, .44, .80, 1.20, 1.62)), (205, 19, 8, (1.25, 1.75, 2.20, 2.58)))):       # licht dat in banen door de nevel valt
+        i_ = s.anders.get(t, s.img); U_, V_ = dx_(x) - .5, yy - y + .5; d = np.hypot(U_, V_); hh = np.arctan2(V_, U_); z = np.zeros((H, W), bool)
+        for j, q in enumerate(hk): z |= np.abs(hh - q - .02 * np.sin(d * .11 + j)) < (.075 if j % 2 else .042) * (1 + 6 / np.maximum(d, 6))
+        z &= (d > a + 3.) & (d < 62) & (yy < 47); q = z & hm_ & np.isin(i_, (L,)); i_[q] = (st_ + np.clip((d - a) / 19, 0, 2).astype(int))[q]; q = z & vt_ & (i_ == ve + 1); i_[q] = ve; q = z & vt_ & (b == ve); i_[q] = st_ + 2
     B0 = {t: s.anders.get(t, s.img) for t in range(3)}; F = {t: [dak(B0[t].copy(), 2 * np.pi * p / 6) for p in range(6)] for t in range(3)}
     s.img = F[0][0]; s.anders = {t: F[t][0] for t in (1, 2)}
-    for v_ in ((8, 0, 24, 48), (32, 0, 24, 40), (136, 0, 24, 32), (208, 0, 48, 48)): s.film(v_, F, 16)
+    for v_ in ((0, 0, 24, 48), (48, 0, 24, 40), (136, 0, 24, 32), (208, 0, 48, 48)): s.film(v_, F, 16)
     s.deeltjes = (2, -3, 2, 6, [(240, 176, 250), (255, 190, 236), (236, 170, 255)])                     # paarse lichtjes die langzaam opstijgen, zoals in zijn intro
     s.paletten = PALET.get(s.naam); return s
 
@@ -178,22 +197,44 @@ def yakuray():
     G = lambda *q: [(y, c, c, c) for y, c in q]
     s = start('yakuray', G((0, (30, 74, 128)), (18, (18, 50, 100)), (47, (16, 40, 90)), (50, (33, 66, 107)), (74, (25, 49, 90)), (111, (16, 33, 66))), [(10, 18, 44)] * 3)
     K = lambda c: s.k(c, c, c); b = s.img; O = Oog(6., 14., 250.)
-    st = K([(178, 214, 224), (122, 166, 192), (84, 124, 160), (56, 88, 130), (36, 60, 102), (22, 38, 74)])
+    gd_ = K([(178, 214, 224)]); st = K([(178, 214, 224), (122, 166, 192), (84, 124, 160), (56, 88, 130), (36, 60, 102), (22, 38, 74)])
+    zs = K([(250, 236, 196), (222, 196, 152), (178, 148, 122), (130, 104, 104), (86, 68, 88), (28, 47, 88)])       # de poort is van warm zandkleurig steen, zodat de grijsblauwe Yakuray ervan loskomt
     ro = K([(92, 132, 172), (62, 96, 142), (42, 68, 114), (28, 47, 88), (18, 31, 66), (10, 19, 46)])
     k_ = K([(6, 10, 30)]); sg = K([(12, 24, 54)])
     tl = K([(206, 255, 244), (120, 232, 222)])                                   # weerschijn van de poort op steen
     vt = K([(56, 176, 184), (84, 206, 204), (132, 232, 220), (84, 206, 204), (56, 176, 184), (38, 146, 166)]); s.kring(vt, 6, 14)
     hart = K([(222, 255, 246), (180, 248, 236)]); dp = K([(26, 104, 134), (18, 70, 106)])
     fl = K([(36, 116, 214), (78, 206, 246), (232, 255, 255)])
-    wi = K([(88, 172, 150), (48, 124, 126), (26, 80, 100), (14, 44, 70)])
+    wi = K([(88, 172, 150), (48, 124, 126), (18, 70, 106), (28, 47, 88)])
     # links gaat de diepte verder: een natuurlijke rotsboog, daarachter open water met licht dat van heel hoog komt
     ver = K([(30, 78, 130), (22, 60, 110), (15, 44, 90)]); RO = [ro + q for q in range(6)]
-    str_ = K([(44, 98, 156), (34, 82, 138), (24, 64, 116)])
+    str_ = K([(44, 98, 156), (34, 82, 138), (22, 60, 110)])
     for x0, x1, w0, w1, tot in ((74, 46, 5, 13, 42), (92, 78, 3, 8, 34), (100, 99, 3.4, 9, 45)):
         u = np.clip((yy + 6) / (tot + 6), 0, 1); q = (np.abs(dx_(0) - (x0 + (x1 - x0) * u) - 1.2 * np.sin(yy * .16 + x0)) < w0 + (w1 - w0) * u) & (yy < tot + 2.5 * np.sin(xx * .5)); b[q] = (str_ + np.clip((yy + 1.5 * np.sin(xx * .4)) / tot * 3, 0, 2).astype(int))[q]
     for pts, sd in (([(52, 51), (56, 41), (63, 36), (69, 38), (76, 31), (84, 34), (90, 41), (98, 43), (104, 51)], 3),): M_, t = massa(boog(pts, 5), sd, dik=7, bol=1.5, barst=0, breuk=.5, kop=False); tapijt(s, M_, t, [ver, ver, ver + 1, ver + 1, ver + 2, ver + 2])
-    BG = [rotsboog(O, [(38, 66), (37, 50), (38, 34), (46, 18), (62, 7), (82, 5), (99, 13), (107, 28), (109, 44), (109, 60)], [13, 10, 8.5, 8, 7, 6.5, 6.5, 6.5, 7.5, 9.5], 40., 4, Mat(ro, 6, [.80, .62, .44, .29, .17]))]
-    r0 = reken(O, BG, verst=120, grond=False); b[(yy > 49)] = L; zet(b, r0, BG, k_, 6)
+    b[(yy > 49)] = L
+    def blok(c, h, rl, gy, sd, mat, groep=None, hap=(), rel=None, bult=.12):
+        """een gehouwen blok: scherpe ribben, een afgebroken hoek, putjes en eventueel een uitgehakte figuur. rl = kantel, gy = draai, hap = hoeken (u, v, straal) die eraf zijn"""
+        fs = np.random.default_rng(sd + 90).uniform(0, 6.28, 5)
+        def f(p):
+            x, y_, z = p[0] - c[0], p[1] - c[1], p[2] - c[2]; x, z = x * np.cos(gy) - z * np.sin(gy), x * np.sin(gy) + z * np.cos(gy); u, v = x * np.cos(rl) - y_ * np.sin(rl), x * np.sin(rl) + y_ * np.cos(rl)
+            d = doos3((u, v + .045 * np.sin(u * 1.3 + fs[0]) + .02 * np.sin(u * 4 + fs[1]), z), (0, 0, 0), h, .06) + .035 * np.sin(u * 2.3 + fs[2]) * np.sin(v * 2.9 + fs[3])
+            d = d - bult * np.clip(1 - (u / h[0]) ** 2, 0, 1) * np.clip(1 - (v / h[1]) ** 2, 0, 1) * (z < 0)
+            for a_, b_, r_ in hap: d = np.maximum(d, r_ - np.hypot(u - a_ * h[0], (v - b_ * h[1]) * 1.15) - .16 * np.sin(np.arctan2(v - b_ * h[1], u - a_ * h[0]) * 5 + fs[4]))
+            if rel: d = d + .34 * (z < 0) * rel(u / h[0], v / h[1])
+            return d * .72
+        return Ding(f, c, np.linalg.norm(h) + .3, mat, groep=groep)
+    # links staat een tweede poort, al lang ingestort: ongelijke blokken op elkaar, een gebroken dorpel en brokstukken aan de voet
+    mr_ = Mat(ro, 6, [.84, .64, .46, .30, .17]); zz = 40.; q_ = zz / O.f; wx = lambda sx: (sx - O.cx) * q_; BG = []; GY = .42
+    for sx, rij in ((46, ((2.1, 1.5), (1.6, 1.0), (1.85, 1.75), (1.5, .95), (1.7, 1.3), (1.55, 1.2))), (100, ((2.0, 1.2), (1.55, 1.7), (1.75, .9), (1.45, 1.4)))):
+        y_ = 0.
+        for n_, (w_, h_) in enumerate(rij):
+            dx = (.22, -.16, .10, .20, -.12, .05)[n_] * (1 if sx < 60 else -1); BG.append(blok((wx(sx) + dx, y_ + h_ / 2, zz + (.0 if n_ % 2 else -.15)), (w_, h_ / 2 + .02, 1.5), (.02, -.03, .015, -.02, .03, 0)[n_], GY + (.10, -.08, .05, -.12, .08, .0)[n_], n_ + sx, mr_, sx + n_, (((1, 1, .55),) if n_ in (1, 3) else ((-1, 1, .5),) if n_ == 2 else ()))); y_ += h_
+        if sx < 60: top_ = y_
+    BG.append(blok((wx(46) + 2.0, top_ + .62, zz), (4.3, .62, 1.6), .035, GY, 7, mr_, 200, ((1, -1, 1.05), (1, .7, .75))))                 # de dorpel steekt nog een stuk uit en is daar afgebroken
+    BG.append(blok((wx(80), 1.05, zz - 2.2), (2.7, .62, 1.3), -.48, GY + .25, 9, mr_, 201, ((-1, .9, .8),)))                           # het andere stuk ligt schuin tegen de rechterpijler
+    BG.append(blok((wx(62), .45, zz - 3.4), (.95, .5, .8), .12, .9, 10, mr_, 202, ((1, 1, .4),))); BG.append(blok((wx(101) - .1, 5.55, zz), (.95, .34, .9), -.16, .8, 11, mr_, 203))
+    r0 = reken(O, BG, verst=120); q = (r0['idn'] == -2) & (r0['sch'] < .5) & (yy > 51); b[q] = sg; zet(b, r0, BG, k_, 5)
     # de rotswand vlakbij, links: een overhangende kop op een brede voet
     M_, t = massa(boog([(-22, -4), (24, -4), (21, 8), (13, 17), (10, 30), (13, 42), (20, 52), (30, 61), (31, 68), (-24, 70), (-20, 30)], 4), 31, dik=11, bol=2.5, barst=2, kop=False); tapijt(s, M_, t, RO); q = np.roll(M_, 2, 0) & ~M_ & (yy > 60); b[q] = sg
     # de poort
@@ -202,30 +243,22 @@ def yakuray():
     half = lambda y: B - .19 * y                                                # schuine Inca-stijlen
     D = []; r = np.random.default_rng(5)
     def licht(p, n, li):
-        q = np.array([gx, 3.2, gz + .4])[:, None] - p; q = q / np.sqrt((q ** 2).sum(0)); g = (q * n).sum(0); vast = np.where((g > .72), tl + 1, -1); return li, vast
-    ms = Mat(st, 6, [.80, .645, .54, .36, .20], tex=licht)
-    def steen(c, h, rl, sd, groep=None):
-        fs = np.random.default_rng(sd + 50).uniform(0, 6.28, 4)
-        def f(p):
-            x, y, z = p[0] - c[0], p[1] - c[1], p[2] - c[2]; a, e = np.cos(rl), np.sin(rl); u, v = x * a - y * e, x * e + y * a
-            lang = h[0] > 3; v = v + (.10 * np.sin(u * .55 + fs[0]) + .05 * np.sin(u * 1.7 + fs[1]) if lang else .05 * np.sin(u * 1.6 + fs[0]))        # nergens een waterpas rand
-            bol_ = .42 * np.clip(1 - (u / h[0]) ** 2, 0, 1) * np.clip(1 - (v / h[1]) ** 2, 0, 1); hap = 0.
-            if lang:                                                         # de bovendorpel is uit drie blokken, met afgebroken hoeken
-                g_ = np.abs((u / h[0] * 1.5 + 1.5 + .12 * np.sin(v * 3)) % 1 - .5); hap = .30 * np.clip(1 - (.5 - g_) * h[0] / 1.5 / .22, 0, 1); bol_ = bol_ * .7
-            return (doos3((u, v, z + 0.), (0, 0, 0), h, .26) - bol_ + hap + .04 * np.sin(u * 1.9 + fs[2]) * np.sin(v * 2.3 + fs[3])) * .75
-        return Ding(f, c, np.linalg.norm(h) + .5, ms, groep=groep)
+        q = np.array([gx, 3.2, gz + .4])[:, None] - p; q = q / np.sqrt((q ** 2).sum(0)); g = (q * n).sum(0); vast = np.where((g > .72) & (np.abs(p[0] - gx) < half(p[1]) + .55 + .25 * np.sin(p[1] * 3)), tl + 1, -1); return li + .07 * np.sin(p[0] * 1.7 + p[1] * .9) * np.sin(p[1] * 2.1 + 1) - .035 * (p[0] - gx) / 8, vast
+    ms = Mat(zs, 6, [.86, .69, .56, .40, .22], tex=licht); r = np.random.default_rng(5)
+    trap_ = lambda u, v: np.clip(1 - np.abs(np.maximum(np.abs(u) * 1.0 + .0, np.abs(v)) - .60) / .20, 0, 1)                             # verdiepte lijst in het blok
+    chak = lambda u, v: np.clip((.62 - np.maximum(np.minimum(np.abs(u) + .30, 9) * (np.abs(v) < .34) + (np.abs(u) + .62) * (np.abs(v) >= .34), np.abs(v))) / .10, 0, 1)   # getrapt kruis
     for zij in (-1, 1):
-        y = 0.; n = 0
-        for hh in ((1.4, 1.15, 1.3, 1.1, 1.15) if zij < 0 else (1.2, 1.4, 1.1, 1.3, 1.1)):
-            m = y + hh / 2; br = 1.25 + (.18 if n == 0 else 0) + r.uniform(-.10, .14); D.append(steen((gx + zij * (half(m) + br - .1), m, gz - .1 + r.uniform(-.12, .12)), (br, hh / 2 + .03, 1.3), .17 * zij * .9, 10 + n + 20 * zij)); y += hh; n += 1
-        # binnenstijl: dieper en slanker, zodat de poort een dubbele omlijsting heeft
-        D.append(Ding(lambda p, zij=zij: (doos3((p[0] - gx - zij * (half(p[1]) - .25), p[1] - 3.0, p[2] - gz - 1.2), (0, 0, 0), (.62, 3.2, .7), .12)) * .8, (gx + zij * 6.3, 3.6, gz + 1.2), 4.3, ms, groep=60 + zij))
+        y = 0.; RIJ = ((1.75, 2.1, 1.5, trap_), (.8, 1.55, 1.3, None), (2.0, 1.85, 1.45, chak), (.75, 1.6, 1.3, None), (1.35, 1.75, 1.4, trap_)) if zij < 0 else ((1.15, 2.1, 1.5, None), (1.9, 1.8, 1.45, chak), (.85, 1.5, 1.25, None), (1.6, 1.9, 1.45, trap_), (1.15, 1.6, 1.35, None))
+        for n, (hh, br, dp_, rel) in enumerate(RIJ):
+            m = y + hh / 2; br = br / 2 * 1.5; D.append(blok((gx + zij * (half(m) + br - .15 + r.uniform(-.08, .16)), m, gz - .1), (br, hh / 2 + .015, dp_), .10 * zij + (-.03, .04, -.02, .05, 0)[n], (.20, -.10, .14, -.16, .08)[n], 10 + n + 20 * (zij + 1), ms, 10 + n + 20 * (zij + 1), (((zij, 1, .42),) if n in (1, 4) else ((zij, -1, .34),) if n == 3 else ()), rel, .26)); y += hh
+        D.append(Ding(lambda p, zij=zij: (doos3((p[0] - gx - zij * (half(p[1]) - .25), p[1] - 3.0, p[2] - gz - 1.2), (0, 0, 0), (.62, 3.2, .7), .06)) * .8, (gx + zij * 6.3, 3.6, gz + 1.2), 4.3, ms, groep=60 + zij))
     ltop = half(6.1) + 2.9
-    D.append(steen((gx, 6.72, gz - .25), (ltop, .72, 1.55), .0, 77)); 
-    D.append(steen((gx - .1, 7.85, gz), (ltop * .58, .52, 1.3), .0, 78))
-    for zij, m in ((-1, .50), (1, .47)): D.append(steen((gx + zij * ltop * .86, 7.75, gz), (.75, .42 + .06 * zij, 1.), .06 * zij, 80 + zij))
-    # treden voor de poort
-    dr = steen((gx, .16, gz - 1.9), (B + 2.9, .26, 1.6), 0., 90); dr.f = lambda p: (doos3((p[0] - gx, p[1] - .16 - .05 * np.sin(p[0] * .7), p[2] - gz + 1.9 + .12 * np.sin(p[0] * .9 + 1)), (0, 0, 0), (B + 2.9, .28, 1.6), .1)) * .8; D.append(dr)
+    for u0, u1, sd, hp_ in ((-1., -.36, 1, ((-1, 1, .55),)), (-.345, .40, 2, ()), (.415, 1., 3, ((1, -1, .5),))):                      # de dorpel ligt uit drie stukken
+        D.append(blok((gx + (u0 + u1) / 2 * ltop, 6.76 + .05 * (sd == 2), gz - .25 - .12 * (sd == 2)), ((u1 - u0) / 2 * ltop, .74, 1.55), .012 * (sd - 2), 0., 30 + sd, ms, 76 + sd, hp_, (lambda u, v: np.clip(1 - np.abs(np.abs(v) - .62) / .16, 0, 1)) if sd == 2 else None))
+    D.append(blok((gx - .1, 7.95, gz), (ltop * .50, .50, 1.3), .0, 0., 41, ms, 81, ((1, 1, .6), (-1, 1, .45))))
+    for zij, m in ((-1, .50), (1, .47)): D.append(blok((gx + zij * ltop * .84, 7.75, gz), (.8, .40 + .06 * zij, 1.), .06 * zij, .3 * zij, 44 + zij, ms, 90 + zij))
+    # drempel voor de poort: twee lange stenen
+    for x0, x1, sd in ((-1., .12, 1), (.14, 1., 2)): D.append(blok((gx + (x0 + x1) / 2 * (B + 2.9), .16, gz - 1.9), ((x1 - x0) / 2 * (B + 2.9), .27, 1.6), 0., .0, 50 + sd, ms, 95 + sd))
     r_ = reken(O, D, verst=120)
     # de draaikolk van licht in de opening
     U = (xx + .5 - 176); V = (yy + .5 - 30) * 1.12; rr = np.hypot(U, V); ho = np.arctan2(V, U); fase = (ho * 2 / (2 * np.pi) + np.log(np.maximum(rr, 2)) * 1.35 + .05 * np.sin(ho * 3 + rr * .1)) * 6 % 6
@@ -245,6 +278,7 @@ def yakuray():
     # strijdplekken
     for p_, sd in ((FOE, 4), (ME, 8)):
         m, al = plaat(b, p_, (st + 1, st + 2, st + 3), (st + 2, st + 3, st + 4, st + 5), sg, sd, 8, .04, None, (124, 145, 170, 190, 215))
+    fo = (b == st + 2) & (schijf(FOE) < 1) & (yy < 73); u_ = (xx - 176) / 54.; g_ = (yy - 53) / 17. + u_ * u_ * 1.05 + .05 * np.sin(xx * .28) + .04 * np.sin(xx * .61 + 1); b[fo & (g_ < 1)] = st + 1; b[fo & (g_ < .62)] = gd_
     # vlammen tussen de stenen; elk vuur heeft een kleurtje op de keien eromheen
     KE = [(103, 63, 6, 6), (113, 65, 5, 4.6), (108, 67, 4, 3.4), (10, 84, 8, 8), (23, 87, 6, 5.5), (16, 91, 5, 4), (240, 84, 7, 7), (229, 88, 5, 4.4)]
     r2 = reken(O, KD := keien(O, KE, Mat(ro, 6, [.80, .60, .42, .28, .16]), 3)); q = (r2['idn'] == -2) & (r2['sch'] < .5) & (yy > 52) & np.isin(b, (L, ro + 1, ro + 2)); b[q] = sg
@@ -301,75 +335,99 @@ def pieken(b, lijst, O, kl, kr, seed=3):
 def mamallpa():
     s = start('mamallpa', [(0, (58, 132, 214), (74, 52, 134), (8, 10, 44)), (20, (126, 192, 236), (216, 104, 132), (26, 34, 92)), (36, (214, 236, 236), (255, 196, 138), (70, 82, 144)), (48, (232, 242, 226), (255, 214, 156), (84, 98, 154)),
                            (49, (150, 200, 100), (206, 154, 88), (48, 88, 100)), (76, (122, 182, 86), (178, 122, 80), (38, 72, 90)), (111, (84, 142, 74), (124, 82, 72), (24, 50, 72))], [(74, 128, 72), (112, 72, 68), (20, 44, 66)])
-    b = s.img; O = Oog(8., 5., 250.)
+    b = s.img; O = Oog(8., 13., 250.)
     gr = kls(s, [(206, 232, 122), (150, 204, 94), (98, 164, 82), (62, 122, 78), (38, 82, 70)], [(255, 220, 122), (222, 172, 90), (166, 124, 78), (114, 86, 74), (70, 52, 64)], [(108, 162, 134), (72, 122, 116), (48, 88, 100), (32, 62, 82), (20, 40, 62)])
-    gd = kls(s, [(255, 236, 142), (240, 196, 86), (198, 142, 66), (140, 94, 62)], [(255, 226, 122), (250, 178, 82), (206, 118, 68), (138, 74, 66)], [(204, 186, 140), (160, 136, 122), (110, 90, 112), (66, 54, 90)])
-    rz = kls(s, [(255, 214, 232), (246, 142, 184), (208, 84, 142), (140, 54, 112)], [(255, 200, 196), (250, 130, 152), (208, 78, 124), (134, 46, 98)], [(208, 176, 226), (150, 116, 196), (104, 74, 158), (64, 44, 112)])
+    gd = kls(s, [(255, 236, 142), (240, 196, 86), (198, 142, 66), (114, 100, 114)], [(255, 226, 122), (250, 178, 82), (206, 118, 68), (124, 76, 98)], [(204, 186, 140), (160, 136, 122), (110, 90, 112), (54, 56, 104)])
+    rz = kls(s, [(255, 214, 232), (246, 142, 184), (208, 84, 142), (74, 62, 86)], [(255, 200, 196), (250, 130, 152), (208, 78, 124), (78, 46, 78)], [(208, 176, 226), (150, 116, 196), (104, 74, 158), (32, 32, 74)])
     st = kls(s, [(238, 226, 206), (202, 186, 170), (158, 142, 140), (114, 100, 114), (74, 62, 86)], [(255, 214, 164), (230, 160, 130), (180, 114, 112), (124, 76, 98), (78, 46, 78)], [(150, 158, 194), (112, 118, 164), (80, 84, 134), (54, 56, 104), (32, 32, 74)])
-    wa = s.k([(250, 255, 255), (184, 230, 246), (108, 184, 226), (184, 230, 246)], [(255, 250, 232), (255, 214, 190), (222, 148, 166), (255, 214, 190)], [(214, 232, 255), (138, 170, 232), (74, 100, 178), (138, 170, 232)]); s.kring(wa, 4, 10)
-    wb = s.k([(92, 180, 220), (60, 138, 192)], [(214, 140, 160), (168, 96, 140)], [(66, 98, 172), (42, 66, 136)]); wg = s.k([(236, 250, 255), (150, 214, 240), (112, 192, 228)], [(255, 236, 206), (244, 184, 172), (224, 152, 164)], [(196, 214, 252), (110, 144, 214), (78, 110, 182)]); s.kring(wg, 3, 30)
-    k_ = s.k([(40, 44, 60)], [(52, 26, 54)], [(12, 14, 42)]); sg = s.k([(74, 128, 72)], [(112, 72, 68)], [(20, 44, 66)])
-    mr = kls(s, [(166, 182, 214), (134, 148, 186), (104, 118, 162), (76, 88, 136)], [(238, 158, 140), (198, 116, 128), (154, 84, 118), (106, 58, 104)], [(98, 110, 164), (74, 84, 140), (54, 62, 116), (32, 36, 82)])
+    wa = s.k([(250, 255, 255), (184, 230, 246), (108, 184, 226), (184, 230, 246)], [(255, 250, 232), (255, 214, 190), (222, 148, 166), (255, 214, 190)], [(214, 232, 255), (138, 170, 232), (74, 100, 178), (138, 170, 232)]); s.kring(wa, 4, 12)
+    wb = s.k([(92, 180, 220), (60, 138, 192)], [(214, 140, 160), (168, 96, 140)], [(66, 98, 172), (42, 66, 136)]); wg = wa
+    k_ = s.k([(40, 44, 60)], [(52, 26, 54)], [(12, 14, 42)]); sg = s.k([(62, 122, 78)], [(114, 86, 74)], [(32, 62, 82)])
+    mr = kls(s, [(166, 182, 214), (134, 148, 186), (104, 118, 162), (104, 118, 162)], [(238, 158, 140), (198, 116, 128), (154, 84, 118), (154, 84, 118)], [(98, 110, 164), (74, 84, 140), (54, 62, 116), (54, 62, 116)])
     sw = kls(s, [(255, 255, 255), (218, 232, 248)], [(255, 240, 206), (250, 194, 162)], [(206, 216, 248), (150, 164, 216)])
-    pieken(b, [(20, 6, 190, 1.0, 7), (88, 12, 170, .95, 6), (125, 1, 150, 1.45, 8)], Oog(6., 44., 250.), mr, sw)
-    ST = 1.45; zst = lambda v, a, e: (lambda q: q * q * (3 - 2 * q))(np.clip((v - a) / (e - a), 0, 1)); heuvel = lambda x, z, cx, cz, a, c, h: h * np.exp(-((x - cx) / a) ** 2 - ((z - cz) / c) ** 2)
+    mw = s.k([(255, 255, 255)] * 3, [(255, 240, 206)] * 3, [(34, 38, 98), (72, 68, 144), (140, 128, 200)])     # alleen 's nachts in beeld: de Melkweg
+    pieken(b, [(62, 9, 170, 1.05, 7), (125, 2, 150, 1.5, 9), (196, 12, 185, 1.1, 5)], Oog(6., 44., 250.), mr, sw)
+    # het amfitheater: een kom van terrassen rond het dal, met trappen van ongelijke hoogte en ronde bochten; open naar voren
+    TR = np.array([0, .75, 1.35, 2.7, 3.35, 4.9, 5.6, 7.6, 8.5, 10.5, 12.]); zst = lambda v, a, e: (lambda q: q * q * (3 - 2 * q))(np.clip((v - a) / (e - a), 0, 1))
     def basis(x, z):
-        """het gladde landschap: een steile helling links, een lagere rechts en een dal dat naar achteren omhoog loopt"""
-        w = x + 1.6 * np.sin(z * .13 + 1) + .5 * np.sin(z * .37)
-        return heuvel(w, z, -27, 60, 15, 18, 8.6) + heuvel(w, z, 27, 61, 15, 16, 5.6) + 1.75 * zst(z + 1.2 * np.sin(x * .35), 48, 72) - .15
-    beek = lambda z: .3 + 1.15 * np.sin((z - 40) * .15) * zst(z, 36, 50) - 2.6 * zst(36 - z, 0, 14) + 2.6 * zst(z, 58, 74)
+        """het gladde landschap: links en achter hoog, rechts lager, met uitstulpingen en inhammen"""
+        u, w = np.where(x < 0, x / .84, x / 1.10), (z - 34) / 1.75; h = np.arctan2(u, np.maximum(w, -30)); R = np.hypot(u, np.maximum(w, 0) + .35 * np.minimum(w, 0)); R = R + 1.35 * np.sin(h * 5.2 + 1.1) + .6 * np.sin(h * 11 + z * .10)
+        steil = np.where(x < 0, .62, .46) * (1 - .62 * zst(-np.abs(h), -.95, -.1)); return np.clip((R - 9.2) * steil * (.45 + .55 * zst(z, 20, 34)), -.2, np.where(x < 0, 6.5, 5.1) - 2.6 * zst(-np.abs(h), -.75, -.1)) + .22 * np.sin(x * .35 + z * .2)
+    beek = lambda z: -.6 + 1.5 * np.sin((z - 40) * .17) * zst(z, 34, 46) - 3.0 * zst(36 - z, 0, 14) + 2.6 * zst(z, 58, 74); BW = lambda z: .95 + .28 * np.sin(z * .55 + 1) + .35 * zst(-z, -34, -20)
+    LX = lambda z: -11.6 - .30 * (z - 40) + .5 * np.sin(z * .5); RX = lambda z: 13.2 + .10 * (z - 50) + 1.5 * np.sin(z * .23 + 1)                    # twee trapjes
     def delen(x, z):
-        v = basis(x, z) / ST; d = .1; g = np.hypot(basis(x + d, z) - basis(x - d, z), basis(x, z + d) - basis(x, z - d)) / (2 * d * ST); k = np.floor(v); return v, k, v - k, np.maximum(g, .02), np.abs(x - beek(z))
-    BW = .85
+        q = basis(x, z); k = np.clip(np.searchsorted(TR, q, side='right') - 1, 0, len(TR) - 2); f = (q - TR[k]); d = .1; g = np.hypot(basis(x + d, z) - basis(x - d, z), basis(x, z + d) - basis(x, z - d)) / (2 * d); g = np.maximum(g, .04)
+        return q, k, f / g, (TR[k + 1] - TR[k]) / g, np.abs(x - beek(z)) - BW(z)
     def hoogte(x, z):
-        v, k, f, g, w = delen(x, z); br = 1 / g; muur = np.clip(f * br / .22, 0, 1); trap = np.where(v < 0, 0, k - 1 + muur + 0) * ST + np.where(v < 0, 0, 0); nat = w < BW
-        gew = np.where((v > 1) & ~nat & (f * br > .3), 1, 0) * .46 * np.abs(np.sin(np.clip((f * br - .3) / np.maximum(br - .3, .1), 0, 1) * np.pi * np.clip(np.round(br / 1.6), 1, 3))) ** .6 * (.70 + .30 * np.sin(x * 2.9 + z * 1.3 + k))
-        return np.maximum(trap, 0) + gew - .20 * nat
-    T = terrein(O, hoogte, sol=norm([-.36, .74, -.40]), z1=74.); v, k, f, g, w = delen(T['x'], T['z']); br = 1 / g; land = T['m']; nat = land & (w < BW); li = T['li']; ring = np.clip(k, 0, 20).astype(int); weide = land & (v < 1)
-    muur = land & (v >= 1) & (f * br < .26) & ~nat
-    KL = [gr, gr, rz, gr, gd, gr, rz, gd, gr, rz, gr, gd]
-    # gewassen in rijen: de kruin van elke rij vangt licht, de voor ertussen is donker
-    vlk = basis(T['x'], T['z']); prof = np.clip((hoogte(T['x'], T['z']) - (k - 1 + 1) * ST) / .46, 0, 1); lg = .62 * li + .52 * prof
-    for q in range(1, 12): tint(b, land & (ring == q) & ~muur & ~nat, lg, [KL[q] + j for j in range(4)], (1.03, .84, .58), 8)
+        q, k, u, br, w = delen(x, z); vor = TR[np.maximum(k - 1, 0)]; m = np.where(k > 0, vor + (TR[k] - vor) * np.clip(u / .20, 0, 1), 0)
+        n_ = np.maximum(np.round(br / 1.9), 1); rij = np.abs(np.sin(np.clip((u - .45) / np.maximum(br - .55, .1), 0, 1) * np.pi * n_)); struik = np.abs(np.sin(x * 1.25 + z * .75 + k * 1.7 + .5 * np.sin(z * .9)))
+        gew = np.where((k > 0) & (w > .5) & (u > .45), .85, 0) * np.sqrt(rij) * (.30 + .70 * np.sqrt(struik)); tr = (np.abs(x - LX(z)) < .75) | (np.abs(x - RX(z)) < .62); y = np.where(tr & (k > 0), np.floor(np.maximum(q, 0) / .27) * .27, m + gew)
+        return np.where(w < 0, m - .55, y + .16 * np.clip(1 - np.abs(w - .3) / .35, 0, 1))
+    ZO = norm([-.46, .70, -.42]); T = terrein(O, hoogte, sol=ZO, z0=17., z1=84.); q_, k, u, br, w = delen(T['x'], T['z']); land = T['m']; nat = land & (w < 0) & (T['y'] < TR[np.maximum(k - 1, 0)] + .9 * 0 - .30 + np.where(u > .2, TR[k] - TR[np.maximum(k - 1, 0)], 0) * (k > 0)); li = T['li']; tr = land & ((np.abs(T['x'] - LX(T['z'])) < .75) | (np.abs(T['x'] - RX(T['z'])) < .62)) & (k > 0) & (w > 0)
+    val = land & (w < 0) & (k > 0) & (u < .24); nat = land & (w < 0) & ~val; muur = land & (k > 0) & (u < .24) & (w >= 0) & ~tr; weide = land & (k == 0) & (w >= 0); veld = land & (k > 0) & ~muur & ~tr & (w >= 0)
+    # gewassen: bladerbollen in rijen; waar het veld bloeit is alleen de kruin roze of goud
+    KL = [None, rz, None, gd, None, rz, None, gd, rz, None, None]; rel = np.clip((T['y'] - TR[k]) / .85, 0, 1); bol = np.clip((T['n'] * norm([-.62, .50, -.60])[:, None, None]).sum(0), 0, 1); lg = .42 * li + .40 * bol + .36 * rel - .17 * zst(T['x'], 0, 9) + .03 * (T['x'] < 0) - .16 * zst(T['z'], 62, 74) * (T['x'] < 0); tint(b, veld, lg, [gr, gr + 1, gr + 2, gr + 3, gr + 4], (1.02, .76, .54, .34), 5)
+    for i, c in enumerate(KL):
+        if c is not None: tint(b, veld & (k == i) & ((i < 5) & (T['z'] > 36) | (T['x'] < 0)) & (rel > .46 + .12 * np.sin(T['x'] * 4.1 + T['z'] * 2)) & (u > .5) & (T['z'] > 27), lg + .13 * (T['x'] < 0), [c, c + 1, c + 2, c + 3], (1.0, .80, .60), 4)
     b[weide] = np.where(yy > 49, L, gr + 1)[weide]
-    # keermuren van losse stenen: elke muur loopt met de helling mee
-    mm = muur; px_ = (T['z'] / O.f)[mm]; vp = np.clip(T['y'][mm] - (k[mm] - 1) * ST, 0, ST) / px_; hp = ST / px_; een = np.ones(mm.sum()); dif_ = np.clip((T['n'][:, mm] * norm([-.36, .74, -.40])[:, None]).sum(0), 0, 1); LM = np.zeros((H, W))
-    LM[mm] = .60 + .30 * dif_ + 1.15 * metsel(xx[mm] * 1. - 124 + 5 * k[mm], vp + .4, een, een, 7, 2.9, 6.2, .75, .10, .12) + np.where(vp > hp - 1.6, .12, 0) - np.where(vp < 1.1, .22, 0)
-    tint(b, muur, LM, [st + j for j in range(5)], (.92, .72, .50, .32), 3)
-    # de beek: effen water met losse glanslijntjes die meestromen; over elke muur valt hij als een klein gordijn
-    val = nat & (T['n'][1] < .5); oever = land & (w >= BW) & (w < BW + .32 + .12 * np.sin(T['z'] * 1.7)) & ~muur & (T['x'] < beek(T['z'])); b[oever & (yy > 28)] = gr + 3
-    lk = land & (T['x'] < beek(T['z'])); b[nat] = wb; b[nat & (w > BW * .62) & lk] = wb + 1
-    q = nat & ~val & (np.sin(T['x'] * 5.2 + np.sin(T['z'] * .9) * 2) > .35) & (np.sin(T['z'] * 2.1 + np.floor(T['x'] * 1.66) * 2.4) > .1); b[q] = (wg + (T['z'] * 1.6 + np.floor(T['x'] * 1.66)).astype(int) % 3)[q]
-    b[val] = (wa + (-yy + (xx // 2 * 3) % 4) % 4)[val]; q = np.roll(val, 1, 0) & nat & ~val; b[q] = wa; q = np.roll(val, 2, 0) & nat & ~val; b[q] = wa
+    een = np.ones(muur.sum()); px_ = (T['z'] / O.f)[muur]; on = TR[np.maximum(k - 1, 0)][muur]; vp = np.clip(T['y'][muur] - on, 0, 3) / px_; hp = (TR[k][muur] - on) / px_; dif_ = np.clip((T['n'] * ZO[:, None, None]).sum(0), 0, 1)[muur]; LM = np.zeros((H, W))
+    LM[muur] = .50 + .36 * dif_ * T['sch'][muur] - .10 * T['n'][0][muur] + 1.0 * metsel(xx[muur] * 1. - 124 + 5 * k[muur], vp + .4, een, een, 7, 3.2, 6.6, .70, .10, .10) + np.where(vp > hp - 1.4, .12, 0) - np.where(vp < 1.1, .20, 0); tint(b, muur, LM, [st + j for j in range(5)], (.88, .68, .47, .28), 4)
+    trd = np.maximum(q_, 0) / .27 % 1; tint(b, tr, .66 + .14 * T['sch'] - .24 * (trd < .36) + .10 * (trd > .72) + np.where(T['x'] < 0, -.02, .06), [st + j for j in range(5)], (.90, .70, .52, .32), 2)
+    # de beek ligt verzonken: een oever met een lichte bovenrand en een donkere binnenkant
+    dr = land & (w >= 0) & (w < .34) & ~muur; tint(b, dr & (T['n'][1] < .75), li, [st + 2, st + 3, st + 4], (.62, .40), 3); b[nat] = wb; bi = np.where(T['x'] < beek(T['z']), w, -9); b[nat & (bi > -.42)] = wb + 1
+    gl = nat & (np.sin(T['x'] * 4.6 + np.sin(T['z'] * .9) * 2) > .25) & (np.sin(T['z'] * 1.7 + np.floor(T['x'] * 1.5) * 2.4) > .35); b[gl] = (wg + (T['z'] * 1.4 + np.floor(T['x'] * 1.5)).astype(int) % 4)[gl]
+    b[val] = (wa + (-yy + (xx // 2 * 3) % 4) % 4)[val]
+    for d in (1, 2): q = np.roll(val, d, 0) & nat; b[q] = wa
+    for _ in range(2):                                                          # losse stipjes in de terrassen gaan op in hun buur
+        los = land & ~nat & ~val & ~tr & (b != L) & np.all([np.roll(b, d, a_) != b for d, a_ in ((1, 0), (-1, 0), (1, 1), (-1, 1))], 0) & (yy > 8) & (yy < 80); b[los] = np.roll(b, 1, 1)[los]
     # strijdplekken: ronde akkers met een gestapelde rand
     vloer = lambda: b == L
     for p_, sd in ((FOE, 4), (ME, 8)):
+        b[(schijf(p_) < 1)] = L
         m, al = plaat(b, p_, (gr, gr + 1, gr + 2), (st + 1, st + 2, st + 3, st + 4), sg, sd, 9, .03, None); z = al & ~m; ho_ = np.zeros((H, W), int); lp = np.zeros(W, int)
         for y in range(H): lp = np.where(z[y], lp + 1, 0); ho_[y] = lp
-        u = dx_(p_[0]) / p_[2]; A = np.arcsin(np.clip(u, -.999, .999)) * p_[2]; q = z & (ho_ > 1); V_ = .76 - .36 * u + .05 * np.sin(u * 9) + np.where(q, 0, .1); LM = np.zeros((H, W)); LM[z] = V_[z] + 1.2 * metsel(A[z], (12 - ho_[z]) * 1., np.ones(z.sum()), np.ones(z.sum()), 5 + sd, 4.3, 8., .95, .08, .10)
-        tint(b, z, LM, [st + j for j in range(5)], (.98, .74, .52, .32), 3); b[z & (ho_ == 1) & (u > .3)] = gr + 3; b[z & (ho_ == 1) & (u <= .3)] = gr + 2
-    def pol_(x, y, h): b[(ell(x + h * .3, y + .3, h * .9, max(1., h * .17)) < 1) & vloer()] = sg; sprietjes(b, x, y, h, (gr, gr + 1, gr + 3), 5)
+        u_ = dx_(p_[0]) / p_[2]; A = np.arcsin(np.clip(u_, -.999, .999)) * p_[2]; q = z & (ho_ > 1); V_ = .76 - .36 * u_ + .05 * np.sin(u_ * 9) + np.where(q, 0, .1); LM = np.zeros((H, W)); LM[z] = V_[z] + 1.2 * metsel(A[z], (12 - ho_[z]) * 1., np.ones(z.sum()), np.ones(z.sum()), 5 + sd, 4.3, 8., .95, .08, .10)
+        tint(b, z, LM, [st + j for j in range(5)], (.98, .74, .52, .32), 3); b[z & (ho_ == 1) & (u_ > .3)] = gr + 3; b[z & (ho_ == 1) & (u_ <= .3)] = gr + 2
     plukjes(b, gr)
-    for x, y, h in ((60, 62, 5), (67, 63, 4), (38, 70, 5), (118, 88, 6), (150, 94, 7), (157, 96, 6), (138, 107, 7), (100, 64, 4), (232, 60, 5)): pol_(x, y, h)
-    # keien langs de beek
-    KE = keien(O, [(93, 73, 5, 5), (87, 79, 3.4, 3), (111, 58, 3.6, 3.4), (110, 97, 6, 6), (117, 101, 4, 3.6)], Mat(st, 5, [.80, .58, .40, .24]), 4); r = reken(O, KE); q = (r['idn'] == -2) & (r['sch'] < .5) & (yy > 52) & vloer(); b[q] = sg; zet(b, r, KE, st + 4, 4)
+    # stenen in en langs de beek, met schuim erachter
+    KE = keien(O, [(94, 72, 5, 5.5), (88, 80, 3.4, 3.4), (112, 60, 3.6, 3.8), (108, 95, 6.5, 6.5), (116, 101, 4, 4), (95, 96, 3.4, 3.4), (101, 78, 3, 3)], Mat(st, 5, [.80, .58, .40, .24]), 4); r = reken(O, KE); q = (r['idn'] == -2) & (r['sch'] < .5) & (yy > 52) & vloer(); b[q] = sg; n0 = np.isin(b, (wb, wb + 1, wa, wa + 1, wa + 2, wa + 3)); zet(b, r, KE, st + 4, 4)
+    kei = r['idn'] >= 0; q = n0 & (b != st + 4) & ~kei & (np.roll(kei, 2, 0) | np.roll(kei, 2, 1) | np.roll(kei, -2, 1)); b[q] = (wa + (xx + yy) % 4)[q]
+    def pol_(x, y, h): b[(ell(x + h * .3, y + .3, h * .9, max(1., h * .17)) < 1) & vloer()] = sg; sprietjes(b, x, y, h, (gr, gr + 1, gr + 3), 5)
+    for x, y, h in ((60, 62, 5), (67, 63, 4), (118, 90, 6), (150, 94, 7), (157, 96, 6), (80, 70, 5), (74, 84, 6)): pol_(x, y, h)
+    for x, y, m, c in ((66, 74, 0, rz), (71, 76, 1, rz), (69, 80, 0, rz), (48, 88, 1, gd), (54, 91, 1, gd), (50, 94, 0, gd), (100, 57, 0, gd), (96, 59, 0, gd), (56, 58, 0, rz), (51, 60, 0, rz)):
+        q = (ell(x + 2, y + 5 + m, 3.5, 1.1) < 1) & vloer(); b[q] = sg; b[y + 2 + m:y + 5 + m, x + 1] = gr + 3; klokje(b, x, y, m, c)
     ma = s.k([(255, 255, 236), (255, 246, 200)], [(255, 246, 190), (255, 214, 130)], [(250, 246, 232), (190, 196, 226)])
-    r = np.random.default_rng(6); MW = []
-    for i in range(26): u = r.random(); MW.append((int(100 + 130 * u + r.normal(0, 4)), int(np.clip(31 - 29 * u + r.normal(0, 4), 0, 40))))
-    hemellicht(s, ((160, 8, 8), (149, 22, 10), (98, 8, 7)), (ma, ma + 1), (ma, ma + 1), 40, MW + [(76, 4), (84, 13), (118, 5), (150, 4), (168, 26), (236, 20), (196, 2)])
-    # bloembedden op de voorgrond: lage struiken vol bloemen die in de wind wiegen; de golf loopt van links naar rechts
-    BED = [(x, y, h, m, c) for x, y, h, m, c in ((3, 72, 8, 1, rz), (12, 74, 9, 1, gd), (21, 72, 8, 1, rz), (29, 75, 8, 1, rz), (0, 88, 11, 2, rz), (10, 91, 12, 2, rz), (20, 88, 11, 2, gd), (30, 91, 11, 2, rz), (40, 88, 10, 2, rz), (49, 91, 9, 1, gd),
-                                                  (208, 94, 9, 2, rz), (217, 97, 11, 2, gd), (227, 94, 10, 2, rz), (236, 97, 11, 2, rz), (246, 94, 10, 2, rz), (176, 104, 9, 2, rz), (186, 106, 10, 2, rz), (196, 104, 9, 2, gd))]
+    # 's nachts loopt de Melkweg als een brede, geknoopte baan over de hele lucht, met een donkere geul in het hart
+    s.anders = {}; hemel_ = (b == L) & (yy < 49)
+    hemellicht(s, ((160, 8, 8), (150, 17, 10), (92, 6, 6)), (ma, ma + 1), (ma, ma + 1), 40, [(52, 4), (60, 17), (99, 3), (150, 3), (196, 2), (236, 20), (84, 6), (176, 24), (222, 5), (108, 12), (158, 11), (140, 14), (210, 9), (189, 15)])
+    nb = s.anders[2]; X = xx.astype(float); as_ = 24 - .105 * X + 1.5 * np.sin(X * .035 + 1); d_ = yy - as_; q = hemel_ & (nb == L); z_ = np.random.default_rng(12)
+    def wolk(n, sp, w, h_): return np.min([((dx_(x) + (yy - y) * .9) / (w * c_)) ** 2 + ((yy - y + dx_(x) * .10) / (h_ * c_)) ** 2 for x, y, c_ in [(x, 24 - .105 * x + 1.5 * np.sin(x * .035 + 1) + z_.normal(0, sp), z_.uniform(.7, 1.2)) for x in np.linspace(-6, 246, n) + z_.uniform(-5, 5, n)]], 0) < 1
+    nb[heel(q & wolk(24, 1.4, 14, 9.5), 12)] = mw; nb[heel(q & wolk(22, .9, 12, 5.4), 8)] = mw + 1; nb[heel(q & wolk(17, .8, 9, 2.6), 5)] = mw + 2
+    gl_ = q & (np.abs(d_ - 1.4 - .8 * np.sin(X * .10)) < .5 + .7 * np.sin(X * .13 + 2)); nb[heel(gl_, 5)] = mw
+    rs = np.random.default_rng(6)
+    for i in range(30):
+        x = int(rs.integers(0, 240)); y = int(round(24 - .105 * x + 1.5 * np.sin(x * .035 + 1) + rs.normal(0, 4)))
+        if 1 < y < 40 and hemel_[y, x] and nb[y, x] not in (ma, ma + 1): nb[y, x] = ma if i % 3 else ma + 1
+    s.anders[2] = nb
+    # planten op de voorgrond, elk met een eigen vorm: lupines met aren, wuivende graanpluimen en lage kussens vol bloemen
+    PL = [(7, 96, 21, 'l'), (15, 99, 17, 'l'), (1, 101, 18, 'l'), (24, 101, 13, 'k'), (36, 104, 11, 'k'), (12, 107, 13, 'k'), (12, 75, 13, 'g'), (17, 77, 11, 'g'), (6, 77, 12, 'g'), (223, 105, 18, 'g'), (231, 107, 20, 'g'), (239, 105, 17, 'g'), (247, 107, 18, 'g'), (205, 106, 11, 'k'), (188, 109, 10, 'k'), (172, 107, 14, 'l'), (178, 109, 12, 'l'), (127, 87, 8, 'k')]
     def bloei(i_, zw):
-        for grp in ((0, 4), (4, 10), (10, 15), (15, 18)):
-            Q = BED[grp[0]:grp[1]]; vl = np.isin(i_, (L, sg, gr, gr + 1, gr + 3)); i_[np.any([ell(x + 4, y + .5, 7, 1.8) < 1 for x, y, h, m, c in Q], 0) & vl] = sg
-            trossen(i_, [(x + dx, y - 2.2 - (dx == 0) * 1.5, 5.4, 3.6) for x, y, h, m, c in Q for dx in (-2.5, 2.5, 0)], [gr + 1, gr + 2, gr + 3, gr + 4, gr + 4], (.74, .30, -.25, -.62), (.09, 6), 1)
-            for x, y, h, m, c in Q:
-                for u, l_, m_ in ((-3.4, .74, max(m - 1, 0)), (3.2, .82, max(m - 1, 0)), (0, 1., m)):
-                    zx = 1.5 * np.sin(zw - x * .11 - u * .1) * l_; X, Y = x + u + zx, y - 1 - h * l_; ln = lijn([(x + u * .6, y - 3), (x + u * .9 + zx * .4, y - 1 - h * l_ * .5), (X, Y + 2)]); i_[ln] = gr + 1; klokje(i_, int(round(X)) - 1 - (m_ > 0), int(round(Y)) - 1, m_, c)
+        for x, y, h, so in PL:
+            vl = np.isin(i_, (L, sg, gr, gr + 1, gr + 2)); i_[(ell(x + 2, y + .5, h * .55, 1.9) < 1) & vl] = sg; wd = lambda u: 1.7 * np.sin(zw - x * .09) * u * u
+            if so == 'l':
+                for dx in (-5, 5, -2.5, 2.5): blad(i_, x + dx * .2, y - 1, x + dx * 1.35, y - 4 - 2 * (abs(dx) < 4), 1.9, [gr, gr + 1, gr + 2, gr + 3, gr + 4], .15 * np.sign(dx))
+                c = rz; i_[lijn([(x, y - 1), (x + wd(.5), y - h * .5), (x + wd(1), y - h + 3)])] = gr + 3; n = 6 if h > 15 else 5
+                for j in range(n):
+                    v = .36 + .64 * j / (n - 1); X_c, Y = x + wd(v), y - h * v; rb = 3.3 * (1 - .80 * (j / (n - 1)) ** 1.3); E = ell(X_c, Y, rb + .4, 1.9); lx = (dx_(X_c)) / (rb + .4); m = E < 1; i_[m] = np.where(yy > Y + .8, c + 3, np.where(lx < -.25, c, np.where(lx < .40, c + 1, c + 2)))[m]
+            elif so == 'g':
+                for dx, l_ in ((-3, .82), (3, .88), (0, 1.)):
+                    P = [(x + dx * u * 1.3 + wd(u) * 1.2 + 2.6 * max(u - .55, 0) ** 1.5 * np.sign(dx + .5), y - h * l_ * u) for u in np.linspace(0, 1, 9)]; buis2(i_, P[:6], [.8, .8, .7, .7, .7, .7], [gr + 1, gr + 2, gr + 2, gr + 3], (.4, -.1, -.6)); buis2(i_, P[4:], [.9, 1.5, 1.7, 1.3, .5], [gd, gd + 1, gd + 2, gd + 3], (.45, -.05, -.60)); blad(i_, x + dx * .3, y - 1, x + dx * 1.7 + 1, y - h * .42, 1.4, [gr, gr + 1, gr + 2, gr + 3, gr + 4], .2)
+            else:
+                trossen(i_, [(x - 4, y - 3.2, 5, 3.6), (x + 4, y - 3., 5, 3.4), (x, y - 5, 5.6, 4.2)], [gr + 1, gr + 2, gr + 3, gr + 4, gr + 4], (.70, .28, -.25, -.62), (.08, 5), 1); c = gd if x % 3 == 0 else rz
+                for dx, dy, m_ in ((-6, -5, 0), (-2, -8.5, 1), (3, -7, 1), (6, -4.5, 0), (-3, -4, 0), (1.5, -3.5, 0)): klokje(i_, int(round(x + dx - 1 + .55 * wd(.8))), int(round(y + dy - 1)), m_, c)
         return i_
     B0 = {t: s.anders.get(t, s.img) for t in range(3)}; F = {t: [bloei(B0[t].copy(), 2 * np.pi * p / 6) for p in range(6)] for t in range(3)}
-    s.img = F[0][0]; s.anders = {t: F[t][0] for t in (1, 2)}; s.film((0, 56, 56, 40), F, 14); s.film((248, 56, 8, 24), F, 14); s.film((200, 80, 56, 24), F, 14); s.film((168, 88, 32, 24), F, 14)
+    s.img = F[0][0]; s.anders = {t: F[t][0] for t in (1, 2)}; s.film((0, 56, 56, 56), F, 14); s.film((248, 56, 8, 56), F, 14); s.film((200, 80, 48, 32), F, 14); s.film((160, 88, 40, 24), F, 14); s.film((112, 72, 32, 16), F, 14)
     s.paletten = PALET.get(s.naam); return s
 
 

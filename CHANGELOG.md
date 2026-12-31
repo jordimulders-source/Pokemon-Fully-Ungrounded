@@ -10673,3 +10673,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Bovenaan Cloud Concourse, tegen de rand van de kaart, staat een wolkgrot: een wolk die al half donderwolk is. Je loopt erin en komt er bovenop de donderwolken uit (idee van Jordi). Getekend in twee versies, dicht en open; nu altijd open.
 - Donderwolken is een nieuwe kaart met onweer: Swablu (regional) en Altaria (regional) het gewoonst, verder vooral Electric, lv 47-50. Eén trainer, een man met een emmer en vier items.
 - Dragon-gym: drie puzzels bewezen en een schets van de zalen; wacht op Dragonite uit de Gemini-balie. Gemini is alleen voor modellen van Pokémon.
+
+### [v.0.0.2393] - Cloud Concourse: de wolkgrot grenst aan de bovenkant van het scherm
+- De wolkgrot staat een tegel hoger en loopt boven door tot buiten beeld; er is geen strook wolk meer boven of achter de grot.
+
+### [v.0.0.2394] - Switi Moksi City: de bus als één geheel
+- Jordi: ronde 6 is "voor de eerste check goed", maar de bus was "duidelijk wat vakken aan elkaar geplakt". Bus opnieuw getekend als één vorm, in vijftien kleuren (`docs/concept/kaarten/switimoksi/r6/bus.png`). Nog niet in de ROM.

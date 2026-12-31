@@ -15,7 +15,7 @@ UIT=dict(
  inkaklim=dict(west=(R2(0,139),'W'),noord=(R2(57,81),'O'),oost=([(29,17)],'D')),
  jungleafdaling=dict(sneeuw=(R2(28,0,'h'),'N'),noord=(R2(55,38),'O'),oost=(R2(55,120),'O'),zuid=(R2(30,165,'h'),'Z'),zwam=([(17,148)],'D')),
  havenstad=dict(west=(R2(0,42),'W'),oost=(R2(91,43),'O'),zee=(R2(60,66,'h'),'Z')),
- wolken=dict(zuid=(R2(33,79,'h'),'Z'),ruimte=([(61,12)],'D'),grot=([(82,5)],'D')),
+ wolken=dict(zuid=(R2(33,79,'h'),'Z'),ruimte=([(61,12)],'D'),grot=([(82,4)],'D')),
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))

@@ -474,6 +474,36 @@
 "kaart": "Oerwouddorp"
 },
 {
+"id": "woestijndorp",
+"naam": "San Picante",
+"werk": "Woestijndorp",
+"groep": "Nieuw",
+"v": [
+"woestijndorp"
+],
+"kaart": "Woestijndorp"
+},
+{
+"id": "kloofdorp",
+"naam": "Terrazul",
+"werk": "Kloofdorp",
+"groep": "Nieuw",
+"v": [
+"kloofdorp"
+],
+"kaart": "Kloofdorp"
+},
+{
+"id": "koffiedorp",
+"naam": "Buenas Tazas",
+"werk": "Koffiedorp",
+"groep": "Nieuw",
+"v": [
+"koffiedorp"
+],
+"kaart": "Koffiedorp"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

@@ -85,3 +85,5 @@ Nieuwe blazersklank: per partij een groepje van drie spelers (trompetten, tenors
 Jordi over ronde 2: "E1 en E3 zouden allebei kunnen maar lastig te zeggen met de instrumenten die nog niet goed klinken"; "het idee is wel echt goed, want ik merk dat ik het vet vind dat meteen daarna de percussie rustig begint". **Dus: de rustige percussie direct na de landing blijft; E2 is afgevallen.**
 Noten van E1 en E3 ongewijzigd, nu met echte opnames van saxofoon en trompet (npm `tonejs-instrument-saxophone-wav` en `-trumpet-wav`, samples CC-BY 3.0: **bronvermelding nodig als ze in de game komen**; ze staan niet in de repo). Per idee: een speler per partij · een groepje van twee, feller aangeblazen. De baritonsax is een verlaagde sax-opname: de set gaat niet lager dan Db3.
 Maken: `OPNAMES=<map met de uitgepakte pakketten in saxophone/ en trumpet/> RONDE=zaag2`.
+
+**Bas ademt (Jordi, 31 dec):** "ok bas die ademt klinkt logisch, maar hier is de adem net wat te lang?" De stilte was 1 seconde. Twee kortere (wachten op Jordi): alleen de Ab terug (0,7 s) · C en Ab terug (0,5 s).

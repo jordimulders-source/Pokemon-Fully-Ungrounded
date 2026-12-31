@@ -247,7 +247,7 @@ if __name__=='__main__':
             J6=[(zaag_e(z,[k+str(m) for k in('trompet_echt','sax_echt','bari_echt')],(.34,.46,.50))+J6[0][0][3:],'zaag3_%s_%s'%(n,('een_speler','groep_feller')[m-1]),112) for z,n in(('1','E1'),('3','E3')) for m in(1,2)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
-        adem=[x for x in vast(B) if not(int(x[0])%16 in(9,10,12,14) and int(x[0])//16%2==1)]
-        J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,x) for n,x in (((vast(B),'bas_trager_%s'%os.environ['BPM']),) if 'BPM' in os.environ else ((adem,'bas_ademt'),))]
+        adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg
+        J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,x) for n,x in (((vast(B),'bas_trager_%s'%os.environ['BPM']),) if 'BPM' in os.environ else ((adem((9,10,12,14)),'bas_ademt'),(adem((9,10,12)),'bas_adem_1_een_noot_terug'),(adem((9,10)),'bas_adem_2_twee_noten_terug')))]
     if 'r1' not in os.environ.get('RONDE','r7'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6 if any(q in os.environ.get('RONDE','') for q in('r6','zaag','adem')) else J7
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

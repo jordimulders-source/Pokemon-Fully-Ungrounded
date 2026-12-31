@@ -424,6 +424,26 @@
 "kaart": "Meren"
 },
 {
+"id": "rivierroute",
+"naam": "Corriente Walk",
+"werk": "Rivierroute",
+"groep": "Nieuw",
+"v": [
+"rivierroute"
+],
+"kaart": "Rivierroute"
+},
+{
+"id": "rivierdorp",
+"naam": "Mercanoa",
+"werk": "Rivierdorp",
+"groep": "Nieuw",
+"v": [
+"rivierdorp"
+],
+"kaart": "Rivierdorp"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

@@ -6,7 +6,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Hiker | af, in de ROM: front r1 in kleuren C (30 dec, keuze Jordi), overworld C | `hiker/` |
 | Fisherman | in de ROM (23 dec): af, front en overworld r3 in kleuren B (keuze Jordi) | `fisherman/` |
 | Gaucho (nieuwe klasse, `TRAINER_CLASS_GAUCHO`) | in de ROM (23 dec): front r3 kleuren C, overworld r3 met hoedrand E; Octavio in de Wijnvallei | `gaucho/` |
-| Battle Girl | palette swap r1 (31 dec, Jordi: "Maak Battle Girl meer een latina uiterlijk qua pallette swap"): huid en haar = B ("battle girl mag B worden, alleen doe haar pakje ook een andere kleur"); zes pakjes in `battle_girl/r2/vel.png`, wacht op Jordi; nog niet in de ROM, overworld ook nog | `battle_girl/` |
+| Battle Girl | palette swap (Jordi, 31 dec): huid en haar B, turquoise pakje (`af/`); overworld = de originele Kanto-sprite in dezelfde kleuren (`overworld.py`, Hoenn had er geen); `OBJ_EVENT_GFX_BATTLE_GIRL`, nog op geen kaart; Crush Girl eruit | `battle_girl/` |
 | Kabouter (nieuwe klasse, `TRAINER_CLASS_GNOME`) | **front af (30 dec, Jordi: "ja kabouter is imo goed")**, `kabouter/af/kabouter.png`; klasse in de code, altijd iemand uit de Gnomini-lijn (`klasse_check.py`); overworld nog maken | `kabouter/` |
 
 **Overzicht (23 dec, bijgewerkt 31 dec):** `overzicht/alle_trainers.png`, en in vier leesbare delen `overzicht/deel_1..4_*.png`; alle trainerfoto's genummerd (183 Gaucho, 184 Kabouter; protagonisten, gymleaders van Sielo en Bleb Florp staan er niet op); Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).
@@ -36,7 +36,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".
-- Jordi, 31 dec, letterlijk: "ik wil een vrouwelijke trainer in carnaval outfit, maar nog naam bedenken". Naam open (Jordi bedenkt hem).
+- Jordi, 31 dec, letterlijk: "ik wil een vrouwelijke trainer in carnaval outfit, maar nog naam bedenken". Naam: **Samba Queen** (Jordi, 31 dec: "samba queen is goed").
 
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 

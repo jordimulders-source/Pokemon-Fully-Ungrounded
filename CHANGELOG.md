@@ -10728,3 +10728,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2406] - Vijf modellen goedgekeurd
 - Jordi: "Alle vijf zijn goed": standbeelden van Dragonite, Hydreigon en Mosaguar, ruimtestation Cosmodome en knuffel Cuyby. Ze staan op af in de balie; een plek in de game staat in `TODO.md`.
+
+### [v.0.0.2407] - Stoet: drie extra praalwagens
+- Lanymph, Heracross en Volcarona komen bij Ledyba, Caterpie en Yanma in de stoet van de Bug-gym (Jordi). Taken staan met bijlagen in de Gemini-balie.

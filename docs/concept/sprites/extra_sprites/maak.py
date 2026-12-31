@@ -175,7 +175,7 @@ GRAPHICS: {GR if 'one stone color' not in wat else GR.replace(", taken from the 
 BUG='a cheerful carnival workshop hall built around BUG POKÉMON: happy, playful and sunny, but clearly about bugs, not about fairies'
 VERMIJD='fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, invented insects, realistic insects, spiders, webs, people, text, menus'
 SC='Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise.'
-def wagen(naam,vorm,houd,weg): return f"""The image shows the Pokémon {naam}: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
+def wagen(naam,vorm,houd,weg,b="B is the same Pokémon seen from the side, walking to the left"): return f"""The image shows the Pokémon {naam}: A is its battle sprite, {b}.
 
 Design ONE carnival parade float: a wooden wagon with a big papier-mâché {naam} built around it. It must be recognizable as {naam} at first sight, with the colors of A.
 
@@ -185,19 +185,23 @@ Under it round wooden wheels with four spokes and one strip of colored bunting a
 
 KEEP from {naam}: {houd}.
 
-VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
 
 SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
 
 AVOID: {weg}, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
 
 GRAPHICS: {SC} At most 15 colors. Plain white background, no ground, no shadow."""
+W_N='Bug-gym, gymfinale van Joaninha: extra wagen voor de stoet (Jordi, 31 dec: "voeg voor de stoet ook nog naast de huidige 3 lanymph, heracross en volcarona toe"). Op het lege dek zetten we een echte overworldsprite.'
 W_J='Bug-gym, gymfinale van Joaninha: een wagen van de stoet in de vorm van een Bug-Pokémon die al in de gym staat (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). Op het lege dek zetten we een echte overworldsprite. Welke Pokémon het zijn, is een voorstel.'
 DRIE='Image 1 shows three Bug Pokémon: Ledyba, Caterpie and Yanma. Image 2 is a finished battle background from the same game: use it ONLY for the drawing style, the camera and the place of the two platforms, not for its theme or its things.'
 BUGT=[
 ('md-bug-wagens','Bug-gym, praalwagen 1: Ledyba',W_J,wagen('Ledyba','the head of Ledyba is the front of the wagon, on the left. The round red body is the wagon. The spotted wing covers stand open and upright at the back, on the right, like a stage wall.','the red wing covers with black spots, the round red head with big white eyes, two thick black feelers, the cream face, the white round hands (three on this side)','a realistic ladybug, wings above the deck'),['ledyba']),
 ('md-bug-wagen-caterpie','Bug-gym, praalwagen 2: Caterpie',W_J,wagen('Caterpie','the big round head of Caterpie is the front of the wagon, on the left. The green body follows in three low round segments, each on its own pair of wheels; the deck lies on the middle segment. The tail curls up at the end, on the right.','the green body with light yellow rings, the big round head with one large dark eye, the red forked horn on its head, the cream belly and tail tip','a realistic caterpillar, a snake'),['caterpie']),
 ('md-bug-wagen-yanma','Bug-gym, praalwagen 3: Yanma',W_J,wagen('Yanma','the head of Yanma is the front of the wagon, on the left. The slim red body is the wagon and ends in a long straight tail on the right. The wings stand upright behind the deck, two on this side.','the red body, the big green eye that fills most of the head, the red spikes on the head, the clear light blue wings with an orange patch, the dark legs folded along the side','a blue dragonfly, a realistic dragonfly, wings above the deck'),['yanma']),
+('md-bug-wagen-lanymph','Bug-gym, praalwagen 4: Lanymph',W_N,wagen('Lanymph','the fluffy head of Lanymph is the front of the wagon, on the left. The thick woolly white body is the wagon, with round cotton paws along the side above the wheels. The double white wing stands upright behind the deck, at the back on the right.','the white cotton body, the large dark eye, the two big brown feathered feelers that stick out sideways like ears, the double white wing with beige and brown veins. Its only colors are white, cream, beige and brown','a nose, pink, blue, glitter, a fairy, a sheep, a rabbit, wings above the deck','B is the same Pokémon seen from behind, for the shape of the wings and the feelers'),['lanymph']),
+('md-bug-wagen-heracross','Bug-gym, praalwagen 5: Heracross',W_N,wagen('Heracross','the head of Heracross is the front of the wagon, on the left, with its long horn pointing forward and up. The round blue shell is the wagon. The two smooth wing covers form a low rounded wall at the back, on the right.','the blue shell, the long horn that splits in two points at the end, the two short feelers with a ball on top, the yellow eye, the strong arms with white claws folded along the side','a brown beetle, a stag beetle with two jaws, a rhinoceros, a horn above the deck'),['heracross']),
+('md-bug-wagen-volcarona','Bug-gym, praalwagen 6: Volcarona',W_N,wagen('Volcarona','the dark head of Volcarona is the front of the wagon, on the left, above a collar of white fur. The body with the light blue underside is the wagon. The big orange wings stand upright behind the deck like the rays of a sun, three on this side.','the dark grey face with the bright blue eye, the two red horns on the head, the thick white fur collar, the red-orange wings with small dark spots, the light blue belly','real fire, flames, a butterfly, wings above the deck'),['volcarona']),
 ('md-bug-zaal','Bug-gym, de hal in rust','Bug-gym: gevechtsachtergrond en voorbeeld voor de hele gym, meer Bug en minder Fairy (Jordi, 31 dec: "iets te lieflijk, lijkt meer fairy dan bug. De hele gym ook sowieso").',f"""{DRIE}
 
 Design an empty battle background for a Pokémon game: {BUG}. Parade floats are being built here.
@@ -213,7 +217,7 @@ LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, 
 AVOID: {VERMIJD}, living Pokémon, other Pokémon, clutter, a flat wall seen like wallpaper, tilted camera, the things of image 2.
 
 GRAPHICS: {SC} At most 50 colors. Fill the whole picture, no border. Show it enlarged.""",['drie','stijl']),
-('md-bug-stoet','Bug-gym, de stoet in de avond','Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is"). Doe deze als laatste: zijn de drie wagens goed, dan kunnen die er als bijlage bij.',f"""{DRIE}
+('md-bug-stoet','Bug-gym, de stoet in de avond','Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is"). Doe deze als laatste: zijn de wagens goed, dan kunnen die er als bijlage bij. Op dit beeld passen er drie tegelijk; in de bewegende stoet rijden ze alle zes langs.',f"""{DRIE}
 
 Design a battle background for a Pokémon game: {BUG}. The big doors in the back wall are wide open, it is evening, and a carnival parade drives past outside.
 
@@ -229,16 +233,16 @@ GRAPHICS: {SC} At most 50 colors. Fill the whole picture, no border. Show it enl
 ]
 def vrij(im): im=im.convert('RGBA'); g=im.getpixel((0,0)); im.putdata([(0,0,0,0) if p==g else p for p in im.get_flattened_data()]); return im.crop(im.getbbox())
 def bug_bijlagen(uit):
-    P='graphics/pokemon/'; F={s:vrij(Image.open(P+s+'/anim_front.png').convert('RGB').crop((0,0,64,64))) for s in('ledyba','caterpie','yanma')}; from PIL import ImageFont; f=ImageFont.load_default(size=48)
+    P='graphics/pokemon/'; A6=('ledyba','caterpie','yanma','lanymph','heracross','volcarona'); F={s:vrij(Image.open(P+s+'/anim_front.png').convert('RGB').crop((0,0,64,64))) for s in A6}; from PIL import ImageFont; f=ImageFont.load_default(size=48)
     for s,a in F.items():
-        b=vrij(Image.open(P+s+'/overworld.png').convert('RGB').crop((128,0,160,32))); v=Image.new('RGB',(1200,640),'white'); d=ImageDraw.Draw(v)
-        for x,t,i in((40,'A',a),(680,'B',b)): q=i.resize((i.width*(8 if t=='A' else 14),i.height*(8 if t=='A' else 14)),0); d.text((x,20),t,fill='black',font=f); v.paste(q,(x+20,600-q.height),q)
+        o=os.path.exists(P+s+'/overworld.png'); b=vrij(Image.open(P+s+('/overworld.png' if o else '/back.png')).convert('RGB').crop((128,0,160,32) if o else (0,0,64,64))); v=Image.new('RGB',(1240,640),'white'); d=ImageDraw.Draw(v)
+        for x,t,i in((40,'A',a),(680,'B',b)): q=i.resize((i.width*(14 if t=='B' and o else 8),i.height*(14 if t=='B' and o else 8)),0); d.text((x,20),t,fill='black',font=f); v.paste(q,(x+20,600-q.height),q)
         v.save(f'{uit}/bug_{s}.png')
     v=Image.new('RGB',(1640,600),'white'); d=ImageDraw.Draw(v); x=20
-    for s,a in F.items(): q=a.resize((a.width*8,a.height*8),0); d.text((x,10),s.capitalize(),fill='black',font=f); v.paste(q,(x,580-q.height),q); x+=q.width+60
+    for s,a in list(F.items())[:3]: q=a.resize((a.width*8,a.height*8),0); d.text((x,10),s.capitalize(),fill='black',font=f); v.paste(q,(x,580-q.height),q); x+=q.width+60
     v.crop((0,0,x,600)).save(uit+'/bug_drie.png'); g=Image.open('docs/concept/gevechtsachtergronden/r6/beeld/gym_ground_2_dag.png').convert('RGB'); k=1200//g.width; g.resize((g.width*k,g.height*k),0).save(uit+'/bug_stijl.png')
 bug_bijlagen(UIT)
-LOS=[(id,'Modellen',n,V,w,pr) for id,n,w,pr,_ in BUGT]
+LOS=[(id,'Modellen',n,B if w==W_N else V,w,pr) for id,n,w,pr,_ in BUGT]
 for id,g,naam,st,w,pr in LOS: T.append(dict(id=id,soort='',naam=naam,groep=g,stand=st,waarom=w,prompt=pr))
 assert len({t['id'] for t in T})==len(T)
 for t in T:

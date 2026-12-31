@@ -1,0 +1,13 @@
+{
+ "naam": "Bug-gym, praalwagen 4: Lanymph",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "besloten",
+ "waarom": "Bug-gym, gymfinale van Joaninha: extra wagen voor de stoet (Jordi, 31 dec: \"voeg voor de stoet ook nog naast de huidige 3 lanymph, heracross en volcarona toe\"). Op het lege dek zetten we een echte overworldsprite.",
+ "prompt": "The image shows the Pokémon Lanymph: A is its battle sprite, B is the same Pokémon seen from behind, for the shape of the wings and the feelers.\n\nDesign ONE carnival parade float: a wooden wagon with a big papier-mâché Lanymph built around it. It must be recognizable as Lanymph at first sight, with the colors of A.\n\nTHE FLOAT: the fluffy head of Lanymph is the front of the wagon, on the left. The thick woolly white body is the wagon, with round cotton paws along the side above the wheels. The double white wing stands upright behind the deck, at the back on the right.\nIn the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.\nUnder it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.\n\nKEEP from Lanymph: the white cotton body, the large dark eye, the two big brown feathered feelers that stick out sideways like ears, the double white wing with beige and brown veins. Its only colors are white, cream, beige and brown.\n\nVIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.\n\nSIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.\n\nAVOID: a nose, pink, blue, glitter, a fairy, a sheep, a rabbit, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.",
+ "bij": [
+  "a:d332c26eadf34dbdade9f0a980cc5a7b"
+ ],
+ "results": [],
+ "at": 1798728836396
+}

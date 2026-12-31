@@ -1527,7 +1527,7 @@ Under it round wooden wheels with four spokes and one strip of colored bunting a
 
 KEEP from Ledyba: the red wing covers with black spots, the round red head with big white eyes, two thick black feelers, the cream face, the white round hands (three on this side).
 
-VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
 
 SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
 
@@ -1548,7 +1548,7 @@ Under it round wooden wheels with four spokes and one strip of colored bunting a
 
 KEEP from Caterpie: the green body with light yellow rings, the big round head with one large dark eye, the red forked horn on its head, the cream belly and tail tip.
 
-VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
 
 SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
 
@@ -1569,11 +1569,74 @@ Under it round wooden wheels with four spokes and one strip of colored bunting a
 
 KEEP from Yanma: the red body, the big green eye that fills most of the head, the red spikes on the head, the clear light blue wings with an orange patch, the dark legs folded along the side.
 
-VIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
 
 SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
 
 AVOID: a blue dragonfly, a realistic dragonfly, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
+```
+
+## Bug-gym, praalwagen 4: Lanymph (`md-bug-wagen-lanymph`)
+```
+The image shows the Pokémon Lanymph: A is its battle sprite, B is the same Pokémon seen from behind, for the shape of the wings and the feelers.
+
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Lanymph built around it. It must be recognizable as Lanymph at first sight, with the colors of A.
+
+THE FLOAT: the fluffy head of Lanymph is the front of the wagon, on the left. The thick woolly white body is the wagon, with round cotton paws along the side above the wheels. The double white wing stands upright behind the deck, at the back on the right.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
+
+KEEP from Lanymph: the white cotton body, the large dark eye, the two big brown feathered feelers that stick out sideways like ears, the double white wing with beige and brown veins. Its only colors are white, cream, beige and brown.
+
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: a nose, pink, blue, glitter, a fairy, a sheep, a rabbit, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
+```
+
+## Bug-gym, praalwagen 5: Heracross (`md-bug-wagen-heracross`)
+```
+The image shows the Pokémon Heracross: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
+
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Heracross built around it. It must be recognizable as Heracross at first sight, with the colors of A.
+
+THE FLOAT: the head of Heracross is the front of the wagon, on the left, with its long horn pointing forward and up. The round blue shell is the wagon. The two smooth wing covers form a low rounded wall at the back, on the right.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
+
+KEEP from Heracross: the blue shell, the long horn that splits in two points at the end, the two short feelers with a ball on top, the yellow eye, the strong arms with white claws folded along the side.
+
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: a brown beetle, a stag beetle with two jaws, a rhinoceros, a horn above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
+
+GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
+```
+
+## Bug-gym, praalwagen 6: Volcarona (`md-bug-wagen-volcarona`)
+```
+The image shows the Pokémon Volcarona: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.
+
+Design ONE carnival parade float: a wooden wagon with a big papier-mâché Volcarona built around it. It must be recognizable as Volcarona at first sight, with the colors of A.
+
+THE FLOAT: the dark head of Volcarona is the front of the wagon, on the left, above a collar of white fur. The body with the light blue underside is the wagon. The big orange wings stand upright behind the deck like the rays of a sun, three on this side.
+In the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.
+Under it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.
+
+KEEP from Volcarona: the dark grey face with the bright blue eye, the two red horns on the head, the thick white fur collar, the red-orange wings with small dark spots, the light blue belly.
+
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.
+
+SIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.
+
+AVOID: real fire, flames, a butterfly, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.
 
 GRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.
 ```

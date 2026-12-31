@@ -2,7 +2,7 @@
 
 **Jordi:** "Ga nadenken welke pokemon nog een overworld sprite nodig hebben van onze originele ontwerpen en welke pokemon, origineel of niet, nog extra sprites nodig hebben, voor een gebruik in de game, bijv in achtergronden, cutscenes, overworld, als model voor gebouwen, interieur etc, voeg alles in de werkbank toe".
 
-Alle 94 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `PROMPTS.md` niet met de hand wijzigen). **besloten** = Jordi koos de soort voor de wereld of hij staat al op een kaart; **voorstel** = plek en gebruik bedacht door Claude, wacht op Jordi. Ook bij "besloten" zijn houding en uitwerking van Claude.
+Alle 97 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `PROMPTS.md` niet met de hand wijzigen). **besloten** = Jordi koos de soort voor de wereld of hij staat al op een kaart; **voorstel** = plek en gebruik bedacht door Claude, wacht op Jordi. Ook bij "besloten" zijn houding en uitwerking van Claude.
 
 **Uitkomst**
 - Van de 137 eigen Pokémon staat er nog geen met een eigen overworld op een kaart. Twee zijn wel af: Huacasa: af sinds 22 dec (`huacasa/overworld/af/`), alleen nog de ROM in; Zapacha: af sinds 19 nov (`zapacha/overworld/gemini_route/af/`), alleen nog de ROM in.
@@ -94,7 +94,7 @@ Alle 94 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Keccles, gezichten voor gesprekken | Reist de hele game mee, maar heeft op de kaart maar één gezicht. | voorstel |
 | Keccles, wordt onzichtbaar | Cutscenes: hij verdwijnt of duikt ineens naast je op. | voorstel |
 
-## Modellen: gebouwen, beelden, interieur (22)
+## Modellen: gebouwen, beelden, interieur (25)
 | Beeld | Waarvoor | Stand |
 |---|---|---|
 | Pitarex, recht van voren | Gebouw in zijn vorm: viel af omdat er geen vooraanzicht was; hij is ook de ace van Ray. | voorstel |
@@ -117,8 +117,11 @@ Alle 94 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Bug-gym, praalwagen 1: Ledyba | Bug-gym, gymfinale van Joaninha: een wagen van de stoet in de vorm van een Bug-Pokémon die al in de gym staat (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). Op het lege dek zetten we een echte overworldsprite. Welke Pokémon het zijn, is een voorstel. | voorstel |
 | Bug-gym, praalwagen 2: Caterpie | Bug-gym, gymfinale van Joaninha: een wagen van de stoet in de vorm van een Bug-Pokémon die al in de gym staat (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). Op het lege dek zetten we een echte overworldsprite. Welke Pokémon het zijn, is een voorstel. | voorstel |
 | Bug-gym, praalwagen 3: Yanma | Bug-gym, gymfinale van Joaninha: een wagen van de stoet in de vorm van een Bug-Pokémon die al in de gym staat (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). Op het lege dek zetten we een echte overworldsprite. Welke Pokémon het zijn, is een voorstel. | voorstel |
+| Bug-gym, praalwagen 4: Lanymph | Bug-gym, gymfinale van Joaninha: extra wagen voor de stoet (Jordi, 31 dec: "voeg voor de stoet ook nog naast de huidige 3 lanymph, heracross en volcarona toe"). Op het lege dek zetten we een echte overworldsprite. | besloten |
+| Bug-gym, praalwagen 5: Heracross | Bug-gym, gymfinale van Joaninha: extra wagen voor de stoet (Jordi, 31 dec: "voeg voor de stoet ook nog naast de huidige 3 lanymph, heracross en volcarona toe"). Op het lege dek zetten we een echte overworldsprite. | besloten |
+| Bug-gym, praalwagen 6: Volcarona | Bug-gym, gymfinale van Joaninha: extra wagen voor de stoet (Jordi, 31 dec: "voeg voor de stoet ook nog naast de huidige 3 lanymph, heracross en volcarona toe"). Op het lege dek zetten we een echte overworldsprite. | besloten |
 | Bug-gym, de hal in rust | Bug-gym: gevechtsachtergrond en voorbeeld voor de hele gym, meer Bug en minder Fairy (Jordi, 31 dec: "iets te lieflijk, lijkt meer fairy dan bug. De hele gym ook sowieso"). | voorstel |
-| Bug-gym, de stoet in de avond | Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is"). Doe deze als laatste: zijn de drie wagens goed, dan kunnen die er als bijlage bij. | voorstel |
+| Bug-gym, de stoet in de avond | Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is"). Doe deze als laatste: zijn de wagens goed, dan kunnen die er als bijlage bij. Op dit beeld passen er drie tegelijk; in de bewegende stoet rijden ze alle zes langs. | voorstel |
 
 ## Nu geen overworld nodig (82)
 Llamauler, Cholucha, Vigiloot, Moonkey, Curiqui, Cuychu, Tillegs, Harvestilt, Princadee, Hummlet, Soulibri, Picaraio, Purrpillar, Globsnail, Clionice, Cryomet, Chiselcub, Gumfish, Blobble, Wagogogon, Hexpress, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Buzzquito, Blasphlamous, Gnometrotter (Rock), Gnometrotter (Ice), Gnometrotter (Grass), Cosmodome, Stellet, Supernyx, Singulord, Capykart, Impalar, Kudoro, Errorlog, Malhydra, Guaraneye, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass, Pecklith, Terroraxe, Glyptot, Glyptitan, Hitmongroove, Krassault, Shuppetto, Dundragoon, Alphyena, Sunova, Solclipse, Lunacrim, Volugo, Batango, Salticonda, Kadabra (regional), Alakazam (regional), Dustly, Hauntflare, Gengas, Rufflet (regional), Gloom (regional), Vileplume (regional), Claydol (regional), Pincurchin (regional), Starmie (regional), Lombre (gaucho), Mr. Mime (regional), Mr. Prime, Jynx (regional), Poliwag (regional), Poliwhirl (regional), Poliwrath (regional), Muk (regional), Hitmonlee (regional), Hitmonchan (regional).

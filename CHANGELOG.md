@@ -10589,3 +10589,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
 - Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
 - Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2374] - Overworlds staan op de grond
+- Pumakay, Yakuray en Mamallpa staan drie pixels lager op hun schaduw, Scrapstack en Regicosmo één. Pumakay kreeg de kleinere schaduw van Dialga. Aan de tekeningen is niets veranderd; bekeken in de emulator.

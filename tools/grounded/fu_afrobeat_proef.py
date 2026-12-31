@@ -26,7 +26,7 @@ def hum(h):
         o.append([a,d,p,v])
     assert i==6;return o
 
-SR=21024;Z=60/122/4
+SR=21024;Z=60/float(os.environ.get('BPM','122'))/4
 def wav(n):
     b=open(R+'sound/direct_sound_samples/'+n+'.wav','rb').read();i=12;lp=None;u=60;fr=0
     while i+8<=len(b):
@@ -226,5 +226,8 @@ if __name__=='__main__':
         J6=[(zaag_e(z)+[vanaf(q,32) for q in CON3+[TIK3,SHTU]]+[vanaf(q,48) for q in G]+[vanaf(q,64) for q in KIT3]+[vanaf(b('vinger',vast(B),.46,0),57)],'zaag2_'+n,112)
             for z,n in(('1','E1_laag_met_gaten'),('2','E2_saxen_zakken_onder_trompetten'),('3','E3_donkere_akkoorden'))]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
-    if 'r1' not in os.environ.get('RONDE','r7'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6 if any(q in os.environ.get('RONDE','') for q in('r6','zaag')) else J7
+    if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
+        adem=[x for x in vast(B) if not(int(x[0])%16 in(9,10,12,14) and int(x[0])//16%2==1)]
+        J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,x) for n,x in (((vast(B),'bas_trager_%s'%os.environ['BPM']),) if 'BPM' in os.environ else ((adem,'bas_ademt'),))]
+    if 'r1' not in os.environ.get('RONDE','r7'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6 if any(q in os.environ.get('RONDE','') for q in('r6','zaag','adem')) else J7
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

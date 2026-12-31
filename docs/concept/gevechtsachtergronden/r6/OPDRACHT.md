@@ -118,3 +118,9 @@ Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werk
 - **Nog meer missers:** wolkenzee uit veel kleine bolletjes leest als kiezels (goed: lange banken met een paar grote koppen, het licht volgt de hele bank, zie `bank` in `g3_steen.py`); platte ovale stenen met een spleet lezen als donuts; een tempel of huis recht van voren leest als 2D (goed: driekwart met schaduwzijde).
 - **Rotswanden:** effen hoekige blokken in willekeurige tinten lezen als een schaakbord en dus vlekkerig; goed: doorlopende lagen en pijlers met licht dat de vorm volgt (tafelberg en kratervallei in `g3_steen.py`). Een trap of brug recht van voren leest als ladder; vlaggenlijnen nooit als kale rechte lijn over het beeld; geen rij gelijke rotsen of bomen.
 - **Wolken:** gladde ovalen met donkere onderlijnen lezen als keien, een hoed op een steel met warme gloed als atoomwolk; goed: `stapelwolk` in `g3_legende.py`. **Binnenruimtes:** altijd een hoek van de kamer (twee wanden), nooit een rechte achterwand. **Voertuigen** in driekwart, nooit zuiver van opzij. **Lichtbundels** ongelijk en uiteenvallend, geen taartpunten onder een zonnetje.
+
+## Oordeel over reeks 3 (Jordi, 31 dec)
+- "zit weer veel tussen wat erg vlekkerig is he"; "art direction is goed alleen uitwerkin niet altijd"; "tekenwerk rustiger betekent niet vlekkeriger he". Rustig = scherpe omtrek, leesbare constructie en strakke tintgrenzen die de vorm volgen; niet vager of kaler.
+- Vlekkerig werd het door kleine streepjes, blokjes en donkere binnenlijntjes in riet, hout, bladeren en rots. Volume alleen is niet genoeg: keur elk materiaal op 8x, elk beeld apart, naast een goedgekeurd beeld.
+- Nooit tientallen beelden in een keer: hooguit vier, pas daarna de volgende (53 in drie uur werd per groep slechter).
+- Een kleur die bij een move hoort, komt uit de move-graphics in de repo.

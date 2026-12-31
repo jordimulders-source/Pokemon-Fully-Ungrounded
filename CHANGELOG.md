@@ -10602,7 +10602,13 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Alle gebouwen, kramen, boten, bomen, palmen en struiken opnieuw, met dunne lijnen in de stijl van La Caltura. Echte overworldsprites in de boten en achter de kramen, bessen uit de game op de toonbank. Wacht op Jordi, nog niet in de ROM.
 - Werkafspraken: niet snel opgeven, kaarten zelf tekenen, per asset keuren met perspectief voorop, goede assets hergebruiken.
 
-### [v.0.0.2377] - Steven, Brendan en de oude trainers weg
+### [v.0.0.2377] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
+- Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
+- Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
+- Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.
+- Rijdende spooktrein en onder water opnieuw getekend (versie 2, scherper en zonder vlekken). Onder water is goedgekeurd door Jordi en zit in de ROM en de sim, voor alle duikplekken (nu 38 scènes); in de emulator getest, dag, avond en nacht. De trein wacht op een plek.
+
+### [v.0.0.2378] - Steven, Brendan en de oude trainers weg
 - Jordi: "zorg dat debugmenu en test gevechten niet meer steven en brendan gebruiken en haal de fights met oudere trainers uit de battle sim".
 - Battle sim: de 93 trainers uit Ungrounded en "Random Ungrounded" zijn eruit. Over: random teams, je eigen teams en de showcase-teams.
 - Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.

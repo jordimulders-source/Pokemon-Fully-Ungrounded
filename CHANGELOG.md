@@ -10521,3 +10521,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Op ware grootte uitgeknipt, niets hertekend: Hexpress met wagons van Wagogogon als rijdende trein, Altaria en Swablu die vliegen, Hydreigon die ontwaakt, Picapau die roffelt.
 - Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
 - Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2359] - Bug-gym opnieuw: ontwerpen in de Gemini-balie
+- Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
+- Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
+- Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.

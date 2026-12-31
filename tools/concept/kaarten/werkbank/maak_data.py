@@ -44,6 +44,7 @@ def sprite(g,frame=0):
     m=re.match(r'OBJ_EVENT_GFX_SPECIES\((\w+)\)',g)
     if m:
         b=SOORT[SOORT.index(f'[SPECIES_{m[1]}]'):]; pic=re.search(r'sPicTable_(\w+)',b)[1]; p=re.search(r'gObjectEventPic_'+pic+r'\[\] = \w+\("([^"]+)"',PKM)[1]; w=h=Image.open(p).height
+    elif g=='OBJ_EVENT_GFX_BRENDAN_NORMAL': p='graphics/protagonist/mads/walk.png'; w,h=16,32      # de speler: Mads, de eerste van de negen protagonisten
     else:
         i=re.search(r'\['+g+r'\]\s*=\s*&gObjectEventGraphicsInfo_(\w+)',PTR)[1]; b=re.search(r'gObjectEventGraphicsInfo_'+i+r' = \{(.*?)\n\};',INFO,re.S)[1]; w,h=(int(re.search(rf'\.{k} = (\d+)',b)[1]) for k in ('width','height')); t=re.search(r'\.images = (\w+)',b)[1]; pic=re.search(re.escape(t)+r'\[\] = \{.*?(gObjectEventPic_\w+)',PICT,re.S)[1]; p=re.search(pic+r'\[\] = \w+\("([^"]+)"',GFX)[1]
     im=Image.open(p.replace('.4bpp','.png')); a=np.array(im); v=np.array(im.convert('RGBA')); v[...,3]=(a>0)*255 if a.ndim==2 else 255; return Image.fromarray(v).crop((w*frame,0,w*frame+w,h))

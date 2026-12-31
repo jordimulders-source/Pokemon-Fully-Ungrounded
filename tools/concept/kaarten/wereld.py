@@ -4,6 +4,41 @@ from bouwer import *
 MAGK=hx('f8c0d0','d890a8','a86080','704060','382440')
 def spoor(k,x):
     zout.rails_v(k,x*P,0,k.ph-1); k.bezet[:,x:x+2]=True
+# ---- Station Unknown (31 dec): spoor in rij SY, perron ervoor (SX0..SX1); boven het spoor vijf rijen vrij voor de trein
+SY,SX0,SX1=39,17,37; STRAP=(21,32)
+def station_(k):
+    import station; g=k.g; Y=SY*P; X0,X1=SX0*P,(SX1+1)*P-1; R=SPAD2; p=k.padcel.copy()
+    T=Y-8; station.spoor(k,T)
+    k.dicht[SY-1:SY+1,:]=True; k.bezet[SY-5:SY+2,:]=True
+    for x in np.flatnonzero(p[SY]):                             # overweg: planken tussen en naast de rails
+        X=x*P
+        for a,b in ((-3,2),(7,15),(20,25)): g.r(X,T+a,X+15,T+b,HOUT[1]); g.r(X,T+a,X+15,T+a,HOUT[0]); g.r(X,T+b,X+15,T+b,HOUT[3]); [g.r(X+q,T+a,X+q,T+b,HOUT[3]) for q in (7,15)]
+        k.dicht[SY-1:SY+1,x]=False
+    # perron: tegels, een lichte rand langs het spoor, bakstenen voorkant met een schaduw op de grond
+    y0,y1=(SY+1)*P,(SY+4)*P-1; g.r(X0,y0,X1,y1,R[1])
+    for y in range(y0+15,y1,16): g.r(X0,y,X1,y,R[2])          # vierkante platen: verspringend leest als een bakstenen muur
+    for x in range(X0,X1,16): g.r(x+15,y0,x+15,y1,R[2])
+    for y in range(y0+16,y1,16):
+        for x in range(X0,X1,16): g.r(x,y,x+14,y,R[0]); g.r(x,y,x,y+14,R[0])
+    g.r(X0,y0,X1,y0,R[4]); g.r(X0,y0+1,X1,y0+4,R[0]); g.r(X0,y0+5,X1,y0+5,R[3])
+    for x in range(X0,X1,16): g.r(x+2,y0+2,x+9,y0+3,GEEL)
+    g.r(X0,y0,X0,y1,R[4]); g.r(X1,y0,X1,y1,R[4]); g.r(X0+1,y0+1,X0+1,y1,R[0])
+    v0,v1=(SY+4)*P,(SY+4)*P+13; g.r(X0,v0,X1,v1,ROEST[2]); g.r(X0,v0-1,X1,v0+1,R[0]); g.r(X0,v0+2,X1,v0+2,R[4])
+    for q,y in enumerate(range(v0+3,v1,4)):
+        g.r(X0,min(v1,y+3),X1,min(v1,y+3),ROEST[3])
+        for x in range(X0+(q%2)*4,X1,8): g.r(x,y,x,y+2,ROEST[3]); g.r(x+1,y,min(X1,x+6),y,ROEST[1])
+    g.r(X0,v0+2,X0,v1,R[4]); g.r(X1,v0+2,X1,v1,R[4]); g.r(X0,v1,X1,v1,R[4]); g.r(X0+2,v1+1,X1+2,v1+3,SCHR[2])
+    k.bezet[SY+5:SY+9,SX0-1:SX0+2]=True; k.bezet[SY+5:SY+9,SX1-1:SX1+2]=True      # geen keien op de padrand
+    k.bezet[SY+1:SY+6,SX0:SX1+1]=True; k.dicht[SY+4,SX0:SX1+1]=True
+    for x in STRAP: k.stairs(x,SY+4,2,R,1); k.dicht[SY+5,x:x+2]=False
+    k.dicht[SY+1:SY+4,SX0-1]=True; k.dicht[SY+1:SY+4,SX1+1]=True      # van het perron stap je alleen over de trap
+    V=SY+3                                                     # meubels op de voorste rij: langs de trein blijft een strook van twee cellen vrij
+    def z(n,x,y,d,**q):
+        o=station.SP[n](); k.zetob(o,x,y,None,d,**q); _,ox,oy,*_ = k.ob[-1]; kl=R[2] if y<=V and x<=SX1 else SCHR[2]; g.r(ox+3,oy+o.h-3,min(ox+o.w+3,X1-1 if x<=SX1 else 9999),oy+o.h,kl)
+    z('afdak',17,V,(4,2)); z('lamp',23,V,(1,1)); z('bank',25,V,(2,1)); z('klok',28,V,(1,1)); z('koffers',30,V,(2,1)); z('naambord',35,V,(3,1)); z('sein',39,V,(1,1))
+def station_na(k):
+    k.borden+=[(x,SY+3) for x in (35,36,37)]                   # het naambord is leesbaar (tekst: 'bordtekst' in sielo_regio.py)
+    k.mens=k.mens[:4]+[(27,SY+1)]; k.houd+=[(27,SY+1)]
 PLEK=dict(
  woestijnroute=dict(m=(60,42),b='woestijn',seed=3,u=dict(oost=('O',30),west=('W',12)),gr=dict(grot=(24,0)),g=7,i=3,n=4,
   k=[[(0,20),(12,22),(24,18),(38,21),(50,19),(59,20)]],w=[[(58,30),(48,30),(40,33),(30,32),(20,35),(12,31),(12,26),(12,14),(6,12),(0,12)],[(40,33),(44,26),(44,14),(34,10),(24,12),(12,14)],[(24,32),(24,24)]],z=[(28,27,4,2)],o=[(rotsboom,33,26,(4,1)),(rotsboom,52,15,(4,1))]),
@@ -42,7 +77,9 @@ PLEK=dict(
   h=[('pc_koepel',20,20),('mart',32,20),('g_kever',33,39),('w_strand2',4,19),('w_strand',8,33),('w_strand2',17,35),('w_strand',52,33),('w_strand2',23,35),('w_strand',51,28),('w_strand2',5,40),('w_strand',42,19)]),
  glitchcity=dict(m=(50,44),b='groen',seed=45,u=dict(west=('W',22)),g=4,i=3,n=4,w=[[(0,22),(14,22),(26,22),(40,22)],[(14,22),(14,8),(36,8),(36,36),(14,36),(14,22)]],h=[('k_rood',18,19),('k_blauw',28,19),('k_rood',18,33),('k_rood',28,33)],
   o=[(lambda:glitch(1),8,14,(2,3)),(lambda:glitch(2,48,48),40,14,(3,3)),(lambda:glitch(3,64,32),20,29,(4,2)),(lambda:glitch(4),42,32,(2,3)),(lambda:glitch(5,48,32),4,34,(3,2)),(lambda:glitch(6,32,64),25,5,(2,3)),(lambda:glitch(7),32,41,(2,3))]),
- schroothoop=dict(m=(54,46),b='schroot',seed=47,u=dict(noord=('N',26),west=('W',24)),gr=dict(spoor=(44,0)),g=5,i=4,n=4,boom=1.3,k=[[(0,12),(14,13),(30,11),(40,12),(48,12),(53,11)]],w=[[(26,0),(26,18),(14,24),(0,24)],[(26,18),(40,20),(44,16)],[(14,24),(14,36),(32,38),(40,32),(40,20)]],h=[('kop',30,16),('wagon',20,33)],o=[(wrakken,28,29,(8,3)),(wrakken,4,18,(8,3)),(toren,46,30,(3,1)),(schrootberg,6,8,(6,2)),(schrootberg,34,8,(6,2)),(schrootberg,4,34,(6,2)),(schrootberg,40,41,(6,2))]),
+ schroothoop=dict(m=(54,52),b='schroot',seed=47,u=dict(noord=('N',26),west=('W',24)),gr=dict(spoor=(44,0)),g=5,i=4,n=5,boom=1.3,k=[[(0,12),(14,13),(30,11),(40,12),(48,12),(53,11)]],
+  w=[[(26,0),(26,18),(14,24),(0,24)],[(26,18),(40,20),(44,16)],[(14,24),(14,30),(12,33),(12,42),(16,46),(38,46),(42,42),(42,26),(40,22),(40,20)],[(21,44),(21,46)],[(14,31),(23,31)],[(32,44),(32,46)]],h=[('kop',30,16),('wagon',20,30)],
+  o=[(wrakken,28,29,(8,3)),(wrakken,4,18,(8,3)),(toren,47,30,(3,1)),(schrootberg,6,8,(6,2)),(schrootberg,34,8,(6,2)),(schrootberg,4,34,(6,2)),(schrootberg,46,48,(6,2))],voor=lambda k:station_(k),na=lambda k:station_na(k)),
  spoorroute=dict(m=(46,52),b='puna',seed=49,u=dict(noord=('N',12),zuid=('Z',20)),g=6,i=3,n=3,w=[[(12,0),(12,10),(20,16),(20,28),(12,34),(20,42),(20,51)],[(20,16),(32,18),(34,34),(20,42)]],z=[(28,26,4,2)],voor=lambda k:spoor(k,40),o=[(chullpa,6,24,(3,2))]),
  meerroute=dict(m=(58,44),b='puna',seed=51,u=dict(west=('W',30),noord=('N',44)),g=7,i=3,n=4,k=[[(0,20),(14,21),(30,18),(46,20),(57,19)]],w=[[(0,30),(12,30),(26,32),(40,30),(44,26),(44,0)],[(12,30),(12,14),(28,12),(44,12)]],z=[(28,25,6,2.2),(30,38,7,3.2)],o=[(chullpa,34,16,(3,2)),(apacheta,50,24,(2,1))]),
  hoogmeer=dict(m=(62,56),b='puna',seed=53,brug=1,u=dict(zuid=('Z',14),oost=('O',20)),g=5,i=4,n=6,w=[[(14,55),(14,46),(8,36),(10,20),(24,10),(44,10),(52,20),(61,20)],[(14,46),(34,48),(50,44),(54,32),(52,20)],[(30,48),(30,14),(30,10)],[(30,28),(20,28)],[(30,34),(46,34)]],z=[(31,29,20,15)],eil=[(19,26,6,5),(47,30,10,7),(31,28,3,2.2)],h=[('hut2',17,26),('hut2',40,31),('steen',4,17),('steen2',50,41),('pc_hoog',22,53),('mart_steen',4,48),('steen3',36,53)]),

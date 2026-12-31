@@ -10522,7 +10522,30 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
 - Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.
 
-### [v.0.0.NIEUW] - Oude personages uit de ROM
+### [v.0.0.2359] - Bug-gym opnieuw: ontwerpen in de Gemini-balie
+- Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
+- Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
+- Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.
+
+### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
+- De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
+- Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.
+
+### [v.0.0.2361] - Wagogogon rijdt mee, van schroot
+- Jordi: "ik vind wagogogon wel erachter kunnen, maar niet met hout, het moet schroot zijn." Ronde 2 van Hexpress (groter, vier beelden) en Wagogogon (schroot, wielen, vier beelden) staat in de balie.
+
+### [v.0.0.2362] - Gymleaders: overworlds af
+- Alle acht overworlds zijn goedgekeurd door Jordi.
+
+### [v.0.0.2363] - Levend Sielo: lijst om na te kijken
+- `docs/concept/ecologie/LIJST.md`: rondtrekkers (Gnomad-lijn op veel plekken met 2%, in Gnometopia 20%), seizoenstrek, dag en nacht en vaste bewoners. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2364] - Station Unknown heeft een station
+- Spoor over de hele kaart, een perron met wachthok, lamp, bank, klok, koffers en een naambord waarvan de rest is weggeroest, een armsein en twee overwegen. De kaart is zes rijen hoger; huizen, uitgangen, trainers en teksten zijn gebleven.
+- Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
+- Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
+
+### [v.0.0.2365] - Oude personages uit de ROM
 - Jordi: "personages eruit idd". Hoenn- en Kanto-personages die nergens voorkomen (gymleaders, Elite Four, Frontier, Red, Leaf, Wally, Oak enz.) zijn uit de game-ROM: 0,17 MB, vrij is nu 12,9 MB.
 - Gebruik je er toch een in een kaart, script of team, dan komt hij vanzelf terug. In de battle sim blijven ze allemaal, want de Ungrounded-teams gebruiken ze.
 - Debugmenu: Wally, Red en Leaf zijn weg als volger.

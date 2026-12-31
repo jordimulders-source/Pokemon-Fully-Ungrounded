@@ -107,6 +107,7 @@ for k,q in REGIO.items():
     elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
+    if 'bordtekst' in q: I['borden']=I['borden'][:len(Z['borden'])-len(q['bordtekst'])]+q['bordtekst']      # vaste borden van de kaart zelf (achteraan in k.borden)
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 WATERPOKE=('poke:WAILMER',)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]

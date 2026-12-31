@@ -205,7 +205,6 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `namen_hoofdletters.py` | Namen gewoon met een hoofdletter (Fisherman Evaristo), nooit helemaal in caps (Jordi, 25 dec). Uitzondering: Bleb Florp en de namen van de leden … |
 | `ongebruikte_teksten.py` | Zoekt (en verwijdert) tekstlabels in data/ waar niets meer naar verwijst. |
 | `ow_species_keep.py` | Verzamelt welke Pokémon-overworldsprites de game echt gebruikt en schrijft src/data/pokemon/ow_species_keep.h (een #define per sPicTable_* die in de … |
-| `personages_keep.py` | Laat ongebruikte Hoenn- en Kanto-personages uit de game-ROM en schrijft src/data/personages_weg.h; draait vanzelf bij `make`. |
 | `plaatsnamen.py` | Zet werktitels van plaatsen (Startstad) om naar de vastgelegde namen (La Caltura) in de documenten waar we nog uit werken. |
 | `repo_check.py` | Houdt de repo leesbaar voor Claude: controleert CLAUDE.md, regels, stand en verwijzingen, en maakt de indexen. |
 | `ruimte.py` | Meet waar de ROM-ruimte in zit, uit pokeemerald.elf (eerst make). python3 tools/grounded/ruimte.py Per onderdeel: aantal en KB; onderaan de … |
@@ -223,6 +222,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `klunp_gevecht.py` | Een nummer onder een echt gevecht met Klunp (Jordi, 26 dec: "geef Klunp een Beheeyem met Dimensional Warp [...] wij vechten met een Singulord, moves … |
 | `leaders_ow.py` | Zet de overworlds van de gymleaders in de game: graphics, palet, tabellen (alleen stilstaande frames, zoals Brawly in Emerald). Bron: … |
 | `model_vs_sprite.py` | Vergelijkvel model ↔ sprite (verplicht vóór Jordi bij elke sprite die uit een model/render komt). Gebruik: python3 tools/grounded/model_vs_sprite.py … |
+| `personages_keep.py` | Bepaalt welke Hoenn- en Kanto-personages (Brock, Flannery, Red...) uit de game-ROM mogen en schrijft src/data/personages_weg.h (een #define per … |
 | `regi_dots_tiles.py` | voegt de Regi-stippen toe aan de Cave-tileset (eenmalig, idempotent). Metatile 0x3A8 = stip uit (uitgesleten kuiltje in de grotvloer), 0x3A9 = stip … |
 | `regi_statue.py` | grijze stenen standbeelden van Regirock/Regice/Registeel (uit de overworld-sprites), op een sokkel, als 32x48 RGBA (2x3 metatiles). Gebruikt door … |
 | `rotom_appliance_icons.py` | itemiconen (24x24, 16 kleuren) voor de Rotom-apparaten. |

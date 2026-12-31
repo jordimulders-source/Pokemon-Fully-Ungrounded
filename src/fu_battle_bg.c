@@ -249,7 +249,7 @@ static u32 ChooseScene(void)
         return FU_BG_NONE;
     }
     if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
-        return FU_BG_NONE;
+        return FU_BG_ONDERWATER;
     for (i = 0; i < ARRAY_COUNT(sSceneByMapsec); i++)
     {
         if (gMapHeader.regionMapSectionId == sSceneByMapsec[i].mapsec)

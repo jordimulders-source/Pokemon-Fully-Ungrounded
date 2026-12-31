@@ -10579,4 +10579,4 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
 - Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
 - Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.
-- Rijdende spooktrein en onder water opnieuw getekend (versie 2, scherper en zonder vlekken); in de galerij naast de oude, nog niet in de ROM.
+- Rijdende spooktrein en onder water opnieuw getekend (versie 2, scherper en zonder vlekken). Onder water is goedgekeurd door Jordi en zit in de ROM en de sim, voor alle duikplekken (nu 38 scènes); in de emulator getest, dag, avond en nacht. De trein wacht op een plek.

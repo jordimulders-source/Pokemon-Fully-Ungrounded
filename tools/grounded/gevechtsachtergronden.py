@@ -791,7 +791,7 @@ R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), 
       ('duister', 'spooktunnel_2', 'spooktunnel'), ('duister', 'onweersmoeras_2', 'onweersmoeras'), ('duister', 'schroothoop_2', 'schroothoop'),
       ('gym', 'gym_ground_2', 'gym_ground'), ('finale_fire_a', 'gym_fire_a', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'),
       ('finale_dragon', 'gym_dragon', 'gym_dragon'), ('finale_ice', 'gym_ice', 'gym_ice'), ('gym_poison', 'gym_poison', 'gym_poison'),
-      ('g3_ijs', 'gletsjer', 'gletsjer'), ('g3_ijs', 'gletsjergrot', 'gletsjergrot'))
+      ('g3_ijs', 'gletsjer', 'gletsjer'), ('g3_ijs', 'gletsjergrot', 'gletsjergrot'), ('g4_water', 'onderwater_2', 'onderwater'))
 # De zaal gaat los bij de laatste Pokemon van een gymleider. groep = bestand in r6 met de standen; beelden = (beeld, beeldjes, schudden 0-6 pixels,
 # lichtflits 0-12: hooguit een per finale); de eerste zes lopen mee met de worp van de laatste Pokemon (de bal gaat open na 38 beeldjes, vanaf 42 zie je de Pokemon; het grote moment dus op 42-44); elk beeld en elke stand is een gewone scene uit de groep (mag dus bewegen: banden, kringen, films), minstens 7 beeldjes in beeld;
 # landing = (beeldjes, schudden, flits) voor de eerste stand, daarna komt de laatste Pokemon het veld op; worp = alleen bij een lange finale: die begint dan meteen na de woorden

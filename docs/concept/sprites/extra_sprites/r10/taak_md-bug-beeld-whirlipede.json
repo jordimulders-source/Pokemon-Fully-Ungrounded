@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, beeld voor de werkplaats: Whirlipede",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "prompt": "Image 1 shows the Pokémon Whirlipede. Image 2 shows two carnival floats, built of paper and wood.\n\nDraw a big paper statue of Whirlipede, made by the same builders as the floats of image 2: the same big pixels, the same simple shapes, the same dark outline.\n\nIt stands on the ground like a big wheel, seen from the side: a round purple shell with one yellow eye in the middle. A small wooden block at the left and one at the right keep it from rolling.\n\nUse image 1 only for the shapes and the colors of Whirlipede, not for the pose. Keep it simple: big clear shapes, few details.\n\nSIZE: only 40 pixels wide and 40 pixels tall. Each pixel is as big as in image 2.\n\nAVOID: small pixels, spoked wheels, a deck, a stand, other Pokémon, people, text.\n\nGRAPHICS: pixel art like a Game Boy Advance Pokémon game. Flat colors, at most 15, no gradients. Plain white background, no shadow.",
+ "bij": [
+  "a:621c236158c410291a7596e57ff85274",
+  "a:2e627ef2d8b2627888c33bc3fcae65a3"
+ ],
+ "results": [],
+ "at": 1798729816126,
+ "waarom": "Jordi: \"vragen we teveel?\" Ja. Nu één beeld per keer, net als bij de praalwagens; ik zet ze zelf in de ruimte."
+}

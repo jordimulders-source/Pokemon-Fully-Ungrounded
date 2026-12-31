@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, beeld voor de werkplaats: Ledinaut",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "prompt": "Image 1 shows the Pokémon Ledinaut. Image 2 shows two carnival floats, built of paper and wood.\n\nDraw a big paper statue of Ledinaut, made by the same builders as the floats of image 2: the same big pixels, the same simple shapes, the same dark outline.\n\nIt stands straight up on both feet on a low square wooden stand, four arms with white gloves held close to its body, wings folded behind its back. It does not fly.\n\nUse image 1 only for the shapes and the colors of Ledinaut, not for the pose. Keep it simple: big clear shapes, few details.\n\nSIZE: only 48 pixels wide and 64 pixels tall. Each pixel is as big as in image 2.\n\nAVOID: small pixels, a flying or jumping pose, wheels, a deck, other Pokémon, people, text.\n\nGRAPHICS: pixel art like a Game Boy Advance Pokémon game. Flat colors, at most 15, no gradients. Plain white background, no shadow.",
+ "bij": [
+  "a:f20a01bd0957a67132f59998612a7a60",
+  "a:2e627ef2d8b2627888c33bc3fcae65a3"
+ ],
+ "results": [],
+ "at": 1798729817105,
+ "waarom": "Jordi: \"vragen we teveel?\" Ja. Nu één beeld per keer, net als bij de praalwagens; ik zet ze zelf in de ruimte."
+}

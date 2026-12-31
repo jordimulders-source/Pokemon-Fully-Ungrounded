@@ -444,6 +444,36 @@
 "kaart": "Rivierdorp"
 },
 {
+"id": "watervalroute",
+"naam": "Yerba Road",
+"werk": "Watervalroute",
+"groep": "Nieuw",
+"v": [
+"watervalroute"
+],
+"kaart": "Watervalroute"
+},
+{
+"id": "wijnvallei",
+"naam": "Malbeca",
+"werk": "Wijnvallei",
+"groep": "Nieuw",
+"v": [
+"wijnvallei"
+],
+"kaart": "Wijnvallei"
+},
+{
+"id": "oerwouddorp",
+"naam": "Copa Cabaña",
+"werk": "Oerwouddorp",
+"groep": "Nieuw",
+"v": [
+"oerwouddorp"
+],
+"kaart": "Oerwouddorp"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

@@ -129,35 +129,94 @@ def kiezels(b, plekken, c, plek):
         if plek[y, X].all() and plek[y + 1, X].all(): b[y, X] = c[0]; b[y + 1, X] = c[1]; b[y, X[-1]] = c[1]
 
 
+def rotsband(b, r, wand, C, gras, sch, seed, maat=1., golf=2.2, wie=0):
+    """doorlopende rotswand op het verticale vlak van een terras (nummer wie): lagen die uitlopen en weer opduiken, bulten van heel ongelijke breedte met een ronde lichte linkerkant en een schaduwkant,
+    scheuren alleen hier en daar, een golvende bovenrand met overhangend gras en puin aan de voet. C = vier tinten, gras = drie tinten. Geeft het masker"""
+    R = np.random.default_rng(seed); idn = r['idn']; vl = wand
+    ruis = lambda per, s_: sum(a * np.sin(KOL * 2 * np.pi / 256 * k + s_ * (j + 1.7) * 2.3) for j, (k, a) in enumerate(((per, 1.), (per * 2 + 1, .6), (per * 3 + 2, .4)))) / 1.5
+    kol = vl.any(0); top = np.where(kol, vl.argmax(0), 0).astype(float); bot = np.where(kol, H - 1 - vl[::-1].argmax(0), 0); ok = np.nonzero(kol)[0]
+    if len(ok) < W: top = np.interp(KOL, ok, top[ok]); bot = np.interp(KOL, ok, bot[ok])
+    glad = lambda a, n: np.convolve(np.pad(a, n, 'wrap'), np.ones(2 * n + 1) / (2 * n + 1), 'valid')
+    top = np.round(glad(top, 4) - .6 - golf * (.5 + .5 * ruis(5, seed))).astype(int); bot = np.round(glad(bot, 3) + .8 * ruis(9, seed + 2)).astype(int)
+    m = (yy >= top[None]) & (yy <= bot[None]) & np.isin(idn, (wie, -1, -2)); hg = np.maximum(bot - top, 1)[None]; v = (yy - top[None]) / hg
+    # lagen: twee grenzen die zwerven; waar ze elkaar of de rand raken loopt een laag uit
+    g1 = .36 + .26 * ruis(4, seed + 5); g2 = .70 + .24 * ruis(6, seed + 9); g1 = np.clip(g1, 0, 1); g2 = np.clip(np.maximum(g2, g1), 0, 1.05); laag = (v > g1[None]).astype(int) + (v > g2[None]); li = np.zeros((H, W)); barst = np.zeros((H, W), bool)
+    for q in range(3):
+        x = -R.uniform(0, 10); rand_ = []
+        while x < W: rand_.append(x); x += np.clip(R.lognormal(2.35, .62), 4, 34) * maat
+        rand_ = np.array(rand_ + [W + 5.]); hel = R.uniform(-.75, .75, len(rand_)); krom = R.uniform(-1.6, 1.6, len(rand_)); n = len(rand_) - 1
+        pos = np.stack([rand_[i] + hel[i] * (yy - bot[None]) + krom[i] * np.sin(yy * .55 + i) for i in range(n + 1)]); i_ = np.clip((pos <= xx[None]).sum(0) - 1, 0, n - 1); a, z = np.take_along_axis(pos, i_[None], 0)[0], np.take_along_axis(pos, i_[None] + 1, 0)[0]; br = np.maximum(z - a, 2); u = np.clip((xx - a) / br, 0, 1)
+        kan = R.uniform(.38, .72, n)[i_]; diep = R.uniform(-.13, .10, n)[i_]; l_ = .60 + diep - np.where(u < kan, .16 * (u / kan) ** 2 - .06, .16 + .30 * (np.clip(u - kan, 0, 1) / (1 - kan)) ** .8); mq = laag == q; li[mq] = l_[mq]; s_ = (z - xx < 1.1) & (R.random(n)[i_] < .45); barst |= s_ & mq
+    og = np.where(v < g1[None], 0, np.where(v < g2[None], g1[None], g2[None])); dv = (v - og) * hg; li += np.where((dv < 1.6) & (og > 0), .15, 0); dn = np.where(v < g1[None], g1[None], np.where(v < g2[None], g2[None], 9)); li -= np.where(((dn - v) * hg < 1.2) & (dn < 1) & (ruis(13, seed + 3)[None] > -.35), .20, 0); li -= .10 * np.clip((v - .72) / .28, 0, 1)
+    tint(b, m, li, C, (.61, .40, .22), 5); b[barst & m & heel(barst & m, 3)] = C[3]; b[m & (yy == bot[None])] = C[3]
+    voet = m[bot, KOL]
+    # puin aan de voet, in een paar hoopjes van ongelijke maat
+    for X in R.choice(256, 9, replace=False):
+        for dx in range(int(R.integers(1, 4))):
+            w, h_ = R.uniform(1.6, 4.2), R.uniform(1.4, 3.2); x = X + dx * 4 + R.uniform(-1, 1); y = bot[int(x) % W] + R.uniform(0, 1.2); q = (np.abs(dx_(x)) / w + np.clip(y - yy, 0, 9) / h_ * .75 < 1) & (yy <= y) & np.isin(idn, (wie, -2)); 
+            if q.sum() < 5: continue
+            b[neer(np.roll(q, 1, 1)) & ~q & (b == L)] = sch; b[q] = np.where(dx_(x) < -.1 * w, C[0], C[1])[q]; b[q & (dx_(x) > .35 * w)] = C[2]; b[q & ~op(q)] = C[3]
+    for k in (1, 2): Y = np.minimum(bot + k, H - 1); q = voet & (b[Y, KOL] == L) & (idn[Y, KOL] == -2); b[Y[q], KOL[q]] = sch
+    # overhangend gras in ongelijke lobben
+    X = 0; hh = np.zeros(W)
+    while X < W: w = int(R.integers(3, 13)); u = (np.arange(w) + .5) / w * 2 - 1; hh[X:X + w] = (R.choice([.25, .6, 1.], p=[.35, .4, .25]) * (2.4 + golf) * np.sqrt(1 - u * u))[:max(0, W - X)]; X += w
+    for x in range(W):
+        y = top[x]; n = int(round(hh[x]))
+        for j in range(-1, n + 1):
+            if m[y + max(j, 0), x]: b[y + j, x] = gras[0] if j < 0 else gras[2] if j == n else gras[1]
+    return m
+
+
+def kei(oog, x, y, br, vorm, zij, mat, groep, a=0.):
+    """losse steen met een eigen omtrek: vorm = veelhoek van voren (x, y in delen van de breedte), zij = veelhoek van opzij (z, y); een schuin vlak links en rechts geeft de kop en de schaduwkant"""
+    g = oog.grond(x, y); q = br * g[2] / oog.f; F = [(i * q, j * q) for i, j in vorm]; Z = [(i * q, j * q) for i, j in zij]; h = max(j for _, j in F)
+    def f(p): p = draai(p, g, a); return np.maximum(np.maximum(veel(p[0], p[1], F), veel(p[2], p[1], Z)), np.maximum(.80 * p[0] - .60 * p[2] - .40 * q, -.62 * p[0] - .55 * p[2] + .25 * p[1] - .42 * q)) * .8
+    return Ding(f, g + (0, h / 2, 0), max(q, h) * 1.1, mat, groep=groep)
+KEI = {'plaat': ([(-.52, 0), (-.46, .20), (-.22, .33), (.20, .40), (.46, .26), (.54, 0)], [(-.34, 0), (-.26, .22), (.0, .42), (.30, .36), (.34, 0)]), 'tand': ([(-.40, 0), (-.36, .34), (-.16, .78), (.02, .86), (.20, .55), (.34, .42), (.44, 0)], [(-.34, 0), (-.20, .55), (.02, .88), (.30, .5), (.34, 0)]),
+       'schuin': ([(-.50, 0), (-.53, .16), (-.30, .30), (.08, .62), (.34, .58), (.46, .22), (.42, 0)], [(-.36, 0), (-.30, .30), (-.04, .62), (.28, .5), (.34, 0)]), 'brok': ([(-.46, 0), (-.50, .30), (-.30, .52), (.02, .46), (.12, .56), (.42, .44), (.52, .14), (.48, 0)], [(-.38, 0), (-.34, .28), (-.10, .56), (.30, .46), (.36, 0)])}
+
+
+def vul(punten):
+    """gevulde veelhoek op pixels"""
+    from PIL import Image, ImageDraw
+    i = Image.new('1', (W, H)); ImageDraw.Draw(i).polygon([(float(x), float(y)) for x, y in punten], fill=1); return np.array(i, bool)
+
+
+def touw(pts):
+    """lijn van 1 pixel door de punten"""
+    from PIL import Image, ImageDraw
+    i = Image.new('1', (W, H)); ImageDraw.Draw(i).line([(float(x), float(y)) for x, y in pts], fill=1); return np.array(i, bool)
+
+
 # ================================================================ 1. Yerba Road: de fabriek met zijn twee roodgestreepte schoorstenen aan de voet van de rode rots
 def watervalroute():
     s = start('watervalroute', [(0, (92, 176, 236), (96, 74, 158), (10, 14, 52)), (17, (200, 234, 244), (252, 164, 122), (40, 58, 116)), (18, (178, 214, 116), (226, 168, 96), (56, 96, 110)), (60, (172, 210, 110), (214, 152, 88), (48, 84, 104)), (111, (134, 184, 88), (164, 106, 78), (28, 54, 80))],
               [(108, 156, 78), (136, 84, 72), (22, 42, 70)]); b = s.img; O = Oog(8., 0., 250.)
     k_ = s.k([(26, 40, 64)], [(54, 30, 58)], [(12, 20, 48)])
     gr = kls(s, [(222, 228, 240), (170, 178, 200), (128, 136, 166), (92, 96, 132), (62, 62, 98)], [(255, 222, 196), (226, 164, 158), (172, 116, 142), (118, 78, 120), (76, 50, 92)], [(146, 160, 206), (102, 114, 168), (70, 80, 134), (48, 54, 104), (30, 34, 76)])
-    ro = kls(s, [(255, 156, 132), (238, 92, 80), (206, 54, 70), (142, 50, 68)], [(255, 164, 122), (238, 92, 82), (192, 54, 78), (126, 43, 71)], [(196, 110, 144), (154, 66, 110), (112, 42, 92), (62, 34, 80)])
-    gl = kls(s, [(200, 244, 252), (112, 190, 232), (62, 118, 186)], [(255, 244, 176), (255, 208, 112), (196, 112, 96)], [(255, 240, 160), (255, 200, 100), (150, 104, 110)])
+    ro = kls(s, [(253, 178, 140), (238, 92, 80), (192, 78, 74), (142, 50, 68)], [(255, 184, 126), (238, 92, 82), (186, 70, 78), (126, 43, 71)], [(146, 124, 162), (154, 66, 110), (88, 54, 104), (62, 34, 80)])
+    gl = kls(s, [(200, 244, 252), (112, 190, 232), (48, 114, 178)], [(255, 244, 176), (255, 208, 112), (140, 86, 124)], [(255, 240, 160), (255, 200, 100), (48, 60, 120)])
     ge = s.k([(252, 214, 74)], [(255, 196, 78)], [(176, 150, 112)])
     bo = kls(s, [(158, 214, 92), (84, 164, 78), (42, 116, 78), (26, 78, 74), (26, 40, 64)], [(244, 188, 92), (188, 126, 72), (130, 82, 74), (84, 52, 72), (54, 30, 58)], [(74, 132, 126), (44, 94, 108), (28, 66, 90), (18, 44, 72), (12, 20, 48)]); BC = [bo + i for i in range(5)]
     gs = kls(s, [(214, 238, 142), (146, 192, 92), (112, 162, 80)], [(250, 206, 124), (180, 122, 80), (144, 92, 74)], [(86, 128, 130), (40, 72, 96), (30, 56, 84)])
-    tc = kls(s, [(250, 190, 140), (226, 142, 100), (186, 98, 80), (142, 50, 68), (86, 40, 58)], [(255, 196, 128), (236, 132, 90), (184, 84, 78), (126, 43, 71), (76, 30, 58)], [(140, 128, 166), (106, 90, 140), (76, 62, 114), (62, 34, 80), (30, 24, 62)])
-    za = kls(s, [(250, 228, 180), (240, 214, 164), (212, 172, 124)], [(255, 214, 152), (246, 184, 122), (206, 130, 98)], [(132, 140, 176), (110, 116, 158), (78, 82, 128)])
-    wa = kls(s, [(208, 246, 252), (110, 210, 232), (62, 178, 214), (34, 112, 170)], [(255, 226, 180), (238, 172, 150), (196, 124, 146), (116, 74, 130)], [(150, 184, 234), (86, 124, 192), (52, 86, 158), (28, 48, 112)])
+    tc = kls(s, [(253, 178, 140), (220, 152, 106), (192, 78, 74), (142, 50, 68), (86, 40, 58)], [(255, 184, 126), (224, 132, 94), (186, 70, 78), (126, 43, 71), (76, 30, 58)], [(146, 124, 162), (94, 86, 134), (88, 54, 104), (62, 34, 80), (30, 24, 62)])
+    za = kls(s, [(250, 228, 180), (240, 214, 164), (220, 152, 106)], [(255, 214, 152), (246, 184, 122), (224, 132, 94)], [(132, 140, 176), (110, 116, 158), (94, 86, 134)])
+    wa = kls(s, [(208, 246, 252), (110, 210, 232), (62, 178, 214), (48, 114, 178)], [(255, 226, 180), (238, 172, 150), (196, 124, 146), (140, 86, 124)], [(150, 184, 234), (86, 124, 192), (52, 86, 158), (48, 60, 120)])
     G = [.70, .50, .36, .22]; TM = Mat(tc, 5, [.80, .60, .44, .26], tex=breuken(None, 3, .80, True)); D = []
     # rode rotswand met een terras erachter
-    LA = [(-36, 43), (-15, 42.4), (-7, 44), (2, 46), (9, 45), (18, 42.4), (38, 43)]; HT = 2.5
+    LA = [(-36, 40), (-22, 41), (-14, 45), (-7, 47), (1, 45), (8, 48), (14, 46.5), (20, 43), (38, 41)]; HT = 2.5
     D.append(Ding(lambda p: np.maximum(p[1] - HT, veel(p[0], p[2], [*LA, (80, 45), (80, 200), (-80, 200), (-80, 45)]) + .5) * .8, (0, 0, 100), 130, Mat(L, 1), rand=False))
-    D += wandrots(O, LA, 0, HT * .98, TM, 5, 700, (2.6, 4.4)); nw = len(D)
+    nw = len(D)
     # schoorstenen: taps, met een rand bovenaan, twee rode banden en een open, naar ons toe gekantelde mond
     def schoorsteen(x, y, q, id_):
-        g = O.grond(x, y); h = 6.1 * q; R = lambda t: (.98 + .72 * (1 - t) ** 1.9) * q
+        g = O.grond(x, y); h = 6.1 * q; vx, vz = g[0] / np.hypot(g[0], g[2]), g[2] / np.hypot(g[0], g[2]); diep = lambda p: (p[0] - g[0]) * vx + (p[2] - g[2]) * vz; R = lambda t: (.98 + .72 * (1 - t) ** 1.9) * q
         def f(p):
-            t = np.clip((p[1]) / h, 0, 1); r_ = np.hypot(p[0] - g[0], p[2] - g[2]); rd = R(t) + .10 * q * (t > .90); kap = p[1] - h - (p[2] - g[2]) * .22; return np.maximum(np.maximum(r_ - rd, kap), -np.maximum(r_ - rd + .20 * q, -(kap + .9 * q))) * .7
+            t = np.clip((p[1]) / h, 0, 1); r_ = np.hypot(p[0] - g[0], p[2] - g[2]); rd = R(t) + .10 * q * (t > .90); kap = p[1] - h - diep(p) * .22; return np.maximum(np.maximum(r_ - rd, kap), -np.maximum(r_ - rd + .20 * q, -(kap + .9 * q))) * .7
         def tex(p, n, li):
-            t = p[1] / h - (p[2] - g[2]) * .02; bn = (t > .69) & (t < .855) | (t > .50) & (t < .60); r_ = np.hypot(p[0] - g[0], p[2] - g[2]); a = np.clip((p[0] - g[0]) / R(np.clip(t, 0, 1)), -1, 1); li = np.where(n[1] < .5, .60 - .42 * a + .28 * np.exp(-((a + .42) / .22) ** 2) - .10 * (a > .72) - .12 * (a < -.86), li)
+            t = p[1] / h - diep(p) * .02; bn = (t > .69) & (t < .855) | (t > .50) & (t < .60); r_ = np.hypot(p[0] - g[0], p[2] - g[2]); a = np.clip(((p[0] - g[0]) * vz - (p[2] - g[2]) * vx) / R(np.clip(t, 0, 1)), -1, 1); li = np.where(n[1] < .5, .60 - .42 * a + .28 * np.exp(-((a + .42) / .22) ** 2) - .10 * (a > .72) - .12 * (a < -.86), li)
             tn = (li < .80).astype(int) + (li < .56) + (li < .34); v = np.where(bn, ro + tn, -1); bin_ = (r_ < R(np.clip(t, 0, 1)) - .06 * q) & (n[1] < .6); v = np.where(bin_, np.where(a > .25, gr + 4, k_), v); return li, v
         D.append(Ding(f, g + (0, h / 2, 0), h * .62, Mat(gr, 5, [.84, .60, .38, .22], tex=tex), groep=800 + id_)); return O.scherm(g[0], h, g[2])
-    sA = schoorsteen(127, 52, 1.03, 0); sB = schoorsteen(229, 48, .98, 1)
+    sA = schoorsteen(127, 52, 1.03, 0); sB = schoorsteen(214, 50, .96, 1)
     # fabriek: onderbouw met waarschuwingsband en glazen deur, daarop een teruggezette verdieping met grote ramen
     P = Plek(O.grond(52, 57), .36); w, h, d = 3.7, 1.95, 1.9; px = P.c[2] / O.f
     def onderbouw(p, n, li):
@@ -177,28 +236,33 @@ def watervalroute():
         v[voor & (np.abs(vak_ - .5) > .5 - .5 * px / 1.62)] = gr + 3; return li, v
     D.append(P.ding(lambda q: doos3((q[0], q[1], q[2] - .10 * (q[1] - h)), (0, h + .80, .30), (w - .42, .82, d - .55), .08), 4.6, Mat(gr, 5, G, tex=boven), 812, hoog=h + .8))
     # keien van de kaart
-    for i, (x, y, a, e) in enumerate(((103, 63, 13, 9), (224, 93, 14, 11), (235, 95, 8, 6), (12, 68, 12, 8))): D.append(steen(O, x, y, a, e, Mat(tc, 5, [.74, .54, .36, .20]), i + 3, 900 + i))
+    KM = Mat(tc, 5, [.70, .50, .33, .18])
+    for i, (x, y, br, v_, a) in enumerate(((98, 60, 15, 'schuin', .25), (106, 62, 7, 'plaat', -.2), (222, 94, 17, 'brok', .2), (234, 97, 10, 'plaat', -.3), (13, 69, 12, 'tand', .3), (22, 71, 8, 'plaat', .1))): D.append(kei(O, x, y, br, *KEI[v_], KM, 900 + i, a))
     r = reken(O, D, 200.); idn = r['idn']; gnd = (idn == -2) & (yy > 34)
     # pad: van de fabrieksdeur naar voren, met een aftakking tussen de schoorsteen en de strijdplek door
     sch = gnd & (r['sch'] < .5); yk = [57, 60, 64, 70, 80, 92, 112]; mid = np.interp(yy, yk, [42, 50, 72, 88, 95, 104, 118]); hw = np.interp(yy, yk, [6, 14, 21, 17, 17, 20, 27]); golf_ = 1.2 * np.sin(yy * .5) + 1.0 * np.sin(yy * .23)
     e = np.abs(xx - mid + golf_) - hw; pad = gnd & (yy > 60) & (e < 0); pad |= gnd & (np.abs(yy - 61.5 - .7 * np.sin(xx * .19)) < 2.6) & (xx > 38) & (xx < 60); pad = heel(pad, 9)
     rand = pad & ~(np.roll(pad, 1, 1) & np.roll(pad, -1, 1) & neer(pad) & op(pad)); b[pad] = za + 1; b[rand] = za + 2; zand_(b, pad & ~rand, (za, za + 1, za + 2), 4, 58)
     b[sch & ~pad] = gs + 2; b[sch & pad] = za + 2
+    q = pad & (yy < 64) & ((xx < 48) | (xx > 71)); b[q] = np.where(xx < 48, gs + 2, L)[q]
     # vijver met een zandrand, een diepe achterkant en waterplanten
     vp = (24, 86, 25, 8.5); h_ = np.arctan2((yy - vp[1]) / vp[3], dx_(vp[0]) / vp[2]); vf = np.hypot(dx_(vp[0]) / vp[2], (yy - vp[1]) / vp[3]) / (1 + .06 * np.sin(h_ * 3 + 1) + .04 * np.sin(h_ * 5)); wt = vf < 1; oe = (vf < 1.13) & ~wt
     b[oe] = za + 1; b[oe & ~neer(vf < 1.13)] = za; b[oe & ~op(vf < 1.13)] = za + 2; b[wt] = wa + 2; b[wt & ~neer(wt, 3)] = wa + 3; b[wt & neer(wt, 3) & ~neer(wt, 4) & (np.sin(xx * .7) > -.3)] = wa + 1
     q = np.roll(gnd, 0) & (vf < 1.25) & ~(vf < 1.13) & (yy > vp[1]) & (b == L); b[q] = gs + 2
     # begroeiing
     vrij = gnd & (b == L) & (yy > 40) & (schijf(FOE, 6) > 1)
-    for x, y, a in ((108, 52, 4), (156, 52, 4.4), (197, 53, 4), (6, 55, 5), (54, 75, 5), (212, 95, 6), (246, 60, 5)): struik(b, x, y, a, BC, gs + 2, gnd)
+    for x, y, a in ((108, 52, 4), (156, 52, 4.4), (190, 52, 4), (6, 55, 5), (54, 75, 5), (212, 95, 6), (246, 60, 5)): struik(b, x, y, a, BC, gs + 2, gnd)
     for j, (x, y, h_) in enumerate(((165, 52, 3), (171, 54, 3), (177, 52, 3), (183, 54, 3), (141, 94, 5), (150, 95, 5), (161, 96, 5), (145, 102, 7), (156, 103, 7), (171, 98, 7), (181, 100, 7), (166, 107, 7), (178, 109, 7), (192, 107, 7), (12, 100, 5), (52, 97, 5), (60, 99, 5))): b[(ell(x + 1, y + .5, h_ * .8, 1.4) < 1) & vrij] = gs + 2; graspol(b, x, y, h_, (bo, bo + 1, bo + 2), 0, vrij, j)
     polletjes(b, ((72, 58), (100, 50), (208, 54), (20, 72), (206, 98), (232, 104), (134, 84), (112, 58), (30, 62)), gs + 1, vrij & (b == L))
     # lucht en bos: twee rijen, achteraan laag en donker, vooraan hoog op het terras
-    b[(idn == 0) | (yy < 24) & np.isin(idn, (-1, -2))] = L; b[(yy > 11 + 3 * np.sin(KOL * 2 * np.pi / 256 * 5)[None]) & (yy < 21.5 + 1.6 * np.sin(KOL * 2 * np.pi / 256 * 9)[None] + 1.1 * np.sin(KOL * 2 * np.pi / 256 * 22 + 1)[None]) & np.isin(idn, (0, -1, -2))] = bo + 4
+    b[(idn == 0) | (yy < 24) & np.isin(idn, (-1, -2))] = L; b[(yy > 15 + 1.5 * np.sin(KOL * 2 * np.pi / 256 * 5)[None]) & (yy < 21.5 + 1.6 * np.sin(KOL * 2 * np.pi / 256 * 9)[None] + 1.1 * np.sin(KOL * 2 * np.pi / 256 * 22 + 1)[None]) & np.isin(idn, (0, -1, -2))] = bo + 4
     for x, y, a in ((15, 14, 8), (36, 15, 9), (55, 13, 8), (75, 14, 9), (95, 15, 8), (112, 13, 7), (138, 13, 8), (156, 14, 9), (177, 13, 8.5), (198, 15, 9), (218, 14, 8), (238, 13, 9), (253, 15, 8)): boomkroon(b, x, y, a, [bo + 2, bo + 2, bo + 3, bo + 4, bo + 4], True)
-    vt = np.where(np.isin(idn, range(1, nw)).any(0), np.argmax(np.isin(idn, range(1, nw)), 0), 32)
-    bomenrij(b, [(x, vt[x % W] - 3 + (i % 3 == 1) * 2, a, i + 1) for i, (x, a) in enumerate(((3, 11), (26, 9), (47, 11.5), (69, 8.5), (90, 11), (109, 9.5), (147, 11), (168, 9), (188, 10.5), (213, 8), (247, 9)))], BC, (tc + 2, tc + 3, k_), gs + 2, idn == 0)
-    zet(b, r, D, k_, kies=list(range(1, len(D)))); naden(b, idn, range(1, nw), k_, tc + 3); zoom(b, idn, list(range(1, nw)), (gs, bo + 1, bo + 2), 3, tc + 4, gs + 2, zwart=k_)
+    # bomen in groepjes: een grote met kleine ernaast en erachter, open plekken ertussen
+    ST = (tc + 2, tc + 3, k_); GR = [bo + 1, bo + 2, bo + 2, bo + 3, bo + 4]
+    bomenrij(b, [(x, v, a, i + 40) for i, (x, v, a) in enumerate(((41, 23, 5.5), (60, 24, 6.5), (99, 23, 5), (107, 24, 6), (150, 23, 5.5), (190, 24, 6), (240, 23, 5.5)))], GR, ST, gs + 2, idn == 0)
+    bomenrij(b, [(x, v, a, i + 1) for i, (x, v, a) in enumerate(((22, 26, 8), (8, 28, 11), (52, 27, 7), (70, 29, 11.5), (84, 28, 7.5), (163, 29, 11.5), (177, 27, 8), (150, 29, 6.5), (234, 27, 8), (247, 29, 11)))], BC, ST, gs + 2, idn == 0)
+    wand = (idn == 0) & (r['n'][1] < .5); rotsband(b, r, wand, (tc, tc + 1, tc + 2, tc + 3), (gs, bo + 1, bo + 2), gs + 2, 5, 1.15, 3.6)
+    zet(b, r, D, k_, kies=list(range(1, len(D))))
     # strijdplekken: aangestampt zand op rode rots, met gras langs de rand
     for p_, sd in ((FOE, 5), (ME, 8)):
         m, al = plaat(b, p_, (za, za + 1, za + 2), (tc + 1, tc + 2, tc + 3, tc + 4), gs + 2, sd, 9, .05, (BC[:3], 3.6)); f = schijf(p_)
@@ -209,7 +273,7 @@ def watervalroute():
     for x, y in ((14, 90), (18, 91), (33, 84)): q = (ell(x, y, 3.2, 1.3) < 1) & wt; b[q] = bo + 1; b[q & ~op(q)] = bo + 3; b[y - 1, x - 1:x + 1] = bo
     gf = kls(s, [(150, 226, 240), (98, 202, 228), (74, 186, 218)], [(250, 200, 162), (224, 156, 150), (206, 134, 148)], [(120, 156, 214), (74, 110, 180), (58, 92, 164)]); s.kring(gf, 3, 30)
     for k, (x, y, w_) in enumerate(((8, 85, 3), (22, 82, 3), (27, 88, 4), (38, 88, 3), (9, 88, 2), (41, 84, 2), (24, 92, 3))): X = np.arange(x - w_, x + w_ + 1); q = wt[y, X] & (b[y, X] == wa + 2); b[y, X[q]] = gf + k % 3
-    hemel(s, (204, 6, 5.4), (78, 8, 6.4), (112, 7, 4.4))
+    hemel(s, (194, 8, 4.4), (100, 8, 4.4), (108, 6, 4.4))
     # stoom: wolkjes die uit de schoorstenen opbollen, met de wind naar rechts drijven en oplossen
     def damp(i, f, x0, y0, len_, seed, q=1.):
         for k in range(4):
@@ -222,9 +286,9 @@ def watervalroute():
     st_ = s.k([(255, 255, 255)], [(255, 240, 218)], [(176, 190, 226)])
     def stand(o, f):
         i = o.copy(); kop = np.isin(idn, (nw, nw + 1)) | (o == k_) & (yy < 40)                               # de wolkjes komen achter de voorrand van de mond vandaan
-        damp(i, f, 128, 5.5, 34, 0); damp(i, f + 0, 230, 9., 26, 2, .8); voor = kop & (yy > np.where(xx < 180, 9, 13)); i[voor] = o[voor]; return i
+        damp(i, f, 128, 5.5, 34, 0); damp(i, f + 0, 215, 8., 28, 2, .8); voor = kop & (yy > np.where(xx < 180, 9, 12)); i[voor] = o[voor]; return i
     basis = {0: b, 1: s.anders[1], 2: s.anders[2]}; B_ = {t: [stand(i, f) for f in range(8)] for t, i in basis.items()}; s.img = B_[0][0]; s.anders = {t: B_[t][0] for t in (1, 2)}
-    for X, Y, br, ho in ((120, 0, 48, 16), (224, 0, 32, 16)):
+    for X, Y, br, ho in ((120, 0, 48, 16), (208, 0, 48, 16)):
         v = (xx >= X) & (xx < X + br) & (yy >= Y) & (yy < Y + ho)
         for t in basis: B_[t] = [np.where(v, i, B_[t][0]) if 0 else i for i in B_[t]]
         s.film((X, Y, br, ho), {t: [np.where(v, i, (s.anders.get(t, s.img))) for i in B_[t]] for t in basis}, 12)
@@ -286,33 +350,59 @@ def ranken(b, x0, x1, y0, y1, h, C, dr, ho, grd, seed, plek=None, druif=1.):
         x += h * r.uniform(.65, 1.05)
 
 
+def wijnrij(b, O, hoog, A, B, C, dr, ho, grd, seed, plek, dik=1.15, top=2.0, paal=3.4):
+    """een rij wijnranken in de ruimte, van A (dichtbij) naar B (ver weg), punten (x, z) op grondhoogte hoog: palen met twee draden, kromme stammetjes en een smalle bladwand met gaten waar de draden te zien zijn;
+    alles krimpt met de afstand"""
+    R = np.random.default_rng(seed); A, B = np.array(A, float), np.array(B, float); lg = np.hypot(*(B - A)); pt = lambda s_, y: (lambda q: O.scherm(q[0], hoog + y, q[1]))(A + (B - A) * s_ / lg); sc = lambda s_: O.f / (A + (B - A) * s_ / lg)[1]; al = plek
+    s0 = np.arange(0, lg, .25); P0 = [pt(s_, 0) for s_ in s0]; br = [max(.8, .42 * sc(s_)) for s_ in s0]
+    str_ = vul([(x - w * .9, y + w * .28) for (x, y), w in zip(P0, br)] + [(x + w * 1.1, y - w * .1) for (x, y), w in zip(P0[::-1], br[::-1])]) & al; b[str_] = grd[0]; b[str_ & ~op(str_)] = grd[1]
+    for h_ in (.95, top - .12): q = touw([pt(0, h_), pt(lg * .6, h_)]) & al; b[q] = ho + 3
+    for s_ in np.arange(paal * .5, lg, 1.6)[::-1]:                                                                                     # stammetjes
+        w = sc(s_); x, y = pt(s_, 0); x1, y1 = pt(s_ + .15 * np.sin(s_ * 5), 1.0); q = touw([(x, y), (x + .1 * w * np.sin(s_ * 3), (y + y1) / 2), (x1, y1)]) & al; b[q] = ho + 3
+    gat = lambda s_: np.sin(s_ * 1.13 + seed) + .7 * np.sin(s_ * 2.31 + seed * 2) < -1.05
+    for s_ in np.arange(0, lg, .42)[::-1]:                                                                                             # blad: losse plukken van ongelijke maat, samen een wand; licht op de bovenkant
+        if gat(s_): continue
+        w = sc(s_)
+        for h_, k in sorted(((R.uniform(.72, 1.0), 2), (R.uniform(1.15, 1.45), 1), (R.uniform(1.6, 1.95), 0)), key=lambda q: q[0]):
+            if k == 2 and R.random() < .35: continue
+            q_ = R.uniform(.26, .52) * w; x, y = pt(s_ + R.uniform(-.2, .2), h_); x += R.uniform(-.10, .10) * w; dx, dy = dx_(x) / (q_ * 1.1), (yy - y) / (q_ * .82); g_ = 1 + .16 * np.sin(np.arctan2(dy, dx) * 5 + s_ * 7); m = (np.hypot(dx, dy) < g_) & al; l_ = -dx * .40 - dy * .75 + (.42, 0, -.42)[k] + R.uniform(-.14, .14); tint(b, m, l_, C[:4], (.72, .05, -.62), 2)
+        if R.random() < .36 and w > 3.4:                                                                                               # druiven onder het blad
+            x, y = pt(s_, R.uniform(.62, .85)); x, y = int(round(x)), int(round(y)); T = ("ab", "bc") if w < 4.6 else ("ab.", "bbc", ".c.")
+            for j, r_ in enumerate(T):
+                for i, c in enumerate(r_):
+                    if c != '.' and 0 <= y + j < H and al[y + j, (x + i) % W]: b[y + j, (x + i) % W] = dr + 'abc'.index(c)
+    for s_ in [*np.arange(0, lg * .75, paal)][::-1]:                                                                                         # palen steken boven het blad uit
+        w = sc(s_); x, y = pt(s_, 0); y1 = pt(s_, top + .28)[1]; X = int(round(x)); n = 2 if w > 5.2 else 1; bl = np.isin(b, C[:4]) & (yy > y1 + .45 * w) & (yy < pt(s_, .8)[1]) & (s_ > 0)
+        for i in range(n): q = (xx == X + i) & (yy >= round(y1)) & (yy <= round(y)) & al & ~bl; b[q] = ho + (1 if i == 0 else 3) if n > 1 else ho + 2
+
+
 def wijnvallei():
     s = start('wijnvallei', [(0, (250, 214, 148), (98, 44, 108), (16, 16, 58)), (13, (255, 242, 200), (250, 142, 110), (62, 62, 124)), (14, (214, 214, 118), (214, 130, 92), (70, 92, 116)), (50, (196, 206, 98), (196, 108, 82), (56, 80, 110)), (111, (150, 172, 74), (134, 66, 76), (32, 50, 86))],
               [(138, 150, 70), (112, 52, 72), (26, 40, 78)]); b = s.img; YH = 4.; O = Oog(8., YH, 250.)
     k_ = s.k([(46, 38, 56)], [(52, 22, 52)], [(16, 16, 46)])
-    oc = kls(s, [(246, 192, 120), (240, 142, 78), (204, 106, 82), (156, 78, 68)], [(255, 182, 108), (238, 116, 74), (202, 86, 77), (142, 58, 70)], [(138, 122, 156), (114, 82, 130), (92, 70, 122), (66, 56, 104)])
+    oc = kls(s, [(244, 180, 122), (240, 142, 78), (204, 106, 82), (156, 78, 68)], [(253, 172, 109), (238, 116, 74), (202, 86, 77), (142, 58, 70)], [(137, 119, 156), (114, 82, 130), (92, 70, 122), (66, 56, 104)])
     mu = kls(s, [(190, 240, 214), (128, 210, 190), (82, 156, 156), (54, 106, 122)], [(252, 206, 160), (214, 150, 136), (152, 96, 122), (98, 56, 96)], [(136, 164, 206), (92, 122, 176), (62, 86, 144), (40, 54, 106)])
     st = kls(s, [(250, 226, 178), (214, 198, 190), (164, 146, 154)], [(252, 190, 138), (226, 158, 146), (162, 98, 120)], [(134, 138, 180), (116, 124, 174), (74, 80, 134)])
-    tc = kls(s, [(238, 164, 122), (204, 106, 82), (156, 78, 68), (104, 52, 60)], [(250, 160, 110), (202, 86, 77), (142, 58, 70), (94, 34, 62)], [(136, 116, 156), (92, 70, 122), (66, 56, 104), (42, 32, 76)])
-    ho = kls(s, [(246, 192, 120), (208, 152, 98), (156, 78, 68), (104, 52, 60)], [(255, 182, 108), (206, 116, 84), (142, 58, 70), (94, 34, 62)], [(138, 122, 156), (88, 84, 130), (66, 56, 104), (42, 32, 76)])
+    tc = kls(s, [(244, 180, 122), (204, 106, 82), (156, 78, 68), (104, 52, 60)], [(253, 172, 109), (202, 86, 77), (142, 58, 70), (94, 34, 62)], [(137, 119, 156), (92, 70, 122), (66, 56, 104), (42, 32, 76)])
+    ho = kls(s, [(244, 180, 122), (208, 152, 98), (156, 78, 68), (104, 52, 60)], [(253, 172, 109), (206, 116, 84), (142, 58, 70), (94, 34, 62)], [(137, 119, 156), (88, 84, 130), (66, 56, 104), (42, 32, 76)])
     bo = kls(s, [(214, 224, 92), (136, 178, 68), (78, 134, 66), (42, 94, 68), (46, 38, 56)], [(252, 184, 88), (196, 112, 70), (138, 70, 74), (90, 40, 70), (52, 22, 52)], [(102, 144, 128), (62, 104, 112), (40, 74, 96), (26, 50, 80), (16, 16, 46)]); BC = [bo + i for i in range(5)]
     gs = kls(s, [(236, 232, 146), (166, 184, 92), (134, 158, 82)], [(252, 182, 112), (168, 85, 86), (132, 60, 82)], [(98, 126, 138), (47, 68, 108), (34, 53, 95)])
     za = kls(s, [(250, 226, 178), (250, 226, 178), (208, 152, 98)], [(252, 190, 138), (252, 190, 138), (206, 116, 84)], [(134, 138, 180), (134, 138, 180), (88, 84, 130)])
     dr = kls(s, [(206, 140, 226), (142, 74, 184), (84, 40, 122)], [(236, 126, 176), (164, 58, 136), (96, 28, 92)], [(150, 122, 206), (98, 76, 170), (54, 40, 112)])
     wa = kls(s, [(214, 246, 244), (120, 208, 226), (64, 170, 208), (38, 108, 168)], [(255, 220, 170), (236, 150, 140), (178, 88, 128), (106, 48, 110)], [(156, 186, 232), (90, 124, 192), (54, 84, 158), (30, 48, 112)])
-    rd = kls(s, [(236, 92, 80), (178, 52, 68)], [(236, 84, 76), (164, 40, 66)], [(150, 68, 114), (94, 40, 90)])
+    rd = kls(s, [(236, 92, 80), (156, 78, 68)], [(236, 84, 76), (142, 58, 70)], [(150, 68, 114), (66, 56, 104)])
     G = [.72, .52, .36, .22]; D = []; HT = 2.4
     # bovenste terras achter een roodbruine rotsrand
-    LA = [(-46, 50), (-20, 50), (-11, 48.5), (-2, 50.5), (8, 52.5), (18, 50.5), (30, 48), (46, 48)]
+    LA = [(-46, 47), (-24, 47.5), (-15, 51), (-6, 49.5), (3, 52), (12, 53.5), (20, 49.5), (31, 50), (46, 47)]
     D.append(Ding(lambda p: np.maximum(p[1] - HT, veel(p[0], p[2], [*LA, (90, 48), (90, 200), (-90, 200), (-90, 50)]) + .5) * .8, (0, 0, 100), 130, Mat(L, 1), rand=False))
-    D += wandrots(O, LA, 0, HT * .98, Mat(tc, 4, [.76, .56, .38], tex=breuken(None, 8, .8, True)), 11, 700, (2.2, 5.2)); nw = len(D)
+    nw = len(D)
     # huis met pannendak op het terras
-    z = 58.; P = Plek(((133 - O.cx) * z / O.f, HT, z), .42); px = z / O.f; w, h, d, rh = 3.5, 2.5, 2.2, 2.5
+    z = 60.; P = Plek(((137 - O.cx) * z / O.f, HT, z), .68); px = z / O.f; w, h, d, rh = 3.8, 2.6, 2.3, 2.5
     def muur(p, n, li):
-        q = P.q(p); nx, ny, nz = P.zijde(n); y = q[1]; v = np.full(len(li), -1); voor, zij = nz < -.6, nx > .6; v[voor] = np.where(y < .55, st + 1, np.where(y > h - .55, mu + 2, mu + 1))[voor]; v[zij] = np.where(y < .55, st + 2, np.where(y > h - .4, mu + 2, mu + 2))[zij]; v[voor & (y < .55) & (y > .55 - px)] = st; v[voor & (q[0] < -w + 1.4 * px) & (y > .55)] = mu
-        for X in (-2.1, 2.1): r_ = np.maximum(np.abs(q[0] - X) - .52, np.abs(y - 1.38) - .42); v[voor & (r_ < px * .95)] = ho + 3; m = voor & (r_ < 0); v[m] = np.where(q[0] - X + (y - 1.38) < 0, ra, ra + 1)[m]; m = voor & (np.abs(q[0] - X) < .7) & (y < .97) & (y > .97 - 1.1 * px); v[m] = st
-        m = voor & (np.abs(q[0]) < .72) & (y < 1.95); v[m] = ho; m = voor & (np.abs(q[0]) < .48) & (y < 1.75); v[m] = np.where(q[0] < .14, rd, rd + 1)[m]; m = voor & (np.abs(q[0] + .06) < .2) & (np.abs(y - 1.3) < .2); v[m] = ra
-        m = zij & (np.maximum(np.abs(q[2]) - .55, np.abs(y - 1.4) - .42) < 0); v[m] = ra + 1; return li, v
+        q = P.q(p); nx, ny, nz = P.zijde(n); y = q[1]; v = np.full(len(li), -1); voor, zij = nz < -.6, nx > .6; v[voor] = np.where(y < .55, st + 1, np.where(y > h - .55, mu + 2, mu + 1))[voor]; v[zij] = mu + 2; v[voor & (y < .55) & (y > .55 - px)] = st; v[voor & (q[0] < -w + 1.4 * px) & (y > .55)] = mu + 1
+        for X in (-2.25, 2.25): r_ = np.maximum(np.abs(q[0] - X) - .62, np.abs(y - 1.45) - .46); v[voor & (r_ < px)] = ho + 3; m = voor & (r_ < 0); v[m] = np.where(q[0] - X + (y - 1.45) < .1, ra, ra + 1)[m]
+        m = voor & (np.abs(q[0]) < .72) & (y < 1.95); v[m] = ho; m = voor & (np.abs(q[0]) < .48) & (y < 1.75); v[m] = np.where(q[0] < .14, ho + 2, ho + 3)[m]; m = voor & (np.abs(q[0] + .06) < .2) & (np.abs(y - 1.3) < .2); v[m] = ra
+        m = zij & (np.maximum(np.abs(q[2]) - .55, np.abs(y - 1.4) - .42) < px * .95); v[m] = ho + 3; m = zij & (np.maximum(np.abs(q[2]) - .55, np.abs(y - 1.4) - .42) < 0); v[m] = ra + 1; return li, v
     ra = s.k([(186, 238, 240), (90, 172, 204)], [(255, 238, 160), (255, 196, 96)], [(255, 236, 150), (246, 184, 96)])
     D.append(P.ding(lambda q: doos3(q, (0, h / 2, 0), (w, h / 2 + .05, d), .06), 5, Mat(mu, 4, tex=muur), 810, hoog=1.2)); f_, tx = pannendak(P, px, w, h, d, rh, .55, oc, mu + 2); D.append(P.ding(f_, 6, Mat(oc, 4, tex=tx), 811, hoog=h + 1)); D.append(P.ding(lambda q: doos3(q, (0, .12, -d - .45), (1.0, .14, .5), .04), 4, Mat(st, 3, [.7, .4]), 812))
     # trap door de rotsrand, in het verlengde van het pad
@@ -321,15 +411,16 @@ def wijnvallei():
     def ttx(p, n, li): return li, np.where(n[1] > .6, ho, np.where(T.q(p)[1] % (HT / nt) > HT / nt - .16, ho + 1, ho + 2))
     D.append(T.ding(trede, 6, Mat(st, 3, tex=ttx), 820, hoog=1.)); 
     for x in (-1.62, 1.62): D.append(T.ding(lambda q, x=x: doos3((q[0], q[1] - np.clip(q[2] - .3, 0, 3.2) * HT / 3.4, q[2]), (x, .15, 1.9), (.26, .5, 1.9), .06), 6, Mat(ho, 4, [.7, .45, .3]), 821 + (x > 0), hoog=1.))
-    # brug over de rivier: een licht gebogen dek van planken op balken, met leuningen
-    zb = lambda y: O.f * O.eh / (y - YH); bz0, bz1 = zb(98.), zb(69.); BL = (bz1 - bz0) / 2; B = Plek(((93.5 - O.cx) * (bz0 + bz1) / 2 / O.f, 0, (bz0 + bz1) / 2), -.10); bg = lambda q: .30 + .75 * (1 - (q[2] / BL) ** 2)
-    def dek(q): return np.maximum(np.maximum(np.abs(q[0]) - 1.12, np.abs(q[1] - bg(q)) - .12), np.abs(q[2]) - BL) * .8
+    # lage gebogen brug schuin over de rivier: planken dwars op de boog, een zware zijbalk met de boog eronder, palen en leuningen
+    pa, pb = O.f * O.eh / (94. - YH), O.f * O.eh / (77. - YH); PA, PB = np.array([(60. - O.cx) * pa / O.f, 0, pa]), np.array([(107. - O.cx) * pb / O.f, 0, pb]); v_ = PB - PA; BL = np.hypot(v_[0], v_[2]) / 2; B = Plek((PA + PB) / 2, np.arctan2(v_[0], v_[2])); bh = 1.25; bg = lambda z: .16 + bh * (1 - (z / BL) ** 2); BW = 1.05
+    def dek(q): return np.maximum(np.maximum(np.abs(q[0]) - BW, np.abs(q[1] - bg(q[2])) - .11), np.abs(q[2]) - BL) * .75
     def dtx(p, n, li):
-        q = B.q(p); g = (q[2] + BL) / .62; i = np.floor(g).astype(int); pp = p[2] / O.f / .22; R = np.random.default_rng(3).random(60)[np.clip(i, 0, 59)]; v = np.where(R < .25, ho, np.where(R > .8, ho + 2, ho + 1)); v = np.where((g % 1) * .62 < pp * .32, ho + 3, v); v = np.where(n[1] < .5, ho + 3, v); return li, v
+        q = B.q(p); g = (q[2] + BL) / .66; i = np.floor(g).astype(int); pp = p[2] / O.f; R_ = np.random.default_rng(3).random(60)[np.clip(i, 0, 59)]; v = np.where(R_ < .22, ho, np.where(R_ > .80, ho + 2, ho + 1)); v = np.where((g % 1) * .66 < pp * 1.2, ho + 2, v); v = np.where(n[1] < .4, ho + 3, v); return li, v
     D.append(B.ding(dek, BL + 2, Mat(ho, 4, tex=dtx), 830))
-    for x in (-1.18, 1.18):
-        D.append(B.ding(lambda q, x=x: np.maximum(np.maximum(np.abs(q[0] - x) - .13, np.abs(q[1] - bg(q) + .10) - .30), np.abs(q[2]) - BL - .1) * .8, BL + 2, Mat(ho, 4, [.66, .42, .28]), 831 + (x > 0)))
-        D.append(B.ding(lambda q, x=x: np.minimum(np.maximum(np.maximum(np.abs(q[0] - x) - .10, np.abs(q[1] - bg(q) - .92) - .10), np.abs(q[2]) - BL + .05), np.min([doos3(q, (x, bg({2: np.array(zz)}) + .45, zz), (.15, .62, .15), .05) for zz in np.linspace(-BL + .15, BL - .15, 4)], 0)) * .8, BL + 2, Mat(ho, 4, [.66, .42, .28]), 833 + (x > 0)))
+    def balk(q, x): return np.maximum(np.maximum(np.abs(q[0] - x) - .12, np.maximum(q[1] - bg(q[2]) - .16, bg(q[2]) - .42 - q[1])), np.abs(q[2]) - BL - .15) * .75
+    def leun(q, x): return np.minimum(np.maximum(np.maximum(np.abs(q[0] - x) - .09, np.abs(q[1] - bg(q[2]) - 1.0) - .09), np.abs(q[2]) - BL + .02) * .75, np.min([doos3(q, (x, bg(zz) + .40, zz), (.13, .76, .13), .04) for zz in np.linspace(-BL + .12, BL - .12, 5)], 0))
+    btx = lambda p, n, li: (li, np.where(n[1] > .6, ho, np.where(B.zijde(n)[0] > .5, ho + 2, ho + 1)))
+    for x in (-BW - .1, BW + .1): D.append(B.ding(lambda q, x=x: balk(q, x), BL + 2, Mat(ho, 4, tex=btx), 831 + (x > 0))); D.append(B.ding(lambda q, x=x: leun(q, x), BL + 2, Mat(ho, 4, tex=btx), 833 + (x > 0)))
     # vaten bij de oever: twee liggend tegen elkaar, een erbovenop, een rechtop
     def vat(c, a, r_, l_, id_, staand=False):
         V = Plek(c, a)
@@ -346,7 +437,7 @@ def wijnvallei():
     A, B_ = np.round(oA)[None], np.round(oB)[None]; riv = gnd | (idn >= 0) & (yy > 58); wt = riv & (yy >= A) & (yy <= B_); sch = gnd & (r['sch'] < .5)
     b[riv & (yy >= A - 2) & (yy < A)] = za + 1; b[riv & (yy == A - 2)] = za; b[wt] = wa + 2; b[wt & (yy < A + 3)] = wa + 3; b[riv & (yy > B_) & (yy <= B_ + 2)] = za + 1; b[riv & (yy == B_ + 3)] = za + 2
     # pad: huis, trap, brug, voorste oever
-    yk = [45, 50, 58, 69, 72]; mid = np.interp(yy, yk, [113, 110, 101, 95, 94]); hw = np.interp(yy, yk, [7, 8, 10, 11, 11]); e = np.abs(xx - mid + np.sin(yy * .6)) - hw; pad = gnd & (yy > 43) & (yy < A - 1) & (e < 0); pad2 = gnd & (yy > B_ + 1) & (np.abs(xx - 95 - (yy - 96) * .7 + np.sin(yy * .7)) < 15 + (yy - 94) * .5)
+    yk = [45, 50, 58, 69, 78]; mid = np.interp(yy, yk, [113, 111, 104, 103, 107]); hw = np.interp(yy, yk, [7, 7, 8, 8, 9]); e = np.abs(xx - mid + np.sin(yy * .6)) - hw; pad = gnd & (yy > 43) & (yy < A - 1) & (e < 0); pad2 = gnd & (yy > B_ + 1) & (np.abs(xx - 57 - (yy - 94) * .15 + np.sin(yy * .7)) < 9 + (yy - 92) * .5)
     pad |= pad2; rand = pad & ~(np.roll(pad, 1, 1) & np.roll(pad, -1, 1) & neer(pad)); b[pad] = za + 1; b[rand & (b == za + 1)] = za + 2; zand_(b, pad & ~rand, (za, za + 1, za + 2), 4, 46)
     b[sch & (b == L)] = gs + 2; b[sch & pad] = za + 2; b[sch & wt] = wa + 3
     # verre heuvelrug, bos en de ranken op het terras
@@ -354,12 +445,16 @@ def wijnvallei():
     ve = kls(s, [(214, 214, 125), (166, 184, 92), (134, 158, 82)], [(226, 140, 100), (168, 85, 86), (132, 60, 82)], [(78, 104, 134), (47, 68, 108), (34, 53, 95)]); kam = 9 + 2.2 * np.sin(KOL * 2 * np.pi / 256 * 2 + .6) + 1.2 * np.sin(KOL * 2 * np.pi / 256 * 5)
     b[te & (yy > kam[None] + 2) & (yy < 16.5 + 1.0 * np.sin(KOL * 2 * np.pi / 256 * 11)[None])] = ve + 2; r_ = np.random.default_rng(12); x = 0.
     while x < 256: a_ = r_.uniform(4.5, 8.5); kroon(b, x, kam[int(x) % W] + a_ * .55 + r_.uniform(0, 1.5), a_, a_ * .86, [ve, ve + 1, ve + 1, ve + 2, ve + 2], int(x) + 5, 6); x += a_ * 1.35
-    for x0, x1, y0, h_, sd in ((-4, 97, 24, 7, 5), (-6, 94, 31, 8, 6), (161, 207, 24, 7, 7), (158, 206, 31, 8, 8)): ranken(b, x0, x1, y0, y0 + (sd % 2), h_, BC, dr, ho, (tc + 1, tc + 2), sd, te)
-    zet(b, r, D, k_, kies=list(range(1, len(D)))); naden(b, idn, range(1, nw), k_, tc + 3); zoom(b, idn, list(range(1, nw)), (gs, bo + 1, bo + 2), 6, tc + 3, gs + 2, 2.4, k_)
+    ph = lambda x, y: (lambda z_: ((x - O.cx) * z_ / O.f, z_))(O.f * (O.eh - HT) / (y - YH))
+    vlucht = lambda x0, y0, y1, vx: (vx + (x0 - vx) * (y1 - YH) / (y0 - YH), y1)
+    for j_, (x0, vx, y1) in enumerate(((-94, 118, 19), (-62, 118, 18.5), (-30, 118, 18), (2, 118, 18), (34, 118, 18), (66, 118, 18), (160, 238, 18), (184, 238, 18))): wijnrij(b, O, HT, ph(x0, 32), ph(*vlucht(x0, 32, y1, vx)), BC, dr, ho, (tc + 1, tc + 2), 30 + j_, (te & (r['n'][1] > .5) | (idn < 0) & (yy < 30)) & ((xx < 120) if x0 < 120 else (xx < 206) & (xx > 150)), top=1.7)
+    wand = (idn == 0) & (r['n'][1] < .5); rotsband(b, r, wand, (tc, tc + 1, tc + 2, tc + 3), (gs, bo + 1, bo + 2), gs + 2, 26, 1.8, 2.8)
+    zet(b, r, D, k_, kies=list(range(1, len(D))))
+    rl = b[56:72, 112:120]; rl[rl == k_] = ho + 3
     vrij = gnd & (b == L)
-    for x0, x1, y0, y1, h_, sd in ((-4, 84, 58, 59, 12, 2),): ranken(b, x0, x1, y0, y1, h_, BC, dr, ho, (tc + 1, tc + 2), sd, np.isin(idn, (-2, *range(1, nw))))
+    for j, (x0, y0, x1, y1) in enumerate(((-34, 54, 14, 46.5), (-20, 58.5, 44, 47), (26, 58.5, 74, 47), (66, 57, 92, 48))): g0, g1 = O.grond(x0, y0), O.grond(x1, y1); wijnrij(b, O, 0, (g0[0], g0[2]), (g1[0], g1[2]), BC, dr, ho, (tc + 1, tc + 2), 60 + j, ((idn == -2) | (idn == 0) & (yy > 30)) & (xx < 100), top=1.7, paal=2.8)
     # keien, struiken en gras
-    for x, y, a_ in ((120, 53, 4.6), (150, 51, 5), (226, 53, 5), (240, 62, 4.6), (74, 100, 5)): struik(b, x, y, a_, BC, gs + 2, gnd)
+    for x, y, a_ in ((120, 53, 4.6), (150, 51, 5), (226, 53, 5), (240, 62, 4.6)): struik(b, x, y, a_, BC, gs + 2, gnd)
     vrij = gnd & (b == L) & (schijf(FOE, 6) > 1)
     for j, (x, y, h_) in enumerate(((172, 50, 3), (178, 52, 3), (186, 50, 3), (240, 78, 5), (233, 86, 5), (128, 84, 3), (238, 90, 5), (36, 100, 5), (62, 103, 5), (222, 90, 5))): b[(ell(x + 1, y + .5, h_ * .8, 1.4) < 1) & vrij] = gs + 2; graspol(b, x, y, h_, (bo, bo + 1, bo + 2), 0, vrij, j)
     polletjes(b, ((205, 50), (134, 49), (92, 57), (240, 70), (48, 98)), gs + 1, vrij & (b == L))
@@ -376,10 +471,10 @@ def wijnvallei():
         for j, (dx, dy) in enumerate(((-48, 2), (46, -2), (-6, -9), (28, 9)) if p_ is FOE else ((-44, -6), (48, -7))): graspol(b, p_[0] + dx, p_[1] + dy, 3, (gs + 1, gs + 1, gs + 2), 0, m, j)
         kiezels(b, [(p_[0] + a_, p_[1] + c, n) for a_, c, n in (((-30, 5, 3), (30, -4, 3), (2, 3, 2)) if p_ is FOE else ((-40, -7, 3), (10, -7, 3)))], (tc, tc + 1), m)
     WC = ([rd, rd, rd + 1], [st, st, st + 1], [oc, oc + 1, oc + 2])
-    b[(ell(224, 31, 15, 1.4) < 1) & np.isin(b, (L,))] = gs + 2
+    b[(ell(224, 28, 15, 1.2) < 1) & np.isin(b, (L,))] = gs + 2
     rl = s.img[14:19, 152] if s.img is not None else b[14:19, 152]; rl[np.isin(rl, (mu, mu + 1, mu + 2))] = k_
-    hemel(s, None, (176, 9, 7.4), (92, 6, 5.4)); basis = {0: b, 1: s.anders[1], 2: s.anders[2]}
-    B_ = {t: [wasgoed(i.copy(), f, 209, 237, 15, 31, k_, WC, ho) for f in range(8)] for t, i in basis.items()}; s.img = B_[0][0]; s.anders = {t: B_[t][0] for t in (1, 2)}; s.film((208, 8, 32, 24), B_, 11)
+    hemel(s, None, (184, 8, 4.4), (56, 6, 4.4)); basis = {0: b, 1: s.anders[1], 2: s.anders[2]}
+    B_ = {t: [wasgoed(i.copy(), f, 209, 237, 15, 29, k_, WC, ho) for f in range(8)] for t, i in basis.items()}; s.img = B_[0][0]; s.anders = {t: B_[t][0] for t in (1, 2)}; s.film((208, 8, 32, 24), B_, 11)
     s.paletten = PALET.get(s.naam); return s
 
 
@@ -528,25 +623,42 @@ def kruinrand(b, x, y, a, e, dik, C, seed, r0=(3.5, 7.5), plek=None, achter=True
 
 
 def kruintop(b, x, y, a, e, C, seed, n, plek=None, rust=False):
-    """bovenkant van een kruin: een gesloten bladerdek met hier en daar een lage bult van bladeren: licht linksboven, een schaduwrandje rechtsonder; naar voren groter"""
-    f = schijf((x, y, a, e)); h = np.arctan2((yy - y) / e, dx_(x) / a); f = f / (1 + .035 * np.sin(h * 7 + seed) + .025 * np.sin(h * 13 + seed * 2)); m = f < 1
-    if plek is not None: m &= plek
-    b[m] = C[1]; r = np.random.default_rng(seed); ligt = []; bin_ = m & (f < .93)
-    for _ in range(900):
-        if len(ligt) >= n: break
-        u, v = r.uniform(-1, 1), r.uniform(-1, 1); q = r.choice([.62, .8, 1., 1.3]) * (4.2 + 1.6 * v) * (min(a, 62) / 62) ** .5
-        if u * u + v * v > .74 or any(np.hypot(u * a - i, (v * e - j) * 2.4) < (q + k) * 1.25 for i, j, k in ligt): continue
-        ligt.append((u * a, v * e, q))
-    for k, (u, v, q) in enumerate(ligt):
-        dx, dy = dx_(x + u) / (q * 1.35), (yy - y - v) / (q * .56); hk = np.arctan2(dy, dx); d = np.hypot(dx, dy) / (1 + .12 * np.abs(np.sin(hk * 3.5 + k)) - .06); g = (d < 1) & bin_
-        o = g & ~np.roll(np.roll(g, -1, 0), -1, 1); l_ = g & ~neer(np.roll(g, 1, 1)) & (dy < .3); b[o] = C[2]; b[l_] = C[0]
-        if not rust: q_ = g & neer(g, 2) & (np.hypot(dx + .25, dy + .2) < .48); b[q_] = C[0]
+    """bovenkant van een kruin: rustig vlak, met rondom een krans van bladtrossen van ongelijke maat; achteraan klein, opzij en vooraan groter, elk met een lichte kop en een schaduwkant op het vlak"""
+    f = schijf((x, y, a, e)); m = f < 1; b[m] = C[1]; r = np.random.default_rng(seed); L_ = []; h = -np.pi
+    while h < np.pi - .05:
+        q = r.choice([.7, 1., 1.4, 1.9], p=[.25, .30, .27, .18]) * (3.5 + 1.5 * np.sin(h)) * (a / 62) ** .5; L_.append((h, q, r.uniform(-.05, .05))); h += q * r.uniform(1.35, 2.3) / np.hypot(np.sin(h) * a, np.cos(h) * e * 1.6).clip(4)
+    # zacht schaduwvlak rechts achter in de kruin, licht links: brede vlekken met een bladrand, geen losse krullen
+    hk = np.arctan2((yy - y) / e, dx_(x) / a); g_ = f + .05 * np.sin(hk * 9 + seed) + .035 * np.sin(hk * 23 + seed * 3); b[m & (g_ > .84) & (dx_(x) / a * .7 + (yy - y) / e * .7 > .42)] = C[2]
+    for h, q, d_ in sorted(L_, key=lambda i: np.sin(i[0])):
+        rr = .97 + d_ - .05 * (np.sin(h) > 0); X, Y = x + np.cos(h) * a * rr, y + np.sin(h) * e * rr - q * .10; dx, dy = dx_(X) / (q * 1.15), (yy - Y) / (q * .74); an = np.arctan2(dy, dx); lob = max(4, round(q * 1.4)); g = 1 + .20 * np.abs(np.sin(an * lob / 2 + h * 5)) - .10; k = np.hypot(dx, dy) < g
+        s_ = (neer(k) | np.roll(k, 1, 1)) & ~k & np.isin(b, C[:2]); b[s_] = C[2]; d = np.clip(np.hypot(dx, dy) / g, 0, 1); l_ = -dx * .42 - dy * .74 + .36 * np.sqrt(1 - d * d) - .16 * np.cos(h); tint(b, k, l_, C[:3], (.62, -.10), 6)
     return m
+
+
+def hangbrug(b, P0, P1, bocht, zak, rol, w0, w1, n, ho, k_, seed=0, palen=4.2):
+    """touwbrug van P0 (ver) naar P1 (dichtbij) op het scherm: loopt in een bocht, hangt door en kantelt; losse planken in perspectief, twee touwen met hangers en palen aan de uiteinden. w = halve breedte"""
+    R = np.random.default_rng(seed); z0, z1 = 1 / w0, 1 / w1
+    def mid(t): w = 1 / (z0 + (z1 - z0) * t); return w, (w - w0) / (w1 - w0)
+    def punt(t, kant, h):
+        w, u = mid(t); x = P0[0] + (P1[0] - P0[0]) * u + bocht * np.sin(np.pi * u) + 1.0 * np.sin(2 * np.pi * u) ; y = P0[1] + (P1[1] - P0[1]) * u + zak * max(np.sin(np.pi * u), 0) ** 1.2; d = .012; u0, u1 = max(u - d, 0), min(u + d, 1); X = lambda v: P0[0] + (P1[0] - P0[0]) * v + bocht * np.sin(np.pi * v) + 1.0 * np.sin(2 * np.pi * v); hel = (X(u1) - X(u0)) / ((P1[1] - P0[1]) * (u1 - u0))
+        return x + kant * w, y - kant * w * hel * .30 + kant * w * rol * np.sin(2 * np.pi * u) - (0 if 0 < u < 1 else -kant * w * hel * .30) - h * w
+    al = np.zeros((H, W), bool); T = np.linspace(0, 1, n + 1); vlk = []
+    for i in range(n):
+        g = .16 * R.uniform(.6, 1.5); a, z = T[i], T[i + 1] - g / n; sl, sr = R.uniform(.94, 1.06, 2); q = vul([punt(a, -sl, 0), punt(a, sr, 0), punt(z, sr, 0), punt(z, -sl, 0)]); dik = max(1, round(mid(z)[0] * .12)); on = np.zeros((H, W), bool); xs = q.any(0); ys = H - 1 - q[::-1].argmax(0)
+        for k in range(1, dik + 1): on[np.minimum(ys + k, H - 1)[xs], KOL[xs]] = True
+        vlk.append((q, on, R.choice([0, 1, 1, 1, 2], p=[.18, .3, .2, .14, .18]))); al |= q | on
+    b[(neer(al) | op(al) | np.roll(al, 1, 1) | np.roll(al, -1, 1)) & ~al] = k_
+    for q, on, c in vlk: b[on] = ho + 3; b[q] = ho + c; kop = q & ~neer(q); b[kop & (c > 0)] = ho + c - 1 if c > 1 else ho; X = np.nonzero(q.any(0))[0]; re = q & (xx >= X[-1] - max(1, len(X) // 7)); b[re] = ho + min(c + 1, 3)
+    for kant in (-1, 1):
+        S_ = np.linspace(0, 1, 60); top = lambda t: 1.15 - .50 * np.sin(np.pi * t); lijn_ = touw([punt(t, kant * 1.34, top(t)) for t in S_]); b[neer(lijn_) & ~lijn_] = k_; b[lijn_] = ho
+        for t in np.linspace(0, 1, 9)[1:-1]: q = touw([punt(t, kant * 1.34, top(t)), punt(t, kant * 1.0, 0)]) & ~lijn_; b[q] = ho + 1
+        for t in (1, 0) if kant else ():
+            x, y = punt(t, kant * 1.34, 0); w = mid(t)[0]; r_ = max(1.0, w * .15); y1 = y - 1.45 * w; q = (xx >= round(x - r_)) & (xx <= round(x + r_)) & (yy >= round(y1)) & (yy <= round(y + .25 * w)); b[(neer(q) | op(q) | np.roll(q, 1, 1) | np.roll(q, -1, 1)) & ~q] = k_; b[q] = ho + 1; b[q & (xx == round(x + r_))] = ho + 3; b[q & ~neer(q)] = ho
 
 
 def paalhut(O, D, X, Z, q, a, K, id_, soort):
     """hut op palen: vlonder met hek en trap, plankenwanden, dik rieten dak. K = (hout 4, dak 4, raam 2, deur 2, steen 2, rood 2, omtrek); soort 'center' heeft een puntgevel met bal en luifel"""
-    ho, dk, ra, de, st, rd, k_ = K; P = Plek((X, 0, Z), a); w, h, d = 2.0 * q, 1.5 * q, 1.35 * q; vl = .95 * q; dh = 1.55 * q; px = Z / O.f; vw, vd = w + .55 * q, d + .55 * q
+    ho, dk, ra, de, st, rd, k_ = K; P = Plek((X, 0, Z), a); w, h, d = 2.0 * q, 1.5 * q, 1.35 * q; vl = (.95 if soort == 'center' else .55) * q; dh = 1.55 * q; px = Z / O.f; vw, vd = w + .55 * q, d + .55 * q
     for x in (-vw + .25 * q, -vw * .36, vw * .36, vw - .25 * q):
         for z in (-vd + .25 * q, vd - .25 * q): D.append(P.ding(lambda Q, x=x, z=z: staaf3(Q, (x, -.1, z), (x, vl, z), .17 * q), 4 * q, Mat(ho, 4, [.72, .48, .28]), 1000 + id_ * 40 + int(x * 3 + 20), rand=abs(z) > 0 and z < 0))
     D.append(P.ding(lambda Q: doos3(Q, (0, vl, 0), (vw, .15 * q, vd), .04), 4.4 * q, Mat(ho, 4, tex=lambda p, n, li: (li, np.where(n[1] > .6, ho, np.where(P.zijde(n)[2] < -.5, ho + 1, ho + 2)))), 1100 + id_, hoog=vl))
@@ -566,8 +678,9 @@ def paalhut(O, D, X, Z, q, a, K, id_, soort):
         uit.append(doos3((Q[0], y, Q[2]), (vw - .06, .72 * q, 0), (.08 * q, .075 * q, vd), .02))
         for z in np.linspace(-vd + .1, vd - .1, 5): uit.append(doos3((Q[0], y, Q[2]), (vw - .06, .38 * q, z), (.07 * q, .40 * q, .085 * q), .02))
         return np.min(uit, 0)
-    D.append(P.ding(hek, 4.4 * q, Mat(ho, 4, tex=lambda p, n, li: (li, np.where((P.zijde(n)[0] > .6) , ho + 1, ho))), 1300 + id_, hoog=vl)); nt = 4
-    D.append(P.ding(lambda Q: np.min([doos3(Q, (0, vl * (i + .5) / nt, -vd - .30 * q * (nt - i) + .1 * q), (.64 * q, .09 * q, .19 * q), .02) for i in range(nt)], 0), 5 * q, Mat(ho, 4, tex=lambda p, n, li: (li, np.where(n[1] > .6, ho, ho + 2))), 1400 + id_))
+    if soort == 'center': D.append(P.ding(hek, 4.4 * q, Mat(ho, 4, tex=lambda p, n, li: (li, np.where((P.zijde(n)[0] > .6) , ho + 1, ho))), 1300 + id_, hoog=vl))
+    nt = 4
+    if soort == 'center': D.append(P.ding(lambda Q: np.min([doos3(Q, (0, vl * (i + .5) / nt, -vd - .30 * q * (nt - i) + .1 * q), (.64 * q, .09 * q, .19 * q), .02) for i in range(nt)], 0), 5 * q, Mat(ho, 4, tex=lambda p, n, li: (li, np.where(n[1] > .6, ho, ho + 2))), 1400 + id_))
     H0 = vl + h
     def dak(Q):
         x, y, z = Q[0], Q[1] - H0 + .26 * q, Q[2]; t = np.clip(y / dh, 0, 1); laag = t * 4 % 1; uit = .46 * q - (d + .30 * q) * t ** 1.25; ux = .42 * q - .55 * q * t ** 1.6; b_ = .11 * q * (1 - laag) * (t < .97); kr = .05 * q * np.sin(x / q * 7 + np.floor(t * 4) * 2); return doos3((x, y + kr * (laag < .3), z), (0, dh / 2, 0), (w + ux + b_, dh / 2, d + uit + b_), .16 * q) * .62
@@ -611,50 +724,52 @@ def loopbrug(O, D, van, naar, br, ho, id_, zak=.5):
 
 
 def oerwouddorp():
-    s = start('oerwouddorp', [(0, (150, 214, 206), (104, 54, 120), (10, 16, 52)), (9, (222, 244, 208), (255, 154, 116), (40, 70, 118)), (10, (96, 164, 140), (170, 86, 104), (28, 58, 98)), (34, (50, 112, 98), (112, 56, 92), (18, 42, 78)), (70, (30, 78, 78), (74, 38, 78), (12, 28, 62)), (111, (20, 56, 64), (50, 26, 64), (8, 18, 48))],
+    s = start('oerwouddorp', [(0, (150, 214, 206), (104, 54, 120), (10, 16, 52)), (14, (222, 244, 208), (255, 154, 116), (40, 70, 118)), (15, (96, 164, 140), (170, 86, 104), (28, 58, 98)), (34, (50, 112, 98), (112, 56, 92), (18, 42, 78)), (70, (30, 78, 78), (74, 38, 78), (12, 28, 62)), (111, (20, 56, 64), (50, 26, 64), (8, 18, 48))],
               [(18, 48, 58), (44, 22, 58), (6, 14, 42)]); b = s.img; O = Oog(8., 0., 250.)
     k_ = s.k([(26, 34, 54)], [(46, 18, 50)], [(8, 12, 38)])
-    di = kls(s, [(58, 122, 102), (36, 88, 84), (22, 60, 68)], [(124, 62, 92), (84, 42, 80), (52, 26, 64)], [(26, 54, 90), (16, 36, 70), (10, 22, 52)])
-    te = kls(s, [(206, 246, 144), (108, 206, 148), (62, 156, 134), (38, 104, 116), (26, 34, 54)], [(255, 214, 122), (226, 148, 104), (168, 92, 100), (108, 54, 92), (46, 18, 50)], [(134, 196, 164), (68, 136, 160), (44, 94, 134), (28, 60, 104), (8, 12, 38)]); TE = [te + i for i in range(5)]
-    li_ = kls(s, [(206, 246, 144), (142, 212, 68), (78, 156, 60), (38, 100, 66)], [(255, 214, 122), (232, 146, 66), (172, 86, 64), (104, 46, 68)], [(134, 196, 164), (84, 138, 118), (50, 94, 104), (30, 58, 84)]); LI_ = [li_, li_ + 1, li_ + 2, li_ + 3, te + 4]
-    go = kls(s, [(255, 240, 146), (236, 196, 78), (188, 136, 56), (120, 80, 54)], [(255, 226, 130), (250, 166, 78), (196, 100, 64), (118, 52, 62)], [(176, 172, 166), (126, 124, 146), (84, 82, 120), (50, 48, 88)]); GO = [go, go + 1, go + 2, go + 3, te + 4]
-    ho = kls(s, [(246, 200, 136), (212, 146, 92), (158, 96, 68), (98, 54, 56)], [(255, 198, 122), (226, 130, 82), (158, 74, 70), (92, 36, 60)], [(146, 132, 164), (104, 92, 138), (70, 60, 108), (40, 32, 76)])
+    di = kls(s, [(58, 122, 102), (36, 94, 98), (22, 60, 68)], [(124, 62, 92), (94, 47, 85), (52, 26, 64)], [(26, 54, 90), (20, 46, 84), (10, 22, 52)])
+    te = kls(s, [(196, 234, 148), (108, 206, 148), (62, 156, 134), (36, 94, 98), (26, 34, 54)], [(255, 214, 122), (226, 148, 104), (168, 92, 100), (94, 47, 85), (46, 18, 50)], [(134, 196, 164), (68, 136, 160), (44, 94, 134), (20, 46, 84), (8, 12, 38)]); TE = [te + i for i in range(5)]
+    li_ = kls(s, [(196, 234, 148), (126, 180, 84), (74, 136, 72), (40, 94, 70)], [(255, 214, 122), (218, 138, 78), (164, 84, 68), (104, 46, 68)], [(134, 196, 164), (84, 138, 118), (50, 94, 104), (30, 58, 84)]); LI_ = [li_, li_ + 1, li_ + 2, li_ + 3, te + 4]
+    go = kls(s, [(255, 240, 146), (236, 196, 78), (188, 136, 56), (108, 64, 54)], [(255, 226, 130), (250, 166, 78), (196, 100, 64), (104, 44, 61)], [(176, 172, 166), (126, 124, 146), (84, 82, 120), (45, 40, 82)]); GO = [go, go + 1, go + 2, go + 3, te + 4]
+    ho = kls(s, [(246, 200, 136), (212, 146, 92), (158, 96, 68), (108, 64, 54)], [(255, 198, 122), (226, 130, 82), (158, 74, 70), (104, 44, 61)], [(146, 132, 164), (104, 92, 138), (70, 60, 108), (45, 40, 82)])
     ra = s.k([(188, 244, 246), (92, 180, 220)], [(255, 244, 166), (255, 200, 100)], [(255, 240, 158), (252, 192, 98)]); st = kls(s, [(255, 250, 236), (208, 204, 214)], [(255, 230, 196), (226, 164, 156)], [(178, 188, 226), (116, 126, 178)]); rd = kls(s, [(236, 90, 76), (168, 50, 66)], [(238, 82, 74), (156, 38, 64)], [(152, 66, 112), (92, 38, 86)])
     D = []; KC = (ho, li_, ra, ra, st, rd, k_); KH = (ho, go, ra, te + 1, st, rd, k_); KB = (ho, st, rd, ra, li_ + 1, k_)
     g = O.grond(129, 40); paalhut(O, D, g[0], g[2], 1.62, .38, KC, 0, 'center'); g = O.grond(222, 35); paalhut(O, D, g[0], g[2], 1.36, .80, KH, 1, 'hut'); g = O.grond(20, 57); boshuis(O, D, g[0], g[2], 1.62, .40, KB, 0)
-    n0 = len(D); loopbrug(O, D, (94, 43), (48, 56), 1.1, ho, 0, .4); loopbrug(O, D, (160, 40), (194, 37), 1.1, ho, 1, .4); loopbrug(O, D, (103, 46), (97, 113), .86, ho, 2, .16)
+    n0 = len(D); loopbrug(O, D, (94, 43), (48, 56), 1.1, ho, 0, .4); loopbrug(O, D, (160, 40), (194, 37), 1.1, ho, 1, .4)
     r = reken(O, D, 400.); idn = r['idn']
     # het woud diep beneden: bol na bol, naar voren groter, bijna in dezelfde tint
-    R = np.random.default_rng(6)
-    b[yy > 14] = di + 2
-    for y, q0, lv in ((12, 5.5, (.10, -.45)), (17, 7, (.34, -.30)), (24, 8.5, (.38, -.25)), (33, 11, (.44, -.20)), (45, 13, (.50, -.16)), (59, 15, (.56, -.12)), (75, 17, (.62, -.10)), (93, 19, (.66, -.08)), (112, 21, (.70, -.06))):
-        L_ = []; x = R.uniform(-6, 0)
-        while x < 250: q = q0 * R.choice([.6, .85, 1.1, 1.4], p=[.25, .35, .25, .15]); L_.append((x, y + R.uniform(-.22, .22) * q0, q)); x += q * 1.5
-        for k in R.permutation(len(L_)):
-            # een boomkruin: een grote bol met een paar kleinere trossen erop, licht linksboven, onderrand in de schaduw
-            x, Y, q = L_[k]; tr = [(0, 0, 1.)] + [(np.cos(h) * .62, np.sin(h) * .36 - .10, R.uniform(.42, .60)) for h in R.uniform(0, 6.28) + np.arange(4) * 1.57]
-            for n_, (u, v, g_) in enumerate(tr):
-                w_ = q * g_; dx, dy = dx_(x + u * q) / w_, (yy - Y - v * q) / (w_ * .72); hk = np.arctan2(dy, dx); d = np.hypot(dx, dy) / (1 + .08 * np.abs(np.sin(hk * max(5, round(w_)) / 2 + x)) - .04); m = d < 1; l_ = -dx * .42 - dy * .75 + .30 * np.sqrt(np.clip(1 - d * d, 0, 1)) - (.12 if n_ == 0 else 0)
-                b[m] = np.where(l_ > lv[0], di, np.where(l_ > lv[1], di + 1, di + 2))[m]
+    # losse boomkruinen van trossen, in groepen van ongelijke maat; tussen de groepen hangt nevel, naar achteren lichter en kleiner
+    mi = kls(s, [(134, 186, 160), (92, 152, 134)], [(196, 112, 112), (158, 82, 102)], [(48, 82, 122), (36, 66, 106)])
+    R = np.random.default_rng(6); b[yy > 12.5 + 1.2 * np.sin(KOL * 2 * np.pi / 256 * 7)[None] + .8 * np.sin(KOL * 2 * np.pi / 256 * 17)[None]] = mi; b[yy > 24] = mi + 1; b[yy > 38] = di + 1; b[yy > 54] = di + 2
+    RIJ = ((13, 5, 1.45, (mi, mi, mi + 1, mi + 1, mi + 1)), (20, 6.5, 1.6, (mi, mi + 1, mi + 1, di, di)), (29, 9, 1.7, (mi + 1, di, di, di + 1, di + 2)), (42, 12.5, 1.75, (mi + 1, di, di, di + 1, di + 2)), (59, 16, 1.75, (di, di, di + 1, di + 2, k_)), (80, 20, 1.75, (di, di + 1, di + 1, di + 2, k_)), (104, 24, 1.75, (di, di + 1, di + 1, di + 2, k_)))
+    for j_, (y, q0, st_, C) in enumerate(RIJ):
+        x = R.uniform(-8, 0); L_ = []
+        while x < 248: q = q0 * R.choice([.5, .75, 1.05, 1.4], p=[.25, .3, .28, .17]); L_.append((x, y + R.uniform(-.30, .30) * q0 - q * .15, q)); x += q * st_ * R.uniform(.85, 1.15)
+        for x, Y, q in sorted(L_, key=lambda i: i[1] + i[2] * .5):
+            v = ell(x + q * .12, Y + q * .22, q * 1.02, q * .84) < 1; b[v] = C[4]; kroon(b, x, Y, q, q * .84, C, int(x * 7) + 99 + j_, 5 if q < 7 else 6 if q < 14 else 8)
+        if j_ < 4:                                                                                                                     # nevelslierten in de laagtes achter de volgende rij
+            for _ in range(5):
+                x, w = R.uniform(0, 256), R.uniform(12, 26); q = np.hypot(dx_(x) / w, (yy - y - q0 * .85 - .9 * np.sin(xx * .16 + x)) / (1.0 + .22 * q0)) < 1; b[q] = mi if j_ < 2 else mi + 1
     # slagschaduw van de kruinen op het woud
     ME_ = (64, 116, 66, 15); EI = [((222, 36, 34, 6.5), GO, 9, 7, 11), ((126, 39.5, 37, 8), TE, 8, 3, 13), ((16, 59, 39, 8), LI_, 13, 5, 12)]
-    for (x, y, a, e), _, dik, *_r in EI + [((*FOE,), TE, 13, 0, 0)]: q = (ell(x + a * .14, y + dik * 1.9 + 4, a * .98, e * 1.25) < 1) & np.isin(b, (di, di + 1, di + 2, L)) & (yy > y); b[q] = di + 2
+    for (x, y, a, e), _, dik, *_r in EI + [((*FOE,), TE, 13, 0, 0)]: q = (ell(x + a * .14, y + dik * 1.9 + 4, a * .98, e * 1.25) < 1) & np.isin(b, (mi, mi + 1, di, di + 1, di + 2, L, k_)) & (yy > y); b[q] = di + 2
     for (x, y, a, e), C, dik, sd, n in EI: kruinrand(b, x, y, a, e, dik, C, sd, (3.2, 6.8)); kruintop(b, x, y, a, e, C, sd, n)
     sch = (idn == -2) & (r['sch'] < .5)
     for (x, y, a, e), C, *_r in EI: q = sch & (ell(x, y, a, e) < 1) & np.isin(b, C[:2]); b[q] = C[2]
     zet(b, r, D, k_, kies=list(range(n0))); zet(b, r, D, k_, kies=list(range(n0, len(D))))
+    hangbrug(b, (101, 48), (102, 106), -5, 5, .20, 3.6, 9, 17, ho, k_, 4)
     # strijdplekken: twee kruinen dichtbij
     kruinrand(b, *FOE[:2], FOE[2], FOE[3], 10, TE, 31, (4.5, 9)); kruintop(b, *FOE, TE, 14, 15, None, True); kruinrand(b, *ME_, 8, LI_, 33, (5, 9)); kruintop(b, *ME_, LI_, 18, 14, None, True)
     rl = b[54:57, 194:204]; rl[rl == te] = te + 1
     # struikjes en paarse bloemen van de kaart op de kruinen
     bl = kls(s, [(196, 150, 240)], [(232, 130, 176)], [(140, 120, 204)])
     for x, y, a_, C in ((37, 60, 4, LI_),): struik(b, x, y, a_, C, C[2], ell(x, y, 9, 5) < 1)
-    for x, y, c_ in ((47, 63, 3), (6, 65, 3), (143, 46, 3), (126, 62, 3), (228, 63, 3), (222, 72, 3), (40, 105, 3), (92, 107, 3), (22, 110, 3)): b[y, x] = b[y - 1, x - 1] = b[y - 1, x + 1] = b[y - 2, x] = bl; b[y - 1, x] = go; b[y + 1, x] = te + 3; b[y + 1, x + 1] = te + 3
+    for x, y, c_ in ((126, 62, 3), (228, 63, 3), (222, 72, 3), (40, 105, 3), (92, 107, 3), (22, 110, 3)): b[y, x] = b[y - 1, x - 1] = b[y - 1, x + 1] = b[y - 2, x] = bl; b[y - 1, x] = go; b[y + 1, x] = te + 3; b[y + 1, x + 1] = te + 3
     # meertje op de bodem van het woud
     wa = kls(s, [(56, 132, 140)], [(134, 72, 112)], [(30, 66, 122)]); gf = kls(s, [(128, 206, 200), (76, 154, 158), (62, 138, 146)], [(232, 150, 140), (164, 92, 122), (142, 78, 114)], [(112, 156, 210), (50, 92, 152), (36, 74, 130)]); s.kring(gf, 3, 30)
-    vp = (28, 91); h_ = np.arctan2((yy - vp[1]) / 6.5, dx_(vp[0]) / 26); vf = np.hypot(dx_(vp[0]) / 26, (yy - vp[1]) / 6.5) / (1 + .07 * np.sin(h_ * 3 + 1) + .05 * np.sin(h_ * 5)); q = (vf < 1) & np.isin(b, (di, di + 1, di + 2)); b[q] = wa; b[q & ~neer(q)] = di + 2; q2 = (vf < 1.14) & (vf >= 1) & (yy > vp[1]) & np.isin(b, (di + 1, di + 2)); b[q2] = di + 1
+    vp = (28, 91); h_ = np.arctan2((yy - vp[1]) / 6.5, dx_(vp[0]) / 26); vf = np.hypot(dx_(vp[0]) / 26, (yy - vp[1]) / 6.5) / (1 + .07 * np.sin(h_ * 3 + 1) + .05 * np.sin(h_ * 5)); q = (vf < 1) & np.isin(b, (mi + 1, di, di + 1, di + 2)); b[q] = wa; b[q & ~neer(q)] = di + 2; q2 = (vf < 1.14) & (vf >= 1) & (yy > vp[1]) & np.isin(b, (di + 1, di + 2)); b[q2] = di + 1
     for k, (x, y, w_) in enumerate(((14, 89, 3), (28, 88, 3), (40, 91, 3), (22, 93, 4), (34, 95, 3), (9, 92, 2))): X = np.arange(x - w_, x + w_ + 1); g_ = b[y, X] == wa; b[y, X[g_]] = gf + k % 3
-    hemel(s, None, (76, 8, 7.4), (187, 3, 4.4)); basis = {0: b, 1: s.anders[1], 2: s.anders[2]}
+    hemel(s, None, (76, 8, 4.4), (187, 6, 4.4)); basis = {0: b, 1: s.anders[1], 2: s.anders[2]}
     # lianen met bloemen hangen van de dakrand en van de onderkant van de kruinen en wiegen in de wind
     LN = [(8, 76, 9, LI_, 0), (19, 79, 12, LI_, 1), (30, 78, 8, LI_, 2), (40, 75, 10, LI_, 3), (206, 48, 5, GO, 4), (216, 49, 5, GO, 5), (226, 49, 6, GO, 6), (235, 48, 7, GO, 7)]
     def stand(o, f):
@@ -672,9 +787,9 @@ def oerwouddorp():
 
 
 PALET = {}
-PALET['wijnvallei'] = [[1, 2, 3, 4, 7, 10, 11, 16, 27, 28, 39, 40, 41, 42], [1, 4, 5, 13, 16, 21, 22, 23, 24, 26, 28, 32, 33, 43], [1, 2, 4, 5, 8, 10, 11, 12, 16, 18, 28, 37, 38, 46], [1, 10, 16, 18, 26, 27, 28, 37, 39, 40, 43, 47, 50, 51]]
-PALET['watervalroute'] = [[1, 2, 3, 4, 5, 6, 9, 10, 15, 16, 17, 18, 38, 40], [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 22, 29], [1, 2, 10, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 27], [15, 16, 17, 18, 22, 25, 27, 28, 29, 30, 32, 33, 34, 35]]
-PALET['oerwouddorp'] = [[1, 2, 3, 4, 5, 6, 7, 8, 11, 18, 19, 20, 21, 28], [1, 2, 3, 4, 6, 11, 14, 15, 16, 17, 26, 28, 33, 34], [1, 2, 3, 4, 5, 11, 12, 13, 26, 27, 28, 29, 30, 31], [1, 11, 12, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]]
+PALET['watervalroute'] = [[1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 18, 21, 29, 40], [1, 2, 7, 9, 10, 15, 16, 17, 18, 20, 22, 24, 27, 38], [9, 13, 15, 16, 17, 18, 22, 24, 27, 28, 29, 32, 33, 35], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 22, 24]]
+PALET['wijnvallei'] = [[1, 2, 3, 4, 5, 7, 8, 16, 27, 28, 42, 43, 50, 51], [1, 2, 5, 7, 10, 11, 16, 18, 22, 23, 26, 27, 28, 39], [2, 4, 5, 16, 21, 22, 23, 24, 26, 27, 28, 33, 34, 43], [1, 2, 5, 10, 12, 16, 18, 26, 28, 37, 38, 43, 46, 47]]
+PALET['oerwouddorp'] = [[1, 2, 3, 4, 5, 6, 7, 11, 17, 18, 19, 20, 28, 29], [1, 2, 4, 6, 14, 15, 16, 17, 19, 26, 28, 29, 30, 35], [1, 3, 4, 5, 6, 7, 11, 12, 13, 26, 30, 31, 32, 33], [1, 11, 12, 13, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27]]
 PALET['meren'] = [[1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 33, 42, 43], [1, 7, 8, 9, 10, 13, 14, 16, 18, 19, 20, 22, 25, 35], [1, 5, 11, 12, 13, 15, 16, 18, 22, 25, 27, 28, 29, 30], [1, 5, 15, 16, 18, 29, 30, 31, 32, 35, 36, 37, 38, 39]]
 SCENES = [watervalroute, wijnvallei, meren, oerwouddorp]
 NAMEN = dict(watervalroute='Yerba Road', wijnvallei='Malbeca', meren='Chocolago', oerwouddorp='Copa Cabaña')

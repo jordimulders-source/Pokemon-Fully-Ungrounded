@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
-      "x": 6,
-      "y": 5,
+      "x": 5,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "49"
+      "dest_warp_id": "47"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "49"
+      "dest_warp_id": "47"
     }
   ],
   "coord_events": [],

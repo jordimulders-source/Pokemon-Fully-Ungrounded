@@ -67,7 +67,7 @@
     {
       "id": "HEAL_LOCATION_HOOGMEER",
       "map": "MAP_HOOGMEER",
-      "x": 7,
+      "x": 15,
       "y": 56,
       "respawn_map": "MAP_HOOGMEER_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HOOGMEER_NURSE"
@@ -83,7 +83,7 @@
     {
       "id": "HEAL_LOCATION_LEAGUE",
       "map": "MAP_LEAGUE",
-      "x": 25,
+      "x": 15,
       "y": 91,
       "respawn_map": "MAP_LEAGUE_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_LEAGUE_NURSE"

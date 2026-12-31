@@ -113,14 +113,14 @@
       "y": 28,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "52"
+      "dest_warp_id": "50"
     },
     {
       "x": 8,
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "52"
+      "dest_warp_id": "50"
     },
     {
       "x": 28,

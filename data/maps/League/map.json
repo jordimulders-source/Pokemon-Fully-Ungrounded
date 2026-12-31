@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 25,
-      "y": 75,
-      "elevation": 5,
+      "x": 14,
+      "y": 94,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -30,7 +30,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
-      "x": 20,
+      "x": 29,
       "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 9,
-      "y": 94,
-      "elevation": 3,
+      "x": 28,
+      "y": 64,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 19,
-      "y": 51,
+      "x": 20,
+      "y": 45,
       "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -82,20 +82,6 @@
     }
   ],
   "warp_events": [
-    {
-      "x": 8,
-      "y": 85,
-      "elevation": 0,
-      "dest_map": "MAP_INKAPAD3",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 8,
-      "y": 86,
-      "elevation": 0,
-      "dest_map": "MAP_INKAPAD3",
-      "dest_warp_id": "0"
-    },
     {
       "x": 8,
       "y": 87,
@@ -181,7 +167,7 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 25,
+      "x": 15,
       "y": 90,
       "elevation": 0,
       "dest_map": "MAP_LEAGUE_POKEMON_CENTER_1F",

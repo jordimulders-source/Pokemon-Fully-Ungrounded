@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
-      "x": 7,
+      "x": 5,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -35,14 +35,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "100"
+      "dest_warp_id": "95"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "100"
+      "dest_warp_id": "95"
     }
   ],
   "coord_events": [],

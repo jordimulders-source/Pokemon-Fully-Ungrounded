@@ -510,7 +510,7 @@
     {
       "id": "LAYOUT_HOOGMEER",
       "name": "Hoogmeer_Layout",
-      "width": 90,
+      "width": 101,
       "height": 74,
       "primary_tileset": "gTileset_Sielo_hoogmeer0",
       "secondary_tileset": "gTileset_Sielo_hoogmeer1",

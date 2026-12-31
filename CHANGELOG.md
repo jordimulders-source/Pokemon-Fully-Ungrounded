@@ -10530,3 +10530,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
 - De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
 - Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.
+
+### [v.0.0.2361] - Elf dorpen en steden met een eigen vorm
+- Jordi: "alle steden zijn vierkant, dat moet niet". San Picante, Terrazul, Astrazonas, Rio de Saudade, Puerto Siesta, Último Puerto, Chocolago, Malbeca, Buenas Tazas, Alto Bay en Machu Pikachu hebben nu elk een vorm die uit de plek zelf komt. In de ROM, wacht op Jordi.
+- Nieuw getekend: wijnranken, koffiestruiken, ronde rotsen in zee, golvende boulevard, verzonken stad onder water, boei.
+- Emulator: alle huizen en uitgangen van de elf plaatsen heen en terug gelopen zonder fouten. Die test vond drie onbereikbare deuren in Alto Bay; hersteld.
+- Twee blinde keuringen door agents; de ergste fouten (spullen over klifranden, losse klifbrokken, scheepsschaduw, riet op land, vijver door een klif) hersteld.
+- Oud naast nieuw: `docs/concept/kaarten/dorpen/`.

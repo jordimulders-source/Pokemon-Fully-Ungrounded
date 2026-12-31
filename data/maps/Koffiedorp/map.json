@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
-      "x": 22,
-      "y": 27,
-      "elevation": 5,
+      "x": 58,
+      "y": 36,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 82,
-      "y": 39,
+      "x": 14,
+      "y": 63,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -44,7 +44,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
       "x": 49,
-      "y": 67,
+      "y": 65,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 62,
-      "y": 22,
+      "x": 82,
+      "y": 39,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -69,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 9,
-      "y": 47,
-      "elevation": 3,
+      "x": 29,
+      "y": 42,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -134,20 +134,6 @@
     }
   ],
   "warp_events": [
-    {
-      "x": 8,
-      "y": 22,
-      "elevation": 0,
-      "dest_map": "MAP_NEVELWOUD",
-      "dest_warp_id": "3"
-    },
-    {
-      "x": 8,
-      "y": 23,
-      "elevation": 0,
-      "dest_map": "MAP_NEVELWOUD",
-      "dest_warp_id": "3"
-    },
     {
       "x": 8,
       "y": 24,
@@ -429,38 +415,31 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 30,
-      "y": 62,
+      "x": 27,
+      "y": 59,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 13,
-      "y": 57,
+      "x": 65,
+      "y": 50,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP_HOUSE2",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 48,
-      "y": 56,
-      "elevation": 0,
-      "dest_map": "MAP_KOFFIEDORP_HOUSE3",
       "dest_warp_id": "0"
     },
     {
       "x": 52,
       "y": 46,
       "elevation": 0,
-      "dest_map": "MAP_KOFFIEDORP_HOUSE4",
+      "dest_map": "MAP_KOFFIEDORP_HOUSE3",
       "dest_warp_id": "0"
     },
     {
       "x": 16,
       "y": 38,
       "elevation": 0,
-      "dest_map": "MAP_KOFFIEDORP_HOUSE5",
+      "dest_map": "MAP_KOFFIEDORP_HOUSE4",
       "dest_warp_id": "0"
     },
     {
@@ -478,8 +457,15 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 74,
-      "y": 30,
+      "x": 52,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_KOFFIEDORP_HOUSE5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 68,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP_HOUSE6",
       "dest_warp_id": "0"
@@ -490,7 +476,7 @@
     {
       "type": "sign",
       "x": 11,
-      "y": 42,
+      "y": 39,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Koffiedorp_EventScript_Sign1"

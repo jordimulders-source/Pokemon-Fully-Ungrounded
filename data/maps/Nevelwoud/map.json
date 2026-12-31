@@ -139,28 +139,28 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_HAVEN",
-      "dest_warp_id": "44"
+      "dest_warp_id": "41"
     },
     {
       "x": 39,
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_HAVEN",
-      "dest_warp_id": "44"
+      "dest_warp_id": "41"
     },
     {
       "x": 67,
       "y": 28,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "17"
+      "dest_warp_id": "16"
     },
     {
       "x": 67,
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "17"
+      "dest_warp_id": "16"
     },
     {
       "x": 44,

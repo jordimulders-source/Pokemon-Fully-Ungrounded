@@ -21,8 +21,8 @@ def trede(L):
 def gang(hf,S,x,y,d):
     """alle vloercellen naast elkaar rond (x,y): een uitgang is zo breed als de kloof zelf, geen onzichtbare muur naast het pad"""
     L,T,w=hoogtes(S); ok=lambda a,b:0<=a<S['m'][0] and 0<=b<S['m'][1] and L[b,a]==L[y,x] and not w[b,a]; dx,dy=(1,0) if d in 'NZ' else (0,1); i=j=0
-    while ok(x-dx*(i+1),y-dy*(i+1)): i+=1
-    while ok(x+dx*(j+1),y+dy*(j+1)): j+=1
+    while i<22 and ok(x-dx*(i+1),y-dy*(i+1)): i+=1          # hooguit 45 cellen: warpnummers 126 en 127 zijn van de engine
+    while j<22 and ok(x+dx*(j+1),y+dy*(j+1)): j+=1
     W,H=S['m']; return [(a,b) for a,b in ((x+dx*q,y+dy*q) for q in range(-i,j+1)) if 8<=a<=W-9 and 6<=b<=H-7],d
 def rand_dicht(q):
     """buiten de uitgangen loopt de kaart nog acht cellen door voor de camera: daar kom je niet"""
@@ -30,9 +30,16 @@ def rand_dicht(q):
 # ---- aankleden: eerst het dorp (dorp.py), dan bomen, gras en strooisel
 def inrichten(k,S,B,mid,gym=(),bomen=.05,strooisel=.03,grasvl=(),kaal=()):
     W,H=k.W,k.H; st=S['startcel']; verb=k.p|(k.L<0)|k.wand; nat=k.nat.reshape(H,P,W,P).any((1,3))&((k.L<0)|(S.get('buiten')!='zee')); r=random.Random(S['seed'])
-    k.houd+=[c for c in S.get('mens',())]
+    k.houd+=[c for c in S.get('mens',())]; brug=getattr(k,'brugcel',np.zeros((H,W),bool)); verb=verb|kliprand(k)|brug
+    for q in range(2): brug=grens(brug)
+    verb=verb|brug
     hz=[(x,y,x-geb(n).w//32,(geb(n).w+15)//16) for n,x,y in k.gebouwen if n not in gym and not n.startswith(('pc','mart'))]
-    k.dorp=dorp.aankleden(k,S['thema'],k.p,st,mid,hz,nat)
+    uit=np.zeros((H,W),bool)
+    for cs,_ in S['uitg'].values():
+        for x,y in cs: uit[max(0,y-3):y+4,max(0,x-3):x+4]=True      # niets voor een uitgang
+    los=np.ones((H,W),bool)                                     # alleen spullen waar je kunt komen
+    for x,y in k.bereik(st): los[y,x]=False
+    k.dorp=dorp.aankleden(k,S['thema'],k.p,st,mid,hz,nat|kliprand(k)|brug|grens(nat)|uit|los)
     verb=verb|nat
     for cs,_ in S['uitg'].values():
         for x,y in cs: verb[max(0,y-2):y+3,max(0,x-2):x+3]=True
@@ -50,6 +57,12 @@ def inrichten(k,S,B,mid,gym=(),bomen=.05,strooisel=.03,grasvl=(),kaal=()):
     for q in grasvl: gm|=vlek(W,H,*q,int(q[0]),.3)
     grasveld(k,gm&vloer,verb|sh(nat,1,0)|sh(nat,-1,0),pol(B['gr']),B['so'])
     strooi(k,verb|~k.rein,B['st'](),strooisel,S['seed'])
+def grens(m): return m|sh(m,1,0)|sh(m,-1,0)|sh(m,0,1)|sh(m,0,-1)
+def kliprand(k):
+    """cellen pal naast een ander hoogtevlak of een wand: daar staat niets, anders hangt het over de rand"""
+    m=grens(k.wand)
+    for q in ((1,0),(-1,0),(0,1),(0,-1)): m=m|(np.roll(k.L,q,(0,1))!=k.L)
+    m[0]=m[-1]=False; m[:,0]=m[:,-1]=False; return m
 def zijwand(k,kk,br=9):
     """zijkant van een hoog vlak: smalle rotsband naast de rand, licht rechts en donker links, zodat je de diepte ook opzij ziet"""
     N=int(k.L.max())
@@ -57,7 +70,7 @@ def zijwand(k,kk,br=9):
         R=kk[n]; m=k.L>=n; h=WH_(k)[n]; muur=rond(neer(m,h)); u=muur.copy()
         for q in range(1,br+1):
             for s in (1,-1):
-                z=sh(muur,0,s*q)&~u; z&=~rond(k.L>=n)&~k.nat; t=(k.yy+(q//4)*5)%16
+                z=sh(muur,0,s*q)&~u; z&=~rond(k.L>=n)&(~k.nat|(rond(k.L<0) if k.S.get('buiten')=='zee' else False)); t=(k.yy+(q//4)*5)%16
                 c=np.full(z.shape,2 if s<0 else 3); c[(t<2)]+=1; c[(t==2)&(s<0)]=1
                 if q==br: c[:]=4
                 for i in range(1,5): k.zet(z&(c==i),R[min(4,i)])
@@ -66,14 +79,14 @@ WH_=lambda k:wanden(k.S,int(k.L.max())+2)
 def akkers(k,vakken):
     """omgeploegde bedden met een ronde rand op de vrije cellen van elk vak (x0,y0,x1,y1,gewas)"""
     for x0,y0,x1,y1,s in vakken:
-        am=np.zeros((k.H,k.W),bool); v=leeg(k,k.p|k.wand|sh(k.wand,-1,0)|(k.L!=k.L[y0,x0])); am[y0:y1+1,x0:x1+1]=v[y0:y1+1,x0:x1+1]; am=schoon(am)
-        m=rond(am); vy=k.yy%8; k.zet(m,MODD[1]); k.zet(m&(vy>=5),MODD[2]); k.zet(m&edge(m,1),MODD[3])
+        am=np.zeros((k.H,k.W),bool); v=leeg(k,k.p|k.wand|kliprand(k)|(k.L!=k.L[y0,x0])); am[y0:y1+1,x0:x1+1]=v[y0:y1+1,x0:x1+1]; am=schoon(am)
+        m=rond(am); vy=k.yy%8; k.zet(m,MODD[1]); k.zet(m&(vy>=5),MODD[2]); k.zet(m&edge(m,2),MODD[2]); k.zet(m&edge(m,1),MODD[3]); o_=sh(m,3,0)&~m; k.zet(o_,MODD[3])
         for y,x in zip(*np.nonzero(am)): k.zetob(terras.gewas(s),x,y,None); k.dicht[y,x]=True
 # ==== San Picante ====
 SPW,SPH=62,92
 def sp_vloer(W,H):
     v=lambda *q:vlek(W,H,*q)
-    F=v(21,20,12,10,3)|v(36,45,18,13,8)|v(23,71,13,12,4)
+    F=v(29,58,8,5,2)|v(21,20,12,10,3)|v(36,45,18,13,8)|v(23,71,13,12,4)
     for pts,b in (([(25,0),(24,14)],8),([(22,18),(34,17),(46,20),(62,19)],11),([(17,22),(20,31),(30,40)],11),([(44,48),(62,50)],12),([(37,52),(33,60),(26,66)],10),([(25,76),(29,84),(28,92)],8)): F|=baan(W,H,pts,b)
     return F
 def sp_h(W,H):
@@ -86,7 +99,7 @@ def sp_na(k):
     for o,x,y,d in ((rotsboom,52,78,(4,1)),(rotsboom,3,50,(4,1)),(rotsboom,50,65,(4,1))): 
         if len(set(k.L[y-1:y+2,x:x+4].ravel()))==1: k.zetob(o(),x,y,'rond',d)
         else: print('  rotsboom niet vlak',x,y)
-    k.zetob(slinger(96),23,8,None); k.bezet[6:9,23:29]=True; k.dicht[8,23]=k.dicht[8,28]=True
+    k.zetob(slinger(96),23,8,None); k.bezet[6:9,23:29]=True; k.dicht[6:9,23]=k.dicht[6:9,28]=True
     inrichten(k,S1,BIO['woestijn'],(39,53),('g_vuur',),.045,.02)
 S1=G7['woestijndorp']=dict(m=(SPW,SPH),b='woestijn',thema='woestijn',startcel=(53,53),vastrots=True,kleingolf=True,grasvlak=False,buiten='rots',seed=5,bio=['kloofz','kloofz','mesa','mesa'],kk=[RAND_,RAND_,RAND_,RAND_],wh=[2,2,3,3],vlak=[(0,'r',0,0,SPW-1,SPH-1)],hf=sp_h,
  slinger=1.4,klein=3,dicht=0,stenen=False,strooi=0,gras=float('inf'),z=[(30,57,3.4,2)],plein=[(39,53,6,2.4)],
@@ -111,7 +124,7 @@ def tz_h(W,H):
     L[:2]=7; return trede(L)
 ROTSG=hx('e0c898','c0a070','9c7c58','705444','40302c')
 def tz_na(k):
-    for o,x,y in ((kei(KLEI,0,32,32),6,79),(kei(KLEI,1,32,32),4,81),(kei(KLEI,1,32,32),46,79),(kei(KLEI,0,32,32),47,82),(kei(KLEI,0,32,24),49,80)): k.zetob(o,x,y,'rond',(2,1))
+    for o,x,y in ((kei(KLEI,1,32,32),4,81),(kei(KLEI,1,32,32),45,79),(kei(KLEI,0,32,24),49,80)): k.zetob(o,x,y,'rond',(2,1))
     k.zetob(apacheta(),25,11,'rond',(2,1))
     k.keur=rand_dicht
     akkers(k,((22,36,25,41,1),(29,42,37,42,2),(12,28,19,29,1),(25,16,31,17,2),(34,15,38,17,1),(26,65,31,66,1)))
@@ -124,8 +137,8 @@ def tz_voor(k):
     for i in (0,2,3): k.zet(kl[i],ROTSG[i])
 S2=G7['kloofdorp']=dict(m=(TW,TH),b='puna',thema='puna',startcel=(45,75),vastrots=True,kleingolf=True,grasvlak=False,buiten='rots',seed=9,bio=['terras']*6+['top']*2,kk=[KLEI]*8,wh=[3]*8,vlak=[(0,'r',0,0,TW-1,TH-1)],hf=tz_h,
  slinger=1,klein=3,dicht=0,stenen=False,strooi=0,gras=float('inf'),bed=[([(0,84),(20,83),(36,84),(54,83)],8)],plein=[(34,64,6,2)],
- h=[('pc_hoog',30,61),('mart_steen',38,61),('adobe',21,72),('adobe2',28,72),('adobe3',10,51),('adobe',16,51),('adobe3',35,38),('adobe',31,11)],
- w=[[(52,75),(41,75),(41,63),(23,63),(23,52),(27,50),(27,40),(23,38),(23,26)],[(0,26),(8,26),(23,26)],[(41,75),(18,75)],[(23,52),(12,52)],[(27,40),(36,40)],[(23,26),(23,14),(33,14)]],
+ h=[('pc_hoog',30,61),('mart_steen',38,61),('adobe',21,72),('adobe2',28,72),('adobe3',10,51),('adobe',15,51),('adobe3',35,38),('adobe',31,11)],
+ w=[[(52,75),(41,75),(41,63),(23,63),(23,52),(27,50),(27,40),(23,38),(23,26)],[(0,26),(8,26),(23,26)],[(41,75),(23,75)],[(23,52),(12,52)],[(27,40),(36,40)],[(23,26),(23,14),(33,14)]],
  it=[(41,41),(37,13),(30,52)],voor=tz_voor,na=tz_na)
 S2['uitg']=dict(oost=([(45,75),(45,76),(45,77)],'O'),west=gang(tz_h,S2,8,26,'W'))
 if __name__=='__main__':

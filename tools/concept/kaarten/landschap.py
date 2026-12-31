@@ -210,7 +210,7 @@ def gebied(S,naam):
     if brug.any(): k.nat[:]&=~np.kron(brug,np.ones((P,P),bool)); jungle.vlonder(k,brug); k.bezet|=brug
     if S.get('voor'): S['voor'](k)
     k.gebouwen=[]
-    for n,o,x,y,w,h in huizen: k.zetob(o,x,y,'gebouw',(w,min(5,max(3,(o.h-24)//16))),deur=x+w//2,dx=0); k.gebouwen.append((n,x+w//2,y))
+    for n,o,x,y,w,h in huizen: k.zetob(o,x,y,'gebouw' if n!='boot' else None,(w,min(5,max(3,(o.h-24)//16))),deur=x+w//2,dx=0); k.gebouwen.append((n,x+w//2,y))
     for o,x,y,d,sc in ob: k.zetob(o,x,y,sc,d if d[0] else None)
     for x0,x1,y in S.get('rand',()): sprongrand(k,x0,x1,y,BIO[bio[max(0,L[y,x0])]])
     k.houd=list(S.get('it',())); 

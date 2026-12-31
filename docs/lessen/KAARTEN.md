@@ -319,3 +319,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Schilddak met diepte:** de nok moet op het scherm hoger komen dan de achterste goot, anders is de omtrek een rechthoek en lijkt het dak plat uitgevouwen.
 - **Vuur hoort onder de pan (Jordi, 30 dec: "vuur dat voor de pan komt is ook gek"):** in een stookgat, met de pan erbovenop.
 - **Bladerdek hergebruiken:** dezelfde boomkroon op het 8-pixelraster plaatsen kost bijna geen tegels; strepen van een zeil recht en 8 breed houden, schuine strepen kosten er ±50.
+- **Dorp met een eigen vorm (31 dec, `dorpvorm.py`, `dorpen2.py`):** begin bij één beeld dat uit de plek zelf komt (kopje koffie, sterrenbeeld, kaap) en beschrijf de hoogte per cel in een `hf(W,H)`; daarna pas huizen en paden.
+- **De buitenste 8 kolommen en 6 rijen zijn dicht (camera):** een huis met de deur daar is onbereikbaar, terwijl `spel.py` hem goedkeurt. Alleen de looptest (`rondreis.py`) vond dat.
+- **Spullen nooit op de cel naast een klif, voor een uitgang of op grond waar je niet komt** (`kliprand`, `uit`, `los` in `dorpvorm.inrichten`); dingen in zee krijgen een schuimrand en alleen waar rondom water is (`boven`).
+- **`sh()` geeft ja/nee terug:** hoogtes vergelijken met `np.roll`, anders blijft alles boven hoogte 1 kaal.
+- **Hooguit ±100 warps per kaart:** warpnummers 126 en 127 zijn van de engine; brede uitgangen zijn afgekapt op 45 cellen (`gang`).
+- **Iets onder water laten zien:** het gewone gebouw in twee kleuren van het water zetten (verzonken stad van Alto Bay); losse streepjes herkende de blinde keurder niet.

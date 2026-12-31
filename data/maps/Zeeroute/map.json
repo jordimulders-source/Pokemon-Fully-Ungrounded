@@ -153,14 +153,14 @@
       "y": 31,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "95"
+      "dest_warp_id": "90"
     },
     {
       "x": 127,
       "y": 32,
       "elevation": 0,
       "dest_map": "MAP_STRANDSTAD",
-      "dest_warp_id": "95"
+      "dest_warp_id": "90"
     }
   ],
   "coord_events": [],

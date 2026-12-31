@@ -18,7 +18,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
       "x": 2,
-      "y": 2,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "42"
+      "dest_warp_id": "40"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_KOFFIEDORP",
-      "dest_warp_id": "42"
+      "dest_warp_id": "40"
     }
   ],
   "coord_events": [],

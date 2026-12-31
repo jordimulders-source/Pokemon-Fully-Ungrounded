@@ -48,14 +48,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_WIJNVALLEI",
-      "dest_warp_id": "36"
+      "dest_warp_id": "38"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_WIJNVALLEI",
-      "dest_warp_id": "36"
+      "dest_warp_id": "38"
     }
   ],
   "coord_events": [],

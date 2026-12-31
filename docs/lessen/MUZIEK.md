@@ -198,3 +198,4 @@
 - **`wrijving.py` (30 dec):** meldt lange halve-toonsbotsingen tussen partijen en het bereik per partij; vangt valse noten vóór de opname. In 3/4 `--bl 12` meegeven.
 - **Energie per deel meten, niet over het hele nummer (30 dec):** een stil middenstuk trekt het gemiddelde omlaag en laat een goed gevecht traag lijken.
 - **Snelle chromatische loopjes op sax en trompet die omhoog eindigen klinken "schijtlollig" (Jordi, 31 dec, afrobeat-intro).** Voor een serieuze blazersintro: laag, minder noten met gaten, akkoorden, en omlaag landen (oordeel over de nieuwe versie volgt nog).
+- **Blazersstoten vragen om staccato-opnames** (Jordi, 31 dec: lange tonen kort afgeknipt klonken niet goed). CC0-bronnen met echte korte stoten: VSCO-2-CE (trompet, trombone), VCSL (tenorsax), Karoryfer Bear Sax (baritonsax).

@@ -87,3 +87,10 @@ Noten van E1 en E3 ongewijzigd, nu met echte opnames van saxofoon en trompet (np
 Maken: `OPNAMES=<map met de uitgepakte pakketten in saxophone/ en trumpet/> RONDE=zaag2`.
 
 **Bas ademt (Jordi, 31 dec):** "ok bas die ademt klinkt logisch, maar hier is de adem net wat te lang?" De stilte was 1 seconde. Twee kortere (wachten op Jordi): alleen de Ab terug (0,7 s) · C en Ab terug (0,5 s).
+Jordi (31 dec) over deze twee: "bij beide bas clips is de adempauze nog te lang denk ik"; "ik weet niet of de pauze het antwoord is hoor, maar dat zijn we uiteraard aan het onderzoeken". **De pauze is dus een onderzoek, geen besluit.** Volgende twee: `bas_adem_3` (0,25 s stil, alleen de eerste noot van de aanloop weg) · `bas_adem_4` (geen stilte: de C van het rondje blijft om de maat liggen, de laatste twee noten komen gewoon).
+
+## Zaag-intro, ronde 4: andere samples (31 dec, wacht op Jordi)
+Jordi over ronde 3: "E1 werkt beter, maar we moeten echt beter klinkende blazers hebben, denk dat je andere samples nodig hebt". **E1 is gekozen (E3 afgevallen).**
+Oorzaak: ronde 3 gebruikte lange tonen; E1 bestaat uit korte stoten. Nu echte staccato-opnames, hard gespeeld, elke noot zo veel mogelijk zijn eigen opname; de lange noot is een aangehouden toon. Drie man (trompet, tenorsax, baritonsax) of zes man (dezelfde partijen dubbel met andere opnames, 11 ms later). Noten ongewijzigd.
+Bronnen, alle CC0 (geen bronvermelding verplicht): trompet `sgossner/VSCO-2-CE`, tenorsax `sgossner/VCSL`, baritonsax (Conn uit 1926) `sfzinstruments/karoryfer.bear-sax`. De sets schrijven de toonhoogte een octaaf te laag op. De samples staan niet in de repo.
+Maken: `STOTEN=<map met sgossner/ en sfzinstruments/> RONDE=zaag2`.

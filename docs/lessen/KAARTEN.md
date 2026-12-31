@@ -319,3 +319,7 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Schilddak met diepte:** de nok moet op het scherm hoger komen dan de achterste goot, anders is de omtrek een rechthoek en lijkt het dak plat uitgevouwen.
 - **Vuur hoort onder de pan (Jordi, 30 dec: "vuur dat voor de pan komt is ook gek"):** in een stookgat, met de pan erbovenop.
 - **Bladerdek hergebruiken:** dezelfde boomkroon op het 8-pixelraster plaatsen kost bijna geen tegels; strepen van een zeil recht en 8 breed houden, schuine strepen kosten er ±50.
+- **Spoor waar een trein op komt (31 dec):** 24 px breed (`station.spoor`), niet de 16 px van `zout.rails_h`: onder een wagon van 80 px oogt dat als een lint. Perron aan de onderkant, vijf rijen boven het spoor vrij.
+- **Perronvloer:** vierkante platen met rechte voegen; verspringende voegen lezen als een bakstenen muur.
+- **Leesbaar bord dat zelf op de kaart staat:** `k.borden+=[...]` in de `na`-functie en `bordtekst` in `sielo_regio.py`.
+- **Voorwerpen op een volle kaart:** gebruik `HOUT`, `IJZER` en `ROEST` uit `veld.py` en die inkt (`station.beeld`); eigen tinten kosten paletten, en dan kleurt een achterwand opeens als de vloer.

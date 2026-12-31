@@ -10540,6 +10540,16 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2363] - Levend Sielo: lijst om na te kijken
 - `docs/concept/ecologie/LIJST.md`: rondtrekkers (Gnomad-lijn op veel plekken met 2%, in Gnometopia 20%), seizoenstrek, dag en nacht en vaste bewoners. Wacht op Jordi; nog niets gebouwd.
 
+### [v.0.0.2364] - Station Unknown heeft een station
+- Spoor over de hele kaart, een perron met wachthok, lamp, bank, klok, koffers en een naambord waarvan de rest is weggeroest, een armsein en twee overwegen. De kaart is zes rijen hoger; huizen, uitgangen, trainers en teksten zijn gebleven.
+- Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
+- Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
+
+### [v.0.0.2365] - Oude personages uit de ROM
+- Jordi: "personages eruit idd". Hoenn- en Kanto-personages die nergens voorkomen (gymleaders, Elite Four, Frontier, Red, Leaf, Wally, Oak enz.) zijn uit de game-ROM: 0,17 MB, vrij is nu 12,9 MB.
+- Gebruik je er toch een in een kaart, script of team, dan komt hij vanzelf terug. In de battle sim blijven ze allemaal, want de Ungrounded-teams gebruiken ze.
+- Debugmenu: Wally, Red en Leaf zijn weg als volger.
+
 ### [v.0.0.2366] - Levend Sielo zit in de game
 - **Rondtrekkers:** Gnomini en Gnomad op 50 plekken (2%), elke dag op de helft, altijd in Gnometopia (20%), niet meer op Altiplano Trail. Ook Sipmate en Rowmate, Tyrogue, en Castform waar het sneeuwt, mist of stormt.
 - **Seizoenen:** onder andere Flamigo, Hummlet, Taillow, Ducklett, Delibird, Snom, Sealeo, Eiscue en Wailmer trekken; Deerling en Sawsbuck staan als één soort in de vindplaatsen.

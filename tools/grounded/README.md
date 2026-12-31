@@ -7,7 +7,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | Map | Wat |
 |---|---|
 | `maptools/` | kaarten bouwen, renderen, emulator en testen (`maptools/README.md`) |
-| `vindplaatsen/` | verdeling van alle Pokémon over de regio (`plekken.txt`) en wie er beweegt met seizoen, dag en nacht (`trek.txt`) |
+| `vindplaatsen/` | verdeling van alle Pokémon over de regio (`plekken.txt`) |
 | `protagonist/` | sprites van de negen protagonisten voor de ROM (`maak.py`; armen: `ledematen.py`) |
 | `gemini_app/` | Gemini-balie (`README.md`) |
 | `jukebox_app/` | pagina van de jukebox-app |
@@ -222,6 +222,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `klunp_gevecht.py` | Een nummer onder een echt gevecht met Klunp (Jordi, 26 dec: "geef Klunp een Beheeyem met Dimensional Warp [...] wij vechten met een Singulord, moves … |
 | `leaders_ow.py` | Zet de overworlds van de gymleaders in de game: graphics, palet, tabellen (alleen stilstaande frames, zoals Brawly in Emerald). Bron: … |
 | `model_vs_sprite.py` | Vergelijkvel model ↔ sprite (verplicht vóór Jordi bij elke sprite die uit een model/render komt). Gebruik: python3 tools/grounded/model_vs_sprite.py … |
+| `personages_keep.py` | Bepaalt welke Hoenn- en Kanto-personages (Brock, Flannery, Red...) uit de game-ROM mogen en schrijft src/data/personages_weg.h (een #define per … |
 | `regi_dots_tiles.py` | voegt de Regi-stippen toe aan de Cave-tileset (eenmalig, idempotent). Metatile 0x3A8 = stip uit (uitgesleten kuiltje in de grotvloer), 0x3A9 = stip … |
 | `regi_statue.py` | grijze stenen standbeelden van Regirock/Regice/Registeel (uit de overworld-sprites), op een sokkel, als 32x48 RGBA (2x3 metatiles). Gebruikt door … |
 | `rotom_appliance_icons.py` | itemiconen (24x24, 16 kleuren) voor de Rotom-apparaten. |

@@ -10642,3 +10642,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2385] - De nachtrit (proeffilm)
 - Cutscene voor de spooktrein als film van 17 seconden: wachten op het perron, de lamp valt uit, en dan raast Hexpress met zijn Wagogogons door de nacht een tunnel in. Nog niet in de ROM en zonder geluid (`extra_sprites/nachtrit/`).
+
+### [v.0.0.2386] - De nachtrit in de ROM
+- Jordi: "Ja tof". De cutscene met Hexpress en zijn Wagogogons draait in de game: perron, rit onder de volle maan, tunnel. Met geluid, je eigen personage op het perron, en over te slaan met A, B of START.
+- Te bekijken via debugmenu, Utilities, "Night ride (film)". Nog niet gekoppeld aan een plek in het verhaal, want de binnenkant van de trein bestaat nog niet.
+- Getest in de emulator op Station Unknown: geen gemiste beeldjes, muziek komt terug, overslaan werkt in beide delen.
+- Derde lading uit de balie: Batango, Slakoth, Smeargle en Flamigo waren nog te groot en zijn verkleind tot de maat van de kaart (`extra_sprites/R7.md`). 34 verwerkte balietaken op af gezet.

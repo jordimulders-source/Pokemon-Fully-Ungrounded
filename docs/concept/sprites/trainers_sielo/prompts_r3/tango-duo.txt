@@ -1,0 +1,17 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the size of the pixels, the simple face, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in exactly that style: a couple of Argentine tango dancers who battle together, two people in one sprite.
+
+FIRST IMPRESSION: drama. One frozen moment at the peak of a tango.
+
+DESIGN, only these things:
+1. The man: slim, slicked-back black hair, a black suit with a white shirt.
+2. The woman: dark hair in a low bun with one red rose, a bright red dress with a long slit skirt that swings out, and black heels.
+
+POSE: the dramatic dip: the man stands with one leg bent deep forward and holds the woman with one arm around her back. She leans far backward over his arm, with one leg stretched out toward the LEFT and one arm hanging elegantly. Their other hands hold each other, stretched out. Both have turned their heads to the opponent with a fierce, proud look. Exactly two people, two arms and two legs each, all clearly readable. The black of his suit and the red of her dress never mix into one shape.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks or half pixels anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes with curved, flowing contours, no straight sides and no blocky body. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out. An anime character from a Pokémon game.
+
+FACE: as simple as the faces in the attachment, made of a few whole blocks. Each open eye is a small dark block of 1 by 2 pixels with one white pixel beside it, with a short eyebrow above it. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Both faces point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square: 56 to 60 pixels tall and up to 62 pixels wide, both people together. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a kiss, a rose between the teeth, a hat, musicians, a third person, old people, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

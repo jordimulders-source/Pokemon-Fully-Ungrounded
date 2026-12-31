@@ -1,0 +1,19 @@
+Three images are attached. IMAGE 1 and IMAGE 2 are the official trainer sprites of this class from the Game Boy Advance Pokémon games, enlarged 12 times. Use them for the drawing style and for the idea of the class. Do not copy or trace the body, the pose or the clothes. IMAGE 3 is the Pokémon Blasphlamous: it shows what the costume must look like. Copy its colors and its most striking features into the clothes. The trainer stays a normal human being in a costume.
+
+Draw a completely NEW version of this trainer class from scratch, in exactly that style: the bass player of a loud, theatrical rock band, whose stage costume is a cosplay of the Pokémon Blasphlamous.
+
+FIRST IMPRESSION: a stadium show from the seventies in one single sprite: face paint, platform boots, spikes and drama.
+
+DESIGN, only these things:
+1. A huge man with a red and black mane.
+2. White face paint with black shapes around his eyes and red under them.
+3. Two big, curled black ram horns on a headband.
+4. A black stage suit with a collar of orange flames, wide shoulders, high black platform boots and a dark red bass guitar with a very long neck.
+
+POSE: he crouches forward like a monster, with bent knees, plays the bass low in front of his body and sticks out his tongue.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks or half pixels anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes with curved, flowing contours, no straight sides and no blocky body. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out. An anime character from a Pokémon game.
+
+FACE: as simple as the faces in the attachment, made of a few whole blocks. Each open eye is a small dark block of 1 by 2 pixels with one white pixel beside it, with a short eyebrow above it. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the face, the chest and the front foot point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square: 58 to 62 pixels tall. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: a real band or a real musician, the face paint of an existing band, a band name, letters, a mask, lightning, smoke, stage lights, guitar strings of single stray pixels, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, a real Pokémon in the picture.

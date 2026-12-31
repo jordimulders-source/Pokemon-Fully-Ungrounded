@@ -10748,3 +10748,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2412] - Zestig trainer classes gekozen, eerste elf prompts
 - Lijst van Sielo: 60 classes en 74 fronts (`trainers_sielo/README.md`), nieuw onder meer Astronaut, Devil Dancer, Occultist, Birthday Girl, Snobmelier, Tango Duo en Diver.
 - Elf prompts in de Gemini-balie: Joga Bonito, Samba Queen, Old Lady, Black Belt, Hex Maniac, Occultist, Lady, Engineer, Miner en de twee Runners.
+
+### [v.0.0.2413] - Nog 48 trainerprompts in de Gemini-balie
+- Jordi's ideeën voor 21 bestaande en 13 nieuwe classes uitgewerkt tot prompts, onder meer een KISS-achtige band in Pokémon-cosplay (Rocker, vier fronts), Pokéfans als Saunowman en Palpaca en een spookconducteur in de kleuren van de Hexpress-lijn.
+- Psychic ♀: vier kleurversies van de Emerald-sprite.

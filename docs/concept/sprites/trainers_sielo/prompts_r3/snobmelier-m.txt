@@ -1,0 +1,18 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the size of the pixels, the simple face, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in exactly that style: an unbearably arrogant wine expert.
+
+FIRST IMPRESSION: he smells the cork, and he is already disappointed. In you, too.
+
+DESIGN, only these things:
+1. A tall, very thin man of about 50 with a long, pointed nose, slicked-back black hair and a thin, curled mustache.
+2. A dark wine-red waistcoat over a white shirt, a black bow tie and a long, black sommelier's apron to his ankles.
+3. One large wine glass with a little dark red wine.
+
+POSE: he leans back with his nose high in the air, holds the glass at arm's length between two fingers with his little finger raised, and looks down at the opponent along his nose. The other hand is behind his back.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks or half pixels anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes with curved, flowing contours, no straight sides and no blocky body. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out. An anime character from a Pokémon game.
+
+FACE: as simple as the faces in the attachment, made of a few whole blocks. His eyes are half closed: each eye is one short, dark line with one raised eyebrow. A small, disapproving mouth. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the face, the chest and the front foot point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square: 60 to 62 pixels tall. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a bottle, grapes, a barrel, a top hat, a drunk man, a friendly smile, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

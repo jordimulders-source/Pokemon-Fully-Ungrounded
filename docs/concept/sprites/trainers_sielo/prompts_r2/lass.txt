@@ -1,0 +1,18 @@
+Two images are attached. IMAGE 1 and IMAGE 2 are the official trainer sprites of this class from the Game Boy Advance Pokémon games, enlarged 12 times. Use them for the drawing style and for the idea of the class. Do not copy or trace the body, the pose or the clothes.
+
+Draw a completely NEW version of this trainer class from scratch, in exactly that style: a bored Latin American girl.
+
+FIRST IMPRESSION: a teenage girl who really does not feel like battling.
+
+DESIGN, only these things:
+1. A girl of about 15 with tanned skin and long, black hair in ONE thick braid that hangs over her shoulder.
+2. A short, light yellow jacket over a white top.
+3. A dark green skirt, white socks and simple shoes.
+
+POSE: her body faces the opponent, but her head is turned away: she looks a bit bored to the other side, toward the RIGHT edge of the picture. Her weight is on one leg, one hand is on her hip, and the other hand holds a Poké Ball loosely beside her.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks or half pixels anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes with curved, flowing contours, no straight sides and no blocky body. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out. An anime character from a Pokémon game.
+
+FACE: as simple as the faces in the attachment, made of a few whole blocks. Her eyes are half closed: each eye is a dark line of 2 pixels with one dark pixel under it. A small, flat mouth. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the chest and the front foot point to the LEFT edge of the picture, the face points to the RIGHT edge. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square: 54 to 58 pixels tall. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: two braids, pigtails, loose hair, a smile, an angry look, a school bag, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

@@ -43,3 +43,4 @@ Het ritme van de studie vond Jordi "prima". Op zijn "ja" een clip met alleen pia
 - Zelfde scheve ritme (5+5+2), eigen noten, G-mineur, 138 bpm in 3/4 (studie: 130). Akkoorden: Gm Gm Cm D Gm Eb Cm D.
 - Speelwijze uit `../THEORIE.md`: octaven op de zware aanslagen, twee binnennoten ertussen, links een octaaf lager.
 - Om de maat valt tel 1 weg, omdat het akkoord al net voor de maatstreep komt.
+- **Andere piano (31 dec, wacht op Jordi):** op zijn voorstel dezelfde riff met de staande piano van het afrobeat battle theme (VSCO-2-CE, CC0): `r2/piano_riff_staande_piano.mp3`. Noten gelijk, alleen de klank is anders. Nagespeeld buiten de game-engine en zonder stemmenlimiet; maken: `fu_wild_piano.py`. In de ROM ±100 tot 170 KB (schatting uit `../afrobeat/README.md`), gedeeld door beide nummers.

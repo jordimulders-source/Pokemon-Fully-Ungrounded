@@ -218,6 +218,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `fu_afrobeat_solos.py` | Pianosolo's voor het afrobeat battle theme (Bes mineur, acht maten van 16). Eigen lijnen, wijken bewust af van de hoorns. Noot = (plek, lengte, … |
 | `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |
 | `fu_wild.py` | Battle! Wild, ronde 1 (31 dec): vier begeleidingen zonder melodie, elk rond een ander pianoritme. Jordi: "die salsa piano, maar dan daar een … |
+| `fu_wild_piano.py` | speelt een pianoclip van Battle! Wild na met de staande piano van het afrobeat battle theme (VSCO-2-CE, CC0), buiten de ROM. 8 bits op 21024 Hz, een … |
 | `gbagfx_render.py` | kleine hulpjes om bestaande game-graphics als RGB-beeld te tekenen (voor filmtransities): gevechtsachtergronden (tiles + tilemap + palet), Pokémon- … |
 | `item_check.py` | welke items zijn in deze rom te krijgen, en welke nuttige items nog niet? |
 | `keurvel.py` | Keurvel voor sprites (SPRITE_WERKWIJZE, Checklist): eigen werk naast de bronnen, elk op 8× en 1×, op licht en donker, plus optionele close-ups. … |

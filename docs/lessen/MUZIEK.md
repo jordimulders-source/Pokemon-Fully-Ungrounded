@@ -197,3 +197,4 @@
 - **Hele lussen binnen de stemmen krijgen (30 dec):** shaker en hihat op PSG (122) en een lopende motor op blokgolf (82/83) kosten geen DirectSound-stem; daarmee kwamen gym en tango van 4 naar 6-9 inzetten per seconde zonder dat er noten wegvielen.
 - **`wrijving.py` (30 dec):** meldt lange halve-toonsbotsingen tussen partijen en het bereik per partij; vangt valse noten vóór de opname. In 3/4 `--bl 12` meegeven.
 - **Energie per deel meten, niet over het hele nummer (30 dec):** een stil middenstuk trekt het gemiddelde omlaag en laat een goed gevecht traag lijken.
+- **Snelle chromatische loopjes op sax en trompet die omhoog eindigen klinken "schijtlollig" (Jordi, 31 dec, afrobeat-intro).** Voor een serieuze blazersintro: laag, minder noten met gaten, akkoorden, en omlaag landen (oordeel over de nieuwe versie volgt nog).

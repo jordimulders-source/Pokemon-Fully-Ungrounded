@@ -73,3 +73,8 @@ Maken: `RONDE=zaag python3.11 tools/grounded/fu_afrobeat_proef.py <map>`.
 
 ## Bas, ronde 7 (31 dec, wacht op Jordi)
 Jordi over ronde 6: "Ja in mn hum is het begin net wat snappier, maar zakt die daarna meer weg. Plus ik hoor de inconsistentie idd". Dus: korte aanloop uit de hum, laatste twee noten langer en niet weggezakt, elk rondje gelijk. 1 strak op de tel · 2 een fractie (20 ms) achter de drums, behalve op tel 1. Zaag-intro's: nog geen oordeel.
+
+## Zaag-intro, ronde 2 (31 dec, wacht op Jordi)
+**Lengte gekozen: E (zes tellen, 2,95 s, zoals FireRed).** Jordi: "die zaag zoals firered klinkt wel, alleen de instrumenten zijn nog niet helemaal goed en het huidige idee is net wat te schijtlollig, dat moet serieuzer worden, meer afrobeat"; "E dus". Welk instrument niet goed was zei hij niet.
+Drie nieuwe ideeën, alle drie laag, met minder noten, een dreigend F7-akkoord aan het eind en een lage landing op Bb: E1 zaag laag met gaten · E2 saxen zakken onder een vaste trompettoon (truc van FireRed) · E3 donkere mineurakkoorden die per tel een hele toon zakken.
+Nieuwe blazersklank: per partij een groepje van drie spelers (trompetten, tenorsaxen, baritonsaxen) uit MuseScore General in plaats van één speler uit FluidR3. Bas = ronde 7 nr. 1, nog niet gekozen. Maken: `RONDE=zaag2`.

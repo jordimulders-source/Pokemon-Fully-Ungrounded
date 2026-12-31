@@ -10589,3 +10589,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
 - Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
 - Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2374] - Levend Sielo: weer dat per dag wisselt
+- Regen, onweer, mist, zandstorm en sneeuw wisselen per dag op twintig kaarten; 36 soorten worden dan gewoner of zeldzamer en 13 duiken extra op (`docs/concept/ecologie/LIJST_WEER.md`).
+- Het weer telt mee in gevechten, maar zandstorm van de kaart doet geen schade; de AI weet dat ook.
+- De Pokédex zegt het erbij ("Best in rain", "Also in bad weather").

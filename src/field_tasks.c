@@ -2,6 +2,7 @@
 #include "bike.h"
 #include "clock.h"
 #include "event_data.h"
+#include "field_weather.h"
 #include "field_camera.h"
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
@@ -169,7 +170,11 @@ static void RunTimeBasedEvents(s16 *data)
     case 0:
         if (gMain.vblankCounter1 & TIME_UPDATE_INTERVAL)
         {
+            u32 weather = GetSavedWeather();
+
             DoTimeBasedEvents();
+            if (GetSavedWeather() != weather) // middernacht: het weer slaat om
+                DoCurrentWeather();
             tState++;
         }
         break;

@@ -16,11 +16,11 @@ De proef maakte een soort schaars op een route als je hem veel versloeg of ving.
 - **Code:** `src/fu_ecologie.c`. Alles volgt uit de klok (`GetSieloSeason`, `GetTimeOfDay`, het dagnummer), dus niets in de save. Gasten komen vóór de gewone tabel aan de beurt; een schaarse bewoner wordt vaker opnieuw getrokken.
 - **Altijd een bereikbare plek:** de plekken van een rondtrekker staan in duo's en elke dag zit hij op precies één van de twee.
 - **Zelf bekijken:** debugmenu Utilities → "Clock: +6 hours" en "Clock: +1 day" (een maand verder).
-- **Pokédex zegt ook wanneer** (Jordi, 31 dec: "ja in de pokedex ook gewoon zetten als dat kan wanneer je ze tegenkomt", "weer en tijden"): rechtsboven op het gebiedsscherm, bijvoorbeeld "Mostly at night", "Only by day, best in spring", "Also in snow, fog, storms" of "Moves daily"; zonder regel "Any time". De tekst volgt vanzelf uit `trek.txt` (`FuEco_GetWhenText`). Beeld: `pokedex_wanneer.png`.
+- **Pokédex zegt ook wanneer** (Jordi, 31 dec: "ja in de pokedex ook gewoon zetten als dat kan wanneer je ze tegenkomt", "weer en tijden"): rechtsboven op het gebiedsscherm, bijvoorbeeld "Mostly at night", "Only by day, best in spring", "Best in rain", "Also in bad weather" of "Moves daily"; zonder regel "Any time". De tekst volgt vanzelf uit `trek.txt` (`FuEco_GetWhenText`). Beeld: `pokedex_wanneer.png`.
 - Tests: `test/grounded/fu_ecologie.c`. Beeld: `gnomini_twee_dagen.png` (gebiedsscherm op twee dagen na elkaar, en Gnomad in Gnometopia).
 
-## Weer (voorstel, 31 dec)
-Wisselend weer en welke soorten daarop reageren: `LIJST_WEER.md`, wacht op Jordi.
+## Weer (gebouwd, 31 dec)
+Het weer wisselt per dag op twintig kaarten en soorten reageren erop: `LIJST_WEER.md`. Code: `FuEco_GetWeather`; de debugknoppen voor de klok zetten het weer meteen om.
 
 ## Later
-- Kappen en herstellen uit Jordi's verhaal; weer dat per dag wisselt (Castform volgt nu het vaste weer van de kaart, die staan bij het draaien van het script vast).
+- Kappen en herstellen uit Jordi's verhaal.

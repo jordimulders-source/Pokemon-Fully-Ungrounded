@@ -1,7 +1,11 @@
 # Levend Sielo (Jordi, 31 dec: "Bouw het zo", docs/concept/ecologie/LIJST.md). Bron voor trek.py -> src/data/fu_ecologie.h; draait mee met vindplaatsen.py.
 # Kansen van gasten in promille (20 = 2%), tellers van bewoners in procenten van hun gewone kans (33 = zeldzaam, 0 = weg, 150 = gewoner, hoogste).
 # ronde | SOORT promille, ... | levels van de plek (-19 = plek begint onder 20, 20- = vanaf 20, - = alle) | duo's van plekken: elke dag zit hij op precies één van de twee; * = alle grasplekken behalve NIET
-# weer  | SOORT promille | overal waar de kaart sneeuw, mist, regen of storm heeft
+# weer  | WEER | KAARTEN | % van de dagen: zomer | herfst | winter | lente   (A=B: kaart A heeft het weer van B; kaarten met vast sneeuw, mist of onweer houden dat)
+# storm | KAARTEN | % van de regendagen dat onweer is: zomer | herfst | winter | lente
+# meer  | WEER | SOORTEN | kans in procenten bij dat weer (alleen op plekken waar het weer wisselt)
+# extra | WEER | SOORT promille, ... | KAARTEN, of * = elke grasplek die dit weer kan hebben
+# WEER = regen (ook bij onweer), onweer, mist, zand, sneeuw, slecht (alles)
 # gast  | SOORT promille, ... | l gras, v vissen | KAARTEN | wanneer (altijd, zomer, herfst, winter, lente)
 # plek  | SOORTEN | l, s, v of * | KAARTEN of * | zomer | herfst | winter | lente
 # tijd  | SOORTEN | overdag | 's nachts   (niet in grotten; de Pokédex blijft de plek tonen)
@@ -17,7 +21,37 @@ ronde | GNOMAD 15, GNOMINI 5 | 20- | *
 gast  | GNOMAD 120, GNOMINI 80 | l | FEEWERELD | altijd
 ronde | SIPMATE 15, ROWMATE 15 | - | HOOGMEER WIJNVALLEI, MEREN KUSTPAD, WATERVALROUTE WATERVAL, KOFFIEDORP NEVELWOUD, RIVIERROUTE KRUINWOUD
 ronde | TYROGUE 20 | - | HOGEPAS KLEURENBERG, KLOVEN GLETSJERGROT, PSYCHICTEMPEL VERLATEN_RUINES
-weer  | CASTFORM_NORMAL 30
+
+# ---- weer (docs/concept/ecologie/LIJST_WEER.md)
+weer  | regen | MEERROUTE HOOGMEER WIJNVALLEI MEREN | 25 | 25 | 25 | 25
+weer  | regen | WATERVALROUTE WATERVAL RIVIERROUTE KRUINWOUD KRUINEN=KRUINWOUD VERDRONKENWOUD DIEPEJUNGLE JUNGLEAFDALING4 | 50 | 33 | 33 | 33
+weer  | mist | KLEURENBERG INKAPAD TAFELBERG | 25 | 25 | 25 | 25
+weer  | zand | WOESTIJNROUTE KRATERVALLEI CACTUSWOESTIJN | 25 | 25 | 25 | 25
+weer  | sneeuw | BERGROUTE | 0 | 0 | 67 | 0
+weer  | sneeuw | HOOGVLAKTE | 0 | 0 | 33 | 0
+storm | WATERVALROUTE WATERVAL RIVIERROUTE KRUINWOUD KRUINEN VERDRONKENWOUD DIEPEJUNGLE JUNGLEAFDALING4 | 50 | 0 | 0 | 0
+meer  | regen | LOTAD SURSKIT TYMPOLE PSYDUCK SHROOMISH PARAS CAPYBARREL | 150
+meer  | regen | SCATTERBUG_ICY_SNOW TAILLOW DODUO | 33
+meer  | onweer | PICAPAU JOLTIK TYNAMO | 150
+meer  | onweer | PIKIPEK AIPOM | 33
+meer  | mist | SHUPPET DUSKULL MISDREAVUS DREEPY PHANTUMP ZORUA | 150
+meer  | mist | SWABLU | 33
+meer  | zand | HIPPOPOTAS SANDILE GIBLE SILICOBRA SIGILYPH GRAINGLASS | 150
+meer  | zand | CAPSAKID DURANT | 33
+meer  | sneeuw | DELIBIRD SMOOCHUM CRYOGONAL | 150
+meer  | sneeuw | CATERPIE LEDYBA KRICKETOT | 33
+extra | regen | QUAGSIRE 50 | MEERROUTE WIJNVALLEI
+extra | regen | GOOMY 30 | MEREN WATERVAL
+extra | regen | CROAGUNK 40 | WATERVAL RIVIERROUTE
+extra | onweer | PICAPAU 50 | ONWEERSMOERAS
+extra | onweer | EMOLGA 30 | WATERVAL DIEPEJUNGLE
+extra | mist | MISDREAVUS 30 | NEVELWOUD KOFFIEDORP
+extra | mist | PHANTUMP 30 | TAFELBERG
+extra | zand | DUSTLY 40 | WOESTIJNROUTE KRATERVALLEI
+extra | zand | GRAINGLASS 20 | WOESTIJNROUTE CACTUSWOESTIJN
+extra | sneeuw | SNOVER 50 | BERGROUTE HOOGVLAKTE
+extra | sneeuw | SNEASEL 30 | BERGROUTE
+extra | slecht | CASTFORM_NORMAL 30, ABSOL 10 | *
 
 # ---- seizoenen
 plek  | FLAMIGO | l | LAGUNEROUTE RODE_LAGUNE | 100 | 100 | 33 | 100

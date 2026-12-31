@@ -791,7 +791,19 @@ Bron: `trek.txt` (besluiten in `ecologie/LIJST.md`). De tabellen hierboven geven
 | Sipmate | Alto Bay (Hoog meer), Malbeca (Wijnvallei), Chocolago (Meren), Tango Coast (Kustpad), Yerba Road (Watervalroute), Garganta Falls (Waterval), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Corriente Walk (Rivierroute), Canopia (Kruinwoud) | 1.5% | elke dag op de helft van deze plekken |
 | Rowmate | Alto Bay (Hoog meer), Malbeca (Wijnvallei), Chocolago (Meren), Tango Coast (Kustpad), Yerba Road (Watervalroute), Garganta Falls (Waterval), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Corriente Walk (Rivierroute), Canopia (Kruinwoud) | 1.5% | elke dag op de helft van deze plekken |
 | Tyrogue | Poncho Pass (Hoge pas), Painted Mountains (Kleurenberg), Cumbia Canyon (Kloven), Meltwater Cave (Gletsjergrot), Temple of Change (Psychic tempel), Silent Ruins (Verlaten ruïnes) | 2% | elke dag op de helft van deze plekken |
-| Castform | Poncho Pass (Hoge pas), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Blackout Bog (Onweersmoeras), Inti Trail 3 (Inkapad) | 3% | altijd |
+| Quagsire | Orilla Walk (Meerroute), Malbeca (Wijnvallei) | 5% | bij regen |
+| Goomy | Chocolago (Meren), Garganta Falls (Waterval) | 3% | bij regen |
+| Croagunk | Garganta Falls (Waterval), Corriente Walk (Rivierroute) | 4% | bij regen |
+| Picapau | Blackout Bog (Onweersmoeras) | 5% | bij onweer |
+| Emolga | Garganta Falls (Waterval), Astrazonas (Diepe jungle) | 3% | bij onweer |
+| Misdreavus | Shady Woods (Nevelwoud), Buenas Tazas (Koffiedorp) | 3% | bij mist |
+| Phantump | Mesa Perdida (Tafelberg) | 3% | bij mist |
+| Dustly | Dulce Dunes (Woestijnroute), Luna Seca (Kratervallei) | 4% | bij zandstorm |
+| Grainglass | Dulce Dunes (Woestijnroute), Pincho Road (Cactuswoestijn) | 2% | bij zandstorm |
+| Snover | Nevado Pass (Bergroute), Altiplano Trail (Hoogvlakte) | 5% | bij sneeuw |
+| Sneasel | Nevado Pass (Bergroute) | 3% | bij sneeuw |
+| Castform | 27 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 3% | bij slecht weer |
+| Absol | 27 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 1% | bij slecht weer |
 | Flamigo | Alto Bay (Hoog meer) | 10% | winter |
 | Hummlet | Orilla Walk (Meerroute) | 5% | winter |
 | Taillow | Marea Coast (Strandroute) | 10% | winter |
@@ -826,7 +838,43 @@ Bron: `trek.txt` (besluiten in `ecologie/LIJST.md`). De tabellen hierboven geven
 | Taillow, Swellow, Hummlet, Doduo, Pikipek, Trumbeak, Toucannon, Caterpie, Metapod, Butterfree, Ledyba, Ledian, Yanma | 150% | 33% |
 | Combee, Sunkern | 100% | 0% |
 
-De percentages in deze twee tabellen zijn van de gewone kans: 33% = zeldzaam, 0% = weg, 150% = gewoner.
+| Wisselend weer | Soort | Lente | Zomer | Herfst | Winter |
+|---|---|---|---|---|---|
+| Orilla Walk (Meerroute) | regen | 25% | 25% | 25% | 25% |
+| Alto Bay (Hoog meer) | regen | 25% | 25% | 25% | 25% |
+| Malbeca (Wijnvallei) | regen | 25% | 25% | 25% | 25% |
+| Chocolago (Meren) | regen | 25% | 25% | 25% | 25% |
+| Yerba Road (Watervalroute) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Garganta Falls (Waterval) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Corriente Walk (Rivierroute) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Canopia (Kruinwoud) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Kruinwoud, in de kruinen | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Igapó Forest (Verdronken woud) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Astrazonas (Diepe jungle) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Liana Drop 4 (Jungle-afdaling) | regen | 33% | 50%, helft daarvan onweer | 33% | 33% |
+| Painted Mountains (Kleurenberg) | mist | 25% | 25% | 25% | 25% |
+| Inti Trail 1 (Inkapad) | mist | 25% | 25% | 25% | 25% |
+| Mesa Perdida (Tafelberg) | mist | 25% | 25% | 25% | 25% |
+| Dulce Dunes (Woestijnroute) | zandstorm | 25% | 25% | 25% | 25% |
+| Luna Seca (Kratervallei) | zandstorm | 25% | 25% | 25% | 25% |
+| Pincho Road (Cactuswoestijn) | zandstorm | 25% | 25% | 25% | 25% |
+| Nevado Pass (Bergroute) | sneeuw | 0% | 0% | 0% | 67% |
+| Altiplano Trail (Hoogvlakte) | sneeuw | 0% | 0% | 0% | 33% |
+
+| Bij | Gewoner of zeldzamer, waar het weer wisselt | Kans |
+|---|---|---|
+| regen | Lotad, Surskit, Tympole, Psyduck, Shroomish, Paras, Capybarrel | 150% |
+| regen | Scatterbug, Taillow, Doduo | 33% |
+| onweer | Picapau, Joltik, Tynamo | 150% |
+| onweer | Pikipek, Aipom | 33% |
+| mist | Shuppet, Duskull, Misdreavus, Dreepy, Phantump, Zorua | 150% |
+| mist | Swablu | 33% |
+| zandstorm | Hippopotas, Sandile, Gible, Silicobra, Sigilyph, Grainglass | 150% |
+| zandstorm | Capsakid, Durant | 33% |
+| sneeuw | Delibird, Smoochum, Cryogonal | 150% |
+| sneeuw | Caterpie, Ledyba, Kricketot | 33% |
+
+De percentages van bewoners zijn van de gewone kans: 33% = zeldzaam, 0% = weg, 150% = gewoner.
 
 ## Open voor Jordi
 

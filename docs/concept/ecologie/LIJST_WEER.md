@@ -1,11 +1,11 @@
 # Levend Sielo: weerlijst
 
-Voorstel van Claude (31 dec; Jordi: "stel maar een weerafhankelijke lijst voor"). Wacht op Jordi, nog niets gebouwd.
+**Akkoord en gebouwd (Jordi, 31 dec: "Bouw het zo")**, met keuze A voor gevechten. Bron: `tools/grounded/vindplaatsen/trek.txt`. Beeld: `weer_kaarten.png`.
 
-**Eerst nodig: weer dat wisselt.** Nu heeft elke kaart vast weer: Poncho Pass (Hoge pas), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer) en Inti Trail 3 (Inkapad) altijd sneeuw, Buenas Tazas (Koffiedorp) en Shady Woods (Nevelwoud) altijd mist, Blackout Bog (Onweersmoeras) altijd onweer. Overal elders is het altijd droog. Een weerlijst doet dus pas iets als het weer per dag verandert.
+**Weer dat wisselt.** Eerst had elke kaart vast weer: Poncho Pass (Hoge pas), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer) en Inti Trail 3 (Inkapad) altijd sneeuw, Buenas Tazas (Koffiedorp) en Shady Woods (Nevelwoud) altijd mist, Blackout Bog (Onweersmoeras) altijd onweer. Overal elders was het altijd droog. Nu wisselt het per dag op de plekken hieronder; de rest blijft droog.
 
 ## 1. Waar welk weer
-Per plek en per dag, uit de klok. De kaarten hierboven houden hun vaste weer.
+Per plek en per dag, uit de klok; niets in de save. De kruinen van Canopia (Kruinwoud) hebben hetzelfde weer als het bos eronder. De kaarten hierboven houden hun vaste weer.
 
 | Weer | Plekken | Hoe vaak |
 |---|---|---|
@@ -18,7 +18,7 @@ Per plek en per dag, uit de klok. De kaarten hierboven houden hun vaste weer.
 | **Sneeuw** | Altiplano Trail (Hoogvlakte) | in de winter 1 op de 3 dagen |
 
 ## 2. Wie er dan is
-"Gewoner" = 1,5 keer de gewone kans op de plek waar hij al zit. "Extra" = komt er alleen met dit weer bij, met de genoemde kans.
+"Gewoner" = 1,5 keer de gewone kans op de plek waar hij al zit. "Zeldzamer" = een derde van de gewone kans. "Extra" = komt er alleen met dit weer bij, met de genoemde kans.
 
 | Weer | Gewoner | Extra | Zeldzamer |
 |---|---|---|---|
@@ -37,6 +37,4 @@ Per plek en per dag, uit de klok. De kaarten hierboven houden hun vaste weer.
 ## 4. Gevolg voor gevechten
 Weer op de kaart geldt ook in het gevecht. Regen maakt Water sterker en Fire zwakker, mist geeft Misty Terrain, zandstorm doet elke beurt schade; sneeuw doet geen schade. Zo werkt het nu al op de kaarten met vast weer, en weer van de kaart is niet met een move te vervangen. Dat geldt ook voor trainers op die route, dus een route kan per dag iets makkelijker of moeilijker zijn.
 
-- **A (advies): alles telt mee, behalve de schade.** Regen, mist en sneeuw werken in het gevecht, zandstorm is daar alleen te zien.
-- **B:** alles telt mee, ook zandstorm.
-- **C:** wisselend weer is alleen sfeer en vindplaatsen; in het gevecht doet het niets.
+**Gekozen: A.** Alles telt mee, behalve de schade van zandstorm op de kaart (`IsSandstormFromMap`); een zandstorm van een move, ability of trainer doet wel schade. Onweer geeft ook Electric Terrain, zoals het al deed.

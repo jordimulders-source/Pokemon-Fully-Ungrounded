@@ -10578,5 +10578,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
 - Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.
 
-### [v.0.0.2371] - Overworlds: staan ze op de grond?
+### [v.0.0.2371] - Levend Sielo: weerlijst als voorstel
+- `docs/concept/ecologie/LIJST_WEER.md`: weer dat per dag wisselt en welke Pokémon daarop reageren. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2372] - Overworlds: staan ze op de grond?
 - Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.

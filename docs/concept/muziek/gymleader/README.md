@@ -20,7 +20,9 @@ Volgorde (Jordi, 31 dec: "ik denk dat het vooral gitaar geluiden uitproberen wor
 1. Beantwoord: "Qua drums dacht ik echt aan a light in the black van rainbow, dat rollende ritme, ik pak bladmuziek erbij" (Jordi, 31 dec). Alleen het soort ritme meten en een eigen partij schrijven; de bladmuziek komt niet in de repo.
 2. Is ±7 seconden genoeg voor de intro's? Een nummer voor acht leaders = acht intro's met dezelfde tijden.
 
-## Gitaarklank, ronde 1 (31 dec, wacht op Jordi)
+## Gitaarklank, ronde 1 (31 dec)
+**Oordeel Jordi (31 dec, letterlijk):** "ja 2 is veruit het meest gitaar". Clip 2 is dus de basis; het is de enige met opnames die al met vervorming zijn gemaakt, zonder eigen versterker erachter.
+
 `gitaar/`, script `tools/grounded/gym_gitaar_proef.py`. Steeds dezelfde testzin van 10 s, gitaar alleen, 196 bpm; de zin is alleen om klanken te vergelijken en niet de solo. Buiten de ROM, op GBA-kwaliteit (8 bits, een stem). Bron 2 t/m 7: FreePats (CC0).
 
 | Clip | Klank |

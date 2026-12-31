@@ -10718,3 +10718,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi's ingehumde afrobeat-idee is een heel nummer geworden: zaag-intro, hoorns, pianosolo, trompetsolo, climax en herhaling (`MUS_FU_AFRO`, in de jukebox als "Battle! Afrobeat"). Nog aan geen gevecht gekoppeld; het personage is open.
 - Nieuwe klanken: blazersgroep, piano en solotrompet (605 KB). Getest in de emulator: 3846 noten, 0 weg, hooguit 10 kanalen.
 - Details: `docs/concept/muziek/afrobeat/README.md`.
+
+### [v.0.0.2404] - Trainervel bijgewerkt voor de brainstorm
+- Genummerd vel met alle trainer classes vernieuwd (Gaucho en Kabouter erbij, tellingen van nu) en in vier leesbare delen gesplitst (`trainers_sielo/overzicht/`). Jordi kiest per class: ander design, blijft of eruit.

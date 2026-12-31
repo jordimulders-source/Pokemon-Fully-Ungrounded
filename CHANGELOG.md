@@ -10607,3 +10607,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
 - Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.
 - Rijdende spooktrein en onder water opnieuw getekend (versie 2, scherper en zonder vlekken). Onder water is goedgekeurd door Jordi en zit in de ROM en de sim, voor alle duikplekken (nu 38 scènes); in de emulator getest, dag, avond en nacht. De trein wacht op een plek.
+
+### [v.0.0.2378] - Steven, Brendan en de oude trainers weg
+- Jordi: "zorg dat debugmenu en test gevechten niet meer steven en brendan gebruiken en haal de fights met oudere trainers uit de battle sim".
+- Battle sim: de 93 trainers uit Ungrounded en "Random Ungrounded" zijn eruit. Over: random teams, je eigen teams en de showcase-teams.
+- Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.
+- Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
+- Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.

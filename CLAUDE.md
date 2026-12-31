@@ -59,7 +59,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Game en battle sim lopen altijd parallel** (Jordi, 18 dec): alles wat in de game komt, komt ook in de sim.
 - **Types, abilities en evoluties altijd uit de repo**, nooit uit het geheugen of van internet: veel soorten zijn herzien.
 - **Debugmenu blijft aan** (`DEBUG_OVERWORLD_MENU` en `DEBUG_BATTLE_MENU` in `include/config/debug.h`). Mail en Magikarp-levels niet aanpassen.
-- **ROM-ruimte:** ±12,9 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
+- **ROM-ruimte:** ±12,5 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
 - **Grenzen:** flags via `FLAG_GROUNDED(n)`, trainer-id's max. 1199, max. 128 kaarten per kaartgroep; nieuwe save-velden alleen achteraan SaveBlock1.
 
 ## Bouwen en testen

@@ -296,11 +296,10 @@ $(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py tools/grounded/personages_ke
 	python3 tools/grounded/personages_keep.py
 	@touch $@
 
-# Fully Ungrounded: battle sim, Ungrounded-teams als tegenstander. De header wordt bij elke build opnieuw
-# gemaakt uit de bewaarde ungrounded.party, zodat types/BST van de vervangingshints die van de huidige data zijn.
-SIM_TEAMS_HEADER := $(DATA_SRC_SUBDIR)/battle_sim/ungrounded_teams.h
+# Fully Ungrounded: battle sim, showcase-teams (showcase.party -> C).
+SIM_TEAMS_HEADER := $(DATA_SRC_SUBDIR)/battle_sim/showcase_teams.h
 AUTO_GEN_TARGETS += $(SIM_TEAMS_HEADER)
-$(SIM_TEAMS_HEADER): $(DATA_SRC_SUBDIR)/battle_sim/ungrounded.party $(DATA_SRC_SUBDIR)/battle_sim/showcase.party tools/grounded/battle_sim_teams.py $(wildcard $(DATA_SRC_SUBDIR)/pokemon/species_info/*.h) $(TRAINERPROC)
+$(SIM_TEAMS_HEADER): $(DATA_SRC_SUBDIR)/battle_sim/showcase.party tools/grounded/battle_sim_teams.py $(TRAINERPROC)
 	VERBOSE=0 python3 tools/grounded/battle_sim_teams.py
 	@touch $@
 

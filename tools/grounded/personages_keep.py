@@ -4,14 +4,14 @@ src/data/personages_weg.h (een #define per plaatje dat eruit valt).
 
 Alleen de personages in FOTO en OW hieronder kunnen eruit vallen, en alleen zolang niets ze gebruikt. Zet je er een
 in trainers.party, een kaart, een script of C-code, dan komt hij bij de volgende `make` vanzelf terug.
-In de battle sim en in `make check` blijven ze altijd (de Ungrounded-teams en de tests gebruiken ze).
+In `make check` blijven ze altijd (de tests van upstream gebruiken Red en Leaf).
 De Makefile draait dit script vanzelf; het schrijft alleen bij een wijziging. Handmatig: personages_keep.py [-v]
 """
 import os, re, sys
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = 'src/data/personages_weg.h'
-FOTO = '''MAY RED LEAF RS_BRENDAN RS_MAY WALLY POKEDUDE OLD_MAN ELITE_FOUR_SIDNEY ELITE_FOUR_PHOEBE ELITE_FOUR_GLACIA
+FOTO = '''BRENDAN STEVEN MAY RED LEAF RS_BRENDAN RS_MAY WALLY POKEDUDE OLD_MAN ELITE_FOUR_SIDNEY ELITE_FOUR_PHOEBE ELITE_FOUR_GLACIA
 ELITE_FOUR_DRAKE LEADER_ROXANNE LEADER_BRAWLY LEADER_WATTSON LEADER_FLANNERY LEADER_NORMAN LEADER_WINONA
 LEADER_TATE_AND_LIZA LEADER_JUAN CHAMPION_WALLACE SALON_MAIDEN_ANABEL DOME_ACE_TUCKER PALACE_MAVEN_SPENSER
 ARENA_TYCOON_GRETA FACTORY_HEAD_NOLAND PIKE_QUEEN_LUCY PYRAMID_KING_BRANDON RIVAL_EARLY_FRLG RIVAL_LATE_FRLG
@@ -19,7 +19,7 @@ CHAMPION_RIVAL_FRLG ELITE_FOUR_LORELEI_FRLG ELITE_FOUR_BRUNO_FRLG ELITE_FOUR_AGA
 LEADER_BROCK_FRLG LEADER_MISTY_FRLG LEADER_LT_SURGE_FRLG LEADER_ERIKA_FRLG LEADER_KOGA_FRLG LEADER_BLAINE_FRLG
 LEADER_SABRINA_FRLG PROFESSOR_OAK_FRLG'''.split()
 OW = '''PROF_BIRCH ANABEL TUCKER GRETA SPENSER NOLAND LUCY BRANDON SIDNEY PHOEBE GLACIA DRAKE ROXANNE BRAWLY WATTSON
-FLANNERY NORMAN WINONA LIZA TATE WALLACE JUAN SCOTT ZINNIA WALLY RED LEAF PROF_OAK BLUE LANCE AGATHA LORELEI BRUNO
+FLANNERY NORMAN WINONA LIZA TATE WALLACE JUAN SCOTT ZINNIA STEVEN WALLY RED LEAF PROF_OAK BLUE LANCE AGATHA LORELEI BRUNO
 BROCK MISTY LT_SURGE ERIKA KOGA SABRINA BLAINE'''.split()
 # Code die een personage noemt maar in Sielo nooit draait (link met FRLG/RS, vangles, debugvolger) of alleen tabellen.
 NIET_TELLEN = {
@@ -62,7 +62,7 @@ def main():
     text = '\n'.join(['// Gegenereerd door tools/grounded/personages_keep.py: niet met de hand bewerken.',
                       '// Hoenn- en Kanto-personages die nergens voorkomen en dus niet in de game-ROM gaan.',
                       '#ifndef GUARD_PERSONAGES_WEG_H', '#define GUARD_PERSONAGES_WEG_H', '',
-                      '#if !BATTLE_SIM && !TESTING'] + [f'#define {n}' for n in weg] +
+                      '#if !TESTING'] + [f'#define {n}' for n in weg] +
                      ['#endif', '', '#endif // GUARD_PERSONAGES_WEG_H', ''])
     out = os.path.join(REPO, OUT)
     if not os.path.exists(out) or open(out).read() != text:

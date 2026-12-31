@@ -10648,3 +10648,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Te bekijken via debugmenu, Utilities, "Night ride (film)". Nog niet gekoppeld aan een plek in het verhaal, want de binnenkant van de trein bestaat nog niet.
 - Getest in de emulator op Station Unknown: geen gemiste beeldjes, muziek komt terug, overslaan werkt in beide delen.
 - Derde lading uit de balie: Batango, Slakoth, Smeargle en Flamigo waren nog te groot en zijn verkleind tot de maat van de kaart (`extra_sprites/R7.md`). 34 verwerkte balietaken op af gezet.
+
+### [v.0.0.2387] - Nachtrit: licht van de goede kant; kleine sprites anders vragen
+- Het groene licht op de rails komt nu van rechts het perron op, net als Hexpress zelf (gemeld door Jordi). Nieuwe opname in `extra_sprites/nachtrit/nachtrit_rom.mp4`.
+- De verkleinde Batango, Slakoth, Smeargle en Flamigo verloren te veel. Nieuwe vragen in de Gemini-balie, nu met weinig detail en een echte overworld als voorbeeld (`extra_sprites/R7.md`).

@@ -182,7 +182,7 @@ static void LoadPlatform(void)
         CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(sNight->playerPalNum)], sNight->playerPal, PLTT_SIZE_4BPP);
     }
     CpuFill16(0, gPlttBufferFaded, PLTT_SIZE);
-    sNight->bg0Hofs = 256;
+    sNight->bg0Hofs = -DISPLAY_WIDTH;
     sNight->blend = BLDALPHA_BLEND(16, 16);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }
@@ -224,8 +224,8 @@ static void PlatformFrame(s32 t, s32 fade)
         gPlttBufferFaded[OBJ_PLTT_ID(n->playerPalNum) + i] = Scale(r | (g << 5) | (b << 10), fade);
     }
 
-    // het groene licht kruipt over de rails, de grond begint te trillen
-    n->bg0Hofs = 256 - (244 * Smooth(t - 198, 78) >> 8);
+    // het groene licht komt van rechts, net als de trein, en kruipt over de rails; de grond begint te trillen
+    n->bg0Hofs = -DISPLAY_WIDTH + (252 * Smooth(t - 198, 78) >> 8);
     n->blend = BLDALPHA_BLEND((t / 5) & 1 ? 16 : 13, 16);
     n->bg1Vofs = t > 216 && ((t >> 1) & 3) == 0;
     if (t == 200)

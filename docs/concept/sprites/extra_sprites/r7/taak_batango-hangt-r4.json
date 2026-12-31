@@ -1,0 +1,8 @@
+{
+ "naam": "Batango, hangt ronde 4 (weinig detail)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Jordi: Gemini tekende te veel detail en werd daardoor te groot. Nu maakt hij de ruwe versie op maat netjes, met een echte overworld als voorbeeld.",
+ "prompt": "Image 1 is a rough draft of a tiny map sprite: a sleeping bat that hangs upside down, wrapped in its wings. It has the RIGHT SIZE, but it was shrunk by a computer, so it looks messy.\nImage 2 is a finished map sprite from the same game. Look at how SIMPLE it is: a clear dark outline, big flat patches of color, an eye of 1 or 2 squares, almost no detail. Both images use the same big squares.\n\nClean up image 1, so that it becomes as simple and as readable as image 2.\n\nKEEP THE SIZE. The canvas is 40 by 40 big squares, just like image 1. The drawing stays 14 squares wide and 34 squares tall. Same place, same pose, same direction. Never use smaller squares to fit in more detail: if something does not fit, leave it out.\n\nLESS DETAIL. You only need these things: the dark wrapped wings, ONE thin yellow line along the wing, the white face with a dark mask, two dark ears that point down.\nLeave out: folds in the wings, separate fingers or claws, fur, teeth, texture, and every loose single square.\nEach part has 2 shades, at most 3: a base color and a shadow. Use at most 10 colors in total, taken from image 1.\n\nGRAPHICS: pixel art like the small walking sprites of a Game Boy Advance Pokémon game, not like a battle picture. Dark outline of 1 square around the whole figure. Every pixel is one flat big square on the 40 by 40 grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text, no grid lines. Only one figure: do not draw the Pokémon of image 2.",
+ "results": []
+}

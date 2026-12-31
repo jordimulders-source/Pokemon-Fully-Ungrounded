@@ -34,7 +34,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
+| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; treinplan met Hexpress (`extra_sprites/R4.md`, onderaan); oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |

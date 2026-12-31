@@ -10526,3 +10526,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
 - Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
 - Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.
+
+### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
+- De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
+- Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.

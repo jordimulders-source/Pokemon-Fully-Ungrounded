@@ -277,7 +277,7 @@ Smeltkroes_Text_Lotad:
 	.string "Lotad: Lo lo?$"
 
 Smeltkroes_Text_Ducklett:
-	.string "Ducklett: Kwek!$"
+	.string "Ducklett: Quack!$"
 
 Smeltkroes_Text_Squawkabilly:
 	.string "Squawkabilly: Skraaa! Skraaa!$"

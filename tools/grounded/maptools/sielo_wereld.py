@@ -112,7 +112,7 @@ for k,q in REGIO.items():
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 WATERPOKE=('poke:WAILMER',)
 GYMPLEK=dict(smeltkroes_zuid='smeltkroes',smeltkroes=None)     # gym staat op een ander deel van de stad dan het Pokémon Center
-ROEP=dict(lotad='Lo lo?',ducklett='Kwek!',squawkabilly='Skraaa! Skraaa!',slaking='...Hnnng.',lombre='Lom lom!',toucannon='Tok tok tok.')
+ROEP=dict(lotad='Lo lo?',ducklett='Quack!',squawkabilly='Skraaa! Skraaa!',slaking='...Hnnng.',lombre='Lom lom!',toucannon='Tok tok tok.')
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
 dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok

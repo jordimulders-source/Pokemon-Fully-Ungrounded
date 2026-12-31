@@ -205,12 +205,12 @@ SmeltkroesZuid_Text_Volk6:
 	.string "Here we have lunch.$"
 
 SmeltkroesZuid_Text_Volk7:
-	.string "The GYM LEADER waters the whole\n"
+	.string "The Gym Leader waters the whole\n"
 	.string "town. If you stand still too long,\l"
 	.string "you get done as well.$"
 
 SmeltkroesZuid_Text_Volk8:
-	.string "The tree was here before the GYM.\n"
+	.string "The tree was here before the Gym.\n"
 	.string "They built around it. Then it\l"
 	.string "built around them.$"
 
@@ -305,22 +305,22 @@ SmeltkroesZuid_Text_Volk28:
 	.string "melon. Everybody does.$"
 
 SmeltkroesZuid_Text_Lombre:
-	.string "LOMBRE: Lom lom!$"
+	.string "Lombre: Lom lom!$"
 
 SmeltkroesZuid_Text_Toucannon:
-	.string "TOUCANNON: Tok tok tok.$"
+	.string "Toucannon: Tok tok tok.$"
 
 SmeltkroesZuid_Text_Slaking:
-	.string "SLAKING: ...Hnnng.$"
+	.string "Slaking: ...Hnnng.$"
 
 SmeltkroesZuid_Text_Lotad:
-	.string "LOTAD: Lo lo?$"
+	.string "Lotad: Lo lo?$"
 
 SmeltkroesZuid_Text_Ducklett:
-	.string "DUCKLETT: Kwek!$"
+	.string "Ducklett: Quack!$"
 
 SmeltkroesZuid_Text_Squawkabilly:
-	.string "SQUAWKABILLY: Skraaa! Skraaa!$"
+	.string "Squawkabilly: Skraaa! Skraaa!$"
 
 SmeltkroesZuid_Text_Bus:
 	.string "The driver is at the market. The\n"

@@ -10629,3 +10629,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Het weer telt mee in gevechten, maar zandstorm van de kaart doet geen schade; de AI weet dat ook.
 - De Pokédex zegt het erbij ("Best in rain", "Also in bad weather").
 - Thick Club-test vergeleek twee varianten die niet bestaan (toevallig geheugen); regel weg.
+
+### [v.0.0.2383] - Hexpress rijdt het station binnen (proef)
+- Tweede lading uit de balie: elf beelden beoordeeld (`extra_sprites/R6.md`). Hexpress is nu groot genoeg voor een trein en heeft vier beelden; proefscène met twee keer Wagogogon in Station Unknown. Skinguin en Bibuilder hebben de goede maat. Batango, Slakoth, Smeargle en Flamigo gaan kleiner terug naar de balie. Nog niets in de ROM.

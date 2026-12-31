@@ -218,6 +218,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |
 | `fu_wild.py` | Battle! Wild, ronde 1 (31 dec): vier begeleidingen zonder melodie, elk rond een ander pianoritme. Jordi: "die salsa piano, maar dan daar een … |
 | `gbagfx_render.py` | kleine hulpjes om bestaande game-graphics als RGB-beeld te tekenen (voor filmtransities): gevechtsachtergronden (tiles + tilemap + palet), Pokémon- … |
+| `gym_boss_proef.py` | Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets … |
 | `gym_drum_proef.py` | Battle! Gym Leader: wat bedoelt Jordi met rollende drums? Vier eigen drumpartijen, alleen drums, buiten de ROM op GBA-kwaliteit (8 bits, elke trommel … |
 | `gym_gitaar_proef.py` | Battle! Gym Leader: welke sologitaar? (Jordi, 31 dec: "vooral gitaar geluiden uitproberen wordt eerst"). Steeds dezelfde eigen testzin, gitaar … |
 | `gym_shred_proef.py` | Battle! Gym Leader: shredintro's (Jordi, 31 dec: "beginnen met een shreddende gitaar die helemaal los gaat"; "de drums rollen goed"). Gitaarklank 2, … |

@@ -81,3 +81,17 @@ Vraag: "probeer er maar een paar uit". `solo/`, script `tools/grounded/gym_solo_
 | 2 | trapjes, dan tremolo die steeds hoger klimt | slotstuk | 9,1 s |
 | 3 | gitaar gilt eerst een maat alleen, daarna de snelste (16,5 per seconde) | invallend na 1,9 s | 7,7 s |
 | 4 | van alles wat: loop, gil, tapping, klim | slotstuk | 9,1 s |
+
+**Oordeel Jordi over ronde 2 (31 dec, letterlijk):** "als die echt hoog wordt dan klinkt die net iets te piepend alsof het een leeglopende ballon is en niet als natuurlijk gitaar spel. Bijv het begin van 3. Verder zit 3 het dichtst in de buurt, maar we moeten nog iets bombastischer, het is de opening van een boss fight (want dat is een gym leader in principe)"; "en kaal begin is prima, krijg je beetje eruption van halen idee en dat is goed".
+Oorzaak van het piepen: een buiging van vijf halve tonen omlaag en terug, duiken van veertien halve tonen, en E6 boven de hoogste opname (C#6).
+
+## Bossintro's, ronde 3 (31 dec, wacht op Jordi)
+`boss/`, script `tools/grounded/gym_boss_proef.py`. Basis = shredclip 3. Hoogste toon nu B5, geen buigingen meer, alleen vibrato. 0:00 gitaar alleen (twee maten, eigen noten), 3,9 s de band valt in (+6 dB), 7,7 s het gevecht begint (nog 2 dB sterker).
+
+| Clip | Bij het invallen |
+|---|---|
+| 1 | drums, powerchords en bas die met de basdrum meeloopt |
+| 2 | 1 met een tweede sologitaar in de klim |
+| 3 | 2 met pauken en koper |
+
+Nog niet gemeten op de GBA: clip 3 zit met ongeveer tien stemmen op de grens, en alleen als het koperakkoord een sample wordt.

@@ -59,3 +59,10 @@ Gemaakt naar het echte blad dat Jordi stuurde (Aguanile, `../THEORIE.md`). Over 
 ## Ronde 2, stap 1e: montuno 3 (31 dec, wacht op Jordi)
 Jordi over 1d: "ik mis er iets in, het mag meer battle theme, iets vrolijker, opzwepender".
 - `r2/piano_montuno3.mp3` (bron: `piano_montuno3` in `fu_wild.py`): het salsaritme van 1d blijft. Nieuw: 220 bpm (tempo van het blad), elke maat een akkoord hoger (Gm Bes C D Es F) tot G-majeur, twee maten aanloop, een stop met opstapje, tweede keer extra grepen.
+
+## Ronde 2, stap 1f: montuno 4 (31 dec, wacht op Jordi)
+Jordi over 1e: "de piano klinkt dof, verder wel een goed idee, al wordt die soms iets te hoog en iets too much".
+- `r2/piano_montuno4.mp3` (bron: `piano_montuno4` in `fu_wild.py`; klank: `fu_wild_piano.py ... 18`). Zelfde idee en tempo.
+- **Dof:** boven ±1,5 kHz tot 18 dB erbij in de pianosamples; aandeel boven 2 kHz van 0,6% naar 5,5%, boven 5 kHz vrijwel niets.
+- **Te hoog:** alles een kwart lager; hoogste noot van D6 naar A5.
+- **Too much:** de extra grepen van de tweede keer weg, en de loop bij de top van vijf naar drie noten.

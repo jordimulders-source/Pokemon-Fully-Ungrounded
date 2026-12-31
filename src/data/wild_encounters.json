@@ -3669,6 +3669,75 @@
           }
         },
         {
+          "map": "MAP_DONDERWOLKEN",
+          "base_label": "gSieloDonderwolken",
+          "land_mons": {
+            "encounter_rate": 8,
+            "mons": [
+              {
+                "min_level": 47,
+                "max_level": 49,
+                "species": "SPECIES_SWABLU_REGIONAL"
+              },
+              {
+                "min_level": 47,
+                "max_level": 49,
+                "species": "SPECIES_ALTARIA_REGIONAL"
+              },
+              {
+                "min_level": 47,
+                "max_level": 49,
+                "species": "SPECIES_EMOLGA"
+              },
+              {
+                "min_level": 47,
+                "max_level": 49,
+                "species": "SPECIES_KILOWATTREL"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_CASTFORM_NORMAL"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_PICAPAU"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_VIKAVOLT"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_PYROWYRM"
+              },
+              {
+                "min_level": 49,
+                "max_level": 50,
+                "species": "SPECIES_DRAKLOAK"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_ZEEROUTE",
           "base_label": "gSieloZeeroute",
           "land_mons": {

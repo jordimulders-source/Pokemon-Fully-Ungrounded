@@ -123,3 +123,12 @@ Jordi: "denk je dat het goed is om hetzelfde te doen als wat emerald en fire red
 ## Kan hierna
 - **Idee voor Mamallpa, geparkeerd (24 dec):** uit het gesprek over Team Star en Giratina; Jordi over wat daar werkt: "ja ik denk vooral het veranderen van de melodie en het blijven klimmen". Voorstel van Claude, nog niet gekozen of gemaakt: de negen noten twee keer gewoon laten horen en de derde keer laten doorklimmen. Ook nog open: waar het motief in de game voor het eerst klinkt.
 - Een Pokemon-nummer dat Jordi goed kent samen ontleden met deze begrippen.
+
+## Hoe een salsapiano klinkt (opgezocht 31 dec)
+Alleen uit zoekuittreksels: de pagina's zelf waren niet te openen. Niet gemeten aan een opname.
+- **Afwisseling van octaaf en binnennoten.** Papo Lucca: rechts octaven (duim en pink) om en om met twee noten ertussenin (wijs- en middelvinger); links hetzelfde figuur een octaaf lager, zonder de bovenste noot (kevinsun.com, transcriptie).
+- **Twee maten:** een maat op de tellen, een maat helemaal op de "en" (tissimo.co, voorbeeld in clave 2-3). Bij 2-3 landt de piano op tel 1 van de eerste maat (salsaforums, informeel); zware accenten op tel 1 en op de "en" van 4 (virtuosso.com).
+- **Aanslag:** percussief als een conga of timbales (Salsa Hanon). Noten los, niet kort en niet gebonden (YouTube-les "Detached, Not Staccato"); een andere gids zegt juist staccato (cooperpiano.com), dus de bronnen verschillen.
+- **Timing:** op de tel, ontspannen, heel licht erachter (uittreksel bij het proefschrift Cubaneo in Latin Piano).
+- **Niet gevonden:** opnametechniek en pedaalgebruik.
+- **Vergeleken met onze salsaclip van ronde 1 (Claude):** die had losse noten om en om met een kaal octaaf, geen binnennoten en geen linkerhand. Kost in de GBA stemmen: octaaf + binnennoten + linkerhand is tot drie noten per aanslag; eerst alleen de piano beoordelen, daarna pas verdelen.

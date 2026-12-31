@@ -204,6 +204,8 @@ extern const struct Tileset gTileset_Sielo_onderwater0;
 extern const struct Tileset gTileset_Sielo_onderwater1;
 extern const struct Tileset gTileset_Sielo_ruimte0;
 extern const struct Tileset gTileset_Sielo_ruimte1;
+extern const struct Tileset gTileset_Sielo_donderwolken0;
+extern const struct Tileset gTileset_Sielo_donderwolken1;
 extern const struct Tileset gTileset_Sielo_gym_zandloper0;
 extern const struct Tileset gTileset_Sielo_gym_zandloper1;
 extern const struct Tileset gTileset_Sielo_gym_stoet0;

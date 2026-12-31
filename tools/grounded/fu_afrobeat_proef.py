@@ -69,7 +69,8 @@ OPNAME={'trompet_echt':('trumpet',(57,60,63,66)),'sax_echt':('saxophone',(50,54,
 # ronde 4: echte KORTE stoten (staccato, hard gespeeld) plus aangehouden tonen, elke noot zijn eigen opname; alles CC0:
 # trompet = sgossner/VSCO-2-CE, tenorsax = sgossner/VCSL, baritonsax (Conn uit 1926) = sfzinstruments/karoryfer.bear-sax
 STO=os.environ.get('STOTEN','')                # map waarin sgossner/ en sfzinstruments/ staan
-STUK={'st_alt':('sfzinstruments/karoryfer.weresax/Samples/alto/*_f_%s_cnd.wav',49,70),'ho_alt':('sfzinstruments/karoryfer.weresax/Samples/alto/*_f_%s_cnd.wav',49,70),
+STUK={'st_solotp':('sgossner/vsco-2-ce/Brass/Trumpet/stac/*_v3_*%s.wav',57,84),'ho_solotp':('sgossner/vsco-2-ce/Brass/Trumpet/susvib/*_v2_*.wav',57,84),
+      'st_alt':('sfzinstruments/karoryfer.weresax/Samples/alto/*_f_%s_cnd.wav',49,70),'ho_alt':('sfzinstruments/karoryfer.weresax/Samples/alto/*_f_%s_cnd.wav',49,70),
       'st_trompet':('sgossner/vsco-2-ce/Brass/Trumpet/stac/*_v3_*%s.wav',56,68),'ho_trompet':('sgossner/vsco-2-ce/Brass/Trumpet/sus/*_v3_*.wav',56,68),
       'st_tenor':('sgossner/vcsl/Aerophones/Reed Aerophones/Tenor Saxophone/Staccato/*_vl2_*.wav',46,69),'ho_tenor':('sgossner/vcsl/Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato/*_vl3_*.wav',46,69),
       'st_bari':('sfzinstruments/karoryfer.bear-sax/Samples/*_vl4_%s.wav',38,54),'ho_bari':('sfzinstruments/karoryfer.bear-sax/Samples/*_looped_f.wav',38,54)}
@@ -80,15 +81,26 @@ def stoten(s):
         m=re.search(r'(?:^|_)([A-Ga-g])([#b]?)(\d)_',f.split('/')[-1]);n={'c':0,'d':2,'e':4,'f':5,'g':7,'a':9,'b':11}[m[1].lower()]+(m[2]=='#')-(m[2]=='b')+12*(int(m[3])+2)   # de sets schrijven alles een octaaf te laag
         if not lo-2<=n<=hi+2:continue
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
-        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*2.2)];a[:60]*=np.linspace(0,1,60)
+        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*2.7)];kop=int(SR*2.2);a[:60]*=np.linspace(0,1,60)
         ho=s[:3]=='ho_';w_=a[int(.3*SR):int(.9*SR)] if ho else a[400:2900]      # lange toon: stemmen op het stuk dat je hoort, niet op de aanzet
         P=np.fft.irfft(abs(np.fft.rfft(w_*np.hanning(len(w_)),65536))**2);T=SR/(440*2**((n-69)/12));k=np.arange(int(T*.96),int(T*1.04)+2);j=int(k[np.argmax(P[k])])
         d=P[j-1]-2*P[j]+P[j+1];j+=.5*(P[j-1]-P[j+1])/d;c=12*np.log2(T/j)
         if abs(c)>.5:continue
         if ho:                                 # alle spelers krijgen hetzelfde verloop: samen inzetten, samen aanhouden
-            e=np.sqrt(np.convolve(a**2,np.ones(840)/840,'same'));a=a/np.maximum(e,.12*e.max());a*=np.interp(np.arange(len(a))/SR,(0,.02,.12,.3),(.2,1.15,1,1))
-        a=np.tanh(1.1*a/abs(a).max());a*=.22/np.sqrt((a[:int(.16*SR)]**2).mean());uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,n+c,None))   # c = afwijking in halve tonen, wordt bij het spelen gecorrigeerd
+            e=np.sqrt(np.convolve(a**2,np.ones(840)/840,'same'));a=a/np.maximum(e,.12*e[:kop].max());a*=np.interp(np.arange(len(a))/SR,(0,.02,.12,.3),(.2,1.15,1,1))
+        a=np.tanh(1.1*a/abs(a[:kop]).max());a*=.22/np.sqrt((a[:int(.16*SR)]**2).mean());uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,n+c,None))   # c = afwijking in halve tonen, wordt bij het spelen gecorrigeerd
     assert uit,s;return uit
+def piano():                                   # staande piano, hard aangeslagen (VSCO-2-CE, CC0), om de vier halve tonen een opname
+    import glob
+    uit=[]
+    for f in sorted(glob.glob(STO+'/sgossner/vsco-2-ce/Keys/Upright Piano/Player_dyn3_rr1_*.wav')):
+        i=int(f[-7:-4])//2;n=21+4*i
+        if not 45<=n<=94:continue
+        a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+        k=max(0,int(np.argmax(abs(a)>.08*abs(a).max()))-20);a=a[k:k+int(2.2*SR)];a[:20]*=np.linspace(0,1,20);w_=a[2000:12000];P=abs(np.fft.rfft(w_*np.hanning(len(w_)),1<<18));fr=SR/(1<<18)
+        beste=max(range(-600,601,2),key=lambda c:sum(np.log(P[int(440*2**((n+c/100-69)/12)*h/fr)]+1e-3) for h in(1,2,3)))/100     # afwijking van de verwachte toon
+        a=np.tanh(1.3*a/abs(a).max());a/=abs(a).max();uit.append((np.round(a*127)/127,SR,n+beste,None))
+    return uit
 def groep(prog,n):
     # blazerssectie in een sample: drie spelers (ontstemd, net niet tegelijk), een schepje van onderaf en wat rauwheid; bron MuseScore General
     F.SF2='/usr/share/sounds/sf3/MuseScore_General.sf3'
@@ -98,7 +110,7 @@ def groep(prog,n):
     y=np.tanh(1.8*F.norm(y));y=F.norm(F.resample(y,F.SR,SR));return np.round(y*127)/127,SR,n,None
 GROEP={'trompetten':(56,(56,62,68)),'tenoren':(66,(50,56,62)),'baritons':(67,(42,48,54))}
 def klank(s,p):
-    if s not in C:C[s]=stoten(s) if s[:-1] in STUK else [gm(66,n) for n in(54,60,66)] if s=='sax' else [opname(OPNAME[s[:-1]][0],n,int(s[-1])) for n in OPNAME[s[:-1]][1]] if s[:-1] in OPNAME else [groep(GROEP[s][0],n) for n in GROEP[s][1]] if s in GROEP else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
+    if s not in C:C[s]=stoten(s+'1') if s[3:]=='solotp' else piano() if s=='piano' else stoten(s) if s[:-1] in STUK else [gm(66,n) for n in(54,60,66)] if s=='sax' else [opname(OPNAME[s[:-1]][0],n,int(s[-1])) for n in OPNAME[s[:-1]][1]] if s[:-1] in OPNAME else [groep(GROEP[s][0],n) for n in GROEP[s][1]] if s in GROEP else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
     if s[:-1] in STUK and s[-1]=='3':p+=1 if s=='ho_trompet3' else 2.2             # tweede speler: pakt altijd een andere opname dan de eerste
     return min(C[s],key=lambda q:abs(q[2]-p))
 def noot(s,p,dur,drum=False,glij=0):
@@ -116,13 +128,13 @@ def mix(partijen,naam,lang=132):
     for s,nt,g,pan,drum in partijen:
         for a,d,p,v,*gl in nt:
             y=noot(s,p,d*Z,drum,*gl)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
-            q=bl if naam[:5] in('zaag5','zaag6') and s[:-1] in STUK else o
+            q=bl if s[3:]=='solotp' or naam[:5] in('zaag5','zaag6','opbou','piano','tromp') and s[:-1] in STUK else o
             q[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);q[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
-    if bl.any() and naam.startswith('zaag6'):   # climax: vanaf het slotakkoord harder en feller (harder geblazen koper is ook scherper)
-        extra=4 if 'tel_langer' in naam else 0;t=np.arange(n)/SR/Z+8;sterk=np.interp(t,(23.5,24,28,31+extra,32+extra),(.92,1.0,1.0,1.1,1.1))
+    if bl.any() and naam[:5] in('zaag6','opbou'):   # climax: vanaf het slotakkoord harder en feller (harder geblazen koper is ook scherper)
+        extra=4 if 'tel_langer' in naam else 0;t=np.arange(n)/SR/Z+8;sterk=np.interp(t,(23.5,24,28,31+extra,32+extra,40,42),(.92,1.0,1.0,1.1,1.1,1.1,1.0))
         for c in(0,1):
             f=np.fft.rfft(bl[:,c]);h=np.fft.rfftfreq(n,1/SR);hoog=np.fft.irfft(f*np.clip(np.log2(np.maximum(h,1)/900),0,1),n)
-            bl[:,c]=(bl[:,c]+hoog*np.interp(t,(23.5,24,32+extra),(0,.15,.4)))*sterk
+            bl[:,c]=(bl[:,c]+hoog*np.interp(t,(23.5,24,32+extra,40,42),(0,.15,.4,.4,.15)))*sterk
         c_=2.0*np.sqrt((bl[int(16*Z*SR):int(24*Z*SR)]**2).mean());bl=c_*np.tanh(bl/c_)      # pieken rond maken, anders drukt de climax de groove weg
     if bl.any():                               # een kleine ruimte om de blazers: vroege weerkaatsingen en een korte staart
         rg=np.random.default_rng(3);L_=int(.45*SR);t=np.arange(L_)/SR;ir=rg.normal(size=(L_,2))*np.exp(-t/.09)[:,None]*(t>.012)[:,None]
@@ -131,7 +143,7 @@ def mix(partijen,naam,lang=132):
     for ms,g in((61,.10),(97,.07)):k=int(ms*SR/1000);o[k:]+=g*o[:-k,::-1]
     o*=.8/abs(o).max();w=wave.open(naam+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
     subprocess.run(['ffmpeg','-v','error','-y','-i',naam+'.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','192k',naam+'.mp3'],check=True)
-H,B=lees('afrobeat_samen_loop');H=[x for x in hum(H) if x[0]<130];B=[x for x in B if x[0]<130]
+H,B=lees('afrobeat_samen_loop');HEEL=hum(H);H=[x for x in hum(H) if x[0]<130];B=[x for x in B if x[0]<130]
 def patroon(p,vol):                           # p: twee maten van 16, cijfer = sterkte 1-9
     random.seed(p);p=p.replace(' ','');assert len(p)==32,(len(p),p);o=[]
     for m in range(0,128,32):
@@ -251,10 +263,11 @@ sax=[b('sax',H,.55,-.2),b('trompet',H,.42,.25)]
 wissel=[b('sax',vraag,.80,-.3),b('trompet',antw,.50,.3),b('trombone',antw,.46,.15)]
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor as E
-    for s in tuple(k+m for k in STUK for m in '123') if STO else tuple(k+m for k in OPNAME for m in '12') if OPN else ('trompetten','tenoren','baritons','shekere','bari','gitaar','sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
+    for s in tuple(k+m for k in STUK if k[3:]!='solotp' for m in '123')+('st_solotp','ho_solotp') if STO else tuple(k+m for k in OPNAME for m in '12') if OPN else ('trompetten','tenoren','baritons','shekere','bari','gitaar','sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
     # stemcontrole per klank
+    if 'piano' in os.environ.get('RONDE',''):klank('piano',60);print('piano opnames',[round(q[2],2) for q in C['piano']])
     if STO:
-        for s in STUK:
+        for s in [k for k in STUK if k[3:]!='solotp']:
             uit=[]
             for p in range(41,52) if 'bari' in s else range(57,66):
                 y=noot(s+'1',p,.3)[400:2900];f=np.fft.irfft(abs(np.fft.rfft(y*np.hanning(2500),65536))**2);T=SR/(440*2**((p-69)/12));k=np.arange(int(T*.9),int(T*1.12));uit.append(round(1200*np.log2(T/k[np.argmax(f[k])])))
@@ -314,7 +327,7 @@ if __name__=='__main__':
                 for (w,nt),(ms,ct,g,pn) in zip(sp.items(),((0,3,.40,.5),(11,-6,.34,.8),(5,5,.30,.05),(9,-4,.36,-.35),(17,7,.30,-.75),(-3,0,.52,-.15))):
                     for soort,sel in(('st_',[x for x in nt if x[1]<=2]),('ho_',[x for x in nt if x[1]>2])):
                         n=[[a+(ms+rg.gauss(0,6))/1000/Z,max(l,.95)*rg.uniform(.85,1.2),t+(ct+rg.gauss(0,4))/100,(118 if l>1.2 else 106)+rg.uniform(-8,5),-rg.uniform(.1,.6 if 'trompet' not in w else .25)] for a,l,t in sel]
-                        if 'climax' in os.environ['RONDE']:n=[[a,max(l,.95),t+ct/200,118 if l>1.2 else 106] for a,l,t in sel]      # precies gelijk (Jordi: 'klinkt niet goed om ze niet in sync te laten spelen')
+                        if any(q in os.environ['RONDE'] for q in('climax','opbouw')):n=[[a,max(l,.95),t+ct/200,118 if l>1.2 else 106] for a,l,t in sel]      # precies gelijk (Jordi: 'klinkt niet goed om ze niet in sync te laten spelen')
                         if n:u.append(b(soort+w,n,g,pn))
                 return u
             rest=[(q[0],q[1],q[2]*.7,*q[3:]) if q[0]=='vinger' else q for q in J6[0][0][3:]]     # bas 3 dB zachter (Jordi: 'iets te luid')
@@ -331,7 +344,55 @@ if __name__=='__main__':
                 print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
             if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
                 (band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+rest,'zaag6h_E1_laatste_noot_net_iets_langer',112)]
-        J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
+            if 'opbouw' in os.environ['RONDE']:        # eerste deel van Jordi's opbouw, tot aan de pianosolo
+                VERD=(('A_stil_na_zin_4_en_8',(0,1,2,3,5,6,7,8,10,11)),('B_stil_na_zin_8',(0,1,2,3,4,5,6,7,9,10)),('C_stil_na_zin_2_en_8',(0,1,3,4,5,6,7,8,10,11)));J6=[]       # vak van twee maten per zin; een leeg vak = twee maten zonder hoorns
+                for vnaam,vak in VERD:
+                    EIND=128+32*vak[-1]+16;plek=[112+32*(v-z) for z,v in enumerate(vak)]     # zin z landt op 16+32*z in het gehum
+                    def door(q,vanaf_,tot=EIND):   # patroon van acht maten doorzetten
+                        return (q[0],[[x[0]+128*k,*x[1:]] for k in range(5) for x in q[1] if x[0]<128 and vanaf_<=x[0]+128*k<tot],*q[2:])
+                    bs=[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(3,EIND//16) for a in(0,3,5,9,10,12,14) if 57<=16*m+a<EIND]     # bas 5a
+                    groove=[door(q,32) for q in CON3+[TIK3,SHTU]]+[door(q,48) for q in G]+[door(q,64) for q in KIT3]+[b('vinger',bs,.46*.7,0)]
+                    zin=[x for x in HEEL if x[0]<310]       # tien zinnen van Jordi; oneven = vraag (saxen), even = antwoord (trompetten)
+                    grens=(0,37,70,97,130,163,198,226,262,292,310);deel={k:[] for k in('trompet1','trompet3','alt1','tenor1','tenor3','bari1')}
+                    for z in range(10):
+                        for a,l,t,_ in [x for x in zin if grens[z]<=x[0]<grens[z+1]]:
+                            for w,d in ((('alt1',0),('tenor1',0),('tenor3',0),('bari1',-12)) if z%2==0 else (('trompet1',0),('trompet3',0),('alt1',0),('tenor1',-12),('tenor3',-12))):
+                                deel[w].append([a+plek[z],max(l,.95),t+d,118 if l>1.2 else 106])
+                    hoorn=[]
+                    for w,g,pn in(('trompet1',.40,.5),('trompet3',.34,.8),('alt1',.30,.05),('tenor1',.36,-.35),('tenor3',.30,-.75),('bari1',.52,-.15)):
+                        for soort,sel in(('st_',[x for x in deel[w] if x[1]<=2]),('ho_',[x for x in deel[w] if x[1]>2])):hoorn.append(b(soort+w,sel,g*.72,pn))
+                    onder=[q for q in rest if q[0][:3] in('st_','ho_')]      # LET OP: 'rest' bevat nog een tenor- en baritonsax uit ronde 4; ze horen bij de goedgekeurde intro, nooit verschuiven
+                    J6+=[(band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+onder+groove+hoorn,'opbouw_1'+vnaam,EIND+4)]
+            if 'trompet' in os.environ['RONDE']:       # hoorns terug (zin 4), dan de trompetsolo; vanaf maat 5 spelen de saxen zin 1 en 3 van Jordi zacht mee
+                import fu_afrobeat_solos as FS
+                op=48;J6=[];tot=op+160
+                tegel=lambda q,a0,a1:(q[0],[[x[0]+128*k,*x[1:]] for k in range(8) for x in q[1] if x[0]<128 and a0<=x[0]+128*k<a1],*q[2:])
+                basis=[tegel(q,0,tot) for q in CON3+[TIK3,SHTU]+KIT3+G]+[b('vinger',[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(tot//16) for a in(0,3,5,9,10,12,14)],.46*.7,0)]
+                SAX=(('alt1',.30,.05,0),('tenor1',.36,-.35,0),('tenor3',.30,-.75,0),('bari1',.52,-.15,-12));KOPER=(('trompet1',.40,.5,0),('trompet3',.34,.8,0),('alt1',.30,.05,0),('tenor1',.36,-.35,-12),('tenor3',.30,-.75,-12))
+                def zinnen(z,land,wie,g):              # zin z van Jordi, landt op plek land
+                    gr=(0,37,70,97,130,163,198,226,262,292,310);nt=[x for x in HEEL if gr[z]<=x[0]<gr[z+1]];u=[]
+                    for w,gg,pn,d in wie:
+                        n_=[[a-16-32*z+land,max(l,.95),t+d,118 if l>1.2 else 106] for a,l,t,_ in nt]
+                        for so,sel in(('st_',[x for x in n_ if x[1]<=2]),('ho_',[x for x in n_ if x[1]>2])):
+                            if sel:u.append(b(so+w,sel,gg*.72*g,pn))
+                    return u
+                for nm,(sl,stoot) in FS.TROMPET.items():
+                    pt=list(basis)+zinnen(3,op-32,KOPER,1)+zinnen(0,op+64,SAX,.62)+zinnen(2,op+96,SAX,.75)
+                    for so,ok in(('st_',lambda l:l<=1.5),('ho_',lambda l:l>1.5)):pt.append(b(so+'solotp',[[op+a,max(l,.5),t[0],v] for a,l,t,v in sl if ok(l)],.50,.12))
+                    if stoot:pt+=[b('st_'+w,[[op+a,.95,t,108] for a in stoot],g*.6,pn) for w,g,pn,t in(('trompet1',.34,.5,65),('alt1',.30,.05,61),('tenor1',.36,-.35,56),('bari1',.50,-.15,46))]
+                    J6.append(([(q[0],[[x[0]+8,*x[1:]] for x in q[1] if x[0]>=0],*q[2:]) for q in pt if q[1]],nm,tot+8))
+            if 'piano' in os.environ['RONDE']:         # pianosolo na deel 1 (versie B); gitaren maken plaats, de groove blijft
+                import fu_afrobeat_solos as FS
+                van,op=432,464;deel1=J6[1][0];J6=[]
+                blijft=[q for q in CON3+[TIK3,SHTU]+KIT3];git=G
+                for nm,sl in FS.SOLO.items():
+                    pt=[(q[0],[x for x in q[1] if x[0]>=van],*q[2:]) for q in deel1]
+                    tegel=lambda q,a0,a1:(q[0],[[x[0]+128*k,*x[1:]] for k in range(8) for x in q[1] if x[0]<128 and a0<=x[0]+128*k<a1],*q[2:])
+                    pt+=[tegel(q,op,op+160) for q in blijft]+[tegel(q,op+128,op+160) for q in git]
+                    pt.append(b('vinger',[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(op//16,op//16+10) for a in(0,3,5,9,10,12,14)],.46*.7,0))
+                    pt.append(b('piano',[[op+a,l,t,v] for a,l,ts,v in sl for t in ts],.43,.1))
+                    J6.append(([(q[0],[[x[0]-van+8,*x[1:]] for x in q[1]],*q[2:]) for q in pt if q[1]],nm,op+160-van+8))
+        J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],j[2]-4 if j[1][:5] in('opbou','piano','tromp') else 104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg
         kortC=[[a,2.0 if int(a)%32==21 else l,p,v] for a,l,p,v in vast(B)]       # alle noten blijven, de C stopt eerder: ook 0,25 s stil

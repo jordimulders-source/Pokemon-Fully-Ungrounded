@@ -202,3 +202,5 @@
 - **Blazers in een groep: precies gelijk laten spelen (Jordi, 31 dec: "klinkt niet goed om ze niet in sync te laten spelen").** Losse timing per speler klonk chaotisch. Verschil alleen via instrument, opname en plek; nooit dezelfde opname dubbel, dat is "meer gewoon een iets hardere toon".
 - **Bouw een volgende ronde altijd op wat Jordi koos, niet op je eigen voorkeur (31 dec):** de climax stond onder een versie met toegevoegde akkoorden die hij niet had gekozen; hij hoorde het meteen ("de chaotische").
 - **Lange blazerstonen apart meten (31 dec):** gelijk inzetten is niet genoeg. Stem op het aangehouden stuk (niet op de aanzet) en geef alle spelers hetzelfde volumeverloop; anders klinkt een lange noot alsnog ongelijk en vals.
+- **"Net ietsje" is klein (Jordi, 31 dec):** vergroot bij zo een verzoek alleen de genoemde noot, een fractie van een tel, en verschuif niets. Een hele tel extra kostte vijf rondes.
+- **Hoort Jordi iets wat volgens de code niet kan (herhaling, uit de maat)? Vergelijk dan eerst de volledige notenlijst van alle partijen in de mix (31 dec).** Een vergeten partij uit een oude ronde speelde vijf rondes lang mee.

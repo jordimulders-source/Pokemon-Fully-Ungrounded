@@ -47,8 +47,8 @@ Over alle acht: "Vrijwel elk nummer klinkt ook hetzelfde ongeacht genre, dus dat
 
 ### Nagemeten in de noten
 - **Bas:** zeven van de acht gebruiken dezelfde basgitaar (La Caltura een tuba). Alle acht liggen tussen F1 en E3, met het midden tussen C2 en A2.
-- **Basritme:** alle acht slaan elke maat op tel 1. De zeven in 4/4 slaan ook bijna elke maat op tel 3 en meestal op tel 4; vijf van die zeven hebben daarnaast vaak dezelfde slag vlak voor tel 3.
+- **Basritme:** alle acht slaan elke maat op tel 1. De zeven in 4/4 slaan ook bijna elke maat op tel 3 en meestal op tel 4; zes van die zeven hebben daarnaast vaak dezelfde slag vlak voor tel 3.
 - **Instrumenten:** strijkers in zeven nummers, trombone in vijf, hoorn en dezelfde nylongitaar in vier.
 - **Opbouw:** vrijwel overal intro, thema, tweede deel, stil stuk, alles samen.
-- **Kanttekening:** de bas ligt in de goedgekeurde nummers net zo laag (midden A1 tot F2) en vier daarvan (Altiplano, bossa nova, Town at Night, Trainer) gebruiken dezelfde basgitaar. De hoogte alleen is het dus niet; het is alles tegelijk hetzelfde. Dat is de conclusie van Claude.
+- **Kanttekening:** de bas ligt in de goedgekeurde nummers net zo laag (midden A1 tot F2) en zes daarvan (Altiplano, bossa nova, Town at Night, Trainer, Mamallpa, Realm Trio) gebruiken dezelfde basgitaar. De hoogte alleen is het dus niet; het is alles tegelijk hetzelfde. Dat is de conclusie van Claude.
 - **Oorzaak (Claude):** acht nummers in een keer, uit een script met een vaste set en een vaste vorm. `solist_check.py` en `wrijving.py` keken per nummer en konden dit niet zien.

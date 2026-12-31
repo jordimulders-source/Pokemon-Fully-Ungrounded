@@ -634,6 +634,16 @@
 "kaart": null
 },
 {
+"id": "zoutgrot",
+"naam": "Salt Cave",
+"werk": "Zoutgrot",
+"groep": "Extra's",
+"v": [
+"zoutgrot"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

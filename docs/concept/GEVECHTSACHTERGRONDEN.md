@@ -47,6 +47,8 @@
 | steden | La Caltura, Malos Aires, Rio de Saudade, Switi Moksi City |
 | water | onder water, Aguarriba |
 
+Na deze lijst: extra's (Jordi, 31 dec: "ja en ook nog extras"). Voorstel Claude voor de invulling: eigen beelden voor legendary-gevechten, een tweede beeld voor grote plekken (oever of water, diep in de grot), en bijzondere gevechten zoals La Banda en de League.
+
 Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM

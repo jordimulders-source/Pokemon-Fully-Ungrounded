@@ -1,6 +1,6 @@
 # Switi Moksi City: ronde 6, poetsronde (31 dec)
 
-**Status: wacht op Jordi, niet in de ROM. De voorwerpen staan vast.**
+**Status: "voor de eerste check goed" (Jordi, 31 dec), op de bus na; de nieuwe bus wacht op Jordi. Niet in de ROM. De voorwerpen staan vast.**
 
 - `r6/`: `naast_r5.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`; `tekening_*.png` gebruikt het script om schaduwen te beschermen.
 - `bevroren/`: elk voorwerp zoals het in ronde 5 was. Niet wijzigen.
@@ -17,6 +17,10 @@
 - **Vlekjes:** stippels op de rieten daken, losse bakstenen, vloeren en de markthalbogen; bijna gelijke kleuren gelijkgetrokken, zodat er geen pixels meer verkleuren.
 - **Schaduw op de grond:** bank en parasol hadden een los blokje, nu een schaduw over de volle breedte.
 - Kleurkeuze van Claude: de deurboog van de roze en gele huizen is wit in plaats van crème.
+
+## De bus (na Jordi's oordeel over ronde 6)
+- Jordi: "de auto moet nog wat opgepoetst worden, verder is die voor de eerste check goed, als ik heeel specifiek ga kijken zou iuk nog dingen kunnen verbeteren maar dat komt nog wel"; daarna: "ja de bus is ook duidelijk wat vakken aan elkaar geplakt ipv een geheeld".
+- Als enige voorwerp opnieuw getekend (`bus()` in `switi_poets6.py`, beeld `r6/bus.png`): één romp met ronde hoeken en schuine voorruit, ramen in één band, doorlopende streep, bagage tegen elkaar achter een dakrail, wielen onder de romp. Vijftien kleuren, dus één palet als los figuur (de oude had er 33).
 
 ## Gecontroleerd
 Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen (869 en 876 metatiles; 131 en 170 tegels samengevoegd). Eén blinde keuring; de punten over kleur en schaduw zijn daarna grotendeels verwerkt en niet opnieuw blind gekeurd. Niet in de emulator getest.

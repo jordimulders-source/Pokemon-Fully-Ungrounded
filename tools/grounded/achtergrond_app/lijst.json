@@ -354,6 +354,46 @@
 "kaart": "Hoogmeer"
 },
 {
+"id": "league",
+"naam": "Machu Pikachu",
+"werk": "Pokémon League",
+"groep": "Nieuw",
+"v": [
+"league"
+],
+"kaart": "League"
+},
+{
+"id": "kratervallei",
+"naam": "Luna Seca",
+"werk": "Kratervallei",
+"groep": "Nieuw",
+"v": [
+"kratervallei"
+],
+"kaart": "Kratervallei"
+},
+{
+"id": "glitchcity",
+"naam": "Placeholder Town",
+"werk": "Glitch city",
+"groep": "Nieuw",
+"v": [
+"glitchcity"
+],
+"kaart": "Glitchcity"
+},
+{
+"id": "tafelberg",
+"naam": "Mesa Perdida",
+"werk": "Tafelberg",
+"groep": "Nieuw",
+"v": [
+"tafelberg"
+],
+"kaart": "Tafelberg"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

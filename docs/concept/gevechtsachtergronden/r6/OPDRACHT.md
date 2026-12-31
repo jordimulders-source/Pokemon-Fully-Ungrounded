@@ -115,3 +115,4 @@ Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werk
 - Eén bestand per groep (`g3_<groep>.py`), met een vel `vel_g3_<groep>.png`: per scène dag/avond/nacht op 3x en dag in het gevechtsscherm met een grote en een kleine Pokémon.
 - Het achtergrondwerk is af als je op 8x niets meer vindt; Jordi ziet geen halve versies.
 - **Missers uit groep 1 (ijs):** grote effen vlakken met een kaarsrechte diagonaal (driehoekige facetten) in rots en ijs; een steiger of pad met treden dat als trap leest; een rij gelijke struikbollen aan de horizon; dezelfde kei als stempel in elke scène; een wit middenstuk in een waterval.
+- **Nog meer missers:** wolkenzee uit veel kleine bolletjes leest als kiezels (goed: lange banken met een paar grote koppen, het licht volgt de hele bank, zie `bank` in `g3_steen.py`); platte ovale stenen met een spleet lezen als donuts; een tempel of huis recht van voren leest als 2D (goed: driekwart met schaduwzijde).

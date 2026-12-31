@@ -9,8 +9,9 @@ Blazers met vraag en antwoord: tien zinnen van twee maten, de vraag eindigt lang
 
 ## Nagemeten op de opname (31 dec, `neurie.py` en `neurie_tonen.py`)
 - **Bas klopt:** de loop duurt steeds ±1,98 s (121 bpm); tonen en ritme zijn die van de briefing (Bb Db C Ab, Bb Db C).
-- **Vraag en antwoord en de lengte van twee maten kloppen;** de eerste zin komt noot voor noot overeen. Zin 3 t/m 10 zijn alleen op hun slottoon nagekeken.
-- **Zin 2 is verschoven:** Jordi humt hem ±3,5 halve toon hoger dan in de MIDI (slot rond Db, niet Bb). De intervallen zijn gelijk, dus de vorm klopt. De briefing meldt dit niet. Vraag aan Jordi: bedoeld, of te hoog ingezet?
+- **Vraag en antwoord en de lengte van twee maten kloppen;** alle tien zinnen zijn met de opname vergeleken en alleen zin 2 wijkt echt af.
+- **Zin 2 is verschoven:** Jordi humt hem ±3,5 halve toon hoger dan in de MIDI. Zoals gehumd is het Ab4 C5 Bb4 F4 Gb4 Db4 (slot op Db), en dat past ook in Bb mineur; de MIDI heeft F4 Ab4 Gb4 Db4 Eb4 Bb3. De briefing meldt dit niet.
 
-## Voorstel van Claude (wacht op Jordi)
-Gym leader: het OST-plan zoekt daar "groots en sportief", met partijen die elkaar antwoorden, en dat doet dit idee al. Vraag en antwoord dan over verschillende instrumenten verdelen, zodat niet één partij de melodie draagt.
+## Stand
+- **Jordi (31 dec):** "ik liep een beetje te freestylen dus ongetwijfeld dat ik afweek op bepaalde plekken. Ik weet niet of ik een afrobeat als algemeen gym theme wil in een game gebaseerd op zuid amerika, maar laten we eerst maar even aan dit nummer gaan werken." Plek blijft dus open; het voorstel gym leader (Claude) ligt stil.
+- **Clips (31 dec, in de chat):** de noten kaal op koper en bas, zonder drums, ook met zin 2 zoals gehumd. Klank uit een gewone soundfont, niet uit de game. Wacht op Jordi: welke zin 2, en wat hij van de vertaling vindt.

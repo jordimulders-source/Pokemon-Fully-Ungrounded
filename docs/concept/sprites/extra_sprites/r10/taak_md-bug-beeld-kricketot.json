@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, beeld voor de werkplaats: Kricketot",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "prompt": "Image 1 shows the Pokémon Kricketot. Image 2 shows two carnival floats, built of paper and wood.\n\nDraw a big paper statue of Kricketot, made by the same builders as the floats of image 2: the same big pixels, the same simple shapes, the same dark outline.\n\nImage 1 shows only the shapes and the colors. Do NOT copy its pose or its outline: draw a new figure, like this:\n- It stands straight up and looks straight at us, left and right the same.\n- A round dark red head with two small dark eyes and a round brown nose. Two dark grey feelers with a thick round curl at the end, one to the left and one to the right.\n- A thick cream collar that goes around the whole head like a hood, 3 pixels thick.\n- A dark red body shaped like an egg, with a cream belly.\n- Two short arms with round grey hands against the belly, two small grey feet next to each other.\n- It stands on a thin round wooden plate.\n\nSIZE: only 24 pixels wide and 32 pixels tall. Each pixel is as big as in image 2.\n\nAVOID: small pixels, the pose of image 1, a tilted body, a dancing pose, wheels, a deck, other Pokémon, people, text.\n\nGRAPHICS: pixel art like a Game Boy Advance Pokémon game. Big clear shapes, flat colors, at most 15, no gradients. Plain white background, no shadow.",
+ "waarom": "Voor op de werkbank rechts, waar je in een gevecht goed zicht op hebt. Elk onderdeel beschreven.",
+ "bij": [
+  "a:6d28130ef1883c111c788ed3954bdba5",
+  "a:2e627ef2d8b2627888c33bc3fcae65a3"
+ ],
+ "results": [],
+ "at": 1798731312692
+}

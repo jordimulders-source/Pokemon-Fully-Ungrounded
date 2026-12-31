@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, beeld voor de werkplaats: Whirlipede ronde 2",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "prompt": "Image 1 shows the Pokémon Whirlipede. Image 2 shows two carnival floats, built of paper and wood.\n\nDraw a big paper statue of Whirlipede, made by the same builders as the floats of image 2: the same big pixels, the same simple shapes, the same dark outline.\n\nImage 1 shows only the shapes and the colors. Do NOT copy its pose or its outline: draw a new figure, like this:\n- We look straight at the flat side of the wheel. The body is a perfect circle, 32 pixels wide, left and right the same.\n- The outer ring is purple, divided into eight equal plates by thin dark lines, like the slices of a cake. Every second plate has one pink ring.\n- In the exact middle is a round dark grey disc, 14 pixels wide, with one round yellow eye in its center.\n- Eight short purple spikes stick out of the rim, one per plate, all the same size.\n- Two short striped feelers on top, one to the left and one to the right, like a V.\n- It stands on the ground between two wooden wedges, one at the left and one at the right.\n\nSIZE: only 42 pixels wide and 40 pixels tall. Each pixel is as big as in image 2.\n\nAVOID: small pixels, the pose of image 1, a turned or tilted body, spoked wheels, a deck, a stand, other Pokémon, people, text.\n\nGRAPHICS: pixel art like a Game Boy Advance Pokémon game. Big clear shapes, flat colors, at most 15, no gradients. Plain white background, no shadow.",
+ "waarom": "Je zei het goed: bij Whirlipede beschreef ik de houding te vaag, dus Gemini nam de sprite over. Nu staat elk onderdeel erin.",
+ "bij": [
+  "a:621c236158c410291a7596e57ff85274",
+  "a:2e627ef2d8b2627888c33bc3fcae65a3"
+ ],
+ "results": [],
+ "at": 1798731313692
+}

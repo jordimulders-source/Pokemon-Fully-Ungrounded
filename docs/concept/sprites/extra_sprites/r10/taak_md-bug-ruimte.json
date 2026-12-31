@@ -1,0 +1,14 @@
+{
+ "naam": "Bug-gym, de lege werkplaats netjes maken",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "prompt": "Image 1 is a rough battle background: an empty wooden workshop with closed doors. It has the RIGHT SIZE and the RIGHT PLACES, but a computer made it smaller, so it is blurry.\nImage 2 shows the same workshop in high detail, so you can see what all the things are. Use it only for that.\n\nClean up image 1, so that it becomes sharp and simple.\n\nKEEP FROM IMAGE 1: every place and size, the four closed doors with blue windows, the two yellow platforms, the beams, the floor, the colors, the camera.\n\nLESS DETAIL. The picture is only 240 pixels wide and 112 pixels tall, with the same big square pixels as image 1. Never use smaller pixels.\n- Planks: only the long lines between the planks, no wood grain, no nails.\n- Left wall: one row of bunting, one workbench with one paint pot, one barrel.\n- Right wall: one row of bunting, one lantern, one shelf that is empty, one workbench that is empty.\n- Each door: a frame, one window of 2 by 4 panes, three long planks.\n- Leave out all other small things.\n\nAVOID: Pokémon, floats, the street of image 2, open doors, people, text, blur, dots, small pixels.\n\nGRAPHICS: pixel art like the battle backgrounds of a Game Boy Advance Pokémon game. Flat colors in large shapes, thin dark lines, at most 40 colors, no gradients, no dithering. Fill the whole picture, no border.",
+ "waarom": "Als ik de ruimte verklein, breken de dunne lijntjes. Gemini maakt hem hier netjes op de echte maat, zonder Pokémon. Die zet ik er zelf in.",
+ "bij": [
+  "a:9323b070d9856d1b39e52156c97664bb",
+  "a:d29582fea7fe31177893f45f5441c3b2"
+ ],
+ "results": [],
+ "at": 1798731311692
+}

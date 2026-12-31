@@ -21,6 +21,9 @@ elif os.environ.get('MOTIEF') == 'huacasa2':
 elif os.environ.get('MOTIEF') == 'kandidaten':                       # mogelijke nummers: fu_kandidaten.py -> muziek/kandidaten/
     import fu_kandidaten as mg
     UIT = mg.MAP
+elif os.environ.get('MOTIEF') == 'wild':                             # Battle! Wild: fu_wild.py -> muziek/wild/
+    import fu_wild as mg
+    UIT = mg.MAP
 else:
     import motief_genres as mg
     UIT = 'docs/concept/muziek/motief/'
@@ -52,7 +55,7 @@ finally:
         os.remove(f)
 for n in namen:                                                     # stilte vooraf weg, einde uitfaden, alles even hard
     w, d = os.path.join(werk, 'mus_motief_%s.wav' % n), mg.DUUR[n]
-    if os.environ.get('MOTIEF') in ('disco', 'kandidaten'):          # een vaste versterking per clip, zodat de opbouw hoorbaar blijft
+    if os.environ.get('MOTIEF') in ('disco', 'kandidaten', 'wild'):  # een vaste versterking per clip, zodat de opbouw hoorbaar blijft
         t = subprocess.run(['ffmpeg', '-i', w, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
         hard = 'volume=%.1fdB,alimiter=limit=0.75:level=false' % (-16 - float(re.findall(r'I:\s+(-[\d.]+) LUFS', t)[-1]))
     else:

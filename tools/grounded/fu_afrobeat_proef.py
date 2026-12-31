@@ -80,7 +80,7 @@ def stoten(s):
         m=re.search(r'(?:^|_)([A-Ga-g])([#b]?)(\d)_',f.split('/')[-1]);n={'c':0,'d':2,'e':4,'f':5,'g':7,'a':9,'b':11}[m[1].lower()]+(m[2]=='#')-(m[2]=='b')+12*(int(m[3])+2)   # de sets schrijven alles een octaaf te laag
         if not lo-2<=n<=hi+2:continue
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
-        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*1.5)];a[:60]*=np.linspace(0,1,60)
+        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*2.2)];a[:60]*=np.linspace(0,1,60)
         ho=s[:3]=='ho_';w_=a[int(.3*SR):int(.9*SR)] if ho else a[400:2900]      # lange toon: stemmen op het stuk dat je hoort, niet op de aanzet
         P=np.fft.irfft(abs(np.fft.rfft(w_*np.hanning(len(w_)),65536))**2);T=SR/(440*2**((n-69)/12));k=np.arange(int(T*.96),int(T*1.04)+2);j=int(k[np.argmax(P[k])])
         d=P[j-1]-2*P[j]+P[j+1];j+=.5*(P[j-1]-P[j+1])/d;c=12*np.log2(T/j)
@@ -309,7 +309,7 @@ if __name__=='__main__':
                             for w,d in(('alt1',0),('tenor1',-3 if eigen else 0),('tenor3',-8 if eigen else 0),('bari1',-12)):z(w,a,l,t+d)
                 for a,l in slot:
                     for w,t in(('trompet1',63),('trompet3',60),('alt1',57),('tenor1',57),('tenor3',51 if eigen else 57),('bari1',41)):z(w,a,l,t)
-                for w,t in(('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,*land,t)
+                for w,t in() if land is None else (('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,*land,t)
                 rg=random.Random(7);u=[]
                 for (w,nt),(ms,ct,g,pn) in zip(sp.items(),((0,3,.40,.5),(11,-6,.34,.8),(5,5,.30,.05),(9,-4,.36,-.35),(17,7,.30,-.75),(-3,0,.52,-.15))):
                     for soort,sel in(('st_',[x for x in nt if x[1]<=2]),('ho_',[x for x in nt if x[1]>2])):
@@ -329,8 +329,8 @@ if __name__=='__main__':
             if 'climax' in os.environ['RONDE']:
                 w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
                 print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
-            if 'climax' in os.environ['RONDE']:J6=[(band(0,((24,2.5),(27,1.0),(28,3.9)),(32,3.6))+rest,'zaag6d_E1_gelijk_climax_1_zelfde_lengte',112),
-                (band(0,((24,2.5),(27,1.0),(28,7.6)),(36,3.6))+na(rest,4),'zaag6d_E1_gelijk_climax_2_een_tel_langer',116)]
+            if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
+                (band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+rest,'zaag6h_E1_laatste_noot_net_iets_langer',112)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

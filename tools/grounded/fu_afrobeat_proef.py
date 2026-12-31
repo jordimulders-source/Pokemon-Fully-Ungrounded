@@ -89,6 +89,17 @@ def stoten(s):
             e=np.sqrt(np.convolve(a**2,np.ones(840)/840,'same'));a=a/np.maximum(e,.12*e[:kop].max());a*=np.interp(np.arange(len(a))/SR,(0,.02,.12,.3),(.2,1.15,1,1))
         a=np.tanh(1.1*a/abs(a[:kop]).max());a*=.22/np.sqrt((a[:int(.16*SR)]**2).mean());uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,n+c,None))   # c = afwijking in halve tonen, wordt bij het spelen gecorrigeerd
     assert uit,s;return uit
+def piano():                                   # staande piano, hard aangeslagen (VSCO-2-CE, CC0), om de vier halve tonen een opname
+    import glob
+    uit=[]
+    for f in sorted(glob.glob(STO+'/sgossner/vsco-2-ce/Keys/Upright Piano/Player_dyn3_rr1_*.wav')):
+        i=int(f[-7:-4])//2;n=21+4*i
+        if not 45<=n<=94:continue
+        a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+        k=max(0,int(np.argmax(abs(a)>.08*abs(a).max()))-20);a=a[k:k+int(2.2*SR)];a[:20]*=np.linspace(0,1,20);w_=a[2000:12000];P=abs(np.fft.rfft(w_*np.hanning(len(w_)),1<<18));fr=SR/(1<<18)
+        beste=max(range(-600,601,2),key=lambda c:sum(np.log(P[int(440*2**((n+c/100-69)/12)*h/fr)]+1e-3) for h in(1,2,3)))/100     # afwijking van de verwachte toon
+        a=np.tanh(1.3*a/abs(a).max());a/=abs(a).max();uit.append((np.round(a*127)/127,SR,n+beste,None))
+    return uit
 def groep(prog,n):
     # blazerssectie in een sample: drie spelers (ontstemd, net niet tegelijk), een schepje van onderaf en wat rauwheid; bron MuseScore General
     F.SF2='/usr/share/sounds/sf3/MuseScore_General.sf3'
@@ -98,7 +109,7 @@ def groep(prog,n):
     y=np.tanh(1.8*F.norm(y));y=F.norm(F.resample(y,F.SR,SR));return np.round(y*127)/127,SR,n,None
 GROEP={'trompetten':(56,(56,62,68)),'tenoren':(66,(50,56,62)),'baritons':(67,(42,48,54))}
 def klank(s,p):
-    if s not in C:C[s]=stoten(s) if s[:-1] in STUK else [gm(66,n) for n in(54,60,66)] if s=='sax' else [opname(OPNAME[s[:-1]][0],n,int(s[-1])) for n in OPNAME[s[:-1]][1]] if s[:-1] in OPNAME else [groep(GROEP[s][0],n) for n in GROEP[s][1]] if s in GROEP else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
+    if s not in C:C[s]=piano() if s=='piano' else stoten(s) if s[:-1] in STUK else [gm(66,n) for n in(54,60,66)] if s=='sax' else [opname(OPNAME[s[:-1]][0],n,int(s[-1])) for n in OPNAME[s[:-1]][1]] if s[:-1] in OPNAME else [groep(GROEP[s][0],n) for n in GROEP[s][1]] if s in GROEP else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
     if s[:-1] in STUK and s[-1]=='3':p+=1 if s=='ho_trompet3' else 2.2             # tweede speler: pakt altijd een andere opname dan de eerste
     return min(C[s],key=lambda q:abs(q[2]-p))
 def noot(s,p,dur,drum=False,glij=0):
@@ -116,7 +127,7 @@ def mix(partijen,naam,lang=132):
     for s,nt,g,pan,drum in partijen:
         for a,d,p,v,*gl in nt:
             y=noot(s,p,d*Z,drum,*gl)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
-            q=bl if naam[:5] in('zaag5','zaag6','opbou') and s[:-1] in STUK else o
+            q=bl if naam[:5] in('zaag5','zaag6','opbou','piano') and s[:-1] in STUK else o
             q[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);q[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
     if bl.any() and naam[:5] in('zaag6','opbou'):   # climax: vanaf het slotakkoord harder en feller (harder geblazen koper is ook scherper)
         extra=4 if 'tel_langer' in naam else 0;t=np.arange(n)/SR/Z+8;sterk=np.interp(t,(23.5,24,28,31+extra,32+extra,40,42),(.92,1.0,1.0,1.1,1.1,1.1,1.0))
@@ -253,6 +264,7 @@ if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor as E
     for s in tuple(k+m for k in STUK for m in '123') if STO else tuple(k+m for k in OPNAME for m in '12') if OPN else ('trompetten','tenoren','baritons','shekere','bari','gitaar','sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
     # stemcontrole per klank
+    if 'piano' in os.environ.get('RONDE',''):klank('piano',60);print('piano opnames',[round(q[2],2) for q in C['piano']])
     if STO:
         for s in STUK:
             uit=[]
@@ -350,7 +362,18 @@ if __name__=='__main__':
                         for soort,sel in(('st_',[x for x in deel[w] if x[1]<=2]),('ho_',[x for x in deel[w] if x[1]>2])):hoorn.append(b(soort+w,sel,g*.72,pn))
                     onder=[q for q in rest if q[0][:3] in('st_','ho_')]      # LET OP: 'rest' bevat nog een tenor- en baritonsax uit ronde 4; ze horen bij de goedgekeurde intro, nooit verschuiven
                     J6+=[(band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+onder+groove+hoorn,'opbouw_1'+vnaam,EIND+4)]
-        J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],j[2]-4 if j[1][:5]=='opbou' else 104) for j in J6]
+            if 'piano' in os.environ['RONDE']:         # pianosolo na deel 1 (versie B); gitaren maken plaats, de groove blijft
+                import fu_afrobeat_solos as FS
+                van,op=432,464;deel1=J6[1][0];J6=[]
+                blijft=[q for q in CON3+[TIK3,SHTU]+KIT3];git=G
+                for nm,sl in FS.SOLO.items():
+                    pt=[(q[0],[x for x in q[1] if x[0]>=van],*q[2:]) for q in deel1]
+                    tegel=lambda q,a0,a1:(q[0],[[x[0]+128*k,*x[1:]] for k in range(8) for x in q[1] if x[0]<128 and a0<=x[0]+128*k<a1],*q[2:])
+                    pt+=[tegel(q,op,op+160) for q in blijft]+[tegel(q,op+128,op+160) for q in git]
+                    pt.append(b('vinger',[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(op//16,op//16+10) for a in(0,3,5,9,10,12,14)],.46*.7,0))
+                    pt.append(b('piano',[[op+a,l,t,v] for a,l,ts,v in sl for t in ts],.43,.1))
+                    J6.append(([(q[0],[[x[0]-van+8,*x[1:]] for x in q[1]],*q[2:]) for q in pt if q[1]],nm,op+160-van+8))
+        J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],j[2]-4 if j[1][:5] in('opbou','piano') else 104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg
         kortC=[[a,2.0 if int(a)%32==21 else l,p,v] for a,l,p,v in vast(B)]       # alle noten blijven, de C stopt eerder: ook 0,25 s stil

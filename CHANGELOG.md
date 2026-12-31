@@ -10721,3 +10721,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2404] - Trainervel bijgewerkt voor de brainstorm
 - Genummerd vel met alle trainer classes vernieuwd (Gaucho en Kabouter erbij, tellingen van nu) en in vier leesbare delen gesplitst (`trainers_sielo/overzicht/`). Jordi kiest per class: ander design, blijft of eruit.
+
+### [v.0.0.2405] - Battle Girl in turquoise en keuzes voor de trainer classes
+- Battle Girl: bruine huid, donkerbruin haar en turquoise pakje, met een eigen overworld (originele Kanto-sprite in dezelfde kleuren). Crush Girl is eruit. Getest op de kaart en in een gevecht; nog op geen kaart geplaatst.
+- Jordi heeft per class gekozen wat blijft en weggaat, en bedacht nieuwe classes: Joga Bonito, Old Lady, Samba Queen, Gambler, Backpacker, Traveler, Tourist, Cruise Guests en Skydiver (`trainers_sielo/README.md`).

@@ -94,3 +94,12 @@ Jordi over ronde 3: "E1 werkt beter, maar we moeten echt beter klinkende blazers
 Oorzaak: ronde 3 gebruikte lange tonen; E1 bestaat uit korte stoten. Nu echte staccato-opnames, hard gespeeld, elke noot zo veel mogelijk zijn eigen opname; de lange noot is een aangehouden toon. Drie man (trompet, tenorsax, baritonsax) of zes man (dezelfde partijen dubbel met andere opnames, 11 ms later). Noten ongewijzigd.
 Bronnen, alle CC0 (geen bronvermelding verplicht): trompet `sgossner/VSCO-2-CE`, tenorsax `sgossner/VCSL`, baritonsax (Conn uit 1926) `sfzinstruments/karoryfer.bear-sax`. De sets schrijven de toonhoogte een octaaf te laag op. De samples staan niet in de repo.
 Maken: `STOTEN=<map met sgossner/ en sfzinstruments/> RONDE=zaag2`.
+
+## Ronde 5 (31 dec, wacht op Jordi)
+**Bas.** Jordi: "bas adem 3 is de beste tot nu toe, maar daardoor lijkt die soms uit de maat te lopen? hoe kan dat. Bas aanhouden is niet het probleem." en "misschien is de bas sowieso iets te luid". `bas_adem_4` valt dus af.
+Nagemeten: de timing klopt (alle bastonen zetten binnen 0,3 ms gelijk in). Vermoedelijke oorzaak: de weggelaten noot is de grondtoon (Bb) die de aanloop inleidt; zonder die noot begint de aanloop op een andere toon tussen de tellen, en dat om de maat. De percussie is zacht, dus het oor telt met de bas mee. De bas staat nu 3 dB zachter. Drie proeven, alle met 0,25 s stilte: `bas_5a` alle noten blijven, de C stopt eerder · `bas_5b` Bb weg, eens per vier maten · `bas_5c` Bb weg, elke maat gelijk.
+
+**Blazers.** Jordi over de zes man: "eens alleen je hoort niet zo goed dat zes man het los spelen, het is meer gewoon een iets hardere toon, hoe zouden we dat kunnen creëren dat het net klinkt alsof het een echte band is".
+Oorzaak in ronde 4: de tweede tenorsax speelde dezelfde opname als de eerste, het verschil in timing was altijd 11 ms, en iedereen speelde dezelfde noten. Nu zes spelers: twee trompetten, altsax (Karoryfer Weresax, CC0), twee tenorsaxen, baritonsax. Ieder een noot tegelijk, eigen opname, eigen stemming, timing, nootlengte, aanglijden en plek, samen in een kleine ruimte. `zelfde_noten` = E1 ongewijzigd · `eigen_partijen` = zelfde melodie, met mineurakkoorden eronder (nieuw toegevoegde noten).
+In de ROM: zes losse spelers kost te veel kanalen; dan de stoten van de hele groep vooraf samen opnemen als een sample.
+Maken: `STOTEN=<map> RONDE=zaag2band` en `RONDE=adem5`.

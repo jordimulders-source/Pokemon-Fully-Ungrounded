@@ -174,4 +174,26 @@ De goedgekeurde intro gebruikt klank 1. Een andere bas daar ook doorvoeren kan a
 | 4 en 5 | dezelfde melodie A, in 5 completer | G, D, C, B, dan G, B, A, D |
 
 Melodie A bestaat elke maat uit een akkoordtoon van de bas eronder (E, D, C, B, dan E, G, A, B): terts, grondtoon, grondtoon, grondtoon, dan terts, terts, grondtoon en kleine terts.
-De lange tonen zijn zeker, de snelle loopjes een schatting. Kaal op gitaar: `neurie/A`, `B`, `C` (`tools/grounded/gym_neurie_proef.py`, tijdelijk met bas 2c). Wacht op Jordi: klopt de lezing, en welke?
+De lange tonen zijn zeker, de snelle loopjes een schatting. Kaal op gitaar: `neurie/A`, `B`, `C` (`tools/grounded/gym_neurie_proef.py`, met bas 2b). Wacht op Jordi: klopt de lezing, en welke?
+
+**Jordi over de neurieclips (31 dec):** "hoge gitaartonen kan ik qua stem niet nadoen merkte ik ook en echte climaxen lukken daarom ook niet, dit was puur een beetje jammen voor richtingen voor melodie". Dus: richting, geen vaste melodie; hoogte en climax zijn vrij.
+
+**Bas gekozen: 2b (Jordi, 31 dec: "2b")**, vingerbas uit de game met lichte plectrumtik. Of hij ook in de intro mag: nog niet beantwoord.
+
+## Laatste-Pokemonfase (opdracht 31 dec)
+Jordi: "overigens omdat we hebben besloten dat er een laatste pokemon phase komt moeten we die ook componeren, muziek in sync met hoe de achtergrond verandert, weet niet of die allemaal even lang zijn" en "maar daar moeten we bij dit nummer ook rekening mee houden, vet om dan een beetje een song for the dead breakdown te doen, wat wel past bij de rest van het nummer dan". Eerder: "song for the dead gaat vooral om het eind stuk".
+
+Gemeten uit `FINALES` in `tools/grounded/gevechtsachtergronden.py` (geplande beeldjes; in de game kan een stap iets langer blijven staan als het volgende beeld nog laadt; tellen bij 124 bpm):
+
+| Finale | Totaal | Zwaarste schok na |
+|---|---|---|
+| Ground | 1,14 s | 0,70 s |
+| Fire | 1,31 s | 0,70 s |
+| Grass | 1,37 s | 0,70 s |
+| Poison | 1,36 s | 0,72 s |
+| Dragon | 1,42 s | 0,72 s |
+| Ice | 1,51 s | 0,72 s |
+| Kosmos | 2,23 s | 0,49 s |
+| Bug | bestaat nog niet | - |
+
+Zes van de zeven hebben de klap dus op dezelfde plek: anderhalve tel na het begin. Voorstel Claude (wacht op Jordi): de breakdown is een eigen stuk dat start op het eerste beeld van de finale: anderhalve tel aanloop, klap, breakdown die blijft herhalen. Kosmos krijgt een eigen aanloop. Riff = de dalende trap, zodat het bij het nummer hoort; geen noten uit het voorbeeld. Kan pas in de ROM als de muziek vanuit `FuBattleBg_RunFinale` gestart wordt (nog te bouwen, te testen).

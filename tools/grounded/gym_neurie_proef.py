@@ -19,7 +19,7 @@ LIJN = {
 
 if __name__ == '__main__':
     os.makedirs(UIT, exist_ok=True); dr, _ = d.speel(b.DR, 16, BPM); n = len(dr) + SR // 2; dr = np.pad(dr, (0, n - len(dr))); dr /= np.sqrt((dr ** 2).mean())
-    ba = b.speel_met(b.lees(b.RIFF['3_dalende_trap']) + [(128, 12, 40)], n, b.PLECTRUM['2c_met_stevig_plectrum']); ba /= np.sqrt((ba ** 2).mean())
+    ba = b.speel_met(b.lees(b.RIFF['3_dalende_trap']) + [(128, 12, 40)], n, b.PLECTRUM['2b_met_licht_plectrum']); ba /= np.sqrt((ba ** 2).mean())
     for naam, txt in LIJN.items():
         for i, m in enumerate(txt.split('|')): assert sum(int(w.split('/')[1]) for w in m.split()) == 16, (naam, i + 1)
         gt = h.speel([[t * 3, l * 3, p, ''] for t, l, p in b.lees(txt)], BPM, 384); gt = np.pad(gt, (0, n))[:n]; gt /= np.sqrt((gt[gt != 0] ** 2).mean())

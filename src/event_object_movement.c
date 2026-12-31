@@ -578,6 +578,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LeaderRay, OBJ_EVENT_PAL_TAG_LEADER_RAY},
     {gObjectEventPal_LeaderCosmo, OBJ_EVENT_PAL_TAG_LEADER_COSMO},
     {gObjectEventPal_LeaderNieves, OBJ_EVENT_PAL_TAG_LEADER_NIEVES},
+    {gObjectEventPal_SwitiBus, OBJ_EVENT_PAL_TAG_SWITI_BUS},
+    {gObjectEventPal_SwitiTaxi, OBJ_EVENT_PAL_TAG_SWITI_TAXI},
+    {gObjectEventPal_SwitiTaxi2, OBJ_EVENT_PAL_TAG_SWITI_TAXI2},
+    {gObjectEventPal_SwitiKorjaal, OBJ_EVENT_PAL_TAG_SWITI_KORJAAL},
+    {gObjectEventPal_SwitiKorjaal2, OBJ_EVENT_PAL_TAG_SWITI_KORJAAL2},
     {gObjectEventPal_HoopaRing,             OBJ_EVENT_PAL_TAG_HOOPA_RING}, // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
     {gObjectEventPal_RuinSeal,              OBJ_EVENT_PAL_TAG_RUIN_SEAL}, // Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/archief/ruin_seal_sprite.py)
     {gObjectEventPal_MegaForest,            OBJ_EVENT_PAL_TAG_MEGA_FOREST}, // Project Grounded: Mega Forest (tools/grounded/archief/mega_forest_sprites.py)

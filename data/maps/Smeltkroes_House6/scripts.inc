@@ -7,7 +7,7 @@ Smeltkroes_House6_EventScript_Npc::
 	end
 
 Smeltkroes_House6_Text_Npc:
-	.string "I live on the top floor and my\n"
-	.string "best friend on the ground floor.\l"
-	.string "We talk through the washing.$"
+	.string "I cook with my grandmother's\n"
+	.string "recipe. It says: enough of\l"
+	.string "everything, until done.$"
 

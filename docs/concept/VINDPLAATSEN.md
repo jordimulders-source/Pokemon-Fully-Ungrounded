@@ -911,7 +911,7 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 | Reaper Cloth | Dusknoir | Midnight Line (Spooktunnel) |
 | Shiny Stone | Florges (Blue), Florges (Orange), Florges (Red), Florges (White), Florges (Yellow), Cinccino, Starmie (regional) | Gnometopia (Fairy wereld), Painted Mountains (Kleurenberg) |
 | Sun Stone | Bellossom, Ludicolo (regional), Sunflora | San Picante (Woestijndorp), Pickup |
-| Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Yerba Road (Watervalroute), Donderwolken, Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel), Wolken3 |
+| Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Yerba Road (Watervalroute), Donderwolken, Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel) |
 | Unremarkable Teacup | Sinistcha | Malbeca (Wijnvallei) |
 | Upgrade | Porygon2 | Placeholder Town (Glitch city) |
 | Water Stone | Vaporeon, Ludicolo, Poliwrath, Cloyster, Starmie | Chocolago (Meren), Garganta Falls (Waterval), Aguarriba (Watervalstad) |

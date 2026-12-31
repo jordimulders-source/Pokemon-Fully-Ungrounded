@@ -10693,7 +10693,12 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - De wolken zijn hoger gestapeld: de grootste heeft nu vijf lagen, vier andere hebben er drie.
 - Boven op de hoogste stapel zit een klein wolkgrotje met een Float Stone. Van binnen sta je tussen gestapelde pluimen.
 
-### [v.0.0.2398] - Cloud Concourse: bolle randen en een grotje dat uit de wolk groeit
+### [v.0.0.2398] - Switi Moksi City staat in de ROM
+- De goedgekeurde stad (Jordi: "prima voor nu") vervangt de oude versie: twee kaarten, met de brug als verbinding en de gym op de zuidoever.
+- 50 mensen met een eigen tekst, zes soorten Pokémon, 19 huizen om binnen te lopen, een bus en bootjes met echte mensen. Stadhuis, zuilengebouw en koepel zijn nog dicht.
+- In de emulator alle deuren, de brug en de uitgangen heen en terug gelopen. Vrije ruimte in de ROM: 12,2 MB.
+
+### [v.0.0.2399] - Cloud Concourse: bolle randen en een grotje dat uit de wolk groeit
 - Lange rechte zijkanten en bovenkanten van de wolken zijn weg: er steken nu koepels van verschillende breedte uit, ook in de donderwolken.
 - Het kleine grotje is geen los voorwerp meer maar de scheve, bollige top van de hoogste stapel, met een lage opening.
 - De vreemde lichtblauwe schaduwrand naast de grotten is weg.

@@ -125,14 +125,14 @@
       "x": 48,
       "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_SMELTKROES",
+      "dest_map": "MAP_SMELTKROES_ZUID",
       "dest_warp_id": "5"
     },
     {
       "x": 49,
       "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_SMELTKROES",
+      "dest_map": "MAP_SMELTKROES_ZUID",
       "dest_warp_id": "5"
     },
     {

@@ -7,6 +7,7 @@ Smeltkroes_House7_EventScript_Npc::
 	end
 
 Smeltkroes_House7_Text_Npc:
-	.string "The hut was here first. The town\n"
-	.string "came later. They were very polite.$"
+	.string "The porch is for watching the\n"
+	.string "boats. The house is for when it\l"
+	.string "rains.$"
 

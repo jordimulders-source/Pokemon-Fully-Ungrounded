@@ -206,7 +206,7 @@ def levend(naam,uit):
     if not L: return
     print('  levende kleuren',len(L),'ontbreekt',mis or 'niets'); json.dump(L,open(f'{uit}/{naam}/levend.json','w'),default=int)
 def groep(naam,leden,uit,defs,ks=None):
-    import kruinwoud; gba.LEEFKLEUR.clear(); naam in kruinwoud.UIT7 and gba.LEEFKLEUR.update(kruinwoud.leefkleuren()); gba.PROEF=kruinwoud.PROEF.get(naam,0); gba.ZACHT.clear(); naam in kruinwoud.PROEF and kruinwoud.zacht(gba)
+    import kruinwoud; gba.LEEFKLEUR.clear(); naam in kruinwoud.UIT7 and gba.LEEFKLEUR.update(kruinwoud.leefkleuren()); gba.PROEF=kruinwoud.PROEF.get(naam,0); gba.ZACHT.clear(); naam in kruinwoud.PROEF and kruinwoud.zacht(gba); [k.zwaar() for k in ks or () if hasattr(k,'zwaar')]
     ks=ks or [maak(n,defs[n]) for n in leden]; W=max(k.W for k in ks); H=sum(k.H for k in ks); g=np.zeros((H*P,W*P,4),np.uint8); b=g.copy(); ov=np.zeros((H,W),bool); ge=np.zeros((H,W),int); y=0
     for k in ks:
         g[y*P:(y+k.H)*P,:k.pw]=k.g.a; b[y*P:(y+k.H)*P,:k.pw]=k.b.a; ov[y:y+k.H,:k.W]=k.over; ge[y:y+k.H,:k.W]=k.geb[0]; k.y0=y
@@ -226,6 +226,7 @@ if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
     import nieuw7; al=set()
     for g in sys.argv[2:] or GROEP:
+        if g=='smeltkroes': import subprocess; subprocess.run([sys.executable,os.path.dirname(os.path.abspath(__file__))+'/switimoksi_rom.py',U],check=True); continue      # Switi Moksi City: eigen tekening, twee kaarten
         if g in DUNGEON:
             import dungeons; d=getattr(dungeons,g)().bouw(); ks=d.kaarten(); assert not dungeons.keur(d),g
             groep(g,[g]+[f'{g}_alt{i}' for i in range(len(ks)-1)],U,D,ks); j=json.load(open(f'{U}/{g}.json')); j={g:j[g]|dict(alles=sorted(d.alles),dungeon=dungeons.gegevens(d))}; json.dump(j,open(f'{U}/{g}.json','w'),default=int); continue

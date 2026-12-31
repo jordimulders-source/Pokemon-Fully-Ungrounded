@@ -65,7 +65,7 @@ PIC={}; KAMERS=[('HOUSE1',0),('BED',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
 scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm.update(  # namen in de game: docs/concept/LOCATIENAMEN.md (de werktitels blijven in de codenamen en MAPSEC's)
     startstad='LA CALTURA',hoogvlakte='ALTIPLANO TRAIL',bergroute='NEVADO PASS',meerroute='ORILLA WALK',spoorroute='RIEL ROAD',rivierroute='CORRIENTE WALK',strandroute='MAREA COAST',
     laguneroute='ROCOTO ROAD',rode_lagune='LOCRO LAGOON',strandstad='RIO DE SAUDADE',zeeroute='AZUL STRAIT',
-    zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',
+    zoutvlakte='SALTERRA',sneeuwbergen='HELADO HEIGHTS',woestijndorp='SAN PICANTE',ruinestad='LAS RUINCAS',diepejungle='ASTRAZONAS',smeltkroes='SWITI MOKSI CITY',smeltkroes_zuid='SWITI MOKSI CITY',
     kloven='CUMBIA CANYON',hogepas='PONCHO PASS',kustpad='TANGO COAST',watervalroute='YERBA ROAD',
     oerwouddorp='COPA CABAÑA',koffiedorp='BUENAS TAZAS',meren='CHOCOLAGO',rivierdorp='MERCANOA',vissersdorp='ÚLTIMO PUERTO',haven='PUERTO SIESTA',hoogmeer='ALTO BAY',
     kloofdorp='TERRAZUL',watervalstad='AGUARRIBA',wijnvallei='MALBECA',galapagos='ISLAS CURIOSAS',league='MACHU PIKACHU',kratervallei='LUNA SECA',tafelberg='MESA PERDIDA',
@@ -98,6 +98,7 @@ for k,q in REGIO.items():
     for gfx,t,*xy in q.get('n',()): I['npc'].append((gfx,*(xy or pl[i%len(pl)]),t)); i+=1
     if 'geef' in q: gfx,x,y,f,*g=q['geef']; I['npc'].append((gfx,x,y,'',dict(script=f'{naam}_EventScript_Geef'))); I['geef']=(f,*g)
     if 'wild' in q: I['wild']=q['wild']
+    if 'volk' in q: I.update(volk=q['volk'],bus=q['bus'])
     if 'dive' in q:                                           # duiken en bovenkomen: per strook een vaste plek op de andere kaart
         s=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_DIVE_WARP, {naam}_OnDive\n\t.byte 0\n\n{naam}_OnDive:\n\tgetplayerxy VAR_TEMP_0, VAR_TEMP_1\n'; e=''
         for i,(g,doel,x,y) in enumerate(q['dive']): s+=f'\tgoto_if_lt VAR_TEMP_0, {g}, {naam}_OnDive{i}\n' if i<len(q['dive'])-1 else f'\tgoto {naam}_OnDive{i}\n'; e+=f'\n{naam}_OnDive{i}:\n\tsetdivewarp MAP_{doel.upper()}, {x}, {y}\n\tend\n'
@@ -110,6 +111,8 @@ for k,q in REGIO.items():
     if 'bordtekst' in q: I['borden']=I['borden'][:len(Z['borden'])-len(q['bordtekst'])]+q['bordtekst']      # vaste borden van de kaart zelf (achteraan in k.borden)
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 WATERPOKE=('poke:WAILMER',)
+GYMPLEK=dict(smeltkroes_zuid='smeltkroes',smeltkroes=None)     # gym staat op een ander deel van de stad dan het Pokémon Center
+ROEP=dict(lotad='Lo lo?',ducklett='Quack!',squawkabilly='Skraaa! Skraaa!',slaking='...Hnnng.',lombre='Lom lom!',toucannon='Tok tok tok.')
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
 dungeons()
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
@@ -299,8 +302,8 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
         v=vast.get(c); i=len(wa)
-        if isinstance(v,str) and v.startswith('dicht:') and k in gymzalen.GYM: v=ID+'_GYM'
-        if isinstance(v,str) and v.startswith('dicht:'): bg.append(sign(*c,f'{naam}_EventScript_Locked','NORTH')); mm=np.fromfile(R+f'data/layouts/{naam}/map.bin','<u2'); mm[c[1]*q['W']+c[0]]|=0x400; mm.tofile(R+f'data/layouts/{naam}/map.bin'); d,el,mt=cellen(lay['LAYOUT_'+ID]); scr+=f'{naam}_EventScript_Locked::\n\tmsgbox {naam}_Text_Locked, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Locked',v[6:]); continue
+        if isinstance(v,str) and v.startswith('dicht:') and GYMPLEK.get(k,k) in gymzalen.GYM: v=KAART[GYMPLEK.get(k,k)][1]+'_GYM'
+        if isinstance(v,str) and v.startswith('dicht:'): lk=f'Locked{(txt.count(naam+"_Text_Locked") or "")}'; bg.append(sign(*c,f'{naam}_EventScript_{lk}','NORTH')); mm=np.fromfile(R+f'data/layouts/{naam}/map.bin','<u2'); mm[c[1]*q['W']+c[0]]|=0x400; mm.tofile(R+f'data/layouts/{naam}/map.bin'); d,el,mt=cellen(lay['LAYOUT_'+ID]); scr+=f'{naam}_EventScript_{lk}::\n\tmsgbox {naam}_Text_{lk}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_{lk}',v[6:]); continue
         if isinstance(v,str): wa.append(warp(*c,v,0)); I.setdefault('terug',{})[v]=i; continue
         if v is None: soort,gfx,t=I['huizen'][huis]; huis+=1; hn=f'{naam}_House{huis}'; hid=f'{ID}_HOUSE{huis}'
         else: hn,hid,soort,gfx,t=naam+'_'+v[0],ID+'_'+v[1],*v[2:]
@@ -334,6 +337,12 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         if HENGELS.get(naam,(0,))[0]==i: assert gfx=='fisherman'; scr+=hengel(naam,i); txt+=tekst(f'{naam}_Text_Npc{i}',HENGELS[naam][2])+tekst(f'{naam}_Text_Npc{i}Klaar',HENGELS[naam][3]); continue
         if t and 'cry' in ex: scr+=f'{s}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{ex["cry"]}, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
         elif t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+    for i,((gfx,x,y,ri),t) in enumerate(zip(q.get('volk',()),I.get('volk',()),strict=True),1):   # mensen, Pokémon, bus en boten precies op de plek van de tekening (switimoksi_rom.py)
+        s=f'{naam}_EventScript_Volk{i}'; ob.append(obj(GRFX(gfx),x,y,E(x,y),s,mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri])); scr+=f'{s}::\n\tmsgbox {naam}_Text_Volk{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Volk{i}',t); bezet.add((x,y))
+    for m_ in dict.fromkeys(a for a,*_ in q.get('mon',())): M_=m_.capitalize(); scr+=f'{naam}_EventScript_{M_}::\n\tlock\n\tfaceplayer\n\twaitse\n\tplaymoncry SPECIES_{m_.upper()}, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_{M_}, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_{M_}',m_.upper()+': '+ROEP[m_])
+    for m_,x,y,ri in q.get('mon',()): ob.append(obj(f'OBJ_EVENT_GFX_SPECIES({m_.upper()})',x,y,E(x,y),f'{naam}_EventScript_{m_.capitalize()}',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri])); bezet.add((x,y))
+    for n,x,y in q.get('los',()): ob.append(obj('OBJ_EVENT_GFX_SWITI_'+n.upper(),x,y,E(x,y),f'{naam}_EventScript_Bus' if n=='bus' else '0x0'))
+    if 'bus' in I: scr+=f'{naam}_EventScript_Bus::\n\tmsgbox {naam}_Text_Bus, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Bus',I['bus']); bg+=[sign(x+d,y,f'{naam}_EventScript_Bus') for n,x,y in q['los'] if n=='bus' for d in (-1,1,2)]
     if 'geef' in I:
         f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')
         scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\tgoto_if_set FLAG_SIELO_{f}, {n_}Klaar\n\tmsgbox {naam}_Text_Geef, MSGBOX_DEFAULT\n'+''.join(f'\tgiveitem ITEM_{i}\n' for i in its.split())+f'\tsetflag FLAG_SIELO_{f}\n{n_}Klaar:\n\tmsgbox {naam}_Text_GeefKlaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Geef',t1)+tekst(f'{naam}_Text_GeefKlaar',t2)
@@ -373,9 +382,9 @@ def gymtrainer(N,kl,nm,team,intro=None,verlies='',na=None,x=0,y=0,mv='MOVEMENT_T
     t+=tekst(f'{N}_Text_{nm}Intro',intro)+tekst(f'{N}_Text_{nm}Post',na)
     return tid,obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,s,flag=flag,mv=mv,tr=zicht),f'{s}::\n\ttrainerbattle_single {tid}, {N}_Text_{nm}Intro, {N}_Text_{nm}Defeat\n\tmsgbox {N}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n',t
 for k,(n_,fn) in gymzalen.GYM.items():
-    naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst,trainer=gymtrainer)); FL+=vl_
+    naam,ID,sec=KAART[k][:3]; van=next((a for a,b in GYMPLEK.items() if b==k),k); ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst,trainer=gymtrainer)); FL+=vl_
     ob,bg,scr=gymzalen.leider(k,naam+'_Gym',ob,bg,scr)
-    kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
+    kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],KAART[van][1],INHOUD[van]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):
     p=f'data/maps/{naam}/map.json'; j=json.loads(rd(p)); fn(j); wr(p,json.dumps(j,indent=2,ensure_ascii=False)+'\n')

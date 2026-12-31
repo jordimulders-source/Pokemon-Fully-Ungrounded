@@ -164,6 +164,8 @@ extern const struct Tileset gTileset_Sielo_onweersmoeras0;
 extern const struct Tileset gTileset_Sielo_onweersmoeras1;
 extern const struct Tileset gTileset_Sielo_smeltkroes0;
 extern const struct Tileset gTileset_Sielo_smeltkroes1;
+extern const struct Tileset gTileset_Sielo_smeltkroes_zuid0;
+extern const struct Tileset gTileset_Sielo_smeltkroes_zuid1;
 extern const struct Tileset gTileset_Sielo_tafelberg0;
 extern const struct Tileset gTileset_Sielo_tafelberg1;
 extern const struct Tileset gTileset_Sielo_rivierroute0;

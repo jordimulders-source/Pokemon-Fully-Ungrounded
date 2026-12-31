@@ -1377,6 +1377,33 @@ const struct Tileset gTileset_Sielo_smeltkroes1 = {
     .callback = NULL,
 };
 
+static const u32 sTiles_Sielo_smeltkroes_zuid0[] = INCGFX_U32("data/tilesets/sielo/smeltkroes_zuid/tiles0.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_smeltkroes_zuid0[] = INCBIN_U16("data/tilesets/sielo/smeltkroes_zuid/metatiles0.bin");
+static const u16 sAttributes_Sielo_smeltkroes_zuid0[] = INCBIN_U16("data/tilesets/sielo/smeltkroes_zuid/metatile_attributes0.bin");
+
+static const u32 sTiles_Sielo_smeltkroes_zuid1[] = INCGFX_U32("data/tilesets/sielo/smeltkroes_zuid/tiles1.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_smeltkroes_zuid1[] = INCBIN_U16("data/tilesets/sielo/smeltkroes_zuid/metatiles1.bin");
+static const u16 sAttributes_Sielo_smeltkroes_zuid1[] = INCBIN_U16("data/tilesets/sielo/smeltkroes_zuid/metatile_attributes1.bin");
+static const u16 ALIGNED(4) sPalettes_Sielo_smeltkroes_zuid[] = INCBIN_U16("data/tilesets/sielo/smeltkroes_zuid/palettes.bin");
+const struct Tileset gTileset_Sielo_smeltkroes_zuid0 = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = sTiles_Sielo_smeltkroes_zuid0,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_smeltkroes_zuid,
+    .metatiles = sMetatiles_Sielo_smeltkroes_zuid0,
+    .metatileAttributes = sAttributes_Sielo_smeltkroes_zuid0,
+    .callback = NULL,
+};
+const struct Tileset gTileset_Sielo_smeltkroes_zuid1 = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_Sielo_smeltkroes_zuid1,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_smeltkroes_zuid,
+    .metatiles = sMetatiles_Sielo_smeltkroes_zuid1,
+    .metatileAttributes = sAttributes_Sielo_smeltkroes_zuid1,
+    .callback = NULL,
+};
+
 static const u32 sTiles_Sielo_tafelberg0[] = INCGFX_U32("data/tilesets/sielo/tafelberg/tiles0.png", ".4bpp.fastSmol");
 static const u16 sMetatiles_Sielo_tafelberg0[] = INCBIN_U16("data/tilesets/sielo/tafelberg/metatiles0.bin");
 static const u16 sAttributes_Sielo_tafelberg0[] = INCBIN_U16("data/tilesets/sielo/tafelberg/metatile_attributes0.bin");

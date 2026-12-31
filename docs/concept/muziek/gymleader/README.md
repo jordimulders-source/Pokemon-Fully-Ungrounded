@@ -14,8 +14,21 @@ De maracatu-versie van 30 dec is afgevallen ("echt niks", `../kandidaten/README.
 | Partijen na de intro | basriff, slaggitaar met een eigen ritme, melodie van Jordi; de solist komt alleen als antwoord terug |
 | Opbouw | solo, volle band, melodie, drums los, melodie voller dan ervoor, lus naar de band (niet naar de solo) |
 
-Volgorde: eerst drums, dan solo, dan bas; de melodie pas als die staan.
+Volgorde (Jordi, 31 dec: "ik denk dat het vooral gitaar geluiden uitproberen wordt eerst"): eerst de gitaarklank, dan drums en solo, dan bas; de melodie pas als die staan.
 
 ## Open vragen
-1. Wat bedoelt Jordi met rollende drums: roffels over de toms, doorlopende dubbele basdrum, of een rollende shuffle?
+1. Beantwoord: "Qua drums dacht ik echt aan a light in the black van rainbow, dat rollende ritme, ik pak bladmuziek erbij" (Jordi, 31 dec). Alleen het soort ritme meten en een eigen partij schrijven; de bladmuziek komt niet in de repo.
 2. Is ±7 seconden genoeg voor de intro's? Een nummer voor acht leaders = acht intro's met dezelfde tijden.
+
+## Gitaarklank, ronde 1 (31 dec, wacht op Jordi)
+`gitaar/`, script `tools/grounded/gym_gitaar_proef.py`. Steeds dezelfde testzin van 10 s, gitaar alleen, 196 bpm; de zin is alleen om klanken te vergelijken en niet de solo. Buiten de ROM, op GBA-kwaliteit (8 bits, een stem). Bron 2 t/m 7: FreePats (CC0).
+
+| Clip | Klank |
+|---|---|
+| 1 | overdrive-gitaar die al in de game zit, een opname voor alle tonen |
+| 2 | echte opnames met vervorming |
+| 3 | schone opnames door een licht versterkertje; sterft uit |
+| 4 | twee versterkers achter elkaar, tonen blijven staan |
+| 5 | rond en donker |
+| 6 | 4 met echo (kost op de GBA een extra stem) |
+| 7 | 4 met opgedrukte snaren op de lange tonen; apart omdat Jordi dat eerder "jankend" vond |

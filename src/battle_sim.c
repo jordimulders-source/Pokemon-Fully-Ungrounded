@@ -128,6 +128,7 @@ enum
 };
 
 #define OPPONENT_RANDOM             0xFF
+#define OPPONENT_KECCLES            0xFE    // zijn team uit de game (trainers.party)
 #define OPPONENT_RANDOM_SHOWCASE    0xFD    // (ook als eigen team)
 #define OPPONENT_SHOWCASE           0x200   // + index in sSimShowcaseTrainers (ook als eigen team)
 #define TEAM_LOAD_SHOWCASE          PARTY_SIZE // extra regel onder de zes plekken van een team
@@ -152,7 +153,7 @@ struct SimState
     u8 listTaskId;
     u8 battleKind;      // MAIN_RANDOM_* of MAIN_TEAM_* van het laatste gevecht
     u16 playerTeam;     // eigen team, OPPONENT_RANDOM_SHOWCASE of OPPONENT_SHOWCASE + n
-    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_SHOWCASE) of OPPONENT_SHOWCASE + n
+    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_SHOWCASE), OPPONENT_KECCLES of OPPONENT_SHOWCASE + n
     u8 team;            // team in de bouwer
     u8 slot;            // plek in de bouwer
     u8 moveSlot;
@@ -919,6 +920,24 @@ static void SimSetupOpponent(void)
     StringCopy(sSimOpponent.trainerName, sOpponentNames[Random() % ARRAY_COUNT(sOpponentNames)]);
 }
 
+// Keccles (Jordi, 31 dec: "Keccles moet er niet uit"): naam, foto en team zoals in de game
+#define SIM_KECCLES (&gTrainers[DIFFICULTY_NORMAL][TRAINER_KECCLES_3])
+
+static void SimKecclesParty(u32 level)
+{
+    u32 i, exp;
+
+    sSimOpponent = *SIM_KECCLES;
+    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_OPPONENT_A], &sSimOpponent);
+    for (i = 0; level != 0 && i < sSimOpponent.partySize; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+}
+
 static void Task_SimStartBattle(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -957,6 +976,8 @@ static void SimStartBattle(void)
     SimSetupOpponent();
     if (randomPlayer || sSim.opponentTeam == OPPONENT_RANDOM)
         SimRandomParty(gParties[B_TRAINER_OPPONENT_A], SimLevel(TRUE));
+    else if (sSim.opponentTeam == OPPONENT_KECCLES)
+        SimKecclesParty(SimLevel(FALSE));
     else if (sSim.opponentTeam == OPPONENT_RANDOM_SHOWCASE)
         SimShowcaseParty(gParties[B_TRAINER_OPPONENT_A], SimRandomShowcase(showcase), SimLevel(FALSE));
     else if (sSim.opponentTeam >= OPPONENT_SHOWCASE)
@@ -1164,6 +1185,8 @@ static u32 SimBuildList(u8 page)
             sListItems[n].name = sRowText[i];
             sListItems[n++].id = i;
         }
+        sListItems[n].name = SIM_KECCLES->trainerName;
+        sListItems[n++].id = OPPONENT_KECCLES;
         n = SimAddShowcaseRows(n, TRUE);
         break;
     case PAGE_TEAM:
@@ -1408,6 +1431,11 @@ static void SimDrawInfo(s32 id)
         else if (id == OPPONENT_RANDOM)
         {
             SimPrint(WIN_INFO, COMPOUND_STRING("Six random\nPokémon."), 0, 0);
+        }
+        else if (id == OPPONENT_KECCLES)
+        {
+            for (i = 0; i < SIM_KECCLES->partySize; i++)
+                SimPrint(WIN_INFO, GetSpeciesName(SIM_KECCLES->party[i].species), 0, i * 14);
         }
         else if (id == OPPONENT_RANDOM_SHOWCASE)
         {

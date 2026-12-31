@@ -10620,3 +10620,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2380] - Afrobeat-idee van Jordi vastgelegd
 - Voiceclip van Jordi (blazers met vraag en antwoord, basloop) staat in de muziekbibliotheek; nagemeten en beschreven in `docs/concept/muziek/afrobeat/README.md`. Plek nog open, niets in de ROM.
+
+### [v.0.0.2381] - Keccles terug in de battle sim
+- Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.

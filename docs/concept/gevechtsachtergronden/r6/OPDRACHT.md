@@ -103,3 +103,13 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 - Een herkenbaar dier of een sterk ontwerp komt uit Gemini (balie), niet zelf tekenen.
 - Vrolijk is niet lieflijk: pastel, roze en bloemen lezen als Fairy. De zaal moet het type van de gym laten zien, ook in balken, ramen en spullen.
 - Een stoet rijdt met alle wielen op één lijn op een straat evenwijdig aan het beeld, op de maat van de huizen erachter, met schaduw.
+
+## Reeks 3 (31 dec): alle resterende plekken
+Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt". Reeks 2 is de lat ("Uitstekend, dit moet de standaard worden qua kwaliteit"): leg `wolken_2`, `ijsgrot_2`, `spooktunnel_2`, `krimpwereld_2`, `kloven_2` en `waterval_2` ernaast.
+- Alles hierboven geldt, vooral De poort. Kaarten staan in `kaart/`; staat er iets niet op, dan ook niet in beeld.
+- Kies per plek eerst één sterk hoofdmotief dat je op het eerste gezicht herkent en dat zichtbaar blijft in het gevechtsscherm (midden boven x 116-144, bovenrand, uiterst rechts, links tussen het vak en de eigen Pokémon). Geen twee scènes in dezelfde groep met dezelfde opbouw, camerahoogte of hoofdkleur.
+- Buiten: dag, avond, nacht met zon en maan op verschillende plekken (`s.anders`). Binnen en onder de grond: drie keer gelijk.
+- Dorp of stad: de sfeer van de plek zelf met een paar echte gebouwen van de kaart in perspectief, geen platte rij gevels. Geen mensen, geen Pokémon, geen letters.
+- Films: max. 8, en gewone tegels plus filmtegels samen liefst onder 1000. In beeld hooguit 512, streef naar 450.
+- Eén bestand per groep (`g3_<groep>.py`), met een vel `vel_g3_<groep>.png`: per scène dag/avond/nacht op 3x en dag in het gevechtsscherm met een grote en een kleine Pokémon.
+- Het achtergrondwerk is af als je op 8x niets meer vindt; Jordi ziet geen halve versies.

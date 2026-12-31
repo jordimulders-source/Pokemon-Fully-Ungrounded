@@ -644,6 +644,16 @@
 "kaart": null
 },
 {
+"id": "woonkamer",
+"naam": "Woonkamer",
+"werk": "In een huis",
+"groep": "Extra's",
+"v": [
+"woonkamer"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

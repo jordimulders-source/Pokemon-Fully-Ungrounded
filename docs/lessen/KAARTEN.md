@@ -319,6 +319,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Schilddak met diepte:** de nok moet op het scherm hoger komen dan de achterste goot, anders is de omtrek een rechthoek en lijkt het dak plat uitgevouwen.
 - **Vuur hoort onder de pan (Jordi, 30 dec: "vuur dat voor de pan komt is ook gek"):** in een stookgat, met de pan erbovenop.
 - **Bladerdek hergebruiken:** dezelfde boomkroon op het 8-pixelraster plaatsen kost bijna geen tegels; strepen van een zeil recht en 8 breed houden, schuine strepen kosten er ±50.
+- **Spoor waar een trein op komt (31 dec):** 24 px breed (`station.spoor`), niet de 16 px van `zout.rails_h`: onder een wagon van 80 px oogt dat als een lint. Perron aan de onderkant, vijf rijen boven het spoor vrij.
+- **Perronvloer:** vierkante platen met rechte voegen; verspringende voegen lezen als een bakstenen muur.
+- **Leesbaar bord dat zelf op de kaart staat:** `k.borden+=[...]` in de `na`-functie en `bordtekst` in `sielo_regio.py`.
+- **Voorwerpen op een volle kaart:** gebruik `HOUT`, `IJZER` en `ROEST` uit `veld.py` en die inkt (`station.beeld`); eigen tinten kosten paletten, en dan kleurt een achterwand opeens als de vloer.
 - **Dorp met een eigen vorm (31 dec, `dorpvorm.py`, `dorpen2.py`):** begin bij één beeld dat uit de plek zelf komt (kopje koffie, sterrenbeeld, kaap) en beschrijf de hoogte per cel in een `hf(W,H)`; daarna pas huizen en paden.
 - **De buitenste 8 kolommen en 6 rijen zijn dicht (camera):** een huis met de deur daar is onbereikbaar, terwijl `spel.py` hem goedkeurt. Alleen de looptest (`rondreis.py`) vond dat.
 - **Spullen nooit op de cel naast een klif, voor een uitgang of op grond waar je niet komt** (`kliprand`, `uit`, `los` in `dorpvorm.inrichten`); dingen in zee krijgen een schuimrand en alleen waar rondom water is (`boven`).

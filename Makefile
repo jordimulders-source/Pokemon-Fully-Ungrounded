@@ -289,10 +289,11 @@ $(INCLUDE_DIRS)/constants/script_commands.h: $(MISC_TOOL_DIR)/make_scr_cmd_const
 OW_KEEP_HEADER := $(DATA_SRC_SUBDIR)/pokemon/ow_species_keep.h
 OW_KEEP_STAMP := $(OBJ_DIR)/ow_species_keep.stamp
 AUTO_GEN_TARGETS += $(OW_KEEP_STAMP)
-OW_KEEP_DEPS := $(filter-out $(OW_KEEP_HEADER),$(shell find data src include -type f \( -name '*.json' -o -name '*.inc' -o -name '*.s' -o -name '*.pory' -o -name '*.c' -o -name '*.h' -o -name '*.party' \) 2>/dev/null))
-$(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py $(OW_KEEP_DEPS)
+OW_KEEP_DEPS := $(filter-out $(OW_KEEP_HEADER) $(DATA_SRC_SUBDIR)/personages_weg.h,$(shell find data src include -type f \( -name '*.json' -o -name '*.inc' -o -name '*.s' -o -name '*.pory' -o -name '*.c' -o -name '*.h' -o -name '*.party' \) 2>/dev/null))
+$(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py tools/grounded/personages_keep.py $(OW_KEEP_DEPS)
 	@mkdir -p $(@D)
 	python3 tools/grounded/ow_species_keep.py
+	python3 tools/grounded/personages_keep.py
 	@touch $@
 
 # Fully Ungrounded: battle sim, Ungrounded-teams als tegenstander. De header wordt bij elke build opnieuw

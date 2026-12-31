@@ -478,7 +478,7 @@
       "id": "LAYOUT_SCHROOTHOOP",
       "name": "Schroothoop_Layout",
       "width": 70,
-      "height": 58,
+      "height": 64,
       "primary_tileset": "gTileset_Sielo_schroothoop0",
       "secondary_tileset": "gTileset_Sielo_schroothoop1",
       "border_filepath": "data/layouts/Schroothoop/border.bin",

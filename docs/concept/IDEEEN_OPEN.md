@@ -86,6 +86,7 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 - **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650 Jordi (30 dec): "voorlopig goed, maar blijven monitoren".
 
 - **Levend Sielo** (voorstel van Claude; Jordi, 30 dec: "2, 3 en mogelijk 1 zie ik wel zitten", dit is 3): soorten jagen, trekken weg en breiden uit, ook waar je niet bent; een gekapte plek verandert de vindplaatsen, een herstelde plek krijgt zijn soorten terug.
+  - **In de ROM sinds 31 dec** (Jordi: "Bouw het zo"): rondtrekkers, seizoenen, dag en nacht, vaste bewoners. Zie `docs/concept/ecologie/LIJST.md`.
   - **Besloten (Jordi, 30 dec), over of een soort helemaal mag verdwijnen:** "op een route wel maar nooit helemaal in de game".
   - **Besloten (Jordi, 30 dec):** "en er moet altijd zichtbaar blijven in de pokedex waar ze zitten". De Pokédex leest dus de actuele stand, niet de vaste tabellen.
   - **Besloten (Jordi, 30 dec):** "en pokemon die maar op 1 plek zitten en waarvan het logisch is dat ze ergens heen trekken met een bepaald seizoen dat mag wel, of dat ze in de nacht er niet zijn bijv".

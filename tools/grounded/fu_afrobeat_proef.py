@@ -309,7 +309,7 @@ if __name__=='__main__':
                             for w,d in(('alt1',0),('tenor1',-3 if eigen else 0),('tenor3',-8 if eigen else 0),('bari1',-12)):z(w,a,l,t+d)
                 for a,l in slot:
                     for w,t in(('trompet1',63),('trompet3',60),('alt1',57),('tenor1',57),('tenor3',51 if eigen else 57),('bari1',41)):z(w,a,l,t)
-                for w,t in(('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,*land,t)
+                for w,t in() if land is None else (('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,*land,t)
                 rg=random.Random(7);u=[]
                 for (w,nt),(ms,ct,g,pn) in zip(sp.items(),((0,3,.40,.5),(11,-6,.34,.8),(5,5,.30,.05),(9,-4,.36,-.35),(17,7,.30,-.75),(-3,0,.52,-.15))):
                     for soort,sel in(('st_',[x for x in nt if x[1]<=2]),('ho_',[x for x in nt if x[1]>2])):
@@ -330,8 +330,8 @@ if __name__=='__main__':
                 w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
                 print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
             if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
-                (band(0,((24,1.4),(27,.8),(28,7.7)),(36,1.5))+na(rest,4),'zaag6f_E1_slotnoot_tel_langer',116),
-                (band(0,((24,11.7),),(36,1.5))+na(rest,4),'zaag6f_E1_een_aanslag_tel_langer',116)]
+                (band(0,((24,1.4),(27,8.7)),(36,1.5))+na(rest,4),'zaag6g_A_zonder_tikje_voor_de_lange_noot_tel_langer',116),
+                (band(0,((24,1.4),(27,.8),(28,8.0)),None)+na(rest,4),'zaag6g_B_zonder_klap_na_de_lange_noot_tel_langer',116)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

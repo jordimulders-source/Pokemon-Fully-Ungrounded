@@ -133,3 +133,15 @@ Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij 
 
 ## Bossintro, ronde 7 (31 dec, wacht op Jordi)
 `boss/12_beide_korter_en_wegvloeiend.mp3` (`gym_boss_proef.py 7`): clip 10 met de hoge toon 1,9 s (was 2,4) en de toon op de klap 2,1 s (was 2,4), die vanaf 0,3 s langzaam wegloopt over de band heen. Gevecht op 9,2 s. De maat voor de klap telt daardoor drie tellen.
+
+**INTRO GOEDGEKEURD (Jordi, 31 dec: "Intro staat, maak bas"): `boss/12_beide_korter_en_wegvloeiend.mp3`, niet meer wijzigen.** 0:00 gitaar alleen, 3,9 s band valt in, 7,3 s hoge toon, 9,2 s gevecht. Nog te doen: omzetten naar de ROM met 0 wegvallende noten.
+
+## Basriff, ronde 1 (31 dec, wacht op Jordi)
+`bas/`, script `tools/grounded/gym_bas_proef.py`. Alleen bas en drums, acht maten, 124 bpm, E-mineur, zelfde bas als in de intro. Tonen klinken door tot de volgende.
+
+| Clip | Idee |
+|---|---|
+| 1 | lopend: klimt en zingt, bijna een melodie op zich |
+| 2 | met gaten: weinig noten, valt om de andere maat na de tel in |
+| 3 | dalende trap: octaafsprongen over E, D, C, B |
+| 4 | galop: lang-kort-kort, mee met de basdrum |

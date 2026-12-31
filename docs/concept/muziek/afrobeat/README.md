@@ -80,3 +80,8 @@ Drie nieuwe ideeën, alle drie laag, met minder noten, een dreigend F7-akkoord a
 Nieuwe blazersklank: per partij een groepje van drie spelers (trompetten, tenorsaxen, baritonsaxen) uit MuseScore General in plaats van één speler uit FluidR3. Bas = ronde 7 nr. 1, nog niet gekozen. Maken: `RONDE=zaag2`.
 
 **Bas goedgekeurd: ronde 7 nr. 1, strak (Jordi, 31 dec: "bas op de strak is goed").** Speelwijze niet meer wijzigen zonder dat hij erom vraagt. Hij vroeg erbij: "maar 1 ding wat ik hoor is dat de bas telkens heel snel loopt, is dat normaal bij afrobeat?" Twee proefjes (wachten op Jordi, `RONDE=adem`): om het rondje zonder de aanloop van vier noten · dezelfde bas op 112 bpm.
+
+## Zaag-intro, ronde 3: echte blazers (31 dec, wacht op Jordi)
+Jordi over ronde 2: "E1 en E3 zouden allebei kunnen maar lastig te zeggen met de instrumenten die nog niet goed klinken"; "het idee is wel echt goed, want ik merk dat ik het vet vind dat meteen daarna de percussie rustig begint". **Dus: de rustige percussie direct na de landing blijft; E2 is afgevallen.**
+Noten van E1 en E3 ongewijzigd, nu met echte opnames van saxofoon en trompet (npm `tonejs-instrument-saxophone-wav` en `-trumpet-wav`, samples CC-BY 3.0: **bronvermelding nodig als ze in de game komen**; ze staan niet in de repo). Per idee: een speler per partij · een groepje van twee, feller aangeblazen. De baritonsax is een verlaagde sax-opname: de set gaat niet lager dan Db3.
+Maken: `OPNAMES=<map met de uitgepakte pakketten in saxophone/ en trumpet/> RONDE=zaag2`.

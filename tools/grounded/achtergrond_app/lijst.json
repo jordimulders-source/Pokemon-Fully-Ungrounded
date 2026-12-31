@@ -624,6 +624,16 @@
 "kaart": null
 },
 {
+"id": "kunturay",
+"naam": "Kunturay",
+"werk": "Gevecht met Kunturay",
+"groep": "Extra's",
+"v": [
+"kunturay"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

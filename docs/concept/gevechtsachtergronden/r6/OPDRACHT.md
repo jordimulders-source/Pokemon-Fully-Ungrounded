@@ -106,6 +106,7 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 
 ## Reeks 3 (31 dec): alle resterende plekken
 Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt". Reeks 2 is de lat ("Uitstekend, dit moet de standaard worden qua kwaliteit"): leg `wolken_2`, `ijsgrot_2`, `spooktunnel_2`, `krimpwereld_2`, `kloven_2` en `waterval_2` ernaast.
+- **Het belangrijkste (Jordi, 31 dec):** "belangrijkste is dat ze niet vlekkerig noch dat de assets teveel 2d zijn". Loop dus elk ding in beeld na op volume (A) en vlekken (B); één plat of vlekkerig ding = de scène is nog niet af.
 - Alles hierboven geldt, vooral De poort. Kaarten staan in `kaart/`; staat er iets niet op, dan ook niet in beeld.
 - Kies per plek eerst één sterk hoofdmotief dat je op het eerste gezicht herkent en dat zichtbaar blijft in het gevechtsscherm (midden boven x 116-144, bovenrand, uiterst rechts, links tussen het vak en de eigen Pokémon). Geen twee scènes in dezelfde groep met dezelfde opbouw, camerahoogte of hoofdkleur.
 - Buiten: dag, avond, nacht met zon en maan op verschillende plekken (`s.anders`). Binnen en onder de grond: drie keer gelijk.

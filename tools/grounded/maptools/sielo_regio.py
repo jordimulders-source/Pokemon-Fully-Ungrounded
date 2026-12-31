@@ -126,6 +126,7 @@ r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',weer=W_,v=dict(noord='zoutvla
  t=[('hik','Ezequiel','MAGNEMITE 17,NACLI 18',"I am following the rails to see where they go! You go first!","You go first again.","They go to the scrapyard. Everybody told me that. I wanted to be surprised.")],
  n=[('worker_m',"I check these rails every week. No train in years, but nobody told me to stop."),('poke:GROWLITHE',"GROWLITHE: Raff!")])
 r('schroothoop','SCHROOTHOOP','MUS_DESERT','ROUTE',v=dict(noord='spoorroute.zuid',west='kloven.oost',spoor='spooktunnel.west'),
+ bordtekst=['Station|The rest of the sign has rusted away.']*3,
  i='METAL_COAT IRON_BALL NUGGET SUPER_POTION',
  t=[('you','Fermin','TRUBBISH 20,ARON 20',"One man's rubbish is my whole collection!","Put me on the pile.","I found three left shoes today. I only need one more left foot."),
     ('kin','Eladio','SCRAPSTACK 21,KOFFING 20',"These engines still burn! So do I!","Out of steam.","The big one in the middle was the fastest engine on the line. Now it is the fastest thing in this yard.")],

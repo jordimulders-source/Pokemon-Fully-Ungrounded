@@ -10615,5 +10615,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
 - Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.
 
-### [v.0.0.NIEUW] - Keccles terug in de battle sim
+### [v.0.0.2379] - Tien scènebeelden uit de balie
+- Beoordeeld en op echte pixels gezet (`extra_sprites/R5.md`). Wagogogon heeft zijn wielen van spookgas en staat recht van opzij, Regiaqua heeft weer zeven stippen, Bootoo's stronk is bleek zodat hij erin wegvalt. Hexpress ronde 3 staat in de balie. Nog niets in de ROM.
+
+### [v.0.0.2380] - Afrobeat-idee van Jordi vastgelegd
+- Voiceclip van Jordi (blazers met vraag en antwoord, basloop) staat in de muziekbibliotheek; nagemeten en beschreven in `docs/concept/muziek/afrobeat/README.md`. Plek nog open, niets in de ROM.
+
+### [v.0.0.2381] - Keccles terug in de battle sim
 - Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.

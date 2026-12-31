@@ -46,3 +46,12 @@ Clips: percussie met shekere op de tel · shekere ertussen · met twee gitaren �
 
 ## Bas, ronde 4 (31 dec, wacht op Jordi)
 Zelfde noten; alleen de speelwijze verschilt, telkens opgeteld bij de vorige: 1 accenten en wisselende lengtes, om de maat anders · 2 ook een paar glijders en 20 ms achter de drums, behalve op tel 1 · 3 ook zachte dode noten in de gaten (extra tikjes, dus niet van Jordi). Met percussie 2 en gitaren van ronde 3.
+
+## Opbouw van Jordi (31 dec, letterlijk)
+"Voor het battle theme had ik in gedachten dat het nummer begint met het idee van de zaag wat battle themes hebben, maar dan vertaald naar puur de hoorns afrobeat stijl vraag en antwoord, hetzelfde effect daarin creëren, maar dan moeten we even de muziektheorie in duiken van hoe we dat kunnen doen."
+
+"Als het gevecht begint, begint eerst rustig de percussie, dan kort erna de gitaren erin als een soort van opbouw, en dan komt de volledige percussie met bas erin en start de groove. Dit houden we een paar maten vol en dan krijgen we de hoorns die met hun spel beginnen. Deze spelen niet elke maat hetzelfde, want dat is in afrobeat ook niet en er zitten soms 1 of 2 maten tussen waar ze niet spelen, voordat ze weer erin komen, om het spannend te houden. Als we dan de nodige hoorns gehad hebben, dan krijgen we een piano solo op virtuoos niveau, waar een deel van de achtergrondmuzikanten plaats maakt, alleen de groove blijft dan, dan komen de hoorns weer erin en dan de trompet solo (speelde Fela trompet?) wederom op virtuoos niveau, aan het einde van de trompet solo gaan de hoorns mee spelen op de achtergrond zoals in water no get enemy gebeurde (alleen niet in de sheet music die ik heb toegevoegd) en werken we naar een climax toe, met alle instrumenten erbij, voordat we resetten"
+
+Het is dus een battle theme; welk gevecht is open. Welke bas uit ronde 4 is ook nog open.
+
+**Voorstel van Claude voor de zaag (wacht op Jordi; basis: `../THEORIE.md`, intro van gevechtsnummers):** A de zaag om de tel verdeeld over saxen (vraag) en trompetten (antwoord); B dezelfde val, met de gaten van zijn baslijn erin; C vraag en antwoord die steeds korter worden. Landing: samen op A, de leidtoon van Bb.

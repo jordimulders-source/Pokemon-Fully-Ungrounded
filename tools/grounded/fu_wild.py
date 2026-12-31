@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -116,6 +116,30 @@ def piano_studie():
         g, t, v = ('D3', 'F#3', 'A3') if b % 4 < 2 else ('Eb3', 'G3', 'Bb3')          # volgorde van de akkoorden is een aanname
         for x, ln, nt, vel in ((0, 2, g, 124), (2, 1, t, 84), (3, 2, v, 98), (5, 2, g, 118), (7, 1, t, 82), (8, 2, v, 96), (10, 2, g, 112)): k.n('pia', b, x, ln * .97, nt, vel)
     k.af(8, ['pia'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1b: eigen riff, zelfde scheve ritme (5+5+2), gespeeld als salsapiano (THEORIE.md)
+@clip('Pianoriff', 'wild', 'Alleen piano: octaven op de zware aanslagen (0 5 10), twee binnennoten ertussen, links hetzelfde een octaaf lager. Om de maat valt tel 1 weg: het akkoord is er dan al.')
+def piano_riff():
+    k = K('piano_riff', 138, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 112, 54, 'ds')], bl=12)
+    C = {'Gm': 'G Bb D', 'Cm': 'C Eb G', 'D': 'D F# A C', 'Eb': 'Eb G Bb'}
+    R = [('Gm', 'D4 D4 F4'), ('Gm', '- G4 Eb4'), ('Cm', 'Eb4 Eb4 F#4'), ('D', '- A4 D4'), ('Gm', 'D4 D4 G4'), ('Eb', '- Bb4 G4'), ('Cm', 'G4 Eb4 D4'), ('D', '- F#4 D4')] * 2
+    oct_ = lambda n, d: n[:-1] + str(int(n[-1]) + d)
+    laatste = None
+    def octaaf(b, x, ln, n, v):
+        k.n('rh', b, x, ln, n, v); k.n('rh', b, x, ln, oct_(n, 1), v); k.n('lh', b, x, ln, oct_(n, -1), v)
+    def binnen(b, x, ln, c, onder, v):
+        q = sorted(p(t + str(o)) for t in C[c].split() for o in (4, 5)); q = [m for m in q if p(onder) + 1 < m < p(onder) + 11][:2]
+        for m in q: k.n('rh', b, x, ln, m, v); k.n('lh', b, x, ln, m - 12, v - 8)
+    for b, (c, rij) in enumerate(R):
+        a, m, z = rij.split(); laatste = a if a != '-' else laatste
+        if a != '-': octaaf(b, 0, 1.6, a, 122)
+        binnen(b, 2, .8, c, laatste, 78); binnen(b, 3, 1.5, c, laatste, 96)
+        octaaf(b, 5, 1.6, m, 116); binnen(b, 7, .8, c, m, 78); binnen(b, 8, 1.5, c, m, 94)
+        octaaf(b, 10, 3.4 if b % 2 == 0 else 1.6, z, 124); laatste = z          # even maat: klinkt over de maatstreep heen
+    octaaf(16, 0, 6, 'G4', 124)
+    k.af(17, ['rh', 'lh'], 1.2)
 
 
 if __name__ == '__main__':

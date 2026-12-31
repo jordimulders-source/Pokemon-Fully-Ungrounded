@@ -10705,3 +10705,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2400] - Muziek: pitch voor een western-overworld
 - Onderzoek naar spaghetti western en Red Dead, met de reden waarom de vorige woestijnschets geen western was. Pitch en vier clipideeën in `docs/concept/muziek/western/README.md`; nog geen noten.
+
+### [v.0.0.2401] - Bug-gym met echte Pokémon gevraagd; kleine sprites op maat
+- De vragen voor de Bug-gym in de Gemini-balie gaan nu over echte Pokémon, met bijlagen: praalwagens van Ledyba, Caterpie en Yanma (elk een eigen taak), de hal en de stoet.
+- Batango, Slakoth, Smeargle en Flamigo kwamen precies op maat terug. Kleuren en omlijning aangepast aan de echte overworlds (`extra_sprites/R8.md`); nog niet in de ROM.

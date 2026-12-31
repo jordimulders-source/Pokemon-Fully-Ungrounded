@@ -1,0 +1,13 @@
+{
+ "naam": "Bug-gym, praalwagen 1: Ledyba",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "waarom": "Bug-gym, gymfinale van Joaninha: een wagen van de stoet in de vorm van een Bug-Pokémon die al in de gym staat (Jordi, 31 dec: \"stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier\"). Op het lege dek zetten we een echte overworldsprite. Welke Pokémon het zijn, is een voorstel.",
+ "prompt": "The image shows the Pokémon Ledyba: A is its battle sprite, B is the same Pokémon seen from the side, walking to the left.\n\nDesign ONE carnival parade float: a wooden wagon with a big papier-mâché Ledyba built around it. It must be recognizable as Ledyba at first sight, with the colors of A.\n\nTHE FLOAT: the head of Ledyba is the front of the wagon, on the left. The round red body is the wagon. The spotted wing covers stand open and upright at the back, on the right, like a stage wall.\nIn the middle is a flat, EMPTY wooden deck, 32 pixels wide, where a small Pokémon can stand later. Nothing hangs above the deck.\nUnder it round wooden wheels with four spokes and one strip of colored bunting along the lower edge.\n\nKEEP from Ledyba: the red wing covers with black spots, the round red head with big white eyes, two thick black feelers, the cream face, the white round hands (three on this side).\n\nVIEW: exactly from the side, driving to the left, like B. All wheels stand on one straight horizontal line. No three-quarter view, no perspective.\n\nSIZE: 80 pixels wide and 48 pixels tall. Few details, big shapes, 2 or 3 shades per color: if a detail does not fit in these pixels, leave it out. Show it enlarged, every pixel a big clear square.\n\nAVOID: a realistic ladybug, wings above the deck, a living Pokémon, a second float, anyone on the deck, flowers, hearts, sparkles, pastel pink, people, text.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. At most 15 colors. Plain white background, no ground, no shadow.",
+ "bij": [
+  "a:03cdaeb4d51f5256159800a1d0306248"
+ ],
+ "results": [],
+ "at": 1798724430271
+}

@@ -22,7 +22,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 |---|---|
 | Interieurs ronde 9: Pokémon Center zoals in Emerald (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Gymfinale van Ground (Salvador): zandloper barst, zaal loopt vol zand | `docs/concept/gevechtsachtergronden/r6/in_game_finale_ground.gif` |
-| Bug-gym: drie ontwerpen maken met Gemini (praalwagens, de hal in rust, de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
+| Bug-gym: vijf ontwerpen maken met Gemini (praalwagens Ledyba, Caterpie en Yanma; de hal in rust; als laatste de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
 | Gymfinale van Ice: wat bedoel je met "ijsvlokken" (scherven ijs of zachte vlokken), en mag de sneeuwtint uit tijdens de finale? Dragon: puls is nu blauw | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Spooktrein (versie 2): goed zo, en op welke plek in de game; bij Bleb Florp kiezen tussen voorstel 1 (alles is ingepakt) en 2 (op het plafond) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |

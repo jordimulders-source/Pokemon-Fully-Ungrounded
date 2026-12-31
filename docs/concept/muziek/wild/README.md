@@ -44,3 +44,9 @@ Het ritme van de studie vond Jordi "prima". Op zijn "ja" een clip met alleen pia
 - Speelwijze uit `../THEORIE.md`: octaven op de zware aanslagen, twee binnennoten ertussen, links een octaaf lager.
 - Om de maat valt tel 1 weg, omdat het akkoord al net voor de maatstreep komt.
 - **Andere piano (31 dec, wacht op Jordi):** op zijn voorstel dezelfde riff met de staande piano van het afrobeat battle theme (VSCO-2-CE, CC0): `r2/piano_riff_staande_piano.mp3`. Noten gelijk, alleen de klank is anders. Nagespeeld buiten de game-engine en zonder stemmenlimiet; maken: `fu_wild_piano.py`. In de ROM ±100 tot 170 KB (schatting uit `../afrobeat/README.md`), gedeeld door beide nummers.
+
+## Ronde 2, stap 1c: montuno (31 dec, wacht op Jordi)
+Jordi over 1b: "ik vind het nog niet genoeg salsa, het stuitert teveel en te snel". Over de staande piano zei hij niets; die is aangehouden.
+- Oorzaak volgens Claude: het Dry Bones-ritme in drieën, met korte losse nootjes, was als basis genomen; dat is geen salsapatroon.
+- `r2/piano_montuno.mp3` (bron: `piano_montuno` in `fu_wild.py`, klank via `fu_wild_piano.py`, niet uit de game-engine): 4/4, 200 bpm, clave 2-3. Maat 1 op 1, 2, 2&, 3&, 4&; maat 2 op 1&, 2&, 3&, 4&. Octaaf en twee binnennoten om en om, elke noot klinkt door tot de volgende.
+- Aanslagen per seconde: 3,8 (1b: 5,0). G-mineur, acht maten, twee keer.

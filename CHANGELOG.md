@@ -10677,7 +10677,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2393] - Cloud Concourse: de wolkgrot grenst aan de bovenkant van het scherm
 - De wolkgrot staat een tegel hoger en loopt boven door tot buiten beeld; er is geen strook wolk meer boven of achter de grot.
 
-### [v.0.0.2394] - Cloud Concourse: gevarieerde wolken, nieuwe regenbogen, betere bliksem
+### [v.0.0.2394] - Switi Moksi City: de bus als één geheel
+- Jordi: ronde 6 is "voor de eerste check goed", maar de bus was "duidelijk wat vakken aan elkaar geplakt". Bus opnieuw getekend als één vorm, in vijftien kleuren (`docs/concept/kaarten/switimoksi/r6/bus.png`). Nog niet in de ROM.
+
+### [v.0.0.2395] - Cloud Concourse: gevarieerde wolken, nieuwe regenbogen, betere bliksem
 - De wolkenvloer bestaat uit twaalf verschillende stukken in plaats van één herhaald tegeltje, ook in de donderwolken. Losse wolkjes en wolkrotsen liggen op de rustige plekken.
 - De rechte regenboogbruggen zijn nu bogen in zachte kleuren die aan beide kanten in de wolk landen; de regenbogen op de achtergrond hebben dezelfde kleuren.
 - De bliksem in de wolkgrot is een vertakte schicht met gloed.

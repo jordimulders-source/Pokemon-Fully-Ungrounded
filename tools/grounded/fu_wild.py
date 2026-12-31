@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -139,6 +139,31 @@ def piano_riff():
         octaaf(b, 5, 1.6, m, 116); binnen(b, 7, .8, c, m, 78); binnen(b, 8, 1.5, c, m, 94)
         octaaf(b, 10, 3.4 if b % 2 == 0 else 1.6, z, 124); laatste = z          # even maat: klinkt over de maatstreep heen
     octaaf(16, 0, 6, 'G4', 124)
+    k.af(17, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1c: echt montunopatroon (Jordi over 1b: "nog niet genoeg salsa, het stuitert teveel en te snel")
+@clip('Pianomontuno', 'wild', 'Alleen piano, 4/4, clave 2-3: maat 1 op 1 2 2& 3& 4&, maat 2 op 1& 2& 3& 4&. Octaaf en binnennoten om en om, noten klinken door tot de volgende.')
+def piano_montuno():
+    k = K('piano_montuno', 200, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 112, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')                                        # niet afknippen: de stiltes tussen de noten gaven het stuiteren
+    C = {'Gm': 'G Bb D', 'Cm': 'C Eb G', 'D': 'D F# A C'}
+    R = [('Gm', 'D4 D4 Eb4'), ('Cm', 'Eb4 D4'), ('D', 'D4 C4 D4'), ('Gm', 'D4 D4'), ('Gm', 'D4 F4 G4'), ('Cm', 'G4 F#4'), ('D', 'F#4 A4 F#4'), ('D', 'F#4 D4')] * 2
+    oct_ = lambda n, d: n[:-1] + str(int(n[-1]) + d)
+    ev = []                                                        # (maat, zestiende, octaafnoot of None, akkoord, ligging)
+    for b, (c, rij) in enumerate(R):
+        q = rij.split()
+        if b % 2 == 0: ev += [(b, 0, q[0], c, q[0]), (b, 4, None, c, q[0]), (b, 6, q[1], c, q[1]), (b, 10, None, c, q[1]), (b, 14, q[2], c, q[2])]
+        else: ev += [(b, 2, None, c, R[b - 1][1].split()[2]), (b, 6, q[0], c, q[0]), (b, 10, None, c, q[0]), (b, 14, q[1], c, q[1])]
+    ev.append((16, 0, 'G4', 'Gm', 'G4'))
+    for i, (b, x, n, c, lig) in enumerate(ev):
+        ln = 12 if i + 1 == len(ev) else ((ev[i + 1][0] - b) * 16 + ev[i + 1][1] - x) * .97
+        v = 118 if x in (0, 14) else 106                            # zware accenten op 1 en op de "en" van 4
+        if n: k.n('rh', b, x, ln, n, v); k.n('rh', b, x, ln, oct_(n, 1), v); k.n('lh', b, x, ln, oct_(n, -1), v)
+        else:
+            q = [m for m in sorted(p(t + str(o)) for t in C[c].split() for o in (4, 5)) if p(lig) + 1 < m < p(lig) + 11][:2]
+            for m in q: k.n('rh', b, x, ln, m, 96); k.n('lh', b, x, ln, m - 12, 90)
     k.af(17, ['rh', 'lh'], 1.2)
 
 

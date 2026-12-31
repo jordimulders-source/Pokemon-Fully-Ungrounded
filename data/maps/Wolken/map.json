@@ -117,6 +117,13 @@
       "dest_warp_id": "1"
     },
     {
+      "x": 62,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_WOLKHOLTE",
+      "dest_warp_id": "1"
+    },
+    {
       "x": 82,
       "y": 4,
       "elevation": 0,

@@ -10700,5 +10700,5 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2399] - Cloud Concourse: bolle randen en een grotje dat uit de wolk groeit
 - Lange rechte zijkanten en bovenkanten van de wolken zijn weg: er steken nu koepels van verschillende breedte uit, ook in de donderwolken.
-- Het kleine grotje is geen los voorwerp meer maar de scheve, bollige top van de hoogste stapel, met een lage opening.
+- Het kleine grotje is geen los voorwerp meer maar de scheve, bollige top van de hoogste stapel, met een lage opening van twee vakjes recht boven de trap.
 - De vreemde lichtblauwe schaduwrand naast de grotten is weg.

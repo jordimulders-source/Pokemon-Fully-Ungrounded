@@ -47,7 +47,13 @@
 | steden | La Caltura, Malos Aires, Rio de Saudade, Switi Moksi City |
 | water | onder water, Aguarriba |
 
-Na deze lijst: extra's (Jordi, 31 dec: "ja en ook nog extras"). Voorstel Claude voor de invulling: eigen beelden voor legendary-gevechten, een tweede beeld voor grote plekken (oever of water, diep in de grot), en bijzondere gevechten zoals La Banda en de League.
+**Daarna extra's.** Jordi (31 dec): "ja en ook nog extras"; "dingen die mogelijk nog op de planning staan, sommige in geebouwen waar mogelijk fights kunnen plaats vinden, specifieke voor de legendaries idd". De invulling hieronder is van Claude, uit de bestaande plannen:
+
+| Groep | Beelden |
+|---|---|
+| legendaries | Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo |
+| op de planning | Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal in de diepzee, industriële facility (`DUNGEONS.md`, `IDEEEN_OPEN.md`) |
+| in gebouwen | binnen in de Temple of Change, cable station van La Caltura, een café of eetzaal, een gewone woonkamer, schuilplaats van La Banda, kantoor van de corporatie |
 
 Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 

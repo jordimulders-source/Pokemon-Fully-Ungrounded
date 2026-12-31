@@ -58,3 +58,8 @@ PRAAT=(kort(0,(0,.9,70),(2,.9,70),(3,1.8,73),(5,2.7,70))+kort(1,(0,.9,75),(2,.9,
 # korte antwoorden van de band in het gesprek (nieuw, van Claude): (plek in de solo)
 STOTEN_PRAAT=[10,12,26,28,46,58,60]
 TROMPET={'trompet_1_roepen_en_groeien':(ROEP,[]),'trompet_2_snelle_lopen':(LOOPT,[]),'trompet_3_gesprek_met_de_band':(PRAAT,STOTEN_PRAAT)}
+
+# Climax (acht maten): trompet en piano in de gaten van de hoorns (die spelen zin 5-8 van Jordi met zijn allen)
+CLIMAX_T=(kort(0,(10,1.8,82),(12,3.6,85))+kort(1,(0,.9,84),(1,.9,82),(2,2.4,80))+kort(2,(8,.9,80),(9,.9,82),(10,1.8,80),(12,3.6,85))+kort(3,(0,4,87),(4,.9,85),(5,.9,84),(6,1.6,82))
+ +kort(4,(10,.9,82),(11,.9,85),(12,3.6,87))+kort(5,(0,.9,85),(1,.9,84),(2,1.7,82))+kort(6,(2,.9,82),(3,.9,82),(4,1.8,85),(6,.9,82),(7,.9,80),(8,.9,82),(9,.9,85),(10,5,87))+kort(7,(0,.9,85),(1,.9,84),(2,.9,82),(3,.9,80),(4,3.4,82)))
+CLIMAX_P=[x for m in(0,2,4,6) for x in maat(m,(2,.9,[70,82],108),(3,.9,[70,82],100),(4,2.6,[73,85],118),(7,.9,[72,84],102),(8,1.8 if m!=6 else 3,[70,82],116))]+maat(1,(0,2.5,[68,80],112))+maat(3,(0,1.8,[72,84],112),(3,.9,[70,82],104))+maat(5,(0,2.5,[68,80],114))+maat(7,(0,1.8,[72,84],116),(3,.9,[73,85],108),(4,3.4,[75,87],120))

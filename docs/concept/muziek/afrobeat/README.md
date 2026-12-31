@@ -152,3 +152,10 @@ Maken: `STOTEN=<map> RONDE=zaag2bandopbouwtrompet`. Daarna nog: climax met alles
 **Trompetsolo, ronde 2 (31 dec, wacht op Jordi).** Jordi: "de trompet klinkt nog niet krachtig genoeg". Zelfde noten, andere klank (`trompet2_*`): aanzet van de harde stoot, daarna de hardst geblazen lange toon (ronde 1 gebruikte een half zo hard geblazen opname), feller boven 1 kHz, noten die doorlopen tot de volgende, vibrato op lange tonen; 4 tot 5 dB sterker tegenover de band. Welke van de drie solo's zei hij nog niet.
 
 **Trompetsolo, ronde 3 (31 dec, wacht op Jordi).** Over ronde 2: "nu is de trompet weer net iets too much", "beetje overload". Oorzaak: de toon was platgedrukt door verzadiging (piek tegenover gemiddelde 2 tot 3, normaal 3,5 tot 5). `trompet3_*`: geen verzadiging meer, half zoveel extra felheid, sterkte tussen ronde 1 en 2; aanzet, volle toon en doorlopende noten gebleven.
+
+**Trompetsolo gekozen: `trompet3_1_roepen_en_groeien`** (Jordi, 31 dec: "1"). Goedgekeurd, niet meer wijzigen.
+
+## Het hele nummer, ronde 1 (31 dec, wacht op Jordi)
+Eén ronde duurt 1:58 (60 maten). Tijden in de clip: 0:00 intro `zaag6h` · 0:03 percussie, gitaren, groove · deel 1 `1B` · 0:56 pianosolo 1 · 1:14 hoorns terug (zin 1 t/m 4) · 1:30 trompetsolo 1 · 1:45 climax · 2:01 reset: vanaf de rustige percussie opnieuw, daarna uitfaden (alleen in de clip).
+Nieuw en nog niet goedgekeurd is alleen de climax (Claude): alle blazers met zin 5 t/m 8 van Jordi in octaven, trompet en piano in de gaten daartussen, gitaren, extra shekere en open hi-hat; hij eindigt op het slotakkoord en de klap van de intro. Gecontroleerd: deel 1 gelijk aan `1B` (verschil −78 dB), reset dezelfde noten als het begin, geen halve-toonsbotsingen in de climax, climax het hardste deel.
+Maken: `STOTEN=<map> RONDE=zaag2bandopbouwheel`.

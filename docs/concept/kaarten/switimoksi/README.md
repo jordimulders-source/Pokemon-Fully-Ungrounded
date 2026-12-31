@@ -1,6 +1,6 @@
 # Switi Moksi City: ronde 6, poetsronde (31 dec)
 
-**Status: "voor de eerste check goed" (Jordi, 31 dec), op de bus na; de nieuwe bus wacht op Jordi. Niet in de ROM. De voorwerpen staan vast.**
+**Status: "voor de eerste check goed" (Jordi, 31 dec), op de bus na; de nieuwe bus en de nettere deuren wachten op Jordi. Niet in de ROM. De voorwerpen staan vast.**
 
 - `r6/`: `naast_r5.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`; `tekening_*.png` gebruikt het script om schaduwen te beschermen.
 - `bevroren/`: elk voorwerp zoals het in ronde 5 was. Niet wijzigen.
@@ -21,6 +21,13 @@
 ## De bus (na Jordi's oordeel over ronde 6)
 - Jordi: "de auto moet nog wat opgepoetst worden, verder is die voor de eerste check goed, als ik heeel specifiek ga kijken zou iuk nog dingen kunnen verbeteren maar dat komt nog wel"; daarna: "ja de bus is ook duidelijk wat vakken aan elkaar geplakt ipv een geheeld".
 - Als enige voorwerp opnieuw getekend (`bus()` in `switi_poets6.py`, beeld `r6/bus.png`): één romp met ronde hoeken en schuine voorruit, ramen in één band, doorlopende streep, bagage tegen elkaar achter een dakrail, wielen onder de romp. Vijftien kleuren, dus één palet als los figuur (de oude had er 33).
+- Jordi: "ja, nu moet die qua kleuren, tinten, lijnen, schaduw etc nog echt in de wereld passen". De bus heeft nu de tinten van de huizen, lichte raamkozijnen met glas zoals in de huizen, en een schaduw in de kaart zelf (de stenen lopen erdoor), even groot als onder de gebouwen.
+
+## De deuren
+- Jordi: "als je klaar bent mag je de deuren nog netter gaan maken, kijk vooral naar al goedgekeurde deuren". Alle deuren volgen nu het recept van La Caltura: donkere rand rondom, lichte linkerkant, panelen of planken met dwarslatten, staande klink, kozijn met lichte en schaduwkant, witte drempel (`DEUR` in `switi_poets6.py`, beeld `r6/deuren.png`).
+- Eigen keuzes van Claude: planken in plaats van de figuurtjes op de rode en bruine deur; echte dubbele deur in Center en Mart; witte klink op de blauwe deuren (geel werd daar roze). De deur van de gym en de markthal zijn niet aangeraakt.
+- Blind gekeurd (5 tot 8); de zwakste punten (deur van Center en Mart, losse pootjes onder de drempel, rafels bij de klok) zijn daarna verbeterd en niet opnieuw blind gekeurd.
+- Nog open: de bootjes hebben 26 tot 36 kleuren; als los figuur mogen het er vijftien zijn, dus dat moet vóór de ROM terug.
 
 ## Gecontroleerd
 Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen (869 en 876 metatiles; 131 en 170 tegels samengevoegd). Eén blinde keuring; de punten over kleur en schaduw zijn daarna grotendeels verwerkt en niet opnieuw blind gekeurd. Niet in de emulator getest.

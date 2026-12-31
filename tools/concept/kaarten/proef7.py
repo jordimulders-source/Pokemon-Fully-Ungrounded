@@ -109,8 +109,8 @@ def paneel():
         for i in range(3):
             for j in range(3): c.r(x0+1+i*9,5+j*9,x0+8+i*9,11+j*9,NEON[3]); c.r(x0+1+i*9,5+j*9,x0+4+i*9,7+j*9,NEON[2])
     return c
-def regenboog(W=160,H=72):
-    c=C(W,H); K=[ROOD[1],OKER[1],GEEL,BLAD[1],GLAS[1],PAB[1]]
+def regenboog(W=160,H=72,K=None):
+    c=C(W,H); K=K or [ROOD[1],OKER[1],GEEL,BLAD[1],GLAS[1],PAB[1]]
     for y in range(H):
         for x in range(W):
             d=math.hypot((x-W/2)/(W/2-1),(y-H)/(H-1)); i=int((1-d)*28)
@@ -210,23 +210,49 @@ G7['inkaklim']=dict(deel=[(86,150),(54,110),(0,79)],m=(58,150),buiten='mist',see
  w=[[(0,139),(24,139),(36,128),(20,112),(36,116),(20,98),(40,94),(18,78),(38,80),(40,62),(18,62),(18,46),(36,46),(28,26),(28,18)],[(20,98),(12,97)],[(38,80),(56,81)],[(18,62),(26,68)]],
  o=[(leaguepoort,24,17,(10,6)),(ruine.poort,33,48,(0,0)),(apacheta,43,60,(2,1)),(chullpa,42,92,(3,2)),(lambda:regenboog(144,56),4,72,(0,0),None),(lambda:ruine.ruinehuis(1),12,117,(4,3)),(lambda:ruine.ruinehuis(2),43,112,(4,3)),(lambda:blokkade(0),45,97,(2,1)),(lambda:blokkade(1),24,40,(2,1)),(lambda:ruine.monoliet(0),17,24,(2,1)),(lambda:ruine.monoliet(1),40,24,(2,1))],
  z=[(40,117,4,2.4),(24,133,4,2),(30,60,2.6,1.6)],it=[(11,98),(47,80),(27,69),(11,44),(13,113),(43,44)])
+REGEN=[hx(*q.split()) for q in ('ffc0c8 f88890 d86888','ffd8b0 f8b078 d89068','fff8c8 f8e080 d8b868','d0f8c0 98e098 70b888','c8f0ff 90c8f8 6898d8','e8d0ff b898f0 9070c8')]   # licht, vlak, schaduw per band
 def regenbrug(k,x,y,w,h):
-    """regenboog om overheen te lopen: 2 breed, tussen twee wolken"""
-    K=[ROOD[1],OKER[1],GEEL,BLAD[1],GLAS[1],PAB[1]]; X0,Y0,X1,Y1=x*P,y*P,(x+w)*P,(y+h)*P; hor=w>h
-    for a in range(X0,X1):
-        for b in range(Y0,Y1):
-            q=(b-Y0 if hor else a-X0); L=(Y1-Y0 if hor else X1-X0); c=WIT if q in(0,1,L-1,L-2) else K[min(5,(q-2)*6//(L-4))]; k.g.p(a,b,c)
-    for a in range(X0,X1): (hor and [k.g.p(a,Y1+e,WOLKR[3 if e<3 else 4]) for e in range(4)])
+    """regenboog om overheen te lopen (Jordi, 31 dec: de rechte waren "niet mooi"): bol als een boog, zachte banden, en aan elk eind rust hij in een wolk"""
+    X0,Y0,X1,Y1=x*P,y*P,(x+w)*P,(y+h)*P; hor=w>h; LA,BR=(X1-X0,Y1-Y0) if hor else (Y1-Y0,X1-X0)
+    for a in range(LA):
+        s=(a//8*8+4)/LA; bol=math.sin(math.pi*s)                                                                   # 0 aan de einden, 1 bovenop
+        op=round(7*bol) if hor else 0; smal=0 if hor else round(3*bol)
+        for b in range(smal,BR-smal):
+            n=BR-2*smal; q=b-smal; u=(q-1)*6/(n-2); c=WOLKR[0] if q in(0,n-1) else REGEN[max(0,min(5,int(u)))][0 if u%1<.2 else 1]     # elke band met een smal lichtrandje
+            X,Y=(X0+a,Y0+b-op) if hor else (X0+b,Y0+a); k.g.p(X,Y,c)
+        if hor:
+            for e in range(5): k.g.p(X0+a,Y1-op+e,REGEN[5][2] if e<3 else WOLKR[4])                             # dikte van de boog
+    def eind(cx,cy,r):
+        for dy in range(-r,r+1):
+            for dx in range(-r-3,r+4):
+                d=math.hypot(dx/1.25,dy)
+                if d<=r: k.g.p(cx+dx,cy+dy,WOLKR[3] if d>r-1 and dy>1 else WOLKR[2] if dy>r*.45 else WOLKR[1] if dy>-r*.2 and d<r-2 else WOLKR[0])
+    for f in (0,1):                                                                                             # wolkenpluimen waar hij landt; naast het looppad laag gehouden
+        if hor:
+            X=X0-1 if f==0 else X1; [eind(X+u,Y,r) for u,Y,r in ((0,Y0-1,6),(4 if f==0 else -5,Y1+3,7),(-6 if f==0 else 5,Y1+1,5),(-1,Y0+9,5),(0 if f else -1,Y0+17,6),(-1,Y0+25,5))]
+        else:
+            Y=Y0+1 if f==0 else Y1-1; [eind(X,Y+v,r) for X,v,r in ((X0-1,0,6),(X1,1,6),(X0+4,5 if f else -4,4),(X1-5,5 if f else -4,4),(X0+10,1 if f else 0,5),(X0+17,2 if f else -1,5),(X0+23,1 if f else 0,5))]
     k.dicht[y:y+h,x:x+w]=False; k.bezet[y:y+h,x:x+w]=True; k.niv[y:y+h,x:x+w]=0
+def pluimen(k,n,seed=3):
+    """grote wolkjes en wolkrotsen op rustige, lege stukken van 2x2 vakken naast de looproute; nooit over een wolkje in de vloer heen"""
+    r=random.Random(seed); a=k.a[...,:3]; H,W=k.H,k.W; pts=[(x,y) for y in range(1,H-1) for x in range(W-1) if k.L[y,x]>=0]; r.shuffle(pts); al=[]; O=[pluis(0),pluis(1),*steen_('wolk')]
+    for x,y in pts:
+        if len(al)>=n: break
+        z=slice(y-1,y+1),slice(x,x+2); q=a[(y-1)*P:(y+1)*P,x*P:(x+2)*P]
+        if (k.L[z]!=k.L[y,x]).any() or k.p[z].any() or k.dicht[z].any() or k.bezet[z].any() or not (q==q[0,0]).all() or any(abs(x-u)+abs(y-v)<9 for u,v in al): continue
+        k.zetob(O[len(al)%len(O)],x,y,'rond',(2,1)); al.append((x,y))
 def wolk_na(k):
     for q in ((27,37,7,2),(39,18,7,2),(17,45,2,6),(33,71,2,9)): regenbrug(k,*q)
     k.dicht[:4,72:]=True                                       # de wolkgrot grenst aan de bovenrand (Jordi, 31 dec); niet erachter langs
+    p=k.p.copy()
+    for x,y,w,h in ((27,37,7,2),(39,18,7,2),(17,45,2,6),(33,71,2,9)): k.p[max(0,y-2):y+h+2,max(0,x-3):x+w+3]=True      # opritten van de bruggen vrij
+    pluimen(k,16); k.p=p
 from wolkgrot import wolkgrot
-G7['wolken']=dict(m=(92,80),buiten='lucht',seed=6,bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.012,na=wolk_na,
+G7['wolken']=dict(m=(92,80),buiten='lucht',seed=6,bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.02,na=wolk_na,
  vlak=[(0,'v',36,66,13,7),(1,'v',33,63,7,3.4),(0,'v',18,56,9,6),(0,'v',62,58,12,7),(1,'v',65,55,7,4),(2,'v',66,53,4,2.4),(0,'v',18,36,9,8),(1,'v',16,34,6,5),(0,'v',44,40,12,7),(1,'v',45,37,7,4),(0,'v',72,36,11,9),(1,'v',74,33,7,5),(0,'v',30,18,9,6),(1,'v',29,16,6,3.4),(0,'v',60,19,16,12.6),(1,'v',61,15,12,11),(2,'v',61,14,10,6.6),(3,'v',61,12,8,4),(0,'v',82,18,5,4),(0,'v',82,5,5.4,8),(0,'v',84,12,6,4.4),(0,'s',[(82,18),(82,6)],5),(0,'s',[(77,34),(83,20)],5),(0,'s',[(24,60),(32,64)],4),(0,'s',[(54,40),(66,36)],3),(0,'s',[(70,32),(62,22)],4),(0,'v',10,14,4,3),(0,'v',84,68,4,3)],
  recht=[(59,4,10,30),(73,4,28,44),(15,4,30,42),(44,4,34,44),(65,4,50,62),(32,4,58,72),(29,4,14,22)],
  w=[[(80,6),(80,10)],[(82,5),(82,16),(78,32)],[(61,29),(61,24),(61,19),(61,13)],[(74,42),(74,34)],[(16,42),(16,34)],[(45,44),(45,37)],[(66,63),(66,57),(66,53)],[(33,69),(33,63)],[(30,22),(30,16)]],
- o=[(lambda:tempel(WOLKR,GDB),56,12,(10,5)),(lambda:wolkgrot(True,rand=True),78,4,(9,5)),(lambda:regenboog(160,64),70,76,(0,0),None),(lambda:regenboog(96,44),7,28,(0,0),None)],it=[(10,14),(38,42),(29,16),(84,68),(66,53)])
+ o=[(lambda:tempel(WOLKR,GDB),56,12,(10,5)),(lambda:wolkgrot(True,rand=True),78,4,(9,5)),(lambda:regenboog(160,64,[q[1] for q in REGEN]),70,76,(0,0),None),(lambda:regenboog(96,44,[q[1] for q in REGEN]),7,28,(0,0),None)],it=[(10,14),(38,42),(29,16),(84,68),(66,53)])
 def tunnelmond(k,x,y0):
     y=next(b for b in range(y0,k.H) if k.wand[b,x-1:x+2].all() and not k.wand[b+1,x-1:x+2].any()); k.zetob(grotmond(BIO['regenw']['K']),x-1,y,None,(3,2)); k.dicht[y,x]=False; k.mond=(x,y)
 def iguazu_na(k):

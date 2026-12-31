@@ -43,6 +43,8 @@ enum FuBattleBg
     FU_BG_GYM_DRAGON,
     FU_BG_GYM_ICE,
     FU_BG_GYM_POISON,
+    FU_BG_GLETSJER,     // Hielo Viejo
+    FU_BG_GLETSJERGROT, // Meltwater Cave
     FU_BG_COUNT,
 };
 

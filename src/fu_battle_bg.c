@@ -152,6 +152,8 @@ static const struct { u16 mapsec; u8 scene; bool8 water; } sSceneByMapsec[] =
     { MAPSEC_SPOOKTUNNEL,      FU_BG_SPOOKTUNNEL, TRUE },
     { MAPSEC_ONWEERSMOERAS,    FU_BG_ONWEERSMOERAS },
     { MAPSEC_SCHROOTHOOP,      FU_BG_SCHROOTHOOP },
+    { MAPSEC_GLETSJER,         FU_BG_GLETSJER, TRUE },
+    { MAPSEC_GLETSJERGROT,     FU_BG_GLETSJERGROT, TRUE },
 };
 
 // Binnen: alleen de gymzalen zelf, want de stad eromheen deelt de mapsec

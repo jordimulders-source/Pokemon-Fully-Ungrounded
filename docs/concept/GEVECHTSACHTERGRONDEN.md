@@ -33,7 +33,7 @@
 - **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest 512 tegels tegelijk: vanaf 512 staat de tilemap van het menu (met meer kwamen er zwarte blokken in beeld). Boven de 512 laadt de game filmtegels vanzelf pas als hun beeld aan de beurt is (`stock` in `src/fu_battle_bg.c`); `inpakken` controleert de grens. In de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
 - **Vellen:** `r6/vel_droom.png`, `vel_grot.png`, `vel_duister.png`, `vel_gym.png`. Niet op onze kaart: de ronde poort in Mirror Cave en de bladplatforms in Hormiga Fields; uit andere zalen van het gymgebouw: mijnpoort (Ground), poort met trom (Bug), beek (Grass).
 - **Kiezen in de game:** buiten en onder de grond per mapsec (`sSceneByMapsec`, met `water` als de scene ook op het water klopt), gyms per zaal (`sSceneByGym`, alleen bij trainers).
-- **Daarna: alle plekken die nog geen eigen beeld hebben (Jordi, 31 dec: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt").** Nageteld tegen `sSceneByMapsec`: 34 plekken, in groepen per tekenaar:
+- **Daarna: alle plekken die nog geen eigen beeld hebben (Jordi, 31 dec: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt").** Nageteld tegen `sSceneByMapsec`: 34 plekken, in groepen per tekenaar (Hielo Viejo en Meltwater Cave zitten er sinds 31 dec in):
 
 | Groep | Plekken |
 |---|---|
@@ -57,6 +57,26 @@
 | in gebouwen | binnen in de Temple of Change, cable station van La Caltura, een café of eetzaal, een gewone woonkamer, schuilplaats van La Banda, kantoor van de corporatie |
 
 **Stand 31 dec:** alle 34 plekken en alle extra's zijn getekend en staan in de galerij; ze wachten op Jordi. Voor de legendaries ligt geen vindplaats vast: die plekken zijn voorstellen van Claude op basis van intro's en Pokédex-teksten. Ook de binnenruimtes, het dode koraal en de twee ideeën voor Bleb Florp zijn invulling van Claude. Bestanden: `gevechtsachtergronden/r6/g3_*.py` met `vel_g3_*.png`.
+
+**Oordeel Jordi (31 dec), letterlijk.** "zit weer veel tussen wat erg vlekkerig is he"; "art direction is goed alleen uitwerkin niet altijd"; "ze worden namelijk van boven tot onder steeds minder goed voor mijn gevoel"; "toffe ideeën, vooral die rijdende trein, dat soort dingen maken de game uniek. Ik zou zeggen, ga voorlopig alleen fixen waarvan je zeker weet dat het zo in de game gaat. Ik denk dat we nog veel mappen moeten aanpassen en dat ik nog wel mijn sausje over wat locaties heen wil doen om het nog unieker te maken, bijv islas curiosas, temple of change, pokemon league etc etc"; "tekenwerk rustiger betekent niet vlekkeriger he".
+Dus: een achtergrond van reeks 3 wordt pas afgemaakt als de kaart van die plek klaar is. Nu wel (akkoord Jordi): Dragon Pulse blauw, Hielo Viejo en Meltwater Cave in de game, en de spooktrein en onder water opnieuw getekend (`g4_trein.py`, `g4_water.py`).
+
+| Plek | Oordeel | Jordi, letterlijk |
+|---|---|---|
+| Hielo Viejo, Meltwater Cave | goed, **in de ROM en de sim (31 dec)** | |
+| Temple of Change | goed, maar hij wil de plek nog aanpassen: wacht | |
+| Silent Ruins | bijna, wacht op de kaart | "de boog in het midden en de ruine daar zijn nog niet perfect, maar laat deze maar even, want ik denk dat ik de map en gebouwen hier flink wil aanpassen" |
+| Las Ruincas | bijna, wacht op de kaart | "Gebouw achter is nog niet mooi, maar laat maar even voor nu want deze stad is nog niet klaar" |
+| Inti Trail | opnieuw | "gebouw in midden, rotsen links, boom links, toren rechts zijn nog niet mooi" |
+| Poncho Pass | bijna | "rotsen in midden zijn niet mooi" |
+| Alto Bay | opnieuw | "vlekkerig weer, andere stijl dan we hadden goedgekeurd, zie je zelfs in het hout terug" |
+| Machu Pikachu (League) | bijna, wacht op de kaart | "Misschien leuk om er een ancient Pikachu beeld aan toe te voegen, maar kunnen we aan Gemini vragen" |
+| Luna Seca | bijna | "De radar rechts is tof, maar net te vlekkerig en niet het juiste perspectief. Barst in de rots is ook niet helemaal af en de maan is niet rond" |
+| Placeholder Town | bijna, wacht op de kaart | "is nu meer puzzel city dan glitch city, maar laat voor nu maar, want die stad moeten we nog ontwerpen" |
+| Mesa Perdida | bijna | "te vlekkerig" |
+| Riel Road | bijna | "toren klopt niet helemaal met de rest" |
+| Rusty Rails | bijna | "geinig om misschien eens in de zoveel karts een Wagogogon te laten langsrijden, verder is het erg vlekkerig, de tonnen, lampen etc, ook de brug zelf" |
+| de rest | bekeken, niet per stuk beoordeeld | |
 
 Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 

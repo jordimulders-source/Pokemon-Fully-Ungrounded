@@ -136,12 +136,13 @@ def noot(s,p,dur,drum=False,glij=0):
     if not drum:
         k=int(.07*SR);y[-k:]*=np.linspace(1,0,k)
     return y
+from scipy.signal import fftconvolve
 def mix(partijen,naam,lang=132):
-    n=int((lang*Z+1.2)*SR);o=np.zeros((n,2));bl=np.zeros((n,2))
+    n=int((lang*Z+1.2)*SR);o=np.zeros((n,2));bl=np.zeros((n,2));solo=np.zeros((n,2))
     for s,nt,g,pan,drum in partijen:
         for a,d,p,v,*gl in nt:
             y=noot(s,p,d*Z,drum,*gl)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
-            q=bl if s[3:]=='solotp' or s=='solokracht' or naam[:5] in('zaag5','zaag6','opbou','piano','tromp') and s[:-1] in STUK else o
+            q=solo if s=='solokracht' else bl if s[3:]=='solotp' or naam[:5] in('zaag5','zaag6','opbou','piano','tromp') and s[:-1] in STUK else o
             q[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);q[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
     if bl.any() and naam[:5] in('zaag6','opbou'):   # climax: vanaf het slotakkoord harder en feller (harder geblazen koper is ook scherper)
         extra=4 if 'tel_langer' in naam else 0;t=np.arange(n)/SR/Z+8;sterk=np.interp(t,(23.5,24,28,31+extra,32+extra,40,42),(.92,1.0,1.0,1.1,1.1,1.1,1.0))
@@ -149,10 +150,11 @@ def mix(partijen,naam,lang=132):
             f=np.fft.rfft(bl[:,c]);h=np.fft.rfftfreq(n,1/SR);hoog=np.fft.irfft(f*np.clip(np.log2(np.maximum(h,1)/900),0,1),n)
             bl[:,c]=(bl[:,c]+hoog*np.interp(t,(23.5,24,32+extra,40,42),(0,.15,.4,.4,.15)))*sterk
         c_=2.0*np.sqrt((bl[int(16*Z*SR):int(24*Z*SR)]**2).mean());bl=c_*np.tanh(bl/c_)      # pieken rond maken, anders drukt de climax de groove weg
+    bl+=solo                                   # solotrompet gaat niet door de begrenzer van de blazers
     if bl.any():                               # een kleine ruimte om de blazers: vroege weerkaatsingen en een korte staart
         rg=np.random.default_rng(3);L_=int(.45*SR);t=np.arange(L_)/SR;ir=rg.normal(size=(L_,2))*np.exp(-t/.09)[:,None]*(t>.012)[:,None]
         ir=np.apply_along_axis(lambda x:np.convolve(x,np.ones(3)/3,'same'),0,ir);ir/=np.sqrt((ir**2).sum(0))
-        for c in(0,1):o[:,c]+=bl[:,c]+.42*np.convolve(bl[:,c],ir[:,c])[:n]
+        for c in(0,1):o[:,c]+=bl[:,c]+.42*fftconvolve(bl[:,c],ir[:,c])[:n]
     for ms,g in((61,.10),(97,.07)):k=int(ms*SR/1000);o[k:]+=g*o[:-k,::-1]
     o*=.8/abs(o).max();w=wave.open(naam+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
     subprocess.run(['ffmpeg','-v','error','-y','-i',naam+'.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','192k',naam+'.mp3'],check=True)
@@ -376,6 +378,37 @@ if __name__=='__main__':
                         for soort,sel in(('st_',[x for x in deel[w] if x[1]<=2]),('ho_',[x for x in deel[w] if x[1]>2])):hoorn.append(b(soort+w,sel,g*.72,pn))
                     onder=[q for q in rest if q[0][:3] in('st_','ho_')]      # LET OP: 'rest' bevat nog een tenor- en baritonsax uit ronde 4; ze horen bij de goedgekeurde intro, nooit verschuiven
                     J6+=[(band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+onder+groove+hoorn,'opbouw_1'+vnaam,EIND+4)]
+            if 'heel' in os.environ['RONDE']:          # het hele nummer: deel 1 (B), pianosolo 1, hoorns terug, trompetsolo 1, climax, reset
+                import fu_afrobeat_solos as FS
+                deel1=J6[1][0];J6=[];PI,TR,CL,RE=464,736,864,992
+                tegel=lambda q,a0,a1,g=1:(q[0],[[x[0]+128*k,*x[1:]] for k in range(9) for x in q[1] if x[0]<128 and a0<=x[0]+128*k<a1],q[2]*g,*q[3:])
+                SAX=(('alt1',.30,.05,0),('tenor1',.36,-.35,0),('tenor3',.30,-.75,0),('bari1',.52,-.15,-12));KOPER=(('trompet1',.40,.5,0),('trompet3',.34,.8,0),('alt1',.30,.05,0),('tenor1',.36,-.35,-12),('tenor3',.30,-.75,-12))
+                ALLEN_V=SAX+(('trompet1',.40,.5,12),('trompet3',.34,.8,12));ALLEN_A=KOPER+(('bari1',.52,-.15,-12),)
+                def zinnen(z,land,wie,g):
+                    gr=(0,37,70,97,130,163,198,226,262,292,310);nt=[x for x in HEEL if gr[z]<=x[0]<gr[z+1]];u=[]
+                    for w,gg,pn,d in wie:
+                        n_=[[a-16-32*z+land,max(l,.95),t+d,118 if l>1.2 else 106] for a,l,t,_ in nt]
+                        for so,sel in(('st_',[x for x in n_ if x[1]<=2]),('ho_',[x for x in n_ if x[1]>2])):
+                            if sel:u.append(b(so+w,sel,gg*.72*g,pn))
+                    return u
+                pt=[(q[0],[x for x in q[1] if x[0]<PI],*q[2:]) for q in deel1]
+                pt+=[tegel(q,PI,RE) for q in CON3+[TIK3,SHTU]+KIT3]+[tegel(q,PI+128,RE) for q in G]
+                pt.append(b('vinger',[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(PI//16,RE//16) for a in(0,3,5,9,10,12,14)],.46*.7,0))
+                pt.append(b('piano',[[PI+a,l,t,v] for a,l,ts,v in FS.RITME for t in ts],.43,.1))
+                for z in range(4):pt+=zinnen(z,608+32*z,KOPER if z%2 else SAX,1)                       # hoorns terug
+                pt+=zinnen(0,TR+64,SAX,.62)+zinnen(2,TR+96,SAX,.75)                                     # saxen onder de trompetsolo
+                lijn=sorted([(TR+a,l,t[0],v) for a,l,t,v in FS.ROEP if a<128]+[(CL,3.6,70,120)]+[(CL+a,l,t[0],v) for a,l,t,v in FS.CLIMAX_T]);uz=[]
+                for i_,(a,l,t,v) in enumerate(lijn):
+                    gat=(lijn[i_+1][0]-a) if i_+1<len(lijn) else l
+                    uz.append([a,gat*.97 if gat-l<=1.15 else l*1.15,t,v,-.7 if l>1.5 and i_ and lijn[i_-1][0]+lijn[i_-1][1]<a-.5 else 0])
+                pt.append(b('solokracht',uz,.80,.08))
+                for z in(4,5,6,7):pt+=zinnen(z,CL+32*(z-4),ALLEN_A if z%2 else ALLEN_V,1.12)            # climax: alle blazers
+                pt.append(b('piano',[[CL+a,l,t,v] for a,l,ts,v in FS.CLIMAX_P for t in ts],.40,.1))
+                pt+=[tegel(SHOP,CL,RE),tegel(L('fu_dembow_hat_open','.... ..6. .... ..6. .... ..6. .... ..6.',.45,.25),CL,RE)]
+                blaas=[q for q in deel1 if q[0][:3] in('st_','ho_')];slag=[q for q in deel1 if q[0][:3] not in('st_','ho_')]
+                pt+=[(q[0],[[x[0]+RE-32,*x[1:]] for x in q[1] if 24<=x[0]<33],q[2]*1.12,*q[3:]) for q in blaas]                 # slotakkoord en klap van de intro
+                pt+=[(q[0],[[x[0]+RE-32,*x[1:]] for x in q[1] if 32<=x[0]<112],*q[2:]) for q in slag]                           # de reset: alles vanaf de percussie opnieuw
+                J6=[([q for q in pt if q[1]],'opbouw_heel_nummer',RE+84)]
             if 'trompet' in os.environ['RONDE']:       # hoorns terug (zin 4), dan de trompetsolo; vanaf maat 5 spelen de saxen zin 1 en 3 van Jordi zacht mee
                 import fu_afrobeat_solos as FS
                 op=48;J6=[];tot=op+160

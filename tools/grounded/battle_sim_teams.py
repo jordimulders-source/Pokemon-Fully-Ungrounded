@@ -3,7 +3,7 @@
 
 Draait vanzelf bij `make` (Makefile). Een onbekende naam is een fout; learnsets en abilities controleren:
 python3 tools/grounded/battle_sim_check.py. De 93 Ungrounded-teams zijn eruit (Jordi, 31 dec: "haal de fights met
-oudere trainers uit de battle sim"); de lijst staat nog in docs/ungrounded/STADIUM_TEAMS.md.
+oudere trainers uit de battle sim"), behalve Keccles (zijn team komt uit trainers.party); de lijst staat nog in docs/ungrounded/STADIUM_TEAMS.md.
 """
 import os, re, subprocess, sys, glob
 

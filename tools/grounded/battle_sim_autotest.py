@@ -15,7 +15,7 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, 'maptools'))
 ROM = os.path.join(REPO, 'pokeemerald-sim.gba')
 KINDS = {'random singles': 0, 'random doubles': 1, 'singles': 2, 'doubles': 3}
-RANDOM, RANDOM_SHOWCASE, SHOWCASE = 0xFF, 0xFD, 0x200
+RANDOM, KECCLES, RANDOM_SHOWCASE, SHOWCASE = 0xFF, 0xFE, 0xFD, 0x200
 OUTCOMES = {1: 'gewonnen', 2: 'verloren', 3: 'gelijk'}
 
 
@@ -138,6 +138,7 @@ def main():
             jobs.append(('%s - %s' % (titles[i], titles[j]), 'doubles' if d else 'singles', SHOWCASE + i, SHOWCASE + j))
     for k in range(4):
         jobs += [('random singles %d' % k, 'random singles', 0, 0), ('random doubles %d' % k, 'random doubles', 0, 0)]
+    jobs = [('showcase - Keccles %s' % k[0], k, RANDOM_SHOWCASE, KECCLES) for k in ('singles', 'doubles')] + jobs
     if a.doubles:
         jobs = [j for j in jobs if 'doubles' in j[1]]
     jobs = [j + (a.zaad * 1000 + n + 1,) for n, j in enumerate(jobs)]

@@ -10614,3 +10614,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.
 - Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
 - Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.
+
+### [v.0.0.NIEUW] - Keccles terug in de battle sim
+- Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.

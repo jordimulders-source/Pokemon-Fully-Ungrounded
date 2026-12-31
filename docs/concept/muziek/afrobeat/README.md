@@ -148,3 +148,5 @@ Maken: `STOTEN=<map> RONDE=zaag2bandopbouwpiano`.
 ## Trompetsolo, ronde 1 (31 dec, wacht op Jordi)
 Volgorde na de pianosolo: hoorns terug met zin 1 t/m 4, dan acht maten trompet; vanaf maat 5 spelen de saxen zin 1 en 3 van Jordi zacht mee ("aan het einde van de trompet solo gaan de hoorns mee spelen op de achtergrond"). De clips beginnen bij zin 4. `trompet_1` korte roepen die groeien · `trompet_2` snelle lopen · `trompet_3` gesprek: korte zinnen waarop de band met stoten antwoordt (die stoten zijn van Claude). Klank: dezelfde trompet als in de blazers (VSCO-2-CE, CC0), lange tonen met vibrato.
 Maken: `STOTEN=<map> RONDE=zaag2bandopbouwtrompet`. Daarna nog: climax met alles, reset.
+
+**Trompetsolo, ronde 2 (31 dec, wacht op Jordi).** Jordi: "de trompet klinkt nog niet krachtig genoeg". Zelfde noten, andere klank (`trompet2_*`): aanzet van de harde stoot, daarna de hardst geblazen lange toon (ronde 1 gebruikte een half zo hard geblazen opname), feller boven 1 kHz, noten die doorlopen tot de volgende, vibrato op lange tonen; 4 tot 5 dB sterker tegenover de band. Welke van de drie solo's zei hij nog niet.

@@ -12,7 +12,8 @@ import dragon_c2 as C
 from dragon_c2 import W, H, L, ME, VOOR, HART, HZ, X_, xx, yy, om, op, trap, schijf, pluis, RICHELS, STROMEN, Doek, Scene
 
 ST, R, LA, WT, GO = 1, 9, 14, 18, 22                                              # eerste nummer van steen (6 + 2 paars), rots (5), lava (4), water (4), goud (5)
-P1, P2, KERN = 7, 8, WT                                                           # licht paars, paars, witte kern van de puls
+P1, P2, KERN = 7, 8, WT                                                           # lichtblauw, indigo, witte kern van de puls
+PULS = (96, 96, 240), (64, 64, 192)                                               # het blauw van de move zelf (graphics/battle_anims/sprites/dragon_pulse.png); Jordi, 31 dec: "Dragon Pulse is een andere kleur toch?"
 BEK = {'links': (99, 50), 'midden': (130, 26), 'rechts': (162, 39)}               # de drie bekken van het wakkere beeld
 
 
@@ -29,7 +30,7 @@ def zaal(stand, _c={}):
 
 
 def nieuw(naam, stand='wakker'):
-    z = zaal(stand); s = Scene(naam); s.kleur = [((255, 0, 255),) * 3] + [(c,) * 3 for c in z['d'].kl[1:]]; s.helling = [(y, c, c, c) for y, c in z['d'].helling]; s.schaduw = [(40, 30, 60)] * 3; s.zacht = False
+    z = zaal(stand); s = Scene(naam); s.kleur = [((255, 0, 255),) * 3] + [(c,) * 3 for c in z['d'].kl[1:]]; s.kleur[P1], s.kleur[P2] = (PULS[0],) * 3, (PULS[1],) * 3; s.helling = [(y, c, c, c) for y, c in z['d'].helling]; s.schaduw = [(40, 30, 60)] * 3; s.zacht = False
     s.banden = [(0, 0, 0)]; s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3); s.img = z['img'].copy(); return s
 
 
@@ -132,7 +133,7 @@ def bol(im, x, y, r, draai=0., waar=None, vast=True):
 
 
 def ogen(im, fel=1):
-    """de ogen van het wakkere beeld (ze zijn al paars) gaan van gloeien naar branden"""
+    """de ogen van het wakkere beeld (de twee lichtkleuren) gaan van gloeien naar branden"""
     if fel > 1:
         z = zaal('wakker'); k = z['beeld'] & (z['img'] == P1) & (yy < 20); im[k] = KERN; k = z['beeld'] & (z['img'] == P2) & (yy < 20); im[k] = P1
 
@@ -197,7 +198,7 @@ BARST = [([(131, 48), (127, 44), (132, 40), (127, 35), (130, 31), (127, 27), (13
 
 
 def barsten(im, stap, dy=0):
-    """paars licht in de steen: een dunne kier wordt een brede, felle breuk. stap 1-4"""
+    """blauw licht in de steen: een dunne kier wordt een brede, felle breuk. stap 1-4"""
     z = zaal('slaapt'); b = op(z['beeld'], 0, dy) if dy else z['beeld']; dik = np.zeros((H, W)); lang = np.zeros((H, W)) + 9
     for pts, van in BARST:
         n = stap - van
@@ -216,7 +217,7 @@ def brok(im, x, y, r, z, waar=None):
 
 
 def gloed(im, stand, breed=3.2, dy=0):
-    """paars licht dat achter het beeld vandaan komt: een schil om de omtrek, op de gong en de wand"""
+    """blauw licht dat achter het beeld vandaan komt: een schil om de omtrek, op de gong en de wand"""
     z = zaal(stand); b = z['beeld']; af = np.full((H, W), 99.)
     for a in range(-5, 6):
         for c in range(-5, 6): af = np.where(op(b, a, c), np.minimum(af, np.hypot(a, c)), af)

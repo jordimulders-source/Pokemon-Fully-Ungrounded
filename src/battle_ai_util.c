@@ -3397,7 +3397,7 @@ static u32 GetPoisonDamage(enum BattlerId battlerId)
 
 static bool32 DoesBattlerTakeSandstormDamage(enum BattlerId battlerId, enum Ability ability)
 {
-    if (!(AI_GetWeather() & B_WEATHER_SANDSTORM))
+    if (!(AI_GetWeather() & B_WEATHER_SANDSTORM) || IsSandstormFromMap())
         return FALSE;
 
     if (!IS_BATTLER_ANY_TYPE(battlerId, TYPE_ROCK, TYPE_GROUND, TYPE_STEEL)

@@ -314,26 +314,6 @@
 "kaart": "Inkapad"
 },
 {
-"id": "gletsjer",
-"naam": "Hielo Viejo",
-"werk": "Gletsjer",
-"groep": "Nieuw",
-"v": [
-"gletsjer"
-],
-"kaart": "Gletsjer"
-},
-{
-"id": "gletsjergrot",
-"naam": "Meltwater Cave",
-"werk": "Gletsjergrot",
-"groep": "Nieuw",
-"v": [
-"gletsjergrot"
-],
-"kaart": "Gletsjergrot"
-},
-{
 "id": "hogepas",
 "naam": "Poncho Pass",
 "werk": "Hoge pas",
@@ -594,16 +574,6 @@
 "kaart": "Strandstad"
 },
 {
-"id": "onderwater",
-"naam": "Onder water",
-"werk": "Onderwater",
-"groep": "Nieuw",
-"v": [
-"onderwater"
-],
-"kaart": "Onderwater"
-},
-{
 "id": "watervalstad",
 "naam": "Aguarriba",
 "werk": "Watervalstad",
@@ -679,7 +649,8 @@
 "werk": "Spooktrein",
 "groep": "Extra's",
 "v": [
-"spooktrein"
+"spooktrein",
+"spooktrein_2"
 ],
 "kaart": null
 },
@@ -1219,5 +1190,36 @@
 "kleurenberg_4"
 ],
 "kaart": "Kleurenberg"
+},
+{
+"id": "gletsjer",
+"naam": "Hielo Viejo",
+"werk": "Gletsjer",
+"groep": "In de game",
+"v": [
+"gletsjer"
+],
+"kaart": "Gletsjer"
+},
+{
+"id": "gletsjergrot",
+"naam": "Meltwater Cave",
+"werk": "Gletsjergrot",
+"groep": "In de game",
+"v": [
+"gletsjergrot"
+],
+"kaart": "Gletsjergrot"
+},
+{
+"id": "onderwater",
+"naam": "Onder water",
+"werk": "Onderwater",
+"groep": "In de game",
+"v": [
+"onderwater",
+"onderwater_2"
+],
+"kaart": "Onderwater"
 }
 ]

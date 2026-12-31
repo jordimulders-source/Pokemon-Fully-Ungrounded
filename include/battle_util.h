@@ -54,6 +54,7 @@ struct BattleCalcValues
 
 void HandleAction_ThrowBall(void);
 bool32 OverworldFogMakesMistyTerrain(void);
+bool32 IsSandstormFromMap(void);
 enum BattleWeather GetBattleWeather(u32 weather);
 bool32 EndOrContinueWeather(void);
 enum DamageCategory GetReflectDamageMoveDamageCategory(enum BattlerId battler, enum Move move);

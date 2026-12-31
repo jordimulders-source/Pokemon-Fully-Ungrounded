@@ -1,0 +1,12 @@
+{
+ "naam": "Flamigo, vliegt ronde 2 (klein, vleugels omhoog)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Ronde 1 vliegt mooi, maar was bijna twee keer zo groot als de Flamigo die al in de lagune staan. Twee losse beelden: vleugels omhoog en omlaag.",
+ "prompt": "The image shows A: the Pokémon Flamigo. B shows the size it must get.\n\nDraw ONE picture with ONE small sprite of A: flying to the left, wings up.\n\nThis is a TINY sprite for the map of the game, not a battle picture.\n\nHOW SMALL: look at B. The kid is the player of the game: 14 pixels wide and 19 pixels tall. Next to it stands this same Pokémon as it already is in the game. The red box is the space for the new sprite, in exactly the same pixel size as the kid. Count in the pixels of the kid:\n- Flamigo is 38 pixels long from beak to feet, and 20 pixels tall with its wings.\n- The head is 6 pixels wide with a dark beak of 3 pixels. The eye is 1 or 2 pixels. The neck is 9 pixels long and 2 pixels thick.\n- The body is 11 pixels long and 6 pixels tall. Each wing is 7 pixels wide and 10 pixels long, dark pink at the tip.\n- The legs are 12 pixels long and 1 or 2 pixels thick.\n\nWHAT SMALL MEANS: an eye is 1 or 2 pixels, an arm is 2 or 3 pixels wide, there are only patches of 2 or 3 shades. Do NOT copy A and shrink it: draw it new with few, big pixels, and keep only what makes it recognizable: the pink body, the long thin neck, the dark beak, the yellow eye, the darker pink wing tips and the long pale legs.\nShow the result enlarged, with every pixel as a big clear square, just as coarse as the kid in B. If your pixels are finer than those of the kid, the drawing is too big.\n\nTHE POSE: seen exactly from the side, facing left, neck stretched straight forward, legs stretched straight back. Both wings point straight up.\n\nAVOID: a second picture or a second frame, standing, a bent neck, a sky, water.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors, taken from A. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text. Do not draw the kid, the red box or the small Pokémon of B.",
+ "bij": [
+  "a:3cc462ce16bd213cde8ca1083dda0401"
+ ],
+ "results": [],
+ "at": 1798710203000
+}

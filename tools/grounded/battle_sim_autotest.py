@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Battle sim: laat de AI tegen zichzelf vechten in pokeemerald-sim.gba en meld vastlopers.
 
-python3.11 tools/grounded/battle_sim_autotest.py [uitvoermap] [--ungrounded] [--traag] [--seconden N]
-  standaard: elk showcase-team één keer aan elke kant + een paar random/Ungrounded-gevechten, zonder move-animaties
-  --ungrounded    in plaats daarvan alle 93 Ungrounded-teams als tegenstander (±200 seconden)
+python3.11 tools/grounded/battle_sim_autotest.py [uitvoermap] [--traag] [--seconden N]
+  standaard: elk showcase-team één keer aan elke kant + een paar random gevechten, zonder move-animaties
   --traag    met move-animaties
   --doubles  alleen de doubles-gevechten
 Verdeeld over 4 processen; stopt met nieuwe gevechten na --seconden (standaard 90) en meldt wat niet gedraaid is.
@@ -16,7 +15,7 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, 'maptools'))
 ROM = os.path.join(REPO, 'pokeemerald-sim.gba')
 KINDS = {'random singles': 0, 'random doubles': 1, 'singles': 2, 'doubles': 3}
-RANDOM, RANDOM_UNGROUNDED, RANDOM_SHOWCASE, UNGROUNDED, SHOWCASE = 0xFF, 0xFE, 0xFD, 0x100, 0x200
+RANDOM, KECCLES, RANDOM_SHOWCASE, SHOWCASE = 0xFF, 0xFE, 0xFD, 0x200
 OUTCOMES = {1: 'gewonnen', 2: 'verloren', 3: 'gelijk'}
 
 
@@ -123,7 +122,6 @@ def worker(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('outdir', nargs='?', default='.')
-    p.add_argument('--ungrounded', action='store_true')
     p.add_argument('--doubles', action='store_true')
     p.add_argument('--traag', action='store_true')
     p.add_argument('--seconden', type=int, default=90)
@@ -140,9 +138,7 @@ def main():
             jobs.append(('%s - %s' % (titles[i], titles[j]), 'doubles' if d else 'singles', SHOWCASE + i, SHOWCASE + j))
     for k in range(4):
         jobs += [('random singles %d' % k, 'random singles', 0, 0), ('random doubles %d' % k, 'random doubles', 0, 0)]
-    jobs += [('showcase - ungrounded s', 'singles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED), ('showcase - ungrounded d', 'doubles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED)]
-    if a.ungrounded:
-        jobs = [('ungrounded %d' % n, 'doubles' if n % 3 == 0 else 'singles', RANDOM_SHOWCASE, UNGROUNDED + n) for n in range(93)]
+    jobs = [('showcase - Keccles %s' % k[0], k, RANDOM_SHOWCASE, KECCLES) for k in ('singles', 'doubles')] + jobs
     if a.doubles:
         jobs = [j for j in jobs if 'doubles' in j[1]]
     jobs = [j + (a.zaad * 1000 + n + 1,) for n, j in enumerate(jobs)]

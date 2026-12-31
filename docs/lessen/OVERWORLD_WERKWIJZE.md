@@ -35,6 +35,9 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Overnemen: meet het rooster per beeld (Pumakay 8,67 px, Yakuray 9,02), zet kleuren om naar het palet van de front, en repareer een enkel fout deel met de hand (kop Kunturay, derde rank Pumakay) in plaats van een nieuwe ronde.
 - **Grote overworlds kosten sprite-VRAM (31 dec):** met zes vakken gaf een tweede 64×64-soort al een zwart blok; met drie vakken passen er twee op één scherm, drie (het hele Realm Trio) niet. Voor zo'n scène per soort alleen het ene beeld laden dat nodig is, en altijd in de emulator bekijken.
 - Zegt Jordi "opnieuw", dan vervalt ook een eigen reparatie met de hand. Bijlage met de kop groot ernaast en een voorbeeld met net zo'n kop (Mandibuzz bij Kunturay): `extra_sprites/ronde3.py`.
+- **Scènes en modellen (31 dec):** hoe meer beelden in één plaat, hoe kleiner elk beeld uitkomt. Groot nodig (Hexpress): één beeld vragen en de beweging zelf maken. Klein voor op de kaart lukt met alleen front + rug niet: Gemini geeft dan bijna de front terug (Skinguin, Batango).
+- **Groot en klein concreet beschrijven (Jordi, 31 dec: "beschrijf aan gemini wat groot en klein is", "maak het concreet"):** niet alleen "32×32 pixels", maar per deel vergelijken met de speler ("elk wiel is zo hoog als het poppetje", "een oog is 1 pixel"), en in de bijlage de speler naast een leeg vak op dezelfde pixelmaat zetten (`extra_sprites/r5/bijlagen_maat.py`, `taken_maat.py`). Werkt bij één beeld per taak (Skinguin, Bibuilder, Hexpress); met twee beelden naast elkaar niet (Batango). Heeft de soort al een overworld, zet die dan als maat in de bijlage (`r6/taken_maat2.py`).
+- **"Van opzij" controleren per onderdeel:** Gemini neemt de schuine bouw van de front over in het lijf en tekent alleen de nieuwe delen recht (bak van Wagogogon). Let op een lichte voorkant en randen die weglopen.
 - **Krijgt Gemini een kop niet goed, neem dan de kop van de eigen front pixel voor pixel over** op het lijf van Gemini (Kunturay, 31 dec). Wacht op Jordi's oordeel.
 - **Een frontsprite is geen standbeeld (Jordi, 31 dec, over Mosaguar):** een gevechtshouding in steenkleuren past niet; een beeld krijgt een eigen, rustende houding.
 - Gemini-beeld terug naar echte pixels: `extra_sprites/raster.py` meet het rooster zelf.
@@ -48,7 +51,9 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 ## Staat hij op de grond? (Jordi, 31 dec: "ik twijfel namelijk over het perspectief, of ze echt op de map staan of zweven")
 - De schaduw beslaat de onderste vijf pixelrijen van het vak. De onderste poot hoort daar middenin: 1 of 2 lege rijen onder de sprite (Dialga, Groudon, Rayquaza: 1; Regi's: 2). Bij 4 lege rijen raken de voeten alleen de bovenrand en zweeft hij.
 - `createvobject` geeft geen schaduw: beoordeel een overworld alleen als echt object op een kaart (`OBJ_EVENT_GFX_VAR_0` in `map.json`, tijdelijk).
-- Een brede onderkant mag geen rechte streep zijn: de voorkant buigt naar de kijker toe (rok van Mamallpa mist dat). Bij viervoeters staan de achterpoten van voren gezien iets hoger dan de voorpoten.
+- **De hoogte op de schaduw "maakt echt een enorm verschil" (Jordi, 31 dec):** eerst goed neerzetten (`extra_sprites/lager.py`), dan pas oordelen over het perspectief. De rok van Mamallpa leek een rechte streep, maar bleek daarna goed. Bij viervoeters staan de achterpoten van voren gezien iets hoger dan de voorpoten.
+- **Kleur bij draaien:** alle aanzichten delen één palet van vijftien kleuren, dus tinten veranderen niet; alleen de verdeling licht en schaduw. Van achteren iets donkerder is normaal (Groudon 13%, Yakuray 8% op het lijf).
+- **Lat voor gewone Pokémon (Jordi, 31 dec, over Varoom):** "ook geen mooie sprite, dus we hoeven niet extreem kritisch te zijn voor de reguliere pokemon, al is het streven wel beter dan varoom te bouwen".
 - Vergelijking: `extra_sprites/perspectief/`.
 
 ## Lat (Jordi, 19 nov)

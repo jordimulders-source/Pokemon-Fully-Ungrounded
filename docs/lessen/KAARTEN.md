@@ -329,6 +329,12 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **`sh()` geeft ja/nee terug:** hoogtes vergelijken met `np.roll`, anders blijft alles boven hoogte 1 kaal.
 - **Hooguit ±100 warps per kaart:** warpnummers 126 en 127 zijn van de engine; brede uitgangen zijn afgekapt op 45 cellen (`gang`).
 - **Iets onder water laten zien:** het gewone gebouw in twee kleuren van het water zetten (verzonken stad van Alto Bay); losse streepjes herkende de blinde keurder niet.
+- **Kijk bij een bekend gebouw eerst hoe Emerald het doet** (render de echte kaart, lees het effect in `src/field_effect.c`): wat alleen tijdens een animatie bestaat, zoals de ballen in de geneesmachine, hoort niet vast in de kamer. "Te 2D" los je op met ronde en bolle vormen, niet met meer details.
+- **Lijn van precies 1 pixel (31 dec):** `rand()` uit `switi_natuur4.py` in plaats van `c.outline()`; die tekent om onderdelen met een eigen rand nog een lijn. Bladerkroon: weinig grote bossen (`dome`), geen losse blaadjes.
+- **Dak in één rechte lijn van nok naar goot** (`dakvorm`), daaronder goot, schaduw op de muur, plint en stoep. Een knik naar verticaal leest als afgeknipt.
+- **Keuren in de wereld:** een nieuw voorwerp eerst met `switi_proef4.scene` in een stukje echte kaart met schaduw en speler zetten; los op wit zie je zweven niet.
+- **Verkoper achter de toonbank** = echte sprite één cel erachter. Markthal: palen tot op de grond, anders hangt het dak.
+- **Grondtextuur spaarzaam:** textuur komt alleen in lege cellen; een drukke textuur wordt daardoor een zichtbaar rechthoekig blok.
 - **Kier van opzij (31 dec):** een smalle doorgang in een muurtje van boven naar beneden leest pas als doorgang als de muur erboven eindigt met zijn gewone bakstenen voorkant en eronder weer met een nette rand begint. Alleen een donkere strook leek een tegelfout.
 - **Voorwerpen achter een laag muurtje:** 8 pixels omhoog zetten, zodat de voet zichtbaar blijft; tussen twee muurtjes past alleen iets van 24 pixels hoog (lage kuip in plaats van vat).
 - **Puzzel met een meeloper testen:** de regels ook in de tester zetten en willekeurige handelingen laten doen (`veelvraattest.py wild`), na elke stap stand, objecten en botsing vergelijken. Een kaart met poorten moet de tester uit het geheugen lezen, niet uit `map.bin`.

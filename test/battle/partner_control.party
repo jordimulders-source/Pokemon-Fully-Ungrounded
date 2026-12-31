@@ -1,14 +1,14 @@
 === PARTNER_NONE ===
 Name:
 Class: Pkmn Trainer 1
-Pic: Brendan
+Pic: Eduardo
 Gender: Male
 Music: Male
 
 === PARTNER_STEVEN_TEST ===
 Name: STEVEN
 Class: Rival
-Pic: Steven
+Pic: Selena
 Gender: Male
 Music: Male
 AI: Basic Trainer
@@ -47,7 +47,7 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 === PARTNER_STEVEN_TEST ===
 Name: Test2
 Class: Rival
-Pic: Steven
+Pic: Selena
 Gender: Male
 Music: Male
 Battle Type: Singles
@@ -59,7 +59,7 @@ Level: 1
 === PARTNER_STEVEN_TEST ===
 Name: Test2
 Class: Rival
-Pic: Steven
+Pic: Selena
 Gender: Male
 Music: Male
 Battle Type: Singles

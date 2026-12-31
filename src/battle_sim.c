@@ -128,9 +128,8 @@ enum
 };
 
 #define OPPONENT_RANDOM             0xFF
-#define OPPONENT_RANDOM_UNGROUNDED  0xFE
+#define OPPONENT_KECCLES            0xFE    // zijn team uit de game (trainers.party)
 #define OPPONENT_RANDOM_SHOWCASE    0xFD    // (ook als eigen team)
-#define OPPONENT_UNGROUNDED         0x100   // + index in sSimUngroundedTrainers
 #define OPPONENT_SHOWCASE           0x200   // + index in sSimShowcaseTrainers (ook als eigen team)
 #define TEAM_LOAD_SHOWCASE          PARTY_SIZE // extra regel onder de zes plekken van een team
 
@@ -154,7 +153,7 @@ struct SimState
     u8 listTaskId;
     u8 battleKind;      // MAIN_RANDOM_* of MAIN_TEAM_* van het laatste gevecht
     u16 playerTeam;     // eigen team, OPPONENT_RANDOM_SHOWCASE of OPPONENT_SHOWCASE + n
-    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_UNGROUNDED/_SHOWCASE), OPPONENT_UNGROUNDED + n of OPPONENT_SHOWCASE + n
+    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_SHOWCASE), OPPONENT_KECCLES of OPPONENT_SHOWCASE + n
     u8 team;            // team in de bouwer
     u8 slot;            // plek in de bouwer
     u8 moveSlot;
@@ -184,8 +183,6 @@ static EWRAM_DATA u8 (*sRowText)[40] = NULL;     // tekst van de regels die we z
 static EWRAM_DATA u16 sSpeciesPool[SIM_MAX_LIST] = {0};   // alle soorten in de ROM (bouwer)
 static EWRAM_DATA u16 sRandomPool[SIM_MAX_LIST] = {0};    // eindvormen voor random teams
 static EWRAM_DATA u16 sSpeciesPoolCount = 0;
-static EWRAM_DATA u16 sSpeciesPoolBst[SIM_MAX_LIST] = {0};      // BST per soort in sSpeciesPool (snel vervangen)
-static EWRAM_DATA u8 sSpeciesPoolTypes[SIM_MAX_LIST][2] = {0};  // types; bit 7 van [0] = geen eindvorm
 static EWRAM_DATA u8 sTilemap[BG_SCREEN_SIZE] = {0};
 static EWRAM_DATA u16 sRandomPoolCount = 0;
 
@@ -492,9 +489,6 @@ static void SimBuildPools(void)
     {
         if (!SimIsBuildableSpecies(species))
             continue;
-        sSpeciesPoolBst[sSpeciesPoolCount] = GetSpeciesBaseStatTotal(species);
-        sSpeciesPoolTypes[sSpeciesPoolCount][0] = GetSpeciesType(species, 0) | (SimIsFullyEvolved(species) ? 0 : 0x80);
-        sSpeciesPoolTypes[sSpeciesPoolCount][1] = GetSpeciesType(species, 1);
         sSpeciesPool[sSpeciesPoolCount++] = species;
         if (SimIsFullyEvolved(species)
          && !gSpeciesInfo[species].isRestrictedLegendary
@@ -810,147 +804,10 @@ static void SimTeamParty(struct Pokemon *party, u32 team, u32 level)
 }
 
 // ---------------------------------------------------------------------------
-// Ungrounded-teams (Battle Stadium-pool, Jordi 17 dec)
-// ---------------------------------------------------------------------------
-
-struct SimSpeciesHint
-{
-    u16 species;
-    u8 type1;
-    u8 type2;
-    u16 bst;
-};
-
-#include "data/battle_sim/ungrounded_teams.h"
-#include "data/battle_sim/showcase_teams.h"
-
-#define SIM_NUM_UNGROUNDED ARRAY_COUNT(sSimUngroundedTrainers)
-
-static EWRAM_DATA struct TrainerMon sSimOpponentMons[PARTY_SIZE] = {0};
-static EWRAM_DATA u16 sSimReplaced[SIM_NUM_UNGROUNDED][PARTY_SIZE] = {0}; // vervangingen, één keer berekend
-static EWRAM_DATA u8 sSimReplacedDone[(SIM_NUM_UNGROUNDED + 7) / 8] = {0};
-
-static const struct SimSpeciesHint *SimFindHint(u32 species)
-{
-    u32 i;
-    for (i = 0; i < ARRAY_COUNT(sSimSpeciesHints); i++)
-        if (sSimSpeciesHints[i].species == species)
-            return &sSimSpeciesHints[i];
-    return NULL;
-}
-
-// Soort die niet (meer) in de ROM zit -> een vergelijkbare: zelfde types, BST zo dicht mogelijk,
-// liefst een eindvorm en geen soort die al in het team zit. Vast (geen toeval), zodat de lijst en het
-// gevecht hetzelfde tonen.
-static u32 SimReplaceSpecies(u32 species, const u16 *taken, u32 takenCount)
-{
-    const struct SimSpeciesHint *hint = SimFindHint(species);
-    u32 i, j, best = SPECIES_NONE, bestScore = 0xFFFFFFFF;
-
-    SimBuildPools();
-    for (i = 0; i < sSpeciesPoolCount; i++)
-    {
-        u32 cand = sSpeciesPool[i], score, t1, t2;
-        bool32 dup = FALSE;
-        for (j = 0; j < takenCount; j++)
-            if (taken[j] == cand)
-                dup = TRUE;
-        if (dup)
-            continue;
-        if (hint == NULL)
-        {
-            score = ((cand * 2654435761u) ^ species) & 0xFFFF; // vaste "willekeurige" keuze
-        }
-        else
-        {
-            t1 = sSpeciesPoolTypes[i][0] & 0x7F;
-            t2 = sSpeciesPoolTypes[i][1];
-            score = sSpeciesPoolBst[i] > hint->bst ? sSpeciesPoolBst[i] - hint->bst : hint->bst - sSpeciesPoolBst[i];
-            if (!((t1 == hint->type1 && t2 == hint->type2) || (t1 == hint->type2 && t2 == hint->type1)))
-            {
-                if (t1 == hint->type1 || t2 == hint->type1)
-                    score += 60;
-                else if (t1 == hint->type2 || t2 == hint->type2)
-                    score += 100;
-                else
-                    score += 400;
-            }
-        }
-        if (sSpeciesPoolTypes[i][0] & 0x80) // geen eindvorm
-            score += 80;
-        if (score < bestScore)
-        {
-            bestScore = score;
-            best = cand;
-        }
-    }
-    return best;
-}
-
-// Zet het team van Ungrounded-trainer n klaar in sSimOpponentMons (met vervangingen). Geeft het aantal.
-static u32 SimPrepareUngroundedMons(u32 n)
-{
-    const struct Trainer *trainer = &sSimUngroundedTrainers[n];
-    u32 i, count = trainer->partySize > PARTY_SIZE ? PARTY_SIZE : trainer->partySize;
-    u16 taken[PARTY_SIZE];
-
-    if (!(sSimReplacedDone[n / 8] & (1 << (n % 8))))
-    {
-        for (i = 0; i < count; i++)
-            taken[i] = trainer->party[i].species;
-        for (i = 0; i < count; i++)
-        {
-            if (!IsSpeciesEnabled(trainer->party[i].species))
-                taken[i] = SimReplaceSpecies(trainer->party[i].species, taken, count);
-            sSimReplaced[n][i] = taken[i];
-        }
-        sSimReplacedDone[n / 8] |= 1 << (n % 8);
-    }
-    for (i = 0; i < count; i++)
-    {
-        u32 slot;
-        sSimOpponentMons[i] = trainer->party[i];
-        sSimOpponentMons[i].species = sSimReplaced[n][i];
-        // ability die de (vervangen of herziene) soort niet heeft: standaard-ability (anders stopt de engine)
-        for (slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
-            if (GetSpeciesAbility(sSimOpponentMons[i].species, slot) == sSimOpponentMons[i].ability)
-                break;
-        if (slot == NUM_ABILITY_SLOTS)
-            sSimOpponentMons[i].ability = ABILITY_NONE;
-    }
-    return count;
-}
-
-static void SimUngroundedParty(u32 n, u32 level)
-{
-    const struct Trainer *trainer = &sSimUngroundedTrainers[n];
-    u32 i, count, exp;
-
-    count = SimPrepareUngroundedMons(n);
-    sSimOpponent = *trainer;
-    sSimOpponent.party = sSimOpponentMons;
-    sSimOpponent.partySize = count;
-    sSimOpponent.poolSize = 0;
-    sSimOpponent.overrideTrainer = 0;
-    // foto's van Ungrounded-personages die niet meer in de ROM zitten: Cooltrainer van het juiste geslacht
-    if (sSimOpponent.trainerPic == TRAINER_PIC_COOLTRAINER_M && sSimOpponent.gender == TRAINER_GENDER_FEMALE)
-        sSimOpponent.trainerPic = TRAINER_PIC_COOLTRAINER_F;
-    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_OPPONENT_A], &sSimOpponent);
-    if (level != 0)
-    {
-        for (i = 0; i < count; i++)
-        {
-            struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
-            exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
-            SetMonData(mon, MON_DATA_EXP, &exp);
-            CalculateMonStats(mon);
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
 // Showcase-teams (kant-en-klaar, voor jezelf en als tegenstander; src/data/battle_sim/showcase.party)
 // ---------------------------------------------------------------------------
+
+#include "data/battle_sim/showcase_teams.h"
 
 #define SIM_NUM_SHOWCASE ARRAY_COUNT(sSimShowcaseTrainers)
 
@@ -1063,6 +920,24 @@ static void SimSetupOpponent(void)
     StringCopy(sSimOpponent.trainerName, sOpponentNames[Random() % ARRAY_COUNT(sOpponentNames)]);
 }
 
+// Keccles (Jordi, 31 dec: "Keccles moet er niet uit"): naam, foto en team zoals in de game
+#define SIM_KECCLES (&gTrainers[DIFFICULTY_NORMAL][TRAINER_KECCLES_3])
+
+static void SimKecclesParty(u32 level)
+{
+    u32 i, exp;
+
+    sSimOpponent = *SIM_KECCLES;
+    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_OPPONENT_A], &sSimOpponent);
+    for (i = 0; level != 0 && i < sSimOpponent.partySize; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+    }
+}
+
 static void Task_SimStartBattle(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -1101,14 +976,12 @@ static void SimStartBattle(void)
     SimSetupOpponent();
     if (randomPlayer || sSim.opponentTeam == OPPONENT_RANDOM)
         SimRandomParty(gParties[B_TRAINER_OPPONENT_A], SimLevel(TRUE));
-    else if (sSim.opponentTeam == OPPONENT_RANDOM_UNGROUNDED)
-        SimUngroundedParty(Random() % SIM_NUM_UNGROUNDED, SimLevel(FALSE));
+    else if (sSim.opponentTeam == OPPONENT_KECCLES)
+        SimKecclesParty(SimLevel(FALSE));
     else if (sSim.opponentTeam == OPPONENT_RANDOM_SHOWCASE)
         SimShowcaseParty(gParties[B_TRAINER_OPPONENT_A], SimRandomShowcase(showcase), SimLevel(FALSE));
     else if (sSim.opponentTeam >= OPPONENT_SHOWCASE)
         SimShowcaseParty(gParties[B_TRAINER_OPPONENT_A], sSim.opponentTeam - OPPONENT_SHOWCASE, SimLevel(FALSE));
-    else if (sSim.opponentTeam >= OPPONENT_UNGROUNDED)
-        SimUngroundedParty(sSim.opponentTeam - OPPONENT_UNGROUNDED, SimLevel(FALSE));
     else
         SimTeamParty(gParties[B_TRAINER_OPPONENT_A], sSim.opponentTeam, SimLevel(FALSE));
     sSimOpponent.aiFlags = sAiModeFlags[sSim.aiMode];
@@ -1312,14 +1185,9 @@ static u32 SimBuildList(u8 page)
             sListItems[n].name = sRowText[i];
             sListItems[n++].id = i;
         }
+        sListItems[n].name = SIM_KECCLES->trainerName;
+        sListItems[n++].id = OPPONENT_KECCLES;
         n = SimAddShowcaseRows(n, TRUE);
-        sListItems[n].name = COMPOUND_STRING("Random Ungrounded");
-        sListItems[n++].id = OPPONENT_RANDOM_UNGROUNDED;
-        for (i = 0; i < SIM_NUM_UNGROUNDED; i++)
-        {
-            sListItems[n].name = sSimUngroundedTrainers[i].trainerName;
-            sListItems[n++].id = OPPONENT_UNGROUNDED + i;
-        }
         break;
     case PAGE_TEAM:
         for (i = 0; i < PARTY_SIZE; i++)
@@ -1564,9 +1432,10 @@ static void SimDrawInfo(s32 id)
         {
             SimPrint(WIN_INFO, COMPOUND_STRING("Six random\nPokémon."), 0, 0);
         }
-        else if (id == OPPONENT_RANDOM_UNGROUNDED)
+        else if (id == OPPONENT_KECCLES)
         {
-            SimPrint(WIN_INFO, COMPOUND_STRING("A random\nUngrounded\ntrainer."), 0, 0);
+            for (i = 0; i < SIM_KECCLES->partySize; i++)
+                SimPrint(WIN_INFO, GetSpeciesName(SIM_KECCLES->party[i].species), 0, i * 14);
         }
         else if (id == OPPONENT_RANDOM_SHOWCASE)
         {
@@ -1578,24 +1447,6 @@ static void SimDrawInfo(s32 id)
             for (i = 0; i < showcase->partySize; i++)
                 SimPrint(WIN_INFO, GetSpeciesName(showcase->party[i].species), 0, i * 14);
             SimPrint(WIN_INFO, SimShowcaseIsDoubles(id - OPPONENT_SHOWCASE) ? COMPOUND_STRING("(Doubles)") : COMPOUND_STRING("(Singles)"), 0, 6 * 14);
-        }
-        else if (id >= OPPONENT_UNGROUNDED)
-        {
-            // team na vervanging; + = soort vervangen (zat niet meer in de ROM)
-            u32 count = SimPrepareUngroundedMons(id - OPPONENT_UNGROUNDED);
-            const struct TrainerMon *orig = sSimUngroundedTrainers[id - OPPONENT_UNGROUNDED].party;
-            for (i = 0; i < count; i++)
-            {
-                u8 *dst = gStringVar4;
-                if (sSimOpponentMons[i].species != orig[i].species)
-                    *dst++ = CHAR_PLUS;
-                StringCopy(dst, GetSpeciesName(sSimOpponentMons[i].species));
-                SimPrint(WIN_INFO, gStringVar4, 0, i * 14);
-            }
-            StringCopy(gStringVar4, COMPOUND_STRING("Lv "));
-            ConvertIntToDecimalStringN(gStringVar4 + 3, orig[count - 1].lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
-            if (sSim.levelMode == SIM_LEVEL_AS_BUILT)
-                SimPrint(WIN_INFO, gStringVar4, 0, 6 * 14);
         }
         break;
     case PAGE_TEAM:

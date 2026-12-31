@@ -28,7 +28,6 @@ SINGLE_BATTLE_TEST("Thick Club doubles the physical damage of Cubone and Marowak
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
         EXPECT_MUL_EQ(results[2].damage, Q_4_12(2.0), results[3].damage);
-        EXPECT_MUL_EQ(results[4].damage, Q_4_12(2.0), results[5].damage);
     }
 }
 

@@ -1,0 +1,12 @@
+{
+ "naam": "Batango, hangt ronde 3 (klein, één beeld)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Ronde 2 kwam weer even groot terug. Bij Skinguin en Bibuilder lukte klein wel, en dat was steeds één beeld. De open ogen maakt Claude.",
+ "prompt": "The image shows A: my own Pokémon, a bat that hangs upside down, wrapped in its wings. B shows the size it must get.\n\nDraw ONE picture with ONE small sprite of A: hanging upside down by its feet, asleep.\n\nThis is a TINY sprite for the map of the game, not a battle picture.\n\nHOW SMALL: look at B. The kid is the player of the game: 14 pixels wide and 19 pixels tall. The blue Pokémon is a real sprite from the same game. The red box is the space for the new sprite, in exactly the same pixel size as the kid. Count in the pixels of the kid:\n- The whole bat is 14 pixels wide and 27 pixels tall: as wide as the kid, and only 8 pixels taller.\n- From top to bottom: the feet are 3 pixels tall, the wrapped wings 12 pixels, the face 6 pixels, the two ears that point down 6 pixels.\n- The face is 9 pixels wide. Each closed eye is a line of 2 dark pixels.\n- The yellow edge of the wing is a line of 1 pixel.\n\nWHAT SMALL MEANS: an eye is 1 or 2 pixels, an arm is 2 or 3 pixels wide, there are only patches of 2 or 3 shades. Do NOT copy A and shrink it: draw it new with few, big pixels, and keep only what makes it recognizable: the dark wings with the thin yellow edge, crossed over the chest, the white face with the grey mask, the small yellow nose and the two dark ears that point down.\nShow the result enlarged, with every pixel as a big clear square, just as coarse as the kid in B. If your pixels are finer than those of the kid, the drawing is too big.\n\nTHE POSE: straight front view, head down, wings wrapped around the body, eyes closed.\n\nAVOID: a second picture or a second frame, a branch, spread wings, standing upright, Zubat, Noibat.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors, taken from A. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text. Do not draw the kid, the red box or the small Pokémon of B.",
+ "bij": [
+  "a:c10f61f5d3a4d8911cf394cf611eaed1"
+ ],
+ "results": [],
+ "at": 1798710200000
+}

@@ -4,6 +4,7 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_weather.h"
+#include "fu_ecologie.h"
 #include "new_game.h"
 #include "overworld.h"
 #include "random.h"
@@ -2658,7 +2659,7 @@ u8 GetSavedWeather(void)
 void SetSavedWeatherFromCurrMapHeader(void)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    gSaveBlock1Ptr->weather = TranslateWeatherNum(FuEco_GetWeather(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, gMapHeader.weather)); // levend Sielo: weer per dag
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 
@@ -2859,6 +2860,7 @@ void UpdateWeatherPerDay(u16 increment)
     u16 weatherStage = gSaveBlock1Ptr->weatherCycleStage + increment;
     weatherStage %= WEATHER_CYCLE_LENGTH;
     gSaveBlock1Ptr->weatherCycleStage = weatherStage;
+    SetSavedWeatherFromCurrMapHeader();
 }
 
 static void UpdateRainCounter(u8 newWeather, u8 oldWeather)

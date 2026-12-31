@@ -294,7 +294,7 @@
               {
                 "min_level": 5,
                 "max_level": 6,
-                "species": "SPECIES_GNOMINI"
+                "species": "SPECIES_GEODUDE"
               }
             ]
           },
@@ -1447,7 +1447,7 @@
               {
                 "min_level": 27,
                 "max_level": 28,
-                "species": "SPECIES_DEERLING_WINTER"
+                "species": "SPECIES_DEERLING_SPRING"
               },
               {
                 "min_level": 27,
@@ -2101,7 +2101,7 @@
               {
                 "min_level": 40,
                 "max_level": 41,
-                "species": "SPECIES_SAWSBUCK_WINTER"
+                "species": "SPECIES_SAWSBUCK_SPRING"
               },
               {
                 "min_level": 40,
@@ -2269,7 +2269,7 @@
               {
                 "min_level": 39,
                 "max_level": 40,
-                "species": "SPECIES_DEERLING_SUMMER"
+                "species": "SPECIES_DEERLING_SPRING"
               },
               {
                 "min_level": 39,
@@ -2433,7 +2433,7 @@
               {
                 "min_level": 40,
                 "max_level": 41,
-                "species": "SPECIES_GNOMAD"
+                "species": "SPECIES_MUDSDALE"
               },
               {
                 "min_level": 40,
@@ -2467,7 +2467,7 @@
               {
                 "min_level": 40,
                 "max_level": 42,
-                "species": "SPECIES_DEERLING_AUTUMN"
+                "species": "SPECIES_DEERLING_SPRING"
               },
               {
                 "min_level": 42,
@@ -2631,7 +2631,7 @@
               {
                 "min_level": 44,
                 "max_level": 45,
-                "species": "SPECIES_SAWSBUCK_WINTER"
+                "species": "SPECIES_SAWSBUCK_SPRING"
               },
               {
                 "min_level": 44,
@@ -2790,7 +2790,7 @@
               {
                 "min_level": 45,
                 "max_level": 46,
-                "species": "SPECIES_SAWSBUCK_WINTER"
+                "species": "SPECIES_SAWSBUCK_SPRING"
               },
               {
                 "min_level": 45,

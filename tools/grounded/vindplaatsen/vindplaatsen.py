@@ -11,6 +11,7 @@ import collections, glob, json, os, re, sys, zlib
 HIER = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.join(HIER, '..', '..', '..')
 sys.path.insert(0, os.path.join(HIER, '..'))
 import dex_check as dc
+import trek
 
 KANS = dict(g=0, o=1, z=2)
 SLOTS = dict(l=12, s=5, v=8)
@@ -55,6 +56,7 @@ def soortdata():
 
 def toon(k, D):
     n = D[k]['naam']; rest = k
+    if n in ('Deerling', 'Sawsbuck'): return n             # vorm van het seizoen
     vorm = dict(ALOLA='Alola', GALAR='Galar', HOENN='Hoenn', REGIONAL='regional', GAUCHO='regional')
     d = re.sub(r'[^A-Z0-9]', '', n.upper().replace('É', 'E').replace('È', 'E')); s = k.split('_'); over = []
     for deel in s:
@@ -188,10 +190,15 @@ def hoofd():
     deel = re.search(r'^## Evolutions of existing.*?(?=^## )', namen, re.S | re.M)[0]
     eigen = {re.sub(r'[^A-Z]', '', n.upper()) for n in re.findall(r'^\| "(.*?)"', deel, re.M)}
     S, P, tab, kwijt, fam = verdeel(D, eigen)
+    for t in tab.values():                                 # Deerling en Sawsbuck: de game geeft zelf de vorm van het seizoen
+        t[:] = list(dict.fromkeys(re.sub(r'^(DEERLING|SAWSBUCK)_\w+', r'\1_SPRING', x) for x in t))
+    G, B, T, mis = trek.lees(P, tab, D)
     import verslag
-    fouten = verslag.controle(D, S, P, tab, kwijt, APART)
+    fouten = verslag.controle(D, S, P, tab, kwijt, APART, G)
+    for f in mis: print('FOUT:', f)
+    fouten += mis
     if '--proef' not in sys.argv:
-        json_uit(P, tab); verslag.schrijf(D, S, P, tab, APART, toon)
+        json_uit(P, tab); trek.schrijf(G, B, T); verslag.schrijf(D, S, P, tab, APART, toon, (G, B, T))
     return fouten
 
 

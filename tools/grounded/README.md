@@ -7,7 +7,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | Map | Wat |
 |---|---|
 | `maptools/` | kaarten bouwen, renderen, emulator en testen (`maptools/README.md`) |
-| `vindplaatsen/` | verdeling van alle Pokémon over de regio (`plekken.txt`) |
+| `vindplaatsen/` | verdeling van alle Pokémon over de regio (`plekken.txt`) en wie er beweegt met seizoen, dag en nacht (`trek.txt`) |
 | `protagonist/` | sprites van de negen protagonisten voor de ROM (`maak.py`; armen: `ledematen.py`) |
 | `gemini_app/` | Gemini-balie (`README.md`) |
 | `jukebox_app/` | pagina van de jukebox-app |

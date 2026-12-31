@@ -23,8 +23,6 @@ static const u16 sVivillonForms[] = PATTERNS(VIVILLON);
 
 #define SIELO_DAYS_PER_YEAR 12 // elke dag op de klok is een maand (Jordi, 30 dec)
 
-enum { SEASON_SPRING, SEASON_SUMMER, SEASON_AUTUMN, SEASON_WINTER };
-
 static const u16 sDeerlingForms[] = {
     [SEASON_SPRING] = SPECIES_DEERLING_SPRING,
     [SEASON_SUMMER] = SPECIES_DEERLING_SUMMER,
@@ -51,7 +49,7 @@ enum Month GetSieloMonth(void)
 }
 
 // Zuidelijk halfrond: januari is zomer (Jordi, 30 dec).
-static u32 GetSeason(void)
+enum SieloSeason GetSieloSeason(void)
 {
     switch (GetSieloMonth())
     {
@@ -89,9 +87,9 @@ u32 GetSeasonalForm(u32 species)
     switch (GET_BASE_SPECIES_ID(species))
     {
     case SPECIES_DEERLING:
-        return sDeerlingForms[GetSeason()];
+        return sDeerlingForms[GetSieloSeason()];
     case SPECIES_SAWSBUCK:
-        return sSawsbuckForms[GetSeason()];
+        return sSawsbuckForms[GetSieloSeason()];
     default:
         break;
     }

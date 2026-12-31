@@ -10539,3 +10539,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2363] - Levend Sielo: lijst om na te kijken
 - `docs/concept/ecologie/LIJST.md`: rondtrekkers (Gnomad-lijn op veel plekken met 2%, in Gnometopia 20%), seizoenstrek, dag en nacht en vaste bewoners. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2366] - Levend Sielo zit in de game
+- **Rondtrekkers:** Gnomini en Gnomad op 50 plekken (2%), elke dag op de helft, altijd in Gnometopia (20%), niet meer op Altiplano Trail. Ook Sipmate en Rowmate, Tyrogue, en Castform waar het sneeuwt, mist of stormt.
+- **Seizoenen:** onder andere Flamigo, Hummlet, Taillow, Ducklett, Delibird, Snom, Sealeo, Eiscue en Wailmer trekken; Deerling en Sawsbuck staan als één soort in de vindplaatsen.
+- **Dag en nacht:** nachtdieren gewoner in het donker, vogels en vlinders overdag; Combee en Sunkern slapen 's nachts.
+- **Pokédex:** toont de plekken van vandaag. Alles volgt uit de klok, niets in de save.
+- **Zelf bekijken:** debugmenu Utilities, "Clock: +6 hours" en "Clock: +1 day". Aanpassen: `tools/grounded/vindplaatsen/trek.txt`.

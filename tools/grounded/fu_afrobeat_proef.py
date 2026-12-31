@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 3 in de huidige map (RONDE=r1 of r2 ervoor = eerdere rondes)."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 4 in de huidige map (RONDE=r1, r2 of r3 ervoor = eerdere rondes)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -51,10 +51,11 @@ def shekere():
 def klank(s,p):
     if s not in C:C[s]=[gm(66,n) for n in(54,60,66)] if s=='sax' else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
     return min(C[s],key=lambda q:abs(q[2]-p))
-def noot(s,p,dur,drum=False):
+def noot(s,p,dur,drum=False,glij=0):
     x,sr,u,lp=klank(s,60 if drum else p);st=sr*2**((p-60 if drum else p-u)/12)/SR
     n=int((dur+.07)*SR) if not drum else int(len(x)/st)-1
     i=np.arange(n)*st
+    if glij:i=np.cumsum(st*2**(glij*np.clip(1-np.arange(n)/(.055*SR),0,1)/12))   # glijdt in 55 ms naar de toon
     if lp:i=np.where(i>=lp[1],lp[0]+(i-lp[0])%(lp[1]-lp[0]),i)
     y=np.where(i<len(x)-1,np.interp(i,np.arange(len(x)),x,right=0),0)
     if not drum:
@@ -63,8 +64,8 @@ def noot(s,p,dur,drum=False):
 def mix(partijen,naam,lang=132):
     n=int((lang*Z+1.2)*SR);o=np.zeros((n,2))
     for s,nt,g,pan,drum in partijen:
-        for a,d,p,v in nt:
-            y=noot(s,p,d*Z,drum)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
+        for a,d,p,v,*gl in nt:
+            y=noot(s,p,d*Z,drum,*gl)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
             o[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);o[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
     for ms,g in((61,.10),(97,.07)):k=int(ms*SR/1000);o[k:]+=g*o[:-k,::-1]
     o*=.8/abs(o).max();w=wave.open(naam+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
@@ -118,6 +119,19 @@ def lus(maten):                                # maten: per maat [(plek, lengte,
 GIT1=lus([[(2,.8,[61],100),(4,.8,[63],90),(6,.8,[61],95),(7,.8,[58],85),(8,1.6,[61],100),(11,.8,[58],90),(13,.8,[56],85)],
           [(2,.8,[61],100),(4,.8,[65],95),(6,.8,[63],90),(7,.8,[61],85),(8,1.6,[63],100),(11,.8,[61],90),(13,.8,[58],85)]])
 GIT2=lus([[(4,.6,[65,70,73],95),(7,.6,[65,70,73],80),(12,.6,[65,70,73],90)],[(4,.6,[65,70,73],95),(7,.6,[65,68,73],85),(10,.6,[65,68,73],80),(15,.6,[65,70,73],85)]])
+# ronde 4: Jordi over de bas: 'iets te mechanisch gespeeld, net te weinig funk erin'. Zelfde noten en plekken, andere speelwijze.
+# plek in de maat: (kracht, lengte, glijden) voor maat 1 en maat 2
+SPEEL=[{9:(74,.55,0),10:(106,1.7,-2),12:(84,.8,0),14:(112,1.8,0),0:(127,2.9,0),3:(82,.8,0),5:(108,3.2,0)},
+       {9:(68,.5,0),10:(100,1.1,0),12:(94,1.7,0),14:(106,1.2,-2),0:(127,2.6,0),3:(92,1.6,-1),5:(98,2.2,0)}]
+def funk(n,laat=0,glij=False,dood=False):
+    o=[]
+    for a,d,p,v in n:
+        q=int(a)%16;m=int((a+7)//16)%2;k,l,g=SPEEL[m][q]
+        o.append([a+(laat if q else 0),l,p,k,g if glij else 0])
+    if dood:                                   # dode noten: gedempte tikjes in de gaten, veel zachter
+        for m in range(1,8):
+            for q,k in(((8,48),(15,42)) if m%2 else ((7,40),(8,50))):o.append([16*m+q+laat,.3,34,k,0])
+    return sorted(o)
 bas=lambda s,g=.42:(s,B,g,0,False)
 b=lambda s,n,g,pan:(s,n,g,pan,False)
 vraag=[x for x in H if x[0]<37 or 66<x[0]<97];antw=[x for x in H if x not in vraag]
@@ -141,5 +155,7 @@ if __name__=='__main__':
     G=[b('gitaar',GIT1,.34,-.55),b('gitaar',GIT2,.15,.55)];Q=KIT3+CON3+[TIK3]
     J3=[([bas('vinger')]+Q+[SHOP],'r3_percussie_1_shekere_op_de_tel'),([bas('vinger')]+Q+[SHTU],'r3_percussie_2_shekere_ertussen'),([bas('vinger')]+Q+[SHTU]+G,'r3_met_gitaren'),
         ([bas('vinger')]+Q+[SHTU]+G+[b('trompet',H,.40,.2),b('sax',vraag,.40,-.05),b('bari',laagsax,.60,-.25)],'r3_alles_samen')]
-    if 'r1' not in os.environ.get('RONDE','r3'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3
+    M=[(1,funk(B)),(2,funk(B,.16,True)),(3,funk(B,.16,True,True))]   # .16 zestiende = 20 ms = 1 tik van de GBA-muziekspeler
+    J4=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r4_bas_%d_%s'%(i,x)) for (i,n),x in zip(M,('accenten','leunt_achterover','met_dode_noten'))]
+    if 'r1' not in os.environ.get('RONDE','r4'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

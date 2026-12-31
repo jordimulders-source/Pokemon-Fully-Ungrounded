@@ -42,3 +42,7 @@ Jordi stuurde bladmuziek van *Water No Get Enemy* en *Zombie* (Fela Kuti, arrang
 - Opbouw in *Zombie*: eerst gitaren, dan bas en conga's, dan drums en shekere, dan de sax.
 
 Clips: percussie met shekere op de tel · shekere ertussen · met twee gitaren · alles samen met trompet en saxen. Noten van Jordi ongewijzigd (baritonsax een octaaf lager).
+- **Oordeel (Jordi, 31 dec):** "dit is al beter, ik vind de bas dnek ik wel iets te mechanisch gespeeld, net te weinig funk erin".
+
+## Bas, ronde 4 (31 dec, wacht op Jordi)
+Zelfde noten; alleen de speelwijze verschilt, telkens opgeteld bij de vorige: 1 accenten en wisselende lengtes, om de maat anders · 2 ook een paar glijders en 20 ms achter de drums, behalve op tel 1 · 3 ook zachte dode noten in de gaten (extra tikjes, dus niet van Jordi). Met percussie 2 en gitaren van ronde 3.

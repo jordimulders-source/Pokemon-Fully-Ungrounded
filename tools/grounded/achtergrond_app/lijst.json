@@ -774,6 +774,16 @@
 "kaart": null
 },
 {
+"id": "kantoor",
+"naam": "Kantoor van de corporatie",
+"werk": "Kantoor",
+"groep": "Extra's",
+"v": [
+"kantoor"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

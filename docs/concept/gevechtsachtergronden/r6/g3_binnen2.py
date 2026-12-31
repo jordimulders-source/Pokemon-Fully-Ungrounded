@@ -1,9 +1,12 @@
 """Ronde 6, reeks 3, groep binnen 2: labanda (schuilplaats van La Banda) en kantoor (kantoor van de corporatie). Zelfde aanpak en gereedschap als g3_binnen.py.
 Gebruik: python3 bouw.py g3_binnen2 [scene]; daarna python3 g3_binnen2.py voor het vel met het gevechtsscherm."""
+import copy
 from g3_binnen import *
+from droom import boomkroon, buis2
+from g3_steen import hemellicht
 from g3_binnen import rand_, main as vel
 PALET = {}
-PALET['kantoor'] = [[1, 3, 4, 5, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25], [1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 21, 22, 26], [1, 4, 5, 6, 7, 8, 10, 11, 12, 14, 19, 23, 24, 25], [1, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 20, 24, 27]]
+PALET['kantoor'] = [[1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 24], [1, 4, 6, 7, 8, 9, 11, 14, 15, 16, 19, 25, 26, 27], [1, 2, 4, 9, 10, 12, 13, 15, 17, 18, 19, 20, 21, 22], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19, 24, 25]]
 PALET['labanda'] = [[1, 2, 3, 4, 5, 8, 11, 12, 13, 15, 16, 17, 19, 20], [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 16, 17, 18], [1, 4, 5, 6, 7, 12, 18, 22, 25, 26, 27, 28, 29, 30], [1, 3, 4, 5, 6, 7, 10, 11, 17, 18, 21, 22, 23, 24]]
 
 
@@ -113,80 +116,153 @@ def labanda():
 
 # ================================================================ 2. kantoor: hoog kantoor van de corporatie in petrol, wit marmer en messing, met een glazen wand die uitkijkt op gekapt bos
 def _kantoor(slinger=0.):
-    s = start('kantoor', [(0, (84, 126, 140), (144, 106, 114), (44, 58, 96)), (111, (84, 126, 140), (144, 106, 114), (44, 58, 96))], [(48, 84, 104), (92, 62, 88), (24, 32, 66)])
+    s = start('kantoor', [(0, (72, 156, 220), (104, 62, 128), (8, 12, 48)), (6, (128, 196, 232), (200, 88, 116), (18, 26, 74)), (12, (196, 230, 236), (252, 156, 98), (36, 50, 104)), (18, (240, 246, 224), (255, 222, 140), (62, 84, 134)), (111, (240, 246, 224), (255, 222, 140), (62, 84, 134))], [(48, 84, 104), (92, 62, 88), (24, 32, 66)])
     b = s.img; K = Kamer(158, 38, 1.02); D = K.D
-    k_ = s.k([(18, 30, 46)], [(38, 20, 42)], [(8, 12, 34)])
-    pe = kls(s, [(112, 166, 172), (62, 116, 130), (38, 80, 100), (24, 52, 74)], [(196, 146, 130), (138, 94, 108), (92, 60, 90), (58, 38, 68)], [(72, 100, 146), (46, 66, 112), (30, 44, 84), (18, 26, 58)])
-    wi = kls(s, [(246, 252, 250), (206, 224, 226), (152, 180, 190)], [(255, 236, 206), (236, 190, 164), (184, 134, 134)], [(188, 206, 236), (128, 148, 196), (80, 98, 150)])
-    me = kls(s, [(255, 226, 132), (222, 164, 72), (146, 98, 58)], [(255, 218, 122), (232, 144, 66), (148, 78, 58)], [(246, 206, 132), (182, 128, 92), (102, 70, 84)])
-    ho = kls(s, [(148, 92, 80), (104, 58, 62), (68, 38, 50)], [(176, 92, 74), (120, 54, 58), (74, 32, 48)], [(92, 62, 92), (62, 42, 74), (38, 26, 54)])
-    lu = s.k([(128, 200, 236), (196, 232, 242), (240, 250, 250)], [(238, 112, 104), (252, 168, 108), (255, 220, 150)], [(18, 26, 74), (34, 48, 108), (62, 78, 144)])                       # lucht in drie banen
-    bo = s.k([(70, 132, 96), (44, 98, 84), (196, 146, 104), (158, 108, 84), (112, 74, 68)], [(130, 104, 78), (90, 70, 74), (218, 132, 88), (176, 96, 78), (118, 60, 66)], [(34, 62, 88), (24, 46, 74), (72, 66, 104), (54, 50, 88), (36, 34, 70)])      # bos, bos donker, kale grond, geul, stronk
-    vl = s.k([(72, 114, 130), (56, 96, 114), (186, 216, 216)], [(126, 90, 104), (106, 74, 96), (255, 194, 138)], [(34, 46, 82), (28, 38, 72), (74, 92, 148)])            # voeg, schaduw, raamlicht
-    sp = s.k([(112, 166, 172)], [(214, 158, 130)], [(118, 122, 150)])                    # muur in het licht van de spot
-    dl = s.k([(246, 252, 250)], [(255, 222, 140)], [(248, 210, 140)])                     # blad in het lamplicht: overdag gewoon marmer
+    k_ = s.k([(18, 30, 46)], [(38, 20, 42)], [(8, 10, 28)])
+    pe = kls(s, [(112, 166, 172), (62, 116, 130), (38, 80, 100), (24, 52, 74)], [(188, 138, 132), (118, 80, 104), (78, 52, 84), (48, 32, 62)], [(66, 92, 130), (36, 54, 92), (24, 36, 70), (14, 22, 48)])
+    wi = kls(s, [(246, 252, 250), (206, 224, 226), (152, 180, 190)], [(255, 232, 200), (232, 180, 158), (200, 142, 132)], [(178, 196, 222), (112, 132, 176), (68, 84, 132)])
+    me = kls(s, [(255, 226, 132), (222, 164, 72), (146, 98, 58)], [(255, 224, 122), (236, 152, 66), (148, 78, 58)], [(255, 214, 122), (196, 134, 78), (106, 68, 72)])
+    aa = kls(s, [(228, 178, 124), (196, 140, 98), (152, 100, 80), (108, 62, 62), (68, 38, 50)], [(248, 168, 104), (206, 116, 82), (154, 76, 70), (110, 48, 58), (70, 30, 48)], [(108, 96, 130), (80, 68, 104), (62, 46, 80), (46, 28, 56), (28, 16, 40)]); ho = aa + 2              # kale grond en, met dezelfde drie donkere tinten, het hout en leer
+    bo = kls(s, [(154, 204, 104), (92, 166, 92), (52, 124, 84), (30, 88, 78), (18, 58, 66)], [(226, 186, 92), (138, 142, 82), (88, 104, 82), (58, 70, 80), (38, 44, 66)], [(76, 128, 132), (44, 90, 108), (28, 64, 90), (18, 44, 72), (10, 26, 52)])
+
+    zw = s.k([(240, 88, 72), (150, 48, 56)], [(255, 112, 80), (146, 40, 58)], [(255, 104, 88), (112, 34, 62)]); wa = s.k([(246, 200, 130)], [(255, 206, 140)], [(232, 176, 120)])                 # zwaailicht buiten (aan, uit) en lamplicht
+    vl = kls(s, [(86, 130, 144), (106, 152, 164), (92, 104, 118)], [(146, 102, 116), (166, 118, 122), (124, 66, 82)], [(40, 54, 92), (50, 68, 106), (42, 36, 68)]); vo_, sc_, ra2 = pe + 2, pe + 2, wi + 2      # vloer: marmer, ader, spiegeling van het bureau; voeg, schaduw en spiegeling van het raam uit de wandtinten
+
+
     zl = (-.72, .50, -.34); sol = zonrichting(K, zl); W_ = K.wanden(Mat(pe, 4, [.8, .5, .3]))
     # glazen wand: zware stijlen en een lage borstwering
-    GL = (-190., -14., 5., 60.); ST = (-14, -48, -82, -116, -150)
-    K.zet((0, 0, 0), lambda p: np.min([doos3(p, (0, 30, z), (3.2, 34, 1.9), .3) for z in ST], 0), 190, Mat(pe, 4, [.62, .42, .24]), None, hoog=20, werp=False, vlak=10)
-    K.zet((0, 0, -100), lambda p: doos3(p, (1.6, 2.6, 0), (3.8, 2.6, 90), .4), 110, Mat(pe, 4, [.66, .40, .24]), None, hoog=2, werp=False, vlak=20)
+    ST = (-12, -58, -104, -150)
+    K.zet((0, 0, 0), lambda p: np.min([doos3(p, (0, 30, z), (3.2, 34, 1.8), .3) for z in ST], 0), 190, Mat(pe, 4, [.62, .42, .24]), None, hoog=20, werp=False, vlak=10)
+    K.zet((0, 0, -100), lambda p: doos3(p, (1.6, 2., 0), (3.8, 2., 90), .4), 110, Mat(pe, 4, [.66, .40, .24]), None, hoog=2, werp=False, vlak=20)
     # bureau: zwaar blad op twee kastblokken, met messing randen
-    X, Z = K.plek(74, 73); hb = -K.a + .30; BH = 14.
-    def bl_(p, nn, li, v): bo_, vo, re, l_ = zijden(nn); return li, np.where((nn[1] < .5) & (np.abs(p[1] - BH) < .5), me + 1 + (li < .4), v)
-    def bk(p, nn, li, v): bo_, vo, re, l_ = zijden(nn); x, y, z = p; pn = vo & (np.abs(np.abs(x) - 17) < 7.2) & (y > 2.) & (y < 11.4); rn = pn & ((np.abs(np.abs(x) - 17) > 6.2) | (y < 3.) | (y > 10.4)); return li, np.where(rn, ho + 2, np.where(vo, ho + 1, v))
-    K.zet((X, 0, Z), lambda p: mn(doos3(p, (0, 6.4, 0), (25.5, 6.4, 7.6), .4), doos3(p, (0, 6.4, 0), (25.5, 6.4, 7.6), .4)), 32, Mat(ho, 3, [.60, .34]), bk, hb, hoog=6, vlak=8)
-    K.zet((X, 0, Z), lambda p: doos3(p, (0, BH, 0), (28, 1.3, 10.4), .5), 34, Mat(wi, 3, [.58, .36]), bl_, hb, hoog=BH, vlak=12)
-    blad = len(D) - 1; cs, sn_ = np.cos(hb), np.sin(hb); op = lambda x, z: (X + x * cs + z * sn_, BH + 1.3, Z - x * sn_ + z * cs)
-    # stoel met hoge rug achter het bureau
-    q = op(-4, 17); K.zet((q[0], 0, q[2]), lambda p: smin(doos3(p, (0, 23, 1.5 - .06 * p[1]), (7.6, 12, 2.6), 2.5), doos3(p, (0, 10, -3), (7.6, 2.4, 6), 2), 1.5), 34, Mat(ho, 3, [.62, .36]), lambda p, nn, li, v: (li, np.where((nn[2] < -.5) & (np.abs((p[1] - 13) % 6.6) < .55) & (p[1] > 14) & (np.abs(p[0]) < 5.6), ho + 2, v)), hb, hoog=18, vlak=12)
-    # bureaulamp van messing
-    q = op(-20, 2); g = K.groep(); pot(K, q, [(3.2, 0), (3.2, .8), (.9, 1.4), (.7, 9)], Mat(me, 3, [.62, .36])); pot(K, (q[0], q[1] + 8., q[2]), [(5.4, 0), (4.6, 2.4), (2.2, 4.4), (1., 5)], Mat(me, 3, [.60, .34]), werp=False, vlak=8)
+    X, Z = K.plek(80, 66); hb = -K.a + .30; BH = 12.5; BL = 23.
+    def bl_(p, nn, li, v): return li, np.where(nn[1] < .5, me + 1 + (li < .4), v)
+    def bk(p, nn, li, v): bo_, vo, re, l_ = zijden(nn); x, y, z = p; a_ = np.abs(np.abs(x) - 13.6); pn = vo & (a_ < 6.) & (y > 1.8) & (y < 10.2); rn = pn & ((a_ > 5.1) | (y < 2.7) | (y > 9.3)); kn = pn & (a_ < .95) & (np.abs(y - 7.) < .75); return li, np.where(kn, me, np.where(rn, ho + 2, np.where(vo, np.where(np.abs(x) < 6.4, ho + 2, ho + 1), v)))
+    K.zet((X, 0, Z), lambda p: doos3(p, (0, 5.7, 0), (BL - 2.4, 5.7, 6.6), .4), 32, Mat(ho, 3, [.60, .34]), bk, hb, hoog=6, vlak=6)
+    K.zet((X, 0, Z), lambda p: doos3(p, (0, BH, 0), (BL, 1.2, 9.), .5), 34, Mat(wi, 3, [.58, .36]), bl_, hb, hoog=BH, vlak=12)
+    blad = len(D) - 1; cs, sn_ = np.cos(hb), np.sin(hb); op = lambda x, z: (X + x * cs + z * sn_, BH + 1.2, Z - x * sn_ + z * cs)
+    # stoel met hoge rug achter het bureau: gewelfde rug met oren, drie gestikte banen en armleuningen
+    q = op(-1.5, 13); g = K.groep()
+    def rug(p): x, y, z = p; w = 7.0 + .9 * np.sin((y - 10) * .16); return smin(doos3((x, y, z), (0, 23, 1.6), (6.6, 12.4, 1.6), 1.8), mn(doos3(p, (-6.8, 27, -.6), (1.3, 6.4, 2.4), 1.2), doos3(p, (6.8, 27, -.6), (1.3, 6.4, 2.4), 1.2)), 1.2)
+    def leer(p, nn, li, v): x, y, z = p; vo = nn[2] < -.45; nd = vo & (np.abs(x) < 5.6) & (np.abs((y - 12.4) % 5.6) < .62) & (y > 13) & (y < 34); return li, np.where(nd, ho + 2, np.where(vo & (np.abs(x) < 5.6) & (np.abs((y - 12.4) % 5.6 - 1.2) < .6) & (y > 13) & (y < 34), ho, v))
+    K.zet((q[0], 0, q[2]), rug, 34, Mat(ho, 3, [.56, .20]), leer, hb, g, hoog=20, vlak=6); stoel = len(D) - 1
+    # bureaulamp van messing: ronde voet, dunne steel, wijde kap
+    q = op(-15, 1.5); LP = (q[0], q[1] + 8.6, q[2]); pot(K, q, [(3., 0), (3., .7), (.9, 1.4), (.7, 9)], Mat(me, 3, [.62, .36])); pot(K, LP, [(5.6, 0), (4.9, 1.6), (2.6, 4.2), (1., 5)], Mat(me, 3, [.60, .34]), werp=False, vlak=8); kap = len(D) - 1
     # kogelslinger: vijf ballen aan een beugel; de buitenste zwaaien om de beurt uit
-    q = op(14, -1); R_ = 2.0; TOP = 13.5; gk = K.groep()
-    K.zet(q, lambda p: doos3(p, (0, .8, 0), (12.2, .8, 4.), .3), 16, Mat(ho, 3, [.62, .4]), None, hb, hoog=1)
-    K.zet(q, lambda p: np.min([staaf3(p, (-11.2, .8, 0), (-11.2, TOP, 0), .75), staaf3(p, (11.2, .8, 0), (11.2, TOP, 0), .75), staaf3(p, (-11.2, TOP, 0), (11.2, TOP, 0), .75)], 0), 18, Mat(me, 3, [.60, .34]), None, hb, hoog=7, vlak=3)
+    q = op(13.5, -1); R_ = 1.45; TOP = 10.4; gk = K.groep()
+    K.zet(q, lambda p: doos3(p, (0, .7, 0), (8.6, .7, 3.), .3), 13, Mat(ho, 3, [.62, .4]), None, hb, hoog=1)
+    K.zet(q, lambda p: np.min([staaf3(p, (-8.1, .7, 0), (-8.1, TOP, 0), .6), staaf3(p, (8.1, .7, 0), (8.1, TOP, 0), .6), staaf3(p, (-8.1, TOP, 0), (8.1, TOP, 0), .6)], 0), 15, Mat(me, 3, [.60, .34]), None, hb, hoog=6, vlak=3)
     for i_ in range(-2, 3):
-        a_ = min(slinger, 0) if i_ == -2 else max(slinger, 0) if i_ == 2 else 0.; x0 = i_ * 2 * R_; L_ = 9.; bx, by = x0 + L_ * np.sin(a_), TOP - L_ * np.cos(a_)
-        K.zet(q, lambda p, x0=x0, bx=bx, by=by: staaf3(p, (x0, TOP, 0), (bx, by, 0), .28), 18, Mat(k_, 1, []), None, hb, hoog=9, rand=False, werp=False); K.zet(q, lambda p, bx=bx, by=by: bol3(p, (bx, by, -1.4), R_), 18, Mat(wi, 3, [.62, .36]), lambda p, nn, li, v, bx=bx, by=by: (li, np.where(p[0] - bx > R_ * .62, pe + 2, np.where((p[1] - by) - (p[0] - bx) * .8 > .5, wi, np.where((p[1] - by) - (p[0] - bx) * .5 > -.9, wi + 1, wi + 2)))), hb, gk, hoog=5, vlak=1)
-    # wereldbol op een voet, rechts tegen de wand
-    GX, GZ = K.plek(226, 59.5)
-    def bol(p, nn, li, v): y = p[1] - 23; h = np.arctan2(p[2], p[0]); f = np.sin(h * 2.0 + 2.2) + .7 * np.sin(h * 3 + y * .35) + .5 * np.sin(y * .5 + 2); return li, np.where(f > .62, np.where(li < .42, bo + 1, bo), v)
-    pot(K, (GX, 0, GZ), [(3.6, 0), (3.4, 1.2), (1.4, 2.6), (1.2, 8), (2.0, 11), (1.0, 14.4)], Mat(me, 3, [.62, .36])); K.zet((GX, 0, GZ), lambda p: bol3(p, (0, 23, 0), 7.4), 32, Mat(wi, 3, [.55, .32]), bol, hoog=20, vlak=8)
-    K.zet((GX, 0, GZ), lambda p: mx(np.abs(np.hypot(p[0], p[1] - 23) - 8.8) - .7, np.abs(p[2]) - 1.0), 32, Mat(me, 3, [.60, .34]), None, -K.a, hoog=20, vlak=3, werp=False)
-    pot(K, (40.5, 19, -4.9), [(1.2, 0), (3.6, 3), (4.4, 6), (3.6, 6)], Mat(me, 3, [.60, .34]), werp=False)
+        a_ = min(slinger, 0) if i_ == -2 else max(slinger, 0) if i_ == 2 else 0.; x0 = i_ * 2 * R_; L_ = 7.; bx, by = x0 + L_ * np.sin(a_), TOP - L_ * np.cos(a_)
+        K.zet(q, lambda p, x0=x0, bx=bx, by=by: staaf3(p, (x0, TOP, 0), (bx, by, 0), .22), 15, Mat(k_, 1, []), None, hb, hoog=7, rand=False, werp=False); K.zet(q, lambda p, bx=bx, by=by: bol3(p, (bx, by, -1.2), R_), 15, Mat(wi, 3, [.62, .36]), lambda p, nn, li, v, bx=bx, by=by: (li, np.where(p[0] - bx > R_ * .60, pe + 2, np.where((p[1] - by) - (p[0] - bx) * .8 > .35, wi, np.where((p[1] - by) - (p[0] - bx) * .5 > -.7, wi + 1, wi + 2)))), hb, gk, hoog=4, vlak=1)
+    # wereldbol op een marmeren wandtafel met messing schoren: niets raakt de vloer bij het platform
+    GX, GY = 74., 15.
+    K.zet((GX, 0, -5.4), lambda p: doos3(p, (0, GY - 1., 0), (10., 1.1, 5.4), .4), 16, Mat(wi, 3, [.58, .36]), None, hoog=GY, vlak=6)
+    K.zet((GX, 0, -5.4), lambda p: np.min([mx(doos3(p, (e_, GY - 5., 1.6), (.9, 3.4, 3.6), .2), (-(p[1] - GY + 8.6) - (p[2] - 5.4) * .9) * .7) for e_ in (-6.6, 6.6)], 0), 16, Mat(me, 3, [.60, .34]), None, hoog=GY - 5, vlak=3)
+    def bol(p, nn, li, v): y = p[1] - GY - 9.8; h = np.arctan2(p[2], p[0]); f = np.sin(h * 3. + .55 * y + 1.) + .8 * np.sin(h * 2. - .5 * y + .6) + .3 * np.sin(y * 1.1 + h * 2); return li, np.where(f > .45, np.where(li < .42, pe + 2, pe + 1), v)
+    pot(K, (GX, GY, -5.4), [(3.4, 0), (3.2, .9), (1.1, 1.8), (1., 3.)], Mat(me, 3, [.62, .36])); K.zet((GX, 0, -5.4), lambda p: bol3(p, (0, GY + 9.8, 0), 6.2), 32, Mat(wi, 3, [.55, .32]), bol, hoog=GY + 9, vlak=8)
+    K.zet((GX, 0, -5.4), lambda p: mx(np.abs(np.hypot(p[0], p[1] - GY - 9.8) - 7.4) - .65, np.abs(p[2]) - .9), 32, Mat(me, 3, [.60, .34]), None, -K.a, hoog=GY + 9, vlak=3, werp=False)
+    LX, LY = 40.5, 23.; pot(K, (LX + 1.5, LY - 4.5, -3.4), [(2.4, 0), (2.6, 3.4), (3.4, 3.8), (3.4, 5.2), (2.6, 5.6), (2.4, 9), (1.8, 9)], Mat(me, 3, [.60, .34]), werp=False)
     # koker met opgerolde kaarten rechts vooraan
     X2, Z2 = K.plek(225, 113); pot(K, (X2, 0, Z2), [(5.2, 0), (6., 7.6), (5.2, 7.6), (4.8, 4)], Mat(me, 3, [.60, .34]), lambda p, nn, li, v: (li, np.where((np.abs(p[1] - 5.6) < .6) & (nn[1] < .5), me + 2, v)), vlak=6)
     for x, z, dx, dz, hh in ((-2.4, 1, -2.4, .6, 11.), (2.2, .6, 2.6, .6, 12.5)):
         K.zet((X2, 0, Z2), lambda p, x=x, z=z, dx=dx, dz=dz, hh=hh: mx(staaf3(p, (x, 2, z), (x + dx, hh, z + dz), 1.75), p[1] - hh), 18, Mat(wi, 3, [.60, .34]), lambda p, nn, li, v: (li, np.where((nn[1] > .7) & (p[1] > 10), wi + 2, v)), hoog=8, vlak=4)
     r = reken(K.O, D, 420., sol); idn = r['idn']; P = K.kamer(r['p'].reshape(3, -1)).reshape(3, H, W); li = r['li']; RA, RB = idn == W_, idn == W_ + 1; m = idn == -2
-    # rechterwand: panelen met diepe voegen en een lichtbundel van een spot
+    # rechterwand: panelen met diepe voegen, en het licht van de wandlamp naar boven en naar beneden
     u = P[0]; pn = np.floor(u / 27); b[RB] = pe + 2; vb = np.abs(u - (pn + .5) * 27); q_ = RB & (vb < 10.8) & (P[1] > 6) & (P[1] < 60); b[q_] = pe + 1; b[RB & (P[1] < 3.4)] = pe + 3; b[RB & (np.abs(P[1] - 3.6) < .7)] = me + 1
     b[rand_(pn, RB, 1, 0)] = pe + 3; ra_ = q_ & ~np.roll(q_, 1, 1); b[ra_] = pe + 3; ra_ = q_ & ~np.roll(q_, -1, 1); b[ra_] = pe
-    g_ = q_ & (np.abs(u - 40.5) < 3 + (P[1] - 24) * .5) & (P[1] > 24) & (b == pe + 1); b[g_] = sp
-    # uitzicht achter het glas
-    uitzicht(b, RA, lu, bo, wi, me, k_, sol)
-    # vloer: groot glanzend marmer, het raamlicht valt in banen naar binnen
-    n_ = norm(zl); t_ = P[0] / -n_[0]; y_, z_ = P[1] + t_ * n_[1], P[2] + t_ * n_[2]; b[m] = L; zv = m & (y_ < 60) & (y_ > 5) & (z_ < -14) & (np.min([np.abs(z_ - a_) for a_ in ST], 0) > 2.6) & (r['sch'] > .4) & (P[0] < 44); zv = heel(zv, 16)
-    px, pz = np.floor(P[0] / 38 + .3), np.floor(P[2] / 38); nd = rand_(px, m) | rand_(px, m, 1, 0) | rand_(pz, m) | rand_(pz, m, 1, 0); b[nd] = vl; b[zv] = vl + 2
-    sc = heel(m & (r['sch'] < .5) & ~zv, 14); sc = m & ~heel(m & ~sc, 14); b[sc] = vl + 1
-    marmerplaat(b, wi, pe, me, k_, vl + 1)
+    schijn = lambda u, y: np.hypot((u - LX) / (1. + np.abs(y - LY) * .62), 1) * 0 + np.where(np.abs(y - LY) < 2.6, 9., np.abs(u - LX) / (2.2 + np.abs(y - LY) * .46)) + np.clip(np.abs(y - LY) - 15, 0, 99) * .5 * (y < LY)
+    lw = schijn(P[0], P[1]); g_ = RB & (b == pe + 1); LA = [(g_ & (lw < 1.35), me + 2, me + 2), (g_ & (lw < .8), wa, wa)]
+    la, zaag = uitzicht(b, RA, bo, aa, me, zw, pe, wa); LA += la
+    # vloer: donker gepolijst marmer. De spiegeling is echt doorgerekend: dezelfde kamer nog eens, op zijn kop onder de vloer
+    b[m] = vl; px, pz = np.floor(P[0] / 38 + .3), np.floor(P[2] / 38); tg_ = (px * 7 + pz * 13) % 5
+    nd = rand_(px, m) | rand_(px, m, 1, 0) | rand_(pz, m) | rand_(pz, m, 1, 0); b[nd] = vo_
+    SD = []
+    for d in D: e = copy.copy(d); e.f = lambda p, d=d: d.f(p * np.array([1, -1, 1])[:, None]); e.c = np.array(d.c, float) * (1, -1, 1); e.mat = d.mat; e.werp = False; SD.append(e)
+    r2 = reken(K.O, SD, 420., sol, False); i2 = np.where(m, r2['idn'], -9); Q = K.kamer(r2['p'].reshape(3, -1)).reshape(3, H, W); y2 = -Q[1]
+    ruit = heel((i2 == W_) & (y2 < 60), 24); b[ruit & ~nd] = ra2; b[(i2 >= W_ + 4) & (i2 <= stoel) & ~nd] = vl + 2
+    lw = np.where(i2 == W_ + 1, schijn(Q[0], y2), 9.); weer = heel((lw < 1.) & m & (y2 < LY) & (y2 > 5), 6) | ((i2 == W_ + 1) & (np.abs(y2 - 3.6) < .9) & (np.abs(Q[0] - LX) < 24))
+    ad = np.zeros((H, W), bool)                                             # rustige aders: een paar lange, vertakte lijnen die door de spiegeling heen te zien zijn
+    for w_ in (((-2, 95), (9, 88), (17, 89), (27, 80), (38, 78), (45, 73)), ((17, 89), (24, 95), (27, 101)), ((118, 104), (128, 97), (139, 98), (151, 90), (168, 92), (182, 87), (196, 88)), ((139, 98), (149, 104), (166, 106), (178, 112)), ((121, 88), (127, 93), (128, 97)), ((128, 50), (138, 46), (147, 47), (158, 43))):
+        for (x0, y0), (x1, y1) in zip(w_, w_[1:]):
+            n_ = int(max(abs(x1 - x0), abs(y1 - y0)) * 2); t = np.linspace(0, 1, n_); ad[np.clip(np.round(y0 + (y1 - y0) * t + .8 * np.sin(t * 6 + x0)), 0, H - 1).astype(int), np.round(x0 + (x1 - x0) * t).astype(int) % W] = True
+    ad &= m & ((b == vl) | (b == ra2)); b[ad] = vl + 1
+    # nette schaduw: alleen vlak langs de voet van het bureau en de borstwering
+    v_ = draai(r['p'].reshape(3, -1), K.wereld(X, 0, Z), K.a + hb).reshape(3, H, W) / K.q; sc = m & (v_[0] > -BL + 2) & (v_[0] < BL + 7) & (v_[2] > -11) & (v_[2] < 8); b[sc] = sc_
+    voor = b.copy(); marmerplaat(b, wi, pe, me, k_, sc_); LA.append((weer & (b == voor), wa, me + 2))
     inkleur(b, r, D, k_, (W_, W_ + 1)); b[RA & np.roll(RB, -1, 1)] = pe + 3
-    lx, ly = K.scherm(*op(-20, -3)); b[(b == wi) & (idn == blad) & (np.hypot((xx - lx) / 1.9, yy - ly) < 6.5)] = dl
-    ontstip(b); s.kaal = b.copy(); s.K = K; return s
+    st_ = (idn == W_ + 2) & (b != k_); b[st_] = pe + 2                            # stijlen: vlakke voorkant met een donkere zijkant rechts
+    b[st_ & ~(np.roll(st_, -1, 1) & np.roll(st_, -2, 1))] = pe + 3
+    # lamplicht: op het blad, op de stoel, op de messing rand en op de achterrand van het platform
+    lx, ly = K.scherm(*op(-15, .5)); al_ = np.hypot((xx - lx) / 1.9, yy - ly); LA.append(((b == wi) & (idn == blad) & (al_ < 7.6), wa, wa)); LA.append(((b == wi) & (idn == blad) & (al_ < 5.2), me, me)); LA.append(((b == ho + 1) & (idn == stoel) & (xx < lx + 20) & (yy > ly - 14), me + 2, me + 2))
+    px_, py_ = K.scherm(LX, 0, -14); f = schijf(FOE); LA.append(((b == wi + 1) & (f < 1) & (np.hypot((xx - px_) / 24, (yy - 54) / 5.) < 1), wa, wa))
+    ontstip(b); LA.append((zaag & (b == me), me, aa)); LA.append((zaag & (b == me + 1), me + 1, aa + 1))
+    hemellicht(s, ((60, -40, 1), (133, 13, 4), (132, 7, 4)), (wi, me), (wi, wi + 1), 30, ((6, 3), (24, 8), (51, 4), (70, 9), (93, 2), (108, 8), (122, 2), (150, 5)))
+    gl = ((idn == W_ + 1) & (np.abs(P[0] - LX) < 11) & (s.img == me + 1)) | ((idn == blad) & (s.img == me + 1) & (np.abs(xx - lx - 1) < 12)) | ((f < 1) & (s.img == me + 1) & (np.abs(xx - px_) < 20) & (yy < 60))      # messing vangt het lamplicht
+    for t in (1, 2):
+        for q in LA: k = q[0] & (s.img == b); s.anders[t][k & ~((s.anders[t] != s.img) & (yy < 30) & (b == L))] = np.broadcast_to(q[t], (H, W))[k & ~((s.anders[t] != s.img) & (yy < 30) & (b == L))]
+        s.anders[t][gl] = me
+    # lichtkegel onder de kap: alleen 's avonds en 's nachts, in twee tinten, achter de steel langs
+    kx, ky = K.scherm(LP[0], LP[1], LP[2]); vrij = (idn != kap) & (idn != kap - 1) & (idn != blad)
+    for t in (1, 2):
+        w_ = 8.5 + (yy - ky) * .42; kg = (yy >= ky) & (yy < ly + 3) & (np.abs(xx - kx + .5) < w_) & vrij & (idn != -2) & (xx < 88); kg &= ~(s.anders[t] == k_) | (np.abs(xx - kx) < w_ - 1)
+        s.anders[t][kg] = wa; s.anders[t][kg & (np.abs(xx - kx + .5) < w_ * .62)] = me
+    s.kring(zw, 2, 28)
+    s.kaal = s.img.copy(); s.kalen = {t: s.anders[t].copy() for t in s.anders}; s.K = K; return s
 
 
-def uitzicht(b, plek, lu, bo, wi, me, k_, sol):
-    """de streek van bovenaf: links staat het bos nog, rechts is het gekapt tot kale grond met stronken en een stapel stammen. Bomen, stronken en stammen zijn doorgerekende volumes"""
-    X = xx * 1.; b[plek] = lu; b[plek & (yy > 6 + 1.0 * np.sin(X * .06))] = lu + 1; b[plek & (yy > 11 + .8 * np.sin(X * .05 + 1))] = lu + 2
-    rg = 15 + 2.6 * np.sin(X * .045 + 1.2) + 1.1 * np.sin(X * .13); b[plek & (yy > rg)] = bo + 1; b[plek & (yy > rg + 5 + 1.2 * np.sin(X * .09))] = bo
-    kaal = plek & (yy > 21.5 + 1.2 * np.sin(X * .08 + .5) + mx(58 - X, 0) * .32); b[kaal] = bo + 2; b[kaal & np.roll(~kaal & plek, 1, 0)] = bo + 3
-    for y, a in ((29, 1.4), (38, 1.8)): q = kaal & (np.abs(yy - y - a * np.sin(X * .07 + y)) < .55 + .5 * np.sin(X * .05 + y)); b[q] = bo + 3
-    O = Oog(9., 2., 250.); B = []
-    def bij(x, y, f, r_, mat, tex=None):
-        z = O.f * O.eh / (y - O.yh); q = z / O.f; c = np.array([(x - O.cx) * q, 0., z]); B.append(Ding(lambda p: f((p - c[:, None]) / q) * q, c + (0, r_ * q * .5, 0), r_ * q * 1.5, Mat(mat[0], mat[1], mat[2], tex=(lambda p, n, li: tex((p - c[:, None]) / q, n, li)) if tex else None), groep=len(B)))
-    for x, y, R in ((8, 31, 5.5), (22, 33, 6.), (0, 40, 7.), (14, 44, 7.5), (29, 43, 6.5), (50, 27, 4.6), (62, 29, 5.)): bij(x, y, lambda p, R=R: mn(smin(ei3(p, (-R * .3, R * 1.25, 0), (R * .85, R * .8, R * .8)), ei3(p, (R * .45, R * 1.0, -.5), (R * .7, R * .65, R * .7)), 1.), staaf3(p, (0, 0, 0), (0, R, 0), R * .16)), R * 2.2, (bo, 2, [.46]), lambda p, n, li, R=R: (li, np.where(p[1] < R * .5, bo + 4, -1)))
-    for x, y, R in ((92, 27, 2.6), (127, 26, 2.8), (139, 30, 3.2), (128, 36, 3.6)): bij(x, y, lambda p, R=R: om3(p, [(R * 1.25, 0), (R, R * .5), (R * .95, R * 1.15)]) * .9, R * 2, (bo + 3, 2, [.45]), lambda p, n, li: (li, np.where(n[1] > .6, me + 1, -1)))
-    r = reken(O, B, 200., sol); i_ = np.where(plek, b, 0); d = i_.copy(); zet(d, r, B, k_, 3); q = plek & (d != i_); b[q] = d[q]
+MACHINE = '''
+.......OO...............
+......OMMO......RR......
+.....OMOOMO...OOOOOO....
+....OMO..OMO..OmGGmO....
+...OMO....OMO.OmGGmOOO..
+...OM......OMOOmGGmMMMO.
+..OMO.......OMMMMMMMMmO.
+..OO.........OmmmmmmmmO.
+.OMMO.......OOOOOOOOOOO.
+.OO.O......OTtTtTtTtTtTO
+.O..O......OTTTTTTTTTTTO
+............OOOOOOOOOOO.'''.split()
+
+
+def uitzicht(b, plek, bo, aa, me, zw, pe, wa):
+    """de streek van bovenaf. Links staat het bos nog, kruin boven kruin; de kap houdt op langs een harde rand met kale stammen. Rechts de leeggekapte helling met rijsporen, stronken, stammen en een kapmachine"""
+    X = xx * 1.; B = b.copy(); gl_, ll_ = np.zeros((H, W), bool), np.zeros((H, W), bool); C = [bo + k for k in range(5)]
+    # verre heuvels: een rij kleine kruinen in de nevel, rechts al deels kaal
+    rg = 17 - 2.6 * np.sin(X * .035 + .6); B[yy > rg] = aa + 1
+    for k, x in enumerate(range(-4, 166, 6)): y = 18.4 - 2.6 * np.sin(x * .035 + .6) + (k * 7 % 3) * .6; boomkroon(B, x, y, 4.6 + (k * 5 % 3) * .7, [bo + 1, bo + 2, bo + 2, bo + 3, bo + 3])
+    # kale helling: glooiingen met een verlichte rug en een schaduwkant
+    kaal = yy > 22 + 1.1 * np.sin(X * .06 + 1); B[kaal] = aa + 1; B[kaal & ~np.roll(kaal, 1, 0)] = aa + 3
+    for y, a, f, k in ((26.5, 1.4, .055, 0.), (33, 2., .045, 1.4), (42, 2.4, .036, 2.6)):
+        rug = y + a * np.sin(X * f + k) + .5 * np.sin(X * .21 + k); B[kaal & (yy >= rug) & (yy < rug + 1.4 + .8 * np.sin(X * .05 + k))] = aa; B[kaal & (yy < rug) & (yy > rug - 1.5 - 1. * np.sin(X * .04 + k * 2))] = aa + 2
+    # rijsporen van de machine, twee banen die in de diepte samenkomen
+    for e in (-1, 1):
+        t = np.clip((yy - 27) / 30., 0, 2); cx = 129 - 26 * t ** .8 + 3 * np.sin(t * 5); br = 1.6 + 5.5 * t; B[(yy > 28) & (np.abs(X - cx - e * br) < .7 + .8 * t)] = aa + 2
+    # schuin in de rand: donkere binnenkant van het bos, met kale stammen ervoor
+    rand = lambda y: 50 - (y - 20) * .95; bin_ = (yy > 20) & (X < rand(yy) + 1.5 * np.sin(yy * .9)); B[bin_] = bo + 4
+    B[(yy > 21) & (yy < 56) & ~bin_ & (X < rand(yy) + 5 + yy * .06)] = aa + 3
+    for x, y, a in ((38, 19, 6), (26, 17, 7), (11, 15, 7.5), (-3, 17, 7), (31, 26, 7), (16, 25, 8.5), (0, 27, 8.5), (22, 34, 8.5), (6, 37, 9.5), (13, 46, 9), (-3, 49, 9)): boomkroon(B, x, y, a, C, a > 6.8)
+    for x, y, h, d in ((48.5, 25, 6, 1.), (43.5, 30, 7, 1.1), (38, 35.5, 8, 1.2), (31.5, 42, 9, 1.4), (24, 50, 10, 1.6)): B[ell(x + d * 3, y + .3, d * 3.4, d) < 1] = aa + 2; buis2(B, [(x, y), (x + .3, y - h * .5), (x - .3, y - h)], [d * 1.25, d, d], [aa, aa + 1, aa + 3, aa + 3], (-.6, -.1, .4)); boomkroon(B, x - 1.5, y - h - d * 2.6, d * 4.4, C, d > 1.3)
+    def stronk(x, y, r_):
+        """stronk met een gezaagd vlak vol jaarringen, een bast met uitlopende voet en een schaduw naar rechts"""
+        h = r_ * .95; B[(ell(x + r_ * .9, y + .4, r_ * 1.5, r_ * .45) < 1)] = aa + 2; u = dx_(x); w = r_ * (1 + .30 * np.clip((yy - y + h * .5) / h, 0, 1) ** 2); lijf = (np.abs(u) < w) & (yy > y - h) & (yy < y + r_ * .42 * np.sqrt(np.clip(1 - (u / w) ** 2, 0, 1)) + .4); B[lijf] = aa + 3; B[lijf & (u < -r_ * .35)] = aa + 2
+        d = ell(x, y - h, r_, r_ * .5); B[d < 1] = me + 1; B[d < .82] = me
+        if r_ > 2.6: B[(d < .60) & (d > .36)] = me + 1
+        if r_ > 2.6: B[(np.abs(u) < .6) & (np.abs(yy - y + h) < .6)] = me + 2
+    def stam(x0, y0, x1, y1, r_):
+        """gevelde stam: ronde romp met lichtkant, bast en schaduw, en een gezaagde kop"""
+        B[(ell((x0 + x1) / 2 + 1, (y0 + y1) / 2 + r_ * .9, abs(x1 - x0) * .55, r_ * .8) < 1)] = aa + 2; buis2(B, [(x0, y0), (x1, y1)], [r_, r_ * .8], [aa + 2, aa + 3, aa + 3, aa + 3], (.55, .0, -.3)); d = ell(x0, y0, r_ * .75, r_ * 1.1); B[d < 1] = me + 1; B[d < .6] = me
+    for q in ((70, 29.5, 2.4), (100.5, 26, 1.7), (113, 27, 1.7), (46.5, 32.5, 2.3), (67, 37.5, 3.4), (46, 42.5, 3.4), (117, 35.5, 3.4)): stronk(*q)
+    stam(125, 33.8, 138, 32.2, 1.8)
+    hout = np.isin(B, (me, me + 1, me + 2, aa + 3))
+    # werklamp op een paal, met licht op de grond; de machine zelf heeft een lamp in de cabine
+    for x, y, h, br in ((101.5, 30.5, 9, 9),): gl_ |= (ell(x + 1, y + .5, br, 2.8) < 1); B[(np.abs(X - x) < .6) & (yy > y - h) & (yy < y + 1)] = pe + 3; B[(np.abs(X - x - .5) < 1.1) & (np.abs(yy - y + h) < 1.1)] = pe
+    ox, oy = 121, 18; kl = {'O': aa + 3, 'M': me, 'm': me + 1, 'G': pe, 'R': zw, 'T': pe + 3, 't': pe + 1}; gl_ |= (ell(ox + 5, oy + 12, 9, 2.2) < 1); B[(ell(ox + 20, oy + 12, 10, 2.) < 1) & (B >= aa) & (B < aa + 3)] = aa + 2
+    for j, rij in enumerate(MACHINE):
+        for i, c in enumerate(rij):
+            if c != '.': B[oy + j, ox + i] = kl[c]
+    b[plek] = B[plek]; return [(plek & gl_ & ~hout & (B >= aa) & (B < aa + 3), wa, wa), (plek & (B == pe), me, me)], plek & hout & (B != aa + 3)
 
 
 def marmerplaat(b, wi, pe, me, k_, sch):
@@ -199,7 +275,9 @@ def marmerplaat(b, wi, pe, me, k_, sch):
 
 
 def kantoor():
-    s = _kantoor(); beelden(s, (64, 16, 56, 40), [_kantoor(v) for v in (.46, .26, -.46, -.26)], 5, [0, 2, 1, 2, 0, 4, 3, 4]); s.paletten = PALET.get(s.naam); return s
+    st = [_kantoor(v) for v in (0., .42, .24, -.42, -.24)]; s = st[0]
+    dek = {t: [np.where(s.anders.get(t, s.img) == (s.kalen.get(t, s.kaal)), q.kalen.get(t, q.kaal), s.anders.get(t, s.img)) for q in st] for t in range(3)}
+    s.film((80, 24, 48, 32), dek, 5, [0, 2, 1, 2, 0, 4, 3, 4]); s.paletten = PALET.get(s.naam); return s
 
 
 SCENES = [labanda, kantoor]

@@ -10652,3 +10652,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2387] - Nachtrit: licht van de goede kant; kleine sprites anders vragen
 - Het groene licht op de rails komt nu van rechts het perron op, net als Hexpress zelf (gemeld door Jordi). Nieuwe opname in `extra_sprites/nachtrit/nachtrit_rom.mp4`.
 - De verkleinde Batango, Slakoth, Smeargle en Flamigo verloren te veel. Nieuwe vragen in de Gemini-balie, nu met weinig detail en een echte overworld als voorbeeld (`extra_sprites/R7.md`).
+
+### [v.0.0.2388] - Switi Moksi City: ronde 5
+- Huizen van ronde 3 terug met hele daken en schaduw, nieuwe kroon voor de gymboom, drie soorten palmen, duidelijkere struiken, strooien parasol in de hoek van La Caltura en weer een donkere bosrand (`docs/concept/kaarten/switimoksi/r5/`). Wacht op Jordi, nog niet in de ROM.

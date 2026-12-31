@@ -1,6 +1,32 @@
-# Switi Moksi City: ronde 4 (31 dec)
+# Switi Moksi City: ronde 5 (31 dec)
 
 **Status: wacht op Jordi, niet in de ROM.**
+
+- `r5/`: `naast_r4.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`.
+- Maken: `python3 tools/concept/kaarten/switimoksi5.py <uitmap>`. Huizen en gym: `switi_bouw5.py`; bomen, palmen, struiken en parasol: `switi_natuur5.py`; de rest komt uit ronde 4.
+
+## Jordi over ronde 4
+"beter, de boom van de gym is nog steeds te vlekkerig en valt daardoor uit de toon, de palmbomen zijn beter, maar lijken net wat teveel op elkaar (misschien 2 of 3 verchillende afwisselen?) en de bladeren zijn net niet gedefinieerd genoeg, samen voor de struiken, net teveel een vlek. De huisjes helemaal ombouwen was niet wat ik bedoelde, nu zijn ze weer teveel een 2d plaatje, eerder waren ze echt veel beter, alleen soms net wat afgeknipt en net niet helemaal het juiste perspectief/schaduw etc. Parasollen gaat weer hetzelfde fout als eerst, het perspectief, hadden we net gefixed, tof met de stro boven kant overigens, maar die moet weer goed gezet worden, en weet niet of ik de lichtere bebossing tov de donkere als vooruitgang zie"
+
+## Wat er veranderd is
+- **Huizen:** die van ronde 3 terug, met een dak in de opbouw van La Caltura (achtervlak, nok, voorvlak, rand), niets afgeknipt, schaduw onder de dakrand.
+- **Gymboom en grote boom:** kroon uit duidelijke bladerbossen, zonder losse vlekjes.
+- **Palmen:** drie soorten (kokospalm, dubbele palm, lage palm) met losse blaadjes. **Struiken:** in dezelfde bladerbossen als de bomen.
+- **Parasol:** vorm en hoek pixel voor pixel van La Caltura, het doek in strokleuren.
+- **Bosrand:** weer donker.
+- Keuze van Claude: het dak van de gym is ook aangepast, zodat het bij de huizen past; de lage palm staat alleen in zuid, omdat noord vol zit.
+
+## Gecontroleerd
+Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen (861 en 876 metatiles; 141 en 183 tegels samengevoegd). Eén blinde keuring per soort voorwerp; daarna zijn zuilendak, zuilvoeten, stam en parasol nog verbeterd, dat is niet opnieuw blind gekeurd. Niet in de emulator getest.
+
+## Bekend (niet door Jordi genoemd, dus niet aangepast)
+De bus is grotendeels een zijaanzicht, banken zijn vrij frontaal, de vrouw op de steiger staat op de rand.
+
+---
+
+# Switi Moksi City: ronde 4 (31 dec)
+
+**Status: afgekeurd, vervangen door ronde 5.**
 
 - `r4/`: `naast_r3.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`.
 - Maken: `python3 tools/concept/kaarten/switimoksi4.py <uitmap> snel`. Gebouwen, kramen, bus en parasol: `switi_bouw4.py`; bomen, palm, struik en boot: `switi_natuur4.py`; één voorwerp in een stukje echte kaart bekijken: `switi_proef4.py`.

@@ -113,8 +113,14 @@ def mix(partijen,naam,lang=132):
     for s,nt,g,pan,drum in partijen:
         for a,d,p,v,*gl in nt:
             y=noot(s,p,d*Z,drum,*gl)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
-            q=bl if naam.startswith('zaag5') and s[:-1] in STUK else o
+            q=bl if naam[:5] in('zaag5','zaag6') and s[:-1] in STUK else o
             q[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);q[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
+    if bl.any() and naam.startswith('zaag6'):   # climax: vanaf het slotakkoord harder en feller (harder geblazen koper is ook scherper)
+        extra=4 if 'tel_langer' in naam else 0;t=np.arange(n)/SR/Z+8;sterk=np.interp(t,(23.5,24,28,31+extra,32+extra),(.92,1.0,1.0,1.1,1.1))
+        for c in(0,1):
+            f=np.fft.rfft(bl[:,c]);h=np.fft.rfftfreq(n,1/SR);hoog=np.fft.irfft(f*np.clip(np.log2(np.maximum(h,1)/900),0,1),n)
+            bl[:,c]=(bl[:,c]+hoog*np.interp(t,(23.5,24,32+extra),(0,.15,.4)))*sterk
+        c_=2.0*np.sqrt((bl[int(16*Z*SR):int(24*Z*SR)]**2).mean());bl=c_*np.tanh(bl/c_)      # pieken rond maken, anders drukt de climax de groove weg
     if bl.any():                               # een kleine ruimte om de blazers: vroege weerkaatsingen en een korte staart
         rg=np.random.default_rng(3);L_=int(.45*SR);t=np.arange(L_)/SR;ir=rg.normal(size=(L_,2))*np.exp(-t/.09)[:,None]*(t>.012)[:,None]
         ir=np.apply_along_axis(lambda x:np.convolve(x,np.ones(3)/3,'same'),0,ir);ir/=np.sqrt((ir**2).sum(0))
@@ -288,7 +294,7 @@ if __name__=='__main__':
             rest=J6[0][0][3:]
             J6=[(st('1',1,1)+rest,'zaag4_E1_echte_stoten_drie_man',112),(st('1',.8,1)+st('2',.65,-1.3)+rest,'zaag4_E1_echte_stoten_zes_man',112)]
         if STO and 'band' in os.environ['RONDE']:  # ronde 5: zes echte muzikanten; ieder een noot tegelijk, eigen opname, eigen timing, stemming en plek
-            def band(eigen):
+            def band(eigen,slot=((24,1.4),(27,.8),(28,3.7)),land=(32,1.5)):
                 sp={k:[] for k in('trompet1','trompet3','alt1','tenor1','tenor3','bari1')}
                 def z(k,a,l,t):sp[k].append((a,l,t))
                 for k,top in enumerate((63,61,59,57)):
@@ -298,19 +304,30 @@ if __name__=='__main__':
                             for w,d in(('trompet1',0),('trompet3',-3 if eigen else 0),('alt1',0 if eigen else -3),('tenor1',-3),('tenor3',-8 if eigen else -3)):z(w,a,l,t+d)
                         else:                      # vraag: alleen saxen
                             for w,d in(('alt1',0),('tenor1',-3 if eigen else 0),('tenor3',-8 if eigen else 0),('bari1',-12)):z(w,a,l,t+d)
-                for a,l in((24,1.4),(27,.8),(28,3.7)):
+                for a,l in slot:
                     for w,t in(('trompet1',63),('trompet3',60),('alt1',57),('tenor1',57),('tenor3',51 if eigen else 57),('bari1',41)):z(w,a,l,t)
-                for w,t in(('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,32,1.5,t)
+                for w,t in(('trompet1',58),('trompet3',58),('alt1',58),('tenor1',58),('tenor3',46 if eigen else 58),('bari1',46)):z(w,*land,t)
                 rg=random.Random(7);u=[]
                 for (w,nt),(ms,ct,g,pn) in zip(sp.items(),((0,3,.40,.5),(11,-6,.34,.8),(5,5,.30,.05),(9,-4,.36,-.35),(17,7,.30,-.75),(-3,0,.52,-.15))):
                     for soort,sel in(('st_',[x for x in nt if x[1]<=2]),('ho_',[x for x in nt if x[1]>2])):
                         n=[[a+(ms+rg.gauss(0,6))/1000/Z,max(l,.95)*rg.uniform(.85,1.2),t+(ct+rg.gauss(0,4))/100,(118 if l>1.2 else 106)+rg.uniform(-8,5),-rg.uniform(.1,.6 if 'trompet' not in w else .25)] for a,l,t in sel]
+                        if 'climax' in os.environ['RONDE']:n=[[a,max(l,.95),t+ct/200,118 if l>1.2 else 106] for a,l,t in sel]      # precies gelijk (Jordi: 'klinkt niet goed om ze niet in sync te laten spelen')
                         if n:u.append(b(soort+w,n,g,pn))
                 return u
             rest=[(q[0],q[1],q[2]*.7,*q[3:]) if q[0]=='vinger' else q for q in J6[0][0][3:]]     # bas 3 dB zachter (Jordi: 'iets te luid')
+            if 'climax' in os.environ['RONDE']:        # bas 5a (gekozen door Jordi): om de maat stopt de lange C eerder
+                for q in rest:
+                    if q[0]=='vinger':
+                        cs=[x for x in q[1] if x[1]==3];print('lange C op',[x[0] for x in cs])
+                        for x in cs[1::2]:x[1]=2.0
             na=lambda pt,d:[(q[0],[[x[0]+d,*x[1:]] for x in q[1]],*q[2:]) for q in pt]
             oud=[(q[0],q[1],q[2]*1.0,*q[3:]) for q in st('1',.8,1)+st('2',.65,-1.3)]
             J6=[(band(0)+rest,'zaag5_E1_band_zelfde_noten',112),(band(1)+rest,'zaag5_E1_band_eigen_partijen',112),(oud+na(band(0),32)+na(band(1),64),'zaag5_alleen_blazers_oud_dan_1_dan_2',100)]
+            if 'climax' in os.environ['RONDE']:
+                w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
+                print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
+            if 'climax' in os.environ['RONDE']:J6=[(band(0,((24,2.5),(27,1.0),(28,3.9)),(32,3.6))+rest,'zaag6c_E1_gelijk_climax_1_zelfde_lengte',112),
+                (band(0,((24,2.5),(27,1.0),(28,7.6)),(36,3.6))+na(rest,4),'zaag6c_E1_gelijk_climax_2_een_tel_langer',116)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

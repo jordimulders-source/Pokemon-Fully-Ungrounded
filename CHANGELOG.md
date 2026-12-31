@@ -10584,7 +10584,21 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2372] - Overworlds: staan ze op de grond?
 - Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.
 
-### [v.0.0.2373] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
+### [v.0.0.2373] - Gulpin en Swalot in de dex
+- Jordi: "Gulpin en Swalot erbij". Allebei in de ROM en de battle sim, met stats en moves uit Ungrounded; de dex telt nu 569 nummers.
+- Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
+- Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
+- Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2374] - Overworlds staan op de grond
+- Pumakay, Yakuray en Mamallpa staan drie pixels lager op hun schaduw, Scrapstack en Regicosmo één. Pumakay kreeg de kleinere schaduw van Dialga. Aan de tekeningen is niets veranderd; bekeken in de emulator.
+
+### [v.0.0.2375] - Pokémon Center: ballen zoals in Emerald, pc met diepte
+- Jordi: "de pokeballs zijn een beetje te willekeurig verspreid", "de pc is nog steeds teveel 2d en de vending machine te vlekkerig". Zijn vermoeden klopt: in Emerald verschijnen de ballen in de machine pas bij het genezen.
+- Machine leeg met zes houders, twee sierballen op de balie, de andere losse ballen weg. Pc opnieuw met ronde vormen, automaat met zes grote blikjes.
+- Beelden in `docs/concept/kaarten/interieur/r9/`. Nog niet in de ROM.
+
+### [v.0.0.2376] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
 - Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
 - Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
 - Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.

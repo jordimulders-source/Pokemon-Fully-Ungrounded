@@ -20,13 +20,13 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 9: Pokémon Center zoals in Emerald (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Gymfinale van Ground (Salvador): zandloper barst, zaal loopt vol zand | `docs/concept/gevechtsachtergronden/r6/in_game_finale_ground.gif` |
 | Bug-gym: drie ontwerpen maken met Gemini (praalwagens, de hal in rust, de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
 | Gymfinale van Ice: wat bedoel je met "ijsvlokken" (scherven ijs of zachte vlokken), en mag de sneeuwtint uit tijdens de finale? Dragon: puls is nu blauw | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Spooktrein (versie 2): goed zo, en op welke plek in de game; bij Bleb Florp kiezen tussen voorstel 1 (alles is ingepakt) en 2 (op het plafond) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
-| Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
+| Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: De Veelvraat bouwen (Gulpin en Swalot zitten in de dex, 31 dec); Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: alle acht af; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
@@ -39,7 +39,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Extra sprites van Pokémon: **overworlds lager zetten zodat ze niet zweven (`extra_sprites/perspectief/voor_na.png`) en rok van Mamallpa: wacht op akkoord**; 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; treinplan met Hexpress (`extra_sprites/R4.md`, onderaan; station staat in de ROM, `docs/concept/kaarten/station/`); oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
+| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; treinplan met Hexpress (`extra_sprites/R4.md`, onderaan; station staat in de ROM, `docs/concept/kaarten/station/`); oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |

@@ -329,3 +329,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **`sh()` geeft ja/nee terug:** hoogtes vergelijken met `np.roll`, anders blijft alles boven hoogte 1 kaal.
 - **Hooguit ±100 warps per kaart:** warpnummers 126 en 127 zijn van de engine; brede uitgangen zijn afgekapt op 45 cellen (`gang`).
 - **Iets onder water laten zien:** het gewone gebouw in twee kleuren van het water zetten (verzonken stad van Alto Bay); losse streepjes herkende de blinde keurder niet.
+- **Kijk bij een bekend gebouw eerst hoe Emerald het doet** (render de echte kaart, lees het effect in `src/field_effect.c`): wat alleen tijdens een animatie bestaat, zoals de ballen in de geneesmachine, hoort niet vast in de kamer. "Te 2D" los je op met ronde en bolle vormen, niet met meer details.

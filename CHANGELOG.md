@@ -10533,3 +10533,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2361] - Wagogogon rijdt mee, van schroot
 - Jordi: "ik vind wagogogon wel erachter kunnen, maar niet met hout, het moet schroot zijn." Ronde 2 van Hexpress (groter, vier beelden) en Wagogogon (schroot, wielen, vier beelden) staat in de balie.
+
+### [v.0.0.2362] - Gymleaders: overworlds af
+- Alle acht overworlds zijn goedgekeurd door Jordi.

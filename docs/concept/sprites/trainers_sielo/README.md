@@ -37,6 +37,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".
 - Jordi, 31 dec, letterlijk: "ik wil een vrouwelijke trainer in carnaval outfit, maar nog naam bedenken". Naam: **Samba Queen** (Jordi, 31 dec: "samba queen is goed").
+- Jordi, 31 dec, letterlijk: "Verder wil ik Tourist toevoegen voor beide geslachten".
 
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 

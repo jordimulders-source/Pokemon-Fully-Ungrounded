@@ -992,25 +992,14 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_WOLKEN2",
-      "name": "Wolken2_Layout",
-      "width": 76,
-      "height": 60,
-      "primary_tileset": "gTileset_Sielo_wolken20",
-      "secondary_tileset": "gTileset_Sielo_wolken21",
-      "border_filepath": "data/layouts/Wolken2/border.bin",
-      "blockdata_filepath": "data/layouts/Wolken2/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_WOLKEN3",
-      "name": "Wolken3_Layout",
+      "id": "LAYOUT_DONDERWOLKEN",
+      "name": "Donderwolken_Layout",
       "width": 64,
       "height": 70,
-      "primary_tileset": "gTileset_Sielo_wolken30",
-      "secondary_tileset": "gTileset_Sielo_wolken31",
-      "border_filepath": "data/layouts/Wolken3/border.bin",
-      "blockdata_filepath": "data/layouts/Wolken3/map.bin",
+      "primary_tileset": "gTileset_Sielo_donderwolken0",
+      "secondary_tileset": "gTileset_Sielo_donderwolken1",
+      "border_filepath": "data/layouts/Donderwolken/border.bin",
+      "blockdata_filepath": "data/layouts/Donderwolken/map.bin",
       "layout_version": "emerald"
     }
   ]

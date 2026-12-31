@@ -1699,23 +1699,6 @@ VIGOROTH
 Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
-=== TRAINER_SIELO_NUBLADO ===
-Name: Nublado
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move / Try To Faint
-
-SKARMORY
-Level: 47
-IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
-
-CASTFORM_NORMAL
-Level: 47
-IVs: 19 HP / 19 Atk / 19 Def / 19 SpA / 19 SpD / 19 Spe
-
 === TRAINER_SIELO_TORMENTA ===
 Name: Tormenta
 Class: Bird Keeper

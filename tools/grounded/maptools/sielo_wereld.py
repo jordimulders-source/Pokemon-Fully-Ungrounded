@@ -70,7 +70,7 @@ scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'
     oerwouddorp='COPA CABAÑA',koffiedorp='BUENAS TAZAS',meren='CHOCOLAGO',rivierdorp='MERCANOA',vissersdorp='ÚLTIMO PUERTO',haven='PUERTO SIESTA',hoogmeer='ALTO BAY',
     kloofdorp='TERRAZUL',watervalstad='AGUARRIBA',wijnvallei='MALBECA',galapagos='ISLAS CURIOSAS',league='MACHU PIKACHU',kratervallei='LUNA SECA',tafelberg='MESA PERDIDA',
     sneeuwtoppen='DIENTES BLANCOS',gletsjer='HIELO VIEJO',waterval='GARGANTA FALLS',kleurenberg='PAINTED MOUNTAINS',nevelwoud='SHADY WOODS',verdronkenwoud='IGAPÓ FOREST',kruinwoud='CANOPIA',
-    krimpwereld='HORMIGA FIELDS',zwammenrijk='SHROOMVILLE',feewereld='GNOMETOPIA',wolken='CLOUD CONCOURSE',wolken2='CLOUD CONCOURSE',wolken3='CLOUD CONCOURSE',verlaten_ruines='SILENT RUINS',psychictempel='TEMPLE OF CHANGE',schroothoop='STATION UNKNOWN',
+    krimpwereld='HORMIGA FIELDS',zwammenrijk='SHROOMVILLE',feewereld='GNOMETOPIA',wolken='CLOUD CONCOURSE',donderwolken='CLOUD CONCOURSE',verlaten_ruines='SILENT RUINS',psychictempel='TEMPLE OF CHANGE',schroothoop='STATION UNKNOWN',
     kruinen='CANOPIA',
     glitchcity='PLACEHOLDER TOWN',onweersmoeras='BLACKOUT BOG',spoortunnel='RUSTY RAILS',ijsgrot='MIRROR CAVE',lagunegrot='GEYSER GROTTO',kratergrot='THE STARGAZER',
     spooktunnel='MIDNIGHT LINE',gletsjergrot='MELTWATER CAVE',discogrot='CUEVA CLUB',ruimte='OUTER SIELO',

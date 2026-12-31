@@ -25,9 +25,8 @@ VAST = [                                                   # (plek, waar, soort 
     ('SCHROOTHOOP', 'l', 'SCRAPSTACK', 1, 'GULPIN'),       # de Schroothoop is de plek van Scrapstack
     ('WATERVALROUTE', 'l', 'MUK_HOENN', 1, 'SWALOT')]
 HAND = [                                                   # hele plek met de hand (volgorde = kans, zie PROCENT); de rest van Sielo blijft staan
-    # Cloud Concourse, zone 2 en 3 (Jordi, 30 dec: "uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu")
-    ('WOLKEN2', 'Wolken 2', 'lucht', 6, (45, 49), 8, 'SWABLU SWABLU_REGIONAL ALTARIA CASTFORM_NORMAL SKARMORY SPUTNOT EMOLGA ALTARIA_REGIONAL KILOWATTREL ORBIWATCH MINIOR_METEOR_RED DRAKLOAK'),
-    ('WOLKEN3', 'Wolken 3 (donderwolken)', 'lucht', 6, (47, 50), 8, 'SWABLU_REGIONAL ALTARIA_REGIONAL EMOLGA KILOWATTREL MAGNETON CASTFORM_NORMAL PICAPAU SKARMORY ROTOM VIKAVOLT PYROWYRM DRAKLOAK')]
+    # Cloud Concourse, de donderwolken (Jordi, 30 dec: "uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu")
+    ('DONDERWOLKEN', 'Donderwolken', 'lucht', 6, (47, 50), 8, 'SWABLU_REGIONAL ALTARIA_REGIONAL EMOLGA KILOWATTREL MAGNETON CASTFORM_NORMAL PICAPAU SKARMORY ROTOM VIKAVOLT PYROWYRM DRAKLOAK')]
 APART = collections.OrderedDict([                          # niet in het wild; plek is aan Jordi (verhaal, kaarten)
     ('Starters', 'PALPACA BANDOLINGO NOCTICUE'), ('Fossielen', 'PECKLITH GLYPTOT'), ('Static', 'HUACASA'),
     ('Legendaries', 'KUNTURAY PUMAKAY YAKURAY MAMALLPA REGIAQUA REGICOSMO MEW MEWTWO ZARUDE DEOXYS_NORMAL ARCEUS_NORMAL'),
@@ -206,7 +205,7 @@ def hoofd():
     for t in tab.values():                                 # Deerling en Sawsbuck: de game geeft zelf de vorm van het seizoen
         t[:] = list(dict.fromkeys(re.sub(r'^(DEERLING|SAWSBUCK)_\w+', r'\1_SPRING', x) for x in t))
     for k, naam, geb, fase, lv, kans, soorten in HAND:
-        w = next(i for i, p in enumerate(P) if p['k'] == 'WOLKEN') + int(k[-1]) - 1; l = soorten.split(); assert len(l) == SLOTS['l'] and all(x in D for x in l), k
+        w = next(i for i, p in enumerate(P) if p['k'] == 'WOLKEN') + 1; l = soorten.split(); assert len(l) == SLOTS['l'] and all(x in D for x in l), k
         P.insert(w, dict(k=k, naam=naam, geb=[geb], fase=fase, lv=lv, aan=dict(l=kans)))
         tab = {(i + (i >= w), m): x for (i, m), x in tab.items()}; tab[w, 'l'] = l
     G, B, T, mis = trek.lees(P, tab, D)

@@ -132,3 +132,5 @@ Jordi: "de solos gaat me niet lukken want ik merk dat ik water no get enemy aan 
 
 ## Opbouw, deel 1 (31 dec, wacht op Jordi)
 Goedgekeurde intro, een maat percussie, een maat met gitaren erbij, vanaf 6,9 s de volle groove met bas 5a, vier maten later de hoorns. Alle tien hoornzinnen van Jordi in zijn volgorde: vraag door de saxen, antwoord door de trompetten met de tenoren eronder; tussen zin 4 en 5 ruim twee maten stil, tussen zin 8 en 9 ruim een maat. Maken: `STOTEN=<map> RONDE=zaag2bandopbouw`.
+
+**Oordeel deel 1 (31 dec).** Jordi: "er gaat heel veel goed, alleen de stiltes zitten een beetje op gekke plekken", "als in de momenten dat de hoorns niet spelen". Zijn zinnen lopen in vakken van twee maten; de tweede stilte duurde een maat extra, waardoor zin 9 en 10 een maat uit dat ritme vielen. Nu is elke stilte precies een leeg vak (twee maten). Drie verdelingen, wachten op Jordi: `1A` na zin 4 en 8 · `1B` alleen na zin 8 · `1C` na zin 2 en 8. Niet na zin 6: die eindigt met een aanloopje naar zin 7.

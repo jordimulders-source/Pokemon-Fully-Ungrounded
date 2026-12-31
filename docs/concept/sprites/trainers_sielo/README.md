@@ -30,7 +30,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Open:** hoe oud de Twins worden.
 
-**Toch eruit (31 dec):** Jordi: "anders wordt het teveel ben ik bang?"; op Claudes voorstel om Hex Maniac, Lady, Engineer, Super Nerd en Runner te schrappen: "ja en er komen nog bij, evil teams, belangrijke characters etc". Dit gaat boven de keuzes per deel hierboven. Twee trainers in Sielo gebruiken nu Hex Maniac.
+**Toch eruit (31 dec):** Jordi: "anders wordt het teveel ben ik bang?"; op Claudes voorstel om Hex Maniac, Lady, Engineer, Super Nerd en Runner te schrappen: "ja en er komen nog bij, evil teams, belangrijke characters etc". Dit gaat boven de keuzes per deel hierboven. Twee trainers in Sielo gebruiken nu Hex Maniac. Man en vrouw blijven allebei: "nee de 13 classes met man en vrouw wil ik zo behouden".
 
 **Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers". Verduidelijkt: "nee ik bedoel dat we alle reizigers hebben, maar dat er meer dan normaal zijn is prima". Dus geen reizigers meer erbij. Daarna: "maar ook nog wat meer type specifieke" (classes).
 

@@ -20,9 +20,14 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - Dus eruit: School Kid, Ninja Boy, Rich Boy, Bug Maniac, Collector, Dragon Tamer, Parasol Lady, Swimming Triathlete, Interviewer, Sr & Jr, Old Couple. Hiker, Fisherman, Gaucho en Kabouter zijn al eigen ontwerpen en blijven. **Nog niet uit de ROM:** 5 trainers in Sielo gebruiken Ninja Boy (1), Dragon Tamer (1) of Parasol Lady (3).
 - Lezing van Claude: de class Triathlete wordt gesplitst in Cyclist en Runner. De Experts blijven, dus Old Lady komt naast Expert ♀.
 
-**Blijvers krijgen een ander design (Jordi, 31 dec), letterlijk:** "Allemaal met een ander design overigens, alleen battle girl blijft mogelijk hetzelfde met pallette swap". Dat zijn 33 fronts (♂ en ♀ apart geteld) plus Joga Bonito en Old Lady. Eerst korte ideeën per class aan Jordi, dan pas prompts (recept, punt 6).
+**Keuze deel 3, classes met alleen een Kanto-versie (Jordi, 31 dec), letterlijk:** "van kanto blijven de engineer, super nerd, biker, burglar, painter en gamer wordt gambler".
+- Dus eruit: Cue Ball, Juggler, Tamer, Channeler, Crush Kin, Cool Couple. Geen van deze classes staat nu in Sielo.
 
-**Open:** hoe oud de Twins worden; deel 3 (alleen Kanto) en deel 4 (personages).
+**Blijvers krijgen een ander design (Jordi, 31 dec), letterlijk:** "Allemaal met een ander design overigens, alleen battle girl blijft mogelijk hetzelfde met pallette swap". Dat zijn met deel 3 erbij 39 fronts (♂ en ♀ apart geteld) plus Joga Bonito en Old Lady. Eerst korte ideeën per class aan Jordi, dan pas prompts (recept, punt 6).
+
+**Open:** hoe oud de Twins worden; deel 4 (personages).
+
+**Designideeën van Claude, groep 1 (31 dec, voorstel, wacht op Jordi):** Cooltrainer ♂ = polospeler; Cooltrainer ♀ = amazone met vlecht en rijlaarzen; Expert ♂ = oude schaker op een krukje; Expert ♀ = oude tangodanseres; Lass = schoolmeisje in wit uniform (guardapolvo); Sailor = rivierschipper met pet en touw; Youngster = straatjongen met vlieger.
 
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".

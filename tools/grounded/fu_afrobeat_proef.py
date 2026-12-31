@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 6 in de huidige map (RONDE=zaag ervoor = zaag-intro's; RONDE=r1 t/m r5 = eerdere rondes)."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 7 in de huidige map (RONDE=zaag ervoor = zaag-intro's; RONDE=r1 t/m r6 = eerdere rondes)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -138,6 +138,9 @@ def funk(n,laat=0,glij=False,dood=False,lang={}):
 GEHUMD={9:[.7,.4,.6,.5,.4,.3,.7,.4],10:[.7,.7,.6,.6,.6,.5,.7,.6],12:[.7,.7,.8,.7,.7,.6,.7,.6],14:[.7,.9,.8,.8,.8,.7,.8,.7],
         0:[2.9,2.6,2.9,2.8,2.7,2.8,3,2.7],3:[2,1.9,1.2,1.7,1.6,1.1,1.3,2],5:[1.3,1,2.7,1.3,1.1,1.3,1.5,1.3]}
 STERK={9:1,10:.99,12:.83,14:.6,0:.87,3:.57,5:.54}
+# ronde 7: snappy aanloop uit de hum (mediane lengtes), slot langer en niet zachter wegzakkend, elk rondje gelijk: plek -> (kracht, lengte)
+VAST={9:(114,.5),10:(116,.6),12:(104,.7),14:(98,.8),0:(124,2.8),3:(108,1.8),5:(110,3)}
+vast=lambda n,laat=0:[[a+(laat if a%16 else 0),VAST[int(a)%16][1],p,VAST[int(a)%16][0]] for a,d,p,v in n]
 def gehumd(n):
     return [[a,GEHUMD[int(a)%16][int((a+7)//16-1)%8],p,122*STERK[int(a)%16]**.45] for a,d,p,v in n]
 # zaag-intro (31 dec): per tel 3 halve tonen omlaag en 1 omhoog, van Bb4 in zes tellen naar A3; S = saxen, T = trompetten, X = allemaal
@@ -184,9 +187,10 @@ if __name__=='__main__':
     J4=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r4_bas_%d_%s'%(i,x)) for (i,n),x in zip(M,('accenten','leunt_achterover','met_dode_noten'))]
     J5=[([b('vinger',funk(B,.16,True,lang=x),.46,0)]+Q+[SHTU]+G,'r5_bas_'+n) for n,x in(('1_drie_noten_langer',LANG1),('2_alles_klinkt_door',LANG2))]
     J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r6_bas_'+x) for n,x in((gehumd(B),'1_precies_zoals_gehumd'),(funk(B,.16,True,lang={3:1.6,5:3.6}),'2_laatste_twee_langer'))]
+    J7=[([b('vinger',vast(B,w),.46,0)]+Q+[SHTU]+G,'r7_bas_'+x) for w,x in((0,'1_strak'),(.16,'2_leunt_achterover'))]
     if 'zaag' in os.environ.get('RONDE',''):
         J6=[(zaag(z)+[vanaf(q,32) for q in CON3+[TIK3,SHTU]]+[vanaf(q,48) for q in G]+[vanaf(q,64) for q in KIT3]+[vanaf(b('vinger',funk(B,.16,True,lang={3:1.6,5:3.6}),.46,0),57)],'zaag_'+n,112)
             for z,n in zip('ABCDEF',('A_verdeeld','B_met_gaten','C_steeds_korter','D_gaten_dan_korter','E_kort_als_firered','F_kort_als_emerald'))]
         J6=[([(q[0],[[x[0]-w,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],112-w) for j,w in zip(J6,(0,0,0,0,8,12))]
-    if 'r1' not in os.environ.get('RONDE','r6'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6
+    if 'r1' not in os.environ.get('RONDE','r7'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6 if any(q in os.environ.get('RONDE','') for q in('r6','zaag')) else J7
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

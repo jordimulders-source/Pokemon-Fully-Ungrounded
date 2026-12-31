@@ -70,3 +70,6 @@ Zaag door saxen (vraag) en trompetten (antwoord), landing op Bb, dan een maat pe
 Maken: `RONDE=zaag python3.11 tools/grounded/fu_afrobeat_proef.py <map>`.
 
 **Waarvoor:** Jordi (31 dec): "grote kans trouwens dat dit een battle theme wordt voor een unique character zit ik me te bedenken". Nog niet besloten; welk personage zei hij niet.
+
+## Bas, ronde 7 (31 dec, wacht op Jordi)
+Jordi over ronde 6: "Ja in mn hum is het begin net wat snappier, maar zakt die daarna meer weg. Plus ik hoor de inconsistentie idd". Dus: korte aanloop uit de hum, laatste twee noten langer en niet weggezakt, elk rondje gelijk. 1 strak op de tel · 2 een fractie (20 ms) achter de drums, behalve op tel 1. Zaag-intro's: nog geen oordeel.

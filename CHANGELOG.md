@@ -10685,5 +10685,12 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - De rechte regenboogbruggen zijn nu bogen in zachte kleuren die aan beide kanten in de wolk landen; de regenbogen op de achtergrond hebben dezelfde kleuren.
 - De bliksem in de wolkgrot is een vertakte schicht met gloed.
 
+<<<<<<< Updated upstream
 ### [v.0.0.2396] - Switi Moksi City: bus in de tinten van de stad en nettere deuren
 - De bus heeft de kleuren, het glas en de schaduw van de huizen eromheen. Alle deuren volgen nu het goedgekeurde recept van La Caltura; Center en Mart hebben een echte dubbele deur (`docs/concept/kaarten/switimoksi/r6/bus.png` en `deuren.png`). Nog niet in de ROM.
+=======
+### [v.0.0.2397] - Cloud Concourse: stapelwolken en een klein wolkgrotje
+- De tempel is weg, en daarmee de deur naar Outer Sielo: de ruimte in gaan komt pas laat in het spel (Jordi).
+- De wolken zijn hoger gestapeld: de grootste heeft nu vijf lagen, vier andere hebben er drie.
+- Boven op de hoogste stapel zit een klein wolkgrotje met een Float Stone. Van binnen sta je tussen gestapelde pluimen.
+>>>>>>> Stashed changes

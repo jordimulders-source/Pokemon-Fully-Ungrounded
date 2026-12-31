@@ -16,6 +16,7 @@ De proef maakte een soort schaars op een route als je hem veel versloeg of ving.
 - **Code:** `src/fu_ecologie.c`. Alles volgt uit de klok (`GetSieloSeason`, `GetTimeOfDay`, het dagnummer), dus niets in de save. Gasten komen vóór de gewone tabel aan de beurt; een schaarse bewoner wordt vaker opnieuw getrokken.
 - **Altijd een bereikbare plek:** de plekken van een rondtrekker staan in duo's en elke dag zit hij op precies één van de twee.
 - **Zelf bekijken:** debugmenu Utilities → "Clock: +6 hours" en "Clock: +1 day" (een maand verder).
+- **Pokédex zegt ook wanneer** (Jordi, 31 dec: "ja in de pokedex ook gewoon zetten als dat kan wanneer je ze tegenkomt", "weer en tijden"): rechtsboven op het gebiedsscherm, bijvoorbeeld "Mostly at night", "Only by day, best in spring", "Also in snow, fog, storms" of "Moves daily"; zonder regel "Any time". De tekst volgt vanzelf uit `trek.txt` (`FuEco_GetWhenText`). Beeld: `pokedex_wanneer.png`.
 - Tests: `test/grounded/fu_ecologie.c`. Beeld: `gnomini_twee_dagen.png` (gebiedsscherm op twee dagen na elkaar, en Gnomad in Gnometopia).
 
 ## Later

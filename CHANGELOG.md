@@ -10574,3 +10574,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
 - Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
 - Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
+
+### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
+- Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.

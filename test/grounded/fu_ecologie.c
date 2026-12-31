@@ -3,6 +3,7 @@
 #include "grounded_forms.h"
 #include "random.h"
 #include "rtc.h"
+#include "string_util.h"
 #include "test/test.h"
 #include "wild_encounter.h"
 #include "constants/maps.h"
@@ -158,4 +159,20 @@ TEST("Levend Sielo: buiten Sielo's eigen regels blijft de gewone verdeling gelij
         seen += ChooseWildMonIndex_Land() == 0; // 20%
     EXPECT_GT(seen, 700);
     EXPECT_LT(seen, 900);
+}
+
+TEST("Levend Sielo: de Pokédex zegt wanneer je een soort tegenkomt")
+{
+    u8 text[64];
+
+    FuEco_GetWhenText(text, SPECIES_HOOTHOOT);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Mostly at night")), 0);
+    FuEco_GetWhenText(text, SPECIES_COMBEE);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Only by day, best in spring")), 0);
+    FuEco_GetWhenText(text, SPECIES_GNOMINI);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Moves daily")), 0);
+    FuEco_GetWhenText(text, SPECIES_CASTFORM_NORMAL);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Also in snow, fog, storms")), 0);
+    FuEco_GetWhenText(text, SPECIES_MUDBRAY);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Any time")), 0);
 }

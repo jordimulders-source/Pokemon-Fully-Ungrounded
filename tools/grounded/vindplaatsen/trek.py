@@ -38,6 +38,8 @@ def lees(P, tab, D):
             import glob
             for f in glob.glob(os.path.join(REPO, 'data/maps/*/map.json')):
                 j = json.load(open(f, encoding='utf-8')); weer[j['id'][4:]] = j['weather']
+            soort_weer = [t for w, t in (('SNOW', 'snow'), ('FOG', 'fog'), ('RAIN', 'storms'), ('SANDSTORM', 'sandstorms'), ('ASH', 'ash')) if any(w in weer.get(p['k'], '') for p in land)]
+            lees.weer = [(s, ', '.join(soort_weer)) for s, _ in soorten(v[1])]   # tekst voor de Pokédex
             for p in land:
                 if any(w in weer.get(p['k'], '') for w in WEER):
                     for s, pm in soorten(v[1]): gast(s, p['k'], 'l', pm)
@@ -76,6 +78,8 @@ def schrijf(G, B, T):
     for b in B: o.append(f"    {{ SPECIES_{b['s']}, {K(b['k']) if b['k'] != '*' else 'ECO_ANY_MAP, ECO_ANY_MAP'}, {GEBIED[b['m']]}, {{ {', '.join(map(str, b['pct']))} }} }},")
     o.append('};\n\n// kans in procenten: overdag, nacht\nstatic const struct EcoTime sTimes[] =\n{')
     for s, d, n in T: o.append(f'    {{ SPECIES_{s}, {d}, {n} }},')
+    o.append('};\n\nstatic const struct EcoWeather sWeathers[] =\n{')
+    for s, t in lees.weer: o.append(f'    {{ SPECIES_{s}, COMPOUND_STRING("{t}") }},')
     open(os.path.join(REPO, 'src/data/fu_ecologie.h'), 'w', encoding='utf-8').write('\n'.join(o) + '\n};\n')
 
 

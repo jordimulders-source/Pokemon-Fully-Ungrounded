@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200, 'piano_montuno2': 200, 'piano_montuno3': 220, 'piano_montuno4': 220}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200, 'piano_montuno2': 200, 'piano_montuno3': 220, 'piano_montuno4': 220, 'piano_montuno5': 220}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -250,6 +250,38 @@ def piano_montuno4():
             for i, n in enumerate('D4 E4 F4 F#4'.split()): lijn(b + 1, 8 + 2 * i, 2, n, 104 + 6 * i)
         else:
             for x, ln in ((2, 3), (6, 3), (12, 12)): greep(b + 1, x, ln, 'B4+D5+G5', 126); k.n('lh', b + 1, x, ln * .97, p('G3') + T, 122)
+    k.af(19, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1g = 1f met liggende hand (Jordi: "ik twijfel of maat 3 en 4 niet te hoog worden"); bovenste noot A A B C# D E F#
+@clip('Pianomontuno 5', 'wild', 'Alleen piano, 220: zelfde akkoorden en ritme als 4, maar de hand blijft liggen; de bovenste noot klimt in kleine stapjes.')
+def piano_montuno5():
+    k = K('piano_montuno5', 220, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 108, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')
+    def lijn(b, x, ln, n, v): k.n('rh', b, x, ln * .97, n, v); k.n('lh', b, x, ln * .97, p(n) - 12, v - 4)
+    def greep(b, x, ln, t, v, laag=None):
+        for z in t.split('+'): k.n('rh', b, x, ln * .97, z, v)
+        if laag: k.n('lh', b, x, ln * .97, laag, v - 4)
+    for i, n in enumerate('D3 F3 A3 D4 F4 A4 D5 F5'.split()): k.n('rh', 0, i, .97, n, 92 + 4 * i)
+    greep(0, 8, 4, 'G4+B4+D5', 122, 'G3'); greep(0, 14, 8, 'A4+C#5+E5', 126, 'A3')
+    for i, n in enumerate('A3 B3 C4 C#4'.split()): lijn(1, 8 + 2 * i, 2, n, 100 + 6 * i)
+    # (lijn op 0 3 5 7, greep op 2) (greep op 1, lijn op 3 4 6): Dm F | G A | Bb C
+    A = [('D4 D4 C#4 C4', 'F4+A4'), ('D4 D4 D#4 E4', 'G4+B4'), ('F4 F4 F#4 G4', 'Bb4+D5')]
+    B = [('F4+A4', 'C4 C4 C#4'), ('A4+C#5', 'E4 E4 E4'), ('C5+E5', 'G4 G4 G#4')]
+    for ronde in (0, 1):
+        for i in range(3):
+            b = 2 + ronde * 8 + i * 2; e = A[i][0].split(); t = B[i][1].split()
+            lijn(b, 0, 4, e[0], 118); lijn(b, 6, 4, e[1], 104); lijn(b, 10, 3, e[2], 106); lijn(b, 14, 4, e[3], 120)
+            lijn(b + 1, 6, 2, t[0], 104); lijn(b + 1, 8, 4, t[1], 112); lijn(b + 1, 12, 4, t[2], 112)
+            greep(b, 4, 2, A[i][1], 112); greep(b + 1, 2, 3, B[i][0], 118)
+        b = 8 + ronde * 8
+        lijn(b, 0, 4, 'A4', 124); greep(b, 4, 2, 'D5+F#5', 122); lijn(b, 6, 4, 'F#5', 114); lijn(b, 10, 4, 'D5', 114); lijn(b, 14, 2, 'A4', 114)
+        if ronde == 0:
+            greep(b + 1, 2, 3, 'F#4+A4+C5', 122, 'D3'); greep(b + 1, 6, 2, 'F#4+A4+C5', 118, 'D3')
+            for i, n in enumerate('A3 B3 C4 C#4'.split()): lijn(b + 1, 8 + 2 * i, 2, n, 104 + 6 * i)
+        else:
+            for x, ln in ((2, 3), (6, 3), (12, 12)): greep(b + 1, x, ln, 'F#4+A4+D5', 126, 'D3')
     k.af(19, ['rh', 'lh'], 1.2)
 
 

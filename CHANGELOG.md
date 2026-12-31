@@ -10575,7 +10575,34 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
 - Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
 
-### [v.0.0.NIEUW] - Steven, Brendan en de oude trainers weg
+### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
+- Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.
+
+### [v.0.0.2371] - Levend Sielo: weerlijst als voorstel
+- `docs/concept/ecologie/LIJST_WEER.md`: weer dat per dag wisselt en welke Pokémon daarop reageren. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2372] - Overworlds: staan ze op de grond?
+- Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.
+
+### [v.0.0.2373] - Gulpin en Swalot in de dex
+- Jordi: "Gulpin en Swalot erbij". Allebei in de ROM en de battle sim, met stats en moves uit Ungrounded; de dex telt nu 569 nummers.
+- Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
+- Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
+- Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2374] - Overworlds staan op de grond
+- Pumakay, Yakuray en Mamallpa staan drie pixels lager op hun schaduw, Scrapstack en Regicosmo één. Pumakay kreeg de kleinere schaduw van Dialga. Aan de tekeningen is niets veranderd; bekeken in de emulator.
+
+### [v.0.0.2375] - Pokémon Center: ballen zoals in Emerald, pc met diepte
+- Jordi: "de pokeballs zijn een beetje te willekeurig verspreid", "de pc is nog steeds teveel 2d en de vending machine te vlekkerig". Zijn vermoeden klopt: in Emerald verschijnen de ballen in de machine pas bij het genezen.
+- Machine leeg met zes houders, twee sierballen op de balie, de andere losse ballen weg. Pc opnieuw met ronde vormen, automaat met zes grote blikjes.
+- Beelden in `docs/concept/kaarten/interieur/r9/`. Nog niet in de ROM.
+
+### [v.0.0.2376] - Switi Moksi City ronde 4: alles opnieuw getekend
+- Alle gebouwen, kramen, boten, bomen, palmen en struiken opnieuw, met dunne lijnen in de stijl van La Caltura. Echte overworldsprites in de boten en achter de kramen, bessen uit de game op de toonbank. Wacht op Jordi, nog niet in de ROM.
+- Werkafspraken: niet snel opgeven, kaarten zelf tekenen, per asset keuren met perspectief voorop, goede assets hergebruiken.
+
+### [v.0.0.2377] - Steven, Brendan en de oude trainers weg
 - Jordi: "zorg dat debugmenu en test gevechten niet meer steven en brendan gebruiken en haal de fights met oudere trainers uit de battle sim".
 - Battle sim: de 93 trainers uit Ungrounded en "Random Ungrounded" zijn eruit. Over: random teams, je eigen teams en de showcase-teams.
 - Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.

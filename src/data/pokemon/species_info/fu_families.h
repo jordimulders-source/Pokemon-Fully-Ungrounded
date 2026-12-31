@@ -8009,7 +8009,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         OVERWORLD(
             sPicTable_Pumakay,
             SIZE_64x64,
-            SHADOW_SIZE_L,
+            SHADOW_SIZE_M,
             TRACKS_NONE,
             sAnimTable_Stilstaand,
             gOverworldPalette_Pumakay,

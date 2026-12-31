@@ -42,6 +42,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Niet interpreteren (Jordi, 5 nov: "vanaf nu ga je niet meer dingen interpreteren die ik niet zeg"):** geef Jordi's woorden letterlijk door; vul niets in wat hij niet zei (geen eigen kenmerken, geen versmalde of verbrede lezing). Is iets onduidelijk: vragen, niet invullen.
 - **Verbeteren, niet meepraten (Jordi, 26 dec: "als ik dingen zeg die niet kloppen verbeter me he", "daar heb ik meer aan dan meepraten"):** klopt iets niet, zeg het dan meteen, met wat er wel klopt en hoe zeker dat is.
 - **Autonoom (Jordi, 9 okt en 27 nov: "ga aub werken zonder overal mijn goedkeuring voor te vragen"):** ga zelf door met taken uit `TODO.md` deel 1, van boven naar beneden; alleen eindresultaten en echte ontwerpkeuzes aan Jordi voorleggen.
+- **Niet zo snel opgeven (Jordi, 31 dec: "moet je niet lui opgeven na 2 matige pogingen", "noteer in de way of working dat je niet zo zielig snel moet opgeven"):** is een ronde afgekeurd, dan itereren en bijwerken op zijn punten. Niet van aanpak wisselen of een besproken afspraak loslaten.
 - **Zo weinig mogelijk moeite, zo veel mogelijk bereiken (Jordi, 9 okt):** hergebruik kaarten, tilesets, scripts en teams; plaatshouders voor intro's en thema's; alleen het riskante testen; dure onderdelen uitstellen en melden.
 - **Alle versies tonen (Jordi, 16 dec: "ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt"; "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar"):** toon elke gemaakte versie op één vel (ook wat Claude of een keurder afkeurt) en pas daarna alleen aan wat hij noemt. Niet bij kaarten: daar alleen de nieuwe ronde naast de vorige (Jordi, 30 dec).
 - **Goedgekeurd = afblijven:** wat Jordi heeft goedgekeurd, wijzig je niet meer zonder dat hij erom vraagt.
@@ -58,7 +59,7 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Game en battle sim lopen altijd parallel** (Jordi, 18 dec): alles wat in de game komt, komt ook in de sim.
 - **Types, abilities en evoluties altijd uit de repo**, nooit uit het geheugen of van internet: veel soorten zijn herzien.
 - **Debugmenu blijft aan** (`DEBUG_OVERWORLD_MENU` en `DEBUG_BATTLE_MENU` in `include/config/debug.h`). Mail en Magikarp-levels niet aanpassen.
-- **ROM-ruimte:** ±12,9 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
+- **ROM-ruimte:** ±12,5 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
 - **Grenzen:** flags via `FLAG_GROUNDED(n)`, trainer-id's max. 1199, max. 128 kaarten per kaartgroep; nieuwe save-velden alleen achteraan SaveBlock1.
 
 ## Bouwen en testen
@@ -81,7 +82,7 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 
 | Onderdeel | Stand |
 |---|---|
-| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 567 nummers |
+| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 569 nummers |
 | Sprites | fronts, ruggen en iconen af; frame 2 van 89 soorten opnieuw via Gemini, pas als Jordi het zegt; trainers van Sielo lopen |
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
 | Gyms en dungeons | acht gebouwen, zes speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel, net als de proef met een eigen vorm (Nevado Pass, Rusty Rails (Spoortunnel)) |

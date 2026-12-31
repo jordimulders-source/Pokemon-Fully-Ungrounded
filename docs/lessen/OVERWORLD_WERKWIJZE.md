@@ -45,6 +45,14 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Kleine voorwerpen (knuffel, beeldje) maakt Gemini twee keer te groot als er geen voorbeeld op maat bij zit; geef de knuffels van Emerald mee (`extra_sprites/ronde3/knuffels_voorbeeld.png`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
+## Staat hij op de grond? (Jordi, 31 dec: "ik twijfel namelijk over het perspectief, of ze echt op de map staan of zweven")
+- De schaduw beslaat de onderste vijf pixelrijen van het vak. De onderste poot hoort daar middenin: 1 of 2 lege rijen onder de sprite (Dialga, Groudon, Rayquaza: 1; Regi's: 2). Bij 4 lege rijen raken de voeten alleen de bovenrand en zweeft hij.
+- `createvobject` geeft geen schaduw: beoordeel een overworld alleen als echt object op een kaart (`OBJ_EVENT_GFX_VAR_0` in `map.json`, tijdelijk).
+- **De hoogte op de schaduw "maakt echt een enorm verschil" (Jordi, 31 dec):** eerst goed neerzetten (`extra_sprites/lager.py`), dan pas oordelen over het perspectief. De rok van Mamallpa leek een rechte streep, maar bleek daarna goed. Bij viervoeters staan de achterpoten van voren gezien iets hoger dan de voorpoten.
+- **Kleur bij draaien:** alle aanzichten delen één palet van vijftien kleuren, dus tinten veranderen niet; alleen de verdeling licht en schaduw. Van achteren iets donkerder is normaal (Groudon 13%, Yakuray 8% op het lijf).
+- **Lat voor gewone Pokémon (Jordi, 31 dec, over Varoom):** "ook geen mooie sprite, dus we hoeven niet extreem kritisch te zijn voor de reguliere pokemon, al is het streven wel beter dan varoom te bouwen".
+- Vergelijking: `extra_sprites/perspectief/`.
+
 ## Lat (Jordi, 19 nov)
 "ik vind hem ook gewoon af, de overworld sprites hoeven allemaal niet perfect te zijn, ze moeten herkenbaar zijn en consistent". Dus weinig rondes: zodra hij herkenbaar is en consistent met de bestaande overworldsprites, is hij af.
 

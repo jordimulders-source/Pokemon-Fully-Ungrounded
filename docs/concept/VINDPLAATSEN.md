@@ -6,8 +6,8 @@
 
 ## In cijfers
 
-- **601 soorten**, regional forms meegeteld (567 dexnummers).
-- **449** in het wild, **131** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
+- **603 soorten**, regional forms meegeteld (569 dexnummers).
+- **451** in het wild, **131** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
 - 59 plekken, 57 gras- en grottabellen, 20 surftabellen, 31 vistabellen.
 
 ## Zo werkt het
@@ -26,14 +26,14 @@ Aantal lijnen dat je vóór die gym in het wild kunt vangen (opgeteld, op type v
 | Vóór | Bug | Cosmic | Dark | Dragon | Electric | Fairy | Fighting | Fire | Flying | Ghost | Grass | Ground | Ice | Normal | Poison | Psychic | Rock | Steel | Water |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | gym 1 | 1 | 0 | 2 | 0 | 3 | 0 | 2 | 0 | 2 | 2 | 0 | 5 | 0 | 5 | 1 | 1 | 3 | 3 | 3 |
-| gym 2 | 7 | 0 | 10 | 1 | 7 | 2 | 3 | 2 | 6 | 3 | 1 | 8 | 15 | 7 | 7 | 2 | 3 | 7 | 5 |
-| gym 3 | 10 | 10 | 12 | 3 | 8 | 5 | 5 | 9 | 10 | 5 | 5 | 18 | 15 | 8 | 10 | 5 | 8 | 10 | 6 |
-| gym 4 | 13 | 11 | 14 | 7 | 11 | 7 | 7 | 12 | 22 | 13 | 12 | 23 | 15 | 18 | 12 | 12 | 11 | 12 | 17 |
-| gym 5 | 22 | 12 | 16 | 8 | 15 | 10 | 9 | 15 | 30 | 16 | 18 | 26 | 17 | 27 | 18 | 13 | 14 | 14 | 39 |
-| gym 6 | 31 | 12 | 20 | 12 | 21 | 12 | 10 | 16 | 38 | 24 | 28 | 27 | 17 | 35 | 26 | 15 | 14 | 15 | 50 |
-| gym 7 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 26 | 16 | 14 | 15 | 50 |
-| gym 8 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 26 | 16 | 14 | 15 | 50 |
-| League | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 26 | 16 | 14 | 15 | 50 |
+| gym 2 | 7 | 0 | 10 | 1 | 7 | 2 | 3 | 2 | 6 | 3 | 1 | 8 | 15 | 7 | 8 | 2 | 3 | 7 | 5 |
+| gym 3 | 10 | 10 | 12 | 3 | 8 | 5 | 5 | 9 | 10 | 5 | 5 | 18 | 15 | 8 | 11 | 5 | 8 | 10 | 6 |
+| gym 4 | 13 | 11 | 14 | 7 | 11 | 7 | 7 | 12 | 22 | 13 | 12 | 23 | 15 | 18 | 13 | 12 | 11 | 12 | 17 |
+| gym 5 | 22 | 12 | 16 | 8 | 15 | 10 | 9 | 15 | 30 | 16 | 18 | 26 | 17 | 27 | 19 | 13 | 14 | 14 | 39 |
+| gym 6 | 31 | 12 | 20 | 12 | 21 | 12 | 10 | 16 | 38 | 24 | 28 | 27 | 17 | 35 | 27 | 15 | 14 | 15 | 50 |
+| gym 7 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
+| gym 8 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
+| League | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
 
 ## Per plek
 
@@ -52,7 +52,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 |---|---|---|---|---|---|
 | Nevado Pass (Bergroute) | hoogvlakte, sneeuw | 8–12 | **Caterpie**, **Wooloo**, **Wooper**, **Ledyba**, **Kricketot**, **Delibird**, **Hummlet**, **Swablu (regional)**, **Blipbug**, **Rufflet (regional)**, **Smoochum**, **Cryogonal** | – | Magikarp, **Wooper**, Barboach, Poliwag, **Poliwag (regional)** |
 | Mirror Cave (IJsgrot) | sneeuw, vrieskou, grot | 11–13 | **Snover**, **Snom**, **Sloshie**, **Swinub**, **Bergmite**, **Spheal**, **Vulpix (Alola)**, **Sneasel**, **Sandshrew (Alola)**, **Globsnail**, **Absol**, **Frigibax** | – | – |
-| Riel Road (Spoorroute) | industrie, hoogvlakte, grasland | 16–18 | **Grimer (Hoenn)**, **Stunky**, **Flytron**, Voltorb, **Purrloin**, **Pawniard**, **Abra (regional)**, **Scraggy**, **Meowth (Galar)**, **Tinkatink**, **Rotom**, **Toxel** | – | Magikarp, Barboach, Poliwag, **Wooper** |
+| Riel Road (Spoorroute) | industrie, hoogvlakte, grasland | 16–18 | **Grimer (Hoenn)**, **Stunky**, **Flytron**, **Gulpin**, **Purrloin**, **Pawniard**, **Abra (regional)**, **Scraggy**, **Meowth (Galar)**, **Tinkatink**, **Rotom**, **Toxel** | – | Magikarp, Barboach, Poliwag, **Wooper** |
 | Station Unknown (Schroothoop) | industrie | 18–21 | **Purrloin**, **Grimer (Hoenn)**, **Stunky**, **Koffing**, **Trubbish**, Scrapstack, **Scraggy**, **Houndour**, **Growlithe**, **Kadabra (regional)**, **Rotom**, **Tinkatink** | – | – |
 
 ### Vóór gym 3
@@ -88,19 +88,19 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Chocolago (Meren) | bos, zoetwater | 40–43 | **Shroomish**, **Hoothoot**, **Capybarrel**, Deerling, **Pineco**, **Combee**, **Scatterbug**, **Impidimp**, **Stufful**, **Emolga**, **Smeargle**, **Zorua** | **Masquerain**, **Chewtle**, **Stunfisk**, **Dewpider**, **Floatzel** | Poliwhirl, Palpitoad, **Basculin (Red Striped)**, **Basculin (White Striped)**, Blobble, **Slowbro**, Feebas, **Dragonair** |
 | Hielo Viejo (Gletsjer) | sneeuw, vrieskou, kust | 42–45 | **Piloswine**, **Saunowman**, **Abomasnow**, **Eiscue**, **Clionice**, **Sawsbuck**, **Avalugg**, **Ninetales (Alola)**, **Sealeo**, Cryogonal, **Jynx (regional)**, **Arctibax** | **Shellder**, **Seel**, **Toxapex**, **Golisopod**, **Lapras** | **Shellder**, **Dewgong**, **Qwilfish**, **Wailmer**, **Pincurchin (regional)**, **Seadra**, **Poliwhirl (regional)**, **Toxapex** |
 | Meltwater Cave (Gletsjergrot) | sneeuw, vrieskou, grot | 43–46 | Frosmoth, Snover, **Piloswine**, Delibird, **Eiscue**, **Avalugg**, **Sawsbuck**, **Sandslash (Alola)**, **Yetitowel**, Cryogonal, **Arctibax**, **Walrein** | – | – |
-| Tango Coast (Kustpad) | kust, zee (water) | 44–46 | **Wingull**, **Krabby**, **Swellow**, **Wattrel**, **Wimpod**, **Exeggcute**, **Mareanie**, **Squawkabilly (Yellow)**, **Tropius**, **Sandygast**, **Cramorant**, **Walrein** | **Tentacool**, **Corsola**, **Clauncher**, **Finizen**, **Dhelmise** | **Staryu**, **Arrokuda**, **Remoraid**, **Pincurchin (regional)**, **Horsea**, **Qwilfish**, **Wailmer**, **Pincurchin** |
+| Tango Coast (Kustpad) | kust, zee (water) | 44–46 | **Wingull**, **Swalot**, **Krabby**, **Wattrel**, **Wimpod**, **Exeggcute**, **Mareanie**, **Squawkabilly (Yellow)**, **Tropius**, **Sandygast**, **Cramorant**, **Walrein** | **Tentacool**, **Corsola**, **Clauncher**, **Finizen**, **Dhelmise** | **Staryu**, **Arrokuda**, **Remoraid**, **Pincurchin (regional)**, **Horsea**, **Qwilfish**, **Wailmer**, **Pincurchin** |
 
 ### Vóór gym 6
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Yerba Road (Watervalroute) | industrie, jungle, zoetwater (water) | 46–48 | **Garbodor**, **Paras**, **Guaraneye**, **Muk (Hoenn)**, **Slakoth**, **Bellsprout**, **Scrafty**, **Bisharp**, **Perrserker**, **Conkeldurr**, **Ditto**, **Toxtricity (Low Key)** | – | Quagsire, Basculin (Red Striped), Slowpoke, Basculin (White Striped), **Basculin (Blue Striped)**, **Eelektrik**, **Sharpedo**, Dratini |
+| Yerba Road (Watervalroute) | industrie, jungle, zoetwater (water) | 46–48 | **Garbodor**, **Paras**, **Guaraneye**, **Slakoth**, **Bellsprout**, **Scrafty**, **Bisharp**, **Muk (Hoenn)**, **Perrserker**, **Conkeldurr**, **Ditto**, **Toxtricity (Low Key)** | – | Quagsire, Basculin (Red Striped), Slowpoke, Basculin (White Striped), **Basculin (Blue Striped)**, **Eelektrik**, **Sharpedo**, Dratini |
 | Garganta Falls (Waterval) | jungle, zoetwater | 48–50 | **Pikipek**, **Venonat**, **Grubbin**, **Tangela**, **Aipom**, **Picapau**, **Stinkling**, **Joltik**, **Seviper**, **Bootoo**, **Scyther**, **Kecleon** | **Lombre**, Golduck, Dewpider, **Carvanha**, **Tynamo** | Poliwhirl, Basculin (Red Striped), Basculin (White Striped), **Carvanha**, **Tynamo**, **Basculin (Blue Striped)**, Blobble, Dragonair |
 | Hormiga Fields (Krimpwereld) | insecten, paddenstoelen, zoetwater (water) | 50–52 | **Morelull**, **Forretress**, **Venipede**, **Ledian**, **Foongus**, **Kricketune**, **Volbeat**, **Illumise**, **Yanma**, **Galvantula**, **Ninjask**, **Pinsir** | – | Whiscash, Poliwhirl, Basculin (White Striped), Stunfisk, Blobble, Slowbro, Feebas, Dragonair |
 | Marea Coast (Strandroute) | kust, jungle, zee (water) | 51–53 | **Pelipper**, **Gloom**, **Squawkabilly (Green)**, **Kilowattrel**, **Croagunk**, **Chatot**, **Pitaling**, **Squawkabilly (Blue)**, Tropius, Cramorant, Squawkabilly (Yellow), **Palossand** | **Tentacruel**, **Gloom (regional)**, Pincurchin, **Clawitzer**, **Dragalge** | **Kingler**, Staryu, **Octillery**, Pincurchin, Toxapex, **Wailord**, **Tatsugiri (Curly)**, **Tatsugiri (Stretchy)** |
 | Midnight Line (Spooktunnel) | spook, industrie | 44–48 | **Skuntank**, **Weezing**, **Dusclops**, **Banette**, Oricorio (Sensu), **Drowzee**, Misdreavus, **Phantump**, **Lampent**, **Gimmighoul (Roaming)**, **Mimikyu**, **Spiritomb** | – | – |
 | Cloud Concourse (Wolken) | lucht | 44–48 | **Altaria**, Swablu, Castform, Sputnot, Swablu (regional), Skarmory, **Orbiwatch**, **Altaria (regional)**, Axolaunch, Minior (Meteor Red), **Pyrowyrm**, **Drakloak** | – | – |
-| Azul Strait (Zeeroute) | zee, kust | 47–50 | **Pelipper**, Krabby, **Squawkabilly (Green)**, Swellow, **Kilowattrel**, Cramorant, Oricorio (Cumbia), Squawkabilly (Yellow), Tropius, **Squawkabilly (Blue)**, Golisopod, **Palossand** | **Oddish (regional)**, **Inkay**, **Mantyke**, **Frillish**, **Alomomola** | **Barraskewda**, **Tentacruel**, **Lanturn**, Qwilfish, Seadra, **Malamar**, **Tatsugiri (Droopy)**, **Tatsugiri (Curly)** |
+| Azul Strait (Zeeroute) | zee, kust | 47–50 | **Pelipper**, Krabby, **Squawkabilly (Green)**, **Swellow**, **Kilowattrel**, Cramorant, Oricorio (Cumbia), Squawkabilly (Yellow), Tropius, **Squawkabilly (Blue)**, Golisopod, **Palossand** | **Oddish (regional)**, **Inkay**, **Mantyke**, **Frillish**, **Alomomola** | **Barraskewda**, **Tentacruel**, **Lanturn**, Qwilfish, Seadra, **Malamar**, **Tatsugiri (Droopy)**, **Tatsugiri (Curly)** |
 | Onderwater | diepzee, zee | 47–51 | – | **Chinchou**, **Skrelp**, **Malamar**, **Jellicent**, **Corsola (Galar)** | – |
 
 ### Vóór gym 7
@@ -217,7 +217,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Seel | Water | Hielo Viejo (Gletsjer) 30% (surfen) |
 | Dewgong | Ice/Fairy | Hielo Viejo (Gletsjer) 30% (Old Rod); Último Puerto (Vissersdorp) 60% (Good Rod) · evolutie: Seel, lv 34 |
 | Grimer (Hoenn) | Poison/Ground | Riel Road (Spoorroute) 20%; Station Unknown (Schroothoop) 20% |
-| Muk (Hoenn) | Poison/Ground | Yerba Road (Watervalroute) 10% · evolutie: Grimer (Hoenn), lv 38 |
+| Muk (Hoenn) | Poison/Ground | Yerba Road (Watervalroute) 5% · evolutie: Grimer (Hoenn), lv 38 |
 | Shellder | Water | Hielo Viejo (Gletsjer) 70% (Old Rod); Hielo Viejo (Gletsjer) 60% (surfen); Último Puerto (Vissersdorp) 20% (Good Rod) |
 | Cloyster | Water/Ice | evolutie: Shellder, Water Stone |
 | Gastly | Ghost/Poison | Rusty Rails (Spoortunnel) 4% |
@@ -225,9 +225,9 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Gengar | Ghost | Shroomville (Zwammenrijk) 1% · evolutie: Haunter, lv 37 |
 | Drowzee | Psychic | Midnight Line (Spooktunnel) 10% |
 | Hypno | Psychic/Dark | Temple of Change (Psychic tempel) 5%; Shroomville (Zwammenrijk) 5% · evolutie: Drowzee, lv 26 |
-| Krabby | Water | Tango Coast (Kustpad) 20%; Azul Strait (Zeeroute) 20% |
+| Krabby | Water | Tango Coast (Kustpad) 10%; Azul Strait (Zeeroute) 20% |
 | Kingler | Water | Marea Coast (Strandroute) 70% (Old Rod); Islas Curiosas (Galápagos) 60% (Good Rod); Último Puerto (Vissersdorp) 20% · evolutie: Krabby, lv 28 |
-| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
+| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Placeholder Town (Glitch city) 10% |
 | Electrode | Electric | Placeholder Town (Glitch city) 20% · evolutie: Voltorb, lv 30 |
 | Exeggcute | Grass/Psychic | Tango Coast (Kustpad) 10%; Kruinwoud, in de kruinen 10%; Mesa Perdida (Tafelberg) 10% |
 | Exeggutor | Grass/Psychic | evolutie: Exeggcute, Leaf Stone |
@@ -337,7 +337,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Ludicolo | Water/Grass | evolutie: Lombre, Water Stone |
 | Ludicolo (regional) | Ground/Fighting | evolutie: Lombre (regional), Sun Stone |
 | Taillow | Flying | Orilla Walk (Meerroute) 20% |
-| Swellow | Flying | Tango Coast (Kustpad) 10%; Azul Strait (Zeeroute) 10%; Último Puerto (Vissersdorp) 10% · evolutie: Taillow, lv 22 |
+| Swellow | Flying | Azul Strait (Zeeroute) 10%; Último Puerto (Vissersdorp) 10% · evolutie: Taillow, lv 22 |
 | Wingull | Water/Flying | Tango Coast (Kustpad) 20% |
 | Pelipper | Water/Flying | Azul Strait (Zeeroute) 20%; Marea Coast (Strandroute) 20%; Último Puerto (Vissersdorp) 10% · evolutie: Wingull, lv 25 |
 | Surskit | Bug/Water | Alto Bay (Hoog meer) 20%; Shady Woods (Nevelwoud) 30% (surfen) |
@@ -361,6 +361,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Volbeat | Fire/Electric | Hormiga Fields (Krimpwereld) 5%; Igapó Forest (Verdronken woud) 10% |
 | Illumise | Bug/Electric | Hormiga Fields (Krimpwereld) 5%; Blackout Bog (Onweersmoeras) 10%; Igapó Forest (Verdronken woud) 10% |
 | Roselia | Grass/Poison | Inti Trail 1 (Inkapad) 20% · evolutie: Budew, lv 15 |
+| Gulpin | Poison | Riel Road (Spoorroute) 10% |
+| Swalot | Poison | Tango Coast (Kustpad) 20% · evolutie: Gulpin, lv 26 |
 | Carvanha | Water/Dark | Garganta Falls (Waterval) 20% (Good Rod); Garganta Falls (Waterval) 4% (surfen); Shady Woods (Nevelwoud) 60% (Good Rod); Canopia (Kruinwoud) 60% (Good Rod); en 2 meer |
 | Sharpedo | Water/Dark | Yerba Road (Watervalroute) 4% (Super Rod); Temple of Change (Psychic tempel) 40% (Super Rod); Gnometopia (Fairy wereld) 15% (Super Rod); Corriente Walk (Rivierroute) 30% (surfen); en 3 meer · evolutie: Carvanha, lv 28 |
 | Wailmer | Water | Hielo Viejo (Gletsjer) 20% (Good Rod); Tango Coast (Kustpad) 4% (Super Rod) |
@@ -471,7 +473,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Krookodile | Ground/Dark | evolutie: Krokorok, lv 35 |
 | Maractus | Grass | Dulce Dunes (Woestijnroute) 1% |
 | Scraggy | Dark/Fighting | Riel Road (Spoorroute) 5%; Station Unknown (Schroothoop) 5% |
-| Scrafty | Dark/Fighting | Yerba Road (Watervalroute) 5% · evolutie: Scraggy, lv 31 |
+| Scrafty | Dark/Fighting | Yerba Road (Watervalroute) 10% · evolutie: Scraggy, lv 31 |
 | Sigilyph | Cosmic/Flying | Dulce Dunes (Woestijnroute) 10%; Inti Trail 2 (Inkapad) 10% |
 | Yamask | Ghost | Dulce Dunes (Woestijnroute) 10% |
 | Cofagrigus | Ghost | Temple of Change (Psychic tempel) 5%; Silent Ruins (Verlaten ruïnes) 10%; Inti Trail 2 (Inkapad) 5% · evolutie: Yamask, lv 27 |

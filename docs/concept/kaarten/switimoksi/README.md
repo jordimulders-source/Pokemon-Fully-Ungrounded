@@ -1,6 +1,30 @@
-# Switi Moksi City: ronde 3 (30 dec)
+# Switi Moksi City: ronde 4 (31 dec)
 
 **Status: wacht op Jordi, niet in de ROM.**
+
+- `r4/`: `naast_r3.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`.
+- Maken: `python3 tools/concept/kaarten/switimoksi4.py <uitmap> snel`. Gebouwen, kramen, bus en parasol: `switi_bouw4.py`; bomen, palm, struik en boot: `switi_natuur4.py`; één voorwerp in een stukje echte kaart bekijken: `switi_proef4.py`.
+
+## Jordi over ronde 3
+"nep mensen in een boot in een game waar je ook echte mensen hebt, waarom?", "marktkramen die 2d zijn met nep spullen", "huizen die deels afgeknipt zijn", "perspectief dat wederom niet klopt", "bomen die veel te plat 2d zijn", "struiken zijn ook niet mooi", "eigenlijk vrij weinig wat er echt goed uit ziet". Tussendoor over ronde 4: "de boten zijn wat te dik belijnd, palmboom vind ik vooral de bladeren niet netjes, de andere bomen een combinatie van te vlekkerig en te dik omlijnd", "houd vooral de goede artstijl aan van wat we al goedgekeurd hebben".
+
+## Wat er veranderd is
+- Alle gebouwen, kramen, bomen, struiken, palmen, boten, de bus, parasols, kratten, lelies en het riet opnieuw getekend, met een lijn van 1 pixel. De indeling van ronde 3 is gebleven.
+- In de boten en achter de kramen staan echte overworldsprites; op de kramen liggen bessen uit de game.
+- Bus weg uit de westelijke uitgang, doodlopend pad weg, palmen niet meer voor mensen of half op een rand.
+- Keuze van Claude: bananenplanten vervangen door dezelfde palm; markthal met één groen dak; hut met schilddak in plaats van een A-vorm; kademuur met voegen.
+
+## Gecontroleerd
+Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen (noord 820, zuid 834 metatiles; 56 en 108 tegels samengevoegd, hooguit 9 pixels per tegel anders). Twee blinde keuringen per asset; na de tweede zijn bus, kademuur, riet, hut, bamboemuur, zandgrond en waslijn nog verbeterd, dat is niet opnieuw blind gekeurd. Niet in de emulator getest.
+
+## Bekend
+De bosrand herhaalt één boom; de boten lezen nog wat van opzij; de vrouw op de steiger staat links op de rand; de bus blijft grotendeels een zijaanzicht.
+
+---
+
+# Switi Moksi City: ronde 3 (30 dec)
+
+**Status: afgekeurd, vervangen door ronde 4.**
 
 - `r3/`: `geheel.png`, `noord.png`, `zuid.png`, `schermen.png`, `rivier.gif`, `gebouwen.png`, `alle_versies.png` (ronde 2, alle tussenversies en de eindversie).
 - Maken: `python3 tools/concept/kaarten/switimoksi3.py <uitmap>`; nieuwe onderdelen in `switi_geb3.py`.

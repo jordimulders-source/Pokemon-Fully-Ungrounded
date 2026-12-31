@@ -200,3 +200,8 @@ static const struct EcoTime sTimes[] =
     { SPECIES_COMBEE, 100, 0 },
     { SPECIES_SUNKERN, 100, 0 },
 };
+
+static const struct EcoWeather sWeathers[] =
+{
+    { SPECIES_CASTFORM_NORMAL, COMPOUND_STRING("snow, fog, storms") },
+};

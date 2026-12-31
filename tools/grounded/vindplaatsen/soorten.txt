@@ -266,6 +266,7 @@ ROTOM | industrie, spook, glitch | 2 | z | l |
 TOXEL | industrie, moeras | 2 | z | l | 
 KOFFING | industrie | 2 | g | l | 
 TRUBBISH | industrie | 2 | g | l | 
+GULPIN | industrie | 2 | g | l | J: "Gulpin en Swalot erbij"; Swalot staat vast bij Malos Aires (VAST in vindplaatsen.py)
 STUNKY | industrie, woestijn, grasland | 2 | g | l | 
 SKORUPI | woestijn | 3 | g | l | 
 CROAGUNK | moeras, jungle | 5 | o | l | gifkikker

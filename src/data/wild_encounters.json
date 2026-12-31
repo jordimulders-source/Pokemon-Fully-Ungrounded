@@ -640,7 +640,7 @@
               {
                 "min_level": 16,
                 "max_level": 17,
-                "species": "SPECIES_VOLTORB"
+                "species": "SPECIES_GULPIN"
               },
               {
                 "min_level": 17,
@@ -2834,12 +2834,12 @@
               {
                 "min_level": 44,
                 "max_level": 45,
-                "species": "SPECIES_KRABBY"
+                "species": "SPECIES_SWALOT"
               },
               {
                 "min_level": 44,
                 "max_level": 45,
-                "species": "SPECIES_SWELLOW"
+                "species": "SPECIES_KRABBY"
               },
               {
                 "min_level": 44,
@@ -2998,11 +2998,6 @@
               {
                 "min_level": 46,
                 "max_level": 47,
-                "species": "SPECIES_MUK_HOENN"
-              },
-              {
-                "min_level": 47,
-                "max_level": 48,
                 "species": "SPECIES_SLAKOTH"
               },
               {
@@ -3019,6 +3014,11 @@
                 "min_level": 47,
                 "max_level": 48,
                 "species": "SPECIES_BISHARP"
+              },
+              {
+                "min_level": 47,
+                "max_level": 48,
+                "species": "SPECIES_MUK_HOENN"
               },
               {
                 "min_level": 47,

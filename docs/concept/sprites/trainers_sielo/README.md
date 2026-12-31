@@ -30,7 +30,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Open:** hoe oud de Twins worden.
 
-**Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers".
+**Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers". Daarna: "maar ook nog wat meer type specifieke" (classes).
 
 **Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 56 en 70 (acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
 

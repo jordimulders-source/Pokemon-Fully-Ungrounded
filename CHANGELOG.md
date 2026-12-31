@@ -10709,3 +10709,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2401] - Bug-gym met echte Pokémon gevraagd; kleine sprites op maat
 - De vragen voor de Bug-gym in de Gemini-balie gaan nu over echte Pokémon, met bijlagen: praalwagens van Ledyba, Caterpie en Yanma (elk een eigen taak), de hal en de stoet.
 - Batango, Slakoth, Smeargle en Flamigo kwamen precies op maat terug. Kleuren en omlijning aangepast aan de echte overworlds (`extra_sprites/R8.md`); nog niet in de ROM.
+
+### [v.0.0.2402] - Vijf modellen uit de Gemini-balie bekeken
+- Standbeelden van Dragonite, Hydreigon en Mosaguar, ruimtestation Cosmodome en knuffel Cuyby op echte pixels gezet (`extra_sprites/R9.md`); wachten op Jordi, nog niet in de ROM.
+- Slakoth: het lijf is goed, de kop wordt opnieuw gevraagd.

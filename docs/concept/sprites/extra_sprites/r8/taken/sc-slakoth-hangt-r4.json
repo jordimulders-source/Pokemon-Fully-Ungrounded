@@ -1,0 +1,13 @@
+{
+ "naam": "Slakoth, hangt ronde 4 (alleen de kop)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Het lijf is goed, maar de kop leest als een vogel. Alleen de kop opnieuw, met zijn echte overworld als voorbeeld.",
+ "prompt": "Image 1 is a tiny map sprite of the Pokémon Slakoth, hanging from a vine by its four paws. The body, the size and the colors are good. The HEAD is wrong: it looks like a bird.\nImage 2 is the real map sprite of the same Slakoth from the same game, walking to the left. Its head is right.\n\nDraw image 1 again and correct only the head, so that it is clearly the same Slakoth as in image 2.\n\nTHE HEAD:\n- It is a wide, flat, round head, 11 squares wide and 9 squares tall, tilted back lazily. It faces left, like now.\n- One big red patch covers the whole front of the face, like in image 2: 5 squares wide and 4 squares tall. The nose is part of this patch. No pink or red square sticks out in front of the face.\n- Inside the red patch is one half-closed eye: 2 white squares next to each other with 1 black square.\n- A small tuft of 3 dark short hairs on top of the head, like in image 2.\n- A thin dark line of 3 squares as a calm, sleepy mouth, under the red patch.\n\nKEEP everything else from image 1: the four arms and legs that hold the vine, the round body that hangs down, the dark stripes on the back at the bottom, the vine of 3 squares thick, the colors, the outline.\n\nKEEP THE SIZE. The canvas is 32 by 32 big squares, just like image 1. The drawing stays 28 squares wide and about 20 squares tall. Never use smaller squares.\n\nAVOID: a beak, a snout, a pointed nose, a bird, a bear, a long neck, open mouth, extra detail, a second Pokémon.\n\nGRAPHICS: pixel art like the small walking sprites of a Game Boy Advance Pokémon game. At most 12 colors, taken from images 1 and 2. Every pixel is one flat big square on the 32 by 32 grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text, no grid lines.",
+ "results": [],
+ "at": 1798724538993,
+ "bij": [
+  "a:36fce6169e2dcfc01e03855e2bfdbf7b",
+  "a:6a7ed4ef144c375b87415b6b0986dbe6"
+ ]
+}

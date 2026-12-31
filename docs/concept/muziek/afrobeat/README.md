@@ -63,3 +63,8 @@ Jordi over ronde 4: "wat betreft de bas denk ik dat een paar noten wat langer ge
 Jordi over ronde 5: "nee je hebt gelijk, het is minder funky nu, ik denk alleen de laatste 2 noten die iets langer moeten? wat doet mijn voiceclip precies?"
 **Gemeten lengtes in de voiceclip (mediaan over acht rondjes, in zestienden):** aanloop Bb 0,5 · Db 0,6 · C 0,7 · Ab 0,8 (kort en los, eerste twee het hardst); dan Bb op tel 1 2,8 (lang) · Db 1,6 · C 1,3 (zachter). Ronde 4 had de aanloop dus te lang en die Db vaak te kort.
 Clips: 1 precies zoals gehumd (lengtes per rondje en accenten uit de opname, strak op de tel, zonder glijders) · 2 ronde 4 nr. 2 met alleen de laatste twee noten (Db en C na tel 1) iets langer.
+
+## Zaag-intro, ronde 1 (31 dec, wacht op Jordi)
+Jordi: "en de zaag intros moet ik idd horen om iets nuttigs te kunnen zeggen"; "al is 13 sec misschien te lang voor het effect"; "probeer ook iets wat past bij de lengte van een firered/leafgreen/emerald intro".
+Zaag door saxen (vraag) en trompetten (antwoord), landing op Bb, dan een maat percussie, een maat met gitaren erbij en de groove. Clips: A verdeeld · B met de gaten van zijn bas · C steeds korter · D gaten, dan korter (alle vier 3,9 s zaag, groove op 7,9 s) · E lengte FireRed (zes tellen, 2,95 s; groove op 6,9 s) · F lengte Emerald (vijf tellen, 2,46 s; groove op 6,4 s). Bas = ronde 6 nr. 2, nog niet gekozen.
+Maken: `RONDE=zaag python3.11 tools/grounded/fu_afrobeat_proef.py <map>`.

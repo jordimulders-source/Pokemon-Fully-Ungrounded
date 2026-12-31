@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 6 in de huidige map (RONDE=r1 t/m r5 ervoor = eerdere rondes)."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 6 in de huidige map (RONDE=zaag ervoor = zaag-intro's; RONDE=r1 t/m r5 = eerdere rondes)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -140,6 +140,23 @@ GEHUMD={9:[.7,.4,.6,.5,.4,.3,.7,.4],10:[.7,.7,.6,.6,.6,.5,.7,.6],12:[.7,.7,.8,.7
 STERK={9:1,10:.99,12:.83,14:.6,0:.87,3:.57,5:.54}
 def gehumd(n):
     return [[a,GEHUMD[int(a)%16][int((a+7)//16-1)%8],p,122*STERK[int(a)%16]**.45] for a,d,p,v in n]
+# zaag-intro (31 dec): per tel 3 halve tonen omlaag en 1 omhoog, van Bb4 in zes tellen naar A3; S = saxen, T = trompetten, X = allemaal
+def zaag(soort):
+    g=lambda k,w,a:[(a+i,.85,70-2*k-i,w) for i in range(4)]               # groepje k van de zaag, begint op plek a
+    klim=[(24,.85,63,'S'),(25,.85,64,'S'),(26,.85,65,'T'),(27,.85,66,'T'),(28,.85,67,'S'),(29,.85,68,'S'),(30,2,69,'X')]
+    gat=[(0,2,70,'S'),(3,1.2,69,'S'),(5,2,67,'S'),(9,.85,68,'T'),(10,1.4,67,'T'),(12,1.4,66,'T'),(14,1.4,65,'T')]   # ritme van Jordi's bas
+    if soort=='A':n=sum([g(k,'ST'[k%2],4*k) for k in range(6)],[])+[(24,.9,57,'X'),(27,.9,57,'X'),(28,4,57,'X')]
+    if soort=='B':n=gat+[(16,2,64,'S'),(19,1.2,63,'S'),(21,2,61,'S'),(25,.85,62,'X'),(26,1.4,61,'X'),(28,1.4,59,'X'),(30,2,57,'X')]
+    if soort=='C':n=g(0,'S',0)+g(1,'S',4)+g(2,'T',8)+g(3,'T',12)+g(4,'S',16)+g(5,'T',20)+klim
+    if soort=='D':n=gat+g(3,'S',16)+g(4,'T',20)+klim
+    # korter, op verzoek van Jordi: zo lang als FireRed (2,8 s; zes tellen = 2,95 s) en Emerald (2,4 s; vijf tellen = 2,46 s)
+    if soort=='E':n=g(0,'S',8)+g(1,'T',12)+g(2,'S',16)+g(3,'T',20)+klim
+    if soort=='F':n=g(0,'S',12)+g(1,'T',16)+g(2,'S',20)+g(3,'T',24)+[(28,.9,57,'X'),(29.5,2.3,57,'X')]
+    n.append((32,.9,58 if soort in 'ABF' else 70,'X'))                      # landing op Bb, tegelijk met de percussie
+    k=lambda a,l:112+8*(l>1.9) if a%4 in(0,3) or l>1.3 else 92
+    sax_=[[a,l,p,k(a,l)] for a,l,p,w in n if w in 'SX'];tr=[[a,l,p,k(a,l)] for a,l,p,w in n if w in 'TX']
+    return [b('sax',sax_,.52,-.35),b('bari',[[a,l,p-12,v] for a,l,p,v in sax_],.42,-.45),b('trompet',tr,.50,.35),b('trompet',[[a,l,p+12 if soort in 'ABF' and a>=24 and p<60 else p,v] for a,l,p,v in tr],.22,.5)]
+vanaf=lambda partij,a:(partij[0],[x for x in partij[1] if a<=x[0]<112],*partij[2:])
 bas=lambda s,g=.42:(s,B,g,0,False)
 b=lambda s,n,g,pan:(s,n,g,pan,False)
 vraag=[x for x in H if x[0]<37 or 66<x[0]<97];antw=[x for x in H if x not in vraag]
@@ -167,5 +184,9 @@ if __name__=='__main__':
     J4=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r4_bas_%d_%s'%(i,x)) for (i,n),x in zip(M,('accenten','leunt_achterover','met_dode_noten'))]
     J5=[([b('vinger',funk(B,.16,True,lang=x),.46,0)]+Q+[SHTU]+G,'r5_bas_'+n) for n,x in(('1_drie_noten_langer',LANG1),('2_alles_klinkt_door',LANG2))]
     J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r6_bas_'+x) for n,x in((gehumd(B),'1_precies_zoals_gehumd'),(funk(B,.16,True,lang={3:1.6,5:3.6}),'2_laatste_twee_langer'))]
+    if 'zaag' in os.environ.get('RONDE',''):
+        J6=[(zaag(z)+[vanaf(q,32) for q in CON3+[TIK3,SHTU]]+[vanaf(q,48) for q in G]+[vanaf(q,64) for q in KIT3]+[vanaf(b('vinger',funk(B,.16,True,lang={3:1.6,5:3.6}),.46,0),57)],'zaag_'+n,112)
+            for z,n in zip('ABCDEF',('A_verdeeld','B_met_gaten','C_steeds_korter','D_gaten_dan_korter','E_kort_als_firered','F_kort_als_emerald'))]
+        J6=[([(q[0],[[x[0]-w,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],112-w) for j,w in zip(J6,(0,0,0,0,8,12))]
     if 'r1' not in os.environ.get('RONDE','r6'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

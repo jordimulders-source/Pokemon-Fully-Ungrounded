@@ -10741,3 +10741,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2410] - Bug-gym: werkplaats ronde 3 gevraagd
 - De prompt van ronde 2 klopte niet (deuren maar over de helft, geplakte sprites, Kricketot kwijt). De lege ruimte met dichte deuren is nu zelf gemaakt; alleen de acht beelden komen nog van Gemini.
+
+### [v.0.0.2411] - Bug-gym: beelden voor de werkplaats één voor één
+- Ronde 3 vroeg te veel tegelijk. Gemini maakt nu losse beelden, te beginnen met Ledinaut, Whirlipede en Combee; wij zetten ze zelf in de ruimte.

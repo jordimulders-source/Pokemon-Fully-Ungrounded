@@ -534,6 +534,36 @@
 "kaart": "Galapagos"
 },
 {
+"id": "starttown",
+"naam": "La Caltura",
+"werk": "Starttown",
+"groep": "Nieuw",
+"v": [
+"starttown"
+],
+"kaart": "StartTown"
+},
+{
+"id": "havenstad",
+"naam": "Malos Aires",
+"werk": "Havenstad",
+"groep": "Nieuw",
+"v": [
+"havenstad"
+],
+"kaart": "Havenstad"
+},
+{
+"id": "smeltkroes",
+"naam": "Switi Moksi City",
+"werk": "Smeltkroes",
+"groep": "Nieuw",
+"v": [
+"smeltkroes"
+],
+"kaart": "Smeltkroes"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

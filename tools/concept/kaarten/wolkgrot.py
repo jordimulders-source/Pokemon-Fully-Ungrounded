@@ -9,8 +9,22 @@ BOVEN=hx('98a0bc','8088a8','646c90','484e74','303454'); LIJN=hx('303454')[0]; GA
 P_=[(38,26,11,1),(53,19,13,2),(70,22,12,2),(85,31,11,1),(24,37,11,0),(39,38,13,1),(57,35,15,2),(75,38,14,2),(92,43,11,0),(14,50,11,0),(28,52,13,0),(44,52,12,1),(69,52,13,2),(85,55,12,1),(100,56,10,0),
  (9,66,9,0),(21,67,12,0),(36,68,11,1),(56,58,11,2),(76,68,11,2),(91,68,12,0),(103,69,8,0)]
 VOOR=[(12,78,8,0),(26,79,9,0),(39,78,8,1),(73,78,8,2),(86,79,9,1),(99,78,8,0)]; DEUR=[(49,72,10,2),(62,71,10,2),(56,78,9,2)]
-RAND=[(-1,9,12,0),(113,8,12,0),(12,3,13,0),(100,3,13,0),(27,4,12,0),(87,4,12,1),(42,3,13,1),(73,3,13,2),(57,2,14,2),(4,25,12,0),(108,24,12,0),(22,20,12,0),(92,20,12,1),(3,41,11,0),(109,41,11,0)]   # tegen de bovenrand van de kaart: de wolk loopt door buiten beeld
+RAND=[(-1,9,12,0),(113,8,12,0),(12,3,13,0),(100,3,13,0),(27,4,12,0),(87,4,12,1),(42,3,13,1),(73,3,13,2),(57,2,14,2),(4,25,12,0),(108,24,12,0),(22,20,12,0),(92,20,12,1),(3,41,11,0),(109,42,11,0)]   # tegen de bovenrand van de kaart: de wolk loopt door buiten beeld
 Y1=85
+def schicht(c,mx):
+    """bliksem diep in de opening: dunne, vertakte schicht van boven tot onder, met een blauwe gloed die de grot verlicht"""
+    from PIL import Image,ImageDraw
+    p=Image.new('L',(40,90)); d=ImageDraw.Draw(p); T=[(24,47),(20,54),(23,57),(16,65),(20,68),(17,75),(18,81)]
+    d.line(T,fill=2,width=2); d.line([(23,57),(28,62),(26,66),(29,70)],fill=1); d.line([(16,65),(12,69),(13,73)],fill=1); v=np.array(p)
+    yy,xx=np.nonzero(v); 
+    for y in range(47,85):
+        for x in range(4,36):
+            X=mx-20+x; q=tuple(int(u) for u in c.a[y,X,:3]); D=np.hypot(yy-y,xx-x).min()
+            if q not in [tuple(int(u) for u in g) for g in GAT]: continue                                  # alleen in het gat, niet over de pluimen
+            if v[y,x]: c.p(X,y,FLITS[0] if v[y,x]==2 else FLITS[1])
+            elif D<1.5: c.p(X,y,DONDER[1])
+            elif D<3.3: c.p(X,y,DONDER[3])
+            elif D<5.5: c.p(X,y,DONDER[4])
 def wolkgrot(open_=True,W=112,H=88,donder=False,rand=False):
     """donder=True: dezelfde grot van binnen het onweer gezien, helemaal donderwolk (je komt er bovenop uit)"""
     U=16 if rand else 0; W+=2*U                                                                           # met rand: een tegel breder aan elke kant
@@ -28,7 +42,7 @@ def wolkgrot(open_=True,W=112,H=88,donder=False,rand=False):
                 rand=r-d; s=(y-cy)/r+.22*(x-cx)/r; golf=.10*abs(math.sin((x-cx)*.42+i))                  # schaduw onderin met een bolle rand, net als onder onze wolkenvloer
                 t=0 if rand<2.2 and s<.25 else 1 if s<.42-golf else 2 if s<.78-golf else 3
                 c.p(x,y,R[t]); wie[y,x]=i
-        for j,i_,w in ((-.30,-.35,.5),(-.05,.15,.4)):                                                     # krulletje op het vlak
+        for j,i_,w in (((-.30,-.35,.5),(-.05,.15,.4)),(),((-.15,-.5,.6),),((-.35,.0,.45),),((.05,-.4,.35),(-.2,.1,.5)))[(i*3+cx)%5]:   # krulletjes: per pluim anders, of geen
             for x in range(int(cx+i_*r),int(cx+i_*r+w*r)): c.p(x,int(cy+j*r),R[0]); c.p(x+1,int(cy+j*r)+1,R[2])
     for i,q in enumerate(L):
         if open_ and i==N:                                                                          # eerst het gat, dan de pluimen ervoor
@@ -38,7 +52,7 @@ def wolkgrot(open_=True,W=112,H=88,donder=False,rand=False):
                     if g<0: continue
                     diep=min(g,(y-48)*.8); c.p(x,y,GAT[0] if diep<3 else GAT[1] if diep<7 else GAT[2]); wie[y,x]=90
             for x0,y0,r,k in ((39,59,6,2),(44,51,6,2),(56,46,7,2),(67,51,6,2),(72,59,6,2)): pluim(91,x0+U,y0,r,k)       # kraag van pluimen om de opening
-            for x,y in () if donder else ((59,58),(58,59),(58,60),(57,61),(57,62),(58,62),(59,62),(58,63),(57,64),(57,65),(56,66),(56,67)): c.p(x+U,y,FLITS[0] if y<64 else FLITS[1])
+            if not donder: schicht(c,mx)
         pluim(i,*q)
     vol=a[...,3]>0; o=a.copy()
     for y in range(H):

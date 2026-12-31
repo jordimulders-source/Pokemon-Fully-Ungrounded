@@ -63,7 +63,23 @@ def zoekpad(L,vrij,wand,a,b,WH,ruis,glad):
     p=[b]; tr=[]
     while van[p[-1]]: c,t=van[p[-1]]; p.append(c); t and tr.append(t)
     return p,tr
-def wolkland(k,T,d=26):
+def wolkstukken():
+    """verschillende stukken wolkenvloer van 32x32 (Jordi, 31 dec: "zorg ervoor dat niet elk stukje wolk hetzelfde eruit ziet"): 0 licht, 1 vlak, 2 schaduw"""
+    yy,xx=np.mgrid[0:32,0:32]; U=[]
+    def bult(t,B):                                              # platte wolkenbult: licht bovenop, zachte schaduw onder de bollen
+        v=np.zeros((32,32),bool)
+        for x,y,R in B: v|=(xx-x)**2+((yy-y)*1.25)**2<=R*R
+        o=np.zeros_like(v); o[:-2]=v[2:]; ond=v&~o; o2=np.zeros_like(v); o2[2:]=v[:-2]; t[v&~o2]=0; t[ond]=2
+    def veeg(t,x,y,b):                                          # dunne sliert
+        t[y,x:x+b]=2; t[y+1,x+2:x+b-3]=2; t[y-1,x+1:x+b-2]=0
+    for B,V in (([(10,15,7),(19,12,8),(25,17,5)],[]),([],[(5,9,13),(12,23,9)]),([(8,9,5),(14,8,4)],[(17,25,11)]),([(21,21,7),(13,23,5)],[(3,8,9)]),([],[(14,14,14)]),
+                ([(8,20,5),(16,17,8),(24,21,5)],[]),([(23,8,5)],[(4,19,8)]),([],[(3,26,10)]),([(12,12,8),(20,15,6)],[(16,27,10)]),([],[]),([],[(2,7,10)]),([],[(19,25,9)])):   # ook rustige stukken: daar mag een los wolkje liggen
+        L=[]                                                    # los per vorm, zodat een vorm er heel staat of helemaal niet
+        for q in ([B] if B else []): t=np.ones((32,32),int); bult(t,q); L.append(t)
+        for q in V: t=np.ones((32,32),int); veeg(t,*q); L.append(t)
+        U.append(L)
+    return U
+def wolkland(k,T,d=26,hoger=None):
     """vlak van bolle wolken: ronde randen, dikke zachte onderkant"""
     W_=WOLKR; m=np.zeros((k.ph+64,k.pw+64),bool); yy,xx=np.mgrid[-15:16,-15:16]
     for y,x in zip(*np.nonzero(T)):
@@ -72,15 +88,24 @@ def wolkland(k,T,d=26):
     m=m[32:-32,32:-32]; u=m.copy(); dep=np.zeros(m.shape,int)
     for q in range(1,d+1): s=sh(m,q,0); nw=s&~u; dep[nw]=q; u|=s
     rondje=((k.xx%16-8)**2)//9; w=u&~m; z=dep+rondje; k.zet(w,W_[2]); k.zet(w&(z>9),W_[3]); k.zet(w&(z>19),W_[4]); k.zet(w&(dep<=2),W_[1]); lk=w&(sh(~u,0,2)|sh(~u,0,-2)); k.zet(lk,W_[3])
-    t=np.ones((32,32),int)
-    for cx,cy,R in ((9,10,6),(25,24,5)):                        # krulletjes
-        for j in range(32):
-            for i in range(32):
-                e=math.hypot(i-cx,(j-cy)*1.3)
-                if R-1<=e<R and j<=cy+1: t[j,i]=2 if i>cx-2 else 0
-    for x,y,b in ((18,4,7),(20,5,8),(1,19,6),(2,20,8),(12,28,5),(26,13,5),(13,14,4)):     # zachte plooien
-        t[y,x:min(32,x+b)]=2; t[y-1,x+1:min(32,x+b-1)]=0
-    k.textuur(m,t,W_); k.zet(m&edge(m,4)&~sh(m,-5,0),W_[0]); k.zet(m&edge(m,3),W_[0]); return m
+    binnen=m.copy()
+    if hoger is not None:                                       # en niet half onder de hogere laag en zijn wand door
+        z=np.zeros(m.shape,bool); q=np.kron(hoger,np.ones((P,P),bool))
+        for a in (0,16,32): z|=sh(q,a,0)
+        binnen&=~z
+    #                                             # alleen hele vakjes van 8 ver van de rand: rust langs de rand, en minder losse tegels
+    for a in range(1,4): binnen&=sh(m,a*4,0)&sh(m,-a*4,0)&sh(m,0,a*4)&sh(m,0,-a*4)
+    h8,w8=m.shape[0]//8,m.shape[1]//8; binnen=np.kron(binnen[:h8*8,:w8*8].reshape(h8,8,w8,8).all((1,3)),np.ones((8,8),bool))
+    ST=wolkstukken(); r=random.Random(k.W*7+k.H); BH,BW=m.shape[0]//32+1,m.shape[1]//32+1; keus=np.zeros((BH,BW),int); t=np.ones((BH*32,BW*32),int)
+    for y in range(BH):                                         # nooit hetzelfde stuk naast, boven of schuin naast elkaar
+        for x in range(BW):
+            buur={keus[v,u] for v,u in ((y,x-1),(y-1,x),(y-1,x-1),(y-1,min(BW-1,x+1)),(y,x-2)) if v>=0 and u>=0}; keus[y,x]=r.choice([q for q in range(len(ST)) if q not in buur]); 
+            for v in ST[keus[y,x]]:
+                yy_,xx_=np.nonzero(v!=1); Y=yy_+y*32; X=xx_+x*32
+                if Y.max()<m.shape[0] and X.max()<m.shape[1] and binnen[Y,X].all(): t[Y,X]=v[yy_,xx_]
+    t=t[:m.shape[0],:m.shape[1]]
+    for q in range(3): k.zet(m&(t==q),W_[q])
+    k.zet(m&edge(m,4)&~sh(m,-5,0),W_[0]); k.zet(m&edge(m,3),W_[0]); return m
 WOLKR=hx('ffffff','fff4f8','f8d8f0','d8b0e8','a088d0'); NEVELP=hx('783090','c04890','c04890','c04890','c04890')
 def achtergrond(k,soort,seed=3,ramp=None):
     R=ramp or BUITEN[soort]; v=np.ones((k.ph,k.pw),bool); t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
@@ -168,7 +193,7 @@ def gebied(S,naam):
         B=BIO[bio[n]]; G,PP=B['G'],B['PP']; tm=T[n] if n or zweef or bt=='rots' else np.ones((H,W),bool)
         if bt=='rots' and n==0: tm=np.ones((H,W),bool)
         if 'landf' in S: S['landf'](k,T[n])
-        elif bio[n]=='wolk': wolkland(k,T[n]) 
+        elif bio[n]=='wolk': wolkland(k,T[n],hoger=T[n+1] if n+1<N else None)
         else: k.gras(rond(tm),G,B['n'][0],8+n,spik=B['n'][1])
         pn=p&(L==n)
         for x,y,h in trap:

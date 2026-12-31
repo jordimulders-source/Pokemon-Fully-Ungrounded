@@ -316,6 +316,7 @@ gSpecials::
 	def_special FuDungeon_Enter
 	def_special FuDungeon_Load
 	def_special FuDungeon_DoAction
+	def_special FuNightRide_Start
 	def_special Veel_Overgang
 	def_special Veel_Laden
 	def_special Veel_Hervat

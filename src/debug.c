@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_nachtrit.h"
 #include "fu_protagonist.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -246,6 +247,7 @@ static void DebugAction_Util_Weather(u8 taskId);
 static void DebugAction_Util_Weather_SelectId(u8 taskId);
 static void DebugAction_Util_WatchCredits(u8 taskId);
 static void DebugAction_Util_CheatStart(u8 taskId);
+static void DebugAction_Util_NightRide(u8 taskId);
 static void DebugAction_Util_ClockHours(u8 taskId);
 static void DebugAction_Util_ClockDay(u8 taskId);
 
@@ -561,6 +563,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
     { COMPOUND_STRING("Font Test…"),        DebugAction_ExecuteScript, Debug_EventScript_FontTest },
     { COMPOUND_STRING("Time Functions…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu, },
     { COMPOUND_STRING("Watch credits…"),    DebugAction_Util_WatchCredits },
+    { COMPOUND_STRING("Night ride (film)"), DebugAction_Util_NightRide }, // Fully Ungrounded: src/fu_nachtrit.c
     { COMPOUND_STRING("Cheat start"),       DebugAction_Util_CheatStart },
     { COMPOUND_STRING("Clock: +6 hours"),   DebugAction_Util_ClockHours },
     { COMPOUND_STRING("Clock: +1 day"),     DebugAction_Util_ClockDay },
@@ -1589,6 +1592,12 @@ static void DebugAction_Util_WatchCredits(u8 taskId)
 {
     Debug_DestroyMenu_Full(taskId);
     SetMainCallback2(CB2_StartCreditsSequence);
+}
+
+static void DebugAction_Util_NightRide(u8 taskId)
+{
+    Debug_DestroyMenu_Full(taskId);
+    FuNightRide_Start();
 }
 
 static void DebugAction_Player_Name(u8 taskId)

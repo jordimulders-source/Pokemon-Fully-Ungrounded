@@ -2,7 +2,7 @@
   "id": "MAP_JUNGLEAFDALING2",
   "name": "Jungleafdaling2",
   "layout": "LAYOUT_JUNGLEAFDALING2",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_FU_JUNGLE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_JUNGLE_AFDALING",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_SPOORROUTE",
   "name": "Spoorroute",
   "layout": "LAYOUT_SPOORROUTE",
-  "music": "MUS_ROUTE113",
+  "music": "MUS_FU_ROUTE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SPOORROUTE",
   "requires_flash": false,

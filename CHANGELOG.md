@@ -10652,3 +10652,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2387] - Nachtrit: licht van de goede kant; kleine sprites anders vragen
 - Het groene licht op de rails komt nu van rechts het perron op, net als Hexpress zelf (gemeld door Jordi). Nieuwe opname in `extra_sprites/nachtrit/nachtrit_rom.mp4`.
 - De verkleinde Batango, Slakoth, Smeargle en Flamigo verloren te veel. Nieuwe vragen in de Gemini-balie, nu met weinig detail en een echte overworld als voorbeeld (`extra_sprites/R7.md`).
+
+### [v.0.0.2388] - Vier nieuwe nummers als plaatshouder in de game
+- Jordi beluisterde de acht mogelijke nummers van 30 december. In de game als plaatshouder: La Caltura, Helado Heights, een routenummer (Riel Road) en een junglenummer (Liana Drop, Corriente Walk, Yerba Road). Ook in de jukebox van de game en in de jukebox-app.
+- Afgevallen: wild gevecht, woestijnroute, gym leader en el presidente.
+- Jordi: "Vrijwel elk nummer klinkt ook hetzelfde ongeacht genre". Nagemeten: bijna overal dezelfde basgitaar in dezelfde ligging, hetzelfde basritme, dezelfde instrumenten en dezelfde opbouw. Voortaan een nummer tegelijk (`docs/concept/muziek/kandidaten/README.md`).
+- `jukebox_app.py` liep vast op nummers die uit de ROM zijn; die slaat hij nu over.

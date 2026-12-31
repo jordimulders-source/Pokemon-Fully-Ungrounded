@@ -3,11 +3,11 @@ Werknamen en teksten zijn van Claude en voorlopig. In teksten: '|' = nieuwe alin
 GROEPEN=['startstad','hoogvlakte','zoutvlakte','bergroute','sneeuwbergen','lagune','spoortunnel','ijsgrot','lagunegrot']
 #        kaartnaam, id, naam op het scherm, muziek, soort, weer
 KAART=dict(
- startstad=('StartTown','START_TOWN','MAPSEC_START_TOWN','MUS_LITTLEROOT','TOWN','WEATHER_SUNNY'),
+ startstad=('StartTown','START_TOWN','MAPSEC_START_TOWN','MUS_FU_CALTURA','TOWN','WEATHER_SUNNY'),
  hoogvlakte=('Hoogvlakte','HOOGVLAKTE','MAPSEC_HOOGVLAKTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY_CLOUDS'),
  zoutvlakte=('Zoutvlakte','ZOUTVLAKTE','MAPSEC_ZOUTVLAKTE','MUS_FALLARBOR','TOWN','WEATHER_SUNNY_CLOUDS'),
  bergroute=('Bergroute','BERGROUTE','MAPSEC_BERGROUTE','MUS_FU_ALTIPLANO','ROUTE','WEATHER_SUNNY_CLOUDS'),
- sneeuwbergen=('Sneeuwbergen','SNEEUWBERGEN','MAPSEC_SNEEUWBERGEN','MUS_VERDANTURF','TOWN','WEATHER_SUNNY'),
+ sneeuwbergen=('Sneeuwbergen','SNEEUWBERGEN','MAPSEC_SNEEUWBERGEN','MUS_FU_HELADO','TOWN','WEATHER_SUNNY'),
  rode_lagune=('RodeLagune','RODE_LAGUNE','MAPSEC_RODE_LAGUNE','MUS_ROUTE113','ROUTE','WEATHER_SUNNY'),
  laguneroute=('Laguneroute','LAGUNEROUTE','MAPSEC_LAGUNEROUTE','MUS_ROUTE113','ROUTE','WEATHER_SUNNY'),
  spoortunnel=('Spoortunnel','SPOORTUNNEL','MAPSEC_SPOORTUNNEL','MUS_CAVE_OF_ORIGIN','UNDERGROUND','WEATHER_NONE'),

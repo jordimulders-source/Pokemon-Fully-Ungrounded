@@ -33,7 +33,21 @@
 - **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest 512 tegels tegelijk: vanaf 512 staat de tilemap van het menu (met meer kwamen er zwarte blokken in beeld). Boven de 512 laadt de game filmtegels vanzelf pas als hun beeld aan de beurt is (`stock` in `src/fu_battle_bg.c`); `inpakken` controleert de grens. In de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
 - **Vellen:** `r6/vel_droom.png`, `vel_grot.png`, `vel_duister.png`, `vel_gym.png`. Niet op onze kaart: de ronde poort in Mirror Cave en de bladplatforms in Hormiga Fields; uit andere zalen van het gymgebouw: mijnpoort (Ground), poort met trom (Bug), beek (Grass).
 - **Kiezen in de game:** buiten en onder de grond per mapsec (`sSceneByMapsec`, met `water` als de scene ook op het water klopt), gyms per zaal (`sSceneByGym`, alleen bij trainers).
-- **Daarna, reeks 3:** Hielo Viejo, Poncho Pass, Alto Bay, Inti Trail, Luna Seca, Tango Coast, Rocoto Road, Chocolago, Temple of Change, Corriente Walk, Riel Road, Mesa Perdida, Silent Ruins, Yerba Road, Malbeca, Placeholder Town, Meltwater Cave, Rusty Rails, Islas Curiosas, La Caltura, de dorpen, onder water en de andere gyms.
+- **Daarna: alle plekken die nog geen eigen beeld hebben (Jordi, 31 dec: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt").** Nageteld tegen `sSceneByMapsec`: 34 plekken, in groepen per tekenaar:
+
+| Groep | Plekken |
+|---|---|
+| ijs en hoogte | Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay |
+| oud volk | Inti Trail, Silent Ruins, Las Ruincas, Temple of Change |
+| steen en ruimte | Luna Seca, Mesa Perdida, Machu Pikachu, Placeholder Town |
+| spoor en rivier | Riel Road, Rusty Rails, Corriente Walk, Mercanoa |
+| kust | Tango Coast, Último Puerto, Puerto Siesta, Islas Curiosas |
+| groen | Yerba Road, Malbeca, Chocolago, Copa Cabaña |
+| rood en droog | Rocoto Road, San Picante, Terrazul, Buenas Tazas |
+| steden | La Caltura, Malos Aires, Rio de Saudade, Switi Moksi City |
+| water | onder water, Aguarriba |
+
+Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
 **Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed". Over de nieuwe versies: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "ja maar de seizoenen mogen in game sneller lopen dan irl"; "aangezien eimand meestal niet een jaar lang een run doet".

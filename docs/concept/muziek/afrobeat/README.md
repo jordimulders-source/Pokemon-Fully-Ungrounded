@@ -26,3 +26,9 @@ Volgorde van Jordi: eerst de instrumenten, daarna vertelt hij beschrijvend hoe h
 Clips in de chat (`tools/grounded/fu_afrobeat_proef.py`, samples van de game nagespeeld buiten de ROM, zin 1-4, zin 2 zoals gehumd; de slagwerkpatronen zijn van Claude):
 percussie 1 drumstel · 2 conga's en bel · 3 alles; blazers 1 trompet + trombone · 2 sax + trompet · 3 sax vraagt, trompet + trombone antwoorden; bas vingers · plectrum · fretloos.
 Sax zit nog niet in onze instrumentenset (nieuwe sample nodig). Wegvallende noten nog niet gemeten: dat kan pas in de ROM.
+- **Oordeel (Jordi, 31 dec):** "her klinkt niet slecht, maar ik vind het toch net te latin klinken".
+
+## Instrumenten, ronde 2 (31 dec, wacht op Jordi)
+Opgezocht: bij Fela vormen shekere, conga's en stokjes ("clips") de kern, onder het zachte, kabbelende drumstel van Tony Allen; kick op 1 en 3 met zachtere tikken vlak na 2 en 4. Bronnen: Wikipedia (*Shuffering and Shmiling*), Modern Drummer, Crack Magazine.
+Vermoedelijke oorzaak van "latin" (Claude): de stokjes speelden de son clave en de conga's een tumbao. Beide eruit, bel eruit, kick aangepast, shaker vervangen door een zelfgemaakte shekere-klank.
+Clips: 1 zonder conga's · 2 met diepe trommels · 3 shekere voorop, zonder snare en stokjes · samen met sax (percussie 2, sax vraagt, sax + trompet antwoorden, zonder trombone).

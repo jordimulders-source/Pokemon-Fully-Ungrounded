@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's in de huidige map."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 2 in de huidige map (RONDE=r1 ervoor = ronde 1)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -43,11 +43,16 @@ def gm(p,n):                                   # nieuwe klank uit de soundfont, 
     a=F.render(p,n,2.6,115);a=F.norm(F.resample(a,F.SR,SR));return np.round(a*127)/127,SR,n,None
 SET={'vinger':['sc88pro_fingered_bass'],'plectrum':['fu/fu_dada_bas_38'],'fretless':['sc88pro_fretless_bass'],
  'trompet':['sc88pro_trumpet_60','sc88pro_trumpet_72'],'trombone':['fu/fu_trombone_55','fu/fu_trombone_67']}
+def shekere():
+    # kalebas met kralen: twee cabasa-lagen uit FluidR3 (GM 69) vlak na elkaar en een doffe kalebasklop eronder
+    a=F.fit(F.render('drum',69,.3,110),int(F.SR*.22));k=int(.012*F.SR);y=a.copy();y[k:]+=.6*a[:-k]
+    t=np.arange(len(y))/F.SR;y=F.norm(y)+.30*np.sin(2*np.pi*190*t)*np.exp(-t/.02)
+    y=F.norm(F.resample(y,F.SR,SR));y[-400:]*=np.linspace(1,0,400);return np.round(y*127)/127,SR,60,None
 def klank(s,p):
-    if s not in C:C[s]=[gm(66,n) for n in(54,60,66)] if s=='sax' else [wav(n) for n in SET.get(s,['fu/'+s])]
+    if s not in C:C[s]=[gm(66,n) for n in(54,60,66)] if s=='sax' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
     return min(C[s],key=lambda q:abs(q[2]-p))
 def noot(s,p,dur,drum=False):
-    x,sr,u,lp=klank(s,p if not drum else 60);st=sr*2**(0 if drum else (p-u)/12)/SR
+    x,sr,u,lp=klank(s,60 if drum else p);st=sr*2**((p-60 if drum else p-u)/12)/SR
     n=int((dur+.07)*SR) if not drum else int(len(x)/st)-1
     i=np.arange(n)*st
     if lp:i=np.where(i>=lp[1],lp[0]+(i-lp[0])%(lp[1]-lp[0]),i)
@@ -86,6 +91,16 @@ conga=[L('fu_conga_open','.... ..88 .... ..8. .... ..88 .... .788',.45,-.3),
 bel=[L('fu_agogo_lo',    '7... ..7. .... ..6. 7... ..7. .... ..6.',.28,.5),L('fu_agogo_hi','...6 .... ..7. .... ...6 .... ..7. ....',.26,.5)]
 kick=[kit[0]]
 P1=kit+[shek,stok];P2=kick+conga+[shek,stok]+bel;P3=kit+conga+[shek,stok]
+# ronde 2 (Jordi over ronde 1: 'net te latin'): geen clave, geen conga-tumbao, echte shekere, kick op 1 en 3 en zacht vlak na 2 en 4
+laag=lambda s,p,g,pan,toon:(s,[[a,d,toon,v] for a,d,_,v in patroon(p,1)],g*ZACHT,pan,True)
+SH=L('shekere',          '7354 7354 7354 7354 7354 7354 7354 7355',1.0,.35)
+KIT2=[L('fu_dada_kick',  '9... .4.. 8... .4.. 9... .4.. 8... .54.',.50),
+      L('fu_dada_snare', '...3 5..3 .3.. 3.6. ...3 5..3 .3.3 5..3',.50,.05),
+      L('fu_dembow_hat', '6.4. 6.4. 6.4. 6... 6.4. 6.4. 6.4. 6...',.50,.25),
+      L('fu_dembow_hat_open','.... .... .... ..5. .... .... .... ..5.',.45,.25)]
+TIK=L('fu_claves',       '6... 6... 6... 6... 6... 6... 6... 6.4.',.35,-.45)
+DIEP=[laag('fu_tumba',   '.... ...6 ..7. .... .... ...6 ..7. .5..',.55,-.3,55),laag('fu_conga_open','.... .... .... .5.. .... .... .... ...6',.40,-.35,55)]
+R2=[KIT2+[SH,TIK],KIT2+[SH,TIK]+DIEP,[KIT2[0],KIT2[2],SH]+DIEP]
 bas=lambda s,g=.42:(s,B,g,0,False)
 b=lambda s,n,g,pan:(s,n,g,pan,False)
 vraag=[x for x in H if x[0]<37 or 66<x[0]<97];antw=[x for x in H if x not in vraag]
@@ -94,7 +109,7 @@ sax=[b('sax',H,.55,-.2),b('trompet',H,.42,.25)]
 wissel=[b('sax',vraag,.80,-.3),b('trompet',antw,.50,.3),b('trombone',antw,.46,.15)]
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor as E
-    for s in('sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
+    for s in('shekere','sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
     # stemcontrole per klank
     for s,p in(('vinger',34),('plectrum',34),('fretless',34),('trompet',61),('trombone',56),('sax',58)):
         y=noot(s,p,1.0)[4000:12000];f=np.fft.irfft(abs(np.fft.rfft(y*np.hanning(len(y)),32768))**2)
@@ -103,4 +118,7 @@ if __name__=='__main__':
        ([bas('vinger')]+sectie+P3,'blazers_1_trompet_trombone'),([bas('vinger')]+sax+P3,'blazers_2_sax_trompet'),([bas('vinger')]+wissel+P3,'blazers_3_sax_vraagt_koper_antwoordt')]
     kort=[x for x in B if x[0]<72]
     J+=[([b(s,kort,.42,0)]+[(q[0],[x for x in q[1] if x[0]<72],*q[2:]) for q in P3],'bas_'+s,74) for s in('vinger','plectrum','fretless')]
+    sax2=[b('sax',H,.72,-.25),b('trompet',antw,.38,.3)]          # sax vraagt, sax met trompet antwoordt; geen trombone
+    J2=[([bas('vinger')]+R2[0],'r2_percussie_1_zonder_congas'),([bas('vinger')]+R2[1],'r2_percussie_2_diepe_trommels'),([bas('vinger')]+R2[2],'r2_percussie_3_shekere_voorop'),([bas('vinger')]+sax2+R2[1],'r2_samen_met_sax')]
+    if 'r1' not in os.environ.get('RONDE','r2'):J=J2
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

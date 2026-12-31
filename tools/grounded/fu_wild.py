@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -105,6 +105,17 @@ def neworleans():
     for b, (x, y) in {13: ('A4', 'F4'), 15: ('Bb4', 'G4'), 17: ('A4', 'E4'), 19: ('A4', 'F4')}.items(): slag(k, 'tpt', b, '2:%s 6:%s' % (x, x), 104, 4); slag(k, 'trb', b, '2:%s 6:%s' % (y, y), 104, 4)
     for b, t in {8: '0:D4 6:Bb3 12:F3', 9: '0:E3 8:G3', 12: '0:D4 6:A3 12:F3', 14: '0:D4 6:Bb3 12:G3', 16: '0:F4 6:D4 12:Bb3', 18: '0:A3 6:F3 12:A3'}.items(): slag(k, 'trb', b, t, 100, 5)
     k.af(20, ['lh', 'tub', 'rh', 'trm', 'trb', 'tpt', 'bom'], 1.4)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1: alleen de piano (Jordi: "in eerste instantie het piano ritme want dat is de ruggengraat")
+@clip('Pianoritme, studie', 'wild', 'Oefening, niet voor de game: linkerhand van de piano-intro van Dry Bones Burnout, 5+5+2 zestienden per maat (THEORIE.md), D en Es.')
+def piano_studie():
+    k = K('piano_studie', 130, [('pia', 1, 127, 64, 'ds')], bl=12)
+    for b in range(8):
+        g, t, v = ('D3', 'F#3', 'A3') if b % 4 < 2 else ('Eb3', 'G3', 'Bb3')          # volgorde van de akkoorden is een aanname
+        for x, ln, nt, vel in ((0, 2, g, 124), (2, 1, t, 84), (3, 2, v, 98), (5, 2, g, 118), (7, 1, t, 82), (8, 2, v, 96), (10, 2, g, 112)): k.n('pia', b, x, ln * .97, nt, vel)
+    k.af(8, ['pia'], 1.2)
 
 
 if __name__ == '__main__':

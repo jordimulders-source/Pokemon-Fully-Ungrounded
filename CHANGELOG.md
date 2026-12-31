@@ -10658,3 +10658,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Afgevallen: wild gevecht, woestijnroute, gym leader en el presidente.
 - Jordi: "Vrijwel elk nummer klinkt ook hetzelfde ongeacht genre". Nagemeten: bijna overal dezelfde basgitaar in dezelfde ligging, hetzelfde basritme, dezelfde instrumenten en dezelfde opbouw. Voortaan een nummer tegelijk (`docs/concept/muziek/kandidaten/README.md`).
 - `jukebox_app.py` liep vast op nummers die uit de ROM zijn; die slaat hij nu over.
+
+### [v.0.0.2389] - Battle! Wild: vier begeleidingen om uit te kiezen
+- Jordi wil een opzwepend, dansbaar wild thema rond een salsapiano, geïnspireerd op Dry Bones Burnout. Vier korte begeleidingen zonder melodie: in drieën, salsa, boogaloo en New Orleans (`docs/concept/muziek/wild/README.md`). Niet in de ROM.
+- De gedeelde instrumentenset heeft een piano met korte uitklank erbij (programma 1, samples van Keccles, geen extra ruimte).

@@ -10574,3 +10574,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
 - Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
 - Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
+
+### [v.0.0.2370] - Gulpin en Swalot in de dex
+- Jordi: "Gulpin en Swalot erbij". Allebei in de ROM en de battle sim, met stats en moves uit Ungrounded; de dex telt nu 569 nummers.
+- Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
+- Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
+- Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.

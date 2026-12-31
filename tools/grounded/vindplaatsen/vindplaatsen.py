@@ -20,6 +20,10 @@ VIS = [0, 1, 2, 0, 3, 2, 4, 5, 6, 7]                       # welke soort in welk
 HENGEL = [('Old Rod', [70, 30], 0), ('Good Rod', [60, 20, 20], 2), ('Super Rod', [40, 40, 15, 4, 1], 5)]
 LAAT = 45                                                  # eindfases die pas vanaf dit level ontstaan komen niet in het wild voor
 WAAR = dict(l='gras/grot', s='surfen', v='vissen')
+VAST = [                                                   # (plek, waar, soort erin, kansklasse, soort eruit): ruil met de hand, de rest van Sielo blijft staan
+    ('KUSTPAD', 'l', 'SWALOT', 0, 'SWELLOW'),              # Swalot bij Malos Aires
+    ('SCHROOTHOOP', 'l', 'SCRAPSTACK', 1, 'GULPIN'),       # de Schroothoop is de plek van Scrapstack
+    ('WATERVALROUTE', 'l', 'MUK_HOENN', 1, 'SWALOT')]
 APART = collections.OrderedDict([                          # niet in het wild; plek is aan Jordi (verhaal, kaarten)
     ('Starters', 'PALPACA BANDOLINGO NOCTICUE'), ('Fossielen', 'PECKLITH GLYPTOT'), ('Static', 'HUACASA'),
     ('Legendaries', 'KUNTURAY PUMAKAY YAKURAY MAMALLPA REGIAQUA REGICOSMO MEW MEWTWO ZARUDE DEOXYS_NORMAL ARCEUS_NORMAL'),
@@ -160,6 +164,11 @@ def verdeel(D, nieuw_evo):
                 w += zlib.crc32(f"{x}{p['k']}{m}".encode()) % 100 / 200
                 if best is None or w > best[0]: best = (w, x, r, q)
             if best: t.append((best[1], best[3])); teller[best[1]] += 1; famteller[best[2]] += 1
+    # ---- 3: ruilen met de hand
+    for plek, m, erin, q, eruit in VAST:
+        i = next(j for j, p in enumerate(P) if p['k'] == plek); t = tab[i, m]; nu = [x for x, _ in t]
+        if erin in nu or eruit not in nu or eruit in bezet[i, m]: print(f'LET OP: ruil {erin}/{eruit} op {plek} past niet meer'); continue
+        t[nu.index(eruit)] = (erin, q); teller[eruit] -= 1; teller[erin] += 1
     diepte = {x: d for x, _, _, d, _ in stad}
     for a in tab:
         tab[a] = [x for x, q in sorted(tab[a], key=lambda e: (e[1], diepte[e[0]] if e[1] else 0, zlib.crc32((e[0] + P[a[0]]['k']).encode())))]

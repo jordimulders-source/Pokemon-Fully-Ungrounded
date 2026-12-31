@@ -393,7 +393,7 @@ Als de regel 'alle Pokémon zijn te krijgen' uit Ungrounded blijft, kunnen deze 
 | Meditite → Medicham | Fighting/Psychic | Yoga |
 | Plusle | Electric | Geen band |
 | Minun | Electric | Geen band |
-| Gulpin → Swalot | Poison | Geen band |
+| Gulpin → Swalot | Poison | Terug in de dex (Jordi, 31 dec), voor de Poison-gym |
 | Spoink → Grumpig | Psychic/Normal | Geen band |
 | Chingling → Chimecho | Psychic/Steel | Windgong |
 | Snorunt → Glalie → Froslass | Snorunt, Glalie: Ice; Froslass: Ice/Ghost | Jordi 22 okt: geschrapt. Vroege Ice in de Cordillera |

@@ -26,7 +26,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Gymfinales Fire, Dragon, Ice en Poison (in de galerij afspeelbaar; opnames uit de game `docs/concept/gevechtsachtergronden/r6/in_game_finale_*.gif`), en bij Ice: sneeuwtint uit tijdens de finale? | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Reeks 3 van de gevechtsachtergronden: 34 plekken (kopje Nieuw) en 19 beelden onder Extra's; bij Bleb Florp kiezen tussen voorstel 1 (alles is ingepakt) en 2 (op het plafond) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
-| Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
+| Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: De Veelvraat bouwen (Gulpin en Swalot zitten in de dex, 31 dec); Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: alle acht af; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |

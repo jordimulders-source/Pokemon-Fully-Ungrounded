@@ -1,0 +1,12 @@
+{
+ "naam": "Smeargle, schildert ronde 2 (klein)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Ronde 1 had de goede houding, maar was drie keer zo groot als de Smeargle in de game. Eén beeld; de tweede stand maakt Claude.",
+ "prompt": "The image shows A: the Pokémon Smeargle. B shows the size it must get.\n\nDraw ONE picture with ONE small sprite of A: seen from behind, painting on a wall in front of it.\n\nThis is a TINY sprite for the map of the game, not a battle picture.\n\nHOW SMALL: look at B. The kid is the player of the game: 14 pixels wide and 19 pixels tall. Next to it stands this same Pokémon as it already is in the game. The red box is the space for the new sprite, in exactly the same pixel size as the kid. Count in the pixels of the kid:\n- Smeargle is 24 pixels wide with its brush and 24 pixels tall: only 5 pixels taller than the kid.\n- The head with the beret shape is 13 pixels wide and 9 pixels tall, as big as the head of the kid. The two brown ears are 3 by 4 pixels.\n- The back is 8 pixels wide and 9 pixels tall. The green paw print on it is 3 by 3 pixels. The legs are 2 pixels wide.\n- The brush is the end of its tail: 7 pixels long and 4 pixels thick, green at the tip.\n\nWHAT SMALL MEANS: an eye is 1 or 2 pixels, an arm is 2 or 3 pixels wide, there are only patches of 2 or 3 shades. Do NOT copy A and shrink it: draw it new with few, big pixels, and keep only what makes it recognizable: the light beret-shaped head, the brown ears, the brown collar, the green paw print on the back and the green brush tip.\nShow the result enlarged, with every pixel as a big clear square, just as coarse as the kid in B. If your pixels are finer than those of the kid, the drawing is too big.\n\nTHE POSE: straight from behind, so no face is visible. It stands on two legs. The left arm is raised and holds the end of its tail like a brush, high on the left.\n\nAVOID: a second picture or a second frame, a face, the wall itself, a separate brush, a second tail.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors, taken from A. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text. Do not draw the kid, the red box or the small Pokémon of B.",
+ "bij": [
+  "a:fda8b95c825413e863c1638f28b0479e"
+ ],
+ "results": [],
+ "at": 1798710202000
+}

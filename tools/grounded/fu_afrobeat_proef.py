@@ -330,8 +330,7 @@ if __name__=='__main__':
                 w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
                 print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
             if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
-                (band(0,((24,1.4),(27,8.7)),(36,1.5))+na(rest,4),'zaag6g_A_zonder_tikje_voor_de_lange_noot_tel_langer',116),
-                (band(0,((24,1.4),(27,.8),(28,8.0)),None)+na(rest,4),'zaag6g_B_zonder_klap_na_de_lange_noot_tel_langer',116)]
+                (band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+rest,'zaag6h_E1_laatste_noot_net_iets_langer',112)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

@@ -43,6 +43,7 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Techniek:** middel. Spoor bijhouden als lijst van tegels, vlam als object dat die lijst afloopt.
 
 ## 4. Dragon: De Standbeelden (idee van Jordi, 30 dec; beelden in steen)
+- **Beelden klaar (31 dec):** Dragonite in vier losse delen (122×121) en Hydreigon heel (122×106), goedgekeurd door Jordi: `docs/concept/sprites/extra_sprites/r9/` (`dragonite_beeld.png`, `hydreigon_beeld_r2.png`).
 - **Jordi (30 dec):** "Anders zit ik gewoon te denken aan een super epische gym qua interieur waar je dragon puzzels in elkaar moet zetten, grote standbeelden van pseudo's die je dan met knoppen bestuurt en je dan geheel moet maken".
 - **Uitwerking van Claude, wacht op Jordi:**
   - Per zaal één beeld van bijna een scherm groot, in stukken (kop, romp, vleugels, staart) op draaischijven en rails. Elke knop beweegt twee stukken tegelijk, dus wat je goed zet kan iets anders weer verschuiven.

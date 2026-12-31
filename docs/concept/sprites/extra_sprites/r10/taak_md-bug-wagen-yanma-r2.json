@@ -1,0 +1,15 @@
+{
+ "naam": "Bug-gym, praalwagen 3: Yanma ronde 2",
+ "groep": "Modellen",
+ "sj": "eigen",
+ "stand": "voorstel",
+ "waarom": "Yanma viel uit de toon (Jordi: \"buiten Yanma vind ik ze echt fenomenaal goed gelukt\"): te fijne pixels, dek van boven gezien, vleugels boven het dek. Nu met twee goede wagens als voorbeeld.",
+ "prompt": "Image 1 shows the Pokémon Yanma: A is its battle sprite, B is the same Pokémon seen from the side.\nImage 2 shows two finished carnival floats for the same parade: Ledyba and Lanymph. They are exactly right. Image 3 is a first try of Yanma as a float: the idea is good, but the pixels are too fine and the view is wrong.\n\nDraw the Yanma float again, so that it drives in the same row as the two floats of image 2: the same big pixels, the same side view, the same simple shapes.\n\nCOPY FROM IMAGE 2:\n- THE PIXELS: each pixel is as big as in image 2. The whole float is only 100 pixels wide and 56 pixels tall.\n- THE DECK: seen exactly from the side, so it is one thin horizontal brown beam, 40 pixels wide and 4 pixels tall. We do NOT see the top of the deck and no planks.\n- THE WHEELS: two round wooden wheels with four spokes, 16 pixels wide, on one straight line.\n- One strip of small colored bunting under the deck.\n\nTHE FLOAT, from left to right:\n1. The round head of Yanma, 24 pixels wide: a very big green eye with a dark pupil, red spikes on top, a small red mouth. It looks to the left.\n2. The red body is the wagon under the deck, with three thin dark legs folded along the side at the front.\n3. The wings stand upright at the far right, BEHIND the end of the deck, like the wing covers of Ledyba in image 2: two clear light blue wings with one orange patch each. No part of a wing is above the deck.\n4. A short red tail of three segments sticks out to the right, at most 14 pixels long.\n\nAVOID: small pixels, the top of the deck, a three-quarter view, perspective, wings above the deck, a long tail, three or more wheels, a blue body, a living Pokémon, anyone on the deck, flowers, people, text.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise. Every pixel is a clear square on one grid. At most 15 colors, taken from images 1 and 2. Plain white background, no ground, no shadow.",
+ "results": [],
+ "at": 1798729161008,
+ "bij": [
+  "a:eea392bb982d43a6a0385bec5d7cc77d",
+  "a:2e627ef2d8b2627888c33bc3fcae65a3",
+  "a:5994538adc687f51a79c13177adec35a"
+ ]
+}

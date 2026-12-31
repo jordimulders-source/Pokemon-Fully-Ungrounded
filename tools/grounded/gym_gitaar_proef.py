@@ -42,6 +42,7 @@ def buis(x, gain, laag, top, mid):
 
 KLANK = {
     'opname': lambda x: ds.filt(x, 'lowpass', 6500, 2),
+    'helder': lambda x: ds.piek(ds.piek(ds.filt(x, 'highpass', 110, 1), 320, -4, .8), 5200, 8, .7),       # opname met meer glans, geen hoog weggehaald
     'crunch': lambda x: buis(x, 4, 160, 5000, 2000),
     'zingend': lambda x: buis(buis(x, 7, 220, 6000, 900), 3, 120, 4600, 1500),
     'rond': lambda x: buis(ds.filt(x, 'lowpass', 1300, 2), 9, 120, 2600, 700),
@@ -52,7 +53,7 @@ _c = {}
 def sample(klank, zone, keer):
     key = klank, zone, keer
     if key not in _c:
-        x = laad('dist1' if klank == 'opname' else 'clean', zone, keer)
+        x = laad('dist1' if klank in ('opname', 'helder') else 'clean', zone, keer)
         st = stemming(x, zone)
         y = KLANK[klank](x); y = resample_poly(y, 292, 613)[:int(2.4 * RATE)]        # 44100 -> 21006 Hz
         y *= np.linspace(1, 0, len(y)) ** .15

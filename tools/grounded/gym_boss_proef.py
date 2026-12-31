@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets
-bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py"""
+bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4 = ronde 4]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -80,7 +80,37 @@ def lagen():
 CLIPS = {'1_powerchords_en_bas': dict(drums=.75, ak=.5, bas=.45, lead=.8), '2_met_tweede_sologitaar': dict(drums=.75, ak=.5, bas=.45, lead=.72, lead2=.5),
          '3_met_pauken_en_koper': dict(drums=.75, ak=.45, bas=.42, lead=.75, lead2=.45, pauk=.3, koper=.34)}
 
+def ronde4():
+    """"wat heb je met de gitaar gedaan? klinkt zo dof" (Jordi, 31 dec): geen akkoord onder de solo, de losse gitaar weer op sterkte, begin weer op B5
+    (zonder buiging). Daarna een stap per clip: 1 de klank van gitaar 2, 2 met meer glans, 3 met glans en galm."""
+    global AK
+    AK = AK[1:]; lead[0][2] = P('B5'); L = lagen(); t = np.arange(N) / SR / ST; basis = {}
+    for kl in ('opname', 'helder'):
+        basis[kl] = [gelijk(np.pad(h.speel(e, BPM, 336, kl), (0, N))[:N]) for e in (lead, tweede())]
+    for naam, kl, galm in (('4_weer_de_klank_van_gitaar_2', 'opname', 0), ('5_met_meer_glans', 'helder', 0), ('6_met_glans_en_galm', 'helder', .22)):
+        a, b = basis[kl]; sol = a * .85 + b * .5
+        if galm:
+            nat = np.zeros(N)
+            for k, ms in enumerate((31, 47, 71, 103, 149, 211, 283)): q = int(ms * SR / 1000); nat[q:] += sol[:-q] * .82 ** k
+            sol = sol + galm * nat
+        rest = sum(L[k] * g for k, g in dict(drums=.75, ak=.5, bas=.45).items())
+        uit(naam, sol * np.interp(t, [0, 95.8, 96, 191.8, 192, 336], [.95, .95, .95, 1.05, 1.3, 1.3]) + rest * np.interp(t, [0, 191.8, 192, 336], [.95, 1, 1.35, 1.35]))
+
+
+def tweede():
+    lad = h.HARM
+    return [[t, l, lad[lad.index(p) - 2] if p in lad else p - 3, q] for t, l, p, q in lead if 144 <= t < 192] + [[192, 60, P('B4'), '']]
+
+
+def uit(naam, mix):
+    mix = mix * .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', UIT + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
+    r = [round(float(20 * np.log10(np.sqrt((mix[int(i * 48 * ST * SR):int((i + 1) * 48 * ST * SR)] ** 2).mean()))), 1) for i in range(6)]
+    print(naam, 'piek %.2f' % piek, 'sterkte per maat', r)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['4']: ronde4(); sys.exit()
     os.makedirs(UIT, exist_ok=True); L = lagen(); assert lead[-1][0] == 192 and max(e[2] for e in lead) <= TOP, (lead[-1], max(e[2] for e in lead))
     for naam, v in CLIPS.items():
         mix = sum(L[k] * g for k, g in v.items())

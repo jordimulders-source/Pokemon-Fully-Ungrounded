@@ -95,3 +95,15 @@ Oorzaak van het piepen: een buiging van vijf halve tonen omlaag en terug, duiken
 | 3 | 2 met pauken en koper |
 
 Nog niet gemeten op de GBA: clip 3 zit met ongeveer tien stemmen op de grens, en alleen als het koperakkoord een sample wordt.
+
+**Oordeel Jordi over ronde 3 (31 dec, letterlijk):** "wat heb je met de gitaar gedaan? klinkt zo dof". Over de band en de bombast heeft hij nog niets gezegd.
+Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij shredclip 3. Oorzaak: een laag powerchord klonk door onder de solo, de losse gitaar stond zachter en begon op E5 in plaats van B5.
+
+## Bossintro's, ronde 4: de gitaar weer helder (31 dec, wacht op Jordi)
+`boss/4` t/m `6` (`gym_boss_proef.py 4`). Gitaar begint weer op B5, zonder akkoord eronder en zonder buiging; band = clip 2 van ronde 3, bij alle drie gelijk.
+
+| Clip | Gitaar |
+|---|---|
+| 4 | weer de klank van gitaar 2 |
+| 5 | 4 met meer glans |
+| 6 | 5 met galm (op de GBA de ingebouwde galm of een extra stem) |

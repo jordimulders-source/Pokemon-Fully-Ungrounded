@@ -28,13 +28,13 @@ class Solo:
     def r(self, l): self.t += l; return self
 
 
-def speel(ev, bpm, tot):
+def speel(ev, bpm, tot, klank='opname'):
     st = 240 / bpm / 48; uit = np.zeros(int((tot * st + 1) * SR)); i = k = 0
     while i < len(ev):
         t, l, p, soort = ev[i]; lijn = [(t, p)]; eind = t + l; i += 1
         # hammer-on: om de andere snelle toon op dezelfde snaar gegrepen, alleen bij kleine stappen (grotere sprongen klinken opgerekt)
         if l <= 4 and i < len(ev) and ev[i][1] == l and ev[i][0] == eind and 0 < abs(ev[i][2] - p) <= 2: lijn.append((ev[i][0], ev[i][2])); eind += l; i += 1
-        z = min(g.ZONES, key=lambda q: abs(q - p)); a, rate, wortel = g.sample('opname', z, k); k += 1
+        z = min(g.ZONES, key=lambda q: abs(q - p)); a, rate, wortel = g.sample(klank, z, k); k += 1
         m = int((eind - t) * st * SR) + int(.02 * SR); x = np.arange(m) / SR; toon = np.full(m, float(p)); lang = (eind - t) * st
         for tt, q in lijn[1:]: toon[int((tt - t) * st * SR):] = q
         if lang > .35: toon += .35 * np.sin(2 * np.pi * 6.2 * x) * np.clip((x - .15) / .2, 0, 1)

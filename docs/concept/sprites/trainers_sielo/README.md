@@ -30,6 +30,10 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Open:** hoe oud de Twins worden.
 
+**Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers".
+
+**Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 56 en 70 (acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
+
 **Even geen suggesties (Jordi, 31 dec), letterlijk:** "doe nog even geen suggesties, ik bedenk nieuwe trainer classes". Dus alleen noteren wat hij noemt, tot hij erom vraagt.
 
 **Designideeën van Claude, groep 1 (31 dec, geparkeerd, niet beoordeeld):** Cooltrainer ♂ = polospeler; Cooltrainer ♀ = amazone met vlecht en rijlaarzen; Expert ♂ = oude schaker op een krukje; Expert ♀ = oude tangodanseres; Lass = schoolmeisje in wit uniform (guardapolvo); Sailor = rivierschipper met pet en touw; Youngster = straatjongen met vlieger.

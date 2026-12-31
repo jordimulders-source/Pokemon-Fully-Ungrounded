@@ -15,7 +15,12 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Keuze deel 1, classes met een Hoenn- en Kanto-versie (Jordi, 31 dec), letterlijk:** "youngster, lass, bug catcher, twins (maar dan ouder), lady, sailor, bird keeper, black belt (die ligt op zijn rug, BJJ), battle girl, de cooltrainers, pokemon rangers, pokemon breeders, psychics, ruin maniac, rocker, pokemaniac, scientists, beauty en swimmers blijven, de rest van hoenn en kanto samen gaat weg".
 - Dus eruit: Camper, Picnicker, Tuber, Aroma Lady, Gentleman, Young Couple, Sis & Bro (lezing van Claude: "de rest" = de rest van deel 1). **Nog niet uit de ROM:** 16 trainers in Sielo gebruiken Camper (6), Picnicker (8) of Gentleman (2) en krijgen eerst een andere class.
-- Open: krijgen de blijvers een nieuw Sielo-design of houden ze hun sprite; deel 2 (alleen Hoenn) en deel 3 (alleen Kanto).
+
+**Keuze deel 2, classes met alleen een Hoenn-versie (Jordi, 31 dec), letterlijk:** "van alleen hoenn blijven de hex maniac, kindler, experts, pokefans, cyclists (triathlete wel weg), runners".
+- Dus eruit: School Kid, Ninja Boy, Rich Boy, Bug Maniac, Collector, Dragon Tamer, Parasol Lady, Swimming Triathlete, Interviewer, Sr & Jr, Old Couple. Hiker, Fisherman, Gaucho en Kabouter zijn al eigen ontwerpen en blijven. **Nog niet uit de ROM:** 5 trainers in Sielo gebruiken Ninja Boy (1), Dragon Tamer (1) of Parasol Lady (3).
+- Lezing van Claude: de class Triathlete wordt gesplitst in Cyclist en Runner. De Experts blijven, dus Old Lady komt naast Expert ♀.
+
+**Open:** krijgen de blijvers een nieuw Sielo-design of houden ze hun sprite; hoe oud de Twins worden; deel 3 (alleen Kanto) en deel 4 (personages).
 
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".

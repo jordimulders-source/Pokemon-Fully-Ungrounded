@@ -11,7 +11,7 @@ import dada_samples as ds
 SR, RATE, BPM = 44100, 21024, 196
 UIT, FP = 'docs/concept/muziek/gymleader/gitaar/', os.environ.get('FREEPATS', '/home/user/freepats')
 T = 60 / BPM
-ZONES = {52: 'E3_s3', 55: 'G3_s4', 59: 'B3_s5', 61: 'C#4_s5', 64: 'E4_s6', 67: 'G4_s6', 71: 'B4_s6', 72: 'C5_s6', 74: 'D5_s6', 77: 'F5_s6', 80: 'G#5_s6', 82: 'A#5_s6'}
+ZONES = {40: 'E2_s1', 45: 'A2_s2', 48: 'C3_s2', 52: 'E3_s3', 55: 'G3_s4', 59: 'B3_s5', 61: 'C#4_s5', 64: 'E4_s6', 67: 'G4_s6', 71: 'B4_s6', 72: 'C5_s6', 74: 'D5_s6', 77: 'F5_s6', 80: 'G#5_s6', 82: 'A#5_s6'}
 
 
 def laad(set_, zone, keer):

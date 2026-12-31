@@ -56,3 +56,16 @@ Jordi stuurde schermfoto's van vier drumpartijen: "Niet allemaal dat rollende wa
 | 2 | de toms, met een rustige basdrum |
 | 3 | de snare als doorlopende roffel met wisselende accenten |
 | 4 | in drieen: hand, hand, voet (165 bpm) |
+
+**Jordi over de drumbladen (31 dec):** "song for the dead gaat vooral om het eind stuk". Dat stuk: triolen over handen en voet, dan een doorlopende snareroffel van vier maten naar een slotklap. Over de vier drumclips zelf heeft hij nog niets gezegd.
+
+## Intro-solo's, ronde 1 (31 dec, wacht op Jordi)
+Vraag: "probeer er maar een paar uit". `solo/`, script `tools/grounded/gym_solo_proef.py`. Gitaarklank 2, eigen noten in E-mineur; na de solo een powerchord met een paar maten beat, nog zonder bas. Geen opgedrukte snaren.
+
+| Clip | Idee | Drums | Landing |
+|---|---|---|---|
+| 1 | roepend: weinig, lange tonen | rollende toms | 7,7 s |
+| 2 | snelle loop die omhoog klimt | dubbele basdrum | 7,7 s |
+| 3 | lage riff tegen hoge gitaar, met gaten voor de drums | snareroffel | 7,7 s |
+| 4 | twee gitaren tweestemmig (extra stem op de GBA) | in drieen, 165 bpm | 8,7 s |
+| 5 | rustig, dan steeds hoger boven de roffel | opbouw van het slotstuk, 210 bpm | 9,1 s |

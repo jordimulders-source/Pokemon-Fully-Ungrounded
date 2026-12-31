@@ -503,7 +503,7 @@ def main(only=()):
         write_wav(OUT + name + '.wav', a, rate, key, loop)
         label = 'DirectSoundWaveData_' + name
         if label + '::' not in inc:
-            inc = inc.rstrip('\n') + '\n\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/fu/%s.bin"\n' % (label, name)
+            inc = inc.rstrip('\n') + '\n\n\tsample_sectie %s\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/fu/%s.bin"\n' % (label, label, name)
         msg = ''
         if rate == MEL and kind not in ('pluck',) or name.startswith(('fu_nylon', 'fu_charango_6', 'fu_charango_7')):
             hz = pitch_of(a, rate)
@@ -565,9 +565,7 @@ PROGRAMS = {
     81: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_supersaw, 255, 0, 255, 165',
     82: '\tvoice_square_2 60, 0, 2, 0, 1, 7, 1',                     # PSG-blokgolf 25%, kort
     83: '\tvoice_square_2 60, 0, 1, 0, 2, 9, 3',                     # PSG-blokgolf 12,5%, aanhoudend (zachte lead)
-    # Realm Trio v5: de gesampelde hoofdmelodie (trio_mix.py), 3 stukken van 4 maten, links (100-102) en rechts (103-105)
-    **{100 + k: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_l%d, 255, 0, 255, 0' % k for k in range(3)},
-    **{103 + k: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_r%d, 255, 0, 255, 0' % k for k in range(3)},
+    # Realm Trio v5: de gesampelde hoofdmelodie (trio_mix.py), 3 stukken van 4 maten, links (100-102) en rechts (103-105): sinds 30 dec uit de ROM (geen nummer speelt ze; 0,7 MB)
     121: '\tvoice_noise_alt 60, 0, 0, 0, 2, 6, 0',                    # ruis, wit: güiro/hihat
     122: '\tvoice_noise_alt 60, 0, 0, 0, 1, 0, 0',                    # ruis, kort: maracas/shaker
     123: '\tvoice_noise_alt 60, 0, 0, 5, 0, 12, 5',                   # ruis, zwellend: wind/riser

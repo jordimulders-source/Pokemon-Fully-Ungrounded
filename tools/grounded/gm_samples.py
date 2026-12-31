@@ -146,14 +146,14 @@ def main():
         write_wav(OUT + name + '.wav', a, rate, note, loop)
         label = 'DirectSoundWaveData_' + name
         if label + '::' not in inc:
-            inc = inc.rstrip('\n') + '\n\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, name)
+            inc = inc.rstrip('\n') + '\n\n\tsample_sectie %s\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, label, name)
         print('%-18s GM %-10s noot %d, %d samples @ %d Hz' % (name, prog, note, len(a), rate))
     for name, (kind, harm) in WAVES.items():
         a, rate = synth(kind, harm)
         write_wav(OUT + name + '.wav', a, rate, 60, (0, len(a)))
         label = 'DirectSoundWaveData_' + name
         if label + '::' not in inc:
-            inc = inc.rstrip('\n') + '\n\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, name)
+            inc = inc.rstrip('\n') + '\n\n\tsample_sectie %s\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, label, name)
         print('%-18s %s, loop %d samples @ %d Hz' % (name, kind, len(a), rate))
     for name, (kind, rate) in ONESHOTS.items():
         a = oneshot(kind, rate)
@@ -161,7 +161,7 @@ def main():
         write_wav(OUT + name + '.wav', a, rate, 60, None)
         label = 'DirectSoundWaveData_' + name
         if label + '::' not in inc:
-            inc = inc.rstrip('\n') + '\n\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, name)
+            inc = inc.rstrip('\n') + '\n\n\tsample_sectie %s\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/grounded/%s.bin"\n' % (label, label, name)
         print('%-18s %s, %d samples @ %d Hz' % (name, kind, len(a), rate))
     open(DATA, 'w').write(inc)
 

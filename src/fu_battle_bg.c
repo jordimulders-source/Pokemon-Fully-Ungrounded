@@ -107,6 +107,7 @@ struct FuBgFinale
 {
     u8 hall;                       // de zaal waar het in gebeurt
     u8 stepCount;
+    u8 throwStep;                  // 0 = begint samen met de worp; anders begint hij na de woorden van de leider en komt de worp bij dit beeld
     u8 stageCount;
     u8 stages[MAX_STAGES];
     const struct FuBgFinaleStep *steps;
@@ -167,6 +168,7 @@ static EWRAM_DATA u8 sToneMix = 0;     // 0..16, alleen voor FLAG_LAST_MON
 static EWRAM_DATA u8 sWeatherMix = 0;
 static EWRAM_DATA u16 sWeatherColor = 0;
 static EWRAM_DATA u32 sFrame = 0;
+static EWRAM_DATA u32 sFilmStart = 0;  // filmpjes lopen vanaf hier: de eerste stand van een finale begint bij zijn eigen eerste beeld
 static EWRAM_DATA ALIGNED(4) u16 sPal[PAL_COUNT] = {0};
 static EWRAM_DATA u8 sFlakes[FLAKE_COUNT] = {0};
 static EWRAM_DATA u8 sBeams[BEAM_COUNT] = {0};
@@ -181,6 +183,7 @@ static EWRAM_DATA bool8 sBlendOn = FALSE;
 static EWRAM_DATA u8 sFilmShown[MAX_FILMS] = {0}; // beeld dat nu in de tilemap staat
 // finale
 static EWRAM_DATA const struct FuBgFinale *sFinale = NULL; // NULL = nog niet begonnen
+static EWRAM_DATA bool8 sFinaleReady = FALSE; // eerste beeld alvast uitpakken, de laatste Pokemon komt eraan
 static EWRAM_DATA u8 sFinaleNext = 0;  // stap die nu komt; stepCount = de laatste staat in beeld, daarboven = klaar
 static EWRAM_DATA u8 sFinaleHold = 0;  // zo lang blijft de huidige stap staan
 static EWRAM_DATA u8 sFinaleTurn = 0;  // beurt waarin de eerste stand hoort
@@ -817,7 +820,7 @@ static bool32 LandscapeColorsFree(void)
 {
     u32 i;
 
-    if (gPaletteFade.active)
+    if (gPaletteFade.active && !FuBattleBg_FinaleRuns()) // tijdens de finale laat de bal het landschap met rust (LaunchBallFadeMonTask)
         return FALSE;
     for (i = 0; i < PAL_COUNT; i++)
     {
@@ -872,7 +875,11 @@ static void UpdateFinale(void)
     if (sFrame % 2 == 0 && sFlash != 0)
         sFlash--;
     if (sFinale == NULL)
+    {
+        if (sFinaleReady && sScene != FU_BG_NONE && !gAnimScriptActive && sSwapState < SWAP_READY)
+            PrepareSwap(FindFinale(sScene)->steps[0].scene);
         return;
+    }
 
     if (sFinaleNext < sFinale->stepCount)
     {
@@ -887,6 +894,7 @@ static void UpdateFinale(void)
             sShake = step->shake;
             sFlash = step->flash;
             sFinaleHold = step->frames;
+            sFilmStart = sFrame;
             sFinaleSince = gMain.vblankCounter1;
             sFinaleNext++;
         }
@@ -915,34 +923,60 @@ static void UpdateFinale(void)
         CommitSwap(stage);
 }
 
-// Aangeroepen uit het battlescript. TRUE = het gevecht wacht nog op de finale.
-bool32 FuBattleBg_RunFinale(bool32 endOfTurn)
+// De leider heeft nog een Pokemon en de zaal is nog niet losgegaan
+bool32 FuBattleBg_FinaleDue(void)
 {
-    const struct FuBgFinale *finale;
+    return sFinale == NULL && sChosen != 0 && gBattleOutcome == 0 && FindFinale(sChosen - 1) != NULL && IsGymLeaderBattle()
+        && CountOpponentsLeft() == 1 && !NoAliveMonsForEitherParty();
+}
 
+bool32 FuBattleBg_FinaleRuns(void)
+{
+    return sFinale != NULL && sScene != FU_BG_NONE && sFinaleNext <= sFinale->stepCount;
+}
+
+void FuBattleBg_PrepareFinale(void)
+{
+    sFinaleReady = TRUE;
+}
+
+static bool32 IsOpponentOnField(void)
+{
+    return IsBattlerAlive(B_BATTLER_1) || (IsDoubleBattle() && IsBattlerAlive(B_BATTLER_3));
+}
+
+// Aangeroepen uit het battlescript (FU_FINALE_...). TRUE = het gevecht wacht nog op de finale.
+bool32 FuBattleBg_RunFinale(u32 moment)
+{
     if (sFinale != NULL)
     {
-        if (sScene == FU_BG_NONE || sFinaleNext > sFinale->stepCount)
+        if (sScene == FU_BG_NONE || sFinaleNext > sFinale->stepCount || moment == FU_FINALE_START)
+            return FALSE;
+        if (moment == FU_FINALE_THROW && sFinaleNext > sFinale->throwStep)
             return FALSE;
         if (gMain.vblankCounter1 - sFinaleSince < sFinaleHold + FINALE_MAX_WAIT)
             return TRUE;
         sFinaleNext = sFinale->stepCount + 1; // iets anders houdt de kleuren of het geheugen vast: gevecht door, de stand volgt zodra het kan
         return FALSE;
     }
-    if (sChosen == 0 || gBattleOutcome != 0 || (finale = FindFinale(sChosen - 1)) == NULL || !IsGymLeaderBattle()
-     || CountOpponentsLeft() != 1 || NoAliveMonsForEitherParty())
+    if (moment == FU_FINALE_WAIT || !FuBattleBg_FinaleDue())
         return FALSE;
-    sFinale = finale;
-    sFinaleTurn = gBattleResults.battleTurnCounter + (endOfTurn ? 0 : 1); // de teller loopt pas aan het eind van de beurt op
+    if (moment == FU_FINALE_ON_FIELD && !IsOpponentOnField()) // hij moet nog komen: de zaal gaat los bij de worp
+        return FALSE;
+    if (moment == FU_FINALE_START && FindFinale(sChosen - 1)->throwStep == 0)
+        return FALSE;
+    sFinale = FindFinale(sChosen - 1);
+    sFinaleReady = FALSE;
+    sFinaleTurn = gBattleResults.battleTurnCounter + (moment == FU_FINALE_END_OF_TURN ? 0 : 1); // de teller loopt pas aan het eind van de beurt op
     sFinaleNext = sFinaleHold = 0;
     sFinaleSince = gMain.vblankCounter1;
     if (sScene == FU_BG_NONE)          // terrein of Glitch City in beeld: geen barst, wel de goede stand als de zaal terugkomt
     {
-        sChosen = finale->stages[0] + 1;
-        sFinaleNext = finale->stepCount + 1;
+        sChosen = sFinale->stages[0] + 1;
+        sFinaleNext = sFinale->stepCount + 1;
         return FALSE;
     }
-    return TRUE;
+    return moment != FU_FINALE_THROW && moment != FU_FINALE_START; // de worp gaat meteen door, de barst loopt mee
 }
 
 // ---------------------------------------------------------------- aansluiting op het gevecht
@@ -961,6 +995,7 @@ void FuBattleBg_Reset(void)
     sGlow = 0;
     sBlendOn = sReady = FALSE;
     sFinale = NULL;
+    sFinaleReady = FALSE;
     sFinaleNext = sFinaleHold = sFinaleTurn = sShake = sFlash = 0;
     sSwapBuffer = NULL;
     sSwapState = SWAP_NONE;
@@ -1048,6 +1083,9 @@ static void UpdatePalette(void)
 
 void FuBattleBg_Update(void)
 {
+    static const u8 sRampPalettes[] = {2, 3, 4, 7};
+    u32 i;
+
     sFrame++;
     UpdateFinale();
     UpdateShadowColor();
@@ -1062,6 +1100,9 @@ void FuBattleBg_Update(void)
     UpdateGlow();
     UpdatePalette();
     BuildRamp();
+    // BeginNormalPaletteFade kopieert alle kleuren midden in het beeld: zonder dit is dan een beeldlijn zwart (bij het opengaan van een bal)
+    for (i = 0; i < ARRAY_COUNT(sRampPalettes); i++)
+        gPlttBufferUnfaded[sRampPalettes[i] * 16 + RAMP_SLOT] = gPlttBufferFaded[sRampPalettes[i] * 16 + RAMP_SLOT] = sRamp[24];
     sReady = FALSE;
     BuildLines();
     if (sSwapState == SWAP_BUSY)
@@ -1108,7 +1149,8 @@ void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked)
     sReady = TRUE;
 }
 
-// Hoogstens een filmpje per beeldje bijwerken: zo blijft het binnen de VBlank
+// Zoveel filmpjes bijwerken als er in de VBlank passen, de rest een beeldje later: vakken van een beweging verspringen zo samen
+#define FILM_LAST_LINE 205
 static void UpdateFilms(void)
 {
     const struct FuBgScene *scene = &sFuBgScenes[sScene];
@@ -1117,7 +1159,7 @@ static void UpdateFilms(void)
     for (i = 0; i < scene->filmCount; i++)
     {
         const struct FuBgFilm *film = &scene->films[i];
-        u32 length = film->stepCount * film->speed, at = (sFrame + film->phase) % (length + film->wait);
+        u32 length = film->stepCount * film->speed, at = (sFrame - sFilmStart + film->phase) % (length + film->wait);
         u32 frame = at < length ? film->steps[at / film->speed] : 0;
         const u16 *src;
         vu16 *dst;
@@ -1142,7 +1184,8 @@ static void UpdateFilms(void)
                 dst[x] = dst[x + 32 * 32] = entry; // het beeld staat twee keer naast elkaar
             }
         }
-        return;
+        if (REG_VCOUNT < DISPLAY_HEIGHT || REG_VCOUNT > FILM_LAST_LINE)
+            return;
     }
 }
 

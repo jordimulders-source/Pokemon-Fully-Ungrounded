@@ -4248,6 +4248,13 @@ static void Cmd_drawpartystatussummary(void)
     battler = GetBattlerForBattleScript(cmd->battler);
     party = GetBattlerParty(battler);
 
+    // FU: na de laatste woorden van een gymleider komt meteen de worp, zonder anderhalve seconde ballenbalk
+    if (!IsOnPlayerSide(battler) && (FuBattleBg_FinaleRuns() || (IsTrainerSlidePlayed(battler, TRAINER_SLIDE_SELF_LAST_SWITCHIN) && FuBattleBg_FinaleDue())))
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE
@@ -10260,9 +10267,35 @@ void BS_TryRevivalBlessing(void)
 // FU: gymfinale. Wacht tot de zaal van de gymleider is opengebarsten (src/fu_battle_bg.c).
 void BS_FuFinale(void)
 {
-    NATIVE_ARGS(u8 endOfTurn);
+    NATIVE_ARGS(u8 moment);
 
-    if (gBattleControllerExecFlags || FuBattleBg_RunFinale(cmd->endOfTurn))
+    if (gBattleControllerExecFlags)
+        return;
+    if (cmd->moment == FU_FINALE_TALK) // de leider zegt nog iets voor hij zijn laatste Pokemon stuurt
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        if (IsOnPlayerSide(gBattlerFainted) || !FuBattleBg_FinaleDue())
+            return;
+        FuBattleBg_PrepareFinale();
+        switch (ShouldDoTrainerSlide(gBattlerFainted, TRAINER_SLIDE_SELF_LAST_SWITCHIN))
+        {
+        case TRAINER_SLIDE_TARGET_TRAINER_A:
+            BattleScriptCall(BattleScript_FinaleTalkTrainerA);
+            break;
+        case TRAINER_SLIDE_TARGET_TRAINER_B:
+            BattleScriptCall(BattleScript_FinaleTalkTrainerB);
+            break;
+        default:
+            break;
+        }
+        return;
+    }
+    if ((cmd->moment == FU_FINALE_START || cmd->moment == FU_FINALE_THROW) && IsOnPlayerSide(gBattlerFainted)) // allebei verslagen: eerst komt die van de speler
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
+    if (FuBattleBg_RunFinale(cmd->moment))
         return;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

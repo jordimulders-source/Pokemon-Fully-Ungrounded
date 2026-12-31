@@ -98,3 +98,8 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 - Een ontploffing = stralen en scherven van verschillende maat die van het midden wegvliegen, niet een klomp met punten erop.
 - Beoordeel elke stand in het gevechtsscherm: tekstvakken en Pokémon dekken de helft af.
 - Eerst `python3 bouw.py finale`, dan `python3 finale.py` (anders overschrijft bouw.py het vel).
+- Eerst de rustige zaal en het kernbeeld laten goedkeuren, dan pas de hele finale tekenen (Dragon v1 moest helemaal weg).
+- De bal gaat open op beeldje 38, de Pokémon staat er op 42: het grote moment op 42-44.
+- Een herkenbaar dier of een sterk ontwerp komt uit Gemini (balie), niet zelf tekenen.
+- Vrolijk is niet lieflijk: pastel, roze en bloemen lezen als Fairy. De zaal moet het type van de gym laten zien, ook in balken, ramen en spullen.
+- Een stoet rijdt met alle wielen op één lijn op een straat evenwijdig aan het beeld, op de maat van de huizen erachter, met schaduw.

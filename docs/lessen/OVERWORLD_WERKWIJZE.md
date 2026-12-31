@@ -26,7 +26,23 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 
 ## Tweede bijlage als hij niet draait (Jordi, 31 dec: "ik denk dat we bijlagen erbij moeten doen")
 - Vogels, viervoeters en symmetrische vormen draaide Gemini goed met alleen front + rug (Pumakay, Kunturay, Regiaqua, Regicosmo). Een hoop, berg of figuur zonder duidelijke voorkant (Scrapstack, Mamallpa) kwam drie keer in de schuine gevechtsstand terug.
-- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (Varoom, Jynx, Serperior), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Nog niet bewezen bij Pokémon; bij de gymleaders werkte het.
+- **Altijd eerst naast echte overworlds leggen, dan pas oordelen (Jordi, 31 dec: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken"):** ronde 1 vroeg 43-56 px hoog, terwijl echte legendaries 34-40 px zijn in een vak van 64 en de Regi's 29×24 in een vak van 32. Te groot, te veel detail. Maat, vak en pixelgrootte komen dus uit het voorbeeld in bijlage 2; familie bij familie (Regi's bij Regi's).
+- Dan bijlage 2: een echte overworld uit de game met dezelfde bouw (bijvoorbeeld Varoom bij Scrapstack, Dialga bij Pumakay), drie grijze vakken, plus per vak in woorden wat je ziet. Script: `docs/concept/sprites/extra_sprites/ronde2.py`. Bewezen bij Regiaqua ronde 2 (31 dec): meteen de bouw en pixelmaat van de Regi's; let op het aantal stippen (6 in plaats van 7) en hij tekent iets te groot (35x27 in plaats van 29x24).
+- Nooit automatisch rijen en kolommen weglaten om op maat te komen (Jordi, 31 dec: "hij werd erg matig in de versie"): neem het raster van Gemini pixel voor pixel over, of teken hem op maat opnieuw uit; altijd naast echte overworlds tonen.
+- Stippen van een Regi: 1 pixel per stip in twee of drie tinten; de binnenste of bovenste licht, de buitenste en onderste donkerder (gemeten bij Regirock, Regice, Registeel; Jordi, 31 dec).
+- Eigen soort aansluiten (voorbeeld Regiaqua): `extra_sprites/aansluiten.py <soort>:<beeld>` doet alles: `overworld.png` (3 vakken: 96×32 of 192×64, met `sAnimTable_Stilstaand`) en twee paletten in `graphics/pokemon/<soort>/`, regels in `graphics/pokemon.h`, `object_event_pic_tables_followers.h` en `OVERWORLD(...)` in `fu_families.h`. Hij gaat pas mee in de ROM als een kaart of script hem gebruikt (`ow_species_keep.py`).
+- Blijft Gemini te groot of te los (Regicosmo r2): prompt per lichaamsdeel ("schouders = waar die van Registeel zitten") en een eigen schets op het ware raster als derde bijlage (`regicosmo/overworld/ronde3.py`; werkte: ronde 3 volgde de schets op 1 pixel na, alleen de kleuren weken af).
+- Overnemen: meet het rooster per beeld (Pumakay 8,67 px, Yakuray 9,02), zet kleuren om naar het palet van de front, en repareer een enkel fout deel met de hand (kop Kunturay, derde rank Pumakay) in plaats van een nieuwe ronde.
+- **Grote overworlds kosten sprite-VRAM (31 dec):** met zes vakken gaf een tweede 64×64-soort al een zwart blok; met drie vakken passen er twee op één scherm, drie (het hele Realm Trio) niet. Voor zo'n scène per soort alleen het ene beeld laden dat nodig is, en altijd in de emulator bekijken.
+- Zegt Jordi "opnieuw", dan vervalt ook een eigen reparatie met de hand. Bijlage met de kop groot ernaast en een voorbeeld met net zo'n kop (Mandibuzz bij Kunturay): `extra_sprites/ronde3.py`.
+- **Krijgt Gemini een kop niet goed, neem dan de kop van de eigen front pixel voor pixel over** op het lijf van Gemini (Kunturay, 31 dec). Wacht op Jordi's oordeel.
+- **Een frontsprite is geen standbeeld (Jordi, 31 dec, over Mosaguar):** een gevechtshouding in steenkleuren past niet; een beeld krijgt een eigen, rustende houding.
+- Gemini-beeld terug naar echte pixels: `extra_sprites/raster.py` meet het rooster zelf.
+- Vraag nooit om iets waardoor een kenmerk van plaats verandert (Singulord "rond een zwart gat", terwijl dat gat zijn buik is): kijk eerst op de front wat elk deel is.
+- **Eerst bepalen waar een beeld voor dient, dan pas een opdracht maken (Jordi, 31 dec: "denk goed na waar je ze voor wil gebruiken"):** plek, scène, maat naast wat er al op die kaart staat, aantal beelden.
+- **Geen losse plaatjes over een schermfoto schuiven als "proef" (Jordi, 31 dec, over de trein: "daar klopt niks van"):** een bewegend beeld pas tonen met echte frames, op een plek waar het hoort (rails, juiste diepte, niet door speler of rotswand) en met een reden waarom het in beeld komt. Kijk zelf eerst een paar momenten van de gif na.
+- Vraag bij een voertuig altijd om wielen en minstens drie of vier beelden, en leg de front ernaast voor onderdelen die ontbreken.
+- Kleine voorwerpen (knuffel, beeldje) maakt Gemini twee keer te groot als er geen voorbeeld op maat bij zit; geef de knuffels van Emerald mee (`extra_sprites/ronde3/knuffels_voorbeeld.png`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
 ## Lat (Jordi, 19 nov)
@@ -34,7 +50,7 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 
 ## Wanneer
 - **Sowieso: de legendaries en de levende tempel** (Jordi, 27 nov: "Voor overworld sprite moet je sowieso de legendaries en de ghost tempel. Rayquaza is vgm ook groter dan een normale sprite dus dat mag je met deze ook doen. De tempel mag zelfs zeer groot, dat men erin zou trappen alsof het een echte poort is naar een gebouw"). Legendaries mogen groter dan een gewone overworldsprite (zoals Rayquaza, `graphics/object_events/pics/pokemon_old/rayquaza_still.png`); de tempel heel groot, als een echte poort naar een gebouw.
-Alleen voor soorten die in de wereld staan (`OBJ_EVENT_GFX_SPECIES`); volgers blijven uit (Jordi). Drie aanzichten (voor, achter, opzij naar links), elk stil + lopen.
+Alleen voor soorten die in de wereld staan (`OBJ_EVENT_GFX_SPECIES`); volgers blijven uit (Jordi). Drie aanzichten (voor, achter, opzij naar links), stilstaand. **Loopframes alleen als hij echt rondloopt (Jordi, 31 dec: "we doen geen following pokemon dus pokemon hebben alleen loopframes nodig als ze ook echt in de overworld gaan lopen").** Verwacht de engine zes frames, dan het stilstaande beeld dubbel zetten.
 
 ## Stappen
 1. **Gemini-prompt** (nieuw gesprek), bijlage = onze **front én rug op 8× naast elkaar** (geen icoon: het gedeelde icoonpalet geeft verkeerde kleuren; geen voorbeeldsoort). Voorbeeld: `PROMPT_OW.md` ronde 2, variant A. Vast erin:
@@ -45,7 +61,7 @@ Alleen voor soorten die in de wereld staan (`OBJ_EVENT_GFX_SPECIES`); volgers bl
 2. **Jordi kiest** en zegt wat afwijkt (viscacha: alleen de ogen; snorharen weglaten mocht). Opslaan als `<soort>/overworld/gemini_rN.png`.
 3. **Overnemen, niet hertekenen** (één maker-agent, SPRITE_KERN meegeven): natief raster terughalen (Gemini-pixel ±5 px; per aanzicht ±46 px hoog), **exacte 2×2-reductie** (masker bij 2 van 4 gevuld, rand = omlijning, binnen = meerderheidskleur; kies de schoonste fase), dan opschonen op een tekstraster. Kleuren uit het frontpalet (`normal.pal`); omlijning onder/opzij zwart, bovenrand een donkere vachttint (mag als extra kleur in het eigen overworldpalet). De maker meldt per zone hoeveel pixels afwijken van de kale reductie.
 4. **Ogen** (en andere toegestane afwijkingen): opbouw van het front-oog, kleiner (viscacha voor: [bruin, zwart] boven [zwart, glans], gespiegeld; opzij zwaar lid van 3 px boven zwart + glans).
-5. **Loopframes**: zelfde figuur op dezelfde plek en hoogte; alleen de voeten 1 px (voor/achter een voet omhoog, opzij voorpoot naar voren en achtervoet naar achteren), 10–15 px verschil.
+5. **Loopframes** (alleen voor wie echt loopt): zelfde figuur op dezelfde plek en hoogte; alleen de voeten 1 px (voor/achter een voet omhoog, opzij voorpoot naar voren en achtervoet naar achteren), 10–15 px verschil.
 6. **Claude vergelijkt** model (verkleind) | sprite per aanzicht. Valkuil r1: de reductie werd hoekig (ronde oren werden staafjes, kop en lijf blokken, staart stijf, wangplukken streepjes); terug naar de ronde modelvormen. Daarna een **verse keurder** (eerst blind naast echte overworldsprites, dan trouw aan het model + normen), alleen benoemde reparaties. Viscacha: 3 rondes, 1 keuring.
 7. **Opleveren** in `<soort>/overworld/gemini_route/af/`: `overworld.png` (192×32, P, index 0 transparant; frames 0–1 voor, 2–3 achter, 4–5 opzij), `overworld_normal.pal`, `overworld_8x.png`, `loop.gif`.
 

@@ -2,7 +2,7 @@
 
 **Jordi:** "Ga nadenken welke pokemon nog een overworld sprite nodig hebben van onze originele ontwerpen en welke pokemon, origineel of niet, nog extra sprites nodig hebben, voor een gebruik in de game, bijv in achtergronden, cutscenes, overworld, als model voor gebouwen, interieur etc, voeg alles in de werkbank toe".
 
-Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `PROMPTS.md` niet met de hand wijzigen). **besloten** = Jordi koos de soort voor de wereld of hij staat al op een kaart; **voorstel** = plek en gebruik bedacht door Claude, wacht op Jordi. Ook bij "besloten" zijn houding en uitwerking van Claude.
+Alle 92 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `PROMPTS.md` niet met de hand wijzigen). **besloten** = Jordi koos de soort voor de wereld of hij staat al op een kaart; **voorstel** = plek en gebruik bedacht door Claude, wacht op Jordi. Ook bij "besloten" zijn houding en uitwerking van Claude.
 
 **Uitkomst**
 - Van de 137 eigen Pokémon staat er nog geen met een eigen overworld op een kaart. Twee zijn wel af: Huacasa: af sinds 22 dec (`huacasa/overworld/af/`), alleen nog de ROM in; Zapacha: af sinds 19 nov (`zapacha/overworld/gemini_route/af/`), alleen nog de ROM in.
@@ -94,7 +94,7 @@ Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Keccles, gezichten voor gesprekken | Reist de hele game mee, maar heeft op de kaart maar één gezicht. | voorstel |
 | Keccles, wordt onzichtbaar | Cutscenes: hij verdwijnt of duikt ineens naast je op. | voorstel |
 
-## Modellen: gebouwen, beelden, interieur (17)
+## Modellen: gebouwen, beelden, interieur (20)
 | Beeld | Waarvoor | Stand |
 |---|---|---|
 | Pitarex, recht van voren | Gebouw in zijn vorm: viel af omdat er geen vooraanzicht was; hij is ook de ace van Ray. | voorstel |
@@ -114,6 +114,9 @@ Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 | Gumfish, knuffel | Interieur: kinderkamers en de markt van La Caltura. | voorstel |
 | Arcanine, vuurspuwende kop | Fire-gym, gymfinale van Ignacio: alleen de kop, hangend aan de zijkanten van het scherm; de andere kant is de spiegeling (Jordi, 30 dec: "ik wilde ze eigenlijk alleen de koppen en dan hangend aan de zijkanten van het scherm") | besloten |
 | Hydreigon, beeld dat ontwaakt | Dragon-gym, gymfinale van Amara: het beeld slaapt het hele gevecht en komt bij haar laatste Pokémon tot leven (soort: Jordi, 30 dec). Reserve: de gymchat tekent eerst zelf. | besloten |
+| Bug-gym, drie praalwagens | Bug-gym, gymfinale van Joaninha: de wagens van de stoet, insectachtiger maar vrolijk (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). De Pokémon zetten we er zelf op. Welke insecten het zijn, is een voorstel. | voorstel |
+| Bug-gym, de hal in rust | Bug-gym: gevechtsachtergrond en voorbeeld voor de hele gym, meer Bug en minder Fairy (Jordi, 31 dec: "iets te lieflijk, lijkt meer fairy dan bug. De hele gym ook sowieso"). | voorstel |
+| Bug-gym, de stoet in de avond | Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is"). | voorstel |
 
 ## Nu geen overworld nodig (82)
 Llamauler, Cholucha, Vigiloot, Moonkey, Curiqui, Cuychu, Tillegs, Harvestilt, Princadee, Hummlet, Soulibri, Picaraio, Purrpillar, Globsnail, Clionice, Cryomet, Chiselcub, Gumfish, Blobble, Wagogogon, Hexpress, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Buzzquito, Blasphlamous, Gnometrotter (Rock), Gnometrotter (Ice), Gnometrotter (Grass), Cosmodome, Stellet, Supernyx, Singulord, Capykart, Impalar, Kudoro, Errorlog, Malhydra, Guaraneye, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass, Pecklith, Terroraxe, Glyptot, Glyptitan, Hitmongroove, Krassault, Shuppetto, Dundragoon, Alphyena, Sunova, Solclipse, Lunacrim, Volugo, Batango, Salticonda, Kadabra (regional), Alakazam (regional), Dustly, Hauntflare, Gengas, Rufflet (regional), Gloom (regional), Vileplume (regional), Claydol (regional), Pincurchin (regional), Starmie (regional), Lombre (gaucho), Mr. Mime (regional), Mr. Prime, Jynx (regional), Poliwag (regional), Poliwhirl (regional), Poliwrath (regional), Muk (regional), Hitmonlee (regional), Hitmonchan (regional).

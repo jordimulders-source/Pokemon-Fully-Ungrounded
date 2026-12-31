@@ -10471,3 +10471,65 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2348] - Nieves in haar gym
 - Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
 - Salvadors nieuwe tinten zijn goedgekeurd.
+
+### [v.0.0.2349] - Overworlds van Pokémon: alles opnieuw
+- Jordi: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken" en "laten we gewoon opnieuw doen". Alle acht staan als ronde 2 in de balie, met echte overworlds als voorbeeld voor maat en stijl.
+
+### [v.0.0.2350] - Gymfinale: de leider spreekt eerst
+- Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
+- De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.
+
+### [v.0.0.2347] - Regiaqua: overworld bijna af
+- Op de maat van Regirock, Regice en Registeel, zeven stippen met schaduw; Jordi neigt naar versie B, wacht op zijn akkoord. Nog niet in de ROM.
+- Pokémon krijgen alleen loopframes als ze echt rondlopen (Jordi: "we doen geen following pokemon").
+
+### [v.0.0.2351] - Regiaqua: overworld af
+- Goedgekeurd door Jordi ("Regiaqua is af"): voor, achter en opzij, met shiny; aangesloten en in de emulator bekeken. Hij gaat mee in de ROM zodra hij op een kaart staat.
+
+### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
+- De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.
+
+### [v.0.0.2353] - ROM opgeruimd: 2,9 MB erbij
+- Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
+- Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
+- Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.
+- Jukebox: alleen nog de elf eigen nummers. Optiemenu: gevechtsmuziek heeft nog twee keuzes (Standard, Keccles).
+- Wat nergens meer gebruikt wordt, valt voortaan vanzelf uit de ROM.
+- Het gras van de opening blijft zoals het was: gecomprimeerd stond de wind stil.
+
+### [v.0.0.2354] - Gymfinales van Fire, Grass en Cosmic
+- Fire: twee hangende Arcanine-koppen (van Jordi, uit Gemini) worden wakker en spuwen vlammen, met pauzes ertussen.
+- Grass: het dak breekt open, de zon komt binnen en er staat een enorme pan groentesoep te koken.
+- Cosmic: het platform wordt gelanceerd, dwars door de wolken naar de ruimte, met planeten en een zwart gat.
+- Een lange finale kan nu al beginnen vlak na de woorden van de gymleader. Eén zwarte beeldlijn bij het opengaan van een bal is opgelost, in alle gevechten met een eigen achtergrond.
+- Samen 283 KB in de ROM.
+
+### [v.0.0.2355] - Overworlds ronde 2: vier beelden binnen
+- Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2356] - Overworlds ronde 2: alle acht binnen
+- Pumakay, Kunturay, Yakuray en Regicosmo ronde 3 pixel voor pixel overgenomen, in de kleuren van hun front (Regicosmo ook in Gemini's kleuren).
+- Gerepareerd: derde rank op de rug van Pumakay weg, kop van Kunturay, snavel van Picapau, bruin van Scrapstack. Mamallpa mag groot blijven (Jordi). Wacht op zijn oordeel, niets in de ROM.
+
+### [v.0.0.2357] - Vijf overworlds erbij in de game
+- Regicosmo, Pumakay, Mamallpa, Scrapstack en Yakuray hebben een eigen overworld, ook als shiny. Scrapstack staat al echt in Rusty Rails; de rest gaat mee in de ROM zodra ze op een kaart staan.
+- Stilstaande overworlds laden nog maar drie beelden in plaats van zes. Daardoor passen twee grote soorten samen op het scherm; drie tegelijk nog niet.
+- Picapau en Kunturay gaan opnieuw (Jordi): ronde 3 staat in de balie. Dertien modellen bekeken; vijf krijgen een ronde 2.
+- Vanaf nu wordt alles op Sielo-kaarten getest, niet meer op de testkaart van Emerald (Jordi).
+
+### [v.0.0.2358] - Dertien beelden uit de balie verwerkt
+- Op ware grootte uitgeknipt, niets hertekend: Hexpress met wagons van Wagogogon als rijdende trein, Altaria en Swablu die vliegen, Hydreigon die ontwaakt, Picapau die roffelt.
+- Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
+- Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2359] - Bug-gym opnieuw: ontwerpen in de Gemini-balie
+- Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
+- Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
+- Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.
+
+### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
+- De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
+- Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.
+
+### [v.0.0.2361] - Wagogogon rijdt mee, van schroot
+- Jordi: "ik vind wagogogon wel erachter kunnen, maar niet met hout, het moet schroot zijn." Ronde 2 van Hexpress (groter, vier beelden) en Wagogogon (schroot, wielen, vier beelden) staat in de balie.

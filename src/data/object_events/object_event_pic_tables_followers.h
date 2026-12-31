@@ -6740,4 +6740,24 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+// Fully Ungrounded: eigen soorten (stilstaand: elk beeld staat dubbel, er zijn geen loopframes)
+static const struct SpriteFrameImage sPicTable_Regiaqua[] = {
+    overworld_ascending_frames(gObjectEventPic_Regiaqua, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regicosmo[] = {
+    overworld_ascending_frames(gObjectEventPic_Regicosmo, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Pumakay[] = {
+    overworld_ascending_frames(gObjectEventPic_Pumakay, 8, 8),
+};
+static const struct SpriteFrameImage sPicTable_Mamallpa[] = {
+    overworld_ascending_frames(gObjectEventPic_Mamallpa, 8, 8),
+};
+static const struct SpriteFrameImage sPicTable_Scrapstack[] = {
+    overworld_ascending_frames(gObjectEventPic_Scrapstack, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Yakuray[] = {
+    overworld_ascending_frames(gObjectEventPic_Yakuray, 8, 8),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

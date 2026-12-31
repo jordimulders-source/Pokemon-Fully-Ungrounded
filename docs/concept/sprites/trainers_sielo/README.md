@@ -13,6 +13,9 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - **Vervangen = andere regio's weg (Jordi, 23 dec):** "Zodra we een class vervangen hebben mogen de sprites uit de andere regio's weg, dus bij de hiker bijv." Zodra de Sielo-versie in de ROM zit: `python3 klasse_eruit.py <KLASSE>_FRLG <KLASSE>` en ERUIT in `maak_vel.py`. Hiker en Fisherman gedaan.
 - **Alle evil teams eruit (Jordi, 23 dec):** 102–124. Foto's en overworlds zitten niet meer in de game; hun 15 Ungrounded-teams zijn ook uit de battle sim (Jordi: "die mogen ook uit de battle sim"). Daarna ook Cyrus, Mars, Jupiter, Saturn en N (Jordi: "Galactic teams en N mogen ook weg"). PNG's blijven in de repo. Kleine resten: klassenamen, muziek en de transities van Aqua/Magma.
 
+**Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
+- Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".
+
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 
 ## Recept (bewezen op de Hiker, 22 dec)

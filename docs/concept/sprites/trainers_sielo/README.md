@@ -42,7 +42,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - Jordi, 31 dec, letterlijk: "skydiver wil ik ook", "skydiver wordt man".
 - Jordi, 31 dec, letterlijk: "en dan krijg je priest, wat een soort van inca priester wordt".
 - Jordi, 31 dec, letterlijk: "en dan een vrouwelijke trainer class die fruit verkoopt". Naam: **Frutera** ("En frutera is goed").
-- Jordi, 31 dec, letterlijk: "Tour guide, vrouwelijk"; "Nurse, beide geslachten"; "Wine cellar, beide geslachten" (cellar = kelder; bedoeling navragen); "Coffee farmer, man"; "spook conducteur, man"; "Disco fever, man en vrouw"; "La Banda grunt, man en vrouw"; "La Banda leider wordt een vrouw"; "La Banda onderbosses, 2 mannen, 1 vrouw"; "Surfer, man en vrouw".
+- Jordi, 31 dec, letterlijk: "Tour guide, vrouwelijk"; "Nurse, beide geslachten"; "Wine cellar, beide geslachten" (later: "een wijnkenner is grappiger, een sommelier maar daar wilde ik een soort woordgrap mee maken"; naam met woordgrap open); "Coffee farmer, man"; "spook conducteur, man"; "Disco fever, man en vrouw"; "La Banda grunt, man en vrouw"; "La Banda leider wordt een vrouw"; "La Banda onderbosses, 2 mannen, 1 vrouw"; "Surfer, man en vrouw".
 
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 

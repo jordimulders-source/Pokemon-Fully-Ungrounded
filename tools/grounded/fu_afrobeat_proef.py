@@ -80,10 +80,13 @@ def stoten(s):
         m=re.search(r'(?:^|_)([A-Ga-g])([#b]?)(\d)_',f.split('/')[-1]);n={'c':0,'d':2,'e':4,'f':5,'g':7,'a':9,'b':11}[m[1].lower()]+(m[2]=='#')-(m[2]=='b')+12*(int(m[3])+2)   # de sets schrijven alles een octaaf te laag
         if not lo-2<=n<=hi+2:continue
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
-        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*1.5)];a[:60]*=np.linspace(0,1,60)
-        P=np.fft.irfft(abs(np.fft.rfft(a[400:2900]*np.hanning(2500),65536))**2);T=SR/(440*2**((n-69)/12));k=np.arange(int(T*.96),int(T*1.04)+2);j=int(k[np.argmax(P[k])])
+        e=np.convolve(abs(a),np.ones(100)/100,'same');i=max(0,int(np.argmax(e>.2*e[:SR].max()))-90);a=a[i:i+int(SR*2.2)];a[:60]*=np.linspace(0,1,60)
+        ho=s[:3]=='ho_';w_=a[int(.3*SR):int(.9*SR)] if ho else a[400:2900]      # lange toon: stemmen op het stuk dat je hoort, niet op de aanzet
+        P=np.fft.irfft(abs(np.fft.rfft(w_*np.hanning(len(w_)),65536))**2);T=SR/(440*2**((n-69)/12));k=np.arange(int(T*.96),int(T*1.04)+2);j=int(k[np.argmax(P[k])])
         d=P[j-1]-2*P[j]+P[j+1];j+=.5*(P[j-1]-P[j+1])/d;c=12*np.log2(T/j)
         if abs(c)>.5:continue
+        if ho:                                 # alle spelers krijgen hetzelfde verloop: samen inzetten, samen aanhouden
+            e=np.sqrt(np.convolve(a**2,np.ones(840)/840,'same'));a=a/np.maximum(e,.12*e.max());a*=np.interp(np.arange(len(a))/SR,(0,.02,.12,.3),(.2,1.15,1,1))
         a=np.tanh(1.1*a/abs(a).max());a*=.22/np.sqrt((a[:int(.16*SR)]**2).mean());uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,n+c,None))   # c = afwijking in halve tonen, wordt bij het spelen gecorrigeerd
     assert uit,s;return uit
 def groep(prog,n):
@@ -96,7 +99,7 @@ def groep(prog,n):
 GROEP={'trompetten':(56,(56,62,68)),'tenoren':(66,(50,56,62)),'baritons':(67,(42,48,54))}
 def klank(s,p):
     if s not in C:C[s]=stoten(s) if s[:-1] in STUK else [gm(66,n) for n in(54,60,66)] if s=='sax' else [opname(OPNAME[s[:-1]][0],n,int(s[-1])) for n in OPNAME[s[:-1]][1]] if s[:-1] in OPNAME else [groep(GROEP[s][0],n) for n in GROEP[s][1]] if s in GROEP else [gm(67,n) for n in(42,48,54)] if s=='bari' else [shekere()] if s=='shekere' else [wav(n) for n in SET.get(s,['fu/'+s])]
-    if s[:-1] in STUK and s[-1]=='3':p+=2.2             # tweede speler: pakt altijd een andere opname dan de eerste
+    if s[:-1] in STUK and s[-1]=='3':p+=1 if s=='ho_trompet3' else 2.2             # tweede speler: pakt altijd een andere opname dan de eerste
     return min(C[s],key=lambda q:abs(q[2]-p))
 def noot(s,p,dur,drum=False,glij=0):
     x,sr,u,lp=klank(s,60 if drum else p);st=sr*2**((p-60 if drum else p-u)/12)/SR
@@ -326,8 +329,9 @@ if __name__=='__main__':
             if 'climax' in os.environ['RONDE']:
                 w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
                 print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
-            if 'climax' in os.environ['RONDE']:J6=[(band(0,((24,2.5),(27,1.0),(28,3.9)),(32,3.6))+rest,'zaag6c_E1_gelijk_climax_1_zelfde_lengte',112),
-                (band(0,((24,2.5),(27,1.0),(28,7.6)),(36,3.6))+na(rest,4),'zaag6c_E1_gelijk_climax_2_een_tel_langer',116)]
+            if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
+                (band(0,((24,1.4),(27,.8),(28,7.7)),(36,1.5))+na(rest,4),'zaag6f_E1_slotnoot_tel_langer',116),
+                (band(0,((24,11.7),),(36,1.5))+na(rest,4),'zaag6f_E1_een_aanslag_tel_langer',116)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

@@ -205,6 +205,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `namen_hoofdletters.py` | Namen gewoon met een hoofdletter (Fisherman Evaristo), nooit helemaal in caps (Jordi, 25 dec). Uitzondering: Bleb Florp en de namen van de leden … |
 | `ongebruikte_teksten.py` | Zoekt (en verwijdert) tekstlabels in data/ waar niets meer naar verwijst. |
 | `ow_species_keep.py` | Verzamelt welke Pokémon-overworldsprites de game echt gebruikt en schrijft src/data/pokemon/ow_species_keep.h (een #define per sPicTable_* die in de … |
+| `personages_keep.py` | Laat ongebruikte Hoenn- en Kanto-personages uit de game-ROM en schrijft src/data/personages_weg.h; draait vanzelf bij `make`. |
 | `plaatsnamen.py` | Zet werktitels van plaatsen (Startstad) om naar de vastgelegde namen (La Caltura) in de documenten waar we nog uit werken. |
 | `repo_check.py` | Houdt de repo leesbaar voor Claude: controleert CLAUDE.md, regels, stand en verwijzingen, en maakt de indexen. |
 | `ruimte.py` | Meet waar de ROM-ruimte in zit, uit pokeemerald.elf (eerst make). python3 tools/grounded/ruimte.py Per onderdeel: aantal en KB; onderaan de … |

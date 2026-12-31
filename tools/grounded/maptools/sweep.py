@@ -103,7 +103,12 @@ def script(adres, obj=None):
         if i > 100 and m.u8[STAT] == 1 and not m.u8[SLOT] and cb() == OW: break   # wandklok: script wacht, speler is vrij (ook in vanilla)
     else: return f'script stopt niet (callback {naam(cb())})'
     e.run(20)
-    if m.u8[SLOT]: return 'speler zit vast na het script'
+    if m.u8[SLOT]:   # een trainer ernaast kan de speler net gezien hebben: speel door; volgt er een gevecht, dan is het goed
+        for i in range(60):
+            e.press('A', hold=3, after=9)
+            if crash(): return crash()
+            if cb() in (s('BattleMainCB2') & ~1, s('CB2_InitBattle') & ~1): return gevecht('')
+        return 'speler zit vast na het script'
     return crash()
 
 

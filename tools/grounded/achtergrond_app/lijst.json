@@ -514,6 +514,26 @@
 "kaart": "Laguneroute"
 },
 {
+"id": "haven",
+"naam": "Puerto Siesta",
+"werk": "Haven",
+"groep": "Nieuw",
+"v": [
+"haven"
+],
+"kaart": "Haven"
+},
+{
+"id": "galapagos",
+"naam": "Islas Curiosas",
+"werk": "Galápagos",
+"groep": "Nieuw",
+"v": [
+"galapagos"
+],
+"kaart": "Galapagos"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

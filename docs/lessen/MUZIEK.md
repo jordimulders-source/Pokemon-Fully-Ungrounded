@@ -205,3 +205,4 @@
 - **"Net ietsje" is klein (Jordi, 31 dec):** vergroot bij zo een verzoek alleen de genoemde noot, een fractie van een tel, en verschuif niets. Een hele tel extra kostte vijf rondes.
 - **Hoort Jordi iets wat volgens de code niet kan (herhaling, uit de maat)? Vergelijk dan eerst de volledige notenlijst van alle partijen in de mix (31 dec).** Een vergeten partij uit een oude ronde speelde vijf rondes lang mee.
 - **Stiltes tussen zinnen zijn een leeg vak van dezelfde lengte als een zin (31 dec):** een halve vaklengte extra laat alles erna uit het ritme vallen en klinkt als een stilte op een gekke plek.
+- **Solo in afrobeat (Jordi, 31 dec):** van drie pianosolo's vond hij degene met een klein ritme dat groeit "het meeste afrobeat", boven snelle lopen en bluesy grepen. Begin bij ritme en ruimte, bouw daarna op. Een solo hoort echt af te wijken van de hoofdmelodie.

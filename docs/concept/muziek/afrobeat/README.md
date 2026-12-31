@@ -142,3 +142,9 @@ Acht maten na deel 1 (`1B`). De gitaren en hoorns maken plaats, percussie en bas
 Maken: `STOTEN=<map> RONDE=zaag2bandopbouwpiano`.
 
 **Ruimte in de ROM (schatting van 31 dec, nog niet gebouwd).** Piano: ±8 opnames van ±1 s = 100 tot 170 KB (13 of 21 kHz). Blazers: ±200 KB als de hele groep per toon als één sample wordt opgenomen (vraag, antwoord en het intro-slot, elk kort en lang). Samen ±300 tot 400 KB van de muziekpot van 4 MB. De piano is een losse klank en dus in andere nummers te hergebruiken zonder extra samplekosten. Krapste punt is niet de ruimte maar het aantal tonen tegelijk (12): in de solo ±5 voor de piano, plus bas en percussie.
+
+**Pianosolo gekozen: `piano_1_ritme_dat_groeit`** (Jordi, 31 dec: "alle 3 de pianos tof, maar de eerste is het meeste afrobeat"). Goedgekeurd, niet meer wijzigen. 2 en 3 zijn ook goed bevonden en blijven bewaard in `fu_afrobeat_solos.py`.
+
+## Trompetsolo, ronde 1 (31 dec, wacht op Jordi)
+Volgorde na de pianosolo: hoorns terug met zin 1 t/m 4, dan acht maten trompet; vanaf maat 5 spelen de saxen zin 1 en 3 van Jordi zacht mee ("aan het einde van de trompet solo gaan de hoorns mee spelen op de achtergrond"). De clips beginnen bij zin 4. `trompet_1` korte roepen die groeien · `trompet_2` snelle lopen · `trompet_3` gesprek: korte zinnen waarop de band met stoten antwoordt (die stoten zijn van Claude). Klank: dezelfde trompet als in de blazers (VSCO-2-CE, CC0), lange tonen met vibrato.
+Maken: `STOTEN=<map> RONDE=zaag2bandopbouwtrompet`. Daarna nog: climax met alles, reset.

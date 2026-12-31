@@ -38,6 +38,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".
 - Jordi, 31 dec, letterlijk: "ik wil een vrouwelijke trainer in carnaval outfit, maar nog naam bedenken". Naam: **Samba Queen** (Jordi, 31 dec: "samba queen is goed").
 - Jordi, 31 dec, letterlijk: "Verder wil ik Tourist toevoegen voor beide geslachten".
+- Jordi, 31 dec, letterlijk: "Tourists zijn middelbare leeftijd, dan heb je backpackers dat zijn van die britten van jong in de 20 die stereotype veel zuipen en weinig doen op reis (staan niet met bier, want het is pokemon), travellers zijn de leeftijdsgroep van onze protags en dan heb je nog cruisegangers (betere naam voor bedenken) dat zijn bejaarden". Naam voor de cruisegangers open; geslacht van Backpacker, Traveller en cruiseganger niet genoemd.
 
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 

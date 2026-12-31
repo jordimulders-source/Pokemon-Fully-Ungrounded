@@ -139,3 +139,12 @@ Alleen de gratis eerste bladzijde (maat 1-12): de intro. **De montuno en de bas 
 - Maat 1-5: zang, piano rechts en links spelen hetzelfde, zonder akkoorden (N.C.). Korte roep van drie kwarten en een rust (C C G, dan G G Es), daarna een langer antwoord op "oh".
 - Vanaf maat 6 "Libremente": lage C in octaven blijft liggen, daarboven vrije zang.
 - Bruikbaar (Claude): kale roep in octaven met een stilte erachter als opening, pas daarna de groove. Noten niet overnemen.
+
+## Aguanile, arrangement van Zach Munoz (15 schermafbeeldingen van Jordi, 31 dec): montuno, bas en slagwerk
+Bes mineur, half = 110 (dus 220 in kwarten). Zang en koor eerst, de pianomontuno begint pas bij de soloruimte (maat 69). Posities in achtsten, 0 t/m 7.
+- **Montuno, twee maten per akkoord.** Maat 1: 0 Bb4 (kwart), 2 Db5+F5, 3 Ab4 (kwart), 5 A4 (hersteld), 7 Bb4. Maat 2: 1 Db5+F5, 3 Bb4, 4 Bb4 (kwart), 6 A4 (kwart). Bij Ab: 0 Ab4, 1 C5, 2 C5+Eb5, 3 Gb4, 5 G4 (hersteld), 7 Ab4 (overgebonden). Linkerhand is niet uitgeschreven (slashes).
+- **Wat het salsa maakt (Claude):** een lage lijn die een hele stap zakt en in halve stapjes terugklimt, met maar twee keer per akkoord iets erboven; **geen octaven**. Maat 2 landt op tel 3 en 4 en hangt dus niet helemaal naast de tel. Er zitten rusten in.
+- **Akkoorden:** Bbm Bbm Ab Ab F F Bbm Bbm.
+- **Bas:** elke maat 3+3+2 (0 3 6): grondtoon, terts, kwint omhoog; hier niet te vroeg op het volgende akkoord.
+- **Conga:** slag op 2, twee open tonen op 6 en 7. **Koebel ("contra campana"):** maat 1 0 2 4 5 6 7, maat 2 1 2 3 4 6 7. Deel A: guaguancó 3-2.
+- **Koper:** korte stoot op 0, dan op 3 een lange toon; in de volgende groep twee kwarten en een lange toon, telkens met een maat rust erachter.

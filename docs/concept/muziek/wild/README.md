@@ -50,3 +50,8 @@ Jordi over 1b: "ik vind het nog niet genoeg salsa, het stuitert teveel en te sne
 - Oorzaak volgens Claude: het Dry Bones-ritme in drieën, met korte losse nootjes, was als basis genomen; dat is geen salsapatroon.
 - `r2/piano_montuno.mp3` (bron: `piano_montuno` in `fu_wild.py`, klank via `fu_wild_piano.py`, niet uit de game-engine): 4/4, 200 bpm, clave 2-3. Maat 1 op 1, 2, 2&, 3&, 4&; maat 2 op 1&, 2&, 3&, 4&. Octaaf en twee binnennoten om en om, elke noot klinkt door tot de volgende.
 - Aanslagen per seconde: 3,8 (1b: 5,0). G-mineur, acht maten, twee keer.
+
+## Ronde 2, stap 1d: montuno 2 (31 dec, wacht op Jordi)
+Gemaakt naar het echte blad dat Jordi stuurde (Aguanile, `../THEORIE.md`). Over 1c heeft hij nog niets gezegd.
+- `r2/piano_montuno2.mp3` (bron: `piano_montuno2` in `fu_wild.py`): zelfde ritme en bouw als op het blad, eigen akkoorden (Gm Es Cm D, twee maten elk) en eigen lijn. 200 bpm, gelijk aan 1c; het blad staat op 220.
+- Verschil met 1c: geen octaven rechts, een lijn in kleine stapjes, tweeklanken maar twee keer per akkoord, maat 2 landt op tel 3 en 4. De linkerhand volgt de lijn een octaaf lager (keuze van Claude).

@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200, 'piano_montuno2': 200}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -164,6 +164,24 @@ def piano_montuno():
         else:
             q = [m for m in sorted(p(t + str(o)) for t in C[c].split() for o in (4, 5)) if p(lig) + 1 < m < p(lig) + 11][:2]
             for m in q: k.n('rh', b, x, ln, m, 96); k.n('lh', b, x, ln, m - 12, 90)
+    k.af(17, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1d: ritme en bouw van de montuno in Aguanile (blad van Jordi, zie THEORIE.md), eigen akkoorden en noten
+@clip('Pianomontuno 2', 'wild', 'Alleen piano: een lage lijn die in kleine stapjes loopt, met af en toe een tweeklank erboven. Twee maten per akkoord.')
+def piano_montuno2():
+    k = K('piano_montuno2', 200, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 104, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')
+    # per akkoord: tweeklank | lijn maat 1 (tel 1, 2&, 3&, 4&) | lijn maat 2 (2&, 3, 4)
+    R = [('Bb4+D5', 'G4 F#4 F4 E4', 'G4 F4 D4'), ('Bb4+Eb5', 'Eb4 D4 Eb4 G4', 'G4 G4 B4'), ('Eb5+G5', 'C5 B4 Bb4 A4', 'C5 Bb4 G4'), ('A4+C5', 'F#4 G4 F#4 D4', 'D4 E4 F#4')] * 2
+    def lijn(b, x, ln, n, v): k.n('rh', b, x, ln * .97, n, v); k.n('lh', b, x, ln * .97, p(n) - 12, v)
+    for i, (twee, een, tw) in enumerate(R):
+        b = i * 2; e = een.split(); t = tw.split()
+        lijn(b, 0, 4, e[0], 118); lijn(b, 6, 4, e[1], 104); lijn(b, 10, 2.6, e[2], 100); lijn(b, 14, 4, e[3], 116)          # 4& blijft over de maatstreep liggen
+        lijn(b + 1, 6, 2, t[0], 104); lijn(b + 1, 8, 4, t[1], 110); lijn(b + 1, 12, 4, t[2], 106)
+        for z in twee.split('+'): k.n('rh', b, 4, 1.9, z, 100); k.n('rh', b + 1, 2, 2.6, z, 108)
+    lijn(16, 0, 10, 'G4', 120); k.n('rh', 16, 0, 9.7, 'Bb4', 104); k.n('rh', 16, 0, 9.7, 'D5', 104)
     k.af(17, ['rh', 'lh'], 1.2)
 
 

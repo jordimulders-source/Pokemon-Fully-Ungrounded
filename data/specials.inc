@@ -326,4 +326,13 @@ gSpecials::
 	def_special LontIetsVerbrand
 	def_special LontZaalTerug
 	def_special LontAansteken
+	def_special Ontdooi_Overgang
+	def_special Ontdooi_Laden
+	def_special Ontdooi_Hervat
+	def_special Ontdooi_Kachel
+	def_special Ontdooi_Terug
+	def_special Ontdooi_Mag
+	def_special Ontdooi_Vecht
+	def_special Ontdooi_Smelt
+	def_special Ontdooi_Loop
 	def_special PlanetenHervat

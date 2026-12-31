@@ -1,6 +1,6 @@
 """DJ Rotoms jukebox: maakt de liedlijst (src/data/jukebox_songs.h) en de achtergrond/noot (graphics/jukebox/).
 Draaien vanuit de repo: python3.11 tools/grounded/jukebox.py
-Nieuw nummer = regel (song, naam) in SONGS; nummers die in song_table.inc naar mus_dummy wijzen vallen er vanzelf uit.
+Nieuw nummer = regel (song, naam) in SONGS; nummers die in song_table.inc naar mus_dummy of een plaatshouder wijzen vallen er vanzelf uit.
 Vrij te spelen nummer = derde veld met een flag, bv. ('MUS_X', 'Naam', 'FLAG_Y'); zonder flag altijd te kiezen."""
 import re, struct
 from PIL import Image, ImageDraw
@@ -66,9 +66,10 @@ o = '// Gemaakt door tools/grounded/jukebox.py\n'; cats = ''; weg = []; tot = 0
 for cat, lst in SONGS:
     rows = ''
     for song, name, *flag in lst:
-        if song not in nums or table[nums[song]] == 'mus_dummy': weg.append(song); continue
+        if song not in nums or table[nums[song]] != song.lower(): weg.append(song); continue
         assert width(name) <= 104, (name, width(name))
         rows += '    {%s, %s, COMPOUND_STRING("%s")},\n' % (song, flag[0] if flag else '0', name.replace("'", '’')); tot += 1
+    if not rows: continue   # categorie zonder eigen nummers
     o += 'static const struct JukeboxSong sSongs_%s[] =\n{\n%s};\n\n' % (cat, rows)
     cats += '    {COMPOUND_STRING("%s"), sSongs_%s, ARRAY_COUNT(sSongs_%s)},\n' % (cat, cat, cat)
 o += 'static const struct JukeboxCategory sCategories[] =\n{\n%s};\n' % cats

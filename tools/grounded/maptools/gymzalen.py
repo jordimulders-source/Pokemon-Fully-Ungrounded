@@ -48,6 +48,7 @@ from gymzaal_stoet import stoet
 GYM=dict(zoutvlakte=('zandloper',zandloper),
          strandstad=('stoet',stoet))
 import gymzaal_lont; GYM['woestijndorp']=('lont',gymzaal_lont.lont)            # gym 3, San Picante
+import gymzaal_ontdooiers; GYM['sneeuwbergen']=('ontdooiers',gymzaal_ontdooiers.ontdooiers)  # gym 2, Helado Heights
 import gymzaal_dakraam; GYM['smeltkroes']=('dakraam',gymzaal_dakraam.dakraam)
 import gymzaal_planeten; GYM['diepejungle']=('planeten',gymzaal_planeten.planeten)  # gym 8, Astrazonas
 def tegels(w):
@@ -58,3 +59,18 @@ def tegels(w):
 def layouts(naam,ID,k):
     n=GYM[k][0]; Z=zaal(n); o=f'data/layouts/{naam}_Gym/'; os.makedirs(R+o,exist_ok=True); shutil.copy(f'{D}{n}/data/zaal.bin',R+o+'map.bin'); import numpy as np; np.full(4,Z['rand']|0xC00,'<u2').tofile(R+o+'border.bin')
     return dict(id=f'LAYOUT_{ID}_GYM',name=f'{naam}_Gym_Layout',width=Z['W'],height=Z['H'],primary_tileset=f'gTileset_Sielo_gym_{n}0',secondary_tileset=f'gTileset_Sielo_gym_{n}1',border_filepath=o+'border.bin',blockdata_filepath=o+'map.bin',layout_version='emerald')
+# gymleaders op het podium (sprites: tools/grounded/leaders_ow.py). Nog geen gevecht: de teams kiest Jordi; de zin is een plaatshouder
+LEIDERS=dict(zoutvlakte=('Salvador','Salterra'),sneeuwbergen=('Nieves','Helado Heights'),woestijndorp=('Ignacio','San Picante'),strandstad=('Joaninha','Rio de Saudade'),smeltkroes=('Ray','Switi Moksi City'),diepejungle=('Cosmo','Astrazonas'))
+def leider(k,N,ob,bg,scr):
+    """het bord van het podium wordt de gymleader zelf, op dezelfde cel; nieuwe mensen komen achteraan, zodat bestaande nummers gelijk blijven"""
+    if k not in LEIDERS or f'{N}_EventScript_Leader::' in scr: return ob,bg,scr
+    naam,stad=LEIDERS[k]; b=next(q for q in bg if q['script']==f'{N}_EventScript_Podium')
+    for m in (f'{N}_EventScript_Podium::',f'{N}_Text_Podium:'): a=scr.index(m); e=scr.index('\n\n',a)+2; scr=scr[:a]+scr[e:]
+    o=dict(graphics_id=f'OBJ_EVENT_GFX_LEADER_{naam.upper()}',x=b['x'],y=b['y'],elevation=3,movement_type='MOVEMENT_TYPE_FACE_DOWN',movement_range_x=0,movement_range_y=0,trainer_type='TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id='0',script=f'{N}_EventScript_Leader',flag='0')
+    scr=scr.rstrip('\n')+f'\n\n{N}_EventScript_Leader::\n\tmsgbox {N}_Text_Leader, MSGBOX_NPC\n\tend\n\n{N}_Text_Leader:\n\t.string "I am {naam}, the Gym Leader of\\n"\n\t.string "{stad}.$"\n\n'
+    return ob+[o],[q for q in bg if q is not b],scr
+if __name__=='__main__':
+    """python3 gymzalen.py: zet de leaders in de bestaande data/maps, zonder de wereld opnieuw te bouwen"""
+    import json; K=dict(zoutvlakte='Zoutvlakte',sneeuwbergen='Sneeuwbergen',woestijndorp='Woestijndorp',strandstad='Strandstad',smeltkroes='Smeltkroes',diepejungle='Diepejungle')
+    for k,n in K.items():
+        N=n+'_Gym'; m,c=f'{R}data/maps/{N}/map.json',f'{R}data/maps/{N}/scripts.inc'; j=json.load(open(m)); j['object_events'],j['bg_events'],t=leider(k,N,j['object_events'],j['bg_events'],open(c).read()); open(m,'w').write(json.dumps(j,indent=2,ensure_ascii=False)+'\n'); open(c,'w').write(t)

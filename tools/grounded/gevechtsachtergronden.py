@@ -32,7 +32,11 @@ class Scene:
         s.deeltjes = (0, 0, 0, 0, [(0, 0, 0)] * 3)     # vx, vy (zestiende pixels), soort (0 vlok, 1 blad, 2 stof), aantal, kleur
         s.bundel = [(0, 0, 0)] * 3
         s.img = np.zeros((H, W), int)
+        s.anders = {}                                  # {1: beeld, 2: beeld}: eigen beeld voor avond of nacht (bijv. een zon die lager staat); weglaten = zelfde als overdag
+        s.zacht = False                                # True: kringen met tempo 8 of trager vloeien in elkaar over in plaats van te springen
+        s.films = []                                   # echte beweging, zie film()
         s.paletten = None                             # drie lijsten kleurnummers; None = zelf laten zoeken
+        s.finale = False                              # beeld of stand van een gymfinale (FINALES)
         s.schaduw = None                               # kleur van de schaduw onder zwevers, per tijd
 
     def k(s, dag, avond, nacht):
@@ -50,6 +54,23 @@ class Scene:
 
     def kring(s, eerste, n, tempo):
         s.kringen.append((list(range(eerste, eerste + n)), tempo))
+
+
+    def film(s, vak, beelden, tempo, volgorde=None, wacht=0, fase=0):
+        """Laat een vak van het beeld echt bewegen (stoom die stijgt, een bloem die wiegt, een vallende druppel).
+        vak = (x, y, breedte, hoogte) in pixels, veelvouden van 8, binnen het beeld; beelden = lijst van hele beelden (H x W), beeld 0 = s.img zelf.
+        Heeft avond of nacht een eigen beeld in dit vak (s.anders), geef dan {0: [...], 1: [...], 2: [...]}.
+        volgorde = beeldnummers per stap (bijv. [0, 1, 2, 1]); tempo = beeldjes per stap (60 per seconde); daarna `wacht` beeldjes op beeld 0; fase = verschuiving.
+        Alleen tegels die verschillen kosten ruimte (samen met de rest max. 512 tegelijk; wordt het meer, dan laadt de game filmtegels per beeld). Aanroepen als s.img helemaal klaar is."""
+        x, y, b, h = vak; assert not any(v % 8 for v in vak) and x + b <= W and y + h <= H and len(s.films) < 8, vak
+        q = beelden if isinstance(beelden, dict) else {0: beelden}; n = len(q[0]); volgorde = list(volgorde or range(n))
+        assert 1 < n and len(volgorde) <= 16 and max(volgorde) < n and tempo < 256
+        sn = np.s_[y:y + h, x:x + b]
+        for t in range(3):
+            basis = s.anders.get(t, s.img)
+            if t not in q: assert (basis[sn] == s.img[sn]).all(), 'dit vak ziet er op tijd %d anders uit: geef eigen beelden' % t
+            else: assert len(q[t]) == n and (q[t][0][sn] == basis[sn]).all(), 'beeld 0 moet het gewone beeld zijn'
+        s.films.append(dict(vak=vak, beelden={t: [i.copy() for i in l] for t, l in q.items()}, tempo=tempo, volgorde=volgorde, wacht=wacht, fase=fase))
 
 
 def schijf(p, groei=0):
@@ -163,7 +184,7 @@ _P = [(-9, 2, 5, 2.4), (-2, -.6, 6, 4), (6, 1.4, 6, 3.4), (1, 3, 5, 2.6), (13, 3
 _m = lambda q: [(-a, *r) for a, *r in q]
 WOLK_VRIJ = {(34, 10): [(30, 9, _T)], (98, 10): [(92, 12, _S), (124, 5, _K)], (150, 9): [(158, 8, _H)], (208, 10): [(213, 9, _B)],                       # Canopia
              (30, 10): [(26, 9, _m(_B))], (106, 10): [(84, 12, _P), (118, 8, _m(_H))], (160, 10): [(168, 12, _m(_S)), (150, 4, _K)], (214, 10): [(222, 9, _m(_T))],   # Salterra
-             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapo Forest
+             (112, 10): [(108, 9, _H)], (160, 9): [(158, 11, _m(_S)), (139, 4, _m(_K))]}                                                                   # Igapó Forest
 
 
 def wolk(s, x, y, w, vorm, spiegel=1):
@@ -279,8 +300,10 @@ def zout(nat):
     return s
 
 
-def salterra(): return zout(False)
-def salterra_nat(): return zout(True)
+def _salterra(nat):                                    # Jordi, 30 dec: "nee bij salterra mogen de wolken ook veranderen"
+    s = vrij(lambda: zout(nat), 20)(); s.naam = s.naam[:-2]; return s
+def salterra(): return _salterra(False)
+def salterra_nat(): return _salterra(True)
 
 
 def jungle():
@@ -525,12 +548,26 @@ def kosmos():
     return s
 
 
+# ================================================================ kaartcellen
+# In de tool en in filmkaarten: 12 bits tegelnummer (samen hooguit 4096: vast + voorraad), 2 bits spiegeling, 2 bits palet. De gewone kaart van een scene gaat
+# rechtstreeks naar het videogeheugen en heeft de vorm van de GBA (10 bits tegelnummer, dus 1024; daar staan nooit meer dan 512 tegels in).
+FILM_TEGELS = 1 << 12
+PLEKKEN = np.array((2, 3, 4, 7))                       # paletten in het geheugen; in dezelfde volgorde in sFilmCellHigh (src/fu_battle_bg.c)
+def filmcel(nr, hf, vf, p): return nr | hf << 12 | vf << 13 | p << 14
+def gba_kaart(k):
+    assert ((k & 0xFFF) < 512).all(); return (k & 0xFFF) | (k >> 12 & 3) << 10 | PLEKKEN[k >> 14] << 12
+
+
 # ================================================================ inpakken: vier paletten van 15 (kleur 1 is het verloop), tegels, tilemap
 def inpakken(s):
     kl = np.array(s.kleur, float)                      # n x 3 tijden x rgb
     afst_ = ((kl[:, None] - kl[None]) ** 2).sum(-1).max(-1).tolist()
     afst = lambda a, b: afst_[a][b]
-    img = s.img.copy()
+    img = np.concatenate([s.img] + [s.anders.get(t, s.img) for t in (1, 2)]) if s.anders else s.img.copy()
+    basis_n = len(img); film_plek = []                 # filmbeelden komen onder de gewone beelden; alleen hun vak telt mee
+    for f in s.films:
+        for t, l in f['beelden'].items():
+            for i, b in enumerate(l): film_plek.append((f, t, i, len(img))); img = np.concatenate([img, b])
     afst_[L] = [9e5] * len(kl)                         # het verloop laat zich niet vervangen
     for q in afst_: q[L] = 9e5
     vast = {k for r, _ in s.kringen for k in r} | {L}
@@ -541,7 +578,9 @@ def inpakken(s):
         if i in vast: continue
         if key in eerst: img[img == i] = eerst[key]
         else: eerst[key] = i
-    tegels = [(ty, tx) for ty in range(H // 8) for tx in range(W // 8)]
+    tegels = [(ty, tx) for ty in range(basis_n // 8) for tx in range(W // 8)]
+    for f, t, i, y0 in film_plek:
+        x, y, b, h = f['vak']; tegels += [((y0 + y) // 8 + j, x // 8 + k) for j in range(h // 8) for k in range(b // 8)]
     cel = lambda t: img[t[0] * 8:t[0] * 8 + 8, t[1] * 8:t[1] * 8 + 8]
     sets = {t: frozenset(np.unique(cel(t)).tolist()) for t in tegels}
     aantal = {}
@@ -578,8 +617,10 @@ def inpakken(s):
             if '-v' in sys.argv: print(s.naam, 'tegel', t[1] * 8, t[0] * 8, 'kleur', a, '->', b, int((oud == a).sum()))
     pals = [[L] + sorted(p - {L}) for p in pals]          # oplopend: gespiegelde kleuren staan zo op dezelfde plek
     plek = [{c: i + 1 for i, c in enumerate(p)} for p in pals]
-    sheet, idx, kaart = [np.zeros((8, 8), np.uint8)], {}, np.zeros((32, 64), int)
-    for t in tegels:
+    sheet, idx, kaarten = [np.zeros((8, 8), np.uint8)], {}, [np.zeros((32, 64), int) for _ in range(len(img) // H)]
+    vast_n = 0
+    for tn, t in enumerate(tegels):
+        if tn == basis_n // 8 * (W // 8): vast_n = len(sheet)
         c = cel(t); p = next(i for i in range(4) if set(np.unique(c).tolist()) <= set(pals[i]))
         q = np.vectorize(plek[p].get)(c).astype(np.uint8)
         for hf in (0, 1):
@@ -590,24 +631,69 @@ def inpakken(s):
             break
         else:
             hf = vf = 0; idx[q.tobytes()] = len(sheet); sheet.append(q); z = q
-        e = idx[z.tobytes()] | hf << 10 | vf << 11 | (2, 3, 4, 7)[p] << 12
-        kaart[t[0], t[1]] = kaart[t[0], t[1] + 32] = e
-    for y in range(14, 32): kaart[y] = kaart[0] if y > 24 else kaart[13]     # schudden: randen doortrekken
+        e = filmcel(idx[z.tobytes()], hf, vf, p)
+        kaart = kaarten[t[0] // 14]; kaart[t[0] % 14, t[1]] = kaart[t[0] % 14, t[1] + 32] = e
+    for f in s.films: f['uit'], f['kaart'] = {}, {}
+    for f, t, i, y0 in film_plek:
+        x, y, b, h = f['vak']; f['uit'].setdefault(t, []).append(img[y0 + y:y0 + y + h, x:x + b].copy())
+        f['kaart'].setdefault(t, []).append(kaarten[y0 // H][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy())
+        if i == 0:                                     # beeld 0 = precies het gewone beeld, ook na het vervangen van kleuren
+            bt = t if basis_n > H else 0; f['uit'][t][0] = img[bt * H + y:bt * H + y + h, x:x + b].copy()
+            f['kaart'][t][0] = kaarten[bt][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy()
+    img, kaarten = img[:basis_n], [gba_kaart(k) for k in kaarten[:basis_n // H]]
+    assert len(sheet) <= FILM_TEGELS, (s.naam, len(sheet), 'tegels: een filmcel kan er hooguit', FILM_TEGELS, 'aan')
     os.makedirs(OUT, exist_ok=True)
-    assert len(sheet) <= 640, len(sheet)
-    vel = np.zeros((-(-len(sheet) // 16) * 8, 128), np.uint8)
-    for i, t in enumerate(sheet): vel[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = t
-    b = Image.fromarray(vel, 'P'); b.putpalette([v for i in range(16) for v in (i * 17,) * 3]); b.save(f'{OUT}/{s.naam}.png', bits=4)
-    np.concatenate([kaart[:, :32], kaart[:, 32:]]).astype('<u2').tofile(f'{OUT}/{s.naam}_map.bin')
+    # Vanaf tegel 512 staat de tilemap van het menu in het videogeheugen. Past alles eronder, dan staat alles vast; anders worden de tegels die alleen
+    # in filmbeelden voorkomen pas geladen als hun beeld aan de beurt is (elk film een eigen rij plekken: slot).
+    s.voorraad, in_beeld = [], len(sheet)
+    if len(sheet) > 512:
+        s.voorraad, sheet = sheet[vast_n:], sheet[:vast_n]; in_beeld = vast_n
+        for f in s.films:
+            f['slot'] = in_beeld; in_beeld += max(int(((k & 0xFFF) >= vast_n).sum()) for l in f['kaart'].values() for k in l)
+    assert in_beeld <= 512, (s.naam, vast_n, in_beeld)
+    s.vast_n = vast_n
+    # finale: stukken van 128 tegels, zodat de game ze over een paar beeldjes kan uitpakken zonder te haperen
+    s.delen = [sheet[i:i + 128] for i in range(0, len(sheet), 128)] if s.finale else [sheet]
+    for deel, stuk in enumerate(s.delen):
+        vel = np.zeros((-(-len(stuk) // 16) * 8, 128), np.uint8)
+        for i, t in enumerate(stuk): vel[i // 16 * 8:i // 16 * 8 + 8, i % 16 * 8:i % 16 * 8 + 8] = t
+        b = Image.fromarray(vel, 'P'); b.putpalette([v for i in range(16) for v in (i * 17,) * 3]); b.save(f'{OUT}/{s.naam}{f"_{'abcd'[deel]}" if s.finale else ""}.png', bits=4)
+    for t, kaart in enumerate(kaarten):
+        if t and t not in s.anders: continue
+        for y in range(14, 32): kaart[y] = kaart[0] if y > 24 else kaart[13]     # schudden: randen doortrekken
+        if s.finale: kaart[14] ^= 0x800; kaart[31] ^= 0x800                       # een finale schudt zelf: daar de rand gespiegeld, dan zie je geen naad
+        np.concatenate([kaart[:, :32], kaart[:, 32:]]).astype('<u2').tofile(f'{OUT}/{s.naam}{("", "_avond", "_nacht")[t]}_map.bin')
     waar = {}
     for i, p in enumerate(pals):
         for c in p[1:]: waar.setdefault(c, []).append(i * 16 + plek[i][c])
-    print(f'{s.naam}: {len(sheet)} tegels, kleuren {[len(p) for p in pals]}, vervangen pixels {fout}')
+    print(f'{s.naam}: {in_beeld} tegels in beeld, {len(s.voorraad)} in voorraad, kleuren {[len(p) for p in pals]}, vervangen pixels {fout}')
     return img, pals, waar
 
 
-def maak(f):
-    s = f()
+def op_tijd(img, t):
+    """beeld (112 x 256) op tijd t uit de uitvoer van inpakken"""
+    return img[t * H:t * H + H] if len(img) > H else img
+
+
+def schets(groep, versie, naam):
+    import importlib
+    sys.modules.setdefault('gevechtsachtergronden', sys.modules[__name__])
+    p = os.path.join(REPO, 'docs/concept/gevechtsachtergronden/r6')
+    if p not in sys.path: sys.path.insert(0, p)
+    s = next(f for f in importlib.import_module(groep).SCENES if f.__name__ == versie)(); s.naam = naam; return s
+
+
+def finale_namen():
+    """[(naam, taak)] voor alle finalescenes, per zaal eerst de losse beelden en dan de standen"""
+    uit = {}
+    for f in FINALES.values():
+        for n in [b[0] for b in f['beelden']] + f['standen']: uit[n] = ('finale', f['groep'], n, n)
+    return list(uit.items())
+
+
+def maak(taak):
+    s = SCENES[taak[1]]() if taak[0] == 'eigen' else schets(*taak[1:])
+    if taak[0] == 'finale': s.finale = True; s.vlag &= ~1                                # geen tweede stand binnen een stand
     return s, inpakken(s)
 
 
@@ -624,17 +710,19 @@ def main():
     o = ['// Gemaakt door tools/grounded/gevechtsachtergronden.py; niet met de hand aanpassen.']
     tab = []
     from concurrent.futures import ProcessPoolExecutor
+    taken = [('eigen', i) for i in range(len(SCENES))] + [('r6', *r) for r in R6] + [t for _, t in finale_namen()]
     with ProcessPoolExecutor(4) as ex:
-        klaar = list(ex.map(maak, SCENES))
+        klaar = list(ex.map(maak, taken))
     for s, (img, pals, waar) in klaar:
-        kl = np.array(s.kleur)
+        kl = np.array(s.kleur); s.banden = s.banden or [(0, 0, 0)]      # zonder band wordt de schuifstand (en het schudden) niet gezet
         if prev:
             for t, nm in enumerate(('dag', 'avond', 'nacht')):
-                b = kl[:, t].astype(np.uint8)[img]; b[img == L] = s.verloop(t).astype(np.uint8)[np.nonzero(img == L)[0]]
+                i_ = op_tijd(img, t); b = kl[:, t].astype(np.uint8)[i_]; b[i_ == L] = s.verloop(t).astype(np.uint8)[np.nonzero(i_ == L)[0]]
                 Image.fromarray(b[:, :240]).resize((720, 336), 0).save(f'{prev}/{s.naam}_{nm}.png')
         N = s.naam.capitalize()
-        o.append(f'static const u32 sFuBgTiles_{N}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}.png", ".4bpp.smol");')
+        for d in range(len(s.delen)): x = 'abcd'[d] if s.finale else ''; o.append(f'static const u32 sFuBgTiles_{N}{x}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{"_" * bool(x)}{x}.png", ".4bpp.{"fastSmol" if s.finale else "smol"}");') # finale: sneller uitpakken, anders hapert de worp
         o.append(f'static const u32 sFuBgMap_{N}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}_map.bin", ".smolTM");')
+        for t in sorted(s.anders): o.append(f'static const u32 sFuBgMap_{N}{t}[] = INCGFX_U32("graphics/battle_environment/fu/{s.naam}{("", "_avond", "_nacht")[t]}_map.bin", ".smolTM");')
         o.append(f'static const u16 sFuBgPal_{N}[3][PAL_COUNT] =\n{{')
         for t in range(3):
             r = []
@@ -654,20 +742,82 @@ def main():
             f = lambda t: '{' + ', '.join('0x%04X' % rgb15(kl[c, t]) for c in r) + '}'
             o.append(f'    {{ .count = {len(r)}, .speed = {tempo}, .slot = {{{", ".join(map(str, q))}}}, .color = {{{f(0)}, {f(1)}, {f(2)}}} }},')
         o.append('    { .count = 0 },\n};')
+        for j, f in enumerate(s.films):
+            for t, l in f['kaart'].items():
+                o.append(f'static const u16 sFuBgFilm_{N}{j}_{t}[] = {{' + ', '.join('0x%04X' % v for b in l for v in b.flatten()) + '};')
+        if s.voorraad:
+            z = np.array(s.voorraad).reshape(-1, 8); w = (z.astype(np.uint32) << (np.arange(8, dtype=np.uint32) * 4)).sum(1)
+            o.append(f'static const u32 sFuBgStock_{N}[] = {{' + ', '.join('0x%X' % v for v in w) + '};')
+        if s.films:
+            o.append(f'static const struct FuBgFilm sFuBgFilms_{N}[] =\n{{')
+            for j, f in enumerate(s.films):
+                x, y, b, h = f['vak']; m = ', '.join(f'sFuBgFilm_{N}{j}_{t if t in f["kaart"] else 0}' for t in range(3))
+                o.append(f'    {{ .map = {{{m}}}, .x = {x // 8}, .y = {y // 8}, .width = {b // 8}, .height = {h // 8}, .speed = {f["tempo"]}, .stepCount = {len(f["volgorde"])}, .steps = {{{", ".join(map(str, f["volgorde"]))}}}, .wait = {f["wacht"]}, .phase = {f["fase"]}, .slot = {f.get("slot", 0)} }},')
+            o.append('};')
         d3 = lambda c: '{' + ', '.join('0x%04X' % rgb15(v) for v in c) + '}'
         tab.append(f'''    [FU_BG_{s.naam.upper()}] =
     {{
-        .tiles = sFuBgTiles_{N}, .map = sFuBgMap_{N}, .pal = sFuBgPal_{N}, .cycles = sFuBgCycles_{N},
+        .tiles = sFuBgTiles_{N}{'a' * s.finale},{' .moreTiles = {' + ', '.join(f'sFuBgTiles_{N}{x}' for x in 'bcd'[:len(s.delen) - 1]) + '},' if s.finale else ''} .map = {{{", ".join(f"sFuBgMap_{N}{t if t in s.anders else ''}" for t in range(3))}}}, .pal = sFuBgPal_{N}, .cycles = sFuBgCycles_{N},
         .bandCount = {len(s.banden)}, .bands = {{{", ".join("{%d, %d, %d}" % b for b in s.banden)}}},
-        .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag},
+        .stopCount = {len(s.helling)}, .stops = {{{", ".join(str(h[0]) for h in s.helling)}}}, .flags = {s.vlag | 4 * s.zacht},
         .mirrorAxis = {s.spiegel[0]}, .mirrorFrom = {s.spiegel[1]}, .mirrorTo = {s.spiegel[2]}, .mirrorAlpha = {s.spiegel[3]},
         .flakeX = {s.deeltjes[0]}, .flakeY = {s.deeltjes[1]}, .flakeKind = {s.deeltjes[2]}, .flakeCount = {s.deeltjes[3]}, .flakeColor = {d3(s.deeltjes[4])},
-        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},
+        .beamColor = {d3(s.bundel)}, .shadow = {d3(s.schaduw)},{f' .films = sFuBgFilms_{N}, .filmCount = {len(s.films)},' if s.films else ''}{f' .stock = sFuBgStock_{N}, .fixedTiles = {s.vast_n},' if s.voorraad else ''}
     }},''')
-    o.append('static const struct FuBgScene sFuBgScenes[FU_BG_COUNT] =\n{\n' + '\n'.join(tab) + '\n};\n')
+    namen = [n for n, _ in finale_namen()]
+    o.append('enum // beelden en standen van de gymfinales; alleen fu_battle_bg.c kent ze\n{\n' + ''.join(f'    FU_BG_{n.upper()}{" = FU_BG_COUNT" * (i == 0)},\n' for i, n in enumerate(namen)) + '    FU_BG_COUNT_ALL\n};')
+    o.append('static const struct FuBgScene sFuBgScenes[FU_BG_COUNT_ALL] =\n{\n' + '\n'.join(tab) + '\n};')
+    for zaal, f in FINALES.items():
+        o.append(f'static const struct FuBgFinaleStep sFuBgFinaleSteps_{zaal.capitalize()}[] =\n{{')
+        for b, duur, schud, licht in f['beelden'] + [(f['standen'][0], *f['landing'])]:
+            assert 6 < duur < 256 and schud <= 6 and licht <= 12, (zaal, b); o.append(f'    {{ FU_BG_{b.upper()}, {duur}, {schud}, {licht} }},')
+        o.append('};')
+    o.append('static const struct FuBgFinale sFuBgFinales[] =\n{')
+    for zaal, f in FINALES.items():
+        assert len(f['standen']) <= 6; o.append(f'    {{ .hall = FU_BG_{zaal.upper()}, .stepCount = {len(f["beelden"]) + 1}, .throwStep = {[b[0] for b in f["beelden"]].index(f["worp"]) if "worp" in f else 0}, .stageCount = {len(f["standen"])}, .stages = {{{", ".join("FU_BG_" + n.upper() for n in f["standen"])}}}, .steps = sFuBgFinaleSteps_{zaal.capitalize()} }},')
+    o.append('};\n')
     open(f'{REPO}/src/data/fu_battle_bg.h', 'w').write('\n'.join(o))
 
 
 SCENES = (salterra, jungle, helado, kosmos, salterra_nat)
+# door Jordi goedgekeurde schetsen uit docs/concept/gevechtsachtergronden/r6: (groepsbestand, versie, naam in de ROM). Volgorde = enum in include/fu_battle_bg.h, na SCENES
+R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), ('bos', 'nevelwoud_2', 'nevelwoud'), ('droog', 'rodelagune_2', 'rodelagune'),
+      ('water', 'meerroute_2', 'meerroute'), ('water', 'zeeroute_3', 'zeeroute'),
+      ('droog', 'cactuswoestijn_2', 'cactuswoestijn'), ('droog', 'kloven_2', 'kloven'), ('droog', 'woestijnroute_2', 'woestijnroute'), ('water', 'strandroute_3', 'strandroute'), ('water', 'waterval_2', 'waterval'),
+      ('hoogte', 'hoogvlakte_4', 'hoogvlakte'), ('hoogte', 'sneeuwtoppen_5', 'sneeuwtoppen'),
+      ('kleur', 'kleurenberg_4', 'kleurenberg'), ('hoogte', 'bergroute_3', 'bergroute'), ('bos', 'verdronkenwoud_4', 'verdronkenwoud'),
+      ('droom', 'feewereld_2', 'feewereld'), ('droom', 'krimpwereld_2', 'krimpwereld'), ('droom', 'zwammenrijk_2', 'zwammenrijk'), ('droom', 'wolken_2', 'wolken'),
+      ('grot', 'ijsgrot_2', 'ijsgrot'), ('grot', 'lagunegrot_2', 'lagunegrot'), ('grot', 'kratergrot_2', 'kratergrot'),
+      ('duister', 'spooktunnel_2', 'spooktunnel'), ('duister', 'onweersmoeras_2', 'onweersmoeras'), ('duister', 'schroothoop_2', 'schroothoop'),
+      ('gym', 'gym_ground_2', 'gym_ground'), ('finale_fire_a', 'gym_fire_a', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'),
+      ('finale_dragon', 'gym_dragon', 'gym_dragon'), ('finale_ice', 'gym_ice', 'gym_ice'), ('gym_poison', 'gym_poison', 'gym_poison'))
+# De zaal gaat los bij de laatste Pokemon van een gymleider. groep = bestand in r6 met de standen; beelden = (beeld, beeldjes, schudden 0-6 pixels,
+# lichtflits 0-12: hooguit een per finale); de eerste zes lopen mee met de worp van de laatste Pokemon (de bal gaat open na 38 beeldjes, vanaf 42 zie je de Pokemon; het grote moment dus op 42-44); elk beeld en elke stand is een gewone scene uit de groep (mag dus bewegen: banden, kringen, films), minstens 7 beeldjes in beeld;
+# landing = (beeldjes, schudden, flits) voor de eerste stand, daarna komt de laatste Pokemon het veld op; worp = alleen bij een lange finale: die begint dan meteen na de woorden
+# van de leider, en de bal wordt pas gegooid bij dit beeld; standen = een per beurt, de laatste blijft.
+FINALES = {
+    'gym_ground': dict(groep='finale', beelden=[('finale_ground_b1', 7, 1, 0), ('finale_ground_b2', 7, 2, 0), ('finale_ground_b3', 7, 3, 0), ('finale_ground_b4', 7, 4, 0),
+                                                ('finale_ground_b5', 7, 3, 0), ('finale_ground_b6', 7, 3, 0), ('finale_ground_b7', 12, 4, 6), ('finale_ground_b8', 14, 2, 0)],
+                       landing=(20, 0, 0), standen=['finale_ground_1', 'finale_ground_2', 'finale_ground_3', 'finale_ground_4']),
+    'gym_fire': dict(groep='finale_fire_a', beelden=[('finale_fire_a_b1', 7, 1, 0), ('finale_fire_a_b2', 7, 1, 0), ('finale_fire_a_b3', 7, 2, 0), ('finale_fire_a_b4', 7, 2, 0), ('finale_fire_a_b5', 7, 2, 0),
+                                                    ('finale_fire_a_b6', 7, 3, 0), ('finale_fire_a_b7', 12, 4, 6), ('finale_fire_a_b8', 12, 2, 0), ('finale_fire_a_b9', 12, 1, 0)],
+                     landing=(20, 0, 0), standen=['finale_fire_a_1']),
+    'gym_grass': dict(groep='finale_grass', beelden=[('finale_grass_b1', 11, 1, 0), ('finale_grass_b2', 10, 2, 0), ('finale_grass_b3', 10, 3, 0), ('finale_grass_b4', 11, 3, 0),
+                                                    ('finale_grass_b5', 14, 4, 6), ('finale_grass_b6', 12, 2, 0), ('finale_grass_b7', 14, 0, 0)],
+                      landing=(20, 0, 0), standen=['finale_grass_1', 'finale_grass_2']),
+    'kosmos': dict(groep='finale_cosmic', worp='finale_cosmic_b8', beelden=[('finale_cosmic_b1', 16, 2, 0), ('finale_cosmic_b2', 13, 4, 0), ('finale_cosmic_b3', 12, 5, 0), ('finale_cosmic_b4', 11, 4, 0),
+                                                                            ('finale_cosmic_b5', 12, 3, 0), ('finale_cosmic_b6', 12, 3, 0), ('finale_cosmic_b7', 12, 2, 0), ('finale_cosmic_b8', 12, 2, 0),
+                                                                            ('finale_cosmic_b9', 15, 1, 0), ('finale_cosmic_b10', 18, 0, 0)],
+                   landing=(20, 0, 0), standen=['finale_cosmic_1', 'finale_cosmic_2', 'finale_cosmic_3']),
+    'gym_dragon': dict(groep='finale_dragon', beelden=[('finale_dragon_b1', 9, 1, 0), ('finale_dragon_b2', 9, 1, 0), ('finale_dragon_b3', 9, 2, 0), ('finale_dragon_b4', 8, 3, 0), ('finale_dragon_b5', 8, 3, 0),
+                                                       ('finale_dragon_b6', 7, 4, 6), ('finale_dragon_b7', 8, 4, 0), ('finale_dragon_b8', 9, 3, 0), ('finale_dragon_b9', 9, 2, 0), ('finale_dragon_b10', 9, 0, 0)],
+                       landing=(20, 0, 0), standen=['finale_dragon_1']),
+    'gym_ice': dict(groep='finale_ice_2', beelden=[('finale_ice_2_b1', 9, 1, 0), ('finale_ice_2_b2', 8, 1, 0), ('finale_ice_2_b3', 8, 2, 0), ('finale_ice_2_b4', 9, 2, 0), ('finale_ice_2_b5', 9, 3, 0),
+                                                   ('finale_ice_2_b6', 8, 5, 6), ('finale_ice_2_b7', 8, 4, 0), ('finale_ice_2_b8', 9, 3, 0), ('finale_ice_2_b9', 10, 2, 0), ('finale_ice_2_b10', 12, 1, 0)],
+                    landing=(20, 0, 0), standen=['finale_ice_2_1']),
+    'gym_poison': dict(groep='finale_poison', beelden=[('finale_poison_b1', 9, 0, 0), ('finale_poison_b2', 9, 0, 0), ('finale_poison_b3', 8, 0, 0), ('finale_poison_b4', 8, 1, 0),
+                                                      ('finale_poison_b5', 9, 1, 0), ('finale_poison_b6', 14, 3, 5), ('finale_poison_b7', 12, 1, 0), ('finale_poison_b8', 12, 0, 0)],
+                       landing=(20, 0, 0), standen=['finale_poison_1']),
+}
 if __name__ == '__main__':
     main()

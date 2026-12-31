@@ -7,6 +7,8 @@
 
 // Exported ROM declarations
 void HideMapNamePopUpWindow(void);
+bool32 IsPlaceSeen(u32 mapSec);
+void SetPlaceSeen(u32 mapSec);
 void ShowMapNamePopup(void);
 void ShowItemPickupPopup(void);
 bool8 IsItemObtainedBefore(void);

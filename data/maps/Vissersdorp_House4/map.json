@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 0,
-      "y": 6,
+      "x": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP",
-      "dest_warp_id": "7"
+      "dest_warp_id": "32"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP",
-      "dest_warp_id": "7"
+      "dest_warp_id": "32"
     }
   ],
   "coord_events": [],

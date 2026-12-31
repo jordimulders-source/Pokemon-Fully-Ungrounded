@@ -11,7 +11,7 @@ gText_Birch_AndYouAre::
 	.string "Choose.\p$"
 
 gText_Birch_BoyOrGirl::
-	.string "Male or female?$"
+	.string "Who are you?$"
 
 gText_Birch_WhatsYourName::
 	.string "Name?$"

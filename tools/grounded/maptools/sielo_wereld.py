@@ -107,6 +107,7 @@ for k,q in REGIO.items():
     elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{scherm[k]}|{r_}: {scherm[VER[k,u][0]]}")
+    if 'bordtekst' in q: I['borden']=I['borden'][:len(Z['borden'])-len(q['bordtekst'])]+q['bordtekst']      # vaste borden van de kaart zelf (achteraan in k.borden)
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 WATERPOKE=('poke:WAILMER',)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
@@ -123,7 +124,7 @@ for g in GROEPEN+GYMSETS:
     P.tofile(R+o+'palettes.bin'); m=np.fromfile(d+'metatiles.bin','<u2').reshape(-1,8); assert len(m)<=1024,(g,len(m)); n=len(m); m=np.vstack([m,np.zeros((1024-n,8),'<u2')])
     a=np.zeros(1024,'<u2'); a[:n]=np.fromfile(d+'lagen.bin','<u2')<<12|np.fromfile(d+'gedrag.bin','<u2')
     for s in (0,1):
-        t=im.crop((0,256*s,128,256*s+256)); t.save(R+o+f'tiles{s}.png',bits=4); m[512*s:512*s+512].tofile(R+o+f'metatiles{s}.bin'); a[512*s:512*s+512].tofile(R+o+f'metatile_attributes{s}.bin'); N=f'Sielo_{g}{s}'
+        t=im.crop((0,256*s,128,256*s+256)); t.save(R+o+f'tiles{s}.png',bits=4); k=max([i+1 for i in range(512) if m[512*s+i].any() or a[512*s+i]]+[1]); m[512*s:512*s+k].tofile(R+o+f'metatiles{s}.bin'); a[512*s:512*s+k].tofile(R+o+f'metatile_attributes{s}.bin'); N=f'Sielo_{g}{s}'
         C+=f'''
 static const u32 sTiles_{N}[] = INCGFX_U32("{o}tiles{s}.png", ".4bpp.fastSmol");
 static const u16 sMetatiles_{N}[] = INCBIN_U16("{o}metatiles{s}.bin");
@@ -373,6 +374,7 @@ def gymtrainer(N,kl,nm,team,intro=None,verlies='',na=None,x=0,y=0,mv='MOVEMENT_T
     return tid,obj('OBJ_EVENT_GFX_'+gfx.upper(),x,y,3,s,flag=flag,mv=mv,tr=zicht),f'{s}::\n\ttrainerbattle_single {tid}, {N}_Text_{nm}Intro, {N}_Text_{nm}Defeat\n\tmsgbox {N}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n',t
 for k,(n_,fn) in gymzalen.GYM.items():
     naam,ID,sec=KAART[k][:3]; ob,wa,bg,scr,vl_=fn(gymzalen.zaal(n_),naam+'_Gym',ID+'_GYM',dict(obj=obj,warp=warp,sign=sign,tekst=tekst,trainer=gymtrainer)); FL+=vl_
+    ob,bg,scr=gymzalen.leider(k,naam+'_Gym',ob,bg,scr)
     kaart(naam+'_Gym',ID+'_GYM',f'LAYOUT_{ID}_GYM','MUS_GYM',sec,'INDOOR',ob,[warp(*q[1:],ID,INHOUD[k]['terug'][ID+'_GYM']) if isinstance(q,tuple) else q for q in wa],bg,scr)
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):

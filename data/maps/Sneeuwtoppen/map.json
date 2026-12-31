@@ -51,7 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "Sneeuwtoppen_EventScript_Ignacio",
+      "script": "Sneeuwtoppen_EventScript_Evelio",
       "flag": "0"
     },
     {
@@ -127,14 +127,14 @@
       "y": 57,
       "elevation": 0,
       "dest_map": "MAP_MEREN",
-      "dest_warp_id": "5"
+      "dest_warp_id": "73"
     },
     {
       "x": 23,
       "y": 57,
       "elevation": 0,
       "dest_map": "MAP_MEREN",
-      "dest_warp_id": "5"
+      "dest_warp_id": "73"
     }
   ],
   "coord_events": [],

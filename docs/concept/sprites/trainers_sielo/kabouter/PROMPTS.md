@@ -81,3 +81,40 @@ GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figu
 
 AVOID: a stiff standing or walking pose, a neutral or serious face, an ordinary man who simply wears gnome clothes, a dignified or cool character, a frightened or embarrassed face, a neat costume, a beard that sits straight, a small or smooth hat, a slim or tall body, plain boots, Santa Claus (no fur trim, no red coat), pointed elf ears, a top hat, shamrocks, a pipe, a pot of gold, a lantern, a mushroom, a Poké Ball, any animal or Pokémon, a realistic face, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.
 ```
+
+# Ronde 4 (30 dec): overdreven klein, bijna omvallend
+Jordi over het model van r3 (`r3/gemini_r3.jpg`): "Kabouter vind ik te vies". Zijn opdracht, letterlijk: "Comic relief character. Grappig uiterlijk, overdreven klein. Groene puntmuts, grijze baard. Beetje cute voor zover een oude Kabouter dat kan zijn, in de knapzak zitten zijn poke balls en hij loopt alsof die bijna omvalt door het gewicht van de knapzak".
+Van Claude, niet van Jordi: Expert (vrouw) uit Emerald als bijlage (klein, oud, netjes), de bundel groter dan hijzelf met een zichtbare Poké Ball, de maat van 36 pixels. Kleur van de kleding is open gelaten.
+## Front (nieuw gesprek, bijlage: alleen bijlage_front_r4.png)
+```
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Use it only for the drawing style. Draw a NEW trainer in exactly the same style: a tiny old gnome who staggers along under a knapsack that is far too heavy for him. The result must look as if the same Game Freak artist drew it for the same game.
+
+CHARACTER: he is the COMIC RELIEF trainer of the game. He looks funny at first glance, and he is as cute as an old gnome can be. He is clean, friendly and likeable.
+
+THE JOKE: he is ridiculously small and his knapsack is ridiculously heavy. He walks as if he is about to fall over from its weight. If you saw only his black silhouette, you would still see a tiny gnome with a pointed hat, almost toppling over under a huge knapsack.
+
+DESIGN:
+1. SIZE: exaggeratedly small. A very short, compact body with very short legs and a big head. From the tip of the hat to the shoes he is only about 36 of the 64 pixels tall. The space above him stays empty.
+2. HAT: a green pointed hat, large compared with his body.
+3. BEARD: a full, soft grey beard, clean and neatly shaped.
+4. FACE: an old, sweet face, simple, made of a few pixels like the face in the attachment.
+5. KNAPSACK: a stick over his shoulder with a cloth bundle tied to its end, on the right side of the picture. The bundle is stuffed with his Poké Balls: it is bigger than his own body, it sags under the weight, round bulges press through the cloth, and one red and white Poké Ball peeks out of the opening. The stick bends under the load.
+6. POSE: in the middle of a wobbly step. The bundle pulls him backward, to the right side of the picture. His body tilts clearly, one foot is off the ground, and both hands clutch the stick. He is just barely keeping his balance.
+7. CLOTHES: simple, neat gnome clothes that cover his whole body.
+
+SHAPE: round and soft. All contours are lively curves and diagonals. No straight edge longer than 5 pixels, except the stick.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The whole character, stick and bundle fit completely inside the square, feet near the bottom. Every line is at least one full pixel thick and follows the pixel grid. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoes. No gradients, no anti-aliasing. Three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: anything dirty, greasy, gross or creepy, a bare belly, a navel, torn or messy clothes, stubble, a big red nose, a smug or leering grin, visible rows of teeth, a normal-sized or tall man, long legs, a red hat, a small or light knapsack, a stable standing pose, a dance, any clothes, hair, fan or pose of the person in the attachment, any animal or Pokémon, a realistic face, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.
+```
+
+# Ronde 4b (30 dec): alleen de ogen
+Jordi: "Doe voor de kabouter een prompt voor Gemini om de ogen te fixen hier even neerzetten. Korte". Bijlage: `r4/gemini_r4.jpg`.
+```
+Edit this pixel art sprite. Change ONLY the eyes, keep every other pixel exactly the same.
+
+Right now each eye is a single black pixel. Make each eye 2 pixels wide and 2 pixels high: a black pupil 1 pixel wide and 2 pixels high, with white next to it on the outer side. Same place on the face, both eyes at the same height, looking in the same direction. Friendly, a little worried about falling over, like the face of an old man in a Pokémon Emerald trainer sprite.
+
+Same pixel size, same 64×64 grid, same colors, same white background. No eyelashes, no thick outline around the eyes, no gradients, no anti-aliasing.
+```

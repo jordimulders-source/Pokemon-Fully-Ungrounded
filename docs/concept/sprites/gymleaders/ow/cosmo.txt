@@ -1,0 +1,20 @@
+Two images are attached. IMAGE 1 shows my own character: his battle sprite from the front. IMAGE 2 shows one official overworld sprite from Pokémon Emerald: three views of one person, each in its own grey box of exactly 16×32 pixels, enlarged 24 times.
+
+Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the head, the hair, the skin, the clothes and the colors. Standing still, arms down, as in image 2: ignore the pose of image 1 and leave out the Poké Ball.
+
+SIZE, the most important rule: the figure is exactly 19 pixels tall, like the person in image 2. Hair and head together: the top 11 pixel rows. Everything below the chin (body, legs and shoes together): only 8 pixel rows, short and compact. The body is much shorter than the head. The hair takes the same place as the hat and hair in image 2; it does not go on top of it. Nothing is wider than the box.
+
+FEET: exactly the outline of the feet and lower legs in image 2. In the front and back view the shoes are not wider than the legs directly above them: no single pixel sticking out on the outer side of a shoe.
+
+PERSPECTIVE AND SHADING: seen slightly from above, like image 2. Every material keeps the light and dark shades of image 2, in the colors of image 1: hair, skin, clothes and shoes each have at least 2 shades. The dark line under the hair stays.
+
+REPLACE:
+1. HAIR: dark purple and messy, with one thin curl that sticks up on top.
+2. GLASSES: big round glasses: each lens is a pale blue spot of 3 by 3 pixels with the dark eye in it, with one dark pixel between the lenses.
+3. SUIT: a puffy astronaut suit: purple on the chest, white collar, white sleeves, one pink ball on each shoulder, a black belt.
+4. LEGS: puffy white trousers, purple boots.
+5. HELMET: a small round dark helmet with a white and pink edge, held under one arm against the hip (front view: on the viewer's right; back view: on the viewer's left; side view: visible at the hip).
+
+GRAPHICS: exactly those of image 2. Each eye is only a vertical dark line, 1 pixel wide and 2 pixels high, at the same place as in image 2: no white, no eyebrows, no eyelashes, no mouth. Every item of clothing is only a few pixels, so simplify: leave out every detail of image 1 that is not listed here. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing, a black outline. Every pixel is a clear square as large as in image 2: each box is a grid of only 16 by 32 squares, never half squares. White background, no shadow, no text.
+
+AVOID: a figure taller than in image 2, a long body, long legs, finer pixels, anything crossing the edge of a box, any clothes, hat, hair or colors of the person in image 2, a helmet on the head, the letter M.

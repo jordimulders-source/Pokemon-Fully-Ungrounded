@@ -1,0 +1,21 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Draw a NEW character in exactly the same style: RAY, a Grass-type gym leader who is a cook. The result must look as if the same Game Freak artist drew it for the same game.
+
+WHO HE IS: the man behind the counter of a small Surinamese eatery that everybody loves. He is always cheerful, and he is happy to see you. He is a Hindustani Surinamese man, with South Asian features: warm brown skin, dark eyes and black hair. A natural, friendly and respectful portrayal, not a caricature.
+
+KEEP from the attachment: the drawing style, the size of the pixels, the body proportions of an adult, the soft curved shapes, the simple face made of a few pixels, the thin outline and the clear shading.
+
+DESIGN:
+1. CAP: a plain black cap with a visor, no logo. Draw it in very dark gray with a visible lighter highlight, so that its shape stays readable. Black hair shows below it at the side.
+2. FACE: a big, warm, open smile and friendly eyes. Simple, a few pixels, no separate teeth.
+3. APRON: a cook's apron with a bib, tied around his waist, with one wide pocket at the front. This is the most important part of the design.
+4. IN THE APRON POCKET: a bundle of yardlong beans (kouseband): very long, thin, bright green beans, folded over the edge of the pocket and hanging down past his knee in loose, uneven curves. Next to them three or four plump hot peppers, red and yellow, stick out of the pocket. The beans and peppers must be large and clear enough to recognize at this small size.
+5. OTHER CLOTHES: normal everyday clothes under the apron: a plain black shirt with long sleeves down to the wrist, jeans and simple shoes. Draw the black shirt in very dark gray with visible lighter folds, so that the arms stay readable. No chef's uniform.
+6. POSE: welcoming and lively, as if he greets a regular customer. The arm on the left side of the picture is stretched out in a relaxed curve and holds up one Poké Ball: a full round ball, 7 pixels wide, red on top, white below. The other hand rests on his hip, so the apron pocket stays completely visible.
+
+COLORS: the apron is one light color, so the green beans and the red and yellow peppers stand out clearly. The light apron stands out clearly against the black shirt.
+
+SHAPE: all contours are curves and diagonals. No straight edge longer than 5 pixels. The shoulders slope, the arms taper toward the wrist, the legs bend at the knee. Cloth has uneven folds.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 56 to 60 pixels tall including the cap, and everything fits inside the square. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoes. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the red bandana, blue hair, red apron, emblem and pose of the person in the attachment; short sleeves, a white chef's hat, a chef's jacket, a turban, jewelry; pans, spoons, knives, plates or any other accessories; a stern or smug face, bulging eyes, clenched teeth; short green beans or pea pods; any animal or Pokémon; a square head, a straight back, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.

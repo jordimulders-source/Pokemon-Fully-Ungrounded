@@ -470,7 +470,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 10),
-            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(1, 36),
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SLIDE,
@@ -1987,6 +1987,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Scrapstack)
+        OVERWORLD(
+            sPicTable_Scrapstack,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Scrapstack,
+            gShinyOverworldPalette_Scrapstack
+        )
         .evolutions = EVOLUTION({EVO_LEVEL, 15, SPECIES_WAGOGOGON, CONDITIONS({IF_TYPE_IN_PARTY, TYPE_GHOST})}),
         .levelUpLearnset = sScrapstackLevelUpLearnset,
         .teachableLearnset = sScrapstackTeachableLearnset,
@@ -7792,6 +7801,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Regiaqua)
+        OVERWORLD(
+            sPicTable_Regiaqua,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Regiaqua,
+            gShinyOverworldPalette_Regiaqua
+        )
         .isSubLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -7855,6 +7873,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 10, SHADOW_SIZE_L)
         FOOTPRINT(Regicosmo)
+        OVERWORLD(
+            sPicTable_Regicosmo,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Regicosmo,
+            gShinyOverworldPalette_Regicosmo
+        )
         .isSubLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -7979,6 +8006,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Pumakay)
+        OVERWORLD(
+            sPicTable_Pumakay,
+            SIZE_64x64,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Pumakay,
+            gShinyOverworldPalette_Pumakay
+        )
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -8041,6 +8077,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Yakuray)
+        OVERWORLD(
+            sPicTable_Yakuray,
+            SIZE_64x64,
+            SHADOW_SIZE_L,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Yakuray,
+            gShinyOverworldPalette_Yakuray
+        )
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -8103,6 +8148,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Mamallpa)
+        OVERWORLD(
+            sPicTable_Mamallpa,
+            SIZE_64x64,
+            SHADOW_SIZE_L,
+            TRACKS_NONE,
+            sAnimTable_Stilstaand,
+            gOverworldPalette_Mamallpa,
+            gShinyOverworldPalette_Mamallpa
+        )
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,

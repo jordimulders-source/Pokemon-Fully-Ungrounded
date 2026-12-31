@@ -1,0 +1,20 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Use it for the drawing style and for the small body. Draw a NEW character in exactly the same style: COSMO, a Cosmic-type gym leader in an over-the-top fashionable astronaut suit. He must look like an anime character from a Pokémon game: a bold, simple, exaggerated design that you recognize at once. The result must look as if the same Game Freak artist drew it for the same game.
+
+WHO HE IS: a tiny guy with an enormous pair of glasses, the last and strongest gym leader of the region. He is a stargazer who lives for the night sky. Small, clever and completely sure of himself.
+
+SILHOUETTE: very short and small, with huge glasses, a big puffy astronaut suit with round shoulders and a large round helmet under his arm. Recognizable from his black outline alone.
+
+DESIGN:
+1. SIZE: clearly shorter than other trainers. The figure is only about 46 to 48 of the 64 pixels tall including his hair. The space above him stays empty.
+2. HAIR: messy, dark hair in a few large, pointed locks that stick out in all directions, as if there is no gravity.
+3. GLASSES: enormous, perfectly round glasses with a thick frame, much too big for his face. The lenses are light and shiny, each with one clear white highlight. His eyes are visible behind them.
+4. FACE: a small, confident smile. Simple, made of a few pixels.
+5. SUIT, the most important part: an astronaut suit turned into high fashion, in the colors of the Master Ball. The upper half is rich purple, the lower half is white, separated by one bold black belt around his waist with a round white button in the center. On each shoulder one big, round, bright pink dome, like the two pink bumps on a Master Ball. A wide, round, white collar ring. Oversized, puffy sleeves and trouser legs with one or two thick, rounded folds. Chunky purple boots with thick white soles, and white gloves.
+6. HELMET: a large, round astronaut helmet, held under the arm on the right side of the picture. It repeats the Master Ball colors: purple on top, white below, with two pink round spots and a dark, shiny visor with one white highlight. No letter on it.
+7. POSE: standing with his legs apart and his chest out, proud and a little theatrical. The arm on the right side of the picture holds the helmet against his hip. The arm on the left side of the picture points straight up at the stars with one finger, the head slightly raised.
+
+SHAPE: all contours are curves and diagonals that keep changing direction. No straight edge longer than 5 pixels. The suit is made of soft, round, puffy volumes. Hair and cloth move in large, clearly readable shapes, not in thin strands.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. Everything fits inside the square, also the raised hand, feet near the bottom. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoes. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the shirt, trousers, bag and pose of the person in the attachment; the letter M, a NASA suit, flags, badges, hoses, a backpack, a jetpack, planets, stars or rockets as decoration; a helmet on his head, a Poké Ball in his hand; a tall or muscular man; a realistic face, bulging eyes, clenched teeth; any animal or Pokémon; a square head, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.

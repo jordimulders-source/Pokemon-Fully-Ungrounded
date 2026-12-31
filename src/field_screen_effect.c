@@ -11,6 +11,7 @@
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "follower_npc.h"
+#include "fu_arrival.h"
 #include "gpu_regs.h"
 #include "heal_location.h"
 #include "io_reg.h"
@@ -88,6 +89,7 @@ static void FillPalBufferBlack(void)
 void WarpFadeInScreen(void)
 {
     enum MapType previousMapType = GetLastUsedWarpMapType();
+
     switch (GetMapPairFadeFromType(previousMapType, GetCurrentMapType()))
     {
     case 0:
@@ -98,6 +100,7 @@ void WarpFadeInScreen(void)
         FillPalBufferWhite();
         FadeScreen(FADE_FROM_WHITE, -2);
     }
+    FuArrival_StartSweepIn(); // na een filmpje komt de kaart onder de wolken vandaan
 }
 
 void FadeInFromWhite(void)
@@ -115,6 +118,9 @@ void FadeInFromBlack(void)
 void WarpFadeOutScreen(void)
 {
     enum MapType currentMapType = GetCurrentMapType();
+
+    if (FuArrival_StartSweepOut())
+        return;
     switch (GetMapPairFadeToType(currentMapType, GetDestinationWarpMapHeader()->mapType))
     {
     case 0:
@@ -410,7 +416,7 @@ void FieldCB_ReturnToFieldNoScriptCheckMusic(void)
 
 static bool32 PaletteFadeActive(void)
 {
-    return gPaletteFade.active;
+    return gPaletteFade.active || FuArrival_IsSweepingOut();
 }
 
 static bool32 WaitForWeatherFadeIn(void)

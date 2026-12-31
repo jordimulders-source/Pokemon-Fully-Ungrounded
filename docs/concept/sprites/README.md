@@ -154,9 +154,11 @@ Elke map heet naar zijn Pokémon; staan er meer fases in één map, dan heet hij
 | `dada_team/` | Bleb Florp |
 | `datol_berry/` | item Datol Berry |
 | `electric_wizard/` | idee of proef zonder eigen SPEC |
+| `extra_sprites/` | welke Pokémon nog een overworld, scène of model nodig hebben (`LIJST.md`) |
 | `frame2_studie/` | studie frame 2 (`STUDIE.md`) |
 | `golofa/` | idee of proef zonder eigen SPEC |
 | `graphics_proef/` | overige graphics van alle soorten: frame 2, ruggen, shiny, positie, voetafdruk (begin bij `OVERDRACHT.md`) |
+| `gymleaders/` | gymleaders van Sielo |
 | `icoon_pijplijn/` | party-iconen: werkvoorraad en keuringen (`WACHTRIJ.md`) |
 | `icoon_proefrit/` | naslag: proeven met icoonroutes |
 | `keuring_ronde5/` | naslag: keuring |

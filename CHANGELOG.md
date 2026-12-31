@@ -10065,3 +10065,535 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2247] - Interieurs: wereldbol rond, bank gekozen
 - Wereldbol in het Pokémon Center is nu echt een cirkel (Jordi: "de wereldbol is ook niet rond"); de voet hapte er een stuk af en de beugel liep eroverheen.
 - Bank D blijft in de kamer (Jordi: "de nieuwe bank is goed").
+
+### [v.0.0.2248] - De Stoet: levende Pokémon op de wagens; standbeeld Dragonite en Gulpin als proef
+- Jordi: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie", "die bugs heb je nu deels afgeknipt aan de achterkant, bij durant en yanma", "gulpins ogen zijn niet meer herkenbaar bij groei", "maak voor de dragon maar eerst een standbeeld".
+- **De Stoet:** op de praalwagens staan levende Pokémon met hun eigen overworldsprite; ze bewegen en roepen als je ze aanspreekt. De afgeknipte achterkant is gerepareerd en Durant, Venipede en Whirlipede staan opzij. Snom en Ledyba vervangen Pupoodle en Purrpillar (die hebben geen overworldsprite).
+- **Proef Gulpin:** bij elke maat zijn eigen schuine oogjes en getuite lippen.
+- **Proef Dragon:** Dragonite als standbeeld in acht stukken, die met een knop in elkaar schuiven; in steen en met verf. Nog niet in de ROM.
+
+### [v.0.0.2249] - Salterra: nieuwe wolken in de game
+- Jordi: "nee bij salterra mogen de wolken ook veranderen". De droge en de natte Salterra hebben nu onregelmatige wolken zonder rechte onderkant. Bekeken in de emulator, dag en nacht.
+
+### [v.0.0.2250] - Spoortunnel: één mijnkar en alle spullen in dezelfde kijkhoek
+- Jordi: "de kar verandert helemaal als je erin zit opeens, verder vind ik ook hier het perspectief van de assets niet allemaal even netjes".
+- De kar op het spoor en de kar waarin je rijdt zijn nu dezelfde tekening. Je zit er echt in (achterkant achter je, voorkant voor je) en in bochten draait hij mee.
+- Alle spullen in de mijn opnieuw, met bovenkant en voorkant onder dezelfde hoek: kratten, tonnen, zakken, lantaarns, hendels, werkbanken, bankje, zout, kristallen, schroot, luiken, puin en de steunen onder het spoor.
+- Ladders staan tegen de rotswand in plaats van op een los blok, en sporen sluiten bij de wissels aan.
+
+### [v.0.0.2251] - Zes nieuwe gevechtsachtergronden in de game
+- Goedgekeurd door Jordi en nu in de game: Canopia, Astrazonas, Shady Woods, Locro Lagoon, Orilla Walk en Azul Strait (ook bij surfen). Bekeken in de emulator.
+- Jordi: "verandert alles te furieus en te snel van kleur". Kleuren vloeien nu rustig over, en er vliegt alleen nog iets door de lucht waar dat past.
+- De avondzon staat laag en op een andere plek dan overdag; 's nachts staat er een maan (Shady Woods).
+- Tien andere plekken kregen een detailronde en wachten in de galerij op zijn oordeel.
+
+### [v.0.0.2252] - Buitenspullen in de kijkhoek van Emerald
+- Jordi: "en de stoeltjes?", "en dan mag je op eigen inzicht de beste optie kiezen", "maar zorg dat het consistent blijft met de rest van de game", "pas desnoods de rest van de game aan als het gaat om het perspectief", "want dat doet pokemon altijd erg goed".
+- Parasol met de hoek van Route 109, een vlakke ronde tafel en platte krukjes op pootjes zoals in de huizen van Hoenn (`terras2` in `parasol.py`).
+- Bank, kratten, bloembak en handkar opnieuw getekend: je kijkt erin in plaats van ertegenaan (`spullen10.py`).
+- De parasol heeft in de dorpen nu ook een ronde schaduw in plaats van een vierkante.
+- La Caltura r10 bijgewerkt; dertien plekken in de ROM gebruiken nu dezelfde tekeningen, op dezelfde plaats (in Hoogmeer, Koffiedorp en Woestijndorp verschoven alleen losse stenen en begroeiing). Welke spullen bij welke streek horen, staat nog open.
+- Vellen: `docs/concept/kaarten/parasol/kijkhoek_oud_en_nieuw.png`, `emerald_naast_versies.png`, `stoeltjes.png`.
+
+### [v.0.0.2253] - Filmpje bij je eerste bezoek aan La Caltura, in de ROM
+- De eerste keer dat je La Caltura binnenkomt (of je huis uitstapt) trekken er wolken over het scherm en daal je met de kabelbaan af naar de stad; daarna trekken de wolken weg en sta je er. Met A, B of START sla je het over. Overdag, 's avonds en 's nachts met eigen kleuren.
+- Jordi: "Ja B is echt super tof", "En alleen voor de grote plekken", "de rest zoals A". Opname: `docs/concept/interface/sfeerbeeld/B_in_de_game.mp4`.
+
+### [v.0.0.2254] - Gym 2: De Ontdooiers (Ice) speelbaar
+- Jordi: "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat", "wat gebeurt er als je de verkeerde ontdooit?"
+- Berghut in Helado Heights met drie zalen: iedereen zit bevroren in het ijs en jij kiest met een paar ketels heet water wie je ontdooit. Wie los is loopt rechtdoor: een mens trekt de hendel, een Pokémon duwt een slee, een trainer vecht eerst. De verkeerde doet het ook; bij de kachel begin je opnieuw.
+- Vier trainers (level 20 tot 22): Casimiro, Ofelia, Remigio en Leocadia. Het podium is leeg: de leader komt later.
+- Delibird, Teddiursa, Sneasel en Mudbray duwen de sleeën; Spheal is een brug zolang hij bevroren is.
+- In de emulator helemaal uitgespeeld, ook met foute keuzes, verlies, opslaan en de lift: 0 fouten.
+
+### [v.0.0.2255] - Gemini-balie: prompt kopiëren met één tik
+- Op verzoek van Jordi ("Kan je nog een knopje toevoegen dat ik prompts met 1 klik kan copy pasten"): knop "Kopieer prompt" bij elke taak in de lijst en naast de prompt zelf. De knoppen onderin heten nu "Kopieer beeld" en "Kopieer prompt".
+
+### [v.0.0.2256] - Protagonisten met vlechten en baret lopen, kabouter opnieuw
+- Jordi over de Gemini-modellen: "Kabouter niet blij mee, andere twee wel". De vrouw met de vlechten en de vrouw met de baret zijn omgezet naar overworlds met loopframes; die loopframes wachten op Jordi.
+- Kabouter ronde 3 vervallen ("te vies"). Nieuwe prompt naar Jordi's omschrijving: overdreven klein, groene puntmuts, grijze baard, Poké Balls in de knapzak en bijna omvallend door het gewicht. Staat klaar in de Gemini-balie.
+
+### [v.0.0.2257] - Vlechten bijgewerkt, negen protagonisten vergeleken
+- Jordi: "Shading, haren aan de achterkant te rechte lijn". Drie versies van de vrouw met de vlechten: glans in het haar, licht op het gezicht en een nieuwe haarlijn van achteren.
+- Alle negen overworlds naast Emerald gelegd en gemeten (`ow/vergelijk_alle.py`): maat en ogen kloppen, vier vallen op in contrast of rand. Nog niets aan gewijzigd.
+
+### [v.0.0.2258] - Negen protagonisten consistent
+- Jordi: "pas allemaal maar aan indien nodig. Zodat ze consistent zijn". Gele muts, rugzak, blonde vrouw en baret hebben meer contrast en een donkerdere rand; vlechten is versie C geworden. De silhouetten zijn gelijk gebleven.
+- Alle negen overworlds met loopframes staan nu in `af/`; ze zitten nog niet in de ROM.
+
+### [v.0.0.2259] - Protagonisten gemeten tegen heel Emerald, proef blonde man
+- Jordi: "Eigenlijk allemaal nog niet", "Maar misschien zit ik fout". Gemeten tegen 141 mensen uit Emerald en FireRed: de hoofden kloppen, maar bij zes van de negen bestaan de kleren uit te veel losse pixels.
+- Vier versies van de blonde man; in versie D zijn de kleren hele vlakken. Wacht op Jordi, de versie in `af/` is nog de oude.
+
+### [v.0.0.2260] - Kabouter ronde 4 omgezet, vier oogversies
+- Jordi: "Deze kabouter is beter, alleen kloppen de ogen?". Ze zijn te klein: één losse pixel, waar oude mannen uit Emerald een pupil met oogwit hebben. Omgezet naar 15 kleuren met vier versies van de ogen; wacht op keuze.
+
+### [v.0.0.2261] - Protagonisten: kleren in vlakken, handen bij het lopen
+- Blonde man, sombrero, vissershoedje, rugzak, vlechten en baret: kleren in hele vlakken in plaats van losse pixels.
+- Jordi: "Bij een paar van de protags zie ik pixels uit de hand steken bij het lopen". Weg bij rugzak en vlechten, en bij de tas van het vissershoedje.
+- Korte Gemini-prompt om alleen de ogen van de kabouter te herstellen.
+
+### [v.0.0.2262] - Gymleaders: Ray, Cosmo en een oude vrouw
+- Jordi: gym 7 (Grass) wordt Ray, een altijd vrolijke Hindustaans-Surinaamse kok met een zwart petje en kouseband en pepers in zijn schort. Prompt voor de front staat klaar, ook in de Gemini-balie.
+- Gym 8 (Cosmic) heet Cosmo ("het zou bizar zijn als we de gym leader niet Cosmo noemen"). Gym 4 (Dragon) wordt een oude vrouw.
+- De Koffer en De Jetlag worden geen gymleader.
+
+### [v.0.0.2263] - Eerste namen voor de protagonisten
+- Jordi: de vrouw met de baret heet Ophélie; voor de man met de gele muts denkt hij aan Juninho. De alien krijgt geen mensennaam, de vlechten een latina naam en de sombrero een Spaanstalige. De rest is nog open.
+
+### [v.0.0.2264] - Prompts voortaan alleen in de app
+- Jordi: Gemini-prompts komen "voortaan allemaal alleen in de app" (de Gemini-balie), niet meer in de chat. Regels aangepast.
+- Ray krijgt een zwart shirt met lange mouwen; prompt bijgewerkt.
+
+### [v.0.0.2265] - Juninho vastgelegd
+- De man met de gele muts heet Juninho (idee van Jordi).
+
+### [v.0.0.2266] - Carlos vastgelegd
+- Jordi: de man met het vissershoedje wordt Carlos.
+
+### [v.0.0.2267] - Xzoyc vastgelegd
+- Jordi: de alien heet Xzoyc.
+
+### [v.0.0.2268] - Donna en Kylie vastgelegd
+- Jordi: de vrouw met de rugzak heet Donna, de blonde vrouw Kylie.
+
+### [v.0.0.2269] - Mads en Eduardo vastgelegd
+- Jordi: de blonde man heet Mads (naar Mads Mikkelsen), de man met de sombrero Eduardo. Alleen de vlechten hebben nog geen naam.
+
+### [v.0.0.2270] - Klep van de blonde man
+- Jordi: "de klep is niet goed gekleurd". Nu als op zijn rugsprite: lichtblauw met een donker randje tegen de pet en een zwarte, ronde onderrand; van achteren, van opzij en in de loopframes.
+
+### [v.0.0.2271] - Klep van Mads terug naar de eerste versie
+- Jordi: "de klep was eerst goed", "nu weer fout", "pak gewoon de eerste". Het hoofd van Mads (blonde man) is van achteren en opzij weer exact de allereerste versie, ook in de loopframes.
+
+### [v.0.0.2270] - Alle negen protagonisten hebben een naam
+- Jordi: de vrouw met de vlechten heet Selena. Compleet: Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena, Ophélie en Xzoyc. Nog niet in de ROM.
+
+### [v.0.0.2271] - Keuzelijst voor het naammenu
+- Per protagonist de eigen naam en drie suggesties. Jordi: "zuri mag nog vervangen worden"; dat wordt Naomi ("Naomi is goed"). Nog niet in de ROM.
+
+### [v.0.0.2272] - Gym 1 wordt een zoutgraver
+- Jordi: een super grote, gespierde harde werker die geobsedeerd is met zout, met een opgeschoren kapsel, een overdreven kuif en een stylish werkoutfit, "wel echt anders dan een Clay". Prompt voor de front staat in de Gemini-balie. Naam nog open.
+
+### [v.0.0.2273] - Gymleaders 1 tot en met 6
+- Jordi: "Salvador is geniaal" (Ground). Verder: een ijsprinses als lopend ijsje (Ice), een wilde maar berekenende gek met vurig haar (Fire), een sterke oude vrouw met drakenhamer en Inca-ridderharnas (Dragon), een goth girl (Poison) en een Afro-Braziliaanse insectenonderzoekster (Bug).
+- Vijf nieuwe prompts voor de fronts in de Gemini-balie. Alleen Cosmo heeft nog geen uiterlijk.
+
+### [v.0.0.2274] - Namen gymleaders, Ignacio en Joaninha bijgestuurd
+- Vastgelegd: Nieves (Ice), Ignacio (Fire), Amara (Dragon) en Joaninha (Bug). De goth girl heeft nog geen naam; Belladonna is afgevallen.
+- Jordi: Ignacio draagt zijn jas over de schouders, schreeuwt en staat in de houding van Infernape. Joaninha krijgt lange box braids in plaats van een afro ("iets veel lenora"). Prompts in de Gemini-balie bijgewerkt.
+- De trainer Ignacio in Dientes Blancos (Sneeuwtoppen) heet nu Evelio.
+
+### [v.0.0.2275] - Spelmodi en meerdere saves vastgelegd
+- Idee van Jordi: Story, Quick, Nuzlocke en Randomizer kiezen bij een nieuw spel, en meerdere saves (reservekopie mag vervallen). Uitgeschreven in `docs/concept/SPELMODI.md`; nog niets gebouwd.
+
+### [v.0.0.2275] - Siouxsie, gymleader Poison
+- Jordi: "Ja Siouxsie kan ik bijna geen nee tegen zeggen, te goede callback". Alle acht gymleaders hebben nu een naam: Salvador, Nieves, Ignacio, Amara, Siouxsie, Joaninha, Ray en Cosmo.
+
+### [v.0.0.2276] - Spelmodi combineerbaar
+- Jordi: Nuzlocke en Randomizer zijn samen te kiezen, bovenop Story of Quick.
+
+### [v.0.0.2276] - Cosmo ontworpen, gymleaders in Pokémon-animestijl
+- Jordi: Cosmo is een klein ventje met een grote bril in een overdreven stylish astronautenpak in Master Ball-kleuren, met zijn helm onder zijn arm. Prompt staat in de Gemini-balie; daarmee liggen alle acht gymleaders klaar.
+- Alle leaders behalve Ray moeten er echt uitzien als een anime character uit de Pokémon-games; dat staat nu in elke prompt.
+
+### [v.0.0.2277] - Het verhaal komt van Jordi
+- Jordi: "wil het geen ai gegenereerd verhaal laten worden", "suggesties ernaast mogen wel hoor, maar de basis liever niet". Vastgelegd bij de regels voor teksten en in `VERHAAL.md`.
+
+### [v.0.0.2278] - Nog vijf gevechtsachtergronden in de game
+- Goedgekeurd door Jordi na de detailronde: Pincho Road, Cumbia Canyon, Dulce Dunes, Marea Coast en Garganta Falls. In de emulator bekeken, dag, avond en nacht.
+- Altiplano Trail, Dientes Blancos en Painted Mountains worden opnieuw bijgewerkt op zijn feedback.
+
+### [v.0.0.2279] - Sfeerfilmpjes: welke plekken, en de proef van Salterra
+- Jordi: "De 8 gym steden en een aantal van de belangrijkste routes en dungeons", "of degene waarvan je denkt hierbij helpt een filmpje echt". Lijst van 22 plekken met een idee per plek in `docs/concept/interface/sfeerbeeld/README.md`.
+- Ruimte gemeten: ±89 KB per filmpje, dus ±1,9 MB voor alle 22.
+- Proef Salterra: over de oude rails de zoutvlakte op, langs de roestige locomotief, naar het dorp. Nog niet in de ROM.
+
+### [v.0.0.2280] - Altiplano Trail en Dientes Blancos als gevechtsachtergrond
+- Goedgekeurd door Jordi en in de game: Altiplano Trail (de poel golft rustig op en neer) en Dientes Blancos (bergketen boven een drijvende wolkenzee). In de emulator bekeken, dag, avond en nacht.
+- Painted Mountains, Nevado Pass en Igapó Forest krijgen een vierde ronde op zijn feedback.
+
+### [v.0.0.2281] - Sfeerfilmpjes gepauzeerd
+- Jordi over Salterra: "salterra prima, maar houd rekening met het perspectief, dat moet dus van iets hoger zijn". Drie hogere camerastanden gemaakt (`docs/concept/interface/sfeerbeeld/salterra_hoogtes.png`); daarna op zijn verzoek gepauzeerd.
+- Jordi: "eerst wachten tot de mappen compleet en gekeurd zijn", "anders moeten we telkens aanpassen", "heb gezien dat dit leuk is en gaat werken".
+
+### [v.0.0.2282] - Gemini-balie verwerkt: Kabouter af, gymleaders ronde 2
+- Kabouter-front af. Jordi: "ja kabouter is imo goed". Alleen de ogen zijn veranderd (12 pixels).
+- De acht modellen van de gymleaders zijn omgezet naar 64x64 met 15 kleuren en staan samen op `docs/concept/sprites/gymleaders/vel_r1.png`.
+- Ronde 2 staat in de balie, met Jordi's eigen model als bijlage en alleen zijn opmerkingen als wijziging: haar en kleding van Salvador, rok van Nieves, haar van Ignacio, harnas en hamer van Amara, kapsel en ketting van Siouxsie, zuiver raster voor Joaninha, gezicht van Ray, haar, bril en pak van Cosmo.
+
+### [v.0.0.2283] - De Ontdooiers opnieuw getekend, zuilen en podium van alle gyms
+- Jordi (30 dec): "ijs gym werkt, alleen het ontwerp is nog helemaal niet mooi, de assets zijn echt spuuglelijk 2d, daar mag je in het algemeen echt even wat strenger op gaan worden". Vastgelegd in de kaartregels en de eisenlijst voor voorwerpen.
+- Alle voorwerpen van de Ice-gym zijn nu volumes uit dezelfde camera als de interieurs (`ontdooiers_volume.py`): kachel met ketels, ijsblokken met schuine kanten en de figuur er echt in, kist op glijders, hek, poorten, hendels, hakblok, stoeltjeslift, gletsjer. Wand, vloer en ramen zijn die van de berghut; houtstapel, ski's en sparren erbij. De puzzel is niet veranderd.
+- Zuilen en podium van alle zes de gyms opnieuw, met echte dikte.
+- Getest in de emulator: Ice helemaal (oplossing, fout, opslaan, rand, verlies, stad) en de andere vijf uitgespeeld: 0 fouten.
+- Dragon-gym: standbeelden in steen (Jordi: "Dragonite in steen"). Gulpin goedgekeurd, maar staat niet in de dex: vraag aan Jordi.
+
+### [v.0.0.2284] - Amara: Andes alleen in het harnas
+- Jordi: "puur in het harnas, niet op haar hoofd anders wordt het net sunperor". Hoofdband, zonneplaat en oorschijven uit de prompt van ronde 2.
+
+### [v.0.0.2285] - La Caltura r10 voor nu goedgekeurd
+- Jordi: "ja voor nu is la caltura goed, ik denk dat ik er dus niet ga ontkomen om elke map individueel meermaals te itereren zo te zien", "smeltkroes heet sowieso niet meer zo, maar ik zie dat daar nog veel werk aan de winkel is".
+
+### [v.0.0.2286] - Ignacio-front af, andere gymleaders helemaal opnieuw (ronde 3)
+- Jordi over ronde 2: "je hebt teveel gestuurd op weinig veranderen en daar kan Gemini niet goed mee omgaan". Alleen Ignacio is goed ("Prima") en af.
+- Salvador, Nieves, Amara, Siouxsie, Joaninha, Ray en Cosmo krijgen een volledige nieuwe prompt zonder hun oude beeld. Bij Nieves blijft het ontwerp gelijk ("qua design idee is perfect").
+- Rays benen bleken voor 90% overgetrokken van de Pokémon Breeder.
+
+### [v.0.0.2287] - Gymleaders: afspraken voor ronde 3
+- Ray krijgt een nieuwe houding, Cosmo moet jong zijn (ronde 1 was leuker dan ronde 2), en Nieves ronde 2 wordt de eindversie als ronde 3 niet beter is (Jordi).
+
+### [v.0.0.2288] - Gymleaders ronde 3 binnen
+- Zeven nieuwe modellen omgezet en met alle eerdere rondes op één vel: `docs/concept/sprites/gymleaders/vel_r3.png`. Wacht op Jordi.
+
+### [v.0.0.2289] - De Ontdooiers: zes soorten ijs ter keuze
+- Jordi: "de ijsblokken zijn nog niet mooi". Zes versies naast elkaar, ook in de zaal met de kleuren die de game aankan; F is het voorstel. Nog niet in de ROM.
+
+### [v.0.0.2290] - Gymleaders: Nieves en Cosmo af
+- Fronts van Nieves en Cosmo af. Joaninha en Amara met de hand bijgewerkt (ogen, mond, lijnen, schaduw), drie versies elk op `docs/concept/sprites/gymleaders/vel_r4.png`.
+- Salvador, Ray en Siouxsie: nieuwe prompts (ronde 4) in de Gemini-balie.
+
+### [v.0.0.2291] - Switi Moksi City: eerste schets
+- Eerste schets als echte stad (Jordi: "Schets Switi Moksi City"): twee kaarten aan weerszijden van een brede rivier, met een brug. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r1/`, uitleg: `docs/concept/kaarten/switimoksi/README.md`.
+- Nieuwe gebouwen (balkonhuis, klein huis, pagodehuis, verandahuis, puntdakhut, koepelgebouw, zuilengebouw, markthal, en een reuzenkookpot op het plein), allemaal als volume in de kijkhoek van Emerald (`switi_geb.py`, `switimoksi.py`).
+
+### [v.0.0.2292] - Gymleaders: Amara af
+- Front van Amara af (versie C); riem van Nieves afgewerkt; Joaninha A met huidtinten en drie soorten ogen (`docs/concept/sprites/gymleaders/vel_r5.png`).
+- Prompt van Ray (ronde 4) heeft nu de Sailor als stijlbijlage in plaats van onze eigen Hiker.
+
+### [v.0.0.2293] - Gymleaders: afwerking Joaninha en Nieves
+- Joaninha A met haar eigen ogen in drie stappen afgewerkt; zoomlijn onder het lijfje van Nieves (`docs/concept/sprites/gymleaders/vel_r6.png`).
+
+### [v.0.0.2294] - Gymleaders: Joaninha en Nieves af
+- Fronts van Joaninha (A6 met zachtere huidtint) en Nieves (N3) af. Ray ronde 4 omgezet; Salvador en Siouxsie krijgen een eenvoudiger prompt (ronde 5). Vel: `docs/concept/sprites/gymleaders/vel_r7.png`.
+
+### [v.0.0.2295] - Gymleaders: Salvador af
+- Front van Salvador af (ronde 5). Alle rondes van Siouxsie en de hele groep naast Emerald: `docs/concept/sprites/gymleaders/vel_r8.png`.
+
+### [v.0.0.2296] - Gymleaders: alle acht fronts af
+- Siouxsie (ronde 1 bijgewerkt) en Ray (ronde 4) af. Voorstel voor de ace van elke gymleader: `docs/concept/sprites/gymleaders/vel_aces.png`.
+
+### [v.0.0.2297] - Gymleaders: drie aces vast
+- Silicobra (regional) voor Salvador, Ledinaut voor Joaninha (met Lanymph in het team), Cosmodome voor Cosmo. Nieuwe kandidaten voor de andere vijf: `docs/concept/sprites/gymleaders/vel_aces_r2.png`.
+
+### [v.0.0.2298] - Gymleaders: Pitarex voor Ray
+- Pitarex is de ace van Ray, Blasphlamous die van Ignacio (lv 30, onder zijn evolutielevel). Eigen ontwerpen voor Nieves, Amara en Siouxsie: `docs/concept/sprites/gymleaders/vel_aces_r3.png`.
+
+### [v.0.0.2299] - Gymleaders: aces Nieves en Siouxsie
+- Gnometrotter (Ice) is de ace van Nieves, Buzzquito die van Siouxsie.
+
+### [v.0.0.2300] - Gymleaders: teams van Nieves en Siouxsie
+- Altaria (regional) is de ace van Amara; alle acht aces zijn gekozen. Vaste teamleden van Nieves en Siouxsie vastgelegd, met de zwaktes erbij: `docs/concept/sprites/gymleaders/README.md` (Teams).
+
+### [v.0.0.2301] - Idee: Amara opent het wolkenpad
+- Na de overwinning slaat Amara met haar hamer op een gong en gaat Cloud Concourse open (`docs/concept/GYMS.md`, `WERELDPLAN.md`).
+
+### [v.0.0.2302] - Badges, ronde 1
+- Acht badges voor Sielo met de hand getekend, met naamvoorstellen: `docs/concept/interface/badges/r1/vel.png`. Nog niet in de ROM.
+
+### [v.0.0.2303] - Badges, ronde 2
+- Zes badges goedgekeurd (Cone, Fuse, Gong, Spot, Stew, Orbit); drie nieuwe opties voor Salvador en Siouxsie: `docs/concept/interface/badges/r2/vel.png`.
+
+### [v.0.0.2304] - Badges, ronde 3
+- Drie opties met zout voor Salvador: `docs/concept/interface/badges/r3/vel.png`.
+
+### [v.0.0.2305] - Badges, ronde 4
+- Shaker Badge voor Salvador goedgekeurd; drie nieuwe opties voor Siouxsie: `docs/concept/interface/badges/r4/vel.png`.
+
+### [v.0.0.2306] - Badges, ronde 5
+- Plague Badge van Siouxsie opnieuw getekend, in twee versies: `docs/concept/interface/badges/r5/vel.png`.
+
+### [v.0.0.2307] - Badges in de ROM
+- De acht badges van Sielo staan in kleur op de trainerkaart: Shaker, Cone, Fuse, Gong, Plague, Spot, Stew en Orbit.
+- Overzicht van alle gymleaders met ace, level, type en badge: `docs/concept/sprites/gymleaders/overzicht.png`.
+
+### [v.0.0.2308] - Switi Moksi City: ronde 2
+- Jordi over ronde 1: "beetje saai he, niet echt het idee van Paramaribo irl", de pan gek, huisjes "vrij vergelijkbaar", groen "saai en veilig", "de rivier lijkt stil, bootjes doods".
+- Ronde 2 met Paramaribo als uitgangspunt: zeven soorten huizen, Waterkant, klokkentoren, beschilderde bussen, een echte buitenkeuken in plaats van de reuzenpan, reuzenbomen, palmen, bananenplanten, riet en reuzenlelies, en een stromende rivier met varende taxiboten, een roeier en Pokémon. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r2/` (`switimoksi2.py`, `switi_geb2.py`).
+
+### [v.0.0.2309] - Painted Mountains, Nevado Pass en Igapó Forest als gevechtsachtergrond
+- Goedgekeurd door Jordi ("ontzettend goed") en in de game; daarmee is de eerste reeks van zestien af. In de emulator bekeken, dag, avond en nacht.
+- Galerij: getypte feedback wordt nu vanzelf bewaard.
+- Reeks 2 is begonnen: dromerige werelden, grotten, spannende plekken en gyms.
+
+### [v.0.0.2310] - De Ontdooiers: ijsblokken B, elk met een eigen vorm
+- Jordi koos B ("met afstand het beste, maar beetje variatie in de vorm nog"). Alle dertien ijsblokken in de ROM zijn nu B, in acht vormen, hoogstens twee keer dezelfde. Barsten en smelten gebeuren met dezelfde brok; de kleuren van de figuren zijn opnieuw verdeeld. Zes emulatortests zonder fouten.
+- Bug: 23 personages (alle zes gymgidsen, veertien arbeiders, twee zwemmers en de oude man in de Ice-gym) stonden als Ninja Boy met roze haar in de game, omdat hun sprite alleen in de FireRed-versie van de code zat. Die vier sprites zitten nu in de ROM (±9 KB). Nieuwe controle: `tools/grounded/maptools/sprite_bestaat.py`.
+
+### [v.0.0.2311] - Zestien nieuwe gevechtsachtergronden (reeks 2, versie 1)
+- Dromerige werelden: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse. Grotten: Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer. Spannende plekken: Midnight Line, Blackout Bog, Outer Sielo, Station Unknown. Gyms: Ground, Fire, Bug, Grass, met ander licht bij de laatste Pokémon.
+- Ze staan in de galerij en nog niet in de game: eerst Jordi's oordeel.
+
+### [v.0.0.2312] - Frame 2 opnieuw: ronde 1
+- Acht nieuwe frame 2's van Jordi uit de Gemini-balie omgezet: Llamauler, Cholucha, Bandolingo, Moonkey, Cuychu, Tillegs, Princadee en Sunperor. Princadee heeft het oog van frame 1 terug, dichte witte gaten zijn doorzichtig. Llamauler en Moonkey in twee versies.
+- Llamauler en Bandolingo bewogen te weinig: nieuwe taken in de balie. Nog niet in de ROM; wacht op Jordi. `docs/concept/sprites/graphics_proef/frame2/r3/`.
+
+### [v.0.0.2313] - De Ontdooiers: geen Poké Ball meer, en loten wie er vecht
+- Jordi: "die pokeball met dat stokje komt niet over", "trainer is gewoon een trainer", "dan maar willekeurig wie er gaat vechten". De bal is weg; alle acht mensen in het ijs kunnen een trainer zijn (nieuw: Hernando, Teodulo, Martina en Anacleto). Per zaal vechten er 1, 1 en 2, per speelstand anders geloot, en de tekst verraadt het niet. Zeven emulatortests zonder fouten.
+
+### [v.0.0.2314] - De negen protagonisten in de game
+- Brendan en May zijn uit de game: je kiest nu uit Mads, Eduardo, Juninho, Carlos, Kylie, Donna, Selena en Ophélie, met daarna een menu met de eigen naam, drie suggesties of een zelfgekozen naam. Eduardo en Selena zijn de standaard en staan vooraan. Xzoyc zit verstopt in het keuzescherm.
+- Alle negen hebben eigen sprites voor lopen, rennen, surfen, duiken, vissen, field moves, gevecht, trainerkaart en wereldkaart. De armen volgen de houding van Brendan.
+- Ophélie zwaait nu met haar armen; de losse handpixels van Donna en Selena zijn weg.
+- Oude saves krijgen Eduardo of Selena; wisselen kan in het debugmenu.
+- Overzicht: `docs/concept/sprites/protagonist/overzicht.png`.
+
+### [v.0.0.2315] - Switi Moksi City: ronde 3
+- Jordi over ronde 2: "ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek".
+- Nieuwe boten met echte punten, gym met kloppend dak en een boom die door de nok groeit, fornuis met het vuur onder de pan, een nieuw soort huis, eigen deuren per huis, minder herhaling en een vollere zandwijk. Nog niet in de ROM; wacht op Jordi. Beelden: `docs/concept/kaarten/switimoksi/r3/` (`switimoksi3.py`, `switi_geb3.py`).
+
+### [v.0.0.2316] - Gevechtsachtergronden: echte beweging en een strengere keuring
+- Jordi over reeks 2: "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig". Alle zestien plekken worden opnieuw getekend; plat en vlekkerig wordt er voortaan door Claude uitgehaald voordat Jordi het ziet.
+- Stukjes van een achtergrond kunnen nu echt van beeld wisselen (stoom die stijgt, een druppel die valt) in plaats van alleen van kleur. Getest in een gevecht.
+- Gyms laden bij de laatste Pokémon hun eigen beeld.
+
+### [v.0.0.2317] - Zes nieuwe frame 2's in de ROM
+- Goedgekeurd door Jordi: Cholucha, Cuychu, Tillegs, Princadee, Sunperor en Moonkey (A), in de game en de sim. De gloeiende ogen van Moonkey blijven ruim twee keer zo lang staan (0,6 in plaats van 0,25 seconde).
+- Llamauler en Bandolingo gaan opnieuw door Gemini; de taken staan in de balie.
+
+### [v.0.0.2318] - Protagonisten: surfen, vissen en Poké Ball ronde 2
+- Surfen: beide voeten staan op de blob, niets is meer afgeknipt.
+- Vissen: de hand houdt de hengel vast en zit met een arm aan de schouder.
+- Poké Ball: het hoofd draait mee, net als bij Brendan.
+
+### [v.0.0.2319] - Gevechtsachtergronden reeks 2: zestien plekken opnieuw getekend
+- Vier gyms, vier grotten, vier spannende plekken en vier dromerige werelden staan als versie 2 in de galerij en wachten op Jordi. Nog niet in de ROM.
+- Echte beweging: draaiende discobol, stijgende stoom en knappende bellen, vuur in de oven, zandloper, waterval, wiegende bloemen, een storm over een planeet.
+
+### [v.0.0.2320] - Protagonisten: surfen en Poké Ball ronde 3
+- Surfen: alle negen zitten nu op de surf-Pokémon, zoals Brendan, met de benen vooruit.
+- Poké Ball: de ogen verspringen per frame en kijken mee met de worp.
+- Vissen is goedgekeurd door Jordi.
+
+### [v.0.0.2321] - Frame 2 opnieuw: ronde 2
+- Picaraio, Lanymph, Bootoo en Hummlet uit de Gemini-balie omgezet; wacht op Jordi, nog niet in de ROM. Bij Hummlet beweegt alleen de snavel, die moet opnieuw.
+
+### [v.0.0.2322] - Frame 2: Picaraio, Lanymph en Bootoo in de ROM
+- Goedgekeurd door Jordi, in de game en de sim. 9 van de 89 zijn nu af.
+- Hummlet staat opnieuw in de Gemini-balie. De fout zat in onze prompt: "alles zoals in frame 1" liet Gemini de hoge vleugel weer dichtvouwen. De tekst voor alle taken met een bestaande frame 2 is aangepast.
+
+### [v.0.0.2323] - Protagonisten: surfen en Poké Ball ronde 4
+- Armen, handen, benen en voeten bij het surfen en de Poké Ball zijn nu Brendans eigen pixels, omgekleurd per personage.
+- Het hoofd kantelt en draait mee: hoed en haarlijn zakken bij het kijken naar de bal, bij de worp kijkt het hele hoofd opzij.
+
+### [v.0.0.2324] - Frame 2: Krickestro af, negen gerepareerd zonder Gemini
+- Krickestro: het witte vlak tussen de voelsprieten is weg, in de game en de sim. 10 van de 89 zijn nu af.
+- Blasphlamous, Mr. Prime, Harpiary, Sunova, Abra (regional), Gumfish, Blobble, Dundragoon en Scrapstack met een script gerepareerd uit frame 1; wachten op Jordi's oordeel.
+
+### [v.0.0.2325] - Ideeën: Hard mode en levend Sielo
+- Hard mode vastgelegd in `SPELMODI.md`: een kampioen die jouw speelstijl kent, en mogelijk een zelflerende AI; aan of uit vóór je een spel begint.
+- Levend Sielo (soorten die wegtrekken en terugkomen) staat bij de open ideeën, muziek in lagen ook, zonder besluit. Alleen documenten.
+
+### [v.0.0.2326] - Levend Sielo: wat mag verdwijnen
+- Besluit van Jordi: een soort mag van een route verdwijnen, maar nooit helemaal uit de game. 198 van de 477 wilde soorten en vormen hebben nu maar één plek. Alleen documenten.
+- De Pokédex toont altijd waar een soort op dat moment zit (Jordi).
+- Soorten met maar één plek mogen met een seizoen wegtrekken of er 's nachts niet zijn, als dat logisch is (Jordi).
+- Sommige soorten blijven altijd op hun plek, zoals Swablu (regional) en Altaria (regional) in het donderwolkengebied (voorbeeld van Jordi).
+
+### [v.0.0.2327] - Frame 2: Blasphlamous, Harpiary, Gumfish, Blobble en Scrapstack af
+- Goedgekeurd door Jordi, in de game en de sim. 15 van de 89 zijn nu af.
+- Sunova, Dundragoon, Abra (regional) en Mr. Prime bewegen meer (ronde 2); wachten op Jordi.
+
+### [v.0.0.2328] - Protagonisten: surfen en Poké Ball ronde 5
+- Poké Ball: bij de worp draait het hoofd nog maar een klein stukje, even ver als bij Brendan.
+- Surfen: tussen de voeten zit een iets donkerdere lijn onder.
+
+### [v.0.0.2329] - Eén seizoensklok
+- Elke dag op de klok is in heel Sielo een maand (Jordi). Deerling en Sawsbuck volgden nog de echte kalender en lopen nu gelijk met Salterra; in de game en de sim. Gebouwd, niet in de emulator bekeken.
+
+### [v.0.0.2330] - Januari is zomer
+- De seizoenen in Sielo lopen zoals op het zuidelijk halfrond (Jordi): Deerling en Sawsbuck dragen in december-februari hun zomerkleed, in juni-augustus hun wintervacht. In de game en de sim.
+
+### [v.0.0.2331] - Protagonisten: alle bewegingen goedgekeurd
+- Jordi heeft surfen en de Poké Ball goedgekeurd; lopen, rennen en vissen waren dat al.
+
+### [v.0.0.2332] - Veertien achtergronden van reeks 2 in de game
+- Jordi: "Uitstekend, dit moet de standaard worden qua kwaliteit". In de game: Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse, Mirror Cave, Geyser Grotto, The Stargazer, Midnight Line, Blackout Bog, Station Unknown en de gyms van Salterra, San Picante, Rio de Saudade en Switi Moksi City. Cueva Club en Outer Sielo krijgen nog een versie 3.
+- De zaal slaat bij de laatste Pokémon alleen nog om bij een gymleider (Jordi: "Alleen bij leader lijkt em wel tof"), ook in de Cosmic-gym.
+- Opgelost: bij achtergronden met veel beweging kwamen zwarte blokken in beeld; bewegende stukjes worden nu pas geladen als ze nodig zijn.
+
+### [v.0.0.2333] - Protagonisten: duiken
+- Alle negen liggen nu op de duik-Pokémon zoals Brendan, in zijn onderwaterkleuren en met hun eigen hoofd.
+
+### [v.0.0.2334] - Protagonisten: duiken goedgekeurd
+- Daarmee zijn alle bewegingen van de negen protagonisten af.
+
+### [v.0.0.2335] - Levend Sielo: proef op drie routes
+- Op Altiplano Trail, Nevado Pass en Riel Road wordt een soort schaars als je hem veel verslaat of vangt, en kan hij van de route verdwijnen. Na drie dagen rust komt hij terug. Wie nergens anders zit, wordt alleen zeldzaam.
+- De Pokédex toont altijd de echte stand. Debugmenu > Utilities: "Eco: empty next" en "Eco: rest 1 day". Wacht op Jordi: `docs/concept/ecologie/README.md`.
+
+### [v.0.0.2336] - Gymleaders: overworlds gestart
+- Acht prompts met bijlagen staan klaar in de Gemini-balie, elk met een echte Emerald-sprite als mal.
+
+### [v.0.0.2337] - Frame 2: Sunova, Dundragoon, Abra (regional) en Mr. Prime af
+- Goedgekeurd door Jordi, in de game en de sim. 19 van de 89 zijn nu af.
+
+### [v.0.0.2338] - Welke Pokémon hebben nog sprites nodig?
+- 89 taken klaar in de Gemini-balie: 53 overworlds van eigen soorten, 19 scènes (achtergronden, cutscenes, houdingen op de kaart) en 17 modellen (gebouwen, beelden, interieur). Lijst met waarvoor: `docs/concept/sprites/extra_sprites/LIJST.md`. De meeste plekken zijn een voorstel van Claude; wacht op Jordi.
+- De balie toont per taak waarvoor het beeld is en of het een voorstel is.
+- Gevonden: Scrapstack in Rusty Rails is op de kaart nog een plaatshouder, en Grimer en Muk (regional) hebben op de kaart nog het paarse ontwerp uit Ungrounded.
+
+### [v.0.0.2339] - Levend Sielo: leegjagen eruit
+- De proef is op verzoek van Jordi teruggedraaid: verslaan en vangen hebben geen invloed meer op wat je tegenkomt. Dat zat EV-training en het zoeken naar kleuren en abilities in de weg. Ook het save-veld en de debugknoppen zijn weg.
+- Vastgelegd: sommige soorten trekken uit zichzelf rond, zoals de Gnomad-lijn, op meerdere plekken tegelijk en na het begin altijd ergens bereikbaar (Jordi). Nog niet gebouwd.
+
+### [v.0.0.2340] - Gymleaders: overworlds ronde 1
+- Alle acht modellen uit Gemini zijn pixel voor pixel overgenomen en naast Emerald-gymleaders gelegd; wachten op Jordi.
+
+### [v.0.0.2341] - Gymleaders: overworlds ronde 2
+- Ontwerp van alle acht goedgekeurd. Niemand is nog langer dan 21 pixels, net als in Emerald.
+- Tinten en randen van zeven van de acht dichter bij Emerald; wacht op Jordi.
+
+### [v.0.0.2342] - Gymfinale: de zaal van Ground gaat los
+- Voor de laatste Pokémon van de gymleider barst de zandloper, breekt de muur open met fel daglicht en loopt de zaal elke beurt voller met zand (vier stappen). Eerste proef, wacht op Jordi.
+- De techniek werkt voor alle acht gyms en zit ook in de battle sim. Alleen het landschap schudt. Kost ±105 KB.
+- Nog niet te zien in het gewone spel: de gymleiders bestaan nog niet als trainer. Geluid volgt.
+
+### [v.0.0.2343] - Gymleaders: Siouxsie en Nieves
+- Drie varianten voor de onderkant van Siouxsies gezicht; wacht op keuze van Jordi.
+- Overworld van Nieves gaat opnieuw: tweede prompt staat in de Gemini-balie.
+
+### [v.0.0.2344] - Gymleaders in hun gyms
+- Salvador, Ignacio, Joaninha, Ray en Cosmo staan op het podium van hun gym en zeggen wie ze zijn (plaatshouder, nog geen gevecht).
+- De sprites van Amara en Siouxsie zitten in de ROM en wachten op hun gymzaal.
+- Tweede overworld van Nieves omgezet; wacht op Jordi.
+
+### [v.0.0.2345] - Overworlds van Pokémon: ronde 1 binnen
+- Acht modellen van Gemini bekeken op ware grootte (`docs/concept/sprites/extra_sprites/vel_eerst_r1.png`); wachten op Jordi.
+- Scrapstack, Mamallpa en Yakuray staan opnieuw klaar in de balie, nu met een echte overworld als tweede bijlage (idee van Jordi).
+
+### [v.0.0.2346] - Gymleaders: Nieves en Salvador opnieuw
+- Nieves krijgt een vol, rond kapsel en Salvador nieuwe schaduwen: twee prompts in de Gemini-balie.
+
+### [v.0.0.2347] - Salvador: nieuwe tinten
+- Licht en schaduw op gezicht, haar, armen en hemd van zijn overworld; de vorm is gelijk gebleven.
+
+### [v.0.0.2348] - Nieves in haar gym
+- Nieuwe overworld met een vol sorbetkapsel, op het podium in Helado Heights. Alle zes de gymzalen hebben nu hun leader.
+- Salvadors nieuwe tinten zijn goedgekeurd.
+
+### [v.0.0.2349] - Overworlds van Pokémon: alles opnieuw
+- Jordi: "regi's vind ik niet goed, die moeten op de andere regi sprites lijken" en "laten we gewoon opnieuw doen". Alle acht staan als ronde 2 in de balie, met echte overworlds als voorbeeld voor maat en stijl.
+
+### [v.0.0.2350] - Gymfinale: de leider spreekt eerst
+- Nieuwe volgorde (idee van Jordi): na de een-na-laatste Pokémon komt de gymleader in beeld en zegt iets, daarna komt zijn laatste Pokémon tegelijk met de finale. Werkt ook in de battle sim.
+- De barst van Ground duurt nu 1,5 seconde en hapert minder; dat kost 35 KB extra.
+
+### [v.0.0.2347] - Regiaqua: overworld bijna af
+- Op de maat van Regirock, Regice en Registeel, zeven stippen met schaduw; Jordi neigt naar versie B, wacht op zijn akkoord. Nog niet in de ROM.
+- Pokémon krijgen alleen loopframes als ze echt rondlopen (Jordi: "we doen geen following pokemon").
+
+### [v.0.0.2351] - Regiaqua: overworld af
+- Goedgekeurd door Jordi ("Regiaqua is af"): voor, achter en opzij, met shiny; aangesloten en in de emulator bekeken. Hij gaat mee in de ROM zodra hij op een kaart staat.
+
+### [v.0.0.2352] - Testkaart: zwevende boomtopjes weg
+- De onderste bomenrij had op twaalf vakjes de tegel met het topje van een volgende boom, die er niet stond. Alleen op de testkaart.
+
+### [v.0.0.2353] - ROM opgeruimd: 2,9 MB erbij
+- Jordi: "ja dat mag eruit. inclusief de oude pokemon muziek". Vrij: van 9,9 naar 12,8 MB.
+- Uit de ROM: oude Hoenn-tilesets, oude Pokémon-muziek, afgevallen versies van Trio, Gang en titelthema, zes ongebruikte trio-samples en de lege staart van de Sielo-tilesets.
+- Plekken en gevechten met oude muziek spelen nu een eigen nummer als plaatshouder; is dat hetzelfde nummer als op de vorige plek, dan loopt het door. De korte jingles blijven.
+- Jukebox: alleen nog de elf eigen nummers. Optiemenu: gevechtsmuziek heeft nog twee keuzes (Standard, Keccles).
+- Wat nergens meer gebruikt wordt, valt voortaan vanzelf uit de ROM.
+- Het gras van de opening blijft zoals het was: gecomprimeerd stond de wind stil.
+
+### [v.0.0.2354] - Gymfinales van Fire, Grass en Cosmic
+- Fire: twee hangende Arcanine-koppen (van Jordi, uit Gemini) worden wakker en spuwen vlammen, met pauzes ertussen.
+- Grass: het dak breekt open, de zon komt binnen en er staat een enorme pan groentesoep te koken.
+- Cosmic: het platform wordt gelanceerd, dwars door de wolken naar de ruimte, met planeten en een zwart gat.
+- Een lange finale kan nu al beginnen vlak na de woorden van de gymleader. Eén zwarte beeldlijn bij het opengaan van een bal is opgelost, in alle gevechten met een eigen achtergrond.
+- Samen 283 KB in de ROM.
+
+### [v.0.0.2355] - Overworlds ronde 2: vier beelden binnen
+- Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2356] - Overworlds ronde 2: alle acht binnen
+- Pumakay, Kunturay, Yakuray en Regicosmo ronde 3 pixel voor pixel overgenomen, in de kleuren van hun front (Regicosmo ook in Gemini's kleuren).
+- Gerepareerd: derde rank op de rug van Pumakay weg, kop van Kunturay, snavel van Picapau, bruin van Scrapstack. Mamallpa mag groot blijven (Jordi). Wacht op zijn oordeel, niets in de ROM.
+
+### [v.0.0.2357] - Vijf overworlds erbij in de game
+- Regicosmo, Pumakay, Mamallpa, Scrapstack en Yakuray hebben een eigen overworld, ook als shiny. Scrapstack staat al echt in Rusty Rails; de rest gaat mee in de ROM zodra ze op een kaart staan.
+- Stilstaande overworlds laden nog maar drie beelden in plaats van zes. Daardoor passen twee grote soorten samen op het scherm; drie tegelijk nog niet.
+- Picapau en Kunturay gaan opnieuw (Jordi): ronde 3 staat in de balie. Dertien modellen bekeken; vijf krijgen een ronde 2.
+- Vanaf nu wordt alles op Sielo-kaarten getest, niet meer op de testkaart van Emerald (Jordi).
+
+### [v.0.0.2358] - Dertien beelden uit de balie verwerkt
+- Op ware grootte uitgeknipt, niets hertekend: Hexpress met wagons van Wagogogon als rijdende trein, Altaria en Swablu die vliegen, Hydreigon die ontwaakt, Picapau die roffelt.
+- Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
+- Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2359] - Bug-gym opnieuw: ontwerpen in de Gemini-balie
+- Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
+- Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
+- Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.
+
+### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
+- De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
+- Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.
+
+### [v.0.0.2361] - Wagogogon rijdt mee, van schroot
+- Jordi: "ik vind wagogogon wel erachter kunnen, maar niet met hout, het moet schroot zijn." Ronde 2 van Hexpress (groter, vier beelden) en Wagogogon (schroot, wielen, vier beelden) staat in de balie.
+
+### [v.0.0.2362] - Gymleaders: overworlds af
+- Alle acht overworlds zijn goedgekeurd door Jordi.
+
+### [v.0.0.2363] - Levend Sielo: lijst om na te kijken
+- `docs/concept/ecologie/LIJST.md`: rondtrekkers (Gnomad-lijn op veel plekken met 2%, in Gnometopia 20%), seizoenstrek, dag en nacht en vaste bewoners. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2364] - Station Unknown heeft een station
+- Spoor over de hele kaart, een perron met wachthok, lamp, bank, klok, koffers en een naambord waarvan de rest is weggeroest, een armsein en twee overwegen. De kaart is zes rijen hoger; huizen, uitgangen, trainers en teksten zijn gebleven.
+- Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
+- Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
+
+### [v.0.0.2365] - Oude personages uit de ROM
+- Jordi: "personages eruit idd". Hoenn- en Kanto-personages die nergens voorkomen (gymleaders, Elite Four, Frontier, Red, Leaf, Wally, Oak enz.) zijn uit de game-ROM: 0,17 MB, vrij is nu 12,9 MB.
+- Gebruik je er toch een in een kaart, script of team, dan komt hij vanzelf terug. In de battle sim blijven ze allemaal, want de Ungrounded-teams gebruiken ze.
+- Debugmenu: Wally, Red en Leaf zijn weg als volger.
+
+### [v.0.0.2366] - Levend Sielo zit in de game
+- **Rondtrekkers:** Gnomini en Gnomad op 50 plekken (2%), elke dag op de helft, altijd in Gnometopia (20%), niet meer op Altiplano Trail. Ook Sipmate en Rowmate, Tyrogue, en Castform waar het sneeuwt, mist of stormt.
+- **Seizoenen:** onder andere Flamigo, Hummlet, Taillow, Ducklett, Delibird, Snom, Sealeo, Eiscue en Wailmer trekken; Deerling en Sawsbuck staan als één soort in de vindplaatsen.
+- **Dag en nacht:** nachtdieren gewoner in het donker, vogels en vlinders overdag; Combee en Sunkern slapen 's nachts.
+- **Pokédex:** toont de plekken van vandaag. Alles volgt uit de klok, niets in de save.
+- **Zelf bekijken:** debugmenu Utilities, "Clock: +6 hours" en "Clock: +1 day". Aanpassen: `tools/grounded/vindplaatsen/trek.txt`.
+
+### [v.0.0.2367] - Elf dorpen en steden met een eigen vorm
+- Jordi: "alle steden zijn vierkant, dat moet niet". San Picante, Terrazul, Astrazonas, Rio de Saudade, Puerto Siesta, Último Puerto, Chocolago, Malbeca, Buenas Tazas, Alto Bay en Machu Pikachu hebben nu elk een vorm die uit de plek zelf komt. In de ROM, wacht op Jordi.
+- Nieuw getekend: wijnranken, koffiestruiken, ronde rotsen in zee, golvende boulevard, verzonken stad onder water, boei.
+- Emulator: alle huizen en uitgangen van de elf plaatsen heen en terug gelopen zonder fouten. Die test vond drie onbereikbare deuren in Alto Bay; hersteld.
+- Twee blinde keuringen door agents; de ergste fouten (spullen over klifranden, losse klifbrokken, scheepsschaduw, riet op land, vijver door een klif) hersteld.
+- Oud naast nieuw: `docs/concept/kaarten/dorpen/`.
+
+### [v.0.0.2368] - Vier gymfinales in de game en twaalf nieuwe gevechtsachtergronden getekend
+- Finales van Fire (nieuwe versie met de vuurzee), Dragon, Ice en Poison in de ROM en de battle sim, elk getest in de emulator: normaal, dubbelgevecht en een leider met één Pokémon. Dragon en Poison hebben nog geen gymkaart, dus die zie je nog niet in het gewone spel. Ongeveer 433 KB erbij, nog 12,1 MB vrij.
+- Filmpjes in een achtergrond konden maar 1024 tegels nummeren; nu 4096, met controle in de tool. Bestaande achtergronden zijn pixelgelijk gebleven.
+- Reeks 3 getekend: Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay, Silent Ruins, Las Ruincas, Temple of Change, Inti Trail, Luna Seca, Mesa Perdida, Machu Pikachu en Placeholder Town. Staan in de galerij en wachten op Jordi, nog niet in de ROM.
+- De galerij speelt de vier finales af.
+
+### [v.0.0.2369] - Alle resterende gevechtsachtergronden getekend
+- Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
+- Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
+- Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
+
+### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
+- Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.
+
+### [v.0.0.2371] - Levend Sielo: weerlijst als voorstel
+- `docs/concept/ecologie/LIJST_WEER.md`: weer dat per dag wisselt en welke Pokémon daarop reageren. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2372] - Overworlds: staan ze op de grond?
+- Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.
+
+### [v.0.0.2373] - Gulpin en Swalot in de dex
+- Jordi: "Gulpin en Swalot erbij". Allebei in de ROM en de battle sim, met stats en moves uit Ungrounded; de dex telt nu 569 nummers.
+- Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
+- Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
+- Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2374] - Overworlds staan op de grond
+- Pumakay, Yakuray en Mamallpa staan drie pixels lager op hun schaduw, Scrapstack en Regicosmo één. Pumakay kreeg de kleinere schaduw van Dialga. Aan de tekeningen is niets veranderd; bekeken in de emulator.
+
+### [v.0.0.2375] - Pokémon Center: ballen zoals in Emerald, pc met diepte
+- Jordi: "de pokeballs zijn een beetje te willekeurig verspreid", "de pc is nog steeds teveel 2d en de vending machine te vlekkerig". Zijn vermoeden klopt: in Emerald verschijnen de ballen in de machine pas bij het genezen.
+- Machine leeg met zes houders, twee sierballen op de balie, de andere losse ballen weg. Pc opnieuw met ronde vormen, automaat met zes grote blikjes.
+- Beelden in `docs/concept/kaarten/interieur/r9/`. Nog niet in de ROM.

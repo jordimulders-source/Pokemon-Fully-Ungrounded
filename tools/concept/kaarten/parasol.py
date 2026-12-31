@@ -46,6 +46,65 @@ VERSIES=dict(A=dict(s=.6,R=15,top=7,zr=34,tafel=10,zt=11,voet=42),B=dict(s=.6,R=
  # E = de hoek van de parasols van Route 109 (doek 31 breed en 27 hoog, knop op een derde); F = los, zonder tafel, zoals Emerald ze heeft
  E1=dict(s=.78,R=15.5,top=7,zr=40,tafel=9.5,zt=10,voet=40,H=52),E2=dict(s=.78,R=15.5,top=7,zr=42,tafel=11,zt=10,voet=40,H=52),E3=dict(s=.82,R=15.5,top=8,zr=44,tafel=10.5,zt=10,voet=40,H=52),
  F=dict(s=.8,R=15.5,top=8,zr=36,tafel=0,kruk=False,voet=44,H=52))
+# stoeltjes zoals Emerald ze tekent: grote zitting van boven, smalle voorkant, kleine pootjes. poef = Pokemon Center, stoel = huizen van Hoenn (leuning aan de buitenkant)
+POEF='''..xxxxxxxx..
+.xaaaaaaaax.
+xaawwaaaabbx
+xaawaaaaabbx
+xaaaaaaaabbx
+xaaaacbaabbx
+xaaaabbaabbx
+xaaaaaaaabbx
+xabaaaaabbbx
+xcbbbbbbbbcx
+xccccccccccx
+.xcccccccccx
+..xxxxxxxx..
+..xx....xx..'''.split('\n')
+KRUK='''...xxxxxx...
+.xxaaaaaaxx.
+xaaaaaaaaaax
+xaaaaaaaaaax
+xaaaaaaaaaax
+xbaaaaaaaabx
+xcbbaaaabbcx
+xccbbbbbbccx
+.xxccccccxx.
+.xoxxxxxxox.
+.xox....xox.
+.xx......xx.'''.split('\n')
+STOEL='''xxx.........
+xabx........
+xabx........
+xabxxxxxxxx.
+xabxaaaaaabx
+xabaaawaaabx
+xabaaaaaaabx
+xabaaacaaabx
+xabaaaaaaabx
+xbbaaaaaabbx
+xcbbbbbbbbcx
+xcccccccccx.
+.xxxxxxxxx..
+.xox...xox..
+.xx.....xx..'''.split('\n')
+def terras2(soort='poef',K=R3,doek=dict(s=.82,R=15.5,top=8,zr=28,tafel=0,kruk=False,voet=30,H=48)):
+    """doek in de hoek van Emerald, met een tafel en stoeltjes die op pixelmaat getekend zijn"""
+    from spullen9 import plak
+    c=C(48,48); d=terras(K,**doek); cx,cy,rx,ry=23.5,34,11.5,8.5
+    for x in (15,29): c.r(x,40,x+3,46,D); c.r(x+1,40,x+2,45,H3[2])                      # poten
+    for y in range(24,48):
+        for x in range(11,37):
+            t=((x-cx)/rx)**2
+            if t>1: continue
+            q=ry*math.sqrt(1-t); a,b=round(cy-q),round(cy+q)
+            if a<=y<=b+2:
+                r_=y==a or y==b+2 or ((abs(x-cx)+1)/rx)**2>1
+                c.p(x,y,D if r_ else H3[2] if y>b else O3[0] if y==b else H3[1] if ((x-cx-1)/9)**2+((y-28)/4.5)**2<1 else H3[0])
+    V=dict(poef=POEF,kruk=KRUK,stoel=STOEL)[soort]; A=dict(x=D,a=K[0],b=K[1],c=K[2],w=W_,o=H3[2])
+    B=dict(poef=[v for v in V],kruk=V,stoel=[v[::-1] for v in V])[soort]
+    plak(c,0,47-len(V),V,A); plak(c,36,47-len(V),B,A)
+    k=d.a[...,3]>0; k[31:]=False; c.a[k]=d.a[k]; c.merk='parasol'; return kleurset.tuin(c)
 if __name__=='__main__':
     from PIL import Image,ImageDraw
     F=[('oud',spullen9.parasol9(ROOD)),('r10',parasol())]+[(n,terras(**v)) for n,v in VERSIES.items()]

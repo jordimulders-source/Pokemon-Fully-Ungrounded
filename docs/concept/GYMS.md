@@ -1,6 +1,6 @@
 # Gympuzzels: acht voorstellen
 
-**Voorstellen van Claude (26 dec). Oordeel van Jordi per puzzel staat in de tabel.** Zijn vraag: "alvast nadenken over de gym puzzel, het liefste alle 8 uniek van elkaar, leuk en nog niet eerder in pokemon games voorgekomen". Gym leaders komen later. De gebouwen staan al: `kaarten/gyms/README.md`.
+**Voorstellen van Claude (26 dec). Oordeel van Jordi per puzzel staat in de tabel.** Zijn vraag: "alvast nadenken over de gym puzzel, het liefste alle 8 uniek van elkaar, leuk en nog niet eerder in pokemon games voorgekomen". Gym leaders: `sprites/gymleaders/README.md` (gym 7 = Ray, gym 8 = Cosmo, gym 4 = een oude vrouw; Jordi, 30 dec). De gebouwen staan al: `kaarten/gyms/README.md`.
 
 - **Nieuw:** voor zover ik weet zit geen van deze acht in een gym uit de hoofdgames. Dat is uit het hoofd, niet per game nagezocht. Waar iets er een beetje op lijkt, staat het erbij.
 - **Geen overlap met `DUNGEONS.md`:** dus geen spiegel, bliksemflits, zout oplossen, schuivende eilanden of wissels.
@@ -9,7 +9,7 @@
 | Gym | Puzzel | In één zin | Jordi (26 dec) |
 |---|---|---|---|
 | 1 Ground, Salterra | De Zandloper | zand dat je boven weglaat, ligt beneden als trap | "goed" |
-| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); wordt gebouwd |
+| 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); speelbaar in de ROM, wacht op Jordi |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
 | 4 Dragon, Las Ruincas | De Standbeelden (idee Jordi) | reusachtige pseudo's in stukken, die je met knoppen weer heel maakt | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
 | 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec) |
@@ -28,8 +28,8 @@ Speelbaar in de ROM, met trainers en zwaardere puzzels (30 dec): `docs/concept/k
 ## 2. Ice: De Ontdooiers
 - **Zo speelt het:** de trainers en hun Pokémon zitten in blokken ijs. Bij de kachel in het midden vul je een ketel, goed voor één blok. Wie je ontdooit, doet meteen wat hij van plan was: de een vecht met je, een ander loopt naar een hendel, een Pokémon duwt een kist opzij.
 - **De denkstap:** aan hun houding zie je wat ze gaan doen. Sommige blokken laat je beter staan, want je kunt eroverheen als brug.
-- **Voorbeeldzaal:** een kloof, daarvoor drie blokken ijs. Man 1 staat met één hand naar een hendel; Pokémon 2 staat schrap tegen een kist; vrouw 3 houdt een Poké Ball omhoog. Je hebt twee ketels water. Ontdooi je 3, dan heb je een gevecht en verder niets. Ontdooi je 2, dan duwt hij de kist in de kloof en kun je oversteken. Maar de hendel zit aan jouw kant en opent de deur aan de overkant, dus 1 moet ook. Twee ketels, twee goede keuzes.
-- **De verkeerde ontdooid (antwoord aan Jordi, 30 dec):** je ketel is op, en diegene doet toch wat hij van plan was: een trainer vecht met je, een ander gaat in de weg staan, een Pokémon duwt de kist de verkeerde kant op. Vastlopen kan niet: bij de kachel begint de zaal opnieuw en vriest iedereen weer vast. Wie je al versloeg, vecht niet nog eens.
+- **Voorbeeldzaal:** een kloof, daarvoor drie blokken ijs. Man 1 staat met één hand naar een hendel; Pokémon 2 staat schrap tegen een kist; vrouw 3 wil vechten. Je hebt twee ketels water. Ontdooi je 3, dan heb je een gevecht en verder niets. Ontdooi je 2, dan duwt hij de kist in de kloof en kun je oversteken. Maar de hendel zit aan jouw kant en opent de deur aan de overkant, dus 1 moet ook. Twee ketels, twee goede keuzes.
+- **De verkeerde ontdooid (antwoord aan Jordi, 30 dec):** je ketel is op, en diegene doet toch wat hij van plan was: een trainer vecht met je, een ander gaat in de weg staan, een Pokémon duwt de kist de verkeerde kant op. Vastlopen kan niet: bij de kachel begint de zaal opnieuw en vriest iedereen weer vast. Wie je al versloeg, vecht niet nog eens. Wie van de mensen vecht, loot de game per speelstand (Jordi, 30 dec: "dan maar willekeurig wie er gaat vechten"); geen Poké Ball of tekst die het verraadt.
 - **Humor:** iedereen gaat verder midden in de zin waarin hij bevroor.
 - **Geen glijvloer**, die kennen we wel.
 - **Techniek:** laag tot middel. Een vast loopscript per figuur; één grafisch ijsblok over een gewone sprite.
@@ -42,7 +42,7 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Lijkt op:** de brekende ijsvloer (je eigen pad telt), maar dan is het pad het gereedschap.
 - **Techniek:** middel. Spoor bijhouden als lijst van tegels, vlam als object dat die lijst afloopt.
 
-## 4. Dragon: De Standbeelden (idee van Jordi, 30 dec)
+## 4. Dragon: De Standbeelden (idee van Jordi, 30 dec; beelden in steen)
 - **Jordi (30 dec):** "Anders zit ik gewoon te denken aan een super epische gym qua interieur waar je dragon puzzels in elkaar moet zetten, grote standbeelden van pseudo's die je dan met knoppen bestuurt en je dan geheel moet maken".
 - **Uitwerking van Claude, wacht op Jordi:**
   - Per zaal één beeld van bijna een scherm groot, in stukken (kop, romp, vleugels, staart) op draaischijven en rails. Elke knop beweegt twee stukken tegelijk, dus wat je goed zet kan iets anders weer verschuiven.
@@ -50,6 +50,8 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
   - Is het beeld heel, dan lichten de ogen op, klinkt zijn roep en schuift het opzij van de volgende deur.
   - Keuze uit de echte Dragon-pseudo's van de game: Dragonite, Salamence, Garchomp, Hydreigon, Goodra, Dragapult, Baxcalibur. Voorstel: Dragonite, Garchomp, Hydreigon.
 - **Techniek:** zwaarder dan de andere gyms door de grote tekeningen; de stukken wisselen als tegels, zoals de luiken in Het Dakraam. Eerst één beeld als proef.
+
+- **Proef (30 dec):** Dragonite als standbeeld, in stukken en heel: `kaarten/gyms/zalen/standbeelden/dragonite_vel.png` en twee gifs. Jordi koos steen (30 dec: "Dragonite in steen").
 
 ## Reserve voor Dragon: De Waaghals (voorstel van Claude, 30 dec; Jordi: "wel humor, maar is dat te animeren?")
 - **Zo speelt het:** Bagon wil vliegen en springt dus overal vanaf. De gym is een ruïne in terrassen. Zet je hem neer en moedig je hem aan, dan rent hij die kant op, springt van de rand en landt een terras lager op zijn keiharde kop.
@@ -69,10 +71,11 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Einde:** in de laatste zaal is hij wakker. Hij herkent je nog en laat je door.
 - **Lijkt op:** het verdronken woud in `DUNGEONS.md` heeft ook twee toestanden. Kiest Jordi beide, dan moeten die ver uit elkaar liggen.
 - **Techniek:** middel tot hoog. Twee kaarten per zaal en een grote draak uit tegels, drie of vier vaste slaapplekken.
+- **Na de overwinning (Jordi, 30 dec, letterlijk):** "Amara nadat je haar verslagen hebt met haar hamer op een gong oid slaat en daardoor het wolkenpad opent". Nog te bouwen.
 
 ## 5. Poison: De Veelvraat
 - **Zo speelt het:** in de stokerij loopt een tamme Gulpin met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.
-- **Sprites (proef 30 dec, wacht op Jordi):** `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
+- **Sprites goedgekeurd (Jordi, 30 dec: "gulpin ook goed, zit die wel in de dex?"). Gulpin en Swalot zitten sinds 31 dec in de dex (Jordi: "Gulpin en Swalot erbij"); de zaal kan gebouwd worden.** Beelden: `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
 - **De denkstap:** hoe voller, hoe dikker. Leeg past hij door een kier, met één ding erin is hij zwaar genoeg voor een drukplaat, met twee stopt hij een gat in de vloer. Je hebt hem dus soms dik nodig en soms dun.
 - **Humor:** wie wordt ingeslikt, praat gewoon door vanuit zijn buik.
 - **Lijkt op:** blokken duwen, maar hier draagt iemand ze en telt zijn omvang.
@@ -104,7 +107,6 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Techniek:** hoog. Planeten als grote objecten waar de speler op meebeweegt; eerst een proefzaal met twee planeten bouwen.
 
 ## Aan Jordi
-1. Dragon: De Standbeelden zo uitwerken?
-2. Poison: Gulpin A, B of C?
+1. Zijn de nieuwe voorwerpen van de Ice-gym de lat voor de andere gyms?
 
 Bouwvolgorde: eerst de vijf die goed zijn (De Zandloper, De Lont, De Stoet, Het Dakraam, De Planeten).

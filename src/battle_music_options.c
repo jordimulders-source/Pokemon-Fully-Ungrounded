@@ -7,41 +7,24 @@
 #include "constants/songs.h"
 #include "constants/vars.h"
 
-// Project Grounded: keuzes voor gevechtsmuziek in het optiemenu. Fully Ungrounded: alleen vanilla-thema's
-// (Emerald/FRLG/Crystal) en Keccles; de eigen Ungrounded-muziek is weg.
+// Project Grounded: keuzes voor gevechtsmuziek in het optiemenu. Fully Ungrounded: alleen eigen
+// nummers; de muziek van Emerald, FRLG en Crystal is uit de ROM.
 const struct BattleMusicOption gWildBattleMusicOptions[] =
 {
-    { COMPOUND_STRING("Rotate"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sWildRotation
-    { COMPOUND_STRING("Hoenn"),        MUS_VS_WILD },
-    { COMPOUND_STRING("Kanto"),        MUS_RG_VS_WILD },
-    { COMPOUND_STRING("Groudon"),      MUS_VS_KYOGRE_GROUDON },
-    { COMPOUND_STRING("Regi"),         MUS_VS_REGI },
-    { COMPOUND_STRING("Rayquaza"),     MUS_VS_RAYQUAZA },
-    { COMPOUND_STRING("Mew"),          MUS_VS_MEW },
-    { COMPOUND_STRING("Kanto birds"),  MUS_RG_VS_LEGEND },
-    { COMPOUND_STRING("Mewtwo"),       MUS_RG_VS_MEWTWO },
-    { COMPOUND_STRING("Deoxys"),       MUS_RG_VS_DEOXYS },
-    { COMPOUND_STRING("Legend dogs"),  MUS_C_VS_LEGEND_BEAST },
+    { COMPOUND_STRING("Standard"),     MUS_NONE }, // MUS_VS_WILD: zolang er geen eigen wild thema is, wijst die naar Battle! Trainer
     { COMPOUND_STRING("Keccles"),      MUS_GROUNDED_VS_KECCLES },
 };
 
 const struct BattleMusicOption gTrainerBattleMusicOptions[] =
 {
-    { COMPOUND_STRING("Rotate"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sTrainerRotation
-    { COMPOUND_STRING("Hoenn"),        MUS_VS_TRAINER },
-    { COMPOUND_STRING("Kanto"),        MUS_RG_VS_TRAINER },
-    { COMPOUND_STRING("Kanto Gym"),    MUS_RG_VS_GYM_LEADER },
-    { COMPOUND_STRING("Kanto Champ"),  MUS_RG_VS_CHAMPION },
-    { COMPOUND_STRING("Deoxys"),       MUS_RG_VS_DEOXYS },
-    { COMPOUND_STRING("Legend dogs"),  MUS_C_VS_LEGEND_BEAST },
+    { COMPOUND_STRING("Standard"),     MUS_NONE }, // Battle! Trainer
     { COMPOUND_STRING("Keccles"),      MUS_GROUNDED_VS_KECCLES },
 };
 
-// Project Grounded (Jordi: "3/4 wild pokemon/trainer battle themes rouleren, zodat muziek spannend blijft"):
-// de keuze ROTATE draait per gevecht door deze lijsten, op de teller van wilde/trainergevechten (vast binnen één gevecht).
-// Eerst alleen Hoenn; vanaf de 4e badge wisselen Hoenn en Kanto elkaar af.
-static const u16 sWildRotation[] = { MUS_VS_WILD, MUS_RG_VS_WILD };
-static const u16 sTrainerRotation[] = { MUS_VS_TRAINER, MUS_RG_VS_TRAINER };
+// Fully Ungrounded: het rouleren (Jordi, Project Grounded: "3/4 wild pokemon/trainer battle themes rouleren") komt terug zodra
+// er meer eigen thema's zijn: zet ze dan in deze lijsten.
+static const u16 sWildRotation[] = { MUS_VS_WILD };
+static const u16 sTrainerRotation[] = { MUS_VS_TRAINER };
 
 const u8 gWildBattleMusicOptionsCount = ARRAY_COUNT(gWildBattleMusicOptions);
 const u8 gTrainerBattleMusicOptionsCount = ARRAY_COUNT(gTrainerBattleMusicOptions);
@@ -53,11 +36,7 @@ u16 GetChosenWildBattleMusic(void)
     if (choice >= ARRAY_COUNT(gWildBattleMusicOptions))
         choice = 0;
     if (gWildBattleMusicOptions[choice].song == MUS_NONE)
-    {
-        if (!FlagGet(FLAG_BADGE04_GET))
-            return MUS_VS_WILD;
         return sWildRotation[GetGameStat(GAME_STAT_WILD_BATTLES) % ARRAY_COUNT(sWildRotation)];
-    }
     return gWildBattleMusicOptions[choice].song;
 }
 

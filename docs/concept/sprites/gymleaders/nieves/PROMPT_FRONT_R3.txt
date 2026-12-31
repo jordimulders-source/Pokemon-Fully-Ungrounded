@@ -1,0 +1,21 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the pixel size, the simple faces, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in that style: an Ice-type gym leader, an ice princess whose gown looks like an ice cream.
+
+SHE IS: elegant, distant and ice cold, and she knows that she looks fantastic. A young adult woman from the high, snowy Andes with Andean features: warm copper-brown skin, high cheekbones, dark eyes.
+
+FIRST IMPRESSION: a princess with a tall swirl of sorbet hair and a wide gown of melting ice cream, in the middle of an elegant step. An anime character from a Pokémon game: bold, stylized and exaggerated, with one clear design idea. If you saw only the black silhouette, you would still know who it is.
+
+DESIGN:
+1. HAIR: light blue sorbet hair. All of it is swept up from her forehead into one tall, smooth swirl that sits exactly on top of her head, in three clear turns that become smaller, with a curled tip. One white and one pale pink highlight follow the turns. One curved lock hangs beside her cheek.
+2. CROWN: a small, pointed ice crown right above her forehead, in the center of the hairline.
+3. FACE: a small, neat oval face with a clear jaw. Two matching half-closed eyes at the same height, calm and superior, and a tiny closed mouth. A slim neck connects it to her shoulders.
+4. GOWN: a white, rounded collar and round, puffed sleeves like scoops of ice cream. A narrow, waffle-gold sash around her waist. Below it a wide skirt in three soft, rounded layers of melting ice cream: white, light blue and pale pink. Short in front, above the knees, and long at the back.
+5. LEGS: visible from the knees down, in tall, light blue boots with a small heel.
+6. ARMS: long, light blue gloves up to the elbow.
+
+POSE: she walks toward the left with one leg gracefully in front of the other. One hand is stretched out elegantly and carries a Poké Ball on the open palm, the other arm swings loosely behind her. A Poké Ball is a simple round ball of 7 pixels wide, red on top and white below. The head, the hair, the neck and the body belong together: they are drawn as one figure, turned in the same direction.
+
+PIXEL ART: a clean sprite on a 64×64 pixel grid, every pixel as large as in the attachment. She is 60 to 62 pixels tall including the hair. Everything fits inside the square. Confident, flowing outlines without stray pixels or jagged steps. Large, simple shapes with two or three flat shades per material, at most 15 colors in total. Every detail is at least one whole pixel, usually two; what does not fit is left out. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view facing left. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a waffle cone, a tight skirt, hair that hangs off to one side of the head, a crooked crown, a real ice cream, a cherry, a staff, a child, a realistic face, bulging eyes, legs like posts, a square head, chibi proportions, gradients, anti-aliasing, modern HD pixel art, any Pokémon.

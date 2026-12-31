@@ -1,0 +1,22 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Use it for the drawing style and for the way big muscles are shaded. Draw a NEW character in exactly the same style: a Ground-type gym leader who digs salt on a huge white salt flat. The result must look as if the same Game Freak artist drew it for the same game.
+
+STYLE: an anime character as in the Pokémon games: a stylized, exaggerated gym leader and not a realistic person who is wearing a costume. One bold design idea, big expressive hair with a clear shape, expressive anime eyes made of a few pixels, crisp and simple shapes, a strong, theatrical pose. You recognize this character at once as a Pokémon gym leader.
+
+WHO HE IS: a super hard worker who is completely obsessed with salt. He is enormous and extremely muscular, a gentle brute: very strong, not very bright, and very proud of his salt. He is a young adult man from the Andes, with Andean features: warm copper-brown skin, high cheekbones, dark eyes and black hair. A natural, likeable portrayal, not a caricature.
+
+SILHOUETTE: huge. Very broad shoulders, a massive chest, thick arms, a narrower waist and strong legs. A normal-sized head that looks small on that body. Together with the towering quiff he must be recognizable from his black outline alone.
+
+DESIGN:
+1. HAIR: the most exaggerated part, real anime style. The sides are shaved very short. On top a gigantic, glossy black quiff rises up and curls forward over his forehead, almost as tall as his face. Two or three large, clear locks with bright blue-gray highlights.
+2. FACE: a broad, proud, slightly simple smile and thick black eyebrows. Friendly dark eyes. Simple, made of a few pixels.
+3. OUTFIT: the work clothes of a salt digger, turned into over-the-top, stylish gym leader fashion. A short, open, sleeveless work vest with a high standing collar, in bright turquoise with white edges. No shirt under it, so his chest, stomach and arms are clearly visible.
+4. TROUSERS: wide, white work trousers with a broad turquoise belt, tucked into the boots.
+5. BOOTS AND GLOVES: tall, chunky rubber work boots and thick work gloves, both in the same warm orange-yellow.
+6. SALT: he carries one huge, rough block of white salt on the shoulder on the right side of the picture, as if it weighs nothing. The block is larger than his head and has a few clear flat facets with pale blue shadows. One gloved hand holds it from below.
+7. POSE: feet planted wide apart, chest forward, full of energy. The arm on the right side of the picture is bent and holds the salt block, the muscles bulging. The arm on the left side of the picture is stretched out toward the opponent and holds up one Poké Ball: a full round ball, 7 pixels wide, red on top, white below.
+
+SHAPE: all contours are curves and diagonals. No straight edge longer than 5 pixels, except on the salt block. The muscles are round, clear shapes with two or three shades. Cloth has uneven folds.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 60 to 62 pixels tall including the quiff, and everything, also the salt block and the Poké Ball, fits inside the square. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. The white trousers and the white salt share the same shades. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the boots. No gradients, no anti-aliasing. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the sailor cap, sailor uniform, crossed arms and round belly of the person in the attachment; a cowboy hat or any other hat, a miner's helmet, a long coat, a tie, an older man, a beard or mustache; a poncho, a chullo cap, feathers, folkloric patterns; a pickaxe, a shovel, goggles, jewelry, tattoos or any other accessories; an angry, evil or stupid face, bulging eyes, clenched teeth; realistic veins; any animal or Pokémon; a square head, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.

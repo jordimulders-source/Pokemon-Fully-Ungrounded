@@ -43,10 +43,10 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Verbeteren, niet meepraten (Jordi, 26 dec: "als ik dingen zeg die niet kloppen verbeter me he", "daar heb ik meer aan dan meepraten"):** klopt iets niet, zeg het dan meteen, met wat er wel klopt en hoe zeker dat is.
 - **Autonoom (Jordi, 9 okt en 27 nov: "ga aub werken zonder overal mijn goedkeuring voor te vragen"):** ga zelf door met taken uit `TODO.md` deel 1, van boven naar beneden; alleen eindresultaten en echte ontwerpkeuzes aan Jordi voorleggen.
 - **Zo weinig mogelijk moeite, zo veel mogelijk bereiken (Jordi, 9 okt):** hergebruik kaarten, tilesets, scripts en teams; plaatshouders voor intro's en thema's; alleen het riskante testen; dure onderdelen uitstellen en melden.
-- **Alle versies tonen (Jordi, 16 dec: "ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt"; "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar"):** toon elke gemaakte versie op één vel (ook wat Claude of een keurder afkeurt) en pas daarna alleen aan wat hij noemt.
+- **Alle versies tonen (Jordi, 16 dec: "ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt"; "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar"):** toon elke gemaakte versie op één vel (ook wat Claude of een keurder afkeurt) en pas daarna alleen aan wat hij noemt. Niet bij kaarten: daar alleen de nieuwe ronde naast de vorige (Jordi, 30 dec).
 - **Goedgekeurd = afblijven:** wat Jordi heeft goedgekeurd, wijzig je niet meer zonder dat hij erom vraagt.
 - **Designprincipes** (smaak, spelregels, humor) eerst aan Jordi voorstellen en pas na bevestiging vastleggen. Technische en werkwijzelessen mag je direct opschrijven.
-- **Prompts en cries in de chat:** elke Gemini-prompt volledig in het chatbericht (behalve rugprompts: die alleen in de werkbank), en elke ronde cries als wav-bestanden.
+- **Prompts alleen in de Gemini-balie (Jordi, 30 dec: "voortaan allemaal alleen in de app"), nooit in de chat** (rugprompts: in de werkbank); in de chat alleen de naam van de taak. Cries wel in de chat: elke ronde als wav-bestanden.
 - **Korte statusberichten**; niet herhalen wat al in de changelog staat.
 - **Max. 3–4 agents tegelijk**, met het relevante regel- en lessenbestand in hun opdracht (zie `docs/lessen/AGENTS.md`).
 
@@ -58,13 +58,13 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Game en battle sim lopen altijd parallel** (Jordi, 18 dec): alles wat in de game komt, komt ook in de sim.
 - **Types, abilities en evoluties altijd uit de repo**, nooit uit het geheugen of van internet: veel soorten zijn herzien.
 - **Debugmenu blijft aan** (`DEBUG_OVERWORLD_MENU` en `DEBUG_BATTLE_MENU` in `include/config/debug.h`). Mail en Magikarp-levels niet aanpassen.
-- **ROM-ruimte:** ±10,6 MB vrij (28 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
+- **ROM-ruimte:** ±12,9 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
 - **Grenzen:** flags via `FLAG_GROUNDED(n)`, trainer-id's max. 1199, max. 128 kaarten per kaartgroep; nieuwe save-velden alleen achteraan SaveBlock1.
 
 ## Bouwen en testen
 - Bouwen: `make -j4`, zonder fouten vóór elke push; uitvoer filteren met `make -j4 2>&1 | grep -i error` (`grep "rror:"` mist linkerfouten). Battle sim: `make battlesim -j8`. Bij alleen documenten mag de build over.
 - **Geen ROM versturen** tenzij Jordi erom vraagt.
-- Emulatortests en screenshots alleen voor wat nieuw of riskant is (warps, scripts, mechanics): `python3 tools/grounded/maptools/testrom.py` (`docs/lessen/TESTEN.md`; emulator draait op `python3.11`). Testkaart: `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
+- Emulatortests en screenshots alleen voor wat nieuw of riskant is (warps, scripts, mechanics): `python3 tools/grounded/maptools/testrom.py` (`docs/lessen/TESTEN.md`; emulator draait op `python3.11`). **Alleen op Sielo-kaarten testen (Jordi, 31 dec: "vanaf nu test je alles in fully ungrounded, niet meer in emerald"):** `warp MAP_RUINESTAD, x, y`, niet MAP_TEST_MAP; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
 - `make check` (alle tests, ±15 min, in de achtergrond) moet sinds 30 dec **0 FAILED** geven; een rode test is een bug of een bewuste wijziging: dan de test aanpassen, nooit uitzetten. 15 keer ASSUMPTIONS_FAILED is normaal (dingen die niet in onze game zitten).
 - Gebruik de bestaande tools in plaats van ze opnieuw te schrijven (`tools/grounded/README.md`).
 
@@ -81,10 +81,10 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 
 | Onderdeel | Stand |
 |---|---|
-| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 567 nummers |
+| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 569 nummers |
 | Sprites | fronts, ruggen en iconen af; frame 2 van 89 soorten opnieuw via Gemini, pas als Jordi het zegt; trainers van Sielo lopen |
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
-| Gyms en dungeons | acht gebouwen, vijf speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel, net als de proef met een eigen vorm (Nevado Pass, Rusty Rails (Spoortunnel)) |
+| Gyms en dungeons | acht gebouwen, zes speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel, net als de proef met een eigen vorm (Nevado Pass, Rusty Rails (Spoortunnel)) |
 | Muziek | titelthema en battle themes van Mamallpa, Realm Trio, La Banda, trainer en Bleb Florp goedgekeurd; meerdere proeven wachten op Jordi |
-| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: vijf in de ROM (Salterra wisselt met de seizoenen), zestien nieuwe schetsen wachten op Jordi |
+| Presentatie | eigen menu's, titelscherm en opening in de ROM; gevechtsachtergronden: 21 in de ROM (Salterra wisselt met de seizoenen), reeks 2 (zestien) wordt getekend |
 | Verhaal | richting bekend, uitwerking open |

@@ -1,0 +1,75 @@
+# Switi Moksi City: ronde 3 (30 dec)
+
+**Status: wacht op Jordi, niet in de ROM.**
+
+- `r3/`: `geheel.png`, `noord.png`, `zuid.png`, `schermen.png`, `rivier.gif`, `gebouwen.png`, `alle_versies.png` (ronde 2, alle tussenversies en de eindversie).
+- Maken: `python3 tools/concept/kaarten/switimoksi3.py <uitmap>`; nieuwe onderdelen in `switi_geb3.py`.
+
+## Jordi over ronde 2
+"eens met wat je zwak vindt, ik vind de boten zwak, lijken links afgekapt. Blijf daarnaast perspectief controleren, oa van de gym" en "vuur dat voor de pan komt is ook gek". (Zwak volgens Claude: zes gelijke balkonhuizen, overal dezelfde boogdeur, vier gelijke kramen, rustige zandwijk, noordkaart vol.)
+
+## Wat er veranderd is
+- **Boten:** nieuwe romp met aan beide kanten een echte punt; taxiboten met motor achterop, bol zeil en passagiers op een bank; roeier in de boot.
+- **Gym:** dak loopt naar achteren smaller toe, muren hoger, de boom heeft een stam die door de nok komt, wortels met tenen; kroon van hetzelfde blad als de reuzenboom.
+- **Keuken:** gemetseld fornuis met het vuur onder de pan, tent met nok en zijkanten.
+- **Huizen:** nieuw laag huis op bakstenen neuten met galerij; balkonhuis van zes naar vier, half met rood dak; dakterrassen met rood of blauw zeil; bijna elke soort een eigen deur. Trapgevel van de kaart (leek op Willemstad).
+- **Kramen:** aan de Waterkant om en om rood en geel. **Zandwijk:** reuzenboom, banken, waslijnen, kratten, meer mensen.
+- **Weg om ruimte:** twee reuzenbomen op het plein (nu palmen), de vlaggen bij de gym.
+
+## Gecontroleerd
+Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen. Twee blinde keuringen: 6,5 en 6, daarna 7 (noord) en 7,5 (zuid), beide keren herkend als Paramaribo. Wat daarna nog veranderd is (motor, stamvoet, deuren van klokkentoren en moskee, tentkleur, kraamkleuren) is niet opnieuw blind gekeurd. Niet in de emulator getest.
+
+## Bekend
+Huizen staan nog in rechte rijen; drie gelijke huizen met galerij en vier dakterrashuizen in noord; daken van het groene winkelhuis en de klokkentoren zijn het frontaalst; kroon van de gymboom is gespiegeld.
+
+---
+
+# Switi Moksi City: ronde 2 (30 dec)
+
+**Status: vervangen door ronde 3.** Ronde 1 is afgekeurd; de uitleg daarvan staat onderaan.
+
+- `r2/`: `geheel.png`, `noord.png`, `zuid.png`, `schermen.png` (zoals in de game), `rivier.gif` (stroming en varende boten), `gebouwen.png`, `alle_versies.png` (ronde 1 naast ronde 2). Tussenstanden van ronde 2 zijn niet bewaard.
+- Maken: `python3 tools/concept/kaarten/switimoksi2.py <uitmap>`; gebouwen en spullen in `switi_geb2.py`.
+
+## Jordi over ronde 1
+"beetje saai he, niet echt het idee van Paramaribo irl. Die pan ook gek als iemand er verder iets mee doet, of is het meer het idee daarvan? En voor een melting pot city izjn de huisjes toch allemaal wel vrij vergelijkbaar he. Het groen is ook maar saai en veilig, de rivier lijkt stil, bootjes doods"
+
+## Wat er veranderd is (invulling van Claude, nog niet bevestigd)
+- **Paramaribo:** Waterkant met kramen, terrassen en palmen; bakstenen gebouw met klokkentoren; beschilderde bussen; markthal; zuilengebouw en koepelgebouw naast elkaar.
+- **Pan:** de reuzenpan was een symbool van Claude en is weg. Nu een gewone kookpot op een vuur in een buitenkeuken, met kok, klanten en tafels.
+- **Zeven soorten huizen:** wit houten balkonhuis, bakstenen trapgevel, pastelhuis met dakterras (geel en roze), rood winkelhuis met groen dak, bamboehuis met dubbel dak, puntdakhut met geschilderde gevel, open ronde hut met hangmatten.
+- **Groen:** twee reuzenbomen, palmen, bananenplanten, bloeiende struiken, moestuinen, een dichte bosrand, riet en reuzenlelies.
+- **Rivier:** groenblauw en stromend; taxiboten met passagiers, vrachtboten, een roeier, Lotad en Ducklett. Boten, bussen en Pokémon zijn losse figuren van hooguit 64x64.
+
+## Gecontroleerd
+Alle deuren en uitgangen bereikbaar, niemand staat in een muur. Beide kaarten passen (812 en 772 metatiles, 13 paletten, 1008 tegels na samenvoegen van 70 en 76; bij geen tegel vallen meer dan 9 pixels anders uit). Twee blinde keuringen: beide herkenden zelf Paramaribo; cijfer 6,5 en daarna 7,5 (ronde 1 kreeg daar een 6). Daarna nog verbeterd en niet opnieuw blind gekeurd: klokkentoren, doeken, bussen, riet, vuur, lichtere steen. Niet in de emulator getest.
+
+## Bekend
+- Het balkonhuis staat er zes keer, bijna alle huizen hebben dezelfde boogdeur, aan de Waterkant staan vier dezelfde kramen.
+- Het midden van de zandwijk is nog rustig.
+- De noordkaart zit aan het maximum: iets erbij betekent iets eraf.
+
+---
+
+# Switi Moksi City: ronde 1 (30 dec, eerste schets)
+
+Opdracht van Jordi: "Schets Switi Moksi City". **Status: afgekeurd, vervangen door ronde 2.**
+
+- `r1/geheel.png` (beide kaarten), `noord.png`, `zuid.png`, `schermen.png` (zoals in de game), `gebouwen.png`, `alle_versies.png` (oud en elke tussenversie).
+- Maken: `python3 tools/concept/kaarten/switimoksi.py <uitmap>`; gebouwen in `switi_geb.py`.
+
+## Van Jordi
+Melting pot, "een teken in de game [...] voor een melting pot die goed werkt"; culinaire hoofdstad; moskee en synagoge naast elkaar. Bron: `docs/concept/`.
+
+## Keuzes van Claude (nog niet door Jordi bevestigd)
+- **Twee kaarten met een brede rivier ertussen.** Met alle gebouwen erin past het niet in één kaart. De grens ligt midden op de brug, waar alleen water en planken in beeld zijn: daar kan de tegelset onzichtbaar wisselen (in de game nog te bouwen en te testen).
+- **Noord:** plein met een reuzenkookpot, Center, Mart, zuilengebouw en koepelgebouw naast elkaar (zonder religieuze tekens), rijen witte houten huizen, kade.
+- **Zuid:** gym met de boom, markthal met eetkraampjes en terras, wijk met houten huizen tegen het oerwoud.
+- Uitgangen: noord en west op de noordkaart, zuid op de zuidkaart.
+
+## Gecontroleerd
+Alle deuren en uitgangen bereikbaar; beide kaarten passen (657 en 622 metatiles, 1008 tegels na samenvoegen van 78 en 37, 13 paletten). Twee blinde keuringen: eerst afgekeurd als eindversie, daarna 7/10 als eerste schets; steigerkleur, grasrandjes en deuren die door balkon en dak staken zijn daarna verbeterd en niet opnieuw blind gekeurd. `assetkeur.py` werkt niet op deze gebouwen (gemaakt voor kamervoorwerpen).
+
+## Bekend en nog te doen
+- Markthal: middelste vak is leeg. Klein huis en balkonhuis worden vaak herhaald. De deur van het kleine huis steekt door de dakrand.
+- Zuidelijke steigers hebben geen kopbalk; het gras naast de zuiduitgang en achter de noordelijke huizen heeft nog geen functie.

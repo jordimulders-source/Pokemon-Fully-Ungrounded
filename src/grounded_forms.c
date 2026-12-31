@@ -6,7 +6,7 @@
 #include "constants/species.h"
 
 // Project Grounded: Vivillon-patronen zijn willekeurig (alle 20, ook Fancy en Poké Ball),
-// Deerling/Sawsbuck volgen het seizoen van de echte datum zoals in Gen 5.
+// Deerling/Sawsbuck volgen het seizoen van Sielo.
 
 #define PATTERNS(mon) {                                                                  \
     SPECIES_##mon##_ICY_SNOW, SPECIES_##mon##_POLAR, SPECIES_##mon##_TUNDRA,              \
@@ -21,7 +21,7 @@ static const u16 sScatterbugForms[] = PATTERNS(SCATTERBUG);
 static const u16 sSpewpaForms[] = PATTERNS(SPEWPA);
 static const u16 sVivillonForms[] = PATTERNS(VIVILLON);
 
-enum { SEASON_SPRING, SEASON_SUMMER, SEASON_AUTUMN, SEASON_WINTER };
+#define SIELO_DAYS_PER_YEAR 12 // elke dag op de klok is een maand (Jordi, 30 dec)
 
 static const u16 sDeerlingForms[] = {
     [SEASON_SPRING] = SPECIES_DEERLING_SPRING,
@@ -36,20 +36,33 @@ static const u16 sSawsbuckForms[] = {
     [SEASON_WINTER] = SPECIES_SAWSBUCK_WINTER,
 };
 
-static u32 GetSeason(void)
+// De enige seizoensklok van de game. Dag 1 van een nieuw spel is januari.
+enum Month GetSieloMonth(void)
 {
-    switch (GetMonth())
+    s32 month;
+
+    RtcCalcLocalTime();
+    month = gLocalTime.days % SIELO_DAYS_PER_YEAR;
+    if (month < 0)
+        month += SIELO_DAYS_PER_YEAR;
+    return month + MONTH_JAN;
+}
+
+// Zuidelijk halfrond: januari is zomer (Jordi, 30 dec).
+enum SieloSeason GetSieloSeason(void)
+{
+    switch (GetSieloMonth())
     {
     case MONTH_MAR: case MONTH_APR: case MONTH_MAY:
-        return SEASON_SPRING;
-    case MONTH_JUN: case MONTH_JUL: case MONTH_AUG:
-        return SEASON_SUMMER;
-    case MONTH_SEP: case MONTH_OCT: case MONTH_NOV:
         return SEASON_AUTUMN;
-    case MONTH_DEC: case MONTH_JAN: case MONTH_FEB:
+    case MONTH_JUN: case MONTH_JUL: case MONTH_AUG:
         return SEASON_WINTER;
-    default: // geen (werkende) klok
+    case MONTH_SEP: case MONTH_OCT: case MONTH_NOV:
         return SEASON_SPRING;
+    case MONTH_DEC: case MONTH_JAN: case MONTH_FEB:
+        return SEASON_SUMMER;
+    default:
+        return SEASON_SUMMER;
     }
 }
 
@@ -74,9 +87,9 @@ u32 GetSeasonalForm(u32 species)
     switch (GET_BASE_SPECIES_ID(species))
     {
     case SPECIES_DEERLING:
-        return sDeerlingForms[GetSeason()];
+        return sDeerlingForms[GetSieloSeason()];
     case SPECIES_SAWSBUCK:
-        return sSawsbuckForms[GetSeason()];
+        return sSawsbuckForms[GetSieloSeason()];
     default:
         break;
     }

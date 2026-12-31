@@ -1,10 +1,11 @@
 # Binnenkanten van de gyms (gestart 26 dec)
 
-Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Er staat nog geen gym leader (die komt later, Jordi); het podium is leeg.
+Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Sinds 31 dec staan alle zes de leaders op hun podium (nog zonder gevecht).
 
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
+| 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, alle voorwerpen 30 dec opnieuw als volume (Jordi: "spuuglelijk 2d"); ijs = versie B in acht vormen (Jordi: "met afstand het beste"), wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
 | 3 Fire, De Lont | San Picante | akkoord van Jordi (30 dec), daarna eenduidiger getekend en gevechten erin: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
@@ -22,10 +23,23 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - **De ladder viel over de speler heen (Jordi, 30 dec):** hij stond in de laag vóór de speler, terwijl je er zelf op staat. Alles waar de speler op staat hoort in de vloerlaag (`zet(...,vloer=True)`); de bouw stopt nu als een voorwerp over een cel valt waar de speler op de voet ervan staat.
 - `zandloper.py` bewijst bij elke bouw op de echte cellen dat je nooit vast kunt lopen (±710.000 standen, ook na verlies of weglopen met half gezakt zand). Test: `zaaltest.py rom <uitmap>`, daarna `zaaltest.py <uitmap> oplossing [film.mp4]|verlies|ladders <beeld.png>`.
 
+## De Ontdooiers
+- Een berghut met drie zalen en een leaderzaal zonder leader (die komt later). In elke zaal een kachel, en trainers, wandelaars en Pokémon die midden in een beweging zijn bevroren. Een volle ketel van de kachel ontdooit één blok; de ketels op de kachel zijn de teller (2, 3 en 4).
+- **Eén regel voor iedereen:** wie ontdooit loopt rechtdoor in zijn kijkrichting tot iets hem tegenhoudt. Een mens trekt de hendel waar hij tegenaan loopt, een Pokémon duwt de slee die hij raakt, en wie geloot is, vecht eerst. Een slee in het water is een brug. Een Spheal in een schots is ook een brug, tot je hem ontdooit: dan zwemt hij weg. Met A lees je wat iemand van plan is; de kijkrichting zie je in het ijs.
+- De verkeerde ontdooid: de ketel is op en hij doet het toch. Opnieuw beginnen bij de kachel bevriest iedereen in die zaal weer; wie je hebt verslagen loopt dan alleen nog en vecht niet meer.
+  - Zaal 1 (2 ketels, 10 standen, op goed geluk ±6 keuzes): de wandelaar opent de balk, Delibird legt de brug. De vergissing is de trainer: die blijft voor de slee staan.
+  - Zaal 2 (3 ketels, 86 standen, ±90 keuzes): de oude man moet bij de hendel komen, maar er staan er twee in zijn baan. Eerst die twee, dan hij. Teddiursa duwt de slee juist door die baan heen, en Spheal moet je laten staan: zijn schots is de enige weg naar de balk.
+  - Zaal 3 (4 ketels, 218 standen, ±276 keuzes, één volgorde): Spheal sluit een balk, zodat de slee van Mudbray precies voor Sneasel stopt; die duwt hem het water in. Aan de overkant staat de trainer voor de brug. Drie anderen zijn er om je op het verkeerde been te zetten.
+- "Op goed geluk" = het gemiddelde aantal keer schenken van iemand die maar wat doet, opnieuw beginnen meegerekend.
+- **Wie vecht, wordt geloot (Jordi, 30 dec: "trainer is gewoon een trainer", "dan maar willekeurig wie er gaat vechten"):** alle acht mensen hebben een team (lv 20-22); per zaal vechten er 1, 1 en 2. De loting (`Ontdooi_Vecht`) hangt aan het trainernummer van de speler: per speelstand anders, binnen een speelstand vast. Aan het blok en de tekst is niet te zien wie vecht. Teams, aantallen en teksten: `tools/grounded/maptools/gymzaal_ontdooiers.py`.
+- De skilift bij de ingang gaat naar de zaal na de verste die je gehaald hebt, die in de leaderzaal gaat terug. Een gehaalde zaal blijft opgelost; een half opgeloste zaal niet als je het gebouw verlaat, wel na opslaan.
+- `ontdooiers.py` bewijst bij elke bouw op de echte cellen, voor elke volgorde: vanuit elke stand is de kachel bereikbaar (nooit vast), de oplossing klopt en de genoemde trainers zijn verplicht. Zalen zoeken en meten: `ontdooiers_zoek.cpp`; voorwerpen `ontdooiers_volume.py` (3D-camera van de interieurs, met keuring; ijspegels in `ontdooiers_decor.py`); ijsblokken en stoom `ontdooiers_ijs.py` (na `ontdooiers.py` draaien).
+- ROM: `src/gym_ontdooiers.c`, de volgorde staat in tijdelijke variabelen. Test: `python3.11 tools/grounded/maptools/ontdooierstest.py <uitmap> oplossing|fout|rand|verlies|save|loting|stad [film.mp4]`.
+
 ## De Stoet
 - Vier zalen op één kaart. Elke danser vecht eerst (Jordi, 30 dec: "dat ze je pas joinen na een battle"); na jouw winst sluit hij direct achter je aan (vooraan in de rij) en de rest loopt precies jouw pad na. Wie al verslagen is, sluit meteen aan, ook na verliezen of opnieuw beginnen. Alle trommels van één kleur moeten tegelijk bezet zijn, dan gaat het doek van die kleur open.
 - **Trainers (level 50 tot 52), tabel `DANS` in `gymzaal_stoet.py`:** zaal 1 Joao en Bia; zaal 2 Caetano, Iracema, Zeca en Luana; zaal 3 Otavio, Dalva, Tino, Nina, Rafinha en Celia.
-- **Praalwagens (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"):** op elke wagen staat een echte Pokémon van de game, 1:1 uit `graphics/pokemon` (tabel `PRAAL` in `stoet_decor.py`), met kleuren en lijn van de zaal en een schaduw op het dek. Zaal 1 Pupoodle, Combee, Caterpie; zaal 2 Yanma, Durant, Venipede; zaal 3 Paras, Kricketot, Purrpillar; leader Volcarona en Ledian. Schild op het podium: Caterpie. Alle geprobeerde versies: `stoet/wagens_proef.png`. Vrijstaande wagens dragen lage Pokémon, zodat de vloer erachter zichtbaar blijft; na een andere keuze de paletten nameten met `zaal_vel.py`.
+- **Praalwagens (Jordi, 30 dec: "generieke insecten in een pokemon game kan niet"; daarna: "die bugs zijn nu wel echt overduidelijk sprites, ik zie de overworld sprite meer zitten voor de immersie"):** de wagen is decor, de Pokémon erop zijn objecten met hun eigen overworldsprite, kleuren en beweging (tabel `LEVEND` in `stoet_decor.py`: Snom, Combee, Caterpie, Yanma, Durant, Venipede, Whirlipede, Paras, Kricketot, Ledyba, Ledian, bij de leader Volcarona met twee Larvesta). A op een wagen laat ze roepen. Hun cel heeft hoogte 4, anders valt de achterrand van de wagen over ze heen ("die bugs heb je nu deels afgeknipt aan de achterkant"). Durant, Venipede en Whirlipede staan opzij (`KANT`), want van voren zijn ze onleesbaar.
 - Zaal 1 (twee dansers): drie trommels op een rij, hoe het werkt. Zaal 2 (vier): de volgorde waarin je ze ophaalt bepaalt of je er nog uit komt. Zaal 3 (zes): halverwege een hek met drie trommels, daarna vier trommels in een ruit; dan worden ze Metapod en Butterfree en vliegen ze weg.
 - Vast of opnieuw beginnen: praat met iemand uit de rij of met het bordje naast de mat. Een gehaalde zaal blijft open. Na zaal 3 is de deur achterom bij de ingang open.
 - `stoet.py` bewijst bij elke bouw met `stoet_zoek.cpp` (positie + staart + trommels) dat elke zaal op te lossen is en dat je bij elke klem iemand uit je rij kunt aanspreken. Kleinste oplossing: 32, 64 en 124 stappen (zaal 1 was 28; de wagens daar kregen de maat van hun Pokémon).
@@ -81,3 +95,8 @@ Sneller: `OMP_NUM_THREADS=1` voor de tekenscripts als er meer tegelijk draaien; 
 - `zaal_vel.py` bouwt de zaal opnieuw en schrijft dus in `zalen/<zaal>/`: keurders draaien het in een kopie.
 - `python3 -B tools/concept/kaarten/zaal_vel.py <zandloper|lont|stoet|dakraam> <uitmap>` maakt per zaal een vel met elk voorwerp (links getekend, rechts zoals op de GBA), een verschilbeeld en de telling van samengevoegde tegels en vlekken.
 - De paletten worden gezocht in `gymzaal.py` (`kleuren_delen`, `palet_zoeken`): bijna gelijke tinten worden in de hele zaal één kleur, daarna krijgt elke tegel het palet met de kleinste zichtbare sprong. Kleuren die bewust gelijk moeten zijn, staan per zaal in `K.gelijk`.
+
+## De Standbeelden (Dragon, proef)
+- Jordi: "maak voor de dragon maar eerst een standbeeld". `standbeelden/dragonite_vel.png`: in stukken en heel, in steen en met verf; `dragonite_steen.gif` en `dragonite_verf.gif`: een druk op de knop. Alleen een proef, niet in de ROM.
+- Maken: `dragonbeeld.py <map>`; techniek van `beeldhouw.py`, dezelfde steen als de Claydol-beelden (`pokegebouwen/`). Acht stukken: voet, romp, staart, twee armen, twee vleugels, kop.
+- Maat: 167 bij 153 pixels, zodat het hele beeld op een scherm van 240x160 past. De versie `_groot` is een kwart groter en past niet in beeld. Wie ervoor staat ziet maar vijf cellen omhoog: bij het in elkaar zetten moet de camera meebewegen.

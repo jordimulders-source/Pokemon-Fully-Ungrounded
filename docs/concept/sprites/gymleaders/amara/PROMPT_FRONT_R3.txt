@@ -1,0 +1,19 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the pixel size, the simple faces, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in that style: a Dragon-type gym leader, an old warrior woman from an Inca city in the mountains.
+
+SHE IS: old but very strong, not fragile in any way: broad shoulders, muscular arms, a straight back. Self-confident and wise, with a calm little smile. Andean features: copper-brown skin, high cheekbones, dark eyes, clear lines in her face.
+
+FIRST IMPRESSION: a powerful old woman with a gigantic dragon hammer, taller than herself. An anime character from a Pokémon game: bold, stylized and exaggerated, with one clear design idea. If you saw only the black silhouette, you would still know who it is.
+
+DESIGN:
+1. HEAD: silver-gray hair combed back into one very long, thick braid that swings behind her. Nothing else on her head: no headband, no crown, no jewelry.
+2. ARMOR: a modern version of the armor of an Inca leader. The Andean look is only in the armor. A golden breastplate with one very large, round sun disc in the middle. Two broad, golden shoulder plates in two big steps, like the terraces of an Inca city. Golden forearm guards. Under it a dark red tunic to her knees with one wide golden band along the edge.
+3. BOOTS: sturdy, dark blue-gray armored boots.
+4. HAMMER: a gigantic war hammer. The whole hammerhead is forged from one piece of dark blue steel in the shape of the head of Garchomp: a blunt snout as the striking side, a closed, toothed jaw, one golden eye, and two rounded, jet-like horns at the back. It is clearly a weapon made of metal, with hard metal highlights, and it grows naturally out of the thick, dark handle.
+
+POSE: she stands wide and firm. She rests the heavy hammer on one shoulder with one hand, as if it weighs nothing. The other hand holds out a Poké Ball toward the left. A Poké Ball is a simple round ball of 7 pixels wide, red on top and white below. The head, the hair, the neck and the body belong together: they are drawn as one figure, turned in the same direction.
+
+PIXEL ART: a clean sprite on a 64×64 pixel grid, every pixel as large as in the attachment. She is 56 to 60 pixels tall, and the hammerhead is about as wide as her shoulders. Everything fits inside the square. Confident, flowing outlines without stray pixels or jagged steps. Large, simple shapes with two or three flat shades per material, at most 15 colors in total. Every detail is at least one whole pixel, usually two; what does not fit is left out. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view facing left. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, a living or cut-off animal head on a stick, a purple or red hammerhead, a European knight, a Roman soldier, a skirt with small patterns, a helmet, feathers, a poncho, a weak or bent old woman, a realistic face, bulging eyes, legs like posts, a square head, chibi proportions, gradients, anti-aliasing, modern HD pixel art, any Pokémon.

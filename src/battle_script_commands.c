@@ -39,6 +39,7 @@
 #include "m4a.h"
 #include "mail.h"
 #include "event_data.h"
+#include "fu_battle_bg.h"
 #include "pokemon_storage_system.h"
 #include "task.h"
 #include "naming_screen.h"
@@ -4246,6 +4247,13 @@ static void Cmd_drawpartystatussummary(void)
 
     battler = GetBattlerForBattleScript(cmd->battler);
     party = GetBattlerParty(battler);
+
+    // FU: na de laatste woorden van een gymleider komt meteen de worp, zonder anderhalve seconde ballenbalk
+    if (!IsOnPlayerSide(battler) && (FuBattleBg_FinaleRuns() || (IsTrainerSlidePlayed(battler, TRAINER_SLIDE_SELF_LAST_SWITCHIN) && FuBattleBg_FinaleDue())))
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -10254,6 +10262,42 @@ void BS_TryRevivalBlessing(void)
         BtlController_EmitChoosePokemon(gBattlerAttacker, B_COMM_TO_CONTROLLER, PARTY_ACTION_CHOOSE_FAINTED_MON, PARTY_SIZE, ABILITY_NONE, 0, gBattleStruct->battlerPartyOrders[gBattlerAttacker]);
         MarkBattlerForControllerExec(gBattlerAttacker);
     }
+}
+
+// FU: gymfinale. Wacht tot de zaal van de gymleider is opengebarsten (src/fu_battle_bg.c).
+void BS_FuFinale(void)
+{
+    NATIVE_ARGS(u8 moment);
+
+    if (gBattleControllerExecFlags)
+        return;
+    if (cmd->moment == FU_FINALE_TALK) // de leider zegt nog iets voor hij zijn laatste Pokemon stuurt
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        if (IsOnPlayerSide(gBattlerFainted) || !FuBattleBg_FinaleDue())
+            return;
+        FuBattleBg_PrepareFinale();
+        switch (ShouldDoTrainerSlide(gBattlerFainted, TRAINER_SLIDE_SELF_LAST_SWITCHIN))
+        {
+        case TRAINER_SLIDE_TARGET_TRAINER_A:
+            BattleScriptCall(BattleScript_FinaleTalkTrainerA);
+            break;
+        case TRAINER_SLIDE_TARGET_TRAINER_B:
+            BattleScriptCall(BattleScript_FinaleTalkTrainerB);
+            break;
+        default:
+            break;
+        }
+        return;
+    }
+    if ((cmd->moment == FU_FINALE_START || cmd->moment == FU_FINALE_THROW) && IsOnPlayerSide(gBattlerFainted)) // allebei verslagen: eerst komt die van de speler
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
+    if (FuBattleBg_RunFinale(cmd->moment))
+        return;
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 // FU: Return to Earth (Mamallpa). De eerste uitgeschakelde teamgenoot komt terug met de helft van zijn HP, zonder keuzemenu.

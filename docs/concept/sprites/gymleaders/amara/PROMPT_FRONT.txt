@@ -1,0 +1,22 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Use it for the drawing style only. Draw a NEW character in exactly the same style: a Dragon-type gym leader, an old but powerful woman in the armor of a knight and an Inca ruler. The result must look as if the same Game Freak artist drew it for the same game.
+
+STYLE: an anime character as in the Pokémon games: a stylized, exaggerated gym leader and not a realistic person who is wearing a costume. One bold design idea, big expressive hair with a clear shape, expressive anime eyes made of a few pixels, crisp and simple shapes, a strong, theatrical pose. You recognize this character at once as a Pokémon gym leader.
+
+WHO SHE IS: a woman of about 70 from the Andes, with Andean features: warm copper-brown skin, high cheekbones, deep lines in her face. She is old but NOT fragile: tall, broad-shouldered and strong, with a straight, proud bearing. Self-assured and wise. A leader who has won a thousand battles and has nothing left to prove. A dignified portrayal, not a caricature.
+
+SILHOUETTE: a strong, armored woman with a gigantic hammer. The hammer head is wider than her shoulders.
+
+DESIGN:
+1. HAIR: thick silver-gray hair in one heavy, long braid that swings behind her.
+2. FACE: calm, wise and confident. Dark, steady eyes, strong eyebrows, a small, closed smile. Simple, made of a few pixels.
+3. HEADBAND: one broad golden band around her forehead with a short red fringe at the front, like an Inca ruler.
+4. ARMOR: half knight, half Inca ruler, with a slightly modern, sleek cut. A golden breastplate with one large, simple sun disc in the center. Big, rounded, layered shoulder plates in gold. Dark red fabric with one bold, stepped golden border as a knee-length skirt, split at the front. Dark blue-gray armored boots and gauntlets with clean, modern lines.
+5. CAPE: a short, dark red cape that hangs from the shoulder plates and swings to the right side of the picture.
+6. HAMMER: a huge two-handed war hammer. The head is carved from blue-gray stone in the shape of the head of the Pokémon Garchomp: pointed snout toward the left, the two rounded, jet-like bulges on the sides, a single golden eye. Large, simple shapes. A thick, dark handle with golden rings.
+7. POSE: legs apart, standing like a rock. The hammer rests with its head on her shoulder on the right side of the picture, held at the handle by one strong hand, without effort. The other hand, on the left side of the picture, is stretched out calmly toward the opponent and holds up a Poké Ball.
+
+SHAPE: all contours are curves and diagonals that keep changing direction. No straight edge longer than 5 pixels, except the handle of the hammer. The arms taper toward the wrist, the legs bend at the knee. Cloth and hair move in large, uneven, clearly readable shapes, not in thin strands.
+
+GRAPHICS: 64×64 pixel grid, every pixel as large as in the attachment. The figure is 56 to 60 pixels tall including the hair, and everything fits inside the square. At most 15 flat colors in total, 2 or 3 clearly different shades per material, bright highlights, light from the upper left. OUTLINE as in the attachment: a darker shade of the material itself on the light side, black on the shadow side and under the shoes. No gradients, no anti-aliasing. Full body, three-quarter view facing left. The Poké Ball is a full round ball, 7 pixels wide, red on top, white below. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the captain's hat, mustache, bare chest, long coat and hands-in-pockets pose of the person in the attachment; a bent back, a walking stick, a shawl, thin arms, a frail, sweet or witch-like old woman; a full helmet, a feather headdress, a crown, bikini armor, spikes; an angry face; any other accessories than the ones listed; bulging eyes, clenched teeth, a realistic face; any other animal or Pokémon, a generic fantasy dragon with horns and a beard; a square head, a straight back, legs like posts, chibi proportions, a thick black outline around everything, finer pixels than in the attachment, modern HD pixel art.

@@ -43,7 +43,7 @@
 #define TRAINER_SIELO_RENATA                       1125
 #define TRAINER_SIELO_NESTOR                       1126
 #define TRAINER_SIELO_ISIDRO                       1127
-#define TRAINER_SIELO_IGNACIO                      1128
+#define TRAINER_SIELO_EVELIO                       1128
 #define TRAINER_SIELO_LEANDRO                      1129
 #define TRAINER_SIELO_MARISOL                      1144
 #define TRAINER_SIELO_OCTAVIO                      1159
@@ -107,6 +107,14 @@
 #define TRAINER_SIELO_CRISANTO                     1178
 #define TRAINER_SIELO_HERMINIA                     1177
 #define TRAINER_SIELO_NANDO                        1176
+#define TRAINER_SIELO_HERNANDO                     1137
+#define TRAINER_SIELO_CASIMIRO                     1141
+#define TRAINER_SIELO_OFELIA                       1140
+#define TRAINER_SIELO_TEODULO                      1136
+#define TRAINER_SIELO_REMIGIO                      1139
+#define TRAINER_SIELO_MARTINA                      1135
+#define TRAINER_SIELO_ANACLETO                     1134
+#define TRAINER_SIELO_LEOCADIA                     1138
 #define TRAINER_SIELO_WILHELMINA                   1175
 #define TRAINER_SIELO_SOEKI                        1174
 #define TRAINER_SIELO_MAIKEL                       1173

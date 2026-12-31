@@ -1271,6 +1271,59 @@ const union AnimCmd *const sAnimTable_Following[] = {
     [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_ExitPokeballFastEast,
 };
 
+// Fully Ungrounded: stilstaande overworlds, 3 beelden (voor, achter, opzij) in plaats van 6; scheelt de helft
+// van het sprite-VRAM, anders passen twee verschillende 64x64-soorten niet samen op het scherm.
+static const union AnimCmd sAnim_StilSouth[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_StilNorth[] =
+{
+    ANIMCMD_FRAME(1, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_StilWest[] =
+{
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_StilEast[] =
+{
+    ANIMCMD_FRAME(2, 16, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+const union AnimCmd *const sAnimTable_Stilstaand[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_StilSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_StilNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_StilWest,
+    [ANIM_STD_FACE_EAST] = sAnim_StilEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_StilSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_StilNorth,
+    [ANIM_STD_GO_WEST] = sAnim_StilWest,
+    [ANIM_STD_GO_EAST] = sAnim_StilEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_StilSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_StilNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_StilWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_StilEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_StilSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_StilNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_StilWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_StilEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_StilSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_StilNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_StilWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_StilEast,
+    [ANIM_EXIT_POKEBALL_FAST_SOUTH] = sAnim_StilSouth,
+    [ANIM_EXIT_POKEBALL_FAST_NORTH] = sAnim_StilNorth,
+    [ANIM_EXIT_POKEBALL_FAST_WEST] = sAnim_StilWest,
+    [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_StilEast,
+};
+
 // Like the above, but has separate frames for facing right
 const union AnimCmd *const sAnimTable_Following_Asym[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,

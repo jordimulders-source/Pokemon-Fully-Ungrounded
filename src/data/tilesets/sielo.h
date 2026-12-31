@@ -1998,6 +1998,33 @@ const struct Tileset gTileset_Sielo_gym_lont1 = {
     .callback = InitTilesetAnim_Levend_gym_lont,
 };
 
+static const u32 sTiles_Sielo_gym_ontdooiers0[] = INCGFX_U32("data/tilesets/sielo/gym_ontdooiers/tiles0.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_ontdooiers0[] = INCBIN_U16("data/tilesets/sielo/gym_ontdooiers/metatiles0.bin");
+static const u16 sAttributes_Sielo_gym_ontdooiers0[] = INCBIN_U16("data/tilesets/sielo/gym_ontdooiers/metatile_attributes0.bin");
+
+static const u32 sTiles_Sielo_gym_ontdooiers1[] = INCGFX_U32("data/tilesets/sielo/gym_ontdooiers/tiles1.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_Sielo_gym_ontdooiers1[] = INCBIN_U16("data/tilesets/sielo/gym_ontdooiers/metatiles1.bin");
+static const u16 sAttributes_Sielo_gym_ontdooiers1[] = INCBIN_U16("data/tilesets/sielo/gym_ontdooiers/metatile_attributes1.bin");
+static const u16 ALIGNED(4) sPalettes_Sielo_gym_ontdooiers[] = INCBIN_U16("data/tilesets/sielo/gym_ontdooiers/palettes.bin");
+const struct Tileset gTileset_Sielo_gym_ontdooiers0 = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = sTiles_Sielo_gym_ontdooiers0,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_ontdooiers,
+    .metatiles = sMetatiles_Sielo_gym_ontdooiers0,
+    .metatileAttributes = sAttributes_Sielo_gym_ontdooiers0,
+    .callback = NULL,
+};
+const struct Tileset gTileset_Sielo_gym_ontdooiers1 = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = sTiles_Sielo_gym_ontdooiers1,
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_gym_ontdooiers,
+    .metatiles = sMetatiles_Sielo_gym_ontdooiers1,
+    .metatileAttributes = sAttributes_Sielo_gym_ontdooiers1,
+    .callback = NULL,
+};
+
 static const u32 sTiles_Sielo_gym_dakraam0[] = INCGFX_U32("data/tilesets/sielo/gym_dakraam/tiles0.png", ".4bpp.fastSmol");
 static const u16 sMetatiles_Sielo_gym_dakraam0[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatiles0.bin");
 static const u16 sAttributes_Sielo_gym_dakraam0[] = INCBIN_U16("data/tilesets/sielo/gym_dakraam/metatile_attributes0.bin");

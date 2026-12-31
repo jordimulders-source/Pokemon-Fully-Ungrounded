@@ -11,10 +11,6 @@ Sneeuwbergen_EventScript_StopSouth::
 	releaseall
 	end
 
-Sneeuwbergen_EventScript_Locked::
-	msgbox Sneeuwbergen_Text_Locked, MSGBOX_SIGN
-	end
-
 Sneeuwbergen_EventScript_Npc1::
 	msgbox Sneeuwbergen_Text_Npc1, MSGBOX_NPC
 	end
@@ -43,15 +39,11 @@ Sneeuwbergen_EventScript_Sign2::
 	msgbox Sneeuwbergen_Text_Sign2, MSGBOX_SIGN
 	end
 
-Sneeuwbergen_Text_Locked:
-	.string "The door is frozen shut. A note\n"
-	.string "says: Gym closed for now. It is\l"
-	.string "not personal.$"
-
 Sneeuwbergen_Text_Npc1:
-	.string "The Leader has gone out. The door\n"
-	.string "froze behind them. We are all\l"
-	.string "being very polite about it.$"
+	.string "The leader has gone out. The gym\n"
+	.string "froze behind them, with people in\l"
+	.string "it. We are all being very polite\l"
+	.string "about it.$"
 
 Sneeuwbergen_Text_Npc2:
 	.string "Do not eat the snow by the trees.\n"

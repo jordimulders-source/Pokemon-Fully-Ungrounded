@@ -35,7 +35,7 @@ def blok(best,kop):
 def kopie(p):
     n=os.path.basename(p); shutil.copy(p,UIT+'/b/'+n); return 'f:'+n
 P=S+'protagonist/ow/'
-T.append(dict(id='tr-kabouter-front',naam='Kabouter, front',groep='Trainers',sj='eigen',prompt=blok(S+'trainers_sielo/kabouter/PROMPTS.md','# Ronde 3'),bij=[kopie(S+'trainers_sielo/kabouter/bijlage_front_r3.png')]))
+T.append(dict(id='tr-kabouter-front',naam='Kabouter, front',groep='Trainers',sj='eigen',prompt=blok(S+'trainers_sielo/kabouter/PROMPTS.md','# Ronde 4'),bij=[kopie(S+'trainers_sielo/kabouter/bijlage_front_r4.png')]))
 for i,n,kop,a,b in [('vlechten','Vrouw met de vlechten, overworld','## Vrouw met de vlechten','bijlage_v3.png','voorbeeld_lass.png'),('baret','Vrouw met de baret, overworld','## Vrouw met de baret','bijlage_v4.png','voorbeeld_rocket_f.png')]:
     T.append(dict(id='tr-'+i+'-overworld',naam=n,groep='Trainers',sj='eigen',prompt=blok(P+'PROMPTS_R2.md',kop),bij=[kopie(P+a),kopie(P+b)]))
 MAL=[('voorbeeld_bug_catcher.png','Bug Catcher'),('voorbeeld_bug_catcher_frlg.png','Bug Catcher (Kanto)'),('voorbeeld_mom.png','Mom'),('voorbeeld_boy_3.png','Boy 3'),('voorbeeld_lass.png','Lass'),('voorbeeld_rocket_f.png','Rocket Grunt ♀')]

@@ -1,0 +1,21 @@
+The attached image is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. It shows the drawing style only: the size of the pixels, the simple face, the shading and the outlines. Do not copy or trace its body, legs, pose, hair or clothes.
+
+Draw a completely NEW trainer sprite from scratch in exactly that style: a Ground-type gym leader who digs salt on a huge, white salt flat in the Andes.
+
+HE IS: a comically muscular, lovable brute who is completely obsessed with salt. Copper-brown skin, black hair. An anime character from a Pokémon game.
+
+SILHOUETTE: his body is a giant upside-down triangle. His bare arms are so thick that it is funny: each upper arm is wider than his head. A thick neck, a narrow waist, short, strong legs.
+
+DESIGN, only four things:
+1. Black hair, shaved short at the sides, with one enormous quiff that sweeps to one side like a breaking wave and ends in three big points.
+2. A plain white work coat without sleeves, closed, with a big upright collar and one wide turquoise belt. Its tail swings out behind him.
+3. White trousers, orange rubber boots and orange work gloves.
+4. One big, rough, white block of salt on his shoulder.
+
+POSE: one hand holds the block of salt on his shoulder, the other hand makes a big fist in front of him. His legs are wide apart, one knee bent.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks, thin lines or diagonal lines anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out.
+
+FACE: as simple as the face in the attachment. Each eye is only a small dark block of 1 by 2 pixels with one white pixel beside it, with a short, thick eyebrow above it. The nose is one darker pixel. He laughs proudly with one row of white teeth. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. Three-quarter view: the face, the chest and the front foot all point to the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square, 60 to 62 pixels tall. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: the person in the attachment, small blocks inside the salt, wrinkles, buttons, muscle lines on the clothes, a crop top, a bare belly, a hat, a beard, sideburns, an angry look, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

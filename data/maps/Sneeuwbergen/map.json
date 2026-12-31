@@ -201,6 +201,13 @@
       "dest_warp_id": "0"
     },
     {
+      "x": 33,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_SNEEUWBERGEN_GYM",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 55,
       "y": 20,
       "elevation": 0,
@@ -229,14 +236,6 @@
     }
   ],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 33,
-      "y": 20,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Sneeuwbergen_EventScript_Locked"
-    },
     {
       "type": "sign",
       "x": 35,

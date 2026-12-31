@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 40,
-      "y": 19,
-      "elevation": 3,
+      "x": 34,
+      "y": 28,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 15,
-      "y": 38,
+      "x": 19,
+      "y": 69,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TUBER_F",
-      "x": 44,
-      "y": 47,
-      "elevation": 3,
+      "x": 26,
+      "y": 7,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -56,9 +56,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 57,
-      "y": 29,
-      "elevation": 3,
+      "x": 15,
+      "y": 41,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -69,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(PELIPPER)",
-      "x": 30,
-      "y": 31,
-      "elevation": 3,
+      "x": 22,
+      "y": 53,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -82,8 +82,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 42,
-      "y": 48,
+      "x": 27,
+      "y": 87,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 41,
-      "y": 47,
+      "x": 10,
+      "y": 77,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -108,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 61,
-      "y": 12,
+      "x": 40,
+      "y": 66,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -121,8 +121,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 15,
-      "y": 12,
+      "x": 12,
+      "y": 84,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -134,9 +134,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 63,
-      "y": 34,
-      "elevation": 3,
+      "x": 38,
+      "y": 18,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -147,6 +147,90 @@
     }
   ],
   "warp_events": [
+    {
+      "x": 16,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 17,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 18,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 19,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 20,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 21,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 23,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 24,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 25,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 26,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
     {
       "x": 28,
       "y": 6,
@@ -162,57 +246,155 @@
       "dest_warp_id": "5"
     },
     {
-      "x": 15,
-      "y": 27,
+      "x": 30,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 31,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 32,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 33,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 34,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 35,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 37,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 38,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 39,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 40,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 41,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 42,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 43,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERDORP",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 17,
+      "y": 66,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 32,
-      "y": 26,
-      "elevation": 0,
-      "dest_map": "MAP_VISSERSDORP_POKEMON_CENTER_1F",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 40,
-      "y": 26,
-      "elevation": 0,
-      "dest_map": "MAP_VISSERSDORP_MART",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 48,
-      "y": 26,
+      "x": 26,
+      "y": 66,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 58,
-      "y": 26,
+      "x": 14,
+      "y": 49,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE3",
       "dest_warp_id": "0"
     },
     {
-      "x": 22,
-      "y": 25,
+      "x": 26,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_VISSERSDORP_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 38,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE4",
       "dest_warp_id": "0"
     },
     {
-      "x": 36,
-      "y": 15,
+      "x": 24,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_VISSERSDORP_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE5",
       "dest_warp_id": "0"
     },
     {
-      "x": 48,
-      "y": 15,
+      "x": 32,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_VISSERSDORP_HOUSE6",
       "dest_warp_id": "0"
@@ -222,8 +404,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 27,
-      "y": 10,
+      "x": 26,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Vissersdorp_EventScript_Sign1"

@@ -1,0 +1,18 @@
+Two images are attached. IMAGE 1 is a character design. IMAGE 2 is an official trainer sprite from Pokémon Emerald (Game Boy Advance), enlarged 12 times. Redraw the character of image 1 as a real Game Boy Advance trainer sprite, with exactly the pixel size, simplicity and shading of image 2.
+
+KEEP from image 1: the same cheerful woman, the pose, the long braids in a high ponytail, the big green goggles, the yellow jacket with green wing tails, the dark green top and shorts, the brown boots and gloves, the Poké Ball and all colors.
+
+THE PROBLEM: image 1 has details that are smaller than one pixel of a 64×64 sprite. Those get lost in the game.
+
+CHANGE:
+1. BRAIDS: only six thick, separate braids, each 2 or 3 pixels wide with one lighter highlight. A yellow or green band on three of them, one full pixel or more.
+2. FACE: built from whole pixels like the face in image 2. Each eye is 2 pixels wide and 2 or 3 pixels high: a dark pupil with white next to it. The open, happy mouth is one clear shape of 3 to 4 pixels wide.
+3. GOGGLES: two round green lenses with one white highlight each and a dark rim of one pixel.
+4. JACKET, SHORTS AND BOOTS: two or three flat shades per material. No pocket lines, seams, laces or tiny folds.
+5. HANDS: simple, with the fingers in one or two groups.
+
+STYLE: a trainer sprite from Pokémon Emerald (Game Boy Advance) and an anime character as in the Pokémon games. Large, clear shapes that read at a very small size.
+
+GRAPHICS: a strict 64×64 pixel grid with pixels of the same size as in image 2. Every pixel is one flat square of one color: no half pixels, no details, lines or highlights smaller than one pixel. At most 15 flat colors in total. Outline in a darker shade of the material on the light side, black on the shadow side. Light from the upper left. No gradients, no anti-aliasing. Everything fits inside the square. Plain white background, no ground, no shadow, no text.
+
+AVOID: the clothes, cap, hair and pose of the person in image 2; pixels of different sizes, thin strands, an afro, dreadlocks, a thick black outline around everything, modern HD pixel art, any new accessories.

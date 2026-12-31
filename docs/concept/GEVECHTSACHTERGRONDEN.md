@@ -11,17 +11,59 @@
 ## Ronde 6 (30 dec): zestien nieuwe plekken als schets, wacht op Jordi
 **Jordi:** "Nice, dan wil ik echt ontzettend veel backgrounds. Pokemon games draaien om de battles en romhacks die dat dynamisch doen worden vaak zeer goed ontvangen"; "Ja en maak een appje die ik in mijn zijscherm kan zien waar je ze verzamelt"; "waar ik dan ook feedback kan geven". De jungle met de waterval hoort bij Liana Drop (voorstel Claude, Jordi: "Nice").
 - **Galerij met feedback:** https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy (bewegend, dag/avond/nacht, met Pokemon ervoor). Bron: `tools/grounded/achtergrond_app/` (`lijst.json` = plekken en versies, `klaarzetten.py` = uitvoer maken). Feedback lezen: verzameling `feedback` in de database van de galerij, per scene een document (oordeel goed/bijna/opnieuw + tekst). Een nieuwe versie krijgt een eigen scenenaam (`kruinwoud_2`) achteraan in `v`; oude versies blijven te zien.
-- **Schetsen:** `gevechtsachtergronden/r6/` (`OPDRACHT.md` = de lat, `bouw.py <groep>`). Eerste zestien: bos, hoogte, droog, water, alle in de galerij, niets in de ROM.
-- **Scenenaam en plek:** kruinwoud = Canopia, nevelwoud = Shady Woods, verdronkenwoud = Igapo Forest, sneeuwtoppen = Dientes Blancos, kleurenberg = Painted Mountains, waterval = Garganta Falls, hoogvlakte = Altiplano Trail, bergroute = Nevado Pass, meerroute = Orilla Walk.
+- **Schetsen:** `gevechtsachtergronden/r6/` (`OPDRACHT.md` = de lat, `bouw.py <groep>`). Eerste zestien: bos, hoogte, droog, water, alle in de galerij.
+- **Scenenaam en plek:** kruinwoud = Canopia, nevelwoud = Shady Woods, verdronkenwoud = Igapó Forest, sneeuwtoppen = Dientes Blancos, kleurenberg = Painted Mountains, waterval = Garganta Falls, hoogvlakte = Altiplano Trail, bergroute = Nevado Pass, meerroute = Orilla Walk.
 - **Keuring (agent):** sterkste waterval, kloven, zeeroute; zwakste hoogvlakte (leest als Noord-Amerikaanse woestijn, lijkt op Pincho Road), meerroute (vijver, geen hoofdmotief) en sneeuwtoppen (den, rotsrand en platform komen samen bij x 95-120; wolkenzee wit op wit). Klein: verre bomen Shady Woods (Nevelwoud) afgekapt, kruinenzee Canopia leest als rots, sterstipjes in de daglucht, regenboog ook 's nachts, verre punt van de vlonder in Igapó Forest (Verdronken woud). Pas aanpassen na Jordi's oordeel.
-- **Feedback Jordi (30 dec), Canopia, "bijna":** "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof"; daarna: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 waarin alleen de wolken anders zijn (`vrij()` in `gevechtsachtergronden.py`): Canopia, Salterra droog en nat, Igapo Forest, Dientes Blancos, Altiplano Trail, Marea Coast, Azul Strait. Wacht op zijn oordeel; Salterra in de ROM heeft nog de oude wolken.
-- **Voor de ROM nog doen:** intro van het gevecht controleren bij scenes die op x 255/0 niet aansluiten (strandroute, kloven, kleurenberg).
-- **Daarna:** steden, grotten, gyms, dromerige plekken.
+- **Feedback Jordi (30 dec), Canopia, "bijna":** "Onderkant wolken is 1 rechte lijn, wolken misschien iets onregelmatiger, verder heel tof"; daarna: "check bij allemaal wat betreft de wolken". Acht scenes hebben een versie 2 waarin alleen de wolken anders zijn (`vrij()` in `gevechtsachtergronden.py`): Canopia, Salterra droog en nat, Igapó Forest, Dientes Blancos, Altiplano Trail, Marea Coast, Azul Strait. Salterra (droog en nat) staat met de nieuwe wolken in de ROM (Jordi: "nee bij salterra mogen de wolken ook veranderen"); de andere zes wachten op zijn oordeel.
+- **Oordeel Jordi (30 dec, galerij):** goed = Canopia v2, Astrazonas, Shady Woods, Locro Lagoon, Azul Strait v2, Orilla Walk (gras rustiger, niets in de lucht), Salterra, Liana Drop, Helado Heights, Cosmic-gym. Bijna = Igapó Forest, Dientes Blancos, Altiplano Trail, Nevado Pass, Painted Mountains, Dulce Dunes, Pincho Road, Marea Coast, Garganta Falls. Opnieuw = Kloven. "qua concept is het alloemaal uitstekend, vooral detailwerk nog". Zijn letterlijke opmerkingen en de regels die daaruit volgen (tempo, deeltjes per plek, avondzon): `r6/OPDRACHT.md`, "Detailronde".
+- **Nieuw in het gereedschap:** `s.zacht` (trage kleurkringen vloeien over) en `s.anders = {1: beeld, 2: beeld}` (eigen beeld voor avond of nacht, bijv. een lage zon; kost alleen de tegels die verschillen).
+- **In de ROM (30 dec):** Canopia (v2), Astrazonas, Shady Woods (v2, met avondzon en maan), Locro Lagoon (v2), Orilla Walk (v2) en Azul Strait (v3, ook bij surfen): lijst `R6` in `gevechtsachtergronden.py`. In het gevecht bekeken: `r6/in_game.png`.
+- **Ook in de ROM (30 dec, na de detailronde):** Pincho Road (v2), Cumbia Canyon (werktitel Kloven, v2), Dulce Dunes (v2), Marea Coast (v3) en Garganta Falls (v2): `r6/in_game_2.png`.
+- **Oordeel Jordi op de rest (30 dec), derde ronde loopt:** Altiplano Trail "waterpoel verandert te snel van kleur, moet gewoon lichtejs op en neer bewegen"; Dientes Blancos "nu zit er een gat tussen de bewegende wolken en de berg, of alles bewegen of iets logisch daar neerzetten"; Painted Mountains (opnieuw) "berg in het midden is een vlek geworden, stenen zijn niet mooi, sowieso is deze hele achtergrond inconsistent, te vlekkerig"; Nevado Pass en Igapó Forest "bijna", zonder tekst (navragen).
+- **Ook in de ROM (30 dec, derde ronde):** Altiplano Trail (v4) en Dientes Blancos (v5): `r6/in_game_3.png`.
+- **Oordeel Jordi op de laatste drie (30 dec), vierde ronde loopt:** Painted Mountains v3 "veel problemen gefixed, maar nu de vloer nog (oa waar de pokemon op staan, maar ook ernaast) is te effen, plus de bergen lijken nu teveel los, patroon van rainbow is onrealistisch en de lijn sluit niet echt goed aan"; Nevado Pass v2 "bovenop de witte bergen zijn te effen en daardoor niet mooi"; Igapó Forest v3 "Water beweegt helemaal niet meer en de loopbrug is nog steeds niet mooi, beetje vlekkerig en niet consistent qua hout om de brug heen".
+- **Vierde ronde, goedgekeurd (Jordi, 30 dec: "ontzettend goed") en in de ROM:** Painted Mountains v4 (doorlopende aardlagen, geen rand, getekende vloer; Jordi over de lijn: "ik bedoelde allebei, de strepen en de rand"), Nevado Pass v3 (sneeuwtoppen met vorm) en Igapó Forest v4 (golfjes, tempo 26; brug in het hout van de platforms).
+  In het gevecht bekeken: `r6/in_game_4.png`. Een gevecht begint met openklappen, niet met schuiven: een naad op x 255/0 is dan niet te zien.
+
+## Reeks 2 (30 dec): veertien van de zestien in de ROM
+**Jordi:** "fantastisch, door naar de volgende batch". Keuze van Claude: dromerige werelden (Gnometopia, Hormiga Fields, Shroomville, Cloud Concourse; `r6/droom.py`), grotten (Cueva Club, Mirror Cave, Geyser Grotto, The Stargazer; `grot.py`), spannende plekken (Midnight Line, Blackout Bog, Outer Sielo, Station Unknown; `duister.py`) en gyms (Ground, Fire, Bug, Grass; `gym.py`).
+- **Versie 1 afgekeurd (Jordi, 30 dec):** "het zijn telkens dezelfde fouten", "heel veel is 2d of vlekkerig, in alle backgrounds", "dat moet gewoon goed zijn vanaf nu, dat hoef ik niet te keuren". Sindsdien geldt "De poort" in `r6/OPDRACHT.md`: Claude keurt elke scene vergroot op volume, vlekken, gelijkheid en echte beweging; wat zakt gaat terug naar de tekenaar en komt niet in de galerij.
+- **Oordeel Jordi op versie 2 (30 dec, galerij):** "Uitstekend, dit moet de standaard worden qua kwaliteit". Veertien goed en in de ROM. Bijna: Cueva Club ("De discobal is nog iets te veilig, lukt het om die echt disco te maken? Verder wel goed hoor, lichten mogen denk ik nog wat sneller") en Outer Sielo ("vet, uniek karakter. Mogelijk dat ik die in de toekomst nog wat bizarder wil hebben, maar tof die schaduw, ufo? Die planeet mag nog wat meer bewegen en de kristallen langzaam twinkelen, en misschien af en toe een shooting star oid"); versie 3 loopt.
+- **Laatste Pokémon alleen bij de gymleider (Jordi, 30 dec):** "Alleen bij leader lijkt em wel tof". Herkend aan trainerklasse `Leader`; de leiders zelf staan nog niet in de trainerdata, dus tot dan slaat geen enkele zaal om.
+- **Filmpjes (`s.film`, 30 dec):** een vak van 8x8-tegels wisselt echt van beeld (stoom, vlammen, bellen, een vallende druppel, wiegende bloemen). Maximaal 8 per scene, samen met de rest 512 tegels tegelijk: vanaf 512 staat de tilemap van het menu (met meer kwamen er zwarte blokken in beeld). Boven de 512 laadt de game filmtegels vanzelf pas als hun beeld aan de beurt is (`stock` in `src/fu_battle_bg.c`); `inpakken` controleert de grens. In de emulator getest. Een gym laadt nu bij de laatste Pokémon ook zijn eigen beeld (`map[1]`).
+- **Vellen:** `r6/vel_droom.png`, `vel_grot.png`, `vel_duister.png`, `vel_gym.png`. Niet op onze kaart: de ronde poort in Mirror Cave en de bladplatforms in Hormiga Fields; uit andere zalen van het gymgebouw: mijnpoort (Ground), poort met trom (Bug), beek (Grass).
+- **Kiezen in de game:** buiten en onder de grond per mapsec (`sSceneByMapsec`, met `water` als de scene ook op het water klopt), gyms per zaal (`sSceneByGym`, alleen bij trainers).
+- **Daarna: alle plekken die nog geen eigen beeld hebben (Jordi, 31 dec: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt").** Nageteld tegen `sSceneByMapsec`: 34 plekken, in groepen per tekenaar:
+
+| Groep | Plekken |
+|---|---|
+| ijs en hoogte | Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay |
+| oud volk | Inti Trail, Silent Ruins, Las Ruincas, Temple of Change |
+| steen en ruimte | Luna Seca, Mesa Perdida, Machu Pikachu, Placeholder Town |
+| spoor en rivier | Riel Road, Rusty Rails, Corriente Walk, Mercanoa |
+| kust | Tango Coast, Último Puerto, Puerto Siesta, Islas Curiosas |
+| groen | Yerba Road, Malbeca, Chocolago, Copa Cabaña |
+| rood en droog | Rocoto Road, San Picante, Terrazul, Buenas Tazas |
+| steden | La Caltura, Malos Aires, Rio de Saudade, Switi Moksi City |
+| water | onder water, Aguarriba |
+
+**Daarna extra's.** Jordi (31 dec): "ja en ook nog extras"; "dingen die mogelijk nog op de planning staan, sommige in geebouwen waar mogelijk fights kunnen plaats vinden, specifieke voor de legendaries idd". De invulling hieronder is van Claude, uit de bestaande plannen:
+
+| Groep | Beelden |
+|---|---|
+| legendaries | Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo |
+| op de planning | Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal in de diepzee, industriële facility (`DUNGEONS.md`, `IDEEEN_OPEN.md`) |
+| Bleb Florp | eigen achtergrond (Jordi, 31 dec: "nog een bleb florp achtergrond ook, daar mag je helemaal los gaan"); hun ringenpatroon, dadaïstisch, zie `VERHAAL.md` en `sprites/dada_team/SPEC.md` |
+| in gebouwen | binnen in de Temple of Change, cable station van La Caltura, een café of eetzaal, een gewone woonkamer, schuilplaats van La Banda, kantoor van de corporatie |
+
+**Stand 31 dec:** alle 34 plekken en alle extra's zijn getekend en staan in de galerij; ze wachten op Jordi. Voor de legendaries ligt geen vindplaats vast: die plekken zijn voorstellen van Claude op basis van intro's en Pokédex-teksten. Ook de binnenruimtes, het dode koraal en de twee ideeën voor Bleb Florp zijn invulling van Claude. Bestanden: `gevechtsachtergronden/r6/g3_*.py` met `vel_g3_*.png`.
+
+Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM
 **Jordi:** "Salterra lijkt meer op een ijszee dan echt een zoutvlakte? Het is óf die zoutformaties, of hetzelfde met water erin, dit is zoutvlakken in het water, waardoor het ijs lijkt, noorderlicht prima, zolang het beweegt is dat goed". Over de nieuwe versies: "ja salterra veel beter nu, deze mogen elkaar afwisselen, gebaseerd op seizoenen zoals irl"; "ja maar de seizoenen mogen in game sneller lopen dan irl"; "aangezien eimand meestal niet een jaar lang een run doet".
 - **Twee versies** (`r5/vel_salterra.png`, in de game: `r5/in_game.png`): droge zoutkorst met ribbels tot aan de horizon, en dezelfde korst met een laagje water waarin de bergen spiegelen.
-- **Seizoenen (invulling Claude):** elke dag op de klok van de speler is een maand, een jaar duurt 12 dagen. Water van december tot en met april, zoals bij Uyuni: 5 dagen nat, 7 dagen droog. Dag 1 van een nieuw spel is januari, dus nat. Aanpassen: `SEASON_DAYS_PER_YEAR` en `IsSalterraWet` in `src/fu_battle_bg.c`.
+- **Seizoenen (elke dag een maand: besloten door Jordi, 30 dec; de rest invulling Claude):** elke dag op de klok van de speler is een maand, een jaar duurt 12 dagen. Water van december tot en met april, zoals bij Uyuni: 5 dagen nat, 7 dagen droog. Dag 1 van een nieuw spel is januari, dus nat. Aanpassen: `SIELO_DAYS_PER_YEAR` in `src/grounded_forms.c` (geldt voor de hele game) en `IsSalterraWet` in `src/fu_battle_bg.c`.
 - **Noorderlicht Helado Heights:** blijft zoals het in de ROM zit (het beweegt).
 
 ## Ronde 4 (30 dec): waterval in de ROM, lucht wacht op Jordi
@@ -51,19 +93,19 @@ Beelden en film: `gevechtsachtergronden/r2/` (ronde 1 ter vergelijking in `r1/`)
 | **Salterra** | Zoutvlakte, buiten | de vlakte onder een laag water: vulkanen, wolken en sterren spiegelen, de spiegel rimpelt, wolken en spiegeling drijven samen voorbij, zoutkorrels in de wind |
 | **Jungle** | Jungleafdaling, Astrazonas (buiten), Canopia | doorzichtige lichtbundels door het bladerdak, vallend water, stromende poel, vallende blaadjes, 's nachts maanlicht en vuurvliegjes |
 | **Helado Heights** | Sneeuwbergen, Dientes Blancos | golvend noorderlicht ('s nachts; overdag een wolkensluier), sneeuw, de tegenstander spiegelt in het ijs |
-| **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de trainer kleurt alles van blauw naar rood |
+| **Kosmos** | trainers binnen de gebouwen van Astrazonas (dus de Cosmic-gym) | sterrennevel boven een planeet, lampen die rond het glazen platform lopen, spiegeling in het glas; bij de laatste Pokémon van de gymleider kleurt alles van blauw naar rood |
 
 **Vaste regels, zodat alles bij elkaar hoort:** horizon op lijn 48; licht van linksboven; platforms met dezelfde vorm, dikte en schaduw; lucht en grond zijn een kleurverloop, geen strepen; niets staat half achter of voor een platform.
 
 Buitenscenes hebben dag, avond en nacht. Alle scenes kleuren langzaam mee met het weer. De schaduw onder zwevers krijgt de kleur van de grond.
 
-**Niet veranderd:** grotten, water, onderwater, legendaries en alle andere plekken houden de achtergrond van Emerald. Moves als Nature Power kijken nog steeds naar de ondergrond, niet naar het beeld. In de battle sim krijgt elk gevecht willekeurig een van de vier of de gewone achtergrond.
+**Niet veranderd:** grotten zonder eigen scene, water, onderwater, legendaries en alle andere plekken houden de achtergrond van Emerald. Moves als Nature Power kijken nog steeds naar de ondergrond, niet naar het beeld. In de battle sim krijgt elk gevecht willekeurig een van alle scenes of de gewone achtergrond.
 
 ## Wat de GBA kan, en wat we gebruiken
 | Mogelijkheid | Grens | Nu |
 |---|---|---|
 | Kleuren in de achtergrond | 16 paletten van 15; in een gevecht zijn 2, 3, 4 en 7 van ons, plus 15 voor de ankers | 60 vaste kleuren + 1 kleur die per beeldlijn verandert (echt verloop) |
-| Tegels | 640 van 8×8 | 310 tot 440 per scene |
+| Tegels | 512 van 8×8 tegelijk | 310 tot 508 per scene, plus filmtegels die per beeld worden geladen |
 | Iets veranderen per beeldlijn (HBlank) | ±270 klokslagen per lijn | kleur, scroll en doorzichtigheid; gemeten: altijd op tijd klaar |
 | Doorzichtigheid | één menging tegelijk, gedeeld met moves | bundels en spiegeling; wijkt vanzelf voor een move |
 | Sprites | 128, 32 KB tegels | 5 tot 14 extra, 64 bytes tot 2 KB |

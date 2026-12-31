@@ -3,9 +3,11 @@
 Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets ervoor staat, staat in `docs/stand/`. Oude, afgeronde lijsten: `docs/stand/TODO_ARCHIEF.md`.
 
 # 1. Kan Claude zelf (van boven naar beneden)
-- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu overal de oude tekeningen uit `spullen9.py`; verdeling per dorp wacht op Jordi. Parasol in één kijkhoek: `parasol.py`, versies A-F naast die van Emerald in `docs/concept/kaarten/parasol/emerald_naast_versies.png`, keuze Jordi. Schermen (13) wachten op Jordi.
-- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura r9 naar natuurstijl A, daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
-- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): zestien af; volgende groep: steden, grotten, gyms en vreemde plekken (Hormiga Fields (Krimpwereld), Placeholder Town (Glitch City), Cloud Concourse (Wolken), Shroomville (Zwammenrijk)). Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6.
+- **Kaarten repareren na de grote keuring** (Jordi, 28 dec: "ga maar los"). Ronde 1 en 2 zijn klaar; volgorde van de rest: huizen (punt 5), plekken die hun naam waarmaken met kliffen en oevers (10, 6, 8), gebouwen met volume (4), figuren (14), rest van de open lijst. Bron: `docs/concept/kaarten/keuring_27dec/README.md`. Dorpsspullen per streek (Jordi, 30 dec, over `spullen10.py`: "is beter, maar niet in alle dorpen, want dit is allemaal regionaal toch"): `dorp.py` gebruikt nu de nieuwe tekeningen in de kijkhoek van Emerald (30 dec, op dezelfde plekken); welke spullen in welke streek horen wacht op Jordi.
+- **Switi Moksi City:** ronde 3 staat klaar en wacht op Jordi (`docs/concept/kaarten/switimoksi/README.md`); daarna itereren en pas dan in de ROM.
+- **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura naar natuurstijl A (let op: r10 is op 30 dec "voor nu" goedgekeurd met de ronde keitjes; eerst Jordi vragen), daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
+- **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): 35 scènes in de ROM; hierna reeks 3. Gymleiders als trainer aanmaken met `Class: Leader`, dan werkt de laatste-Pokémon-stand. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6. De andere zeven gymfinales een voor een (Jordi, 30 dec: "ja bouw de finales maar"), zinnen voor de acht leaders, en geluid bij de barst (`docs/concept/GYM_FINALES.md`).
+- **Gevechtsachtergronden reeks 3 inbouwen**: alle 34 plekken en 18 extra's zijn getekend en staan in de galerij. Zodra Jordi er een goedkeurt: in de ROM en de sim (`sSceneByMapsec` in `src/fu_battle_bg.c`), eerst de ruimte meten. Finales Fire, Dragon, Ice en Poison zijn ingebouwd; hang Dragon en Poison aan hun gymkaart zodra die er is (`sSceneByGym`). Bug wacht op de Gemini-ontwerpen.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
   - **Cloud Concourse (Wolken):** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
   - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
@@ -18,20 +20,27 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Interieurs ronde 9 (Center: pc A of B; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
-| Zestien nieuwe gevechtsachtergronden: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
-| Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin A, B of C; Dragon: De Standbeelden | `docs/concept/GYMS.md` |
+| Interieurs ronde 9: Pokémon Center zoals in Emerald (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Gymfinale van Ground (Salvador): zandloper barst, zaal loopt vol zand | `docs/concept/gevechtsachtergronden/r6/in_game_finale_ground.gif` |
+| Bug-gym: drie ontwerpen maken met Gemini (praalwagens, de hal in rust, de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
+| Gymfinales Fire, Dragon, Ice en Poison (in de galerij afspeelbaar; opnames uit de game `docs/concept/gevechtsachtergronden/r6/in_game_finale_*.gif`), en bij Ice: sneeuwtint uit tijdens de finale? | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Reeks 3 van de gevechtsachtergronden: 34 plekken (kopje Nieuw) en 19 beelden onder Extra's; bij Bleb Florp kiezen tussen voorstel 1 (alles is ingepakt) en 2 (op het plafond) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: De Veelvraat bouwen (Gulpin en Swalot zitten in de dex, 31 dec); Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
+| Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: alle acht af; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
-| La Caltura r10 | `docs/concept/kaarten/lacaltura/r10/` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
+| Levend Sielo spelen: kansen en trek naar smaak? | `docs/concept/ecologie/LIJST.md` |
+| Levend Sielo: weerlijst, en telt wisselend weer mee in gevechten (A, B of C)? | `docs/concept/ecologie/LIJST_WEER.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
-| Sfeerbeeld bij eerste bezoek: bewegend beeld of filmpje? (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
+| Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Trainers: genummerd vel, Kabouter-model, protagonisten (vlechten, baret) | `docs/stand/SPRITES.md` |
+| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; treinplan met Hexpress (`extra_sprites/R4.md`, onderaan; station staat in de ROM, `docs/concept/kaarten/station/`); oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
+| Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
 
@@ -52,7 +61,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 ## Frame 2 opnieuw (Jordi, 26 dec)
 - **Prompts klaar in de Gemini-balie (28 dec)**, alle 89 met zijn eigen woorden; resultaten daar uitlezen: `tools/grounded/gemini_app/README.md`.
-- **Pas beginnen als Jordi het zegt**, in een nieuw gesprek ("we gaan ermee aan de slag in een nieuw gesprek zodra ik dat zeg"). In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
+- **Begonnen (30 dec):** 19 van de 89 af en in de ROM (Sunova, Dundragoon, Abra (regional), Mr. Prime, Blasphlamous, Harpiary, Gumfish, Blobble, Scrapstack, Krickestro, Cholucha, Cuychu, Tillegs, Princadee, Sunperor, Moonkey, Picaraio, Lanymph, Bootoo); Llamauler, Bandolingo en Hummlet staan opnieuw in de balie, de rest wacht op Jordi's Gemini-rondes: `frame2/r3/README.md`. In delen: "In 1 keer gaat sws niet lukken vanwege Gemini limieten".
 - Jordi bepaalt per Pokémon de houding; Claude stelt er geen voor en zet zijn woorden letterlijk in de Gemini-prompt. Feedback, keuringspagina en regels: `docs/concept/sprites/graphics_proef/frame2/keuze_r2/README.md`; zijn oordeel: `OORDEEL.md` in dezelfde map (89 over, 48 goed). Houdingen: alle 89 ingevuld, `HOUDINGEN.md` daar; werkblad https://claude.ai/artifact/Y8DJ2uEUh4KDHkPHGLi5Eo; uitlezen: README daar.
 
 ## Presentatie (Jordi, 22 dec)
@@ -60,12 +69,17 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 - **Gevechtsmuziek kiezen naar DJ Rotom (later, Jordi 22 dec):** "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan". Uit `src/option_menu.c`, naar `src/jukebox.c`.
 - Gevechtsinterface zit in de ROM; zelfde stijl voor tas, team en startmenu; eigen titelscherm en game-intro, daarna (na de kaarten) achtergronden per gebied en arena's: `docs/concept/PRESENTATIE.md`.
 
+## Spelmodi en meerdere saves (Jordi, 30 dec)
+- Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
+- **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
+- Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
+
 ## Losse punten
 - Eigen animaties (`ANIM_FU_*`) per soort aanzetten (Jordi, 18 dec: "Dat komt nog").
 - Kleurvarianten (6 skins per soort, `variant_palettes.h`) voor de nieuwe soorten: later voorleggen.
-- Regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites van de nieuwe soorten ("komt later").
+- Regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk").
 - TM95 Dragon Rush pas later in de game uitdelen (`docs/concept/SOORTEN_WERKWIJZE.md`).
-- Team voor de Cosmic-gym (gym 8, `docs/concept/COSMIC.md`).
+- Team voor de Cosmic-gym (gym 8, Cosmo, `docs/concept/COSMIC.md`).
 - Coathief: A/B-test kleine kleurreparaties (`docs/concept/sprites/coathief/SPEC.md`).
 
 ## Ontwerpen (volledige lijst: `docs/concept/IDEEEN_OPEN.md`; bron: `docs/concept/POKEMON.md` en `IDEEEN.md`; namen: `docs/concept/NAMEN.md`)

@@ -28,6 +28,18 @@ Schroothoop_EventScript_Sign2::
 	msgbox Schroothoop_Text_Sign2, MSGBOX_SIGN
 	end
 
+Schroothoop_EventScript_Sign3::
+	msgbox Schroothoop_Text_Sign3, MSGBOX_SIGN
+	end
+
+Schroothoop_EventScript_Sign4::
+	msgbox Schroothoop_Text_Sign4, MSGBOX_SIGN
+	end
+
+Schroothoop_EventScript_Sign5::
+	msgbox Schroothoop_Text_Sign5, MSGBOX_SIGN
+	end
+
 Schroothoop_Text_Npc1:
 	.string "At night I hear a whistle from the\n"
 	.string "tunnel. There is no line behind\l"
@@ -69,4 +81,19 @@ Schroothoop_Text_Sign1:
 Schroothoop_Text_Sign2:
 	.string "Station Unknown\n"
 	.string "West: Cumbia Canyon$"
+
+Schroothoop_Text_Sign3:
+	.string "Station\p"
+	.string "The rest of the sign has rusted\n"
+	.string "away.$"
+
+Schroothoop_Text_Sign4:
+	.string "Station\p"
+	.string "The rest of the sign has rusted\n"
+	.string "away.$"
+
+Schroothoop_Text_Sign5:
+	.string "Station\p"
+	.string "The rest of the sign has rusted\n"
+	.string "away.$"
 

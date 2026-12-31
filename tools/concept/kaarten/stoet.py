@@ -43,10 +43,10 @@ Z3="""#######B#####
 ......s......"""
 # decor per zaal: (naam, cel linksachter, breed, diep, tekening); samen precies de dichte cellen. Een schot is (naam, lijst cellen).
 W_=lambda n,b,*k:lambda:wagen(n,b,*k)
-P_=lambda s,c,r:(s,c,r,PRAAL[s][0],2,lambda:pronk(s))                                      # praalwagen met een Pokémon
-D1=[P_('pupoodle',0,1),P_('combee',9,1),P_('caterpie',3,4),('bloemwagen',7,4,3,2,W_(3,bloemen,TURK,KALK))]
+P_=lambda s,c,r:(s,c,r,LEVEND[s][0],2,lambda:pronk(s))                                      # praalwagen met een Pokémon
+D1=[P_('snom',0,1),P_('combee',9,1),P_('caterpie',3,4),('bloemwagen',7,4,3,2,W_(3,bloemen,TURK,KALK))]
 D2=[P_('yanma',2,2),P_('durant',8,2),P_('venipede',4,7),('schot',[(0,5),(1,5),(2,5),(3,5)]),('naaitafel',11,8,2,1,naaimachine)]
-D3=[('bloemwagen',10,1,3,2,W_(3,bloemen,TURK,KALK)),P_('paras',4,2),P_('kricketot',0,3),P_('purrpillar',7,8),('verftafel',9,11,2,1,verftafel),
+D3=[('bloemwagen',10,1,3,2,W_(3,bloemen,TURK,KALK)),P_('paras',4,2),P_('kricketot',0,3),P_('ledyba',7,8),('verftafel',9,11,2,1,verftafel),
     ('schot',[(0,6),(1,6)]),('schot',[(c,6) for c in range(3,13)]+[(8,3),(8,4),(8,5)]),('schot',[(3,8),(4,8),(5,8),(3,9),(3,10),(2,10),(1,10)])]
 ZALEN=[dict(t=Z1,x=0,y=21,decor=D1,kleur=[(ROOD,0)]),dict(t=Z2,x=0,y=0,decor=D2,kleur=[(HERA,1)]),dict(t=Z3,x=23,y=0,decor=D3,kleur=[(TURK,0),(MAGR,2)])]
 RAMEN=[[],[(40,0),(88,0),(184,0)],[(24,0),(72,0)],[(28,1)]]      # midden van elk raam in px vanaf de linkerwand, en of hij licht op de vloer geeft
@@ -70,7 +70,7 @@ def wandtex(h):
     t[:5]=1; k[:5]=1; t[0]=0; t[4]=3; t[5:8]=2
     l=h-13; k[l:]=2; t[l]=0; t[l+1]=1; t[l+2]=3; t[l+3:]=1; t[l+3:,7::8]=2; t[l+3:,0::8]=0; t[h-2]=3; t[h-1]=4; return t,k
 def teken():
-    K=Zaal(W,H,2,'stoet'); K.gelijk=dict(GELIJK); vl=np.zeros((H,W),int); wh=np.zeros((H,W),int); D=dict(dansers=[],trommels=[],poorten=[],deuren=[],matten=[],bellen=[],borden=[]); K.los=[]
+    K=Zaal(W,H,2,'stoet'); K.gelijk=dict(GELIJK); vl=np.zeros((H,W),int); wh=np.zeros((H,W),int); D=dict(levend=[],dansers=[],trommels=[],poorten=[],deuren=[],matten=[],bellen=[],borden=[]); K.los=[]
     for z,q in enumerate(ZALEN):
         x0,y0=q['x'],q['y']; vl[y0+3:y0+q['h']-1,x0+1:x0+B+1]=1; wh[y0+1:y0+3,x0+1:x0+B+1]=2
     x0,y0=HAL['x'],HAL['y']; vl[y0+4:y0+HAL['h']-1,x0+1:x0+B+1]=2; wh[y0+1:y0+4,x0+1:x0+B+1]=3; mats=[(q['x']+1+6,q['y']+q['h']-1) for q in ZALEN]+[(x0+7,y0+HAL['h']-1)]
@@ -113,7 +113,7 @@ def teken():
                 cs=set(u[0]); vast={(c,r_) for r_ in hek_ for c in range(B)}; c0,r0=min(c for c,_ in cs),min(r_ for _,r_ in cs); b,d=max(c for c,_ in cs)-c0+1,max(r_ for _,r_ in cs)-r0+1
                 for c,r_ in cs: schaduw((x0+c)*P+(2 if (c-1,r_) not in cs else 0),(y0+r_)*P+(10 if (c-1,r_) in cs or (c+1,r_) in cs else 0),(x0+c)*P+P+(1 if (c+1,r_) not in cs else 0),(y0+r_)*P+P+(1 if (c,r_+1) not in cs else 0))
                 staat(naam,schot([(c-c0,r_-r0) for c,r_ in cs],b,d),x0+c0,y0+r0+d,b)
-            else: c,r_,b,d,f=u; schaduw((x0+c)*P+3,(y0+r_)*P+6,(x0+c+b)*P+3,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b); cs={(c+i,r_+j) for i in range(b) for j in range(d)}
+            else: c,r_,b,d,f=u; schaduw((x0+c)*P+3,(y0+r_)*P+6,(x0+c+b)*P+3,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b); D['levend']+=[(s_,x0+c+k,y0+r_+d-2) for s_,k in LEVEND.get(naam,(0,()))[1]]; cs={(c+i,r_+j) for i in range(b) for j in range(d)}
             assert not cs&dekt,(z,cs&dekt); dekt|=cs
         for r_ in range(1,len(T)):
             for c,ch in enumerate(T[r_]):
@@ -141,7 +141,7 @@ def teken():
     x0,y0=HAL['x']+1,HAL['y']; cx=x0+6; D['matten'].append(mats[3])
     pod=gd.podium(BLAD,lambda i,j:KALK[1 if i+j<3 else 2]); m_=poke('caterpie',ow=True); pod.at(m_,40-m_.w//2,18-m_.h//2); schaduw((cx-2)*P+4,(y0+8)*P,(cx+3)*P+3,(y0+9)*P+9); grond('podium',pod,(cx-2)*P,(y0+7)*P)
     for naam,c,r_,b,d,f,dx in (('volcarona',3,4,7,3,lambda:pronk('volcarona'),0),('zuil',3,8,1,1,lambda:gd.zuil(BLAD),-2),('zuil',9,8,1,1,lambda:gd.zuil(BLAD),2),('bloemwagen',0,11,3,2,W_(3,bloemen,TURK,KALK),0),('ledian',10,11,3,2,lambda:pronk('ledian'),0)):
-        schaduw((x0+c)*P+3+dx,(y0+r_)*P+6,(x0+c+b)*P+3+dx,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b,dx=dx); K.dicht[:,y0+r_:y0+r_+d,x0+c:x0+c+b]=True
+        schaduw((x0+c)*P+3+dx,(y0+r_)*P+6,(x0+c+b)*P+3+dx,(y0+r_+d)*P+1); staat(naam,f(),x0+c,y0+r_+d,b,dx=dx); D['levend']+=[(s_,x0+c+k,y0+r_+d-2) for s_,k in LEVEND.get(naam,(0,()))[1]]; K.dicht[:,y0+r_:y0+r_+d,x0+c:x0+c+b]=True
     D['leader']=(cx,y0+8)
     # ---- deuren achterom, ramen en slingers
     x0,y0=ZALEN[0]['x']+1,ZALEN[0]['y']+2; D['ingang']=(x0+4,y0); D['ingang_voor']=(x0+4,y0+1); grond('deur',deurtje(),D['ingang'][0]*P,y0*P+P-31)
@@ -211,10 +211,13 @@ def plaatje(im,D):
     im=im.crop((0,0,W*P,H*P)).convert('RGBA'); L=[(*d['plek'],d['gfx']) for d in D['dansers']]+[(m[1],m[2],m[0]) for m in MENSEN]
     for x,y,n in sorted(L,key=lambda t:t[1]):
         s=Image.open(REPO+f'graphics/object_events/pics/people/{n}.png'); w=16; a=np.array(s.crop((0,0,w,s.height))); q=np.array(s.getpalette()[:48]).reshape(-1,3).astype(np.uint8); o=np.zeros((*a.shape,4),np.uint8); o[...,:3]=q[a%16]; o[...,3]=(a>0)*255; o=Image.fromarray(o); im.paste(o,(x*P,y*P+P-s.height),o)
+    for n,x,y in sorted(D['levend'],key=lambda t:t[2]): m=Image.fromarray(poke(n.lower(),None,True,False,4 if n in KANT else 0).a); m=m.transpose(0) if KANT.get(n)=='RIGHT' else m; im.paste(m,(x*P-8,y*P-16),m)      # als in de ROM: na de vloer, vóór de wagen
     return im.convert('RGB').resize((W*P*2,H*P*2),0)
 if __name__=='__main__':
     K,D=teken(); f=overlap(K,D); pad=controle(K,D); feest(K,D)
     if len(sys.argv)>2 and sys.argv[1]=='snel':                  # alleen kijken, zonder omzetten: stoet.py snel uit.png
         for v,x,y,o in sorted(K.ob[0],key=lambda t:t[0]): K.g[0].at(o,x,y)
         plaatje(Image.fromarray(K.g[0].a),D).save(sys.argv[2]); sys.exit()
-    assert not f; U=UIT+'data/'; os.makedirs(U,exist_ok=True); K.bouw(U); D['mensen']=MENSEN; im=K.klaar(U,**D,pad=pad); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')
+    assert not f; U=UIT+'data/'; os.makedirs(U,exist_ok=True); K.bouw(U); D['mensen']=MENSEN; D['kant']=KANT; im=K.klaar(U,**D,pad=pad); m_=np.fromfile(U+'zaal.bin','<u2')
+    for _,x,y in D['levend']: m_[y*W+x]=m_[y*W+x]&0xFFF|4<<12               # hoogte 4 in de vloer zelf: een object neemt de hoogte van zijn cel over, met 3 valt de achterrand van de wagen over hem heen
+    m_.tofile(U+'zaal.bin'); im.crop((0,0,W*P,H*P)).save(U+'stand0.png'); plaatje(im,D).save(UIT+'zaal.png')

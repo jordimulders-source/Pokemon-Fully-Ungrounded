@@ -28,3 +28,5 @@ Pacha-kwartet (zie `docs/concept/POKEMON.md` → Legendaries; condor `../kuntura
 - Eindkeuring, Jordi: "bij geen enkel oog is een zichtbaar pupil, voor de rest perfect" → r8: links oogwit boven de pupil (10,16), rechts geel links van de pupil (38,5).
 - **Af (27 nov, Jordi: "commit en push naar main", "hij is af he voor de zekerheid"):** `af/yakuray.png` = `sprite/r8/uku_pacha_r8.png`; op het overzichtsvel onder Legendaries.
 - Ogen (Jordi, 29 nov): op de vraag waarom de koppen verschillende oogkleuren hebben (links wit uit Gemini r2, rechts geel; nooit besloten): "ja, maak de linkse ook maar geel" · "daar heb ik overheen gekeken". Linkeroog (3 wit + 1 lichtcyaan) → geel (index 13); pupil ongewijzigd.
+
+- **Overworld (31 dec):** `overworld/af/` (voor, achter, opzij; ook shiny). Jordi: "yakuray vind ik wel goed". Aangesloten in de game.

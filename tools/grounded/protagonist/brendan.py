@@ -1,0 +1,69 @@
+"""Brendans eigen pixels als basis voor surfen en de Poké Ball (Jordi, 31 dec: "Zucht doe dat dan").
+Elke letter is één pixel uit zijn frame, ingedeeld naar onderdeel; alleen de kleur wordt die van het personage:
+K rand  S s mouw  A onderarm  H h hand  T t romp (eigen kleren op die plek)  P p broek  F f schoen  O R r W w b Poké Ball.
+Eerste kolom van een kaart = x0 in het vak van 32."""
+SURF={0:(6,23,'''
+.....KSTTTTTTSK
+....KASSTTTTSSAK
+...KHHKTTttTTKHHK
+...KhhKtTTTTtKhhK
+....KKKPtTTtPKKK
+.....KFFKttKFFK
+.....KffKPPKffK
+......KK....KK'''),1:(6,23,'''
+.....KStTTTTtSK
+....KASSTTTTSSAK
+...KHhKTTTTTTKhHK
+...KhhKtTTTTtKhhK
+....KKKTTTTTTKKK
+.....KPPPPPPPPK
+......KpPppPpK
+........KKKK'''),2:(6,23,'''
+..........TTTK
+.........KTTTTTTK
+....K...KttTASTTTK
+...KfK.KKtSSASTTTK
+...KFKKPKPSAASKTK
+....KFKPPPAPPPKK
+....KFfPppPHHKK
+.....KFfKKKhhK
+......KK...KK''')}
+BAL={0:(2,23,'''
+..........SKTTTTTTKSK
+.........KSATTTTTKHHK
+.........KSAAKHHKKHhK
+.........KTssKhhTTKK'''),1:(2,23,'''
+..........SKTTTTTTKSK
+.........KSATTTTTTSSK
+.........KSsAAKHHTTK
+.........KTsssKhhTK'''),2:(2,22,'''
+..............OOO
+..........KTOOWRROTK
+.........KASTrRRKTTSK
+.........KSAKOOOwTTSK
+.........KTsKwwwbbTK
+..............www'''),3:(2,17,'''
+.....OOO
+....OWRrO
+...OrKKRrK
+...KbKwKK
+...KwbbWWK
+....KwwwKKKTTTTTTKK
+.....KKKhKSSTTTTSSSKK
+......KHhKSSKTTTTSSKHK
+.......KKKsTTTTTtTKHhK
+.........KTtTTTtTTKKK'''),4:(2,16,'''
+....OOO
+...OWRrO
+..OrKKRR
+..KbKwKK
+..KwbbWwK
+...KwwwK........SSSKK
+....KKKKSSSTTTTTSSSKHK
+....KHhKKASTTTTTSSSHhK
+.....KKKKsSTttTTTKKKK
+........KKTTTTTTttK
+.........KTtTTTttTK''')}
+BALKLEUR=dict(O=(123,65,65),R=(255,98,90),r=(197,65,65),W=(255,255,255),w=(222,230,238),b=(57,74,123))
+def lees(k):
+    x0,y0,t=k; return {(x0+x,y0+y):c for y,r in enumerate(t.strip('\n').split('\n')) for x,c in enumerate(r) if c!='.'}

@@ -2,7 +2,7 @@
 import numpy as np, sys
 from PIL import Image
 D='docs/concept/sprites/protagonist/ow/'
-for k in ('alien','v2','m4'):
+for k in (sys.argv[1:] or ('alien','v2','m4','v3','v4')):
     a=np.array(Image.open(D+f'gemini/{k}_r2.jpg').convert('RGB')).astype(int); H,W,_=a.shape
     # kaders: lichtgrijze verticale lijnen
     grijs=(abs(a-190).max(2)<25); kol=np.nonzero(grijs[:H//4].mean(0)>.5)[0]; rij=np.nonzero(grijs[:,:].mean(1)>.5)[0]

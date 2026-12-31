@@ -127,14 +127,14 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "1"
+      "dest_warp_id": "18"
     },
     {
       "x": 53,
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "1"
+      "dest_warp_id": "18"
     }
   ],
   "coord_events": [],

@@ -1,6 +1,6 @@
 # Binnenkanten van de gyms (gestart 26 dec)
 
-Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Er staat nog geen gym leader (die komt later, Jordi); het podium is leeg.
+Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Sinds 31 dec staan alle zes de leaders op hun podium (nog zonder gevecht).
 
 | Gym | Plek | Stand |
 |---|---|---|

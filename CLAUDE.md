@@ -59,13 +59,13 @@ Lees vóór je begint de regels en de stand van jouw onderwerp, niet alles tegel
 - **Game en battle sim lopen altijd parallel** (Jordi, 18 dec): alles wat in de game komt, komt ook in de sim.
 - **Types, abilities en evoluties altijd uit de repo**, nooit uit het geheugen of van internet: veel soorten zijn herzien.
 - **Debugmenu blijft aan** (`DEBUG_OVERWORLD_MENU` en `DEBUG_BATTLE_MENU` in `include/config/debug.h`). Mail en Magikarp-levels niet aanpassen.
-- **ROM-ruimte:** ±10,6 MB vrij (28 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
+- **ROM-ruimte:** ±12,9 MB vrij (31 dec); verdeling in `docs/concept/RUIMTEBEGROTING.md`. Meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat. Bij de 1.0 minstens 512 KB vrij, nooit minder dan 256 KB; meld de ruimte bij elke grote toevoeging zodra we onder 1 MB komen. Kosten per onderdeel: `docs/stand/TECHNIEK.md`.
 - **Grenzen:** flags via `FLAG_GROUNDED(n)`, trainer-id's max. 1199, max. 128 kaarten per kaartgroep; nieuwe save-velden alleen achteraan SaveBlock1.
 
 ## Bouwen en testen
 - Bouwen: `make -j4`, zonder fouten vóór elke push; uitvoer filteren met `make -j4 2>&1 | grep -i error` (`grep "rror:"` mist linkerfouten). Battle sim: `make battlesim -j8`. Bij alleen documenten mag de build over.
 - **Geen ROM versturen** tenzij Jordi erom vraagt.
-- Emulatortests en screenshots alleen voor wat nieuw of riskant is (warps, scripts, mechanics): `python3 tools/grounded/maptools/testrom.py` (`docs/lessen/TESTEN.md`; emulator draait op `python3.11`). Testkaart: `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
+- Emulatortests en screenshots alleen voor wat nieuw of riskant is (warps, scripts, mechanics): `python3 tools/grounded/maptools/testrom.py` (`docs/lessen/TESTEN.md`; emulator draait op `python3.11`). **Alleen op Sielo-kaarten testen (Jordi, 31 dec: "vanaf nu test je alles in fully ungrounded, niet meer in emerald"):** `warp MAP_RUINESTAD, x, y`, niet MAP_TEST_MAP; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
 - `make check` (alle tests, ±15 min, in de achtergrond) moet sinds 30 dec **0 FAILED** geven; een rode test is een bug of een bewuste wijziging: dan de test aanpassen, nooit uitzetten. 15 keer ASSUMPTIONS_FAILED is normaal (dingen die niet in onze game zitten).
 - Gebruik de bestaande tools in plaats van ze opnieuw te schrijven (`tools/grounded/README.md`).
 
@@ -82,7 +82,7 @@ Fase: concept + skelet; de hele regio staat als beta-wereld in de ROM. Takenlijs
 
 | Onderdeel | Stand |
 |---|---|
-| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 567 nummers |
+| Pokémon | alle 137 nieuwe soorten compleet in de ROM en de sim (stats, moves, cries, Pokédex); dex 569 nummers |
 | Sprites | fronts, ruggen en iconen af; frame 2 van 89 soorten opnieuw via Gemini, pas als Jordi het zegt; trainers van Sielo lopen |
 | Kaarten | alle plekken beloopbaar, keuringsronde 1 gerepareerd, rest van de keuring is open werk voor Claude |
 | Gyms en dungeons | acht gebouwen, zes speelbare gympuzzels en zeven dungeons in de ROM; wachten op Jordi's oordeel, net als de proef met een eigen vorm (Nevado Pass, Rusty Rails (Spoortunnel)) |

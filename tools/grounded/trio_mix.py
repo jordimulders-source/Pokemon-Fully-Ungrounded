@@ -216,7 +216,7 @@ def main():
             write_wav(OUT + name + '.wav', y[a:b], OUT_RATE, 60, None)
             label = 'DirectSoundWaveData_' + name
             if label + '::' not in inc:
-                inc = inc.rstrip('\n') + '\n\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/fu/%s.bin"\n' % (label, name)
+                inc = inc.rstrip('\n') + '\n\n\tsample_sectie %s\n\t.align 2\n%s::\n\t.incbin "sound/direct_sound_samples/fu/%s.bin"\n' % (label, label, name)
             print(name, b - a, 'samples')
     open(DATA, 'w').write(inc)
 

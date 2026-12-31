@@ -6,8 +6,8 @@
 
 ## In cijfers
 
-- **601 soorten**, regional forms meegeteld (567 dexnummers).
-- **449** in het wild, **131** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
+- **603 soorten**, regional forms meegeteld (569 dexnummers).
+- **451** in het wild, **131** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
 - 59 plekken, 57 gras- en grottabellen, 20 surftabellen, 31 vistabellen.
 
 ## Zo werkt het
@@ -25,15 +25,15 @@ Aantal lijnen dat je vóór die gym in het wild kunt vangen (opgeteld, op type v
 
 | Vóór | Bug | Cosmic | Dark | Dragon | Electric | Fairy | Fighting | Fire | Flying | Ghost | Grass | Ground | Ice | Normal | Poison | Psychic | Rock | Steel | Water |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| gym 1 | 1 | 0 | 2 | 0 | 3 | 1 | 2 | 0 | 2 | 2 | 0 | 5 | 0 | 5 | 1 | 1 | 3 | 3 | 3 |
-| gym 2 | 7 | 0 | 10 | 1 | 7 | 3 | 3 | 2 | 6 | 3 | 1 | 8 | 15 | 7 | 7 | 2 | 3 | 7 | 5 |
-| gym 3 | 10 | 10 | 12 | 3 | 8 | 6 | 5 | 9 | 10 | 5 | 5 | 18 | 15 | 8 | 10 | 5 | 8 | 10 | 6 |
-| gym 4 | 13 | 11 | 14 | 7 | 11 | 8 | 7 | 12 | 22 | 13 | 12 | 23 | 15 | 18 | 12 | 12 | 11 | 12 | 17 |
-| gym 5 | 22 | 12 | 16 | 8 | 15 | 11 | 9 | 15 | 30 | 16 | 20 | 26 | 17 | 29 | 18 | 13 | 14 | 14 | 39 |
-| gym 6 | 31 | 12 | 20 | 12 | 21 | 13 | 10 | 16 | 38 | 24 | 30 | 27 | 17 | 37 | 26 | 15 | 14 | 15 | 50 |
-| gym 7 | 31 | 12 | 21 | 14 | 23 | 16 | 10 | 17 | 40 | 25 | 32 | 27 | 17 | 39 | 26 | 16 | 14 | 15 | 50 |
-| gym 8 | 31 | 12 | 21 | 14 | 23 | 16 | 10 | 17 | 40 | 25 | 32 | 27 | 17 | 39 | 26 | 16 | 14 | 15 | 50 |
-| League | 31 | 12 | 21 | 14 | 23 | 16 | 10 | 17 | 40 | 25 | 32 | 27 | 17 | 39 | 26 | 16 | 14 | 15 | 50 |
+| gym 1 | 1 | 0 | 2 | 0 | 3 | 0 | 2 | 0 | 2 | 2 | 0 | 5 | 0 | 5 | 1 | 1 | 3 | 3 | 3 |
+| gym 2 | 7 | 0 | 10 | 1 | 7 | 2 | 3 | 2 | 6 | 3 | 1 | 8 | 15 | 7 | 8 | 2 | 3 | 7 | 5 |
+| gym 3 | 10 | 10 | 12 | 3 | 8 | 5 | 5 | 9 | 10 | 5 | 5 | 18 | 15 | 8 | 11 | 5 | 8 | 10 | 6 |
+| gym 4 | 13 | 11 | 14 | 7 | 11 | 7 | 7 | 12 | 22 | 13 | 12 | 23 | 15 | 18 | 13 | 12 | 11 | 12 | 17 |
+| gym 5 | 22 | 12 | 16 | 8 | 15 | 10 | 9 | 15 | 30 | 16 | 18 | 26 | 17 | 27 | 19 | 13 | 14 | 14 | 39 |
+| gym 6 | 31 | 12 | 20 | 12 | 21 | 12 | 10 | 16 | 38 | 24 | 28 | 27 | 17 | 35 | 27 | 15 | 14 | 15 | 50 |
+| gym 7 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
+| gym 8 | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
+| League | 31 | 12 | 21 | 14 | 23 | 15 | 10 | 17 | 40 | 25 | 29 | 27 | 17 | 36 | 27 | 16 | 14 | 15 | 50 |
 
 ## Per plek
 
@@ -43,7 +43,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Altiplano Trail (Hoogvlakte) | hoogvlakte | 3–6 | **Mudbray**, **Kiskiddo**, **Minccino**, **Nickit**, **Poochyena**, **Cuyby**, **Sandshrew**, **Tillegs**, **Natu**, **Zapacha**, **Eevee**, **Gnomini** | – | **Magikarp**, **Barboach**, **Poliwag** |
+| Altiplano Trail (Hoogvlakte) | hoogvlakte | 3–6 | **Mudbray**, **Kiskiddo**, **Minccino**, **Nickit**, **Poochyena**, **Cuyby**, **Sandshrew**, **Tillegs**, **Natu**, **Zapacha**, **Eevee**, **Geodude** | – | **Magikarp**, **Barboach**, **Poliwag** |
 | Rusty Rails (Spoortunnel) | grot, industrie | 6–8 | **Timburr**, **Magnemite**, **Machop**, **Geodude**, **Rolycoly**, **Voltorb**, **Drilbur**, **Whismur**, **Gastly**, **Aron**, **Scrapstack**, **Sableye** | – | – |
 
 ### Vóór gym 2
@@ -52,7 +52,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 |---|---|---|---|---|---|
 | Nevado Pass (Bergroute) | hoogvlakte, sneeuw | 8–12 | **Caterpie**, **Wooloo**, **Wooper**, **Ledyba**, **Kricketot**, **Delibird**, **Hummlet**, **Swablu (regional)**, **Blipbug**, **Rufflet (regional)**, **Smoochum**, **Cryogonal** | – | Magikarp, **Wooper**, Barboach, Poliwag, **Poliwag (regional)** |
 | Mirror Cave (IJsgrot) | sneeuw, vrieskou, grot | 11–13 | **Snover**, **Snom**, **Sloshie**, **Swinub**, **Bergmite**, **Spheal**, **Vulpix (Alola)**, **Sneasel**, **Sandshrew (Alola)**, **Globsnail**, **Absol**, **Frigibax** | – | – |
-| Riel Road (Spoorroute) | industrie, hoogvlakte, grasland | 16–18 | **Grimer (Hoenn)**, **Stunky**, **Flytron**, Voltorb, **Purrloin**, **Pawniard**, **Abra (regional)**, **Scraggy**, **Meowth (Galar)**, **Tinkatink**, **Rotom**, **Toxel** | – | Magikarp, Barboach, Poliwag, **Wooper** |
+| Riel Road (Spoorroute) | industrie, hoogvlakte, grasland | 16–18 | **Grimer (Hoenn)**, **Stunky**, **Flytron**, **Gulpin**, **Purrloin**, **Pawniard**, **Abra (regional)**, **Scraggy**, **Meowth (Galar)**, **Tinkatink**, **Rotom**, **Toxel** | – | Magikarp, Barboach, Poliwag, **Wooper** |
 | Station Unknown (Schroothoop) | industrie | 18–21 | **Purrloin**, **Grimer (Hoenn)**, **Stunky**, **Koffing**, **Trubbish**, Scrapstack, **Scraggy**, **Houndour**, **Growlithe**, **Kadabra (regional)**, **Rotom**, **Tinkatink** | – | – |
 
 ### Vóór gym 3
@@ -70,7 +70,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Poncho Pass (Hoge pas) | berg, sneeuw, vrieskou | 25–28 | Mudbray, **Frosmoth**, **Mankey**, **Bronzor**, **Deerling (Winter)**, **Teddiursa**, **Chiselcub**, **Rufflet**, **Nosepass**, **Larvitar**, **Bagon**, **Deino** | – | – |
+| Poncho Pass (Hoge pas) | berg, sneeuw, vrieskou | 25–28 | Mudbray, **Frosmoth**, **Mankey**, **Bronzor**, **Deerling**, **Teddiursa**, **Chiselcub**, **Rufflet**, **Nosepass**, **Larvitar**, **Bagon**, **Deino** | – | – |
 | Cueva Club (Discogrot) | feest | 28–32 | **Spinda**, **Oricorio (Baile)**, **Lotad (regional)**, **Oricorio (Sensu)**, **Mime Jr.**, **Oricorio (Pau)**, **Oricorio (Cumbia)**, **Oricorio (Samba)**, **Oricorio (Pom Pom)**, **Oricorio (Tango)**, **Loudred**, **Axolaunch** | – | – |
 | Orilla Walk (Meerroute) | grasland, hoogvlakte, zoetwater (water) | 28–31 | **Sunkern**, **Taillow**, **Budew**, **Oddish**, **Nincada**, **Zangoose**, **Sipmate**, **Pupoodle**, **Abra**, **Munchlax**, **Pichu**, **Happiny** | **Swanna**, **Palpitoad**, **Psyduck**, **Buizel**, **Quaxwell** | **Quagsire**, **Palpitoad**, Poliwag, **Whiscash**, **Slowpoke**, Gumfish, **Dratini**, **Feebas** |
 | Alto Bay (Hoog meer) | zoetwater, hoogvlakte | 30–33 | **Lotad**, **Surskit**, **Tympole**, **Ducklett**, **Thievul**, **Bidoof**, **Psyduck**, **Slowpoke**, **Buizel**, **Xatu**, **Quaxly**, **Orbeetle** | **Ducklett**, **Golduck**, **Slowpoke**, **Buizel**, **Quaxwell** | **Poliwhirl**, **Tympole**, **Whiscash**, **Gyarados**, **Slowpoke**, **Blobble**, **Dratini**, **Feebas** |
@@ -81,26 +81,26 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
 | Pincho Road (Cactuswoestijn) | woestijn | 36–38 | **Hippowdon**, **Cacturne**, **Krokorok**, **Vibrava**, Bramblin, **Durant**, **Sandaconda**, **Centiskorch**, **Kudoro**, **Larvesta**, **Gabite**, **Brainglass** | – | Magikarp, Barboach, Whiscash, Gyarados |
-| Dientes Blancos (Sneeuwtoppen) | sneeuw, vrieskou, berg | 38–41 | **Saunowman**, **Piloswine**, **Abomasnow**, Bergmite, **Eiscue**, Sneasel, **Sealeo**, **Sawsbuck (Winter)**, **Clionice**, **Ninetales (Alola)**, Frigibax, **Jynx (regional)** | – | – |
+| Dientes Blancos (Sneeuwtoppen) | sneeuw, vrieskou, berg | 38–41 | **Saunowman**, **Piloswine**, **Abomasnow**, Bergmite, **Eiscue**, Sneasel, **Sealeo**, **Sawsbuck**, **Clionice**, **Ninetales (Alola)**, Frigibax, **Jynx (regional)** | – | – |
 | Cumbia Canyon (Kloven) | berg, grot, woestijn | 38–40 | **Gurdurr**, **Spinarak**, **Graveler**, **Machoke**, **Ferroseed**, **Glimmet**, **Braviary**, **Mosaguar**, **Marowak**, Absol, **Hitmonchan (regional)**, **Pupitar** | – | Magikarp, Whiscash, Barboach, Gyarados |
-| Malbeca (Wijnvallei) | grasland, zoetwater (water) | 39–41 | **Doduo**, **Hornlet**, **Deerling (Summer)**, **Flabébé (Red)**, **Bouffalant**, **Ponyta**, **Miltank**, **Flabébé (Yellow)**, **Heatmor**, **Tauros**, **Poltchageist**, **Heracross** | – | Palpitoad, Gyarados, Poliwhirl, **Basculin (White Striped)**, Gumfish, **Slowbro**, Feebas, **Dragonair** |
-| Terrazul (Kloofdorp) | hoogvlakte, berg | 39–41 | **Sandslash**, Minccino, **Mightyena**, **Princadee**, **Harvestilt**, **Cuychu**, **Dubwool**, Thievul, Zapacha, Eevee, **Gnomad**, Orbeetle | – | – |
-| Chocolago (Meren) | bos, zoetwater | 40–43 | **Shroomish**, **Hoothoot**, **Capybarrel**, **Deerling (Autumn)**, **Pineco**, **Combee**, **Scatterbug**, **Impidimp**, **Stufful**, **Emolga**, **Smeargle**, **Zorua** | **Masquerain**, **Chewtle**, **Stunfisk**, **Dewpider**, **Floatzel** | Poliwhirl, Palpitoad, **Basculin (Red Striped)**, **Basculin (White Striped)**, Blobble, **Slowbro**, Feebas, **Dragonair** |
-| Hielo Viejo (Gletsjer) | sneeuw, vrieskou, kust | 42–45 | **Piloswine**, **Saunowman**, **Abomasnow**, **Eiscue**, **Clionice**, **Sawsbuck (Winter)**, **Avalugg**, **Ninetales (Alola)**, **Sealeo**, Cryogonal, **Jynx (regional)**, **Arctibax** | **Shellder**, **Seel**, **Toxapex**, **Golisopod**, **Lapras** | **Shellder**, **Dewgong**, **Qwilfish**, **Wailmer**, **Pincurchin (regional)**, **Seadra**, **Poliwhirl (regional)**, **Toxapex** |
-| Meltwater Cave (Gletsjergrot) | sneeuw, vrieskou, grot | 43–46 | Frosmoth, Snover, **Piloswine**, Delibird, **Eiscue**, **Avalugg**, **Sawsbuck (Winter)**, **Sandslash (Alola)**, **Yetitowel**, Cryogonal, **Arctibax**, **Walrein** | – | – |
-| Tango Coast (Kustpad) | kust, zee (water) | 44–46 | **Wingull**, **Krabby**, **Swellow**, **Wattrel**, **Wimpod**, **Exeggcute**, **Mareanie**, **Squawkabilly (Yellow)**, **Tropius**, **Sandygast**, **Cramorant**, **Walrein** | **Tentacool**, **Corsola**, **Clauncher**, **Finizen**, **Dhelmise** | **Staryu**, **Arrokuda**, **Remoraid**, **Pincurchin (regional)**, **Horsea**, **Qwilfish**, **Wailmer**, **Pincurchin** |
+| Malbeca (Wijnvallei) | grasland, zoetwater (water) | 39–41 | **Doduo**, **Hornlet**, Deerling, **Flabébé (Red)**, **Bouffalant**, **Ponyta**, **Miltank**, **Flabébé (Yellow)**, **Heatmor**, **Tauros**, **Poltchageist**, **Heracross** | – | Palpitoad, Gyarados, Poliwhirl, **Basculin (White Striped)**, Gumfish, **Slowbro**, Feebas, **Dragonair** |
+| Terrazul (Kloofdorp) | hoogvlakte, berg | 39–41 | **Sandslash**, Minccino, **Mightyena**, **Princadee**, **Harvestilt**, **Cuychu**, **Dubwool**, Thievul, Zapacha, Eevee, **Mudsdale**, Orbeetle | – | – |
+| Chocolago (Meren) | bos, zoetwater | 40–43 | **Shroomish**, **Hoothoot**, **Capybarrel**, Deerling, **Pineco**, **Combee**, **Scatterbug**, **Impidimp**, **Stufful**, **Emolga**, **Smeargle**, **Zorua** | **Masquerain**, **Chewtle**, **Stunfisk**, **Dewpider**, **Floatzel** | Poliwhirl, Palpitoad, **Basculin (Red Striped)**, **Basculin (White Striped)**, Blobble, **Slowbro**, Feebas, **Dragonair** |
+| Hielo Viejo (Gletsjer) | sneeuw, vrieskou, kust | 42–45 | **Piloswine**, **Saunowman**, **Abomasnow**, **Eiscue**, **Clionice**, **Sawsbuck**, **Avalugg**, **Ninetales (Alola)**, **Sealeo**, Cryogonal, **Jynx (regional)**, **Arctibax** | **Shellder**, **Seel**, **Toxapex**, **Golisopod**, **Lapras** | **Shellder**, **Dewgong**, **Qwilfish**, **Wailmer**, **Pincurchin (regional)**, **Seadra**, **Poliwhirl (regional)**, **Toxapex** |
+| Meltwater Cave (Gletsjergrot) | sneeuw, vrieskou, grot | 43–46 | Frosmoth, Snover, **Piloswine**, Delibird, **Eiscue**, **Avalugg**, **Sawsbuck**, **Sandslash (Alola)**, **Yetitowel**, Cryogonal, **Arctibax**, **Walrein** | – | – |
+| Tango Coast (Kustpad) | kust, zee (water) | 44–46 | **Wingull**, **Swalot**, **Krabby**, **Wattrel**, **Wimpod**, **Exeggcute**, **Mareanie**, **Squawkabilly (Yellow)**, **Tropius**, **Sandygast**, **Cramorant**, **Walrein** | **Tentacool**, **Corsola**, **Clauncher**, **Finizen**, **Dhelmise** | **Staryu**, **Arrokuda**, **Remoraid**, **Pincurchin (regional)**, **Horsea**, **Qwilfish**, **Wailmer**, **Pincurchin** |
 
 ### Vóór gym 6
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Yerba Road (Watervalroute) | industrie, jungle, zoetwater (water) | 46–48 | **Garbodor**, **Paras**, **Guaraneye**, **Muk (Hoenn)**, **Slakoth**, **Bellsprout**, **Scrafty**, **Bisharp**, **Perrserker**, **Conkeldurr**, **Ditto**, **Toxtricity (Low Key)** | – | Quagsire, Basculin (Red Striped), Slowpoke, Basculin (White Striped), **Basculin (Blue Striped)**, **Eelektrik**, **Sharpedo**, Dratini |
+| Yerba Road (Watervalroute) | industrie, jungle, zoetwater (water) | 46–48 | **Garbodor**, **Paras**, **Guaraneye**, **Slakoth**, **Bellsprout**, **Scrafty**, **Bisharp**, **Muk (Hoenn)**, **Perrserker**, **Conkeldurr**, **Ditto**, **Toxtricity (Low Key)** | – | Quagsire, Basculin (Red Striped), Slowpoke, Basculin (White Striped), **Basculin (Blue Striped)**, **Eelektrik**, **Sharpedo**, Dratini |
 | Garganta Falls (Waterval) | jungle, zoetwater | 48–50 | **Pikipek**, **Venonat**, **Grubbin**, **Tangela**, **Aipom**, **Picapau**, **Stinkling**, **Joltik**, **Seviper**, **Bootoo**, **Scyther**, **Kecleon** | **Lombre**, Golduck, Dewpider, **Carvanha**, **Tynamo** | Poliwhirl, Basculin (Red Striped), Basculin (White Striped), **Carvanha**, **Tynamo**, **Basculin (Blue Striped)**, Blobble, Dragonair |
 | Hormiga Fields (Krimpwereld) | insecten, paddenstoelen, zoetwater (water) | 50–52 | **Morelull**, **Forretress**, **Venipede**, **Ledian**, **Foongus**, **Kricketune**, **Volbeat**, **Illumise**, **Yanma**, **Galvantula**, **Ninjask**, **Pinsir** | – | Whiscash, Poliwhirl, Basculin (White Striped), Stunfisk, Blobble, Slowbro, Feebas, Dragonair |
 | Marea Coast (Strandroute) | kust, jungle, zee (water) | 51–53 | **Pelipper**, **Gloom**, **Squawkabilly (Green)**, **Kilowattrel**, **Croagunk**, **Chatot**, **Pitaling**, **Squawkabilly (Blue)**, Tropius, Cramorant, Squawkabilly (Yellow), **Palossand** | **Tentacruel**, **Gloom (regional)**, Pincurchin, **Clawitzer**, **Dragalge** | **Kingler**, Staryu, **Octillery**, Pincurchin, Toxapex, **Wailord**, **Tatsugiri (Curly)**, **Tatsugiri (Stretchy)** |
 | Midnight Line (Spooktunnel) | spook, industrie | 44–48 | **Skuntank**, **Weezing**, **Dusclops**, **Banette**, Oricorio (Sensu), **Drowzee**, Misdreavus, **Phantump**, **Lampent**, **Gimmighoul (Roaming)**, **Mimikyu**, **Spiritomb** | – | – |
 | Cloud Concourse (Wolken) | lucht | 44–48 | **Altaria**, Swablu, Castform, Sputnot, Swablu (regional), Skarmory, **Orbiwatch**, **Altaria (regional)**, Axolaunch, Minior (Meteor Red), **Pyrowyrm**, **Drakloak** | – | – |
-| Azul Strait (Zeeroute) | zee, kust | 47–50 | **Pelipper**, Krabby, **Squawkabilly (Green)**, Swellow, **Kilowattrel**, Cramorant, Oricorio (Cumbia), Squawkabilly (Yellow), Tropius, **Squawkabilly (Blue)**, Golisopod, **Palossand** | **Oddish (regional)**, **Inkay**, **Mantyke**, **Frillish**, **Alomomola** | **Barraskewda**, **Tentacruel**, **Lanturn**, Qwilfish, Seadra, **Malamar**, **Tatsugiri (Droopy)**, **Tatsugiri (Curly)** |
+| Azul Strait (Zeeroute) | zee, kust | 47–50 | **Pelipper**, Krabby, **Squawkabilly (Green)**, **Swellow**, **Kilowattrel**, Cramorant, Oricorio (Cumbia), Squawkabilly (Yellow), Tropius, **Squawkabilly (Blue)**, Golisopod, **Palossand** | **Oddish (regional)**, **Inkay**, **Mantyke**, **Frillish**, **Alomomola** | **Barraskewda**, **Tentacruel**, **Lanturn**, Qwilfish, Seadra, **Malamar**, **Tatsugiri (Droopy)**, **Tatsugiri (Curly)** |
 | Onderwater | diepzee, zee | 47–51 | – | **Chinchou**, **Skrelp**, **Malamar**, **Jellicent**, **Corsola (Galar)** | – |
 
 ### Vóór gym 7
@@ -110,8 +110,8 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Placeholder Town (Glitch city) | glitch | 53–56 | **Electrode**, Magnemite, **Buzzquito**, Voltorb, Flytron, **Magneton**, **Missingraph.**, Unown, **Porygon**, **Errorlog**, Rotom, Ditto | – | – |
 | Temple of Change (Psychic tempel) | mystiek, ruïne, zoetwater (water) | 54–57 | Banette, **Noctowl**, **Bronzong**, Mime Jr., **Beheeyem**, **Golurk**, **Cofagrigus**, **Hypno**, **Claydol (regional)**, **Slowpoke (Galar)**, **Poltchageist (Artisan)**, **Alakazam** | Swanna, Masquerain, Chewtle, Floatzel, Lapras | Whiscash, Basculin (Red Striped), Basculin (White Striped), Slowbro, Sharpedo, **Seismitoad**, Feebas, Dratini |
 | Islas Curiosas (Galápagos) | eiland, vulkaan, kust | 56–59 | Vulpix, Wattrel, **Magcargo**, **Bombirdier**, **Houndoom**, **Probopass**, Centiskorch, **Salazzle**, **Coalossal**, Larvesta, **Turtonator**, **Blasphlamous** | Staryu, Corsola, Mantyke, **Palafin**, Alomomola | Tentacruel, Staryu, Kingler, Corsola, Mantyke, Tatsugiri (Droopy), Alomomola, Tatsugiri (Stretchy) |
-| Buenas Tazas (Koffiedorp) | nevelwoud | 58–60 | **Venomoth**, **Deerling (Spring)**, Capsakid, **Flabébé (Orange)**, **Squawkabilly (White)**, **Flabébé (Blue)**, **Pitaleap**, **Trevenant**, **Ursaring**, **Soulibri**, **Purrpillar**, **Zoroark** | – | – |
-| Shady Woods (Nevelwoud) | nevelwoud, zoetwater (water) | 56–59 | **Liepard**, **Noctowl**, **Sawsbuck (Spring)**, **Primeape**, **Squawkabilly (White)**, Emolga, Capsakid, **Ferrothorn**, **Trevenant**, **Roserade**, **Butterfree**, **Zweilous** | Swanna, Surskit, **Araquanid**, Floatzel, **Quaquaval** | Basculin (Red Striped), Quagsire, Carvanha, Stunfisk, Blobble, Slowbro, **Seismitoad**, Dragonair |
+| Buenas Tazas (Koffiedorp) | nevelwoud | 58–60 | **Venomoth**, Deerling, Capsakid, **Flabébé (Orange)**, **Squawkabilly (White)**, **Flabébé (Blue)**, **Pitaleap**, **Trevenant**, **Ursaring**, **Soulibri**, **Purrpillar**, **Zoroark** | – | – |
+| Shady Woods (Nevelwoud) | nevelwoud, zoetwater (water) | 56–59 | **Liepard**, **Noctowl**, Sawsbuck, **Primeape**, **Squawkabilly (White)**, Emolga, Capsakid, **Ferrothorn**, **Trevenant**, **Roserade**, **Butterfree**, **Zweilous** | Swanna, Surskit, **Araquanid**, Floatzel, **Quaquaval** | Basculin (Red Striped), Quagsire, Carvanha, Stunfisk, Blobble, Slowbro, **Seismitoad**, Dragonair |
 | Gnometopia (Fairy wereld) | fee, zoetwater (water) | 57–60 | **Shiinotic**, **Floette (Red)**, Oricorio (Pau), Mime Jr., **Bewear**, **Floette (Yellow)**, **Floette (Blue)**, Clefairy, **Floette (Orange)**, **Flabébé (White)**, **Grimmsnarl**, **Tinkaton** | – | Gyarados, Quagsire, Basculin (White Striped), Stunfisk, Slowbro, Sharpedo, **Seismitoad**, Dragonair |
 | Blackout Bog (Onweersmoeras) | moeras | 58–61 | Capybarrel, Yanma, **Bombirdier**, Bouffalant, Illumise, Zangoose, **Rowmate**, **Hoatoxin**, **Toxicroak**, **Goomy**, **Toxtricity (Amped)**, **Slowbro (Galar)** | Lombre, Stunfisk, Tynamo, **Drednaw**, **Araquanid** | Quagsire, Poliwhirl, Stunfisk, Basculin (Blue Striped), Tynamo, Eelektrik, **Seismitoad**, Feebas |
 
@@ -119,16 +119,16 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Mesa Perdida (Tafelberg) | tafelberg, nevelwoud, zoetwater (water) | 62–66 | **Metapod**, Altaria, Deerling (Spring), **Weepinbell**, Exeggcute, Squawkabilly (White), **Glimmora**, Floette (Orange), Purrpillar, **Shelgon**, **Floette (White)**, **Sliggoo** | Masquerain, Golduck, Swanna, Araquanid, Quaquaval | Tympole, Quagsire, Basculin (White Striped), Stunfisk, Blobble, Slowbro, Dratini, Feebas |
+| Mesa Perdida (Tafelberg) | tafelberg, nevelwoud, zoetwater (water) | 62–66 | **Metapod**, Altaria, Deerling, **Weepinbell**, Exeggcute, Squawkabilly (White), **Glimmora**, Floette (Orange), Purrpillar, **Shelgon**, **Floette (White)**, **Sliggoo** | Masquerain, Golduck, Swanna, Araquanid, Quaquaval | Tympole, Quagsire, Basculin (White Striped), Stunfisk, Blobble, Slowbro, Dratini, Feebas |
 | Corriente Walk (Rivierroute) | jungle, zoetwater | 63–66 | Tangela, **Guarangle**, Gloom, **Ariados**, Squawkabilly (Green), Oricorio (Samba), **Harpiary**, **Toucannon**, **Slaking**, Bootoo, Kecleon, Pinsir | Lotad, Sharpedo, Eelektrik, Drednaw, Lapras | Basculin (Red Striped), Quagsire, Basculin (Blue Striped), Sharpedo, Eelektrik, Blobble, Seismitoad, Dratini |
 | Canopia (Kruinwoud) | jungle, nevelwoud, zoetwater (water) | 63–66 | **Charjabug**, **Guarangle**, **Parasect**, **Breloom**, **Weepinbell**, Heatmor, Chatot, **Harpiary**, **Scolipede**, **Slaking**, Heracross, Pinsir | Lombre, Drednaw, Floatzel, Sharpedo, Quaxly | Gyarados, Basculin (Red Striped), Carvanha, Tynamo, Basculin (Blue Striped), Eelektrik, Sharpedo, Dragonair |
 | Mercanoa (Rivierdorp) | zoetwater, jungle | 64–66 | – | Ducklett, Golduck, Masquerain, Araquanid, Quaquaval | Whiscash, Gyarados, Basculin (White Striped), Stunfisk, Basculin (Blue Striped), Slowbro, Feebas, Dragonair |
 | Último Puerto (Vissersdorp) | kust | 64–67 | Kilowattrel, Kingler, Swellow, Pelipper, Oricorio (Cumbia), Tropius, Cramorant, Squawkabilly (Yellow), Mareanie, Squawkabilly (Blue), Palossand, Golisopod | Gloom (regional), Pincurchin (regional), Wailord, Clawitzer, Dhelmise | Barraskewda, Octillery, Dewgong, Shellder, Dragalge, Seadra, Clawitzer, Tatsugiri (Curly) |
-| Kruinwoud, in de kruinen | nevelwoud, jungle | 63–66 | Noctowl, Venomoth, Primeape, Sawsbuck (Spring), Exeggcute, Floette (Orange), Ferrothorn, Soulibri, Ursaring, Zoroark, Zweilous, **Floette (White)** | – | – |
+| Kruinwoud, in de kruinen | nevelwoud, jungle | 63–66 | Noctowl, Venomoth, Primeape, Sawsbuck, Exeggcute, Floette (Orange), Ferrothorn, Soulibri, Ursaring, Zoroark, Zweilous, **Floette (White)** | – | – |
 | Igapó Forest (Verdronken woud) | moeras, jungle | 65–68 | Capybarrel, Bombirdier, Volbeat, Yanma, Bouffalant, Illumise, Rowmate, Toxicroak, Hoatoxin, Slowbro (Galar), **Sliggoo**, Toxtricity (Amped) | Psyduck, Lombre, Dewpider, Drednaw, Seismitoad | Wooper, Tympole, Basculin (Red Striped), Stunfisk, Carvanha, Basculin (Blue Striped), Tynamo, Eelektrik |
 | Astrazonas (Diepe jungle) | jungle | 68–70 | Aipom, **Amoonguss**, **Parasect**, **Ariados**, Durant, Seviper, Picapau, **Slaking**, **Scolipede**, Bootoo, Heracross, Scyther | – | – |
 | Liana Drop 1 (Jungle-afdaling) | sneeuw, berg, nevelwoud | 66–68 | Swinub, **Excadrill**, Frosmoth, Abomasnow, Delibird, Sneasel, Sandslash (Alola), Ninetales (Alola), Yetitowel, **Hitmontop**, Jynx (regional), **Aggron** | – | – |
-| Liana Drop 2 (Jungle-afdaling) | nevelwoud, jungle | 66–68 | Liepard, Primeape, Venomoth, Sawsbuck (Spring), Emolga, Floette (Blue), Ferrothorn, Purrpillar, Pitaleap, Butterfree, Roserade, Zweilous | – | – |
+| Liana Drop 2 (Jungle-afdaling) | nevelwoud, jungle | 66–68 | Liepard, Primeape, Venomoth, Sawsbuck, Emolga, Floette (Blue), Ferrothorn, Purrpillar, Pitaleap, Butterfree, Roserade, Zweilous | – | – |
 | Liana Drop 3 (Jungle-afdaling) | jungle, nevelwoud | 67–69 | **Guarangle**, Tangela, **Weepinbell**, **Charjabug**, **Parasect**, Heatmor, Durant, Galvantula, **Toucannon**, **Scolipede**, Scyther, Kecleon | – | – |
 | Liana Drop 4 (Jungle-afdaling) | jungle, zoetwater | 67–69 | **Charjabug**, Aipom, **Bibarel**, **Ariados**, **Whirlipede**, Picapau, Seviper, Chatot, **Harpiary**, Galvantula, **Toucannon**, Scyther | – | Poliwhirl, Basculin (Red Striped), Tympole, Basculin (Blue Striped), Slowpoke, Carvanha, Basculin (White Striped), Eelektrik |
 | Shroomville (Zwammenrijk) | paddenstoelen, spook | 66–69 | Dusclops, **Amoonguss**, Shiinotic, **Breloom**, Misdreavus, Marowak, Hypno, Lampent, Mimikyu, **Cursola**, Drakloak, **Gengar** | – | – |
@@ -139,7 +139,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 |---|---|---|---|---|---|
 | Inti Trail 1 (Inkapad) | nevelwoud, ruïne | 34–36 | **Roselia**, Mankey, **Vigoroth**, Venonat, **Trumbeak**, Ferroseed, Pitaling, Phantump, Soulibri, Floette (Blue), Deino, Zorua | – | – |
 | Inti Trail 2 (Inkapad) | ruïne, berg | 35–37 | Bronzong, Unown, Litwick, Sigilyph, Golett, Xatu, **Claydol**, Cofagrigus, **Kadabra**, Gimmighoul (Roaming), Poltchageist (Artisan), Gimmighoul | – | – |
-| Inti Trail 3 (Inkapad) | berg, sneeuw | 36–38 | Machoke, **Mudsdale**, Bronzor, Excadrill, Nosepass, Skarmory, Braviary, Lairon, Mosaguar, Pupitar, **Hitmonlee (regional)**, Shelgon | – | – |
+| Inti Trail 3 (Inkapad) | berg, sneeuw | 36–38 | Machoke, Mudsdale, Bronzor, Excadrill, Nosepass, Skarmory, Braviary, Lairon, Mosaguar, Pupitar, **Hitmonlee (regional)**, Shelgon | – | – |
 | Silent Ruins (Verlaten ruïnes) | ruïne, spook | 34–37 | Duskull, Shuppet, Bronzong, Golett, Cofagrigus, **Haunter**, **Claydol**, Kadabra (regional), Claydol (regional), Gimmighoul (Roaming), Poltchageist (Artisan), Spiritomb | – | – |
 | Outer Sielo (Ruimte) | ruimte | 60–65 | Lunatone, Elgyem, Staryu (regional), Solrock, Beheeyem, **Hauntflare**, Orbiwatch, Minior (Meteor Red), Stellet, **Supernyx**, Metang, **Gengas** | – | – |
 
@@ -201,7 +201,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Victreebel | Grass/Poison | evolutie: Weepinbell, Leaf Stone |
 | Tentacool | Water/Poison | Tango Coast (Kustpad) 60% (surfen) |
 | Tentacruel | Water/Poison | Marea Coast (Strandroute) 60% (surfen); Azul Strait (Zeeroute) 30% (Old Rod); Islas Curiosas (Galápagos) 70% (Old Rod) · evolutie: Tentacool, lv 27 |
-| Geodude | Rock/Ground | Rusty Rails (Spoortunnel) 10%; The Stargazer (Kratergrot) 20% |
+| Geodude | Rock/Ground | Rusty Rails (Spoortunnel) 10%; Altiplano Trail (Hoogvlakte) 1%; The Stargazer (Kratergrot) 20% |
 | Graveler | Rock/Ground | Cumbia Canyon (Kloven) 10% · evolutie: Geodude, lv 25 |
 | Golem | Rock/Ground | evolutie: Graveler, lv 37 |
 | Ponyta | Fire | Malbeca (Wijnvallei) 10% |
@@ -217,7 +217,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Seel | Water | Hielo Viejo (Gletsjer) 30% (surfen) |
 | Dewgong | Ice/Fairy | Hielo Viejo (Gletsjer) 30% (Old Rod); Último Puerto (Vissersdorp) 60% (Good Rod) · evolutie: Seel, lv 34 |
 | Grimer (Hoenn) | Poison/Ground | Riel Road (Spoorroute) 20%; Station Unknown (Schroothoop) 20% |
-| Muk (Hoenn) | Poison/Ground | Yerba Road (Watervalroute) 10% · evolutie: Grimer (Hoenn), lv 38 |
+| Muk (Hoenn) | Poison/Ground | Yerba Road (Watervalroute) 5% · evolutie: Grimer (Hoenn), lv 38 |
 | Shellder | Water | Hielo Viejo (Gletsjer) 70% (Old Rod); Hielo Viejo (Gletsjer) 60% (surfen); Último Puerto (Vissersdorp) 20% (Good Rod) |
 | Cloyster | Water/Ice | evolutie: Shellder, Water Stone |
 | Gastly | Ghost/Poison | Rusty Rails (Spoortunnel) 4% |
@@ -225,9 +225,9 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Gengar | Ghost | Shroomville (Zwammenrijk) 1% · evolutie: Haunter, lv 37 |
 | Drowzee | Psychic | Midnight Line (Spooktunnel) 10% |
 | Hypno | Psychic/Dark | Temple of Change (Psychic tempel) 5%; Shroomville (Zwammenrijk) 5% · evolutie: Drowzee, lv 26 |
-| Krabby | Water | Tango Coast (Kustpad) 20%; Azul Strait (Zeeroute) 20% |
+| Krabby | Water | Tango Coast (Kustpad) 10%; Azul Strait (Zeeroute) 20% |
 | Kingler | Water | Marea Coast (Strandroute) 70% (Old Rod); Islas Curiosas (Galápagos) 60% (Good Rod); Último Puerto (Vissersdorp) 20% · evolutie: Krabby, lv 28 |
-| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
+| Voltorb | Electric | Rusty Rails (Spoortunnel) 10%; Placeholder Town (Glitch city) 10% |
 | Electrode | Electric | Placeholder Town (Glitch city) 20% · evolutie: Voltorb, lv 30 |
 | Exeggcute | Grass/Psychic | Tango Coast (Kustpad) 10%; Kruinwoud, in de kruinen 10%; Mesa Perdida (Tafelberg) 10% |
 | Exeggutor | Grass/Psychic | evolutie: Exeggcute, Leaf Stone |
@@ -320,7 +320,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Kingdra | Water/Dragon | evolutie: Seadra, Dragon Scale |
 | Porygon2 | Electric/Psychic | evolutie: Porygon, Upgrade |
 | Smeargle | Normal | Chocolago (Meren) 1% |
-| Tyrogue | Fighting | The Stargazer (Kratergrot) 4% |
+| Tyrogue | Fighting | The Stargazer (Kratergrot) 4%; trekt rond over 6 plekken |
 | Hitmontop | Fighting | Liana Drop 1 (Jungle-afdaling) 4% · evolutie: Tyrogue, lv 20, Attack = Defense |
 | Smoochum | Ice/Psychic | Nevado Pass (Bergroute) 1% |
 | Miltank | Normal | Malbeca (Wijnvallei) 5% |
@@ -337,7 +337,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Ludicolo | Water/Grass | evolutie: Lombre, Water Stone |
 | Ludicolo (regional) | Ground/Fighting | evolutie: Lombre (regional), Sun Stone |
 | Taillow | Flying | Orilla Walk (Meerroute) 20% |
-| Swellow | Flying | Tango Coast (Kustpad) 10%; Azul Strait (Zeeroute) 10%; Último Puerto (Vissersdorp) 10% · evolutie: Taillow, lv 22 |
+| Swellow | Flying | Azul Strait (Zeeroute) 10%; Último Puerto (Vissersdorp) 10% · evolutie: Taillow, lv 22 |
 | Wingull | Water/Flying | Tango Coast (Kustpad) 20% |
 | Pelipper | Water/Flying | Azul Strait (Zeeroute) 20%; Marea Coast (Strandroute) 20%; Último Puerto (Vissersdorp) 10% · evolutie: Wingull, lv 25 |
 | Surskit | Bug/Water | Alto Bay (Hoog meer) 20%; Shady Woods (Nevelwoud) 30% (surfen) |
@@ -361,6 +361,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Volbeat | Fire/Electric | Hormiga Fields (Krimpwereld) 5%; Igapó Forest (Verdronken woud) 10% |
 | Illumise | Bug/Electric | Hormiga Fields (Krimpwereld) 5%; Blackout Bog (Onweersmoeras) 10%; Igapó Forest (Verdronken woud) 10% |
 | Roselia | Grass/Poison | Inti Trail 1 (Inkapad) 20% · evolutie: Budew, lv 15 |
+| Gulpin | Poison | Riel Road (Spoorroute) 10% |
+| Swalot | Poison | Tango Coast (Kustpad) 20% · evolutie: Gulpin, lv 26 |
 | Carvanha | Water/Dark | Garganta Falls (Waterval) 20% (Good Rod); Garganta Falls (Waterval) 4% (surfen); Shady Woods (Nevelwoud) 60% (Good Rod); Canopia (Kruinwoud) 60% (Good Rod); en 2 meer |
 | Sharpedo | Water/Dark | Yerba Road (Watervalroute) 4% (Super Rod); Temple of Change (Psychic tempel) 40% (Super Rod); Gnometopia (Fairy wereld) 15% (Super Rod); Corriente Walk (Rivierroute) 30% (surfen); en 3 meer · evolutie: Carvanha, lv 28 |
 | Wailmer | Water | Hielo Viejo (Gletsjer) 20% (Good Rod); Tango Coast (Kustpad) 4% (Super Rod) |
@@ -471,7 +473,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Krookodile | Ground/Dark | evolutie: Krokorok, lv 35 |
 | Maractus | Grass | Dulce Dunes (Woestijnroute) 1% |
 | Scraggy | Dark/Fighting | Riel Road (Spoorroute) 5%; Station Unknown (Schroothoop) 5% |
-| Scrafty | Dark/Fighting | Yerba Road (Watervalroute) 5% · evolutie: Scraggy, lv 31 |
+| Scrafty | Dark/Fighting | Yerba Road (Watervalroute) 10% · evolutie: Scraggy, lv 31 |
 | Sigilyph | Cosmic/Flying | Dulce Dunes (Woestijnroute) 10%; Inti Trail 2 (Inkapad) 10% |
 | Yamask | Ghost | Dulce Dunes (Woestijnroute) 10% |
 | Cofagrigus | Ghost | Temple of Change (Psychic tempel) 5%; Silent Ruins (Verlaten ruïnes) 10%; Inti Trail 2 (Inkapad) 5% · evolutie: Yamask, lv 27 |
@@ -483,8 +485,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Cinccino | Normal | evolutie: Minccino, Shiny Stone |
 | Ducklett | Water/Flying | Alto Bay (Hoog meer) 60% (surfen); Alto Bay (Hoog meer) 10%; Mercanoa (Rivierdorp) 60% (surfen) |
 | Swanna | Water/Flying | Orilla Walk (Meerroute) 60% (surfen); Shady Woods (Nevelwoud) 60% (surfen); Temple of Change (Psychic tempel) 60% (surfen); Mesa Perdida (Tafelberg) 5% (surfen) · evolutie: Ducklett, lv 27 |
-| Deerling (Spring) | Normal/Grass | Buenas Tazas (Koffiedorp) 20%; Mesa Perdida (Tafelberg) 10% |
-| Sawsbuck (Spring) | Normal/Grass | Shady Woods (Nevelwoud) 10%; Kruinwoud, in de kruinen 10%; Liana Drop 2 (Jungle-afdaling) 10% · evolutie: Deerling (Spring), lv 26 |
+| Deerling | Normal/Grass | Poncho Pass (Hoge pas) 10%; Chocolago (Meren) 10%; Malbeca (Wijnvallei) 10%; Buenas Tazas (Koffiedorp) 20%; en 1 meer |
+| Sawsbuck | Normal/Grass | Hielo Viejo (Gletsjer) 10%; Dientes Blancos (Sneeuwtoppen) 5%; Meltwater Cave (Gletsjergrot) 5%; Shady Woods (Nevelwoud) 10%; en 2 meer · evolutie: Deerling, lv 26 |
 | Emolga | Electric/Flying | Chocolago (Meren) 4%; Shady Woods (Nevelwoud) 10%; Liana Drop 2 (Jungle-afdaling) 10% |
 | Foongus | Grass/Poison | Hormiga Fields (Krimpwereld) 10% |
 | Amoonguss | Grass/Poison | Astrazonas (Diepe jungle) 20%; Shroomville (Zwammenrijk) 20% · evolutie: Foongus, lv 30 |
@@ -551,7 +553,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Mareanie | Poison/Water | Tango Coast (Kustpad) 5%; Último Puerto (Vissersdorp) 4% |
 | Toxapex | Poison/Water | Hielo Viejo (Gletsjer) 5% (surfen); Hielo Viejo (Gletsjer) 1% (Super Rod); Marea Coast (Strandroute) 40% (Super Rod) · evolutie: Mareanie, lv 33 |
 | Mudbray | Ground | Altiplano Trail (Hoogvlakte) 20%; Poncho Pass (Hoge pas) 20% |
-| Mudsdale | Ground | Inti Trail 3 (Inkapad) 20% · evolutie: Mudbray, lv 30 |
+| Mudsdale | Ground | Terrazul (Kloofdorp) 1%; Inti Trail 3 (Inkapad) 20% · evolutie: Mudbray, lv 30 |
 | Dewpider | Water/Bug | Chocolago (Meren) 4% (surfen); Garganta Falls (Waterval) 5% (surfen); Igapó Forest (Verdronken woud) 5% (surfen) |
 | Araquanid | Water/Bug | Shady Woods (Nevelwoud) 5% (surfen); Blackout Bog (Onweersmoeras) 1% (surfen); Mercanoa (Rivierdorp) 4% (surfen); Mesa Perdida (Tafelberg) 4% (surfen) · evolutie: Dewpider, lv 22 |
 | Morelull | Grass/Fairy | Hormiga Fields (Krimpwereld) 20% |
@@ -684,14 +686,14 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pitarex | Grass/Dragon | evolutie: Pitaleap, lv 48 |
 | Axolaunch | Fire/Fairy | Cueva Club (Discogrot) 1%; Cloud Concourse (Wolken) 4% |
 | Pyrowyrm | Fire/Fairy | Cloud Concourse (Wolken) 1% · evolutie: Axolaunch, lv 35 |
-| Sipmate | Grass/Water | Orilla Walk (Meerroute) 5% |
-| Rowmate | Grass/Water | Blackout Bog (Onweersmoeras) 5%; Igapó Forest (Verdronken woud) 5% · evolutie: Sipmate, lv 26 |
+| Sipmate | Grass/Water | Orilla Walk (Meerroute) 5%; trekt rond over 10 plekken |
+| Rowmate | Grass/Water | Blackout Bog (Onweersmoeras) 5%; Igapó Forest (Verdronken woud) 5%; trekt rond over 10 plekken · evolutie: Sipmate, lv 26 |
 | Flytron | Bug/Electric | Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
 | Buzzquito | Poison/Electric | Placeholder Town (Glitch city) 10% · evolutie: Flytron, lv 30 |
 | Impyre | Fire/Dark | Geyser Grotto (Lagunegrot) 4%; Locro Lagoon (Rode lagune) 1% |
 | Blasphlamous | Fire/Dark | Islas Curiosas (Galápagos) 1% · evolutie: Impyre, lv 32 |
-| Gnomini | Fairy | Altiplano Trail (Hoogvlakte) 1% |
-| Gnomad | Fairy | Terrazul (Kloofdorp) 1% · evolutie: Gnomini, lv 20 |
+| Gnomini | Fairy | trekt rond over 51 plekken |
+| Gnomad | Fairy | trekt rond over 43 plekken · evolutie: Gnomini, lv 20 |
 | Gnometrotter (Rock) | Fairy/Rock | apart: evolutie op een plek, nog niet in de code |
 | Gnometrotter (Ice) | Fairy/Ice | apart: evolutie op een plek, nog niet in de code |
 | Gnometrotter (Grass) | Fairy/Grass | apart: evolutie op een plek, nog niet in de code |
@@ -758,9 +760,6 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Oricorio (Cumbia) | Cueva Club (Discogrot) 5%; Azul Strait (Zeeroute) 5%; Último Puerto (Vissersdorp) 10% |
 | Oricorio (Tango) | Cueva Club (Discogrot) 4% |
 | Oricorio (Samba) | Cueva Club (Discogrot) 5%; Corriente Walk (Rivierroute) 10% |
-| Deerling (Summer) | Malbeca (Wijnvallei) 10% |
-| Deerling (Autumn) | Chocolago (Meren) 10% |
-| Deerling (Winter) | Poncho Pass (Hoge pas) 10% |
 | Squawkabilly (Blue) | Marea Coast (Strandroute) 5%; Azul Strait (Zeeroute) 4%; Último Puerto (Vissersdorp) 4% |
 | Squawkabilly (Yellow) | Tango Coast (Kustpad) 5%; Azul Strait (Zeeroute) 5%; Marea Coast (Strandroute) 1%; Último Puerto (Vissersdorp) 5% |
 | Squawkabilly (White) | Buenas Tazas (Koffiedorp) 10%; Shady Woods (Nevelwoud) 10%; Mesa Perdida (Tafelberg) 10% |
@@ -777,6 +776,57 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Oricorio (Pom Pom) | Cueva Club (Discogrot) 4% |
 | Oricorio (Pau) | Cueva Club (Discogrot) 10%; Gnometopia (Fairy wereld) 10% |
 | Oricorio (Sensu) | Cueva Club (Discogrot) 10%; Midnight Line (Spooktunnel) 10% |
+
+## Levend Sielo: wie er beweegt
+
+Bron: `trek.txt` (besluiten in `ecologie/LIJST.md`). De tabellen hierboven geven de gewone kans; dit komt eroverheen.
+
+| Gast | Waar | Kans | Wanneer |
+|---|---|---|---|
+| Gnomini | Nevado Pass (Bergroute), Mirror Cave (IJsgrot), Riel Road (Spoorroute), Station Unknown (Schroothoop), Rocoto Road (Laguneroute), Locro Lagoon (Rode lagune), Geyser Grotto (Lagunegrot), Dulce Dunes (Woestijnroute) | 2% | elke dag op de helft van deze plekken |
+| Gnomad | 42 plekken, van Luna Seca (Kratervallei) tot Silent Ruins (Verlaten ruïnes) | 1.5% | elke dag op de helft van deze plekken |
+| Gnomini | 42 plekken, van Luna Seca (Kratervallei) tot Silent Ruins (Verlaten ruïnes) | 0.5% | elke dag op de helft van deze plekken |
+| Gnomad | Gnometopia (Fairy wereld) | 12% | altijd |
+| Gnomini | Gnometopia (Fairy wereld) | 8% | altijd |
+| Sipmate | Alto Bay (Hoog meer), Malbeca (Wijnvallei), Chocolago (Meren), Tango Coast (Kustpad), Yerba Road (Watervalroute), Garganta Falls (Waterval), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Corriente Walk (Rivierroute), Canopia (Kruinwoud) | 1.5% | elke dag op de helft van deze plekken |
+| Rowmate | Alto Bay (Hoog meer), Malbeca (Wijnvallei), Chocolago (Meren), Tango Coast (Kustpad), Yerba Road (Watervalroute), Garganta Falls (Waterval), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Corriente Walk (Rivierroute), Canopia (Kruinwoud) | 1.5% | elke dag op de helft van deze plekken |
+| Tyrogue | Poncho Pass (Hoge pas), Painted Mountains (Kleurenberg), Cumbia Canyon (Kloven), Meltwater Cave (Gletsjergrot), Temple of Change (Psychic tempel), Silent Ruins (Verlaten ruïnes) | 2% | elke dag op de helft van deze plekken |
+| Castform | Poncho Pass (Hoge pas), Dientes Blancos (Sneeuwtoppen), Hielo Viejo (Gletsjer), Buenas Tazas (Koffiedorp), Shady Woods (Nevelwoud), Blackout Bog (Onweersmoeras), Inti Trail 3 (Inkapad) | 3% | altijd |
+| Flamigo | Alto Bay (Hoog meer) | 10% | winter |
+| Hummlet | Orilla Walk (Meerroute) | 5% | winter |
+| Taillow | Marea Coast (Strandroute) | 10% | winter |
+| Ducklett | Chocolago (Meren) | 10% | winter |
+| Delibird | Altiplano Trail (Hoogvlakte), Riel Road (Spoorroute) | 5% | winter |
+| Snom | Nevado Pass (Bergroute) | 5% | winter |
+| Sealeo | Tango Coast (Kustpad) | 5% | winter |
+| Walrein | Tango Coast (Kustpad) | 4% | winter |
+| Eiscue | Tango Coast (Kustpad) | 5% | winter |
+| Wailmer | Tango Coast (Kustpad) | 10% | lente, winter |
+
+| Bewoner | Waar | Lente | Zomer | Herfst | Winter |
+|---|---|---|---|---|---|
+| Flamigo | Rocoto Road (Laguneroute) | 100% | 100% | 100% | 33% |
+| Flamigo | Locro Lagoon (Rode lagune) | 100% | 100% | 100% | 33% |
+| Hummlet | Nevado Pass (Bergroute) | 100% | 100% | 100% | 33% |
+| Taillow | Orilla Walk (Meerroute) | 100% | 100% | 100% | 0% |
+| Ducklett | Alto Bay (Hoog meer) | 100% | 100% | 100% | 0% |
+| Ducklett | Alto Bay (Hoog meer) (surfen) | 100% | 100% | 100% | 33% |
+| Sealeo | Hielo Viejo (Gletsjer) | 100% | 100% | 100% | 33% |
+| Sealeo | Dientes Blancos (Sneeuwtoppen) | 100% | 100% | 100% | 33% |
+| Wailmer | Hielo Viejo (Gletsjer) (vissen) | 33% | 100% | 100% | 33% |
+| Wailmer | Tango Coast (Kustpad) (vissen) | 100% | 33% | 33% | 100% |
+| Combee | overal | 150% | 100% | 100% | 33% |
+| Scatterbug | overal | 150% | 100% | 100% | 33% |
+| Metapod | overal | 150% | 100% | 100% | 33% |
+| Butterfree | overal | 150% | 100% | 100% | 33% |
+
+| Buiten, niet in grotten | Overdag | ’s Nachts (20:00–6:00) |
+|---|---|---|
+| Hoothoot, Noctowl, Bootoo, Venonat, Venomoth, Spinarak, Ariados, Volbeat, Illumise, Cleffa, Clefairy, Shuppet, Banette, Duskull, Dusclops, Misdreavus, Purrloin, Liepard, Zorua, Zoroark | 33% | 150% |
+| Taillow, Swellow, Hummlet, Doduo, Pikipek, Trumbeak, Toucannon, Caterpie, Metapod, Butterfree, Ledyba, Ledian, Yanma | 150% | 33% |
+| Combee, Sunkern | 100% | 0% |
+
+De percentages in deze twee tabellen zijn van de gewone kans: 33% = zeldzaam, 0% = weg, 150% = gewoner.
 
 ## Open voor Jordi
 

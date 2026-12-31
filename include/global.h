@@ -1092,14 +1092,6 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
-#define FU_ECO_ROUTES 3
-struct FuEcology // levend Sielo, zie src/fu_ecologie.c
-{
-    s16 lastDay;
-    u8 hunted; // één bit per route: vandaag gejaagd
-    u8 pressure[FU_ECO_ROUTES][12]; // per plek in de gras- of grottabel
-};
-
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1219,7 +1211,6 @@ struct SaveBlock1
     u32 fuDungeons[8]; // stand van de dungeons van Sielo, zie src/fu_dungeons.c
     u8 fuPlacesSeen[40]; // één bit per MAPSEC: plaatsnaam al groot gezien (src/map_name_popup.c)
     u8 fuProtagonist; // wie de speler is + 1 (0 = oude save), zie src/fu_protagonist.c
-    struct FuEcology fuEcology;
 #if FREE_TRAINER_TOWER == FALSE && IS_FRLG
     u32 towerChallengeId;
     struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];

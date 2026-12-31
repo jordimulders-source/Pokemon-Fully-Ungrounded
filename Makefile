@@ -194,6 +194,14 @@ ifneq ($(LTO),0)
   endif
 endif
 
+# Fully Ungrounded: elke functie en array een eigen sectie, zodat --gc-sections alles wat nergens meer gebruikt wordt
+# (oude Hoenn-tilesets, Frontier, enz.) vanzelf uit de ROM laat. Niet in de testbuild: ld_script_test.ld kent .bss.* niet.
+SECTIES :=
+ifneq ($(TEST),1)
+  SECTIES := -ffunction-sections -fdata-sections
+  override CFLAGS += $(SECTIES)
+endif
+
 ifeq ($(ANALYZE),1)
   override CFLAGS += -fanalyzer
 endif
@@ -281,10 +289,11 @@ $(INCLUDE_DIRS)/constants/script_commands.h: $(MISC_TOOL_DIR)/make_scr_cmd_const
 OW_KEEP_HEADER := $(DATA_SRC_SUBDIR)/pokemon/ow_species_keep.h
 OW_KEEP_STAMP := $(OBJ_DIR)/ow_species_keep.stamp
 AUTO_GEN_TARGETS += $(OW_KEEP_STAMP)
-OW_KEEP_DEPS := $(filter-out $(OW_KEEP_HEADER),$(shell find data src include -type f \( -name '*.json' -o -name '*.inc' -o -name '*.s' -o -name '*.pory' -o -name '*.c' -o -name '*.h' -o -name '*.party' \) 2>/dev/null))
-$(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py $(OW_KEEP_DEPS)
+OW_KEEP_DEPS := $(filter-out $(OW_KEEP_HEADER) $(DATA_SRC_SUBDIR)/personages_weg.h,$(shell find data src include -type f \( -name '*.json' -o -name '*.inc' -o -name '*.s' -o -name '*.pory' -o -name '*.c' -o -name '*.h' -o -name '*.party' \) 2>/dev/null))
+$(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py tools/grounded/personages_keep.py $(OW_KEEP_DEPS)
 	@mkdir -p $(@D)
 	python3 tools/grounded/ow_species_keep.py
+	python3 tools/grounded/personages_keep.py
 	@touch $@
 
 # Fully Ungrounded: battle sim, Ungrounded-teams als tegenstander. De header wordt bij elke build opnieuw
@@ -495,11 +504,13 @@ clean-teachables: clean-teachables_intermediates
 	rm -f $(ALL_LEARNABLES_JSON)
 	@touch $(C_SUBDIR)/pokemon.c
 
-$(C_BUILDDIR)/agb_flash.o: override CFLAGS += -fno-toplevel-reorder
+# Deze bestanden kopiëren functies naar RAM en rekenen met hun volgorde: die moet vast blijven.
+$(C_BUILDDIR)/agb_flash.o: override CFLAGS += -fno-toplevel-reorder -fno-function-sections
+$(C_BUILDDIR)/agb_flash_1m.o $(C_BUILDDIR)/agb_flash_mx.o $(C_BUILDDIR)/agb_flash_le.o $(C_BUILDDIR)/decompress.o: override CFLAGS += -fno-function-sections
 # Fully Ungrounded: elke array in pokemon.c een eigen sectie, zodat --gc-sections de sprites van
 # uitgezette soorten/vormen (zie include/config/species_enabled.h) uit de ROM laat.
 $(C_BUILDDIR)/pokemon.o: override CFLAGS += -fdata-sections
-$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init
+$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init $(SECTIES)
 # Annoyingly we can't turn this on just for src/data/trainers.h
 $(C_BUILDDIR)/data.o: CFLAGS += -fno-show-column -fno-diagnostics-show-caret
 

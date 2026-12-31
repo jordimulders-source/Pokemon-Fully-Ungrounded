@@ -1,131 +1,178 @@
 #include "global.h"
 #include "fu_ecologie.h"
+#include "grounded_forms.h"
 #include "random.h"
+#include "rtc.h"
+#include "string_util.h"
 #include "test/test.h"
 #include "wild_encounter.h"
 #include "constants/maps.h"
 
-// Levend Sielo (src/fu_ecologie.c)
+// Levend Sielo (src/fu_ecologie.c): alles volgt uit de klok
 
-#define HOOGVLAKTE MAP_GROUP(MAP_HOOGVLAKTE), MAP_NUM(MAP_HOOGVLAKTE)
-#define P(slot) (gSaveBlock1Ptr->fuEcology.pressure[0][slot])
+#define GOTO(map) (gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(map), gSaveBlock1Ptr->location.mapNum = MAP_NUM(map))
+#define PERCENT(map, area, species) FuEco_GetPercent(MAP_GROUP(map), MAP_NUM(map), area, species)
+#define JANUARY 0
+#define JULY 6
 
-static const struct WildPokemon *Table(u32 mapGroup, u32 mapNum)
+static void SetClock(u32 day, u32 hour)
+{
+    RtcCalcLocalTimeOffset(day, hour, 0, 0);
+}
+
+static const struct WildPokemonHeader *Header(u32 mapGroup, u32 mapNum)
 {
     u32 i;
 
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
     {
         if (gWildMonHeaders[i].mapGroup == mapGroup && gWildMonHeaders[i].mapNum == mapNum)
-            return gWildMonHeaders[i].encounterTypes[0].landMonsInfo->wildPokemon;
-    }
-    return NULL;
-}
-
-static bool32 InAnyOtherTable(enum Species species)
-{
-    u32 i, j;
-
-    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
-    {
-        const struct WildPokemonInfo *info = gWildMonHeaders[i].encounterTypes[0].landMonsInfo;
-        const struct WildPokemonInfo *fish = gWildMonHeaders[i].encounterTypes[0].fishingMonsInfo;
-        const struct WildPokemonInfo *water = gWildMonHeaders[i].encounterTypes[0].waterMonsInfo;
-
-        if (gWildMonHeaders[i].mapGroup == MAP_GROUP(MAP_TEST_MAP) && gWildMonHeaders[i].mapNum == MAP_NUM(MAP_TEST_MAP))
-            continue;
-        for (j = 0; info != NULL && j < NUM_LAND_MONS_ENCOUNTER_SLOTS; j++)
-            if (info->wildPokemon[j].species == species && !FuEco_IsSlotGone(info->wildPokemon, j))
-                return TRUE;
-        for (j = 0; fish != NULL && j < NUM_FISHING_MONS_ENCOUNTER_SLOTS; j++)
-            if (fish->wildPokemon[j].species == species)
-                return TRUE;
-        for (j = 0; water != NULL && j < NUM_WATER_MONS_ENCOUNTER_SLOTS; j++)
-            if (water->wildPokemon[j].species == species)
-                return TRUE;
-    }
-    return FALSE;
-}
-
-static void Reset(void)
-{
-    memset(&gSaveBlock1Ptr->fuEcology, 0, sizeof(gSaveBlock1Ptr->fuEcology));
-}
-
-TEST("Levend Sielo: alles leegjagen laat elke soort ergens in de game en minstens zes per route")
-{
-    static const u8 sMaps[][2] = {{HOOGVLAKTE}, {MAP_GROUP(MAP_BERGROUTE), MAP_NUM(MAP_BERGROUTE)}, {MAP_GROUP(MAP_SPOORROUTE), MAP_NUM(MAP_SPOORROUTE)}};
-    u32 route, slot, n, gone = 0;
-
-    Reset();
-    for (n = 0; n < 40; n++)
-        for (route = 0; route < 3; route++)
-            for (slot = 0; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
-                FuEco_Hunt(sMaps[route][0], sMaps[route][1], Table(sMaps[route][0], sMaps[route][1])[slot].species, 1);
-    for (route = 0; route < 3; route++)
-    {
-        const struct WildPokemon *table = Table(sMaps[route][0], sMaps[route][1]);
-        u32 left = 0;
-
-        for (slot = 0; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
-        {
-            EXPECT(InAnyOtherTable(table[slot].species));
-            if (FuEco_IsSlotGone(table, slot))
-                gone++;
-            else
-                left++;
-        }
-        EXPECT_GE(left, FU_ECO_MIN_LEFT);
-    }
-    EXPECT_GT(gone, 0);
-    Reset();
-}
-
-TEST("Levend Sielo: een verdwenen soort wordt niet meer getrokken en komt na drie dagen rust terug")
-{
-    u32 slot, i, seen = 0;
-    const struct WildPokemon *table = Table(HOOGVLAKTE);
-
-    Reset();
-    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_HOOGVLAKTE);
-    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_HOOGVLAKTE);
-    for (slot = 0; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
-    {
-        FuEco_Hunt(HOOGVLAKTE, table[slot].species, FU_ECO_FULL);
-        if (FuEco_IsSlotGone(table, slot))
             break;
     }
-    EXPECT(slot < NUM_LAND_MONS_ENCOUNTER_SLOTS);
-    for (i = 0; i < 2000; i++)
-        EXPECT_NE(ChooseWildMonIndex_Land(), slot);
+    return &gWildMonHeaders[i];
+}
+#define HEADER(map) Header(MAP_GROUP(map), MAP_NUM(map))
 
-    FuEco_Rest(1); // vandaag gejaagd: telt niet
-    EXPECT_EQ(P(slot), FU_ECO_AWAY);
-    FuEco_Rest(2);
-    EXPECT(FuEco_IsSlotGone(table, slot));
-    FuEco_Rest(1);
-    EXPECT(!FuEco_IsSlotGone(table, slot));
-    for (i = 0; i < 4000; i++)
-        seen += ChooseWildMonIndex_Land() == slot;
-    EXPECT_GT(seen, 0);
-    FuEco_Rest(3);
-    EXPECT_EQ(P(slot), 0);
-    Reset();
+static u32 CountGuests(enum Species species)
+{
+    u32 i, n = 0;
+
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+        n += FuEco_IsGuest(&gWildMonHeaders[i], species);
+    return n;
 }
 
-TEST("Levend Sielo: halve stand is ongeveer de halve kans, en andere kaarten blijven gelijk")
+TEST("Levend Sielo: elke dag van het jaar is Gnomini vóór gym 2 te vinden, nooit op de eerste route, en Gnomad op veel plekken")
+{
+    u32 day, changed = 0, last = 2;
+
+    for (day = 0; day < 24; day++)
+    {
+        u32 here;
+
+        SetClock(day, 12);
+        here = FuEco_IsGuest(HEADER(MAP_BERGROUTE), SPECIES_GNOMINI);
+        EXPECT(here || FuEco_IsGuest(HEADER(MAP_IJSGROT), SPECIES_GNOMINI));
+        EXPECT(!FuEco_IsGuest(HEADER(MAP_HOOGVLAKTE), SPECIES_GNOMINI));
+        EXPECT(!FuEco_IsGuest(HEADER(MAP_SPOORTUNNEL), SPECIES_GNOMINI));
+        EXPECT(FuEco_IsGuest(HEADER(MAP_FEEWERELD), SPECIES_GNOMAD));
+        EXPECT_GT(CountGuests(SPECIES_GNOMAD), 15);
+        EXPECT_EQ(CountGuests(SPECIES_ROWMATE), 5);
+        EXPECT_EQ(CountGuests(SPECIES_TYROGUE), 3);
+        changed += here != last;
+        last = here;
+    }
+    EXPECT_GT(changed, 4);
+}
+
+TEST("Levend Sielo: gasten komen met hun eigen kans, 20% in Gnometopia en 2% op Nevado Pass")
+{
+    u32 i, n, day;
+    u16 species;
+    u8 level;
+
+    SetClock(JANUARY, 12);
+    GOTO(MAP_FEEWERELD);
+    for (i = n = 0; i < 3000; i++)
+    {
+        if (FuEco_PickGuest(WILD_AREA_LAND, &species, &level))
+        {
+            EXPECT(species == SPECIES_GNOMINI || species == SPECIES_GNOMAD);
+            EXPECT(level >= 57 && level <= 60);
+            n++;
+        }
+    }
+    EXPECT_GT(n, 500);
+    EXPECT_LT(n, 700);
+
+    GOTO(MAP_BERGROUTE);
+    for (day = 0; day < 24; day++) // geen winter
+    {
+        SetClock(day, 12);
+        if (GetSieloSeason() != SEASON_WINTER && FuEco_IsGuest(HEADER(MAP_BERGROUTE), SPECIES_GNOMINI))
+            break;
+    }
+    EXPECT_LT(day, 24);
+    for (i = n = 0; i < 4000; i++)
+        n += FuEco_PickGuest(WILD_AREA_LAND, &species, &level);
+    EXPECT_GT(n, 45);
+    EXPECT_LT(n, 120);
+}
+
+TEST("Levend Sielo: Taillow trekt in de winter weg en blijft in de Pokédex te vinden")
 {
     u32 i, seen = 0;
 
-    Reset();
-    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(MAP_HOOGVLAKTE);
-    gSaveBlock1Ptr->location.mapNum = MAP_NUM(MAP_HOOGVLAKTE);
-    P(0) = 6; // 20% -> 10 van 90 = 11,1%
-    for (i = 0; i < 9000; i++)
-        seen += ChooseWildMonIndex_Land() == 0;
-    EXPECT_GT(seen, 850);
-    EXPECT_LT(seen, 1150);
-    FuEco_Hunt(MAP_GROUP(MAP_TEST_MAP), MAP_NUM(MAP_TEST_MAP), SPECIES_EEVEE, 12);
-    EXPECT_EQ(P(10), 0);
-    Reset();
+    GOTO(MAP_MEERROUTE);
+    SetClock(JANUARY, 12);
+    EXPECT_EQ(GetSieloSeason(), SEASON_SUMMER);
+    EXPECT(FuEco_IsHere(HEADER(MAP_MEERROUTE), WILD_AREA_LAND, SPECIES_TAILLOW));
+    EXPECT(!FuEco_IsGuest(HEADER(MAP_STRANDROUTE), SPECIES_TAILLOW));
+    for (i = 0; i < 300; i++)
+        seen += ChooseWildMonIndex_Land() == 1;
+    EXPECT_GT(seen, 0);
+
+    SetClock(JULY, 12);
+    EXPECT_EQ(GetSieloSeason(), SEASON_WINTER);
+    EXPECT(!FuEco_IsHere(HEADER(MAP_MEERROUTE), WILD_AREA_LAND, SPECIES_TAILLOW));
+    EXPECT(FuEco_IsGuest(HEADER(MAP_STRANDROUTE), SPECIES_TAILLOW));
+    EXPECT_EQ(HEADER(MAP_MEERROUTE)->encounterTypes[0].landMonsInfo->wildPokemon[1].species, SPECIES_TAILLOW);
+    for (i = 0; i < 1000; i++)
+        EXPECT_NE(ChooseWildMonIndex_Land(), 1);
+}
+
+TEST("Levend Sielo: dag en nacht werken buiten, niet in grotten, en de Pokédex blijft de plek tonen")
+{
+    SetClock(JANUARY, 12);
+    EXPECT_EQ(PERCENT(MAP_MEREN, WILD_AREA_LAND, SPECIES_HOOTHOOT), 33);
+    EXPECT_EQ(PERCENT(MAP_MEREN, WILD_AREA_LAND, SPECIES_COMBEE), 100);
+    EXPECT_EQ(PERCENT(MAP_KRATERGROT, WILD_AREA_LAND, SPECIES_CLEFAIRY), 100);
+    SetClock(JANUARY, 22);
+    EXPECT_EQ(PERCENT(MAP_MEREN, WILD_AREA_LAND, SPECIES_HOOTHOOT), 150);
+    EXPECT_EQ(PERCENT(MAP_MEREN, WILD_AREA_LAND, SPECIES_COMBEE), 0);
+    EXPECT_EQ(PERCENT(MAP_KRATERGROT, WILD_AREA_LAND, SPECIES_CLEFAIRY), 100);
+    EXPECT(FuEco_IsHere(HEADER(MAP_MEREN), WILD_AREA_LAND, SPECIES_COMBEE));
+}
+
+TEST("Levend Sielo: regional Swablu en Altaria blijven altijd in de wolken")
+{
+    u32 day, hour;
+
+    for (day = 0; day < 12; day++)
+    {
+        for (hour = 0; hour < 24; hour += 12)
+        {
+            SetClock(day, hour);
+            EXPECT_EQ(PERCENT(MAP_WOLKEN, WILD_AREA_LAND, SPECIES_SWABLU_REGIONAL), 100);
+            EXPECT_EQ(PERCENT(MAP_WOLKEN, WILD_AREA_LAND, SPECIES_ALTARIA_REGIONAL), 100);
+        }
+    }
+}
+
+TEST("Levend Sielo: buiten Sielo's eigen regels blijft de gewone verdeling gelijk")
+{
+    u32 i, seen = 0;
+
+    SetClock(JANUARY, 12);
+    GOTO(MAP_HOOGVLAKTE);
+    for (i = 0; i < 4000; i++)
+        seen += ChooseWildMonIndex_Land() == 0; // 20%
+    EXPECT_GT(seen, 700);
+    EXPECT_LT(seen, 900);
+}
+
+TEST("Levend Sielo: de Pokédex zegt wanneer je een soort tegenkomt")
+{
+    u8 text[64];
+
+    FuEco_GetWhenText(text, SPECIES_HOOTHOOT);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Mostly at night")), 0);
+    FuEco_GetWhenText(text, SPECIES_COMBEE);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Only by day, best in spring")), 0);
+    FuEco_GetWhenText(text, SPECIES_GNOMINI);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Moves daily")), 0);
+    FuEco_GetWhenText(text, SPECIES_CASTFORM_NORMAL);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Also in snow, fog, storms")), 0);
+    FuEco_GetWhenText(text, SPECIES_MUDBRAY);
+    EXPECT_EQ(StringCompare(text, COMPOUND_STRING("Any time")), 0);
 }

@@ -367,7 +367,7 @@ def write_bank(bank):
     s = re.sub(r'\n@ yi_samples \{.*?@ \} yi_samples\n', '\n', open(p).read(), flags=re.S)
     blk = ['', '@ yi_samples { (tools/grounded/spc/spc2gba.py)']
     for m in list(bank['mel'].values()) + list(bank['drums'].values()):
-        blk += ['\t.align 2', 'DirectSoundWaveData_%s::' % m['name'], '\t.incbin "%s%s.bin"' % (SAMPLES, m['name']), '']
+        blk += ['\tsample_sectie DirectSoundWaveData_%s' % m['name'], '\t.align 2', 'DirectSoundWaveData_%s::' % m['name'], '\t.incbin "%s%s.bin"' % (SAMPLES, m['name']), '']
     blk.append('@ } yi_samples')
     open(p, 'w').write(s.rstrip('\n') + '\n' + '\n'.join(blk) + '\n')
 

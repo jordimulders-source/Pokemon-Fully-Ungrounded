@@ -1,39 +1,1223 @@
 [
-{"id":"feewereld","naam":"Gnometopia","werk":"Fairy wereld","groep":"Dromerige werelden","kaart":"Feewereld","v":["feewereld","feewereld_2"]},
-{"id":"krimpwereld","naam":"Hormiga Fields","werk":"Krimpwereld","groep":"Dromerige werelden","kaart":"Krimpwereld","v":["krimpwereld","krimpwereld_2"]},
-{"id":"zwammenrijk","naam":"Shroomville","werk":"Zwammenrijk","groep":"Dromerige werelden","kaart":"Zwammenrijk","v":["zwammenrijk","zwammenrijk_2"]},
-{"id":"wolken","naam":"Cloud Concourse","werk":"Wolken","groep":"Dromerige werelden","kaart":"Wolken","v":["wolken","wolken_2"]},
-{"id":"discogrot","naam":"Cueva Club","werk":"Discogrot","groep":"Grotten","kaart":"Discogrot","v":["discogrot","discogrot_2","discogrot_3"]},
-{"id":"ijsgrot","naam":"Mirror Cave","werk":"IJsgrot","groep":"Grotten","kaart":"Ijsgrot","v":["ijsgrot","ijsgrot_2"]},
-{"id":"lagunegrot","naam":"Geyser Grotto","werk":"Lagunegrot","groep":"Grotten","kaart":"Lagunegrot","v":["lagunegrot","lagunegrot_2"]},
-{"id":"kratergrot","naam":"The Stargazer","werk":"Kratergrot","groep":"Grotten","kaart":"Kratergrot","v":["kratergrot","kratergrot_2"]},
-{"id":"spooktunnel","naam":"Midnight Line","werk":"Spooktunnel","groep":"Spannende plekken","kaart":"Spooktunnel","v":["spooktunnel","spooktunnel_2"]},
-{"id":"onweersmoeras","naam":"Blackout Bog","werk":"Onweersmoeras","groep":"Spannende plekken","kaart":"Onweersmoeras","v":["onweersmoeras","onweersmoeras_2"]},
-{"id":"ruimte","naam":"Outer Sielo","werk":"Ruimte","groep":"Spannende plekken","kaart":"Ruimte","v":["ruimte","ruimte_2","ruimte_3"]},
-{"id":"schroothoop","naam":"Station Unknown","werk":"Schroothoop","groep":"Spannende plekken","kaart":"Schroothoop","v":["schroothoop","schroothoop_2"]},
-{"id":"gym_ground","naam":"Ground-gym","werk":"Salterra (avond = laatste Pokémon)","groep":"Gyms","kaart":"Zoutvlakte_Gym","v":["gym_ground","gym_ground_2"]},
-{"id":"gym_fire","naam":"Fire-gym","werk":"San Picante (avond = laatste Pokémon)","groep":"Gyms","kaart":"Woestijndorp_Gym","v":["gym_fire","gym_fire_2"]},
-{"id":"gym_bug","naam":"Bug-gym","werk":"Rio de Saudade (avond = laatste Pokémon)","groep":"Gyms","kaart":"Strandstad_Gym","v":["gym_bug","gym_bug_2"]},
-{"id":"gym_grass","naam":"Grass-gym","werk":"Switi Moksi City (avond = laatste Pokémon)","groep":"Gyms","kaart":"Smeltkroes_Gym","v":["gym_grass","gym_grass_2"]},
-{"id":"salterra","naam":"Salterra","werk":"Zoutvlakte, droog","groep":"In de game","v":["salterra","salterra_2"],"kaart":null},
-{"id":"salterra_nat","naam":"Salterra in de regentijd","werk":"Zoutvlakte, met water","groep":"In de game","v":["salterra_nat","salterra_nat_2"],"kaart":null},
-{"id":"jungle","naam":"Liana Drop","werk":"Jungle-afdaling","groep":"In de game","v":["jungle"],"kaart":null},
-{"id":"helado","naam":"Helado Heights","werk":"Sneeuwbergen","groep":"In de game","v":["helado"],"kaart":null},
-{"id":"kosmos","naam":"Cosmic-gym","werk":"Astrazonas, binnen","groep":"In de game","v":["kosmos"],"kaart":null},
-{"id":"kruinwoud","naam":"Canopia","werk":"Kruinwoud, in de kruinen","groep":"In de game","v":["kruinwoud","kruinwoud_2"],"kaart":"Kruinen"},
-{"id":"astrazonas","naam":"Astrazonas","werk":"Diepe jungle","groep":"In de game","v":["astrazonas"],"kaart":"Diepejungle"},
-{"id":"nevelwoud","naam":"Shady Woods","werk":"Nevelwoud","groep":"In de game","v":["nevelwoud","nevelwoud_2"],"kaart":"Nevelwoud"},
-{"id":"rodelagune","naam":"Locro Lagoon","werk":"Rode lagune","groep":"In de game","v":["rodelagune","rodelagune_2"],"kaart":"RodeLagune"},
-{"id":"zeeroute","naam":"Azul Strait","werk":"Zeeroute","groep":"In de game","v":["zeeroute","zeeroute_2","zeeroute_3"],"kaart":"Zeeroute"},
-{"id":"meerroute","naam":"Orilla Walk","werk":"Meerroute","groep":"In de game","v":["meerroute","meerroute_2"],"kaart":"Meerroute"},
-{"id":"woestijnroute","naam":"Dulce Dunes","werk":"Woestijnroute","groep":"In de game","v":["woestijnroute","woestijnroute_2"],"kaart":"Woestijnroute"},
-{"id":"cactuswoestijn","naam":"Pincho Road","werk":"Cactuswoestijn","groep":"In de game","v":["cactuswoestijn","cactuswoestijn_2"],"kaart":"Cactuswoestijn"},
-{"id":"kloven","naam":"Cumbia Canyon","werk":"diepe rotskloof","groep":"In de game","v":["kloven","kloven_2"],"kaart":"Kloven"},
-{"id":"strandroute","naam":"Marea Coast","werk":"Strandroute","groep":"In de game","v":["strandroute","strandroute_2","strandroute_3"],"kaart":"Strandroute"},
-{"id":"waterval","naam":"Garganta Falls","werk":"Waterval","groep":"In de game","v":["waterval","waterval_2"],"kaart":"Waterval"},
-{"id":"sneeuwtoppen","naam":"Dientes Blancos","werk":"Sneeuwtoppen","groep":"In de game","v":["sneeuwtoppen","sneeuwtoppen_2","sneeuwtoppen_3","sneeuwtoppen_4","sneeuwtoppen_5"],"kaart":"Sneeuwtoppen"},
-{"id":"hoogvlakte","naam":"Altiplano Trail","werk":"Hoogvlakte","groep":"In de game","v":["hoogvlakte","hoogvlakte_2","hoogvlakte_3","hoogvlakte_4"],"kaart":"Hoogvlakte"},
-{"id":"verdronkenwoud","naam":"Igapó Forest","werk":"Verdronken woud","groep":"In de game","v":["verdronkenwoud","verdronkenwoud_2","verdronkenwoud_3","verdronkenwoud_4"],"kaart":"Verdronkenwoud"},
-{"id":"bergroute","naam":"Nevado Pass","werk":"Bergroute","groep":"In de game","v":["bergroute","bergroute_2","bergroute_3"],"kaart":"Bergroute"},
-{"id":"kleurenberg","naam":"Painted Mountains","werk":"Kleurenberg","groep":"In de game","v":["kleurenberg","kleurenberg_2","kleurenberg_3","kleurenberg_4"],"kaart":"Kleurenberg"}
+{
+"id": "fin_fire",
+"naam": "Fire-gym",
+"werk": "Finale",
+"groep": "Gymfinales",
+"v": [
+"finale_fire_a_1"
+],
+"kaart": null,
+"rust": "gym_fire_a",
+"reeks": [
+[
+"finale_fire_a_b1",
+7,
+1,
+0
+],
+[
+"finale_fire_a_b2",
+7,
+1,
+0
+],
+[
+"finale_fire_a_b3",
+7,
+2,
+0
+],
+[
+"finale_fire_a_b4",
+7,
+2,
+0
+],
+[
+"finale_fire_a_b5",
+7,
+2,
+0
+],
+[
+"finale_fire_a_b6",
+7,
+3,
+0
+],
+[
+"finale_fire_a_b7",
+12,
+4,
+6
+],
+[
+"finale_fire_a_b8",
+12,
+2,
+0
+],
+[
+"finale_fire_a_b9",
+12,
+1,
+0
+]
+]
+},
+{
+"id": "fin_dragon",
+"naam": "Dragon-gym",
+"werk": "Finale",
+"groep": "Gymfinales",
+"v": [
+"finale_dragon_1"
+],
+"kaart": null,
+"rust": "gym_dragon",
+"reeks": [
+[
+"finale_dragon_b1",
+9,
+1,
+0
+],
+[
+"finale_dragon_b2",
+9,
+1,
+0
+],
+[
+"finale_dragon_b3",
+9,
+2,
+0
+],
+[
+"finale_dragon_b4",
+8,
+3,
+0
+],
+[
+"finale_dragon_b5",
+8,
+3,
+0
+],
+[
+"finale_dragon_b6",
+7,
+4,
+6
+],
+[
+"finale_dragon_b7",
+8,
+4,
+0
+],
+[
+"finale_dragon_b8",
+9,
+3,
+0
+],
+[
+"finale_dragon_b9",
+9,
+2,
+0
+],
+[
+"finale_dragon_b10",
+9,
+0,
+0
+]
+]
+},
+{
+"id": "fin_poison",
+"naam": "Poison-gym",
+"werk": "Finale",
+"groep": "Gymfinales",
+"v": [
+"finale_poison_1"
+],
+"kaart": null,
+"rust": "gym_poison",
+"reeks": [
+[
+"finale_poison_b1",
+9,
+0,
+0
+],
+[
+"finale_poison_b2",
+9,
+0,
+0
+],
+[
+"finale_poison_b3",
+8,
+0,
+0
+],
+[
+"finale_poison_b4",
+8,
+1,
+0
+],
+[
+"finale_poison_b5",
+9,
+1,
+0
+],
+[
+"finale_poison_b6",
+14,
+3,
+5
+],
+[
+"finale_poison_b7",
+12,
+1,
+0
+],
+[
+"finale_poison_b8",
+12,
+0,
+0
+]
+]
+},
+{
+"id": "fin_ice",
+"naam": "Ice-gym",
+"werk": "Finale",
+"groep": "Gymfinales",
+"v": [
+"finale_ice_2_1"
+],
+"kaart": null,
+"rust": "gym_ice",
+"reeks": [
+[
+"finale_ice_2_b1",
+9,
+1,
+0
+],
+[
+"finale_ice_2_b2",
+8,
+1,
+0
+],
+[
+"finale_ice_2_b3",
+8,
+2,
+0
+],
+[
+"finale_ice_2_b4",
+9,
+2,
+0
+],
+[
+"finale_ice_2_b5",
+9,
+3,
+0
+],
+[
+"finale_ice_2_b6",
+8,
+5,
+6
+],
+[
+"finale_ice_2_b7",
+8,
+4,
+0
+],
+[
+"finale_ice_2_b8",
+9,
+3,
+0
+],
+[
+"finale_ice_2_b9",
+10,
+2,
+0
+],
+[
+"finale_ice_2_b10",
+12,
+1,
+0
+]
+]
+},
+{
+"id": "verlatenruines",
+"naam": "Silent Ruins",
+"werk": "Verlaten ruïnes",
+"groep": "Nieuw",
+"v": [
+"verlatenruines"
+],
+"kaart": "VerlatenRuines"
+},
+{
+"id": "ruinestad",
+"naam": "Las Ruincas",
+"werk": "Ruïnestad",
+"groep": "Nieuw",
+"v": [
+"ruinestad"
+],
+"kaart": "Ruinestad"
+},
+{
+"id": "psychictempel",
+"naam": "Temple of Change",
+"werk": "Psychic tempel",
+"groep": "Nieuw",
+"v": [
+"psychictempel"
+],
+"kaart": "Psychictempel"
+},
+{
+"id": "inkapad",
+"naam": "Inti Trail",
+"werk": "Inkapad",
+"groep": "Nieuw",
+"v": [
+"inkapad"
+],
+"kaart": "Inkapad"
+},
+{
+"id": "gletsjer",
+"naam": "Hielo Viejo",
+"werk": "Gletsjer",
+"groep": "Nieuw",
+"v": [
+"gletsjer"
+],
+"kaart": "Gletsjer"
+},
+{
+"id": "gletsjergrot",
+"naam": "Meltwater Cave",
+"werk": "Gletsjergrot",
+"groep": "Nieuw",
+"v": [
+"gletsjergrot"
+],
+"kaart": "Gletsjergrot"
+},
+{
+"id": "hogepas",
+"naam": "Poncho Pass",
+"werk": "Hoge pas",
+"groep": "Nieuw",
+"v": [
+"hogepas"
+],
+"kaart": "Hogepas"
+},
+{
+"id": "hoogmeer",
+"naam": "Alto Bay",
+"werk": "Hoogmeer",
+"groep": "Nieuw",
+"v": [
+"hoogmeer"
+],
+"kaart": "Hoogmeer"
+},
+{
+"id": "league",
+"naam": "Machu Pikachu",
+"werk": "Pokémon League",
+"groep": "Nieuw",
+"v": [
+"league"
+],
+"kaart": "League"
+},
+{
+"id": "kratervallei",
+"naam": "Luna Seca",
+"werk": "Kratervallei",
+"groep": "Nieuw",
+"v": [
+"kratervallei"
+],
+"kaart": "Kratervallei"
+},
+{
+"id": "glitchcity",
+"naam": "Placeholder Town",
+"werk": "Glitch city",
+"groep": "Nieuw",
+"v": [
+"glitchcity"
+],
+"kaart": "Glitchcity"
+},
+{
+"id": "tafelberg",
+"naam": "Mesa Perdida",
+"werk": "Tafelberg",
+"groep": "Nieuw",
+"v": [
+"tafelberg"
+],
+"kaart": "Tafelberg"
+},
+{
+"id": "spoorroute",
+"naam": "Riel Road",
+"werk": "Spoorroute",
+"groep": "Nieuw",
+"v": [
+"spoorroute"
+],
+"kaart": "Spoorroute"
+},
+{
+"id": "spoortunnel",
+"naam": "Rusty Rails",
+"werk": "Spoortunnel",
+"groep": "Nieuw",
+"v": [
+"spoortunnel"
+],
+"kaart": "Spoortunnel"
+},
+{
+"id": "meren",
+"naam": "Chocolago",
+"werk": "Meren",
+"groep": "Nieuw",
+"v": [
+"meren"
+],
+"kaart": "Meren"
+},
+{
+"id": "rivierroute",
+"naam": "Corriente Walk",
+"werk": "Rivierroute",
+"groep": "Nieuw",
+"v": [
+"rivierroute"
+],
+"kaart": "Rivierroute"
+},
+{
+"id": "rivierdorp",
+"naam": "Mercanoa",
+"werk": "Rivierdorp",
+"groep": "Nieuw",
+"v": [
+"rivierdorp"
+],
+"kaart": "Rivierdorp"
+},
+{
+"id": "watervalroute",
+"naam": "Yerba Road",
+"werk": "Watervalroute",
+"groep": "Nieuw",
+"v": [
+"watervalroute"
+],
+"kaart": "Watervalroute"
+},
+{
+"id": "wijnvallei",
+"naam": "Malbeca",
+"werk": "Wijnvallei",
+"groep": "Nieuw",
+"v": [
+"wijnvallei"
+],
+"kaart": "Wijnvallei"
+},
+{
+"id": "oerwouddorp",
+"naam": "Copa Cabaña",
+"werk": "Oerwouddorp",
+"groep": "Nieuw",
+"v": [
+"oerwouddorp"
+],
+"kaart": "Oerwouddorp"
+},
+{
+"id": "woestijndorp",
+"naam": "San Picante",
+"werk": "Woestijndorp",
+"groep": "Nieuw",
+"v": [
+"woestijndorp"
+],
+"kaart": "Woestijndorp"
+},
+{
+"id": "kloofdorp",
+"naam": "Terrazul",
+"werk": "Kloofdorp",
+"groep": "Nieuw",
+"v": [
+"kloofdorp"
+],
+"kaart": "Kloofdorp"
+},
+{
+"id": "koffiedorp",
+"naam": "Buenas Tazas",
+"werk": "Koffiedorp",
+"groep": "Nieuw",
+"v": [
+"koffiedorp"
+],
+"kaart": "Koffiedorp"
+},
+{
+"id": "laguneroute",
+"naam": "Rocoto Road",
+"werk": "Laguneroute",
+"groep": "Nieuw",
+"v": [
+"laguneroute"
+],
+"kaart": "Laguneroute"
+},
+{
+"id": "haven",
+"naam": "Puerto Siesta",
+"werk": "Haven",
+"groep": "Nieuw",
+"v": [
+"haven"
+],
+"kaart": "Haven"
+},
+{
+"id": "galapagos",
+"naam": "Islas Curiosas",
+"werk": "Galápagos",
+"groep": "Nieuw",
+"v": [
+"galapagos"
+],
+"kaart": "Galapagos"
+},
+{
+"id": "starttown",
+"naam": "La Caltura",
+"werk": "Starttown",
+"groep": "Nieuw",
+"v": [
+"starttown"
+],
+"kaart": "StartTown"
+},
+{
+"id": "havenstad",
+"naam": "Malos Aires",
+"werk": "Havenstad",
+"groep": "Nieuw",
+"v": [
+"havenstad"
+],
+"kaart": "Havenstad"
+},
+{
+"id": "smeltkroes",
+"naam": "Switi Moksi City",
+"werk": "Smeltkroes",
+"groep": "Nieuw",
+"v": [
+"smeltkroes"
+],
+"kaart": "Smeltkroes"
+},
+{
+"id": "kustpad",
+"naam": "Tango Coast",
+"werk": "Kustpad",
+"groep": "Nieuw",
+"v": [
+"kustpad"
+],
+"kaart": "Kustpad"
+},
+{
+"id": "vissersdorp",
+"naam": "Último Puerto",
+"werk": "Vissersdorp",
+"groep": "Nieuw",
+"v": [
+"vissersdorp"
+],
+"kaart": "Vissersdorp"
+},
+{
+"id": "strandstad",
+"naam": "Rio de Saudade",
+"werk": "Strandstad",
+"groep": "Nieuw",
+"v": [
+"strandstad"
+],
+"kaart": "Strandstad"
+},
+{
+"id": "onderwater",
+"naam": "Onder water",
+"werk": "Onderwater",
+"groep": "Nieuw",
+"v": [
+"onderwater"
+],
+"kaart": "Onderwater"
+},
+{
+"id": "watervalstad",
+"naam": "Aguarriba",
+"werk": "Watervalstad",
+"groep": "Nieuw",
+"v": [
+"watervalstad"
+],
+"kaart": "Watervalstad"
+},
+{
+"id": "doodkoraal",
+"naam": "Dood koraal",
+"werk": "Diepzee",
+"groep": "Extra's",
+"v": [
+"doodkoraal"
+],
+"kaart": null
+},
+{
+"id": "kunturay",
+"naam": "Kunturay",
+"werk": "Gevecht met Kunturay",
+"groep": "Extra's",
+"v": [
+"kunturay"
+],
+"kaart": null
+},
+{
+"id": "zoutgrot",
+"naam": "Salt Cave",
+"werk": "Zoutgrot",
+"groep": "Extra's",
+"v": [
+"zoutgrot"
+],
+"kaart": null
+},
+{
+"id": "woonkamer",
+"naam": "Woonkamer",
+"werk": "In een huis",
+"groep": "Extra's",
+"v": [
+"woonkamer"
+],
+"kaart": null
+},
+{
+"id": "bleb_1",
+"naam": "Bleb Florp 1: alles is ingepakt",
+"werk": "Voorstel 1",
+"groep": "Extra's",
+"v": [
+"bleb_1"
+],
+"kaart": null
+},
+{
+"id": "bleb_2",
+"naam": "Bleb Florp 2: op het plafond",
+"werk": "Voorstel 2",
+"groep": "Extra's",
+"v": [
+"bleb_2"
+],
+"kaart": null
+},
+{
+"id": "spooktrein",
+"naam": "Rijdende spooktrein",
+"werk": "Spooktrein",
+"groep": "Extra's",
+"v": [
+"spooktrein"
+],
+"kaart": null
+},
+{
+"id": "facility",
+"naam": "Industriële facility",
+"werk": "Facility",
+"groep": "Extra's",
+"v": [
+"facility"
+],
+"kaart": null
+},
+{
+"id": "cafe",
+"naam": "Café",
+"werk": "Café of eetzaal",
+"groep": "Extra's",
+"v": [
+"cafe"
+],
+"kaart": null
+},
+{
+"id": "kabelstation",
+"naam": "La Caltura: cable station",
+"werk": "Binnen",
+"groep": "Extra's",
+"v": [
+"kabelstation"
+],
+"kaart": null
+},
+{
+"id": "changetempel",
+"naam": "Temple of Change",
+"werk": "Binnen",
+"groep": "Extra's",
+"v": [
+"changetempel"
+],
+"kaart": null
+},
+{
+"id": "labanda",
+"naam": "La Banda",
+"werk": "Schuilplaats",
+"groep": "Extra's",
+"v": [
+"labanda"
+],
+"kaart": null
+},
+{
+"id": "donderwolken",
+"naam": "Cloud Concourse: donderwolken",
+"werk": "Donderwolken",
+"groep": "Extra's",
+"v": [
+"donderwolken"
+],
+"kaart": null
+},
+{
+"id": "mamallpa",
+"naam": "Mamallpa",
+"werk": "Gevecht met Mamallpa",
+"groep": "Extra's",
+"v": [
+"mamallpa"
+],
+"kaart": null
+},
+{
+"id": "yakuray",
+"naam": "Yakuray",
+"werk": "Gevecht met Yakuray",
+"groep": "Extra's",
+"v": [
+"yakuray"
+],
+"kaart": null
+},
+{
+"id": "regicosmo",
+"naam": "Regicosmo",
+"werk": "Gevecht met Regicosmo",
+"groep": "Extra's",
+"v": [
+"regicosmo"
+],
+"kaart": null
+},
+{
+"id": "kantoor",
+"naam": "Kantoor van de corporatie",
+"werk": "Kantoor",
+"groep": "Extra's",
+"v": [
+"kantoor"
+],
+"kaart": null
+},
+{
+"id": "pumakay",
+"naam": "Pumakay",
+"werk": "Gevecht met Pumakay",
+"groep": "Extra's",
+"v": [
+"pumakay"
+],
+"kaart": null
+},
+{
+"id": "regiaqua",
+"naam": "Regiaqua",
+"werk": "Gevecht met Regiaqua",
+"groep": "Extra's",
+"v": [
+"regiaqua"
+],
+"kaart": null
+},
+{
+"id": "feewereld",
+"naam": "Gnometopia",
+"werk": "Fairy wereld",
+"groep": "Dromerige werelden",
+"kaart": "Feewereld",
+"v": [
+"feewereld",
+"feewereld_2"
+]
+},
+{
+"id": "krimpwereld",
+"naam": "Hormiga Fields",
+"werk": "Krimpwereld",
+"groep": "Dromerige werelden",
+"kaart": "Krimpwereld",
+"v": [
+"krimpwereld",
+"krimpwereld_2"
+]
+},
+{
+"id": "zwammenrijk",
+"naam": "Shroomville",
+"werk": "Zwammenrijk",
+"groep": "Dromerige werelden",
+"kaart": "Zwammenrijk",
+"v": [
+"zwammenrijk",
+"zwammenrijk_2"
+]
+},
+{
+"id": "wolken",
+"naam": "Cloud Concourse",
+"werk": "Wolken",
+"groep": "Dromerige werelden",
+"kaart": "Wolken",
+"v": [
+"wolken",
+"wolken_2"
+]
+},
+{
+"id": "discogrot",
+"naam": "Cueva Club",
+"werk": "Discogrot",
+"groep": "Grotten",
+"kaart": "Discogrot",
+"v": [
+"discogrot",
+"discogrot_2",
+"discogrot_3"
+]
+},
+{
+"id": "ijsgrot",
+"naam": "Mirror Cave",
+"werk": "IJsgrot",
+"groep": "Grotten",
+"kaart": "Ijsgrot",
+"v": [
+"ijsgrot",
+"ijsgrot_2"
+]
+},
+{
+"id": "lagunegrot",
+"naam": "Geyser Grotto",
+"werk": "Lagunegrot",
+"groep": "Grotten",
+"kaart": "Lagunegrot",
+"v": [
+"lagunegrot",
+"lagunegrot_2"
+]
+},
+{
+"id": "kratergrot",
+"naam": "The Stargazer",
+"werk": "Kratergrot",
+"groep": "Grotten",
+"kaart": "Kratergrot",
+"v": [
+"kratergrot",
+"kratergrot_2"
+]
+},
+{
+"id": "spooktunnel",
+"naam": "Midnight Line",
+"werk": "Spooktunnel",
+"groep": "Spannende plekken",
+"kaart": "Spooktunnel",
+"v": [
+"spooktunnel",
+"spooktunnel_2"
+]
+},
+{
+"id": "onweersmoeras",
+"naam": "Blackout Bog",
+"werk": "Onweersmoeras",
+"groep": "Spannende plekken",
+"kaart": "Onweersmoeras",
+"v": [
+"onweersmoeras",
+"onweersmoeras_2"
+]
+},
+{
+"id": "ruimte",
+"naam": "Outer Sielo",
+"werk": "Ruimte",
+"groep": "Spannende plekken",
+"kaart": "Ruimte",
+"v": [
+"ruimte",
+"ruimte_2",
+"ruimte_3"
+]
+},
+{
+"id": "schroothoop",
+"naam": "Station Unknown",
+"werk": "Schroothoop",
+"groep": "Spannende plekken",
+"kaart": "Schroothoop",
+"v": [
+"schroothoop",
+"schroothoop_2"
+]
+},
+{
+"id": "gym_ground",
+"naam": "Ground-gym",
+"werk": "Salterra (avond = laatste Pokémon)",
+"groep": "Gyms",
+"kaart": "Zoutvlakte_Gym",
+"v": [
+"gym_ground",
+"gym_ground_2"
+]
+},
+{
+"id": "gym_fire",
+"naam": "Fire-gym",
+"werk": "San Picante (avond = laatste Pokémon)",
+"groep": "Gyms",
+"kaart": "Woestijndorp_Gym",
+"v": [
+"gym_fire",
+"gym_fire_2"
+]
+},
+{
+"id": "gym_bug",
+"naam": "Bug-gym",
+"werk": "Rio de Saudade (avond = laatste Pokémon)",
+"groep": "Gyms",
+"kaart": "Strandstad_Gym",
+"v": [
+"gym_bug",
+"gym_bug_2"
+]
+},
+{
+"id": "gym_grass",
+"naam": "Grass-gym",
+"werk": "Switi Moksi City (avond = laatste Pokémon)",
+"groep": "Gyms",
+"kaart": "Smeltkroes_Gym",
+"v": [
+"gym_grass",
+"gym_grass_2"
+]
+},
+{
+"id": "salterra",
+"naam": "Salterra",
+"werk": "Zoutvlakte, droog",
+"groep": "In de game",
+"v": [
+"salterra",
+"salterra_2"
+],
+"kaart": null
+},
+{
+"id": "salterra_nat",
+"naam": "Salterra in de regentijd",
+"werk": "Zoutvlakte, met water",
+"groep": "In de game",
+"v": [
+"salterra_nat",
+"salterra_nat_2"
+],
+"kaart": null
+},
+{
+"id": "jungle",
+"naam": "Liana Drop",
+"werk": "Jungle-afdaling",
+"groep": "In de game",
+"v": [
+"jungle"
+],
+"kaart": null
+},
+{
+"id": "helado",
+"naam": "Helado Heights",
+"werk": "Sneeuwbergen",
+"groep": "In de game",
+"v": [
+"helado"
+],
+"kaart": null
+},
+{
+"id": "kosmos",
+"naam": "Cosmic-gym",
+"werk": "Astrazonas, binnen",
+"groep": "In de game",
+"v": [
+"kosmos"
+],
+"kaart": null
+},
+{
+"id": "kruinwoud",
+"naam": "Canopia",
+"werk": "Kruinwoud, in de kruinen",
+"groep": "In de game",
+"v": [
+"kruinwoud",
+"kruinwoud_2"
+],
+"kaart": "Kruinen"
+},
+{
+"id": "astrazonas",
+"naam": "Astrazonas",
+"werk": "Diepe jungle",
+"groep": "In de game",
+"v": [
+"astrazonas"
+],
+"kaart": "Diepejungle"
+},
+{
+"id": "nevelwoud",
+"naam": "Shady Woods",
+"werk": "Nevelwoud",
+"groep": "In de game",
+"v": [
+"nevelwoud",
+"nevelwoud_2"
+],
+"kaart": "Nevelwoud"
+},
+{
+"id": "rodelagune",
+"naam": "Locro Lagoon",
+"werk": "Rode lagune",
+"groep": "In de game",
+"v": [
+"rodelagune",
+"rodelagune_2"
+],
+"kaart": "RodeLagune"
+},
+{
+"id": "zeeroute",
+"naam": "Azul Strait",
+"werk": "Zeeroute",
+"groep": "In de game",
+"v": [
+"zeeroute",
+"zeeroute_2",
+"zeeroute_3"
+],
+"kaart": "Zeeroute"
+},
+{
+"id": "meerroute",
+"naam": "Orilla Walk",
+"werk": "Meerroute",
+"groep": "In de game",
+"v": [
+"meerroute",
+"meerroute_2"
+],
+"kaart": "Meerroute"
+},
+{
+"id": "woestijnroute",
+"naam": "Dulce Dunes",
+"werk": "Woestijnroute",
+"groep": "In de game",
+"v": [
+"woestijnroute",
+"woestijnroute_2"
+],
+"kaart": "Woestijnroute"
+},
+{
+"id": "cactuswoestijn",
+"naam": "Pincho Road",
+"werk": "Cactuswoestijn",
+"groep": "In de game",
+"v": [
+"cactuswoestijn",
+"cactuswoestijn_2"
+],
+"kaart": "Cactuswoestijn"
+},
+{
+"id": "kloven",
+"naam": "Cumbia Canyon",
+"werk": "diepe rotskloof",
+"groep": "In de game",
+"v": [
+"kloven",
+"kloven_2"
+],
+"kaart": "Kloven"
+},
+{
+"id": "strandroute",
+"naam": "Marea Coast",
+"werk": "Strandroute",
+"groep": "In de game",
+"v": [
+"strandroute",
+"strandroute_2",
+"strandroute_3"
+],
+"kaart": "Strandroute"
+},
+{
+"id": "waterval",
+"naam": "Garganta Falls",
+"werk": "Waterval",
+"groep": "In de game",
+"v": [
+"waterval",
+"waterval_2"
+],
+"kaart": "Waterval"
+},
+{
+"id": "sneeuwtoppen",
+"naam": "Dientes Blancos",
+"werk": "Sneeuwtoppen",
+"groep": "In de game",
+"v": [
+"sneeuwtoppen",
+"sneeuwtoppen_2",
+"sneeuwtoppen_3",
+"sneeuwtoppen_4",
+"sneeuwtoppen_5"
+],
+"kaart": "Sneeuwtoppen"
+},
+{
+"id": "hoogvlakte",
+"naam": "Altiplano Trail",
+"werk": "Hoogvlakte",
+"groep": "In de game",
+"v": [
+"hoogvlakte",
+"hoogvlakte_2",
+"hoogvlakte_3",
+"hoogvlakte_4"
+],
+"kaart": "Hoogvlakte"
+},
+{
+"id": "verdronkenwoud",
+"naam": "Igapó Forest",
+"werk": "Verdronken woud",
+"groep": "In de game",
+"v": [
+"verdronkenwoud",
+"verdronkenwoud_2",
+"verdronkenwoud_3",
+"verdronkenwoud_4"
+],
+"kaart": "Verdronkenwoud"
+},
+{
+"id": "bergroute",
+"naam": "Nevado Pass",
+"werk": "Bergroute",
+"groep": "In de game",
+"v": [
+"bergroute",
+"bergroute_2",
+"bergroute_3"
+],
+"kaart": "Bergroute"
+},
+{
+"id": "kleurenberg",
+"naam": "Painted Mountains",
+"werk": "Kleurenberg",
+"groep": "In de game",
+"v": [
+"kleurenberg",
+"kleurenberg_2",
+"kleurenberg_3",
+"kleurenberg_4"
+],
+"kaart": "Kleurenberg"
+}
 ]

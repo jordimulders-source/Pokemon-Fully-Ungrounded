@@ -3484,10 +3484,6 @@ Smeltkroes_Gym_EventScript_Bord3::
 	msgbox Smeltkroes_Gym_Text_Bord3, MSGBOX_SIGN
 	end
 
-Smeltkroes_Gym_EventScript_Podium::
-	msgbox Smeltkroes_Gym_Text_Podium, MSGBOX_SIGN
-	end
-
 Smeltkroes_Gym_Text_AlOpen:
 	.string "This window is already open. The\n"
 	.string "sun has nothing to add.$"
@@ -3616,8 +3612,11 @@ Smeltkroes_Gym_Text_Bord3:
 	.string "right. Each side always has one\l"
 	.string "window open.$"
 
-Smeltkroes_Gym_Text_Podium:
-	.string "Reserved for the Gym Leader.\n"
-	.string "Someone has started growing cress\l"
-	.string "on it.$"
+Smeltkroes_Gym_EventScript_Leader::
+	msgbox Smeltkroes_Gym_Text_Leader, MSGBOX_NPC
+	end
+
+Smeltkroes_Gym_Text_Leader:
+	.string "I am Ray, the Gym Leader of\n"
+	.string "Switi Moksi City.$"
 

@@ -20,7 +20,7 @@ def tileset(p,s):
     """-> tegels (1024,8,8), paletten (13,16,3), metatiles (1024,8), attributen (1024)"""
     m=re.match(r'gTileset_Sielo_(\w+)0$',p)
     if m:
-        d='data/tilesets/sielo/'+m[1]; q=np.fromfile(d+'/palettes.bin','<u2').reshape(16,16)[:13]; P=np.stack([(q>>v&31)<<3 for v in (0,5,10)],-1).astype(np.uint8); rds=lambda n,z:np.concatenate([np.fromfile(f'{d}/{n}{i}.bin','<u2').reshape(-1,*z) for i in (0,1)])
+        d='data/tilesets/sielo/'+m[1]; q=np.fromfile(d+'/palettes.bin','<u2').reshape(16,16)[:13]; P=np.stack([(q>>v&31)<<3 for v in (0,5,10)],-1).astype(np.uint8); rds=lambda n,z:np.concatenate([(lambda x:np.concatenate([x,np.zeros((512-len(x),)+x.shape[1:],x.dtype)]))(np.fromfile(f'{d}/{n}{i}.bin','<u2').reshape(-1,*z)) for i in (0,1)])
         return np.concatenate([tegels(f'{d}/tiles{i}.png') for i in (0,1)]),P,rds('metatiles',(8,)),rds('metatile_attributes',())
     a,b='data/tilesets/primary/'+snake(p),'data/tilesets/secondary/'+snake(s); P=jasc(a); P[6:]=jasc(b)[6:]; vul=lambda x,n:np.concatenate([x,np.zeros((n-len(x),)+x.shape[1:],x.dtype)]); M=[np.fromfile(d+'/metatiles.bin','<u2').reshape(-1,8) for d in (a,b)]; A=[np.fromfile(d+'/metatile_attributes.bin','<u2') for d in (a,b)]
     return np.concatenate([tegels(d+'/tiles.png') for d in (a,b)]),P,np.concatenate([vul(x,512) for x in M]),np.concatenate([vul(x,512) for x in A])
@@ -44,6 +44,7 @@ def sprite(g,frame=0):
     m=re.match(r'OBJ_EVENT_GFX_SPECIES\((\w+)\)',g)
     if m:
         b=SOORT[SOORT.index(f'[SPECIES_{m[1]}]'):]; pic=re.search(r'sPicTable_(\w+)',b)[1]; p=re.search(r'gObjectEventPic_'+pic+r'\[\] = \w+\("([^"]+)"',PKM)[1]; w=h=Image.open(p).height
+    elif g=='OBJ_EVENT_GFX_BRENDAN_NORMAL': p='graphics/protagonist/mads/walk.png'; w,h=16,32      # de speler: Mads, de eerste van de negen protagonisten
     else:
         i=re.search(r'\['+g+r'\]\s*=\s*&gObjectEventGraphicsInfo_(\w+)',PTR)[1]; b=re.search(r'gObjectEventGraphicsInfo_'+i+r' = \{(.*?)\n\};',INFO,re.S)[1]; w,h=(int(re.search(rf'\.{k} = (\d+)',b)[1]) for k in ('width','height')); t=re.search(r'\.images = (\w+)',b)[1]; pic=re.search(re.escape(t)+r'\[\] = \{.*?(gObjectEventPic_\w+)',PICT,re.S)[1]; p=re.search(pic+r'\[\] = \w+\("([^"]+)"',GFX)[1]
     im=Image.open(p.replace('.4bpp','.png')); a=np.array(im); v=np.array(im.convert('RGBA')); v[...,3]=(a>0)*255 if a.ndim==2 else 255; return Image.fromarray(v).crop((w*frame,0,w*frame+w,h))

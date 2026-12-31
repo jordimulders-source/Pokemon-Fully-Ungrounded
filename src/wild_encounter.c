@@ -94,7 +94,9 @@ static u32 RollWildMonIndex_Land(void)
     return wildMonIndex;
 }
 
-// Levend Sielo: een schaarse soort wordt vaker opnieuw getrokken, een verdwenen soort altijd (src/fu_ecologie.c)
+// Levend Sielo: een schaarse soort wordt vaker opnieuw getrokken, een vertrokken soort altijd (src/fu_ecologie.c)
+#define ECO_TRIES 200 // alleen een noodrem
+
 u32 ChooseWildMonIndex_Land(void)
 {
     u32 slot, tries = 0;
@@ -102,7 +104,7 @@ u32 ChooseWildMonIndex_Land(void)
     do
     {
         slot = RollWildMonIndex_Land();
-    } while (!FuEco_AcceptSlot(slot) && ++tries < 500); // de grens is alleen voor een kapotte save
+    } while (!FuEco_AcceptSlot(slot, WILD_AREA_LAND) && ++tries < ECO_TRIES);
     return slot;
 }
 
@@ -139,7 +141,7 @@ u8 GetLandEncounterSlotForMatchCall(void)
 }
 
 // NUM_WATER_MONS_ENCOUNTER_SLOTS
-u32 ChooseWildMonIndex_Water(void)
+static u32 RollWildMonIndex_Water(void)
 {
     u32 wildMonIndex = 0;
     bool8 swap = FALSE;
@@ -163,6 +165,17 @@ u32 ChooseWildMonIndex_Water(void)
         wildMonIndex = 4 - wildMonIndex;
 
     return wildMonIndex;
+}
+
+u32 ChooseWildMonIndex_Water(void)
+{
+    u32 slot, tries = 0;
+
+    do
+    {
+        slot = RollWildMonIndex_Water();
+    } while (!FuEco_AcceptSlot(slot, WILD_AREA_WATER) && ++tries < ECO_TRIES);
+    return slot;
 }
 
 // Mostly equivalent to ChooseWildMonIndex_WaterRock
@@ -212,7 +225,7 @@ u32 ChooseWildMonIndex_Rocks(void)
 }
 
 // NUM_FISHING_MONS_ENCOUNTER_SLOTS
-static u32 ChooseWildMonIndex_Fishing(u8 rod)
+static u32 RollWildMonIndex_Fishing(u8 rod)
 {
     u8 wildMonIndex = 0;
     bool8 swap = FALSE;
@@ -261,6 +274,17 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
         break;
     }
     return wildMonIndex;
+}
+
+static u32 ChooseWildMonIndex_Fishing(u8 rod)
+{
+    u32 slot, tries = 0;
+
+    do
+    {
+        slot = RollWildMonIndex_Fishing(rod);
+    } while (!FuEco_AcceptSlot(slot, WILD_AREA_FISHING) && ++tries < ECO_TRIES);
+    return slot;
 }
 
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
@@ -402,6 +426,17 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 {
     u8 wildMonIndex = 0;
     u8 level;
+    u16 guest;
+
+    if (FuEco_PickGuest(area, &guest, &level))
+    {
+        if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        if (flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
+            return FALSE;
+        CreateWildMon(guest, level);
+        return TRUE;
+    }
 
     switch (area)
     {
@@ -466,9 +501,15 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 
 static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 rod)
 {
-    u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
-    enum Species wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
-    u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
+    u8 wildMonIndex, level;
+    u16 wildMonSpecies;
+
+    if (rod == OLD_ROD || !FuEco_PickGuest(WILD_AREA_FISHING, &wildMonSpecies, &level))
+    {
+        wildMonIndex = ChooseWildMonIndex_Fishing(rod);
+        wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
+        level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
+    }
 
     UpdateChainFishingStreak();
     CreateWildMon(wildMonSpecies, level);
@@ -921,7 +962,8 @@ static bool8 TryGetRandomWildMonIndexByType(const struct WildPokemon *wildMon, e
 
     for (validMonCount = 0, i = 0; i < numMon; i++)
     {
-        if (FuEco_IsSlotGone(wildMon, i))
+        if (FuEco_GetPercent(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                             numMon == NUM_LAND_MONS_ENCOUNTER_SLOTS ? WILD_AREA_LAND : WILD_AREA_WATER, wildMon[i].species) == 0)
             continue;
         if (GetSpeciesType(wildMon[i].species, 0) == type || GetSpeciesType(wildMon[i].species, 1) == type)
             validIndexes[validMonCount++] = i;

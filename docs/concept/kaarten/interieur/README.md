@@ -4,7 +4,15 @@
 
 Uitgangspunt: 143 huizen delen nu vier Emerald-kamers; alle Pokémon Centers en winkels zijn ook hetzelfde.
 
-## Ronde 8 (30 dec, wacht op Jordi)
+## Ronde 9 (31 dec, alleen het Pokémon Center, wacht op Jordi)
+Beelden: `r9/` (`center.png`, `center_genezen.png`, `ballen.png` = naast Emerald, `pc.png` = vorige, A en B). Jordi: "de pokeballs zijn een beetje te willekeurig verspreid voor mijn gevoel, plus de pc is nog steeds teveel 2d en de vending machine te vlekkerig. Hoe doet het oorspronkelijke poke center het met de balls? Die verschijnen pas bij healen toch?"
+- **Klopt:** in Emerald is de machine leeg; `FldEff_PokecenterHeal` (`src/field_effect.c`) zet per Pokémon om de 25 frames een bal neer, twee naast elkaar en drie onder elkaar, laat ze knipperen en haalt ze weer weg. Vast staan er alleen twee grote sierballen op de uiteinden van de balie.
+- **Overgenomen:** machine leeg met zes gelijke houders, twee sierballen op de balie; alle andere losse ballen zijn weg.
+- **Voor de ROM:** `tFirstBallX/Y`, `sPokeballCoordOffsets` (nu 6 bij 4 px) en `tMonitorX/Y` aanpassen aan deze machine (houders 13 bij 9 px uit elkaar), alleen voor deze nieuwe Centers. De lichtbalk die tijdens het genezen aangaat is een extra sprite.
+- **Pc:** opnieuw met ronde vormen, twee versies; A staat in de kamer. **Automaat:** zes grote effen blikjes in plaats van twaalf kleine.
+- **Blinde keuring:** netjes, niets ernstigs. Klein: de automaat blijft vlakker dan de pc.
+
+## Ronde 8 (30 dec)
 Beelden: `r8/` (`vel.png` = alles, `banken.png` = vier banken in de kamer, `voor_na.png` = Pokémon Center, boven ronde 7, onder ronde 8). Jordi over ronde 7: "de bank is nog steeds niet mooi, de rest wel nu", daarna "en kijk ook naar de andere plekken want daar is ook veel te vlekkerig nu" en "de pc en de wereldbol zijnook nog niet netjes bijv".
 - **Bank:** vier versies, Jordi kiest: A groen en recht, B als A met crèmekleurige zitting en twee sierkussens, C rood met witte armen, D groen en rond. D staat in de kamer. Jordi (30 dec): "de nieuwe bank is goed", opgevat als D; dus afblijven. Wereldbol daarna echt rond (30 bij 30 px) na "de wereldbol is ook niet rond".
 - **Opnieuw gemaakt:** pc, wereldbol, wandkaart, sokkels, poefen, zoutberg. **Rustiger:** genezingsmachine, kasten, bollen wol, manden, potten, kuipen, houtstapel, veren, bloemen, uitzichten. Uit de hangmat is het kussen weg.

@@ -1,0 +1,45 @@
+# Levend Sielo (Jordi, 31 dec: "Bouw het zo", docs/concept/ecologie/LIJST.md). Bron voor trek.py -> src/data/fu_ecologie.h; draait mee met vindplaatsen.py.
+# Kansen van gasten in promille (20 = 2%), tellers van bewoners in procenten van hun gewone kans (33 = zeldzaam, 0 = weg, 150 = gewoner, hoogste).
+# ronde | SOORT promille, ... | levels van de plek (-19 = plek begint onder 20, 20- = vanaf 20, - = alle) | duo's van plekken: elke dag zit hij op precies één van de twee; * = alle grasplekken behalve NIET
+# weer  | SOORT promille | overal waar de kaart sneeuw, mist, regen of storm heeft
+# gast  | SOORT promille, ... | l gras, v vissen | KAARTEN | wanneer (altijd, zomer, herfst, winter, lente)
+# plek  | SOORTEN | l, s, v of * | KAARTEN of * | zomer | herfst | winter | lente
+# tijd  | SOORTEN | overdag | 's nachts   (niet in grotten; de Pokédex blijft de plek tonen)
+
+# ruil  | KAART | SOORT | wie zijn vaste plek in het gras overneemt (de rest van de tabellen blijft dan gelijk)
+
+# ---- rondtrekkers
+ruil  | HOOGVLAKTE | GNOMINI | GEODUDE
+ruil  | KLOOFDORP | GNOMAD | MUDSDALE
+niet  | HOOGVLAKTE SPOORTUNNEL ZEEROUTE WOLKEN GLITCHCITY RUIMTE FEEWERELD
+ronde | GNOMINI 20 | -19 | *
+ronde | GNOMAD 15, GNOMINI 5 | 20- | *
+gast  | GNOMAD 120, GNOMINI 80 | l | FEEWERELD | altijd
+ronde | SIPMATE 15, ROWMATE 15 | - | HOOGMEER WIJNVALLEI, MEREN KUSTPAD, WATERVALROUTE WATERVAL, KOFFIEDORP NEVELWOUD, RIVIERROUTE KRUINWOUD
+ronde | TYROGUE 20 | - | HOGEPAS KLEURENBERG, KLOVEN GLETSJERGROT, PSYCHICTEMPEL VERLATEN_RUINES
+weer  | CASTFORM_NORMAL 30
+
+# ---- seizoenen
+plek  | FLAMIGO | l | LAGUNEROUTE RODE_LAGUNE | 100 | 100 | 33 | 100
+gast  | FLAMIGO 100 | l | HOOGMEER | winter
+plek  | HUMMLET | l | BERGROUTE | 100 | 100 | 33 | 100
+gast  | HUMMLET 50 | l | MEERROUTE | winter
+plek  | TAILLOW | l | MEERROUTE | 100 | 100 | 0 | 100
+gast  | TAILLOW 100 | l | STRANDROUTE | winter
+plek  | DUCKLETT | l | HOOGMEER | 100 | 100 | 0 | 100
+plek  | DUCKLETT | s | HOOGMEER | 100 | 100 | 33 | 100
+gast  | DUCKLETT 100 | l | MEREN | winter
+gast  | DELIBIRD 50 | l | HOOGVLAKTE SPOORROUTE | winter
+gast  | SNOM 50 | l | BERGROUTE | winter
+plek  | SEALEO | l | GLETSJER SNEEUWTOPPEN | 100 | 100 | 33 | 100
+gast  | SEALEO 50, WALREIN 40 | l | KUSTPAD | winter
+gast  | EISCUE_ICE 50 | l | KUSTPAD | winter
+plek  | WAILMER | v | GLETSJER | 100 | 100 | 33 | 33
+plek  | WAILMER | v | KUSTPAD | 33 | 33 | 100 | 100
+gast  | WAILMER 100 | v | KUSTPAD | winter lente
+plek  | COMBEE SCATTERBUG_ICY_SNOW METAPOD BUTTERFREE | l | * | 100 | 100 | 33 | 150
+
+# ---- dag en nacht
+tijd  | HOOTHOOT NOCTOWL BOOTOO VENONAT VENOMOTH SPINARAK ARIADOS VOLBEAT ILLUMISE CLEFFA CLEFAIRY SHUPPET BANETTE DUSKULL DUSCLOPS MISDREAVUS PURRLOIN LIEPARD ZORUA ZOROARK | 33 | 150
+tijd  | TAILLOW SWELLOW HUMMLET DODUO PIKIPEK TRUMBEAK TOUCANNON CATERPIE METAPOD BUTTERFREE LEDYBA LEDIAN YANMA | 150 | 33
+tijd  | COMBEE SUNKERN | 100 | 0

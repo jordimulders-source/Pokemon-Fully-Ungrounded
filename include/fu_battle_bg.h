@@ -40,6 +40,9 @@ enum FuBattleBg
     FU_BG_GYM_FIRE,
     FU_BG_GYM_BUG,
     FU_BG_GYM_GRASS,
+    FU_BG_GYM_DRAGON,
+    FU_BG_GYM_ICE,
+    FU_BG_GYM_POISON,
     FU_BG_COUNT,
 };
 
@@ -53,5 +56,9 @@ void FuBattleBg_Update(void);
 void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked);
 void FuBattleBg_VBlank(void);
 void FuBattleBg_End(void);
+bool32 FuBattleBg_FinaleDue(void);
+bool32 FuBattleBg_FinaleRuns(void);
+void FuBattleBg_PrepareFinale(void);
+bool32 FuBattleBg_RunFinale(u32 moment);
 
 #endif // GUARD_FU_BATTLE_BG_H

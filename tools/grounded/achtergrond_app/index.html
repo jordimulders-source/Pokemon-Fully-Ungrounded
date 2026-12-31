@@ -45,7 +45,7 @@ h2{font-weight:400;font-size:27px;margin:22px 0 8px}
 <section class="vak">
 <div class="kop"><h1 id="naam">Gevechtsachtergronden</h1><span id="werk"></span></div>
 <div class="rij" id="tijd"></div>
-<div class="rij"><button id="mon" aria-pressed="true">Pokémon</button><button id="kaart" aria-pressed="false">Onze kaart</button><button id="vorig">Vorige</button><button id="volgend">Volgende</button></div>
+<div class="rij"><button id="mon" aria-pressed="true">Pokémon</button><button id="kaart" aria-pressed="false">Onze kaart</button><button id="weer" hidden>Finale opnieuw</button><button id="vorig">Vorige</button><button id="volgend">Volgende</button></div>
 <div class="rij" id="versies"></div>
 <label for="tekst">Jouw feedback</label>
 <div class="oordeel" id="oordeel"></div>
@@ -57,7 +57,7 @@ h2{font-weight:400;font-size:27px;margin:22px 0 8px}
 {
 const $=i=>document.getElementById(i),TIJD=['Dag','Avond','Nacht'],OORDEEL=[['goed','Goed zo','g'],['bijna','Bijna','o'],['opnieuw','Opnieuw','r']];
 const W=256,H=112,ctx=$('c').getContext('2d'),beeld=ctx.createImageData(240,H),stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const doos={};let lijst=[],nu=null,ver=0,tijd=0,db=null,feedback={},frame=0,laatst=0,gekozen='',vol=null;
+const doos={};const RUST=80;let begin=0,lijst=[],nu=null,ver=0,tijd=0,db=null,feedback={},frame=0,laatst=0,gekozen='',vol=null;
 const mem={get:k=>{try{return JSON.parse(localStorage.getItem('fubg:'+k))}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('fubg:'+k):localStorage.setItem('fubg:'+k,JSON.stringify(v))}catch{}}};
 const foto=n=>{const i=new Image();i.src=n;return i},voor=foto('voor.png'),achter=foto('achter.png');
 const sleutel=()=>nu.v[ver];
@@ -91,12 +91,16 @@ const NAAM={"Hoatoxin":["#+.#+..........................#+","#+.#+...........#+.
 function letters(naam,x,y){NAAM[naam].forEach((r,j)=>[...r].forEach((p,i)=>{if(p!='.'){ctx.fillStyle=p=='#'?'#fff':'#5b5f80';ctx.fillRect(x+i,y+j,1,1)}}))}
 function lus(ts){
   requestAnimationFrame(lus);if(!vol||ts-laatst<33)return;laatst=ts;if(!stil)frame+=2;
-  teken(vol,tijd,frame,beeld);ctx.putImageData(beeld,0,0);
+  // gymfinale: eerst de rustige zaal, dan de losse beelden (beeld, beeldjes, schudden, flits), dan de blijvende stand
+  let d=vol,f=frame,wieg=0,flits=0,komt=true;
+  if(vol.stappen){let u=stil?1e9:frame-begin;komt=u>=RUST+42;if(u<RUST){d=vol.rust;f=u}else{u-=RUST;f=u;for(const [q,duur,schud,licht] of vol.stappen){if(u<duur){d=q;f=u;wieg=(u>>1)&1?schud:-schud;flits=licht/16*Math.max(0,1-u/7);break}u-=duur;f=u}}}
+  teken(d,tijd,f,beeld);if(flits)for(let i=0;i<beeld.data.length;i++)if((i&3)!=3)beeld.data[i]+=(255-beeld.data[i])*flits;
+  ctx.putImageData(beeld,0,0);if(wieg)ctx.drawImage($('c'),wieg,0);
   if($('mon').getAttribute('aria-pressed')=='true'){
-    if(voor.naturalWidth)ctx.drawImage(voor,0,0,64,64,144,8,64,64);if(achter.naturalWidth)ctx.drawImage(achter,32,112-achter.naturalHeight);
+    if(komt&&voor.naturalWidth)ctx.drawImage(voor,0,0,64,64,144,8,64,64);if(achter.naturalWidth)ctx.drawImage(achter,32,112-achter.naturalHeight);
   }
-  stof(vol,tijd,frame);
-  if($('mon').getAttribute('aria-pressed')=='true'){balk(0,15,116,21,'Hoatoxin');balk(128,77,112,25,'Glyptitan')}
+  stof(d,tijd,f);
+  if($('mon').getAttribute('aria-pressed')=='true'){if(komt)balk(0,15,116,21,'Hoatoxin');balk(128,77,112,25,'Glyptitan')}
 }
 const zeg=t=>$('stand').textContent=t;
 function tekenOordeel(){$('oordeel').replaceChildren(...OORDEEL.map(([w,t,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c+(gekozen?' gekozen':'');b.setAttribute('aria-pressed',gekozen==w);b.disabled=!db;b.onclick=()=>{gekozen=gekozen==w?'':w;tekenOordeel();bewaar()};return b}))}
@@ -120,7 +124,8 @@ async function kies(p,v,scroll){
   $('versies').replaceChildren(...(p.v.length>1?p.v.map((q,i)=>{const b=document.createElement('button');b.textContent='Versie '+(i+1);b.setAttribute('aria-pressed',i==ver);b.onclick=()=>kies(p,i);return b}):[]));
   toonFeedback();merk();if(scroll)scrollTo({top:0,behavior:stil?'auto':'smooth'});
   if(location.hash.slice(1)!=p.id)history.replaceState(null,'','#'+p.id);
-  const s=sleutel();try{const d=await haal(s);if(sleutel()==s)vol=d}catch{zeg('Deze achtergrond kon niet laden.')}
+  $('weer').hidden=!p.reeks;
+  const s=sleutel();try{let d=await haal(s);if(p.reeks){const q=await Promise.all([p.rust,...p.reeks.map(b=>b[0])].map(haal));d={...d,rust:q[0],stappen:p.reeks.map((b,i)=>[q[i+1],...b.slice(1)])}}if(sleutel()==s){vol=d;begin=frame}}catch{zeg('Deze achtergrond kon niet laden.')}
 }
 const klaar=()=>lijst.filter(p=>p.af),stap=n=>{const k=klaar();kies(k[(k.indexOf(nu)+n+k.length)%k.length])};
 function duim(p,c){haal(p.v.at(-1)).then(d=>{const x=c.getContext('2d'),b=x.createImageData(240,H);teken(d,tijd,0,b);x.putImageData(b,0,0)}).catch(()=>{})}
@@ -136,7 +141,7 @@ function tekenLijst(){
 $('tijd').replaceChildren(...TIJD.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i==0);b.onclick=()=>{tijd=i;[...$('tijd').children].forEach((q,j)=>q.setAttribute('aria-pressed',j==i));document.querySelectorAll('.plek canvas').forEach(c=>duim(lijst[c.parentNode.dataset.i],c))};return b}));
 $('mon').onclick=e=>e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!='true');
 $('kaart').onclick=e=>{const a=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',a);$('kaartbeeld').hidden=!a;if(a)$('kaartbeeld').src='kaart/'+nu.kaart+'.png'};
-$('vorig').onclick=()=>stap(-1);$('volgend').onclick=()=>stap(1);$('bewaar').onclick=bewaar;
+$('weer').onclick=()=>{begin=frame};$('vorig').onclick=()=>stap(-1);$('volgend').onclick=()=>stap(1);$('bewaar').onclick=bewaar;
 $('tekst').oninput=()=>{mem.set('concept:'+sleutel(),$('tekst').value);zeg('Nog niet bewaard');clearTimeout(wacht);wacht=setTimeout(bewaar,1000)};
 addEventListener('visibilitychange',()=>{if(document.hidden&&wacht)bewaar()});
 const uitHash=()=>klaar().find(p=>p.id==location.hash.slice(1));

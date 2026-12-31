@@ -91,3 +91,30 @@ Een scene gaat pas naar de galerij als hij door deze lijst komt. Knip hem in stu
 - **Beste aanpak voor binnen (gyms, 30 dec):** de zaal als 3D-ruimte per pixel doorrekenen (camera, licht linksboven, slagschaduw) en daarna terugbrengen tot 3-6 vaste tinten per materiaal: zie `gym_bug_2` in `gym.py`.
 - Platforms: niet in elke scene dezelfde zijkant en dezelfde krasjes; elke plek zijn eigen rand en gesteente.
 - Terugkerende missers uit reeks 2: loof als losse kleurhoekjes (5-7 leesbare trossen), een filmvak dat de beweging afsnijdt, voorwerpen die uit een platform groeien, een waterval als rechte balk, uiteinden die recht zijn afgezaagd.
+
+## Lessen uit de gymfinale van Ground (30 dec)
+- Zand (sneeuw, lava) wordt vlekkerig als elk duintje eigen licht krijgt: bijna vlak in een middentint, licht en schaduw alleen op echte hopen en in de lichtbaan.
+- Een zaal die volloopt lees je pas als het zand ophoopt onder de bron, schuin tegen de wanden oploopt met een doorlopende rand, en dingen bedelft. Alleen de vloer geel maken is een woestijn.
+- Een ontploffing = stralen en scherven van verschillende maat die van het midden wegvliegen, niet een klomp met punten erop.
+- Beoordeel elke stand in het gevechtsscherm: tekstvakken en Pokémon dekken de helft af.
+- Eerst `python3 bouw.py finale`, dan `python3 finale.py` (anders overschrijft bouw.py het vel).
+- Eerst de rustige zaal en het kernbeeld laten goedkeuren, dan pas de hele finale tekenen (Dragon v1 moest helemaal weg).
+- De bal gaat open op beeldje 38, de Pokémon staat er op 42: het grote moment op 42-44.
+- Een herkenbaar dier of een sterk ontwerp komt uit Gemini (balie), niet zelf tekenen.
+- Vrolijk is niet lieflijk: pastel, roze en bloemen lezen als Fairy. De zaal moet het type van de gym laten zien, ook in balken, ramen en spullen.
+- Een stoet rijdt met alle wielen op één lijn op een straat evenwijdig aan het beeld, op de maat van de huizen erachter, met schaduw.
+
+## Reeks 3 (31 dec): alle resterende plekken
+Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werken tot je alles af hebt wat je in gedachten hebt". Reeks 2 is de lat ("Uitstekend, dit moet de standaard worden qua kwaliteit"): leg `wolken_2`, `ijsgrot_2`, `spooktunnel_2`, `krimpwereld_2`, `kloven_2` en `waterval_2` ernaast.
+- **Het belangrijkste (Jordi, 31 dec):** "belangrijkste is dat ze niet vlekkerig noch dat de assets teveel 2d zijn". Loop dus elk ding in beeld na op volume (A) en vlekken (B); één plat of vlekkerig ding = de scène is nog niet af.
+- Alles hierboven geldt, vooral De poort. Kaarten staan in `kaart/`; staat er iets niet op, dan ook niet in beeld.
+- Kies per plek eerst één sterk hoofdmotief dat je op het eerste gezicht herkent en dat zichtbaar blijft in het gevechtsscherm (midden boven x 116-144, bovenrand, uiterst rechts, links tussen het vak en de eigen Pokémon). Geen twee scènes in dezelfde groep met dezelfde opbouw, camerahoogte of hoofdkleur.
+- Buiten: dag, avond, nacht met zon en maan op verschillende plekken (`s.anders`). Binnen en onder de grond: drie keer gelijk.
+- Dorp of stad: de sfeer van de plek zelf met een paar echte gebouwen van de kaart in perspectief, geen platte rij gevels. Geen mensen, geen Pokémon, geen letters.
+- Films: max. 8, en gewone tegels plus filmtegels samen liefst onder 1000. In beeld hooguit 512, streef naar 450.
+- Eén bestand per groep (`g3_<groep>.py`), met een vel `vel_g3_<groep>.png`: per scène dag/avond/nacht op 3x en dag in het gevechtsscherm met een grote en een kleine Pokémon.
+- Het achtergrondwerk is af als je op 8x niets meer vindt; Jordi ziet geen halve versies.
+- **Missers uit groep 1 (ijs):** grote effen vlakken met een kaarsrechte diagonaal (driehoekige facetten) in rots en ijs; een steiger of pad met treden dat als trap leest; een rij gelijke struikbollen aan de horizon; dezelfde kei als stempel in elke scène; een wit middenstuk in een waterval.
+- **Nog meer missers:** wolkenzee uit veel kleine bolletjes leest als kiezels (goed: lange banken met een paar grote koppen, het licht volgt de hele bank, zie `bank` in `g3_steen.py`); platte ovale stenen met een spleet lezen als donuts; een tempel of huis recht van voren leest als 2D (goed: driekwart met schaduwzijde).
+- **Rotswanden:** effen hoekige blokken in willekeurige tinten lezen als een schaakbord en dus vlekkerig; goed: doorlopende lagen en pijlers met licht dat de vorm volgt (tafelberg en kratervallei in `g3_steen.py`). Een trap of brug recht van voren leest als ladder; vlaggenlijnen nooit als kale rechte lijn over het beeld; geen rij gelijke rotsen of bomen.
+- **Wolken:** gladde ovalen met donkere onderlijnen lezen als keien, een hoed op een steel met warme gloed als atoomwolk; goed: `stapelwolk` in `g3_legende.py`. **Binnenruimtes:** altijd een hoek van de kamer (twee wanden), nooit een rechte achterwand. **Voertuigen** in driekwart, nooit zuiver van opzij. **Lichtbundels** ongelijk en uiteenvallend, geen taartpunten onder een zonnetje.

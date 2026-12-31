@@ -127,7 +127,7 @@ X=[
 ('md-knuffel-cuyby','Cuyby',V,'Modellen','knuffel','Interieur: kinderkamers en de markt van La Caltura.',FR+'. A soft plush toy of the creature: the same round shape and patches, button eyes, one small stitched seam, sitting on the floor','exactly 16×16 pixels','a living animal, long ears, a tail, a label, a shelf'),
 ('md-knuffel-palpaca','Palpaca',V,'Modellen','knuffel','Interieur: kinderkamers en de markt van La Caltura.',FR+'. A soft plush toy of the creature: simplified, button eyes, one small stitched seam, the red pompoms and the collar, sitting on the floor','exactly 16 pixels wide and 24 pixels tall','a living animal, a sheep, a label, a shelf'),
 ('md-knuffel-gumfish','Gumfish',V,'Modellen','knuffel','Interieur: kinderkamers en de markt van La Caltura.',FR+'. A soft plush toy of the creature: simplified, the same red candy color, button eyes, one small stitched seam, lying on the floor','exactly 16×16 pixels','a living fish, water, a plate, a label'),
-('md-arcanine-finale','Arcanine',B,'Modellen','vuurspuwend beeld','Fire-gym, gymfinale van Ignacio: twee beelden die vuur gaan spuwen, het tweede is de spiegeling (soort: Jordi, 30 dec). Reserve: de gymchat tekent eerst zelf.','TWO frames side by side of one guardian statue '+STEEN+'. Side view facing right, sitting upright like a temple guardian, mane and tail as thick carved curls. Frame 1: asleep, mouth closed, eyes dark. Frame 2: identical, but the mouth is wide open and mouth and eyes glow orange','each frame about 48 pixels wide and 64 pixels tall','a pedestal, flames outside the mouth, a lion, a front view'),
+('md-arcanine-finale','Arcanine',B,'Modellen','vuurspuwende kop','Fire-gym, gymfinale van Ignacio: alleen de kop, hangend aan de zijkanten van het scherm; de andere kant is de spiegeling (Jordi, 30 dec: "ik wilde ze eigenlijk alleen de koppen en dan hangend aan de zijkanten van het scherm")', 'TWO frames side by side of one carved wall ornament: only the HEAD of the creature with its mane, cut off cleanly at the neck, like a carved fountain spout that hangs on a wall. Carved from one block of warm golden-tan stone, one stone color with 4 shades and dark carved lines, no painted colors. Pure side view facing right. Broad heavy muzzle, round ears, the big swept-up tuft on the forehead and the thick mane as a few large carved locks, the dark markings around the eye as deep carved grooves. Frame 1: mouth closed, eyes dark. Frame 2: identical, but the mouth is wide open with visible fangs, and the eyes and the inside of the mouth glow orange', 'each frame about 48 pixels wide and 48 pixels tall', 'a body, legs, paws, a tail, a pedestal, flames outside the mouth, a lion, a fox with a narrow snout, a front view'),
 ('md-hydreigon-finale','Hydreigon',B,'Modellen','beeld dat ontwaakt','Dragon-gym, gymfinale van Amara: het beeld slaapt het hele gevecht en komt bij haar laatste Pokémon tot leven (soort: Jordi, 30 dec). Reserve: de gymchat tekent eerst zelf.','TWO frames side by side of one statue '+STEEN+'. '+FR+'. Frame 1: dormant, all three heads bowed, mouths and eyes closed, the six wings folded close. Frame 2: awake, the same statue in the same place, the three heads raised, all three mouths open and glowing purple, the six wings spread','each frame about 88 pixels wide and 64 pixels tall','a pedestal, beams or smoke outside the mouths, four heads, a three-quarter view'),
 ]
 OUD=dict(Arcanine='arcanine/anim_front.png',Flamigo='flamigo/front.png',Smeargle='smeargle/anim_front.png',Slakoth='slakoth/anim_front.png',Durant='durant/anim_front.png',Garchomp='garchomp/anim_front.png',Hydreigon='hydreigon/anim_front.png')
@@ -171,10 +171,54 @@ KEEP the design of the creature exactly: the same number of limbs, the same mark
 AVOID: {av}.
 
 GRAPHICS: {GR if 'one stone color' not in wat else GR.replace(", taken from the attached image","")}'''))
+# Taken zonder bijlage (geen Pokémon om na te tekenen): id | groep | titel | stand | waarvoor | prompt
+BUG='a cheerful carnival workshop hall built around INSECTS: happy, playful and sunny, but clearly about bugs, not about fairies'
+VERMIJD='fairy tale mood, pastel pink, unicorns, hearts, sparkles, flowers everywhere, scary or realistic insects, spiders, webs, people, Pokémon, text, menus'
+SC='Pixel art in the style of a Game Boy Advance Pokémon game (Ruby/Sapphire/Emerald). Every pixel is a clear square on one grid. Flat colors in clean, large shapes with a dark outline on objects. No gradients, no anti-aliasing, no dithering, no noise.'
+LOS=[
+('md-bug-wagens','Modellen','Bug-gym, drie praalwagens',V,'Bug-gym, gymfinale van Joaninha: de wagens van de stoet, insectachtiger maar vrolijk (Jordi, 31 dec: "stoet is goed ontwerp, maar mag wat meer insectachtig, wel op een vrolijke manier"). De Pokémon zetten we er zelf op. Welke insecten het zijn, is een voorstel.',f"""Design THREE carnival parade floats for a Pokémon game, below each other, each one a wagon that is itself shaped like a cheerful insect:
+1. a round red beetle: the lifted wing covers form the back of the stage;
+2. a long green caterpillar of three round segments, each segment on its own pair of wheels;
+3. a slim blue dragonfly: the body is the wagon, four big see-through wings stand up at the back.
+
+Each float has a flat empty wooden deck in the middle where a creature can stand, at the same height on all three. A friendly simple insect head with two feelers at the front, jointed legs folded along the side, round wooden wheels with spokes, a strip of colored bunting along the lower edge. Handmade look: painted wood and papier-mâché.
+
+VIEW: exactly from the side, driving to the left. All wheels stand on one straight horizontal ground line. No three-quarter view, no perspective.
+
+SIZE: each float about 72 pixels wide and 40 pixels tall. Show them enlarged.
+
+AVOID: {VERMIJD}, creatures on the deck, one float in several poses.
+
+GRAPHICS: {SC} At most 15 colors for all three together. Plain white background, no ground, no shadow."""),
+('md-bug-zaal','Modellen','Bug-gym, de hal in rust',V,'Bug-gym: gevechtsachtergrond en voorbeeld voor de hele gym, meer Bug en minder Fairy (Jordi, 31 dec: "iets te lieflijk, lijkt meer fairy dan bug. De hele gym ook sowieso").',f"""Design an empty battle background for a Pokémon game: {BUG}. Parade floats are being built here.
+
+SCENE: a large wooden workshop with a high roof. The beams and windows remind you of a beehive and of insect wings, big half-finished papier-mâché insects (a beetle, a caterpillar) stand along the back wall, with paint pots, rolls of cloth and wooden wheels in tidy groups. A wide closed double door in the back wall, a little right of the center. Warm daylight from the windows on the left.
+
+COLORS: leaf green, honey yellow, warm wood brown and beetle red, with small turquoise accents. The back wall is calmer and darker than the things in front.
+
+LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, a wooden floor whose boards follow the perspective. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left. The nicest things are in the middle at the top (x 116 to 144), along the top edge and at the far right.
+
+AVOID: {VERMIJD}, clutter, a flat wall seen like wallpaper, tilted camera.
+
+GRAPHICS: {SC} At most 50 colors. Fill the whole picture, no border. Show it enlarged."""),
+('md-bug-stoet','Modellen','Bug-gym, de stoet in de avond',V,'Bug-gym, gymfinale van Joaninha: zo ziet het eruit als de deuren open zijn en de stoet langsrijdt (Jordi, 31 dec: "Let erop dat de stoet realistisch qua perspectief doorrolt en dat de achtergrond nog wel netjes is").',f"""Design a battle background for a Pokémon game: {BUG}. The big doors in the back wall are wide open, it is evening, and a carnival parade drives past outside.
+
+SCENE: we look from inside the wooden workshop through one wide opening. Outside runs a street, exactly parallel to the picture, with a clear curb in front and a row of small houses with lit windows behind it. Two or three parade floats shaped like cheerful insects (a beetle, a caterpillar, a dragonfly) drive over the street to the left, seen exactly from the side: all wheels stand on the same line on the street, the floats are the same scale as the houses, and each throws a shadow on the street. Strings of round lanterns above the street, some confetti in the air.
+
+COLORS: deep evening blue outside with warm yellow lantern light, leaf green, honey yellow and beetle red for the floats. The inside is a calm dark wooden frame around it.
+
+LAYOUT: horizontal picture, 240 by 112 pixels. Camera slightly above eye level, one clear vanishing point, inside floor and street share the same horizon. The street with the floats lies between y 12 and y 50 over the full width of the opening. Keep an empty flat oval battle platform on the right, center at x 176, y 64, about 116 pixels wide and 26 tall, and the upper edge of a second platform at the bottom left.
+
+AVOID: {VERMIJD}, floats that turn or come toward us, floats that float above the street, clutter.
+
+GRAPHICS: {SC} At most 50 colors. Fill the whole picture, no border. Show it enlarged."""),
+]
+for id,g,naam,st,w,pr in LOS: T.append(dict(id=id,soort='',naam=naam,groep=g,stand=st,waarom=w,prompt=pr))
 assert len({t['id'] for t in T})==len(T)
-for t in T: bijlage(t['soort'],f'{UIT}/{t["id"]}.png')
+for t in T:
+    if t['soort']: bijlage(t['soort'],f'{UIT}/{t["id"]}.png')
 json.dump(T,open(UIT+'/taken.json','w'),ensure_ascii=False,indent=1)
-open(HIER+'PROMPTS.md','w').write('# Prompts in de Gemini-balie: overworlds, scènes, modellen\n\nGemaakt door `maak.py`; niet met de hand wijzigen. Bijlage per taak: front en rug van de soort op 8x. Wat Jordi in de balie aanpast, wint.\n'+''.join(f'\n## {t["naam"]} (`{t["id"]}`)\n```\n{t["prompt"]}\n```\n' for t in T))
+open(HIER+'PROMPTS.md','w').write('# Prompts in de Gemini-balie: overworlds, scènes, modellen\n\nGemaakt door `maak.py`; niet met de hand wijzigen. Bijlage per taak: front en rug van de soort op 8x (de Bug-gym zonder bijlage). Wat Jordi in de balie aanpast, wint.\n'+''.join(f'\n## {t["naam"]} (`{t["id"]}`)\n```\n{t["prompt"]}\n```\n' for t in T))
 W=set(t['soort'] for t in T if t['id'].startswith('ow-')); rest=[n for n in NAAM if n not in W and n not in AF]
 assert W<=set(NAAM) and len(W)+len(rest)+len(AF)==137
 def tab(g): return '| Beeld | Waarvoor | Stand |\n|---|---|---|\n'+''.join(f'| {t["naam"]} | {t["waarom"]} | {t["stand"]} |\n' for t in T if t['groep']==g)

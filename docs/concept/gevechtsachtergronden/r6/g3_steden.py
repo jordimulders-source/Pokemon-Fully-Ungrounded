@@ -9,7 +9,7 @@ from gevechtsachtergronden import heel, L, W, H, FOE, ME, xx, yy
 from droog import boog, vlak, lijn, dx_
 from droom import LB, ronding, kls, ell, tint, trossen, plaat, boomkroon, buis2, sprietjes
 from gym import Ding, Mat, doos3, ei3, bol3, staaf3, veel, afstand
-from g3_steen import platenvloer, start, norm, Oog, reken, zet, draai, metsel, hemellicht, SOL, KX
+from g3_steen import schoon, platenvloer, start, norm, Oog, reken, zet, draai, metsel, hemellicht, SOL, KX
 mx, mn = np.maximum, np.minimum
 
 
@@ -86,7 +86,7 @@ def r_aan(a, b, c): return np.random.default_rng((a * 7919 + b * 104729 + c + 50
 
 
 PALET = {}
-PALET['strandstad'] = [[1, 6, 7, 8, 9, 10, 11, 12, 27, 28, 29, 30, 31, 33], [1, 2, 3, 4, 6, 7, 10, 11, 12, 14, 15, 16, 25, 26], [1, 2, 3, 4, 5, 15, 18, 19, 20, 21, 22, 23, 24, 31], [1, 2, 3, 4, 15, 16, 18, 20, 27, 28, 29, 30, 31, 32]]
+PALET['strandstad'] = [[1, 2, 3, 4, 10, 11, 12, 15, 16, 27, 28, 29, 30, 32], [1, 2, 3, 4, 11, 14, 15, 16, 20, 23, 24, 25, 26, 31], [1, 2, 3, 4, 5, 18, 19, 20, 21, 22, 27, 28, 29, 31], [6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 33]]
 PALET['starttown'] = [[1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 21, 22, 28, 29], [1, 2, 3, 4, 5, 10, 11, 12, 14, 15, 19, 20, 21, 22], [1, 2, 3, 4, 5, 8, 16, 17, 27, 28, 30, 31, 32, 33], [1, 2, 4, 9, 16, 17, 21, 22, 23, 24, 25, 26, 27, 29]]
 PALET['havenstad'] = [[1, 2, 3, 4, 11, 19, 20, 23, 24, 25, 33, 34, 36, 37], [1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 20, 25, 26, 27], [1, 3, 4, 11, 13, 14, 15, 16, 17, 18, 23, 25, 28, 29], [1, 2, 3, 4, 7, 8, 16, 17, 28, 29, 30, 31, 32, 35]]
 PALET['smeltkroes'] = [[1, 2, 3, 6, 7, 8, 9, 11, 12, 14, 15, 17, 18, 22], [1, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 22], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 18, 22], [2, 3, 4, 5, 6, 17, 19, 20, 21, 22, 24, 25, 26, 27]]
@@ -446,13 +446,27 @@ def havenstad():
 
 
 # ================================================================ 3. Rio de Saudade: de baai met de suikerbroodrots, koepelhuizen, palmen en de golvende boulevard
+def rotsberg(b, links, rechts, nok, kl, groeven, seed):
+    """berg van kale rots in de verte: eigen linker- en rechterflank en een kronkelende kam (punten van top naar voet); brede lichte en donkere vlakken langs de kam, met groeven van ongelijke lengte (plek -1..1, begin, eind)"""
+    y = np.arange(H) + .5; pt = lambda P: np.interp(y, [p[1] for p in P], [p[0] for p in P]); y0, y1 = links[0][1], links[-1][1]; r = np.random.default_rng(seed)
+    xl, xr, xm = pt(links) + .5 * np.sin(y * .9 + seed), pt(rechts) + .5 * np.sin(y * .8 + seed * 2), pt(nok); X_ = xx + .5; m = (X_ > xl[:, None]) & (X_ < xr[:, None]) & (yy + .5 > y0) & (yy + .5 < y1)
+    e = X_ - xm[:, None]; sp = np.where(e < 0, e / np.maximum(xm - xl, 1)[:, None], e / np.maximum(xr - xm, 1)[:, None]); u = (yy + .5 - y0) / (y1 - y0)
+    # vlakken: licht links van de kam, daarbuiten een ribbe die wegdraait; rechts eerst halfschaduw, dan diepe schaduw
+    w1, w2, w3 = -.62 + .16 * np.sin(u * 9 + seed), .50 + .20 * np.sin(u * 7.3 + seed * 1.7), -.30 + .14 * np.sin(u * 11 + seed)
+    tn = np.where(sp < w1, 1, np.where(sp < 0, 0, np.where(sp < w2, 1, 2))); tn = np.where((sp > w2 + .30), 3, tn); tn = np.where((sp > w3) & (sp < 0) & (u > .52 + .1 * np.sin(sp * 9)), 1, tn); tn = np.where((sp > .12) & (sp < w2 - .12) & (u > .40) & (u < .72), 2, tn); tn = np.where((u < .10) & (sp < .55), 0, tn)
+    for h, a, c in groeven:
+        xg = np.where(h < 0, xm + h * (xm - xl), xm + h * (xr - xm)) + .7 * np.sin(y * .45 + h * 9); g = m & (np.abs(X_ - xg[:, None]) < .55 + .35 * ((u - a) / max(c - a, .01) < .45)) & (u > a) & (u < c); tn = np.where(g, np.minimum(tn + 1, 3), tn); g2 = np.roll(g, 1, 1) & m & ~g & (u > a + .05); tn = np.where(g2 & (tn > 0) & (h < .5), tn - 1, tn)
+    T = schoon(np.where(m, kl + tn, 0), m, 4); b[m] = T[m]
+    rand = m & ~(np.roll(m, 1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)); b[rand] = kl + 3; return m
+
+
 def _strandstad(wind=0., golf=0):
     s = start('strandstad', [(0, (40, 156, 226), (104, 52, 140), (12, 16, 66)), (20, (112, 206, 240), (226, 92, 140), (30, 42, 108)), (38, (194, 240, 240), (255, 164, 130), (66, 84, 156)), (48, (236, 252, 240), (255, 218, 160), (108, 122, 184)),
                              (49, (255, 238, 188), (255, 202, 150), (112, 112, 156)), (76, (250, 224, 166), (246, 170, 126), (92, 92, 142)), (111, (234, 198, 142), (214, 124, 108), (66, 68, 120))], [(214, 176, 128), (184, 96, 98), (54, 54, 104)])
     b = s.img; O = Oog(22., -20., 250.); B = Bouw(O)
     k_ = s.k([(58, 38, 66)], [(58, 24, 62)], [(14, 14, 46)])
     wt = kls(s, [(255, 252, 240), (234, 222, 212), (186, 172, 184), (132, 116, 146)], [(255, 236, 196), (252, 190, 158), (200, 124, 134), (132, 76, 116)], [(178, 186, 226), (130, 136, 190), (88, 92, 152), (56, 58, 114)])
-    rk = kls(s, [(222, 190, 166), (170, 136, 122), (122, 92, 96), (78, 56, 76)], [(255, 184, 130), (212, 116, 102), (142, 68, 92), (84, 38, 74)], [(128, 126, 172), (88, 88, 142), (58, 60, 112), (34, 36, 82)])
+    rv = kls(s, [(226, 206, 190), (188, 164, 158), (146, 124, 134), (108, 90, 112)], [(255, 198, 148), (228, 138, 116), (168, 88, 104), (112, 56, 88)], [(138, 140, 188), (102, 106, 160), (72, 76, 130), (46, 48, 98)])
     gn = kls(s, [(174, 224, 82), (86, 180, 74), (40, 124, 76), (24, 74, 68)], [(244, 204, 92), (160, 150, 74), (88, 106, 76), (48, 58, 72)], [(98, 158, 132), (54, 112, 112), (30, 76, 96), (16, 44, 76)])
     bl = kls(s, [(190, 210, 255), (134, 164, 250), (90, 116, 214), (56, 68, 154)], [(244, 190, 206), (188, 132, 200), (128, 84, 166), (76, 46, 118)], [(134, 156, 228), (90, 110, 200), (58, 74, 158), (34, 42, 110)])
     og = kls(s, [(255, 208, 134), (246, 156, 84), (206, 98, 64)], [(255, 206, 120), (250, 138, 76), (196, 74, 74)], [(176, 136, 150), (128, 90, 126), (86, 56, 104)])
@@ -463,18 +477,8 @@ def _strandstad(wind=0., golf=0):
     sg = s.k([(216, 180, 130)], [(190, 102, 100)], [(56, 56, 108)])
     X = np.arange(W)
     # zee en strand: de baai buigt naar binnen
-    kust = np.interp(X, [0, 18, 44, 70, 92, 112, 130, 150, 176, 205, 232, 256], [57, 60, 64.5, 66, 64.5, 62.5, 60.5, 56, 51.5, 51.5, 53.5, 57]) + .5 * np.sin(X * 2 * np.pi / 32); kl_ = np.round(kust + .8 * np.sin(X * 2 * np.pi / 85.3) + golf_(golf) * np.clip(X / 8., 0, 1) * np.clip((71 - X) / 14., 0, 1) - .6)[None]
-    zee = (yy >= 48) & (yy < kl_); b[zee] = wa + 3; b[zee & (yy < 50)] = wa + 2; b[zee & (yy > kl_ - 7)] = wa + 2; b[zee & (yy >= kl_ - 3)] = wa + 1; b[zee & (yy == kl_ - 1)] = wa; b[(yy >= kl_)] = L; q = (yy >= kl_) & (yy < np.round(kust + 2.5)[None]); b[q] = sg
-    # suikerbroodrotsen: ronde granieten koppen, glad geslepen, met groeven die van de top naar de voet lopen
-    def suiker(sx, sy, w, h, i):
-        c, q = B.plek(sx, sy)
-        def f(p): x, y, z = p; hk = np.arctan2(z, x); u = np.clip(y / h, 0, 1.2); R_ = w * np.sqrt(np.clip(1 - np.clip(u, 0, 1) ** 2.7, 0, 1)) * (1 + .035 * np.sin(hk * 5 + i) + .02 * np.sin(hk * 11 + i * 2 + u * 3)) + .001; x2 = x - 2.2 * u * u; return mx(np.hypot(x2, z) - R_, y - h) * .45
-        def tx(p, nn, li, v):
-            x, y, z = p; u = y / h; R_ = w * np.sqrt(np.clip(1 - np.clip(u, 0, 1) ** 2.7, .02, 1)); s_ = np.clip((x - 2.2 * u * u) / R_, -1, 1); hk = np.arcsin(s_) + .05 * np.sin(u * 7 + i); tn = np.where(hk < -1.12, 1, np.where(hk < -.22, 0, np.where(hk < .42, 1, np.where(hk < 1.0, 2, 3)))); r = np.random.default_rng(i)
-            for k, h0 in enumerate(np.linspace(-1.05, 1.15, 9 if w > 15 else 5)): h0 += r.uniform(-.06, .06); a = r.uniform(.05, .45); e = a + r.uniform(.25, .45); m = (np.abs(x - 2.2 * u * u - R_ * np.sin(h0 + .04 * np.sin(u * 9 + k))) < .52) & (u > a) & (u < e); tn = np.where(m, np.minimum(tn + 1, 3), tn)
-            return li, rk + np.where((u > .955) & (hk < .6), 0, tn)
-        B.erbij(c, q, 0, f, h + w, Mat(rk, 4, [.66, .46, .27]), 300 + i, hoog=h * .5, tex=tx)
-    suiker(129, 50.5, 21, 45, 1); suiker(66, 50.5, 11, 25, 3)
+    kust = np.interp(X, [0, 18, 44, 70, 92, 112, 130, 150, 176, 205, 232, 256], [57, 60, 64.5, 66, 64.5, 62.5, 60.5, 56, 51.5, 51.5, 53.5, 57]) + .5 * np.sin(X * 2 * np.pi / 32); kl_ = np.round(kust + .8 * np.sin(X * 2 * np.pi / 85.3) + (golf - 1.4) * np.clip(X / 8., 0, 1) * np.clip((127 - X) / 14., 0, 1))[None]
+    zee = (yy >= 48) & (yy < kl_); b[zee] = wa + 3; b[zee & (yy < 50)] = wa + 2; b[zee & (yy > kl_ - 7)] = wa + 2; b[zee & (yy >= kl_ - 3)] = wa + 1; b[zee & (yy == kl_ - 1)] = wa; b[(yy >= kl_)] = L; q = (yy >= kl_) & (yy < np.round(kust + 3.6)[None]); b[q] = sg
     B.gr = 400
     def koepel(sx, sy, r_, kl, a, i):
         """koepelhuis: witte ronde muur, een koepel van metalen banen met een witte knop, rode boogdeur en diepe ramen"""
@@ -491,15 +495,15 @@ def _strandstad(wind=0., golf=0):
         B.erbij(c, q, a, lambda p: bol3(p, (0, h + r_ * .98, 0), 1.7), 3, Mat(wt, 2, [.5]), g + 1200, hoog=h + r_, rand=False)
     koepel(15, 82, 13.5, og, -.20, 1); koepel(40, 72, 9.5, bl, -.12, 2)
     # de gym: een blauwe torkever als gebouw, met gele ogen, sprieten en een gevorkte hoorn
-    c, q = B.plek(222, 53.); GA = .06; g = B.groep()
+    c, q = B.plek(206, 53.); GA = .40; g = B.groep()
     def ro_(p, nn, li, v): y = p[1]; return li + .05, np.where((np.abs(y - 4) < .8) & (nn[1] < .6), ra, v)
-    B.erbij(c, q, GA, lambda p: draai3(p, [(14.4, 0), (14.6, 1.2), (14.2, 6.6), (12, 7.4)]), 18, Mat(wt, 4, [.60, .42, .26]), g, hoog=4, tex=ro_)
+    B.erbij(c, q, GA, lambda p: draai3(p * np.array([1, 1, .74])[:, None] - np.array([0, 0, 3.])[:, None], [(14.4, 0), (14.6, 1.2), (14.2, 6.6), (12, 7.4)]), 28, Mat(wt, 4, [.60, .42, .26]), g, hoog=4, tex=ro_)
     def lijf(p, nn, li, v):
         x, y, z = p
         for sx_ in (-1, 1):
-            d = np.hypot((np.arctan2(x, -z) - sx_ * .62) * 13.5 / 3.1, (y - 13.6) / 4.); v = np.where(d < 1.32, k_, v); v = np.where(d < 1, np.where((d < .99) & (x * sx_ + 0 > 0) & (y < 13), gd + 1, gd), v); d2 = np.hypot((np.arctan2(x, -z) - sx_ * .56) * 13.5 / 1.6, (y - 13.) / 2.7); v = np.where(d2 < 1, np.where((y > 14) & (np.arctan2(x, -z) < sx_ * .56), wt, k_), v)
-        return li, v
-    B.erbij(c, q, GA, lambda p: ei3(p, (0, 13, 0), (14.6, 10.4, 13.4)), 20, Mat(bl, 4, [.70, .44, .25]), g + 600, hoog=13, tex=lijf)
+            d = np.hypot((np.arctan2(x, -z) - sx_ * .62) * 13.5 / 3.1, (y - 13.6) / 4.); v = np.where(d < 1.32, k_, v); v = np.where(d < 1, np.where((d < .99) & (x * sx_ + 0 > 0) & (y < 13), gd + 1, gd), v); d2 = np.hypot((np.arctan2(x, -z) - sx_ * .56) * 13.5 / 1.35, (y - 13.) / 2.3); v = np.where(d2 < 1, np.where((y > 14) & (np.arctan2(x, -z) < sx_ * .56), wt, k_), v)
+        nd = (np.abs(z - 3 - .02 * (y - 13) ** 2) < .75) | ((np.abs(x) < .6) & (z > 3) & (y > 16)); return np.where(nd, li - .30, li), v
+    B.erbij(c, q, GA, lambda p: ei3(p, (0, 13, 5), (14.6, 10.4, 19)), 30, Mat(bl, 4, [.70, .44, .25]), g + 600, hoog=13, tex=lijf)
     def hoorn(p):
         d = smin(staaf3(p, (0, 15, -11), (0, 25, -5), 2.7, 2.1), staaf3(p, (0, 25, -5), (0, 34, -1), 2.1, 1.8), 1.); 
         for u in (-1, 1): d = smin(d, staaf3(p, (0, 33, -1), (u * 6.4, 43, 1), 1.9, 1.0), 1.); d = mn(d, staaf3(p, (0, 31, -2), (u * 5.4, 28.6, -2), 1.5, .8))
@@ -522,14 +526,28 @@ def _strandstad(wind=0., golf=0):
     r = reken(O, B.D, verst=170, sol=SOL); idn = r['idn']; gr = idn == -2; sch = heel(gr & (r['sch'] < .5) & (yy > kl_ + 2), 6)
     # de boulevard: wit mozaiek met donkere golven, in perspectief, tussen twee stoepranden
     bt = np.round(92 + 5 * np.cos(2 * np.pi * (X - 190) / 256))[None]; pad = yy >= bt; b[pad] = wt; b[pad & (yy < bt + 2)] = wt + 1
-    for k, of in enumerate((6., 12.5, 19.5, 27.)):
-        yk = np.round(bt[0] + of + (1.7 + .15 * k) * np.sin(2 * np.pi * X * 13 / 256 + .5))[None]; b[pad & (yy >= yk) & (yy < yk + 2)] = wt + 2
+    al_ = plaat(b.copy(), ME, (wt, wt + 1, wt + 2), (wt + 1, wt + 2, wt + 2, wt + 3), sg, 9, 7, .008, None, ())[1] & (yy > 90); pt_ = np.where(al_.any(0), al_.argmax(0), H + 9)      # bovenrand van de eigen strijdplek: een golflijn loopt heel door of verdwijnt er in een keer achter
+    bz_ = 92 + 5 * np.cos(2 * np.pi * (X - 190) / 256)
+    for of, am, dk_, c_ in ((4., 1.3, 1, 0.), (7.8, 2.0, 2, .10), (13.4, 2.8, 3, .20), (21., 3.6, 4, .30)):
+        h_ = 2 * np.pi * 13 / 256 * (X - c_ * 40.7 * np.sin(2 * np.pi * (X - 150) / 256)) + .4; yk = np.round(bz_ + of + am * np.sin(h_))[None]; vr_ = yk[0] + dk_ < pt_ - 1; z_ = np.zeros(W, bool)
+        for x in range(W - 23):
+            if vr_[x:x + 24].all(): z_[max(0, x - 5):x + 29] = True
+        b[pad & z_[None] & (yy >= yk) & (yy < yk + dk_)] = wt + (2 if dk_ < 2 else 3)
     b[(yy == bt - 1)] = sg
-    b[sch] = sg; zet(b, r, B.D, k_, 3)
-    # begroeiing en schuim om de voet van de rotsen
-    for x, y, w_ in ((129, 50.5, 21), (66, 50.5, 11)):
-        for k in range(int(w_ * .5)): u = (k + .5) / int(w_ * .5) * 2 - 1; a_ = (3.3 if w_ > 15 else 2.3) * (1 + .18 * np.sin(k * 2.3)); X_, Y_ = x + u * w_ * 1.03, y + w_ * .25 * np.sqrt(max(0, 1 - u * u)) + .5; trossen(b, [(X_, Y_ - a_ * .3, a_, a_ * .82)], [gn, gn + 1, gn + 2, gn + 3, gn + 3], (.70, .28, -.2, -.6), (.08, 6), 1)
-        groen_ = np.isin(b, (gn, gn + 1, gn + 2, gn + 3)) & (yy < 60) & (np.abs(xx - x) < w_ + 6); q = np.roll(groen_, 1, 0) & np.isin(b, (wa + 1, wa + 2, wa + 3)); b[q] = wa; q2 = np.roll(q, 1, 0) & np.isin(b, (wa + 2, wa + 3)) & (np.sin(xx * .9) > -.4); b[q2] = wa + 1
+    b[sch] = sg
+    # rotsbergen in zee: de kleine is een scheve tand met een lange rug, de grote een scheve kop met een lagere schouder ervoor
+    GR = [gn, gn + 1, gn + 2, gn + 3, gn + 3]
+    def groen(lijst, lim=99):
+        for x, y, a_ in lijst: trossen(b, [(x, y, a_, a_ * .80)], GR, (.70, .26, -.2, -.6), (.10, 5), 1)
+    rotsberg(b, [(58, 27), (55, 30), (53, 35), (50, 39), (49, 45), (46, 50), (45, 55)], [(60, 27), (63, 29), (65, 34), (69, 37), (72, 42), (78, 45), (82, 50), (85, 55)], [(59, 27), (60, 32), (58, 37), (62, 43), (60, 48), (63, 55)], rv, ((.30, .30, .62), (-.45, .42, .78), (.62, .50, .95), (-.12, .62, .95)), 3)
+    rotsberg(b, [(131, 5), (126, 6), (121, 9), (117, 14), (114, 21), (111, 27), (109, 34), (106, 42), (105, 57)], [(134, 5), (139, 7), (143, 11), (145, 17), (146, 26), (149, 33), (149, 43), (151, 50), (152, 57)], [(132, 5), (134, 11), (131, 18), (134, 25), (130, 33), (133, 41), (129, 49), (131, 57)], rv, ((-.72, .34, .60), (-.42, .16, .50), (-.20, .46, .80), (.22, .20, .44), (.42, .36, .86), (.70, .18, .52), (.10, .66, .92)), 1)
+    rotsberg(b, [(107, 32), (103, 34), (100, 38), (98, 44), (95, 49), (94, 57)], [(110, 32), (115, 34), (119, 38), (121, 43), (126, 48), (128, 57)], [(109, 32), (111, 37), (108, 42), (112, 48), (110, 57)], rv, ((-.40, .30, .66), (.30, .28, .60), (.62, .44, .84)), 5)
+    groen(((124, 35, 2.6), (121, 36.5, 2.8), (117, 34, 2.6), (113, 32.5, 2.8), (109, 32, 2.4), (127, 38, 2.2), (142, 25, 1.9), (145, 27, 1.8), (117, 20.5, 2.0), (120, 22, 2.1), (123, 23.5, 1.7), (70, 39, 2.2), (74, 43, 2.3), (78, 46, 2.4)))
+    for x0, x1, y_, a0 in ((94, 151, 56.5, 2.9), (45, 84, 53.5, 2.2)):
+        n = int((x1 - x0) / a0 / 1.35); r_ = np.random.default_rng(int(x0))
+        for k in range(n): u = (k + .5) / n * 2 - 1; a_ = a0 * r_.uniform(.75, 1.5); groen(((x0 + (x1 - x0) * (u + 1) / 2, y_ + 1.8 * np.sqrt(1 - u * u) - a_ * .4 - (1.5 if r_.random() < .3 else 0), a_),))
+        m_ = (xx > x0 - 3) & (xx < x1 + 4) & (yy > y_ - 8) & (yy < y_ + 6); groen_ = np.isin(b, GR) & m_; q = np.roll(groen_, 1, 0) & np.isin(b, (wa, wa + 1, wa + 2, wa + 3)) & m_; b[q] = wa; q2 = np.roll(q, 1, 0) & np.isin(b, (wa + 2, wa + 3)) & (np.sin(xx * .9) > -.4); b[q2] = wa + 1
+    zet(b, r, B.D, k_, 3)
     # golfjes
     gl = s.k([(178, 246, 240), (100, 218, 228), (62, 188, 216)], [(255, 214, 172), (240, 158, 146), (206, 110, 138)], [(130, 176, 232), (76, 118, 194), (46, 80, 156)]); s.kring(gl, 3, 30)
     for k, (x, y, v_) in enumerate(((14, 54, 3), (32, 58, 4), (50, 54, 3), (56, 61, 4), (92, 52, 3), (99, 57, 3), (28, 51, 2), (88, 59, 3), (156, 50, 3), (180, 50, 2), (200, 50, 2), (246, 51, 3), (44, 50, 2))):
@@ -537,25 +555,29 @@ def _strandstad(wind=0., golf=0):
             Y, X_ = y + (abs(i) > v_ * .55), (x + i) % W
             if b[Y, X_] in (wa + 2, wa + 3): b[Y, X_] = gl + k % 3
     # keien, struikjes en palmen van de kaart
-    KS = Bouw(O); KEI_ = ((28, 97, 5, 5.5, .3, 4), (150, 100, 6, 7, .2, 3), (27, 96, 4, 4.5, -.3, 8), (217, 96, 5.6, 7, .3, 5), (226, 98, 3.6, 4, -.3, 9)); KEI_ = KEI_[3:]; keien(KS, KEI_, Mat(rk, 4, [.66, .46, .28])); r = reken(O, KS.D)
+    KS = Bouw(O); KEI_ = ((28, 97, 5, 5.5, .3, 4), (150, 100, 6, 7, .2, 3), (27, 96, 4, 4.5, -.3, 8), (217, 96, 5.6, 7, .3, 5), (226, 98, 3.6, 4, -.3, 9)); KEI_ = KEI_[3:]; keien(KS, KEI_, Mat(rv, 4, [.66, .46, .28])); r = reken(O, KS.D)
     for x, y, w_, h_, *_ in KEI_: b[(ell(x + w_ * .5, y + .5, w_ * 1.25, max(1.4, h_ * .18)) < 1) & (b == L)] = sg
     zet(b, r, KS.D, k_, 2)
     for x, y, x1, y1, bc, dk_, mt in ((83, 84, 90, 47, -4, 4.4, 15),):
-        b[(ell(x + 9, y + .6, 11, 1.9) < 1) & (b == L)] = sg; palmboom(b, x, y, x1, y1, bc, dk_, mt, [rk, rk + 1, rk + 2, rk + 3], [gn, gn + 1, gn + 2, gn + 3], wind, .34, (rk + 1, rk + 3))
+        b[(ell(x + 9, y + .6, 11, 1.9) < 1) & (b == L)] = sg; palmboom(b, x, y, x1, y1, bc, dk_, mt, [rv, rv + 1, rv + 2, rv + 3], [gn, gn + 1, gn + 2, gn + 3], wind, .34, (rv + 1, rv + 3))
     for x, y, n in ((62, 90, 8), (122, 91, 9), (28, 88, 7), (140, 93, 8), (4, 88, 6), (212, 92, 8)):
         for i in range(n):
             Y = int(round(y - 1.2 * np.sin(np.pi * i / n))); X_ = (x + i) % W
             if b[Y, X_] == L: b[Y, X_] = sg
+    v_ = b.copy(); palmboom(v_, 234, 58, 231, 37, 2, 2.6, 9, [rv, rv + 1, rv + 2, rv + 3], [gn, gn + 1, gn + 2, gn + 3], 0., .36, (rv + 1, rv + 3)); b[:] = v_
     # strijdplekken: ronde pleintjes van hetzelfde mozaiek, met lichte golven en een stenen rand
     for p_, sd in ((FOE, 5), (ME, 9)):
         m, al = plaat(b, p_, (wt, wt + 1, wt + 2), (wt + 1, wt + 2, wt + 2, wt + 3), sg, sd, 7, .008, None, (124, 137, 151, 166, 182, 197, 211, 224) if p_ is FOE else (14, 30, 48, 82, 100, 118)); U = ell(*p_); bn = m & (U < .84); q = bn & ((((yy - p_[1]) / 6.5 * (1 - .012 * (yy - p_[1])) + .24 * np.sin((xx - p_[0]) / (4.6 + .06 * (yy - p_[1])))) % 1) > .66); b[heel(q, 8)] = wt
         ri = m & (U < .90) & (U >= .845); b[ri & (yy < p_[1])] = wt + 2; b[ri & (yy >= p_[1])] = wt; q = al & ~m & np.roll(~al, -1, 0); b[q] = k_
-    s.img = b; s.kaal = b.copy(); hemellicht(s, ((98, 9, 6), (104, 41, 10), (104, 9, 7)), (wt, gd), (wt, wt + 1), 48, ((64, 4), (84, 12), (158, 6), (170, 14), (188, 4), (240, 9)))
+        if p_ is ME:
+            st_ = ~al & (np.roll(al, -1, 0) | np.roll(al, 1, 1) | np.roll(al, -1, 1)) & (yy > 90); b[st_] = wt + 3
+    bijwerk(b, ((208, 88, 16, 1, 9), (216, 96, 16, 1, 9), (208, 96, 8, 1, 9), (32, 64, 8, 21, 22), (0, 72, 8, 19, 18)))
+    s.img = b; s.kaal = b.copy(); hemellicht(s, ((86, 9, 6), (174, 34, 9), (92, 9, 7)), (wt, gd), (wt, wt + 1), 48, ((64, 4), (84, 12), (158, 6), (170, 14), (188, 4), (240, 9)))
     return s
 
 
 def strandstad():
-    s = _strandstad(); beelden(s, (72, 32, 40, 32), [_strandstad(1.2), _strandstad(2.2)], 18, [0, 1, 2, 2, 1, 0], 60); beelden(s, (0, 48, 72, 24), [_strandstad(0, k) for k in (1, 2)], 26, [0, 1, 2, 2, 1], 40); s.paletten = PALET.get(s.naam); return s
+    s = _strandstad(); beelden(s, (0, 32, 128, 40), [_strandstad(w_, g_) for w_, g_ in ((.8, 1.2), (1.6, 2.4), (2.2, 3.6))], 15, [0, 1, 2, 3, 3, 2, 1, 0], 24); s.paletten = PALET.get(s.naam); return s
 
 
 # ================================================================ 4. Switi Moksi City: een warm dorp in het bos, met de reuzenboom die een heel huis omhelst

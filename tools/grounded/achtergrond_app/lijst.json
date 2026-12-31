@@ -584,6 +584,16 @@
 "kaart": "Vissersdorp"
 },
 {
+"id": "strandstad",
+"naam": "Rio de Saudade",
+"werk": "Strandstad",
+"groep": "Nieuw",
+"v": [
+"strandstad"
+],
+"kaart": "Strandstad"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

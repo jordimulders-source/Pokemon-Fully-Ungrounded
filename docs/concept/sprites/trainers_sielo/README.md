@@ -20,7 +20,9 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - Dus eruit: School Kid, Ninja Boy, Rich Boy, Bug Maniac, Collector, Dragon Tamer, Parasol Lady, Swimming Triathlete, Interviewer, Sr & Jr, Old Couple. Hiker, Fisherman, Gaucho en Kabouter zijn al eigen ontwerpen en blijven. **Nog niet uit de ROM:** 5 trainers in Sielo gebruiken Ninja Boy (1), Dragon Tamer (1) of Parasol Lady (3).
 - Lezing van Claude: de class Triathlete wordt gesplitst in Cyclist en Runner. De Experts blijven, dus Old Lady komt naast Expert ♀.
 
-**Open:** krijgen de blijvers een nieuw Sielo-design of houden ze hun sprite; hoe oud de Twins worden; deel 3 (alleen Kanto) en deel 4 (personages).
+**Blijvers krijgen een ander design (Jordi, 31 dec), letterlijk:** "Allemaal met een ander design overigens, alleen battle girl blijft mogelijk hetzelfde met pallette swap". Dat zijn 33 fronts (♂ en ♀ apart geteld) plus Joga Bonito en Old Lady. Eerst korte ideeën per class aan Jordi, dan pas prompts (recept, punt 6).
+
+**Open:** hoe oud de Twins worden; deel 3 (alleen Kanto) en deel 4 (personages).
 
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".

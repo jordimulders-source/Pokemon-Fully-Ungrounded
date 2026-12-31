@@ -10738,3 +10738,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2409] - Stoet blijft bij vijf wagens
 - Vijf praalwagens is genoeg (Jordi): Ledyba, Caterpie, Lanymph, Heracross en als laatste Volcarona. Yanma vervalt. De hangende Slakoth is goedgekeurd.
+
+### [v.0.0.2410] - Bug-gym: werkplaats ronde 3 gevraagd
+- De prompt van ronde 2 klopte niet (deuren maar over de helft, geplakte sprites, Kricketot kwijt). De lege ruimte met dichte deuren is nu zelf gemaakt; alleen de acht beelden komen nog van Gemini.

@@ -594,6 +594,36 @@
 "kaart": "Strandstad"
 },
 {
+"id": "onderwater",
+"naam": "Onder water",
+"werk": "Onderwater",
+"groep": "Nieuw",
+"v": [
+"onderwater"
+],
+"kaart": "Onderwater"
+},
+{
+"id": "watervalstad",
+"naam": "Aguarriba",
+"werk": "Watervalstad",
+"groep": "Nieuw",
+"v": [
+"watervalstad"
+],
+"kaart": "Watervalstad"
+},
+{
+"id": "doodkoraal",
+"naam": "Dood koraal",
+"werk": "Diepzee",
+"groep": "Extra's",
+"v": [
+"doodkoraal"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

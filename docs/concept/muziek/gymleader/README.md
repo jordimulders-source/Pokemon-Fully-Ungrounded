@@ -117,3 +117,14 @@ Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij 
 |---|---|
 | 7 | precies shredclip 3 |
 | 8 | zelfde noten, elke toon aangeslagen zoals in gitaarclip 2 |
+
+**Oordeel Jordi over ronde 5 (31 dec, letterlijk):** "ja ik ga iets roepen weer wat ik altijd doe, tof maar de laatste noot van de gitaarsolo mag nog wat langer aangehouden worden", daarna: "en dus niet herhaald worden he". Of het 7 of 8 is, zei hij niet; ronde 6 gaat uit van 7. De solo ervoor blijft zoals hij is.
+
+## Bossintro's, ronde 6: de laatste toon langer (31 dec, wacht op Jordi)
+`gym_boss_proef.py 6`. Een aanslag die doorklinkt, geen herhaling. Alles tot de laatste lange toon is identiek aan shredclip 3. Lange toon op de GBA = een geluste sample (nog te bouwen; de lus mag niet te horen zijn).
+
+| Clip | Welke toon | Gevecht op |
+|---|---|---|
+| 9 | de toon op de klap klinkt 4,8 s door over de band (was 2,4) | 7,7 s |
+| 10 | de hoge toon voor de klap duurt 2,4 s (was 0,5), boven een langere roffel | 9,7 s |
+| 11 | allebei | 9,7 s |

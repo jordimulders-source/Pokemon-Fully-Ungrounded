@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets
-bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4 of 5 = die ronde]"""
+bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4, 5 of 6 = die ronde]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dada_samples as ds
 import fu_samples as fs
 import gym_drum_proef as d
+import gym_gitaar_proef as g
 import gym_shred_proef as h
 import gym_solo_proef as s
 
 UIT, SR, BPM, ST = 'docs/concept/muziek/gymleader/boss/', 44100, 124, 240 / 124 / 48
-P, tap, N = h.P, h.tap, int((7 * 48 * 240 / 124 / 48 + .6) * SR)
+P, tap, N = h.P, h.tap, int((9 * 48 * 240 / 124 / 48 + .6) * SR)
 TOP = 83                                                                 # B5: binnen de echte opnames; geen gil en geen duik meer
 lead = (h.Solo().h('E5', 24).n(h.loop('B5', 16, -1), 1.5).n(h.golf('E4', 6, 4), 1.5).h('D5', 12)
         .n(tap(['E5 B4 G4 B4', 'E5 C5 G4 C5', 'F#5 C5 A4 C5', 'F#5 D#5 B4 D#5'], keer=2), 1.5)
@@ -34,6 +35,7 @@ def noten(ev, klank, vol=1.0):
 
 
 _k = {}
+LAND, EIND, TUSSEN = 192, 336, []                                      # begin gevecht, einde clip, extra maten voor de landing
 def gm(prog, dur=2.2, bewerk=lambda x: x):
     def f(p):
         if (prog, p) not in _k:
@@ -50,7 +52,7 @@ def basnoten():
     for t, l, w in AK:
         w = w - 12 if w > 40 else 28                                     # E1 t/m D2
         if t == 0: continue
-        if 96 <= t < 144 or t >= 192: e = min([a for a, _, _ in AK if a > t] + [336]); o += [(q, 3, w) for q in range(t, min(e, 336), 3)]     # loopt mee met de basdrum
+        if 96 <= t < 144 or t >= LAND: e = min([a for a, _, _ in AK if a > t] + [EIND]); o += [(q, 3, w) for q in range(t, min(e, EIND), 3)]     # loopt mee met de basdrum
         else: o.append((t, l, w))
     return o
 
@@ -61,8 +63,9 @@ def lagen():
     dr = [leeg, b({'s': '.... .... .... 6799', 'h': '.... .... .... ..cd', 'k': '.... .... .... 9.9.'}, 16), b({**d.motor, 'c': '9... 9... 9... 9...', 'h': 'd... .... d... ....'}, 16),
           b({'k': '9.9. 9.9. 9.9. 9999', 's': '9455 6677 .... ....', 'h': '.... .... aabb ccdd', 'c': '9... .... 9... ....'}, 16),
           b({**d.motor, **s.crash}, 16), b({**d.motor, 'c': '9...............', 's': '..9. ..93 ..9. .399'}, 16)]
-    x, _ = d.speel(dr, 48, BPM); drums = np.zeros(N); drums[:min(N, len(x))] = x[:N]
-    ak = sum(np.pad(h.speel([[t, l, w + i, ''] for t, l, w in AK], BPM, 336), (0, N))[:N] for i in (0, 7, 12))
+    dr[4:4] = TUSSEN; dr += dr[-2:] * ((EIND - LAND) // 96)
+    x, _ = d.speel(dr[:EIND // 48], 48, BPM); drums = np.zeros(N); drums[:min(N, len(x))] = x[:N]
+    ak = sum(np.pad(h.speel([[t, l, w + i, ''] for t, l, w in AK], BPM, EIND), (0, N))[:N] for i in (0, 7, 12))
     gt = np.pad(h.speel(lead, BPM, 336), (0, N))[:N]
     lad = h.HARM; onder = [[t, l, lad[lad.index(p) - 2] if p in lad else p - 3, q] for t, l, p, q in lead if t >= 144 and t < 192]
     onder += [[192, 60, P('B4'), '']]; onder.sort()
@@ -115,6 +118,42 @@ def ronde5():
         uit(naam, mix, False)
 
 
+def ronde6():
+    """"tof maar de laatste noot van de gitaarsolo mag nog wat langer aangehouden worden" (Jordi, 31 dec). Basis = clip 7. 9 = de toon op de klap klinkt
+    door over de band, 10 = de hoge toon voor de klap een maat langer boven de roffel, 11 = allebei."""
+    global AK, lead, LAND, EIND, TUSSEN
+    oud = [[t, l, P('B5') if (p == P('E6') and l >= 12) else p, ''] for t, l, p, q in h.CLIPS['3_gitaar_begint_alleen'][0].ev]
+    ak0 = AK[1:]; staart = [(a + 96, b, c) for a, b, c in ak0 if a >= 192]; ak0 = ak0 + staart
+    hits, _ = d.speel(h.alleen_dr[:1], 48, BPM); klap = np.pad(hits, (0, N))[:N]; t = np.arange(N) / SR / ST; ref = None
+    for naam, slot, voor in (('9_toon_op_de_klap_langer', 120, 0), ('10_hoge_toon_ervoor_langer', 60, 48), ('11_allebei_langer', 120, 48)):
+        LAND, EIND = 192 + voor, 384 + voor; lead = [list(e) for e in oud]; lead[-2][1] += voor; lead[-1][0] += voor; lead[-1][1] = slot
+        AK = [e for e in ak0 if e[0] < 192] + [(q, w, 47) for q, w in ((192, 11), (204, 11), (216, 11), (228, 5), (234, 5)) if voor] + [(a + voor, b, c) for a, b, c in ak0 if a >= 192]
+        TUSSEN = [h.f({'k': '9.9. 9.9. 9999 9999', 's': '6677 7788 8899 9999', 'c': '9... .... 9... ....', 'h': '.... .... .... ccdd'}, 16)] if voor else []
+        kort = lead[:-2] + [[lead[-2][0], 12, lead[-2][2], '']]
+        x = np.pad(h.speel(kort, BPM, EIND), (0, N))[:N]; sch = 1 / np.sqrt((x[:int(90 * ST * SR)] ** 2).mean())
+        x = np.zeros(N) + np.pad(h.speel(kort[:-1], BPM, EIND), (0, N))[:N]
+        for at, l, p in ((180, 12 + voor, P('B5')), (LAND, slot, P('E5'))): lang(x, at, l, p)
+        if ref is None: ref = np.pad(h.speel(oud[:-2], BPM, 240), (0, N))[:N]
+        i, j = int(25 * ST * SR), int(179 * ST * SR); print('   gelijk aan shredclip 3: %.4f' % np.corrcoef(x[i:j], ref[i:j])[0, 1])
+        lad = h.HARM; twee = [[a, b, lad[lad.index(p) - 2] if p in lad else p - 3, ''] for a, b, p, q in lead if 144 <= a < 180]
+        y = np.pad(h.speel(twee, BPM, EIND), (0, N))[:N]; lang(y, 180, 12 + voor, P('G5') if not voor else P('F#5')); lang(y, LAND, slot, P('B4'))
+        L = lagen(); band = sum(L[k] * g for k, g in dict(drums=.75, ak=.5, bas=.45).items())
+        mix = (x * sch + gelijk(y) * .5) * np.interp(t, [0, 95.8, 96], [.135, .135, .125]) + band * np.interp(t, [0, LAND - .2, LAND], [.125, .13, .165]) + klap / np.abs(klap).max() * .45
+        uit(naam, mix, False); r = lambda q: 20 * np.log10(np.sqrt((x[int(q * ST * SR):int((q + 6) * ST * SR)] ** 2).mean()) * sch)
+        print('   gevecht op %.1f s; toon op de klap %.1f s, sterkte begin/eind %.1f/%.1f dB' % (LAND * ST, slot * ST, r(LAND + 3), r(LAND + slot - 12)))
+
+
+def lang(uit_, at, l, p):
+    """Lange toon uit de hele opname (niet na 2,4 s afgekapt); op de GBA een geluste sample. Vibrato zoals de rest."""
+    z = min(g.ZONES, key=lambda q: abs(q - p)); f = f'{g.FP}/electric-guitar-fsbs-dist1/samples/bridge/{g.ZONES[z]}_01.flac'
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).astype(float); i = np.argmax(np.abs(a) > .06 * np.abs(a).max()); a = ds.filt(ds.filt(a[max(0, i - 80):], 'highpass', 60, 1), 'lowpass', 6500, 2)
+    st = g.stemming(a, z); a = np.interp(np.arange(0, len(a), SR / 21006), np.arange(len(a)), a); a = np.round(a / np.abs(a).max() * 127) / 127; a /= np.sqrt((a[:int(.3 * 21006)] ** 2).mean())
+    m = int(l * ST * SR); x = np.arange(m) / SR; toon = p + .35 * np.sin(2 * np.pi * 6.2 * x) * np.clip((x - .15) / .2, 0, 1)
+    y = np.interp(np.cumsum(2 ** ((toon - z - st) / 12) * 21006 / SR), np.arange(len(a)), a, right=0); q = min(int(.25 * SR), m // 3); y[-q:] *= np.linspace(1, 0, q)
+    b = int(at * ST * SR); e = min(len(uit_), b + m); uit_[b:e] += y[:e - b]
+
+
 def tweede():
     lad = h.HARM
     return [[t, l, lad[lad.index(p) - 2] if p in lad else p - 3, q] for t, l, p, q in lead if 144 <= t < 192] + [[192, 60, P('B4'), '']]
@@ -124,13 +163,14 @@ def uit(naam, mix, schaal=True):
     if schaal: mix = mix * .13 / np.sqrt((mix ** 2).mean())
     piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', UIT + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
-    r = [round(float(20 * np.log10(np.sqrt((mix[int(i * 48 * ST * SR):int((i + 1) * 48 * ST * SR)] ** 2).mean()))), 1) for i in range(6)]
+    r = [round(float(20 * np.log10(np.sqrt((mix[int(i * 48 * ST * SR):int((i + 1) * 48 * ST * SR)] ** 2).mean()))), 1) for i in range(EIND // 48)]
     print(naam, 'piek %.2f' % piek, 'sterkte per maat', r)
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['4']: ronde4(); sys.exit()
     if sys.argv[1:] == ['5']: ronde5(); sys.exit()
+    if sys.argv[1:] == ['6']: ronde6(); sys.exit()
     os.makedirs(UIT, exist_ok=True); L = lagen(); assert lead[-1][0] == 192 and max(e[2] for e in lead) <= TOP, (lead[-1], max(e[2] for e in lead))
     for naam, v in CLIPS.items():
         mix = sum(L[k] * g for k, g in v.items())

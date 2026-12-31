@@ -10658,3 +10658,13 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Afgevallen: wild gevecht, woestijnroute, gym leader en el presidente.
 - Jordi: "Vrijwel elk nummer klinkt ook hetzelfde ongeacht genre". Nagemeten: bijna overal dezelfde basgitaar in dezelfde ligging, hetzelfde basritme, dezelfde instrumenten en dezelfde opbouw. Voortaan een nummer tegelijk (`docs/concept/muziek/kandidaten/README.md`).
 - `jukebox_app.py` liep vast op nummers die uit de ROM zijn; die slaat hij nu over.
+
+### [v.0.0.2389] - Switi Moksi City: ronde 5
+- Huizen van ronde 3 terug met hele daken en schaduw, nieuwe kroon voor de gymboom, drie soorten palmen, duidelijkere struiken, strooien parasol in de hoek van La Caltura en weer een donkere bosrand (`docs/concept/kaarten/switimoksi/r5/`). Wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.2390] - Battle! Wild: vier begeleidingen om uit te kiezen
+- Jordi wil een opzwepend, dansbaar wild thema rond een salsapiano, geïnspireerd op Dry Bones Burnout. Vier korte begeleidingen zonder melodie: in drieën, salsa, boogaloo en New Orleans (`docs/concept/muziek/wild/README.md`). Niet in de ROM.
+- De gedeelde instrumentenset heeft een piano met korte uitklank erbij (programma 1, samples van Keccles, geen extra ruimte).
+
+### [v.0.0.2391] - Switi Moksi City: ronde 6 (poetsen)
+- Jordi: "bevries alle assets nu". Voorwerpen vastgezet en alleen gepoetst: moskee zonder vlekken, nette klok, gym met beter perspectief, meer diepte in platte gebouwen, schonere schaduwen (`docs/concept/kaarten/switimoksi/r6/`). Wacht op Jordi, nog niet in de ROM.

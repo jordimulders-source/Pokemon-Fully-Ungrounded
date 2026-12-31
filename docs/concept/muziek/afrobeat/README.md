@@ -115,3 +115,20 @@ Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.
 **Gelijk spelen (31 dec).** Jordi: "ja helaas klinkt het niet goed om ze niet in sync te laten spelen". De losse timing, nootlengte en het aanglijden zijn eruit; iedereen speelt exact gelijk. Ronde 6c (`zaag6c_*`, wacht op Jordi) = noten van E1, gelijk gespeeld, met de twee climaxen.
 
 **Ronde 6d (31 dec, wacht op Jordi).** Jordi over 6c: "bij de tel langer doe je het weer fout", "de spelers blijven in sync". Gemeten oorzaak, in de lange noten van beide climaxen: trompetten zwollen pas in 0,3 s aan terwijl de saxen meteen vol begonnen, trompetten 22 cent te hoog, en beide trompetten op dezelfde opname. Nu hebben alle zes spelers hetzelfde verloop (verschil hooguit 0,5 dB), gestemd op de aangehouden toon (binnen 5 cent na de aanzet). `zaag6d_*`.
+
+**Ronde 6f (31 dec, wacht op Jordi).** Jordi over 6d: "nee, want de tel langer wordt de noot opnieuw gespeeld ipv langer vast gehouden"; "ja geowon puur zoals het al was, alleen dan iets langer aanhouden zoals een climax betamat". Claude had ook de korte slotnoten en de klap langer gemaakt; dat is terug. `zaag6f_E1_slotnoot_tel_langer`: ritme van E1 exact, alleen de laatste slotnoot een tel langer, daarna de korte klap · `zaag6f_E1_een_aanslag_tel_langer`: het slotakkoord een keer aangeslagen en vastgehouden tot de klap.
+
+**Ronde 6g (31 dec, wacht op Jordi).** Jordi over 6f: "allebei niet, de eerste klopt bijna, maar speelt weer dezelfde noot opnieuw". Niet zeker welke herhaling hij bedoelt, dus twee versies van de eerste: `A` zonder het tikje vlak voor de lange noot · `B` zonder de klap na de lange noot (de percussie begint zodra het akkoord stopt).
+
+**Ronde 6h (31 dec, wacht op Jordi).** Jordi: "zeg ik het verkeerd of?", "hij moet ook maar heel kort langer". De hele tel extra (6 t/m 6g) was dus te veel. `zaag6h`: E1 exact op zijn plek, alleen de allerlaatste noot 0,32 s in plaats van 0,18 s, slot iets harder. 6g is niet aan hem voorgelegd (achterhaald door dit bericht).
+
+## Intro goedgekeurd (31 dec)
+**`zaag6h` is de intro (Jordi: "juist en dat is precies wat ik zocht, uitstekend").** Goedgekeurd: noten, blazersklank (zes spelers, precies gelijk), climax, laatste noot en de rustige percussie erna niet meer wijzigen. Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.
+
+**Achteraf gevonden:** in alle clips van ronde 5 en 6 speelden onder de zes spelers nog een tenor- en baritonsax uit ronde 4 mee. In `zaag6h` vallen ze samen met de rest en horen ze dus bij de goedgekeurde klank. In de versies met een tel langer schoven ze een tel op en speelden ze de noten opnieuw: dat was de herhaling die Jordi hoorde ("speelt weer dezelfde noot opnieuw"). Hij had gelijk.
+
+## Solo's (31 dec)
+Jordi: "de solos gaat me niet lukken want ik merk dat ik water no get enemy aan het nadoen ben"; "nja de solo's moeten juist afwijken he"; "daarvoor zijn het solo's". Claude schrijft ze dus zelf: eigen lijnen die echt afwijken van de hoorns, en niets uit bestaande nummers.
+
+## Opbouw, deel 1 (31 dec, wacht op Jordi)
+Goedgekeurde intro, een maat percussie, een maat met gitaren erbij, vanaf 6,9 s de volle groove met bas 5a, vier maten later de hoorns. Alle tien hoornzinnen van Jordi in zijn volgorde: vraag door de saxen, antwoord door de trompetten met de tenoren eronder; tussen zin 4 en 5 ruim twee maten stil, tussen zin 8 en 9 ruim een maat. Maken: `STOTEN=<map> RONDE=zaag2bandopbouw`.

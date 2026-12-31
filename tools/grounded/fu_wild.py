@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Fully Ungrounded: Battle! Wild, ronde 1 (31 dec): vier begeleidingen zonder melodie, elk rond een ander pianoritme.
+Jordi: "die salsa piano, maar dan daar een opzwepende battle theme van maken", "dansbaar, ritmisch, opzwepend", "denk breed", "niet mixen om het mixen",
+"keccles is lager tempo dan wat ik hier van plan ben". Dus per clip een idee, en sneller dan Keccles (190). Eigen noten; geen riff uit Dry Bones Burnout.
+Gebruik: python3.11 tools/grounded/fu_wild.py [naam ...]; opnemen: MOTIEF=wild python3.11 tools/grounded/motief_opnemen.py <werkmap> [naam ...]"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import motief_genres as g1
+from motief_genres import *
+CLIPS, DUUR = {}, g1.DUUR
+g1.CLIPS = CLIPS
+MAP = 'docs/concept/muziek/wild/r1/'
+UIT = MAP + 'midi/'
+g1.UIT = UIT
+DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212}
+
+
+def slag(k, part, b, tekst, vel=96, vast=None):
+    """'0:G3 3:Bb3+D4 ...' = positie:noten; elke slag klinkt tot de volgende, of `vast` zestienden."""
+    q = [(float(a), nt) for a, nt in (x.split(':') for x in tekst.split())]
+    for i, (x, nt) in enumerate(q):
+        ln = (q[i + 1][0] if i + 1 < len(q) else k.bl) - x
+        for z in nt.split('+'): k.n(part, b, x, (min(ln, vast) if vast else ln) * .95, z, vel + (8 if i == 0 else (0, -5, 3)[i % 3]))
+
+
+# ------------------------------------------------------------------ 1. in drieen: maat 1 telt 4 x 3, maat 2 telt 3 x 4
+@clip('In drieën', 'wild', 'Een maat van vier groepjes van drie, dan een van drie groepjes van vier. Piano, bas en trommels schakelen samen om.')
+def drieen():
+    k = K('drieen', 176, [('pia', 1, 127, 72, 'ds'), ('bas', 33, 124, 64, 'ds'), ('tpt', 56, 84, 84, 'ds'), ('trb', 57, 84, 44, 'ds'), ('kit', 127, 104, 64, 'drum'), ('con', 127, 92, 48, 'drum'), ('bel', 127, 70, 84, 'drum')], bl=12)
+    H = {'Gm': ('D4', 'G4+Bb4', 'F4+A4', 'G2', 'D3'), 'Cm': ('Eb4', 'G4+C5', 'F4+Bb4', 'C2', 'G2'), 'Ab': ('Eb4', 'Ab4+C5', 'G4+Bb4', 'Ab1', 'Eb2'), 'D': ('D4', 'F#4+C5', 'F#4+A4', 'D2', 'A2')}
+    PR = ['Gm', 'Gm', 'Cm', 'D', 'Gm', 'Gm', 'Ab', 'D', 'Gm', 'Gm', 'Cm', 'D', 'Gm', 'Cm', 'Ab', 'D', 'Gm', 'Cm', 'Ab', 'D']
+    for b, c in enumerate(PR):
+        L, A, B, r, v = H[c]
+        slag(k, 'pia', b, ('0:%s 2:%s 3:%s 5:%s 6:%s 8:%s 9:%s 11:%s' % (L, A, L, A, L, B, L, A)) if b % 2 == 0 else ('0:%s 2:%s 4:%s 6:%s 8:%s' % (A, L, B, L, A)), 100)
+        if b >= 4: slag(k, 'bas', b, ('0:%s 3:%s 6:%s 9:%s' % (r, v, r, v)) if b % 2 == 0 else ('2:%s 4:%s 8:%s' % (r, v, r)), 108)
+    full = range(4, 20)
+    k.d('bel', range(2, 20), {COWBELL: 'x.x.xx.x.x.x'})
+    k.d('con', [b for b in full if b % 2 == 0], {CONGA_S: '..x..x..x..x', TUMBA: 'x.....x.....'}); k.d('con', [b for b in full if b % 2], {CONGA_O: '..x...x...x.', TUMBA: '....x...x...'})
+    k.d('kit', [b for b in full if b % 2 == 0], {DKICK: 'X.....X.....', DSNARE: '...X.....X..'}); k.d('kit', [b for b in full if b % 2 and b not in (3, 11, 19)], {DKICK: 'X.......x...', DSNARE: '....X.......'})
+    k.d('kit', (3, 11, 19), {TIM_H: 'X.x.X.x.....', TIM_L: '........X.xx'}); k.d('kit', (4, 12), {LCRASH: 'x...........'})
+    for b, hi, lo in ((13, 'G4', 'Eb4'), (15, 'A4', 'F#4'), (17, 'G4', 'Eb4'), (19, 'C5', 'F#4')):
+        slag(k, 'tpt', b, '4:%s 8:%s' % (hi, hi), 104, 3); slag(k, 'trb', b, '4:%s 8:%s' % (lo, lo), 104, 3)
+    for b in (8, 10): slag(k, 'trb', b, '0:G3 3:Bb3 6:D4 9:C4' if b == 8 else '0:C4 3:Bb3 6:G3 9:Eb4', 100)
+    k.af(20, ['pia', 'bas', 'kit', 'tpt', 'trb', 'con', 'bel'], 1.4)
+
+
+# ------------------------------------------------------------------ 2. echte salsa, clave 2-3, hoog tempo
+@clip('Salsa, hoog tempo', 'wild', 'De echte salsapiano: maat 1 op de tel beginnen, maat 2 helemaal ernaast. De bas zet het volgende akkoord te vroeg in.')
+def salsa():
+    k = K('salsa', 236, [('pia', 1, 127, 76, 'ds'), ('bas', 33, 124, 64, 'ds'), ('tpt', 56, 92, 60, 'ds'), ('tp2', 56, 74, 80, 'ds'), ('kit', 127, 96, 64, 'drum'), ('con', 127, 98, 48, 'drum'), ('cla', 127, 74, 84, 'drum')])
+    H = {'Fm': ('F', 'Ab', 'C', 'F2', 'C2'), 'Db': ('F', 'Ab', 'Db', 'Db2', 'Ab1'), 'Bbm': ('F', 'Bb', 'Db', 'Bb1', 'F2'), 'C': ('E', 'G', 'Bb', 'C2', 'G1')}
+    PR = ['Fm', 'Fm', 'Bbm', 'C'] * 2 + ['Fm', 'Db', 'Bbm', 'C'] * 4
+    for b, c in enumerate(PR):
+        a, m, h, r, v = H[c]; nx = H[PR[(b + 1) % len(PR)]]
+        o = lambda x: '%s4+%s5' % (x, x) if x[0] != 'C' or x == 'C' and 0 else '%s4+%s5' % (x, x)
+        slag(k, 'pia', b, '0:%s4 2:%s4+%s5 4:%s4 6:%s4+%s5 10:%s4 14:%s4+%s5' % (a, m, 'C' if h == 'C' else h, a, m, h, a, nx[1], nx[2]) if b % 2 == 0
+             else '2:%s4 6:%s4+%s5 10:%s4 14:%s4+%s5' % (a, m, h, a, nx[1], nx[2]), 102)
+        if b >= 4: slag(k, 'bas', b, ('0:%s ' % r if b == 4 else '') + '6:%s 12:%s' % (v, nx[3]), 112, 6)
+    full = range(4, 24)
+    k.d('cla', [b for b in range(0, 24) if b % 2 == 0], {CLAVES: '....x...x.......'}); k.d('cla', [b for b in range(0, 24) if b % 2], {CLAVES: 'x.....x.....x...'})
+    k.d('con', full, {CONGA_S: '....x...........', CONGA_O: '............x.x.'}); k.d('con', [b for b in full if b % 2], {TUMBA: '......x.x.......'})
+    k.d('kit', range(8, 24), {COWBELL: 'x...x.x.x.x.x.x.'}); k.d('kit', full, {DKICK: 'X.......X.......'}); k.d('kit', range(16, 24), {DSNARE: '....x.......x...'})
+    k.d('kit', (3, 15), {TIM_H: '....X.x.X.x.....', TIM_L: '............X.xx'}); k.d('kit', (4, 16), {LCRASH: 'x...............'})
+    for b, (t, u) in {9: ('Ab4', 'F4'), 11: ('G4', 'E4'), 13: ('Ab4', 'F4'), 15: ('Bb4', 'G4')}.items(): slag(k, 'tpt', b, '6:%s 10:%s' % (t, t), 104, 3); slag(k, 'tp2', b, '6:%s 10:%s' % (u, u), 104, 3)
+    for b in (16, 20):
+        for part, t in (('tpt', ('C5', 'Db5', 'Bb4', 'C5')), ('tp2', ('Ab4', 'Ab4', 'F4', 'G4'))):
+            slag(k, part, b, '0:%s 6:%s 12:%s' % (t[0], t[0], t[1]), 104, 4); slag(k, part, b + 1, '2:%s 6:%s' % (t[1], t[1]), 104, 4)
+            slag(k, part, b + 2, '0:%s 6:%s 12:%s' % (t[2], t[2], t[3]), 104, 4); slag(k, part, b + 3, '2:%s 6:%s' % (t[3], t[3]), 104, 4)
+    k.af(24, ['pia', 'bas', 'tpt', 'kit', 'con', 'tp2', 'cla'], 1.4)
+
+
+# ------------------------------------------------------------------ 3. boogaloo: piano in blokken, klappen op 2 en 4
+@clip('Boogaloo', 'wild', 'New York, jaren 60: salsapiano op een soulbeat. Piano in korte blokken, handklappen op 2 en 4, de bas loopt er een eigen riff onder.')
+def boogaloo():
+    k = K('boogaloo', 172, [('pia', 1, 127, 64, 'ds'), ('bas', 92, 120, 64, 'ds'), ('trb', 57, 96, 44, 'ds'), ('org', 17, 60, 90, 'ds'), ('kit', 127, 112, 64, 'drum'), ('klp', 127, 104, 72, 'drum'), ('con', 127, 88, 48, 'drum')])
+    V, W = 'Eb4+G4+C5', 'Eb4+A4+C5'
+    PR = ['i', 'IV'] * 6 + ['VI', 'V'] + ['i', 'IV'] * 2
+    for b, c in enumerate(PR):
+        if c in ('i', 'IV'): slag(k, 'pia', b, '0:%s 3:%s 6:%s 10:%s 12:%s' % (V, V, V, W, W) if c == 'i' else '2:%s 4:%s 8:%s 11:%s' % (W, W, 'D4+G4+Bb4', 'D4+G4+Bb4'), 102, 2)
+        else: slag(k, 'pia', b, '0:{0} 3:{0} 6:{0} 8:{0} 11:{0} 14:{0}'.format('Eb4+Gb4+C5' if c == 'VI' else 'F4+B4+D5'), 106, 2)
+        if b >= 2: k.m('bas', b, {'i': 'C2:3 C2:1 r:2 Eb2:2 F2:2 r:2 G2:2 Bb2:2', 'IV': 'A2:4 G2:2 F2:4 Eb2:2 D2:2 B1:2', 'VI': 'Ab1:4 C2:2 Eb2:4 Gb2:2 Eb2:2 C2:2', 'V': 'G1:4 B1:2 D2:4 F2:2 G2:2 B1:2'}[c], 110, .95)
+    k.d('klp', range(0, 18), {CLAP: '....X.......X...'}); k.d('kit', [b for b in range(2, 18) if b != 13], {DKICK: 'X.x...x...X.....', DSNARE: '....X..o.o..X...'})
+    k.d('kit', range(4, 18), {HAT: 'x.x.x.x.x.x.x.x.'}); k.d('con', [b for b in range(4, 18) if b != 14], {CONGA_O: '......x.......xx'})   # geen slap: de klap zit daar al
+    k.d('kit', (13,), {DSNARE: 'X..X..X.X..X.XXX', DKICK: 'X..X..X.X..X....'}); k.d('kit', (2, 14), {LCRASH: 'x...............'})
+    for b in (6, 8, 10, 14, 16): slag(k, 'trb', b, '8:G3 10:Bb3 12:C4', 106); slag(k, 'trb', b + 1, '0:A3', 104, 5)
+    for b in (8, 10, 12, 14, 16): slag(k, 'org', b, '0:%s' % ('Ab4' if b == 12 else 'G4'), 90); slag(k, 'org', b + 1, '0:%s' % ('B4' if b == 12 else 'A4'), 90, 12)
+    k.af(18, ['pia', 'bas', 'kit', 'trb', 'klp', 'org', 'con'], 1.4)
+
+
+# ------------------------------------------------------------------ 4. New Orleans: rumba in de linkerhand, straatparade eronder
+@clip('New Orleans', 'wild', 'Rumba in de linkerhand (3+3+2), rollende triolen rechts, eronder de snaredrum en tuba van een straatparade. Licht swingend.')
+def neworleans():
+    k = K('neworleans', 212, [('lh', 1, 124, 56, 'ds'), ('rh', 1, 118, 80, 'ds'), ('tub', 58, 122, 64, 'ds'), ('tpt', 56, 80, 84, 'ds'), ('trb', 57, 90, 44, 'ds'), ('trm', 127, 116, 64, 'drum'), ('bom', 127, 108, 64, 'drum')], swing=.5)
+    H = {'Dm': ('D3', 'F3', 'A3', 'D2', 'A1', 'D5+F5'), 'Gm': ('G3', 'Bb3', 'D4', 'G1', 'D2', 'D5+G5'), 'A': ('A3', 'C#4', 'E4', 'A1', 'E2', 'C#5+G5'), 'Bb': ('Bb3', 'D4', 'F4', 'Bb1', 'F2', 'D5+F5')}
+    PR = ['Dm'] * 4 + ['Gm', 'Gm', 'Dm', 'Dm', 'Bb', 'A', 'Dm', 'A'] + ['Dm', 'Dm', 'Gm', 'Gm', 'Bb', 'A', 'Dm', 'Dm']
+    for b, c in enumerate(PR):
+        a, t, q, r, v, rh = H[c]
+        slag(k, 'lh', b, '0:%s 6:%s 12:%s' % (a, t, q), 108)
+        if b % 2: slag(k, 'rh', b, ' '.join('%.3f:%s' % (x * 4 / 3, n) for x, n in enumerate([rh] * 2 + [rh.split('+')[0]] + [rh] * 2 + [rh.split('+')[0]])) + ' 8:%s 12:%s' % (rh, rh.split('+')[0]), 98, 3.4)
+        elif b >= 2: slag(k, 'rh', b, '4:%s 10:%s' % (rh, rh), 94, 2)
+        if b >= 4: slag(k, 'tub', b, '0:%s 6:%s 12:%s' % (r, v, r) if b % 2 == 0 else '0:%s 8:%s 12:%s' % (v, r, v), 112, 5)
+    k.d('trm', [b for b in range(2, 20) if b % 2 == 0 and b != 11], {CAIXA: 'X.o.o.X.o.o.X.o.'}); k.d('trm', [b for b in range(2, 20) if b % 2 and b != 11], {CAIXA: 'o.o.X.o.X.o.oooo'})
+    k.d('trm', (11,), {CAIXA: 'X.X.X.XXX.XXXXXX'}); k.d('bom', range(4, 20), {DKICK: 'X.....x.....X...'}); k.d('bom', range(4, 20), {TAMB: '....x.......x...'}); k.d('bom', (4, 12), {LCRASH: 'x...............'})
+    for b, (x, y) in {13: ('A4', 'F4'), 15: ('Bb4', 'G4'), 17: ('A4', 'E4'), 19: ('A4', 'F4')}.items(): slag(k, 'tpt', b, '2:%s 6:%s' % (x, x), 104, 4); slag(k, 'trb', b, '2:%s 6:%s' % (y, y), 104, 4)
+    for b, t in {8: '0:D4 6:Bb3 12:F3', 9: '0:E3 8:G3', 12: '0:D4 6:A3 12:F3', 14: '0:D4 6:Bb3 12:G3', 16: '0:F4 6:D4 12:Bb3', 18: '0:A3 6:F3 12:A3'}.items(): slag(k, 'trb', b, t, 100, 5)
+    k.af(20, ['lh', 'tub', 'rh', 'trm', 'trb', 'tpt', 'bom'], 1.4)
+
+
+if __name__ == '__main__':
+    os.makedirs(UIT, exist_ok=True)
+    for n in sys.argv[1:] or CLIPS: CLIPS[n][0]()

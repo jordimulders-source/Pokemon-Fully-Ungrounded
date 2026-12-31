@@ -518,6 +518,7 @@ def main(only=()):
 # Eén voicegroup `fu` voor alle nummers. Programma's (GM-nummering waar het kan):
 PROGRAMS = {
     0: '\tvoice_keysplit voicegroup_piano_keysplit, keysplit_piano',
+    1: '\tvoice_keysplit voicegroup_keccles_piano_keysplit, keysplit_piano',   # piano met korte release (montuno, samples zitten al in de ROM)
     4: '\tvoice_square_2 60, 0, 0, 0, 2, 4, 1',                     # PSG-lead uit Emerald-gevechten (blokgolf 12,5%)
     6: '\tvoice_square_2 60, 0, 3, 0, 1, 7, 1',                     # PSG-tegenstem uit Emerald-gevechten (75%)
     117: '\tvoice_directsound 60, 0, DirectSoundWaveData_unused_sc55_tom, 255, 210, 77, 204',   # tom (vanilla, melodisch: fills)

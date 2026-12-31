@@ -1,17 +1,33 @@
-# Battle! Wild (gestart 31 dec, planfase, nog geen noten)
+# Battle! Wild (gestart 31 dec, ronde 1 afgekeurd)
 
 ## Jordi, letterlijk (31 dec)
 - Over joropo, surfrock, currulao, champeta en forró: "allemaal tof, maar geen echte wild battle themes".
 - "Ik wil inspiratie halen uit Dry Bones Burnout"; "Wat ik tof vind is die salsa piano, maar dan daar een opzwepende battle theme van maken waar diverse invloeden uit genres in zitten, dansbaar, ritmisch, opzwepend".
 - "gezien het in de hele regio gaat spelen is een pan-amerikaans theme ook goed passend".
 - "ik sluit niet uit dat er meerdere wild themes komen".
+- "de eerdere salsa proef was zonder bladmuziek en goede inspiratie erbij. Je moet je niet blind staren op de genres die je net in clips stuurt, denk breed".
+- "en kijk wat goed zou klinken"; "niet mixen om het mixen"; "keccles is lager tempo dan wat ik hier van plan ben".
 
 ## Wat we weten van Dry Bones Burnout
 - Ontleed aan bladmuziek van Jordi: `../THEORIE.md` (Salsapiano en het hoofdnummer).
 - Super Mario Wiki, via een zoekresultaat en niet zelf gelezen: big band en mariachi, D harmonisch mineur, 130 bpm, 3/4; sax, accordeon, mariachitrompetten, piano in de begeleiding.
 - Dus een piano in montunostijl, maar in drieën; salsa is in vieren.
 
-## Voorstel van Claude (wacht op Jordi)
-- Drager: de piano, in drieën. Gemeenschappelijke tel voor heel Amerika: 6/8 tegen 3/4.
-- Let op: salsa is van Keccles, en een salsaproef voor Battle! Trainer viel af omdat hij als Keccles klonk (`../TRAINER_BATTLE.md` §7).
-- Eerst alleen begeleiding, drie korte clips.
+## Ronde 1 (31 dec, afgekeurd)
+Vier begeleidingen **zonder melodie** (wat koper als aanzet), om te kiezen welk pianoritme en welke dans het wordt. Per clip een idee. Bron: `tools/grounded/fu_wild.py`; opnames uit de game-engine in `r1/`; niet in de ROM. Noten van Claude, uit de vaste ritmes van het genre; niet gemeten aan opnames.
+
+| Clip | Idee | Tempo | Tijden |
+|---|---|---|---|
+| `r1/drieen.mp3` | maat van 4 x 3 en maat van 3 x 4 om en om; het dichtst bij Dry Bones Burnout | 176, in drieën | 0:04 bas en drums, 0:08 trombone, 0:13 koperstoten |
+| `r1/salsa.mp3` | echte salsapiano op clave 2-3, bas zet het akkoord te vroeg in | 236 | 0:04 band, 0:08 koebel, 0:16 koper |
+| `r1/boogaloo.mp3` | salsapiano in blokken op een soulbeat, klappen op 2 en 4 | 172 | 0:03 band, 0:08 trombone, 0:17 naar de break, 0:20 terug |
+| `r1/neworleans.mp3` | rumba links (3+3+2), triolen rechts, tuba en paradetrom | 212, licht swingend | 0:05 tuba, 0:09 trombone, 0:14 volle band |
+
+- Keccles staat op 190. Boogaloo telt lager (172), maar heeft de zwaarste tel op 2 en 4.
+- Gemeten: 0 noten weggevallen, geen botsende lange tonen, 5,5 tot 6,4 melodische inzetten per seconde (Keccles 6,2; wild gevecht Emerald 6,8). Het basritme verschilt per clip; drie verschillende basklanken.
+- De piano draagt nu alles: dat hoort bij deze proef, in het echte nummer komen er eigen lijnen bij.
+
+## Oordeel Jordi op ronde 1 (31 dec): alle vier afgekeurd
+"nee dit klinkt nergens naar". Niet op doorbouwen.
+- Wat er mis is volgens Claude (niet door Jordi gezegd): patronen uit het geheugen in plaats van uit een echt nummer; per clip een of twee pianomaten die met andere akkoorden herhaald worden, bijna even hard en precies op het raster; geen idee dat blijft hangen.
+- Voorstel, wacht op Jordi: eerst een echt voorbeeld (bladmuziek of opname van Dry Bones Burnout), daarvan een studie van een paar maten buiten de ROM om klank en speelwijze goed te krijgen, dan pas een eigen riff.

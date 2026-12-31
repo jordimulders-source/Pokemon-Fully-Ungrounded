@@ -4,7 +4,7 @@
 @ 5 rhodes, 11 vibrafoon, 12 marimba, 28 nylongitaar solo, 39 synthbas, 87 synthpluck, 108 kalimba, 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
 voice_group fu
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano  @ 0
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 1
+	voice_keysplit voicegroup_keccles_piano_keysplit, keysplit_piano  @ 1
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 2
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 3
 	voice_square_2 60, 0, 0, 0, 2, 4, 1  @ 4

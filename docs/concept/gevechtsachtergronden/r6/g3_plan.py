@@ -144,94 +144,111 @@ def zoutgrot():
     s.paletten = PALET.get(s.naam); return s
 
 
-# ================================================================ 2. de donderwolken van Cloud Concourse: een aambeeld dat van binnen warm oplicht, zakken aan het plafond, regen en bliksem in de verte
-def bollen(b, lijst, c, g, voet=None, seed=0, gloed=None, vlak_=1., plek=None):
-    """wolk uit bollen (x, y, breed, hoog). Het licht is van de hele wolk (kruin licht, voet in de schaduw) en elke bol telt daar zijn eigen ronding bij op, zodat koppen in elkaar overgaan in plaats van als keien los te liggen.
-    gloed = (x, y, breed, hoog, tinten van fel naar zwak): warm licht binnenin, het sterkst waar de wolk dun is (tussen de koppen) en naar buiten toe dovend"""
-    y1 = min(q[1] - q[3] for q in lijst); y2 = voet or max(q[1] + q[3] for q in lijst); al = np.zeros((H, W), bool); li = np.zeros((H, W)); dik = np.zeros((H, W)); bol_ = np.zeros((H, W))
+# ================================================================ 2. de donderwolken van Cloud Concourse: links een opening naar lichte lucht, rechts een wand van wolken die in het donkere plafond opgaat
+def bollen(b, lijst, c, g, voet=None, seed=0, gloed=(), glob=None, sterk=.36, plek=None, klein=12, schuin=.46):
+    """wolk uit bollen (x, y, breed, hoog). Het licht is van de hele wolk (glob; anders kruin licht, voet donker) en elke bol legt daar een gebogen lichtkant linksboven en een schaduwkant rechtsonder overheen.
+    gloed = lijst van (x, y, straal, tinten van fel naar zwak, grilligheid): licht binnenin, dat de ronding van de bollen volgt en naar buiten toe dooft"""
+    y1 = min(q[1] - q[3] for q in lijst); y2 = voet or max(q[1] + q[3] for q in lijst); al = np.zeros((H, W), bool); loc = np.zeros((H, W)); glob = np.clip((y2 - yy) / (y2 - y1), 0, 1) if glob is None else glob
     for X, Y, a, e in lijst:
-        dx, dy = dx_(X) / a, (yy - Y) / e; h = np.arctan2(dy, dx); d = np.hypot(dx, dy) / (1 + .045 * np.sin(h * 5 + X) + .03 * np.sin(h * 9 + Y)); m = d < 1; z = np.sqrt(np.clip(1 - d * d, 0, 1))
-        li = np.where(m, .36 * (-.50 * dx - .66 * dy + .30 * z) * vlak_ + .22 + .50 * np.clip((y2 - yy) / (y2 - y1), 0, 1), li); dik = np.where(m, z, dik); bol_ = np.where(m, np.hypot(dx * .8 + .28, dy + .42), bol_); al |= m
-    if voet: al &= yy <= voet - 1.2 - 1.5 * np.sin(xx * 2 * np.pi / 21.3 + seed) - .8 * np.sin(xx * 2 * np.pi / 8.5 + seed * 2)
+        dx, dy = dx_(X) / a, (yy - Y) / e; h = np.arctan2(dy, dx); d = np.hypot(dx, dy) / (1 + .04 * np.sin(h * 5 + X) + .025 * np.sin(h * 9 + Y)); m = d < 1; loc = np.where(m, -schuin * dx - .70 * dy + (.80 - schuin) * np.sqrt(np.clip(1 - d * d, 0, 1)) - .5 * (.46 - schuin), loc); al |= m
+    if voet: al &= yy <= voet - 1.2 - 1.5 * np.sin(xx * 2 * np.pi / 32 + seed) - .8 * np.sin(xx * 2 * np.pi / 12.8 + seed * 2)
     if plek is not None: al &= plek
-    tint(b, al, li, c, g, 9)
-    if gloed:
-        gx, gy, a, e, t = gloed; q = 1 - np.hypot(dx_(gx) / a, (yy - gy) / e) + .62 * (.62 - bol_) - .10 * dik; T_ = np.zeros((H, W), int) + len(t)
-        for i, v in enumerate(np.linspace(.80, .20, len(t))): T_ = np.where((T_ == len(t)) & (q > v), i, T_)
-        m = al & (T_ < len(t)); keus = np.where(m, np.array(list(t) + [0])[T_], b); keus = schoon(keus, al, 9); b[al] = keus[al]
+    tint(b, al, sterk * loc + .21 + .52 * glob, c, g, klein)
+    for gx, gy, r_, t, gr_ in gloed:
+        q = 1 - np.hypot(dx_(gx) * .92 + .25 * (yy - gy), (yy - gy) * 1.2) / r_ - .34 * loc + gr_ * (noise((H, W), 9 if gr_ > 1 else 10, int(gx)) - .5) + gr_ * .4 * (noise((H, W), 5, int(gx) + 1) - .5); T_ = np.zeros((H, W), int) + len(t)
+        for i, v in enumerate(np.linspace(.74, .22, len(t))): T_ = np.where((T_ == len(t)) & (q > v), i, T_)
+        m = al & (T_ < len(t)); keus = schoon(np.where(m, np.array(list(t) + [0])[T_], b), al, 9); b[al] = keus[al]
     return al
 
 
-def stapel(x, voet, br, ho, seed):
-    """bollen van een stapelwolk: grote onderin, kleinere koppen erop, ongelijk van maat"""
+def tros(x, voet, br, ho, seed):
+    """een grote tros: een paar brede bollen onderin en ongelijke koppen erbovenop"""
     r = np.random.default_rng(seed); o = []
-    for y, w, q, n in ((.98, .60, .30, 3), (.68, .50, .28, 3), (.40, .34, .25, 3), (.20, .16, .19, 2)):
-        for u in np.linspace(-1, 1, n) + r.uniform(-.2, .2, n): a = q * br * r.uniform(.70, 1.30); o.append((x + u * w * br, voet - ho * (1 - y) * (1 - .2 * abs(u)) + r.uniform(-.06, .06) * ho, a, min(a * .84, ho * .5)))
+    for y, w, q, n in ((.95, .58, .42, 2), (.62, .40, .38, 2), (.34, .16, .34, 1)):
+        for u in (np.linspace(-1, 1, n) if n > 1 else np.zeros(1)) + r.uniform(-.24, .24, n): a = q * br * r.uniform(.80, 1.25); o.append((x + u * w * br, voet - ho * (1 - y) + r.uniform(-.06, .06) * ho, a, min(a * .86, ho * .66)))
     return sorted(o, key=lambda q: q[1])
 
 
+def stapelwolk(b, x, voet, br, ho, c, seed, g=(.78, .57, .40, .23), om=False, nv=None, plek=None):
+    """de stapelwolk van kunturay (g3_legende.py): grote bollen onderin, kleinere koppen erbovenop; het licht hoort bij de hele wolk en elke bol draagt daar zijn eigen ronding aan bij.
+    Extra: om = ondersteboven (voor het plafond), nv = lijst waarin per pixel de richting van het oppervlak komt (voor het licht binnenin), plek = waar hij mag staan"""
+    r = np.random.default_rng(seed); bol = []; Y_ = 2 * voet - yy if om else yy
+    for laag, (y, w, q, n) in enumerate(((.98, .55, .30, 3), (.70, .52, .27, 4), (.42, .36, .25, 3), (.22, .16, .20, 2))):
+        for u in np.linspace(-1, 1, n) + r.uniform(-.14, .14, n): a = q * br * r.uniform(.82, 1.22); bol.append((x + u * w * br + (r.uniform(-.1, .1) + laag * .03) * br, voet - ho * (1 - y) * (1 - .16 * abs(u)) + r.uniform(-.05, .05) * ho, a, min(a * .86, ho * .5)))
+    al = np.zeros((H, W), bool); li = np.zeros((H, W)); nx = np.zeros((H, W)); ny = np.zeros((H, W))
+    for X, Y, a, e in sorted(bol, key=lambda q: q[1]):
+        dx, dy = dx_(X) / a, (Y_ - Y) / e; d = np.hypot(dx, dy) / (1 + .03 * np.sin(np.arctan2(dy, dx) * 5 + X)); m = d < 1
+        rond = -.42 * dx - .72 * dy + .30 * np.sqrt(np.clip(1 - d * d, 0, 1)); hoog = np.clip((voet - Y_) / ho, 0, 1); li = np.where(m, .34 * rond + .20 + .52 * hoog, li); al |= m; nx = np.where(m, dx, nx); ny = np.where(m, dy, ny)
+    al &= Y_ <= voet - 1.2 - 1.6 * np.sin(xx * .31 + seed) - .8 * np.sin(xx * .73 + seed * 2)
+    if plek is not None: al &= plek
+    tint(b, al, li, c, g, 9)
+    if nv is not None: nv[0][al] = nx[al]; nv[1][al] = ny[al]
+    return al
+
+
+PLAF = ((8, -6, 24, 17, 1), (40, -8, 20, 20, 2), (68, -5, 24, 14, 13), (100, -8, 22, 21, 4), (130, -5, 22, 16, 5), (160, -8, 24, 22, 8), (190, -5, 26, 19, 6), (222, -7, 24, 20, 9), (250, -6, 22, 16, 7))
+
+
 def _donderwolken():
-    s = start('donderwolken', [(0, (40, 40, 72), (48, 28, 70), (8, 10, 32)), (12, (58, 62, 98), (92, 44, 84), (14, 18, 50)), (30, (96, 104, 136), (166, 74, 88), (26, 34, 82)), (46, (158, 160, 164), (238, 140, 96), (52, 68, 128)), (56, (128, 130, 152), (184, 94, 100), (42, 54, 112)), (78, (76, 78, 112), (96, 50, 88), (22, 26, 68)), (111, (44, 42, 76), (52, 30, 68), (12, 12, 40))],
+    s = start('donderwolken', [(0, (62, 60, 106), (90, 50, 98), (34, 36, 84)), (12, (70, 70, 114), (102, 54, 98), (34, 38, 88)), (22, (92, 98, 140), (148, 70, 98), (40, 48, 104)), (34, (150, 162, 184), (220, 120, 96), (62, 82, 144)), (46, (212, 214, 206), (255, 190, 118), (98, 124, 182)), (56, (170, 172, 184), (218, 124, 106), (66, 82, 144)), (74, (92, 94, 134), (120, 62, 96), (32, 36, 86)), (111, (56, 54, 94), (66, 38, 78), (16, 16, 50))],
                            [(44, 42, 78), (54, 30, 68), (10, 10, 36)])
     b = s.img
     wo = s.k([(206, 212, 230), (160, 166, 200), (120, 124, 168), (88, 90, 136), (62, 60, 106), (40, 38, 76)], [(255, 206, 166), (232, 150, 138), (184, 104, 128), (132, 72, 114), (90, 50, 98), (56, 34, 76)], [(136, 150, 206), (98, 110, 172), (70, 80, 142), (50, 56, 112), (34, 36, 84), (20, 20, 56)])
-    ve = s.k([(172, 174, 180), (142, 146, 164), (114, 116, 146), (90, 92, 128)], [(248, 164, 118), (214, 116, 104), (164, 80, 98), (118, 58, 90)], [(76, 90, 152), (58, 68, 128), (42, 50, 106), (30, 36, 86)])
-    # het licht binnenin ademt: vier tinten van een warme kern naar de wolk eromheen; het dooft nooit helemaal en flitst niet
+    ve = s.k([(188, 192, 198), (160, 166, 182), (132, 138, 162)], [(255, 178, 124), (232, 136, 108), (188, 98, 102)], [(90, 108, 168), (72, 86, 148), (54, 64, 124)])
+    # koud licht binnenin: drie kringen die in rust precies de drie lichtste tinten van de wand zijn. Elke plek begint op een ander punt in de kring, zodat ze om de beurt aanzwellen
     def adem(uit, aan):
-        f = (.80, .55, .40, .55, .80, 1.); r = lambda t: [tuple(int(a + (e - a) * q) for a, e in zip(uit[t], aan[t])) for q in f]; n = s.k(r(0), r(1), r(2)); s.kring(n, 6, 24); return n
-    g0 = adem([(196, 176, 196), (238, 168, 138), (140, 130, 182)], [(255, 236, 214), (255, 238, 190), (246, 218, 204)]); g1 = adem([(156, 144, 184), (212, 130, 130), (106, 104, 164)], [(236, 192, 186), (255, 196, 134), (208, 160, 182)])
-    g2 = adem([(118, 114, 162), (168, 94, 122), (76, 80, 142)], [(186, 150, 180), (228, 138, 122), (146, 114, 166)]); g3 = adem([(88, 88, 138), (128, 70, 112), (52, 58, 116)], [(134, 116, 164), (176, 92, 118), (92, 84, 146)])
-    GL = [g0, g1, g2, g3]; D5 = [wo + i for i in range(6)]
-    # het plafond: zakken van ongelijke maat, dichtbij groot en donker, naar de kim toe kleiner en dichter opeen (deze strook drijft)
-    r = np.random.default_rng(8); b[:3] = wo + 5
-    for y, a, e, t in ((8.8, 10, 3.3, 1), (4.0, 15, 6.4, 0), (-3.2, 25, 11.0, 0)):
-        x = r.uniform(0, 9); eind = x + 250; rij = []
-        while x < eind - a * .8: q = r.uniform(.60, 1.30); rij.append((x + a * q * .7, q)); x += a * 1.5 * q
-        for x, q in sorted(rij, key=lambda v: v[1]):
-            A, E = a * q, e * (.6 + .4 * q); d = ell(x, y, A, E) / (1 + .03 * np.sin(xx * .7 + x)); m = (d < 1) & (yy < 14); dx, dy = dx_(x) / A, (yy - y) / E; z = np.sqrt(np.clip(1 - d * d, 0, 1)); tint(b, m, .62 * z - .42 * dx + .26 * dy, [wo + 3 - t, wo + 4 - t, wo + 4, wo + 5], (.62, .36, .06), 9)
-            if a > 12: b[m & (d > 1 - 1.3 / E)] = wo + 5
-    pf = (yy < 14) & np.isin(b, [wo + i for i in range(6)]); b[:] = np.where(pf, schoon(b.copy(), pf, 7), b)
-    # regensluiers: onder verre buien zakt de regen schuin weg en lost op voor hij de wolken raakt
-    rg = s.k([(142, 146, 164), (130, 134, 156), (118, 122, 150)], [(208, 118, 106), (190, 104, 102), (170, 92, 100)], [(54, 66, 126), (47, 58, 118), (40, 50, 108)]); s.kring(rg, 3, 9)
-    for x, br, y0, y1 in ((30, 19, 40, 57), (224, 17, 38, 58)):
-        u = dx_(x) + (yy - y0) * .42; m = (np.abs(u) < br * (1 - .12 * np.sin(yy * .3))) & (yy >= y0) & (yy < y1 - 5 * np.abs(np.sin(u * .31 + x)) - 3 * np.abs(np.sin(u * .83))); b[m] = (rg + (np.floor(u / 2.3 + .7 * np.sin(u * .5)).astype(int)) % 3)[m]
-    # verre buien waar de regen uit valt: laag, breed en met een vlakke donkere onderkant
-    for x, v, w, h, z in ((30, 43, 30, 11, 3), (58, 45, 18, 6, 9), (4, 45, 20, 8, 5), (224, 42, 29, 13, 12), (196, 45, 18, 7, 14), (250, 44, 16, 8, 2)): bollen(b, [(X, Y, a * 1.5, e) for X, Y, a, e in stapel(x, v, w, h, z)], ve, (.62, .44, .28), v, z)
-    # de torenwolk: een zuil van opbollende koppen die boven uitwaaiert tot een breed aambeeld
-    zuil = [(110, 26, 13, 6), (150, 26, 17, 6), (128, 24, 16, 7), (102, 31, 9, 6), (153, 31, 10, 6), (117, 30, 12, 8), (133, 33, 13, 9), (93, 41, 11, 8), (160, 40, 11, 8), (113, 39, 13, 9), (140, 42, 13, 9), (99, 47, 10, 7), (156, 48, 12, 7), (126, 45, 14, 9), (106, 48, 13, 8), (146, 51, 13, 8), (85, 52, 12, 6), (168, 53, 13, 6), (122, 54, 16, 9), (100, 56, 13, 7)]
-    kap = [(80, 23, 13, 2.2), (214, 21, 20, 2.0), (190, 21.5, 20, 3.2), (96, 22, 14, 4), (172, 22, 17, 4.6), (108, 21, 14, 5.4), (156, 21.5, 16, 6), (110, 25.5, 13, 4.4), (148, 25.5, 15, 4.8), (128, 26, 12, 4), (122, 18.6, 13, 5), (141, 19, 13, 5.2), (130, 22, 17, 6.4)]
-    bollen(b, zuil, D5, (.80, .64, .48, .34, .20), 60, 2, (124, 40, 34, 22, GL)); bollen(b, kap, D5, (.80, .60, .42, .28, .14), None, 1)
-    # de wolkenzee: van ver en klein naar dichtbij en groot, met tussen de banken donkere heiigheid
-    for y, rij in ((60, ((-4, 30, 9), (28, 22, 6), (54, 32, 9), (86, 26, 7), (112, 30, 8), (146, 34, 9), (184, 28, 7), (214, 32, 10), (240, 22, 7))),
-                   (73, ((14, 50, 16), (52, 32, 10), (88, 46, 15), (128, 40, 12), (166, 44, 13), (206, 36, 11), (240, 46, 17))),
-                   (91, ((-8, 62, 22), (40, 46, 14), (84, 64, 22), (132, 50, 18), (182, 60, 20), (232, 56, 24))),
-                   (114, ((8, 70, 24), (62, 60, 18), (118, 78, 27), (178, 66, 22), (234, 74, 28)))):
-        for i in sorted(range(len(rij)), key=lambda q: (q * 5) % 7):
-            x, w, h = rij[i]; dn = {60: 1, 73: 1, 91: 2, 114: 2}[y]; bollen(b, stapel(x, y, w * .62, h, int(y * 7 + x + 60)), [wo + min(5, j + dn) for j in range(5)], (.74, .56, .40, .24), y, x)
+        f = (1., .60, .20, 0., .20, .60); r = lambda t: [tuple(int(a + (e - a) * q) for a, e in zip(uit[t], aan[t])) for q in f]; n = s.k(r(0), r(1), r(2)); s.kring(n, 6, 30); return n
+    g0 = adem([(206, 212, 230), (255, 206, 166), (136, 150, 206)], [(214, 234, 252), (236, 226, 250), (186, 216, 250)]); g1 = adem([(160, 166, 200), (232, 150, 138), (98, 110, 172)], [(158, 186, 236), (200, 166, 214), (112, 148, 226)]); g2 = adem([(120, 124, 168), (184, 104, 128), (70, 80, 142)], [(128, 126, 196), (162, 104, 164), (80, 86, 172)])
+    GL = lambda f: (g0 + f, g1 + f, g2 + f); D6 = [wo + i for i in range(6)]
+    # verre buien in de opening, met regen die schuin wegzakt en oplost
+    rg = s.k([(178, 182, 190), (166, 171, 184), (154, 160, 178)], [(238, 150, 112), (224, 136, 108), (210, 122, 106)], [(82, 100, 160), (74, 90, 150), (66, 80, 141)]); s.kring(rg, 3, 9)
+    u = dx_(20) + (yy - 40) * .42; m = (np.abs(u) < 44) & (np.sin(u * .19 + 2) + .6 * np.sin(u * .43) > -1.12) & (yy >= 40) & (yy < 59 - 7 * np.abs(np.sin(u * .13 + 1)) - 4 * np.abs(np.sin(u * .47))); b[m] = (rg + (np.floor(u / 2.3 + .7 * np.sin(u * .5)).astype(int)) % 3)[m]
+    bollen(b, [(2, 38, 20, 5.5), (56, 41, 16, 4), (14, 35, 14, 5), (34, 39, 20, 5), (74, 43, 14, 2.6), (-14, 41, 16, 5), (46, 37.5, 10, 3.6)], ve, (.60, .40), 45, 3)
+    # de wolkenwand: gestapelde bloemkool uit de stapelwolk van kunturay; achteraan en bovenin licht en wazig, vooraan dieper van kleur. De voet van elke tros lost op in de tint van de tros eronder
+    nv = [np.zeros((H, W)), np.zeros((H, W))]; wand = np.zeros((H, W), bool); vak = (xx > 60) & (xx < 254)
+    for tin, rij in (((1, 1, 2, 2, 2), ((240, 30, 30, 30), (204, 27, 27, 24), (176, 31, 20, 20))),
+                     ((0, 1, 2, 2, 3), ((156, 42, 22, 21), (222, 42, 25, 20), (190, 45, 27, 22), (246, 47, 18, 16))),
+                     ((0, 1, 2, 3, 3), ((128, 53, 21, 17), (170, 56, 25, 19), (232, 57, 26, 17), (206, 59, 20, 13), (146, 60, 18, 12), (106, 60, 15, 9)))):
+        for x, y, w, h in rij:
+            c = [wo + t for t in tin]; m = (np.abs(dx_(x)) < w * .72) & (yy > y - h * .3) & (yy < 64) & vak; b[m] = c[-1]; wand |= m; wand |= stapelwolk(b, x, y, w, h, c, int(x * 3 + y), nv=nv, plek=vak)
+    # licht binnenin: het kleurt de randen van de trossen die naar de lichtplek toe staan
+    for gx, gy, r_, t in ((150, 43, 24, GL(0)), (196, 25, 23, GL(2)), (234, 44, 24, GL(5))):
+        X, Y = dx_(gx), yy - gy; D = np.hypot(X, Y * 1.2); q = 1 - D / r_ + .5 * (noise((H, W), 9, gx) - .5) - .24 * (nv[0] * X + nv[1] * Y) / np.maximum(D, 4)
+        for j, lim in enumerate((.10, .22, .42)): m = wand & (b == wo + j) & (q > lim); b[m & heel(m, 6)] = t[j]
+    # het plafond in twee dieptes: achteraan een wazige laag met een rafelige rand, vooraan donkere trossen (dezelfde wolk, ondersteboven) met flarden eronder
+    ruw = noise((H, W), 30, 5)[0] * 8 + noise((H, W), 11, 6)[0] * 8 + noise((H, W), 5, 7)[0] * 5; d = (7 + ruw)[None] - yy + 8 * (noise((H, W), 6, 11) - .5)
+    m = (d > 0) & heel(d > 0, 40); b[m] = np.where(d + 17 * (noise((H, W), 13, 9) - .5) > 1.6, wo + 3, wo + 2)[m]
+    for x, y, lg_, sch in ((22, 21, 13, .10), (47, 19, 8, -.12), (70, 17, 11, .14), (104, 20, 14, .08), (131, 18, 9, -.10), (152, 21, 7, .16)):      # losse flarden die onder de laag hangen
+        X = dx_(x); k = (np.abs(X) < lg_) & (np.abs(yy - y - sch * X - .9 * np.sin(X * .5 + x)) < 1.7 * (1 - (X / lg_) ** 2) * (.7 + .4 * np.sin(X * .9 + x))) & (b == L); b[k] = wo + 3
+    for x, v, w, h, sd in PLAF: stapelwolk(b, x, v, w, h, [wo + 3, wo + 4, wo + 4, wo + 5, wo + 5], sd, (.76, .64, .54, .24), om=True)
+    pm = np.isin(b, D6) & (yy < 24); b[pm] = schoon(b.copy(), pm, 7)[pm]
+    # de wolkenzee: weinig, grote trossen met rustige vlakken; van ver en klein naar dichtbij en groot
+    for y, dn, rij in ((62, 1, ((0, 54, 12), (62, 44, 10), (98, 50, 11), (238, 40, 12))), (78, 1, ((26, 74, 19), (-14, 52, 15), (92, 66, 17), (216, 60, 14))), (97, 2, ((-4, 78, 24), (74, 84, 26), (150, 74, 20), (228, 80, 25))), (118, 2, ((20, 80, 26), (118, 88, 30), (196, 84, 27), (262, 70, 30)))):
+        for i in sorted(range(len(rij)), key=lambda q: (q * 3) % 4): x, w, h = rij[i]; bollen(b, tros(x, y, w * .56, h, int(y * 7 + x + 60)), [wo + min(5, j + dn) for j in range(5)], (.72, .52, .36, .22), y, x, klein=22, schuin=.16)
     # de strijdplekken: dichte wolk met een zacht bovenvlak; de voorrand bestaat uit koppen van ongelijke maat met een lichte kruin en een zware onderkant
-    for (x, y, a, e), maten, sd in ((FOE, (5, 8, 6.4, 10.4, 7, 11, 6, 9, 5, 7, 4.4), 3), (ME, (6, 9, 7, 11, 8, 10, 7), 5)):
+    for (x, y, a, e), maten, sd in ((FOE, (6, 10, 8, 13, 9, 12, 7, 9, 5), 3), (ME, (8, 12, 9, 13, 10, 8), 5)):
         z = np.linspace(np.pi * 1.04, -np.pi * .04, 300); q = np.array(maten); som = np.r_[0, np.cumsum(q)] / q.sum(); lg = np.r_[0, np.cumsum(np.hypot(np.diff(np.cos(z) * a), np.diff(np.sin(z) * e)))]; h = np.interp((som[1:] + som[:-1]) / 2 * lg[-1], lg, z)
-        ond = [(x + np.cos(v) * (a - 9) + 3, y + np.sin(v) * e + 5.5 + .28 * m, m * 1.25, m * .86) for v, m in zip(h, q)]; bollen(b, sorted(ond, key=lambda v: v[2]), D5[2:], (.62, .44, .26), None, sd)
-        ach = [(x + np.cos(v) * (a - 5), y + np.sin(v) * (e - 1.5), m * 1.3, m * .42) for v, m in zip(np.linspace(np.pi + .15, 2 * np.pi - .15, 9), np.r_[q, q][2:11])]; bollen(b, ach, D5, (.70, .40, .30, .20, .10), None, sd)
-        vo = [(x + np.cos(v) * (a - 3.5), y + np.sin(v) * (e - 2.5) + .24 * m, m * 1.32, m * .74) for v, m in zip(h, q)]; bollen(b, sorted(vo, key=lambda v: -v[2]), D5, (.74, .58, .42, .28, .14), None, sd, vlak_=1.25)
-        ho = np.arctan2((yy - y) / e, dx_(x) / a); f = ell(x, y - .6, a - 3, e - 1.8) / (1 + .035 * np.sin(ho * 5 + sd) + .025 * np.sin(ho * 11 + sd)); m = f < 1; b[m] = wo + 1; b[m & (ell(x + 6, y + 3.4, a * .92, e * .80) < 1) & (f > .55) & (yy < y - 3)] = wo + 1
-        for X, Y, w in ((x - a * .52, y - 2, 13), (x - a * .30, y + 3.2, 9), (x + a * .40, y - 4, 11), (x + a * .56, y + 1.5, 12), (x + a * .10, y - 7.4, 8)):
-            e2 = w * .30; k = ell(X, Y, w, e2); q_ = (k < 1) & m & (yy < H); b[q_ & (ell(X - 1.5, Y - 1.2, w * .96, e2) >= 1) & (yy >= Y)] = wo + 2; b[q_ & (ell(X + 1.6, Y + 1.1, w * .94, e2) >= 1) & (yy < Y)] = wo
-    wm = np.isin(b, [wo + i for i in range(6)]) & (yy > 50); b[wm] = schoon(b.copy(), wm, 5)[wm]                      # losse puntjes op de wolken opruimen
+        ond = [(x + np.cos(v) * (a - 9) + 3, y + np.sin(v) * e + 5 + .26 * m, m * 1.25, m * .80) for v, m in zip(h, q)]; bollen(b, sorted(ond, key=lambda v: v[2]), D6[2:], (.60, .42, .24), None, sd, schuin=.20)
+        ach = [(x + np.cos(v) * (a - 6), y + np.sin(v) * (e - 1.8), m * 1.3, m * .36) for v, m in zip(np.linspace(np.pi + .15, 2 * np.pi - .15, 8), np.r_[q, q][1:9])]; bollen(b, ach, D6[:4], (.62, .30, .16), None, sd, schuin=.20)
+        vo = [(x + np.cos(v) * (a - 4), y + np.sin(v) * (e - 2.5) + .20 * m, m * 1.28, m * .66) for v, m in zip(h, q)]; bollen(b, sorted(vo, key=lambda v: -v[2]), D6, (.70, .52, .36, .22, .08), None, sd, sterk=.44, schuin=.20)
+        ho = np.arctan2((yy - y) / e, dx_(x) / a); m = ell(x, y - .6, a - 3, e - 1.8) / (1 + .035 * np.sin(ho * 5 + sd) + .025 * np.sin(ho * 11 + sd)) < 1; b[m] = wo + 1
+        for u, v, lg_, f in (((-.62, -.20, 19, 1), (-.30, .22, 11, 2), (.02, -.42, 24, 3), (.40, .06, 15, 4), (.58, -.34, 9, 5), (-.08, .50, 17, 6)) if a < 63 else ((-.55, -.40, 16, 1), (.10, -.62, 23, 2), (.50, -.36, 12, 3))):
+            X = dx_(x + u * a); kr = y + v * e + 1.1 * np.sin(X * .13 + f * 2); p = np.clip(1 - (X / lg_) ** 2, 0, 1); k = (np.abs(X) < lg_) & m; b[k & (yy - kr >= 0) & (yy - kr < .3 + 2.3 * p * (.65 + .35 * np.sin(X * .3 + f)))] = wo + 2; b[k & (yy - kr < 0) & (yy - kr >= -1.4 * p) & (X < lg_ * .1)] = wo
+    wm = np.isin(b, D6); b[wm] = schoon(b.copy(), wm, 6)[wm]                         # losse puntjes op de wolken opruimen
     s.kl = dict(wo=wo, ve=ve); return s
 
 
 def donderwolken():
-    s = _donderwolken(); b = s.img; leeg = b.copy(); vo = s.k([(236, 244, 255), (148, 190, 244)], [(255, 244, 236), (196, 176, 226)], [(228, 240, 255), (104, 150, 232)]); ve = s.kl['ve']
-    def schicht(i, takken, n):                                                                   # dunne vertakte bliksem in de verte: een lijn van 1 pixel, takken zwakker; komt en dooft zacht
-        for j, (pts, k) in enumerate(takken): m = lijn(pts); i[m] = vo + min(1, k + (n > 0))
-    A = [([(32, 42), (31, 45), (34, 47), (32, 50), (35, 52), (33, 55), (34, 57)], 0), ([(34, 47), (38, 49), (39, 52)], 1), ([(32, 50), (28, 52), (27, 55)], 1)]
-    B = [([(222, 41), (225, 44), (222, 47), (224, 50), (220, 53), (221, 57)], 0), ([(225, 44), (229, 46), (230, 49), (233, 51)], 1), ([(222, 47), (218, 49), (217, 51)], 1)]
-    for tk, vk, w, f in ((A, (24, 40, 24, 24), 230, 0), (B, (208, 40, 32, 24), 310, 120)):
-        F = [leeg]
-        for d in (([(tk[0][0][:4], 0)], 0), (tk, 0), (tk, 0), (tk, 1), ([(tk[0][0], 0)], 1)): i = leeg.copy(); schicht(i, *d); F.append(i)
-        s.film(vk, F, 6, wacht=w, fase=f)
-    s.banden = [(0, 2, 0), (14, 0, 0)]; s.paletten = PALET.get(s.naam); return s
+    s = _donderwolken(); leeg = s.img.copy(); vo = s.k([(255, 255, 255), (112, 142, 214)], [(255, 250, 240), (150, 110, 190)], [(232, 244, 255), (120, 164, 240)])
+    # een dunne vertakte bliksem in de verte: een lijn van 1 pixel met zwakkere takken; hij dooft uit, blijft een tijd weg en komt dan zacht terug
+    stam = [(76, 26), (78, 30), (75, 34), (79, 38), (77, 42), (81, 46), (79, 50), (82, 55)]; takken = [[(79, 38), (84, 41), (85, 45), (89, 48)], [(77, 42), (72, 45), (71, 49)], [(81, 46), (85, 50), (85, 53)], [(75, 34), (70, 36), (68, 40)]]; plek = (leeg == L) | np.isin(leeg, [s.kl['ve'] + i for i in range(3)])
+    def schicht(st, tk):
+        i = leeg.copy()
+        for q in tk: i[lijn(q) & plek] = vo + 1
+        i[lijn(stam) & plek] = st; return i
+    F = [schicht(vo, takken), schicht(vo + 1, takken[:2])]; F += [schicht(vo + 1, []), leeg]
+    s.img = F[0].copy(); s.film((64, 24, 32, 32), F, 14, (0, 1, 2) + (3,) * 11 + (2, 1))
+    s.paletten = PALET.get(s.naam); return s
 
 
 # ================================================================ 3. de rijdende spooktrein, in driekwart gezien: de wagons lopen schuin naar achteren weg, het landschap trekt in lagen voorbij
@@ -591,7 +608,7 @@ SCENES = [zoutgrot, donderwolken, spooktrein, facility]
 
 NAMEN = dict(zoutgrot='Salt Cave', donderwolken='Cloud Concourse, donderwolken', spooktrein='De rijdende spooktrein', facility='De industriële facility')
 VECHTERS = dict(zoutgrot=(('gyarados', 'umbreon'), ('togepi', 'snorlax')), donderwolken=(('charizard', 'lapras'), ('pikachu', 'eevee')), spooktrein=(('gyarados', 'snorlax'), ('togepi', 'umbreon')), facility=(('charizard', 'umbreon'), ('pikachu', 'lapras')))      # groot tegen klein, klein tegen groot
-MOMENT = dict(zoutgrot=(40, 90, 150), donderwolken=(12, 132, 400), spooktrein=(20, 45, 110), facility=(40, 70, 200))      # beeldjes (60 per seconde) voor de rij met beweging
+MOMENT = dict(zoutgrot=(40, 90, 150), donderwolken=(30, 70, 125), spooktrein=(20, 45, 110), facility=(40, 70, 200))      # beeldjes (60 per seconde) voor de rij met beweging
 
 
 def moment(n, F, t=0):

@@ -10702,3 +10702,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Lange rechte zijkanten en bovenkanten van de wolken zijn weg: er steken nu koepels van verschillende breedte uit, ook in de donderwolken.
 - Het kleine grotje is geen los voorwerp meer maar de scheve, bollige top van de hoogste stapel, met een lage opening van twee vakjes recht boven de trap.
 - De vreemde lichtblauwe schaduwrand naast de grotten is weg.
+
+### [v.0.0.2400] - Muziek: pitch voor een western-overworld
+- Onderzoek naar spaghetti western en Red Dead, met de reden waarom de vorige woestijnschets geen western was. Pitch en vier clipideeën in `docs/concept/muziek/western/README.md`; nog geen noten.

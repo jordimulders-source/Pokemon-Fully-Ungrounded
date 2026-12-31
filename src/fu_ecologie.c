@@ -1,4 +1,6 @@
 #include "global.h"
+#include "clock.h"
+#include "field_weather.h"
 #include "fu_ecologie.h"
 #include "grounded_forms.h"
 #include "overworld.h"
@@ -8,6 +10,7 @@
 #include "constants/characters.h"
 #include "constants/map_types.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 
 // Levend Sielo (Jordi, 31 dec; docs/concept/ecologie/). De tabellen komen uit tools/grounded/vindplaatsen/trek.txt.
 // Bewoners: een plek in de wilde tabel wordt opnieuw getrokken naar verhouding van zijn kans nu (0-150%).
@@ -16,6 +19,13 @@
 #define ECO_ANY_MAP     0xFF
 #define ECO_MAX_PERCENT 150
 #define ECO_MAX_TRIES   200
+
+#define ECO_RAIN  (1 << 0) // ook bij onweer
+#define ECO_STORM (1 << 1)
+#define ECO_FOG   (1 << 2)
+#define ECO_SAND  (1 << 3)
+#define ECO_SNOW  (1 << 4)
+#define ECO_BAD   0xFF
 
 struct EcoGuest
 {
@@ -29,6 +39,7 @@ struct EcoGuest
     u8 seasons; // bit per enum SieloSeason
     u8 pair;    // 0 = elke dag; anders elke dag op één van de twee plekken van dit duo
     u8 side;
+    u8 weather; // ECO_*; 0 = altijd
 };
 
 struct EcoPlace
@@ -47,7 +58,25 @@ struct EcoTime
     u8 night;
 };
 
+// Weer dat per dag wisselt; kaarten met dezelfde place hebben samen hetzelfde weer
+struct EcoSky
+{
+    u8 mapGroup;
+    u8 mapNum;
+    u8 weather;
+    u8 place;
+    u8 percent[4];
+    u8 storm[4]; // deel van de regendagen dat onweer is
+};
+
 struct EcoWeather
+{
+    u16 species;
+    u8 weather;
+    u8 percent;
+};
+
+struct EcoWeatherText
 {
     u16 species;
     const u8 *text;
@@ -55,17 +84,72 @@ struct EcoWeather
 
 #include "data/fu_ecologie.h"
 
-static bool32 IsGuestToday(const struct EcoGuest *guest, u32 season, u32 day)
+static u32 DayHash(u32 day, u32 key)
 {
-    u32 hash;
+    u32 hash = (day * 0x9E3779B1) ^ (key * 0x85EBCA77);
 
+    return (hash ^ (hash >> 15)) * 0x2C1B3C6D;
+}
+
+static const struct EcoSky *GetSky(u32 mapGroup, u32 mapNum)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSkies); i++)
+    {
+        if (sSkies[i].mapGroup == mapGroup && sSkies[i].mapNum == mapNum)
+            return &sSkies[i];
+    }
+    return NULL;
+}
+
+// Het weer van vandaag op deze kaart; weather = het vaste weer uit de kaart zelf
+u32 FuEco_GetWeather(u32 mapGroup, u32 mapNum, u32 weather)
+{
+    const struct EcoSky *sky = GetSky(mapGroup, mapNum);
+    u32 season, hash;
+
+    if (sky == NULL)
+        return weather;
+    season = GetSieloSeason(); // zet ook gLocalTime
+    hash = DayHash(gLocalTime.days, 0x5EED + sky->place);
+    if ((hash >> 16) % 100 >= sky->percent[season])
+        return weather;
+    if ((DayHash(gLocalTime.days, 0xB01D + sky->place) >> 16) % 100 < sky->storm[season])
+        return WEATHER_RAIN_THUNDERSTORM;
+    return sky->weather;
+}
+
+static u32 GetWeatherMask(u32 mapGroup, u32 mapNum)
+{
+    switch (FuEco_GetWeather(mapGroup, mapNum, Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->weather))
+    {
+    case WEATHER_RAIN:
+    case WEATHER_DOWNPOUR:
+        return ECO_RAIN;
+    case WEATHER_RAIN_THUNDERSTORM:
+        return ECO_RAIN | ECO_STORM;
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+        return ECO_FOG;
+    case WEATHER_SANDSTORM:
+        return ECO_SAND;
+    case WEATHER_SNOW:
+    case WEATHER_SNOW_STORM:
+        return ECO_SNOW;
+    }
+    return 0;
+}
+
+static bool32 IsGuestToday(const struct EcoGuest *guest, u32 season, u32 day, u32 weather)
+{
     if (!(guest->seasons & (1 << season)))
+        return FALSE;
+    if (guest->weather != 0 && !(guest->weather & weather))
         return FALSE;
     if (guest->pair == 0)
         return TRUE;
-    hash = (day * 0x9E3779B1) ^ (guest->pair * 0x85EBCA77);
-    hash = (hash ^ (hash >> 15)) * 0x2C1B3C6D;
-    return ((hash >> 16) & 1) == guest->side;
+    return ((DayHash(day, guest->pair) >> 16) & 1) == guest->side;
 }
 
 static u32 SeasonPercent(u32 mapGroup, u32 mapNum, enum WildPokemonArea area, enum Species species)
@@ -96,9 +180,27 @@ static u32 TimePercent(u32 mapGroup, u32 mapNum, enum Species species)
     return 100;
 }
 
+// Alleen waar het weer wisselt: op kaarten met vast weer is de gewone kans al die van dat weer
+static u32 WeatherPercent(u32 mapGroup, u32 mapNum, enum Species species)
+{
+    u32 i, weather;
+
+    if (GetSky(mapGroup, mapNum) == NULL)
+        return 100;
+    weather = GetWeatherMask(mapGroup, mapNum);
+    for (i = 0; i < ARRAY_COUNT(sWeathers); i++)
+    {
+        if (sWeathers[i].species == species && (sWeathers[i].weather & weather))
+            return sWeathers[i].percent;
+    }
+    return 100;
+}
+
 u32 FuEco_GetPercent(u32 mapGroup, u32 mapNum, enum WildPokemonArea area, enum Species species)
 {
     u32 percent = SeasonPercent(mapGroup, mapNum, area, species) * TimePercent(mapGroup, mapNum, species) / 100;
+
+    percent = percent * WeatherPercent(mapGroup, mapNum, species) / 100;
 
     return min(percent, ECO_MAX_PERCENT);
 }
@@ -128,6 +230,7 @@ bool32 FuEco_PickGuest(enum WildPokemonArea area, u16 *species, u8 *level)
 {
     u32 i, season = GetSieloSeason(); // zet ook gLocalTime
     u32 day = gLocalTime.days;
+    u32 weather = GetWeatherMask(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     u32 roll = Random() % 1000;
 
     for (i = 0; i < ARRAY_COUNT(sGuests); i++)
@@ -135,7 +238,7 @@ bool32 FuEco_PickGuest(enum WildPokemonArea area, u16 *species, u8 *level)
         const struct EcoGuest *guest = &sGuests[i];
 
         if (guest->mapNum != gSaveBlock1Ptr->location.mapNum || guest->mapGroup != gSaveBlock1Ptr->location.mapGroup
-         || guest->area != area || !IsGuestToday(guest, season, day))
+         || guest->area != area || !IsGuestToday(guest, season, day, weather))
             continue;
         if (roll < guest->permille)
         {
@@ -163,15 +266,22 @@ bool32 FuEco_IsGuest(const struct WildPokemonHeader *header, enum Species specie
         if (sGuests[i].species == species && sGuests[i].mapGroup == header->mapGroup && sGuests[i].mapNum == header->mapNum)
         {
             u32 season = GetSieloSeason(); // zet ook gLocalTime
-            if (IsGuestToday(&sGuests[i], season, gLocalTime.days))
+            if (IsGuestToday(&sGuests[i], season, gLocalTime.days, GetWeatherMask(header->mapGroup, header->mapNum)))
                 return TRUE;
         }
     }
     return FALSE;
 }
 
-// Voor het gebiedsscherm: wanneer kom je hem tegen? Weer, tijd, en of hij rondtrekt (Jordi, 31 dec: "weer en tijden").
-void FuEco_GetWhenText(u8 *dst, enum Species species)
+static u8 *AddWhen(u8 *start, u8 *dst, const u8 *text)
+{
+    if (dst != start)
+        dst = StringCopy(dst, COMPOUND_STRING(", "));
+    return StringCopy(dst, text);
+}
+
+// Voor het gebiedsscherm: wanneer kom je hem tegen? Tijd, weer, en of hij rondtrekt (Jordi, 31 dec: "weer en tijden").
+void FuEco_GetWhenText(u8 *start, enum Species species)
 {
     static const u8 *const sBest[] =
     {
@@ -181,24 +291,24 @@ void FuEco_GetWhenText(u8 *dst, enum Species species)
         [SEASON_WINTER] = COMPOUND_STRING("best in winter"),
     };
     const u8 *moves = NULL;
-    u8 *start = dst;
+    u8 *dst = start;
     u32 i, season;
 
-    for (i = 0; i < ARRAY_COUNT(sWeathers); i++)
-    {
-        if (sWeathers[i].species == species)
-            dst = StringCopy(StringCopy(dst, COMPOUND_STRING("Also in ")), sWeathers[i].text);
-    }
     for (i = 0; i < ARRAY_COUNT(sTimes); i++)
     {
         if (sTimes[i].species != species)
             continue;
         if (sTimes[i].night == 0)
-            dst = StringCopy(dst, COMPOUND_STRING("Only by day"));
+            dst = AddWhen(start, dst, COMPOUND_STRING("only by day"));
         else if (sTimes[i].night < sTimes[i].day)
-            dst = StringCopy(dst, COMPOUND_STRING("Mostly by day"));
+            dst = AddWhen(start, dst, COMPOUND_STRING("mostly by day"));
         else
-            dst = StringCopy(dst, COMPOUND_STRING("Mostly at night"));
+            dst = AddWhen(start, dst, COMPOUND_STRING("mostly at night"));
+    }
+    for (i = 0; i < ARRAY_COUNT(sWeatherTexts); i++)
+    {
+        if (sWeatherTexts[i].species == species)
+            dst = AddWhen(start, dst, sWeatherTexts[i].text);
     }
     for (i = 0; i < ARRAY_COUNT(sPlaces); i++)
     {
@@ -220,17 +330,10 @@ void FuEco_GetWhenText(u8 *dst, enum Species species)
             moves = COMPOUND_STRING("moves by season");
     }
     if (moves != NULL)
-    {
-        if (dst != start)
-            dst = StringCopy(dst, COMPOUND_STRING(", "));
-        StringCopy(dst, moves);
-        if (dst == start)
-            start[0] += CHAR_A - CHAR_a; // hoofdletter vooraan
-    }
-    else if (dst == start)
-    {
-        StringCopy(dst, COMPOUND_STRING("Any time"));
-    }
+        dst = AddWhen(start, dst, moves);
+    if (dst == start)
+        AddWhen(start, dst, COMPOUND_STRING("any time"));
+    start[0] += CHAR_A - CHAR_a; // hoofdletter vooraan
 }
 
 // Debugmenu: de klok vooruit (24 uur = een maand in Sielo)
@@ -239,4 +342,7 @@ void FuEco_DebugAdvance(u32 hours)
     RtcCalcLocalTime();
     hours += gLocalTime.hours;
     RtcCalcLocalTimeOffset(gLocalTime.days + hours / 24, hours % 24, gLocalTime.minutes, gLocalTime.seconds);
+    DoTimeBasedEvents();
+    SetSavedWeatherFromCurrMapHeader();
+    DoCurrentWeather();
 }

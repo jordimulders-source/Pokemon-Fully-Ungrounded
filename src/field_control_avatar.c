@@ -7,6 +7,7 @@
 #include "dexnav.h"
 #include "follower_npc.h"
 #include "gym_stoet.h"
+#include "gym_veelvraat.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -612,6 +613,7 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
         return TryStartWarpEventScript(position, metatileBehavior);
     if (FuDungeon_TryStep())
         return TRUE;
+    Veel_NaStap(); // gym 5: platen, poorten en Gulpin
     if (Stoet_NaStap()) // gym 6: trommels
         return TRUE;
     if (TryStartCoordEventScript(position) == TRUE)

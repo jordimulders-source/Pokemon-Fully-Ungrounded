@@ -3294,6 +3294,9 @@
 #define FLAG_PLANETEN_KLAAR                            FLAG_GROUNDED(1758)
 #define FLAG_PLANETEN_COSIMO_WEG                       FLAG_GROUNDED(1757)
 #define FLAG_PLANETEN_ESTRELLA_WEG                     FLAG_GROUNDED(1756)
+#define FLAG_VEELVRAAT_ZAAL1                           FLAG_GROUNDED(1755)
+#define FLAG_VEELVRAAT_ZAAL2                           FLAG_GROUNDED(1754)
+#define FLAG_VEELVRAAT_ZAAL3                           FLAG_GROUNDED(1753)
 #define FLAG_HIDDEN_ITEM_SIELO_0                       (FLAG_HIDDEN_ITEMS_START + 0) // BERGROUTE STARDUST
 #define FLAG_HIDDEN_ITEM_SIELO_1                       (FLAG_HIDDEN_ITEMS_START + 1) // BERGROUTE MOOMOO_MILK
 #define FLAG_HIDDEN_ITEM_SIELO_2                       (FLAG_HIDDEN_ITEMS_START + 2) // BERGROUTE STAR_PIECE

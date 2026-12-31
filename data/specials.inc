@@ -316,6 +316,17 @@ gSpecials::
 	def_special FuDungeon_Enter
 	def_special FuDungeon_Load
 	def_special FuDungeon_DoAction
+	def_special FuNightRide_Start
+	def_special Veel_Overgang
+	def_special Veel_Laden
+	def_special Veel_Hervat
+	def_special Veel_Kan
+	def_special Veel_Slik
+	def_special Veel_Gulpin
+	def_special Veel_Wissel
+	def_special Veel_Spuug
+	def_special Veel_Kier
+	def_special Veel_Gat
 	def_special Stoet_InStoet
 	def_special Stoet_SluitAan
 	def_special Stoet_Cocons

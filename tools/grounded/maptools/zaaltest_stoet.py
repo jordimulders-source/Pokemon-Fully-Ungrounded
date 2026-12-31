@@ -87,6 +87,7 @@ class Test:
                 s.vecht(); s.e.run(30); r=s.rij()
                 if len(r)==len(voor) and r!=voor: s.fout('staart na gevecht',r,voor)
                 s.shot(f'na{i+1}')
+                continue                                     # hij sluit zelf aan; nog een A zou de stoet aanspreken
             s.e.press('A',after=16)
         s.e.run(40); s.staart.insert(0,[DA[i],1]); s.klopt(f'danser {i+1} erbij'); s.tegels(f'danser {i+1}'); s.zeg('danser',i+1,NAAM[i],'gevecht' if s.gevechten>al else 'zonder gevecht','staart',len(s.staart))
     def begin(s,k):

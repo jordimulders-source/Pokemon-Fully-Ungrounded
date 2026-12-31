@@ -9,7 +9,7 @@ Hulpscripts waarmee Claude kaarten bouwt, rendert en test. Draai alles vanuit de
 | `sprite_bestaat.py` | Zoekt personages waarvan de sprite niet in de ROM zit (die staan er dan als Ninja Boy). Draaien na `make`. |
 | `rondreis.py`, `sweep.py`, `looptest.py`, `looprom_test.py`, `zaaltest*.py`, `*test.py` | Emulatortests per onderdeel (`docs/lessen/TESTEN.md`). |
 | `recaudio.py`, `recpcm.py`, `batchrec.py`, `audiocheck.py`, `stemcheck.py` | Muziek opnemen en controleren (`docs/lessen/MUZIEK.md`). |
-| `movegif.py`, `movevideo.py`, `introvideo.py`, `sendoutvideo.py`, `titelvideo.py` | Beeldopnames uit het spel. |
+| `movegif.py`, `movevideo.py`, `introvideo.py`, `nachtritvideo.py`, `sendoutvideo.py`, `titelvideo.py` | Beeldopnames uit het spel. |
 | `render_map.py <MapNaam> <uit.png> <y0> <y1>` | Rendert een kaart (met rasternummers en rode vakjes voor events) naar PNG. |
 | `gridrender.py` | `render(grid, prim, sec)`: rendert een raster metatile-id's (voor prototypes). |
 | `landlib.py <Kaart> <x> <y> [y0 y1] [surf]` | Hulpjes voor objecten op bestaande kaarten (`Kaart`: gedrag/hoogte/botsing per tegel, `walk()` bereikbaarheid met hoogte, `apply_events()`); los gedraaid print hij de bereikbare tegels als ASCII (`.` bereikbaar, cijfer = hoogte van een vrije maar onbereikbare tegel). |

@@ -1,12 +1,13 @@
 # Binnenkanten van de gyms (gestart 26 dec)
 
-Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Sinds 31 dec staan alle zes de leaders op hun podium (nog zonder gevecht).
+Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedgekeurde ideeën: Zandloper, Lont, Stoet, Dakraam en Planeten (`docs/concept/GYMS.md`). Sinds 31 dec staan alle zeven de leaders op hun podium (nog zonder gevecht).
 
 | Gym | Plek | Stand |
 |---|---|---|
 | 1 Ground, De Zandloper | Salterra | speelbaar in de ROM, wacht op Jordi: `zandloper/zaal.png`, `zandloper/zandloper.mp4` (oplossing met gevechten uitgespeeld), `zandloper/ladders_voor_na.png` |
 | 2 Ice, De Ontdooiers | Helado Heights | speelbaar in de ROM, alle voorwerpen 30 dec opnieuw als volume (Jordi: "spuuglelijk 2d"); ijs = versie B in acht vormen (Jordi: "met afstand het beste"), wacht op Jordi: `ontdooiers/zaal.png`, `ontdooiers/ontdooiers.mp4` (oplossing met gevechten uitgespeeld) |
 | 3 Fire, De Lont | San Picante | akkoord van Jordi (30 dec), daarna eenduidiger getekend en gevechten erin: `lont/zaal.png`, `lont/lont.mp4` (oplossing uitgespeeld) |
+| 5 Poison, De Veelvraat | Malos Aires | speelbaar in de ROM (31 dec), wacht op Jordi: `veelvraat/zaal.png`, `veelvraat/veelvraat.mp4` (oplossing met gevechten uitgespeeld) |
 | 6 Bug, De Stoet | Rio de Saudade | speelbaar in de ROM, wacht op Jordi: `stoet/zaal.png`, `stoet/stoet.mp4` (oplossing uitgespeeld) |
 | 7 Grass, Het Dakraam | Switi Moksi City | speelbaar in de ROM, wacht op Jordi: `dakraam/zaal.png`, `dakraam/standen.png` (elk luik open), `dakraam/dakraam.mp4` (oplossing uitgespeeld) |
 | 8 Cosmic, De Planeten | Astrazonas | speelbaar in de ROM, wacht op Jordi: `planeten/zaal.png`, `planeten/planeten.mp4` (oplossing uitgespeeld) |
@@ -22,6 +23,14 @@ Jordi: "werk ook maar aan interieur van de gyms, of laat agents dat doen". Goedg
 - De zandlift zet één zaal terug. De lift bij de ingang brengt je na een verloren gevecht naar de verste zaal die je al haalde, en na de leaderzaal meteen naar het podium.
 - **De ladder viel over de speler heen (Jordi, 30 dec):** hij stond in de laag vóór de speler, terwijl je er zelf op staat. Alles waar de speler op staat hoort in de vloerlaag (`zet(...,vloer=True)`); de bouw stopt nu als een voorwerp over een cel valt waar de speler op de voet ervan staat.
 - `zandloper.py` bewijst bij elke bouw op de echte cellen dat je nooit vast kunt lopen (±710.000 standen, ook na verlies of weglopen met half gezakt zand). Test: `zaaltest.py rom <uitmap>`, daarna `zaaltest.py <uitmap> oplossing [film.mp4]|verlies|ladders <beeld.png>`.
+
+## De Veelvraat
+- Een oude stokerij van golfplaat en baksteen, in de kleuren van het gebouw in Malos Aires. In elke zaal loopt een tamme Gulpin achter je aan die vaten en verslagen trainers heel doorslikt (A ervoor) en weer uitspuugt (praat met hem), hooguit twee.
+- **De regels:** leeg past hij door een kier en loopt dan rechtdoor tot iets hem tegenhoudt; is dat eetbaar, dan eet hij het op en past hij niet meer terug (spugen kan wel, met A op de kier). Met één ding erin drukt hij een plaat in. Met twee past hij precies in een gat, en loop je over hem heen. Een vat of trainer kan ook zelf op een plaat staan. Jij bent te licht.
+- Drie zalen van minstens 5, 8 en 11 handelingen (slikken, spugen, wachten, kier of gat). `veelvraat_zoek.cpp` bewijst op alle standen (±155.000, 21.000 en 221.000) dat je nooit vast kunt lopen, ook niet als je terugkomt nadat je er al door was, en dat elk vat en elke trainer nodig is.
+- Gevechten: Nazario, Epifanio, Candela en Fulgencio (lv 44-46), allemaal verplicht: je hebt ze nodig als gewicht. Eerst verslaan, dan pas slikken; de eerste keer praten ze door vanuit de buik. Verliezen of naar buiten = de zaal opnieuw, wie verslagen is blijft verslagen.
+- Een gehaalde zaal gaat open zodra hij uit beeld is (Gulpin als stop in het gat), zodat je altijd terug naar buiten kunt. De goederenlift brengt je naar gehaalde zalen.
+- Tekening `veelvraat.py` + `veelvraat_volume.py`, game `src/gym_veelvraat.c`, kaart `gymzaal_veelvraat.py`. Test: `python3.11 tools/grounded/maptools/veelvraattest.py <uitmap> oplossing|wild <zaal> <seed> <acties>|rand|verlies|save|stad`; `wild` doet willekeurige dingen en vergelijkt na elke stap de game met de regels.
 
 ## De Ontdooiers
 - Een berghut met drie zalen en een leaderzaal zonder leader (die komt later). In elke zaal een kachel, en trainers, wandelaars en Pokémon die midden in een beweging zijn bevroren. Een volle ketel van de kachel ontdooit één blok; de ketels op de kachel zijn de teller (2, 3 en 4).

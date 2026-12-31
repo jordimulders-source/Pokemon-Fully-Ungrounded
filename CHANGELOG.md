@@ -10623,3 +10623,32 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2381] - Keccles terug in de battle sim
 - Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.
+
+### [v.0.0.2382] - Levend Sielo: weer dat per dag wisselt
+- Regen, onweer, mist, zandstorm en sneeuw wisselen per dag op twintig kaarten; 36 soorten worden dan gewoner of zeldzamer en 13 duiken extra op (`docs/concept/ecologie/LIJST_WEER.md`).
+- Het weer telt mee in gevechten, maar zandstorm van de kaart doet geen schade; de AI weet dat ook.
+- De Pokédex zegt het erbij ("Best in rain", "Also in bad weather").
+- Thick Club-test vergeleek twee varianten die niet bestaan (toevallig geheugen); regel weg.
+
+### [v.0.0.2383] - Hexpress rijdt het station binnen (proef)
+- Tweede lading uit de balie: elf beelden beoordeeld (`extra_sprites/R6.md`). Hexpress is nu groot genoeg voor een trein en heeft vier beelden; proefscène met twee keer Wagogogon in Station Unknown. Skinguin en Bibuilder hebben de goede maat. Batango, Slakoth, Smeargle en Flamigo gaan kleiner terug naar de balie. Nog niets in de ROM.
+
+### [v.0.0.2384] - Poison-gym De Veelvraat speelbaar
+- Malos Aires heeft een gym van binnen: een oude stokerij waar een tamme Gulpin met je meeloopt. Hij slikt vaten en verslagen trainers heel door en spuugt ze ergens anders weer uit. Leeg past hij door een kier, met één ding erin drukt hij een plaat in, met twee is hij de stop in een gat.
+- Drie zalen (minstens 5, 8 en 11 handelingen), met vier verplichte trainers op lv 44-46. Bewezen dat je nergens vast kunt lopen en dat alles wat er staat nodig is.
+- Slikken, spugen, de kier en het gat hebben eigen animaties. Ingeslikte trainers praten door.
+- Siouxsie staat op het podium, nog zonder gevecht. De gevechtsachtergrond van de Poison-gym hangt nu aan deze kaart.
+- Getest in de emulator: oplossing, opslaan, verliezen, lift, deur in de stad en honderden willekeurige handelingen. Twee blinde keuringen, allebei een 7; de genoemde fouten zijn daarna aangepast. De Stoet en De Planeten opnieuw uitgespeeld, omdat ze dezelfde loop-code gebruiken.
+
+### [v.0.0.2385] - De nachtrit (proeffilm)
+- Cutscene voor de spooktrein als film van 17 seconden: wachten op het perron, de lamp valt uit, en dan raast Hexpress met zijn Wagogogons door de nacht een tunnel in. Nog niet in de ROM en zonder geluid (`extra_sprites/nachtrit/`).
+
+### [v.0.0.2386] - De nachtrit in de ROM
+- Jordi: "Ja tof". De cutscene met Hexpress en zijn Wagogogons draait in de game: perron, rit onder de volle maan, tunnel. Met geluid, je eigen personage op het perron, en over te slaan met A, B of START.
+- Te bekijken via debugmenu, Utilities, "Night ride (film)". Nog niet gekoppeld aan een plek in het verhaal, want de binnenkant van de trein bestaat nog niet.
+- Getest in de emulator op Station Unknown: geen gemiste beeldjes, muziek komt terug, overslaan werkt in beide delen.
+- Derde lading uit de balie: Batango, Slakoth, Smeargle en Flamigo waren nog te groot en zijn verkleind tot de maat van de kaart (`extra_sprites/R7.md`). 34 verwerkte balietaken op af gezet.
+
+### [v.0.0.2387] - Nachtrit: licht van de goede kant; kleine sprites anders vragen
+- Het groene licht op de rails komt nu van rechts het perron op, net als Hexpress zelf (gemeld door Jordi). Nieuwe opname in `extra_sprites/nachtrit/nachtrit_rom.mp4`.
+- De verkleinde Batango, Slakoth, Smeargle en Flamigo verloren te veel. Nieuwe vragen in de Gemini-balie, nu met weinig detail en een echte overworld als voorbeeld (`extra_sprites/R7.md`).

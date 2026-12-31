@@ -14,6 +14,7 @@
 #include "follower_npc.h"
 #include "gym_planeten.h"
 #include "gym_stoet.h"
+#include "gym_veelvraat.h"
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
@@ -1173,6 +1174,7 @@ void PlayerSetAnimId(u8 movementActionId, enum CopyMovement copyableMovement)
     {
         PlayerSetCopyableMovement(copyableMovement);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], movementActionId);
+        Veel_SpelerBeweegt(movementActionId); // gym 5: Gulpin loopt mee
         Stoet_SpelerBeweegt(movementActionId); // gym 6: de stoet loopt mee
         Planeten_SpelerBeweegt(movementActionId); // gym 8: elke stap zet de klok vooruit
     }

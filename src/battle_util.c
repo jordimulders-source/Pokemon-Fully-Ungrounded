@@ -57,6 +57,12 @@
 #include "constants/pokemon.h"
 #include "constants/maps.h"
 
+// Zandstorm van de kaart zelf doet geen schade (Jordi, 31 dec); die van een move, ability of trainer wel
+bool32 IsSandstormFromMap(void)
+{
+    return gBattleStruct->overworldWeatherPresent && GetCurrentWeather() == WEATHER_SANDSTORM;
+}
+
 // Project Grounded: de stoom in de Lavaridge-gym is overworld-mist, maar hoort geen Misty Terrain te geven.
 // Fully Ungrounded: de Lavaridge-gym is weg; kaarten waar mist geen Misty Terrain geeft hier toevoegen.
 bool32 OverworldFogMakesMistyTerrain(void)

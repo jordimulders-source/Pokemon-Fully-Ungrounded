@@ -979,6 +979,17 @@
       "border_filepath": "data/layouts/Sneeuwbergen_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Sneeuwbergen_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HAVENSTAD_GYM",
+      "name": "Havenstad_Gym_Layout",
+      "width": 15,
+      "height": 55,
+      "primary_tileset": "gTileset_Sielo_gym_veelvraat0",
+      "secondary_tileset": "gTileset_Sielo_gym_veelvraat1",
+      "border_filepath": "data/layouts/Havenstad_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Havenstad_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

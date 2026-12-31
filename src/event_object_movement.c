@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fu_protagonist.h"
+#include "gym_veelvraat.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_util.h"
@@ -571,6 +572,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LeaderIgnacio, OBJ_EVENT_PAL_TAG_LEADER_IGNACIO},
     {gObjectEventPal_LeaderAmara, OBJ_EVENT_PAL_TAG_LEADER_AMARA},
     {gObjectEventPal_LeaderSiouxsie, OBJ_EVENT_PAL_TAG_LEADER_SIOUXSIE},
+    {gObjectEventPal_VeelGulpin, OBJ_EVENT_PAL_TAG_VEEL_GULPIN},
+    {gObjectEventPal_VeelVat, OBJ_EVENT_PAL_TAG_VEEL_VAT},
     {gObjectEventPal_LeaderJoaninha, OBJ_EVENT_PAL_TAG_LEADER_JOANINHA},
     {gObjectEventPal_LeaderRay, OBJ_EVENT_PAL_TAG_LEADER_RAY},
     {gObjectEventPal_LeaderCosmo, OBJ_EVENT_PAL_TAG_LEADER_COSMO},
@@ -5729,6 +5732,8 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
 
 static bool8 DoesObjectCollideWithObjectAt(struct ObjectEvent *objectEvent, s16 x, s16 y)
 {
+    if (objectEvent->isPlayer && Veel_MagErdoor(x, y)) // gym 5: van plek wisselen met Gulpin
+        return FALSE;
     return (GetObjectObjectCollidesWith(objectEvent, x, y, FALSE) < OBJECT_EVENTS_COUNT);
 }
 

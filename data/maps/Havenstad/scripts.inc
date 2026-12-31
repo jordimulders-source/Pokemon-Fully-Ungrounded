@@ -2,10 +2,6 @@
 Havenstad_MapScripts::
 	.byte 0
 
-Havenstad_EventScript_Locked::
-	msgbox Havenstad_Text_Locked, MSGBOX_SIGN
-	end
-
 Havenstad_EventScript_Npc1::
 	msgbox Havenstad_Text_Npc1, MSGBOX_NPC
 	end
@@ -58,11 +54,6 @@ Havenstad_EventScript_Sign2::
 Havenstad_EventScript_Sign3::
 	msgbox Havenstad_Text_Sign3, MSGBOX_SIGN
 	end
-
-Havenstad_Text_Locked:
-	.string "A strange purple smoke comes from\n"
-	.string "under the door. A note says: Gym\l"
-	.string "closed for now. Breathe elsewhere.$"
 
 Havenstad_Text_Npc1:
 	.string "Everything in this city came in by\n"

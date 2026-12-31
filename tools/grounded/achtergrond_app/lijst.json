@@ -394,6 +394,26 @@
 "kaart": "Tafelberg"
 },
 {
+"id": "spoorroute",
+"naam": "Riel Road",
+"werk": "Spoorroute",
+"groep": "Nieuw",
+"v": [
+"spoorroute"
+],
+"kaart": "Spoorroute"
+},
+{
+"id": "spoortunnel",
+"naam": "Rusty Rails",
+"werk": "Spoortunnel",
+"groep": "Nieuw",
+"v": [
+"spoortunnel"
+],
+"kaart": "Spoortunnel"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

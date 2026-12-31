@@ -10569,3 +10569,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Filmpjes in een achtergrond konden maar 1024 tegels nummeren; nu 4096, met controle in de tool. Bestaande achtergronden zijn pixelgelijk gebleven.
 - Reeks 3 getekend: Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay, Silent Ruins, Las Ruincas, Temple of Change, Inti Trail, Luna Seca, Mesa Perdida, Machu Pikachu en Placeholder Town. Staan in de galerij en wachten op Jordi, nog niet in de ROM.
 - De galerij speelt de vier finales af.
+
+### [v.0.0.2369] - Alle resterende gevechtsachtergronden getekend
+- Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
+- Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
+- Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.

@@ -15,7 +15,7 @@ from g3_legende import terrein, rotsboog
 
 # PALET-BEGIN: vier groepen kleurnummers per scene, vooraf gezocht; wijzigt een scene van kleuren, dan opnieuw zoeken
 PALET = {}
-PALET['regiaqua'] = [[1, 2, 3, 4, 5, 8, 12, 13, 14, 21, 22, 23, 35, 36], [2, 3, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20], [1, 2, 3, 4, 5, 6, 7, 19, 24, 25, 26, 27, 28, 29], [1, 2, 3, 4, 5, 7, 8, 20, 21, 30, 31, 32, 33, 34]]
+PALET['regiaqua'] = [[2, 3, 4, 5, 6, 19, 20, 21, 22, 30, 31, 32, 33, 34], [1, 2, 3, 4, 5, 7, 8, 12, 23, 25, 28, 35, 36, 37], [1, 2, 3, 5, 6, 7, 24, 25, 26, 27, 28, 29, 30, 31], [2, 3, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]]
 PALET['regicosmo'] = [[1, 2, 6, 7, 11, 12, 13, 14, 15, 16, 20, 21, 27, 29], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 20, 30], [11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 23, 25, 26, 28], [4, 5, 6, 13, 14, 15, 16, 17, 18, 19, 23, 26, 28, 30]]
 # PALET-EIND
 
@@ -44,9 +44,14 @@ def regiaqua():
     al = vt + (arm * 6 % 6).astype(int); grens = 36.5 + 1.8 * np.sin(xx * .11) + 1.1 * np.sin(xx * .27 + 1); m = yy < grens; b[m] = al[m]
     sp_ = (arm % 1); re = 4.0 + 2.2 * (1 - sp_) ** 1.5; bin_ = 2.9 + .9 * (1 - sp_); b[((rr < re + 2.6) | (rr < 6.6)) & m] = oog + 2; b[(rr < re + .9) & m] = oog + 1; b[(rr < bin_) & m] = oog
     # het licht dat door het oog naar beneden valt, precies op de strijdplek
-    u = np.clip((yy - 13) / 40., 0, 1); as_ = CX + 48 * u; br = 14 + 27 * u; q = np.abs(xx + .5 - as_ - 1.3 * np.sin(yy * .22)) / br; bm = (yy > 14) & (yy < 50) & (rr > np.maximum(re + 2.6, 6.6))
-    kr = bm & (q < 1); b[kr] = np.where(q < .52 + .05 * np.sin(yy * .5), st + 2, st + 1)[kr]
-    for a, w in ((-.72, .07), (.70, .09)): z = bm & (np.abs((xx + .5 - as_) / br - a) < w); b[z] = (st + 2)
+    u = np.clip((yy - 13) / 40., 0, 1); bm = (yy > 13) & (yy < 50) & (rr > np.maximum(re + 2.6, 6.6)); Q_ = (xx + .5 - CX - 48 * u) / (11 + 30 * u)
+    som = lambda m: sum(np.roll(m.astype(int), (dy, dx), (0, 1)) for dy in (-1, 0, 1) for dx in (-1, 0, 1)); TN = np.full((H, W), 9)
+    for i, (a, w, tot) in enumerate(((-.90, .12, 40), (-.52, .21, 56), (-.10, .26, 62), (.34, .23, 62), (.72, .15, 50), (1.0, .10, 36))):    # losse banen van ongelijke breedte die onderweg splitsen en oplossen
+        g = yy / tot; v = (Q_ - a - .35 * w * np.sin(yy * .17 + i * 2.1)) / w; br_ = np.clip(1.12 - .60 * g ** 3, 0, 2) * (1 + .16 * np.sin(yy * .27 + i * 1.7)); q = (np.abs(v) < br_) & (yy < tot + 3 * np.sin(v * 2 + i))
+        q &= ~(np.abs(v - .35 * np.sin(i * 2.4 + 1) - .15 * np.sin(yy * .25)) < np.clip((g - .55) * .6, 0, .26))
+        for j, d in enumerate((1.04, 1.22)): q |= ((v - (.42 if (i + j) % 2 else -.3)) / .50) ** 2 + ((yy - tot * d) / 2.4) ** 2 < 1
+        kern = .98 - .55 * np.abs(v) - .34 * np.abs(a) + .20 * np.sin(yy * .24 + i * 2); TN = np.where(q & bm, np.minimum(TN, np.where(kern > .62, 0, np.where(kern > .34, 1, 2))), TN)
+    lm = bm & (som(TN < 9) >= 5); k0, k1 = lm & (som(TN == 0) >= 4), lm & (som(TN <= 1) >= 4); lm, k0, k1 = heel(lm, 12), heel(k0, 10), heel(k1, 10); b[lm] = st; b[k1 & lm] = st + 1; b[k0 & lm] = st + 2
     # de scheur loopt in de verte door: twee dieptes rots in de waas
     for pts, sd, c in (([(-6, 50), (-6, 24), (12, 21), (26, 27), (38, 25), (50, 34), (62, 37), (74, 44), (86, 50)], 3, 1), ([(262, 50), (262, 20), (246, 18), (232, 24), (222, 23), (212, 33), (203, 37), (196, 45), (188, 50)], 7, 1), ([(70, 50), (78, 42), (88, 40), (97, 44), (108, 46), (116, 50)], 5, 0)):
         M_, t = massa(boog(pts, 5), sd, dik=8, bol=2., barst=1, kop=False); tapijt(s, M_, t, [ver + max(c - 1, 0), ver + c - 1 if c else ver, ver + c, ver + c, ver + c + 1, ver + c + 1])
@@ -73,7 +78,9 @@ def regiaqua():
     ks = keien(O, KE, Mat(ba, 6, [.84, .64, .48, .34, .22]), 6); r = reken(O, ks); q = (r['idn'] == -2) & (r['sch'] < .5) & (yy > 52) & (b == L); b[q] = sg; zet(b, r, ks, k_, 5)
     # strijdplekken: platen zeebodem in de lichtkegel
     for p_, sd in ((FOE, 4), (ME, 8)): plaat(b, p_, (ro, ro + 1, ro + 2), (ba + 1, ba + 2, ba + 3, ba + 4), sg, sd, 10, .05, None, (124, 145, 170, 190, 215))
-    pl = np.isin(b, (ro + 1,)) & (schijf(FOE) < 1); q = pl & (((xx - 178) / 47.) ** 2 + ((yy - 64) / 9.) ** 2 < 1 + .10 * np.sin(np.arctan2(yy - 64, xx - 178) * 5)); lp_ = K([(176, 206, 206)]); b[q] = lp_
+    pl = np.isin(b, (ro + 1,)) & (schijf(FOE) < 1); q = np.zeros((H, W), bool)
+    for x, y, a, c in ((168, 60, 30, 4.6), (190, 62, 28, 5.2), (176, 67, 26, 3.4), (150, 64, 13, 2.2), (214, 67, 11, 2.0), (204, 71, 12, 1.6), (156, 70, 9, 1.4), (138, 61, 6, 1.1), (226, 61, 5, 1.1)): q |= ell(x + 1.5 * np.sin(yy * 1.1 + x), y, a * (1 + .08 * np.sin(yy * 1.7 + x)), c) < 1       # de banen waaieren uit in vlekken licht
+    q &= pl; lp_ = K([(176, 206, 206)]); b[q] = lp_
     scheuren(b, ro, ro + 3)
     # schoorstenen van de zeebodem, met pluimen die opstijgen en naar het oog toe buigen
     def schoorsteen(x, y, w, h, sd):
@@ -91,10 +98,14 @@ def regiaqua():
     def beeld(p):
         i_ = kaal.copy()
         for (x, y), tot, w, kant, fs in ((tops[0], 38, 6.4, 1, 0.), (tops[1], 26, 4.6, 1, .5), (tops[2], 38, 6., -1, .3)):
-            n = 5; Q = []
-            for j in range(n):
-                v = (j + (p + fs) % 1) / n; a = np.sin(np.pi * np.clip(v * 1.05, 0, 1)) ** .6; Q.append((x + kant * 9 * v * v + 1.6 * np.sin(v * 7 + fs * 6) * v, y - 1 - tot * v, max(w * (.38 + .75 * v) * a, .6), max(w * (.34 + .62 * v) * a, .6)))
-            trossen(i_, Q, [rk, rk + 1, rk + 1, rk + 2, rk + 3], (.60, .10, -.35, -.75), (.07, 4), 1)
+            n = 10; Zt = np.full((H, W), -1.); lt = np.zeros((H, W)); hart = lambda v: x + kant * 8 * v ** 1.6 + 2.4 * v * np.sin(2 * np.pi * (v * 1.6 - p - fs))
+            for j in range(-2, n + 2):                                          # een doorlopende kolom van overlappende bollen, om en om links en rechts; bovenaan worden ze kleiner en drijven uit elkaar
+                v = (j + 2 * ((p + fs) % 1)) / n; zij = 1 if j % 2 else -1
+                if not 0 <= v <= 1: continue
+                R = (1.0 + w * .80 * v ** .7) * np.interp(v, [0, .55, .75, .90, 1], [1, 1, .80, .48, 0]) * (1.14 if j % 2 else .90); X, Y = hart(v) + zij * w * (.10 + 1.05 * v) * v ** .4 * .8, y + 1 - tot * v
+                a_, e_ = (xx + .5 - X) / max(R * 1.05, .1), (yy + .5 - Y) / max(R * 1.12, .1); r2_ = a_ * a_ + e_ * e_; Z_ = np.where(r2_ < 1, np.sqrt(np.clip(1 - r2_, 0, 1)) * R + .02 * j, -1.); m = Z_ > Zt; Zt = np.where(m, Z_, Zt)
+                u_ = np.clip((xx + .5 - hart(v)) / (w * (.5 + 1.1 * v)), -1, 1); lt = np.where(m, -.42 * a_ - .30 * e_ - .40 * u_ + .10, lt)
+            m = heel(Zt > 0, 4); tint(i_, m, lt, [rk, rk + 1, rk + 2, rk + 3], (.34, -.08, -.46), 6)
         return i_
     FM = [beeld(i / 6) for i in range(6)]; s.img = FM[0]
     for v_ in ((0, 0, 48, 48), (24, 48, 24, 16), (208, 0, 40, 48)): s.film(v_, FM, 11)

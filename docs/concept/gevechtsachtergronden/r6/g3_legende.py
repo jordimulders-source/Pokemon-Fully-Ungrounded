@@ -18,9 +18,12 @@ X_ = np.arange(W)
 PALET = {}
 PALET['mamallpa'] = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 16, 27], [1, 2, 4, 9, 13, 14, 15, 16, 19, 20, 22, 23, 24, 34], [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16], [1, 2, 3, 4, 5, 27, 28, 31, 32, 33, 34, 35, 36, 37]]
 PALET['kunturay'] = [[2, 3, 4, 7, 8, 10, 11, 13, 14, 17, 18, 19, 20, 21], [6, 7, 8, 9, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23], [1, 5, 7, 8, 9, 13, 14, 16, 18, 19, 20, 21, 22, 23], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 22, 23]]
-PALET['pumakay'] = [[9, 11, 12, 13, 14, 19, 20, 21, 22, 26, 27, 28, 29, 30], [7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 27], [1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 17, 18, 30], [2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 23, 29, 30]]
+PALET['pumakay'] = [[4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 17, 26, 27, 28], [8, 9, 10, 11, 12, 13, 14, 19, 20, 21, 22, 27, 28, 29], [3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22], [1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 17, 18]]
 PALET['yakuray'] = [[1, 3, 4, 6, 8, 9, 10, 11, 12, 15, 20, 23, 34, 35], [15, 18, 20, 24, 25, 26, 27, 28, 29, 30, 31, 42, 44, 45], [3, 4, 13, 14, 15, 16, 18, 20, 21, 34, 35, 36, 37, 38], [8, 9, 10, 11, 12, 13, 20, 23, 25, 27, 28, 29, 37, 38]]
 # PALET-EIND
+
+
+
 
 
 
@@ -151,7 +154,7 @@ def pumakay():
     for i in range(2, len(RP) - 1, 3):
         v = RP[i + 1] - RP[i - 1]; q = norm([v[2], 0, -v[0]]); B_.append(Ding(lambda p, a=RP[i] - q * .95, c=RP[i] + q * .95: np.maximum(staaf3(p, a, c, .17), p[1] - .10), RP[i], 1.4, Mat(ho, 6, [.95, .56, .36, .24, .1]), groep=6))
     r = reken(O, B_, verst=130); q = (r['idn'] == -2) & (r['sch'] < .5) & (yy > 50); rand_ = (yy <= 51.5 + 1.3 * np.sin(xx * .23) + 1. * np.sin(xx * .61 + 2)); b[(yy > 50) & ~rand_] = L; b[(yy > 50) & rand_] = sg; b[q] = sg; zet(b, r, B_, k_, 10)
-    z = (b == k_) & (r['idn'] == 0) & (xx < 110); z &= ~heel(z, 8); b[z] = gr + 1                                                    # losse zwarte stipjes in een oksel van de wortels
+    z = np.isin(b, (k_, ho + 4, ho + 5)) & (xx > 84) & (xx < 110) & (yy > 26) & (yy < 42); z &= ~heel(z, 9); b[z] = gr + 1                                                    # losse zwarte stipjes in een oksel van de wortels
     for p_, sd in ((FOE, 4), (ME, 8)): plaat(b, p_, (gr, gr + 1, gr + 2), (ho + 2, ho + 3, ho + 4, ho + 5), sg, sd, 8, .04, ((gr + 1, gr + 2, gr + 3), 5), (124, 145, 170, 190, 215))
     GR = [gr + q for q in range(5)]; LF = [gr, gr + 1, gr + 2, gr + 3, gr + 4]; vloer = lambda: b == L
     plukjes(b, gr)
@@ -178,15 +181,19 @@ def pumakay():
                 X, Y = boog(P, 14)[int(k / (n + 1) * 14 * 5.9)]; z = 1 if k % 2 else -1; blad(i_, X, Y - 2, X + z * 5.5, Y + 2.5, 1.7, LF, .15 * z)
             X, Y = P[-1]; bloem(i_, int(round(X)) - 2, int(round(Y)) - 1, 2)
         trossen(i_, KD, [gr + 1, gr + 2, gr + 3, gr + 4, gr + 4], (.62, .10, -.45, -.9), (.08, 7), 1); return i_
-    ma = s.k([(255, 255, 230), (238, 250, 214)], [(255, 240, 176), (255, 214, 142)], [(246, 246, 236), (196, 204, 226)])
-    hm_ = (b == L) & (yy < 49); st_ = s.k([(214, 246, 214), (176, 230, 204), (138, 212, 190)], [(255, 224, 160), (255, 190, 134), (250, 160, 124)], [(74, 106, 156), (60, 92, 146), (48, 78, 130)]); vt_ = np.isin(b, (ve, ve + 1)) & (yy < 47)
-    hemellicht(s, ((205, 17, 8), (32, 25, 9), (205, 19, 8)), (ma, ma + 1), (ma, ma + 1), 40, ())
-    for t, (x, y, a, hk) in enumerate(((205, 17, 8, (1.30, 1.70, 2.10, 2.44, 2.72)), (32, 25, 9, (.10, .44, .80, 1.20, 1.62)), (205, 19, 8, (1.25, 1.75, 2.20, 2.58)))):       # licht dat in banen door de nevel valt
-        i_ = s.anders.get(t, s.img); U_, V_ = dx_(x) - .5, yy - y + .5; d = np.hypot(U_, V_); hh = np.arctan2(V_, U_); z = np.zeros((H, W), bool)
-        for j, q in enumerate(hk): z |= np.abs(hh - q - .02 * np.sin(d * .11 + j)) < (.075 if j % 2 else .042) * (1 + 6 / np.maximum(d, 6))
-        z &= (d > a + 3.) & (d < 62) & (yy < 47); q = z & hm_ & np.isin(i_, (L,)); i_[q] = (st_ + np.clip((d - a) / 19, 0, 2).astype(int))[q]; q = z & vt_ & (i_ == ve + 1); i_[q] = ve; q = z & vt_ & (b == ve); i_[q] = st_ + 2
-    B0 = {t: s.anders.get(t, s.img) for t in range(3)}; F = {t: [dak(B0[t].copy(), 2 * np.pi * p / 6) for p in range(6)] for t in range(3)}
-    s.img = F[0][0]; s.anders = {t: F[t][0] for t in (1, 2)}
+    # licht dat schuin door de nevel valt, zonder dat je de zon of maan ziet: banen van ongelijke breedte met golvende randen, die onderweg splitsen en oplossen
+    # de tinten komen uit het verloop met steeds minder licht erbij en grijpen met tongen in elkaar; ze vallen in alle standen van linksboven, net als het licht op de wortels
+    NB = 4; V = [s.verloop(t) for t in range(3)]; wit = ((246, 255, 222), (255, 240, 180), (150, 184, 226)); mix = [[tuple(V[t][int((i + .5) / NB * 46)] * (1 - q) + np.array(wit[t]) * q) for i, q in enumerate(np.linspace(.46, (.14, .34, .14)[t], NB))] for t in range(3)]; lb = s.k(*mix); leeg = b.copy()
+    def nevel(i_, bronnen):
+        for (x0, y0), BU_ in bronnen:
+            h = np.degrees(np.arctan2(xx + .5 - x0, yy - y0))
+            for i, (a, w, tot) in enumerate(BU_):
+                g = yy / tot; u = (h - a - .35 * w * np.sin(yy * .13 + i * 2.1) - .12 * np.sin(yy * .37 + i)) / w; br = np.clip(1.02 - .75 * g ** 1.8, 0, 1) * (1 + .12 * np.sin(yy * .24 + i * 1.7)); q = np.abs(u) < br
+                q &= ~(np.abs(u - .28 * np.sin(i * 2.4 + 1) - .12 * np.sin(yy * .3)) < np.clip((g - .36) * .55, 0, .30)) & (yy < tot + 3 * np.sin(h * 2.3 + i))
+                z = np.clip((yy + 6 * np.sin(h * 1.9 + i * 1.3) + 3 * np.sin(h * 4.3 + i) + 5 * np.abs(u)) / 46 * NB, 0, NB - 1).astype(int); q &= yy < 48; q = sum(np.roll(q.astype(int), (dy, dx), (0, 1)) for dy in (-1, 0, 1) for dx in (-1, 0, 1)) >= 5; q &= yy < 48; m = heel(q & (leeg == L), 14); i_[m] = (lb + z)[m]; m = heel(q & (leeg == ve + 1) & (yy < 44), 5); i_[m] = ve
+        return i_
+    links_ = (((-22, -90), ((21.5, 1.6, 38), (27.5, 3.0, 45), (35, 1.8, 36), (41, 2.6, 40))), ((98, -90), ((20, 1.5, 36), (26, 3.2, 46), (33.5, 1.7, 37), (39.5, 2.9, 44), (46, 1.4, 34))))
+    nv = nevel(leeg.copy(), links_); F = [dak(nv.copy(), 2 * np.pi * p / 6) for p in range(6)]; s.img = F[0]
     for v_ in ((0, 0, 24, 48), (48, 0, 24, 40), (136, 0, 24, 32), (208, 0, 48, 48)): s.film(v_, F, 16)
     s.deeltjes = (2, -3, 2, 6, [(240, 176, 250), (255, 190, 236), (236, 170, 255)])                     # paarse lichtjes die langzaam opstijgen, zoals in zijn intro
     s.paletten = PALET.get(s.naam); return s

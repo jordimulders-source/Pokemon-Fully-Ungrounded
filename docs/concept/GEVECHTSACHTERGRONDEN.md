@@ -56,6 +56,8 @@
 | Bleb Florp | eigen achtergrond (Jordi, 31 dec: "nog een bleb florp achtergrond ook, daar mag je helemaal los gaan"); hun ringenpatroon, dadaïstisch, zie `VERHAAL.md` en `sprites/dada_team/SPEC.md` |
 | in gebouwen | binnen in de Temple of Change, cable station van La Caltura, een café of eetzaal, een gewone woonkamer, schuilplaats van La Banda, kantoor van de corporatie |
 
+**Stand 31 dec:** alle 34 plekken en alle extra's zijn getekend en staan in de galerij; ze wachten op Jordi. Voor de legendaries ligt geen vindplaats vast: die plekken zijn voorstellen van Claude op basis van intro's en Pokédex-teksten. Ook de binnenruimtes, het dode koraal en de twee ideeën voor Bleb Florp zijn invulling van Claude. Bestanden: `gevechtsachtergronden/r6/g3_*.py` met `vel_g3_*.png`.
+
 Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.
 
 ## Ronde 5 (30 dec): Salterra als echte zoutvlakte, in de ROM

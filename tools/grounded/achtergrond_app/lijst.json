@@ -784,6 +784,26 @@
 "kaart": null
 },
 {
+"id": "pumakay",
+"naam": "Pumakay",
+"werk": "Gevecht met Pumakay",
+"groep": "Extra's",
+"v": [
+"pumakay"
+],
+"kaart": null
+},
+{
+"id": "regiaqua",
+"naam": "Regiaqua",
+"werk": "Gevecht met Regiaqua",
+"groep": "Extra's",
+"v": [
+"regiaqua"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

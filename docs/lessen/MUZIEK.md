@@ -206,3 +206,4 @@
 - **Hoort Jordi iets wat volgens de code niet kan (herhaling, uit de maat)? Vergelijk dan eerst de volledige notenlijst van alle partijen in de mix (31 dec).** Een vergeten partij uit een oude ronde speelde vijf rondes lang mee.
 - **Stiltes tussen zinnen zijn een leeg vak van dezelfde lengte als een zin (31 dec):** een halve vaklengte extra laat alles erna uit het ritme vallen en klinkt als een stilte op een gekke plek.
 - **Solo in afrobeat (Jordi, 31 dec):** van drie pianosolo's vond hij degene met een klein ritme dat groeit "het meeste afrobeat", boven snelle lopen en bluesy grepen. Begin bij ritme en ruimte, bouw daarna op. Een solo hoort echt af te wijken van de hoofdmelodie.
+- **"Too much" of "overload" bij een solo-instrument (31 dec):** eerst de verzadiging eruit (piek tegenover gemiddelde onder 3 = platgedrukt), dan pas zachter zetten. Kracht komt uit een hard geblazen opname, niet uit `tanh`.

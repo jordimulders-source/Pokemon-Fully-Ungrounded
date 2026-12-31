@@ -3,7 +3,7 @@
 Bekijken: python3 -B nieuw7.py <uit.png> donderwolken"""
 from landschap import *
 from landschap import WOLKR
-from proef7 import G7 as _G
+from proef7 import G7 as _G,pluimen
 from bouwer import *
 from wolkgrot import wolkgrot
 def verf(wolk,lucht):
@@ -14,7 +14,7 @@ def verf(wolk,lucht):
             o=c.a[...,:3].copy()
             for u,v in zip(van,naar): c.a[...,:3][(o==np.array(u)).all(-1)&(c.a[...,3]>0)]=v
     return f
-BASIS=dict(buiten='lucht',bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.012)
+BASIS=dict(buiten='lucht',bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.02,na=lambda k:pluimen(k,14))
 G7={}
 # het onweer zelf, een donderkop in vier lagen; je komt er bovenop uit een donkere wolkgrot
 G7['donderwolken']=dict(BASIS,m=(64,70),seed=17,naleg=verf(('98a0bc','8088a8','646c90','484e74','303454'),('181834','20203c','2c2a4c','3c385c','504c70')),

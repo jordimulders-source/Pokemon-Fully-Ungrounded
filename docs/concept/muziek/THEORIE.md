@@ -132,3 +132,10 @@ Alleen uit zoekuittreksels: de pagina's zelf waren niet te openen. Niet gemeten 
 - **Timing:** op de tel, ontspannen, heel licht erachter (uittreksel bij het proefschrift Cubaneo in Latin Piano).
 - **Niet gevonden:** opnametechniek en pedaalgebruik.
 - **Vergeleken met onze salsaclip van ronde 1 (Claude):** die had losse noten om en om met een kaal octaaf, geen binnennoten en geen linkerhand. Kost in de GBA stemmen: octaaf + binnennoten + linkerhand is tot drie noten per aanslag; eerst alleen de piano beoordelen, daarna pas verdelen.
+
+## Aguanile (Willie Colón en Héctor Lavoe, 1972; schermafbeelding van Jordi, 31 dec)
+Alleen de gratis eerste bladzijde (maat 1-12): de intro. **De montuno en de bas van het salsadeel staan er niet op.**
+- C mineur, alla breve (in tweeën), kwart = 200.
+- Maat 1-5: zang, piano rechts en links spelen hetzelfde, zonder akkoorden (N.C.). Korte roep van drie kwarten en een rust (C C G, dan G G Es), daarna een langer antwoord op "oh".
+- Vanaf maat 6 "Libremente": lage C in octaven blijft liggen, daarboven vrije zang.
+- Bruikbaar (Claude): kale roep in octaven met een stilte erachter als opening, pas daarna de groove. Noten niet overnemen.

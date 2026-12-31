@@ -20,9 +20,9 @@ Wolken_EventScript_Sign1::
 	end
 
 Wolken_Text_Npc1:
-	.string "The temple up there has a door and\n"
-	.string "no back wall. I measured it.\l"
-	.string "Behind the door it is night.$"
+	.string "The clouds up there are stacked\n"
+	.string "five high. I asked who stacked\l"
+	.string "them. Nobody. They just got tired.$"
 
 Wolken_Text_Npc2:
 	.string "I walked up here to see where the\n"

@@ -1012,6 +1012,17 @@
       "border_filepath": "data/layouts/SmeltkroesZuid/border.bin",
       "blockdata_filepath": "data/layouts/SmeltkroesZuid/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WOLKHOLTE",
+      "name": "Wolkholte_Layout",
+      "width": 30,
+      "height": 31,
+      "primary_tileset": "gTileset_Sielo_wolkholte0",
+      "secondary_tileset": "gTileset_Sielo_wolkholte1",
+      "border_filepath": "data/layouts/Wolkholte/border.bin",
+      "blockdata_filepath": "data/layouts/Wolkholte/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

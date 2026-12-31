@@ -156,6 +156,7 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
     { COMPOUND_STRING("Onderwater"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ONDERWATER },
     { COMPOUND_STRING("Ruimte"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUIMTE },
     { COMPOUND_STRING("Donderwolken"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DONDERWOLKEN },
+    { COMPOUND_STRING("Wolkholte"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOLKHOLTE },
     { COMPOUND_STRING("Strandstad_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_STRANDSTAD_GYM },
     { COMPOUND_STRING("Woestijndorp_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOESTIJNDORP_GYM },
     { COMPOUND_STRING("Smeltkroes_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SMELTKROES_GYM },

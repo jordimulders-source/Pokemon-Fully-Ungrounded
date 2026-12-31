@@ -43,7 +43,7 @@ SOORT=''.join(rd(f) for f in sorted(glob.glob('src/data/pokemon/species_info/*.h
 def sprite(g,frame=0):
     m=re.match(r'OBJ_EVENT_GFX_SPECIES\((\w+)\)',g)
     if m:
-        b=SOORT[SOORT.index(f'[SPECIES_{m[1]}]'):]; pic=re.search(r'sPicTable_(\w+)',b)[1]; p=re.search(r'gObjectEventPic_'+pic+r'\[\] = \w+\("([^"]+)"',PKM)[1]; w=h=Image.open(p).height
+        b=SOORT[re.search(rf'\[SPECIES_{m[1]}(_\w+)?\]',SOORT).start():]; pic=re.search(r'sPicTable_(\w+)',b)[1]; p=re.search(r'gObjectEventPic_'+pic+r'\[\] = \w+\("([^"]+)"',PKM)[1]; w=h=Image.open(p).height
     elif g=='OBJ_EVENT_GFX_BRENDAN_NORMAL': p='graphics/protagonist/mads/walk.png'; w,h=16,32      # de speler: Mads, de eerste van de negen protagonisten
     else:
         i=re.search(r'\['+g+r'\]\s*=\s*&gObjectEventGraphicsInfo_(\w+)',PTR)[1]; b=re.search(r'gObjectEventGraphicsInfo_'+i+r' = \{(.*?)\n\};',INFO,re.S)[1]; w,h=(int(re.search(rf'\.{k} = (\d+)',b)[1]) for k in ('width','height')); t=re.search(r'\.images = (\w+)',b)[1]; pic=re.search(re.escape(t)+r'\[\] = \{.*?(gObjectEventPic_\w+)',PICT,re.S)[1]; p=re.search(pic+r'\[\] = \w+\("([^"]+)"',GFX)[1]
@@ -107,7 +107,7 @@ def main(U):
     for im,x,y in vel: v.paste(im,(x,y))
     v.save(U+'/sprites.png',optimize=True)
     # wereldbeeld: zelfde plekken als overzicht.py
-    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(donderwolken=(1060,325),kruinwoud=(1235,490),kruinen=(1310,490),havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290),kloofdorp=(365,640),watervalstad=(590,760),oerwouddorp=(870,700),koffiedorp=(1375,140),rivierdorp=(1320,585),vissersdorp=(1320,690)); P=3; F=2.75; beeld={}
+    src=rd('tools/concept/kaarten/overzicht.py'); POS=eval(re.search(r'^POS=(dict\(.*?\))\n(?=K=)',src,re.S|re.M)[1]); POS.update(donderwolken=(1060,325),wolkholte=(1095,345),kruinwoud=(1235,490),kruinen=(1310,490),havenstad2=(400,650),inkapad2=(1115,215),inkapad3=(1120,190),league=(1190,170),jungleafdaling2=(935,640),jungleafdaling3=(935,670),jungleafdaling4=(935,700),zwammenrijk=(1010,740),zeeroute=(600,840),onderwater=(600,900),ruimte=(1060,290),kloofdorp=(365,640),watervalstad=(590,760),oerwouddorp=(870,700),koffiedorp=(1375,140),rivierdorp=(1320,585),vissersdorp=(1320,690)); P=3; F=2.75; beeld={}
     BUIT=[m for m in ALLE if m in KEY]; zonder=[m for m in BUIT if KEY[m] not in POS]; assert not zonder,zonder
     tset=[]
     for ts,ms in TS.items():

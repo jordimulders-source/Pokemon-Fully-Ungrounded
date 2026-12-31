@@ -28,6 +28,6 @@ Vier begeleidingen **zonder melodie** (wat koper als aanzet), om te kiezen welk 
 - De piano draagt nu alles: dat hoort bij deze proef, in het echte nummer komen er eigen lijnen bij.
 
 ## Oordeel Jordi op ronde 1 (31 dec): alle vier afgekeurd
-"nee dit klinkt nergens naar". Niet op doorbouwen.
+"nee dit klinkt nergens naar"; "maar je doet ook teveel meteen"; "dit moeten we geleidelijker aan doen om goed een nummer te bouwen". Niet op doorbouwen.
 - Wat er mis is volgens Claude (niet door Jordi gezegd): patronen uit het geheugen in plaats van uit een echt nummer; per clip een of twee pianomaten die met andere akkoorden herhaald worden, bijna even hard en precies op het raster; geen idee dat blijft hangen.
 - Voorstel, wacht op Jordi: eerst een echt voorbeeld (bladmuziek of opname van Dry Bones Burnout), daarvan een studie van een paar maten buiten de ROM om klank en speelwijze goed te krijgen, dan pas een eigen riff.

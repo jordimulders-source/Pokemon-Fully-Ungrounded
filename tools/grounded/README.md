@@ -145,7 +145,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 |---|---|
 | `battle_sim_animtest.py` | Battle sim: speelt move-animaties af in een doubles-gevecht en meet hoeveel van de 64 sprites ze gebruiken. |
 | `battle_sim_autotest.py` | Battle sim: laat de AI tegen zichzelf vechten in pokeemerald-sim.gba en meld vastlopers. |
-| `battle_sim_teams.py` | Battle sim: Ungrounded-teams (Battle Stadium-pool) als tegenstanders. |
+| `battle_sim_teams.py` | Battle sim: zet showcase.party (kant-en-klare teams, met de hand te bewerken) om naar showcase_teams.h. |
 | `battle_sim_test.py` | Speelt in de battle sim één Random Singles-gevecht van begin tot eind (mGBA, python3.11). Gebruik: make battlesim -j8; cd <lege map>; python3.11 … |
 
 ## Soorten, vindplaatsen en balans

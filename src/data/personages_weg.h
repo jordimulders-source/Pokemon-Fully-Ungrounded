@@ -3,7 +3,9 @@
 #ifndef GUARD_PERSONAGES_WEG_H
 #define GUARD_PERSONAGES_WEG_H
 
-#if !BATTLE_SIM && !TESTING
+#if !TESTING
+#define FOTO_WEG_BRENDAN
+#define FOTO_WEG_STEVEN
 #define FOTO_WEG_MAY
 #define FOTO_WEG_RED
 #define FOTO_WEG_LEAF
@@ -71,6 +73,7 @@
 #define OW_WEG_JUAN
 #define OW_WEG_SCOTT
 #define OW_WEG_ZINNIA
+#define OW_WEG_STEVEN
 #define OW_WEG_WALLY
 #define OW_WEG_RED
 #define OW_WEG_LEAF

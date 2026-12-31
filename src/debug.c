@@ -71,9 +71,9 @@
 
 enum FollowerNPCCreateDebugMenu
 {
-    DEBUG_FNPC_BRENDAN,
-    DEBUG_FNPC_MAY,
-    DEBUG_FNPC_STEVEN,
+    DEBUG_FNPC_KLUNP,
+    DEBUG_FNPC_FLOYL,
+    DEBUG_FNPC_SLUNK,
     DEBUG_FNPC_COUNT,
 };
 
@@ -430,9 +430,9 @@ static const u8 *const gTimeOfDayStringsTable[TIMES_OF_DAY_COUNT] = {
 // Follower NPC
 
 static const u8 *const gFollowerNPCStringsTable[DEBUG_FNPC_COUNT] = {
-    COMPOUND_STRING("Brendan"),
-    COMPOUND_STRING("May"),
-    COMPOUND_STRING("Steven"),
+    COMPOUND_STRING("KLUNP"),
+    COMPOUND_STRING("FLOYL"),
+    COMPOUND_STRING("SLUNK"),
 };
 
 // Flags/Vars Menu
@@ -498,9 +498,9 @@ static const struct DebugMenuOption sDebugMenu_Actions_TimeMenu_Weekdays[] =
 
 static const struct DebugMenuOption sDebugMenu_Actions_FollowerNPCMenu_Create[] =
 {
-    [DEBUG_FNPC_BRENDAN] = { gFollowerNPCStringsTable[DEBUG_FNPC_BRENDAN], DebugAction_CreateFollowerNPC },
-    [DEBUG_FNPC_MAY] =     { gFollowerNPCStringsTable[DEBUG_FNPC_MAY],     DebugAction_CreateFollowerNPC },
-    [DEBUG_FNPC_STEVEN] =  { gFollowerNPCStringsTable[DEBUG_FNPC_STEVEN],  DebugAction_CreateFollowerNPC },
+    [DEBUG_FNPC_KLUNP] = { gFollowerNPCStringsTable[DEBUG_FNPC_KLUNP], DebugAction_CreateFollowerNPC },
+    [DEBUG_FNPC_FLOYL] =     { gFollowerNPCStringsTable[DEBUG_FNPC_FLOYL],     DebugAction_CreateFollowerNPC },
+    [DEBUG_FNPC_SLUNK] =  { gFollowerNPCStringsTable[DEBUG_FNPC_SLUNK],  DebugAction_CreateFollowerNPC },
     { NULL }
 };
 
@@ -3405,9 +3405,9 @@ static void DebugAction_Sound_MUS_SelectId(u8 taskId)
 
 static const u32 gDebugFollowerNPCGraphics[] =
 {
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
-    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL,
-    OBJ_EVENT_GFX_STEVEN,
+    OBJ_EVENT_GFX_KLUNP,
+    OBJ_EVENT_GFX_FLOYL,
+    OBJ_EVENT_GFX_SLUNK,
 };
 
 static void DebugAction_CreateFollowerNPC(u8 taskId)
@@ -3418,7 +3418,7 @@ static void DebugAction_CreateFollowerNPC(u8 taskId)
     Debug_DestroyMenu_Full(taskId);
     LockPlayerFieldControls();
     DestroyFollowerNPC();
-    SetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER, PARTNER_STEVEN);
+    SetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER, PARTNER_KLUNP);
     CreateFollowerNPC(gfx, FNPC_ALL, Debug_Follower_NPC_Event_Script);
     UnlockPlayerFieldControls();
 }

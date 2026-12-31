@@ -162,7 +162,7 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 
 ## ROM-ruimte (30 dec)
 - **Ongebruikt = vanzelf uit de ROM:** elke functie, array, sample en voicegroup heeft een eigen sectie (`-ffunction-sections -fdata-sections`, `sample_sectie`, `voice_group`), dus de linker gooit weg waar niets naar wijst. Iets eruit halen = de verwijzing weghalen (tabelregel, `song_table.inc`); het bestand mag blijven. Meten: `python3 tools/grounded/ruimte.py`.
-- **Oude personages (Brock, Flannery, Red enz.)** zitten alleen in de ROM als iets ze gebruikt (`tools/grounded/personages_keep.py`, draait vanzelf bij `make`): zet je er een in een kaart, script, `trainers.party` of C-code, dan komt hij terug. In de battle sim en in `make check` zitten ze altijd.
+- **Oude personages (Brock, Flannery, Red enz.)** zitten alleen in de ROM als iets ze gebruikt (`tools/grounded/personages_keep.py`, draait vanzelf bij `make`): zet je er een in een kaart, script, `trainers.party` of C-code, dan komt hij terug. In `make check` zitten ze altijd.
 - **Functies die naar RAM gekopieerd worden** en met hun eigen volgorde rekenen (`agb_flash*.c`, `decompress.c`) staan in de `Makefile` op `-fno-function-sections`; zet een nieuw bestand dat zoiets doet erbij.
 - **Voicegroup met een te hoog programma of te hoge toets** las vroeger door in de volgende groep; dat kan niet meer. Houd elk nummer binnen zijn eigen groep.
 - **Metatiles van Sielo-sets zijn ingekort** tot de laatste gebruikte: vul bij het inlezen zelf aan tot 512 (`kaartmeting.py`).

@@ -10590,7 +10590,42 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
 - Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
 
-### [v.0.0.2374] - Levend Sielo: weer dat per dag wisselt
+### [v.0.0.2374] - Overworlds staan op de grond
+- Pumakay, Yakuray en Mamallpa staan drie pixels lager op hun schaduw, Scrapstack en Regicosmo één. Pumakay kreeg de kleinere schaduw van Dialga. Aan de tekeningen is niets veranderd; bekeken in de emulator.
+
+### [v.0.0.2375] - Pokémon Center: ballen zoals in Emerald, pc met diepte
+- Jordi: "de pokeballs zijn een beetje te willekeurig verspreid", "de pc is nog steeds teveel 2d en de vending machine te vlekkerig". Zijn vermoeden klopt: in Emerald verschijnen de ballen in de machine pas bij het genezen.
+- Machine leeg met zes houders, twee sierballen op de balie, de andere losse ballen weg. Pc opnieuw met ronde vormen, automaat met zes grote blikjes.
+- Beelden in `docs/concept/kaarten/interieur/r9/`. Nog niet in de ROM.
+
+### [v.0.0.2376] - Switi Moksi City ronde 4: alles opnieuw getekend
+- Alle gebouwen, kramen, boten, bomen, palmen en struiken opnieuw, met dunne lijnen in de stijl van La Caltura. Echte overworldsprites in de boten en achter de kramen, bessen uit de game op de toonbank. Wacht op Jordi, nog niet in de ROM.
+- Werkafspraken: niet snel opgeven, kaarten zelf tekenen, per asset keuren met perspectief voorop, goede assets hergebruiken.
+
+### [v.0.0.2377] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
+- Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
+- Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
+- Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.
+- Rijdende spooktrein en onder water opnieuw getekend (versie 2, scherper en zonder vlekken). Onder water is goedgekeurd door Jordi en zit in de ROM en de sim, voor alle duikplekken (nu 38 scènes); in de emulator getest, dag, avond en nacht. De trein wacht op een plek.
+
+### [v.0.0.2378] - Steven, Brendan en de oude trainers weg
+- Jordi: "zorg dat debugmenu en test gevechten niet meer steven en brendan gebruiken en haal de fights met oudere trainers uit de battle sim".
+- Battle sim: de 93 trainers uit Ungrounded en "Random Ungrounded" zijn eruit. Over: random teams, je eigen teams en de showcase-teams.
+- Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.
+- Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
+- Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.
+
+### [v.0.0.2379] - Tien scènebeelden uit de balie
+- Beoordeeld en op echte pixels gezet (`extra_sprites/R5.md`). Wagogogon heeft zijn wielen van spookgas en staat recht van opzij, Regiaqua heeft weer zeven stippen, Bootoo's stronk is bleek zodat hij erin wegvalt. Hexpress ronde 3 staat in de balie. Nog niets in de ROM.
+
+### [v.0.0.2380] - Afrobeat-idee van Jordi vastgelegd
+- Voiceclip van Jordi (blazers met vraag en antwoord, basloop) staat in de muziekbibliotheek; nagemeten en beschreven in `docs/concept/muziek/afrobeat/README.md`. Plek nog open, niets in de ROM.
+
+### [v.0.0.2381] - Keccles terug in de battle sim
+- Jordi: "Keccles moet er niet uit". Hij staat weer bij de tegenstanders, met zijn naam, foto en team rechtstreeks uit de game; past iemand zijn team daar aan, dan verandert het in de sim mee.
+
+### [v.0.0.2382] - Levend Sielo: weer dat per dag wisselt
 - Regen, onweer, mist, zandstorm en sneeuw wisselen per dag op twintig kaarten; 36 soorten worden dan gewoner of zeldzamer en 13 duiken extra op (`docs/concept/ecologie/LIJST_WEER.md`).
 - Het weer telt mee in gevechten, maar zandstorm van de kaart doet geen schade; de AI weet dat ook.
 - De Pokédex zegt het erbij ("Best in rain", "Also in bad weather").
+- Thick Club-test vergeleek twee varianten die niet bestaan (toevallig geheugen); regel weg.

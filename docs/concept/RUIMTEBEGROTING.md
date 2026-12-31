@@ -2,7 +2,7 @@
 
 **Stand 30 dec: gebruikt 19,0 MB, vrij 13,0 MB**, na de opruiming (oude tilesets, oude Pokémon-muziek, afgevallen versies; 2,9 MB). Nog te doen volgens de schatting van 30 dec, zonder muziek: 5,2 tot 5,6 MB (kaarten 2,3; ±30 Pokémon 0,5 tot 0,9; overgangen, intro's, dialogen en trainers 1,0; gymfinales en achtergronden 0,9; altijd leeg 0,5). **Er blijft dus ±7 MB over voor muziek.** De tabel hieronder is de verdeling van 26 dec.
 
-**31 dec: vrij 12,9 MB.** De ongebruikte Hoenn- en Kanto-personages zijn eruit (0,17 MB; Jordi: "personages eruit idd"). Nog mogelijk als het echt krap wordt: Pokémon-iconen comprimeren (±0,4 MB, kan de pc-boxen trager maken).
+**31 dec: vrij 12,5 MB** (na nieuwe kaarten en sprites). De ongebruikte Hoenn- en Kanto-personages zijn eruit (0,17 MB; Jordi: "personages eruit idd"). Nog mogelijk als het echt krap wordt: Pokémon-iconen comprimeren (±0,4 MB, kan de pc-boxen trager maken).
 
 **Jordi:** "houd er rekening mee qua budget met wat er nog ook moet komen, qua schatting, plus dat we qua muziek ook echt nog heel veel vets en origineels gaan maken"; "qua pokemon zullen er maar max 40 nog bij komen nieuwe"; "40 is geen harde grens hoor, maar dat is wat ik denk".
 

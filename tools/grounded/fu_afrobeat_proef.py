@@ -311,6 +311,7 @@ if __name__=='__main__':
                 for (w,nt),(ms,ct,g,pn) in zip(sp.items(),((0,3,.40,.5),(11,-6,.34,.8),(5,5,.30,.05),(9,-4,.36,-.35),(17,7,.30,-.75),(-3,0,.52,-.15))):
                     for soort,sel in(('st_',[x for x in nt if x[1]<=2]),('ho_',[x for x in nt if x[1]>2])):
                         n=[[a+(ms+rg.gauss(0,6))/1000/Z,max(l,.95)*rg.uniform(.85,1.2),t+(ct+rg.gauss(0,4))/100,(118 if l>1.2 else 106)+rg.uniform(-8,5),-rg.uniform(.1,.6 if 'trompet' not in w else .25)] for a,l,t in sel]
+                        if 'climax' in os.environ['RONDE']:n=[[a,max(l,.95),t+ct/200,118 if l>1.2 else 106] for a,l,t in sel]      # precies gelijk (Jordi: 'klinkt niet goed om ze niet in sync te laten spelen')
                         if n:u.append(b(soort+w,n,g,pn))
                 return u
             rest=[(q[0],q[1],q[2]*.7,*q[3:]) if q[0]=='vinger' else q for q in J6[0][0][3:]]     # bas 3 dB zachter (Jordi: 'iets te luid')
@@ -322,8 +323,11 @@ if __name__=='__main__':
             na=lambda pt,d:[(q[0],[[x[0]+d,*x[1:]] for x in q[1]],*q[2:]) for q in pt]
             oud=[(q[0],q[1],q[2]*1.0,*q[3:]) for q in st('1',.8,1)+st('2',.65,-1.3)]
             J6=[(band(0)+rest,'zaag5_E1_band_zelfde_noten',112),(band(1)+rest,'zaag5_E1_band_eigen_partijen',112),(oud+na(band(0),32)+na(band(1),64),'zaag5_alleen_blazers_oud_dan_1_dan_2',100)]
-            if 'climax' in os.environ['RONDE']:J6=[(band(1,((24,2.5),(27,1.0),(28,3.9)),(32,3.6))+rest,'zaag6_E1_climax_1_zelfde_lengte',112),
-                (band(1,((24,2.5),(27,1.0),(28,7.6)),(36,3.6))+na(rest,4),'zaag6_E1_climax_2_een_tel_langer',116)]
+            if 'climax' in os.environ['RONDE']:
+                w=lambda pt:{(round(x[0]),round(x[2])) for q in pt for x in q[1]}
+                print('noten gelijk aan E1:',w(zaag_e('1'))==w([(q[0],[[a-0,l,t,v] for a,l,t,v,*_ in q[1]]) for q in band(0)]))
+            if 'climax' in os.environ['RONDE']:J6=[(band(0,((24,2.5),(27,1.0),(28,3.9)),(32,3.6))+rest,'zaag6c_E1_gelijk_climax_1_zelfde_lengte',112),
+                (band(0,((24,2.5),(27,1.0),(28,7.6)),(36,3.6))+na(rest,4),'zaag6c_E1_gelijk_climax_2_een_tel_langer',116)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

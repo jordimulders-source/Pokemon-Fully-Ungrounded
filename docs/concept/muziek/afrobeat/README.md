@@ -109,3 +109,7 @@ Maken: `STOTEN=<map> RONDE=zaag2band` en `RONDE=adem5`.
 
 **Blazers.** Jordi over ronde 5: "Nee hoor met de blazers niet voldoende verschil, misschien dat we de laatste paar noten net ietsje harder en langer kunnen dken als climax van kijk nu begint de fight". Ronde 6 (wacht op Jordi), beide met de eigen partijen en bas 5a; de laatste noten langer, harder en scherper: `climax_1` intro even lang · `climax_2` het slotakkoord houdt een tel langer aan (intro 0,5 s langer).
 Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.
+
+**Ronde 6 afgekeurd (31 dec).** Jordi: "wacht de blaaspartij klopt niet meer? is nu de chaotsiche, ik dacht dat ik met een andere akkoord was gegaan". Fout van Claude: de climax stond onder `eigen_partijen` (met toegevoegde noten), terwijl Jordi E1 koos. **De noten van E1 zijn de keuze; `eigen_partijen` is afgevallen.** Ronde 6b (wacht op Jordi): dezelfde twee climaxen met alleen de noten van E1 (`zaag6b_*`).
+
+**Gelijk spelen (31 dec).** Jordi: "ja helaas klinkt het niet goed om ze niet in sync te laten spelen". De losse timing, nootlengte en het aanglijden zijn eruit; iedereen speelt exact gelijk. Ronde 6c (`zaag6c_*`, wacht op Jordi) = noten van E1, gelijk gespeeld, met de twee climaxen.

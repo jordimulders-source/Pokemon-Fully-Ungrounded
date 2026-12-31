@@ -10598,7 +10598,11 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Machine leeg met zes houders, twee sierballen op de balie, de andere losse ballen weg. Pc opnieuw met ronde vormen, automaat met zes grote blikjes.
 - Beelden in `docs/concept/kaarten/interieur/r9/`. Nog niet in de ROM.
 
-### [v.0.0.2376] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
+### [v.0.0.2376] - Switi Moksi City ronde 4: alles opnieuw getekend
+- Alle gebouwen, kramen, boten, bomen, palmen en struiken opnieuw, met dunne lijnen in de stijl van La Caltura. Echte overworldsprites in de boten en achter de kramen, bessen uit de game op de toonbank. Wacht op Jordi, nog niet in de ROM.
+- Werkafspraken: niet snel opgeven, kaarten zelf tekenen, per asset keuren met perspectief voorop, goede assets hergebruiken.
+
+### [v.0.0.2377] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
 - Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
 - Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
 - Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.

@@ -67,6 +67,7 @@ def boven_(p,x0,x1,h):
     y=[min((q for q in range(max(0,h-5),min(p.shape[0],h+6)) if p[q,x]),default=99) for x in range(x0,x1)]; return min(y)-1
 def onder_(p,x0,x1,h):
     y=[max((q for q in range(max(0,h-5),min(p.shape[0],h+6)) if p[q,x]),default=0) for x in range(x0,x1)]; return max(y)
+ROND=set(); HALDICHT=False; KADE=None      # ronde 4: extra soorten met ronde schaduw; markthal zonder doorloop door de toonbank
 def kaart(naam,H,straat,rond_,water,brug,huizen,dingen,bos,volk,varen,groen,steiger=(),vloer=(),erf=(),mon=(),steigerspul=()):
     k=Kaart(W,H,naam); G=GRAS; k.ramps=[G,KLINK,RIV]; k.zuinig=k.vastrots=True; k.padramp=[KLINK]; k.gras(np.ones((k.ph,k.pw),bool),G,6,5)
     p=np.zeros((H,W),bool)
@@ -86,6 +87,7 @@ def kaart(naam,H,straat,rond_,water,brug,huizen,dingen,bos,volk,varen,groen,stei
         em=schoon(em&~nat); em|=p&(np.arange(H)[:,None]>=32); p|=em; k.ramps.append(ERF); k.pad(em,ERF,G,'aarde',6)
     kade=(sh(np.kron(nat,np.ones((P,P),bool)),0,0))
     kade=rond(nat,6); k.water(kade,RIV,True,9); k.dicht|=nat; k._vrij=kade; k.nat|=kade
+    if KADE: KADE(k,kade)
     g0=k.g.a.copy(); jungle.vlonder(k,br|k.m(*steiger)); k.nat[np.kron(br,np.ones((P,P),bool))]=False; br=br|k.m(*steiger); k.nat[np.kron(br,np.ones((P,P),bool))]=False; k.dicht[br]=False; k.bezet|=br
     vast=k.m(*brug); rand=0 if kant=='N' else H-1; bron=2 if kant=='N' else H-3      # over de kaartgrens heen lopen de planken gewoon door
     for x in np.flatnonzero(vast[rand]):
@@ -104,13 +106,13 @@ def kaart(naam,H,straat,rond_,water,brug,huizen,dingen,bos,volk,varen,groen,stei
     for n,x,y in huizen:
         o=geb_(n); w=o.w//16
         if n=='ovaal': k.zetob(o,x,y,'rond',(6,3)); k.dicht[y-1:y+1,x+2:x+4]=False
-        elif n=='markthal': k.zetob(o,x,y,'gebouw',(11,4)); k.dicht[y-1:y+1,x+4:x+7]=False
+        elif n=='markthal': k.zetob(o,x,y,'gebouw',(11,4)); k.dicht[y-1:y+1,x+4:x+7]=HALDICHT; k.dicht[y-1,x:x+11]&=not HALDICHT
         else: k.zetob(o,x,y,'gebouw',(w,6 if n=='g_blad' else 5 if o.h>120 else 4),deur=x+w//2)
     k.fout=[]
     def ding(n,x,y):
         a,b=MAAT[n]; vol=k.dicht[y-b+1:y+1,x:x+a].any() or k.bezet[y,x:x+a].any()
         if vol: k.fout.append((n,x,y))
-        o=spul(n); k.zetob(o,x,y,None if n=='vlag' else 'rond' if n in('lamp','struik','bank','banaan','bougain','bougain2','palm') else None if n in('reus','varen','vanen','tuin','lelie','lelieb','riet') else 'gebouw',(a,b)); 
+        o=spul(n); k.zetob(o,x,y,None if n=='vlag' else 'palen' if ROND and n=='was' else 'rond' if n in ROND or n in('lamp','struik','bank','banaan','bougain','bougain2','palm') else None if n in('reus','varen','vanen','tuin','lelie','lelieb','riet') else 'gebouw',(a,b)); 
     for n,x,y,z in dingen: a,b=MAAT[n]; ding(n,x,y if z=='-' else boven_(basis,x,x+a,y) if z=='b' else onder_(basis,x,x+a,y)+b)
     bm=np.zeros((H,W),bool)
     for q in bos: bm|=vlek(W,H,*q,seed=int(q[0]),ruw=.3) if isinstance(q[0],float) else k.m(q)
@@ -123,7 +125,7 @@ def kaart(naam,H,straat,rond_,water,brug,huizen,dingen,bos,volk,varen,groen,stei
         for j,y in enumerate(range(y0,y1+1,dy)):
             for x in range(x0+(j%2)*(dx//2),x1+1,dx):
                 o=spul(n); b=(o.w+15)//16
-                if x+b<=W and leeg(k,k.p|nat)[y,x:x+b].all() and not(o.h>32 and k.bezet[y-3:y+1,max(0,x-1):x+b+1].any()): k.zetob(o,x,y,'rond' if o.h>32 else None); k.dicht[y,x:x+b]=n!='bloem'
+                if x+b<=W and leeg(k,k.p|nat)[y,x:x+b].all() and not(o.h>32 and k.bezet[y-3:y+1,max(0,x-1):x+b+1].any()): k.zetob(o,x,y,'palen' if ROND and n=='was' else 'rond' if o.h>32 or n in ROND else None); k.dicht[y,x:x+b]=n!='bloem'
     k.volk=volk; k.mon=mon; k.varend=varen; return k
 # ---- noord: het centrum en de Waterkant
 NH=55

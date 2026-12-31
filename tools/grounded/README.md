@@ -222,6 +222,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `gym_boss_proef.py` | Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets … |
 | `gym_drum_proef.py` | Battle! Gym Leader: wat bedoelt Jordi met rollende drums? Vier eigen drumpartijen, alleen drums, buiten de ROM op GBA-kwaliteit (8 bits, elke trommel … |
 | `gym_gitaar_proef.py` | Battle! Gym Leader: welke sologitaar? (Jordi, 31 dec: "vooral gitaar geluiden uitproberen wordt eerst"). Steeds dezelfde eigen testzin, gitaar … |
+| `gym_neurie_proef.py` | Battle! Gym Leader: Jordi's geneuriede ideeen (31 dec) zo letterlijk mogelijk op de gitaar, boven de gekozen bas (dalende trap) en de drums. Gemeten … |
 | `gym_shred_proef.py` | Battle! Gym Leader: shredintro's (Jordi, 31 dec: "beginnen met een shreddende gitaar die helemaal los gaat"; "de drums rollen goed"). Gitaarklank 2, … |
 | `gym_solo_proef.py` | Battle! Gym Leader: intro-solo's op gitaarklank 2 (Jordi, 31 dec: "veruit het meest gitaar") met de drums van gym_drum_proef.py. Eigen noten. Per … |
 | `item_check.py` | welke items zijn in deze rom te krijgen, en welke nuttige items nog niet? |

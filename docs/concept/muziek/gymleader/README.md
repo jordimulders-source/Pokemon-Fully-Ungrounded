@@ -162,3 +162,16 @@ Jordi: "moeten we niet voor een echte basgitaar sound gaan die we al hebben? wat
 De goedgekeurde intro gebruikt klank 1. Een andere bas daar ook doorvoeren kan alleen met akkoord van Jordi (noten blijven gelijk).
 
 **Jordi (31 dec, letterlijk):** "ik neig naar 2 maar jij zegt 3?", daarna: "kan 2 ook met een plectrum gespeeld worden of krijg je dan 3". Antwoord: nee, 3 is een andere bas met overdrive. Wel kan de tik van een echt plectrum (FreePats, CC0) voor de vingerbas gebakken worden: `bas/klank/2a` (zoals hij is), `2b` (licht), `2c` (stevig); `gym_bas_proef.py plectrum`. Kost ongeveer 30 KB (vier kopieen van 7 KB). Wacht op Jordi.
+
+## Geneuriede melodie-ideeen van Jordi (31 dec)
+"Hier wat neuriejams met het bas ritme in mjnn hoofd. Weet niet hoe tevreden ik erover ben overigens". Opnames: `../neurie/neurie_gymleader_1.opus` t/m `_5` (WA0005 t/m WA0009), tempo ongeveer 125 bpm. Hij neuriede niet in E; hieronder verschoven naar E-mineur, tonen t.o.v. zijn eigen beginnoot.
+
+| Opname | Gelezen als | Lange tonen per maat |
+|---|---|---|
+| 1 | motief dat steeds op dezelfde toon landt, met lage tonen ertussen | F#-E, elke maat |
+| 2 | vooral de baslijn zelf | E, D, C, D |
+| 3 | melodie B | E, G, D, B, dan E, G, F#, A |
+| 4 en 5 | dezelfde melodie A, in 5 completer | G, D, C, B, dan G, B, A, D |
+
+Melodie A bestaat elke maat uit een akkoordtoon van de bas eronder (E, D, C, B, dan E, G, A, B): terts, grondtoon, grondtoon, grondtoon, dan terts, terts, grondtoon en kleine terts.
+De lange tonen zijn zeker, de snelle loopjes een schatting. Kaal op gitaar: `neurie/A`, `B`, `C` (`tools/grounded/gym_neurie_proef.py`, tijdelijk met bas 2c). Wacht op Jordi: klopt de lezing, en welke?

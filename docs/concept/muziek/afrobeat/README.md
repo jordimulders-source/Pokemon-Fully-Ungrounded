@@ -58,3 +58,8 @@ Het is dus een battle theme; welk gevecht is open. Welke bas uit ronde 4 is ook 
 
 ## Bas, ronde 5 (31 dec, wacht op Jordi)
 Jordi over ronde 4: "wat betreft de bas denk ik dat een paar noten wat langer gespeeld moeten worden vooral". Welke noten zei hij niet, dus twee versies op basis van ronde 4 nr. 2: 1 drie noten langer (Bb op tel 1, de C na tel 2, de Ab vlak voor tel 1) · 2 alle noten klinken door tot de volgende.
+
+## Bas, ronde 6 (31 dec, wacht op Jordi)
+Jordi over ronde 5: "nee je hebt gelijk, het is minder funky nu, ik denk alleen de laatste 2 noten die iets langer moeten? wat doet mijn voiceclip precies?"
+**Gemeten lengtes in de voiceclip (mediaan over acht rondjes, in zestienden):** aanloop Bb 0,5 · Db 0,6 · C 0,7 · Ab 0,8 (kort en los, eerste twee het hardst); dan Bb op tel 1 2,8 (lang) · Db 1,6 · C 1,3 (zachter). Ronde 4 had de aanloop dus te lang en die Db vaak te kort.
+Clips: 1 precies zoals gehumd (lengtes per rondje en accenten uit de opname, strak op de tel, zonder glijders) · 2 ronde 4 nr. 2 met alleen de laatste twee noten (Db en C na tel 1) iets langer.

@@ -1,5 +1,5 @@
 """fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
-Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 5 in de huidige map (RONDE=r1 t/m r4 ervoor = eerdere rondes)."""
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's van ronde 6 in de huidige map (RONDE=r1 t/m r5 ervoor = eerdere rondes)."""
 import sys,struct,random,subprocess,wave
 import numpy as np
 import os
@@ -134,6 +134,12 @@ def funk(n,laat=0,glij=False,dood=False,lang={}):
         for m in range(1,8):
             for q,k in(((8,48),(15,42)) if m%2 else ((7,40),(8,50))):o.append([16*m+q+laat,.3,34,k,0])
     return sorted(o)
+# ronde 6: lengtes (zestienden) uit de voiceclip gemeten, per rondje, en de sterkte per noot (mediaan)
+GEHUMD={9:[.7,.4,.6,.5,.4,.3,.7,.4],10:[.7,.7,.6,.6,.6,.5,.7,.6],12:[.7,.7,.8,.7,.7,.6,.7,.6],14:[.7,.9,.8,.8,.8,.7,.8,.7],
+        0:[2.9,2.6,2.9,2.8,2.7,2.8,3,2.7],3:[2,1.9,1.2,1.7,1.6,1.1,1.3,2],5:[1.3,1,2.7,1.3,1.1,1.3,1.5,1.3]}
+STERK={9:1,10:.99,12:.83,14:.6,0:.87,3:.57,5:.54}
+def gehumd(n):
+    return [[a,GEHUMD[int(a)%16][int((a+7)//16-1)%8],p,122*STERK[int(a)%16]**.45] for a,d,p,v in n]
 bas=lambda s,g=.42:(s,B,g,0,False)
 b=lambda s,n,g,pan:(s,n,g,pan,False)
 vraag=[x for x in H if x[0]<37 or 66<x[0]<97];antw=[x for x in H if x not in vraag]
@@ -160,5 +166,6 @@ if __name__=='__main__':
     M=[(1,funk(B)),(2,funk(B,.16,True)),(3,funk(B,.16,True,True))]   # .16 zestiende = 20 ms = 1 tik van de GBA-muziekspeler
     J4=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r4_bas_%d_%s'%(i,x)) for (i,n),x in zip(M,('accenten','leunt_achterover','met_dode_noten'))]
     J5=[([b('vinger',funk(B,.16,True,lang=x),.46,0)]+Q+[SHTU]+G,'r5_bas_'+n) for n,x in(('1_drie_noten_langer',LANG1),('2_alles_klinkt_door',LANG2))]
-    if 'r1' not in os.environ.get('RONDE','r5'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5
+    J6=[([b('vinger',n,.46,0)]+Q+[SHTU]+G,'r6_bas_'+x) for n,x in((gehumd(B),'1_precies_zoals_gehumd'),(funk(B,.16,True,lang={3:1.6,5:3.6}),'2_laatste_twee_langer'))]
+    if 'r1' not in os.environ.get('RONDE','r6'):J=J2 if 'r2' in os.environ.get('RONDE','') else J3 if 'r3' in os.environ.get('RONDE','') else J4 if 'r4' in os.environ.get('RONDE','') else J5 if 'r5' in os.environ.get('RONDE','') else J6
     with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

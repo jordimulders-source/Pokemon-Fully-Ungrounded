@@ -10614,3 +10614,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.
 - Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
 - Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.
+
+### [v.0.0.2379] - Tien scènebeelden uit de balie
+- Beoordeeld en op echte pixels gezet (`extra_sprites/R5.md`). Wagogogon heeft zijn wielen van spookgas en staat recht van opzij, Regiaqua heeft weer zeven stippen, Bootoo's stronk is bleek zodat hij erin wegvalt. Hexpress ronde 3 staat in de balie. Nog niets in de ROM.

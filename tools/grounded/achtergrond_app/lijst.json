@@ -694,6 +694,46 @@
 "kaart": null
 },
 {
+"id": "cafe",
+"naam": "Café",
+"werk": "Café of eetzaal",
+"groep": "Extra's",
+"v": [
+"cafe"
+],
+"kaart": null
+},
+{
+"id": "kabelstation",
+"naam": "La Caltura: cable station",
+"werk": "Binnen",
+"groep": "Extra's",
+"v": [
+"kabelstation"
+],
+"kaart": null
+},
+{
+"id": "changetempel",
+"naam": "Temple of Change",
+"werk": "Binnen",
+"groep": "Extra's",
+"v": [
+"changetempel"
+],
+"kaart": null
+},
+{
+"id": "labanda",
+"naam": "La Banda",
+"werk": "Schuilplaats",
+"groep": "Extra's",
+"v": [
+"labanda"
+],
+"kaart": null
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

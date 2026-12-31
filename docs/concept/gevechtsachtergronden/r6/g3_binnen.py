@@ -13,9 +13,9 @@ from gym import Ding, Mat, doos3, ei3, bol3, staaf3, veel
 from g3_steen import schoon, start, norm, Oog, reken, zet, draai, hemellicht, metsel, SOL
 mx, mn = np.maximum, np.minimum
 PALET = {}
-PALET['cafe'] = [[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 14, 15, 22, 23], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 23], [1, 2, 3, 6, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21], [1, 2, 3, 4, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17]]
-PALET['changetempel'] = [[1, 2, 3, 4, 5, 6, 8, 9, 12, 20, 21, 22, 23, 25], [1, 2, 3, 4, 10, 11, 12, 14, 15, 16, 17, 22, 23, 25], [1, 2, 3, 4, 5, 7, 9, 14, 17, 21, 22, 23, 24, 25], [2, 3, 4, 5, 7, 15, 16, 17, 18, 19, 21, 22, 24, 25]]
-PALET['kabelstation'] = [[1, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19], [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 21], [1, 2, 4, 5, 7, 9, 10, 14, 15, 16, 17, 18, 19, 21], [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 14, 18, 20, 21]]
+PALET['changetempel'] = [[1, 2, 3, 4, 5, 6, 14, 15, 16, 20, 21, 22, 23, 25], [1, 2, 3, 4, 10, 11, 12, 14, 15, 16, 17, 22, 23, 25], [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 22, 23, 24, 25], [2, 3, 4, 7, 14, 15, 16, 17, 18, 19, 21, 22, 24, 25]]
+PALET['kabelstation'] = [[1, 2, 4, 5, 6, 7, 9, 15, 16, 17, 18, 19, 20, 22], [1, 2, 3, 4, 5, 6, 7, 8, 12, 14, 15, 20, 21, 22], [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 20], [1, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20]]
+PALET['cafe'] = [[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 14, 15, 22, 23], [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17], [1, 2, 3, 6, 10, 11, 13, 14, 15, 18, 19, 20, 21, 23], [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 23]]
 PALET['woonkamer'] = [[1, 2, 3, 4, 5, 7, 11, 15, 16, 19, 25, 26, 27, 28], [1, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20], [1, 2, 3, 4, 5, 10, 12, 13, 18, 19, 22, 24, 29, 30], [1, 2, 3, 4, 5, 7, 8, 9, 11, 14, 15, 16, 22, 29]]
 
 
@@ -292,13 +292,14 @@ def _cafe(damp=0):
     fles = lambda q, h_: [(2.0 * q, 0), (2.2 * q, 1), (2.2 * q, h_ * .55), (.9 * q, h_ * .74), (.9 * q, h_), (1.1 * q, h_)]; blik = lambda q, h_: [(2.6 * q, 0), (2.8 * q, .6), (2.8 * q, h_ - 1.4), (2.2 * q, h_)]
     rij = ((-46, fles, 1.1, 10., gr), (-53, fles, 1.1, 9.2, ko), (-63, blik, 1.2, 7.4, cr), (-72, blik, 1.2, 6.4, ma), (-82, fles, 1.1, 9.8, ma), (-152, fles, 1.1, 9.4, ko), (-159, fles, 1.1, 10., gr), (-170, blik, 1.2, 7.4, cr), (-179, blik, 1.2, 6.6, ko), (-190, fles, 1.1, 9.8, ma))
     for z, vorm, q, h_, kk in rij: pot(K, (4, 25.9, z), vorm(q, h_), Mat(kk, 4 if kk in (ma, cr) else 3, [.62, .42, .26] if kk in (ma, cr) else [.56, .34]), (lambda p, nn, li, v, kk=kk: (li, np.where(np.abs(p[1] - 3.4) < 1.1, cr + 1 + (nn[2] > .2), v))) if kk != cr else (lambda p, nn, li, v: (li, np.where(np.abs(p[1] - 3.4) < 1.1, ma + 1 + (nn[2] > .2), v))))
-    # espressomachine: koperen ketel op zijn kant, chromen kop, twee hendels, kopjes bovenop
-    EX = K.plek(130, 41, HB + 1)[1]; E_ = (BX + 1.0, HB + 1.4, EX)
-    pot(K, E_, [(7.4, 0), (7.6, 1.6), (6.4, 3.0), (5.2, 3.6)], Mat(cr, 4, [.68, .46, .3]), vlak=6)
-    def ketel(p, nn, li, v): y = p[1]; return li + .04, np.where(np.abs(y - 10.0) < .8, ma + 1 + (nn[2] > .3), np.where(np.abs(y - 2.0) < .7, ko + 2, v))
-    pot(K, (E_[0], E_[1] + 3.4, E_[2]), [(6.0, 0), (6.0, 9.2), (6.6, 9.8), (6.0, 11.4), (4.2, 13.4), (1.6, 14.4), (1.0, 15.2), (1.6, 16.4), (.9, 17.4)], Mat(ko, 3, [.66, .46]), ketel, vlak=6)
-    K.zet(E_, lambda p: np.min([staaf3(p, (4, 8.6, -1), (8.6, 8.6, -1), 1.5), staaf3(p, (8.4, 8.4, -1), (8.4, 6.6, -1), 1.1)], 0), 14, Mat(cr, 4, [.66, .44, .3]), None, hoog=8); K.zet(E_, lambda p: staaf3(p, (8.8, 9.0, -1), (12.0, 10.0, 4.4), 1.0, 1.3), 18, Mat(ma + 1, 3, [.5, .3]), None, hoog=10)
-    K.zet(E_, lambda p: mn(staaf3(p, (0, 8, -4), (0, 8, -9.6), .9), staaf3(p, (0, 8, -9.6), (0, 11.4, -10.6), .9)), 16, Mat(cr, 4, [.62, .42, .3]), None, hoog=8); pot(K, (E_[0] + 8.2, HB + 1.4, E_[2] - 1.), [(1.2, 0), (2.0, 1.4), (2.1, 3.2)], Mat(gr, 3, [.6, .4]))
+    # espressomachine: liggende koperen ketel met messing banden op een chromen onderstel, een tapkraan en een kop eronder
+    EX = K.plek(128, 41, HB + 1)[1]; E_ = (BX + .4, HB + 1.4, EX); g = K.groep(); EL = 10.5
+    K.zet(E_, lambda p: doos3(p, (0, 1.2, 0), (7.4, 1.2, EL + 1), .5), 18, Mat(cr, 4, [.68, .46, .3]), None, 0, g, hoog=1, vlak=8)
+    K.zet(E_, lambda p: doos3(p, (-2.4, 4.4, 0), (3.6, 2.6, EL - .6), .3), 18, Mat(ma, 4, [.9, .66, .4]), lambda p, nn, li, v: (li, np.where(nn[0] > .6, ma + 3, v)), 0, g, hoog=5, vlak=8)
+    def ketel(p): R = np.hypot(p[0], p[1] - 11.); u = np.abs(p[2]); return np.minimum(mx(R - 5.2, mx(u - EL, (R + (u - EL) * 1.6) - 5.2)), mx(R - 5.8, np.abs(u - 6.2) - .9)) * .9
+    K.zet(E_, ketel, 20, Mat(ma, 3, [.56, .34]), lambda p, nn, li, v: (li + .02, np.where((np.hypot(p[0], p[1] - 11.) > 5.3) & (np.abs(np.abs(p[2]) - 6.2) < 1.), ko + (li < .7) + (li < .4), v)), 0, None, hoog=12, vlak=10)
+    K.zet(E_, lambda p: staaf3(p, (4.4, 7.6, 2.5), (4.4, 5.2, 2.5), 1.2), 14, Mat(cr, 4, [.62, .42, .3]), None, hoog=7); pot(K, (E_[0] + 4.6, HB + 3.8, E_[2] + 2.5), [(1.3, 0), (2.0, 1.2), (2.1, 2.4)], Mat(gr, 3, [.6, .4]))
+    pot(K, (E_[0], HB + 1.4 + 15.8, E_[2] - 2.5), [(1.6, 0), (1.6, 1.4), (.9, 2.2), (.9, 3.2)], Mat(cr, 4, [.66, .44, .3]))
     # stolp met gebak en een stapel schoteltjes
     CX = K.plek(92, 44, HB + 1)[1]
     pot(K, (BX, HB + 1.4, CX), [(3, 0), (1.4, 1), (1.4, 3), (7.0, 4), (7.0, 5)], Mat(cr, 4, [.68, .46, .3]))
@@ -343,7 +344,7 @@ def _cafe(damp=0):
     inkleur(b, r, D, k_, (W_, W_ + 1))
     b[RA & np.roll(RB, -1, 1)] = gr + 2
     # stoom uit het pijpje van de machine
-    sx, sy = K.scherm(E_[0], E_[1] + 12.6, E_[2] - 10.8); stoom(b, int(sx), int(sy) - 1, damp, (cr, cr + 1), np.isin(b, (gr, gr + 1, gr + 2, gd, gd + 1)), 6, 23)
+    sx, sy = K.scherm(E_[0], E_[1] + 19.2, E_[2] - 2.5); stoom(b, int(sx), int(sy) - 1, damp, (cr, cr + 1), np.isin(b, (gr, gr + 1, gr + 2, gd, gd + 1)), 6, 16)
     ontstip(b); s.kaal = b.copy(); s.K = K; return s
 
 
@@ -372,7 +373,7 @@ def _kabelstation(zwaai=0.):
     k_ = s.k([(38, 34, 62)], [(44, 24, 54)], [(14, 14, 40)])
     st = kls(s, [(252, 252, 250), (216, 222, 232), (166, 176, 202), (112, 118, 158)], [(255, 232, 198), (236, 184, 164), (182, 130, 142), (118, 82, 118)], [(176, 188, 226), (122, 132, 182), (82, 90, 142), (50, 54, 102)])
     rd = kls(s, [(255, 132, 104), (222, 58, 66), (138, 36, 66)], [(255, 136, 88), (220, 50, 62), (126, 26, 62)], [(206, 88, 110), (142, 44, 88), (78, 24, 70)])
-    ge = kls(s, [(255, 226, 104), (236, 168, 60)], [(255, 222, 108), (240, 150, 58)], [(214, 176, 120), (152, 108, 104)])
+    ge = kls(s, [(255, 226, 104), (236, 168, 60), (176, 106, 62)], [(255, 222, 108), (240, 150, 58), (172, 84, 66)], [(214, 176, 120), (152, 108, 104), (92, 62, 90)])
     bt = kls(s, [(200, 206, 214), (178, 186, 200), (140, 150, 176)], [(232, 172, 146), (206, 144, 134), (158, 104, 122)], [(96, 104, 148), (80, 88, 134), (56, 62, 108)])       # beton: vlak, voeg, schaduw
     zl = s.k([(232, 230, 216)], [(255, 206, 142)], [(128, 142, 190)])                                 # zonvlek op het beton
     or_ = kls(s, [(244, 160, 104), (206, 106, 76), (142, 68, 72)], [(255, 150, 92), (208, 84, 76), (132, 48, 76)], [(122, 92, 138), (82, 62, 116), (50, 40, 88)])
@@ -405,7 +406,7 @@ def _kabelstation(zwaai=0.):
     # hek langs de open rand: rode stijlen met een ronde leuning
     def hek(z0, z1, n):
         g = K.groep(); zs = np.linspace(z0, z1, n)
-        K.zet((4, 0, 0), lambda p: np.min([staaf3(p, (0, 0, z), (0, 13.5, z), 1.0) for z in zs] + [staaf3(p, (0, 13.6, z0), (0, 13.6, z1), 1.2), staaf3(p, (0, 7.4, z0), (0, 7.4, z1), .8)], 0), 160, Mat(rd, 3, [.52, .30]), None, 0, g, hoog=7, vlak=3)
+        K.zet((4, 0, 0), lambda p: np.min([staaf3(p, (0, 0, z), (0, 13.5, z), 1.0) for z in zs] + [staaf3(p, (0, 13.6, z0), (0, 13.6, z1), 1.2)], 0), 160, Mat(rd, 3, [.52, .30]), None, 0, g, hoog=7, vlak=3)
         for z in zs: pot(K, (4, 0, z), [(2.0, 0), (2.0, 1), (1.2, 1.6)], Mat(st, 4, [.6, .42, .28]))
     hek(-79, -94, 2); hek(-111, -156, 4)
     # bank links vooraan, met de rug naar de rand
@@ -420,8 +421,12 @@ def _kabelstation(zwaai=0.):
     def dk(p, nn, li, v): u = p[1] * 1.25 + .3 * p[0] + .3 * np.sin(p[0] * .8); b_ = np.floor((u + 20) / 2.1).astype(int) % 5; return li, np.where(p[1] > 7.2, v, np.array([rd + 1, ge, gn + 1, ge, rd + 1])[b_] + np.array([1, 1, 0, 1, 1])[b_] * (li < .46))
     def dv(p): return smin(smin(ei3(p, (0, 3.6, 0), (5.8, 4.1, 4.6)), staaf3(p, (0, 7.2, 0), (-3.2, 9.8, 0), 1.0, .7), 1.4), staaf3(p, (0, 7.2, 0), (3.2, 9.6, -.4), 1.0, .7), 1.4)
     K.zet((X, 0, Z), dv, 12, Mat(rd, 3, [.60, .36]), dk, bh, hoog=5, vlak=4)
-    # bedieningskast tegen de muur
-    KX_ = 78.; K.zet((KX_, 0, -5), lambda p: doos3(p, (0, 9, 0), (6.4, 9, 4), .7), 16, Mat(ge, 2, [.50]), lambda p, nn, li, v: (li, np.where((nn[2] < -.6) & (np.abs(p[0]) < 4.6) & (p[1] > 9.6) & (p[1] < 15.4), st + 3, np.where((nn[2] < -.6) & (np.abs(p[0]) < 4.6) & (np.abs((p[1] % 2.4) - 1.2) < .45) & (p[1] > 1.6) & (p[1] < 7.6), or_ + 2, v))), hoog=9)
+    # bedieningskast met drie hendels tegen de achterwand
+    KA = (13.5, 0, -8.)
+    def ks(p, nn, li, v): bo, vo, re, l_ = zijden(nn); return li, np.where(vo & (np.abs(p[0]) < 4.2) & (p[1] > 3.) & (p[1] < 9.6), ge + 1 + ((p[1] > 8.6) | (p[0] < -3.2)), np.where(vo, ge, v))
+    K.zet(KA, lambda p: doos3(p, (0, 6.2, 0), (6.8, 6.2, 5.0), .5), 16, Mat(ge, 3, [.60, .36]), ks, 0, hoog=7, vlak=8)
+    K.zet(KA, lambda p: doos3(p, (0, 13.4, 0), (7.6, 1.2, 5.8), .4), 18, Mat(st, 4, [.70, .46, .28]), None, 0, hoog=13, vlak=8)
+    for x, a_ in ((-3.6, -2.4), (3.6, 2.2)): g = K.groep(); K.zet(KA, lambda p, x=x, a_=a_: staaf3(p, (x, 14, 0), (x + a_, 22.5, 0), 1.0), 24, Mat(st + 2, 2, [.4]), None, 0, g, hoog=18, vlak=2); K.zet(KA, lambda p, x=x, a_=a_: bol3(p, (x + a_, 23.4, 0), 2.1), 24, Mat(rd, 3, [.6, .3]), None, 0, g, hoog=20, vlak=2)
     r = reken(K.O, D, 500., sol); idn = r['idn']; P = K.kamer(r['p'].reshape(3, -1)).reshape(3, H, W); li = r['li']; buiten = (idn < 0) & (P[0] < -.2) | (idn == 1) & (P[0] < 0) | (idn == -1)
     LW_, RW_ = idn == 0, (idn == 1) & ~buiten; buiten = buiten & (idn != 0) & (idn != 2); m = (idn == -2) & ~buiten
     # vloer: grote betonplaten, zon door de poort, gele strepen langs de rand
@@ -430,7 +435,7 @@ def _kabelstation(zwaai=0.):
     gs = m & (P[0] > 8.5) & (P[0] < 11.5); b[gs] = np.where(sc, ge + 1, ge)[gs]
     # muren
     f = LW_; t2 = toon(li + .16, f, (.60, .40), 40); b[f] = (st + t2)[f]; fr = f & (r['n'][0] * np.cos(K.a) - r['n'][2] * np.sin(K.a) < .5); b[fr] = np.where(P[2] < -100, st + 1, st + 2)[fr]
-    f = RW_; t2 = toon(li + .10, f, (.50, .30), 60); b[f] = (st + 1 + mn(t2, 1))[f]; q = f & (P[1] < 13); b[q] = np.where(t2 > 0, rd + 2, rd + 1)[q]; b[f & (np.abs(P[1] - 13.5) < .9)] = st; b[f & (P[1] < 1.6)] = st + 3
+    f = RW_; t2 = toon(li + .10, f, (.50, .30), 60); b[f] = (st + 1 + mn(t2, 1))[f]; q = f & (P[1] < 13) & (P[1] > 4.4); b[q] = np.where(t2 > 0, rd + 2, rd + 1)[q]; b[f & (np.abs(P[1] - 13.5) < .9)] = st; b[f & (P[1] <= 4.4)] = st + 3
     vg = np.floor((P[0] + 10) / 30); b[rand_(vg, f & (P[1] > 14.4), 1, 0)] = st + 2; b[rand_(np.floor((P[1] + 4) / 22), f & (P[1] > 16))] = st + 2
     dal(s, b, buiten, (st, rd, ge, or_, gn, gl, k_), sol)
     # de kabel: van het wiel over de cabine en omhoog naar buiten
@@ -439,27 +444,27 @@ def _kabelstation(zwaai=0.):
     betonplaat(b, (st, st + 1, bt, bt + 1, bt + 2), ge, k_, bt + 2)
     inkleur(b, r, D, k_, (0, 1))
     b[LW_ & np.roll(RW_, -1, 1)] = st + 3; q = buiten & (np.roll(LW_, 1, 1) | np.roll(LW_, -1, 1) | np.roll(LW_, 1, 0)); q[0] = False; b[q] = k_
-    ontstip(b); hemellicht(s, ((104, 8, 6), (111, 24, 9), (100, 8, 6)), (st, ge), (st, st + 1), 40, ((66, 4), (74, 11), (88, 6), (116, 3), (20, 7), (36, 4), (44, 12), (8, 12)))
+    ontstip(b); hemellicht(s, ((112, 10, 6), (111, 14, 7), (110, 11, 6)), (st, ge), (st, st + 1), 40, ((66, 4), (74, 11), (88, 6), (116, 3), (20, 7), (36, 4), (44, 12), (8, 12)))
     s.kaal = b.copy(); s.K = K; s.bui = buiten; return s
 
 
 def dal(s, b, plek, kl, sol):
-    """uitzicht vanaf de rand van de kloof: besneeuwde bergen en huizen op de helling, ook als volume doorgerekend"""
+    """uitzicht vanaf de rand van de kloof: besneeuwde bergen, een rustige groene helling en twee grote huizen, als volume doorgerekend"""
     st, rd, ge, or_, gn, gl, k_ = kl; O = Oog(9., 8., 250.); B = []; b[plek] = L; X = KOL
-    top = 25 + 8 * np.abs(((X - 8) / 46) % 1 - .5) * 2 + 2.0 * np.sin(X * .19) + .8 * np.sin(X * .43 + 1); fl = ((X - 8 + 3 * np.sin(yy * .5)) / 46) % 1 > .5; m = plek & (yy > top); b[m] = np.where(fl, st + 2, st + 3)[m]; sn = m & (yy < 29.5 + 2.4 * np.sin(X * .36) + 1.2 * np.sin(X * .83)); b[sn] = np.where(fl, st, st + 1)[sn]
-    for y, a, c in ((40, 1.6, gn), (52, 1.2, gn + 1), (64, 1.2, gn)): rij = y + a * np.sin(X * .11 + y) + .6 * np.sin(X * .31); b[plek & (yy > rij)] = c
+    top = 24 + 9 * np.abs(((X - 8) / 52) % 1 - .5) * 2 + 1.6 * np.sin(X * .19) + .6 * np.sin(X * .43 + 1); fl = ((X - 8 + 3 * np.sin(yy * .5)) / 52) % 1 > .5; m = plek & (yy > top); b[m] = np.where(fl, st + 2, st + 3)[m]; sn = m & (yy < 28.5 + 2.2 * np.sin(X * .30)); b[sn] = np.where(fl, st, st + 1)[sn]
+    b[plek & (yy > 37 + 2.4 * np.sin(X * .055 + 2.2))] = gn; b[plek & (yy > 53 - .10 * X + 1.6 * np.sin(X * .09))] = gn + 1
     for i, (x, y, w, h, kk) in enumerate(HUIZEN):
-        z = O.f * O.eh / (y - O.yh); q = z / O.f; c = np.array([(x - O.cx) * q, 0., z]); a = .55
-        def f(p, c=c, q=q, w=w, h=h): u = draai(p, c, a) / q; return mn(doos3(u, (0, h / 2, 0), (w, h / 2, w * .8), .2), mx(doos3(u, (0, h + .6, 0), (w + .8, 1.0, w * .8 + .8), .1), -doos3(u, (0, h + 2.2, 0), (w - .6, 1.4, w * .8 - .6), .1))) * q
+        z = O.f * O.eh / (y - O.yh); q = z / O.f; c = np.array([(x - O.cx) * q, 0., z]); a = .62
+        def f(p, c=c, q=q, w=w, h=h): u = draai(p, c, a) / q; return mn(doos3(u, (0, h / 2, 0), (w, h / 2, w * .8), .2), mx(mx(np.abs(u[2]) * .62 + (u[1] - h) - 5.2, -(np.abs(u[2]) * .62 + (u[1] - h) - 3.4)) * .8, mx(np.abs(u[0]) - w - 1., h - 2 - u[1]))) * q
         def tx(p, n, li, c=c, q=q, w=w, h=h, kk=kk):
-            u = draai(p, c, a) / q; vo = n[2] < -.5; re = n[0] > .5; bo = n[1] > .6; k0, k1 = {'r': (or_, or_ + 1), 'g': (ge, ge + 1), 'w': (st, st + 2)}[kk]; v = np.where(bo, np.where(u[1] > h + 1, st, st + 1), np.where(u[1] > h - .3, np.where(re, st + 2, st), np.where(re, k1, k0)))
-            i = (np.abs(np.abs(u[0]) - w * .5) < 1.05) & vo & (np.abs(u[1] - h * .55) < 1.3) | re & (np.abs(u[2]) < 1.2) & (np.abs(u[1] - h * .55) < 1.3); return li, np.where(i, gl + 1, v)
-        B.append(Ding(f, c + (0, h * q / 2, 0), (w + h) * q * 1.2, Mat(st, 4, tex=tx), groep=i))
+            u = draai(p, c, a) / q; cs, sn_ = np.cos(a), np.sin(a); nx, nz = n[0] * cs - n[2] * sn_, n[0] * sn_ + n[2] * cs; vo = (nz < -.6) & (n[1] < .4); re = np.abs(nx) > .6; dak = np.abs(u[2]) * .62 + (u[1] - h) > 3.2; k0, k1 = {'g': (ge, ge + 1), 'w': (st, st + 2)}[kk]; v = np.where(dak, np.where((n[1] > .4) & (nz < 0), or_ + 1, or_ + 2), np.where(vo, k0, k1))
+            i = vo & ~dak & (np.abs(u[0] + w * .1) < 1.9) & (np.abs(u[1] - h * .66) < 2.1); return li, np.where(i, gl + 1, v)
+        B.append(Ding(f, c + (0, h * q / 2, 0), (w + h) * q * 1.4, Mat(st, 4, tex=tx), groep=i))
     r = reken(O, B, 200., sol); i_ = np.where(plek, b, 0); d = i_.copy(); zet(d, r, B, k_, 3); q = plek & (d != i_); b[q] = d[q]
 
 
 KOL = np.tile((np.arange(W) + 8) % W - 8, (H, 1)) * 1.
-HUIZEN = [(x, y, w, h, k) for x, y, w, h, k in ((5, 47, 5, 7, 'r'), (27, 46, 5, 6, 'g'), (58, 47, 5, 7, 'w'), (100, 46, 5, 6, 'r'), (120, 46, 5, 6, 'g'), (15, 60, 6.5, 8, 'w'), (46, 61, 6.5, 8, 'r'), (73, 60, 6.5, 8, 'g'), (110, 58, 6, 7, 'w'))]
+HUIZEN = [(17, 54, 9.5, 15.5, 'w'), (58, 48, 8.5, 14.5, 'g')]
 
 
 def betonplaat(b, c, ge, k_, sch):
@@ -475,13 +480,19 @@ def betonplaat(b, c, ge, k_, sch):
 def kabelstation():
     s = _kabelstation(); beelden(s, (120, 0, 56, 56), [_kabelstation(.035), _kabelstation(-.035)], 26, [0, 1, 1, 0, 2, 2]); s.paletten = PALET.get(s.naam); return s
 
-# ================================================================ 4. changetempel: een zaal van violette steen die zichzelf verbouwt: pijlers die uit de vloer komen, zwevende blokken en een lichtgevende poort
+# ================================================================ 4. changetempel: een zaal van violette steen die zichzelf verbouwt: een stuk muur dat opzij schuift voor een trap, zwevende blokken en een lichtgevende poort
 def trapkruis(u, v, r_):
     """getrapt kruis uit de Andes: een ingehakte omtrek met een open hart. Geeft (lijn, hart)"""
     a, b = np.abs(u), np.abs(v); f = lambda s: ((a < 3 * s) & (b < s)) | ((a < 2 * s) & (b < 2 * s)) | ((a < s) & (b < 3 * s)); s = r_ / 3; return f(s) & ~((mx(a, b) < s * 1.25)), mx(a, b) < s * .55
 
 
-def _changetempel(zweef=0., pij=0.):
+def steenlagen(b, f, P, u, c, seed, hoog=9.6, lang=25.):
+    """muur van rechte, waterpas gelegde steenlagen: elke laag even hoog, de stootvoegen om en om, met een paar afgeslagen hoeken. c = (licht, voeg, diepe schade)"""
+    r = np.random.default_rng(seed); v = P[1]; i = np.floor(v / hoog); w = u + (i % 2) * lang * .5 + np.sin(i * 2.4 + seed) * 3; j = np.floor(w / lang); nd = rand_(i, f) | rand_(j, f, 1, 0) & (np.roll(i, 1, 1) == i) | rand_(j, f) & (np.roll(i, 1, 0) == i); b[np.roll(rand_(i, f), 1, 0) & f & (((i * 7 + j * 5) % 4) < 2)] = c[0]; b[nd] = c[1]
+    du, dv = np.abs(w - np.round(w / lang) * lang), np.abs(v - np.round(v / hoog) * hoog); hk = np.round(w / lang) * 3 + np.round(v / hoog) * 5; kap = f & (hk % 7 == 0) & (du * .8 + dv < 3.0); b[kap] = c[1]; b[kap & (du * .8 + dv < 1.7)] = c[2]
+
+
+def _changetempel(zweef=0., schuif=0.):
     s = start('changetempel', [(0, (176, 162, 206), (188, 134, 162), (74, 62, 130)), (111, (172, 158, 202), (184, 130, 158), (70, 58, 126))], [(112, 96, 150), (110, 66, 114), (34, 26, 78)])
     b = s.img; K = Kamer(66, 35, .30); D = K.D
     k_ = s.k([(42, 28, 68)], [(46, 20, 58)], [(16, 10, 44)])
@@ -494,11 +505,17 @@ def _changetempel(zweef=0., pij=0.):
     vl = s.k([(140, 124, 176), (118, 102, 156), (226, 218, 230), (214, 172, 236)], [(148, 98, 138), (120, 72, 118), (255, 196, 148), (232, 146, 200)], [(52, 42, 104), (38, 30, 84), (112, 120, 200), (134, 84, 200)])       # voeg, schaduw, zonvlek, poortgloed
     zw = (-.70, .56, -.30); sol = zonrichting(K, (-.62, .64, -.46))
     RM = ((-46., -28., 16., 34.), (-86., -68., 16., 34.)); W_ = K.wanden(Mat(sn, 5, [.8, .6, .4, .2]))
+    # doorgang achter een schuivend stuk muur: een echte gang met een trap naar het licht
+    DX, DB, DH, DZ = 141., 12.5, 28., 26.; D[W_ + 1].f = lambda p: (lambda q: mx(-q[2], -doos3(q, (DX, DH / 2 - 10, DZ / 2 - 5), (DB, DH / 2 + 10, DZ / 2 + 5), .1)) * K.q)(K.kamer(p))
+    tr = K.groep(); TX, TH = -8.5, 4.6
+    def trap(p): return np.min([doos3(p, (TX + i_ * 5.6 + 13, TH * (i_ + 1) / 2 - 1, 17), (13, TH * (i_ + 1) / 2 + 1, 8.5), .1) for i_ in range(4)], 0)
+    K.zet((DX, 0, 0), trap, 50, Mat(sn, 5, [.8, .6, .4, .2]), lambda p, nn, li, v: (li, np.where(nn[1] > .5, sn, np.where(nn[0] < -.5, sn + 1, sn + 2))), 0, tr, hoog=8, werp=False, vlak=3)
+    K.zet((DX, 0, 0), lambda p: mx(doos3(p, (0, DH / 2 - 8, 0), (DB + 4.4, DH / 2 + 12.4, 2.6), .4), -doos3(p, (0, DH / 2 - 10, 0), (DB, DH / 2 + 10, 9), .1)), 40, Mat(sn, 5, [.62, .46, .3, .2]), lambda p, nn, li, v: (li, np.where(nn[0] < -.6, sn + 3, v)), hoog=14, werp=False, vlak=8)
     # poort: schuine stijlen, een zware latei en drie treden
     GX = 62.; PH, PB, PT = 29., 12.5, 9.5
     def gat(p, e=0.): x, y = p[0], p[1]; return mx(np.abs(x) - (PB + (PT - PB) * (y - 5) / (PH - 5)) - e, y - PH - e)
     def lijst(p): x, y, z = p; return mx(mx(gat((x, y), 6.5), -gat((x, y))), mx(np.abs(z + 1.8) - 3.6, -y)) * .9
-    def lt(p, nn, li, v): x, y, z = p; q = gat((x, y)); vo = nn[2] < -.6; return li, np.where(vo & (np.abs(q - 3.4) < .62), vi + 2, np.where(~vo & (q < .3) & (nn[1] < .6), np.where(nn[0] > 0, vi + 2, vi + 3), v))
+    def lt(p, nn, li, v): x, y, z = p; q = gat((x, y)); vo = nn[2] < -.6; return li, np.where(vo & (np.abs(q - 3.4) < .62), vi + 2, np.where((q < 2.6) & (y > PH - 1.2) & (np.abs(x) < 11), sn + 1 + 2 * (~vo), np.where(~vo & (q < .3) & (nn[1] < .6), np.where(nn[0] > .5, vi + 2, vi + 3), v)))
     K.zet((GX, 0, 0), lijst, 42, Mat(sn, 5, [.70, .52, .36, .22]), lt, hoog=18, vlak=8)
     K.zet((GX, 0, 0), lambda p: doos3(p, (0, PH + 9, -3.4), (19.5, 2.6, 5.4), .5), 26, Mat(sn, 5, [.70, .52, .36, .22]), lambda p, nn, li, v: (li, np.where((nn[2] < -.6) & (np.abs(p[1] - PH - 8.6) < .8), te + 1, v)), hoog=PH + 9, vlak=8)
     for i in range(3): K.zet((GX, 0, 0), lambda p, i=i: doos3(p, (0, (5 - i * 1.7) / 2, -4 - i * 3.6), (15 + i * 2.4, (5 - i * 1.7) / 2, 4 + i * .1), .3), 28, Mat(sn, 5, [.74, .52, .36, .22]), lambda p, nn, li, v: (li, np.where((nn[1] > .6) & (np.abs(p[0]) < 8.5 + i), vl + 3, v)), hoog=2, vlak=8)
@@ -506,12 +523,15 @@ def _changetempel(zweef=0., pij=0.):
     for z0, z1, y0, y1 in RM:
         zm = (z0 + z1) / 2; sm = lambda p, e, z0=z0, z1=z1, y0=y0, y1=y1: mx(np.abs(p[2]) - ((z1 - z0) / 2 - 2.6 * (p[1] - y0) / (y1 - y0)) - e, mx(y0 - p[1], p[1] - y1) - e)
         K.zet((0, 0, zm), lambda p, sm=sm: mx(mx(sm(p, 3.4), -sm(p, 0)), np.abs(p[0]) - 2.6) * .9, 36, Mat(sn, 5, [.62, .46, .30, .2]), lambda p, nn, li, v: (li + .10, v), hoog=27, werp=False, vlak=8)
-    # pijlers die uit de vloer omhoog en omlaag schuiven, elk in een sleuf
+    # pijlers die uit de vloer komen, elk in een sleuf
     def pijler(x, z, h, w=7.2, dr=0.):
         def tx(p, nn, li, v): bo, vo, re, l_ = zijden(nn); u = np.where(vo, p[0], p[2]); y = p[1] - h; ln = ~bo & (np.abs(y + 5.2) < .8); kr = vo & trapkruis(u, y + 10.6, 3.9)[0]; return li, np.where(ln, te + 1 + (~vo), np.where(kr, vi + 2, v))
         K.zet((x, 0, z), lambda p: doos3(p, (0, h / 2 - 4, 0), (w, h / 2 + 4, w), .5), h + 12, Mat(sn, 5, [.70, .52, .36, .22]), tx, dr, hoog=h / 2, vlak=8)
         K.zet((x, 0, z), lambda p: mx(doos3(p, (0, .5, 0), (w + 2.2, .6, w + 2.2), .2), -doos3(p, (0, .5, 0), (w + .6, 3, w + .6), .1)), 16, Mat(sn + 1, 4, [.6, .4, .25]), None, dr)
-    pijler(124., -12.5, 26., 6.4, .34); pijler(149., -12.5, 17.5 + pij, 6.4, .34)
+    # het stuk muur dat opzij schuift, met een spoor in de vloer
+    SX = 111. + schuif; SH = 30.5
+    def sm_(p, nn, li, v): bo, vo, re, l_ = zijden(nn); x, y = p[0], p[1]; ln = ~bo & (np.abs(y - 26.) < 1.0); ra = vo & (mx(np.abs(x) - 10.6, np.abs(y - 13) - 8.8) > 0) & (mx(np.abs(x) - 11.6, np.abs(y - 13) - 9.8) < 0); return li, np.where(ln, te + 1 + (~vo), np.where(vo & trapkruis(x, y - 13., 6.4)[0], vi + 2, np.where(ra, sn + 2, np.where(vo, sn + 1, v))))
+    K.zet((SX, 0, 0), lambda p: doos3(p, (0, SH / 2, -8.), (13.6, SH / 2, 4.8), .6), 40, Mat(sn, 5, [.70, .52, .36, .22]), sm_, hoog=18, vlak=8)
     X, Z = K.plek(13, 92); pijler(X, Z, 21., 7.)
     # zwevende blokken
     def blok(sx, sy, y0, w, h, fs):
@@ -520,16 +540,18 @@ def _changetempel(zweef=0., pij=0.):
         K.zet((X, y + w, Z), lambda p: doos3(p, (0, 0, 0), (w, w, w), .7), w * 1.8, Mat(sn, 5, [.70, .50, .36, .20]), tx, h, vlak=8)
     blok(97, 88, 7.5, 6.0, .38, 0.); blok(224, 113, 2.0, 3.7, .30, 2.)
     r = reken(K.O, D, 500., sol); idn = r['idn']; P = K.kamer(r['p'].reshape(3, -1)).reshape(3, H, W); li = r['li']; RA, RB = idn == W_, idn == W_ + 1; m = idn == -2; pu = r['p'][2] / K.O.f / K.q
-    # muren van grote, passend gehakte blokken met een teal band
-    for f, u, d_, gr_, sd in ((RA, -P[2], .20, (.62, .44), 5), (RB, P[0], .02, (.55, .36), 9)):
-        t2 = toon(li + d_, f, gr_, 60) if f is RA else toon(np.where((P[0] < 104) & (P[0] > GX), li, .9), f, (.45,), 60); v = metsel(u[f], P[1][f], pu[f], pu[f], sd, 10.5, 19., .92, .07, .06); w = np.zeros((H, W)); w[f] = v; b[f] = (sn + 1 + (f is RA) + t2)[f]; vg = heel(f & (w < -.2), 5); hl = heel(f & (w > .12) & ~vg, 4); b[hl] -= 1; b[vg] += 1
-        b[f & (P[1] < 2.2)] = sn + 3
+    # muren van rechte steenlagen
+    gang = RB & (P[2] > .7); RF = RB & ~gang
+    for f, u, d_, gr_, sd in ((RA, -P[2], .20, (.62, .44), 5), (RF, P[0], .02, (.55, .36), 9)):
+        t2 = toon(li + d_, f, gr_, 60) if f is RA else toon(np.where((P[0] > GX + 18) & (P[0] < 104) & (P[1] < 38), 0., .9), f, (.45,), 60); b[f] = (sn + 1 + (f is RA) + t2)[f]; b_ = b.copy(); steenlagen(b_, f, P, u, (sn, sn + 2, sn + 3) if f is RF else (sn + 2, sn + 4, sn + 4), sd); b[f] = b_[f]; q = f & (t2 > 0) & (b == sn + 2) & (b_ == sn + 2) & (f is RF); b[f & (P[1] < 2.2)] = sn + 3
+    # de gang: zijwand donker, achterin het licht van buiten
+    nx = r['n'][0] * np.cos(K.a) - r['n'][2] * np.sin(K.a); b[gang] = np.where(np.abs(nx) > .6, np.where(P[2] < 9, sn + 2, sn + 3), sn + 4)[gang]
     for z0, z1, y0, y1 in RM: q = RA & (P[1] > y0) & (P[1] < y1) & (np.abs(P[2] - (z0 + z1) / 2) < (z1 - z0) / 2 - 2.6 * (P[1] - y0) / (y1 - y0)); b[q] = lu; b[q & (P[1] < y0 + 8 + 1.5 * np.sin(P[2] * .4))] = lu + 1
     # licht in de poort
     q = RB & (gat((P[0] - GX, P[1])) < 1); e_ = np.hypot((P[0] - GX) / 1.0, (P[1] - 14) * .72); b[q] = np.where(e_ < 3.8, vi, np.where(e_ < 5.2, vi + 1, po + mn((e_ - 5.2) / 2.1, 3).astype(int)))[q]
     # vloer: grote platen, zonvlekken van de ramen, gloed voor de poort
     b[m] = L; zv = heel(door_raam(P, norm(zw), RM) & m & (r['sch'] > .4), 20); b[zv] = vl + 2; gp = K.scherm(GX + 1, 0, -17); gl = m & (np.hypot((xx - gp[0]) / 2.4, yy - gp[1]) < 9) & ~zv; b[gl] = vl + 3
-    rij = np.floor(P[2] / 21 + .3); ko = np.floor((P[0] + (rij * 17.3) % 34) / 34); nd = rand_(rij, m) | rand_(ko, m, 1, 0) & (np.roll(rij, 1, 1) == rij) | rand_(ko, m) & (np.roll(rij, 1, 0) == rij); b[nd] = vl; sc = heel(m & (r['sch'] < .5), 14); sc = m & ~heel(m & ~sc, 14); b[sc] = vl + 1
+    rij = np.floor(P[2] / 21 + .3); ko = np.floor((P[0] + (rij * 17.3) % 34) / 34); nd = rand_(rij, m) | rand_(ko, m, 1, 0) & (np.roll(rij, 1, 1) == rij) | rand_(ko, m) & (np.roll(rij, 1, 0) == rij); b[nd] = vl; sp = m & (P[0] > 84) & (P[2] > -14.) & (P[2] < 1); b[sp] = sn + 3; b[sp & (P[2] < -11.5)] = sn + 1; sc = heel(m & (r['sch'] < .5), 14); sc = m & ~heel(m & ~sc, 14); b[sc] = vl + 1
     tempelplaat(b, sn, te, vi, vl + 1)
     inkleur(b, r, D, k_, (W_, W_ + 1))
     q = RA & np.roll(RB, -1, 1) & (P[1] < 38); b[q] = sn + 4
@@ -545,21 +567,24 @@ def tempelplaat(b, sn, te, vi, sch):
         for hk in np.linspace(0, 2 * np.pi, 9)[:-1] + .3: b[lijn([(p[0] + np.cos(hk) * p[2] * .89, p[1] + np.sin(hk) * p[3] * .89), (p[0] + np.cos(hk) * p[2] * .99, p[1] + np.sin(hk) * p[3] * .99)]) & m] = sn + 2
 
 
+VAK_S = (160, 0, 56, 48)
+
+
 def changetempel():
-    s = _changetempel(); beelden(s, (80, 40, 40, 48), [_changetempel(.9), _changetempel(-.9)], 20, [0, 1, 1, 0, 2, 2]); beelden(s, (216, 16, 24, 40), [_changetempel(0., v) for v in (2., 4., 6.)], 14, [0, 1, 2, 3, 3, 3, 3, 2, 1, 0], 90); s.paletten = PALET.get(s.naam); return s
+    s = _changetempel(); beelden(s, (80, 40, 40, 48), [_changetempel(.9), _changetempel(-.9)], 20, [0, 1, 1, 0, 2, 2]); beelden(s, VAK_S, [_changetempel(0., v) for v in (2., 5., 8.)], 10, [0, 1, 2, 3, 3, 3, 3, 3, 2, 1, 0], 90); s.paletten = PALET.get(s.naam); return s
 
 
 SCENES = [woonkamer, cafe, kabelstation, changetempel]
 
 
-def main():
+def main(SCENES=None, uit='vel_g3_binnen.png'):
     """vel: per scene dag, avond en nacht op 3x, en de dag in het gevechtsscherm met een grote en een kleine Pokemon"""
     from finale_fire import gevecht
-    n = [f.__name__ for f in SCENES]; B, Hh = 720, 336; v = Image.new('RGB', (5 * (B + 8) + 8, len(n) * (Hh + 26) + 8), (24, 20, 28)); d = ImageDraw.Draw(v)
+    n = [f.__name__ for f in SCENES or globals()['SCENES']]; B, Hh = 720, 336; v = Image.new('RGB', (5 * (B + 8) + 8, len(n) * (Hh + 26) + 8), (24, 20, 28)); d = ImageDraw.Draw(v)
     for i, q in enumerate(n):
         y = 8 + i * (Hh + 26); im = [Image.open(f'{HIER}/beeld/{q}_{t}.png').convert('RGB').crop((0, 0, 240, 112)) for t in ('dag', 'avond', 'nacht')]; im += [gevecht(im[0], 'charizard', 'tyranitar'), gevecht(im[0], 'sandygast', 'growlithe')]
         for j, (a, lab) in enumerate(zip(im, ('dag', 'avond', 'nacht', 'gevecht, groot', 'gevecht, klein'))): d.text((8 + j * (B + 8), y), f'{q}: {lab}', fill=(255, 226, 150)); v.paste(a.resize((B, Hh), 0), (8 + j * (B + 8), y + 14))
-    v.save(f'{HIER}/vel_g3_binnen.png'); print('vel_g3_binnen.png', v.size)
+    v.save(f'{HIER}/{uit}'); print(uit, v.size)
 
 
 if __name__ == '__main__': main()

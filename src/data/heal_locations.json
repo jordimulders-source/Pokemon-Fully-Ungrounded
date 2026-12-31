@@ -107,8 +107,8 @@
     {
       "id": "HEAL_LOCATION_SMELTKROES",
       "map": "MAP_SMELTKROES",
-      "x": 34,
-      "y": 38,
+      "x": 16,
+      "y": 34,
       "respawn_map": "MAP_SMELTKROES_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SMELTKROES_NURSE"
     },

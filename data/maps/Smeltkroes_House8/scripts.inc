@@ -7,6 +7,7 @@ Smeltkroes_House8_EventScript_Npc::
 	end
 
 Smeltkroes_House8_Text_Npc:
-	.string "I moved in for a year. Then the\n"
-	.string "bread happened.$"
+	.string "We painted the house pink. The\n"
+	.string "neighbours painted theirs yellow.\l"
+	.string "Nobody has said anything yet.$"
 

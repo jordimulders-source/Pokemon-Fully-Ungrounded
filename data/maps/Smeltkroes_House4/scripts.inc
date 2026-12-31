@@ -7,7 +7,6 @@ Smeltkroes_House4_EventScript_Npc::
 	end
 
 Smeltkroes_House4_Text_Npc:
-	.string "I cook with my grandmother's\n"
-	.string "recipe. It says: enough of\l"
-	.string "everything, until done.$"
+	.string "We drink tea here at four. At five\n"
+	.string "we drink the other tea.$"
 

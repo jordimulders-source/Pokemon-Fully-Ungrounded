@@ -7,7 +7,6 @@ Smeltkroes_House2_EventScript_Npc::
 	end
 
 Smeltkroes_House2_Text_Npc:
-	.string "A hut on poles, in the middle of\n"
-	.string "town. It never floods here. But if\l"
-	.string "it does, I will laugh.$"
+	.string "I moved in for a year. Then the\n"
+	.string "bread happened.$"
 

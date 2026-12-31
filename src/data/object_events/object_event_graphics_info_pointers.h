@@ -61,6 +61,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderJoani
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderRay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderCosmo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderNieves;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwitiBus;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwitiTaxi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwitiTaxi2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwitiKorjaal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwitiKorjaal2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Klunp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Floyl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Slunk;
@@ -457,6 +462,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEADER_RAY] = &gObjectEventGraphicsInfo_LeaderRay,
     [OBJ_EVENT_GFX_LEADER_COSMO] = &gObjectEventGraphicsInfo_LeaderCosmo,
     [OBJ_EVENT_GFX_LEADER_NIEVES] = &gObjectEventGraphicsInfo_LeaderNieves,
+    [OBJ_EVENT_GFX_SWITI_BUS] = &gObjectEventGraphicsInfo_SwitiBus,
+    [OBJ_EVENT_GFX_SWITI_TAXI] = &gObjectEventGraphicsInfo_SwitiTaxi,
+    [OBJ_EVENT_GFX_SWITI_TAXI2] = &gObjectEventGraphicsInfo_SwitiTaxi2,
+    [OBJ_EVENT_GFX_SWITI_KORJAAL] = &gObjectEventGraphicsInfo_SwitiKorjaal,
+    [OBJ_EVENT_GFX_SWITI_KORJAAL2] = &gObjectEventGraphicsInfo_SwitiKorjaal2,
     [OBJ_EVENT_GFX_KLUNP] =                   &gObjectEventGraphicsInfo_Klunp,
     [OBJ_EVENT_GFX_FLOYL] =                   &gObjectEventGraphicsInfo_Floyl,
     [OBJ_EVENT_GFX_SLUNK] =                   &gObjectEventGraphicsInfo_Slunk,

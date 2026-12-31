@@ -324,6 +324,21 @@ static const struct SpriteFrameImage sPicTable_LeaderNieves[] = {
     overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 2),
     overworld_frame(gObjectEventPic_LeaderNieves, 2, 4, 2),
 };
+static const struct SpriteFrameImage sPicTable_SwitiBus[] = {
+    obj_frame_tiles(gObjectEventPic_SwitiBus),
+};
+static const struct SpriteFrameImage sPicTable_SwitiTaxi[] = {
+    obj_frame_tiles(gObjectEventPic_SwitiTaxi),
+};
+static const struct SpriteFrameImage sPicTable_SwitiTaxi2[] = {
+    obj_frame_tiles(gObjectEventPic_SwitiTaxi2),
+};
+static const struct SpriteFrameImage sPicTable_SwitiKorjaal[] = {
+    obj_frame_tiles(gObjectEventPic_SwitiKorjaal),
+};
+static const struct SpriteFrameImage sPicTable_SwitiKorjaal2[] = {
+    obj_frame_tiles(gObjectEventPic_SwitiKorjaal2),
+};
 static const struct SpriteFrameImage sPicTable_Klunp[] = {
     overworld_ascending_frames(gObjectEventPic_Klunp, 2, 4),
 };

@@ -1,5 +1,12 @@
 # Switi Moksi City: ronde 6, poetsronde (31 dec)
 
+**In de ROM sinds 31 dec** (Jordi: "prima voor nu"):
+- Noord = `Smeltkroes`, zuid = `SmeltkroesZuid` (gym); de brug verbindt ze. Uitgangen: Blackout Bog en de tafelberg vanaf noord, de rivierroute vanaf zuid.
+- Overzetten: `python3 tools/concept/kaarten/spel.py <werkmap> smeltkroes` (roept `switimoksi_rom.py` aan), daarna `sielo_wereld.py`. Het script vergelijkt de binnenkant met `r6/tekening_*.png`: alleen de rand van het bos en de bus (8 pixels naar links) wijken af.
+- Bus en boten zijn losse figuren (`tools/grounded/switi_ow.py`). Water zonder spiegelbeelden, want die vielen over kademuur en steiger.
+- Klok, zuilengebouw en koepel zijn dicht (bordje bij de deur); 19 huizen open. Alle teksten zijn van Claude: `sielo_regio.py`.
+- Niet overgenomen uit de oude stad: de uitgangsborden.
+
 **Status: "voor de eerste check goed" (Jordi, 31 dec), op de bus na; de nieuwe bus en de nettere deuren wachten op Jordi. Niet in de ROM. De voorwerpen staan vast.**
 
 - `r6/`: `naast_r5.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`; `tekening_*.png` gebruikt het script om schaduwen te beschermen.

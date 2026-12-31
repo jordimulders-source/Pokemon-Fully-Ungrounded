@@ -10687,3 +10687,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2396] - Switi Moksi City: bus in de tinten van de stad en nettere deuren
 - De bus heeft de kleuren, het glas en de schaduw van de huizen eromheen. Alle deuren volgen nu het goedgekeurde recept van La Caltura; Center en Mart hebben een echte dubbele deur (`docs/concept/kaarten/switimoksi/r6/bus.png` en `deuren.png`). Nog niet in de ROM.
+
+### [v.0.0.2397] - Switi Moksi City staat in de ROM
+- De goedgekeurde stad (Jordi: "prima voor nu") vervangt de oude versie: twee kaarten, met de brug als verbinding en de gym op de zuidoever.
+- 50 mensen met een eigen tekst, zes soorten Pokémon, 19 huizen om binnen te lopen, een bus en bootjes met echte mensen. Stadhuis, zuilengebouw en koepel zijn nog dicht.
+- In de emulator alle deuren, de brug en de uitgangen heen en terug gelopen. Vrije ruimte in de ROM: 12,2 MB.

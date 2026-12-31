@@ -103,3 +103,15 @@ Nagemeten: de timing klopt (alle bastonen zetten binnen 0,3 ms gelijk in). Vermo
 Oorzaak in ronde 4: de tweede tenorsax speelde dezelfde opname als de eerste, het verschil in timing was altijd 11 ms, en iedereen speelde dezelfde noten. Nu zes spelers: twee trompetten, altsax (Karoryfer Weresax, CC0), twee tenorsaxen, baritonsax. Ieder een noot tegelijk, eigen opname, eigen stemming, timing, nootlengte, aanglijden en plek, samen in een kleine ruimte. `zelfde_noten` = E1 ongewijzigd · `eigen_partijen` = zelfde melodie, met mineurakkoorden eronder (nieuw toegevoegde noten).
 In de ROM: zes losse spelers kost te veel kanalen; dan de stoten van de hele groep vooraf samen opnemen als een sample.
 Maken: `STOTEN=<map> RONDE=zaag2band` en `RONDE=adem5`.
+
+## Bas gekozen, climax in de intro (31 dec)
+**Bas: `bas_5a` (Jordi: "En qua bas ja 5a").** Alle noten van de strakke bas, maar om de maat stopt de lange C na 2 in plaats van 3 zestienden; volume 0,32 (3 dB zachter dan eerst). Goedgekeurd: niet meer wijzigen.
+
+**Blazers.** Jordi over ronde 5: "Nee hoor met de blazers niet voldoende verschil, misschien dat we de laatste paar noten net ietsje harder en langer kunnen dken als climax van kijk nu begint de fight". Ronde 6 (wacht op Jordi), beide met de eigen partijen en bas 5a; de laatste noten langer, harder en scherper: `climax_1` intro even lang · `climax_2` het slotakkoord houdt een tel langer aan (intro 0,5 s langer).
+Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.
+
+**Ronde 6 afgekeurd (31 dec).** Jordi: "wacht de blaaspartij klopt niet meer? is nu de chaotsiche, ik dacht dat ik met een andere akkoord was gegaan". Fout van Claude: de climax stond onder `eigen_partijen` (met toegevoegde noten), terwijl Jordi E1 koos. **De noten van E1 zijn de keuze; `eigen_partijen` is afgevallen.** Ronde 6b (wacht op Jordi): dezelfde twee climaxen met alleen de noten van E1 (`zaag6b_*`).
+
+**Gelijk spelen (31 dec).** Jordi: "ja helaas klinkt het niet goed om ze niet in sync te laten spelen". De losse timing, nootlengte en het aanglijden zijn eruit; iedereen speelt exact gelijk. Ronde 6c (`zaag6c_*`, wacht op Jordi) = noten van E1, gelijk gespeeld, met de twee climaxen.
+
+**Ronde 6d (31 dec, wacht op Jordi).** Jordi over 6c: "bij de tel langer doe je het weer fout", "de spelers blijven in sync". Gemeten oorzaak, in de lange noten van beide climaxen: trompetten zwollen pas in 0,3 s aan terwijl de saxen meteen vol begonnen, trompetten 22 cent te hoog, en beide trompetten op dezelfde opname. Nu hebben alle zes spelers hetzelfde verloop (verschil hooguit 0,5 dB), gestemd op de aangehouden toon (binnen 5 cent na de aanzet). `zaag6d_*`.

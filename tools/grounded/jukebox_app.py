@@ -166,6 +166,8 @@ elif __name__ == '__main__':
     data, werkjes = [], []
     for cat, ls in lijst():
         for song, naam in ls:
+            h = struct.unpack('<I', rom[T - 0x8000000 + 8 * nums[song]:][:4])[0] - 0x8000000
+            if rom[h] == 0: continue                                # uit de ROM (mus_dummy)
             a, b = tijden(rom, T - 0x8000000, song); lang = b + 2.5
             if a is not None:
                 n = 1

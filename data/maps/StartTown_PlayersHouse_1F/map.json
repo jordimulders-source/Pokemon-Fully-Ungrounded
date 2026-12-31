@@ -2,7 +2,7 @@
   "id": "MAP_START_TOWN_PLAYERS_HOUSE_1F",
   "name": "StartTown_PlayersHouse_1F",
   "layout": "LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_FU_CALTURA",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_START_TOWN",
   "requires_flash": false,

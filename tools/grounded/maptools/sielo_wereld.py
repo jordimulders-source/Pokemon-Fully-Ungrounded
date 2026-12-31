@@ -409,7 +409,7 @@ for v in ('1F','2F'):
         if q['dest_map']=='MAP_TEST_MAP': q.update(dest_map='MAP_START_TOWN',dest_warp_id=str(st['START_TOWN_PLAYERS_HOUSE_1F']))
         else: q['dest_map']='MAP_START_TOWN_PLAYERS_HOUSE_'+('2F' if v=='1F' else '1F')
     for o in j['object_events']: o.pop('local_id',None)
-    kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_LITTLEROOT','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
+    kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_FU_CALTURA','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
 wr('src/data/heal_locations.json',json.dumps(dict(heal_locations=HEAL),indent=2)+'\n')
 # ---- registratie
 DORPEN={'Kloofdorp','Watervalstad','Oerwouddorp','Koffiedorp','Rivierdorp','Vissersdorp','Wijnvallei','Meren','Hoogmeer','Galapagos'}

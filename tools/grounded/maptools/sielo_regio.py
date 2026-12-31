@@ -86,7 +86,7 @@ r('havenstad2','HAVENSTAD','MUS_SLATEPORT','TOWN',v={},
   ('maniac',"I have a map of every sewer in the city. Please ask me about it. ...No?"),
   ('man_1',"I moved up here for the quiet. Then they built the cranes."),('girl_1',"My room looks out on the sea. My brother's room looks out on my room."),('hiker',"Everyone says the upper town is flat once you are up. Everyone is wrong."),
   ('expert_m',"I painted my house pink so the ships could find it. None of them were looking."),('woman_4',"I hang the washing out at night. By day the gulls have opinions."),('youngster',"I counted the steps to the harbour. Then I had to come back up and lost count.")],i='PEARL_STRING')
-r('watervalroute','WATERVALROUTE','MUS_ROUTE119','ROUTE',v=dict(west='havenstad.oost',oost='watervalstad.west'),
+r('watervalroute','WATERVALROUTE','MUS_FU_JUNGLE','ROUTE',v=dict(west='havenstad.oost',oost='watervalstad.west'),
  i='HYPER_POTION MAGNET THUNDER_STONE',
  t=[('sci','Damaso','MAGNETON 47,WEEZING 48',"Nobody is allowed near the plant! I am not allowed near it either, these days!","My badge stopped working too.","The chimneys are only steam. That is what it says on the chimneys."),
     ('you','Lisandro','BUZZQUITO 47,SCOLIPEDE 47',"I caught these right behind the fence! They glow a little!","They dimmed.","My mum says I have to wash my hands after every battle.")],
@@ -121,7 +121,7 @@ r('glitchcity','GLITCH CITY','MUS_CAVE_OF_ORIGIN','ROUTE',v=dict(west='strandsta
  t=[('pom','Zero','PORYGON2 56,ELECTRODE 55',"I have been standing here since version one! Finally, somebody moves!","That was not in the script.","I would walk with you, but my legs are only for show.")],
  n=[('little_girl',"This is my house. That is also my house. I live in the other one."),('old_man',"Nice weather. Nice weather. Nice wea"),('old_man',"Do not mind him. He is me from Tuesday.")],
  h=[('mom',"Oh! You are home early. ...You are not mine, are you?"),('woman_4',"There were stairs in this room. We are getting used to it."),('mom',"Oh! You are home early. ...Did I already say that?"),('scientist_1',"I came to find out what is wrong here.|I found it. I put it back.")])
-r('spoorroute','SPOORROUTE','MUS_ROUTE113','ROUTE',weer=W_,v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
+r('spoorroute','SPOORROUTE','MUS_FU_ROUTE','ROUTE',weer=W_,v=dict(noord='zoutvlakte.zuid',zuid='schroothoop.noord'),
  i='GREAT_BALL SUPER_POTION PARALYZE_HEAL',
  t=[('hik','Ezequiel','MAGNEMITE 17,NACLI 18',"I am following the rails to see where they go! You go first!","You go first again.","They go to the scrapyard. Everybody told me that. I wanted to be surprised.")],
  n=[('worker_m',"I check these rails every week. No train in years, but nobody told me to stop."),('poke:GROWLITHE',"GROWLITHE: Raff!")])
@@ -228,7 +228,7 @@ r('tafelberg','TAFELBERG','MUS_ROUTE120','ROUTE',weer=W_,v=dict(noord='nevelwoud
  i='EARTH_PLATE RARE_CANDY MAX_REVIVE ULTRA_BALL FULL_RESTORE',
  t=[('cof','Emperatriz','VICTREEBEL 65,GLISCOR 65,LANYMPH 65',"Everything up here has been alone for a very long time. Me since Thursday.","Company at last.","I saw something small and pink above the falls. It looked at me as if I was the rare one.")],
  n=[('old_man',"The top is flat. I climbed for two days to stand on something flat. We have flat at home."),('poke:BELLSPROUT',"BELLSPROUT: Bell, bell.")])
-r('rivierroute','RIVIERROUTE','MUS_ROUTE119','ROUTE',v=dict(noord='smeltkroes.zuid',west='rivierdorp.oost'),
+r('rivierroute','RIVIERROUTE','MUS_FU_JUNGLE','ROUTE',v=dict(noord='smeltkroes.zuid',west='rivierdorp.oost'),
  i='MAX_POTION ULTRA_BALL MYSTIC_WATER REVIVE',
  t=[('fis','Primitivo','GYARADOS 65,DREDNAW 65',"The river took my boat, my hat and my lunch! What do you want?","Take the win. Everything else is gone.","Downstream it is all under water. The trees do not mind."),
     ('cou','Santiago','MOSAGUAR 66,HERACROSS 65,FLOATZEL 65',"I paddled here from the coast against the current! You are not the hardest thing today!","Second hardest.","Rest in the village downstream. The nurse there does not ask questions. She does sigh.")],
@@ -305,18 +305,18 @@ r('diepejungle','DIEPE JUNGLE','MUS_FU_RAINFOREST','TOWN',v=dict(oost='verdronke
   ('expert_f',"This is the meeting house. We meet every evening. Tonight we discuss who keeps bringing up the roof."),('boy_3',"The big tree is hollow. I am not allowed to say what is in it. Leaves. It is leaves."),('lass',"The LEADER came for one night to look at a comet. That was in my mother's time.")],
  i='COMET_SHARD BIG_NUGGET',d=dict(g_ster="The door is as cold as a clear night. A note says: GYM closed for now. Look up in the meantime."),
  pc=('scientist_1',"The nurse here heals anything. I came in with a broken telescope."),mart=('little_girl',"They have one ice cream. It is not for sale. I look at it every day."))
-r('jungleafdaling','JUNGLE-AFDALING','MUS_ROUTE119','ROUTE',v=dict(noord='startstad.jungle',sneeuw='sneeuwbergen.zuid'),var='VAR_SIELO_JUNGLE',
+r('jungleafdaling','JUNGLE-AFDALING','MUS_FU_JUNGLE','ROUTE',v=dict(noord='startstad.jungle',sneeuw='sneeuwbergen.zuid'),var='VAR_SIELO_JUNGLE',
  i='MAX_ELIXIR',
  t=[('hik','Hipolito','GOLEM 68,TOUCANNON 68',"Snow at the top, jungle at the bottom! I packed for both and I am carrying all of it!","At least my bag is lighter. Emotionally.","Take a layer off at every staircase. By the bottom you will be ready for the beach.")],
  n=[('picnicker',"Four roads meet on this mountain. I have been to all of them, looking for the fifth.")])
-r('jungleafdaling2','JUNGLE-AFDALING','MUS_ROUTE119','ROUTE',v={},
+r('jungleafdaling2','JUNGLE-AFDALING','MUS_FU_JUNGLE','ROUTE',v={},
  i='FULL_RESTORE',
  n=[('old_man',"I walk up on Monday and down on Thursday. My doctor said to take the stairs."),('poke:TOUCANNON',"TOUCANNON: Kra-kow!")])
-r('jungleafdaling3','JUNGLE-AFDALING','MUS_ROUTE119','ROUTE',v={},
+r('jungleafdaling3','JUNGLE-AFDALING','MUS_FU_JUNGLE','ROUTE',v={},
  i='ULTRA_BALL MIRACLE_SEED',
  t=[('coo','Maximo','SCOLIPEDE 69,HERACROSS 68,VIGOROTH 68',"I came down the fast way! I fell!","Down again.","The long way is behind you, the short way is under you.")],
  n=[('poke:PINSIR',"PINSIR: Tsssk!")])
-r('jungleafdaling4','JUNGLE-AFDALING','MUS_FU_RAINFOREST','ROUTE',v=dict(oost='diepejungle.west',zuid='oerwouddorp.noord',zwam='zwammenrijk.zuid'),
+r('jungleafdaling4','JUNGLE-AFDALING','MUS_FU_JUNGLE','ROUTE',v=dict(oost='diepejungle.west',zuid='oerwouddorp.noord',zwam='zwammenrijk.zuid'),
  i='BIG_MUSHROOM MAX_REVIVE',
  n=[('girl_3',"The big tree is hollow. I shouted into it and somebody shouted back. It was not my voice."),('expert_f',"The jungle grows over the path every night. Every morning it is there again. Nobody knows who does that.")])
 r('zwammenrijk','ZWAMMENRIJK','MUS_FU_RAINFOREST','UNDERGROUND',v={},

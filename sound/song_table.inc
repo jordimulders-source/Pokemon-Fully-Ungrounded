@@ -626,10 +626,10 @@ gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 617; was mus_fu_vs_trio (uit de ROM)
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
 	song mus_fu_vs_bleb, MUSIC_PLAYER_BGM, 0 @ 619
-	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 620 (vrij)
-	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 621 (vrij)
-	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 622 (vrij)
-	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 623 (vrij)
+	song mus_fu_caltura, MUSIC_PLAYER_BGM, 0 @ 620
+	song mus_fu_route, MUSIC_PLAYER_BGM, 0 @ 621
+	song mus_fu_jungle, MUSIC_PLAYER_BGM, 0 @ 622
+	song mus_fu_helado, MUSIC_PLAYER_BGM, 0 @ 623
 	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 624
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 625; was mus_fu_vs_trainer_b (uit de ROM)
 	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ 626 (vrij)

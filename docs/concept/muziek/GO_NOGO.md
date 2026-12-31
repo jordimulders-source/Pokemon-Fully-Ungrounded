@@ -29,6 +29,8 @@ Een nummer slaagt als meerdere partijen met een eigen lijn elkaar aanvullen bove
 - **Akkoorden** die "te willekeurig" zijn, of juist te melancholisch voor iets episch.
 
 ### 4. Soort nummer
+- **Nummers in serie maken** (Jordi, 31 dec: "Vrijwel elk nummer klinkt ook hetzelfde ongeacht genre [...] zelfde toonhoogte van de bas, zelfde ritme, zelfde setje instrumenten"; "muziek echt per nummer moeten gaan bouwen"). Metingen: `kandidaten/README.md`.
+- **Een genre-etiket op een vaste begeleiding** (Jordi, 31 dec: "en daardoor zijn het dus geen echte genres"). Bas, slagwerk, bezetting en opbouw komen uit het genre zelf, gemeten aan echte nummers, vóór de eerste melodienoot.
 - Een gewoon trainergevecht is geen boss fight. Een gevecht is nooit "melancholisch traag" en ook niet "teveel freestyle, geen battle theme".
 - Salsa is van Keccles, dembow van La Banda, de onregelmatige gitaarriff van Bleb Florp en Klunp.
 - Geen melodie van een bestaand nummer. Goedgekeurde nummers blijven af. Agents schrijven geen losse partijen ("alsof elke agent een ander nummer wilde maken").

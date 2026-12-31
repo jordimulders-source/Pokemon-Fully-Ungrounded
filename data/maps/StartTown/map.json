@@ -2,7 +2,7 @@
   "id": "MAP_START_TOWN",
   "name": "StartTown",
   "layout": "LAYOUT_START_TOWN",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_FU_CALTURA",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_START_TOWN",
   "requires_flash": false,

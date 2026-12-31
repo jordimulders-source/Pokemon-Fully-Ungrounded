@@ -2,7 +2,7 @@
   "id": "MAP_RIVIERROUTE_HOUSE2",
   "name": "Rivierroute_House2",
   "layout": "LAYOUT_HOUSE2",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_FU_JUNGLE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RIVIERROUTE",
   "requires_flash": false,

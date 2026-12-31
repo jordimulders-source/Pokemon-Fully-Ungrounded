@@ -69,3 +69,15 @@ Vraag: "probeer er maar een paar uit". `solo/`, script `tools/grounded/gym_solo_
 | 3 | lage riff tegen hoge gitaar, met gaten voor de drums | snareroffel | 7,7 s |
 | 4 | twee gitaren tweestemmig (extra stem op de GBA) | in drieen, 165 bpm | 8,7 s |
 | 5 | rustig, dan steeds hoger boven de roffel | opbouw van het slotstuk, 210 bpm | 9,1 s |
+
+**Oordeel Jordi (31 dec, letterlijk):** "ja de drums rollen goed, ik wilde eigenlijk het nummer beginnen met een shreddende gitaar die helemaal los gaat". Welke drumclip precies is niet gezegd; de drums van ronde 1 blijven staan. De solo's van ronde 1 zijn dus te rustig.
+
+## Shredintro's, ronde 2 (31 dec, wacht op Jordi)
+`shred/`, script `tools/grounded/gym_shred_proef.py`. Zelfde gitaar en drums, eigen noten, 11 tot 13 noten per seconde (ronde 1: 2 tot 7). Uitzondering op "een instrument doet alles": Jordi vraagt er hier om, en alleen in de intro.
+
+| Clip | Idee | Drums | Gevecht op |
+|---|---|---|---|
+| 1 | tapping over wisselende akkoorden, dan een loop omhoog en een duik | dubbele basdrum | 7,7 s |
+| 2 | trapjes, dan tremolo die steeds hoger klimt | slotstuk | 9,1 s |
+| 3 | gitaar gilt eerst een maat alleen, daarna de snelste (16,5 per seconde) | invallend na 1,9 s | 7,7 s |
+| 4 | van alles wat: loop, gil, tapping, klim | slotstuk | 9,1 s |

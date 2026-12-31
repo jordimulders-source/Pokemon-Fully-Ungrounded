@@ -40,6 +40,9 @@ enum FuBattleBg
     FU_BG_GYM_FIRE,
     FU_BG_GYM_BUG,
     FU_BG_GYM_GRASS,
+    FU_BG_GYM_DRAGON,
+    FU_BG_GYM_ICE,
+    FU_BG_GYM_POISON,
     FU_BG_COUNT,
 };
 

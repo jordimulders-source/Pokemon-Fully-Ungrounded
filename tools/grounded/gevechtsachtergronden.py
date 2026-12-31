@@ -548,6 +548,16 @@ def kosmos():
     return s
 
 
+# ================================================================ kaartcellen
+# In de tool en in filmkaarten: 12 bits tegelnummer (samen hooguit 4096: vast + voorraad), 2 bits spiegeling, 2 bits palet. De gewone kaart van een scene gaat
+# rechtstreeks naar het videogeheugen en heeft de vorm van de GBA (10 bits tegelnummer, dus 1024; daar staan nooit meer dan 512 tegels in).
+FILM_TEGELS = 1 << 12
+PLEKKEN = np.array((2, 3, 4, 7))                       # paletten in het geheugen; in dezelfde volgorde in sFilmCellHigh (src/fu_battle_bg.c)
+def filmcel(nr, hf, vf, p): return nr | hf << 12 | vf << 13 | p << 14
+def gba_kaart(k):
+    assert ((k & 0xFFF) < 512).all(); return (k & 0xFFF) | (k >> 12 & 3) << 10 | PLEKKEN[k >> 14] << 12
+
+
 # ================================================================ inpakken: vier paletten van 15 (kleur 1 is het verloop), tegels, tilemap
 def inpakken(s):
     kl = np.array(s.kleur, float)                      # n x 3 tijden x rgb
@@ -621,7 +631,7 @@ def inpakken(s):
             break
         else:
             hf = vf = 0; idx[q.tobytes()] = len(sheet); sheet.append(q); z = q
-        e = idx[z.tobytes()] | hf << 10 | vf << 11 | (2, 3, 4, 7)[p] << 12
+        e = filmcel(idx[z.tobytes()], hf, vf, p)
         kaart = kaarten[t[0] // 14]; kaart[t[0] % 14, t[1]] = kaart[t[0] % 14, t[1] + 32] = e
     for f in s.films: f['uit'], f['kaart'] = {}, {}
     for f, t, i, y0 in film_plek:
@@ -630,7 +640,8 @@ def inpakken(s):
         if i == 0:                                     # beeld 0 = precies het gewone beeld, ook na het vervangen van kleuren
             bt = t if basis_n > H else 0; f['uit'][t][0] = img[bt * H + y:bt * H + y + h, x:x + b].copy()
             f['kaart'][t][0] = kaarten[bt][y // 8:(y + h) // 8, x // 8:(x + b) // 8].copy()
-    img, kaarten = img[:basis_n], kaarten[:basis_n // H]
+    img, kaarten = img[:basis_n], [gba_kaart(k) for k in kaarten[:basis_n // H]]
+    assert len(sheet) <= FILM_TEGELS, (s.naam, len(sheet), 'tegels: een filmcel kan er hooguit', FILM_TEGELS, 'aan')
     os.makedirs(OUT, exist_ok=True)
     # Vanaf tegel 512 staat de tilemap van het menu in het videogeheugen. Past alles eronder, dan staat alles vast; anders worden de tegels die alleen
     # in filmbeelden voorkomen pas geladen als hun beeld aan de beurt is (elk film een eigen rij plekken: slot).
@@ -638,7 +649,7 @@ def inpakken(s):
     if len(sheet) > 512:
         s.voorraad, sheet = sheet[vast_n:], sheet[:vast_n]; in_beeld = vast_n
         for f in s.films:
-            f['slot'] = in_beeld; in_beeld += max(int(((k & 1023) >= vast_n).sum()) for l in f['kaart'].values() for k in l)
+            f['slot'] = in_beeld; in_beeld += max(int(((k & 0xFFF) >= vast_n).sum()) for l in f['kaart'].values() for k in l)
     assert in_beeld <= 512, (s.naam, vast_n, in_beeld)
     s.vast_n = vast_n
     # finale: stukken van 128 tegels, zodat de game ze over een paar beeldjes kan uitpakken zonder te haperen
@@ -778,7 +789,8 @@ R6 = (('bos', 'kruinwoud_2', 'kruinwoud'), ('bos', 'astrazonas', 'astrazonas'), 
       ('droom', 'feewereld_2', 'feewereld'), ('droom', 'krimpwereld_2', 'krimpwereld'), ('droom', 'zwammenrijk_2', 'zwammenrijk'), ('droom', 'wolken_2', 'wolken'),
       ('grot', 'ijsgrot_2', 'ijsgrot'), ('grot', 'lagunegrot_2', 'lagunegrot'), ('grot', 'kratergrot_2', 'kratergrot'),
       ('duister', 'spooktunnel_2', 'spooktunnel'), ('duister', 'onweersmoeras_2', 'onweersmoeras'), ('duister', 'schroothoop_2', 'schroothoop'),
-      ('gym', 'gym_ground_2', 'gym_ground'), ('gym', 'gym_fire_2', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'))
+      ('gym', 'gym_ground_2', 'gym_ground'), ('finale_fire_a', 'gym_fire_a', 'gym_fire'), ('gym', 'gym_bug_2', 'gym_bug'), ('gym', 'gym_grass_2', 'gym_grass'),
+      ('finale_dragon', 'gym_dragon', 'gym_dragon'), ('finale_ice', 'gym_ice', 'gym_ice'), ('gym_poison', 'gym_poison', 'gym_poison'))
 # De zaal gaat los bij de laatste Pokemon van een gymleider. groep = bestand in r6 met de standen; beelden = (beeld, beeldjes, schudden 0-6 pixels,
 # lichtflits 0-12: hooguit een per finale); de eerste zes lopen mee met de worp van de laatste Pokemon (de bal gaat open na 38 beeldjes, vanaf 42 zie je de Pokemon; het grote moment dus op 42-44); elk beeld en elke stand is een gewone scene uit de groep (mag dus bewegen: banden, kringen, films), minstens 7 beeldjes in beeld;
 # landing = (beeldjes, schudden, flits) voor de eerste stand, daarna komt de laatste Pokemon het veld op; worp = alleen bij een lange finale: die begint dan meteen na de woorden
@@ -787,9 +799,9 @@ FINALES = {
     'gym_ground': dict(groep='finale', beelden=[('finale_ground_b1', 7, 1, 0), ('finale_ground_b2', 7, 2, 0), ('finale_ground_b3', 7, 3, 0), ('finale_ground_b4', 7, 4, 0),
                                                 ('finale_ground_b5', 7, 3, 0), ('finale_ground_b6', 7, 3, 0), ('finale_ground_b7', 12, 4, 6), ('finale_ground_b8', 14, 2, 0)],
                        landing=(20, 0, 0), standen=['finale_ground_1', 'finale_ground_2', 'finale_ground_3', 'finale_ground_4']),
-    'gym_fire': dict(groep='finale_fire', beelden=[('finale_fire_b1', 7, 0, 0), ('finale_fire_b2', 7, 1, 0), ('finale_fire_b3', 7, 1, 0), ('finale_fire_b4', 7, 2, 0),
-                                                  ('finale_fire_b5', 7, 0, 0), ('finale_fire_b6', 7, 1, 0), ('finale_fire_b7', 12, 4, 6), ('finale_fire_b8', 14, 2, 0)],
-                     landing=(20, 0, 0), standen=['finale_fire_1']),
+    'gym_fire': dict(groep='finale_fire_a', beelden=[('finale_fire_a_b1', 7, 1, 0), ('finale_fire_a_b2', 7, 1, 0), ('finale_fire_a_b3', 7, 2, 0), ('finale_fire_a_b4', 7, 2, 0), ('finale_fire_a_b5', 7, 2, 0),
+                                                    ('finale_fire_a_b6', 7, 3, 0), ('finale_fire_a_b7', 12, 4, 6), ('finale_fire_a_b8', 12, 2, 0), ('finale_fire_a_b9', 12, 1, 0)],
+                     landing=(20, 0, 0), standen=['finale_fire_a_1']),
     'gym_grass': dict(groep='finale_grass', beelden=[('finale_grass_b1', 11, 1, 0), ('finale_grass_b2', 10, 2, 0), ('finale_grass_b3', 10, 3, 0), ('finale_grass_b4', 11, 3, 0),
                                                     ('finale_grass_b5', 14, 4, 6), ('finale_grass_b6', 12, 2, 0), ('finale_grass_b7', 14, 0, 0)],
                       landing=(20, 0, 0), standen=['finale_grass_1', 'finale_grass_2']),
@@ -797,6 +809,15 @@ FINALES = {
                                                                             ('finale_cosmic_b5', 12, 3, 0), ('finale_cosmic_b6', 12, 3, 0), ('finale_cosmic_b7', 12, 2, 0), ('finale_cosmic_b8', 12, 2, 0),
                                                                             ('finale_cosmic_b9', 15, 1, 0), ('finale_cosmic_b10', 18, 0, 0)],
                    landing=(20, 0, 0), standen=['finale_cosmic_1', 'finale_cosmic_2', 'finale_cosmic_3']),
+    'gym_dragon': dict(groep='finale_dragon', beelden=[('finale_dragon_b1', 9, 1, 0), ('finale_dragon_b2', 9, 1, 0), ('finale_dragon_b3', 9, 2, 0), ('finale_dragon_b4', 8, 3, 0), ('finale_dragon_b5', 8, 3, 0),
+                                                       ('finale_dragon_b6', 7, 4, 6), ('finale_dragon_b7', 8, 4, 0), ('finale_dragon_b8', 9, 3, 0), ('finale_dragon_b9', 9, 2, 0), ('finale_dragon_b10', 9, 0, 0)],
+                       landing=(20, 0, 0), standen=['finale_dragon_1']),
+    'gym_ice': dict(groep='finale_ice_2', beelden=[('finale_ice_2_b1', 9, 1, 0), ('finale_ice_2_b2', 8, 1, 0), ('finale_ice_2_b3', 8, 2, 0), ('finale_ice_2_b4', 9, 2, 0), ('finale_ice_2_b5', 9, 3, 0),
+                                                   ('finale_ice_2_b6', 8, 5, 6), ('finale_ice_2_b7', 8, 4, 0), ('finale_ice_2_b8', 9, 3, 0), ('finale_ice_2_b9', 10, 2, 0), ('finale_ice_2_b10', 12, 1, 0)],
+                    landing=(20, 0, 0), standen=['finale_ice_2_1']),
+    'gym_poison': dict(groep='finale_poison', beelden=[('finale_poison_b1', 9, 0, 0), ('finale_poison_b2', 9, 0, 0), ('finale_poison_b3', 8, 0, 0), ('finale_poison_b4', 8, 1, 0),
+                                                      ('finale_poison_b5', 9, 1, 0), ('finale_poison_b6', 14, 3, 5), ('finale_poison_b7', 12, 1, 0), ('finale_poison_b8', 12, 0, 0)],
+                       landing=(20, 0, 0), standen=['finale_poison_1']),
 }
 if __name__ == '__main__':
     main()

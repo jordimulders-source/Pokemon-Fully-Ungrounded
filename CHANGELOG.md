@@ -10709,3 +10709,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2401] - Bug-gym met echte Pokémon gevraagd; kleine sprites op maat
 - De vragen voor de Bug-gym in de Gemini-balie gaan nu over echte Pokémon, met bijlagen: praalwagens van Ledyba, Caterpie en Yanma (elk een eigen taak), de hal en de stoet.
 - Batango, Slakoth, Smeargle en Flamigo kwamen precies op maat terug. Kleuren en omlijning aangepast aan de echte overworlds (`extra_sprites/R8.md`); nog niet in de ROM.
+
+### [v.0.0.2402] - Het afrobeat battle theme van Jordi staat in de ROM
+- Jordi's ingehumde afrobeat-idee is een heel nummer geworden: zaag-intro, hoorns, pianosolo, trompetsolo, climax en herhaling (`MUS_FU_AFRO`, in de jukebox als "Battle! Afrobeat"). Nog aan geen gevecht gekoppeld; het personage is open.
+- Nieuwe klanken: blazersgroep, piano en solotrompet (605 KB). Getest in de emulator: 3846 noten, 0 weg, hooguit 10 kanalen.
+- Details: `docs/concept/muziek/afrobeat/README.md`.

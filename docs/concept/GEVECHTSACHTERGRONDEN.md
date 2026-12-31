@@ -53,6 +53,7 @@
 |---|---|
 | legendaries | Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo |
 | op de planning | Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal in de diepzee, industriële facility (`DUNGEONS.md`, `IDEEEN_OPEN.md`) |
+| Bleb Florp | eigen achtergrond (Jordi, 31 dec: "nog een bleb florp achtergrond ook, daar mag je helemaal los gaan"); hun ringenpatroon, dadaïstisch, zie `VERHAAL.md` en `sprites/dada_team/SPEC.md` |
 | in gebouwen | binnen in de Temple of Change, cable station van La Caltura, een café of eetzaal, een gewone woonkamer, schuilplaats van La Banda, kantoor van de corporatie |
 
 Los daarvan: Cueva Club en Outer Sielo (versie 3) wachten op Jordi, en de gyms horen bij `GYM_FINALES.md`.

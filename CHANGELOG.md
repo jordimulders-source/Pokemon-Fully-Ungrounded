@@ -10503,3 +10503,21 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Cosmic: het platform wordt gelanceerd, dwars door de wolken naar de ruimte, met planeten en een zwart gat.
 - Een lange finale kan nu al beginnen vlak na de woorden van de gymleader. Eén zwarte beeldlijn bij het opengaan van een bal is opgelost, in alle gevechten met een eigen achtergrond.
 - Samen 283 KB in de ROM.
+
+### [v.0.0.2355] - Overworlds ronde 2: vier beelden binnen
+- Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2356] - Overworlds ronde 2: alle acht binnen
+- Pumakay, Kunturay, Yakuray en Regicosmo ronde 3 pixel voor pixel overgenomen, in de kleuren van hun front (Regicosmo ook in Gemini's kleuren).
+- Gerepareerd: derde rank op de rug van Pumakay weg, kop van Kunturay, snavel van Picapau, bruin van Scrapstack. Mamallpa mag groot blijven (Jordi). Wacht op zijn oordeel, niets in de ROM.
+
+### [v.0.0.2357] - Vijf overworlds erbij in de game
+- Regicosmo, Pumakay, Mamallpa, Scrapstack en Yakuray hebben een eigen overworld, ook als shiny. Scrapstack staat al echt in Rusty Rails; de rest gaat mee in de ROM zodra ze op een kaart staan.
+- Stilstaande overworlds laden nog maar drie beelden in plaats van zes. Daardoor passen twee grote soorten samen op het scherm; drie tegelijk nog niet.
+- Picapau en Kunturay gaan opnieuw (Jordi): ronde 3 staat in de balie. Dertien modellen bekeken; vijf krijgen een ronde 2.
+- Vanaf nu wordt alles op Sielo-kaarten getest, niet meer op de testkaart van Emerald (Jordi).
+
+### [v.0.0.2358] - Dertien beelden uit de balie verwerkt
+- Op ware grootte uitgeknipt, niets hertekend: Hexpress met wagons van Wagogogon als rijdende trein, Altaria en Swablu die vliegen, Hydreigon die ontwaakt, Picapau die roffelt.
+- Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
+- Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.

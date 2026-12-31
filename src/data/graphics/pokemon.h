@@ -27799,6 +27799,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Scrapstack[] = INCGFX_U8("graphics/pokemon/scrapstack/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    OW_PIC_STORAGE const u32 gObjectEventPic_Scrapstack[] = INCGFX_COMP("graphics/pokemon/scrapstack/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    OW_PIC_STORAGE const u16 gOverworldPalette_Scrapstack[] = INCGFX_U16("graphics/pokemon/scrapstack/overworld_normal.pal", ".gbapal");
+    OW_PIC_STORAGE const u16 gShinyOverworldPalette_Scrapstack[] = INCGFX_U16("graphics/pokemon/scrapstack/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
     const u32 gMonFrontPic_Wagogogon[] = INCGFX_U32("graphics/pokemon/wagogogon/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Wagogogon[] = INCGFX_U16("graphics/pokemon/wagogogon/normal.pal", ".gbapal");
     const u32 gMonBackPic_Wagogogon[] = INCGFX_U32("graphics/pokemon/wagogogon/back.png", ".4bpp.smol");
@@ -28590,6 +28597,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Regicosmo[] = INCGFX_U8("graphics/pokemon/regicosmo/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    OW_PIC_STORAGE const u32 gObjectEventPic_Regicosmo[] = INCGFX_COMP("graphics/pokemon/regicosmo/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    OW_PIC_STORAGE const u16 gOverworldPalette_Regicosmo[] = INCGFX_U16("graphics/pokemon/regicosmo/overworld_normal.pal", ".gbapal");
+    OW_PIC_STORAGE const u16 gShinyOverworldPalette_Regicosmo[] = INCGFX_U16("graphics/pokemon/regicosmo/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
     const u32 gMonFrontPic_Kunturay[] = INCGFX_U32("graphics/pokemon/kunturay/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Kunturay[] = INCGFX_U16("graphics/pokemon/kunturay/normal.pal", ".gbapal");
     const u32 gMonBackPic_Kunturay[] = INCGFX_U32("graphics/pokemon/kunturay/back.png", ".4bpp.smol");
@@ -28606,6 +28620,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Pumakay[] = INCGFX_U8("graphics/pokemon/pumakay/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    OW_PIC_STORAGE const u32 gObjectEventPic_Pumakay[] = INCGFX_COMP("graphics/pokemon/pumakay/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    OW_PIC_STORAGE const u16 gOverworldPalette_Pumakay[] = INCGFX_U16("graphics/pokemon/pumakay/overworld_normal.pal", ".gbapal");
+    OW_PIC_STORAGE const u16 gShinyOverworldPalette_Pumakay[] = INCGFX_U16("graphics/pokemon/pumakay/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
     const u32 gMonFrontPic_Yakuray[] = INCGFX_U32("graphics/pokemon/yakuray/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Yakuray[] = INCGFX_U16("graphics/pokemon/yakuray/normal.pal", ".gbapal");
     const u32 gMonBackPic_Yakuray[] = INCGFX_U32("graphics/pokemon/yakuray/back.png", ".4bpp.smol");
@@ -28614,6 +28635,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Yakuray[] = INCGFX_U8("graphics/pokemon/yakuray/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    OW_PIC_STORAGE const u32 gObjectEventPic_Yakuray[] = INCGFX_COMP("graphics/pokemon/yakuray/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    OW_PIC_STORAGE const u16 gOverworldPalette_Yakuray[] = INCGFX_U16("graphics/pokemon/yakuray/overworld_normal.pal", ".gbapal");
+    OW_PIC_STORAGE const u16 gShinyOverworldPalette_Yakuray[] = INCGFX_U16("graphics/pokemon/yakuray/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
     const u32 gMonFrontPic_Mamallpa[] = INCGFX_U32("graphics/pokemon/mamallpa/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Mamallpa[] = INCGFX_U16("graphics/pokemon/mamallpa/normal.pal", ".gbapal");
     const u32 gMonBackPic_Mamallpa[] = INCGFX_U32("graphics/pokemon/mamallpa/back.png", ".4bpp.smol");
@@ -28622,6 +28650,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Mamallpa[] = INCGFX_U8("graphics/pokemon/mamallpa/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    OW_PIC_STORAGE const u32 gObjectEventPic_Mamallpa[] = INCGFX_COMP("graphics/pokemon/mamallpa/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    OW_PIC_STORAGE const u16 gOverworldPalette_Mamallpa[] = INCGFX_U16("graphics/pokemon/mamallpa/overworld_normal.pal", ".gbapal");
+    OW_PIC_STORAGE const u16 gShinyOverworldPalette_Mamallpa[] = INCGFX_U16("graphics/pokemon/mamallpa/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FU_SOORTEN
 // FU_SOORTEN_END
 

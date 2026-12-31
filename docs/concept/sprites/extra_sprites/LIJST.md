@@ -13,14 +13,14 @@ Alle 89 taken staan in de Gemini-balie. Gemaakt door `maak.py` (dit bestand en `
 ## Overworld eerst (8)
 | Beeld | Waarvoor | Stand |
 |---|---|---|
-| Scrapstack, overworld | Staat nu als plaatshouder (de Substitute-pop) tussen het schroot in Rusty Rails. | besloten |
+| Scrapstack, overworld | Staat nu als plaatshouder (de Substitute-pop) tussen het schroot in Rusty Rails. | **af** |
 | Picapau, overworld | Copa Cabaña draait op de stroom van Picapau; hij hoort daar dus rond te lopen. | besloten |
-| Mamallpa, overworld | Legendary. Staat in de wereld vóór het gevecht dat jouw verhaal afsluit. | besloten |
+| Mamallpa, overworld | Legendary. Staat in de wereld vóór het gevecht dat jouw verhaal afsluit. | **af** |
 | Kunturay, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
-| Pumakay, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
-| Yakuray, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | besloten |
+| Pumakay, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | **af** |
+| Yakuray, overworld | Legendary van het Realm Trio, staat in de wereld als je hem vindt. | **af** |
 | Regiaqua, overworld | Legendary. Staat in de wereld als je hem vindt. | **af** |
-| Regicosmo, overworld | Legendary. Staat in de wereld als je hem vindt. | besloten |
+| Regicosmo, overworld | Legendary. Staat in de wereld als je hem vindt. | **af** |
 
 ## Overworld erbij (45)
 | Beeld | Waarvoor | Stand |

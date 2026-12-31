@@ -13,3 +13,5 @@ Besluiten van de lijn: `../spooktrein_fase1_2/SPEC.md`. Model: `model/model.png`
 - Jordi (16 nov), daarna: "ja en er mag dus overlap zijn, sommige stukken liggen op andere stukken, en dat je die andere stukken dan niet volledig ziet is niet erg".
 - Jordi (16 nov) bij r5: "beter, alleen die staaf lijkt te zweven, omdat je rechte lijnen ehbt gebruikt. Nu lijkt het net een rijdende kar".
 - Ogen (Jordi, 16 nov): variant D "door het kleurgebruik" (`ogen/D_ovaal_glans.png`); daarna eindkeuring "qua lijnen, schaduw, kleuren, dragonflycave, gen 3 sprite etc".
+
+- **Overworld (31 dec):** `overworld/af/` (voor, achter, opzij; ook shiny). Aangesloten; staat in Rusty Rails in plaats van de Substitute-pop.

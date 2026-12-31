@@ -32,7 +32,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers". Verduidelijkt: "nee ik bedoel dat we alle reizigers hebben, maar dat er meer dan normaal zijn is prima". Dus geen reizigers meer erbij. Daarna: "maar ook nog wat meer type specifieke" (classes).
 
-**Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 56 en 70 (acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
+**Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 60 en 74, met Astronaut, Devil Dancer, Occultist en Birthday Girl (acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
 
 **Even geen suggesties (Jordi, 31 dec), letterlijk:** "doe nog even geen suggesties, ik bedenk nieuwe trainer classes". Dus alleen noteren wat hij noemt, tot hij erom vraagt.
 
@@ -49,8 +49,8 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 - Jordi, 31 dec, letterlijk: "Tour guide, vrouwelijk"; "Nurse, beide geslachten"; "Wine cellar, beide geslachten" (later: "een wijnkenner is grappiger, een sommelier maar daar wilde ik een soort woordgrap mee maken"; naam: **Snobmelier**, "Snobmelier goeie"); "Coffee farmer, man"; "spook conducteur, man"; "Disco fever, man en vrouw"; "La Banda grunt, man en vrouw"; "La Banda leider wordt een vrouw"; "La Banda onderbosses, 2 mannen, 1 vrouw"; "Surfer, man en vrouw".
 - Ideeën van Claude, reactie van Jordi (31 dec), letterlijk: "stargazer is goed, maar die moet dan heel hysterisch zijn, miner is goed, luchador is dat niet te mexicaans? tango duo ook goed, diver ook goed. Maar die kom je juist onder water tegen". Dus erin: Stargazer, Miner, Tango Duo (dubbelgevecht), Diver (trainer onder water). Luchador/Luchadora: niet ("Ja luchadora niet"). Forager en Llama Herder: niet genoemd, dus niet. Door de Tango Duo vervalt het geparkeerde tango-idee voor Expert ♀.
 - Jordi, 31 dec, letterlijk: "astronaut zou ik wel erbij willen". Let op: gymleader Cosmo draagt al een astronautenpak in Master Ball-kleuren.
-- Typespecifieke voorstellen van Claude (31 dec, wacht op Jordi): Hielero (Ice), Fossil Hunter (Dragon/Rock), Scrapper (Steel), Fumigator (Poison), Devil Dancer (Dark/Fire), Quinceañera (Fairy).
-- Techniek: `gTrainerClasses[].name` is 13 bytes (12 tekens); "Cruise Guests" en "Coffee Farmer" hebben er 13: veld vergroten bij het inbouwen.
+- Typespecifieke classes, Jordi, 31 dec, letterlijk: "devil dancer male en dan voor female nog occultist en dioe maar de birthday girl ook". Dus Devil Dancer (man; danser met duivelsmasker, diablada van Oruro; Dark), Occultist (vrouw) en Birthday Girl (de Quinceañera: meisje in enorme baljurk; Fairy). Hielero, Fossil Hunter, Scrapper en Fumigator noemde hij niet.
+- Techniek: `gTrainerClasses[].name` is 13 bytes (12 tekens); "Cruise Guests", "Coffee Farmer" en "Birthday Girl" hebben er 13: veld vergroten bij het inbouwen.
 
 **Gemini-balie (28 dec):** open prompts staan in de telefoon-app, met sjablonen voor een nieuwe front of overworld en alle trainerfoto's als bijlage: `tools/grounded/gemini_app/README.md`.
 

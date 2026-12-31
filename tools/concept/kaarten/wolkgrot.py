@@ -25,6 +25,26 @@ def schicht(c,mx):
             elif D<1.5: c.p(X,y,DONDER[1])
             elif D<3.3: c.p(X,y,DONDER[3])
             elif D<5.5: c.p(X,y,DONDER[4])
+def wolkgrotje(W=192,H=88,mx=104):
+    """klein gat in de bovenste laag van de wolkentoren, voor een voorwerp of een Pokémon. De pluimen groeien uit de laag zelf (Jordi, 31 dec: "organisch vast te maken aan de bovenste verdieping").
+    Bewust scheef: hoge top links, lage rechts, brede lage opening. Een gespiegelde ronde berg leek op "hoofd van een mens" (Jordi)."""
+    c=C(W,H); y1=H-1; G=hx('9080b8','685c94','484e74')
+    A=[(60,26,25,0),(28,48,17,0),(92,40,18,0),(150,50,19,0),(122,52,15,0),(10,66,10,0),(46,58,21,0),(176,68,13,0),(78,62,16,0),(140,70,15,0),(26,74,12,0)]     # x, y, straal, kleur; achter naar voren
+    B=[(66,77,11,0),(82,79,8,0),(130,78,9,0),(156,79,8,0),(44,79,8,0)]
+    def pluim(i,cx,cy,r,k):
+        for y in range(max(0,cy-r-1),min(H,cy+r+2)):
+            for x in range(max(0,cx-r-1),min(W,cx+r+2)):
+                d=math.hypot(x-cx,y-cy); s=(y-cy)/r+.3*(x-cx)/r
+                if d<=r+.3: g=.10*abs(math.sin((x-cx)*.36+i)); c.p(x,y,LICHT[0 if r-d<2.6 and s<.1 else 1 if s<.55-g else 2 if s<.86-g else 3])
+                elif d<=r+1.3 and s<-.35 and c.a[y,x,3]>0: c.p(x,y,LICHT[2])                                  # alleen linksboven een zacht lijntje: geen krullen
+    for i,q in enumerate(A): pluim(i,*q)
+    for y in range(60,y1+1):
+        w=15*math.sqrt(max(0,1-((78-y)/17)**2)) if y<78 else 15
+        for x in range(W):
+            g=w-abs(x+.5-mx)
+            if g>=0: q=min(g,(y-60)*.7); c.p(x,y,G[0 if q<2.5 else 1 if q<5 else 2])
+    for i,q in enumerate(B): pluim(i,*q)
+    return c
 def wolkgrot(open_=True,W=112,H=88,donder=False,rand=False):
     """donder=True: dezelfde grot van binnen het onweer gezien, helemaal donderwolk (je komt er bovenop uit)"""
     U=16 if rand else 0; W+=2*U                                                                           # met rand: een tegel breder aan elke kant

@@ -25,7 +25,7 @@ def leg6(s):
     """de bus staat stil: zijn schaduw ligt in de kaart, zelfde vorm en tint als onder de huizen, zodat de stenen erdoorheen lopen"""
     for n,cx,cy in getattr(s,'varend',()):
         if n!='bus': continue
-        a=spul6('bus').a[...,3]>0; yb=(cy+1)*16-a.shape[0]+np.flatnonzero(a.any(1))[-1]; xs=np.flatnonzero(a.any(0)); x0,x1=cx*16+xs[0],cx*16+xs[-1]; m=np.zeros((s.ph,s.pw),bool)
+        a=spul6('bus').a[...,3]>0; yb=(cy+1)*16-a.shape[0]+np.flatnonzero(a.any(1))[-1]; xs=np.flatnonzero(a.any(0))+getattr(s,'busdx',0); x0,x1=cx*16+xs[0],cx*16+xs[-1]; m=np.zeros((s.ph,s.pw),bool)
         for d in range(1,7): m[yb-22+d:yb+4-(d>4),x1+d]=True
         m[yb-9:yb+4,x0+6:x1+1]=True; s.donker(m,1)
     return _leg(s)

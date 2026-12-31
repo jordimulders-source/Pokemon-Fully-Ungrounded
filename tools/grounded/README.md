@@ -233,5 +233,6 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `rotom_appliance_icons.py` | itemiconen (24x24, 16 kleuren) voor de Rotom-apparaten. |
 | `snow_tileset.py` | zet de sneeuw-tileset van CinnaYva (Pokémon Essentials-formaat, 2x vergroot) om naar een GBA secondary tileset (data/tilesets/secondary/snow). |
 | `stijlmeting.py` | Meet of graphics uit één game lijken te komen: lijnkleur, lijndikte, aantal kleuren, losse pixels, pixelraster, lichtkant. Gebruik: python3 … |
+| `switi_ow.py` | Zet de bus en de bootjes van Switi Moksi City als losse figuren in de game (64x64, één beeld, elk een eigen palet van 15 kleuren). Bron: de … |
 | `trainer_sprites.py` | zet aangeleverde trainer-art (graphics/grounded/trainers/) om naar GBA-formaat. - Trainerfoto's: 64x64, 15 kleuren + transparant, onder de knieen … |
 | `wrijving.py` | welke lange tonen wrijven? Zoekt per MIDI paren die minstens een kwart samen klinken op een halve toon (1, 11, 13 of 23 halve tonen), en de hoogste … |

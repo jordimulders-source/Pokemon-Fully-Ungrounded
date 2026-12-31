@@ -654,7 +654,7 @@
       "id": "LAYOUT_SMELTKROES",
       "name": "Smeltkroes_Layout",
       "width": 76,
-      "height": 66,
+      "height": 71,
       "primary_tileset": "gTileset_Sielo_smeltkroes0",
       "secondary_tileset": "gTileset_Sielo_smeltkroes1",
       "border_filepath": "data/layouts/Smeltkroes/border.bin",
@@ -1000,6 +1000,28 @@
       "secondary_tileset": "gTileset_Sielo_donderwolken1",
       "border_filepath": "data/layouts/Donderwolken/border.bin",
       "blockdata_filepath": "data/layouts/Donderwolken/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SMELTKROES_ZUID",
+      "name": "SmeltkroesZuid_Layout",
+      "width": 76,
+      "height": 68,
+      "primary_tileset": "gTileset_Sielo_smeltkroes_zuid0",
+      "secondary_tileset": "gTileset_Sielo_smeltkroes_zuid1",
+      "border_filepath": "data/layouts/SmeltkroesZuid/border.bin",
+      "blockdata_filepath": "data/layouts/SmeltkroesZuid/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WOLKHOLTE",
+      "name": "Wolkholte_Layout",
+      "width": 30,
+      "height": 31,
+      "primary_tileset": "gTileset_Sielo_wolkholte0",
+      "secondary_tileset": "gTileset_Sielo_wolkholte1",
+      "border_filepath": "data/layouts/Wolkholte/border.bin",
+      "blockdata_filepath": "data/layouts/Wolkholte/map.bin",
       "layout_version": "emerald"
     }
   ]

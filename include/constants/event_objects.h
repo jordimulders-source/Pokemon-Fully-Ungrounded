@@ -461,6 +461,11 @@ enum
     OBJ_EVENT_GFX_VEEL_GULPIN2,
     OBJ_EVENT_GFX_VEEL_HAP,
     OBJ_EVENT_GFX_VEEL_VAT,
+    OBJ_EVENT_GFX_SWITI_BUS, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
+    OBJ_EVENT_GFX_SWITI_TAXI, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
+    OBJ_EVENT_GFX_SWITI_TAXI2, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
+    OBJ_EVENT_GFX_SWITI_KORJAAL, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
+    OBJ_EVENT_GFX_SWITI_KORJAAL2, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -659,6 +664,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_LEADER_NIEVES           0x11A9 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_VEEL_GULPIN             0x11AA // Sielo: gym 5 (tools/concept/kaarten/veelvraat.py)
 #define OBJ_EVENT_PAL_TAG_VEEL_VAT                0x11AB // Sielo: gym 5 (tools/concept/kaarten/veelvraat.py)
+#define OBJ_EVENT_PAL_TAG_SWITI_BUS               0x11B0 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
+#define OBJ_EVENT_PAL_TAG_SWITI_TAXI              0x11B1 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
+#define OBJ_EVENT_PAL_TAG_SWITI_TAXI2             0x11B2 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
+#define OBJ_EVENT_PAL_TAG_SWITI_KORJAAL           0x11B3 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
+#define OBJ_EVENT_PAL_TAG_SWITI_KORJAAL2          0x11B4 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 
 // Used as a placeholder follower graphic

@@ -31,3 +31,16 @@ Vier begeleidingen **zonder melodie** (wat koper als aanzet), om te kiezen welk 
 "nee dit klinkt nergens naar"; "maar je doet ook teveel meteen"; "dit moeten we geleidelijker aan doen om goed een nummer te bouwen". Niet op doorbouwen.
 - Wat er mis is volgens Claude (niet door Jordi gezegd): patronen uit het geheugen in plaats van uit een echt nummer; per clip een of twee pianomaten die met andere akkoorden herhaald worden, bijna even hard en precies op het raster; geen idee dat blijft hangen.
 - Voorstel, wacht op Jordi: eerst een echt voorbeeld (bladmuziek of opname van Dry Bones Burnout), daarvan een studie van een paar maten buiten de ROM om klank en speelwijze goed te krijgen, dan pas een eigen riff.
+
+## Ronde 2, stap 1: alleen het pianoritme (31 dec, wacht op Jordi)
+Jordi: "Ik wil idd in eerste instantie het piano ritme want dat is de ruggengraat".
+- `r2/piano_studie.mp3`: oefening buiten de ROM, alleen piano. Linkerhand van de piano-intro van Dry Bones Burnout, 5+5+2 zestienden (aanslagen 0 2 3 5 7 8 10 van 12), 130 bpm in 3/4, D en Es, uit `../THEORIE.md`.
+- Aanname van Claude: het octaaf, de aanslagsterkte en dat de akkoorden om de twee maten wisselen. De rechterhand ontbreekt.
+- Een volgend ritme moet van onszelf zijn.
+
+## Ronde 2, stap 1b: eigen pianoriff (31 dec, wacht op Jordi)
+Het ritme van de studie vond Jordi "prima". Op zijn "ja" een clip met alleen piano: `r2/piano_riff.mp3` (bron: `piano_riff` in `fu_wild.py`; niet in de ROM).
+- Zelfde scheve ritme (5+5+2), eigen noten, G-mineur, 138 bpm in 3/4 (studie: 130). Akkoorden: Gm Gm Cm D Gm Eb Cm D.
+- Speelwijze uit `../THEORIE.md`: octaven op de zware aanslagen, twee binnennoten ertussen, links een octaaf lager.
+- Om de maat valt tel 1 weg, omdat het akkoord al net voor de maatstreep komt.
+- **Andere piano (31 dec, wacht op Jordi):** op zijn voorstel dezelfde riff met de staande piano van het afrobeat battle theme (VSCO-2-CE, CC0): `r2/piano_riff_staande_piano.mp3`. Noten gelijk, alleen de klank is anders. Nagespeeld buiten de game-engine en zonder stemmenlimiet; maken: `fu_wild_piano.py`. In de ROM ±100 tot 170 KB (schatting uit `../afrobeat/README.md`), gedeeld door beide nummers.

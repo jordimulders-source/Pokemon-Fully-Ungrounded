@@ -10575,7 +10575,16 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
 - Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
 
-### [v.0.0.2370] - Hielo Viejo en Meltwater Cave in de game, Dragon Pulse blauw
+### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
+- Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.
+
+### [v.0.0.2371] - Levend Sielo: weerlijst als voorstel
+- `docs/concept/ecologie/LIJST_WEER.md`: weer dat per dag wisselt en welke Pokémon daarop reageren. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2372] - Overworlds: staan ze op de grond?
+- Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.
+
+### [v.0.0.2373] - Hielo Viejo, Meltwater Cave en onder water in de game, Dragon Pulse blauw
 - Hielo Viejo en Meltwater Cave (goedgekeurd door Jordi) hebben hun eigen gevechtsachtergrond in de ROM en de battle sim, ook op het water. In de emulator getest, dag en nacht. Nu 37 scènes.
 - Finale van Dragon: de puls, de barsten en de gloed zijn nu blauw, precies de kleuren van Dragon Pulse in onze game.
 - Oordelen van Jordi over reeks 3 per plek vastgelegd; de rest wacht tot de kaarten klaar zijn.

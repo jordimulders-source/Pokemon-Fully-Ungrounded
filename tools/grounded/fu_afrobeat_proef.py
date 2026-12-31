@@ -138,6 +138,11 @@ def noot(s,p,dur,drum=False,glij=0):
     return y
 from scipy.signal import fftconvolve
 def mix(partijen,naam,lang=132):
+    if os.environ.get('DUMP'):                 # alleen de noten en klanken wegschrijven, voor de omzetting naar de GBA (fu_afro.py)
+        import pickle
+        for s,nt,g,pan,drum in partijen:
+            if nt:noot(s,nt[0][2],.1,drum)
+        pickle.dump((partijen,dict(C),lang),open(os.environ['DUMP'],'wb'));return
     n=int((lang*Z+1.2)*SR);o=np.zeros((n,2));bl=np.zeros((n,2));solo=np.zeros((n,2))
     for s,nt,g,pan,drum in partijen:
         for a,d,p,v,*gl in nt:

@@ -667,6 +667,7 @@ gSongTable::
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 658; was mus_fu_title_samba (uit de ROM)
 	song mus_fu_title_cumbia, MUSIC_PLAYER_BGM, 0 @ 659
 	song mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660
+	song mus_fu_afro, MUSIC_PLAYER_BGM, 0 @ 661
 
 	.align 2
 dummy_song_header:

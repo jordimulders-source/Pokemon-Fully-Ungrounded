@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Een nummer onder een echt gevecht met Klunp (Jordi, 26 dec: "geef Klunp een Beheeyem met Dimensional Warp [...] wij vechten met een
-Singulord, moves mogen random, is puur voor het idee"). Bouwt tijdelijk een test-ROM (nummer op 661, team en muziek van Klunp aangepast),
+Singulord, moves mogen random, is puur voor het idee"). Bouwt tijdelijk een test-ROM (nummer op 662, team en muziek van Klunp aangepast),
 zet alle bestanden precies terug en neemt op vanaf de gevechtsintro, met geluid. HP wordt nergens aangepast: het is een echt gevecht.
 Gebruik (hoofdmap): python3.11 tools/grounded/klunp_gevecht.py <werkmap> <naam zonder mus_fu_> <seconden> [neem]   (neem = niet opnieuw bouwen)
 Vooraf de midi maken (fu_klunp.py). Daarna `make -j4` voor een schone ROM. Uitvoer: <werkmap>/<naam>.mp4 en <naam>_vel.png"""
@@ -28,8 +28,8 @@ if len(sys.argv) < 5:
         s = open(f).read(); assert s.count(a) == 1, (f, a, s.count(a)); open(f, 'w').write(s.replace(a, b))
     try:
         if naam not in ('vs_klunp', 'vs_bleb'):                     # die twee zitten al in de game
-          m = re.search(r'#define MUS_FU_VS_KLUNP.*\n', oud[B[0]]).group(0); zet(B[0], m, m + '#define MUS_FU_%s 661\n' % naam.upper())
-          r = '\tsong mus_fu_vs_klunp, MUSIC_PLAYER_BGM, 0 @ 660\n'; zet(B[1], r, r + '\tsong mus_fu_%s, MUSIC_PLAYER_BGM, 0\n' % naam)
+          m = re.search(r'#define MUS_FU_AFRO .*\n', oud[B[0]]).group(0); zet(B[0], m, m + '#define MUS_FU_%s 662\n' % naam.upper())
+          r = '\tsong mus_fu_afro, MUSIC_PLAYER_BGM, 0 @ 661\n'; zet(B[1], r, r + '\tsong mus_fu_%s, MUSIC_PLAYER_BGM, 0\n' % naam)
           open(B[2], 'a').write('mus_fu_%s.mid: -E -R50 -G_fu -V120\n' % naam)
           zet(B[3], 'return MUS_FU_VS_BLEB;', 'return MUS_FU_%s;' % naam.upper())
         s = oud[B[4]]; i = s.index('SIGILYPH', s.index('=== TRAINER_KLUNP ===')); j = s.index('=== TRAINER_FLOYL ===', i)

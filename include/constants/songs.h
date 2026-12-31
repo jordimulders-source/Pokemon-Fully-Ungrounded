@@ -597,6 +597,7 @@
 #define MUS_FU_TITLE_SAMBA              658 // Fully Ungrounded: titelthema als samba, noten van mus_title (tools/grounded/fu_title_stijlen.py)
 #define MUS_FU_TITLE_CUMBIA             659 // Fully Ungrounded: titelthema als cumbia, noten van mus_title (tools/grounded/fu_title_stijlen.py)
 #define MUS_FU_VS_KLUNP                 660 // Fully Ungrounded: Battle! Klunp, zijn eigen nummer (tools/grounded/fu_klunp.py heel)
+#define MUS_FU_AFRO                     661 // Fully Ungrounded: afrobeat battle theme van Jordi, nog zonder personage (tools/grounded/fu_afro.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

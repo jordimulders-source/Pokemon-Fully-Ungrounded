@@ -210,3 +210,4 @@
 .include "sound/voicegroups/fu.inc"
 .include "sound/voicegroups/fu_concerto.inc"
 .include "sound/voicegroups/fu_title.inc"
+.include "sound/voicegroups/fu_afro.inc"

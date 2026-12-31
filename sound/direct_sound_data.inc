@@ -11655,3 +11655,318 @@ DirectSoundWaveData_fu_dada_crash::
 	.align 2
 DirectSoundWaveData_fu_dada_ruis::
 	.incbin "sound/direct_sound_samples/fu/fu_dada_ruis.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl00
+	.align 2
+DirectSoundWaveData_fu_afro_bl00::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl00.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl01
+	.align 2
+DirectSoundWaveData_fu_afro_bl01::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl01.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl02
+	.align 2
+DirectSoundWaveData_fu_afro_bl02::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl02.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl03
+	.align 2
+DirectSoundWaveData_fu_afro_bl03::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl03.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl04
+	.align 2
+DirectSoundWaveData_fu_afro_bl04::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl04.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl05
+	.align 2
+DirectSoundWaveData_fu_afro_bl05::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl05.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl06
+	.align 2
+DirectSoundWaveData_fu_afro_bl06::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl06.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl07
+	.align 2
+DirectSoundWaveData_fu_afro_bl07::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl07.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl08
+	.align 2
+DirectSoundWaveData_fu_afro_bl08::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl08.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl09
+	.align 2
+DirectSoundWaveData_fu_afro_bl09::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl09.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl10
+	.align 2
+DirectSoundWaveData_fu_afro_bl10::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl10.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl11
+	.align 2
+DirectSoundWaveData_fu_afro_bl11::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl11.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl12
+	.align 2
+DirectSoundWaveData_fu_afro_bl12::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl12.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl13
+	.align 2
+DirectSoundWaveData_fu_afro_bl13::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl13.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl14
+	.align 2
+DirectSoundWaveData_fu_afro_bl14::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl14.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl15
+	.align 2
+DirectSoundWaveData_fu_afro_bl15::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl15.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl16
+	.align 2
+DirectSoundWaveData_fu_afro_bl16::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl16.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl17
+	.align 2
+DirectSoundWaveData_fu_afro_bl17::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl17.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl18
+	.align 2
+DirectSoundWaveData_fu_afro_bl18::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl18.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl19
+	.align 2
+DirectSoundWaveData_fu_afro_bl19::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl19.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl20
+	.align 2
+DirectSoundWaveData_fu_afro_bl20::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl20.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl21
+	.align 2
+DirectSoundWaveData_fu_afro_bl21::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl21.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl22
+	.align 2
+DirectSoundWaveData_fu_afro_bl22::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl22.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl23
+	.align 2
+DirectSoundWaveData_fu_afro_bl23::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl23.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl24
+	.align 2
+DirectSoundWaveData_fu_afro_bl24::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl24.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl25
+	.align 2
+DirectSoundWaveData_fu_afro_bl25::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl25.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl26
+	.align 2
+DirectSoundWaveData_fu_afro_bl26::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl26.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl27
+	.align 2
+DirectSoundWaveData_fu_afro_bl27::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl27.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl28
+	.align 2
+DirectSoundWaveData_fu_afro_bl28::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl28.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl29
+	.align 2
+DirectSoundWaveData_fu_afro_bl29::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl29.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl30
+	.align 2
+DirectSoundWaveData_fu_afro_bl30::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl30.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl31
+	.align 2
+DirectSoundWaveData_fu_afro_bl31::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl31.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl32
+	.align 2
+DirectSoundWaveData_fu_afro_bl32::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl32.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl33
+	.align 2
+DirectSoundWaveData_fu_afro_bl33::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl33.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl34
+	.align 2
+DirectSoundWaveData_fu_afro_bl34::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl34.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl35
+	.align 2
+DirectSoundWaveData_fu_afro_bl35::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl35.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl36
+	.align 2
+DirectSoundWaveData_fu_afro_bl36::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl36.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl37
+	.align 2
+DirectSoundWaveData_fu_afro_bl37::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl37.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl38
+	.align 2
+DirectSoundWaveData_fu_afro_bl38::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl38.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl39
+	.align 2
+DirectSoundWaveData_fu_afro_bl39::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl39.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl40
+	.align 2
+DirectSoundWaveData_fu_afro_bl40::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl40.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl41
+	.align 2
+DirectSoundWaveData_fu_afro_bl41::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl41.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_bl42
+	.align 2
+DirectSoundWaveData_fu_afro_bl42::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_bl42.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_git0
+	.align 2
+DirectSoundWaveData_fu_afro_git0::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_git0.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_git1
+	.align 2
+DirectSoundWaveData_fu_afro_git1::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_git1.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi50
+	.align 2
+DirectSoundWaveData_fu_afro_pi50::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi50.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi53
+	.align 2
+DirectSoundWaveData_fu_afro_pi53::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi53.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi57
+	.align 2
+DirectSoundWaveData_fu_afro_pi57::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi57.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi61
+	.align 2
+DirectSoundWaveData_fu_afro_pi61::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi61.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi65
+	.align 2
+DirectSoundWaveData_fu_afro_pi65::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi65.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi69
+	.align 2
+DirectSoundWaveData_fu_afro_pi69::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi69.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi73
+	.align 2
+DirectSoundWaveData_fu_afro_pi73::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi73.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi77
+	.align 2
+DirectSoundWaveData_fu_afro_pi77::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi77.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi81
+	.align 2
+DirectSoundWaveData_fu_afro_pi81::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi81.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi85
+	.align 2
+DirectSoundWaveData_fu_afro_pi85::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi85.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_pi88
+	.align 2
+DirectSoundWaveData_fu_afro_pi88::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_pi88.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so69
+	.align 2
+DirectSoundWaveData_fu_afro_so69::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so69.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so73
+	.align 2
+DirectSoundWaveData_fu_afro_so73::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so73.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so76
+	.align 2
+DirectSoundWaveData_fu_afro_so76::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so76.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so79
+	.align 2
+DirectSoundWaveData_fu_afro_so79::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so79.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so83
+	.align 2
+DirectSoundWaveData_fu_afro_so83::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so83.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_so86
+	.align 2
+DirectSoundWaveData_fu_afro_so86::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_so86.bin"
+
+	sample_sectie DirectSoundWaveData_fu_afro_shekere
+	.align 2
+DirectSoundWaveData_fu_afro_shekere::
+	.incbin "sound/direct_sound_samples/fu/fu_afro_shekere.bin"

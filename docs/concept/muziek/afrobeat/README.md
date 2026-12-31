@@ -161,3 +161,13 @@ Nieuw en nog niet goedgekeurd is alleen de climax (Claude): alle blazers met zin
 Maken: `STOTEN=<map> RONDE=zaag2bandopbouwheel`.
 
 **Oordeel van Jordi over het hele nummer (31 dec):** "tof hoor, is het geluid volledig helder? dan is die goed". Opbouw en climax blijven dus zoals ze zijn. Nagemeten op de proefclip: nergens tegen de grens (mix 0,80, mp3 0,83), de begrenzer op de blazers vervormt in de climax minder (−17 dB) dan in de goedgekeurde intro (−14 dB) en daarbuiten vrijwel niets (−28 dB of minder). Dit zegt nog niets over de GBA: die mengt in 8 bit en voegt zelf wat ruis toe (`tools/grounded/MUZIEK.md`), het meest hoorbaar in de rustige percussie. Helderheid opnieuw beoordelen met een opname uit de ROM.
+
+## In de ROM (31 dec, klank wacht op Jordi)
+Jordi: "Zet om naar de GBA", "en test of er niks wegvalt". `MUS_FU_AFRO` (661), in de jukebox als "Battle! Afrobeat" (werknaam); aan geen gevecht gekoppeld, want het personage is nog open. De noten komen rechtstreeks uit de goedgekeurde clip (`tools/grounded/fu_afro.py`).
+- **Blazers:** elke stoot van de hele groep is één klank, met alle spelers, begrenzer en ruimte erin. Alle partijen samen bestaan uit maar 9 akkoordvormen. De 11 hardste stoten spelen op twee kanalen tegelijk, zodat het nummer even hard kan als Bleb Florp en Klunp. Hun plek links/rechts is per groep, niet meer per speler.
+- **Getest in de emulator** (`fu_afro_check.py`, eerste keer plus het begin van de herhaling): 3846 noten gecontroleerd, 0 niet gespeeld, 0 afgekapt, hooguit 10 van de 12 kanalen (2 vrij voor aanvallen en cries), 0 keer overlopen, piek 112 van 127.
+- **Wel korter:** ±200 uitklinkende staarten (trommels, galm), en op 17 momenten in de climax een piano-, bas-, gitaar- of trompetnoot zelf iets korter (nooit minder dan de helft).
+- **Klank tegenover de clip**, gemeten per deel: sterkte per deel binnen ±0,6 dB van elkaar; het hoog is vooraf 2 dB opgehaald omdat de GBA dat doffer afspeelt. Het tempo is 0,45% lager, zoals bij elk nummer op de GBA.
+- **Ruimte:** nieuwe klanken 605 KB (blazers 437, piano 93, solotrompet 68, rest 7), meer dan de eerder geschatte 300 tot 400. De piano en de solotrompet zijn los te hergebruiken.
+- Open: personage en koppeling in `GetBattleBGM`, definitieve naam, jukebox-app verversen.
+Maken: `STOTEN=<map met de CC0-samples> python3.11 tools/grounded/fu_afro.py <map afrobeat_battle_theme> <werkmap>`, dan `make`.

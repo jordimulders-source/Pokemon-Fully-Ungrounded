@@ -105,6 +105,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | `drager_studie.py` | Wie draagt het nummer? Gebruik: python3.11 tools/grounded/drager_studie.py <midi-bestanden> [+ <tweede groep> ...] Per 2 maten de sterkste melodische … |
 | `duister_studie.py` | Hoe duister is een nummer? Gebruik (repo-map): python3.11 tools/grounded/duister_studie.py <song> ... Per achtste telt wat er samen klinkt boven de … |
 | `energie_studie.py` | Hoeveel energie heeft een nummer? Tempo, noten per seconde, inzetmomenten per seconde (zonder drums) en nootlengte. Gen 3-gevechten: ±7 … |
+| `fu_afro_check.py` | Valt er in het afrobeat battle theme een noot weg? Speelt mus_fu_afro in de emulator (eerste keer plus het begin van de herhaling) en zoekt elke noot … |
 | `gba_sim.py` | eenvoudige offline-weergave van de DirectSound-sporen van een nummer zoals m4a ze speelt (sample op toonhoogte = samplerate x 2^((noot - label)/12), … |
 | `jukebox.py` | DJ Rotoms jukebox: maakt de liedlijst (src/data/jukebox_songs.h) en de achtergrond/noot (graphics/jukebox/). Draaien vanuit de repo: python3.11 … |
 | `jukebox_app.py` | Jukebox-app (webpagina): neemt alle nummers van de jukebox plus de overige stock-nummers op uit de echte game (stereo, HQ-mixer). Gebruik (hoofdmap): … |
@@ -214,6 +215,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 | Script | Wat |
 |---|---|
 | `dialoogvak.py` | Dialoogvak A en de keuzevakjes ernaast (Fully Ungrounded). Schrijft de tegels en paletten in graphics/text_window/ en … |
+| `fu_afro.py` | Afrobeat battle theme van Jordi (31 dec): zet de goedgekeurde proefclip om naar de GBA (mus_fu_afro, voicegroup fu_afro). Noten komen rechtstreeks … |
 | `fu_afrobeat_proef.py` | fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM. Speelt … |
 | `fu_afrobeat_solos.py` | Pianosolo's voor het afrobeat battle theme (Bes mineur, acht maten van 16). Eigen lijnen, wijken bewust af van de hoorns. Noot = (plek, lengte, … |
 | `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |

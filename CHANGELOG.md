@@ -10744,3 +10744,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2411] - Bug-gym: beelden voor de werkplaats één voor één
 - Ronde 3 vroeg te veel tegelijk. Gemini maakt nu losse beelden, te beginnen met Ledinaut, Whirlipede en Combee; wij zetten ze zelf in de ruimte.
+
+### [v.0.0.2412] - Zestig trainer classes gekozen, eerste elf prompts
+- Lijst van Sielo: 60 classes en 74 fronts (`trainers_sielo/README.md`), nieuw onder meer Astronaut, Devil Dancer, Occultist, Birthday Girl, Snobmelier, Tango Duo en Diver.
+- Elf prompts in de Gemini-balie: Joga Bonito, Samba Queen, Old Lady, Black Belt, Hex Maniac, Occultist, Lady, Engineer, Miner en de twee Runners.

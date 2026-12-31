@@ -1,0 +1,18 @@
+The attached image is the official female running athlete from an official Game Boy Advance Pokémon game (Game Boy Advance), enlarged 12 times. Use it for the drawing style and for the idea of this trainer class. Do not copy or trace the body, the pose or the clothes.
+
+Draw a completely NEW version of this trainer class from scratch, in exactly that style: a sprinter in the middle of a full sprint.
+
+FIRST IMPRESSION: pure speed. You can see from the silhouette alone that she runs as fast as she can.
+
+DESIGN, only these things:
+1. A lean, athletic young woman with a long black ponytail that flies straight out behind her.
+2. A yellow sleeveless running shirt and dark blue running shorts.
+3. Simple white running shoes.
+
+POSE: a full sprint toward the LEFT, seen from the side. Her whole body leans far forward. The front knee is lifted high, the back leg pushes off and is stretched far behind her, on its toes. Her arms are bent: one fist swings forward, the other elbow is far back. She has exactly two arms and two legs.
+
+STYLE: this is a tiny, simple Game Boy Advance sprite of 64×64 pixels, not an illustration. Every pixel is one big, square block, just as large as the blocks in the attachment, and there are no smaller blocks or half pixels anywhere, also not in the face, the hair or the clothes. Few, big, clear shapes with curved, flowing contours, no straight sides and no blocky body. Two or three flat shades per material, at most 15 colors in total. A detail that does not fit in one or two whole blocks is left out. An anime character from a Pokémon game.
+
+FACE: as simple as the faces in the attachment, made of a few whole blocks. Each open eye is a small dark block of 1 by 2 pixels with one white pixel beside it, with a short eyebrow above it. The outline is a darker shade of the material on the light side and black on the shadow side. Light from the upper left. She is seen from the side and runs toward the LEFT edge of the picture. The head, the hair, the neck and the body are drawn as one figure. The whole figure fits inside the square: 52 to 58 pixels tall and up to 60 pixels wide. Full body, plain white background, no ground, no shadow, no text.
+
+AVOID: jogging, an upright body, a standing pose, sunglasses, a bare belly, speed lines, a race number, a brand logo, a Poké Ball, a realistic or handsome portrait face, detailed eyes, legs like posts, a square head, chibi proportions, gradients, dithering, anti-aliasing, modern HD pixel art, any Pokémon.

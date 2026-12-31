@@ -201,3 +201,4 @@
 - **Blazersstoten vragen om staccato-opnames** (Jordi, 31 dec: lange tonen kort afgeknipt klonken niet goed). CC0-bronnen met echte korte stoten: VSCO-2-CE (trompet, trombone), VCSL (tenorsax), Karoryfer Bear Sax (baritonsax).
 - **Blazers in een groep: precies gelijk laten spelen (Jordi, 31 dec: "klinkt niet goed om ze niet in sync te laten spelen").** Losse timing per speler klonk chaotisch. Verschil alleen via instrument, opname en plek; nooit dezelfde opname dubbel, dat is "meer gewoon een iets hardere toon".
 - **Bouw een volgende ronde altijd op wat Jordi koos, niet op je eigen voorkeur (31 dec):** de climax stond onder een versie met toegevoegde akkoorden die hij niet had gekozen; hij hoorde het meteen ("de chaotische").
+- **Lange blazerstonen apart meten (31 dec):** gelijk inzetten is niet genoeg. Stem op het aangehouden stuk (niet op de aanzet) en geef alle spelers hetzelfde volumeverloop; anders klinkt een lange noot alsnog ongelijk en vals.

@@ -332,22 +332,24 @@ if __name__=='__main__':
             if 'climax' in os.environ['RONDE']:J6=[       # E1 zoals het was; alleen het slot wordt langer aangehouden, de klap blijft kort
                 (band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+rest,'zaag6h_E1_laatste_noot_net_iets_langer',112)]
             if 'opbouw' in os.environ['RONDE']:        # eerste deel van Jordi's opbouw, tot aan de pianosolo
-                EIND=480
-                def door(q,vanaf_,tot=EIND):   # patroon van acht maten doorzetten
-                    return (q[0],[[x[0]+128*k,*x[1:]] for k in range(5) for x in q[1] if x[0]<128 and vanaf_<=x[0]+128*k<tot],*q[2:])
-                bs=[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(3,EIND//16) for a in(0,3,5,9,10,12,14) if 57<=16*m+a<EIND]     # bas 5a
-                groove=[door(q,32) for q in CON3+[TIK3,SHTU]]+[door(q,48) for q in G]+[door(q,64) for q in KIT3]+[b('vinger',bs,.46*.7,0)]
-                zin=[x for x in HEEL if x[0]<310]       # tien zinnen van Jordi; oneven = vraag (saxen), even = antwoord (trompetten)
-                grens=(0,37,70,97,130,163,198,226,262,292,310);plek=(112,112,112,112,144,144,144,144,160,160);deel={k:[] for k in('trompet1','trompet3','alt1','tenor1','tenor3','bari1')}
-                for z in range(10):
-                    for a,l,t,_ in [x for x in zin if grens[z]<=x[0]<grens[z+1]]:
-                        for w,d in ((('alt1',0),('tenor1',0),('tenor3',0),('bari1',-12)) if z%2==0 else (('trompet1',0),('trompet3',0),('alt1',0),('tenor1',-12),('tenor3',-12))):
-                            deel[w].append([a+plek[z],max(l,.95),t+d,118 if l>1.2 else 106])
-                hoorn=[]
-                for w,g,pn in(('trompet1',.40,.5),('trompet3',.34,.8),('alt1',.30,.05),('tenor1',.36,-.35),('tenor3',.30,-.75),('bari1',.52,-.15)):
-                    for soort,sel in(('st_',[x for x in deel[w] if x[1]<=2]),('ho_',[x for x in deel[w] if x[1]>2])):hoorn.append(b(soort+w,sel,g*.72,pn))
-                onder=[q for q in rest if q[0][:3] in('st_','ho_')]      # LET OP: 'rest' bevat nog een tenor- en baritonsax uit ronde 4; ze horen bij de goedgekeurde intro, nooit verschuiven
-                J6=[(band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+onder+groove+hoorn,'opbouw_1_tot_de_pianosolo',EIND+4)]
+                VERD=(('A_stil_na_zin_4_en_8',(0,1,2,3,5,6,7,8,10,11)),('B_stil_na_zin_8',(0,1,2,3,4,5,6,7,9,10)),('C_stil_na_zin_2_en_8',(0,1,3,4,5,6,7,8,10,11)));J6=[]       # vak van twee maten per zin; een leeg vak = twee maten zonder hoorns
+                for vnaam,vak in VERD:
+                    EIND=128+32*vak[-1]+16;plek=[112+32*(v-z) for z,v in enumerate(vak)]     # zin z landt op 16+32*z in het gehum
+                    def door(q,vanaf_,tot=EIND):   # patroon van acht maten doorzetten
+                        return (q[0],[[x[0]+128*k,*x[1:]] for k in range(5) for x in q[1] if x[0]<128 and vanaf_<=x[0]+128*k<tot],*q[2:])
+                    bs=[[16*m+a,2.0 if a==5 and m%2 else VAST[a][1],{9:34,10:37,12:36,14:32,0:34,3:37,5:36}[a],VAST[a][0]] for m in range(3,EIND//16) for a in(0,3,5,9,10,12,14) if 57<=16*m+a<EIND]     # bas 5a
+                    groove=[door(q,32) for q in CON3+[TIK3,SHTU]]+[door(q,48) for q in G]+[door(q,64) for q in KIT3]+[b('vinger',bs,.46*.7,0)]
+                    zin=[x for x in HEEL if x[0]<310]       # tien zinnen van Jordi; oneven = vraag (saxen), even = antwoord (trompetten)
+                    grens=(0,37,70,97,130,163,198,226,262,292,310);deel={k:[] for k in('trompet1','trompet3','alt1','tenor1','tenor3','bari1')}
+                    for z in range(10):
+                        for a,l,t,_ in [x for x in zin if grens[z]<=x[0]<grens[z+1]]:
+                            for w,d in ((('alt1',0),('tenor1',0),('tenor3',0),('bari1',-12)) if z%2==0 else (('trompet1',0),('trompet3',0),('alt1',0),('tenor1',-12),('tenor3',-12))):
+                                deel[w].append([a+plek[z],max(l,.95),t+d,118 if l>1.2 else 106])
+                    hoorn=[]
+                    for w,g,pn in(('trompet1',.40,.5),('trompet3',.34,.8),('alt1',.30,.05),('tenor1',.36,-.35),('tenor3',.30,-.75),('bari1',.52,-.15)):
+                        for soort,sel in(('st_',[x for x in deel[w] if x[1]<=2]),('ho_',[x for x in deel[w] if x[1]>2])):hoorn.append(b(soort+w,sel,g*.72,pn))
+                    onder=[q for q in rest if q[0][:3] in('st_','ho_')]      # LET OP: 'rest' bevat nog een tenor- en baritonsax uit ronde 4; ze horen bij de goedgekeurde intro, nooit verschuiven
+                    J6+=[(band(0,((24,1.4),(27,.8),(28,3.7)),(32,2.6))+onder+groove+hoorn,'opbouw_1'+vnaam,EIND+4)]
         J6=[([(q[0],[[x[0]-8,*x[1:]] for x in q[1]],*q[2:]) for q in j[0]],j[1],j[2]-4 if j[1][:5]=='opbou' else 104) for j in J6]
     if 'adem' in os.environ.get('RONDE',''):       # bas 'loopt telkens heel snel' (Jordi): om het rondje zonder aanloop, of trager
         adem=lambda weg:[x for x in vast(B) if not(int(x[0])%16 in weg and int(x[0])//16%2==1)]   # om de maat vallen deze plekken weg

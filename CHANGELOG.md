@@ -10679,3 +10679,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2394] - Switi Moksi City: de bus als één geheel
 - Jordi: ronde 6 is "voor de eerste check goed", maar de bus was "duidelijk wat vakken aan elkaar geplakt". Bus opnieuw getekend als één vorm, in vijftien kleuren (`docs/concept/kaarten/switimoksi/r6/bus.png`). Nog niet in de ROM.
+
+### [v.0.0.2395] - Switi Moksi City: bus in de tinten van de stad en nettere deuren
+- De bus heeft de kleuren, het glas en de schaduw van de huizen eromheen. Alle deuren volgen nu het goedgekeurde recept van La Caltura; Center en Mart hebben een echte dubbele deur (`docs/concept/kaarten/switimoksi/r6/bus.png` en `deuren.png`). Nog niet in de ROM.

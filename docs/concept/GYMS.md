@@ -12,7 +12,7 @@
 | 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); speelbaar in de ROM, wacht op Jordi |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
 | 4 Dragon, Las Ruincas | De Standbeelden (idee Jordi) | reusachtige pseudo's in stukken, die je met knoppen weer heel maakt | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
-| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec) |
+| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec); speelbaar in de ROM (31 dec), wacht op Jordi |
 | 6 Bug, Rio de Saudade | De Stoet | wie je verslaat, sluit achter je aan in een lange rups | "klinkt goed" |
 | 7 Grass, Switi Moksi City | Het Dakraam | planten groeien waar jij het zonlicht laat vallen | "ook tof" |
 | 8 Cosmic, Astrazonas | De Planeten | niets beweegt, tot jij een stap zet | "klinkt goed" |
@@ -74,8 +74,9 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Na de overwinning (Jordi, 30 dec, letterlijk):** "Amara nadat je haar verslagen hebt met haar hamer op een gong oid slaat en daardoor het wolkenpad opent". Nog te bouwen.
 
 ## 5. Poison: De Veelvraat
+Speelbaar in de ROM, met vier gevechten (31 dec): `docs/concept/kaarten/gyms/zalen/README.md`.
 - **Zo speelt het:** in de stokerij loopt een tamme Gulpin met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.
-- **Sprites goedgekeurd (Jordi, 30 dec: "gulpin ook goed, zit die wel in de dex?"). Gulpin en Swalot zitten sinds 31 dec in de dex (Jordi: "Gulpin en Swalot erbij"); de zaal kan gebouwd worden.** Beelden: `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
+- **Sprites goedgekeurd (Jordi, 30 dec: "gulpin ook goed, zit die wel in de dex?"). Gulpin en Swalot zitten sinds 31 dec in de dex (Jordi: "Gulpin en Swalot erbij").** Beelden: `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
 - **De denkstap:** hoe voller, hoe dikker. Leeg past hij door een kier, met één ding erin is hij zwaar genoeg voor een drukplaat, met twee stopt hij een gat in de vloer. Je hebt hem dus soms dik nodig en soms dun.
 - **Humor:** wie wordt ingeslikt, praat gewoon door vanuit zijn buik.
 - **Lijkt op:** blokken duwen, maar hier draagt iemand ze en telt zijn omvang.

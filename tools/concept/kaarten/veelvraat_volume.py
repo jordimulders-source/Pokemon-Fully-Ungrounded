@@ -31,11 +31,8 @@ def muurtje(bo,on,li,re,kier=None):
         c.a[0:24,5:11]=0; c.r(5,0,10,23,VL3); c.r(5,0,10,8,(96,76,100)); c.r(4,0,4,23,UIT); c.r(11,0,11,23,UIT); c.r(3,1,3,14,KAP[2]); c.r(12,1,12,14,KAP[0])
         for x in (2,3): c.p(x,3,UIT); c.p(x+10,10,UIT)               # het is een barst, geen deur
         c.p(3,18,UIT); c.p(12,20,UIT)
-    if kier=='h':
-        c.r(0,5,15,5,UIT); c.r(0,6,15,10,BAK[1]); c.r(0,8,15,8,BAK[3]); c.r(0,6,15,6,BAK[2])
-        for x in (4,12): c.r(x,6,x,7,BAK[3]); c.r(x-3,9,x-3,10,BAK[3])
-        c.r(0,11,15,11,UIT); c.r(0,12,15,16,VL3); c.r(0,17,15,17,UIT); c.r(0,18,15,23,KAP[1]); c.r(0,18,15,19,KAP[0]); on or (c.r(0,21,15,21,UIT),c.r(0,22,15,22,BAK[1]),c.r(0,23,15,23,UIT))
-        for x in (2,9): c.p(x,4,UIT); c.p(x+3,19,UIT)
+    if kier=='h':                                               # het muurtje erboven houdt op met zijn voorkant; dan een strook vloer, dan begint de muur weer
+        c.a[0:16]=0; c.r(0,8,15,14,VL2); c.r(0,8,15,9,VL3); c.r(0,15,15,15,UIT); c.r(1,16,14,17,KAP[0])
     c.bron='volume'; return c
 @vast
 def poort(p,dicht):
@@ -45,16 +42,16 @@ def poort(p,dicht):
 def plaat(p,neer):
     """drukplaat: stalen rand met een deksel in de kleur van zijn poort, omhoog of ingedrukt"""
     K='kleur'+'ABC'[p]; h=.4 if neer else 3
-    d=[D(doos((0,.7,0),(7.4,.8,9.8),.6),'ijzer'),D(doos((0,h,0),(5.8,h*.6+.4,7.8),.6),K)]+([] if neer else [D(doos((0,h*2-.4,0),(4.4,.5,6),.2),'room')])
-    if neer: d.append(D(doos((0,1.7,0),(4.4,.3,6),.2),'steen'))
+    d=[D(doos((0,.7,0),(7.4,.8,8.8),.6),'ijzer'),D(doos((0,h,0),(5.8,h*.6+.4,6.9),.6),K)]+([] if neer else [D(doos((0,h*2-.4,0),(4.4,.5,5.2),.2),'room')])
+    if neer: d.append(D(doos((0,1.7,0),(4.4,.3,5.2),.2),'steen'))
     o=beeld(40,40,d,18); X,Y=o.plek(0,1.8 if neer else h*2,0); teken7(o,X,Y,p); return o
 def gat(vol):
-    """gat in de vloer met losse tegelranden; vol = Gulpin zit erin als stop, alleen zijn bol steekt eruit"""
+    """ronde put in de vloer met een stalen rand; vol = Gulpin zit erin als stop, alleen zijn bol steekt eruit"""
     c=C(16,20); X,Y=7.5,12
     for y in range(20):
         for x in range(16):
-            w=.35*math.sin(x*2.1+y*1.3); r=math.hypot((x-X)/7.6,(y-Y)/6.9)+w*.12
-            if r<=1: c.p(x,y,UIT if r>.86 else (40,28,52) if y>Y-2.4+abs(x-X)*.25 else (84,64,92) if y>Y-4.6+abs(x-X)*.2 else VL2)
+            r=math.hypot((x-X)/7.9,(y-Y)/7.4)
+            if r<=1: c.p(x,y,UIT if r>.88 else (KAP[0] if y<Y-1 else KAP[1] if y<Y+4 else KAP[2]) if r>.72 else UIT if r>.6 else (40,28,52) if y>Y-2 else (72,54,82))
     if vol:
         o=vs.lijf(17,13,mond=0); ys=np.flatnonzero(o[...,3].any(1)); xs=np.flatnonzero(o[...,3].any(0)); o=o[ys[0]:ys[-1]-1,xs[0]:xs[-1]+1]; h,w=o.shape[:2]
         for y in range(h):
@@ -68,9 +65,9 @@ def borrel(r,P,k,R,y0):
 @vast
 def grootvat(K='golf1',h=26,r=14.5,druip=1):
     """groot open vat vol paars spul, met banden, en het loopt over de rand"""
-    d=[D(cil((0,0,0),r,h,1.2),K),D(ring((0,h*.3,0),r+.2,1.2),'ijzer'),D(ring((0,h*.68,0),r+.2,1.2),'ijzer'),D(ring((0,h,0),r-.4,1.7),'steen'),D(cil((0,h-.6,0),r-1.8,1,.2),'drab',vlak=1,stil=True)]
-    for a,l in ((.5,12),(-.35,8),(1.1,6))[:2+druip]: x,z=math.sin(a)*(r+.2),math.cos(a)*(r+.2); d.append(D(buis([(x*.9,h+1.2,z*.9),(x,h-1,z),(x,h-l,z)],[2.2,2.2,1.7]),'drab'))
-    return beeld(48,72,d,26,na=lambda rr,P:borrel(rr,P,4,r-2,h))
+    d=[D(cil((0,0,0),r,h,1.2),K),*[D(ring((0,h*q,0),r+.2,1.2),'ijzer') for q in ((.3,.68) if h>25 else (.45,) if h>9 else ())],D(ring((0,h,0),r-.4,1.7),'steen'),D(cil((0,h-.6,0),r-1.8,1,.2),'drab',vlak=1,stil=True)]
+    for a,l in ((.5,12),(-.35,8))[:2+druip if druip>=0 else 0]: x,z=math.sin(a)*(r+.2),math.cos(a)*(r+.2); d.append(D(buis([(x*.9,h+1.2,z*.9),(x,h-1,z),(x,h-l,z)],[2.2,2.2,1.7]),'drab'))
+    return beeld(48,72,d,26,na=lambda rr,P:borrel(rr,P,2+(2 if h>25 else h>9),r-2,h))
 @vast
 def distilleer():
     """koperen stookketel: bolle buik op een gemetselde stookplaats, zwanenhals naar een koelvat met een kraan"""
@@ -80,10 +77,9 @@ def distilleer():
     return beeld(88,110,d,34,na=na)
 @vast
 def vaatjes():
-    """stapel lege houten vaten: twee staand, een liggend erop"""
+    """drie lege houten vaten bij elkaar"""
     w=lambda x,z:[D(cil((x,0,z),6.6,15,1.6),'hout',groeven('a',11,3,licht=False,d=1)),D(ring((x,4,z),6.8,1),'ijzer'),D(ring((x,11.5,z),6.8,1),'ijzer'),D(cil((x,15,z),5,.6,.1),'bleek',vlak=1)]
-    d=w(-7.2,0)+w(7.2,0)+[D(rolz((0,22.4,0),6.6,9,1.4),'warm'),D(rolz((0,22.4,9.2),4.8,.5,.1),'bleek',vlak=1)]+[D(rolz((0,22.4,z),7,1,.3),'ijzer') for z in (5.6,)]
-    return beeld(48,64,d,20)
+    return beeld(48,64,w(0,-6)+w(-7.2,3)+w(7.2,3),20)
 @vast
 def lift(neer):
     """goederenlift in de wand: stalen kooi met een houten vloer en een bord met de richting"""
@@ -98,13 +94,17 @@ def plas(n=0):
     for y in range(16):
         for x in range(26):
             if f(x,y,0)<=1: c.p(x,y,R[3] if f(x,y,1)>1 else R[2] if f(x,y-1.2,2)>1 else R[1])
-    c.r(7,5,10,5,R[0]); c.r(6,6,7,6,R[0]); c.r(22,3,23,3,R[3]); c.r(21,4,24,5,R[2]); c.r(22,4,22,4,R[0]); c.r(22,6,23,6,R[3]); return c
+    c.r(7,5,10,5,R[0]); c.r(6,6,7,6,R[0]); c.r(22,3,23,3,R[3]); c.r(21,4,24,5,R[2]); c.r(22,4,22,4,R[0]); c.r(22,6,23,6,R[3])
+    if n%3==1: c.a=c.a[:,::-1].copy()
+    return c
 def leiding(w,m=None,af=()):
     """koperen leiding langs de wand met beugels; m = plek van een manometer, af = plekken waar een pijp naar beneden gaat"""
     c=C(w,26); R=W['koper']; Z=W['ijzer']
     for x in af: c.r(x-1,8,x+4,25,UIT); c.r(x,8,x,25,R[0]); c.r(x+1,8,x+2,25,R[1]); c.r(x+3,8,x+3,25,R[3])
     c.r(0,5,w-1,11,UIT); c.r(0,6,w-1,6,R[0]); c.r(0,7,w-1,8,R[1]); c.r(0,9,w-1,9,R[2]); c.r(0,10,w-1,10,R[3])
-    for x in (*range(3,w-5,26),w-7): c.r(x,4,x+5,12,UIT); c.r(x+1,5,x+4,11,Z[1]); c.r(x+1,5,x+4,6,Z[0]); c.r(x+1,10,x+4,11,Z[2])
+    for x in af: c.r(x-2,22,x+5,25,UIT); c.r(x-1,23,x+4,24,Z[1]); c.r(x-1,23,x+4,23,Z[0])      # de aftakking gaat met een flens de muur in
+    for x in (0,w-4): c.r(x,2,x+3,14,UIT); c.r(x+1,3,x+2,13,Z[1]); c.r(x+1,3,x+2,5,Z[0]); c.r(x+1,11,x+2,13,Z[2])      # en de leiding zelf ook
+    for x in range(26,w-20,26): c.r(x,4,x+5,12,UIT); c.r(x+1,5,x+4,11,Z[1]); c.r(x+1,5,x+4,6,Z[0]); c.r(x+1,10,x+4,11,Z[2])
     if m is not None:
         for y in range(-7,8):
             for x in range(-7,8):

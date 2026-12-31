@@ -230,6 +230,45 @@ static const struct SpriteFrameImage sPicTable_LeaderAmara[] = {
     overworld_frame(gObjectEventPic_LeaderAmara, 2, 4, 2),
     overworld_frame(gObjectEventPic_LeaderAmara, 2, 4, 2),
 };
+static const struct SpriteFrameImage sPicTable_VeelGulpin[] = {
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 0),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 1),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 2),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 3),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 4),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_VeelGulpin1[] = {
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 6),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 7),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 8),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 9),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 10),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 11),
+};
+
+static const struct SpriteFrameImage sPicTable_VeelGulpin2[] = {
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 12),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 13),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 14),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 15),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 16),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 17),
+};
+
+static const struct SpriteFrameImage sPicTable_VeelHap[] = {
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 18),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 19),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 20),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 21),
+    overworld_frame(gObjectEventPic_VeelGulpin, 4, 4, 22),
+};
+
+static const struct SpriteFrameImage sPicTable_VeelVat[] = {
+    obj_frame_tiles(gObjectEventPic_VeelVat),
+};
+
 static const struct SpriteFrameImage sPicTable_LeaderSiouxsie[] = {
     overworld_frame(gObjectEventPic_LeaderSiouxsie, 2, 4, 0),
     overworld_frame(gObjectEventPic_LeaderSiouxsie, 2, 4, 1),

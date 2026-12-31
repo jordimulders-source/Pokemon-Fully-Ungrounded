@@ -52,6 +52,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSalva
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderIgnacio;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderAmara;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSiouxsie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VeelGulpin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VeelGulpin1;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VeelGulpin2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VeelHap;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VeelVat;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderJoaninha;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderRay;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderCosmo;
@@ -443,6 +448,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LEADER_IGNACIO] = &gObjectEventGraphicsInfo_LeaderIgnacio,
     [OBJ_EVENT_GFX_LEADER_AMARA] = &gObjectEventGraphicsInfo_LeaderAmara,
     [OBJ_EVENT_GFX_LEADER_SIOUXSIE] = &gObjectEventGraphicsInfo_LeaderSiouxsie,
+    [OBJ_EVENT_GFX_VEEL_GULPIN] = &gObjectEventGraphicsInfo_VeelGulpin,
+    [OBJ_EVENT_GFX_VEEL_GULPIN1] = &gObjectEventGraphicsInfo_VeelGulpin1,
+    [OBJ_EVENT_GFX_VEEL_GULPIN2] = &gObjectEventGraphicsInfo_VeelGulpin2,
+    [OBJ_EVENT_GFX_VEEL_HAP] = &gObjectEventGraphicsInfo_VeelHap,
+    [OBJ_EVENT_GFX_VEEL_VAT] = &gObjectEventGraphicsInfo_VeelVat,
     [OBJ_EVENT_GFX_LEADER_JOANINHA] = &gObjectEventGraphicsInfo_LeaderJoaninha,
     [OBJ_EVENT_GFX_LEADER_RAY] = &gObjectEventGraphicsInfo_LeaderRay,
     [OBJ_EVENT_GFX_LEADER_COSMO] = &gObjectEventGraphicsInfo_LeaderCosmo,

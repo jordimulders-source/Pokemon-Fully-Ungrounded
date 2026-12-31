@@ -163,8 +163,8 @@ static const struct { u16 layout; u8 scene; } sSceneByGym[] =
     { LAYOUT_SMELTKROES_GYM,   FU_BG_GYM_GRASS },
     { LAYOUT_DIEPEJUNGLE_GYM,  FU_BG_KOSMOS },
     { LAYOUT_SNEEUWBERGEN_GYM, FU_BG_GYM_ICE },
-    // Nog geen gymkaart in de game; komt die er, dan hier een regel met zijn layout:
-    // FU_BG_GYM_DRAGON (Amara, Las Ruincas) en FU_BG_GYM_POISON (Siouxsie, Malos Aires)
+    { LAYOUT_HAVENSTAD_GYM,    FU_BG_GYM_POISON },
+    // Nog geen gymkaart in de game; komt die er, dan hier een regel met zijn layout: FU_BG_GYM_DRAGON (Amara, Las Ruincas)
 };
 
 EWRAM_DATA u8 gFuBattleBgForce = 0;

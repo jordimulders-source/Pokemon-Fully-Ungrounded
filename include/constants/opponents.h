@@ -125,6 +125,10 @@
 #define TRAINER_SIELO_COSIMO                       1157
 #define TRAINER_SIELO_LUCERO                       1156
 #define TRAINER_SIELO_ESTRELLA                     1155
+#define TRAINER_SIELO_NAZARIO                      1133
+#define TRAINER_SIELO_EPIFANIO                     1132
+#define TRAINER_SIELO_CANDELA                      1131
+#define TRAINER_SIELO_FULGENCIO                    1130
 // SIELO-TESTKAARTEN EIND
 
 // Er is een vlag per trainer; MAX_TRAINERS_COUNT verhogen kost extra ruimte in de save.

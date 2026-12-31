@@ -7,13 +7,13 @@ import gymdelen as gd, veelvraat_volume as vv, veelvraat_sprites as vs, ontdooie
 from volume import UIT as LIJN
 UIT=REPO+'docs/concept/kaarten/gyms/zalen/veelvraat/'; GFX=REPO+'graphics/gym_veelvraat/'
 # . vloer  # muurtje  D aankleding (even dicht als een muurtje)  K kier  A-B poort  a-b drukplaat  G gat  V vat  T trainer (past ook in Gulpin)
-ZALEN=[dict(kleur=0,trainers=(('cook','LEFT'),),g=('.DD#.....#...','.DD#.....#.V.','...#.....#...','K####G######A','.............','.............','.........T...','...........DD','...a.......DD')),
-       dict(kleur=1,trainers=(('worker_m','DOWN'),),g=('DD...........','DD...........','############G','DDDDD#.....V.','DDDDD#.....a.','######A####K#','...........T.','DD...........','DD...........')),
+ZALEN=[dict(kleur=0,trainers=(('sailor','LEFT'),),g=('.DD#.....#...','.DD#.....#.V.','...#.....#...','K####G######A','.............','.............','.........T...','...........DD','...a.......DD')),
+       dict(kleur=1,trainers=(('hiker','DOWN'),),g=('DD...........','DD...........','############G','DDDDD#.....V.','DDDDD#.....a.','######A####K#','...........T.','DD...........','DD...........')),
        dict(kleur=0,trainers=(('beauty','DOWN'),('scientist_1','RIGHT')),g=('DD.....#DDDDD','DD.....#DDDDD','####A########','........KVab.','........#....','#######B###G#','.............','.....T.....DD','.T.........DD'))]
-DECOR=[[('drup',1,1,'golf1',26),('drup',11,8,'golf2',20)],[('stapel',0,1),('drup',0,4,'limoen',30),('drup',2,4,'golf2',22),('stapel',0,8)],[('drup',0,1,'golf1',28),('drup',8,1,'golf2',24),('drup',10,1,'limoen',30),('stapel',11,8)]]
+DECOR=[[('drup',1,1,'golf1',26),('drup',11,8,'golf2',20)],[('stapel',0,1),('drup',0,4,'limoen',2.4),('drup',2,4,'golf2',2.4),('stapel',0,8)],[('drup',0,1,'golf1',28),('drup',8,1,'golf2',24),('drup',10,1,'limoen',30),('stapel',11,8)]]
 B,HZ=13,9; W=B+2; OX=1; MX=OX+6; LY=3; OY=[LY+8+3+2*(HZ+3),LY+8+3+HZ+3,LY+8+3]; FY=OY[0]+HZ+3; H=FY+5
-PLASSEN=[[(4,5),(9,7),(6,1)],[(3,6),(8,1),(8,7)],[(4,3),(9,6),(3,7)]]
-LEIDING=[[(4,84,46,(70,)),(120,84,30,(8,))],[(6,82,60,(8,)),(124,78,20,(60,))],[(40,50,24,(36,)),(112,30,None,())]]
+PLASSEN=[[(4,5),(9,7),(6,1)],[(3,6),(7,3),(8,7)],[(4,3),(9,6),(3,7)]]
+LEIDING=[[(40,50,14,(38,)),(120,84,30,(8,))],[(42,48,24,(8,)),(124,78,20,(60,))],[(40,50,24,(36,))]]
 MENSEN=[('gym_guy',MX+2,FY+1,'')]; GULPIN=(5,8)                  # waar hij in elke zaal op je wacht
 PANELEN=[('golf3',32),('golf1',16),('golf2',32),('golf3',16),('golf1',32),('golf2',16),('golf1',16),('golf3',32),('golf2',32)]
 def dingen(z): return [(x,y,c) for y,r in enumerate(ZALEN[z]['g']) for x,c in enumerate(r) if c in 'VT']
@@ -101,7 +101,7 @@ def teken():
     hang(vv.leiding(76,60,(6,)),OX*P+4,LY*P-28,'leiding')
     grp=0
     for z,q in enumerate(ZALEN):
-        o=OY[z]; g=q['g']; cel=lambda x,y:g[y][x] if 0<=x<B and 0<=y<HZ else '#'; wand=lambda x,y:cel(x,y) in '#K'
+        o=OY[z]; g=q['g']; zij=lambda x,y:cel(x,y)=='K' and cel(x,y-1)=='#'; cel=lambda x,y:g[y][x] if 0<=x<B and 0<=y<HZ else '#'; wand=lambda x,y:cel(x,y) in '#K'
         info=dict(y0=o,g=''.join(g),kleur=q['kleur'],trainers=[list(t) for t in q['trainers']],groep={})
         for y in range(HZ):
             for x in range(B):
@@ -116,15 +116,15 @@ def teken():
                 for x in range(B):
                     t=g[y][x]; X,Y=OX+x,o+y; p=q['kleur']+'AB'.find(t.upper())
                     if t in '#K':
-                        K.dicht[k][Y,X]=True; bu=[y>0 and wand(x,y-1),y<HZ-1 and wand(x,y+1),x==0 or wand(x-1,y),x==B-1 or wand(x+1,y)]; hor=cel(x-1,y) in '#' and cel(x+1,y) in '#' and not wand(x,y-1)
+                        K.dicht[k][Y,X]=True; bu=[y>0 and wand(x,y-1),y<HZ-1 and wand(x,y+1) and not zij(x,y+1),x==0 or wand(x-1,y),x==B-1 or wand(x+1,y)]; hor=cel(x-1,y) in '#' and cel(x+1,y) in '#' and not wand(x,y-1)
                         neer(k,vv.muurtje(*bu,kier=None if t=='#' else 'v' if hor else 'h'),X,Y,naam='muurtje',d=5)
                     if t in 'AB': K.dicht[k][Y,X]=not k; b=vv.poort(p,not k); neer(k,b,X,Y,naam='poort',d=8) if not k else c.at(b,X*P+8-b.w//2,Y*P+16-b.h)
                     if t in 'ab': b=vv.plaat(p,bool(k)); c.at(b,X*P+8-b.w//2,Y*P+16-b.h)
                     if t=='G': K.dicht[k][Y,X]=not k; b=vv.gat(k); c.at(b,X*P,Y*P-4)
                     if t=='D': K.dicht[k][Y,X]=True
         for s in DECOR[z]:
-            b=vv.vaatjes() if s[0]=='stapel' else vv.grootvat(s[3],s[4],14.5,(s[1]+z)%2)
-            for k in range(N): neer(k,b,OX+s[1],o+s[2],dx=8,dy=-1,naam=s[0])
+            b=vv.vaatjes() if s[0]=='stapel' else vv.grootvat(s[3],s[4],14.5,(s[1]+z)%2 if s[4]>9 else -1)
+            for k in range(N): neer(k,b,OX+s[1],o+s[2],dx=8,dy=(-9 if s[0]=='stapel' or s[4]>9 else -8) if cel(s[1],s[2]+1) in '#K' else -1,naam=s[0])
         info['dingen']=[[x,y,c_] for x,y,c_ in dingen(z)]; D['zalen'].append(info)
     # leaderzaal: de grote stookketel
     gr=vv.distilleer(); PY=LY+4
@@ -139,7 +139,7 @@ def teken():
     L=vv.lift(False); hang(L,(OX+8)*P+8-L.w//2,(FY-2)*P+32-L.h,'lift'); D['lift_in']=(OX+8,FY-1); L=vv.lift(True); hang(L,(OX+10)*P+8-L.w//2,(LY-2)*P+32-L.h,'lift'); D['lift_uit']=(OX+10,LY-1)
     D['podium']=((MX-2)*P,PY*P,80,40); D['mensen']=[list(m_) for m_ in MENSEN]; D['gulpin']=list(GULPIN); return K,D
 def pop(naam): im=Image.open(REPO+oi.MENS%naam); return np.array(im.crop((0,0,16,32)).convert('RGBA'))*(np.array(im.crop((0,0,16,32)))>0)[...,None]
-def vatje(): o=np.zeros((16,16,4),np.uint8); o[1:15,2:14]=vs.vat(); return o
+def vatje(): o=np.zeros((16,16,4),np.uint8); o[1:15,2:14]=vs.vat(); o[(o[...,3]>0)&(o[...,:3].sum(-1)<60),:3]=LIJN; return o
 def poppen(K,D):
     L=[]
     for z,q in enumerate(ZALEN):
@@ -157,6 +157,16 @@ def controle(K,D):
             for x in range(B):
                 t=q['g'][y][x]
                 for k in (0,1): assert bool(K.dicht[k][OY[z]+y,OX+x])==(t in '#DK' or t in 'ABG' and not k),('tegel en regel verschillen',z,x,y,t,k)
+def overlap(K,D):
+    """bewijst op getekende pixels dat voorwerpen en figuren elkaar niet raken; muurtjes, kieren en poorten horen aan elkaar vast"""
+    fout=[]; X,Y,w,h=D['podium']; MU={'muurtje','poort'}
+    T=[(o.naam,o.a,x,y) for _,x,y,o in K.ob[0]]+[(o.naam,o.a,x,y) for q,o,x,y in K.los if q==0]+poppen(K,D)+[('podium',np.full((h,w,4),255,np.uint8),X,Y)]; M=[]
+    for n,a,x,y in T: m=np.zeros((H*P,W*P),bool); q=a[...,3]>0; m[y:y+len(q),x:x+a.shape[1]]=q; M.append(m)
+    for i in range(len(T)):
+        for j in range(i):
+            n=int((M[i]&M[j]).sum())
+            if n and not {T[i][0],T[j][0]}<=MU and {T[i][0],T[j][0]}!={'trainer','muurtje'}: fout.append((T[i][0],T[j][0],T[i][2]//P,T[i][3]//P,n))
+    print('overlap:',len(fout),*fout,sep='\n  ' if fout else ' '); return fout
 def randcellen(K,D):
     """voorwerpen steken over hun cel heen: buurcellen die mee veranderen horen bij dezelfde groep"""
     B_=[C(W*P,H*P) for _ in range(2)]; oud=K.eigenaar.copy()
@@ -183,7 +193,7 @@ def sprites():
         im=Image.fromarray(t,'P'); im.putpalette(sum(([*q] for q in [(0,176,232)]+kl),[])+[0]*(48-3*len(kl)-3)); im.save(GFX+naam)
     bewaar(L,'gulpin.png'); bewaar([vatje()],'vat.png'); return len(L)
 if __name__=='__main__':
-    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); randcellen(K,D); controle(K,D)
+    U=UIT+'data/'; os.makedirs(U,exist_ok=True); K,D=teken(); randcellen(K,D); controle(K,D); overlap(K,D)
     if sys.argv[1:2]==['snel']:
         for k in range(K.n): [K.g[k].at(o,x,y) for v,x,y,o in sorted(K.ob[k],key=lambda t:t[0])]
         Image.fromarray(np.hstack([np.array(plaat(K,D,K.g[0].a[...,:3])),K.g[1].a[...,:3]])).save(sys.argv[2]); sys.exit()

@@ -232,6 +232,13 @@
       "dest_warp_id": "0"
     },
     {
+      "x": 74,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HAVENSTAD_GYM",
+      "dest_warp_id": "0"
+    },
+    {
       "x": 22,
       "y": 14,
       "elevation": 0,
@@ -255,14 +262,6 @@
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 74,
-      "y": 15,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Havenstad_EventScript_Locked"
-    },
     {
       "type": "sign",
       "x": 3,

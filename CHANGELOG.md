@@ -10589,3 +10589,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
 - Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
 - Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.
+
+### [v.0.0.2384] - Poison-gym De Veelvraat speelbaar
+- Malos Aires heeft een gym van binnen: een oude stokerij waar een tamme Gulpin met je meeloopt. Hij slikt vaten en verslagen trainers heel door en spuugt ze ergens anders weer uit. Leeg past hij door een kier, met één ding erin drukt hij een plaat in, met twee is hij de stop in een gat.
+- Drie zalen (minstens 5, 8 en 11 handelingen), met vier verplichte trainers op lv 44-46. Bewezen dat je nergens vast kunt lopen en dat alles wat er staat nodig is.
+- Slikken, spugen, de kier en het gat hebben eigen animaties. Ingeslikte trainers praten door.
+- Siouxsie staat op het podium, nog zonder gevecht. De gevechtsachtergrond van de Poison-gym hangt nu aan deze kaart.
+- Getest in de emulator: oplossing, opslaan, verliezen, lift, deur in de stad en honderden willekeurige handelingen. Twee blinde keuringen, allebei een 7; de genoemde fouten zijn daarna aangepast. De Stoet en De Planeten opnieuw uitgespeeld, omdat ze dezelfde loop-code gebruiken.

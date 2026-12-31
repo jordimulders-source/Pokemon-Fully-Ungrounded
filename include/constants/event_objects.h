@@ -456,6 +456,11 @@ enum
     OBJ_EVENT_GFX_LEADER_RAY, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     OBJ_EVENT_GFX_LEADER_COSMO, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
     OBJ_EVENT_GFX_LEADER_NIEVES, // Fully Ungrounded: gymleader (tools/grounded/leaders_ow.py)
+    OBJ_EVENT_GFX_VEEL_GULPIN, // Fully Ungrounded: gym 5, De Veelvraat: Gulpin leeg, en met een of twee dingen erin (tools/concept/kaarten/veelvraat.py)
+    OBJ_EVENT_GFX_VEEL_GULPIN1,
+    OBJ_EVENT_GFX_VEEL_GULPIN2,
+    OBJ_EVENT_GFX_VEEL_HAP,
+    OBJ_EVENT_GFX_VEEL_VAT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -652,6 +657,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_LEADER_RAY              0x11A7 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_LEADER_COSMO            0x11A8 // Sielo: gymleader (tools/grounded/leaders_ow.py)
 #define OBJ_EVENT_PAL_TAG_LEADER_NIEVES           0x11A9 // Sielo: gymleader (tools/grounded/leaders_ow.py)
+#define OBJ_EVENT_PAL_TAG_VEEL_GULPIN             0x11AA // Sielo: gym 5 (tools/concept/kaarten/veelvraat.py)
+#define OBJ_EVENT_PAL_TAG_VEEL_VAT                0x11AB // Sielo: gym 5 (tools/concept/kaarten/veelvraat.py)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 
 // Used as a placeholder follower graphic

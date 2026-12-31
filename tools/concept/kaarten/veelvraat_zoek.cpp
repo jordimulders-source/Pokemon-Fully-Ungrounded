@@ -65,7 +65,7 @@ struct Snel{Spel sp;const Zaal&z;vector<int>plek;Snel(const Zaal&q):sp(q),z(q){f
 bool vol=0;
  // geeft diepte; u krijgt het aantal standen, het deel waarin je vastzit en wat de kortste oplossing gebruikt. vol = elke cel mag, dus een bewijs
  int diepvan(St b,int grens,Uit&u)const{if(b.m==VOLG)b.g=127;unordered_map<u64,int>nr;vector<St>r;vector<int>L,van;vector<char>hoe;vector<vector<int>>terug;b=norm(b);nr[sl(b)]=0;r.push_back(b);L={0};van={-1};hoe={'.'};terug.resize(1);int win=-1;vector<int>w;u=Uit();
-  for(size_t i=0;i<r.size();i++){St s=r[i];bitset<N>b;gebied(s,b);if(b[6]){if(win<0)win=i;w.push_back(i);continue;}if((int)r.size()>grens)return -1;
+  for(size_t i=0;i<r.size();i++){St s=r[i];bitset<N>b;gebied(s,b);if(b[6]){if(win<0)win=i;w.push_back(i);if(!vol)continue;}if((int)r.size()>grens)return -1;
    auto zet=[&](St t,char h){t=norm(t);auto f=nr.emplace(sl(t),(int)r.size());if(f.second){r.push_back(t);L.push_back(L[i]+1);van.push_back(i);hoe.push_back(h);terug.emplace_back();}terug[f.first->second].push_back(i);};
    for(int p=0;p<N;p++)if(b[p]){St t=s;t.p=p;if(s.m==VOLG)t.g=127;for(int d=0;d<4;d++){int c,x;if(!buur(p,d,c))continue;
      if(s.op(c)||z.g[c]=='K'){St u=t;if(sp.doe(u,4+d)>=0)zet(u,s.op(c)?'e':'k');continue;}
@@ -91,6 +91,7 @@ static bool maakzaal(const Gen&g,Zaal&z){memset(z.g,'.',N);z.g[N]=0;for(int y:g.
  for(int i:{6,6+B,8*B+6,8*B+5,7*B+6})if(z.g[i]!='.')return 0;return 1;}
 int main(int c,char**v){
  if(!strcmp(v[1],"test")){Zaal z;memset(&z,0,sizeof z);char r[64];while(1){for(int y=0;y<H;y++){if(scanf("%63s",r)!=1)return 0;memcpy(z.g+y*B,r,B);}if(!ver(z))puts("PLAAT OF KIER TE DICHTBIJ");drukz(z,bewijs(z,c>2,30000000));}}
+ if(!strcmp(v[1],"pad")){Zaal z;memset(&z,0,sizeof z);char r[64];for(int y=0;y<H;y++){if(scanf("%63s",r)!=1)return 1;memcpy(z.g+y*B,r,B);}druk(z,los(z,60000000));return 0;}   // de kortste oplossing stap voor stap, voor veelvraattest.py
  int soort=atoi(v[2]);mt19937 R(atoi(v[3])*7919+soort);time_t eind=time(0)+atoi(v[4]);auto r=[&](int n){return (int)(R()%n);};double best=-1;long nt=0;
  int np=soort==1?1:2,nk=soort==1?1:1+(soort>2),ng=1,nv=soort==1?2:3;
  auto maak=[&](){Gen g;g.soort=soort;if(soort==1)g.hor={2+r(4)};else{int a=2+r(2);g.hor={a,a+2+r(2)};}

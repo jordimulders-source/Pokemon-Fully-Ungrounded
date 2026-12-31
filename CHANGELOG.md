@@ -10735,3 +10735,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2408] - Bug-gym: vijf praalwagens goedgekeurd
 - Ledyba, Caterpie, Lanymph, Heracross en Volcarona zijn "echt fenomenaal goed gelukt" (Jordi) en staan op echte pixels in `extra_sprites/r10/`. Yanma gaat opnieuw.
 - De werkplaats wordt completer: zeven Pokémon van papier-maché in dezelfde ruimte als het avondbeeld (`extra_sprites/R10.md`). Slakoth heeft nu de goede kop.
+
+### [v.0.0.2409] - Stoet blijft bij vijf wagens
+- Vijf praalwagens is genoeg (Jordi): Ledyba, Caterpie, Lanymph, Heracross en als laatste Volcarona. Yanma vervalt. De hangende Slakoth is goedgekeurd.

@@ -10526,3 +10526,40 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Jordi: de stoet is een goed idee, maar de uitwerking en de hele gym zijn te lieflijk (meer Fairy dan Bug) en vlekkerig. De stoet gaat nog niet de game in.
 - Drie taken in de balie: drie praalwagens, de hal in rust, de stoet in de avond.
 - Akkoord van Jordi vastgelegd voor de zalen van Dragon, Ice (kristallen nog minder willekeurig) en Poison.
+
+### [v.0.0.2360] - Treinplan en correcties op de balie-beelden
+- De proef-gif met Hexpress en Wagogogon is afgekeurd en weg. Eerst een plan (`extra_sprites/R4.md` → Treinplan): Hexpress trekt de trein van Station Unknown door de Midnight Line naar de waterval, groter en met vier beelden; de wagons worden passagierswagons, geen Wagogogon. Wacht op Jordi.
+- Mosaguar: front in steen afgekeurd als standbeeld; ronde 2 (zittend) staat in de balie.
+
+### [v.0.0.2361] - Wagogogon rijdt mee, van schroot
+- Jordi: "ik vind wagogogon wel erachter kunnen, maar niet met hout, het moet schroot zijn." Ronde 2 van Hexpress (groter, vier beelden) en Wagogogon (schroot, wielen, vier beelden) staat in de balie.
+
+### [v.0.0.2362] - Gymleaders: overworlds af
+- Alle acht overworlds zijn goedgekeurd door Jordi.
+
+### [v.0.0.2363] - Levend Sielo: lijst om na te kijken
+- `docs/concept/ecologie/LIJST.md`: rondtrekkers (Gnomad-lijn op veel plekken met 2%, in Gnometopia 20%), seizoenstrek, dag en nacht en vaste bewoners. Wacht op Jordi; nog niets gebouwd.
+
+### [v.0.0.2364] - Station Unknown heeft een station
+- Spoor over de hele kaart, een perron met wachthok, lamp, bank, klok, koffers en een naambord waarvan de rest is weggeroest, een armsein en twee overwegen. De kaart is zes rijen hoger; huizen, uitgangen, trainers en teksten zijn gebleven.
+- Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
+- Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
+
+### [v.0.0.2365] - Oude personages uit de ROM
+- Jordi: "personages eruit idd". Hoenn- en Kanto-personages die nergens voorkomen (gymleaders, Elite Four, Frontier, Red, Leaf, Wally, Oak enz.) zijn uit de game-ROM: 0,17 MB, vrij is nu 12,9 MB.
+- Gebruik je er toch een in een kaart, script of team, dan komt hij vanzelf terug. In de battle sim blijven ze allemaal, want de Ungrounded-teams gebruiken ze.
+- Debugmenu: Wally, Red en Leaf zijn weg als volger.
+
+### [v.0.0.2366] - Levend Sielo zit in de game
+- **Rondtrekkers:** Gnomini en Gnomad op 50 plekken (2%), elke dag op de helft, altijd in Gnometopia (20%), niet meer op Altiplano Trail. Ook Sipmate en Rowmate, Tyrogue, en Castform waar het sneeuwt, mist of stormt.
+- **Seizoenen:** onder andere Flamigo, Hummlet, Taillow, Ducklett, Delibird, Snom, Sealeo, Eiscue en Wailmer trekken; Deerling en Sawsbuck staan als één soort in de vindplaatsen.
+- **Dag en nacht:** nachtdieren gewoner in het donker, vogels en vlinders overdag; Combee en Sunkern slapen 's nachts.
+- **Pokédex:** toont de plekken van vandaag. Alles volgt uit de klok, niets in de save.
+- **Zelf bekijken:** debugmenu Utilities, "Clock: +6 hours" en "Clock: +1 day". Aanpassen: `tools/grounded/vindplaatsen/trek.txt`.
+
+### [v.0.0.2367] - Elf dorpen en steden met een eigen vorm
+- Jordi: "alle steden zijn vierkant, dat moet niet". San Picante, Terrazul, Astrazonas, Rio de Saudade, Puerto Siesta, Último Puerto, Chocolago, Malbeca, Buenas Tazas, Alto Bay en Machu Pikachu hebben nu elk een vorm die uit de plek zelf komt. In de ROM, wacht op Jordi.
+- Nieuw getekend: wijnranken, koffiestruiken, ronde rotsen in zee, golvende boulevard, verzonken stad onder water, boei.
+- Emulator: alle huizen en uitgangen van de elf plaatsen heen en terug gelopen zonder fouten. Die test vond drie onbereikbare deuren in Alto Bay; hersteld.
+- Twee blinde keuringen door agents; de ergste fouten (spullen over klifranden, losse klifbrokken, scheepsschaduw, riet op land, vijver door een klif) hersteld.
+- Oud naast nieuw: `docs/concept/kaarten/dorpen/`.

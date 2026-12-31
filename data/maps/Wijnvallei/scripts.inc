@@ -55,9 +55,9 @@ Wijnvallei_Text_OctavioPost:
 
 Wijnvallei_Text_Sign1:
 	.string "Malbeca\n"
-	.string "East: Terrazul$"
+	.string "West: Chocolago$"
 
 Wijnvallei_Text_Sign2:
 	.string "Malbeca\n"
-	.string "West: Chocolago$"
+	.string "East: Terrazul$"
 

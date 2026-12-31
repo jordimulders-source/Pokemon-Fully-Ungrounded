@@ -73,11 +73,11 @@ Meren_Text_NoeliaPost:
 
 Meren_Text_Sign1:
 	.string "Chocolago\n"
-	.string "East: Malbeca$"
+	.string "West: Hielo Viejo$"
 
 Meren_Text_Sign2:
 	.string "Chocolago\n"
-	.string "West: Hielo Viejo$"
+	.string "East: Malbeca$"
 
 Meren_Text_Sign3:
 	.string "Chocolago\n"

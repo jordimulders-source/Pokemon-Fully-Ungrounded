@@ -25,17 +25,19 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Bug-gym: drie ontwerpen maken met Gemini (praalwagens, de hal in rust, de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
-| Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: zeven goed, oordeel over Nieves (`gymleaders/ow/vel_r4_nieves.png`); scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
+| Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: alle acht af; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
+| Elf dorpen en steden met een eigen vorm (oud naast nieuw); daarna de rest | `docs/concept/kaarten/dorpen/README.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |
 | Gebouwen naar onze Pokémon | `docs/concept/kaarten/pokegebouwen/README.md` |
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
+| Levend Sielo spelen: kansen en trek naar smaak? | `docs/concept/ecologie/LIJST.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
 | Muziek: Huacasa r2, discogrot r2, kaseko, acht mogelijke nummers (30 dec), rijkerproef, genres, trainerintro's, OST-plan | `docs/stand/MUZIEK.md` |
-| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
+| Extra sprites van Pokémon: 89 taken in de Gemini-balie (53 overworlds, 19 scènes, 17 modellen); overworlds: zes af, Picapau en Kunturay ronde 3 klaar; treinplan met Hexpress (`extra_sprites/R4.md`, onderaan; station staat in de ROM, `docs/concept/kaarten/station/`); oordeel over de dertien beelden van 31 dec (`extra_sprites/R4.md`) en de modellen (`extra_sprites/modellen/README.md`); ronde 2 staat klaar; weg wat je niet wilt | `docs/concept/sprites/extra_sprites/LIJST.md` |
 | Trainers: genummerd vel, Kabouter (front af, overworld nog) | `docs/stand/SPRITES.md` |
 | Bleb Florp: plekken in de wereld en teams | `docs/concept/sprites/dada_team/SPEC.md` |
 | Open keuzes uit de Hoenn-opruiming | `docs/concept/PLAN_HOENN_ERUIT.md` (bovenaan) |
@@ -68,7 +70,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
 - **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
-- **Levend Sielo:** lijst voorleggen van rondtrekkers (met de plekken van de Gnomad-lijn), soorten voor seizoenstrek en nachtritme en vaste bewoners, daarna bouwen (`docs/concept/ecologie/README.md`).
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten

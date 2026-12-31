@@ -70,7 +70,7 @@ De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog ni
 - **Temple of Change (Psychic tempel)** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **Placeholder Town (Glitch city) en Hormiga Fields (krimpwereld)** (voorstellen van Claude; Jordi: "wel geinig"). Schetsen; de krimpwereld voelt volgens de keuring nog niet gekrompen. r1047, r1051-1052 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
-- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Midnight Line (Spooktunnel) met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof".
+- **Dungeon in een rijdende spooktrein** (voorstel van Claude; Jordi: "Spooktrein ook goede"). Er is een Midnight Line (Spooktunnel) met een andere puzzel, geen rijdende trein. r1048, r1052 Jordi (30 dec): "lijkt me ook nog wel tof". Uitgewerkt voorstel (31 dec, wacht op Jordi): `sprites/extra_sprites/R4.md` → Treinplan.
 - **Ruimte en diepe zee als mysterieuze gebieden** (12 nov): "twee van de grootste mysteries in ons bestaan". Eerste kaarten en Regicosmo/Regiaqua bestaan; hoe je de ruimte in gaat is open (`MAPPING.md`). r664 Jordi (30 dec) over de ruimte in gaan: "moeten we nog doen".
 - **Dood koraal** als plek voor Corsola/Cursola. r583 Jordi (30 dec): "om meer variatie te creëren onder water".
 - **Huacasa als nep-ingang:** "De speler denkt dat het een ingang is in game en dan blijkt de hele tempel tot leven te komen" (23 nov). Pokémon is af, nog niet geplaatst. r595
@@ -86,6 +86,7 @@ De richting staat in `VERHAAL.md`; deze uitwerkingen zijn open.
 - **Type chart:** "nog niet helemaal in balans vind ik overigens". Wat precies is niet gevraagd. r650 Jordi (30 dec): "voorlopig goed, maar blijven monitoren".
 
 - **Levend Sielo** (voorstel van Claude; Jordi, 30 dec: "2, 3 en mogelijk 1 zie ik wel zitten", dit is 3): soorten jagen, trekken weg en breiden uit, ook waar je niet bent; een gekapte plek verandert de vindplaatsen, een herstelde plek krijgt zijn soorten terug.
+  - **In de ROM sinds 31 dec** (Jordi: "Bouw het zo"): rondtrekkers, seizoenen, dag en nacht, vaste bewoners. Zie `docs/concept/ecologie/LIJST.md`.
   - **Besloten (Jordi, 30 dec), over of een soort helemaal mag verdwijnen:** "op een route wel maar nooit helemaal in de game".
   - **Besloten (Jordi, 30 dec):** "en er moet altijd zichtbaar blijven in de pokedex waar ze zitten". De Pokédex leest dus de actuele stand, niet de vaste tabellen.
   - **Besloten (Jordi, 30 dec):** "en pokemon die maar op 1 plek zitten en waarvan het logisch is dat ze ergens heen trekken met een bepaald seizoen dat mag wel, of dat ze in de nacht er niet zijn bijv".

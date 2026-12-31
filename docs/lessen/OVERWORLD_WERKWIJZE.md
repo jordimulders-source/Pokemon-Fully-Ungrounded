@@ -35,9 +35,13 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Overnemen: meet het rooster per beeld (Pumakay 8,67 px, Yakuray 9,02), zet kleuren om naar het palet van de front, en repareer een enkel fout deel met de hand (kop Kunturay, derde rank Pumakay) in plaats van een nieuwe ronde.
 - **Grote overworlds kosten sprite-VRAM (31 dec):** met zes vakken gaf een tweede 64×64-soort al een zwart blok; met drie vakken passen er twee op één scherm, drie (het hele Realm Trio) niet. Voor zo'n scène per soort alleen het ene beeld laden dat nodig is, en altijd in de emulator bekijken.
 - Zegt Jordi "opnieuw", dan vervalt ook een eigen reparatie met de hand. Bijlage met de kop groot ernaast en een voorbeeld met net zo'n kop (Mandibuzz bij Kunturay): `extra_sprites/ronde3.py`.
-- **Krijgt Gemini een kop niet goed, neem dan de kop van de eigen front pixel voor pixel over** op het lijf van Gemini (Kunturay, 31 dec); hetzelfde voor een standbeeld: eigen front in steenkleuren (Mosaguar). Wacht op Jordi's oordeel.
+- **Krijgt Gemini een kop niet goed, neem dan de kop van de eigen front pixel voor pixel over** op het lijf van Gemini (Kunturay, 31 dec). Wacht op Jordi's oordeel.
+- **Een frontsprite is geen standbeeld (Jordi, 31 dec, over Mosaguar):** een gevechtshouding in steenkleuren past niet; een beeld krijgt een eigen, rustende houding.
 - Gemini-beeld terug naar echte pixels: `extra_sprites/raster.py` meet het rooster zelf.
 - Vraag nooit om iets waardoor een kenmerk van plaats verandert (Singulord "rond een zwart gat", terwijl dat gat zijn buik is): kijk eerst op de front wat elk deel is.
+- **Eerst bepalen waar een beeld voor dient, dan pas een opdracht maken (Jordi, 31 dec: "denk goed na waar je ze voor wil gebruiken"):** plek, scène, maat naast wat er al op die kaart staat, aantal beelden.
+- **Geen losse plaatjes over een schermfoto schuiven als "proef" (Jordi, 31 dec, over de trein: "daar klopt niks van"):** een bewegend beeld pas tonen met echte frames, op een plek waar het hoort (rails, juiste diepte, niet door speler of rotswand) en met een reden waarom het in beeld komt. Kijk zelf eerst een paar momenten van de gif na.
+- Vraag bij een voertuig altijd om wielen en minstens drie of vier beelden, en leg de front ernaast voor onderdelen die ontbreken.
 - Kleine voorwerpen (knuffel, beeldje) maakt Gemini twee keer te groot als er geen voorbeeld op maat bij zit; geef de knuffels van Emerald mee (`extra_sprites/ronde3/knuffels_voorbeeld.png`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 

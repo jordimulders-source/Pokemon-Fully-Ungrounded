@@ -42,6 +42,10 @@ Strandstad_EventScript_Sign3::
 	msgbox Strandstad_Text_Sign3, MSGBOX_SIGN
 	end
 
+Strandstad_EventScript_Sign4::
+	msgbox Strandstad_Text_Sign4, MSGBOX_SIGN
+	end
+
 Strandstad_Text_Npc1:
 	.string "In this city you walk slowly, you\n"
 	.string "talk quickly, and you are always\l"
@@ -87,4 +91,8 @@ Strandstad_Text_Sign2:
 Strandstad_Text_Sign3:
 	.string "Rio de Saudade\n"
 	.string "North: Copa Cabaña$"
+
+Strandstad_Text_Sign4:
+	.string "Rio de Saudade\n"
+	.string "South: Azul Strait$"
 

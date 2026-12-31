@@ -7,8 +7,8 @@
 ## In cijfers
 
 - **603 soorten**, regional forms meegeteld (569 dexnummers).
-- **451** in het wild, **131** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
-- 59 plekken, 57 gras- en grottabellen, 20 surftabellen, 31 vistabellen.
+- **452** in het wild, **130** alleen via evolutie, **21** apart (zie onderaan). Losse vormen (dansen, seizoenen, bloemkleuren) staan in de tabellen maar tellen niet mee.
+- 61 plekken, 59 gras- en grottabellen, 20 surftabellen, 31 vistabellen.
 
 ## Zo werkt het
 
@@ -100,6 +100,8 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 | Marea Coast (Strandroute) | kust, jungle, zee (water) | 51–53 | **Pelipper**, **Gloom**, **Squawkabilly (Green)**, **Kilowattrel**, **Croagunk**, **Chatot**, **Pitaling**, **Squawkabilly (Blue)**, Tropius, Cramorant, Squawkabilly (Yellow), **Palossand** | **Tentacruel**, **Gloom (regional)**, Pincurchin, **Clawitzer**, **Dragalge** | **Kingler**, Staryu, **Octillery**, Pincurchin, Toxapex, **Wailord**, **Tatsugiri (Curly)**, **Tatsugiri (Stretchy)** |
 | Midnight Line (Spooktunnel) | spook, industrie | 44–48 | **Skuntank**, **Weezing**, **Dusclops**, **Banette**, Oricorio (Sensu), **Drowzee**, Misdreavus, **Phantump**, **Lampent**, **Gimmighoul (Roaming)**, **Mimikyu**, **Spiritomb** | – | – |
 | Cloud Concourse (Wolken) | lucht | 44–48 | **Altaria**, Swablu, Castform, Sputnot, Swablu (regional), Skarmory, **Orbiwatch**, **Altaria (regional)**, Axolaunch, Minior (Meteor Red), **Pyrowyrm**, **Drakloak** | – | – |
+| Cloud Concourse 2 (Wolken) | lucht | 45–49 | Swablu, Swablu (regional), **Altaria**, Castform, Skarmory, Sputnot, Emolga, **Altaria (regional)**, **Kilowattrel**, **Orbiwatch**, Minior (Meteor Red), **Drakloak** | – | – |
+| Wolken 3 (donderwolken) | lucht | 47–50 | Swablu (regional), **Altaria (regional)**, Emolga, **Kilowattrel**, **Magneton**, Castform, **Picapau**, Skarmory, Rotom, **Vikavolt**, **Pyrowyrm**, **Drakloak** | – | – |
 | Azul Strait (Zeeroute) | zee, kust | 47–50 | **Pelipper**, Krabby, **Squawkabilly (Green)**, **Swellow**, **Kilowattrel**, Cramorant, Oricorio (Cumbia), Squawkabilly (Yellow), Tropius, **Squawkabilly (Blue)**, Golisopod, **Palossand** | **Oddish (regional)**, **Inkay**, **Mantyke**, **Frillish**, **Alomomola** | **Barraskewda**, **Tentacruel**, **Lanturn**, Qwilfish, Seadra, **Malamar**, **Tatsugiri (Droopy)**, **Tatsugiri (Curly)** |
 | Onderwater | diepzee, zee | 47–51 | – | **Chinchou**, **Skrelp**, **Malamar**, **Jellicent**, **Corsola (Galar)** | – |
 
@@ -107,7 +109,7 @@ Van gewoon naar zeldzaam. Vet = hier voor het eerst.
 
 | Plek | Leefgebied | Lv | Gras of grot | Surfen | Vissen |
 |---|---|---|---|---|---|
-| Placeholder Town (Glitch city) | glitch | 53–56 | **Electrode**, Magnemite, **Buzzquito**, Voltorb, Flytron, **Magneton**, **Missingraph.**, Unown, **Porygon**, **Errorlog**, Rotom, Ditto | – | – |
+| Placeholder Town (Glitch city) | glitch | 53–56 | **Electrode**, Magnemite, **Buzzquito**, Voltorb, Flytron, Magneton, **Missingraph.**, Unown, **Porygon**, **Errorlog**, Rotom, Ditto | – | – |
 | Temple of Change (Psychic tempel) | mystiek, ruïne, zoetwater (water) | 54–57 | Banette, **Noctowl**, **Bronzong**, Mime Jr., **Beheeyem**, **Golurk**, **Cofagrigus**, **Hypno**, **Claydol (regional)**, **Slowpoke (Galar)**, **Poltchageist (Artisan)**, **Alakazam** | Swanna, Masquerain, Chewtle, Floatzel, Lapras | Whiscash, Basculin (Red Striped), Basculin (White Striped), Slowbro, Sharpedo, **Seismitoad**, Feebas, Dratini |
 | Islas Curiosas (Galápagos) | eiland, vulkaan, kust | 56–59 | Vulpix, Wattrel, **Magcargo**, **Bombirdier**, **Houndoom**, **Probopass**, Centiskorch, **Salazzle**, **Coalossal**, Larvesta, **Turtonator**, **Blasphlamous** | Staryu, Corsola, Mantyke, **Palafin**, Alomomola | Tentacruel, Staryu, Kingler, Corsola, Mantyke, Tatsugiri (Droopy), Alomomola, Tatsugiri (Stretchy) |
 | Buenas Tazas (Koffiedorp) | nevelwoud | 58–60 | **Venomoth**, Deerling, Capsakid, **Flabébé (Orange)**, **Squawkabilly (White)**, **Flabébé (Blue)**, **Pitaleap**, **Trevenant**, **Ursaring**, **Soulibri**, **Purrpillar**, **Zoroark** | – | – |
@@ -211,7 +213,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Slowbro | Water/Psychic | Chocolago (Meren) 15% (Super Rod); Malbeca (Wijnvallei) 15% (Super Rod); Hormiga Fields (Krimpwereld) 15% (Super Rod); Gnometopia (Fairy wereld) 40% (Super Rod); en 4 meer · evolutie: Slowpoke, lv 32 |
 | Slowbro (Galar) | Poison/Psychic | Blackout Bog (Onweersmoeras) 1%; Igapó Forest (Verdronken woud) 4% · evolutie: Slowpoke (Galar), lv 32 |
 | Magnemite | Electric/Steel | Rusty Rails (Spoortunnel) 20%; Placeholder Town (Glitch city) 20% |
-| Magneton | Electric/Steel | Placeholder Town (Glitch city) 10% · evolutie: Magnemite, lv 30 |
+| Magneton | Electric/Steel | Wolken 3 (donderwolken) 10%; Placeholder Town (Glitch city) 10% · evolutie: Magnemite, lv 30 |
 | Doduo | Ground/Flying | Malbeca (Wijnvallei) 20% |
 | Dodrio | Ground/Flying | evolutie: Doduo, lv 31 |
 | Seel | Water | Hielo Viejo (Gletsjer) 30% (surfen) |
@@ -314,7 +316,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Octillery | Water | Marea Coast (Strandroute) 60% (Good Rod); Último Puerto (Vissersdorp) 30% (Old Rod) · evolutie: Remoraid, lv 25 |
 | Delibird | Ice/Flying | Nevado Pass (Bergroute) 10%; Meltwater Cave (Gletsjergrot) 10%; Liana Drop 1 (Jungle-afdaling) 10% |
 | Mantine | Water/Flying | evolutie: Mantyke, level-up, Remoraid in het team |
-| Skarmory | Steel/Flying | Painted Mountains (Kleurenberg) 4%; Cloud Concourse (Wolken) 10%; Inti Trail 3 (Inkapad) 10% |
+| Skarmory | Steel/Flying | Painted Mountains (Kleurenberg) 4%; Cloud Concourse (Wolken) 10%; Cloud Concourse 2 (Wolken) 10%; Wolken 3 (donderwolken) 5%; en 1 meer |
 | Houndour | Dark/Fire | Station Unknown (Schroothoop) 5%; Geyser Grotto (Lagunegrot) 10% |
 | Houndoom | Dark/Fire | Islas Curiosas (Galápagos) 10% · evolutie: Houndour, lv 24 |
 | Kingdra | Water/Dragon | evolutie: Seadra, Dragon Scale |
@@ -374,10 +376,10 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Flygon | Bug/Dragon | evolutie: Vibrava, lv 40 |
 | Cacnea | Grass | Dulce Dunes (Woestijnroute) 10% |
 | Cacturne | Grass/Dark | Pincho Road (Cactuswoestijn) 20% · evolutie: Cacnea, lv 30 |
-| Swablu | Normal/Flying | Painted Mountains (Kleurenberg) 20%; Cloud Concourse (Wolken) 20% |
-| Swablu (regional) | Electric/Flying | Nevado Pass (Bergroute) 5%; Cloud Concourse (Wolken) 10% |
-| Altaria | Dragon/Flying | Cloud Concourse (Wolken) 20%; Mesa Perdida (Tafelberg) 20% · evolutie: Swablu, lv 30 |
-| Altaria (regional) | Electric/Dragon | Cloud Concourse (Wolken) 5% · evolutie: Swablu (regional), lv 30 |
+| Swablu | Normal/Flying | Painted Mountains (Kleurenberg) 20%; Cloud Concourse (Wolken) 20%; Cloud Concourse 2 (Wolken) 20% |
+| Swablu (regional) | Electric/Flying | Nevado Pass (Bergroute) 5%; Cloud Concourse 2 (Wolken) 20%; Wolken 3 (donderwolken) 20%; Cloud Concourse (Wolken) 10% |
+| Altaria | Dragon/Flying | Cloud Concourse (Wolken) 20%; Cloud Concourse 2 (Wolken) 10%; Mesa Perdida (Tafelberg) 20% · evolutie: Swablu, lv 30 |
+| Altaria (regional) | Electric/Dragon | Wolken 3 (donderwolken) 20%; Cloud Concourse (Wolken) 5%; Cloud Concourse 2 (Wolken) 5% · evolutie: Swablu (regional), lv 30 |
 | Zangoose | Normal | Orilla Walk (Meerroute) 10%; Blackout Bog (Onweersmoeras) 10% |
 | Seviper | Poison/Steel | Garganta Falls (Waterval) 4%; Astrazonas (Diepe jungle) 10%; Liana Drop 4 (Jungle-afdaling) 5% |
 | Lunatone | Rock/Cosmic | Luna Seca (Kratervallei) 10%; The Stargazer (Kratergrot) 5%; Outer Sielo (Ruimte) 20% |
@@ -390,7 +392,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Claydol (regional) | Rock/Psychic | Temple of Change (Psychic tempel) 4%; Silent Ruins (Verlaten ruïnes) 4% · evolutie: Baltoy (regional), lv 32 |
 | Feebas | Water | Alto Bay (Hoog meer) 1% (Super Rod); Orilla Walk (Meerroute) 1% (Super Rod); Chocolago (Meren) 4% (Super Rod); Malbeca (Wijnvallei) 4% (Super Rod); en 5 meer |
 | Milotic | Water | evolutie: Feebas, level-up of Feebas, Prism Scale |
-| Castform | Psychic | Locro Lagoon (Rode lagune) 4%; Rocoto Road (Laguneroute) 1%; Cloud Concourse (Wolken) 10% |
+| Castform | Psychic | Locro Lagoon (Rode lagune) 4%; Rocoto Road (Laguneroute) 1%; Cloud Concourse (Wolken) 10%; Cloud Concourse 2 (Wolken) 10%; en 1 meer |
 | Kecleon | Grass | Garganta Falls (Waterval) 1%; Corriente Walk (Rivierroute) 1%; Liana Drop 3 (Jungle-afdaling) 1% |
 | Shuppet | Ghost | Painted Mountains (Kleurenberg) 20%; Silent Ruins (Verlaten ruïnes) 20% |
 | Banette | Ghost/Dark | Midnight Line (Spooktunnel) 10%; Temple of Change (Psychic tempel) 20% · evolutie: Shuppet, lv 30 |
@@ -452,7 +454,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Porygon-Z | Electric/Ghost | evolutie: Porygon2, Dubious Disc |
 | Probopass | Rock/Electric | Islas Curiosas (Galápagos) 10% · evolutie: Nosepass, lv 30 |
 | Dusknoir | Ghost/Dark | evolutie: Dusclops, Reaper Cloth |
-| Rotom | Electric/Ghost | Riel Road (Spoorroute) 1%; Station Unknown (Schroothoop) 1%; Placeholder Town (Glitch city) 1% |
+| Rotom | Electric/Ghost | Riel Road (Spoorroute) 1%; Station Unknown (Schroothoop) 1%; Wolken 3 (donderwolken) 4%; Placeholder Town (Glitch city) 1% |
 | Arceus | Normal | apart: legendaries |
 | Purrloin | Dark | Station Unknown (Schroothoop) 20%; Riel Road (Spoorroute) 10% |
 | Liepard | Dark | Shady Woods (Nevelwoud) 20%; Liana Drop 2 (Jungle-afdaling) 20% · evolutie: Purrloin, lv 20 |
@@ -487,7 +489,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Swanna | Water/Flying | Orilla Walk (Meerroute) 60% (surfen); Shady Woods (Nevelwoud) 60% (surfen); Temple of Change (Psychic tempel) 60% (surfen); Mesa Perdida (Tafelberg) 5% (surfen) · evolutie: Ducklett, lv 27 |
 | Deerling | Normal/Grass | Poncho Pass (Hoge pas) 10%; Chocolago (Meren) 10%; Malbeca (Wijnvallei) 10%; Buenas Tazas (Koffiedorp) 20%; en 1 meer |
 | Sawsbuck | Normal/Grass | Hielo Viejo (Gletsjer) 10%; Dientes Blancos (Sneeuwtoppen) 5%; Meltwater Cave (Gletsjergrot) 5%; Shady Woods (Nevelwoud) 10%; en 2 meer · evolutie: Deerling, lv 26 |
-| Emolga | Electric/Flying | Chocolago (Meren) 4%; Shady Woods (Nevelwoud) 10%; Liana Drop 2 (Jungle-afdaling) 10% |
+| Emolga | Electric/Flying | Chocolago (Meren) 4%; Wolken 3 (donderwolken) 10%; Cloud Concourse 2 (Wolken) 5%; Shady Woods (Nevelwoud) 10%; en 1 meer |
 | Foongus | Grass/Poison | Hormiga Fields (Krimpwereld) 10% |
 | Amoonguss | Grass/Poison | Astrazonas (Diepe jungle) 20%; Shroomville (Zwammenrijk) 20% · evolutie: Foongus, lv 30 |
 | Frillish | Water/Ghost | Azul Strait (Zeeroute) 4% (surfen) |
@@ -548,7 +550,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Toucannon | Normal/Flying | Corriente Walk (Rivierroute) 5%; Liana Drop 3 (Jungle-afdaling) 4%; Liana Drop 4 (Jungle-afdaling) 1% · evolutie: Trumbeak, lv 28 |
 | Grubbin | Bug | Garganta Falls (Waterval) 10% |
 | Charjabug | Bug/Electric | Canopia (Kruinwoud) 20%; Liana Drop 4 (Jungle-afdaling) 20%; Liana Drop 3 (Jungle-afdaling) 10% · evolutie: Grubbin, lv 20 |
-| Vikavolt | Bug/Electric | evolutie: Charjabug, Thunder Stone |
+| Vikavolt | Bug/Electric | Wolken 3 (donderwolken) 4% · evolutie: Charjabug, Thunder Stone |
 | Oricorio (Baile) | Fire/Flying | Cueva Club (Discogrot) 20% |
 | Mareanie | Poison/Water | Tango Coast (Kustpad) 5%; Último Puerto (Vissersdorp) 4% |
 | Toxapex | Poison/Water | Hielo Viejo (Gletsjer) 5% (surfen); Hielo Viejo (Gletsjer) 1% (Super Rod); Marea Coast (Strandroute) 40% (Super Rod) · evolutie: Mareanie, lv 33 |
@@ -566,7 +568,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Golisopod | Bug/Water | Hielo Viejo (Gletsjer) 4% (surfen); Azul Strait (Zeeroute) 1%; Último Puerto (Vissersdorp) 1% · evolutie: Wimpod, lv 30 |
 | Sandygast | Ghost/Ground | Tango Coast (Kustpad) 4% |
 | Palossand | Ghost/Ground | Azul Strait (Zeeroute) 1%; Marea Coast (Strandroute) 1%; Último Puerto (Vissersdorp) 1% · evolutie: Sandygast, lv 30 |
-| Minior (Meteor Red) | Cosmic/Flying | The Stargazer (Kratergrot) 1%; Cloud Concourse (Wolken) 4%; Outer Sielo (Ruimte) 5% |
+| Minior (Meteor Red) | Cosmic/Flying | The Stargazer (Kratergrot) 1%; Cloud Concourse (Wolken) 4%; Cloud Concourse 2 (Wolken) 1%; Outer Sielo (Ruimte) 5% |
 | Turtonator | Fire/Dragon | Islas Curiosas (Galápagos) 1% |
 | Mimikyu | Ghost/Fairy | Midnight Line (Spooktunnel) 1%; Shroomville (Zwammenrijk) 4% |
 | Dhelmise | Ghost/Grass | Tango Coast (Kustpad) 1% (surfen); Último Puerto (Vissersdorp) 1% (surfen) |
@@ -604,7 +606,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Frosmoth | Ice/Bug | Poncho Pass (Hoge pas) 20%; Meltwater Cave (Gletsjergrot) 20%; Liana Drop 1 (Jungle-afdaling) 10% · evolutie: Snom, lv 25 |
 | Eiscue | Ice | Dientes Blancos (Sneeuwtoppen) 10%; Hielo Viejo (Gletsjer) 10%; Meltwater Cave (Gletsjergrot) 10% |
 | Dreepy | Dragon/Ghost | Painted Mountains (Kleurenberg) 1% |
-| Drakloak | Dragon/Ghost | Cloud Concourse (Wolken) 1%; Shroomville (Zwammenrijk) 1% · evolutie: Dreepy, lv 30 |
+| Drakloak | Dragon/Ghost | Cloud Concourse (Wolken) 1%; Cloud Concourse 2 (Wolken) 1%; Wolken 3 (donderwolken) 1%; Shroomville (Zwammenrijk) 1% · evolutie: Dreepy, lv 30 |
 | Dragapult | Dragon/Ghost | evolutie: Drakloak, lv 60 |
 | Zarude | Dark/Grass | apart: legendaries |
 | Kleavor | Bug/Rock | evolutie: Scyther, Black Augurite |
@@ -621,7 +623,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Armarouge | Fire/Psychic | evolutie: Charcadet, Fire Stone |
 | Ceruledge | Fire/Ghost | evolutie: Charcadet, Dusk Stone |
 | Wattrel | Electric/Flying | Tango Coast (Kustpad) 10%; Islas Curiosas (Galápagos) 20% |
-| Kilowattrel | Electric/Flying | Azul Strait (Zeeroute) 10%; Marea Coast (Strandroute) 10%; Último Puerto (Vissersdorp) 20% · evolutie: Wattrel, lv 25 |
+| Kilowattrel | Electric/Flying | Azul Strait (Zeeroute) 10%; Marea Coast (Strandroute) 10%; Wolken 3 (donderwolken) 10%; Cloud Concourse 2 (Wolken) 4%; en 1 meer · evolutie: Wattrel, lv 25 |
 | Bramblin | Grass/Ghost | Dulce Dunes (Woestijnroute) 5%; Pincho Road (Cactuswoestijn) 10% |
 | Brambleghast | Grass/Ghost | evolutie: Bramblin, level-up, na 1000 stappen |
 | Capsakid | Grass | Dulce Dunes (Woestijnroute) 4%; Buenas Tazas (Koffiedorp) 10%; Shady Woods (Nevelwoud) 5% |
@@ -665,7 +667,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Zapacha | Electric | Altiplano Trail (Hoogvlakte) 4%; Terrazul (Kloofdorp) 4% |
 | Hummlet | Flying | Nevado Pass (Bergroute) 5% |
 | Soulibri | Ghost/Flying | Buenas Tazas (Koffiedorp) 4%; Kruinwoud, in de kruinen 5%; Inti Trail 1 (Inkapad) 4% · evolutie: Hummlet, lv 26, ’s nachts |
-| Picapau | Electric/Flying | Garganta Falls (Waterval) 10%; Liana Drop 4 (Jungle-afdaling) 10%; Astrazonas (Diepe jungle) 5% |
+| Picapau | Electric/Flying | Garganta Falls (Waterval) 10%; Wolken 3 (donderwolken) 5%; Liana Drop 4 (Jungle-afdaling) 10%; Astrazonas (Diepe jungle) 5% |
 | Picaraio | Electric/Flying | evolutie: Picapau, Thunder Stone |
 | Pupoodle | Bug/Normal | Orilla Walk (Meerroute) 5% |
 | Purrpillar | Bug/Fairy | Buenas Tazas (Koffiedorp) 1%; Liana Drop 2 (Jungle-afdaling) 5%; Mesa Perdida (Tafelberg) 4% · evolutie: Pupoodle, lv 18 |
@@ -685,7 +687,7 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Pitaleap | Grass/Dragon | Buenas Tazas (Koffiedorp) 5%; Liana Drop 2 (Jungle-afdaling) 4% · evolutie: Pitaling, lv 32 |
 | Pitarex | Grass/Dragon | evolutie: Pitaleap, lv 48 |
 | Axolaunch | Fire/Fairy | Cueva Club (Discogrot) 1%; Cloud Concourse (Wolken) 4% |
-| Pyrowyrm | Fire/Fairy | Cloud Concourse (Wolken) 1% · evolutie: Axolaunch, lv 35 |
+| Pyrowyrm | Fire/Fairy | Cloud Concourse (Wolken) 1%; Wolken 3 (donderwolken) 1% · evolutie: Axolaunch, lv 35 |
 | Sipmate | Grass/Water | Orilla Walk (Meerroute) 5%; trekt rond over 10 plekken |
 | Rowmate | Grass/Water | Blackout Bog (Onweersmoeras) 5%; Igapó Forest (Verdronken woud) 5%; trekt rond over 10 plekken · evolutie: Sipmate, lv 26 |
 | Flytron | Bug/Electric | Riel Road (Spoorroute) 10%; Placeholder Town (Glitch city) 10% |
@@ -697,8 +699,8 @@ Alle soorten op dexvolgorde. Percentage = kans per ontmoeting op die plek; bij v
 | Gnometrotter (Rock) | Fairy/Rock | apart: evolutie op een plek, nog niet in de code |
 | Gnometrotter (Ice) | Fairy/Ice | apart: evolutie op een plek, nog niet in de code |
 | Gnometrotter (Grass) | Fairy/Grass | apart: evolutie op een plek, nog niet in de code |
-| Sputnot | Steel/Cosmic | Luna Seca (Kratervallei) 10%; The Stargazer (Kratergrot) 10%; Cloud Concourse (Wolken) 10% |
-| Orbiwatch | Steel/Cosmic | Cloud Concourse (Wolken) 5%; Outer Sielo (Ruimte) 5% · evolutie: Sputnot, lv 30 |
+| Sputnot | Steel/Cosmic | Luna Seca (Kratervallei) 10%; The Stargazer (Kratergrot) 10%; Cloud Concourse (Wolken) 10%; Cloud Concourse 2 (Wolken) 10% |
+| Orbiwatch | Steel/Cosmic | Cloud Concourse (Wolken) 5%; Cloud Concourse 2 (Wolken) 4%; Outer Sielo (Ruimte) 5% · evolutie: Sputnot, lv 30 |
 | Cosmodome | Steel/Cosmic | evolutie: Orbiwatch, lv 55 |
 | Stellet | Dragon/Cosmic | Luna Seca (Kratervallei) 1%; Outer Sielo (Ruimte) 4% |
 | Supernyx | Dragon/Cosmic | Outer Sielo (Ruimte) 4% · evolutie: Stellet, lv 33 |
@@ -802,8 +804,8 @@ Bron: `trek.txt` (besluiten in `ecologie/LIJST.md`). De tabellen hierboven geven
 | Grainglass | Dulce Dunes (Woestijnroute), Pincho Road (Cactuswoestijn) | 2% | bij zandstorm |
 | Snover | Nevado Pass (Bergroute), Altiplano Trail (Hoogvlakte) | 5% | bij sneeuw |
 | Sneasel | Nevado Pass (Bergroute) | 3% | bij sneeuw |
-| Castform | 27 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 3% | bij slecht weer |
-| Absol | 27 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 1% | bij slecht weer |
+| Castform | 28 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 3% | bij slecht weer |
+| Absol | 28 plekken, van Altiplano Trail (Hoogvlakte) tot Inti Trail 3 (Inkapad) | 1% | bij slecht weer |
 | Flamigo | Alto Bay (Hoog meer) | 10% | winter |
 | Hummlet | Orilla Walk (Meerroute) | 5% | winter |
 | Taillow | Marea Coast (Strandroute) | 10% | winter |
@@ -910,7 +912,7 @@ Voorlopige plekken (Jordi, 27 dec: "al is het tijdelijk"). Elk item ligt er éé
 | Reaper Cloth | Dusknoir | Midnight Line (Spooktunnel) |
 | Shiny Stone | Florges (Blue), Florges (Orange), Florges (Red), Florges (White), Florges (Yellow), Cinccino, Starmie (regional) | Gnometopia (Fairy wereld), Painted Mountains (Kleurenberg) |
 | Sun Stone | Bellossom, Ludicolo (regional), Sunflora | San Picante (Woestijndorp), Pickup |
-| Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Yerba Road (Watervalroute), Blackout Bog (Onweersmoeras), Rusty Rails (Spoortunnel) |
+| Thunder Stone | Vikavolt, Eelektross, Jolteon, Magnezone, Picaraio, Raichu, Starmie | Yerba Road (Watervalroute), Blackout Bog (Onweersmoeras), Wolken 3 (donderwolken), Rusty Rails (Spoortunnel) |
 | Unremarkable Teacup | Sinistcha | Malbeca (Wijnvallei) |
 | Upgrade | Porygon2 | Placeholder Town (Glitch city) |
 | Water Stone | Vaporeon, Ludicolo, Poliwrath, Cloyster, Starmie | Chocolago (Meren), Garganta Falls (Waterval), Aguarriba (Watervalstad) |

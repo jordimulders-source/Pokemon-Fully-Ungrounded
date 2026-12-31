@@ -19,6 +19,10 @@ Wolken_EventScript_Sign1::
 	msgbox Wolken_Text_Sign1, MSGBOX_SIGN
 	end
 
+Wolken_EventScript_Sign2::
+	msgbox Wolken_Text_Sign2, MSGBOX_SIGN
+	end
+
 Wolken_Text_Npc1:
 	.string "The temple up there has a door and\n"
 	.string "no back wall. I measured it.\l"
@@ -45,4 +49,8 @@ Wolken_Text_CelestePost:
 Wolken_Text_Sign1:
 	.string "Cloud Concourse\n"
 	.string "South: Painted Mountains$"
+
+Wolken_Text_Sign2:
+	.string "Cloud Concourse\n"
+	.string "East: Cloud Concourse$"
 

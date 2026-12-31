@@ -89,6 +89,8 @@
 #define TRAINER_SIELO_PERPETUA                     1086
 #define TRAINER_SIELO_HIPOLITO                     1087
 #define TRAINER_SIELO_MAXIMO                       1088
+#define TRAINER_SIELO_NUBLADO                      1123
+#define TRAINER_SIELO_TORMENTA                     1122
 #define TRAINER_SIELO_PLACIDO                      1186
 #define TRAINER_SIELO_SALOME                       1184
 #define TRAINER_SIELO_EUSEBIO                      1179

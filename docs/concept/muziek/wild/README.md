@@ -55,3 +55,7 @@ Jordi over 1b: "ik vind het nog niet genoeg salsa, het stuitert teveel en te sne
 Gemaakt naar het echte blad dat Jordi stuurde (Aguanile, `../THEORIE.md`). Over 1c heeft hij nog niets gezegd.
 - `r2/piano_montuno2.mp3` (bron: `piano_montuno2` in `fu_wild.py`): zelfde ritme en bouw als op het blad, eigen akkoorden (Gm Es Cm D, twee maten elk) en eigen lijn. 200 bpm, gelijk aan 1c; het blad staat op 220.
 - Verschil met 1c: geen octaven rechts, een lijn in kleine stapjes, tweeklanken maar twee keer per akkoord, maat 2 landt op tel 3 en 4. De linkerhand volgt de lijn een octaaf lager (keuze van Claude).
+
+## Ronde 2, stap 1e: montuno 3 (31 dec, wacht op Jordi)
+Jordi over 1d: "ik mis er iets in, het mag meer battle theme, iets vrolijker, opzwepender".
+- `r2/piano_montuno3.mp3` (bron: `piano_montuno3` in `fu_wild.py`): het salsaritme van 1d blijft. Nieuw: 220 bpm (tempo van het blad), elke maat een akkoord hoger (Gm Bes C D Es F) tot G-majeur, twee maten aanloop, een stop met opstapje, tweede keer extra grepen.

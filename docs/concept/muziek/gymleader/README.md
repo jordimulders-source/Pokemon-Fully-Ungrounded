@@ -107,3 +107,13 @@ Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij 
 | 4 | weer de klank van gitaar 2 |
 | 5 | 4 met meer glans |
 | 6 | 5 met galm (op de GBA de ingebouwde galm of een extra stem) |
+
+**Oordeel Jordi over ronde 4 (31 dec, letterlijk):** "beter maar nog steeds niet hoe die eerst was?" Verschil dat nog overbleef: de losse gitaar was 4 dB zachter dan gitaarclip 2, de loop begon op B5 in plaats van E6, en de openingsklap met bekken van shredclip 3 ontbrak.
+
+## Bossintro's, ronde 5: de gitaar van eerst (31 dec, wacht op Jordi)
+`gym_boss_proef.py 5`. Partij en klank van shredclip 3; tussen de openingstoon en de laatste lange toon identiek (correlatie 1,0000). Alleen de buiging en de duik zijn weg en de lange E6 is B5. Band als in ronde 4; doordat de gitaar harder staat, valt de band nu ongeveer 2 dB sterker in in plaats van 3.
+
+| Clip | Gitaar |
+|---|---|
+| 7 | precies shredclip 3 |
+| 8 | zelfde noten, elke toon aangeslagen zoals in gitaarclip 2 |

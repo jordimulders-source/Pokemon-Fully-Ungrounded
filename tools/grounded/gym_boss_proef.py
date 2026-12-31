@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets
-bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4 = ronde 4]"""
+bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4 of 5 = die ronde]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -97,13 +97,32 @@ def ronde4():
         uit(naam, sol * np.interp(t, [0, 95.8, 96, 191.8, 192, 336], [.95, .95, .95, 1.05, 1.3, 1.3]) + rest * np.interp(t, [0, 191.8, 192, 336], [.95, 1, 1.35, 1.35]))
 
 
+def ronde5():
+    """"beter maar nog steeds niet hoe die eerst was?" (Jordi, 31 dec): de gitaarpartij van shredclip 3 noot voor noot en even hard, met de openingsklap;
+    alleen de buiging en de duik zijn eruit en de lange E6 is een B5. 7 = zo gespeeld als shredclip 3, 8 = elke toon aangeslagen, zoals gitaarclip 2."""
+    global AK, lead
+    oud = h.CLIPS['3_gitaar_begint_alleen'][0].ev; ref = h.speel(oud, BPM, 240)
+    lead = [[t, l, P('B5') if (p == P('E6') and l >= 12) else p, ''] for t, l, p, q in oud]; lead[-1][1] = 60
+    AK = AK[1:]; L = lagen(); t = np.arange(N) / SR / ST; hits, _ = d.speel(h.alleen_dr[:1], 48, BPM); klap = np.pad(hits, (0, N))[:N]
+    for naam, hamer in (('7_gitaar_van_shredclip_3', True), ('8_elke_toon_aangeslagen', False)):
+        ev = lead if hamer else [[a, b - (0 if b > 4 else .001 * (i % 2)), c, e] for i, (a, b, c, e) in enumerate(lead)]      # ongelijke lengte: geen hammer-on
+        x = np.pad(h.speel(ev, BPM, 336), (0, N))[:N]
+        if hamer:
+            i, j = int(24.5 * ST * SR), int(179 * ST * SR); print('   gelijk aan shredclip 3 (1 = identiek): %.4f' % np.corrcoef(x[i:j], ref[i:j])[0, 1])
+        sch = 1 / np.sqrt((x[:int(90 * ST * SR)] ** 2).mean()); solo = x * sch + gelijk(np.pad(h.speel(tweede(), BPM, 336), (0, N))[:N]) * .5 * (t >= 144)
+        band = sum(L[k] * g for k, g in dict(drums=.75, ak=.5, bas=.45).items())
+        mix = solo * np.interp(t, [0, 95.8, 96, 336], [.135, .135, .125, .125]) + band * np.interp(t, [0, 191.8, 192, 336], [.125, .13, .165, .165]) + klap / np.abs(klap).max() * .45
+        uit(naam, mix, False)
+
+
 def tweede():
     lad = h.HARM
     return [[t, l, lad[lad.index(p) - 2] if p in lad else p - 3, q] for t, l, p, q in lead if 144 <= t < 192] + [[192, 60, P('B4'), '']]
 
 
-def uit(naam, mix):
-    mix = mix * .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
+def uit(naam, mix, schaal=True):
+    if schaal: mix = mix * .13 / np.sqrt((mix ** 2).mean())
+    piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', UIT + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
     r = [round(float(20 * np.log10(np.sqrt((mix[int(i * 48 * ST * SR):int((i + 1) * 48 * ST * SR)] ** 2).mean()))), 1) for i in range(6)]
     print(naam, 'piek %.2f' % piek, 'sterkte per maat', r)
@@ -111,6 +130,7 @@ def uit(naam, mix):
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['4']: ronde4(); sys.exit()
+    if sys.argv[1:] == ['5']: ronde5(); sys.exit()
     os.makedirs(UIT, exist_ok=True); L = lagen(); assert lead[-1][0] == 192 and max(e[2] for e in lead) <= TOP, (lead[-1], max(e[2] for e in lead))
     for naam, v in CLIPS.items():
         mix = sum(L[k] * g for k, g in v.items())

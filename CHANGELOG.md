@@ -10583,3 +10583,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2372] - Overworlds: staan ze op de grond?
 - Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.
+
+### [v.0.0.2373] - Gulpin en Swalot in de dex
+- Jordi: "Gulpin en Swalot erbij". Allebei in de ROM en de battle sim, met stats en moves uit Ungrounded; de dex telt nu 569 nummers.
+- Vindplaats (voorstel Claude): Gulpin op Riel Road (10%, in plaats van Voltorb, die op Rusty Rails blijft) en Swalot op Tango Coast bij Malos Aires (20%, in plaats van Swellow). Alle andere plekken zijn gelijk gebleven.
+- Vindplaatsen kunnen nu ook met de hand geruild worden (`VAST` in `vindplaatsen.py`), zonder dat de rest verschuift.
+- Emulator: beide in gevecht bekeken, voor- en achterkant. Daarmee kan de Poison-gym De Veelvraat gebouwd worden.

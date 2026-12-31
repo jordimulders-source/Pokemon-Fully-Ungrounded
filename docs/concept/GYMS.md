@@ -75,7 +75,7 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 
 ## 5. Poison: De Veelvraat
 - **Zo speelt het:** in de stokerij loopt een tamme Gulpin met je mee. Wijs je iets aan, dan slikt hij het heel door: een krat, een vat, desnoods een trainer. Spugen kan ook, op elke vrije plek voor hem.
-- **Sprites goedgekeurd (Jordi, 30 dec: "gulpin ook goed, zit die wel in de dex?"). Gulpin en Swalot zitten niet in de dex: wacht op Jordi of ze erbij komen.** Beelden: `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
+- **Sprites goedgekeurd (Jordi, 30 dec: "gulpin ook goed, zit die wel in de dex?"). Gulpin en Swalot zitten sinds 31 dec in de dex (Jordi: "Gulpin en Swalot erbij"); de zaal kan gebouwd worden.** Beelden: `docs/concept/kaarten/gyms/zalen/veelvraat/gulpin_proef.png` en `happen.gif`. A = Gulpin die zelf opzwelt (keuze van Claude), B = vol wordt een Swalot (leest als evolueren en weer terug), C = Gulpin en Swalot als twee aparte Pokémon.
 - **De denkstap:** hoe voller, hoe dikker. Leeg past hij door een kier, met één ding erin is hij zwaar genoeg voor een drukplaat, met twee stopt hij een gat in de vloer. Je hebt hem dus soms dik nodig en soms dun.
 - **Humor:** wie wordt ingeslikt, praat gewoon door vanuit zijn buik.
 - **Lijkt op:** blokken duwen, maar hier draagt iemand ze en telt zijn omvang.
@@ -107,7 +107,6 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
 - **Techniek:** hoog. Planeten als grote objecten waar de speler op meebeweegt; eerst een proefzaal met twee planeten bouwen.
 
 ## Aan Jordi
-1. Poison: Gulpin en Swalot aan de dex toevoegen (voorstel van Claude), of een andere Pokémon uit de dex?
-2. Zijn de nieuwe voorwerpen van de Ice-gym de lat voor de andere gyms?
+1. Zijn de nieuwe voorwerpen van de Ice-gym de lat voor de andere gyms?
 
 Bouwvolgorde: eerst de vijf die goed zijn (De Zandloper, De Lont, De Stoet, Het Dakraam, De Planeten).

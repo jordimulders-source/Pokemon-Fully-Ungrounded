@@ -202,7 +202,7 @@
 #define P_FAMILY_MINUN                   FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
 #define P_FAMILY_VOLBEAT_ILLUMISE        P_GEN_3_POKEMON
 #define P_FAMILY_ROSELIA                 P_GEN_3_POKEMON
-#define P_FAMILY_GULPIN                  FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
+#define P_FAMILY_GULPIN                  TRUE // Fully Ungrounded: terug in de dex (Jordi, 31 dec: "Gulpin en Swalot erbij")
 #define P_FAMILY_CARVANHA                P_GEN_3_POKEMON
 #define P_FAMILY_WAILMER                 P_GEN_3_POKEMON
 #define P_FAMILY_NUMEL                   FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)

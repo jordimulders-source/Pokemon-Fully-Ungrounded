@@ -1,0 +1,106 @@
+"""fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM.
+Speelt de samples van de game na (21024 Hz) met vaste noten van bas en blazers; schrijft mp3's in de huidige map."""
+import sys,struct,random,subprocess,wave
+import numpy as np
+import os
+R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'
+sys.path.insert(0,R+'tools/grounded')
+D=sys.argv[1];sys.argv=sys.argv[:1]
+import fu_samples as F
+import mido
+def lees(f):
+    o=[]
+    for t in mido.MidiFile(f'{D}/{f}.mid').tracks[1:]:
+        k=0;a={};r=[]
+        for x in t:
+            k+=x.time
+            if x.type=='note_on' and x.velocity:a[x.note]=(k,x.velocity)
+            elif x.type in('note_off','note_on') and x.note in a:b,v=a.pop(x.note);r.append([b/120,(k-b)/120,x.note,v])
+        o.append(sorted(r))
+    return o
+zin2=[68,72,70,65,66,61]                       # zoals gehumd, op de toonladder
+def hum(h):
+    i=0;o=[]
+    for a,d,p,v in h:
+        if 38<a<49:p=zin2[i];i+=1
+        o.append([a,d,p,v])
+    assert i==6;return o
+
+SR=21024;Z=60/122/4
+def wav(n):
+    b=open(R+'sound/direct_sound_samples/'+n+'.wav','rb').read();i=12;lp=None;u=60;fr=0
+    while i+8<=len(b):
+        k,l=b[i:i+4],struct.unpack('<I',b[i+4:i+8])[0];d=b[i+8:i+8+l]
+        if k==b'fmt ':sr=struct.unpack('<HHIIHH',d[:16])[2]
+        if k==b'smpl':
+            q=struct.unpack('<%dI'%(l//4),d[:l//4*4]);u=q[3];fr=q[4]/2**32
+            if q[7]:lp=(q[11],q[12]+1)
+        if k==b'data':x=(np.frombuffer(d,np.uint8).astype(float)-128)/128
+        i+=8+l+l%2
+    return x,sr,u+fr,lp
+C={}
+def gm(p,n):                                   # nieuwe klank uit de soundfont, teruggebracht tot GBA-kwaliteit (8 bit)
+    a=F.render(p,n,2.6,115);a=F.norm(F.resample(a,F.SR,SR));return np.round(a*127)/127,SR,n,None
+SET={'vinger':['sc88pro_fingered_bass'],'plectrum':['fu/fu_dada_bas_38'],'fretless':['sc88pro_fretless_bass'],
+ 'trompet':['sc88pro_trumpet_60','sc88pro_trumpet_72'],'trombone':['fu/fu_trombone_55','fu/fu_trombone_67']}
+def klank(s,p):
+    if s not in C:C[s]=[gm(66,n) for n in(54,60,66)] if s=='sax' else [wav(n) for n in SET.get(s,['fu/'+s])]
+    return min(C[s],key=lambda q:abs(q[2]-p))
+def noot(s,p,dur,drum=False):
+    x,sr,u,lp=klank(s,p if not drum else 60);st=sr*2**(0 if drum else (p-u)/12)/SR
+    n=int((dur+.07)*SR) if not drum else int(len(x)/st)-1
+    i=np.arange(n)*st
+    if lp:i=np.where(i>=lp[1],lp[0]+(i-lp[0])%(lp[1]-lp[0]),i)
+    y=np.where(i<len(x)-1,np.interp(i,np.arange(len(x)),x,right=0),0)
+    if not drum:
+        k=int(.07*SR);y[-k:]*=np.linspace(1,0,k)
+    return y
+def mix(partijen,naam,lang=132):
+    n=int((lang*Z+1.2)*SR);o=np.zeros((n,2))
+    for s,nt,g,pan,drum in partijen:
+        for a,d,p,v in nt:
+            y=noot(s,p,d*Z,drum)*g*(v/115)**1.3;i=int(a*Z*SR);y=y[:n-i]
+            o[i:i+len(y),0]+=y*np.cos((pan+1)*np.pi/4);o[i:i+len(y),1]+=y*np.sin((pan+1)*np.pi/4)
+    for ms,g in((61,.10),(97,.07)):k=int(ms*SR/1000);o[k:]+=g*o[:-k,::-1]
+    o*=.8/abs(o).max();w=wave.open(naam+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
+    subprocess.run(['ffmpeg','-v','error','-y','-i',naam+'.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','192k',naam+'.mp3'],check=True)
+H,B=lees('afrobeat_samen_loop');H=[x for x in hum(H) if x[0]<130];B=[x for x in B if x[0]<130]
+def patroon(p,vol):                           # p: twee maten van 16, cijfer = sterkte 1-9
+    random.seed(p);p=p.replace(' ','');assert len(p)==32,(len(p),p);o=[]
+    for m in range(0,128,32):
+        for i,c in enumerate(p):
+            if c!='.':o.append([m+i+0.0,1,60,int(c)*12.5+random.uniform(-4,4)])
+    return [x for x in o if x[0]<130]
+ZACHT=.5   # Jordi: 'het is geen luide percussie'
+L=lambda s,p,g,pan=0:(s,patroon(p,1),g*ZACHT,pan,True)
+#            1   2   3   4    1   2   3   4
+shek=L('fu_shaker',      '8364 8364 8364 8364 8364 8364 8364 8375',.95,.4)
+stok=L('fu_claves',      '7..7 ..7. ..7. 7... 7..7 ..7. ..7. 7...',.50,-.45)
+kit=[L('fu_dada_kick',   '9... ..6. ..8. .... 9... ..6. ..8. ..5.',.50),
+     L('fu_dada_snare',  '.... 7..3 .3.. 8..4 .... 7..3 .3.6 ..4.',.55,.05),
+     L('fu_dembow_hat',  '7.5. 7.5. 7.5. 7.5. 7.5. 7.5. 7.5. 7...',.65,.25),
+     L('fu_dembow_hat_open','.... ..6. .... .... .... ..6. .... ..7.',.55,.25)]
+conga=[L('fu_conga_open','.... ..88 .... ..8. .... ..88 .... .788',.45,-.3),
+       L('fu_tumba',     '.... .... 8..7 .... .... .... 8..7 ....',.42,-.35),
+       L('fu_conga_slap','4..4 8... ...4 8..4 4..4 8... ...4 8...',.50,-.25)]
+bel=[L('fu_agogo_lo',    '7... ..7. .... ..6. 7... ..7. .... ..6.',.28,.5),L('fu_agogo_hi','...6 .... ..7. .... ...6 .... ..7. ....',.26,.5)]
+kick=[kit[0]]
+P1=kit+[shek,stok];P2=kick+conga+[shek,stok]+bel;P3=kit+conga+[shek,stok]
+bas=lambda s,g=.42:(s,B,g,0,False)
+b=lambda s,n,g,pan:(s,n,g,pan,False)
+vraag=[x for x in H if x[0]<37 or 66<x[0]<97];antw=[x for x in H if x not in vraag]
+sectie=[b('trompet',H,.50,.2),b('trombone',H,.46,-.2)]
+sax=[b('sax',H,.55,-.2),b('trompet',H,.42,.25)]
+wissel=[b('sax',vraag,.80,-.3),b('trompet',antw,.50,.3),b('trombone',antw,.46,.15)]
+if __name__=='__main__':
+    from concurrent.futures import ProcessPoolExecutor as E
+    for s in('sax','vinger','plectrum','fretless','trompet','trombone'):klank(s,60)
+    # stemcontrole per klank
+    for s,p in(('vinger',34),('plectrum',34),('fretless',34),('trompet',61),('trombone',56),('sax',58)):
+        y=noot(s,p,1.0)[4000:12000];f=np.fft.irfft(abs(np.fft.rfft(y*np.hanning(len(y)),32768))**2)
+        q=440*2**((p-69)/12);T=SR/q;k=np.arange(int(T*.8),int(T*1.25));m=k[np.argmax(f[k])];print(s,'cent',round(1200*np.log2(T/m)))
+    J=[([bas('vinger')]+P1,'percussie_1_drumstel'),([bas('vinger')]+P2,'percussie_2_congas'),([bas('vinger')]+P3,'percussie_3_alles'),
+       ([bas('vinger')]+sectie+P3,'blazers_1_trompet_trombone'),([bas('vinger')]+sax+P3,'blazers_2_sax_trompet'),([bas('vinger')]+wissel+P3,'blazers_3_sax_vraagt_koper_antwoordt')]
+    kort=[x for x in B if x[0]<72]
+    J+=[([b(s,kort,.42,0)]+[(q[0],[x for x in q[1] if x[0]<72],*q[2:]) for q in P3],'bas_'+s,74) for s in('vinger','plectrum','fretless')]
+    with E(4) as e:list(e.map(mix,*zip(*[(j+(132,))[:3] for j in J])))

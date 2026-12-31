@@ -17,3 +17,12 @@ Blazers met vraag en antwoord: tien zinnen van twee maten, de vraag eindigt lang
 - **Clips (31 dec, in de chat):** de noten kaal op koper en bas, zonder drums, ook met zin 2 zoals gehumd. Klank uit een gewone soundfont, niet uit de game. Wacht op Jordi: welke zin 2, en wat hij van de vertaling vindt.
 - **Baslijn goedgekeurd (Jordi, 31 dec):** "pohhh die baslijn is echt goed". Noten en ritme niet meer wijzigen: Bb1 Db2 C2 Ab1 Bb1 Db2 C2 (posities in de briefing). De klank is nog die van de soundfont. Zin 2 van de blazers: nog geen keuze.
 - **Noten en ritme van alle clips goed (Jordi, 31 dec):** "ja ik vind dit allemaal heel goed klinken qua noten en ritme". Dus ook de blazers niet meer wijzigen. Hij koos niet tussen de twee versies van zin 2: dat blijft een vraag. Over de klank zei hij niets.
+
+## Instrumenten, ronde 1 (31 dec, wacht op Jordi)
+Volgorde van Jordi: eerst de instrumenten, daarna vertelt hij beschrijvend hoe het nummer in elkaar zit. Zijn woorden:
+- Percussie: "in elk geval hoorde ik van die typische fela kuti stijl percussie in mn hoofd"; "ik weet de namen van die instrumenten niet, maar maar het is geen luide percussie".
+- Blazers: "voor de hoorns had ik idd vraag en antwoord in gedachten, zoals afrobeat typisch doet".
+
+Clips in de chat (`tools/grounded/fu_afrobeat_proef.py`, samples van de game nagespeeld buiten de ROM, zin 1-4, zin 2 zoals gehumd; de slagwerkpatronen zijn van Claude):
+percussie 1 drumstel · 2 conga's en bel · 3 alles; blazers 1 trompet + trombone · 2 sax + trompet · 3 sax vraagt, trompet + trombone antwoorden; bas vingers · plectrum · fretloos.
+Sax zit nog niet in onze instrumentenset (nieuwe sample nodig). Wegvallende noten nog niet gemeten: dat kan pas in de ROM.

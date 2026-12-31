@@ -18,7 +18,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 
 | Wat | Waar |
 |---|---|
-| Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
+| Interieurs ronde 9 (Center: pc A of B; mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Zestien nieuwe gevechtsachtergronden: oordeel in de galerij | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: Ground, Bug, Grass en Cosmic zwaarder en met gevechten; Poison: Gulpin A, B of C; Dragon: De Standbeelden | `docs/concept/GYMS.md` |
 | Dungeons: oordeel over de zeven | `docs/concept/kaarten/dungeons/README.md` |

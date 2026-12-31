@@ -359,33 +359,53 @@ def skis():
     return beeld(76,116,d,26)
 # ---- Center
 def dun(r,P,k,K): verf(r,P,k,K)
+def _scherm(r,k):
+    """opslagbox op het scherm: titelbalk en acht vakken met een effen blokje; volgt de vorm van deel k"""
+    I=r['img']; m=(r['id']==k)&~r['rand']; ys,xs=np.nonzero(m); x0,y0,x1,y1=xs.min(),ys.min(),xs.max(),ys.max(); N=W['nacht']; I[m,:3]=N[3]
+    def b(a,b_,c,e,K):
+        q=np.zeros_like(m); q[b_:e+1,a:c+1]=True; I[q&m,:3]=K
+    b(x0,y0,x1,y0+2,W['cyaan'][2]); b(x0+2,y0+1,x0+9,y0+1,W['cyaan'][0]); mx=(x0+x1+1)//2; n=4 if x1-x0>29 else 3
+    for j,rij in enumerate((('rood','oker','blad','turk'),('paars','cyaan','rood','oker'))):
+        for i in range(n): K=rij[i]; x=mx-(n*7)//2+i*7; y=y0+5+j*7; b(x,y,x+5,y+5,N[1]); b(x+1,y+1,x+4,y+4,W[K][1])
 @vast
 def pc():
-    """de pc: bureau met kniegat, toetsenbord, muis, groot beeldscherm op een voet met de opslagbox in beeld, computerkast"""
-    d=[D(B.min_(doos((0,8.6,0),(25,8.6,12),1),doos((-3,6,10),(12,8,14))),'cwit'),D(doos((0,17.8,0),(26,1.5,13.4),.7),'cwit'),D(doos((-3,7,-4),(12,7,.6)),'nacht',vlak=2,stil=True,schaduw=0)]
-    d+=[D(doos((-3,20.4,-2),(8,2,4),.3),'cwit',vlak=2,stil=True),D(doos((-3,36,-5),(18.6,14,5.6),1.6),'cwit'),D(doos((-3,35.4,.6),(15.6,10.8,.8),.3),'nacht',vlak=3,stil=True),D(doos((-4,20,8),(12.6,.9,3.8),.3),'cwit'),D(ell((14.4,20.2,8),(2.6,1.6,3.2)),'cwit')]
-    d+=[D(doos((20.6,29,-4),(4.4,10,6),.6),'cwit')]
+    """de pc: rond bureau met cyaan band, dik beeldscherm op een voet, schuin toetsenbord ervoor; ronde vormen zodat je de diepte ziet"""
+    def rond(y0,y1,a,b,zv,o=0):                                                     # halfrond blad: achter recht, voor een boog
+        def g(p): x,y,z=p[:,0],p[:,1],p[:,2]; q=(np.sqrt((x/(a+o))**2+(np.maximum(z-zv,0)/(b+o))**2)-1)*min(a,b); return np.maximum(np.maximum(q,-11-o-z),np.maximum(y0-y,y-y1))*.8
+        return g
+    d=[D(rond(0,15,25,15,-3,-3),'nacht'),D(rond(4,6.6,25,15,-3,-2.7),'cyaan',stil=True),D(rond(15,18,25,15,-3,1),'cwit')]
+    d+=[D(cil((0,17.6,-3),8,1.8,.6),'cwit',vlak=1),D(cil((0,19,-4),3.4,6,.3),'cwit',vlak=2)]
+    kast=B.samen(doos((0,36,-2.6),(19.6,12.6,3),2),doos((0,35,-9),(13,8.6,5),2.4),k=2)
+    d+=[D(kast,'cwit'),D(doos((0,35.6,.4),(16.4,9.6,.9),1.2),'nacht',vlak=3,stil=True)]
+    d+=[D(draai(doos((-1.6,20,7),(11.6,1.5,4),.8),(-1.6,20,7),'x',14),'cwit'),D(ell((14.6,19.4,5.6),(2.5,1.8,3)),'rood')]
     def f(r,P):
-        bovenkant(r,P,4,'cwit'); I=r['img']
-        def vak(k): ys,xs=np.nonzero(r['id']==k); return xs.min(),ys.min(),xs.max(),ys.max()
-        def b(x0,y0,x1,y1,k): I[y0:y1+1,x0:x1+1,:3]=k
-        x0,y0,x1,y1=vak(5); m=(x0+x1+1)//2; N=W['nacht']; b(x0,y0,x1,y1,N[3]); b(x0,y0,x1,y0+2,W['cyaan'][2]); b(x0+1,y0+1,x0+9,y0+1,W['cyaan'][0])
-        for j,rij in enumerate((('rood','oker','blad','turk'),('paars','cyaan','rood','oker'))):                # acht vakken, elk een effen blokje met een lichtkantje
-            for i,K in enumerate(rij): x=m-14+i*7; y=y0+5+j*7; b(x,y,x+5,y+5,N[1]); b(x+1,y+1,x+4,y+4,W[K][1]); b(x+1,y+1,x+4,y+1,W[K][0])
-        x0,y0,x1,y1=vak(6); 
-        for y in (y0+2,y0+4): b(x0+2,y,x1-2,y,W['cwit'][3])
-        x0,y0,x1,y1=vak(8); b(x0+3,y1-9,x1-2,y1-8,W['cyaan'][2]); b(x0+3,y1-5,x1-2,y1-5,N[1])
-        ys,xs=np.nonzero((r['id']==0)&(r['P'][...,0]>10)); a,z=xs.min()+4,xs.max()-3; y=ys.min()+5; b(a,y,z,y+1,N[1])
+        bovenkant(r,P,2,'cwit'); _scherm(r,6)
+        m=(r['id']==7)&~r['rand']; ys,xs=np.nonzero(m); x0,x1,y0=xs.min(),xs.max(),ys.min()
+        for y in (y0+1,y0+3): q=np.zeros_like(m); q[y,x0+2:x1-1]=True; r['img'][q&m,:3]=W['cwit'][3]
     return beeld(66,84,d,28,na=f)
 @vast
+def pc_b():
+    """de pc als staande zuil, zoals de pc in de Pokemon Centers van Hoenn: rond onderstel, schuin bedieningspaneel, bolle kop met scherm"""
+    d=[D(cil((0,0,0),17,3,.8),'nacht'),D(cil((0,2.6,0),12.6,16,.6,14.4),'cwit'),D(cil((0,8,0),13.5,2.4),'cyaan',stil=True)]
+    d+=[D(cil((0,18,0),18,3.6,1.2),'cwit'),D(draai(doos((0,23,8),(12,1.6,5),.8),(0,23,8),'x',18),'nacht',vlak=1)]
+    d+=[D(cil((0,21,-5),6,5,.4),'cwit',vlak=2),D(B.samen(doos((0,37,-3),(18,12.6,3.4),2.4),doos((0,36,-10),(12,8.6,5),2.4),k=2),'cwit'),D(doos((0,36.4,.4),(15,9.4,.9),1.4),'nacht',vlak=3,stil=True)]
+    def f(r,P):
+        _scherm(r,7); m=(r['id']==4)&~r['rand']; ys,xs=np.nonzero(m); x0,x1,y0=xs.min(),xs.max(),ys.min()
+        for y in (y0+1,y0+3): q=np.zeros_like(m); q[y,x0+2:x1-1]=True; r['img'][q&m,:3]=W['cwit'][1]
+    return beeld(60,84,d,26,na=f)
+@vast
 def automaat():
-    """drankautomaat: kast met diepte, verlicht vak met rijen blikjes, muntpaneel, uitgifteklep"""
-    d=[D(B.min_(doos((0,24,0),(14,24,9),1.2),doos((-3,29,9),(8.6,12,5)),doos((-3,8,10),(8,3.4,2.4))),'rood'),D(doos((-3,29,3.6),(8.8,12,.5)),'nacht',vlak=1,stil=True,schaduw=0),D(doos((0,45,9.2),(12,2.2,.8),.4),'cwit'),D(doos((9.4,30,9.2),(2.6,8,.8),.4),'cwit',vlak=1),D(doos((-3,8,7.7),(8,3.4,.4)),'roet',vlak=2,stil=True,schaduw=0),D(doos((9.4,34,10),(1.6,2,.6)),'cyaan',stil=True),D(doos((9.4,27,10),(1,1.6,.6)),'roet',vlak=2,stil=True)]
-    KL=['cyaan','oker','blad','rood','cwit','turk']
-    for j in range(3):
-        y=18+j*7.9; d.append(D(doos((-3,y-.5,6.4),(8.6,.6,2.6)),'cwit',stil=True))
-        for i in range(4): d.append(D(cil((-9+i*4,y,6.6),1.6,5.2,.4),KL[(i+j*2)%6],schaduw=0))
-    return beeld(48,80,d,24,na=lambda r,P:bovenkant(r,P,0,'rood'))
+    """drankautomaat: kast met diepte, twee planken met elk drie grote effen blikjes, muntpaneel, uitgifteklep"""
+    d=[D(B.min_(doos((0,24,0),(14,24,9),1.2),doos((-3,29,9),(8.6,12,5)),doos((-3,8,10),(8,3.4,2.4))),'rood'),D(doos((-3,29,3.6),(8.8,12,.5)),'nacht',vlak=1,stil=True,schaduw=0),D(doos((0,45,9.2),(12,2.2,.8),.4),'cwit'),D(doos((9.4,30,9.2),(2.6,8,.8),.4),'cwit',vlak=1),D(doos((-3,8,7.7),(8,3.4,.4)),'roet',vlak=2,stil=True,schaduw=0)]
+    def f(r,P):
+        bovenkant(r,P,0,'rood'); I=r['img']; m=(r['id']==1); ys,xs=np.nonzero(m); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max(); N=W['nacht']
+        def b(a,b_,c,e,K): I[b_:e+1,a:c+1,:3]=K
+        b(x0,y0,x1,y1,N[3]); b(x0,y0,x1,y0,UIT); b(x0,y0,x0,y1,UIT); h=(y1-y0)//2
+        for j,rij in enumerate((('cyaan','oker','blad'),('oker','blad','cyaan'))):
+            v=y0+h*(j+1)-1+j; b(x0+1,v,x1,v+1,W['cwit'][1])                              # plank
+            for i,K in enumerate(rij): x=x0+2+i*5; b(x,v-8,x+3,v-1,W[K][1]); b(x,v-8,x+3,v-8,W['cwit'][2]); b(x,v-7,x,v-1,W[K][0])
+        ys,xs=np.nonzero((r['id']==3)&~r['rand']); x,y=xs.min(),ys.min(); b(x+1,y+2,xs.max()-1,y+5,W['cyaan'][1]); b(x+1,y+9,xs.max()-1,y+10,N[3])
+    return beeld(48,80,d,24,na=f)
 @vast
 def poef(K='rood',n=0):
     """poef: bol kussen met naden naar een knoop, bies, plint"""
@@ -470,14 +490,25 @@ def projector():
         for y,x in zip(*np.nonzero(a)): v=l[a[y,x]]; c.p(x0+x,Y-32+y,W['cyaan'][1] if v>170 else W['cyaan'][2] if v>90 else W['cyaan'][3])
     return c
 @vast
-def heler():
-    """genezingsmachine: ronde sokkel met zes ballen uit de game, lichtzuil in een poort van twee pilaren met dwarsbalk"""
-    d=[D(cil((0,0,0),31,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),33,6,1.8),'cwit'),D(cil((0,3.4,0),33.15,1.8),'cyaan',stil=True),D(cil((0,7.8,0),27,1,.3),'nacht',vlak=1,stil=True),D(cil((0,8,0),15,3,1),'cwit'),D(cil((0,11,-1),11,29,.2,9.4),'cyaan',dr=(.62,.4,-1,-1),schaduw=0,stil=True)]
+def heler(aan=0):
+    """genezingsmachine zoals in Emerald: leeg blad met zes vakken; de ballen komen er pas bij het genezen een voor een op (aan = hoeveel)"""
+    d=[D(cil((0,0,0),31,3,.6),'cwit',vlak=1),D(cil((0,2.4,0),33,6,1.8),'cwit'),D(cil((0,3.4,0),33.15,1.8),'cyaan',stil=True),D(cil((0,7.8,0),27,1,.3),'nacht',vlak=1,stil=True),D(doos((0,10,1),(15,2.6,19),2),'cwit')]
     for s in (-1,1): d+=[D(cil((s*27,7,-4),5,3,.6),'cwit'),D(cil((s*27,9,-4),3.7,31,.3),'cwit')]+[D(cil((s*27,h_,-4),3.9,2.6),'cyaan',stil=True) for h_ in (17,30)]
-    d+=[D(doos((0,44,-4),(33,4.6,6.4),1.6),'cwit'),D(doos((0,44,2.4),(27,2,.6),.3),'rood'),D(cil((0,38,-4),12,2,.5),'cwit',vlak=1)]
-    c=beeld(84,100,d,34,na=lambda r,P:(ringlicht(r,P,3,21,2),bovenkant(r,P,len(d)-3,'cwit')))
-    for i in (0,5,1,4,2,3): a=math.pi*(.1+i*.16); bal_op(c,-math.cos(a)*21.6,8.4,math.sin(a)*21.6)
-    bal_op(c,0,18,6,True); X,Y=c.plek(0,44,3); b=spelbal(); c.at(b,X-b.w//2,Y-b.h//2); return c
+    d+=[D(doos((0,44,-4),(33,4.6,6.4),1.6),'cwit'),D(doos((0,44,2.4),(27,2,.6),.3),'cyaan' if aan else 'nacht',vlak=0 if aan else 2)]
+    def f(r,P):
+        ringlicht(r,P,3,21.5,2); bovenkant(r,P,len(d)-2,'cwit')
+        def blad(x,y,z,n):
+            if n[1]<.7 or abs(x)>12.6 or abs(z-1)>16.6: return None
+            return W['nacht'][2]
+        verf(r,P,4,blad)
+    c=beeld(84,100,d,34,na=f)
+    X,Y=c.plek(0,12.6,1); V6=[(X+a,Y+b) for b in (-8,1,10) for a in (-6,7)]             # twee naast elkaar, drie onder elkaar, in de volgorde van de game (sPokeballCoordOffsets)
+    for x,y in V6[aan:]:                                                                  # houder: gelijke ovale kuil met lichtrand
+        for j,(p,q) in enumerate(((1,0),(0,0),(0,0),(1,0))): c.r(x-5+p,y-2+j,x+5-p,y-2+j,W['nacht'][3]); c.p(x-5+p,y-2+j,W['cyaan'][2]); c.p(x+5-p,y-2+j,W['cyaan'][2])
+        c.r(x-3,y-3,x+3,y-3,W['cyaan'][2]); c.r(x-3,y+2,x+3,y+2,W['cyaan'][2])
+    b=spelbal()
+    for x,y in V6[:aan]: c.at(b,x-b.w//2+1,y-b.h+5)
+    return c
 @vast
 def balie(w=140):
     """gebogen balie: blad waar je op kijkt met twee schermen en een legplaat, rode voorkant met naden, Poke Ball uit de game"""
@@ -500,8 +531,8 @@ def balie(w=140):
             return None
         bovenkant(r,P,3,'cwit'); verf(r,P,3,g)
     c=beeld(w+14,74,d,34,na=blad)
-    for x in (-9,0,9): bal_op(c,x,20,4.4)
-    X,Y=c.plek(0,12.4,12); b=spelbal(True); c.at(b,X-b.w//2,Y-b.h//2); return c
+    for x in (-60,62): bal_op(c,x,20,-2,True)                                    # twee sierballen op de uiteinden, zoals in Emerald
+    return c
 ALLE=[f for f in list(globals().values()) if callable(f) and hasattr(f,'__wrapped__')]
 if __name__=='__main__':
     nm=sys.argv[2:]; L=[]

@@ -10748,3 +10748,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 ### [v.0.0.2412] - Zestig trainer classes gekozen, eerste elf prompts
 - Lijst van Sielo: 60 classes en 74 fronts (`trainers_sielo/README.md`), nieuw onder meer Astronaut, Devil Dancer, Occultist, Birthday Girl, Snobmelier, Tango Duo en Diver.
 - Elf prompts in de Gemini-balie: Joga Bonito, Samba Queen, Old Lady, Black Belt, Hex Maniac, Occultist, Lady, Engineer, Miner en de twee Runners.
+
+### [v.0.0.2413] - Bug-gym: eerste beelden staan in de werkplaats (proef)
+- Ledinaut en Combee zijn binnen en staan met de echte gevechtsbalken eroverheen op een proef (`extra_sprites/r10/proef_vel.png`). Whirlipede gaat opnieuw met een preciezere prompt; Kricketot en de lege ruimte zijn gevraagd.

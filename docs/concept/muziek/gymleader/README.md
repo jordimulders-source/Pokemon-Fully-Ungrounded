@@ -197,3 +197,24 @@ Gemeten uit `FINALES` in `tools/grounded/gevechtsachtergronden.py` (geplande bee
 | Bug | bestaat nog niet | - |
 
 Zes van de zeven hebben de klap dus op dezelfde plek: anderhalve tel na het begin. Voorstel Claude (wacht op Jordi): de breakdown is een eigen stuk dat start op het eerste beeld van de finale: anderhalve tel aanloop, klap, breakdown die blijft herhalen. Kosmos krijgt een eigen aanloop. Riff = de dalende trap, zodat het bij het nummer hoort; geen noten uit het voorbeeld. Kan pas in de ROM als de muziek vanuit `FuBattleBg_RunFinale` gestart wordt (nog te bouwen, te testen).
+
+## Het hele nummer, versie 1 (31 dec, wacht op Jordi)
+Jordi: "voor 1 had ik het idee voor de main gitaar rif en 4 en 5 is dan waar het nummer daarna heen gaat. Ga het uitbouwen, maak er echt een episch gym battle theme van, dus het moet niet voortkabbelen, bloodpumping moet deze theme zijn, dat je daarna klaar bent en denkt holy shit wat vet". Daarna: "ja en je mag de opnames aanpassen he", "ze zijn verre van perfect".
+
+`nummer/gym_leader_v1.mp3` (`tools/grounded/gym_nummer.py`, 124 bpm, E-mineur, nog buiten de ROM). De intro is tot de klap gelijk aan de goedgekeurde clip 12, met de oude bas; daarna bas 2b.
+
+| Tijd | Deel | Wat er gebeurt |
+|---|---|---|
+| 0:00 | intro | goedgekeurd |
+| 0:09 | riff | opname 1 op gitaar, valt elke maat van F# op E; halverwege antwoordt het orgel |
+| 0:25 | melodie | opnames 4 en 5: gitaar zingt de daling, orgel neemt de klim over, toms rollen |
+| 0:40 | melodie hoog | twee sologitaren, orgel in zestienden, koor |
+| 0:56 | klappen | hele band samen, drums rollen in de gaten |
+| 1:03 | solo | gitaar en orgel om de beurt, dan samen omhoog |
+| 1:19 | climax | riff en melodie tegelijk, met tweede gitaar en koor |
+| 1:34 | slot | omhoog naar B5, dan rolt het terug |
+| 1:42 | herhaling | vanaf de riff |
+
+Van Jordi: riff-idee en melodierichting (aangescherpt door Claude). Van Claude: orgel, koor, tweede gitaar, klappen, solo, slot en opbouw. Geschat 11 stemmen op het drukst; in de ROM moet dat naar 0 wegvallende noten.
+
+**Laatste Pokemon, aanvulling (Jordi, 31 dec):** "oja en nog een ding, in de climax van de laatste pokemon komt het mamallpa motief voorbij". Het motief: negen noten B4 E5 G5 B5 / A5 G5 E5 D5 E5 (`M_I` maat 1-2 in `mamallpa_theme.py`), ook E-mineur en hoogste noot B5: past zonder verschuiven op de gitaar. Nog te maken, samen met de breakdown.

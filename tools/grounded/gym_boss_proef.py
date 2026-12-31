@@ -35,6 +35,7 @@ def noten(ev, klank, vol=1.0):
 
 
 _k = {}
+NIET_SCHRIJVEN = False
 LAND, EIND, TUSSEN, KNIP = 192, 336, [], 0                                      # begin gevecht, einde clip, extra maten voor de landing
 def gm(prog, dur=2.2, bewerk=lambda x: x):
     def f(p):
@@ -165,6 +166,8 @@ def ronde7():
     x += s1 * weg; y += s2 * weg * .8
     L = lagen(); band = sum(L[k] * g for k, g in dict(drums=.75, ak=.5, bas=.45).items())
     mix = (x * sch + y * .5) * np.interp(t, [0, 95.8, 96], [.135, .135, .125]) + band * np.interp(t, [0, LAND - .2, LAND], [.125, .13, .165]) + klap / np.abs(klap).max() * .45
+    globals()['DEEL'] = mix, (x * sch + y * .5) * .125, LAND * ST                       # voor gym_nummer.py: intro, solo die doorklinkt, begin gevecht
+    if NIET_SCHRIJVEN: return
     uit('12_beide_korter_en_wegvloeiend', mix, False)
     r = lambda u: 20 * np.log10(np.sqrt((x[int(u * SR):int((u + .1) * SR)] ** 2).mean()) * sch)
     print('   hoge toon %.2f s, gevecht op %.2f s, laatste toon %.2f s; verloop per 0,3 s' % ((12 + voor) * ST, LAND * ST, slot * ST), [round(float(r(LAND * ST + .3 * i + .05))) for i in range(int(slot * ST / .3))])

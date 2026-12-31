@@ -10574,3 +10574,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
 - Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
 - Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
+
+### [v.0.0.NIEUW] - Steven, Brendan en de oude trainers weg
+- Jordi: "zorg dat debugmenu en test gevechten niet meer steven en brendan gebruiken en haal de fights met oudere trainers uit de battle sim".
+- Battle sim: de 93 trainers uit Ungrounded en "Random Ungrounded" zijn eruit. Over: random teams, je eigen teams en de showcase-teams.
+- Debuggevecht: Eduardo tegen een gewone Cooltrainer. De automatische tests gebruiken Eduardo en Selena. Partner Steven is weg.
+- Debugmenu, volgers: KLUNP, FLOYL en SLUNK in plaats van Brendan, May en Steven.
+- Steven, Brendan en alle andere ongebruikte Hoenn- en Kanto-personages zitten nu in geen van beide ROM's meer.

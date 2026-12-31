@@ -220,7 +220,7 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
 
     if (TESTING)
     {
-        trainerPicId = TRAINER_PIC_STEVEN;
+        trainerPicId = TRAINER_PIC_SELENA;
         xPos = 90;
         yPos = (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80;
     }

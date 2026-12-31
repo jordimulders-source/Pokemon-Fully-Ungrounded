@@ -103,3 +103,9 @@ Nagemeten: de timing klopt (alle bastonen zetten binnen 0,3 ms gelijk in). Vermo
 Oorzaak in ronde 4: de tweede tenorsax speelde dezelfde opname als de eerste, het verschil in timing was altijd 11 ms, en iedereen speelde dezelfde noten. Nu zes spelers: twee trompetten, altsax (Karoryfer Weresax, CC0), twee tenorsaxen, baritonsax. Ieder een noot tegelijk, eigen opname, eigen stemming, timing, nootlengte, aanglijden en plek, samen in een kleine ruimte. `zelfde_noten` = E1 ongewijzigd · `eigen_partijen` = zelfde melodie, met mineurakkoorden eronder (nieuw toegevoegde noten).
 In de ROM: zes losse spelers kost te veel kanalen; dan de stoten van de hele groep vooraf samen opnemen als een sample.
 Maken: `STOTEN=<map> RONDE=zaag2band` en `RONDE=adem5`.
+
+## Bas gekozen, climax in de intro (31 dec)
+**Bas: `bas_5a` (Jordi: "En qua bas ja 5a").** Alle noten van de strakke bas, maar om de maat stopt de lange C na 2 in plaats van 3 zestienden; volume 0,32 (3 dB zachter dan eerst). Goedgekeurd: niet meer wijzigen.
+
+**Blazers.** Jordi over ronde 5: "Nee hoor met de blazers niet voldoende verschil, misschien dat we de laatste paar noten net ietsje harder en langer kunnen dken als climax van kijk nu begint de fight". Ronde 6 (wacht op Jordi), beide met de eigen partijen en bas 5a; de laatste noten langer, harder en scherper: `climax_1` intro even lang · `climax_2` het slotakkoord houdt een tel langer aan (intro 0,5 s langer).
+Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.

@@ -414,6 +414,16 @@
 "kaart": "Spoortunnel"
 },
 {
+"id": "meren",
+"naam": "Chocolago",
+"werk": "Meren",
+"groep": "Nieuw",
+"v": [
+"meren"
+],
+"kaart": "Meren"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

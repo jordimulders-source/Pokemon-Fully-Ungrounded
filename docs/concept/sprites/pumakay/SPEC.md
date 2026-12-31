@@ -47,3 +47,5 @@ Prompt r1: `PROMPT.md`.
 - Jordi: "rechts" (= B, oog zonder 2e paars). Volgende: eindkeuring schaduw + belijning + kleurtinten (Dragonfly Cave) op r1 B.
 - Eindkeuring ek1 (`sprite/ek1/`): omlijning volgens DC (zwart op de rand 57% → 41%, binnenlijnen eigen tint), volume groen, eigen groene lijntint; oog en strepen delen nu één paars (138,80,148); maskerranden bruin i.p.v. zwart. Naar Jordi.
 - **Af (Jordi, 27 nov: "tuurlijk is die af"):** `af/pumakay.png` (= ek1); op het overzichtsvel onder Legendaries.
+
+- **Overworld (31 dec):** `overworld/af/` (voor, achter, opzij; ook shiny). Zonder de derde rank van Gemini. Aangesloten in de game.

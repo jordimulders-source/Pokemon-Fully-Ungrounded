@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: basriffs voor onder het gevecht, na de vaste intro (boss/12). Alleen bas en drums, eigen noten, buiten de ROM op GBA-kwaliteit.
-Oordelen: docs/concept/muziek/gymleader/README.md. Gebruik: python3.11 tools/grounded/gym_bas_proef.py [klank]"""
+Oordelen: docs/concept/muziek/gymleader/README.md. Gebruik: python3.11 tools/grounded/gym_bas_proef.py [klank|plectrum]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -43,6 +43,27 @@ def uit_game(naam):
     (x, sr, u), lus = g.lees_rom(naam); return lambda p: (x / np.abs(x).max(), sr, u, lus)
 
 
+PLEK, _p = (37, 42, 47, 53), {}
+
+
+def met_plectrum(sterkte):
+    """Vingerbas uit de game met de aanslag van een echt plectrum ervoor gebakken (Jordi, 31 dec: "kan 2 ook met een plectrum gespeeld worden").
+    Vier kopieen, want de tik verschuift mee met de toonhoogte; de lus van de sample blijft onaangeraakt."""
+    (a, sr, u), lus = g.lees_rom('sc88pro_fingered_bass'); a = a / np.abs(a).max()
+    def klank(p):
+        z = min(PLEK, key=lambda q: abs(q - p))
+        if (z, sterkte) not in _p:
+            f = g.FP + '/electric-bass-YR/samples/pick/D.flac'
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+            x = np.frombuffer(raw, np.float32).astype(float); i = np.argmax(np.abs(x) > .05 * np.abs(x).max()); x = ds.filt(x[max(0, i - 40):][:int(.06 * SR)], 'highpass', 700, 2)
+            x *= np.exp(-np.arange(len(x)) / SR / .014); x /= np.abs(x).max(); rate = sr * 2 ** ((z - u) / 12)          # snelheid waarmee deze kopie afspeelt
+            tik = np.interp(np.arange(int(.055 * rate)) * SR / rate, np.arange(len(x)), x); y = a.copy(); m = min(len(tik), lus[0]); y[:m] += sterkte * tik[:m]
+            _p[z, sterkte] = np.round(y / np.abs(y).max() * 127) / 127 * np.abs(y).max()
+        return _p[z, sterkte], sr, u, lus
+    return klank
+
+
+PLECTRUM = {'2a_vingers_zoals_hij_is': uit_game('sc88pro_fingered_bass'), '2b_met_licht_plectrum': met_plectrum(.8), '2c_met_stevig_plectrum': met_plectrum(1.7)}
 BASSEN = {'1_zoals_nu': lambda p: (bas(min(ZONES, key=lambda q: abs(q - p))), RATE, min(ZONES, key=lambda q: abs(q - p)), None),
           '2_uit_de_game_vingers': uit_game('sc88pro_fingered_bass'), '3_die_van_bleb_florp': uit_game('fu/fu_dada_bas_38'),
           '4_echte_opname_plectrum': lambda p: echt(min((28, 31, 35, 38, 40), key=lambda q: abs(q - p)), False),
@@ -96,9 +117,9 @@ RIFF = {
 
 if __name__ == '__main__':
     os.makedirs(UIT, exist_ok=True); dr, _ = d.speel(DR, 16, BPM); n = len(dr) + SR // 2; dr = np.pad(dr, (0, n - len(dr))); dr /= np.sqrt((dr ** 2).mean())
-    klanken = sys.argv[1:] == ['klank']; map_ = UIT + ('klank/' if klanken else ''); os.makedirs(map_, exist_ok=True)
-    for naam, txt in ({k: RIFF['3_dalende_trap'] for k in BASSEN} if klanken else RIFF).items():
-        ev = lees(txt); x = speel_met(ev + [(128, 12, 40)], n, BASSEN[naam]) if klanken else speel(ev + [(128, 12, 40)], n); x /= np.sqrt((x ** 2).mean()); mix = dr * .62 + x * .85; mix *= .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
+    klanken = sys.argv[1:] in (['klank'], ['plectrum']); keus = PLECTRUM if sys.argv[1:] == ['plectrum'] else BASSEN; map_ = UIT + ('klank/' if klanken else ''); os.makedirs(map_, exist_ok=True)
+    for naam, txt in ({k: RIFF['3_dalende_trap'] for k in keus} if klanken else RIFF).items():
+        ev = lees(txt); x = speel_met(ev + [(128, 12, 40)], n, keus[naam]) if klanken else speel(ev + [(128, 12, 40)], n); x /= np.sqrt((x ** 2).mean()); mix = dr * .62 + x * .85; mix *= .13 / np.sqrt((mix ** 2).mean()); piek = np.abs(mix).max(); mix = np.tanh(mix / .95) * .95
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', map_ + naam + '.mp3'], input=mix.astype(np.float32).tobytes(), check=True)
         S = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(n, 1 / SR); fout = 0
         for t, l, p in ev:

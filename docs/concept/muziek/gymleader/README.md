@@ -160,3 +160,5 @@ Jordi: "moeten we niet voor een echte basgitaar sound gaan die we al hebben? wat
 | 5 | 4 met een randje overdrive |
 
 De goedgekeurde intro gebruikt klank 1. Een andere bas daar ook doorvoeren kan alleen met akkoord van Jordi (noten blijven gelijk).
+
+**Jordi (31 dec, letterlijk):** "ik neig naar 2 maar jij zegt 3?", daarna: "kan 2 ook met een plectrum gespeeld worden of krijg je dan 3". Antwoord: nee, 3 is een andere bas met overdrive. Wel kan de tik van een echt plectrum (FreePats, CC0) voor de vingerbas gebakken worden: `bas/klank/2a` (zoals hij is), `2b` (licht), `2c` (stevig); `gym_bas_proef.py plectrum`. Kost ongeveer 30 KB (vier kopieen van 7 KB). Wacht op Jordi.

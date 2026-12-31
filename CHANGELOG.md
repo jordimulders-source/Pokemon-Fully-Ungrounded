@@ -10668,3 +10668,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2391] - Switi Moksi City: ronde 6 (poetsen)
 - Jordi: "bevries alle assets nu". Voorwerpen vastgezet en alleen gepoetst: moskee zonder vlekken, nette klok, gym met beter perspectief, meer diepte in platte gebouwen, schonere schaduwen (`docs/concept/kaarten/switimoksi/r6/`). Wacht op Jordi, nog niet in de ROM.
+
+### [v.0.0.2392] - Cloud Concourse: de wolkgrot en de donderwolken
+- Bovenaan Cloud Concourse, tegen de rand van de kaart, staat een wolkgrot: een wolk die al half donderwolk is. Je loopt erin en komt er bovenop de donderwolken uit (idee van Jordi). Getekend in twee versies, dicht en open; nu altijd open.
+- Donderwolken is een nieuwe kaart met onweer: Swablu (regional) en Altaria (regional) het gewoonst, verder vooral Electric, lv 47-50. Eén trainer, een man met een emmer en vier items.
+- Dragon-gym: drie puzzels bewezen en een schets van de zalen; wacht op Dragonite uit de Gemini-balie. Gemini is alleen voor modellen van Pokémon.

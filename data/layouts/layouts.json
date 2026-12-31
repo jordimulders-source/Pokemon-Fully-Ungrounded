@@ -990,6 +990,17 @@
       "border_filepath": "data/layouts/Havenstad_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Havenstad_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DONDERWOLKEN",
+      "name": "Donderwolken_Layout",
+      "width": 64,
+      "height": 70,
+      "primary_tileset": "gTileset_Sielo_donderwolken0",
+      "secondary_tileset": "gTileset_Sielo_donderwolken1",
+      "border_filepath": "data/layouts/Donderwolken/border.bin",
+      "blockdata_filepath": "data/layouts/Donderwolken/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

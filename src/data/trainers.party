@@ -1699,6 +1699,23 @@ VIGOROTH
 Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
+=== TRAINER_SIELO_TORMENTA ===
+Name: Tormenta
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+ALTARIA_REGIONAL
+Level: 49
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+EMOLGA
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
 === TRAINER_SIELO_PLACIDO ===
 Name: Placido
 Class: Hiker

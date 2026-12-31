@@ -154,6 +154,7 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
     { COMPOUND_STRING("Zeeroute"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ZEEROUTE },
     { COMPOUND_STRING("Onderwater"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_ONDERWATER },
     { COMPOUND_STRING("Ruimte"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_RUIMTE },
+    { COMPOUND_STRING("Donderwolken"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_DONDERWOLKEN },
     { COMPOUND_STRING("Strandstad_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_STRANDSTAD_GYM },
     { COMPOUND_STRING("Woestijndorp_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WOESTIJNDORP_GYM },
     { COMPOUND_STRING("Smeltkroes_Gym"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SMELTKROES_GYM },
@@ -181,12 +182,12 @@ static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_1[] =
     { COMPOUND_STRING("Galapagos_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_GALAPAGOS_MART },
     { COMPOUND_STRING("Smeltkroes_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SMELTKROES_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Smeltkroes_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_SMELTKROES_MART },
-    { COMPOUND_STRING("Kloofdorp_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KLOOFDORP_POKEMON_CENTER_1F },
     { NULL }
 };
 
 static const struct DebugMenuOption sDebugMenu_ZoneWarp_SieloWereld_2[] =
 {
+    { COMPOUND_STRING("Kloofdorp_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KLOOFDORP_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Kloofdorp_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_KLOOFDORP_MART },
     { COMPOUND_STRING("Watervalstad_PC_1F"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WATERVALSTAD_POKEMON_CENTER_1F },
     { COMPOUND_STRING("Watervalstad_Mart"), DebugAction_Util_ZoneWarp, (const void *)(uintptr_t)MAP_WATERVALSTAD_MART },

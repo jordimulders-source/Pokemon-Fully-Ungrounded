@@ -110,6 +110,36 @@ def klif(B, plan, y0, hg, k, seed, soort='pijler', breed=(3., 9.), diep=2.2, ric
     B.D.append(Ding(f, m_, R_, Mat(k, 5, tex=tex), groep=groep if groep is not None else B.groep(), rand=False)); return len(B.D) - 1
 
 
+def bankklif(B, plan, y0, hg, k, bleek, top_, neuzen, lagen, breuken, puin, achter=26.):
+    """lage klif van harde en zachte banken. neuzen = (x0, x1, uit): stukken die naar voren steken, met een smalle lichte linkerkant, een vlakke voorkant en een schaduwkant rechts; ertussen liggen inhammen, donker naast de neus links ervan.
+    lagen = (hoogte van de onderkant als deel van hg, soort) van onder naar boven, soort 'h' = hard, 'z' = zacht (springt terug), 'b' = bleke bank; breuken = (x, van, tot); puin = (x, straal, hoogte)"""
+    q0 = np.array(plan, float); xl, xr = q0[0, 0] - 4, q0[-1, 0] + 4; front = lambda x: np.interp(x, q0[:, 0], q0[:, 1]); N = np.array(neuzen, float); LO = np.array([a for a, _ in lagen]) * hg; SO = np.array([s for _, s in lagen])
+    golf = lambda x, m: .30 * np.sin(x * .17 + m * .7) + .17 * np.sin(x * .43 + m * 2.3) + .05 * np.sin(x * 1.3 + m)
+    def laag(x, y):
+        h = y - y0; j = np.zeros(np.shape(h), int); on = np.zeros(np.shape(h)); bo = np.full(np.shape(h), hg)
+        for m in range(1, len(LO)): g = LO[m] + golf(x, m); q = h >= g; j = np.where(q, m, j); on = np.where(q, g, on); bo = np.where(~q & (bo == hg), g, bo)
+        return j, h - on, bo - h
+    def neus(x, y, j):                                                      # welke neus; afstand tot linker- en rechterkant (negatief = inham). De randen verspringen per laag
+        r_ = .17 * (hg - y + y0) + np.array([.0, -.35, .15, -.3, .1, .2])[j] + .12 * np.sin(y * 3.1 + x * .2); i = np.clip(np.searchsorted(N[:, 0], x + r_, 'right') - 1, 0, len(N) - 1); return i, x + r_ - N[i, 0], N[i, 1] + r_ - x
+    def f(p):
+        x, y, z = p; j, _, _ = laag(x, y); i, a, b = neus(x, y, j); uit = N[i, 2] * np.clip(np.minimum(a / .8, b / 1.5), 0, 1) - .45 * (SO[j] == 'z')
+        rand = y - y0 - hg - .16 * np.sin(x * .5 + 1) - .10 * np.sin(x * 1.3); w = mx(mx((front(x) - uit - z) * .45, rand * .8), mx(z - front(x) - achter, mx(xl - x, x - xr)))
+        for i in range(len(puin)): w = mn(w, mx(mx(kegel(p, i), y0 - y), z - front(x) - 2))
+        return w
+    def kegel(p, i): x, R, h = puin[i]; z = front(x) - .6; return (p[1] - y0 - h * (1 - np.hypot(p[0] - x, (p[2] - z) * .8) / R) - .10 * np.sin(p[0] * 2.7 + i)) * .6
+    def tex(p, nn, li):
+        x, y, z = p; e = z / B.O.f; j, on, bo = laag(x, y); i, a, b = neus(x, y, j); s = SO[j]; inham = b < 0; sch = np.where(N[i, 2] > 3, 1.9, 1.2) + .25 * np.sin(j * 2.6 + i)
+        T = np.where(a < 2.6 * e, 0, np.where(b < sch, 3, np.where((N[i, 2] > 3) & (b < sch + (N[i, 1] - N[i, 0]) * .30), 2, 1))); br = np.where(i + 1 < len(N), N[np.minimum(i + 1, len(N) - 1), 0], xr) - N[i, 1]; T = np.where(inham, np.where(-b < br * .30, 4, 3), T)
+        T = np.where((s == 'z') & (T < 3), T + 1, T); vlak = ~inham & (b >= sch)
+        T = np.where(vlak & (s != 'z') & (bo < 1.15 * e), 0, T); T = np.where(vlak & (s != 'z') & (on < 1.15 * e) & (j > 0), 2, T); T = np.where((s == 'z') & (bo < 1.3 * e), mn(T + 1, 4), T)
+        for m, (xb, van, tot) in enumerate(breuken):
+            h = (y - y0) / hg; d = x - xb - .22 * np.where(h > (van + tot) / 2, 1, -1); q = (h > van) & (h < tot) & vlak; T = np.where(q & (d > 0) & (d < 2. * e), 4, T); T = np.where(q & (d >= 2. * e) & (d < 3.3 * e), 0, T)
+        v = k + T; v = np.where(s == 'b', bleek + np.array([0, 1, 1, 2, 2])[T], v); v = np.where((s == 'b') & (T == 4), k + 4, v)
+        for n_, (cx, R, hh) in enumerate(puin): q = (kegel(p, n_) < .05) & (y < y0 + hh + .15); u = (x - cx) / R; v = np.where(q, k + np.where(u < -.15, 0, np.where(u < .40, 1, 2)), v)
+        boven = (nn[1] > .62) & (y > y0 + hg - .5); return li, np.where(boven, np.where(z < front(x) - N[i, 2] * ~inham + 5. * e, top_[0], np.where((li < .5) & (z > front(x) + .8), top_[2], top_[1])), v)
+    B.D.append(Ding(f, np.array([(q0[0, 0] + q0[-1, 0]) / 2, y0 + hg / 2, q0[:, 1].mean() + achter / 2]), np.hypot(np.ptp(q0[:, 0]), achter + np.ptp(q0[:, 1])) / 2 + hg + 4, Mat(k, 5, tex=tex), groep=B.groep(), rand=False))
+
+
 def trap3(B, sx, sy, y0, HK, br, lp, a, ho, groep, n=6, steen=0, leun=True):
     """trap in driekwart: treden, een dichte zijkant die de hoogte laat zien, en leuningen op palen. (sx, sy) = midden van de bovenste tree, recht onder op de grond; maten in beeldpunten, a = draaiing"""
     c, q = B.plek(sx, sy, y0); hoogte = lambda z: np.clip(np.floor((z / lp + 1) * n) + 1, 1, n) * HK / n
@@ -402,7 +432,7 @@ def films(s, vakken, standen, tempo, volgorde=None, wacht=0):
 SAMEN, PALET = {}, {}                                  # bijna gelijke kleuren die samenvallen; de vier paletten per scene
 #P0
 SAMEN['laguneroute'] = {6: 1, 8: 12}
-PALET['laguneroute'] = [[1, 2, 3, 4, 13, 14, 15, 16, 17, 18, 31, 32, 33, 34], [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 17, 27, 29], [1, 2, 3, 4, 5, 12, 13, 14, 15, 16, 17, 24, 25, 26], [1, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 35, 36, 38]]
+PALET['laguneroute'] = [[1, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 35, 36, 38], [1, 2, 3, 4, 5, 12, 13, 14, 15, 16, 17, 24, 25, 26], [1, 12, 13, 14, 15, 16, 17, 18, 27, 28, 29, 32, 33, 34], [1, 2, 3, 4, 5, 7, 9, 10, 12, 13, 17, 18, 31, 32]]
 SAMEN['woestijndorp'] = {37: 1, 34: 2, 32: 33, 6: 1, 8: 2, 10: 5, 9: 3, 36: 5, 35: 3, 12: 30}
 PALET['woestijndorp'] = [[1, 2, 3, 4, 5, 18, 19, 21, 22, 23, 28, 29, 31, 33], [1, 2, 3, 5, 7, 11, 17, 18, 19, 20, 26, 27, 28, 29], [1, 2, 3, 4, 5, 11, 13, 14, 25, 26, 27, 30, 31, 33], [1, 2, 3, 4, 11, 13, 15, 16, 22, 25, 26, 28, 29, 30]]
 SAMEN['kloofdorp'] = {10: 7, 11: 7, 12: 9, 23: 7, 25: 9, 26: 5}
@@ -479,7 +509,10 @@ def laguneroute():
     wt = zt; sg = za + 2
     kl = [s.k([a], [e], [c]) for a, e, c in (((232, 66, 70), (236, 58, 62), (180, 72, 104)), ((58, 144, 210), (120, 100, 176), (64, 120, 190)), ((250, 200, 70), (255, 206, 84), (206, 184, 118)), ((56, 158, 110), (120, 128, 84), (56, 132, 128)))]
     # de richel: een lange, bochtige wand van bruine platen met een trap; erachter ligt de hoogvlakte
-    klif(B, [(-42, 58), (-31, 61), (-22, 64), (-12, 60), (-4, 62), (6, 65), (16, 62), (26, 66), (36, 62), (46, 58)], 0, 5.0, ro, 7, 'laag', diep=3.2, richels=(.26, .40, .62, .78), top_=(za, za + 1, za + 2), puin=.8, achter=26, band=(ze + 1, 2)); nw = len(B.D)
+    bankklif(B, [(-42, 60), (-31, 61), (-22, 63), (-12, 61), (-4, 62), (6, 64), (16, 62), (26, 64), (36, 62), (46, 60)], 0, 5.0, ro, ze + 1, (za, za + 1, za + 2),
+             [(-50, -37.5, 2.6), (-35, -28.5, 1.2), (-26.5, -14.5, 4.6), (-11.5, -1.8, .5), (-.6, 8.2, 3.2), (9.9, 13.3, .8), (15.5, 26.5, 5.0), (28.4, 33, 1.4), (35, 50, 3.2)],
+             [(0, 'h'), (.36, 'z'), (.46, 'b'), (.66, 'z'), (.74, 'h')], [(-31, .05, .46), (-23.2, .5, .98), (3.6, .5, .98), (18.6, .0, .30), (30.5, .5, .97)],
+             [(-36.3, 2.8, 1.4), (-27, 2.2, .9), (-13, 2.6, 1.2), (9.2, 2.8, 1.4), (14.6, 1.7, .8), (27.6, 2.9, 1.4), (34.4, 1.9, .9)], achter=26); nw = len(B.D)
     trap3(B, 104, 48, 0, 20, 7.5, 19, -.55, ho, 1500, 6)
     paddenstoelrots(B, 131, 25, 5.0, 22, 14, ze, 1520)
     AP = apacheta(B, 224, 25.5, 5.0, 17, 7.5, zt, 1530)
@@ -494,17 +527,20 @@ def laguneroute():
     def vlek(x, y, a, e, sd): h_ = np.arctan2((yy - y) / e, dx_(x) / a); return ell(x, y, a, e) / (1 + .05 * np.sin(h_ * 2 + sd) + .06 * np.sin(h_ * 3 + sd * 2) + .04 * np.sin(h_ * 7 + sd))
     def rand_(m): return m & ~np.roll(m, 1, 0), m & ~np.roll(m, -1, 0)
     zv = np.minimum(vlek(192, 103, 74, 12, 1), vlek(124, 100, 30, 9.5, 2)); zm = land & (zv < 1); b[zm] = zt + 1; bo_, on_ = rand_(zm); b[bo_] = zt; b[on_] = zt + 2; q = np.roll(zm, 1, 0) & ~zm & land; b[q] = sg
-    for x, y, a, e, sd in ((184, 101, 22, 5.2, 3), (221, 105, 15, 4.6, 5), (122, 100, 10, 4.4, 2)):
-        for f_, breuk in ((1., -.92), (.52, -.80)):
-            m = (vlek(x, y, a * f_, e * f_, sd) < 1) & zm; bo_, on_ = rand_(m); lk = np.sin(xx * .31 + sd + f_ * 5) > breuk; b[bo_ & lk] = zt + 2; b[np.roll(bo_, 1, 0) & m & lk] = zt; b[on_ & lk] = zt; b[np.roll(on_, 1, 0) & zm & lk] = zt + 2
+    # opstaande korstranden: gebroken platen, geen ringen. Elke rand is een lichte lijn met schaduw eronder en takt af
+    for pt in ([(132, 103), (141, 101), (147, 98)], [(158, 97), (165, 100), (176, 99), (183, 103), (195, 102), (201, 98), (212, 97)], [(183, 103), (180, 107), (186, 111)], [(195, 102), (205, 106), (216, 104), (222, 100)], [(205, 106), (203, 111)], [(216, 104), (226, 108), (239, 107)], [(165, 100), (162, 105), (168, 109)]):
+        q = lijn([(x + .8 * np.sin(x), y) for x, y in pt]) & zm; b[np.roll(q, 1, 0) & zm] = zt + 2; b[q] = zt
     # het pad van lichter zand vanaf de trap
     yk = [50, 58, 68, 80, 96, 112]; mid = np.interp(yy, yk, [117, 113, 113, 119, 123, 129]); hw = np.interp(yy, yk, [6, 6, 7, 9, 12, 15]); e = np.abs(xx - mid + 1.8 * np.sin(yy * .40) + .8 * np.sin(yy * .9)) - hw; pad = land & (e < 0) & (yy > 49); b[pad] = za; b[pad & ~(np.roll(pad, 1, 1) & np.roll(pad, -1, 1))] = za + 2
     sch = heel(land & (r['sch'] < .5), 12); b[sch & ~zm] = sg; b[sch & zm] = zt + 2
     kaal = land & (b == L)
     # de lagune: een groot, ondiep zoutmeer. Van buiten naar binnen: ringen van opgedroogd zout, een roze ondiepte, algen van roze naar rood, en een baan waarin de lucht spiegelt
-    LX, LY, LA, LE = 44, 84, 57, 12.6; meer = lambda dx, dy, f_, sd: (lambda X, Y: np.sqrt(X ** 2 + Y ** 2) / (1 - .05 * np.cos(2 * np.arctan2(Y, X)) + .035 * np.sin(3 * np.arctan2(Y, X) + sd) + .02 * np.sin(5 * np.arctan2(Y, X) + sd * 2)))(dx_(LX + dx) / LA / f_, (yy - LY - dy) / LE / f_)
+    LX, LY, LA, LE = 44, 84, 57, 12.6
+    # de oever: straal per hoek (graden, 0 = rechts, 90 = onder); rechtsboven bijt een zandtong een inham uit
+    OEV = np.array([(-180, 1.02), (-150, .98), (-128, 1.10), (-108, .97), (-88, 1.04), (-72, .98), (-58, .74), (-46, .62), (-35, .72), (-24, .98), (-12, 1.10), (2, 1.06), (16, .92), (32, .99), (50, 1.08), (72, .95), (95, 1.03), (118, .93), (140, 1.06), (160, .95), (180, 1.02)]).T
+    def meer(dx, dy, f_, sd): X, Y = dx_(LX + dx) / LA / f_, (yy - LY - dy) / LE / f_; h_ = np.degrees(np.arctan2(Y, X)); return np.hypot(X, Y) / (np.interp(h_, *OEV) + .05 * np.sin(np.radians(h_) * 3 + sd) + .03 * np.sin(np.radians(h_) * 5 + sd * 2))
     vm = meer(0, 0., 1., 5.); bin = lambda f_, dx=0, dy=0., sd=5.: land & (meer(dx, dy, f_, sd) < 1)
-    om = bin(1.0); q = np.roll(om, 2, 0) & ~om & land; b[q] = sg; b[om] = zt + 1; bo_, on_ = rand_(om); b[bo_] = zt; b[on_] = zt + 2; m = bin(.94); bo_, on_ = rand_(m); lk = (np.sin(xx * .19 + 1) > -.6) & (np.abs(dx_(LX)) < 40); b[bo_ & lk] = zt + 2; b[np.roll(on_, 1, 0) & om & lk] = zt + 2; b[on_ & lk] = zt
+    om = bin(1.0); q = np.roll(om, 2, 0) & ~om & land; b[q] = sg; b[om] = zt + 1; bo_, on_ = rand_(om); b[bo_] = zt; b[on_] = zt + 2; m = bin(.94); bo_, on_ = rand_(m); lk = (np.sin(xx * .19 + 1) > -.6) & (dx_(LX) < 12); b[bo_ & lk] = zt + 2; b[np.roll(on_, 1, 0) & om & lk] = zt + 2; b[on_ & lk] = zt
     wm = bin(.88); b[wm] = la; bo_, _ = rand_(wm); b[bo_] = zt + 3; m = bin(.76, 1, .3, 6); b[m & wm] = la + 1; m = bin(.58, 3, .9, 8); b[m & wm] = la + 2; m = bin(.34, 6, 1.8, 3); b[m & wm] = la + 3
     lucht = np.zeros((H, W), bool)                                          # spiegeling van de lucht: liggende vegen, breed in het midden, los aan de randen
     for y, x, w in ((75, 40, 13), (76, 34, 22), (78, 44, 20), (79, 38, 9), (81, 30, 13), (83, 50, 10), (84, 48, 4)): lucht |= (yy == y) & (np.abs(dx_(x + 2 * np.sin(y * 2.1))) < w)
@@ -522,7 +558,7 @@ def laguneroute():
     def pollen(l_, plek):
         for x, y, h in l_: b[(ell(x + h * .3, y + .4, h * .9, max(1, h * .18)) < 1) & plek] = sg; sprietjes(b, x, y, h, (gr, gr + 1, gr + 2), 5)
     pollen(((60, 58, 5), (67, 60, 6), (74, 62, 6), (54, 62, 6), (62, 65, 7), (138, 52, 4), (145, 50, 4), (152, 52, 4), (98, 70, 5), (232, 53, 5), (239, 55, 5), (226, 51, 4), (238, 100, 6), (245, 102, 6)), kaal | pad)
-    pollen(((78, 25, 4), (84, 26, 5), (160, 27, 5), (167, 26, 5), (174, 28, 5)), idn >= 0)
+    pollen(((85, 26, 5), (160, 27, 5), (167, 26, 5), (174, 28, 5)), idn >= 0)
     # strijdplekken: aangestampt zand met een korst van zout langs de rand
     for p_, sd in ((FOE, 4), (ME, 7)):
         m, al = plaat(b, p_, (zt, za + 1, zt + 2), (ro, ro + 1, ro + 2, ro + 3), sg, sd, 9, .045, None, (128, 146, 164, 183, 217) if p_ is FOE else (14, 40, 88, 110)); h_ = np.arctan2((yy - p_[1]) / p_[3], dx_(p_[0]) / p_[2]); f = schijf(p_) / (1 + .03 * np.sin(h_ * 4 + sd) + .02 * np.sin(h_ * 9 + sd)); kr = m & (f > .93 - .05 * np.sin(h_ * 3 + sd)); b[kr] = zt + 1; b[kr & ~np.roll(m, 1, 0)] = zt; q = kr & ~np.roll(kr, -1, 0) & (yy < p_[1]); b[q] = zt + 2

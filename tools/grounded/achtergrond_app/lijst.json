@@ -504,6 +504,16 @@
 "kaart": "Koffiedorp"
 },
 {
+"id": "laguneroute",
+"naam": "Rocoto Road",
+"werk": "Laguneroute",
+"groep": "Nieuw",
+"v": [
+"laguneroute"
+],
+"kaart": "Laguneroute"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

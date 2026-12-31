@@ -31,7 +31,8 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Nooit automatisch rijen en kolommen weglaten om op maat te komen (Jordi, 31 dec: "hij werd erg matig in de versie"): neem het raster van Gemini pixel voor pixel over, of teken hem op maat opnieuw uit; altijd naast echte overworlds tonen.
 - Stippen van een Regi: 1 pixel per stip in twee of drie tinten; de binnenste of bovenste licht, de buitenste en onderste donkerder (gemeten bij Regirock, Regice, Registeel; Jordi, 31 dec).
 - Eigen soort aansluiten (voorbeeld Regiaqua): `overworld.png` (192×32) en twee paletten in `graphics/pokemon/<soort>/`, regels in `graphics/pokemon.h`, `object_event_pic_tables_followers.h` en `OVERWORLD(...)` in `fu_families.h`. Hij gaat pas mee in de ROM als een kaart of script hem gebruikt (`ow_species_keep.py`).
-- Blijft Gemini te groot of te los (Regicosmo r2): prompt per lichaamsdeel ("schouders = waar die van Registeel zitten") en een eigen schets op het ware raster als derde bijlage (`regicosmo/overworld/ronde3.py`; werking nog niet bewezen).
+- Blijft Gemini te groot of te los (Regicosmo r2): prompt per lichaamsdeel ("schouders = waar die van Registeel zitten") en een eigen schets op het ware raster als derde bijlage (`regicosmo/overworld/ronde3.py`; werkte: ronde 3 volgde de schets op 1 pixel na, alleen de kleuren weken af).
+- Overnemen: meet het rooster per beeld (Pumakay 8,67 px, Yakuray 9,02), zet kleuren om naar het palet van de front, en repareer een enkel fout deel met de hand (kop Kunturay, derde rank Pumakay) in plaats van een nieuwe ronde.
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
 ## Lat (Jordi, 19 nov)

@@ -10506,3 +10506,7 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2355] - Overworlds ronde 2: vier beelden binnen
 - Picapau, Scrapstack en Mamallpa pixel voor pixel overgenomen; Regicosmo zelf nagetekend op golemmaat, plus ronde 3 in de Gemini-balie met een schets als bijlage. Alles wacht op Jordi's oordeel, niets in de ROM.
+
+### [v.0.0.2356] - Overworlds ronde 2: alle acht binnen
+- Pumakay, Kunturay, Yakuray en Regicosmo ronde 3 pixel voor pixel overgenomen, in de kleuren van hun front (Regicosmo ook in Gemini's kleuren).
+- Gerepareerd: derde rank op de rug van Pumakay weg, kop van Kunturay, snavel van Picapau, bruin van Scrapstack. Mamallpa mag groot blijven (Jordi). Wacht op zijn oordeel, niets in de ROM.

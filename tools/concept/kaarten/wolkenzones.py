@@ -14,13 +14,13 @@ def verf(wolk,lucht):
             o=c.a[...,:3].copy()
             for u,v in zip(van,naar): c.a[...,:3][(o==np.array(u)).all(-1)&(c.a[...,3]>0)]=v
     return f
-BASIS=dict(buiten='lucht',bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.02,na=lambda k:pluimen(k,14))
+BASIS=dict(bollig=True,buiten='lucht',bio=['wolk']*4,wh=[2,2,2,2],slinger=2,gras=1e9,strooi=.02,na=lambda k:pluimen(k,14))
 G7={}
 # het onweer zelf, een donderkop in vier lagen; je komt er bovenop uit een donkere wolkgrot
 G7['donderwolken']=dict(BASIS,m=(64,70),seed=17,naleg=verf(('98a0bc','8088a8','646c90','484e74','303454'),('181834','20203c','2c2a4c','3c385c','504c70')),
  vlak=[(0,'v',14,58,10,8),(0,'v',44,57,11,7),(0,'s',[(14,59),(44,59)],4),(1,'v',42,54,6,3.6),(0,'v',52,37,8,7),(0,'s',[(51,58),(54,48),(53,38)],5),(0,'v',11,36,7,7),(1,'v',11,34,4,3),(0,'s',[(20,56),(16,46),(14,38)],4),
   (0,'v',32,20,18,15),(1,'v',32,18,14,11),(2,'v',32,15,10,8),(3,'v',32,12,6,4.4),(0,'s',[(52,38),(40,29)],5),(0,'s',[(12,38),(22,29)],4),(0,'v',5,8,3,3),(0,'v',58,10,4,3)],
- o=[(lambda:wolkgrot(True,donder=True),11,57,(7,5))],w=[[(14,58),(14,62),(24,59)],[(42,61),(42,54)],[(11,40),(11,34)],[(32,33),(32,27),(32,21),(32,12)]],it=[(8,60),(42,53),(11,33),(32,10)])
+ o=[(lambda:wolkgrot(True,donder=True),11,57,(7,5),None)],w=[[(14,58),(14,62),(24,59)],[(42,61),(42,54)],[(11,40),(11,34)],[(32,33),(32,27),(32,21),(32,12)]],it=[(8,60),(42,53),(11,33),(32,10)])
 # het grotje boven op de hoogste stapel van Cloud Concourse: een holte in de wolk met iets om te pakken
 def holte(k,WAND=hx('8470b4','6c5a9c','584888','483c74')):
     """na het verven: alles buiten de vloer wordt een wand van gestapelde pluimen, zodat je echt in de wolk staat"""

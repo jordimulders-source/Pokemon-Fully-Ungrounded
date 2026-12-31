@@ -1271,6 +1271,21 @@ const union AnimCmd *const sAnimTable_Following[] = {
     [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_ExitPokeballFastEast,
 };
 
+// Fully Ungrounded: gym 5, Gulpin slikt en spuugt (src/gym_veelvraat.c); per beeld een animatie
+static const union AnimCmd sAnim_VeelHap0[] = {ANIMCMD_FRAME(0, 8), ANIMCMD_END};
+static const union AnimCmd sAnim_VeelHap1[] = {ANIMCMD_FRAME(1, 8), ANIMCMD_END};
+static const union AnimCmd sAnim_VeelHap2[] = {ANIMCMD_FRAME(2, 8), ANIMCMD_END};
+static const union AnimCmd sAnim_VeelHap3[] = {ANIMCMD_FRAME(3, 8), ANIMCMD_END};
+static const union AnimCmd sAnim_VeelHap4[] = {ANIMCMD_FRAME(4, 8), ANIMCMD_END};
+static const union AnimCmd *const sAnimTable_VeelHap[] = {
+    [0] = sAnim_VeelHap0,
+    [1] = sAnim_VeelHap1,
+    [2] = sAnim_VeelHap2,
+    [3] = sAnim_VeelHap3,
+    [4] = sAnim_VeelHap4,
+    [5 ... ANIM_STD_GO_FASTEST_EAST] = sAnim_VeelHap0,
+};
+
 // Fully Ungrounded: stilstaande overworlds, 3 beelden (voor, achter, opzij) in plaats van 6; scheelt de helft
 // van het sprite-VRAM, anders passen twee verschillende 64x64-soorten niet samen op het scherm.
 static const union AnimCmd sAnim_StilSouth[] =

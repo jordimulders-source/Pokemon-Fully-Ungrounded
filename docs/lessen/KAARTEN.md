@@ -335,3 +335,6 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Keuren in de wereld:** een nieuw voorwerp eerst met `switi_proef4.scene` in een stukje echte kaart met schaduw en speler zetten; los op wit zie je zweven niet.
 - **Verkoper achter de toonbank** = echte sprite één cel erachter. Markthal: palen tot op de grond, anders hangt het dak.
 - **Grondtextuur spaarzaam:** textuur komt alleen in lege cellen; een drukke textuur wordt daardoor een zichtbaar rechthoekig blok.
+- **Kier van opzij (31 dec):** een smalle doorgang in een muurtje van boven naar beneden leest pas als doorgang als de muur erboven eindigt met zijn gewone bakstenen voorkant en eronder weer met een nette rand begint. Alleen een donkere strook leek een tegelfout.
+- **Voorwerpen achter een laag muurtje:** 8 pixels omhoog zetten, zodat de voet zichtbaar blijft; tussen twee muurtjes past alleen iets van 24 pixels hoog (lage kuip in plaats van vat).
+- **Puzzel met een meeloper testen:** de regels ook in de tester zetten en willekeurige handelingen laten doen (`veelvraattest.py wild`), na elke stap stand, objecten en botsing vergelijken. Een kaart met poorten moet de tester uit het geheugen lezen, niet uit `map.bin`.

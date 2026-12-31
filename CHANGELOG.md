@@ -10632,3 +10632,10 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 
 ### [v.0.0.2383] - Hexpress rijdt het station binnen (proef)
 - Tweede lading uit de balie: elf beelden beoordeeld (`extra_sprites/R6.md`). Hexpress is nu groot genoeg voor een trein en heeft vier beelden; proefscène met twee keer Wagogogon in Station Unknown. Skinguin en Bibuilder hebben de goede maat. Batango, Slakoth, Smeargle en Flamigo gaan kleiner terug naar de balie. Nog niets in de ROM.
+
+### [v.0.0.2384] - Poison-gym De Veelvraat speelbaar
+- Malos Aires heeft een gym van binnen: een oude stokerij waar een tamme Gulpin met je meeloopt. Hij slikt vaten en verslagen trainers heel door en spuugt ze ergens anders weer uit. Leeg past hij door een kier, met één ding erin drukt hij een plaat in, met twee is hij de stop in een gat.
+- Drie zalen (minstens 5, 8 en 11 handelingen), met vier verplichte trainers op lv 44-46. Bewezen dat je nergens vast kunt lopen en dat alles wat er staat nodig is.
+- Slikken, spugen, de kier en het gat hebben eigen animaties. Ingeslikte trainers praten door.
+- Siouxsie staat op het podium, nog zonder gevecht. De gevechtsachtergrond van de Poison-gym hangt nu aan deze kaart.
+- Getest in de emulator: oplossing, opslaan, verliezen, lift, deur in de stad en honderden willekeurige handelingen. Twee blinde keuringen, allebei een 7; de genoemde fouten zijn daarna aangepast. De Stoet en De Planeten opnieuw uitgespeeld, omdat ze dezelfde loop-code gebruiken.

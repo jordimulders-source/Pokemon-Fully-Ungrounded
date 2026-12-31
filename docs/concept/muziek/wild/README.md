@@ -66,3 +66,8 @@ Jordi over 1e: "de piano klinkt dof, verder wel een goed idee, al wordt die soms
 - **Dof:** boven ±1,5 kHz tot 18 dB erbij in de pianosamples; aandeel boven 2 kHz van 0,6% naar 5,5%, boven 5 kHz vrijwel niets.
 - **Te hoog:** alles een kwart lager; hoogste noot van D6 naar A5.
 - **Too much:** de extra grepen van de tweede keer weg, en de loop bij de top van vijf naar drie noten.
+
+## Ronde 2, stap 1g: montuno 5 (31 dec, wacht op Jordi)
+Jordi over 1f: "ik twijfel of maat 3 en 4 niet te hoog worden, wat vind jij als je naar muziektheorie kijkt"; op het voorstel hieronder: "akkoord".
+- `r2/piano_montuno5.mp3` (bron: `piano_montuno5`): zelfde akkoorden, ritme, tempo en klank. De hand blijft liggen (omkeringen) in plaats van met elk akkoord mee te schuiven. Hoogste noot per maat van de riff: A A B C# D E F# (was A C D E F G A).
+- Reden: vingers verschuiven in plaats van de hele hand hoort bij een montuno, de top komt pas in maat 7, en er blijft ruimte boven voor een melodie.

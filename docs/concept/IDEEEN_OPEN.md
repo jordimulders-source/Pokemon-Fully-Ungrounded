@@ -65,7 +65,7 @@ Bijgewerkt 30 dec. Dit is de leesbare stand van alle ideeën uit `IDEEEN.md` (de
 
 ### Plekken en dungeons
 De plekken van 9 dec staan als beta-kaart in de ROM; het bijzondere eraan nog niet (`kaarten/proto6/README.md`, `kaarten/keuring_27dec/README.md`).
-- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Cloud Concourse (Wolken) bestaat. r1039 **Besluit (Jordi, 30 dec):** "ja het wolken gebied moet uit meerdere zones bestaan en uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu". Staat in `TODO.md`.
+- **Wolkendungeon met donderwolken:** "kunnen we zelf ook pallette swaps maken van die wolken". De kaart Cloud Concourse (Wolken) bestaat. r1039 **Besluit (Jordi, 30 dec):** "ja het wolken gebied moet uit meerdere zones bestaan en uiteindelijk donder wolken waar meer electric pokemon voor komen en de regionalm swablu". Staat in `TODO.md`. **Gebouwd (31 dec):** wolkgrot en donderwolken; Jordi: "de wolkgrot komt helemaal aan het einde, want dan lijkt het logisch dat je nog dieper de wolken in gaat en dan erbovenop komt".
 - **Industriële facility** met "kapotte machines en mogelijk zuurbaden of atomic spul". Alleen het gebouw staat er, deur op slot. r1040 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **Temple of Change (Psychic tempel)** "Waar de layout bijvoorbeeld verandert, random of met puzzels". Kaart staat er, tempel op slot. r1041 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".
 - **"Soort Magicant uitziende fairy wereld".** Kaart staat er als schets. r1042 Jordi (30 dec): "wat ontbreekt moeten we nog aanvullen idd".

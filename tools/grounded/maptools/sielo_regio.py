@@ -151,7 +151,7 @@ r('kleurenberg','KLEURENBERG','MUS_FU_ALTIPLANO','ROUTE',v=dict(west='sneeuwberg
  t=[('hik','Candido','LAIRON 32,GRAVELER 32',"Pink, orange, blue, purple! I have climbed them all! You are in the orange!","I am going to lie down in the blue.","They ask me if somebody painted it. I say yes. It is easier."),
     ('coo','Joaquin','XATU 33,ABSOL 33',"The path splits, the mountain does not care, and neither do I!","I care a little.","Straight up from here there is nothing but sky. The path goes on, though. Odd.")],
  n=[('girl_3',"I am painting the mountain. It keeps changing colour when the sun moves, so I have forty paintings."),('poke:SMEARGLE',"SMEARGLE: Smea! Smea!")])
-r('wolken','WOLKEN','MUS_ROUTE120','ROUTE',v=dict(zuid='kleurenberg.noord',ruimte='ruimte.beneden'), i='SKY_PLATE MAX_POTION STAR_PIECE',
+r('wolken','WOLKEN','MUS_ROUTE120','ROUTE',v=dict(zuid='kleurenberg.noord',ruimte='ruimte.beneden',grot='donderwolken.grot'), i='SKY_PLATE MAX_POTION STAR_PIECE',
  t=[('bir','Celeste','ALTARIA 48,SKARMORY 47',"Do not look down! I looked down in the beginning, and I am still here!","Now I have to look down.","You get used to the floor being soft. You do not get used to the holes.")],
  n=[('scientist_1',"The temple up there has a door and no back wall. I measured it. Behind the door it is night."),('old_man',"I walked up here to see where the clouds come from. They come from here.")])
 r('ruinestad','RUÏNESTAD','MUS_FORTREE','TOWN',v=dict(west='hoogmeer.oost',oost='inkapad.west',noord='psychictempel.zuid',zuid='kleurenberg.oost'),tier=2,hand=True,
@@ -333,6 +333,10 @@ r('onderwater','ZEEROUTE','MUS_UNDERWATER','UNDERWATER',weer='WEATHER_UNDERWATER
 r('ruimte','RUIMTE','MUS_RAYQUAZA_APPEARS','UNDERGROUND',v={},
  i='COMET_SHARD METEORITE STAR_PIECE',
  n=[('scientist_1',"We are not lost. We know exactly where we are. We do not know where everything else went."),('man_5',"I came through the temple door to look for my hat. It is out there somewhere. It is still moving."),('poke:CLEFAIRY',"CLEFAIRY: Pippi!")])
+# achter de wolkgrot van Cloud Concourse (Jordi, 31 dec); tekening: tools/concept/kaarten/wolkenzones.py
+r('donderwolken','WOLKEN','MUS_ROUTE119','ROUTE',weer='WEATHER_RAIN_THUNDERSTORM',v={}, i='ZAP_PLATE THUNDER_STONE MAGNET MAX_REVIVE',
+ t=[('bir','Tormenta','ALTARIA_REGIONAL 49,EMOLGA 48',"You felt that tingle? That was not me! That was the floor!","Now I am grounded.","Rubber shoes. I say it to everyone, and everyone says it afterwards.")],
+ n=[('old_man',"I put out a bucket to catch the rain. Up here it falls out of the bottom of the bucket and becomes rain again.")])
 # niet-bestaande of uitgezette soorten worden door sielo_wereld.py gemeld
 SCHERMNAAM={k:v['scherm'] for k,v in R.items()}
 KL=dict(hik=('hiker','Hiker','Hiker','Hiker','Male'),cam=('camper','Camper','Camper','Male','Male'),pic=('picnicker','Picnicker','Picnicker','Female','Female'),fis=('fisherman','Fisherman','Fisherman','Male','Male'),you=('youngster','Youngster','Youngster','Male','Male'),

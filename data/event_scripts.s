@@ -797,6 +797,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Zeeroute/scripts.inc"
 	.include "data/maps/Onderwater/scripts.inc"
 	.include "data/maps/Ruimte/scripts.inc"
+	.include "data/maps/Donderwolken/scripts.inc"
 	.include "data/maps/Zoutvlakte_Gym/scripts.inc"
 	.include "data/maps/Strandstad_Gym/scripts.inc"
 	.include "data/maps/Woestijndorp_Gym/scripts.inc"

@@ -12,7 +12,7 @@
 | 2 Ice, Helado Heights | De Ontdooiers | iedereen zit in een blok ijs, jij kiest wie je ontdooit | "Akkoord wat betreft Ice dat je dan gewoon lekker doorgaat" (30 dec); speelbaar in de ROM, wacht op Jordi |
 | 3 Fire, San Picante | De Lont | je loopt zelf een spoor kruit en steekt het aan | "goed" |
 | 4 Dragon, Las Ruincas | De Standbeelden (idee Jordi) | reusachtige pseudo's in stukken, die je met knoppen weer heel maakt | "het is een pokemon game he, dus dit is meer iets voor een fantasy rpg zonder pokemon en generieke draken" (30 dec) |
-| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec); speelbaar in de ROM (31 dec), wacht op Jordi |
+| 5 Poison, Malos Aires (Havenstad) | De Veelvraat | een Gulpin slikt alles heel door en spuugt het ergens anders weer uit | "Poison, prima, maar dat zou beter Gulpin of Swalot zijn toch?" (30 dec); speelbaar in de ROM; "Goed, door met Dragon" (31 dec) |
 | 6 Bug, Rio de Saudade | De Stoet | wie je verslaat, sluit achter je aan in een lange rups | "klinkt goed" |
 | 7 Grass, Switi Moksi City | Het Dakraam | planten groeien waar jij het zonlicht laat vallen | "ook tof" |
 | 8 Cosmic, Astrazonas | De Planeten | niets beweegt, tot jij een stap zet | "klinkt goed" |
@@ -49,6 +49,7 @@ Speelbaar in de ROM, met trainers (30 dec): `docs/concept/kaarten/gyms/zalen/REA
   - Je loopt over de stukken heen: een vleugel is een brug, een staart een trap. Om bij de volgende knop te komen moet een stuk soms even verkeerd staan. Zo is het meer dan knoppen drukken tot het klopt.
   - Is het beeld heel, dan lichten de ogen op, klinkt zijn roep en schuift het opzij van de volgende deur.
   - Keuze uit de echte Dragon-pseudo's van de game: Dragonite, Salamence, Garchomp, Hydreigon, Goodra, Dragapult, Baxcalibur. Voorstel: Dragonite, Garchomp, Hydreigon.
+  - **Stand (31 dec): wacht op Gemini.** Jordi maakt Dragonite in de balie (`md-dragonite-beeld`: kop, twee vleugels, lijf; prompt in `kaarten/gyms/zalen/standbeelden/PROMPT_dragonite.md`). Garchomp ligt er (`extra_sprites/modellen/r1/garchomp.png`; bovenste paar vleugels eraf). Hydreigon ronde 2 staat open, maar heeft nog de oude Dragonite als bijlage: eerst vervangen. Klaar: drie puzzels met bewijs (`standbeelden_zoek.cpp`, zalen in `standbeelden.py`: minstens 6, 10 en 14 keer drukken) en een schets van de zalen; de beelden uit `standbeelden_volume.py` zijn alleen plaatshouder.
 - **Techniek:** zwaarder dan de andere gyms door de grote tekeningen; de stukken wisselen als tegels, zoals de luiken in Het Dakraam. Eerst één beeld als proef.
 
 - **Proef (30 dec):** Dragonite als standbeeld, in stukken en heel: `kaarten/gyms/zalen/standbeelden/dragonite_vel.png` en twee gifs. Jordi koos steen (30 dec: "Dragonite in steen").

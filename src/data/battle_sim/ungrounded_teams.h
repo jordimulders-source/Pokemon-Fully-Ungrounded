@@ -9320,7 +9320,7 @@ static const struct Trainer sSimUngroundedTrainers[] =
             },
             },
             {
-            .nickname = COMPOUND_STRING("PROFESSOR"),
+            .nickname = COMPOUND_STRING("Professor"),
             .species = SPECIES_TANGROWTH,
             .gender = TRAINER_MON_RANDOM_GENDER,
             .heldItem = ITEM_ASSAULT_VEST,

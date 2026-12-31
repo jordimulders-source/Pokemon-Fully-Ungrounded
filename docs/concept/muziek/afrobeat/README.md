@@ -121,3 +121,6 @@ Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.
 **Ronde 6g (31 dec, wacht op Jordi).** Jordi over 6f: "allebei niet, de eerste klopt bijna, maar speelt weer dezelfde noot opnieuw". Niet zeker welke herhaling hij bedoelt, dus twee versies van de eerste: `A` zonder het tikje vlak voor de lange noot · `B` zonder de klap na de lange noot (de percussie begint zodra het akkoord stopt).
 
 **Ronde 6h (31 dec, wacht op Jordi).** Jordi: "zeg ik het verkeerd of?", "hij moet ook maar heel kort langer". De hele tel extra (6 t/m 6g) was dus te veel. `zaag6h`: E1 exact op zijn plek, alleen de allerlaatste noot 0,32 s in plaats van 0,18 s, slot iets harder. 6g is niet aan hem voorgelegd (achterhaald door dit bericht).
+
+## Intro goedgekeurd (31 dec)
+**`zaag6h` is de intro (Jordi: "juist en dat is precies wat ik zocht, uitstekend").** Goedgekeurd: noten, blazersklank (zes spelers, precies gelijk), climax, laatste noot en de rustige percussie erna niet meer wijzigen. Maken: `STOTEN=<map> RONDE=zaag2bandclimax`.

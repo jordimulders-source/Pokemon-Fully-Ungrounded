@@ -664,6 +664,9 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .animation = anim,                                                                   \
     }}
 
+// Fully Ungrounded: personages die nergens voorkomen vallen eruit (tools/grounded/personages_keep.py, vanzelf bij make)
+#include "../personages_weg.h"
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -676,49 +679,65 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan, sBackAnims_Hoenn),
     },
+#ifndef FOTO_WEG_MAY
     [TRAINER_PIC_MAY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
     },
+#endif
+#ifndef FOTO_WEG_RED
     [TRAINER_PIC_RED] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Red, gTrainerPalette_Red),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Red, gTrainerBackPicPalette_Red, sBackAnims_Kanto),
     },
+#endif
+#ifndef FOTO_WEG_LEAF
     [TRAINER_PIC_LEAF] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Leaf, gTrainerPalette_Leaf),
         .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Leaf, gTrainerBackPicPalette_Leaf, sBackAnims_Kanto),
     },
+#endif
+#ifndef FOTO_WEG_RS_BRENDAN
     [TRAINER_PIC_RS_BRENDAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RubySapphireBrendan, gTrainerPalette_RubySapphireBrendan),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_RubySapphireBrendan, gTrainerPalette_RubySapphireBrendan, sBackAnims_Hoenn),
     },
+#endif
+#ifndef FOTO_WEG_RS_MAY
     [TRAINER_PIC_RS_MAY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RubySapphireMay, gTrainerPalette_RubySapphireMay),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_RubySapphireMay, gTrainerPalette_RubySapphireMay, sBackAnims_Hoenn),
     },
+#endif
+#ifndef FOTO_WEG_WALLY
     [TRAINER_PIC_WALLY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Wally, gTrainerPalette_Wally),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Wally, gTrainerPalette_Wally, sBackAnims_Hoenn),
     },
+#endif
     [TRAINER_PIC_STEVEN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Steven, gTrainerPalette_Steven, 0, 7, 0x188),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Steven, gTrainerPalette_Steven, sBackAnims_Hoenn),
     },
+#ifndef FOTO_WEG_POKEDUDE
     [TRAINER_PIC_POKEDUDE] =
     {
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Pokedude, gTrainerBackPicPalette_Pokedude, sBackAnims_OldManPokedude),
     },
+#endif
+#ifndef FOTO_WEG_OLD_MAN
     [TRAINER_PIC_OLD_MAN] =
     {
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_OldMan, gTrainerBackPicPalette_OldMan, sBackAnims_OldManPokedude),
     },
+#endif
     [TRAINER_PIC_HIKER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Hiker, gTrainerPalette_Hiker),
@@ -835,54 +854,78 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gentleman, gTrainerPalette_Gentleman),
     },
+#ifndef FOTO_WEG_ELITE_FOUR_SIDNEY
     [TRAINER_PIC_ELITE_FOUR_SIDNEY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourSidney, gTrainerPalette_EliteFourSidney),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_PHOEBE
     [TRAINER_PIC_ELITE_FOUR_PHOEBE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourPhoebe, gTrainerPalette_EliteFourPhoebe),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_GLACIA
     [TRAINER_PIC_ELITE_FOUR_GLACIA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourGlacia, gTrainerPalette_EliteFourGlacia, -4, 4, 0x1B0),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_DRAKE
     [TRAINER_PIC_ELITE_FOUR_DRAKE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourDrake, gTrainerPalette_EliteFourDrake, 0, 5, 0x1A0),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_ROXANNE
     [TRAINER_PIC_LEADER_ROXANNE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderRoxanne, gTrainerPalette_LeaderRoxanne),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_BRAWLY
     [TRAINER_PIC_LEADER_BRAWLY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderBrawly, gTrainerPalette_LeaderBrawly),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_WATTSON
     [TRAINER_PIC_LEADER_WATTSON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderWattson, gTrainerPalette_LeaderWattson),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_FLANNERY
     [TRAINER_PIC_LEADER_FLANNERY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderFlannery, gTrainerPalette_LeaderFlannery),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_NORMAN
     [TRAINER_PIC_LEADER_NORMAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderNorman, gTrainerPalette_LeaderNorman),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_WINONA
     [TRAINER_PIC_LEADER_WINONA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderWinona, gTrainerPalette_LeaderWinona),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_TATE_AND_LIZA
     [TRAINER_PIC_LEADER_TATE_AND_LIZA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderTateAndLiza, gTrainerPalette_LeaderTateAndLiza),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_JUAN
     [TRAINER_PIC_LEADER_JUAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderJuan, gTrainerPalette_LeaderJuan),
     },
+#endif
     [TRAINER_PIC_SCHOOL_KID_M] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SchoolKidM, gTrainerPalette_SchoolKidM),
@@ -907,10 +950,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Youngster, gTrainerPalette_Youngster),
     },
+#ifndef FOTO_WEG_CHAMPION_WALLACE
     [TRAINER_PIC_CHAMPION_WALLACE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ChampionWallace, gTrainerPalette_ChampionWallace, -8, 7, 0x188),
     },
+#endif
     [TRAINER_PIC_FISHERMAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Fisherman, gTrainerPalette_Fisherman),
@@ -995,34 +1040,48 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SisAndBro, gTrainerPalette_SisAndBro),
     },
+#ifndef FOTO_WEG_SALON_MAIDEN_ANABEL
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SalonMaidenAnabel, gTrainerPalette_SalonMaidenAnabel),
     },
+#endif
+#ifndef FOTO_WEG_DOME_ACE_TUCKER
     [TRAINER_PIC_DOME_ACE_TUCKER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DomeAceTucker, gTrainerPalette_DomeAceTucker),
     },
+#endif
+#ifndef FOTO_WEG_PALACE_MAVEN_SPENSER
     [TRAINER_PIC_PALACE_MAVEN_SPENSER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PalaceMavenSpenser, gTrainerPalette_PalaceMavenSpenser),
     },
+#endif
+#ifndef FOTO_WEG_ARENA_TYCOON_GRETA
     [TRAINER_PIC_ARENA_TYCOON_GRETA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ArenaTycoonGreta, gTrainerPalette_ArenaTycoonGreta),
     },
+#endif
+#ifndef FOTO_WEG_FACTORY_HEAD_NOLAND
     [TRAINER_PIC_FACTORY_HEAD_NOLAND] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_FactoryHeadNoland, gTrainerPalette_FactoryHeadNoland),
     },
+#endif
+#ifndef FOTO_WEG_PIKE_QUEEN_LUCY
     [TRAINER_PIC_PIKE_QUEEN_LUCY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PikeQueenLucy, gTrainerPalette_PikeQueenLucy),
     },
+#endif
+#ifndef FOTO_WEG_PYRAMID_KING_BRANDON
     [TRAINER_PIC_PYRAMID_KING_BRANDON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PyramidKingBrandon, gTrainerPalette_PyramidKingBrandon),
     },
+#endif
     [TRAINER_PIC_YOUNGSTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_YoungsterFrlg, gTrainerPalette_YoungsterFrlg),
@@ -1111,10 +1170,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BlackBeltFrlg, gTrainerPalette_BlackBeltFrlg),
     },
+#ifndef FOTO_WEG_RIVAL_EARLY_FRLG
     [TRAINER_PIC_RIVAL_EARLY_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RivalEarlyFrlg, gTrainerPalette_RivalEarlyFrlg),
     },
+#endif
     [TRAINER_PIC_SCIENTIST_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ScientistFrlg, gTrainerPalette_ScientistFrlg),
@@ -1127,62 +1188,88 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CooltrainerFFrlg, gTrainerPalette_CooltrainerFFrlg),
     },
+#ifndef FOTO_WEG_ELITE_FOUR_LORELEI_FRLG
     [TRAINER_PIC_ELITE_FOUR_LORELEI_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourLoreleiFrlg, gTrainerPalette_EliteFourLoreleiFrlg, -8, 0),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_BRUNO_FRLG
     [TRAINER_PIC_ELITE_FOUR_BRUNO_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourBrunoFrlg, gTrainerPalette_EliteFourBrunoFrlg, -10, 0),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_AGATHA_FRLG
     [TRAINER_PIC_ELITE_FOUR_AGATHA_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourAgathaFrlg, gTrainerPalette_EliteFourAgathaFrlg, 0, 0),
     },
+#endif
+#ifndef FOTO_WEG_ELITE_FOUR_LANCE_FRLG
     [TRAINER_PIC_ELITE_FOUR_LANCE_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EliteFourLanceFrlg, gTrainerPalette_EliteFourLanceFrlg, -32, 0),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_BROCK_FRLG
     [TRAINER_PIC_LEADER_BROCK_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderBrockFrlg, gTrainerPalette_LeaderBrockFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_MISTY_FRLG
     [TRAINER_PIC_LEADER_MISTY_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderMistyFrlg, gTrainerPalette_LeaderMistyFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_LT_SURGE_FRLG
     [TRAINER_PIC_LEADER_LT_SURGE_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderLtSurgeFrlg, gTrainerPalette_LeaderLtSurgeFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_ERIKA_FRLG
     [TRAINER_PIC_LEADER_ERIKA_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderErikaFrlg, gTrainerPalette_LeaderErikaFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_KOGA_FRLG
     [TRAINER_PIC_LEADER_KOGA_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderKogaFrlg, gTrainerPalette_LeaderKogaFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_BLAINE_FRLG
     [TRAINER_PIC_LEADER_BLAINE_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderBlaineFrlg, gTrainerPalette_LeaderBlaineFrlg),
     },
+#endif
+#ifndef FOTO_WEG_LEADER_SABRINA_FRLG
     [TRAINER_PIC_LEADER_SABRINA_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderSabrinaFrlg, gTrainerPalette_LeaderSabrinaFrlg),
     },
+#endif
     [TRAINER_PIC_GENTLEMAN_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_GentlemanFrlg, gTrainerPalette_GentlemanFrlg),
     },
+#ifndef FOTO_WEG_RIVAL_LATE_FRLG
     [TRAINER_PIC_RIVAL_LATE_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RivalLateFrlg, gTrainerPalette_RivalLateFrlg),
     },
+#endif
+#ifndef FOTO_WEG_CHAMPION_RIVAL_FRLG
     [TRAINER_PIC_CHAMPION_RIVAL_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ChampionRivalFrlg, gTrainerPalette_ChampionRivalFrlg, 0, 0),
     },
+#endif
     [TRAINER_PIC_CHANNELER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ChannelerFrlg, gTrainerPalette_ChannelerFrlg),
@@ -1207,10 +1294,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SisAndBroFrlg, gTrainerPalette_SisAndBroFrlg),
     },
+#ifndef FOTO_WEG_PROFESSOR_OAK_FRLG
     [TRAINER_PIC_PROFESSOR_OAK_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProfessorOakFrlg, gTrainerPalette_ProfessorOakFrlg),
     },
+#endif
     [TRAINER_PIC_PSYCHIC_F_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PsychicFFrlg, gTrainerPalette_PsychicFFrlg),

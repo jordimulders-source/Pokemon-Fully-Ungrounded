@@ -323,3 +323,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Perronvloer:** vierkante platen met rechte voegen; verspringende voegen lezen als een bakstenen muur.
 - **Leesbaar bord dat zelf op de kaart staat:** `k.borden+=[...]` in de `na`-functie en `bordtekst` in `sielo_regio.py`.
 - **Voorwerpen op een volle kaart:** gebruik `HOUT`, `IJZER` en `ROEST` uit `veld.py` en die inkt (`station.beeld`); eigen tinten kosten paletten, en dan kleurt een achterwand opeens als de vloer.
+- **Dorp met een eigen vorm (31 dec, `dorpvorm.py`, `dorpen2.py`):** begin bij één beeld dat uit de plek zelf komt (kopje koffie, sterrenbeeld, kaap) en beschrijf de hoogte per cel in een `hf(W,H)`; daarna pas huizen en paden.
+- **De buitenste 8 kolommen en 6 rijen zijn dicht (camera):** een huis met de deur daar is onbereikbaar, terwijl `spel.py` hem goedkeurt. Alleen de looptest (`rondreis.py`) vond dat.
+- **Spullen nooit op de cel naast een klif, voor een uitgang of op grond waar je niet komt** (`kliprand`, `uit`, `los` in `dorpvorm.inrichten`); dingen in zee krijgen een schuimrand en alleen waar rondom water is (`boven`).
+- **`sh()` geeft ja/nee terug:** hoogtes vergelijken met `np.roll`, anders blijft alles boven hoogte 1 kaal.
+- **Hooguit ±100 warps per kaart:** warpnummers 126 en 127 zijn van de engine; brede uitgangen zijn afgekapt op 45 cellen (`gang`).
+- **Iets onder water laten zien:** het gewone gebouw in twee kleuren van het water zetten (verzonken stad van Alto Bay); losse streepjes herkende de blinde keurder niet.

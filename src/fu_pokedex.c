@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "data.h"
+#include "fu_ecologie.h"
 #include "fu_pokedex.h"
 #include "fu_ui.h"
 #include "gpu_regs.h"
@@ -880,6 +881,7 @@ void FuDex_DrawAreaBars(enum Species species, bool32 unknown)
     u16 *map = GetBgTilemapBuffer(1);
     u32 stride = gWindows[WIN].window.width;
     u16 saved[2 * 16];
+    u8 when[64];
 
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(0)], saved, sizeof(saved));
     LoadDexPalettes();
@@ -889,7 +891,8 @@ void FuDex_DrawAreaBars(enum Species species, bool32 unknown)
 
     sTab = FU_DEX_TAB_SCREENS + AREA_SCREEN;
     FillWindowPixelBuffer(WIN, PIXEL_FILL(0));
-    Header(GetSpeciesName(species), unknown ? COMPOUND_STRING("Area unknown") : NULL);
+    FuEco_GetWhenText(when, species);
+    Header(GetSpeciesName(species), unknown ? COMPOUND_STRING("Area unknown") : when);
     DrawTabs(GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT));
     LoadBgTiles(1, gWindows[WIN].tileData, stride * 20 * TILE_SIZE_4BPP, 1);
     for (u32 i = 0; i < 32 * 20; i++)

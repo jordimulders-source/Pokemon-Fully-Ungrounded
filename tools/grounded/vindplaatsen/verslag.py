@@ -1,6 +1,7 @@
 """Controle en documentatie bij vindplaatsen.py (schrijft docs/concept/VINDPLAATSEN.md)."""
 import collections, os, re, sys
 import dex_check as dc
+import trek
 from vindplaatsen import HENGEL, PROCENT, REPO, SLOTS, VIS, WAAR
 
 KANSNAAM = ['gewoon', 'ongewoon', 'zeldzaam']
@@ -36,7 +37,7 @@ def kansen(i, m, t):
     return best
 
 
-def controle(D, S, P, tab, kwijt, APART):
+def controle(D, S, P, tab, kwijt, APART, G):
     fout = [f'geen plek voor {k}' for k in kwijt]
     for (i, m), t in tab.items():
         if not t: fout.append(f"{P[i]['k']}: niets voor {WAAR[m]}")
@@ -46,13 +47,13 @@ def controle(D, S, P, tab, kwijt, APART):
             for y in D:
                 for e in D[y]['evo']:
                     if e[2] == x and e[0] == 'LEVEL' and int(e[1]) > P[i]['lv'][0]: fout.append(f"{P[i]['k']}: {x} kan daar nog niet bestaan (lv {e[1]})")
-    wild = {x for t in tab.values() for x in t}; apart = {x for v in APART.values() for x in v.split()}
+    wild = {x for t in tab.values() for x in t} | {g['s'] for g in G}; apart = {x for v in APART.values() for x in v.split()}
     kan = set(wild) | apart; groei = True
     while groei:
         nieuw = {e[2] for x in kan if x in D for e in D[x]['evo'] if e[0] != 'TRADE'} - kan; kan |= nieuw; groei = bool(nieuw)
     sys.stdout.flush(); res, items = dc.main(); alle = [r['key'][8:] for r in res if r['cat'] != 'vorm']
     fout += [f'{k} is nergens te krijgen' for k in alle if k not in kan]
-    laat = [f"{k} (fase {S[k]['fase']}, pas in {min(P[i]['fase'] for (i, m), t in tab.items() if k in t)})" for k in S if k in wild and min(P[i]['fase'] for (i, m), t in tab.items() if k in t) > S[k]['fase'] + 1]
+    laat = [f"{k} (fase {S[k]['fase']}, pas in {min(P[i]['fase'] for (i, m), t in tab.items() if k in t)})" for k in S if any(k in t for t in tab.values()) and min(P[i]['fase'] for (i, m), t in tab.items() if k in t) > S[k]['fase'] + 1]
     if laat: print('meer dan één fase later dan gevraagd:', ', '.join(laat))
     nodig = collections.defaultdict(list); evoitems = collections.defaultdict(list)
     for x in sorted(k for k in kan if k in D):
@@ -67,7 +68,7 @@ def controle(D, S, P, tab, kwijt, APART):
     return fout
 
 
-def schrijf(D, S, P, tab, APART, toon):
+def schrijf(D, S, P, tab, APART, toon, eco):
     U = controle.uit; N = lambda k: toon(k, D); o = []; w = o.append
     naam = {}
     vast = dict((w_, n) for n, w_ in re.findall(r'^\| \*\*(.+?)\*\*[^|]*\| ([^|(]+?) (?:\([^|]*)?\|', open(os.path.join(REPO, 'docs/concept/LOCATIENAMEN.md'), encoding='utf-8').read(), re.M))
@@ -77,6 +78,9 @@ def schrijf(D, S, P, tab, APART, toon):
     zoek = collections.defaultdict(list)
     for (i, m), t in tab.items():
         for k, (pr, h) in kansen(i, m, t).items(): zoek[k].append((P[i]['fase'], -pr, naam[P[i]['k']], m, pr, h))
+    reist = collections.defaultdict(set)
+    for g in eco[0]:
+        if g['s'] not in zoek or g['paar']: reist[g['s']].add(naam[g['k']])
     ouder = {}
     for x in D:
         for e in D[x]['evo']:
@@ -125,6 +129,7 @@ def schrijf(D, S, P, tab, APART, toon):
         if k in in_apart: d.append(f'apart: {in_apart[k].lower()}')
         for fase, _, pl, m, pr, h in sorted(zoek.get(k, []))[:4]: d.append(f"{pl} {pr}%" + (f' ({h})' if h else ' (surfen)' if m == 's' else ''))
         if len(zoek.get(k, [])) > 4: d.append(f'en {len(zoek[k]) - 4} meer')
+        if k in reist: d.append(f'trekt rond over {len(reist[k])} plekken')
         r = '; '.join(d); e = [f'{N(x)}, {t}' for x, t in ouder.get(k, [])]
         return r + ((' · ' if r else '') + 'evolutie: ' + ' of '.join(list(dict.fromkeys(e))[:2]) if e else '')
     for k in alle: w(f"| {N(k)} | {'/'.join(D[k]['types'])} | {hoe(k)} |")
@@ -132,7 +137,8 @@ def schrijf(D, S, P, tab, APART, toon):
     w('\n### Losse vormen in het wild\n'); w('| Vorm | Zo krijg je hem |'); w('|---|---|')
     for k in S:
         if k in vorm: w(f'| {N(k)} | {hoe(k)} |')
-    w('\n## Open voor Jordi\n')
+    w(''); trek.verslag(*eco, naam, N, w)
+    w('## Open voor Jordi\n')
     for g, v in APART.items(): w(f"- **{g}:** {', '.join(N(k) for k in v.split())}.")
     w('- **Twee andere starters:** nergens te krijgen na je keuze. Dat botst met "alle Pokémon zijn te krijgen".')
     w('- **Vormen zonder plek:** de andere letters van Unown, de andere Vivillon-patronen en de andere kleuren van Minior.')

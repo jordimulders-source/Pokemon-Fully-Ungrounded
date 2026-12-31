@@ -35,14 +35,14 @@
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_DIEPEJUNGLE",
-      "dest_warp_id": "6"
+      "dest_warp_id": "26"
     },
     {
       "x": 4,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_DIEPEJUNGLE",
-      "dest_warp_id": "6"
+      "dest_warp_id": "26"
     }
   ],
   "coord_events": [],

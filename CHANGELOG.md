@@ -10545,5 +10545,38 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
 - Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
 
-### [v.0.0.2365] - Overworlds: staan ze op de grond?
+### [v.0.0.2365] - Oude personages uit de ROM
+- Jordi: "personages eruit idd". Hoenn- en Kanto-personages die nergens voorkomen (gymleaders, Elite Four, Frontier, Red, Leaf, Wally, Oak enz.) zijn uit de game-ROM: 0,17 MB, vrij is nu 12,9 MB.
+- Gebruik je er toch een in een kaart, script of team, dan komt hij vanzelf terug. In de battle sim blijven ze allemaal, want de Ungrounded-teams gebruiken ze.
+- Debugmenu: Wally, Red en Leaf zijn weg als volger.
+
+### [v.0.0.2366] - Levend Sielo zit in de game
+- **Rondtrekkers:** Gnomini en Gnomad op 50 plekken (2%), elke dag op de helft, altijd in Gnometopia (20%), niet meer op Altiplano Trail. Ook Sipmate en Rowmate, Tyrogue, en Castform waar het sneeuwt, mist of stormt.
+- **Seizoenen:** onder andere Flamigo, Hummlet, Taillow, Ducklett, Delibird, Snom, Sealeo, Eiscue en Wailmer trekken; Deerling en Sawsbuck staan als één soort in de vindplaatsen.
+- **Dag en nacht:** nachtdieren gewoner in het donker, vogels en vlinders overdag; Combee en Sunkern slapen 's nachts.
+- **Pokédex:** toont de plekken van vandaag. Alles volgt uit de klok, niets in de save.
+- **Zelf bekijken:** debugmenu Utilities, "Clock: +6 hours" en "Clock: +1 day". Aanpassen: `tools/grounded/vindplaatsen/trek.txt`.
+
+### [v.0.0.2367] - Elf dorpen en steden met een eigen vorm
+- Jordi: "alle steden zijn vierkant, dat moet niet". San Picante, Terrazul, Astrazonas, Rio de Saudade, Puerto Siesta, Último Puerto, Chocolago, Malbeca, Buenas Tazas, Alto Bay en Machu Pikachu hebben nu elk een vorm die uit de plek zelf komt. In de ROM, wacht op Jordi.
+- Nieuw getekend: wijnranken, koffiestruiken, ronde rotsen in zee, golvende boulevard, verzonken stad onder water, boei.
+- Emulator: alle huizen en uitgangen van de elf plaatsen heen en terug gelopen zonder fouten. Die test vond drie onbereikbare deuren in Alto Bay; hersteld.
+- Twee blinde keuringen door agents; de ergste fouten (spullen over klifranden, losse klifbrokken, scheepsschaduw, riet op land, vijver door een klif) hersteld.
+- Oud naast nieuw: `docs/concept/kaarten/dorpen/`.
+
+### [v.0.0.2368] - Vier gymfinales in de game en twaalf nieuwe gevechtsachtergronden getekend
+- Finales van Fire (nieuwe versie met de vuurzee), Dragon, Ice en Poison in de ROM en de battle sim, elk getest in de emulator: normaal, dubbelgevecht en een leider met één Pokémon. Dragon en Poison hebben nog geen gymkaart, dus die zie je nog niet in het gewone spel. Ongeveer 433 KB erbij, nog 12,1 MB vrij.
+- Filmpjes in een achtergrond konden maar 1024 tegels nummeren; nu 4096, met controle in de tool. Bestaande achtergronden zijn pixelgelijk gebleven.
+- Reeks 3 getekend: Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay, Silent Ruins, Las Ruincas, Temple of Change, Inti Trail, Luna Seca, Mesa Perdida, Machu Pikachu en Placeholder Town. Staan in de galerij en wachten op Jordi, nog niet in de ROM.
+- De galerij speelt de vier finales af.
+
+### [v.0.0.2369] - Alle resterende gevechtsachtergronden getekend
+- Reeks 3 compleet: alle 34 plekken die nog geen eigen gevechtsachtergrond hadden, elk met beweging; buiten met dag, avond en nacht.
+- Extra's: Mamallpa, Kunturay, Pumakay, Yakuray, Regiaqua, Regicosmo, Salt Cave, donderwolken van Cloud Concourse, rijdende spooktrein, dood koraal, industriële facility, Temple of Change van binnen, cable station van La Caltura, café, woonkamer, schuilplaats van La Banda, kantoor van de corporatie en twee voorstellen voor Bleb Florp.
+- Alles staat in de galerij en wacht op Jordi; nog niets hiervan in de ROM of de sim.
+
+### [v.0.0.2370] - De Pokédex zegt wanneer je een Pokémon tegenkomt
+- Rechtsboven op het gebiedsscherm: tijd van de dag, beste seizoen, weer, of dat hij rondtrekt; anders "Any time". Volgt vanzelf uit `trek.txt`.
+
+### [v.0.0.2371] - Overworlds: staan ze op de grond?
 - Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.

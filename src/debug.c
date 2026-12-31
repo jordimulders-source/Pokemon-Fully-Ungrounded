@@ -11,6 +11,7 @@
 #include "debug.h"
 #include "battle_sim.h"
 #include "event_data.h"
+#include "fu_ecologie.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_message_box.h"
@@ -73,9 +74,6 @@ enum FollowerNPCCreateDebugMenu
     DEBUG_FNPC_BRENDAN,
     DEBUG_FNPC_MAY,
     DEBUG_FNPC_STEVEN,
-    DEBUG_FNPC_WALLY,
-    DEBUG_FNPC_RED,
-    DEBUG_FNPC_LEAF,
     DEBUG_FNPC_COUNT,
 };
 
@@ -248,6 +246,8 @@ static void DebugAction_Util_Weather(u8 taskId);
 static void DebugAction_Util_Weather_SelectId(u8 taskId);
 static void DebugAction_Util_WatchCredits(u8 taskId);
 static void DebugAction_Util_CheatStart(u8 taskId);
+static void DebugAction_Util_ClockHours(u8 taskId);
+static void DebugAction_Util_ClockDay(u8 taskId);
 
 static void DebugAction_TimeMenu_ChangeTimeOfDay(u8 taskId);
 static void DebugAction_TimeMenu_ChangeWeekdays(u8 taskId);
@@ -433,9 +433,6 @@ static const u8 *const gFollowerNPCStringsTable[DEBUG_FNPC_COUNT] = {
     COMPOUND_STRING("Brendan"),
     COMPOUND_STRING("May"),
     COMPOUND_STRING("Steven"),
-    COMPOUND_STRING("Wally"),
-    COMPOUND_STRING("Red"),
-    COMPOUND_STRING("Leaf"),
 };
 
 // Flags/Vars Menu
@@ -504,9 +501,6 @@ static const struct DebugMenuOption sDebugMenu_Actions_FollowerNPCMenu_Create[] 
     [DEBUG_FNPC_BRENDAN] = { gFollowerNPCStringsTable[DEBUG_FNPC_BRENDAN], DebugAction_CreateFollowerNPC },
     [DEBUG_FNPC_MAY] =     { gFollowerNPCStringsTable[DEBUG_FNPC_MAY],     DebugAction_CreateFollowerNPC },
     [DEBUG_FNPC_STEVEN] =  { gFollowerNPCStringsTable[DEBUG_FNPC_STEVEN],  DebugAction_CreateFollowerNPC },
-    [DEBUG_FNPC_WALLY] =   { gFollowerNPCStringsTable[DEBUG_FNPC_WALLY],   DebugAction_CreateFollowerNPC },
-    [DEBUG_FNPC_RED] =     { gFollowerNPCStringsTable[DEBUG_FNPC_RED],     DebugAction_CreateFollowerNPC },
-    [DEBUG_FNPC_LEAF] =    { gFollowerNPCStringsTable[DEBUG_FNPC_LEAF],    DebugAction_CreateFollowerNPC },
     { NULL }
 };
 
@@ -568,6 +562,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
     { COMPOUND_STRING("Time Functions…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu, },
     { COMPOUND_STRING("Watch credits…"),    DebugAction_Util_WatchCredits },
     { COMPOUND_STRING("Cheat start"),       DebugAction_Util_CheatStart },
+    { COMPOUND_STRING("Clock: +6 hours"),   DebugAction_Util_ClockHours },
+    { COMPOUND_STRING("Clock: +1 day"),     DebugAction_Util_ClockDay },
     { COMPOUND_STRING("Berry Functions…"),  DebugAction_OpenSubMenu, sDebugMenu_Actions_BerryFunctions },
     { COMPOUND_STRING("EWRAM Counters…"),   DebugAction_ExecuteScript, Debug_EventScript_EWRAMCounters },
     { COMPOUND_STRING("Follower NPC…"),     DebugAction_OpenSubMenu, sDebugMenu_Actions_FollowerNPCMenu },
@@ -1614,6 +1610,21 @@ static void DebugAction_Player_Id(u8 taskId)
     SetTrainerId(trainerId, gSaveBlock2Ptr->playerTrainerId);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
+}
+
+// Levend Sielo (src/fu_ecologie.c): dag en nacht, en elke dag een maand
+static void DebugAction_Util_ClockHours(u8 taskId)
+{
+    FuEco_DebugAdvance(6);
+    Debug_DestroyMenu_Full(taskId);
+    SetMainCallback2(CB2_LoadMap);
+}
+
+static void DebugAction_Util_ClockDay(u8 taskId)
+{
+    FuEco_DebugAdvance(24);
+    Debug_DestroyMenu_Full(taskId);
+    SetMainCallback2(CB2_LoadMap);
 }
 
 static void DebugAction_Util_CheatStart(u8 taskId)
@@ -3397,9 +3408,6 @@ static const u32 gDebugFollowerNPCGraphics[] =
     OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL,
     OBJ_EVENT_GFX_STEVEN,
-    OBJ_EVENT_GFX_WALLY,
-    OBJ_EVENT_GFX_RED,
-    OBJ_EVENT_GFX_LEAF,
 };
 
 static void DebugAction_CreateFollowerNPC(u8 taskId)

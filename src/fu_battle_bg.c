@@ -64,9 +64,13 @@ struct FuBgCycle
     u8 slot[MAX_CYCLE];            // plek in de paletten; 0 = komt in dit palet niet voor
     u16 color[3][MAX_CYCLE];
 };
+// Een cel van een filmkaart: 12 bits tegelnummer (vast + voorraad samen tot 4096), 2 bits spiegeling, 2 bits palet. De kaart van de GBA houdt
+// voor het nummer maar 10 bits over en die zijn op bij 1024; gevechtsachtergronden.py controleert de grens.
+#define FILM_CELL_TILE(cell) ((cell) & 0xFFF)
+#define FILM_CELL_HIGH(cell) (sFilmCellHigh[(cell) >> 12]) // spiegeling en palet zoals de GBA ze wil
 struct FuBgFilm                    // een vak van de tilemap dat echt van beeld wisselt
 {
-    const u16 *map[3];             // per tijd: alle beelden achter elkaar
+    const u16 *map[3];             // per tijd: alle beelden achter elkaar, in filmcellen
     u8 x, y, width, height;        // in tegels
     u8 speed;                      // beeldjes per stap
     u8 stepCount;
@@ -158,6 +162,9 @@ static const struct { u16 layout; u8 scene; } sSceneByGym[] =
     { LAYOUT_STRANDSTAD_GYM,   FU_BG_GYM_BUG },
     { LAYOUT_SMELTKROES_GYM,   FU_BG_GYM_GRASS },
     { LAYOUT_DIEPEJUNGLE_GYM,  FU_BG_KOSMOS },
+    { LAYOUT_SNEEUWBERGEN_GYM, FU_BG_GYM_ICE },
+    // Nog geen gymkaart in de game; komt die er, dan hier een regel met zijn layout:
+    // FU_BG_GYM_DRAGON (Amara, Las Ruincas) en FU_BG_GYM_POISON (Siouxsie, Malos Aires)
 };
 
 EWRAM_DATA u8 gFuBattleBgForce = 0;
@@ -1150,7 +1157,16 @@ void FuBattleBg_UpdateSceneOnly(u32 dim, u16 dimColor, bool32 baked)
 }
 
 // Zoveel filmpjes bijwerken als er in de VBlank passen, de rest een beeldje later: vakken van een beweging verspringen zo samen
-#define FILM_LAST_LINE 205
+#define FILM_LAST_LINE 224         // daarna komt lijn 0 weer in beeld
+#define FILM_CELLS_PER_LINE 6       // ruim gerekend: gemeten 6 tot 9 cellen per beeldlijn, tegels uit de voorraad erbij
+#define FILM_HIGH(bank) (bank) << 12, (bank) << 12 | 1 << 10, (bank) << 12 | 2 << 10, (bank) << 12 | 3 << 10
+static const u16 sFilmCellHigh[16] = { FILM_HIGH(2), FILM_HIGH(3), FILM_HIGH(4), FILM_HIGH(7) };
+static void LoadStockTiles(const struct FuBgScene *scene, u32 tile, u32 count, u32 slot)
+{
+    if (count != 0)
+        CpuFastCopy(&scene->stock[(tile - scene->fixedTiles) * (TILE_SIZE_4BPP / sizeof(u32))], (void *)(BG_CHAR_ADDR(2) + slot * TILE_SIZE_4BPP), count * TILE_SIZE_4BPP);
+}
+
 static void UpdateFilms(void)
 {
     const struct FuBgScene *scene = &sFuBgScenes[sScene];
@@ -1163,10 +1179,12 @@ static void UpdateFilms(void)
         u32 frame = at < length ? film->steps[at / film->speed] : 0;
         const u16 *src;
         vu16 *dst;
-        u32 entry, slot = film->slot;
+        u32 cell, tile, slot = film->slot, runTile = 0, runCount = 0; // opeenvolgende tegels in een keer: scheelt tijd in de VBlank
 
         if (sFilmShown[i] == frame)
             continue;
+        if (REG_VCOUNT < DISPLAY_HEIGHT || REG_VCOUNT + film->width * film->height / FILM_CELLS_PER_LINE > FILM_LAST_LINE)
+            return;
         sFilmShown[i] = frame;
         src = film->map[sTone] + frame * film->width * film->height;
         dst = (vu16 *)BG_SCREEN_ADDR(26) + film->y * 32 + film->x;
@@ -1174,18 +1192,23 @@ static void UpdateFilms(void)
         {
             for (x = 0; x < film->width; x++)
             {
-                entry = *src++;
-                if (scene->stock != NULL && (entry & 0x3FF) >= scene->fixedTiles)
+                cell = *src++;
+                tile = FILM_CELL_TILE(cell);
+                if (scene->stock != NULL && tile >= scene->fixedTiles)
                 {
-                    CpuFastCopy(&scene->stock[((entry & 0x3FF) - scene->fixedTiles) * (TILE_SIZE_4BPP / sizeof(u32))],
-                                (void *)(BG_CHAR_ADDR(2) + slot * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
-                    entry = (entry & ~0x3FF) | slot++;
+                    if (tile != runTile + runCount)
+                    {
+                        LoadStockTiles(scene, runTile, runCount, slot - runCount);
+                        runTile = tile;
+                        runCount = 0;
+                    }
+                    runCount++;
+                    tile = slot++;
                 }
-                dst[x] = dst[x + 32 * 32] = entry; // het beeld staat twee keer naast elkaar
+                dst[x] = dst[x + 32 * 32] = tile | FILM_CELL_HIGH(cell); // het beeld staat twee keer naast elkaar
             }
         }
-        if (REG_VCOUNT < DISPLAY_HEIGHT || REG_VCOUNT > FILM_LAST_LINE)
-            return;
+        LoadStockTiles(scene, runTile, runCount, slot - runCount);
     }
 }
 

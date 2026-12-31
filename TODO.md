@@ -7,6 +7,7 @@ Alleen open werk. Afgerond = weg hier en een sectie in `CHANGELOG.md`; hoe iets 
 - **Switi Moksi City:** ronde 3 staat klaar en wacht op Jordi (`docs/concept/kaarten/switimoksi/README.md`); daarna itereren en pas dan in de ROM.
 - **Eén artstijl: fouten uit de stijlcontrole** (keuzes gemaakt op 30 dec): schermen eerst (gedeelde kleurentabel, jukebox, ♂, statbalken, knoppenuitleg), dan La Caltura naar natuurstijl A (let op: r10 is op 30 dec "voor nu" goedgekeurd met de ronde keitjes; eerst Jordi vragen), daarna de rest. Bron: `docs/concept/stijlcontrole_28dec/README.md`.
 - **Gevechtsachtergronden: elke plek een eigen beeld** (Jordi, 30 dec: "ontzettend veel backgrounds"): 35 scènes in de ROM; hierna reeks 3. Gymleiders als trainer aanmaken met `Class: Leader`, dan werkt de laatste-Pokémon-stand. Zie `docs/concept/GEVECHTSACHTERGRONDEN.md`, ronde 6. De andere zeven gymfinales een voor een (Jordi, 30 dec: "ja bouw de finales maar"), zinnen voor de acht leaders, en geluid bij de barst (`docs/concept/GYM_FINALES.md`).
+- **Gevechtsachtergronden reeks 3 inbouwen**: alle 34 plekken en 18 extra's zijn getekend en staan in de galerij. Zodra Jordi er een goedkeurt: in de ROM en de sim (`sSceneByMapsec` in `src/fu_battle_bg.c`), eerst de ruimte meten. Finales Fire, Dragon, Ice en Poison zijn ingebouwd; hang Dragon en Poison aan hun gymkaart zodra die er is (`sSceneByGym`). Bug wacht op de Gemini-ontwerpen.
 - **Plekken afmaken** (Jordi, 30 dec: "wat ontbreekt moeten we nog aanvullen idd"), samen met de kaartreparaties:
   - **Cloud Concourse (Wolken):** meerdere zones, eindigend in donderwolken met meer Electric-Pokémon en Swablu (regional). Elke zone met eigen Pokémon is een eigen kaart (nu één kaart; Swablu (regional) 10%).
   - **Vroeg een stukje jungle** bij La Caltura. Let op: het begin van Liana Drop is sneeuw en berg met lv 66-68, dus alleen de trap openzetten werkt niet; er is een eigen klein stukje met lage levels nodig.
@@ -22,6 +23,8 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Interieurs ronde 8 (mogen ze de ROM in? ladder als ingang van de boomhut?) | `docs/concept/kaarten/interieur/README.md` |
 | Gymfinale van Ground (Salvador): zandloper barst, zaal loopt vol zand | `docs/concept/gevechtsachtergronden/r6/in_game_finale_ground.gif` |
 | Bug-gym: drie ontwerpen maken met Gemini (praalwagens, de hal in rust, de stoet in de avond) | Gemini-balie, groep Modellen (`md-bug-*`) |
+| Gymfinales Fire, Dragon, Ice en Poison (in de galerij afspeelbaar; opnames uit de game `docs/concept/gevechtsachtergronden/r6/in_game_finale_*.gif`), en bij Ice: sneeuwtint uit tijdens de finale? | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
+| Reeks 3 van de gevechtsachtergronden: 34 plekken (kopje Nieuw) en 19 beelden onder Extra's; bij Bleb Florp kiezen tussen voorstel 1 (alles is ingepakt) en 2 (op het plafond) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gevechtsachtergronden: Cueva Club en Outer Sielo versie 3 (de andere veertien van reeks 2 zijn goed en in de ROM) | https://claude.ai/artifact/HDDtJZpKDq1LVj41SDTJWy |
 | Gyms: voorwerpen van de Ice-gym opnieuw als volume (de lat voor de andere vijf?); Poison: komen Gulpin en Swalot in de dex?; Ground, Bug, Grass en Cosmic zwaarder en met gevechten | `docs/concept/GYMS.md` |
 | Gymleaders: team van Siouxsie afmaken (Gengas bij haar of bij Cosmo: Jordi twijfelt); teams verder invullen (README, Teams); overworlds: alle acht af; scène na gym 4: Amara slaat op een gong en opent het wolkenpad (`GYMS.md`, 4); alle acht fronts zijn af | `docs/concept/sprites/gymleaders/README.md` |
@@ -30,7 +33,7 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 | Canopia (Kruinwoud), regiokaart v6, nieuwe plekken | `docs/concept/WERELDPLAN.md` |
 | Routes en dungeons een eigen vorm: proef Nevado Pass en Rusty Rails (Spoortunnel) staat in de game, Jordi loopt ze; daarna de rest | `docs/concept/kaarten/vergelijking/README.md` |
 | Verdeling van de vindplaatsen | `docs/concept/VINDPLAATSEN.md` |
-| Levend Sielo: lijst met rondtrekkers, seizoenen, dag en nacht en vaste bewoners | `docs/concept/ecologie/LIJST.md` |
+| Levend Sielo spelen: kansen en trek naar smaak? | `docs/concept/ecologie/LIJST.md` |
 | Dialoogvak A en plaatsnaam: oordeel; naam ook in grotten? (`docs/concept/interface/visueel_r1/rom/dialoogvak_en_plaatsnaam.mp4`) | `docs/stand/PRESENTATIE.md` |
 | Sfeerfilmpjes (GEPAUZEERD door Jordi, 30 dec, tot de kaarten compleet en gekeurd zijn): dan camerahoogte Salterra kiezen (`docs/concept/interface/sfeerbeeld/README.md`) | `docs/stand/PRESENTATIE.md` |
 | Opening r6; cactus en steenstapel r2 (`docs/concept/interface/visueel_r1/rom/cactus_steenstapel_oud_nieuw.png`) | `docs/stand/PRESENTATIE.md` |
@@ -68,7 +71,6 @@ Niet aan beginnen voordat hij heeft gekozen; details per onderwerp in `docs/stan
 ## Spelmodi en meerdere saves (Jordi, 30 dec)
 - Nuzlocke (regelmenu, game houdt alles bij, tabje in het startmenu) en Randomizer (menu vooraf), en meerdere saves: `docs/concept/SPELMODI.md`. Eerst voorleggen: welke regels en welke randomizer-onderdelen.
 - **Hard mode** (zelfde document): kampioen die jou kent; mogelijk een zelflerende AI, dan eerst een proef tegen de huidige AI.
-- **Levend Sielo:** bouwen zodra Jordi de lijst heeft nagekeken (`docs/concept/ecologie/LIJST.md`).
 - Quick: pas als de teksten van Story af zijn; Claude kort ze dan in.
 
 ## Losse punten

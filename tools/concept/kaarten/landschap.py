@@ -82,8 +82,8 @@ def wolkland(k,T,d=26):
         t[y,x:min(32,x+b)]=2; t[y-1,x+1:min(32,x+b-1)]=0
     k.textuur(m,t,W_); k.zet(m&edge(m,4)&~sh(m,-5,0),W_[0]); k.zet(m&edge(m,3),W_[0]); return m
 WOLKR=hx('ffffff','fff4f8','f8d8f0','d8b0e8','a088d0'); NEVELP=hx('783090','c04890','c04890','c04890','c04890')
-def achtergrond(k,soort,seed=3):
-    R=BUITEN[soort]; v=np.ones((k.ph,k.pw),bool); t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
+def achtergrond(k,soort,seed=3,ramp=None):
+    R=ramp or BUITEN[soort]; v=np.ones((k.ph,k.pw),bool); t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
     if soort in ZWEEFMIST:
         for px,py,L_ in ((0,5,20),(16,14,18),(4,25,16)):
             u=(xx-px)%32; b=(yy-py)%32; h=(4*np.sin(np.clip(u/L_,0,1)*3.14)).astype(int); t[(u<L_)&(b<=h+1)&(b>=0)]=1; t[(u<L_)&((py+0-yy)%32<h)]=0; t[(u<L_)&(b==h+2)&(h>0)]=3
@@ -160,8 +160,8 @@ def gebied(S,naam):
         for n,o,x,y,w,h in huizen: d=x+w//2; p[y:min(H,y+3),max(0,d-1):d+2]|=land[y:min(H,y+3),max(0,d-1):d+2]
     if 'grot' in S and S.get('padtrap'): x,y=S['grot']; p[y+1:y+4,x:x+2]|=land[y+1:y+4,x:x+2]      # tot aan de grotmond
     for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~nat&(~bez if not S.get('erf') else True)
-    if zweef: achtergrond(k,bt)
-    k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
+    if zweef: achtergrond(k,bt,ramp=S.get('zeek'))
+    k.ramps=[MIST] if bt=='mist' else [S.get('zeek') or BUITEN[bt]] if zweef else []
     for b in set(bio): k.ramps+=[*paar(b),BIO[b]['W']]
     wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug,nat=jungle.bruggen(p,nat,S.get('klein',6)) if S.get('brug') else (p&nat,nat); k._vrij=pm|(rond(nat) if nat.any() else False)
     for n in range(N):
@@ -184,7 +184,7 @@ def gebied(S,naam):
             q=T[n]|neer(T[n],h); R=S['kk'][n] if 'kk' in S else B['K']
             if n==0 and zweef and S.get('strand'): 
                 m=rond(T[0]); 
-                for e,c in ((7,WV[1]),(4,WV[0])):
+                for e,c in ((7,(S.get('zeek') or WV)[1]),(4,(S.get('zeek') or WV)[0])):
                     q_=m.copy()
                     for a,b in ((e,0),(-e,0),(0,e),(0,-e),(e*7//10,e*7//10),(-e*7//10,e*7//10),(e*7//10,-e*7//10),(-e*7//10,-e*7//10)): q_|=sh(m,a,b)
                     k.zet(q_&~m,c)
@@ -210,7 +210,7 @@ def gebied(S,naam):
     if brug.any(): k.nat[:]&=~np.kron(brug,np.ones((P,P),bool)); jungle.vlonder(k,brug); k.bezet|=brug
     if S.get('voor'): S['voor'](k)
     k.gebouwen=[]
-    for n,o,x,y,w,h in huizen: k.zetob(o,x,y,'gebouw',(w,min(5,max(3,(o.h-24)//16))),deur=x+w//2,dx=0); k.gebouwen.append((n,x+w//2,y))
+    for n,o,x,y,w,h in huizen: k.zetob(o,x,y,'gebouw' if n!='boot' else None,(w,min(5,max(3,(o.h-24)//16))),deur=x+w//2,dx=0); k.gebouwen.append((n,x+w//2,y))
     for o,x,y,d,sc in ob: k.zetob(o,x,y,sc,d if d[0] else None)
     for x0,x1,y in S.get('rand',()): sprongrand(k,x0,x1,y,BIO[bio[max(0,L[y,x0])]])
     k.houd=list(S.get('it',())); 

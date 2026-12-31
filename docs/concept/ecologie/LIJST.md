@@ -1,6 +1,6 @@
-# Levend Sielo: lijst om na te kijken
+# Levend Sielo: wie er beweegt
 
-Voorstel van Claude (31 dec), wacht op Jordi. Wat van Jordi zelf komt, staat er met **J**. Nog niets gebouwd. Huidige plekken: `../VINDPLAATSEN.md`.
+Voorstel van Claude, akkoord van Jordi (31 dec: "Bouw het zo") en in de ROM. Wat van Jordi zelf komt, staat er met **J**. Precieze kansen: `../VINDPLAATSEN.md` (Levend Sielo); aanpassen: `tools/grounded/vindplaatsen/trek.txt`.
 
 **Vaste regels:** wat de speler verslaat of vangt, telt niet mee (J). De Pokédex toont altijd de plekken van dat moment (J). Soorten die hieronder niet staan, blijven gewoon waar ze zijn.
 
@@ -11,9 +11,9 @@ Op veel plekken tegelijk, met lage kansen (J: "ze moeten op veel plekken zijn ma
 |---|---|---|
 | **Gnomini, Gnomad** (J: "loopt overal heen") | 50 plekken op het land, van Nevado Pass (Bergroute) tot Astrazonas (Diepe jungle) en Inti Trail (Inkapad); elke dag op ongeveer de helft. Vóór elke gym is er minstens één plek bij die je dan kunt bereiken | 2% |
 | | **Gnometopia (Fairy wereld)**, altijd (J: "behalve in dat kabouterbos"; Claude leest dat als Gnometopia) | 20% samen |
-| **Sipmate, Rowmate** (J: bezorgt mate door heel Sielo) | graslanden, bossen, moerassen en langs water, vanaf Orilla Walk (Meerroute); elke dag vier of vijf plekken | 3% |
+| **Sipmate, Rowmate** (J: bezorgt mate door heel Sielo) | graslanden, bossen, moerassen en langs water, vanaf Orilla Walk (Meerroute); elke dag vijf plekken | 3% samen |
 | **Tyrogue** (J: zoekt in Sielo zijn grenzen op) | bergen, grotten en ruïnes, vanaf The Stargazer (Kratergrot); elke dag drie plekken | 2% |
-| **Castform** | overal waar het weer die dag bijzonder is, naast zijn vaste plek Cloud Concourse (Wolken) | 3% |
+| **Castform** | overal waar het sneeuwt, mist of stormt (het weer ligt nu nog per kaart vast), naast zijn vaste plek Cloud Concourse (Wolken) | 3% |
 
 - **Niet aan het begin (J):** Gnomini gaat weg van Altiplano Trail (Hoogvlakte) en komt ook niet in Rusty Rails (Spoortunnel).
 - Onder level 20 kom je Gnomini tegen, daarboven vooral Gnomad.
@@ -37,7 +37,7 @@ Januari is zomer, elke dag is een maand, een seizoen duurt drie dagen (J). "Zeld
 | **Combee, Scatterbug, Butterfree** | bossen | lente: gewoner; winter: zeldzaam |
 | **Deerling, Sawsbuck** | overal waar ze nu zitten | altijd in de vorm van het seizoen (zie hieronder) |
 
-- **Deerling en Sawsbuck kloppen nu niet:** in `VINDPLAATSEN.md` heeft elke vorm een eigen plek (lentevorm in Buenas Tazas (Koffiedorp), wintervorm op Poncho Pass (Hoge pas)), maar de game geeft een wilde Deerling altijd de vorm van het seizoen. Voorstel: dat laatste houden en de lijst en de Pokédex daarop aanpassen.
+- **Deerling en Sawsbuck:** in de tabellen staat één soort; de game geeft hem de vorm van het seizoen, en de Pokédex toont bij elke vorm alle plekken.
 
 ## 3. Dag en nacht
 Nacht is in de game van 20:00 tot 6:00, op de echte klok. Wie alleen 's avonds speelt, ziet dus altijd de nacht. Daarom verdwijnt bijna niemand helemaal; de rest wordt zeldzaam.
@@ -49,6 +49,7 @@ Nacht is in de game van 20:00 tot 6:00, op de echte klok. Wie alleen 's avonds s
 | **'s Nachts helemaal weg** | Combee, Sunkern |
 
 - In grotten, in Midnight Line (Spooktunnel) en in Outer Sielo (Ruimte) maakt dag of nacht niets uit.
+- De Pokédex volgt het seizoen en de rondtrekkers, maar niet het uur: Combee en Sunkern houden 's nachts hun plek op de kaart.
 
 ## 4. Vaste bewoners
 Blijven altijd, wat er ook gebeurt.

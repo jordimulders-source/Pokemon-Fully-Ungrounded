@@ -2,7 +2,7 @@
   "id": "MAP_WATERVALROUTE",
   "name": "Watervalroute",
   "layout": "LAYOUT_WATERVALROUTE",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_FU_JUNGLE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_WATERVALROUTE",
   "requires_flash": false,

@@ -10,7 +10,8 @@ Op 30 dec herzien (Jordi: "bij sprites en muziek zijn het vooral een stel hoofdr
 5. **Elk nummer krijgt een eigen plan en een andere drager** dan het vorige: riff, beat, bas, akkoorden, vraag en antwoord of melodie (Jordi: "je wil bijna altijd hetzelfde idee nummer maken").
 6. **Goedgekeurd blijft af**, noot voor noot; bewijs het met een vergelijking.
 7. **Jordi's oor klopt; meet de oorzaak** en antwoord met de meting. Door de controle komen is nog niet goed: of het goed is, bepaalt Jordi.
-8. **Niets overnemen van bestaande nummers** (werkwijze mag wel), en geen agents die los van elkaar partijen schrijven.
+8. **Een nummer tegelijk, nooit een serie uit een script** (Jordi, 31 dec: "muziek echt per nummer moeten gaan bouwen"). Leg het vóór het opnemen naast de vorige nummers: basinstrument en -ligging, basritme, instrumenten en opbouw mogen niet allemaal hetzelfde zijn. Een ander genre-etiket telt niet (`kandidaten/README.md`).
+9. **Niets overnemen van bestaande nummers** (werkwijze mag wel), en geen agents die los van elkaar partijen schrijven.
 
 ## Eerst een plan, met Jordi, vóór de eerste noot
 Lees `docs/concept/muziek/GO_NOGO.md` (wat Jordi goed en fout vindt) en leg daarna dit plan voor. Wat hij niet zei, staat er als voorstel van Claude in.

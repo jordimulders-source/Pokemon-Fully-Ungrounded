@@ -2,7 +2,7 @@
   "id": "MAP_START_TOWN_HOUSE27",
   "name": "StartTown_House27",
   "layout": "LAYOUT_HOUSE_WITH_BED",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_FU_CALTURA",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_START_TOWN",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_SNEEUWBERGEN_HOUSE6",
   "name": "Sneeuwbergen_House6",
   "layout": "LAYOUT_HOUSE_WITH_BED",
-  "music": "MUS_VERDANTURF",
+  "music": "MUS_FU_HELADO",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SNEEUWBERGEN",
   "requires_flash": false,

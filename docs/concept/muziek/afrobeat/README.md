@@ -150,3 +150,5 @@ Volgorde na de pianosolo: hoorns terug met zin 1 t/m 4, dan acht maten trompet; 
 Maken: `STOTEN=<map> RONDE=zaag2bandopbouwtrompet`. Daarna nog: climax met alles, reset.
 
 **Trompetsolo, ronde 2 (31 dec, wacht op Jordi).** Jordi: "de trompet klinkt nog niet krachtig genoeg". Zelfde noten, andere klank (`trompet2_*`): aanzet van de harde stoot, daarna de hardst geblazen lange toon (ronde 1 gebruikte een half zo hard geblazen opname), feller boven 1 kHz, noten die doorlopen tot de volgende, vibrato op lange tonen; 4 tot 5 dB sterker tegenover de band. Welke van de drie solo's zei hij nog niet.
+
+**Trompetsolo, ronde 3 (31 dec, wacht op Jordi).** Over ronde 2: "nu is de trompet weer net iets too much", "beetje overload". Oorzaak: de toon was platgedrukt door verzadiging (piek tegenover gemiddelde 2 tot 3, normaal 3,5 tot 5). `trompet3_*`: geen verzadiging meer, half zoveel extra felheid, sterkte tussen ronde 1 en 2; aanzet, volle toon en doorlopende noten gebleven.

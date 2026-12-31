@@ -97,8 +97,9 @@ def solotrompet():                             # krachtig (Jordi: 'de trompet kl
         if abs(v-u)>1:continue
         i=np.arange(int(len(y)/2**((u-v)/12))-2)*2**((u-v)/12);y=np.interp(i,np.arange(len(y)),y)     # lange toon op de stemming van de stoot
         n=len(y);z=np.zeros(n);z[:min(n,len(x))]=x[:n];t=np.arange(n)/SR;f=np.clip((t-.05)/.07,0,1);a=z*np.cos(f*np.pi/2)*1.15+y*np.sin(f*np.pi/2)
-        P=np.fft.rfft(a);h=np.fft.rfftfreq(n,1/SR);a=np.fft.irfft(P*10**(9/20*np.clip(np.log2(np.maximum(h,1)/1000),0,1)),n)      # harder geblazen koper is feller: tot +9 dB boven 2 kHz
-        a=np.tanh(1.6*a/np.percentile(abs(a),99.5));a*=.30/np.sqrt((a[:int(.4*SR)]**2).mean());uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,u,None))
+        P=np.fft.rfft(a);h=np.fft.rfftfreq(n,1/SR);a=np.fft.irfft(P*10**(4.5/20*np.clip(np.log2(np.maximum(h,1)/1000),0,1)),n)      # harder geblazen koper is feller: tot +4,5 dB boven 2 kHz (+9 was 'net iets too much')
+        a*=.18/np.sqrt((a[:int(.4*SR)]**2).mean());a*=min(1,.98/abs(a).max())                      # geen vervorming en nergens tegen de grens (Jordi: 'beetje overload')
+        uit.append((np.round(np.clip(a,-1,1)*127)/127,SR,u,None))
     return uit
 def piano():                                   # staande piano, hard aangeslagen (VSCO-2-CE, CC0), om de vier halve tonen een opname
     import glob
@@ -394,9 +395,9 @@ if __name__=='__main__':
                     for i_,(a,l,t,v) in enumerate(lijn):            # noten lopen bijna door tot de volgende, tenzij er een echte rust staat
                         gat=(lijn[i_+1][0]-a) if i_+1<len(lijn) else l
                         uitgezongen.append([a,gat*.97 if gat-l<=1.15 else l*1.15,t,v,-.7 if l>1.5 and i_ and lijn[i_-1][0]+lijn[i_-1][1]<a-.5 else 0])
-                    pt.append(b('solokracht',uitgezongen,.62,.08))
+                    pt.append(b('solokracht',uitgezongen,.80,.08))
                     if stoot:pt+=[b('st_'+w,[[op+a,.95,t,108] for a in stoot],g*.6,pn) for w,g,pn,t in(('trompet1',.34,.5,65),('alt1',.30,.05,61),('tenor1',.36,-.35,56),('bari1',.50,-.15,46))]
-                    J6.append(([(q[0],[[x[0]+8,*x[1:]] for x in q[1] if x[0]>=0],*q[2:]) for q in pt if q[1]],nm.replace('trompet_','trompet2_'),tot+8))
+                    J6.append(([(q[0],[[x[0]+8,*x[1:]] for x in q[1] if x[0]>=0],*q[2:]) for q in pt if q[1]],nm.replace('trompet_','trompet3_'),tot+8))
             if 'piano' in os.environ['RONDE']:         # pianosolo na deel 1 (versie B); gitaren maken plaats, de groove blijft
                 import fu_afrobeat_solos as FS
                 van,op=432,464;deel1=J6[1][0];J6=[]

@@ -35,6 +35,9 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Overnemen: meet het rooster per beeld (Pumakay 8,67 px, Yakuray 9,02), zet kleuren om naar het palet van de front, en repareer een enkel fout deel met de hand (kop Kunturay, derde rank Pumakay) in plaats van een nieuwe ronde.
 - **Grote overworlds kosten sprite-VRAM (31 dec):** met zes vakken gaf een tweede 64×64-soort al een zwart blok; met drie vakken passen er twee op één scherm, drie (het hele Realm Trio) niet. Voor zo'n scène per soort alleen het ene beeld laden dat nodig is, en altijd in de emulator bekijken.
 - Zegt Jordi "opnieuw", dan vervalt ook een eigen reparatie met de hand. Bijlage met de kop groot ernaast en een voorbeeld met net zo'n kop (Mandibuzz bij Kunturay): `extra_sprites/ronde3.py`.
+- **Krijgt Gemini een kop niet goed, neem dan de kop van de eigen front pixel voor pixel over** op het lijf van Gemini (Kunturay, 31 dec); hetzelfde voor een standbeeld: eigen front in steenkleuren (Mosaguar). Wacht op Jordi's oordeel.
+- Gemini-beeld terug naar echte pixels: `extra_sprites/raster.py` meet het rooster zelf.
+- Vraag nooit om iets waardoor een kenmerk van plaats verandert (Singulord "rond een zwart gat", terwijl dat gat zijn buik is): kijk eerst op de front wat elk deel is.
 - Kleine voorwerpen (knuffel, beeldje) maakt Gemini twee keer te groot als er geen voorbeeld op maat bij zit; geef de knuffels van Emerald mee (`extra_sprites/ronde3/knuffels_voorbeeld.png`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 

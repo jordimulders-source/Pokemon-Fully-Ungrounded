@@ -10516,3 +10516,8 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Stilstaande overworlds laden nog maar drie beelden in plaats van zes. Daardoor passen twee grote soorten samen op het scherm; drie tegelijk nog niet.
 - Picapau en Kunturay gaan opnieuw (Jordi): ronde 3 staat in de balie. Dertien modellen bekeken; vijf krijgen een ronde 2.
 - Vanaf nu wordt alles op Sielo-kaarten getest, niet meer op de testkaart van Emerald (Jordi).
+
+### [v.0.0.2358] - Dertien beelden uit de balie verwerkt
+- Op ware grootte uitgeknipt, niets hertekend: Hexpress met wagons van Wagogogon als rijdende trein, Altaria en Swablu die vliegen, Hydreigon die ontwaakt, Picapau die roffelt.
+- Voorstel Kunturay: de kop van zijn eigen front op het lijf van ronde 2. Voorstel Mosaguar: zijn eigen front in steen.
+- Ronde 2 staat klaar voor Mosaguar, Swablu en Singulord. Alles wacht op Jordi's oordeel, niets in de ROM.

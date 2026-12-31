@@ -1,4 +1,4 @@
-# Battle! Wild (gestart 31 dec, ronde 1 wacht op Jordi)
+# Battle! Wild (gestart 31 dec, ronde 1 afgekeurd)
 
 ## Jordi, letterlijk (31 dec)
 - Over joropo, surfrock, currulao, champeta en forró: "allemaal tof, maar geen echte wild battle themes".
@@ -13,7 +13,7 @@
 - Super Mario Wiki, via een zoekresultaat en niet zelf gelezen: big band en mariachi, D harmonisch mineur, 130 bpm, 3/4; sax, accordeon, mariachitrompetten, piano in de begeleiding.
 - Dus een piano in montunostijl, maar in drieën; salsa is in vieren.
 
-## Ronde 1 (31 dec, wacht op Jordi)
+## Ronde 1 (31 dec, afgekeurd)
 Vier begeleidingen **zonder melodie** (wat koper als aanzet), om te kiezen welk pianoritme en welke dans het wordt. Per clip een idee. Bron: `tools/grounded/fu_wild.py`; opnames uit de game-engine in `r1/`; niet in de ROM. Noten van Claude, uit de vaste ritmes van het genre; niet gemeten aan opnames.
 
 | Clip | Idee | Tempo | Tijden |
@@ -27,5 +27,7 @@ Vier begeleidingen **zonder melodie** (wat koper als aanzet), om te kiezen welk 
 - Gemeten: 0 noten weggevallen, geen botsende lange tonen, 5,5 tot 6,4 melodische inzetten per seconde (Keccles 6,2; wild gevecht Emerald 6,8). Het basritme verschilt per clip; drie verschillende basklanken.
 - De piano draagt nu alles: dat hoort bij deze proef, in het echte nummer komen er eigen lijnen bij.
 
-## Oordeel Jordi
-Nog geen.
+## Oordeel Jordi op ronde 1 (31 dec): alle vier afgekeurd
+"nee dit klinkt nergens naar". Niet op doorbouwen.
+- Wat er mis is volgens Claude (niet door Jordi gezegd): patronen uit het geheugen in plaats van uit een echt nummer; per clip een of twee pianomaten die met andere akkoorden herhaald worden, bijna even hard en precies op het raster; geen idee dat blijft hangen.
+- Voorstel, wacht op Jordi: eerst een echt voorbeeld (bladmuziek of opname van Dry Bones Burnout), daarvan een studie van een paar maten buiten de ROM om klank en speelwijze goed te krijgen, dan pas een eigen riff.

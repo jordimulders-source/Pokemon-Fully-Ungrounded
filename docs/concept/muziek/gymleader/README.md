@@ -10,7 +10,7 @@ De maracatu-versie van 30 dec is afgevallen ("echt niks", `../kandidaten/README.
 |---|---|
 | Drager | de drums; bij Realm Trio is dat de gitaar, bij Bleb Florp de riff |
 | Intro | gitaarsolo van zes maten, ±7,3 s (Bleb Florp 7,0 s, La Banda 4,4 s); laatste maat = drumroffel, landing = begin gevecht |
-| Tempo | ±196 bpm (Battle! Trainer 188, Bleb Florp 172) |
+| Tempo | eerst ±196 bpm, bijgesteld naar ±124 met zestienden (zie Drumstudie) |
 | Partijen na de intro | basriff, slaggitaar met een eigen ritme, melodie van Jordi; de solist komt alleen als antwoord terug |
 | Opbouw | solo, volle band, melodie, drums los, melodie voller dan ervoor, lus naar de band (niet naar de solo) |
 
@@ -32,3 +32,25 @@ Volgorde (Jordi, 31 dec: "ik denk dat het vooral gitaar geluiden uitproberen wor
 | 5 | rond en donker |
 | 6 | 4 met echo (kost op de GBA een extra stem) |
 | 7 | 4 met opgedrukte snaren op de lange tonen; apart omdat Jordi dat eerder "jankend" vond |
+
+## Drumstudie (31 dec)
+Jordi stuurde schermfoto's van vier drumpartijen: "Niet allemaal dat rollende wat ik bedoelde, maar wel allemaal tof en snel". Welke wel de bedoelde rol heeft, zei hij niet. A Light in the Black was niet te vinden. Alleen de werkwijze telt; bladmuziek blijft buiten de repo.
+
+| Nummer | Tempo volgens het blad | Wat er rolt | Slagen per seconde |
+|---|---|---|---|
+| Overkill (Motörhead) | 125 | twee voeten, doorlopende zestienden; snare op elke "en", open bekken op achtsten | 8,3 |
+| Highway Star (Deep Purple) | 170 | snare op doorlopende achtsten met accenten; dan een gewone beat | 5,7 |
+| Painkiller (Judas Priest) | 115, daarna 105 | twee voeten in 32sten, snare en bekken in 3-3-2; daarna zestienden | 15,3, daarna 7 |
+| Song for the Dead (QOTSA) | 210 en 105 | snareroffels; aan het slot triolen over handen en voet | 14 en 10,5 |
+
+**Tempo bijgesteld (voorstel Claude):** ±124 met zestienden in plaats van 196. Bij 196 is de basdrum op achtsten (6,5 per seconde) trager dan bij Overkill en op zestienden (13) bijna zo snel als de intro van Painkiller. De intro van ±7 s wordt dan vier maten (7,7 s).
+
+## Drums, ronde 1 (31 dec, wacht op Jordi)
+`drums/`, script `tools/grounded/gym_drum_proef.py`. Eigen partijen, alleen drums, acht maten met een roffel en een slotklap, alle vier ±8,3 slagen per seconde.
+
+| Clip | Wat rolt er |
+|---|---|
+| 1 | dubbele basdrum, snare op de "en" |
+| 2 | de toms, met een rustige basdrum |
+| 3 | de snare als doorlopende roffel met wisselende accenten |
+| 4 | in drieen: hand, hand, voet (165 bpm) |

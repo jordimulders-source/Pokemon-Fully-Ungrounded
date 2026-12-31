@@ -128,3 +128,8 @@ Gemeten in de eerste 1,9 s: boven 4 kHz nog 0,9% van de energie, tegen 4,2% bij 
 | 9 | de toon op de klap klinkt 4,8 s door over de band (was 2,4) | 7,7 s |
 | 10 | de hoge toon voor de klap duurt 2,4 s (was 0,5), boven een langere roffel | 9,7 s |
 | 11 | allebei | 9,7 s |
+
+**Oordeel Jordi over ronde 6 (31 dec, letterlijk):** "10 is prima, maar ze mogen allebei net korter en de laatste mag wat geleidelijker uit faden, die laatste blijft ook aanhouden terwijl het gevecht dus al begint".
+
+## Bossintro, ronde 7 (31 dec, wacht op Jordi)
+`boss/12_beide_korter_en_wegvloeiend.mp3` (`gym_boss_proef.py 7`): clip 10 met de hoge toon 1,9 s (was 2,4) en de toon op de klap 2,1 s (was 2,4), die vanaf 0,3 s langzaam wegloopt over de band heen. Gevecht op 9,2 s. De maat voor de klap telt daardoor drie tellen.

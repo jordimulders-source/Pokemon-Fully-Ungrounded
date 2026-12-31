@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Battle! Gym Leader: shredintro 3 bombastischer en zonder gepiep (Jordi, 31 dec: "net iets te piepend alsof het een leeglopende ballon is", "nog iets
-bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4, 5 of 6 = die ronde]"""
+bombastischer, het is de opening van een boss fight"). Drie clips met hetzelfde kale begin, steeds een laag erbij als de band invalt. Buiten de ROM. Gebruik: python3.11 tools/grounded/gym_boss_proef.py [4 t/m 7 = die ronde]"""
 import os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +35,7 @@ def noten(ev, klank, vol=1.0):
 
 
 _k = {}
-LAND, EIND, TUSSEN = 192, 336, []                                      # begin gevecht, einde clip, extra maten voor de landing
+LAND, EIND, TUSSEN, KNIP = 192, 336, [], 0                                      # begin gevecht, einde clip, extra maten voor de landing
 def gm(prog, dur=2.2, bewerk=lambda x: x):
     def f(p):
         if (prog, p) not in _k:
@@ -64,7 +64,11 @@ def lagen():
           b({'k': '9.9. 9.9. 9.9. 9999', 's': '9455 6677 .... ....', 'h': '.... .... aabb ccdd', 'c': '9... .... 9... ....'}, 16),
           b({**d.motor, **s.crash}, 16), b({**d.motor, 'c': '9...............', 's': '..9. ..93 ..9. .399'}, 16)]
     dr[4:4] = TUSSEN; dr += dr[-2:] * ((EIND - LAND) // 96)
-    x, _ = d.speel(dr[:EIND // 48], 48, BPM); drums = np.zeros(N); drums[:min(N, len(x))] = x[:N]
+    if KNIP:                                                             # tussenmaat korter: eerste KNIP stappen eruit, als een lange maat gespeeld
+        heel = {n: ''.join(m.get(n, '.' * 48).ljust(48, '.') for m in dr) for n in {k for m in dr for k in m}}
+        heel = {n: (p[:192] + p[192 + KNIP:])[:EIND] for n, p in heel.items()}; x, _ = d.speel([heel], EIND, BPM * 48 / EIND)
+    else: x, _ = d.speel(dr[:EIND // 48], 48, BPM)
+    drums = np.zeros(N); drums[:min(N, len(x))] = x[:N]
     ak = sum(np.pad(h.speel([[t, l, w + i, ''] for t, l, w in AK], BPM, EIND), (0, N))[:N] for i in (0, 7, 12))
     gt = np.pad(h.speel(lead, BPM, 336), (0, N))[:N]
     lad = h.HARM; onder = [[t, l, lad[lad.index(p) - 2] if p in lad else p - 3, q] for t, l, p, q in lead if t >= 144 and t < 192]
@@ -143,6 +147,29 @@ def ronde6():
         print('   gevecht op %.1f s; toon op de klap %.1f s, sterkte begin/eind %.1f/%.1f dB' % (LAND * ST, slot * ST, r(LAND + 3), r(LAND + slot - 12)))
 
 
+def ronde7():
+    """"10 is prima, maar ze mogen allebei net korter en de laatste mag wat geleidelijker uit faden, die laatste blijft ook aanhouden terwijl het gevecht
+    dus al begint" (Jordi, 31 dec). Hoge toon 48 stappen (was 60), toon op de klap 52 (was 60) en vanaf 0,3 s geleidelijk weg."""
+    global AK, lead, LAND, EIND, TUSSEN, KNIP
+    voor, slot, KNIP = 36, 52, 12; LAND, EIND = 192 + voor, 384 + voor; t = np.arange(N) / SR / ST
+    lead = [[a, l, P('B5') if (p == P('E6') and l >= 12) else p, ''] for a, l, p, q in h.CLIPS['3_gitaar_begint_alleen'][0].ev]
+    ak0 = AK[1:]; na = [e for e in ak0 if e[0] >= 192]
+    AK = [e for e in ak0 if e[0] < 192] + [(192, 11, 47), (204, 11, 47), (216, 5, 47), (222, 5, 47)] + [(a + voor + q, b, c) for q in (0, 96) for a, b, c in na]
+    TUSSEN = [h.f({'k': '9.9. 9.9. 9999 9999', 's': '6677 7788 8899 9999', 'c': '9... 9... 9... ....', 'h': '.... .... .... ccdd'}, 16)]
+    hits, _ = d.speel(h.alleen_dr[:1], 48, BPM); klap = np.pad(hits, (0, N))[:N]
+    x = np.pad(h.speel(lead[:-2], BPM, EIND), (0, N))[:N]; sch = 1 / np.sqrt((x[:int(90 * ST * SR)] ** 2).mean()); lad = h.HARM
+    y = np.pad(h.speel([[a, b, lad[lad.index(p) - 2] if p in lad else p - 3, ''] for a, b, p, q in lead if 144 <= a < 180], BPM, EIND), (0, N))[:N]
+    s1, s2 = np.zeros(N), np.zeros(N); lang(s1, LAND, slot, P('E5')); lang(s2, LAND, slot, P('B4'))
+    q = np.clip((t - LAND) * ST - .3, 0, None); weg = 10 ** (-q * 14 / 20)                                   # 14 dB per seconde: hoorbaar weglopen, geen knip
+    lang(x, 180, 12 + voor, P('B5')); lang(y, 180, 12 + voor, P('F#5')); y = gelijk(y)
+    x += s1 * weg; y += s2 * weg * .8
+    L = lagen(); band = sum(L[k] * g for k, g in dict(drums=.75, ak=.5, bas=.45).items())
+    mix = (x * sch + y * .5) * np.interp(t, [0, 95.8, 96], [.135, .135, .125]) + band * np.interp(t, [0, LAND - .2, LAND], [.125, .13, .165]) + klap / np.abs(klap).max() * .45
+    uit('12_beide_korter_en_wegvloeiend', mix, False)
+    r = lambda u: 20 * np.log10(np.sqrt((x[int(u * SR):int((u + .1) * SR)] ** 2).mean()) * sch)
+    print('   hoge toon %.2f s, gevecht op %.2f s, laatste toon %.2f s; verloop per 0,3 s' % ((12 + voor) * ST, LAND * ST, slot * ST), [round(float(r(LAND * ST + .3 * i + .05))) for i in range(int(slot * ST / .3))])
+
+
 def lang(uit_, at, l, p):
     """Lange toon uit de hele opname (niet na 2,4 s afgekapt); op de GBA een geluste sample. Vibrato zoals de rest."""
     z = min(g.ZONES, key=lambda q: abs(q - p)); f = f'{g.FP}/electric-guitar-fsbs-dist1/samples/bridge/{g.ZONES[z]}_01.flac'
@@ -171,6 +198,7 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['4']: ronde4(); sys.exit()
     if sys.argv[1:] == ['5']: ronde5(); sys.exit()
     if sys.argv[1:] == ['6']: ronde6(); sys.exit()
+    if sys.argv[1:] == ['7']: ronde7(); sys.exit()
     os.makedirs(UIT, exist_ok=True); L = lagen(); assert lead[-1][0] == 192 and max(e[2] for e in lead) <= TOP, (lead[-1], max(e[2] for e in lead))
     for naam, v in CLIPS.items():
         mix = sum(L[k] * g for k, g in v.items())

@@ -215,6 +215,7 @@ Draai alles vanuit de root van de repo (`python3 tools/grounded/<script>.py`; al
 |---|---|
 | `dialoogvak.py` | Dialoogvak A en de keuzevakjes ernaast (Fully Ungrounded). Schrijft de tegels en paletten in graphics/text_window/ en … |
 | `fu_afrobeat_proef.py` | fu_afrobeat_proef.py <map afrobeat_battle_theme uit pokemon-muziekbibliotheek>: proefclips van Jordi's afrobeat-idee (31 dec), buiten de ROM. Speelt … |
+| `fu_afrobeat_solos.py` | Pianosolo's voor het afrobeat battle theme (Bes mineur, acht maten van 16). Eigen lijnen, wijken bewust af van de hoorns. Noot = (plek, lengte, … |
 | `fu_kandidaten.py` | mogelijke nummers, ronde 1 (30 dec). Jordi: "ga alvast wat mogelijke nummers componeren. Begrijp dat je eerst goed research moet doen naar genres en … |
 | `fu_wild.py` | Battle! Wild, ronde 1 (31 dec): vier begeleidingen zonder melodie, elk rond een ander pianoritme. Jordi: "die salsa piano, maar dan daar een … |
 | `gbagfx_render.py` | kleine hulpjes om bestaande game-graphics als RGB-beeld te tekenen (voor filmtransities): gevechtsachtergronden (tiles + tilemap + palet), Pokémon- … |

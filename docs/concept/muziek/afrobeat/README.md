@@ -134,3 +134,9 @@ Jordi: "de solos gaat me niet lukken want ik merk dat ik water no get enemy aan 
 Goedgekeurde intro, een maat percussie, een maat met gitaren erbij, vanaf 6,9 s de volle groove met bas 5a, vier maten later de hoorns. Alle tien hoornzinnen van Jordi in zijn volgorde: vraag door de saxen, antwoord door de trompetten met de tenoren eronder; tussen zin 4 en 5 ruim twee maten stil, tussen zin 8 en 9 ruim een maat. Maken: `STOTEN=<map> RONDE=zaag2bandopbouw`.
 
 **Oordeel deel 1 (31 dec).** Jordi: "er gaat heel veel goed, alleen de stiltes zitten een beetje op gekke plekken", "als in de momenten dat de hoorns niet spelen". Zijn zinnen lopen in vakken van twee maten; de tweede stilte duurde een maat extra, waardoor zin 9 en 10 een maat uit dat ritme vielen. Nu is elke stilte precies een leeg vak (twee maten). Drie verdelingen, wachten op Jordi: `1A` na zin 4 en 8 · `1B` alleen na zin 8 · `1C` na zin 2 en 8. Niet na zin 6: die eindigt met een aanloopje naar zin 7.
+
+**Gekozen: `1B` (Jordi, 31 dec: "ik zie 1b het meest zitten voor een battle theme, bij een langer nummer hadden A of C ook gewerkt").** Deel 1 ligt vast: hoorns acht zinnen achter elkaar, twee maten stil, zin 9 en 10.
+
+## Pianosolo, ronde 1 (31 dec, wacht op Jordi)
+Acht maten na deel 1 (`1B`). De gitaren en hoorns maken plaats, percussie en bas 5a blijven; bij het slotakkoord komen de gitaren terug. Eigen lijnen, geen hoornzinnen en niets uit bestaande nummers; geen vaste octaafpatronen naast de tel, want dat klinkt latin. `piano_1` een klein ritme dat groeit, daarna groepjes van drie door de maat · `piano_2` lange snelle lopen met versnellingen · `piano_3` bluesy dubbele grepen, herhaalde tonen, rollende octaven als climax. Noten: `tools/grounded/fu_afrobeat_solos.py`. Klank: staande piano uit VSCO-2-CE (CC0, "Keys/Upright Piano", dyn3).
+Maken: `STOTEN=<map> RONDE=zaag2bandopbouwpiano`.

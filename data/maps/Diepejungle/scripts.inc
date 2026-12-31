@@ -62,9 +62,9 @@ Diepejungle_Text_Npc6:
 
 Diepejungle_Text_Sign1:
 	.string "Astrazonas\n"
-	.string "East: Igapó Forest$"
+	.string "West: Liana Drop$"
 
 Diepejungle_Text_Sign2:
 	.string "Astrazonas\n"
-	.string "West: Liana Drop$"
+	.string "East: Igapó Forest$"
 

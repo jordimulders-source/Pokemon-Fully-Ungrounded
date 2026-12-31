@@ -48,14 +48,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "6"
+      "dest_warp_id": "88"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_HOOGMEER",
-      "dest_warp_id": "6"
+      "dest_warp_id": "88"
     }
   ],
   "coord_events": [],

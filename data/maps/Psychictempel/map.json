@@ -114,14 +114,14 @@
       "y": 36,
       "elevation": 0,
       "dest_map": "MAP_HAVEN",
-      "dest_warp_id": "1"
+      "dest_warp_id": "19"
     },
     {
       "x": 61,
       "y": 37,
       "elevation": 0,
       "dest_map": "MAP_HAVEN",
-      "dest_warp_id": "1"
+      "dest_warp_id": "19"
     }
   ],
   "coord_events": [],

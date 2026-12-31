@@ -23,13 +23,13 @@ def gang(hf,S,x,y,d):
     L,T,w=hoogtes(S); ok=lambda a,b:0<=a<S['m'][0] and 0<=b<S['m'][1] and L[b,a]==L[y,x] and not w[b,a]; dx,dy=(1,0) if d in 'NZ' else (0,1); i=j=0
     while ok(x-dx*(i+1),y-dy*(i+1)): i+=1
     while ok(x+dx*(j+1),y+dy*(j+1)): j+=1
-    return [(x+dx*q,y+dy*q) for q in range(-i,j+1)],d
+    W,H=S['m']; return [(a,b) for a,b in ((x+dx*q,y+dy*q) for q in range(-i,j+1)) if 8<=a<=W-9 and 6<=b<=H-7],d
 def rand_dicht(q):
     """buiten de uitgangen loopt de kaart nog acht cellen door voor de camera: daar kom je niet"""
     d=q.geb[1]; d[:6]=d[-6:]=True; d[:,:8]=d[:,-8:]=True
 # ---- aankleden: eerst het dorp (dorp.py), dan bomen, gras en strooisel
 def inrichten(k,S,B,mid,gym=(),bomen=.05,strooisel=.03,grasvl=(),kaal=()):
-    W,H=k.W,k.H; st=S['startcel']; verb=k.p|(k.L<0)|k.wand; nat=k.nat.reshape(H,P,W,P).any((1,3)); r=random.Random(S['seed'])
+    W,H=k.W,k.H; st=S['startcel']; verb=k.p|(k.L<0)|k.wand; nat=k.nat.reshape(H,P,W,P).any((1,3))&((k.L<0)|(S.get('buiten')!='zee')); r=random.Random(S['seed'])
     k.houd+=[c for c in S.get('mens',())]
     hz=[(x,y,x-geb(n).w//32,(geb(n).w+15)//16) for n,x,y in k.gebouwen if n not in gym and not n.startswith(('pc','mart'))]
     k.dorp=dorp.aankleden(k,S['thema'],k.p,st,mid,hz,nat)

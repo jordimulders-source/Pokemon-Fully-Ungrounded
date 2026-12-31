@@ -4,11 +4,11 @@ Een plek met delen wordt opgeknipt; je wisselt op een trap die in beide delen st
 from types import SimpleNamespace as NS
 import veld; veld.SPEL=True
 from proef7 import *
-import kruinwoud,nevado,dorpvorm; G7.update(kruinwoud.G7); G7.update(bergroute=nevado.S)
+import kruinwoud,nevado,dorpvorm,dorpen2; G7.update(kruinwoud.G7); G7.update(bergroute=nevado.S)
 PIJL=dict(G='MB_MT_PYRE_HOLE',V='MB_NORMAL',N='MB_NORTH_ARROW_WARP',Z='MB_SOUTH_ARROW_WARP',W='MB_WEST_ARROW_WARP',O='MB_EAST_ARROW_WARP',D='MB_NON_ANIMATED_DOOR')
 NAMEN=dict(inkaklim=['inkapad','inkapad2','inkapad3'],jungleafdaling=['jungleafdaling','jungleafdaling2','jungleafdaling3','jungleafdaling4'],havenstad=['havenstad','havenstad2'],
  wolken=['wolken'],waterval=['waterval'],zeeroute=['zeeroute'],onderwater=['onderwater'],ruimte=['ruimte'],oerwouddorp=['oerwouddorp'],bergroute=['bergroute'],woestijndorp=['woestijndorp'],kloofdorp=['kloofdorp'])
-NAMEN.update({n:[n] for n in kruinwoud.UIT7})
+NAMEN.update({n:[n] for n in [*kruinwoud.UIT7,*dorpen2.NIEUW]})
 PLEKVAN={n:(p,i) for p,l in NAMEN.items() for i,n in enumerate(l)}
 R2=lambda x,y,d='v':[(x,y),(x+1,y)] if d=='h' else [(x,y),(x,y+1)]
 UIT=dict(
@@ -19,8 +19,8 @@ UIT=dict(
  waterval=dict(west=(R2(0,76),'W'),zuid=(R2(82,80,'h'),'Z'),spoor=([(87,22)],'D')),
  zeeroute=dict(west=(R2(0,31),'W'),oost=(R2(127,31),'O')),
  onderwater={},ruimte=dict(beneden=([(46,33)],'D')))
-UIT.update(kruinwoud.UIT7); UIT['bergroute']=nevado.UITG; UIT.update({q:dorpvorm.G7[q]['uitg'] for q in ('woestijndorp','kloofdorp')}); UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
-RAND=dict(bergroute=(2,2),woestijndorp=(2,88),kloofdorp=(2,10),kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
+UIT.update(kruinwoud.UIT7); UIT['bergroute']=nevado.UITG; UIT.update({q:dorpvorm.G7[q]['uitg'] for q in ('woestijndorp','kloofdorp',*dorpen2.NIEUW)}); UIT['oerwouddorp']=dict(noord=(R2(30,0,'h'),'N'),zuid=(R2(30,55,'h'),'Z'))
+RAND=dict(diepejungle=(2,2),strandstad=(40,58),haven=(40,62),vissersdorp=(2,96),meren=(2,2),wijnvallei=(40,2),koffiedorp=(2,2),hoogmeer=(40,2),league=(2,2),bergroute=(2,2),woestijndorp=(2,88),kloofdorp=(2,10),kruinwoud=(2,38),kruinen=(2,2),oerwouddorp=(20,2),waterval=(2,78),inkaklim=(2,110),jungleafdaling=(2,20),havenstad=(4,68),wolken=(88,2),zeeroute=(60,2),onderwater=(2,2),ruimte=(40,74))
 GROT={'kruinen','ruimte','wolken'}                        # overal wilde Pokémon, geen grasvelden
 def dicht7(k,S,n):
     """botsing, gedrag en hoogte van de hele tekening"""

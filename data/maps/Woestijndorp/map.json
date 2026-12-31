@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 20,
-      "y": 47,
+      "x": 31,
+      "y": 38,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 52,
-      "y": 13,
-      "elevation": 5,
+      "x": 26,
+      "y": 84,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
-      "x": 21,
-      "y": 15,
-      "elevation": 5,
+      "x": 52,
+      "y": 55,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 41,
-      "y": 35,
+      "x": 23,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -69,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
-      "x": 51,
-      "y": 47,
+      "x": 52,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -82,9 +82,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 39,
-      "y": 8,
-      "elevation": 5,
+      "x": 20,
+      "y": 82,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -96,15 +96,57 @@
   ],
   "warp_events": [
     {
-      "x": 59,
-      "y": 32,
+      "x": 53,
+      "y": 48,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNROUTE",
       "dest_warp_id": "3"
     },
     {
-      "x": 59,
-      "y": 33,
+      "x": 53,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 54,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 53,
+      "y": 55,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNROUTE",
       "dest_warp_id": "3"
@@ -124,113 +166,239 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 38,
-      "y": 51,
+      "x": 24,
+      "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_map": "MAP_KRATERVALLEI",
       "dest_warp_id": "1"
     },
     {
-      "x": 39,
-      "y": 51,
+      "x": 25,
+      "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_CACTUSWOESTIJN",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 59,
-      "y": 15,
-      "elevation": 0,
-      "dest_map": "MAP_HOGEPAS",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 59,
-      "y": 16,
-      "elevation": 0,
-      "dest_map": "MAP_HOGEPAS",
+      "dest_map": "MAP_KRATERVALLEI",
       "dest_warp_id": "1"
     },
     {
       "x": 26,
-      "y": 49,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 25,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 31,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 32,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 33,
+      "y": 85,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 53,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 30,
+      "y": 79,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 46,
-      "y": 48,
+      "x": 19,
+      "y": 74,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE2",
       "dest_warp_id": "0"
     },
     {
-      "x": 54,
-      "y": 48,
+      "x": 30,
+      "y": 71,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE3",
       "dest_warp_id": "0"
     },
     {
-      "x": 13,
-      "y": 44,
+      "x": 11,
+      "y": 66,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE4",
       "dest_warp_id": "0"
     },
     {
-      "x": 22,
-      "y": 40,
-      "elevation": 0,
-      "dest_map": "MAP_WOESTIJNDORP_HOUSE5",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 44,
-      "y": 40,
-      "elevation": 0,
-      "dest_map": "MAP_WOESTIJNDORP_HOUSE6",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 53,
-      "y": 39,
-      "elevation": 0,
-      "dest_map": "MAP_WOESTIJNDORP_HOUSE7",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 15,
-      "y": 32,
+      "x": 26,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_GYM",
       "dest_warp_id": "0"
     },
     {
-      "x": 29,
-      "y": 30,
+      "x": 39,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
-      "x": 40,
-      "y": 29,
+      "x": 45,
+      "y": 51,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_MART",
       "dest_warp_id": "0"
     },
     {
-      "x": 52,
-      "y": 29,
+      "x": 41,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 47,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE6",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE8",
       "dest_warp_id": "0"
     },
     {
-      "x": 34,
-      "y": 17,
+      "x": 40,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_WOESTIJNDORP_HOUSE9",
       "dest_warp_id": "0"
@@ -240,32 +408,32 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 55,
-      "y": 31,
+      "x": 50,
+      "y": 55,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_EventScript_Sign1"
     },
     {
       "type": "sign",
-      "x": 21,
-      "y": 10,
+      "x": 23,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_EventScript_Sign2"
     },
     {
       "type": "sign",
-      "x": 37,
-      "y": 48,
+      "x": 25,
+      "y": 82,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_EventScript_Sign3"
     },
     {
       "type": "sign",
-      "x": 55,
-      "y": 14,
+      "x": 50,
+      "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Woestijndorp_EventScript_Sign4"

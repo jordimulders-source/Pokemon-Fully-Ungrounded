@@ -134,7 +134,6 @@ def kaarten():
     }
     import wereld
     for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
-    D0['strandstad']['extra']=dict(zee=([(30,46),(31,46)],S_))    # aanlegplaats van de zeeroute
     return D0
 GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'],rivierdorp=['rivierdorp'],watervalstad=['watervalstad'])
 from wereld import PLEK

@@ -6,6 +6,7 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 | Hiker | af, in de ROM: front r1 in kleuren C (30 dec, keuze Jordi), overworld C | `hiker/` |
 | Fisherman | in de ROM (23 dec): af, front en overworld r3 in kleuren B (keuze Jordi) | `fisherman/` |
 | Gaucho (nieuwe klasse, `TRAINER_CLASS_GAUCHO`) | in de ROM (23 dec): front r3 kleuren C, overworld r3 met hoedrand E; Octavio in de Wijnvallei | `gaucho/` |
+| Battle Girl | palette swap r1 (31 dec, Jordi: "Maak Battle Girl meer een latina uiterlijk qua pallette swap"): drie versies in `battle_girl/r1/vel.png`, wacht op Jordi; nog niet in de ROM | `battle_girl/` |
 | Kabouter (nieuwe klasse, `TRAINER_CLASS_GNOME`) | **front af (30 dec, Jordi: "ja kabouter is imo goed")**, `kabouter/af/kabouter.png`; klasse in de code, altijd iemand uit de Gnomini-lijn (`klasse_check.py`); overworld nog maken | `kabouter/` |
 
 **Overzicht (23 dec, bijgewerkt 31 dec):** `overzicht/alle_trainers.png`, en in vier leesbare delen `overzicht/deel_1..4_*.png`; alle trainerfoto's genummerd (183 Gaucho, 184 Kabouter; protagonisten, gymleaders van Sielo en Bleb Florp staan er niet op); Jordi kiest per nummer: blijft, verandert of gaat eruit. De nummers liggen vast (`overzicht/maak_vel.py`; besloten eruit = `ERUIT`).

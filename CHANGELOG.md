@@ -10639,3 +10639,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Slikken, spugen, de kier en het gat hebben eigen animaties. Ingeslikte trainers praten door.
 - Siouxsie staat op het podium, nog zonder gevecht. De gevechtsachtergrond van de Poison-gym hangt nu aan deze kaart.
 - Getest in de emulator: oplossing, opslaan, verliezen, lift, deur in de stad en honderden willekeurige handelingen. Twee blinde keuringen, allebei een 7; de genoemde fouten zijn daarna aangepast. De Stoet en De Planeten opnieuw uitgespeeld, omdat ze dezelfde loop-code gebruiken.
+
+### [v.0.0.2385] - De nachtrit (proeffilm)
+- Cutscene voor de spooktrein als film van 17 seconden: wachten op het perron, de lamp valt uit, en dan raast Hexpress met zijn Wagogogons door de nacht een tunnel in. Nog niet in de ROM en zonder geluid (`extra_sprites/nachtrit/`).

@@ -564,6 +564,26 @@
 "kaart": "Smeltkroes"
 },
 {
+"id": "kustpad",
+"naam": "Tango Coast",
+"werk": "Kustpad",
+"groep": "Nieuw",
+"v": [
+"kustpad"
+],
+"kaart": "Kustpad"
+},
+{
+"id": "vissersdorp",
+"naam": "Último Puerto",
+"werk": "Vissersdorp",
+"groep": "Nieuw",
+"v": [
+"vissersdorp"
+],
+"kaart": "Vissersdorp"
+},
+{
 "id": "feewereld",
 "naam": "Gnometopia",
 "werk": "Fairy wereld",

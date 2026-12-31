@@ -1,0 +1,12 @@
+{
+ "naam": "Batango, hangt ronde 2 (klein)",
+ "groep": "Scènes",
+ "sj": "eigen",
+ "waarom": "Ronde 1 was mooi, maar ruim drie keer zo hoog als de speler. Nu staat er concreet bij hoe klein hij is.",
+ "prompt": "The image shows A: my own Pokémon, a bat that hangs upside down, wrapped in its wings. B shows the size it must get.\n\nDraw TWO small sprites of A side by side, straight front view, hanging upside down by its feet. Left: asleep, eyes closed. Right: exactly the same, but the eyes are open.\n\nThis is a TINY sprite that walks around on the map of the game, not a battle picture.\n\nHOW SMALL: look at B. The kid is the player of the game: 14 pixels wide and 19 pixels tall. The blue Pokémon is a real sprite from the same game. The red box is the space for my Pokémon, in exactly the same pixel size as the kid. Count in the pixels of the kid:\n- The whole bat is 14 pixels wide and 27 pixels tall: as wide as the kid, and only 8 pixels taller.\n- From top to bottom: the feet are 3 pixels tall, the wrapped wings 12 pixels, the white and grey face 6 pixels, the two ears that point down 6 pixels.\n- The face is about 9 pixels wide, a little smaller than the head of the kid. A closed eye is a line of 2 dark pixels. An open eye is 2 by 2 pixels: dark with 1 white pixel.\n- The yellow edge of the wing is a line of 1 pixel.\n\nWHAT SMALL MEANS: look at how the kid and the blue Pokémon are drawn. An eye is 1 or 2 pixels. An arm is 3 pixels wide. There are no separate feathers, hairs or folds, only patches of 2 or 3 shades. So do NOT copy A and shrink it: draw it new with few, big pixels, and keep only what makes it recognizable: the dark wings with the thin yellow edge, crossed over the chest, the white face with the grey mask, the small yellow nose and the two long dark ears that point down.\nShow the result enlarged, with every pixel as a big clear square, just as coarse as the kid in B. If your pixels are finer than those of the kid, the drawing is too big.\n\nAVOID: a branch, spread wings, standing upright, Zubat, Noibat.\n\nGRAPHICS: Pixel art in the style of a Game Boy Advance Pokémon game. At most 15 flat colors, taken from A. Every pixel is a clear square on one grid. No gradients, no anti-aliasing. Plain white background, no shadow, no text. Do not draw the kid, the red box or Snorlax.",
+ "bij": [
+  "a:a882bf07eeb5c1db77b113b63b076a3b"
+ ],
+ "results": [],
+ "at": 1798709200000
+}

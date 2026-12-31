@@ -23,11 +23,15 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 **Keuze deel 3, classes met alleen een Kanto-versie (Jordi, 31 dec), letterlijk:** "van kanto blijven de engineer, super nerd, biker, burglar, painter en gamer wordt gambler".
 - Dus eruit: Cue Ball, Juggler, Tamer, Channeler, Crush Kin, Cool Couple. Geen van deze classes staat nu in Sielo.
 
+**Keuze deel 4, personages (Jordi, 31 dec), letterlijk:** "personages met een naam allemaal weg behalve keccles en ditto". Dat zijn 56 foto's eruit. Nog niet uit de ROM: in één keer samen met deel 1 t/m 3, als de nieuwe classes vaststaan. Let op: `src/data/battle_sim/ungrounded_teams.h` noemt er nog 38, en Red, Leaf, Wally en Steven zitten nog in C-code en tests.
+
 **Blijvers krijgen een ander design (Jordi, 31 dec), letterlijk:** "Allemaal met een ander design overigens, alleen battle girl blijft mogelijk hetzelfde met pallette swap". Dat zijn met deel 3 erbij 39 fronts (♂ en ♀ apart geteld) plus Joga Bonito en Old Lady. Eerst korte ideeën per class aan Jordi, dan pas prompts (recept, punt 6).
 
-**Open:** hoe oud de Twins worden; deel 4 (personages).
+**Open:** hoe oud de Twins worden.
 
-**Designideeën van Claude, groep 1 (31 dec, voorstel, wacht op Jordi):** Cooltrainer ♂ = polospeler; Cooltrainer ♀ = amazone met vlecht en rijlaarzen; Expert ♂ = oude schaker op een krukje; Expert ♀ = oude tangodanseres; Lass = schoolmeisje in wit uniform (guardapolvo); Sailor = rivierschipper met pet en touw; Youngster = straatjongen met vlieger.
+**Even geen suggesties (Jordi, 31 dec), letterlijk:** "doe nog even geen suggesties, ik bedenk nieuwe trainer classes". Dus alleen noteren wat hij noemt, tot hij erom vraagt.
+
+**Designideeën van Claude, groep 1 (31 dec, geparkeerd, niet beoordeeld):** Cooltrainer ♂ = polospeler; Cooltrainer ♀ = amazone met vlecht en rijlaarzen; Expert ♂ = oude schaker op een krukje; Expert ♀ = oude tangodanseres; Lass = schoolmeisje in wit uniform (guardapolvo); Sailor = rivierschipper met pet en touw; Youngster = straatjongen met vlieger.
 
 **Nieuwe classes, ideeën (nog geen prompt; eerst Jordi's keuzes):**
 - Jordi, 31 dec, letterlijk: "Joga Bonito (een voetballer die een pokeball hoog houdt op de knie)", "Old lady (boliviaans oud vrouwtje)", "en mogelijk nog meer".

@@ -50,3 +50,19 @@ Jordi over 1b: "ik vind het nog niet genoeg salsa, het stuitert teveel en te sne
 - Oorzaak volgens Claude: het Dry Bones-ritme in drieën, met korte losse nootjes, was als basis genomen; dat is geen salsapatroon.
 - `r2/piano_montuno.mp3` (bron: `piano_montuno` in `fu_wild.py`, klank via `fu_wild_piano.py`, niet uit de game-engine): 4/4, 200 bpm, clave 2-3. Maat 1 op 1, 2, 2&, 3&, 4&; maat 2 op 1&, 2&, 3&, 4&. Octaaf en twee binnennoten om en om, elke noot klinkt door tot de volgende.
 - Aanslagen per seconde: 3,8 (1b: 5,0). G-mineur, acht maten, twee keer.
+
+## Ronde 2, stap 1d: montuno 2 (31 dec, wacht op Jordi)
+Gemaakt naar het echte blad dat Jordi stuurde (Aguanile, `../THEORIE.md`). Over 1c heeft hij nog niets gezegd.
+- `r2/piano_montuno2.mp3` (bron: `piano_montuno2` in `fu_wild.py`): zelfde ritme en bouw als op het blad, eigen akkoorden (Gm Es Cm D, twee maten elk) en eigen lijn. 200 bpm, gelijk aan 1c; het blad staat op 220.
+- Verschil met 1c: geen octaven rechts, een lijn in kleine stapjes, tweeklanken maar twee keer per akkoord, maat 2 landt op tel 3 en 4. De linkerhand volgt de lijn een octaaf lager (keuze van Claude).
+
+## Ronde 2, stap 1e: montuno 3 (31 dec, wacht op Jordi)
+Jordi over 1d: "ik mis er iets in, het mag meer battle theme, iets vrolijker, opzwepender".
+- `r2/piano_montuno3.mp3` (bron: `piano_montuno3` in `fu_wild.py`): het salsaritme van 1d blijft. Nieuw: 220 bpm (tempo van het blad), elke maat een akkoord hoger (Gm Bes C D Es F) tot G-majeur, twee maten aanloop, een stop met opstapje, tweede keer extra grepen.
+
+## Ronde 2, stap 1f: montuno 4 (31 dec, wacht op Jordi)
+Jordi over 1e: "de piano klinkt dof, verder wel een goed idee, al wordt die soms iets te hoog en iets too much".
+- `r2/piano_montuno4.mp3` (bron: `piano_montuno4` in `fu_wild.py`; klank: `fu_wild_piano.py ... 18`). Zelfde idee en tempo.
+- **Dof:** boven ±1,5 kHz tot 18 dB erbij in de pianosamples; aandeel boven 2 kHz van 0,6% naar 5,5%, boven 5 kHz vrijwel niets.
+- **Te hoog:** alles een kwart lager; hoogste noot van D6 naar A5.
+- **Too much:** de extra grepen van de tweede keer weg, en de loop bij de top van vijf naar drie noten.

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Fully Ungrounded: speelt een pianoclip van Battle! Wild na met de staande piano van het afrobeat battle theme (VSCO-2-CE, CC0), buiten de ROM.
 8 bits op 21024 Hz, een opname per vier halve tonen, zoals `piano()` in fu_afrobeat_proef.py. Geen stemmenlimiet: dit toont de klank, niet de belasting.
-Gebruik: python3.11 tools/grounded/fu_wild_piano.py <map vsco-2-ce> <in.mid> <uit.mp3>"""
+Gebruik: python3.11 tools/grounded/fu_wild_piano.py <map vsco-2-ce> <in.mid> <uit.mp3> [helder in dB, bv. 9]"""
 import sys, glob, subprocess
 import numpy as np, mido
 SR, REL = 21024, .07
 
 
-def opnames(map_):
+def opnames(map_, helder=0):
     uit = []
     for f in sorted(glob.glob(map_ + '/Keys/Upright Piano/Player_dyn3_rr1_*.wav')):
         n = 21 + 4 * (int(f[-7:-4]) // 2)
@@ -16,13 +16,15 @@ def opnames(map_):
         k = max(0, int(np.argmax(abs(a) > .08 * abs(a).max())) - 20); a = a[k:k + int(2.2 * SR)]; a[:20] *= np.linspace(0, 1, 20)
         w = a[2000:12000]; P = abs(np.fft.rfft(w * np.hanning(len(w)), 1 << 18)); fr = SR / (1 << 18)
         af = max(range(-600, 601, 2), key=lambda c: sum(np.log(P[int(440 * 2 ** ((n + c / 100 - 69) / 12) * h / fr)] + 1e-3) for h in (1, 2, 3))) / 100
+        if helder:                                                  # Jordi, 31 dec: "de piano klinkt dof": hoog erbij boven +-1,5 kHz, laag gebrom eraf; zit in het sample, kan zo de ROM in
+            X = np.fft.rfft(a); q = np.fft.rfftfreq(len(a), 1 / SR); X *= 10 ** (helder / 20 / (1 + (1500 / np.maximum(q, 1)) ** 2)) / (1 + (110 / np.maximum(q, 1)) ** 4) ** .5; a = np.fft.irfft(X, len(a))
         a = np.tanh(1.3 * a / abs(a).max()); a /= abs(a).max(); uit.append((np.round(a * 127) / 127, n + af)); print(n, 'toon', round(n + af, 2))
     assert uit, 'geen opnames in ' + map_
     return uit
 
 
-def main(map_, mid, uit):
-    O = opnames(map_); m = mido.MidiFile(mid); T = m.ticks_per_beat
+def main(map_, mid, uit, helder=0):
+    O = opnames(map_, float(helder)); m = mido.MidiFile(mid); T = m.ticks_per_beat
     tempo = [e.tempo for t in m.tracks for e in t if e.type == 'set_tempo'][0]; s = tempo / 1e6 / T; N = []
     for t in m.tracks:
         x, vol, pan, on = 0, 127, 64, {}

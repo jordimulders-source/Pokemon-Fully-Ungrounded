@@ -13,7 +13,7 @@ MAP = 'docs/concept/muziek/wild/r1/'
 UIT = MAP + 'midi/'
 g1.UIT = UIT
 DKICK, DSNARE, TOM_H, TOM_L, LCRASH = 76, 77, 78, 79, 80
-BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200}
+BPM = {'drieen': 176 * 16 / 12, 'salsa': 236, 'boogaloo': 172, 'neworleans': 212, 'piano_studie': 130 * 16 / 12, 'piano_riff': 138 * 16 / 12, 'piano_montuno': 200, 'piano_montuno2': 200, 'piano_montuno3': 220, 'piano_montuno4': 220}
 
 
 def slag(k, part, b, tekst, vel=96, vast=None):
@@ -165,6 +165,92 @@ def piano_montuno():
             q = [m for m in sorted(p(t + str(o)) for t in C[c].split() for o in (4, 5)) if p(lig) + 1 < m < p(lig) + 11][:2]
             for m in q: k.n('rh', b, x, ln, m, 96); k.n('lh', b, x, ln, m - 12, 90)
     k.af(17, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1d: ritme en bouw van de montuno in Aguanile (blad van Jordi, zie THEORIE.md), eigen akkoorden en noten
+@clip('Pianomontuno 2', 'wild', 'Alleen piano: een lage lijn die in kleine stapjes loopt, met af en toe een tweeklank erboven. Twee maten per akkoord.')
+def piano_montuno2():
+    k = K('piano_montuno2', 200, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 104, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')
+    # per akkoord: tweeklank | lijn maat 1 (tel 1, 2&, 3&, 4&) | lijn maat 2 (2&, 3, 4)
+    R = [('Bb4+D5', 'G4 F#4 F4 E4', 'G4 F4 D4'), ('Bb4+Eb5', 'Eb4 D4 Eb4 G4', 'G4 G4 B4'), ('Eb5+G5', 'C5 B4 Bb4 A4', 'C5 Bb4 G4'), ('A4+C5', 'F#4 G4 F#4 D4', 'D4 E4 F#4')] * 2
+    def lijn(b, x, ln, n, v): k.n('rh', b, x, ln * .97, n, v); k.n('lh', b, x, ln * .97, p(n) - 12, v)
+    for i, (twee, een, tw) in enumerate(R):
+        b = i * 2; e = een.split(); t = tw.split()
+        lijn(b, 0, 4, e[0], 118); lijn(b, 6, 4, e[1], 104); lijn(b, 10, 2.6, e[2], 100); lijn(b, 14, 4, e[3], 116)          # 4& blijft over de maatstreep liggen
+        lijn(b + 1, 6, 2, t[0], 104); lijn(b + 1, 8, 4, t[1], 110); lijn(b + 1, 12, 4, t[2], 106)
+        for z in twee.split('+'): k.n('rh', b, 4, 1.9, z, 100); k.n('rh', b + 1, 2, 2.6, z, 108)
+    lijn(16, 0, 10, 'G4', 120); k.n('rh', 16, 0, 9.7, 'Bb4', 104); k.n('rh', 16, 0, 9.7, 'D5', 104)
+    k.af(17, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1e (Jordi over 1d: "ik mis er iets in, het mag meer battle theme, iets vrolijker, opzwepender")
+@clip('Pianomontuno 3', 'wild', 'Alleen piano, 220: korte aanloop, dan klimt elke maat een akkoord omhoog (Gm Bb C D Eb F) tot G-majeur; tweede keer voller.')
+def piano_montuno3():
+    k = K('piano_montuno3', 220, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 108, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')
+    def lijn(b, x, ln, n, v): k.n('rh', b, x, ln * .97, n, v); k.n('lh', b, x, ln * .97, p(n) - 12, v - 4)
+    def greep(b, x, ln, t, v):
+        for z in t.split('+'): k.n('rh', b, x, ln * .97, z, v)
+    # aanloop: gebroken akkoord omhoog, twee klappen, opstapje
+    for i, n in enumerate('G3 Bb3 D4 G4 Bb4 D5 G5 Bb5'.split()): k.n('rh', 0, i, .97, n, 92 + 4 * i)
+    greep(0, 8, 4, 'C5+E5+G5', 122); k.n('lh', 0, 8, 3.8, 'C4', 118); greep(0, 14, 8, 'D5+F#5+A5', 126); k.n('lh', 0, 14, 7.7, 'D4', 122)
+    for i, n in enumerate('D4 E4 F4 F#4'.split()): lijn(1, 8 + 2 * i, 2, n, 100 + 6 * i)
+    # klim: (lijn maat 1 op 0 3 5 7, greep op 2) (greep op 1, lijn maat 2 op 3 4 6)
+    A = [('G4 G4 A4 Bb4', 'Bb4+D5', 'G4'), ('C5 C5 C#5 D5', 'E5+G5', 'C5'), ('Eb5 Eb5 E5 F5', 'G5+Bb5', 'Eb5')]
+    B = [('D5+F5', 'Bb4 Bb4 B4', 'Bb4'), ('F#5+A5', 'D5 D5 D5', 'D5'), ('A5+C6', 'F5 F5 F#5', 'F5')]
+    for ronde in (0, 1):
+        for i in range(3):
+            b = 2 + ronde * 8 + i * 2; e = A[i][0].split(); t = B[i][1].split(); vol = ronde * 4
+            lijn(b, 0, 4, e[0], 118 + vol); lijn(b, 6, 4, e[1], 104 + vol); lijn(b, 10, 3, e[2], 106 + vol); lijn(b, 14, 4, e[3], 120 + vol)
+            lijn(b + 1, 6, 2, t[0], 104 + vol); lijn(b + 1, 8, 4, t[1], 112 + vol); lijn(b + 1, 12, 4, t[2], 112 + vol)
+            greep(b, 4, 2, A[i][1], 112 + vol); greep(b + 1, 2, 3, B[i][0], 118 + vol)
+            if ronde: greep(b, 12, 2, A[i][1], 100); greep(b + 1, 10, 2, B[i][0], 104)          # tweede keer: extra grepen op de open plekken
+        b = 8 + ronde * 8                                          # top: G-majeur, dan naar beneden en met een opstapje terug
+        lijn(b, 0, 4, 'G5', 124); greep(b, 4, 2, 'B5+D6', 122)
+        for x, n in zip((6, 8, 10, 12, 14), 'D6 B5 G5 F5 D5'.split()): lijn(b, x, 2, n, 114)
+        if ronde == 0:
+            greep(b + 1, 2, 3, 'B4+D5+F5', 122); k.n('lh', b + 1, 2, 2.9, 'G3', 116); greep(b + 1, 6, 2, 'B4+D5+F5', 118); k.n('lh', b + 1, 6, 1.9, 'G3', 112)
+            for i, n in enumerate('D4 E4 F4 F#4'.split()): lijn(b + 1, 8 + 2 * i, 2, n, 104 + 6 * i)
+        else:
+            for x, ln in ((2, 3), (6, 3), (12, 12)): greep(b + 1, x, ln, 'B4+D5+G5', 126); k.n('lh', b + 1, x, ln * .97, 'G3', 122)
+    k.af(19, ['rh', 'lh'], 1.2)
+
+
+
+# ------------------------------------------------------------------ ronde 2, stap 1f = 1e een kwart lager en dunner (Jordi: "de piano klinkt dof, verder wel een goed idee, al wordt die soms iets te hoog en iets too much")
+@clip('Pianomontuno 4', 'wild', 'Alleen piano, 220: korte aanloop, dan klimt elke maat een akkoord omhoog (Dm F G A Bes C) tot D-majeur.')
+def piano_montuno4():
+    k = K('piano_montuno4', 220, [('rh', 1, 122, 72, 'ds'), ('lh', 1, 108, 54, 'ds')])
+    k.a.ring = ('rh', 'lh')
+    T = -5                                                         # genoteerd in G, klinkt in D
+    def lijn(b, x, ln, n, v): k.n('rh', b, x, ln * .97, p(n) + T, v); k.n('lh', b, x, ln * .97, p(n) - 12 + T, v - 4)
+    def greep(b, x, ln, t, v):
+        for z in t.split('+'): k.n('rh', b, x, ln * .97, p(z) + T, v)
+    # aanloop: gebroken akkoord omhoog, twee klappen, opstapje
+    for i, n in enumerate('G3 Bb3 D4 G4 Bb4 D5 G5 Bb5'.split()): k.n('rh', 0, i, .97, p(n) + T, 92 + 4 * i)
+    greep(0, 8, 4, 'C5+E5+G5', 122); k.n('lh', 0, 8, 3.8, p('C4') + T, 118); greep(0, 14, 8, 'D5+F#5+A5', 126); k.n('lh', 0, 14, 7.7, p('D4') + T, 122)
+    for i, n in enumerate('D4 E4 F4 F#4'.split()): lijn(1, 8 + 2 * i, 2, n, 100 + 6 * i)
+    # klim: (lijn maat 1 op 0 3 5 7, greep op 2) (greep op 1, lijn maat 2 op 3 4 6)
+    A = [('G4 G4 A4 Bb4', 'Bb4+D5', 'G4'), ('C5 C5 C#5 D5', 'E5+G5', 'C5'), ('Eb5 Eb5 E5 F5', 'G5+Bb5', 'Eb5')]
+    B = [('D5+F5', 'Bb4 Bb4 B4', 'Bb4'), ('F#5+A5', 'D5 D5 D5', 'D5'), ('A5+C6', 'F5 F5 F#5', 'F5')]
+    for ronde in (0, 1):
+        for i in range(3):
+            b = 2 + ronde * 8 + i * 2; e = A[i][0].split(); t = B[i][1].split(); vol = 0
+            lijn(b, 0, 4, e[0], 118 + vol); lijn(b, 6, 4, e[1], 104 + vol); lijn(b, 10, 3, e[2], 106 + vol); lijn(b, 14, 4, e[3], 120 + vol)
+            lijn(b + 1, 6, 2, t[0], 104 + vol); lijn(b + 1, 8, 4, t[1], 112 + vol); lijn(b + 1, 12, 4, t[2], 112 + vol)
+            greep(b, 4, 2, A[i][1], 112 + vol); greep(b + 1, 2, 3, B[i][0], 118 + vol)
+        b = 8 + ronde * 8                                          # top: G-majeur, dan naar beneden en met een opstapje terug
+        lijn(b, 0, 4, 'G5', 124); greep(b, 4, 2, 'B5+D6', 122)
+        for x, n in zip((6, 10, 14), 'B5 G5 D5'.split()): lijn(b, x, 4 if x < 14 else 2, n, 114)
+        if ronde == 0:
+            greep(b + 1, 2, 3, 'B4+D5+F5', 122); k.n('lh', b + 1, 2, 2.9, p('G3') + T, 116); greep(b + 1, 6, 2, 'B4+D5+F5', 118); k.n('lh', b + 1, 6, 1.9, p('G3') + T, 112)
+            for i, n in enumerate('D4 E4 F4 F#4'.split()): lijn(b + 1, 8 + 2 * i, 2, n, 104 + 6 * i)
+        else:
+            for x, ln in ((2, 3), (6, 3), (12, 12)): greep(b + 1, x, ln, 'B4+D5+G5', 126); k.n('lh', b + 1, x, ln * .97, p('G3') + T, 122)
+    k.af(19, ['rh', 'lh'], 1.2)
 
 
 if __name__ == '__main__':

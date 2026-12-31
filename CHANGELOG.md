@@ -10544,3 +10544,6 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Spoor over de hele kaart, een perron met wachthok, lamp, bank, klok, koffers en een naambord waarvan de rest is weggeroest, een armsein en twee overwegen. De kaart is zes rijen hoger; huizen, uitgangen, trainers en teksten zijn gebleven.
 - Boven het spoor is ruimte vrij voor de trein van Hexpress; die komt er pas als de sprites er zijn. Twee keer blind gekeurd, in de emulator gelopen (0 fouten).
 - Kaartenwerkbank ververst; de speler loopt daar nu als Mads in plaats van als Brendan (het script liep daarop vast).
+
+### [v.0.0.2365] - Overworlds: staan ze op de grond?
+- Zes eigen overworlds naast Mewtwo, Mew, Deoxys en grote legendaries gelegd (`extra_sprites/perspectief/`). Pumakay, Yakuray en Mamallpa staan drie pixels te hoog op hun schaduw, Regicosmo en Scrapstack één. Nog niets aangepast; wacht op Jordi.

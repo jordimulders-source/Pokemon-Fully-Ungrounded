@@ -45,6 +45,12 @@ Wat het verschil maakte met r1 (Raichu): beide battle-sprites als bijlage in pla
 - Kleine voorwerpen (knuffel, beeldje) maakt Gemini twee keer te groot als er geen voorbeeld op maat bij zit; geef de knuffels van Emerald mee (`extra_sprites/ronde3/knuffels_voorbeeld.png`).
 - Kijk eerst zelf naar de front op 8x voordat je kenmerken opschrijft: bij Scrapstack stond "one round eye" in de prompt, maar hij heeft er twee.
 
+## Staat hij op de grond? (Jordi, 31 dec: "ik twijfel namelijk over het perspectief, of ze echt op de map staan of zweven")
+- De schaduw beslaat de onderste vijf pixelrijen van het vak. De onderste poot hoort daar middenin: 1 of 2 lege rijen onder de sprite (Dialga, Groudon, Rayquaza: 1; Regi's: 2). Bij 4 lege rijen raken de voeten alleen de bovenrand en zweeft hij.
+- `createvobject` geeft geen schaduw: beoordeel een overworld alleen als echt object op een kaart (`OBJ_EVENT_GFX_VAR_0` in `map.json`, tijdelijk).
+- Een brede onderkant mag geen rechte streep zijn: de voorkant buigt naar de kijker toe (rok van Mamallpa mist dat). Bij viervoeters staan de achterpoten van voren gezien iets hoger dan de voorpoten.
+- Vergelijking: `extra_sprites/perspectief/`.
+
 ## Lat (Jordi, 19 nov)
 "ik vind hem ook gewoon af, de overworld sprites hoeven allemaal niet perfect te zijn, ze moeten herkenbaar zijn en consistent". Dus weinig rondes: zodra hij herkenbaar is en consistent met de bestaande overworldsprites, is hij af.
 

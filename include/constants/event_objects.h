@@ -466,6 +466,7 @@ enum
     OBJ_EVENT_GFX_SWITI_TAXI2, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
     OBJ_EVENT_GFX_SWITI_KORJAAL, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
     OBJ_EVENT_GFX_SWITI_KORJAAL2, // Fully Ungrounded: Switi Moksi City (tools/grounded/switi_ow.py)
+    OBJ_EVENT_GFX_BATTLE_GIRL, // Fully Ungrounded (docs/concept/sprites/trainers_sielo/battle_girl)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -669,6 +670,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SWITI_TAXI2             0x11B2 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
 #define OBJ_EVENT_PAL_TAG_SWITI_KORJAAL           0x11B3 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
 #define OBJ_EVENT_PAL_TAG_SWITI_KORJAAL2          0x11B4 // Sielo: Switi Moksi City (tools/grounded/switi_ow.py)
+#define OBJ_EVENT_PAL_TAG_BATTLE_GIRL             0x11B5 // Sielo: Battle Girl (docs/concept/sprites/trainers_sielo/)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/archief/hoopa_ring_sprite.py)
 
 // Used as a placeholder follower graphic

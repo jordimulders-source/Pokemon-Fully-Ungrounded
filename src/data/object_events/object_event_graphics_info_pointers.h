@@ -48,6 +48,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gentleman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sailor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fisherman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gaucho;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BattleGirl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderSalvador;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderIgnacio;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LeaderAmara;
@@ -449,6 +450,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAILOR] =                   &gObjectEventGraphicsInfo_Sailor,
     [OBJ_EVENT_GFX_FISHERMAN] =                &gObjectEventGraphicsInfo_Fisherman,
     [OBJ_EVENT_GFX_GAUCHO] =                   &gObjectEventGraphicsInfo_Gaucho,
+    [OBJ_EVENT_GFX_BATTLE_GIRL] =              &gObjectEventGraphicsInfo_BattleGirl,
     [OBJ_EVENT_GFX_LEADER_SALVADOR] = &gObjectEventGraphicsInfo_LeaderSalvador,
     [OBJ_EVENT_GFX_LEADER_IGNACIO] = &gObjectEventGraphicsInfo_LeaderIgnacio,
     [OBJ_EVENT_GFX_LEADER_AMARA] = &gObjectEventGraphicsInfo_LeaderAmara,

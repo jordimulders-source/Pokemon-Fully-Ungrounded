@@ -49,7 +49,7 @@ PIC['KABOUTER']=('docs/concept/sprites/trainers_sielo/kabouter/af/kabouter.png',
 for k in "MADS EDUARDO JUNINHO CARLOS KYLIE DONNA SELENA OPHELIE XZOYC KLUNP FLOYL SLUNK OOUMP".split(): PIC.pop(k)   # eigen personages, af: geen keuze nodig
 G=[(t,k.split()) for t,k in G]
 alles=[k for _,l in G for k in l]
-ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG','FISHERMAN_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
+ERUIT=set(dict(G)["Teams"])|{'HIKER_FRLG','FISHERMAN_FRLG','CRUSH_GIRL_FRLG'}   # evil teams (Jordi, 23 dec); Kanto-versies van klassen met een Sielo-versie (klasse_eruit.py)
 assert len(alles)==len(set(alles)) and set(alles)-ERUIT==set(PIC),set(PIC)^(set(alles)-ERUIT)
 NAAM={'KECLEON':'Keccles','GUEST_DITTO':'Ditto','GUEST_BURGLAR':'Burglar (Simon)','INTERVIEWER':'Interviewer (Gabby & Ty)','RS_BRENDAN':'Brendan (Ruby/Sapphire)','RS_MAY':'May (Ruby/Sapphire)',
 'RIVAL_EARLY_FRLG':'Rival (begin)','RIVAL_LATE_FRLG':'Rival (later)','CHAMPION_RIVAL_FRLG':'Rival (champion)','LEADER_TATE_AND_LIZA':'Tate & Liza','LEADER_LT_SURGE_FRLG':'Lt. Surge',
@@ -59,7 +59,7 @@ def naam(k):
     n=re.sub(r'_FRLG$','',k); n=re.sub(r'^(LEADER|ELITE_FOUR|CHAMPION|SALON_MAIDEN|DOME_ACE|PALACE_MAVEN|ARENA_TYCOON|FACTORY_HEAD|PIKE_QUEEN|PYRAMID_KING)_','',n)
     n=re.sub(r'_M$',' ♂',re.sub(r'_F$',' ♀',n)).replace('_',' ').title().replace(' And ',' & ')
     return re.sub('Poke(mon|fan|maniac)',lambda m:'Poké'+m[1],n)
-STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie af','GAUCHO':'Sielo-versie af','KABOUTER':'front af'}
+STAND={'HIKER':'Sielo-versie af','FISHERMAN':'Sielo-versie af','GAUCHO':'Sielo-versie af','KABOUTER':'front af','BATTLE_GIRL':'Sielo-versie af'}
 def foto(png,pal):
     i=Image.open(png).crop((0,0,64,64)); assert i.mode=='P',png
     if pal.endswith('.pal'): kl=[tuple(map(int,r.split()[:3])) for r in open(pal).read().split('\n')[3:] if r.strip()]
@@ -83,7 +83,7 @@ def clusters(l):
         weg.update(c); uit.append(c)
     return uit
 D=dict(G); gewoon=clusters(D["Gewone trainers"]); los={k for c in gewoon for k in c}
-kanto=[k for k in D["Kanto: klassen die Hoenn niet heeft"] if k not in los]
+kanto=[k for k in D["Kanto: klassen die Hoenn niet heeft"] if k not in los and k not in ERUIT]
 assert not [k for k in D["Kanto: tweede versie van een klasse hierboven"] if k not in los and k not in ERUIT]
 SECT=[("Klassen met een Hoenn- en een Kanto-versie",[c for c in gewoon if any('_FRLG' in k for k in c)]),
 ("Klassen met alleen een Hoenn-versie",[c for c in gewoon if not any('_FRLG' in k for k in c)]),

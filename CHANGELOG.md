@@ -10563,3 +10563,9 @@ Jordi over ronde 1: "zijn veelal tekeningen en niet echt 3d sprites", "maakt de 
 - Emulator: alle huizen en uitgangen van de elf plaatsen heen en terug gelopen zonder fouten. Die test vond drie onbereikbare deuren in Alto Bay; hersteld.
 - Twee blinde keuringen door agents; de ergste fouten (spullen over klifranden, losse klifbrokken, scheepsschaduw, riet op land, vijver door een klif) hersteld.
 - Oud naast nieuw: `docs/concept/kaarten/dorpen/`.
+
+### [v.0.0.2368] - Vier gymfinales in de game en twaalf nieuwe gevechtsachtergronden getekend
+- Finales van Fire (nieuwe versie met de vuurzee), Dragon, Ice en Poison in de ROM en de battle sim, elk getest in de emulator: normaal, dubbelgevecht en een leider met één Pokémon. Dragon en Poison hebben nog geen gymkaart, dus die zie je nog niet in het gewone spel. Ongeveer 433 KB erbij, nog 12,1 MB vrij.
+- Filmpjes in een achtergrond konden maar 1024 tegels nummeren; nu 4096, met controle in de tool. Bestaande achtergronden zijn pixelgelijk gebleven.
+- Reeks 3 getekend: Hielo Viejo, Meltwater Cave, Poncho Pass, Alto Bay, Silent Ruins, Las Ruincas, Temple of Change, Inti Trail, Luna Seca, Mesa Perdida, Machu Pikachu en Placeholder Town. Staan in de galerij en wachten op Jordi, nog niet in de ROM.
+- De galerij speelt de vier finales af.

@@ -1,6 +1,31 @@
+# Switi Moksi City: ronde 6, poetsronde (31 dec)
+
+**Status: wacht op Jordi, niet in de ROM. De voorwerpen staan vast.**
+
+- `r6/`: `naast_r5.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`; `tekening_*.png` gebruikt het script om schaduwen te beschermen.
+- `bevroren/`: elk voorwerp zoals het in ronde 5 was. Niet wijzigen.
+- Maken: `python3 tools/concept/kaarten/switimoksi6.py <uitmap>`. Poetslaag: `switi_poets6.py`; die herkleurt alleen en stopt als een silhouet verandert (uitzondering: de dakhoeken van de gym).
+
+## Jordi
+"ok, bevries alle assets nu, het enige wat je gaat doen is bij poetsen, je haalt niks meer weg of bouwt ze opnieuw, het is puur kijken naar schaduw, belijning, kleur, of ze niet te vlekkerig zijn etc"; "vooral het moskee achtige gebouw is te vlekkerig"; "perspectief gym gebouw mag nog net wat beter ook bijv, de klok op het gebouw is niet netjes, gebouwen die net iets te plat loijken, daar mag je mee aan de slag, als dat lukt ben ik tevreden"
+
+## Wat er gepoetst is
+- **Moskee:** koepels in drie schone tonen, dakterras en ring onder de koepel egaal, ramen dieper.
+- **Gym:** dak loopt naar achteren smaller toe, schaduw onder dakrand en wortels, twee treden, ronde stamvoet.
+- **Klok:** zuivere ronde wijzerplaat met gouden rand en dunne wijzers; toren met schaduwkant en schaduw op het dak.
+- **Platte gebouwen:** schaduw onder dakranden en balkons, dieper liggende ramen, vensterbanken (roze en gele huizen, klokgebouw, zuilengebouw, huizen met galerij en balkon, rieten huisjes).
+- **Vlekjes:** stippels op de rieten daken, losse bakstenen, vloeren en de markthalbogen; bijna gelijke kleuren gelijkgetrokken, zodat er geen pixels meer verkleuren.
+- **Schaduw op de grond:** bank en parasol hadden een los blokje, nu een schaduw over de volle breedte.
+- Kleurkeuze van Claude: de deurboog van de roze en gele huizen is wit in plaats van crème.
+
+## Gecontroleerd
+Deuren en uitgangen bereikbaar, niemand in een muur, beide kaarten passen (869 en 876 metatiles; 131 en 170 tegels samengevoegd). Eén blinde keuring; de punten over kleur en schaduw zijn daarna grotendeels verwerkt en niet opnieuw blind gekeurd. Niet in de emulator getest.
+
+---
+
 # Switi Moksi City: ronde 5 (31 dec)
 
-**Status: wacht op Jordi, niet in de ROM.**
+**Status: voorwerpen bevroren door Jordi (31 dec), gepoetst in ronde 6.**
 
 - `r5/`: `naast_r4.png` (het beeld voor Jordi), `geheel.png`, `noord.png`, `zuid.png`.
 - Maken: `python3 tools/concept/kaarten/switimoksi5.py <uitmap>`. Huizen en gym: `switi_bouw5.py`; bomen, palmen, struiken en parasol: `switi_natuur5.py`; de rest komt uit ronde 4.

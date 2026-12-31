@@ -37,3 +37,9 @@ Jordi: "Ik wil idd in eerste instantie het piano ritme want dat is de ruggengraa
 - `r2/piano_studie.mp3`: oefening buiten de ROM, alleen piano. Linkerhand van de piano-intro van Dry Bones Burnout, 5+5+2 zestienden (aanslagen 0 2 3 5 7 8 10 van 12), 130 bpm in 3/4, D en Es, uit `../THEORIE.md`.
 - Aanname van Claude: het octaaf, de aanslagsterkte en dat de akkoorden om de twee maten wisselen. De rechterhand ontbreekt.
 - Een volgend ritme moet van onszelf zijn.
+
+## Ronde 2, stap 1b: eigen pianoriff (31 dec, wacht op Jordi)
+Het ritme van de studie vond Jordi "prima". Op zijn "ja" een clip met alleen piano: `r2/piano_riff.mp3` (bron: `piano_riff` in `fu_wild.py`; niet in de ROM).
+- Zelfde scheve ritme (5+5+2), eigen noten, G-mineur, 138 bpm in 3/4 (studie: 130). Akkoorden: Gm Gm Cm D Gm Eb Cm D.
+- Speelwijze uit `../THEORIE.md`: octaven op de zware aanslagen, twee binnennoten ertussen, links een octaaf lager.
+- Om de maat valt tel 1 weg, omdat het akkoord al net voor de maatstreep komt.

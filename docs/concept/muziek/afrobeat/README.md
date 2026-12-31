@@ -32,3 +32,13 @@ Sax zit nog niet in onze instrumentenset (nieuwe sample nodig). Wegvallende note
 Opgezocht: bij Fela vormen shekere, conga's en stokjes ("clips") de kern, onder het zachte, kabbelende drumstel van Tony Allen; kick op 1 en 3 met zachtere tikken vlak na 2 en 4. Bronnen: Wikipedia (*Shuffering and Shmiling*), Modern Drummer, Crack Magazine.
 Vermoedelijke oorzaak van "latin" (Claude): de stokjes speelden de son clave en de conga's een tumbao. Beide eruit, bel eruit, kick aangepast, shaker vervangen door een zelfgemaakte shekere-klank.
 Clips: 1 zonder conga's · 2 met diepe trommels · 3 shekere voorop, zonder snare en stokjes · samen met sax (percussie 2, sax vraagt, sax + trompet antwoorden, zonder trombone).
+
+## Instrumenten, ronde 3 (31 dec, wacht op Jordi)
+Jordi stuurde bladmuziek van *Water No Get Enemy* en *Zombie* (Fela Kuti, arrangementen van anderen; niet in de repo) met de vraag "Heb je hier wat aan voor het idee?". Over ronde 2 zei hij niets. Alleen de werkwijze is gebruikt; riffs en patronen in de clips zijn eigen werk van Claude:
+- Stokjes: twee tikjes in de tweede helft van elke tel, de tel zelf blijft leeg. Shekere: óf op elke tel, óf precies ertussen, niet als doorlopende zestienden.
+- Snare zonder vaste klap op 2 en 4; kick vaak dubbel; conga's kort en doorlopend in elkaars gaten.
+- Twee schone gitaren met een eigen taak: losse gedempte noten en korte akkoordjes. Elektrische piano erbij.
+- Trompet, tenorsax en baritonsax spelen dezelfde zin in octaven; geen trombone.
+- Opbouw in *Zombie*: eerst gitaren, dan bas en conga's, dan drums en shekere, dan de sax.
+
+Clips: percussie met shekere op de tel · shekere ertussen · met twee gitaren · alles samen met trompet en saxen. Noten van Jordi ongewijzigd (baritonsax een octaaf lager).

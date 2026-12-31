@@ -30,9 +30,11 @@ Bestaande Emerald-trainerklassen krijgen een uiterlijk dat bij Sielo past. Route
 
 **Open:** hoe oud de Twins worden.
 
+**Toch eruit (31 dec):** Jordi: "anders wordt het teveel ben ik bang?"; op Claudes voorstel om Hex Maniac, Lady, Engineer, Super Nerd en Runner te schrappen: "ja en er komen nog bij, evil teams, belangrijke characters etc". Dit gaat boven de keuzes per deel hierboven. Twee trainers in Sielo gebruiken nu Hex Maniac.
+
 **Verhouding (Jordi, 31 dec), letterlijk:** "ik wil idd weinig kinderen en meer reizigers". Verduidelijkt: "nee ik bedoel dat we alle reizigers hebben, maar dat er meer dan normaal zijn is prima". Dus geen reizigers meer erbij. Daarna: "maar ook nog wat meer type specifieke" (classes).
 
-**Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 60 en 74, met Astronaut, Devil Dancer, Occultist en Birthday Girl (acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
+**Telling (31 dec, zonder personages, leaders en teams):** Hoenn 42 classes en 56 fronts, Kanto 40 en 44, Sielo 55 en 68, na het schrappen van de vijf (nog te maken: 63, plus 6 voor La Banda; acht nieuwe classes zonder gekozen geslacht als één front geteld). Camper en Picnicker zijn in de games twee aparte classes.
 
 **Even geen suggesties (Jordi, 31 dec), letterlijk:** "doe nog even geen suggesties, ik bedenk nieuwe trainer classes". Dus alleen noteren wat hij noemt, tot hij erom vraagt.
 

@@ -114,3 +114,4 @@ Jordi: "nee doe maar alle achtergronden, niet alleen een reeks, gewoon door werk
 - Films: max. 8, en gewone tegels plus filmtegels samen liefst onder 1000. In beeld hooguit 512, streef naar 450.
 - Eén bestand per groep (`g3_<groep>.py`), met een vel `vel_g3_<groep>.png`: per scène dag/avond/nacht op 3x en dag in het gevechtsscherm met een grote en een kleine Pokémon.
 - Het achtergrondwerk is af als je op 8x niets meer vindt; Jordi ziet geen halve versies.
+- **Missers uit groep 1 (ijs):** grote effen vlakken met een kaarsrechte diagonaal (driehoekige facetten) in rots en ijs; een steiger of pad met treden dat als trap leest; een rij gelijke struikbollen aan de horizon; dezelfde kei als stempel in elke scène; een wit middenstuk in een waterval.
